@@ -1,7 +1,7 @@
 // StarChartProximaView — Railjack/Proxima map view.
 // Extracted from StarChart.tsx as part of Phase 5 file decomposition.
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { STAR_CHART_DATA } from "../../domain/catalog/starChart";
 import type { PlanetId, StarChartNode, StarChartPlanet } from "../../domain/models/starChart";
 import {
@@ -81,12 +81,9 @@ function StarChartProximaView({ onBack }: { onBack: () => void }) {
         return tabsForPanel.find((x) => x.kind === selectedTab) ?? tabsForPanel[0] ?? null;
     }, [selectedGroup, tabsForPanel, selectedTab]);
 
-    useEffect(() => {
-        if (!selectedGroupKey) return;
-        const allowed = new Set(tabsForPanel.map((t) => t.kind));
-        if (allowed.size === 0) return;
-        if (!allowed.has(selectedTab)) setSelectedTab(tabsForPanel[0]?.kind ?? DEFAULT_NODE_GROUP_TAB);
-    }, [selectedGroupKey, tabsForPanel, selectedTab]);
+    const effectiveSelectedTab = tabsForPanel.some((tab) => tab.kind === selectedTab)
+        ? selectedTab
+        : (tabsForPanel[0]?.kind ?? DEFAULT_NODE_GROUP_TAB);
 
     const scale = useMemo(() => viewBoxToScale(vb), [vb]);
     const focusedTitle = useMemo(() => {
@@ -138,7 +135,7 @@ function StarChartProximaView({ onBack }: { onBack: () => void }) {
                     selectedPlanetId={selectedPlanetId} setSelectedPlanetId={setSelectedPlanetId}
                     selectedPlanetName={focusedPlanet?.name ?? null}
                     selectedGroupKey={selectedGroupKey} setSelectedGroupKey={setSelectedGroupKey}
-                    selectedTab={selectedTab} setSelectedTab={setSelectedTab}
+                    selectedTab={effectiveSelectedTab} setSelectedTab={setSelectedTab}
                     selectedGroupDisplayName={selectedGroup?.displayName ?? null}
                     tabsForPanel={tabsForPanel} activeTab={activeTab}
                     focusedTitle={focusedTitle}

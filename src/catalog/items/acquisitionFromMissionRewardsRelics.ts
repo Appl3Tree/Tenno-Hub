@@ -84,12 +84,17 @@ function missionNodeSourceIdFromPathLabel(pathLabel: string): string | null {
  * - Relic items in your catalog are projections under /Types/Game/Projections/
  * - This catches "Axi A1 Exceptional" style display names.
  */
-function isProjectionRelic(catalogId: CatalogId, rec: any): boolean {
+type RawProjectionMeta = {
+    rawWfcd?: { uniqueName?: unknown; unique_name?: unknown };
+    rawLotus?: { uniqueName?: unknown; unique_name?: unknown };
+};
+
+function isProjectionRelic(catalogId: CatalogId, rec: { raw?: unknown } | undefined): boolean {
     const cid = String(catalogId);
 
     if (/\/Types\/Game\/Projections\//i.test(cid)) return true;
 
-    const raw = rec?.raw as any;
+    const raw = rec?.raw && typeof rec.raw === "object" ? (rec.raw as RawProjectionMeta) : null;
     const wfcdName = raw?.rawWfcd?.uniqueName ?? raw?.rawWfcd?.unique_name ?? null;
     const lotusName = raw?.rawLotus?.uniqueName ?? raw?.rawLotus?.unique_name ?? null;
 
@@ -164,7 +169,7 @@ export function deriveRelicMissionRewardsAcquisitionByCatalogId(): Record<string
     const out: Record<string, AcquisitionDef> = {};
 
     for (const id of FULL_CATALOG.displayableItemIds as CatalogId[]) {
-        const rec: any = FULL_CATALOG.recordsById[id];
+        const rec = FULL_CATALOG.recordsById[id];
         const name = typeof rec?.displayName === "string" ? rec.displayName : "";
         if (!name) continue;
 

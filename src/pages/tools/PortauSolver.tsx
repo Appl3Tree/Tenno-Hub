@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type DragEvent, type PointerEvent } from "react";
+import { useCallback, useEffect, useMemo, useState, type DragEvent, type PointerEvent } from "react";
 import {
     analyzePortauMoves,
     getPortauDeckAvailability,
@@ -504,9 +504,7 @@ export default function PortauSolver() {
         };
     }
 
-    const analysisInput = useMemo(() => solverInputFor(turnOwner), [
-        turnOwner, board, youHand, houseHand, youFreshCards, houseFreshCards, youScore, houseScore, tradesUsed,
-    ]);
+    const analysisInput = solverInputFor(turnOwner);
     const validationErrors = useMemo(() => {
         const current = turnOwner === "you" ? youHand : houseHand;
         const missing = current.filter((card) => !card).length;
@@ -525,11 +523,11 @@ export default function PortauSolver() {
     const canTradeAll = !matchComplete && (!practiceMode || isYourTurn) && activeHand.every(Boolean) &&
         !hasPlayableCard(board, activeHand) && board.some((cell) => !cell);
 
-    function clearAnalysis(message = "Position changed. Find a fresh move when ready.") {
+    const clearAnalysis = useCallback((message = "Position changed. Find a fresh move when ready.") => {
         setEvaluations(null);
         setAnalyzeError("");
         setMovePanelMessage(message);
-    }
+    }, []);
 
     function updateHandCard(side: PortauSide, index: number, card: HandSelection) {
         setPracticeMode(false);
@@ -569,26 +567,26 @@ export default function PortauSolver() {
         return counts[cardIndex] > 0;
     }
 
-    function setHand(side: PortauSide, cards: HandSelection[]) {
+    const setHand = useCallback((side: PortauSide, cards: HandSelection[]) => {
         if (side === "you") setYouHand(cards);
         else setHouseHand(cards);
-    }
+    }, []);
 
-    function setFresh(side: PortauSide, cards: boolean[]) {
+    const setFresh = useCallback((side: PortauSide, cards: boolean[]) => {
         if (side === "you") setYouFreshCards(cards);
         else setHouseFreshCards(cards);
-    }
+    }, []);
 
-    function setScore(side: PortauSide, score: string) {
+    const setScore = useCallback((side: PortauSide, score: string) => {
         if (side === "you") setYouScore(score);
         else setHouseScore(score);
-    }
+    }, []);
 
     function drawForHands(nextBoard: Array<PortauBoardCell | null>, nextYou: HandSelection[], nextHouse: HandSelection[]): PortauCard | null {
         return drawFromVisiblePool(nextBoard, nextYou, nextHouse);
     }
 
-    function applyActionForSide(action: PortauAction, side: PortauSide, preferredHandIndex?: number) {
+    const applyActionForSide = useCallback((action: PortauAction, side: PortauSide, preferredHandIndex?: number) => {
         if (matchComplete) return;
         const hand = [...(side === "you" ? youHand : houseHand)];
         const nextYou = [...youHand];
@@ -697,7 +695,10 @@ export default function PortauSolver() {
             setIsHouseThinking(false);
         }
         clearAnalysis(side === "you" ? "Move applied. Find your next move when ready." : "House move recorded. Find your next move when ready.");
-    }
+    }, [
+        board, clearAnalysis, houseFreshCards, houseHand, houseScore, matchComplete,
+        practiceMode, setFresh, setHand, setScore, tradesUsed, youFreshCards, youHand, youScore,
+    ]);
 
     function playHandCardAt(index: number, slot: number) {
         if (!canInteract) return;
@@ -813,11 +814,10 @@ export default function PortauSolver() {
         clearAnalysis("");
     }
 
-    function legalMovesFor(side: PortauSide): PortauAction[] {
-        const hand = side === "you" ? youHand : houseHand;
+    const chooseHouseAction = useCallback((): PortauAction | null => {
         const moves: PortauAction[] = [];
         const seen = new Set<PortauCard>();
-        for (const card of hand) {
+        for (const card of houseHand) {
             if (!card || seen.has(card)) continue;
             seen.add(card);
             for (let slot = 0; slot < PORTAU_RANKS.length; slot += 1) {
@@ -825,18 +825,23 @@ export default function PortauSolver() {
                 if (move) moves.push(move);
             }
         }
-        return moves;
-    }
-
-    function chooseHouseAction(): PortauAction | null {
-        const moves = legalMovesFor("house");
         if (moves.length === 0) {
             if (houseHand.every(Boolean) && board.some((cell) => !cell)) return { type: "tradeAll", points: 0 };
             return null;
         }
         if (difficulty === "expert") {
-            const input = solverInputFor("house");
-            if (input) return analyzePortauMoves(input, 60)[0]?.action ?? moves[0];
+            if (!houseHand.some((card) => !card) && !youHand.some((card) => !card)) {
+                const input: PortauSolverInput = {
+                    board: swapBoardOwners(board),
+                    youHand: houseHand as PortauCard[],
+                    houseHand: youHand as PortauCard[],
+                    youFreshCards: houseFreshCards,
+                    youScore: Number(houseScore),
+                    houseScore: Number(youScore),
+                    tradesUsedThisTurn: Number(tradesUsed.house),
+                };
+                return analyzePortauMoves(input, 60)[0]?.action ?? moves[0];
+            }
         }
         if (difficulty === "easy") return moves[Math.floor(Math.random() * moves.length)];
         const opponentHand = youHand.filter(Boolean) as PortauCard[];
@@ -848,7 +853,7 @@ export default function PortauSolver() {
             const rightValue = right.points + (right.type === "steal" ? 1.5 : 0) + (rightBlocks ? 0.15 : 0);
             return rightValue - leftValue;
         })[0];
-    }
+    }, [board, difficulty, houseFreshCards, houseHand, houseScore, tradesUsed.house, youHand, youScore]);
 
     useEffect(() => {
         if (!practiceMode || turnOwner !== "house" || matchComplete) return;
@@ -870,8 +875,7 @@ export default function PortauSolver() {
         }, 420);
         return () => window.clearTimeout(timeout);
     }, [
-        practiceMode, turnOwner, matchComplete, difficulty, board, houseHand, youHand,
-        houseFreshCards, youFreshCards, tradesUsed, youScore, houseScore,
+        practiceMode, turnOwner, matchComplete, applyActionForSide, chooseHouseAction, setFresh,
     ]);
 
     useEffect(() => {

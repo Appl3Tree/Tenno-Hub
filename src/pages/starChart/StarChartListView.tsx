@@ -212,13 +212,13 @@ function StarChartListView({ steelPathMode, mapMode = "normal" }: SCListProps) {
                                                 {displayNameFromBase(node)}
                                             </span>
                                             <span className="ml-auto flex items-center gap-1.5 shrink-0">
-                                                {(node as any).faction && (
-                                                    <span className="text-[10px] text-slate-500">{(node as any).faction}</span>
+                                                {node.faction && (
+                                                    <span className="text-[10px] text-slate-500">{node.faction}</span>
                                                 )}
-                                                {(node as any).missionType && (
-                                                    <span className="text-[10px] rounded px-1 py-0.5 border border-slate-700 bg-slate-900/60 text-slate-400">{(node as any).missionType}</span>
+                                                {node.missionType && (
+                                                    <span className="text-[10px] rounded px-1 py-0.5 border border-slate-700 bg-slate-900/60 text-slate-400">{node.missionType}</span>
                                                 )}
-                                                {typeLabel && !((node as any).missionType) && (
+                                                {typeLabel && !node.missionType && (
                                                     <span className="text-[10px] text-slate-600 uppercase tracking-widest">{typeLabel}</span>
                                                 )}
                                             </span>

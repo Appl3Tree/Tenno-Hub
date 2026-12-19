@@ -1,5 +1,6 @@
 import { FULL_CATALOG } from "../../domain/catalog/loadFullCatalog";
 import type { AcquisitionDef } from "./acquisitionFromSources";
+import { getRawLotusPath } from "./catalogRecordUtils";
 
 const SOURCES_BY_PATH = new Map<string, string[]>([
     ["/Lotus/Types/Keys/DojoKeyBlueprint", ["data:clan/join"]],
@@ -20,7 +21,7 @@ export function deriveQuestKeyBlueprintAcquisitionByCatalogId(): Record<string, 
     const recordsById = FULL_CATALOG.recordsById as unknown as Record<string, { path?: unknown; raw?: { rawLotus?: { path?: unknown } } }>;
 
     for (const [catalogId, rec] of Object.entries(recordsById)) {
-        const itemPath = safeString(rec?.path) ?? safeString(rec?.raw?.rawLotus?.path);
+        const itemPath = safeString(rec?.path) ?? getRawLotusPath(rec.raw);
         if (!itemPath) continue;
 
         const sources = SOURCES_BY_PATH.get(itemPath);

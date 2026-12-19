@@ -84,7 +84,7 @@ export function deriveMissionRewardAcquisitionByCatalogId(): Record<string, { so
         const planetToken = slugifyToken(planetName);
         if (!planetToken) continue;
 
-        for (const [nodeNameRaw, node] of Object.entries(planetObj as Record<string, any>)) {
+        for (const [nodeNameRaw, node] of Object.entries(planetObj as Record<string, unknown>)) {
             const nodeName = String(nodeNameRaw ?? "").trim();
             if (!nodeName) continue;
 
@@ -154,7 +154,7 @@ export function deriveMissionNodeSources(): Array<{ id: SourceId; label: string;
         const planetToken = slugifyToken(planetName);
         if (!planetToken) continue;
 
-        for (const [nodeNameRaw, node] of Object.entries(planetObj as Record<string, any>)) {
+        for (const [nodeNameRaw, node] of Object.entries(planetObj as Record<string, unknown>)) {
             const nodeName = String(nodeNameRaw ?? "").trim();
             if (!nodeName) continue;
 

@@ -2304,6 +2304,7 @@ function TimelineSpan({
     leftPx,
     width,
     widthPx,
+    now,
     compact = false,
     muted = false,
 }: {
@@ -2319,6 +2320,7 @@ function TimelineSpan({
     leftPx: number;
     width: string;
     widthPx: number;
+    now: Date;
     compact?: boolean;
     muted?: boolean;
 }) {
@@ -2326,7 +2328,7 @@ function TimelineSpan({
     const buttonWidth = compact ? 28 : 34;
     const buttonHeight = compact ? 24 : 30;
     const edgePad = 8;
-    const canOpenDetails = event.endAt.getTime() >= Date.now();
+    const canOpenDetails = event.endAt.getTime() >= now.getTime();
     const buttonLeft = Math.max(
         edgePad,
         Math.min(scrollLeft + viewportWidth - leftPx - buttonWidth - edgePad, Math.max(widthPx - buttonWidth - edgePad, edgePad))
@@ -2635,6 +2637,7 @@ function ScheduleCanvas({
                                     leftPx={leftPx}
                                     width={`${Math.max(widthPct, scale === "month" ? 1.6 : 2.4)}%`}
                                     widthPx={widthPx}
+                                    now={now}
                                     compact={scale !== "day"}
                                     muted={taskStateById[event.task.id] !== "pending"}
                                 />
@@ -2936,7 +2939,7 @@ export default function WarframeResetTracker() {
         for (const { key } of migrated) {
             if (key) setWorldStateActivityInstanceDone(key, true);
         }
-        setRc((prev) => ({
+        queueMicrotask(() => setRc((prev) => ({
             ...prev,
             completedSecondaryDailyTaskIds: migratedIds.has("sortie_set")
                 ? prev.completedSecondaryDailyTaskIds.filter((id) => id !== "sortie_set")
@@ -2945,9 +2948,9 @@ export default function WarframeResetTracker() {
                 ? prev.completedWeeklyMondayTaskIds.filter((id) => id !== "archon_hunt")
                 : prev.completedWeeklyMondayTaskIds,
             completedRotationTaskInstanceKeys: Object.fromEntries(
-                Object.entries(prev.completedRotationTaskInstanceKeys).filter(([id]) => id !== "arbitration" || !migratedIds.has("arbitration"))
+                Object.entries(prev.completedRotationTaskInstanceKeys).filter(                ([id]) => id !== "arbitration" || !migratedIds.has("arbitration"))
             ),
-        }));
+        })));
     }, [wsData, now, rc, setWorldStateActivityInstanceDone]);
 
     const lastResetKeysRef = useRef("");
@@ -3097,17 +3100,11 @@ export default function WarframeResetTracker() {
         [calendarEvents, selectedCalendarEventId]
     );
 
-    useEffect(() => {
-        if (!visibleBuckets.includes(selected)) {
-            setSel(visibleBuckets[0] ?? "primary_daily");
-        }
-    }, [visibleBuckets, selected]);
+    const effectiveSelectedBucket = visibleBuckets.includes(selected)
+        ? selected
+        : (visibleBuckets[0] ?? "primary_daily");
 
-    useEffect(() => {
-        if (selectedCalendarEventId && !calendarEvents.some((event) => event.id === selectedCalendarEventId)) {
-            setSelectedCalendarEventId(null);
-        }
-    }, [calendarEvents, selectedCalendarEventId]);
+
 
     const toggleStandard = useCallback((id: string, ck: keyof RCState) => {
         setRc((prev) => {
@@ -3431,7 +3428,7 @@ export default function WarframeResetTracker() {
                                 <button
                                     key={b}
                                     onClick={() => setSel(b)}
-                                    className={["rounded-xl border-l-[3px] p-3 text-left transition-all", URG_BORDER_L[tier], selected === b ? "border border-slate-600 bg-slate-900" : "border border-slate-800 bg-slate-950/40 hover:border-slate-700 hover:bg-slate-900/60"].join(" ")}
+                                    className={["rounded-xl border-l-[3px] p-3 text-left transition-all", URG_BORDER_L[tier], effectiveSelectedBucket === b ? "border border-slate-600 bg-slate-900" : "border border-slate-800 bg-slate-950/40 hover:border-slate-700 hover:bg-slate-900/60"].join(" ")}
                                 >
                                     <div className="text-[10px] font-semibold uppercase tracking-widest text-slate-500">
                                         {BUCKET_LABEL[b]}
@@ -3463,7 +3460,7 @@ export default function WarframeResetTracker() {
                         })}
                     </div>
 
-                    {selected === "conclave" ? (
+                    {effectiveSelectedBucket === "conclave" ? (
                         <ConclavePanel
                             dailyTasks={conclaveDaily}
                             weeklyTasks={conclaveWeekly}
@@ -3482,12 +3479,12 @@ export default function WarframeResetTracker() {
                         />
                     ) : (
                         <TaskPanel
-                            bucket={selected}
-                            tasks={byBucket(selected as Exclude<Bucket, "conclave">)}
-                            completedIds={(selected === "rotation" ? rotationCompletedIds : completedIds[selected as Exclude<Bucket, "conclave">]) as string[]}
-                            tier={tierFor(selected)}
-                            onToggle={(id) => toggle(id, selected)}
-                            onClear={() => selected === "weekly_monday" ? clearWeeklyMonday() : selected === "rotation" ? clearRotation() : clearBucket(COMPLETED_KEY[selected as Exclude<Bucket, "conclave" | "rotation">]!)}
+                            bucket={effectiveSelectedBucket}
+                            tasks={byBucket(effectiveSelectedBucket as Exclude<Bucket, "conclave">)}
+                            completedIds={(effectiveSelectedBucket === "rotation" ? rotationCompletedIds : completedIds[effectiveSelectedBucket as Exclude<Bucket, "conclave">]) as string[]}
+                            tier={tierFor(effectiveSelectedBucket)}
+                            onToggle={(id) => toggle(id, effectiveSelectedBucket)}
+                            onClear={() => effectiveSelectedBucket === "weekly_monday" ? clearWeeklyMonday() : effectiveSelectedBucket === "rotation" ? clearRotation() : clearBucket(COMPLETED_KEY[effectiveSelectedBucket as Exclude<Bucket, "conclave" | "rotation">]!)}
                             timeMode={rc.timeMode}
                             worldState={wsData}
                             now={now}

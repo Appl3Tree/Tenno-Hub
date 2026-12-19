@@ -3,13 +3,14 @@
 
 import type { CatalogId } from "../../domain/catalog/loadFullCatalog";
 import { FULL_CATALOG } from "../../domain/catalog/loadFullCatalog";
-import { getItemRequirements, resolveItemRequirementGraph } from "../../catalog/items/itemRequirements";
+import { getItemRequirements, resolveItemRequirementGraph, type ItemRequirement } from "../../catalog/items/itemRequirements";
+import type { SyndicateState } from "../../domain/types";
 import type React from "react";
 
 export type GoalsTab = "personal" | "requirements" | "total";
 
 export const EMPTY_OBJ: Record<string, boolean> = {};
-export const EMPTY_ARR: any[] = [];
+export const EMPTY_ARR: SyndicateState[] = [];
 
 // Cache for ingredient requirements — catalog data is static at runtime
 export const _reqsCache = new Map<string, Array<{ catalogId: CatalogId; count: number }>>();
@@ -20,9 +21,10 @@ export function getCachedIngredients(bpCid: CatalogId): Array<{ catalogId: Catal
     const agg = new Map<string, number>();
     if (Array.isArray(raw)) {
         for (const r of raw) {
-            const cid = String((r as any).catalogId ?? "");
+            const requirement = r as ItemRequirement;
+            const cid = String(requirement.catalogId ?? "");
             if (!cid) continue;
-            agg.set(cid, (agg.get(cid) ?? 0) + Math.max(1, safeInt((r as any).count ?? 1, 1)));
+            agg.set(cid, (agg.get(cid) ?? 0) + Math.max(1, safeInt(requirement.count ?? 1, 1)));
         }
     }
     const result = Array.from(agg.entries()).map(([cid, count]) => ({ catalogId: cid as CatalogId, count }));
@@ -60,12 +62,16 @@ export function isExplicitBlueprintItem(catalogId: CatalogId, name: string): boo
 
 function isDirectMarketPurchasableOutput(catalogId: CatalogId): boolean {
     const rec = FULL_CATALOG.recordsById[catalogId];
-    const raw: any = rec?.raw as any;
-    const data = raw?.rawLotus?.data ?? raw?.data ?? null;
-    if (!data || typeof data !== "object") return false;
+    const raw = rec?.raw;
+    const rawRecord = raw && typeof raw === "object" && !Array.isArray(raw) ? raw as Record<string, unknown> : null;
+    const rawLotus = rawRecord?.rawLotus;
+    const lotusRecord = rawLotus && typeof rawLotus === "object" && !Array.isArray(rawLotus) ? rawLotus as Record<string, unknown> : null;
+    const rawData = lotusRecord?.data ?? rawRecord?.data;
+    const data = rawData && typeof rawData === "object" && !Array.isArray(rawData) ? rawData as Record<string, unknown> : null;
+    if (!data) return false;
 
-    const regularPrice = Number((data as any).RegularPrice ?? 0);
-    const premiumPrice = Number((data as any).PremiumPrice ?? 0);
+    const regularPrice = Number(data.RegularPrice ?? 0);
+    const premiumPrice = Number(data.PremiumPrice ?? 0);
     return (Number.isFinite(regularPrice) && regularPrice > 0) || (Number.isFinite(premiumPrice) && premiumPrice > 0);
 }
 
@@ -96,9 +102,10 @@ export function getDirectRequirementsForExpansion(catalogId: CatalogId): ReqChil
 
     const agg = new Map<string, ReqChild>();
     for (const c of raw) {
-        const cid = String((c as any).catalogId ?? "") as CatalogId;
+        const requirement = c as ItemRequirement;
+        const cid = String(requirement.catalogId ?? "") as CatalogId;
         if (!cid) continue;
-        const ct = Math.max(1, safeInt((c as any).count ?? 0, 0));
+        const ct = Math.max(1, safeInt(requirement.count ?? 0, 0));
 
         const existing = agg.get(cid);
         if (existing) {

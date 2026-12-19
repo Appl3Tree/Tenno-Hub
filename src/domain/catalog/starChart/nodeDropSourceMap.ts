@@ -68,21 +68,24 @@ type MissionRewardsIndex = Record<string, Record<string, RotInfo>>;
 const MR_INDEX: MissionRewardsIndex = (() => {
     const out: MissionRewardsIndex = Object.create(null);
 
-    const root: any = (missionRewardsJson as any)?.missionRewards ?? (missionRewardsJson as any);
+    const rawJson = missionRewardsJson as unknown;
+    const root: unknown = rawJson && typeof rawJson === "object" && !Array.isArray(rawJson)
+        ? (rawJson as Record<string, unknown>).missionRewards ?? rawJson : rawJson;
     if (!root || typeof root !== "object" || Array.isArray(root)) return out;
 
     const stripNodeSuffix = (s: string): string => String(s ?? "").replace(/\s*\((Caches|Extra)\)\s*$/i, "");
 
-    for (const [planetName, planetObj] of Object.entries(root as Record<string, any>)) {
+    for (const [planetName, planetObj] of Object.entries(root as Record<string, unknown>)) {
         if (!planetObj || typeof planetObj !== "object") continue;
 
         const pTok = toTokenFromDisplay(String(planetName));
         if (!out[pTok]) out[pTok] = Object.create(null);
 
-        for (const [nodeNameRaw, nodeObj] of Object.entries(planetObj as Record<string, any>)) {
+        for (const [nodeNameRaw, nodeObj] of Object.entries(planetObj as Record<string, unknown>)) {
             if (!nodeObj || typeof nodeObj !== "object") continue;
 
-            const rewards = (nodeObj as any)?.rewards;
+            const rewards = nodeObj && typeof nodeObj === "object" && !Array.isArray(nodeObj)
+                ? (nodeObj as Record<string, unknown>).rewards : undefined;
             const hasA = Boolean(rewards && typeof rewards === "object" && Object.prototype.hasOwnProperty.call(rewards, "A"));
             const hasB = Boolean(rewards && typeof rewards === "object" && Object.prototype.hasOwnProperty.call(rewards, "B"));
             const hasC = Boolean(rewards && typeof rewards === "object" && Object.prototype.hasOwnProperty.call(rewards, "C"));

@@ -56,21 +56,21 @@ describe("lean field contracts", () => {
     });
 
     it("preserves Ohma compatibility and slot metadata in generated items-lean output", () => {
-        const ohma = (itemsLeanJson as Record<string, any>)["/Lotus/Weapons/Corpus/Melee/CrpTonfa/CrpTonfa"];
+        const ohma = (itemsLeanJson as Record<string, unknown>)["/Lotus/Weapons/Corpus/Melee/CrpTonfa/CrpTonfa"] as { data?: { CompatibilityTags?: unknown; ArtifactSlots?: unknown } };
 
         expect(ohma?.data?.CompatibilityTags).toContain("TONFA_STANCE");
         expect(ohma?.data?.ArtifactSlots).toContain("AP_TACTIC");
     });
 
     it("preserves search and component fields in generated warframe-items-all output", () => {
-        const all = warframeAllLeanJson as Array<Record<string, any>>;
+        const all = warframeAllLeanJson as Array<Record<string, unknown>>;
         const taggedEntry = all.find((entry) => Array.isArray(entry?.tags) && entry.tags.length > 0);
 
         expect(Array.isArray(taggedEntry?.tags)).toBe(true);
 
         const firstCountedRecipe = all.find((entry) =>
             Array.isArray(entry?.components) &&
-            entry.components.some((component: any) => typeof component?.itemCount === "number"),
+            entry.components.some((component: Record<string, unknown>) => typeof component.itemCount === "number"),
         );
 
         expect(firstCountedRecipe).toBeTruthy();

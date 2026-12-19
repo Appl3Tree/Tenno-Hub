@@ -163,7 +163,6 @@ export default function StarChart() {
         if (allowed.size === 0) return;
 
         if (!allowed.has(selectedTab)) {
-            // eslint-disable-next-line react-hooks/set-state-in-effect
             setSelectedTab(tabsForPanel[0]?.kind ?? DEFAULT_NODE_GROUP_TAB);
         }
     }, [selectedGroupKey, tabsForPanel, selectedTab]);

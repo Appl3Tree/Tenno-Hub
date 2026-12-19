@@ -76,7 +76,7 @@ function collectWikiBlueprintRecords(raw: unknown): Record<string, WikiBlueprint
     return out;
 }
 
-const WIKI_BLUEPRINTS: Record<string, WikiBlueprintRecord> = collectWikiBlueprintRecords(WIKI_BLUEPRINTS_JSON as any);
+const WIKI_BLUEPRINTS: Record<string, WikiBlueprintRecord> = collectWikiBlueprintRecords(WIKI_BLUEPRINTS_JSON);
 
 const WIKI_BY_RESULT = new Map<string, WikiBlueprintRecord>();
 const WIKI_BY_BLUEPRINT_NAME = new Map<string, WikiBlueprintRecord>();

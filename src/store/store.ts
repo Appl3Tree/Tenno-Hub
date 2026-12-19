@@ -20,7 +20,7 @@ import type {
     ResetDisplayMode,
     SyndicateState
 } from "../domain/types";
-import type { PageKey, PlatformKey, UserGoalV1, UserStateV2 } from "../domain/models/userState";
+import type { PageKey, PlatformKey, UserGoalV1, UserStateV2, WorldStateCategoryKey } from "../domain/models/userState";
 import { migrateToUserStateV2, normalizeWorldStateProgress } from "./migrations";
 import type { ProfileImportResult } from "../utils/profileImport";
 import { mergeAccountObservations } from "../domain/account/profileObservations";
@@ -585,8 +585,8 @@ export const useTrackerStore = create<TrackerStore>()(
                     const parsed = parseProfileImportText(text);
                     set((s) => { applyParsedProfile(s.state, parsed); });
                     return { ok: true };
-                } catch (e: any) {
-                    const msg = typeof e?.message === "string" ? e.message : "Invalid profileViewingData file.";
+                } catch (e: unknown) {
+                    const msg = e instanceof Error ? e.message : "Invalid profileViewingData file.";
                     return { ok: false, error: msg };
                 }
             },
@@ -597,8 +597,8 @@ export const useTrackerStore = create<TrackerStore>()(
                     const parsed = parseWarframeStatApiProfile(json);
                     set((s) => { applyParsedProfile(s.state, parsed); });
                     return { ok: true };
-                } catch (e: any) {
-                    const msg = typeof e?.message === "string" ? e.message : "warframestat.us API profile import failed.";
+                } catch (e: unknown) {
+                    const msg = e instanceof Error ? e.message : "warframestat.us API profile import failed.";
                     return { ok: false, error: msg };
                 }
             },
@@ -739,10 +739,10 @@ export const useTrackerStore = create<TrackerStore>()(
                         s.state.syndicates = [];
                     }
 
-                    upsertSyndicateIntoList(s.state.syndicates as any, p);
+                    upsertSyndicateIntoList(s.state.syndicates, p);
 
                     if (typeof p.pledged === "boolean" && isPrimaryFactionId(String(p.id))) {
-                        const list = s.state.syndicates as any as SyndicateState[];
+                        const list = s.state.syndicates;
 
                         if (p.pledged === true) {
                             const currentCount = countPrimaryPledges(list);
@@ -774,10 +774,10 @@ export const useTrackerStore = create<TrackerStore>()(
                     ];
 
                     for (const p of primary) {
-                        upsertSyndicateIntoList(s.state.syndicates as any, { id: p.id, name: p.name });
+                        upsertSyndicateIntoList(s.state.syndicates, { id: p.id, name: p.name });
                     }
 
-                    const list = s.state.syndicates as any as SyndicateState[];
+                    const list = s.state.syndicates;
                     const target = list.find((x) => x.id === id);
                     if (!target) return;
 
@@ -799,7 +799,7 @@ export const useTrackerStore = create<TrackerStore>()(
             clearPrimaryPledges: () => {
                 set((s) => {
                     if (!Array.isArray(s.state.syndicates)) return;
-                    for (const syn of s.state.syndicates as any[]) {
+                    for (const syn of s.state.syndicates) {
                         if (!syn || typeof syn.id !== "string") continue;
                         if (!isPrimaryFactionId(syn.id)) continue;
                         syn.pledged = false;
@@ -930,7 +930,7 @@ export const useTrackerStore = create<TrackerStore>()(
             resetAllLocalData: () => {
                 try {
                     scopedStorage.removeItem(PERSIST_KEY);
-                } catch (_e) {
+                } catch {
                     // ignore storage errors
                 }
                 resetFarmingPlannerPreferences();
@@ -953,7 +953,7 @@ export const useTrackerStore = create<TrackerStore>()(
                     ensureUiExpansion(s.state);
                     ensureResetChecklistState(s.state);
 
-                    const existing = s.state.goals.find((g: any) => g.type === goalType && g.catalogId === cid);
+                    const existing = s.state.goals.find((g) => g.type === goalType && g.catalogId === cid);
                     if (existing) {
                         existing.qty = Math.max(1, existing.qty + q);
                         existing.isActive = true;
@@ -984,7 +984,7 @@ export const useTrackerStore = create<TrackerStore>()(
                     ensureGoalsArray(s.state);
                     ensureUiExpansion(s.state);
                     ensureResetChecklistState(s.state);
-                    s.state.goals = s.state.goals.filter((g: any) => g.id !== goalId);
+                    s.state.goals = s.state.goals.filter((g) => g.id !== goalId);
                     s.state.meta.updatedAtIso = nowIso();
                 });
             },
@@ -995,7 +995,7 @@ export const useTrackerStore = create<TrackerStore>()(
                     ensureGoalsArray(s.state);
                     ensureUiExpansion(s.state);
                     ensureResetChecklistState(s.state);
-                    const g = s.state.goals.find((x: any) => x.id === goalId);
+                    const g = s.state.goals.find((x) => x.id === goalId);
                     if (!g) return;
                     g.qty = q;
                     g.updatedAtIso = nowIso();
@@ -1008,7 +1008,7 @@ export const useTrackerStore = create<TrackerStore>()(
                     ensureGoalsArray(s.state);
                     ensureUiExpansion(s.state);
                     ensureResetChecklistState(s.state);
-                    const g = s.state.goals.find((x: any) => x.id === goalId);
+                    const g = s.state.goals.find((x) => x.id === goalId);
                     if (!g) return;
                     g.note = String(note ?? "");
                     g.updatedAtIso = nowIso();
@@ -1021,7 +1021,7 @@ export const useTrackerStore = create<TrackerStore>()(
                     ensureGoalsArray(s.state);
                     ensureUiExpansion(s.state);
                     ensureResetChecklistState(s.state);
-                    const g = s.state.goals.find((x: any) => x.id === goalId);
+                    const g = s.state.goals.find((x) => x.id === goalId);
                     if (!g) return;
                     g.isActive = !g.isActive;
                     g.updatedAtIso = nowIso();
@@ -1032,7 +1032,7 @@ export const useTrackerStore = create<TrackerStore>()(
             setGoalComponentCompleted: (goalId, componentKey, done) => {
                 set((s) => {
                     ensureGoalsArray(s.state);
-                    const g = s.state.goals.find((x: any) => x.id === goalId);
+                    const g = s.state.goals.find((x) => x.id === goalId);
                     if (!g) return;
                     if (!g.completedComponents || typeof g.completedComponents !== "object") {
                         g.completedComponents = {};
@@ -1263,11 +1263,12 @@ export const useTrackerStore = create<TrackerStore>()(
             toggleWorldStateCategoryHidden: (cat) => {
                 set((s) => {
                     const hidden = s.state.ui.hiddenWorldStateCategories ?? [];
-                    const idx = hidden.indexOf(cat as any);
+                    const category = cat as WorldStateCategoryKey;
+                    const idx = hidden.indexOf(category);
                     if (idx >= 0) {
                         hidden.splice(idx, 1);
                     } else {
-                        hidden.push(cat as any);
+                        hidden.push(category);
                     }
                     s.state.ui.hiddenWorldStateCategories = hidden;
                     s.state.meta.updatedAtIso = nowIso();
@@ -1275,7 +1276,7 @@ export const useTrackerStore = create<TrackerStore>()(
             },
 
             isWorldStateCategoryHidden: (cat) => {
-                return get().state.ui.hiddenWorldStateCategories?.includes(cat as any) ?? false;
+                return get().state.ui.hiddenWorldStateCategories?.includes(cat as WorldStateCategoryKey) ?? false;
             },
 
             getHiddenWorldStateCategories: () => {
@@ -1317,26 +1318,29 @@ export const useTrackerStore = create<TrackerStore>()(
             name: PERSIST_KEY,
             storage: createJSONStorage(() => scopedStorage),
             version: PERSIST_VERSION,
-            migrate: (persistedState: any) => {
+            migrate: (persistedState: unknown) => {
                 // Snapshot the pre-migration data so it can be recovered if the
                 // migration produces bad output or a future schema change is buggy.
+                const persistedRecord = persistedState && typeof persistedState === "object" && !Array.isArray(persistedState)
+                    ? persistedState as Record<string, unknown>
+                    : null;
                 try {
                     localStorage.setItem(
                         `${PERSIST_KEY}_premigration_backup`,
-                        JSON.stringify({ ...persistedState, _backed_up_at: new Date().toISOString() })
+                        JSON.stringify({ ...(persistedRecord ?? {}), _backed_up_at: new Date().toISOString() })
                     );
                 } catch { /* quota exceeded or private browsing — not fatal */ }
 
-                const raw = persistedState?.state ?? persistedState;
+                const raw = persistedRecord && "state" in persistedRecord ? persistedRecord.state : persistedState;
                 const migrated = migrateToUserStateV2(raw);
                 if (!migrated) {
-                    return { state: makeDefaultState() } as any;
+                    return { state: makeDefaultState() };
                 }
                 normalizeWorldStateProgress(migrated);
-                ensureGoalsArray(migrated as any);
-                ensureUiExpansion(migrated as any);
-                ensureResetChecklistState(migrated as any);
-                return { state: migrated } as any;
+                ensureGoalsArray(migrated);
+                ensureUiExpansion(migrated);
+                ensureResetChecklistState(migrated);
+                return { state: migrated };
             }
         }
     )

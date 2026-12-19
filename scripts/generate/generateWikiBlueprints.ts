@@ -221,7 +221,7 @@ class Parser {
             }
             this.expect("]");
             this.expect("=");
-            return { key: String((keyToken as any).value ?? ""), value: this.parseValue() };
+            return { key: String(keyToken.value ?? ""), value: this.parseValue() };
         }
 
         if (next.type === "identifier") {

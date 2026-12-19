@@ -66,7 +66,7 @@ function buildCandidates(): Candidate[] {
 
   const inventoryIds = FULL_CATALOG.displayableInventoryItemIds as CatalogId[];
   for (const id of inventoryIds) {
-    const rec: any = FULL_CATALOG.recordsById[id];
+    const rec = FULL_CATALOG.recordsById[id];
     if (!rec?.displayName) continue;
 
     const rawPath = String(rec.path ?? "").trim();

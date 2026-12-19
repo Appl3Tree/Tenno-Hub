@@ -49,7 +49,7 @@ const ENTRATI_TOKEN_SOURCES: Record<string, string[]> = {
 
 export function deriveResourceAndTagFamilyAcquisitionByCatalogId(): Record<string, AcquisitionDef> {
     const out: Record<string, AcquisitionDef> = {};
-    const recordsById: Record<string, any> = (FULL_CATALOG as any).recordsById ?? {};
+    const recordsById = FULL_CATALOG.recordsById;
 
     for (const [catalogId, rec] of Object.entries(recordsById)) {
         const path = String(rec?.path ?? "");

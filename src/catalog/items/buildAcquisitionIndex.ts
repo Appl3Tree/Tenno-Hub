@@ -2,6 +2,7 @@
 
 import type { CatalogId } from "../../domain/catalog/loadFullCatalog";
 import { FULL_CATALOG } from "../../domain/catalog/loadFullCatalog";
+import { readField } from "./catalogRecordUtils";
 import { deriveAcquisitionByCatalogIdFromSourcesJson, type AcquisitionDef } from "./acquisitionFromSources";
 import { MANUAL_ACQUISITION_BY_CATALOG_ID } from "./manualAcquisitionByCatalogId";
 import { deriveDropDataAcquisitionByCatalogId } from "./acquisitionFromDropData";
@@ -110,15 +111,17 @@ function stripItemsPrefix(id: string): string {
 const RECIPE_IDS_BY_PARENT_PATH: Record<string, string[]> = (() => {
     const out: Record<string, Set<string>> = Object.create(null);
 
-    const recordsById: Record<string, any> = (FULL_CATALOG as any).recordsById ?? {};
+    const recordsById = FULL_CATALOG.recordsById;
     for (const [id, rec] of Object.entries(recordsById)) {
         if (!isRecipeCatalogIdString(id)) continue;
 
-        const rawLotus: any = rec?.raw?.rawLotus ?? null;
+        const rawLotus = readField(rec?.raw, "rawLotus");
         if (!rawLotus) continue;
 
-        const parent = typeof rawLotus.parent === "string" ? rawLotus.parent : null;
-        const parents = Array.isArray(rawLotus.parents) ? rawLotus.parents : [];
+        const parentRaw = readField(rawLotus, "parent");
+        const parentsRaw = readField(rawLotus, "parents");
+        const parent = typeof parentRaw === "string" ? parentRaw : null;
+        const parents = Array.isArray(parentsRaw) ? parentsRaw : [];
 
         const parentPaths: string[] = [];
         if (parent) parentPaths.push(parent);
@@ -145,18 +148,19 @@ const RECIPE_IDS_BY_PARENT_PATH: Record<string, string[]> = (() => {
 const RECIPE_IDS_BY_RESULT_PATH: Record<string, string[]> = (() => {
     const out: Record<string, Set<string>> = Object.create(null);
 
-    const recordsById: Record<string, any> = (FULL_CATALOG as any).recordsById ?? {};
+    const recordsById = FULL_CATALOG.recordsById;
     for (const [id, rec] of Object.entries(recordsById)) {
         if (!isRecipeCatalogIdString(id)) continue;
 
-        const rawLotus: any = rec?.raw?.rawLotus ?? rec?.raw ?? null;
+        const rawLotus = readField(rec?.raw, "rawLotus") ?? rec?.raw ?? null;
         if (!rawLotus || typeof rawLotus !== "object") continue;
 
+        const dataObj = readField(rawLotus, "data");
         const resultCandidates = [
-            safeString(rawLotus?.data?.resultItemType),
-            safeString(rawLotus?.data?.ResultItem),
-            safeString(rawLotus?.resultItemType),
-            safeString(rawLotus?.ResultItem),
+            safeString(readField(dataObj, "resultItemType")),
+            safeString(readField(dataObj, "ResultItem")),
+            safeString(readField(rawLotus, "resultItemType")),
+            safeString(readField(rawLotus, "ResultItem")),
         ].filter((value): value is string => typeof value === "string" && value.length > 0);
 
         for (const rawPath of resultCandidates) {
@@ -200,13 +204,13 @@ function toItemsCatalogIdFromLotusPath(lotusPath: string): CatalogId | null {
     return `items:${p}` as CatalogId;
 }
 
-function extractDisplayRecipePath(obj: any): string | null {
+function extractDisplayRecipePath(obj: unknown): string | null {
     if (!obj || typeof obj !== "object") return null;
 
-    const a = safeString(obj?.data?.DisplayRecipe);
+    const a = safeString(readField(readField(obj, "data"), "DisplayRecipe"));
     if (a) return a;
 
-    const b = safeString(obj?.DisplayRecipe);
+    const b = safeString(readField(obj, "DisplayRecipe"));
     if (b) return b;
 
     return null;
@@ -222,9 +226,7 @@ function getDisplayRecipeCatalogIdFromItemsJson(outputCatalogId: CatalogId): Cat
     if (!k.startsWith("items:/Lotus/")) return null;
 
     const lotusPath = k.replace(/^items:/, ""); // "/Lotus/..."
-    const root: any = ITEMS_JSON as any;
-
-    const rec = root?.[lotusPath];
+    const rec = readField(ITEMS_JSON, lotusPath);
     if (!rec || typeof rec !== "object") return null;
 
     const p = extractDisplayRecipePath(rec);
@@ -233,7 +235,7 @@ function getDisplayRecipeCatalogIdFromItemsJson(outputCatalogId: CatalogId): Cat
     const cid = toItemsCatalogIdFromLotusPath(p);
     if (!cid) return null;
 
-    if ((FULL_CATALOG as any).recordsById?.[String(cid)]) return cid;
+    if (FULL_CATALOG.recordsById[cid]) return cid;
 
     return null;
 }
@@ -246,19 +248,19 @@ function getDisplayRecipeCatalogIdForOutput(outputCatalogId: CatalogId): Catalog
     const fromItemsJson = getDisplayRecipeCatalogIdFromItemsJson(outputCatalogId);
     if (fromItemsJson) return fromItemsJson;
 
-    const rec: any = (FULL_CATALOG as any).recordsById?.[String(outputCatalogId)];
+    const rec = FULL_CATALOG.recordsById[outputCatalogId];
     if (!rec) return null;
 
-    const raw: any = rec.raw as any;
+    const raw = rec.raw;
 
-    const candidates: any[] = [
-        raw?.rawLotus,
-        raw?.rawWfcd,
-        raw?.rawItemsJson,
-        raw?.rawItemsJSON,
-        raw?.rawItems,
-        raw?.rawMarket,
-        raw?.rawItemsJsonMarket,
+    const candidates: unknown[] = [
+        readField(raw, "rawLotus"),
+        readField(raw, "rawWfcd"),
+        readField(raw, "rawItemsJson"),
+        readField(raw, "rawItemsJSON"),
+        readField(raw, "rawItems"),
+        readField(raw, "rawMarket"),
+        readField(raw, "rawItemsJsonMarket"),
         raw
     ].filter(Boolean);
 
@@ -269,7 +271,7 @@ function getDisplayRecipeCatalogIdForOutput(outputCatalogId: CatalogId): Catalog
         const cid = toItemsCatalogIdFromLotusPath(p);
         if (!cid) continue;
 
-        if ((FULL_CATALOG as any).recordsById?.[String(cid)]) return cid;
+        if (FULL_CATALOG.recordsById[cid]) return cid;
     }
 
     return null;
@@ -285,9 +287,9 @@ function isWeaponPartRecipePathCatalogId(catalogId: CatalogId): boolean {
 
 function isExplicitBlueprintLikeByNameOrId(catalogId: CatalogId): boolean {
     const cidStr = String(catalogId);
-    const rec: any = (FULL_CATALOG as any).recordsById?.[cidStr];
+    const rec = FULL_CATALOG.recordsById[catalogId];
 
-    const name = safeString(rec?.displayName) ?? safeString(rec?.name) ?? "";
+    const name = safeString(rec?.displayName) ?? safeString(readField(rec, "name")) ?? "";
     const path = safeString(rec?.path) ?? "";
 
     if (name.toLowerCase().endsWith(" blueprint")) return true;
@@ -341,15 +343,15 @@ function maybeCraftedFromSiblingBlueprint(catalogId: CatalogId, seen: Set<string
     // If the id itself already looks like a blueprint record, this is not a crafted output.
     if (key.toLowerCase().endsWith("blueprint")) return false;
 
-    const rec: any = (FULL_CATALOG as any).recordsById?.[key];
-    const name = safeString(rec?.displayName) ?? safeString(rec?.name) ?? "";
+    const rec = FULL_CATALOG.recordsById[catalogId];
+    const name = safeString(rec?.displayName) ?? safeString(readField(rec, "name")) ?? "";
     if (name.toLowerCase().endsWith(" blueprint")) return false;
 
     const blueprintKey = `${key}Blueprint`;
     const blueprintCid = blueprintKey as CatalogId;
 
     // Must exist in catalog to be considered.
-    if (!(FULL_CATALOG as any).recordsById?.[blueprintKey]) return false;
+    if (!FULL_CATALOG.recordsById[blueprintCid]) return false;
 
     const blueprintAcq = getAcquisitionByCatalogIdInternal(blueprintCid, seen);
     const srcs = blueprintAcq?.sources ?? [];
@@ -377,7 +379,7 @@ function maybeCraftedFromRecipeIngredients(catalogId: CatalogId): boolean {
 }
 
 function getRecipeIdsByResultPath(catalogId: CatalogId): string[] {
-    const rec: any = (FULL_CATALOG as any).recordsById?.[String(catalogId)] ?? null;
+    const rec = FULL_CATALOG.recordsById[catalogId] ?? null;
 
     const candidatePaths = new Set<string>();
     const addPath = (value: unknown) => {
@@ -390,9 +392,9 @@ function getRecipeIdsByResultPath(catalogId: CatalogId): string[] {
 
     addPath(rec?.path);
     addPath(String(catalogId).replace(/^items:/, ""));
-    addPath(rec?.raw?.path);
-    addPath(rec?.raw?.rawLotus?.path);
-    addPath(rec?.raw?.rawLotus?.storeItemType);
+    addPath(readField(rec?.raw, "path"));
+    addPath(readField(readField(rec?.raw, "rawLotus"), "path"));
+    addPath(readField(readField(rec?.raw, "rawLotus"), "storeItemType"));
 
     const recipeIds = new Set<string>();
     for (const path of candidatePaths) {
@@ -405,7 +407,7 @@ function getRecipeIdsByResultPath(catalogId: CatalogId): string[] {
 }
 
 function getPowersuitAliasCatalogIds(catalogId: CatalogId): CatalogId[] {
-    const rec: any = (FULL_CATALOG as any).recordsById?.[String(catalogId)] ?? null;
+    const rec = FULL_CATALOG.recordsById[catalogId] ?? null;
     const lotusPath = safeString(rec?.path) ?? stripItemsPrefix(String(catalogId));
     if (!lotusPath.startsWith("/Lotus/Powersuits/")) return [];
 
@@ -434,7 +436,7 @@ function getPowersuitAliasCatalogIds(catalogId: CatalogId): CatalogId[] {
         const candidatePath = [...segments, candidateTail].join("/");
         const candidateCatalogId = `items:${candidatePath}` as CatalogId;
         if (candidateCatalogId === catalogId) continue;
-        if ((FULL_CATALOG as any).recordsById?.[String(candidateCatalogId)]) {
+        if (FULL_CATALOG.recordsById[candidateCatalogId]) {
             out.push(candidateCatalogId);
         }
     }
@@ -443,7 +445,7 @@ function getPowersuitAliasCatalogIds(catalogId: CatalogId): CatalogId[] {
 }
 
 function getPowersuitParentCatalogIds(catalogId: CatalogId): CatalogId[] {
-    const rec: any = (FULL_CATALOG as any).recordsById?.[String(catalogId)] ?? null;
+    const rec = FULL_CATALOG.recordsById[catalogId] ?? null;
     const lotusPath = safeString(rec?.path) ?? stripItemsPrefix(String(catalogId));
     if (!lotusPath.startsWith("/Lotus/Powersuits/")) return [];
 
@@ -459,7 +461,7 @@ function getPowersuitParentCatalogIds(catalogId: CatalogId): CatalogId[] {
         const candidatePath = [...baseSegments, tail].join("/");
         const candidateCatalogId = `items:${candidatePath}` as CatalogId;
         if (candidateCatalogId === catalogId) continue;
-        if ((FULL_CATALOG as any).recordsById?.[String(candidateCatalogId)]) {
+        if (FULL_CATALOG.recordsById[candidateCatalogId]) {
             out.push(candidateCatalogId);
         }
     }
@@ -577,7 +579,7 @@ function getAcquisitionByCatalogIdInternal(catalogId: CatalogId, seen: Set<strin
         sources = removeFallbackSources(sources);
     }
 
-    // 2) If any real sources exist, drop placeholder
+    // 2) If unknown real sources exist, drop placeholder
     // (This still applies even when hasManual=false, and remains safe when hasManual=true)
     sources = stripPlaceholderWhenRedundant(sources);
 
@@ -585,9 +587,9 @@ function getAcquisitionByCatalogIdInternal(catalogId: CatalogId, seen: Set<strin
     // Targeted fix: some Void relic variants are incorrectly attributed to data:node/void/*
     // by one of the acquisition layers. Relics should not be sourced from node drops.
     {
-        const rec: any = (FULL_CATALOG as any).recordsById?.[key] ?? null;
+        const rec = FULL_CATALOG.recordsById[catalogId] ?? null;
 
-        const isRelic = String(rec?.type ?? "").toLowerCase() === "relic";
+        const isRelic = String(readField(rec, "type") ?? "").toLowerCase() === "relic";
 
         if (isRelic) {
             sources = sources.filter((s) => !String(s).startsWith("data:node/void/"));
@@ -645,7 +647,7 @@ function getAcquisitionByCatalogIdInternal(catalogId: CatalogId, seen: Set<strin
     // If we have no sources for an item/weapon, try to resolve via recipes that declare
     // this item's lotus path as rawLotus.parent/rawLotus.parents.
     if (sources.length === 0) {
-        const rec: any = (FULL_CATALOG as any).recordsById?.[key] ?? null;
+        const rec = FULL_CATALOG.recordsById[catalogId] ?? null;
 
         // Prefer canonical record.path; otherwise derive from catalogId
         const lotusPath =
@@ -654,7 +656,7 @@ function getAcquisitionByCatalogIdInternal(catalogId: CatalogId, seen: Set<strin
 
         const recipeIds = RECIPE_IDS_BY_PARENT_PATH[lotusPath] ?? [];
         for (const rid of recipeIds) {
-            const recipeAcq = getAcquisitionByCatalogIdInternal(rid as any, seen);
+            const recipeAcq = getAcquisitionByCatalogIdInternal(rid as CatalogId, seen);
             if (recipeAcq?.sources?.length) {
                 sources = unionSources(
                     sources.filter((s) => s !== BLUEPRINT_UNCLASSIFIED),
@@ -729,7 +731,7 @@ export function getAcquisitionByCatalogId(catalogId: CatalogId): AcquisitionDef 
 
 export function buildAcquisitionIndex(): Record<string, AcquisitionDef> {
     const out: Record<string, AcquisitionDef> = Object.create(null);
-    const recordsById: Record<string, any> = (FULL_CATALOG as any).recordsById ?? {};
+    const recordsById = FULL_CATALOG.recordsById;
 
     for (const catalogId of Object.keys(recordsById)) {
         const def = getAcquisitionByCatalogId(catalogId as CatalogId);

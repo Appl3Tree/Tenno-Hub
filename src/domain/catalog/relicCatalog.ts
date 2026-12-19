@@ -56,9 +56,12 @@ interface RawRelicEntry {
 
 const _relicByKey = new Map<string, RelicEntry>();
 
-const relicsArr: RawRelicEntry[] = Array.isArray(relicsDropRaw)
-    ? (relicsDropRaw as RawRelicEntry[])
-    : (((relicsDropRaw as any)?.relics ?? []) as RawRelicEntry[]);
+const rawRelicsJson: unknown = relicsDropRaw;
+const relicRoot = rawRelicsJson && typeof rawRelicsJson === "object" && !Array.isArray(rawRelicsJson)
+    && "relics" in rawRelicsJson ? rawRelicsJson.relics : [];
+const relicsArr: RawRelicEntry[] = Array.isArray(rawRelicsJson)
+    ? rawRelicsJson as RawRelicEntry[]
+    : Array.isArray(relicRoot) ? relicRoot as RawRelicEntry[] : [];
 
 type ExactRelicRewardIdentity = [sourceId: string, normalizedAlias: string, rewardItemId: string];
 const exactRelicRewardIdsBySourceAndAlias = new Map<string, Set<string>>();

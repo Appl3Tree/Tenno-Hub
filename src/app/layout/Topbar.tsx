@@ -14,6 +14,7 @@ import {
     isWorldStateEntryActive,
 } from "../../lib/worldStateCache";
 import { useWorldStateNow, useWorldStateSnapshot } from "../../lib/useWorldStateData";
+import type { WorldStateCategoryKey } from "../../domain/models/userState";
 import { useVisibleWorldActivitySummary } from "../../lib/useVisibleWorldActivitySummary";
 import { getWarframeStatProfileUrl } from "../../lib/warframeStatProfile";
 import CatalogSearchPalette from "../../components/search/CatalogSearchPalette";
@@ -249,7 +250,7 @@ function NotificationBell({ onNavigateWorldState }: { onNavigateWorldState: () =
     const currentInvasions = activitySummary.invasions;
     const isInvasionDone = (id: string) => doneInvasions.includes(id);
     const isNightwaveChallengeDone = (id: string) => doneNightwaveChallenges.includes(id);
-    const isWorldStateCategoryHidden = (category: string) => hiddenWorldStateCategories.includes(category as any);
+    const isWorldStateCategoryHidden = (category: string) => hiddenWorldStateCategories.includes(category as WorldStateCategoryKey);
     const [baroInventoryOpen, setBaroInventoryOpen] = useState(false);
     const [varziaInventoryOpen, setVarziaInventoryOpen] = useState(false);
 

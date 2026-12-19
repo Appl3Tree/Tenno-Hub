@@ -1,5 +1,6 @@
 import { FULL_CATALOG } from "../../domain/catalog/loadFullCatalog";
 import type { AcquisitionDef } from "./acquisitionFromSources";
+import { getRawLotusPath } from "./catalogRecordUtils";
 
 const TROPHY_SOURCE_BY_PREFIX: ReadonlyArray<readonly [prefix: string, sourceId: string]> = [
     ["/Lotus/Types/Items/Fish/Eidolon/TrophyBlueprints/", "data:vendor/cetus/hai-luk"],
@@ -21,10 +22,10 @@ function getSourceIdForPath(path: string): string | null {
 
 export function deriveFishingTrophyAcquisitionByCatalogId(): Record<string, AcquisitionDef> {
     const out: Record<string, AcquisitionDef> = Object.create(null);
-    const recordsById: Record<string, any> = (FULL_CATALOG as any).recordsById ?? {};
+    const recordsById = FULL_CATALOG.recordsById;
 
     for (const [catalogId, rec] of Object.entries(recordsById)) {
-        const path = safeString(rec?.path) ?? safeString(rec?.raw?.rawLotus?.path);
+        const path = safeString(rec?.path) ?? getRawLotusPath(rec.raw);
         if (!path) continue;
 
         const sourceId = getSourceIdForPath(path);

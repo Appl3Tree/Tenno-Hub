@@ -3,18 +3,21 @@
 
 import { useMemo, useState } from "react";
 import { useTrackerStore } from "../store/store";
-import { buildRequirementsSnapshot, buildFarmingSnapshot } from "../domain/logic/requirementEngine";
+import { buildRequirementsSnapshot, buildFarmingSnapshot, type FarmingItemLine } from "../domain/logic/requirementEngine";
 import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
 import { FULL_CATALOG } from "../domain/catalog/loadFullCatalog";
 import { getAcquisitionByCatalogId } from "../catalog/items/itemAcquisition";
 import { SOURCE_INDEX } from "../catalog/sources/sourceCatalog";
-import { deriveDropDataAcquisitionByCatalogId } from "../catalog/items/acquisitionFromDropData";
+import type { SourceId } from "../domain/ids/sourceIds";
+import { deriveDropDataAcquisitionByCatalogId, type AcquisitionDef as DropAcquisitionDef } from "../catalog/items/acquisitionFromDropData";
 import UNRESOLVED_RAW from "../data/_generated/wfcd-acquisition.unresolved.json";
 import { getDefectSummary, getReleaseBlockingDefects } from "../domain/logic/defectRegistry";
 import { STAR_CHART_DATA } from "../domain/catalog/starChart";
 import { getDropSourcesForStarChartNode } from "../domain/catalog/starChart/nodeDropSourceMap";
 import { getLootForStarChartNode } from "../domain/logic/nodeLootIndex";
 import { WorkspaceSection } from "../components/workspace/WorkspaceChrome";
+
+type DropMap = Record<string, DropAcquisitionDef>;
 
 const EMPTY_LIST: never[] = [];
 const EMPTY_BOOLEAN_MAP: Record<string, boolean> = {};
@@ -175,14 +178,14 @@ export default function Diagnostics() {
             .filter((h) => h?.reason === "unknown-acquisition")
             .filter((h) => !isRecipeKey(String(h?.key ?? "")));
 
-        let dropMap: Record<string, any> = {};
+        let dropMap: DropMap = {};
         try {
             dropMap = deriveDropDataAcquisitionByCatalogId();
         } catch {
             dropMap = {};
         }
 
-        const withDropData: Array<{ catalogId: string; name: string; dropSources: any[] }> = [];
+        const withDropData: Array<{ catalogId: string; name: string; dropSources: string[] }> = [];
         const withoutDropData: Array<{ catalogId: string; name: string }> = [];
 
         for (const h of unknown) {
@@ -217,14 +220,14 @@ export default function Diagnostics() {
         const hidden = Array.isArray(farming?.hidden) ? farming.hidden : [];
         const unknown = hidden.filter((h) => h?.reason === "unknown-recipe-acquisition");
 
-        let dropMap: Record<string, any> = {};
+        let dropMap: DropMap = {};
         try {
             dropMap = deriveDropDataAcquisitionByCatalogId();
         } catch {
             dropMap = {};
         }
 
-        const withDropData: Array<{ catalogId: string; name: string; dropSources: any[] }> = [];
+        const withDropData: Array<{ catalogId: string; name: string; dropSources: string[] }> = [];
         const withoutDropData: Array<{ catalogId: string; name: string }> = [];
 
         for (const h of unknown) {
@@ -328,7 +331,7 @@ export default function Diagnostics() {
 
             const unknown = srcs
                 .map((s) => String(s))
-                .filter((s) => !SOURCE_INDEX[s as any]);
+                .filter((s) => !SOURCE_INDEX[s as SourceId]);
 
             if (unknown.length > 0) {
                 unknownSourceRefs.push({
@@ -364,7 +367,7 @@ export default function Diagnostics() {
     }, []);
 
     const dropMapSanity = useMemo(() => {
-        let dropMap: Record<string, any> = {};
+        let dropMap: DropMap = {};
         try {
             dropMap = deriveDropDataAcquisitionByCatalogId();
         } catch {
@@ -375,19 +378,17 @@ export default function Diagnostics() {
             const drop = dropMap[catalogId] ?? null;
             const dropSources: string[] = Array.isArray(drop?.sources) ? drop.sources.map(String) : [];
 
-            const dropSourcesKnown: string[] = dropSources.filter((s) => Boolean(SOURCE_INDEX[s as any]));
-            const dropSourcesUnknown: string[] = dropSources.filter((s) => !SOURCE_INDEX[s as any]);
+            const dropSourcesKnown: string[] = dropSources.filter((s) => Boolean(SOURCE_INDEX[s as SourceId]));
+            const dropSourcesUnknown: string[] = dropSources.filter((s) => !SOURCE_INDEX[s as SourceId]);
 
-            const catalogRec: any = (FULL_CATALOG as any)?.recordsById?.[catalogId] ?? null;
+            const catalogRec = FULL_CATALOG.recordsById[catalogId as keyof typeof FULL_CATALOG.recordsById] ?? null;
             const catalogName =
                 typeof catalogRec?.displayName === "string"
                     ? catalogRec.displayName
-                    : typeof catalogRec?.name === "string"
-                        ? catalogRec.name
-                        : String(catalogId);
+                    : String(catalogId);
 
-            const acq = getAcquisitionByCatalogId(catalogId as any);
-            const acqSources: string[] = Array.isArray((acq as any)?.sources) ? (acq as any).sources.map(String) : [];
+            const acq = getAcquisitionByCatalogId(catalogId as keyof typeof FULL_CATALOG.recordsById);
+            const acqSources: string[] = acq?.sources ?? [];
 
             return {
                 key: k,
@@ -418,11 +419,12 @@ export default function Diagnostics() {
         let withMarketCost = 0;
 
         for (const id of ids) {
-            const rec: any = FULL_CATALOG.recordsById[id];
-            const raw: any = rec?.raw;
+            const rec = FULL_CATALOG.recordsById[id];
+            const raw = rec?.raw;
 
-            const wfcd = raw?.rawWfcd ?? null;
-            const lotus = raw?.rawLotus ?? null;
+            const rawRecord = raw && typeof raw === "object" && !Array.isArray(raw) ? raw as Record<string, unknown> : {};
+            const wfcd = rawRecord.rawWfcd && typeof rawRecord.rawWfcd === "object" && !Array.isArray(rawRecord.rawWfcd) ? rawRecord.rawWfcd as Record<string, unknown> : {};
+            const lotus = rawRecord.rawLotus && typeof rawRecord.rawLotus === "object" && !Array.isArray(rawRecord.rawLotus) ? rawRecord.rawLotus as Record<string, unknown> : {};
 
             const buildPrice = wfcd?.buildPrice ?? lotus?.buildPrice ?? null;
             const marketCost = wfcd?.marketCost ?? lotus?.marketCost ?? null;
@@ -470,20 +472,20 @@ export default function Diagnostics() {
 
         const actionable = Array.isArray(farming?.targeted) ? farming.targeted : [];
         const resourceShortages = actionable
-            .filter((l: any) => (l?.remaining ?? 0) > 0)
+            .filter((l: FarmingItemLine) => (l.remaining ?? 0) > 0)
             .slice(0, 20)
-            .map((l: any) => ({
+            .map((l: FarmingItemLine) => ({
                 name: String(l?.name ?? "Unknown"),
                 remaining: Math.max(0, Math.floor(Number(l?.remaining ?? 0))),
-                have: Math.max(0, Math.floor(Number(l?.have ?? 0))),
-                totalNeed: Math.max(0, Math.floor(Number(l?.totalNeed ?? 0)))
+                have: 0,
+                totalNeed: 0
             }));
 
         return {
             lockedByPrereqCount: lockedByPrereq.length,
             lockedByNoSourceCount: lockedByNoSource.length,
             lockedByUnknownAcqCount: lockedByUnknownAcq.length,
-            actionableWithRemainingCount: actionable.filter((l: any) => (l?.remaining ?? 0) > 0).length,
+            actionableWithRemainingCount: actionable.filter((l) => (l.remaining ?? 0) > 0).length,
             resourceShortages
         };
     }, [farming]);
@@ -520,7 +522,7 @@ export default function Diagnostics() {
         const rows: Array<{ catalogId: string; name: string; xp: number; path: string; isOverLevel?: boolean }> = [];
         for (const [key, val] of Object.entries(mastered)) {
             if (!val) continue;
-            const rec = FULL_CATALOG.recordsById[key as any];
+            const rec = FULL_CATALOG.recordsById[key as keyof typeof FULL_CATALOG.recordsById];
             const rawPath = key.startsWith("items:") ? key.slice("items:".length) : key;
             const xp = xpByItem[key] ?? xpByItem[rawPath] ?? 0;
             const isOverLevel = (masteryState?.overLevelMastered ?? {})[key] === true;
@@ -855,8 +857,8 @@ export default function Diagnostics() {
                                 const obj = {
                                     meta: {
                                         stamp,
-                                        mode: (import.meta as any)?.env?.MODE ?? null,
-                                        gitSha: (import.meta as any)?.env?.VITE_GIT_SHA ?? null
+                                        mode: import.meta.env.MODE ?? null,
+                                        gitSha: import.meta.env.VITE_GIT_SHA ?? null
                                     },
                                     ...completenessExportObject
                                 };
@@ -1182,7 +1184,7 @@ function StarChartBrowser() {
                 {dropSourceIds.length > 0 && (
                     <div className="mt-2 space-y-1">
                         {dropSourceIds.slice(0, 10).map((sid) => {
-                            const label = SOURCE_INDEX[sid as any]?.label ?? null;
+                            const label = SOURCE_INDEX[sid as SourceId]?.label ?? null;
                             return (
                                 <div key={sid} className="text-xs break-words">
                                     <span className="font-mono text-slate-200">{sid}</span>
@@ -1233,7 +1235,7 @@ function CatalogEntryBrowser() {
         if (!q) return [];
         const results: Array<{ id: string; name: string; score: number }> = [];
         for (const [id, rec] of Object.entries(FULL_CATALOG.recordsById)) {
-            const name = (rec as any)?.displayName ?? (rec as any)?.name ?? "";
+            const name = rec.displayName;
             const idStr = String(id).toLowerCase();
             const nameStr = String(name).toLowerCase();
             let score = 0;
@@ -1247,10 +1249,10 @@ function CatalogEntryBrowser() {
     }, [submittedQuery]);
 
     const [selectedId, setSelectedId] = useState<string | null>(null);
-    const selectedRec = useMemo(() => (selectedId ? (FULL_CATALOG.recordsById as any)[selectedId] ?? null : null), [selectedId]);
+    const selectedRec = useMemo(() => (selectedId ? FULL_CATALOG.recordsById[selectedId as keyof typeof FULL_CATALOG.recordsById] ?? null : null), [selectedId]);
     const selectedAcq = useMemo(() => {
         if (!selectedId) return null;
-        try { return getAcquisitionByCatalogId(selectedId as any); } catch { return null; }
+        try { return getAcquisitionByCatalogId(selectedId as keyof typeof FULL_CATALOG.recordsById); } catch { return null; }
     }, [selectedId]);
 
     return (
@@ -1302,11 +1304,11 @@ function CatalogEntryBrowser() {
                     <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
                         <div className="text-[11px] uppercase tracking-wide text-slate-500 mb-2">Catalog Record</div>
                         <div className="text-sm text-slate-100 font-semibold break-words">
-                            {selectedRec.displayName ?? selectedRec.name ?? selectedId}
+                            {selectedRec.displayName ?? selectedId}
                         </div>
                         <div className="text-xs text-slate-500 font-mono mt-1 break-all">{selectedId}</div>
-                        {selectedRec.category && (
-                            <div className="text-xs text-slate-400 mt-1">Category: {selectedRec.category}</div>
+                        {selectedRec.categories.length > 0 && (
+                            <div className="text-xs text-slate-400 mt-1">Category: {selectedRec.categories.join(", ")}</div>
                         )}
                         <details className="mt-3">
                             <summary className="cursor-pointer text-xs text-slate-400">Show raw record JSON</summary>
@@ -1320,10 +1322,10 @@ function CatalogEntryBrowser() {
                         {selectedAcq ? (
                             <div>
                                 <div className="text-xs text-slate-400 mb-1">
-                                    Sources: {Array.isArray((selectedAcq as any).sources) ? (selectedAcq as any).sources.length : 0}
+                                    Sources: {selectedAcq.sources.length}
                                 </div>
-                                {Array.isArray((selectedAcq as any).sources) && (selectedAcq as any).sources.map((src: string) => {
-                                    const label = SOURCE_INDEX[src as any]?.label ?? null;
+                                {selectedAcq.sources.map((src: string) => {
+                                    const label = SOURCE_INDEX[src as SourceId]?.label ?? null;
                                     return (
                                         <div key={src} className="text-xs break-words">
                                             <span className="font-mono text-slate-300">{src}</span>

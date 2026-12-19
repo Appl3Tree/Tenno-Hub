@@ -16,7 +16,7 @@ import ProgressionNextStepsPanel from "../components/ProgressionNextStepsPanel";
 import DailyChecklist from "../components/DailyChecklist";
 import { useTrackerStore } from "../store/store";
 import { useShallow } from "zustand/react/shallow";
-import { buildProgressionPlan } from "../domain/logic/plannerEngine";
+import { buildProgressionPlan, type ProgressionStep } from "../domain/logic/plannerEngine";
 import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
 import { WorkspaceAction, WorkspacePanel } from "../components/workspace/WorkspaceChrome";
 
@@ -43,7 +43,7 @@ export default function Dashboard() {
     const progressionSteps = useMemo(() => {
         try {
             const syndicateRankById = Object.fromEntries(syndicates.map((syndicate) => [syndicate.id, syndicate.rank]));
-            return (buildProgressionPlan(mergedMap, { masteryRank, nodeCompletedMap, inventoryCounts, railjackIntrinsics, syndicateRankById }).steps ?? []).filter((s: any) => s.id !== "planner_error_no_steps");
+            return (buildProgressionPlan(mergedMap, { masteryRank, nodeCompletedMap, inventoryCounts, railjackIntrinsics, syndicateRankById }).steps ?? []).filter((s: ProgressionStep) => s.id !== "planner_error_no_steps");
         } catch {
             return [];
         }

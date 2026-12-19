@@ -109,7 +109,9 @@ const CURATED_STAR_CHART_PLANETS: StarChartPlanet[] = [
 ];
 
 function deriveAutoPlanetsFromMissionRewards(): StarChartPlanet[] {
-    const root: any = (missionRewardsJson as any)?.missionRewards ?? (missionRewardsJson as any);
+    const rawJson = missionRewardsJson as unknown;
+    const root: unknown = rawJson && typeof rawJson === "object" && !Array.isArray(rawJson)
+        ? (rawJson as Record<string, unknown>).missionRewards ?? rawJson : rawJson;
     if (!root || typeof root !== "object" || Array.isArray(root)) return [];
 
     const existingIds = new Set<string>(CURATED_STAR_CHART_PLANETS.map((p) => p.id));
@@ -123,7 +125,7 @@ function deriveAutoPlanetsFromMissionRewards(): StarChartPlanet[] {
     ]);
 
     const out: StarChartPlanet[] = [];
-    const groupNames = Object.keys(root);
+    const groupNames = Object.keys(root as Record<string, unknown>);
 
     // Keep auto groups at the end, but stable.
     // sortOrder 9000+ leaves space for future curated inserts.

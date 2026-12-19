@@ -90,10 +90,11 @@ function addSource(
 export function deriveOverframeResearchAcquisitionByCatalogId(): Record<string, AcquisitionDef> {
     const out: Record<string, AcquisitionDef> = Object.create(null);
 
-    const records = OVERFRAME_ITEMS as Record<string, any>;
+    type OverframeRecord = { data?: { ResearchIngredients?: unknown; resultItemType?: unknown } };
+    const records = OVERFRAME_ITEMS as Record<string, OverframeRecord>;
 
     for (const [path, rec] of Object.entries(records)) {
-        const data: any = rec?.data ?? {};
+        const data = rec?.data ?? {};
 
         // Only process blueprint records that have ResearchIngredients — the definitive
         // indicator of a dojo-lab research item.

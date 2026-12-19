@@ -20,10 +20,7 @@ export function RelicRewardName({ relic, className }: { relic: RelicEntry; class
     const open = (hovered || focused) && !dismissed;
 
     useLayoutEffect(() => {
-        if (!open) {
-            setPosition(null);
-            return;
-        }
+        if (!open) return;
         const placeTooltip = () => {
             const name = nameRef.current?.getBoundingClientRect();
             const tooltip = tooltipRef.current;

@@ -1,12 +1,8 @@
 // ===== FILE: src/pages/Intrinsics.tsx =====
 import { useTrackerStore } from "../store/store";
 import { WorkspacePanel } from "../components/workspace/WorkspaceChrome";
-import {
-    IntrinsicDisciplineBoard,
-    getIntrinsicModeData,
-    getCumulativeCost,
-    getTotalCost,
-} from "../components/intrinsics/IntrinsicsDetails";
+import { IntrinsicDisciplineBoard } from "../components/intrinsics/IntrinsicsDetails";
+import { getIntrinsicModeData, getCumulativeCost, getTotalCost } from "../components/intrinsics/intrinsicsHelpers";
 
 // ── Page ──────────────────────────────────────────────────────────────────────
 

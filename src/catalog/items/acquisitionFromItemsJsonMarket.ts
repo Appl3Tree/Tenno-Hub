@@ -20,11 +20,6 @@ import ITEMS_JSON from "../../data/_generated/items-lean.auto.json";
  *
  * Output SourceIds must exist in SOURCE_INDEX (sourceCatalog.ts).
  */
-type ItemsJsonRecord = {
-    path?: string;
-    data?: Record<string, unknown>;
-};
-
 function isRecord(v: unknown): v is Record<string, unknown> {
     return !!v && typeof v === "object" && !Array.isArray(v);
 }
@@ -65,17 +60,16 @@ function add(out: Record<string, AcquisitionDef>, catalogId: CatalogId, sourceId
 function extractPrices(raw: unknown): { regularPrice: number; premiumPrice: number } {
     if (!isRecord(raw)) return { regularPrice: 0, premiumPrice: 0 };
 
-    const rec = raw as ItemsJsonRecord;
-    const data = isRecord(rec.data) ? rec.data : {};
+    const data = isRecord(raw.data) ? raw.data : {};
 
     const regular =
-        safeNumber((data as any).RegularPrice) ??
-        safeNumber((rec as any).RegularPrice) ??
+        safeNumber(data.RegularPrice) ??
+        safeNumber(raw.RegularPrice) ??
         0;
 
     const premium =
-        safeNumber((data as any).PremiumPrice) ??
-        safeNumber((rec as any).PremiumPrice) ??
+        safeNumber(data.PremiumPrice) ??
+        safeNumber(raw.PremiumPrice) ??
         0;
 
     return {
@@ -87,14 +81,13 @@ function extractPrices(raw: unknown): { regularPrice: number; premiumPrice: numb
 function getMarketMode(raw: unknown): string | null {
     if (!isRecord(raw)) return null;
 
-    const rec = raw as ItemsJsonRecord;
-    const data = isRecord(rec.data) ? rec.data : {};
+    const data = isRecord(raw.data) ? raw.data : {};
 
     const mm =
-        safeString((data as any).MarketMode) ??
-        safeString((data as any).marketMode) ??
-        safeString((rec as any).MarketMode) ??
-        safeString((rec as any).marketMode) ??
+        safeString(data.MarketMode) ??
+        safeString(data.marketMode) ??
+        safeString(raw.MarketMode) ??
+        safeString(raw.marketMode) ??
         null;
 
     return mm ? mm.trim().toUpperCase() : null;
@@ -103,14 +96,13 @@ function getMarketMode(raw: unknown): string | null {
 function getShowInMarket(raw: unknown): boolean | null {
     if (!isRecord(raw)) return null;
 
-    const rec = raw as ItemsJsonRecord;
-    const data = isRecord(rec.data) ? rec.data : {};
+    const data = isRecord(raw.data) ? raw.data : {};
 
     const v =
-        (data as any).ShowInMarket ??
-        (data as any).showInMarket ??
-        (rec as any).ShowInMarket ??
-        (rec as any).showInMarket ??
+        data.ShowInMarket ??
+        data.showInMarket ??
+        raw.ShowInMarket ??
+        raw.showInMarket ??
         null;
 
     if (v === 0 || v === "0" || v === false) return false;

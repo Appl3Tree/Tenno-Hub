@@ -47,7 +47,7 @@ function isKnownCatalogId(id: string): id is CatalogId {
 // - If ANY component is unknown -> drop the ENTIRE requirement entry.
 //   (Prevents partial/incorrect recipes from creating misleading plans.)
 function normalizeAuto(): Record<string, RequirementDef> {
-    const raw = (wfcdAutoRequirements ?? {}) as Record<string, any>;
+    const raw = (wfcdAutoRequirements ?? {}) as Record<string, { outputCatalogId?: unknown; components?: unknown; note?: unknown }>;
     const out: Record<string, RequirementDef> = {};
 
     for (const [k, v] of Object.entries(raw)) {
@@ -61,8 +61,9 @@ function normalizeAuto(): Record<string, RequirementDef> {
         let hasUnknownComponent = false;
 
         for (const c of compsRaw) {
-            const cid = String(c?.catalogId ?? "").trim();
-            const cnt = Number(c?.count ?? 0);
+            const comp = c && typeof c === "object" ? (c as { catalogId?: unknown; count?: unknown }) : null;
+            const cid = String(comp?.catalogId ?? "").trim();
+            const cnt = Number(comp?.count ?? 0);
 
             if (!cid.startsWith("items:")) {
                 hasUnknownComponent = true;

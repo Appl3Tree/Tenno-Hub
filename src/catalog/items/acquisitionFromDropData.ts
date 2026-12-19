@@ -1,7 +1,8 @@
 // ===== FILE: src/catalog/items/acquisitionFromDropData.ts =====
 // src/catalog/items/acquisitionFromDropData.ts
 
-import { FULL_CATALOG } from "../../domain/catalog/loadFullCatalog";
+import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
+import { readField } from "./catalogRecordUtils";
 
 // Generated from warframe-drop-data/raw/missionRewards.json by your scripts
 import relicMissionRewardsIndex from "../../data/_generated/relic-missionRewards-index.auto.json";
@@ -70,7 +71,7 @@ type MiscItemsRow = {
 
 type TransientRewardsRow = {
     objectiveName?: string;
-    rewards?: any;
+    rewards?: unknown;
 };
 
 type BountyRow = {
@@ -78,7 +79,7 @@ type BountyRow = {
     bountyName?: string;
     name?: string;
     objectiveName?: string;
-    rewards?: any;
+    rewards?: unknown;
 };
 
 type BlueprintLocationsRow = {
@@ -234,8 +235,10 @@ function buildRelicKeyToNodeSourcesIndex(): Record<string, string[]> {
 
 const RELIC_NODE_SOURCES_BY_KEY: Record<string, string[]> = buildRelicKeyToNodeSourcesIndex();
 
-function sourcesForRelicProjection(rec: any): { key: string | null; sources: string[] } {
-    const name = typeof rec?.displayName === "string" ? rec.displayName : typeof rec?.name === "string" ? rec.name : "";
+function sourcesForRelicProjection(rec: unknown): { key: string | null; sources: string[] } {
+    const dName = readField(rec, "displayName");
+    const rName = readField(rec, "name");
+    const name = typeof dName === "string" ? dName : typeof rName === "string" ? rName : "";
     const key = relicKeyFromDisplayName(name);
     if (!key) return { key: null, sources: [] };
 
@@ -299,11 +302,12 @@ function humanizeLotusPathTail(lotusPath: string): string {
     );
 }
 
-function candidateNameKeysForRecord(catalogId: string, rec: any): string[] {
+function candidateNameKeysForRecord(catalogId: string, rec: unknown): string[] {
     const keys: string[] = [];
 
-    const primary =
-        typeof rec?.displayName === "string" ? rec.displayName : typeof rec?.name === "string" ? rec.name : "";
+    const dName = readField(rec, "displayName");
+    const rName = readField(rec, "name");
+    const primary = typeof dName === "string" ? dName : typeof rName === "string" ? rName : "";
     const k1 = normalizeNameNoPunct(primary);
     if (k1) keys.push(k1);
 
@@ -334,21 +338,25 @@ function candidateNameKeysForRecord(catalogId: string, rec: any): string[] {
         if (k4 && !keys.includes(k4)) keys.push(k4);
     }
 
+    const rawLotusResult = readField(readField(readField(readField(rec, "raw"), "rawLotus"), "data"), "resultItemType");
+    const directResult = readField(readField(rec, "data"), "resultItemType");
     const resultItemType =
-        typeof rec?.raw?.rawLotus?.data?.resultItemType === "string"
-            ? rec.raw.rawLotus.data.resultItemType
-            : typeof rec?.data?.resultItemType === "string"
-              ? rec.data.resultItemType
+        typeof rawLotusResult === "string"
+            ? rawLotusResult
+            : typeof directResult === "string"
+              ? directResult
               : null;
 
     if (resultItemType) {
-        const resultCatalogId = `items:${resultItemType}`;
-        const resultRec = ((FULL_CATALOG as any).recordsById ?? {})[resultCatalogId];
+        const resultCatalogId = `items:${resultItemType}` as CatalogId;
+        const resultRec = FULL_CATALOG.recordsById[resultCatalogId];
+        const resDisplay = readField(resultRec, "displayName");
+        const resName = readField(resultRec, "name");
         const resultName =
-            typeof resultRec?.displayName === "string"
-                ? resultRec.displayName
-                : typeof resultRec?.name === "string"
-                  ? resultRec.name
+            typeof resDisplay === "string"
+                ? resDisplay
+                : typeof resName === "string"
+                  ? resName
                   : "";
 
         if (resultName) {
@@ -371,9 +379,9 @@ function candidateNameKeysForRecord(catalogId: string, rec: any): string[] {
  * Generic traverser: collect itemName-ish fields from arbitrary nested reward objects.
  * ========================================================================================= */
 
-function collectItemNameKeysDeep(root: any): string[] {
+function collectItemNameKeysDeep(root: unknown): string[] {
     const out: string[] = [];
-    const stack: any[] = [root];
+    const stack: unknown[] = [root];
 
     while (stack.length > 0) {
         const cur = stack.pop();
@@ -386,7 +394,7 @@ function collectItemNameKeysDeep(root: any): string[] {
 
         if (typeof cur !== "object") continue;
 
-        const c: any = cur;
+        const c = cur as Record<string, unknown>;
 
         const candidates: string[] = [];
         if (typeof c.itemName === "string") candidates.push(c.itemName);
@@ -413,20 +421,20 @@ function collectItemNameKeysDeep(root: any): string[] {
  * ========================================================================================= */
 
 function buildMissionRewardsItemNameToSourcesIndex(): Record<string, string[]> {
-    const root = (missionRewardsJson as any)?.missionRewards ?? (missionRewardsJson as any);
+    const root = readField(missionRewardsJson, "missionRewards") ?? (missionRewardsJson as unknown);
     if (!root || typeof root !== "object" || Array.isArray(root)) return {};
 
     const map = new Map<string, Set<string>>();
 
-    for (const [planetName, planetObj] of Object.entries(root as Record<string, any>)) {
+    for (const [planetName, planetObj] of Object.entries(root as Record<string, unknown>)) {
         if (!planetObj || typeof planetObj !== "object") continue;
 
-        for (const [nodeName, nodeObj] of Object.entries(planetObj as Record<string, any>)) {
+        for (const [nodeName, nodeObj] of Object.entries(planetObj as Record<string, unknown>)) {
             if (!nodeObj || typeof nodeObj !== "object") continue;
 
             const sid = dataId(["node", String(planetName), String(nodeName)]);
 
-            const stack: any[] = [nodeObj];
+            const stack: unknown[] = [nodeObj];
             while (stack.length > 0) {
                 const cur = stack.pop();
                 if (!cur) continue;
@@ -438,9 +446,9 @@ function buildMissionRewardsItemNameToSourcesIndex(): Record<string, string[]> {
 
                 if (typeof cur !== "object") continue;
 
-                if (typeof (cur as any).itemName === "string") {
-                    const raw = String((cur as any).itemName);
-                    const canonical = stripQtyPrefix(raw);
+                const curItemName = readField(cur, "itemName");
+                if (typeof curItemName === "string") {
+                    const canonical = stripQtyPrefix(curItemName);
                     const key = normalizeNameNoPunct(canonical);
                     if (key) {
                         if (!map.has(key)) map.set(key, new Set<string>());
@@ -461,7 +469,7 @@ function buildMissionRewardsItemNameToSourcesIndex(): Record<string, string[]> {
 }
 
 function buildTransientRewardsItemNameToSourcesIndex(): Record<string, string[]> {
-    const root = (transientRewardsJson as any)?.transientRewards ?? (transientRewardsJson as any);
+    const root = readField(transientRewardsJson, "transientRewards") ?? (transientRewardsJson as unknown);
     const rows: TransientRewardsRow[] = Array.isArray(root) ? (root as TransientRewardsRow[]) : [];
 
     const map = new Map<string, Set<string>>();
@@ -472,9 +480,9 @@ function buildTransientRewardsItemNameToSourcesIndex(): Record<string, string[]>
 
         const sid = dataId(["transient", objName]);
 
-        const stack: any[] = [];
+        const stack: unknown[] = [];
         if (row && typeof row === "object") {
-            const rewards = (row as any).rewards;
+            const rewards = row.rewards;
             if (rewards !== undefined) stack.push(rewards);
         }
 
@@ -489,9 +497,9 @@ function buildTransientRewardsItemNameToSourcesIndex(): Record<string, string[]>
 
             if (typeof cur !== "object") continue;
 
-            if (typeof (cur as any).itemName === "string") {
-                const raw = String((cur as any).itemName);
-                const canonical = stripQtyPrefix(raw);
+            const curItemName = readField(cur, "itemName");
+            if (typeof curItemName === "string") {
+                const canonical = stripQtyPrefix(curItemName);
                 const key = normalizeNameNoPunct(canonical);
                 if (key) {
                     if (!map.has(key)) map.set(key, new Set<string>());
@@ -514,14 +522,14 @@ function buildTransientRewardsItemNameToSourcesIndex(): Record<string, string[]>
  * Generic bounty builder.
  * Aligns with sourceCatalog.ts which emits: data:bounty/<regionToken>/<bountyLevel>
  */
-function buildBountyItemNameToSourcesIndex(bountyJson: any, regionToken: string): Record<string, string[]> {
+function buildBountyItemNameToSourcesIndex(bountyJson: unknown, regionToken: string): Record<string, string[]> {
     const root =
-        (bountyJson as any)?.cetusBountyRewards ??
-        (bountyJson as any)?.solarisBountyRewards ??
-        (bountyJson as any)?.deimosRewards ??
-        (bountyJson as any)?.entratiLabRewards ??
-        (bountyJson as any)?.hexRewards ??
-        (bountyJson as any)?.zarimanRewards ??
+        readField(bountyJson, "cetusBountyRewards") ??
+        readField(bountyJson, "solarisBountyRewards") ??
+        readField(bountyJson, "deimosRewards") ??
+        readField(bountyJson, "entratiLabRewards") ??
+        readField(bountyJson, "hexRewards") ??
+        readField(bountyJson, "zarimanRewards") ??
         bountyJson;
 
     const rows: BountyRow[] = Array.isArray(root) ? (root as BountyRow[]) : [];
@@ -557,7 +565,7 @@ function buildBountyItemNameToSourcesIndex(bountyJson: any, regionToken: string)
 }
 
 function buildResourceByAvatarItemNameToSourcesIndex(): Record<string, string[]> {
-    const root = (resourceByAvatarJson as any)?.resourceByAvatar ?? (resourceByAvatarJson as any);
+    const root = readField(resourceByAvatarJson, "resourceByAvatar") ?? (resourceByAvatarJson as unknown);
     const rows: ResourceByAvatarRow[] = Array.isArray(root) ? (root as ResourceByAvatarRow[]) : [];
 
     const map = new Map<string, Set<string>>();
@@ -587,7 +595,7 @@ function buildResourceByAvatarItemNameToSourcesIndex(): Record<string, string[]>
 }
 
 function buildAdditionalItemByAvatarItemNameToSourcesIndex(): Record<string, string[]> {
-    const root = (additionalItemByAvatarJson as any)?.additionalItemByAvatar ?? (additionalItemByAvatarJson as any);
+    const root = readField(additionalItemByAvatarJson, "additionalItemByAvatar") ?? (additionalItemByAvatarJson as unknown);
     const rows: AdditionalItemByAvatarRow[] = Array.isArray(root) ? (root as AdditionalItemByAvatarRow[]) : [];
 
     const map = new Map<string, Set<string>>();
@@ -617,7 +625,7 @@ function buildAdditionalItemByAvatarItemNameToSourcesIndex(): Record<string, str
 }
 
 function buildMiscItemsItemNameToSourcesIndex(): Record<string, string[]> {
-    const root = (miscItemsJson as any)?.miscItems ?? (miscItemsJson as any);
+    const root = readField(miscItemsJson, "miscItems") ?? (miscItemsJson as unknown);
     const rows: MiscItemsRow[] = Array.isArray(root) ? (root as MiscItemsRow[]) : [];
 
     const map = new Map<string, Set<string>>();
@@ -651,13 +659,14 @@ function buildMiscItemsItemNameToSourcesIndex(): Record<string, string[]> {
  * ========================================================================================= */
 
 function buildKeyRewardsItemNameToSourcesIndex(): Record<string, string[]> {
-    const root = (keyRewardsJson as any)?.keyRewards ?? (keyRewardsJson as any);
-    const rows: any[] = Array.isArray(root) ? root : [];
+    const root = readField(keyRewardsJson, "keyRewards") ?? (keyRewardsJson as unknown);
+    const rows: unknown[] = Array.isArray(root) ? root : [];
 
     const map = new Map<string, Set<string>>();
 
     for (const row of rows) {
-        const keyName = typeof row?.keyName === "string" ? row.keyName.trim() : "";
+        const keyNameVal = readField(row, "keyName");
+        const keyName = typeof keyNameVal === "string" ? keyNameVal.trim() : "";
         if (!keyName) continue;
 
         const sid = dataId(["key", keyName]);
@@ -675,8 +684,8 @@ function buildKeyRewardsItemNameToSourcesIndex(): Record<string, string[]> {
 }
 
 function buildSortieRewardsItemNameToSourcesIndex(): Record<string, string[]> {
-    const root = (sortieRewardsJson as any)?.sortieRewards ?? (sortieRewardsJson as any);
-    const rows: any[] = Array.isArray(root) ? root : [];
+    const root = readField(sortieRewardsJson, "sortieRewards") ?? (sortieRewardsJson as unknown);
+    const rows: unknown[] = Array.isArray(root) ? root : [];
 
     const map = new Map<string, Set<string>>();
     const sid = dataId(["sortie"]);
@@ -695,12 +704,12 @@ function buildSortieRewardsItemNameToSourcesIndex(): Record<string, string[]> {
 }
 
 function buildSyndicateVendorItemNameToSourcesIndex(): Record<string, string[]> {
-    const root = (syndicatesJson as any)?.syndicates ?? (syndicatesJson as any);
+    const root = readField(syndicatesJson, "syndicates") ?? (syndicatesJson as unknown);
     if (!root || typeof root !== "object" || Array.isArray(root)) return {};
 
     const map = new Map<string, Set<string>>();
 
-    for (const [synName, synObj] of Object.entries(root as Record<string, any>)) {
+    for (const [synName, synObj] of Object.entries(root as Record<string, unknown>)) {
         const sid = dataId(["vendor", "syndicate", synName]);
 
         const keys = collectItemNameKeysDeep(synObj);
@@ -720,7 +729,7 @@ function buildSyndicateVendorItemNameToSourcesIndex(): Record<string, string[]> 
  * ========================================================================================= */
 
 function buildBlueprintLocationsItemNameToSourcesIndex(): Record<string, string[]> {
-    const root = (blueprintLocationsJson as any)?.blueprintLocations ?? (blueprintLocationsJson as any);
+    const root = readField(blueprintLocationsJson, "blueprintLocations") ?? (blueprintLocationsJson as unknown);
     const rows: BlueprintLocationsRow[] = Array.isArray(root) ? (root as BlueprintLocationsRow[]) : [];
 
     const map = new Map<string, Set<string>>();
@@ -759,7 +768,7 @@ function buildBlueprintLocationsItemNameToSourcesIndex(): Record<string, string[
 }
 
 function buildEnemyBlueprintTablesItemNameToSourcesIndex(): Record<string, string[]> {
-    const root = (enemyBlueprintTablesJson as any)?.enemyBlueprintTables ?? (enemyBlueprintTablesJson as any);
+    const root = readField(enemyBlueprintTablesJson, "enemyBlueprintTables") ?? (enemyBlueprintTablesJson as unknown);
     const rows: EnemyBlueprintTablesRow[] = Array.isArray(root) ? (root as EnemyBlueprintTablesRow[]) : [];
 
     const map = new Map<string, Set<string>>();
@@ -821,14 +830,11 @@ const ENEMY_BLUEPRINT_TABLES_SOURCES_BY_ITEM: Record<string, string[]> = buildEn
 export function deriveDropDataAcquisitionByCatalogId(): Record<string, AcquisitionDef> {
     const out: Record<string, AcquisitionDef> = {};
 
-    const recordsById: Record<string, any> = (FULL_CATALOG as any).recordsById ?? {};
-    const allIds = Object.keys(recordsById);
+    const recordsById = FULL_CATALOG.recordsById;
 
-    for (const id of allIds) {
-        const rec: any = recordsById[id];
+    for (const [catalogId, rec] of Object.entries(recordsById)) {
         if (!rec) continue;
 
-        const catalogId = String(id);
         const sources: string[] = [];
 
         // --- Relic projection items (Axi A1 Intact, etc.) ---
@@ -979,19 +985,16 @@ export function deriveDropDataJoinDiagnostics(): DropDataJoinDiagnostics {
 
     const sampleMissing: DropDataJoinDiagnostics["relicProjections"]["sampleMissing"] = [];
 
-    const recordsById: Record<string, any> = (FULL_CATALOG as any).recordsById ?? {};
-    const allIds = Object.keys(recordsById);
+    const recordsById = FULL_CATALOG.recordsById;
 
-    for (const id of allIds) {
-        const rec: any = recordsById[id];
+    for (const [catalogId, rec] of Object.entries(recordsById)) {
         if (!rec) continue;
 
-        const catalogId = String(id);
         if (!isRelicProjectionCatalogId(catalogId)) continue;
 
         total += 1;
 
-        const name = typeof rec?.displayName === "string" ? rec.displayName : typeof rec?.name === "string" ? rec.name : "";
+        const name = typeof rec.displayName === "string" ? rec.displayName : "";
 
         const key = relicKeyFromDisplayName(name);
 

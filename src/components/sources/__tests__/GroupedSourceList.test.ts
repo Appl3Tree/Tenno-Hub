@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { classifySourceFamilyFromCatalog, dedupeGroupedSourceEntries } from "../GroupedSourceList";
+import { classifySourceFamilyFromCatalog, dedupeGroupedSourceEntries } from "../groupedSourceHelpers";
 import { getSyndicateVendorOffer, getSyndicateVendorPrice, parseSyndicateVendorLabel } from "../../../catalog/sources/syndicateVendorPricing";
-import { buildInventorySourceEntries, normalizeCacheKey, resolveComponentDrops } from "../../../pages/Inventory";
+import { normalizeCacheKey } from "../../../pages/inventory/inventoryHelpers";
+import { buildInventorySourceEntries, resolveComponentDrops } from "../../../pages/inventory/inventorySourceHelpers";
 
 describe("grouped source dedupe", () => {
     it("classifies explicit Conclave catalog sources as activity instead of enemy", () => {

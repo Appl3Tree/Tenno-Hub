@@ -171,9 +171,9 @@ export function validateSources(): { issues: ValidationIssue[] } {
     const forbiddenUsed: Array<{ sid: string; exampleCid: string }> = [];
     const used = new Map<string, number>();
 
-    for (const cid of FULL_CATALOG.itemIds as string[]) {
-        const def = getAcquisitionByCatalogId(cid as any);
-        const srcs = (def as any)?.sources as string[] | undefined;
+    for (const cid of FULL_CATALOG.itemIds) {
+        const def = getAcquisitionByCatalogId(cid);
+        const srcs = def?.sources as string[] | undefined;
         for (const sid of srcs ?? []) {
             used.set(sid, (used.get(sid) ?? 0) + 1);
 

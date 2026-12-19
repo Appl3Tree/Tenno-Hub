@@ -11,16 +11,16 @@ export type AcquisitionDef = {
     sources: string[];
 };
 
-function parseMap(raw: unknown): Record<string, any> {
+function parseMap(raw: unknown): Record<string, unknown> {
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
-    return raw as Record<string, any>;
+    return raw as Record<string, unknown>;
 }
 
 function normalizeSources(rawSources: unknown): string[] {
     const sources = Array.isArray(rawSources) ? rawSources : [];
     const norm = sources
-        .filter((x: any) => typeof x === "string" && x.trim().length > 0)
-        .map((x: string) => x.trim());
+        .filter((x): x is string => typeof x === "string" && x.trim().length > 0)
+        .map((x) => x.trim());
 
     // Preserve duplicates? No. Stable unique list.
     return Array.from(new Set(norm)).sort((a, b) => a.localeCompare(b));
@@ -34,7 +34,8 @@ const WFCD_ACQ_BY_CATALOG_ID: Record<string, AcquisitionDef> = (() => {
     const out: Record<string, AcquisitionDef> = {};
 
     for (const [cid, rec] of Object.entries(raw)) {
-        const sources = normalizeSources((rec as any)?.sources);
+        const rawSources = rec && typeof rec === "object" ? (rec as { sources?: unknown }).sources : undefined;
+        const sources = normalizeSources(rawSources);
         if (sources.length === 0) continue;
         out[String(cid)] = { sources };
     }

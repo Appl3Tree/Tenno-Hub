@@ -22,6 +22,44 @@ import WFCD_ALL_LEAN_RAW from "../../data/_generated/warframe-items-all-lean.aut
 
 type WfcdLeanItem = Record<string, unknown>;
 
+interface WfcdComponentRaw {
+    uniqueName?: unknown;
+    name?: unknown;
+}
+
+interface CatalogRaw {
+    name?: unknown;
+    uniqueName?: unknown;
+    modSet?: unknown;
+    category?: unknown;
+    categories?: unknown;
+    type?: unknown;
+    storeItemType?: unknown;
+    tag?: unknown;
+    parent?: unknown;
+    components?: WfcdComponentRaw[];
+    data?: {
+        ProductCategory?: unknown;
+        resultItemType?: unknown;
+        ResultItem?: unknown;
+        type?: unknown;
+        [key: string]: unknown;
+    } | null;
+    [key: string]: unknown;
+}
+
+interface WfdataShape {
+    warframes?: { items: CatalogRaw[] };
+    primary?: { items: CatalogRaw[] };
+    secondary?: { items: CatalogRaw[] };
+    melee?: { items: CatalogRaw[] };
+    archwing?: { items: CatalogRaw[] };
+    companions?: { items: CatalogRaw[] };
+    resources?: { items: CatalogRaw[] };
+    miscellaneous?: { items: CatalogRaw[] };
+    items?: { items: CatalogRaw[] };
+}
+
 const WFCD_BY_CATEGORY = (() => {
     const grouped = new Map<string, WfcdLeanItem[]>();
     for (const rawItem of WFCD_ALL_LEAN_RAW as WfcdLeanItem[]) {
@@ -220,46 +258,48 @@ export function rebuildFullCatalogFromRecords(input: Record<string, unknown>): F
 // ---------------------------------------------------------------------------
 
 /** Build the wfdata-shaped object from external category files (replaces wfdata.json). */
-function buildWfdataFromExternal(): any {
+function buildWfdataFromExternal(): WfdataShape {
     return {
-        warframes:     { items: WARFRAMES_RAW },
-        primary:       { items: PRIMARY_RAW },
-        secondary:     { items: SECONDARY_RAW },
-        melee:         { items: MELEE_RAW },
-        archwing:      { items: [...(ARCHWING_RAW as any[]), ...(ARCH_GUN_RAW as any[]), ...(ARCH_MELEE_RAW as any[])] },
-        companions:    { items: [...(SENTINELS_RAW as any[]), ...(SENTINEL_WEAPONS_RAW as any[]), ...(PETS_RAW as any[])] },
-        resources:     { items: RESOURCES_RAW },
-        miscellaneous: { items: [...(MISC_RAW as any[]), ...(GEAR_RAW as any[])] },
-        items:         { items: RAILJACK_RAW },
+        warframes:     { items: WARFRAMES_RAW as CatalogRaw[] },
+        primary:       { items: PRIMARY_RAW as CatalogRaw[] },
+        secondary:     { items: SECONDARY_RAW as CatalogRaw[] },
+        melee:         { items: MELEE_RAW as CatalogRaw[] },
+        archwing:      { items: [...(ARCHWING_RAW as CatalogRaw[]), ...(ARCH_GUN_RAW as CatalogRaw[]), ...(ARCH_MELEE_RAW as CatalogRaw[])] },
+        companions:    { items: [...(SENTINELS_RAW as CatalogRaw[]), ...(SENTINEL_WEAPONS_RAW as CatalogRaw[]), ...(PETS_RAW as CatalogRaw[])] },
+        resources:     { items: RESOURCES_RAW as CatalogRaw[] },
+        miscellaneous: { items: [...(MISC_RAW as CatalogRaw[]), ...(GEAR_RAW as CatalogRaw[])] },
+        items:         { items: RAILJACK_RAW as CatalogRaw[] },
     };
 }
 
 /** Convert WFCD Mods.json array → path-keyed object for set bonus mods (replaces modsets.json). */
-function buildModsetsFromExternal(): Record<string, any> {
+function buildModsetsFromExternal(): Record<string, CatalogRaw> {
     const setBonusPaths = new Set(
-        (MODS_EXT_RAW as any[]).map((m: any) => m.modSet).filter(Boolean)
+        (MODS_EXT_RAW as CatalogRaw[]).map((m) => safeString(m.modSet)).filter((value): value is string => value !== null)
     );
-    const out: Record<string, any> = {};
-    for (const m of MODS_EXT_RAW as any[]) {
-        if (!m.uniqueName || !setBonusPaths.has(m.uniqueName)) continue;
-        out[m.uniqueName] = { name: m.name, category: m.category, ...m };
+    const out: Record<string, CatalogRaw> = {};
+    for (const m of MODS_EXT_RAW as CatalogRaw[]) {
+        const uniqueName = safeString(m.uniqueName);
+        if (!uniqueName || !setBonusPaths.has(uniqueName)) continue;
+        out[uniqueName] = { name: m.name, category: m.category, ...m };
     }
     return out;
 }
 
 /** Convert external All.json array → path-keyed object for riven mods (replaces rivens.json). */
-function buildRivensFromExternal(): Record<string, any> {
-    const out: Record<string, any> = {};
-    for (const item of MODS_EXT_RAW as any[]) {
-        if (!item.uniqueName || !String(item.uniqueName).includes("/Randomized/")) continue;
-        out[item.uniqueName] = { name: item.name, category: item.category, ...item };
+function buildRivensFromExternal(): Record<string, CatalogRaw> {
+    const out: Record<string, CatalogRaw> = {};
+    for (const item of MODS_EXT_RAW as CatalogRaw[]) {
+        const uniqueName = safeString(item.uniqueName);
+        if (!uniqueName || !uniqueName.includes("/Randomized/")) continue;
+        out[uniqueName] = { name: item.name, category: item.category, ...item };
     }
     return out;
 }
 
 // ---------------------------------------------------------------------------
 
-function parseJsonMap(source: string, raw: unknown): Record<string, any> {
+function parseJsonMap(source: string, raw: unknown): Record<string, CatalogRaw> {
     try {
         const parsed =
             typeof raw === "string"
@@ -270,12 +310,9 @@ function parseJsonMap(source: string, raw: unknown): Record<string, any> {
             throw new Error("Root must be an object map.");
         }
 
-        return parsed as Record<string, any>;
-    } catch (e: any) {
-        const msg =
-            typeof e?.message === "string"
-                ? e.message
-                : String(e);
+        return parsed as Record<string, CatalogRaw>;
+    } catch (e: unknown) {
+        const msg = e instanceof Error ? e.message : String(e);
 
         throw new Error(`Failed to parse ${source}.json: ${msg}`);
     }
@@ -308,7 +345,7 @@ function sanitizeDisplayName(name: string): string {
     return out;
 }
 
-function getDisplayName(pathKey: string, rec: any): string {
+function getDisplayName(pathKey: string, rec: CatalogRaw): string {
     if (pathKey === "/Lotus/StoreItems/Upgrades/Mods/Fusers/LegendaryModFuser") {
         return "Legendary Core";
     }
@@ -330,7 +367,7 @@ function uniqueStable(list: string[]): string[] {
     return out;
 }
 
-function getCategoriesFromWfcdLike(rec: any): string[] {
+function getCategoriesFromWfcdLike(rec: CatalogRaw): string[] {
     const out: string[] = [];
 
     const single = safeString(rec?.category);
@@ -346,7 +383,7 @@ function getCategoriesFromWfcdLike(rec: any): string[] {
     return uniqueStable(out);
 }
 
-function getCategoriesFromLotusItem(rec: any): string[] {
+function getCategoriesFromLotusItem(rec: CatalogRaw): string[] {
     const out: string[] = [];
     const c = rec?.categories;
 
@@ -376,7 +413,7 @@ type FoundryOverrides = {
     byResultItemType: Record<string, string>;
 };
 
-function flattenFoundryItems(wfdata: any): any[] {
+function flattenFoundryItems(wfdata: WfdataShape): CatalogRaw[] {
     if (!wfdata || typeof wfdata !== "object") return [];
 
     const buckets = [
@@ -391,7 +428,7 @@ function flattenFoundryItems(wfdata: any): any[] {
         wfdata?.items?.items
     ];
 
-    const out: any[] = [];
+    const out: CatalogRaw[] = [];
     for (const b of buckets) {
         if (!Array.isArray(b)) continue;
         for (const it of b) out.push(it);
@@ -426,7 +463,7 @@ const GENERIC_COMPONENT_SLOT_NAMES = new Set<string>([
 ]);
 
 function buildFoundryOverrides(
-    wfdataRaw: any,
+    wfdataRaw: WfdataShape,
     wfcdItemsByPath: Record<string, { name?: unknown }>,
     lotusItemsByPath: Record<string, { name?: unknown }>
 ): FoundryOverrides {
@@ -478,7 +515,7 @@ function buildFoundryOverrides(
     return { byPath, byResultItemType };
 }
 
-function isRecipeItem(rec: any): boolean {
+function isRecipeItem(rec: CatalogRaw): boolean {
     const parent = safeString(rec?.parent) ?? "";
     if (parent === "/Lotus/Types/Game/RecipeItem") return true;
 
@@ -488,7 +525,7 @@ function isRecipeItem(rec: any): boolean {
     return false;
 }
 
-function getResultItemType(rec: any): string | null {
+function getResultItemType(rec: CatalogRaw): string | null {
     const a = safeString(rec?.data?.resultItemType);
     if (a) return a;
 
@@ -500,8 +537,8 @@ function getResultItemType(rec: any): string | null {
 
 function applyFoundryOverrideName(
     pathKey: string,
-    wfcdRec: any | null,
-    lotusRec: any | null,
+    wfcdRec: CatalogRaw | null,
+    lotusRec: CatalogRaw | null,
     ov: FoundryOverrides
 ): string | null {
     // 1) Direct path match
@@ -541,10 +578,10 @@ function applyFoundryOverrideName(
 
 function mergeItemRecord(
     pathKey: string,
-    wfcdRec: any | null,
-    lotusRec: any | null,
+    wfcdRec: CatalogRaw | null,
+    lotusRec: CatalogRaw | null,
     ov: FoundryOverrides
-): any {
+): CatalogRaw {
     const overrideName = applyFoundryOverrideName(pathKey, wfcdRec, lotusRec, ov);
 
     const name =
@@ -582,7 +619,7 @@ function mergeItemRecord(
     };
 }
 
-function buildInventoryAllowSetFromWfdata(wfdataRaw: any): Set<string> {
+function buildInventoryAllowSetFromWfdata(wfdataRaw: WfdataShape): Set<string> {
     const allow = new Set<string>();
     const items = flattenFoundryItems(wfdataRaw);
 
@@ -604,7 +641,7 @@ function buildInventoryAllowSetFromWfdata(wfdataRaw: any): Set<string> {
 
 function extendAllowWithRecipesProducingAllowed(
     allow: Set<string>,
-    lotusItemsByPath: Record<string, any>
+    lotusItemsByPath: Record<string, CatalogRaw>
 ): Set<string> {
     const out = new Set<string>(allow);
 
@@ -626,7 +663,7 @@ function extendAllowWithRecipesProducingAllowed(
 export function buildFullCatalog(includeApproved = true): FullCatalog {
     const wfcdMapRaw = parseJsonMap("_generated/wfcd-items.byCatalogId.auto", wfcdItemsJson);
 
-    const wfcdItemsByPath: Record<string, any> = {};
+    const wfcdItemsByPath: Record<string, CatalogRaw> = {};
     for (const [cid, rec] of Object.entries(wfcdMapRaw)) {
         const k = String(cid);
         if (!k.startsWith("items:")) continue;
@@ -647,7 +684,7 @@ export function buildFullCatalog(includeApproved = true): FullCatalog {
     const allowBase = buildInventoryAllowSetFromWfdata(wfdataJson);
     const inventoryAllow = extendAllowWithRecipesProducingAllowed(allowBase, lotusItemsByPath);
 
-    const itemsMap: Record<string, any> = {};
+    const itemsMap: Record<string, CatalogRaw> = {};
     const allPaths = new Set<string>([
         ...Object.keys(lotusItemsByPath),
         ...Object.keys(wfcdItemsByPath)
@@ -668,7 +705,7 @@ export function buildFullCatalog(includeApproved = true): FullCatalog {
     }
 
     for (const [path, item] of [...Object.entries(syndicateRecipeItems), ...Object.entries(syndicateExportItems)]) {
-        if (!Object.prototype.hasOwnProperty.call(itemsMap, path)) itemsMap[path] = item;
+        if (!Object.prototype.hasOwnProperty.call(itemsMap, path)) itemsMap[path] = item as CatalogRaw;
     }
     for (const path of syndicateInventoryPaths) {
         if (Object.prototype.hasOwnProperty.call(itemsMap, path)) inventoryAllow.add(path);
@@ -677,7 +714,7 @@ export function buildFullCatalog(includeApproved = true): FullCatalog {
     // The generated Overframe list is intentionally curated and omits valid
     // inventory mods such as some Plexus and newer WFCD records. Keep it as the
     // preferred source, then fill its exact Lotus-path gaps from WFCD Mods.json.
-    for (const mod of MODS_EXT_RAW as any[]) {
+    for (const mod of MODS_EXT_RAW as CatalogRaw[]) {
         const path = typeof mod?.uniqueName === "string" ? mod.uniqueName : "";
         if (!path.startsWith("/Lotus/") || path.includes("/Randomized/")) continue;
         if (mod?.category !== "Mods" || typeof mod?.name !== "string") continue;
@@ -714,9 +751,9 @@ export function buildFullCatalog(includeApproved = true): FullCatalog {
     for (const [path, record] of Object.entries(publicExportRivensByPath)) {
         if (!Object.prototype.hasOwnProperty.call(rivensMap, path)) rivensMap[path] = record;
     }
-    const moddescriptionsMap: Record<string, any> = {}; // covered by All.json levelStats
+    const moddescriptionsMap: Record<string, CatalogRaw> = {}; // covered by All.json levelStats
 
-    const recordsById: Record<CatalogId, CatalogRecordBase> = {} as any;
+    const recordsById: Record<CatalogId, CatalogRecordBase> = {} as Record<CatalogId, CatalogRecordBase>;
 
     const idsBySource: Record<CatalogSource, CatalogId[]> = {
         items: [],
@@ -745,7 +782,7 @@ export function buildFullCatalog(includeApproved = true): FullCatalog {
         moddescriptions: 0
     };
 
-    function ingestMap(source: CatalogSource, map: Record<string, any>): void {
+    function ingestMap(source: CatalogSource, map: Record<string, CatalogRaw>): void {
         for (const [pathKey, rec] of Object.entries(map)) {
             const id = toCatalogId(source, pathKey);
 

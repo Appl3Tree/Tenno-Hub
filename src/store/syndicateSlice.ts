@@ -4,28 +4,29 @@ import type { SyndicateState } from "../domain/types";
 import { SY } from "../domain/ids/syndicateIds";
 import { reconcileSyndicatePatch } from "../domain/account/standingReconciliation";
 
-export function normalizeSyndicatePatch(input: any): Partial<SyndicateState> {
+export function normalizeSyndicatePatch(input: unknown): Partial<SyndicateState> {
     const out: Partial<SyndicateState> = {};
 
-    if (!input || typeof input !== "object") return out;
+    if (!input || typeof input !== "object" || Array.isArray(input)) return out;
+    const candidate = input as Record<string, unknown>;
 
-    if (typeof input.id === "string") out.id = input.id;
-    if (typeof input.name === "string") out.name = input.name;
+    if (typeof candidate.id === "string") out.id = candidate.id;
+    if (typeof candidate.name === "string") out.name = candidate.name;
 
-    if (typeof input.rank === "number" && Number.isFinite(input.rank)) out.rank = Math.floor(input.rank);
-    if (typeof input.standing === "number" && Number.isFinite(input.standing)) out.standing = Math.floor(input.standing);
-    if (typeof input.standingKnown === "boolean") out.standingKnown = input.standingKnown;
-    if (["manual", "profile-coordinate", "wiki-coordinate", "rankless-wiki"].includes(input.standingSource)) out.standingSource = input.standingSource;
-    if (typeof input.rawStanding === "number" && Number.isSafeInteger(input.rawStanding)) out.rawStanding = input.rawStanding;
+    if (typeof candidate.rank === "number" && Number.isFinite(candidate.rank)) out.rank = Math.floor(candidate.rank);
+    if (typeof candidate.standing === "number" && Number.isFinite(candidate.standing)) out.standing = Math.floor(candidate.standing);
+    if (typeof candidate.standingKnown === "boolean") out.standingKnown = candidate.standingKnown;
+    if (["manual", "profile-coordinate", "wiki-coordinate", "rankless-wiki"].includes(String(candidate.standingSource))) out.standingSource = candidate.standingSource as SyndicateState["standingSource"];
+    if (typeof candidate.rawStanding === "number" && Number.isSafeInteger(candidate.rawStanding)) out.rawStanding = candidate.rawStanding;
 
-    if (typeof input.pledged === "boolean") out.pledged = input.pledged;
-    if (typeof input.initiated === "boolean" || input.initiated === null) out.initiated = input.initiated;
+    if (typeof candidate.pledged === "boolean") out.pledged = candidate.pledged;
+    if (typeof candidate.initiated === "boolean" || candidate.initiated === null) out.initiated = candidate.initiated;
 
-    if (typeof input.standingCap === "number" && Number.isFinite(input.standingCap)) out.standingCap = Math.floor(input.standingCap);
-    if (typeof input.dailyCap === "number" && Number.isFinite(input.dailyCap)) out.dailyCap = Math.floor(input.dailyCap);
+    if (typeof candidate.standingCap === "number" && Number.isFinite(candidate.standingCap)) out.standingCap = Math.floor(candidate.standingCap);
+    if (typeof candidate.dailyCap === "number" && Number.isFinite(candidate.dailyCap)) out.dailyCap = Math.floor(candidate.dailyCap);
 
-    if (input.nextRankUp && typeof input.nextRankUp === "object") {
-        out.nextRankUp = input.nextRankUp;
+    if (candidate.nextRankUp && typeof candidate.nextRankUp === "object") {
+        out.nextRankUp = candidate.nextRankUp as SyndicateState["nextRankUp"];
     }
 
     return out;

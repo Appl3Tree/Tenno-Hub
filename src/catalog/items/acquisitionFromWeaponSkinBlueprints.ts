@@ -1,4 +1,5 @@
 import { FULL_CATALOG } from "../../domain/catalog/loadFullCatalog";
+import { getRawLotusPath } from "./catalogRecordUtils";
 import type { AcquisitionDef } from "./acquisitionFromSources";
 
 const WEAPON_SKIN_BLUEPRINT_PREFIX = "/Lotus/Types/Recipes/Weapons/Skins/";
@@ -10,10 +11,10 @@ function safeString(value: unknown): string | null {
 
 export function deriveWeaponSkinBlueprintAcquisitionByCatalogId(): Record<string, AcquisitionDef> {
     const out: Record<string, AcquisitionDef> = Object.create(null);
-    const recordsById: Record<string, any> = (FULL_CATALOG as any).recordsById ?? {};
+    const recordsById = FULL_CATALOG.recordsById;
 
     for (const [catalogId, rec] of Object.entries(recordsById)) {
-        const path = safeString(rec?.path) ?? safeString(rec?.raw?.rawLotus?.path);
+        const path = safeString(rec?.path) ?? safeString(getRawLotusPath(rec?.raw));
         if (!path?.startsWith(WEAPON_SKIN_BLUEPRINT_PREFIX)) continue;
 
         out[catalogId] = { sources: [NIGHTWAVE_SOURCE_ID] };

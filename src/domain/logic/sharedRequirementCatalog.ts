@@ -151,7 +151,7 @@ function sourceOptionsForCatalogId(
                 const prereq = getSyndicateSourcePrerequisites(catalogId, sourceId, completedPrereqs);
                 const rank = evaluateSyndicateAcquisitionRoute(vendor, syndicates ?? {}, { counts }, catalogId).rank;
                 missingPrereqs.push(...prereq.missing);
-                state = !prereq.accessible && !prereq.unknown || rank === "locked" ? "progression-locked"
+                state = state === "progression-locked" || !prereq.accessible && !prereq.unknown || rank === "locked" ? "progression-locked"
                     : prereq.unknown || rank === "unknown" ? "unknown" : "available";
             }
             if (relic && relic[1]?.toLowerCase() !== "requiem"

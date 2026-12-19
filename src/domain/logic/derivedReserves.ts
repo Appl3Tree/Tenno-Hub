@@ -24,7 +24,7 @@ export function isAccessibleReserveKey(
         return true;
     }
 
-    const rec = FULL_CATALOG.recordsById[key as any];
+    const rec = FULL_CATALOG.recordsById[key as keyof typeof FULL_CATALOG.recordsById];
     const name = typeof rec?.displayName === "string" ? rec.displayName : "";
     if (!name) {
         return false;
@@ -35,13 +35,14 @@ export function isAccessibleReserveKey(
 }
 
 export function computeDerivedReservesFromSyndicates(
-    syndicates: any[],
+    syndicates: unknown[],
     completedPrereqs: Record<string, boolean>,
     masteryRank: number | null
 ): DerivedReserveLine[] {
     const byKey: Record<string, { minKeep: number; sources: ReserveSource[] }> = {};
 
-    for (const syn of syndicates ?? []) {
+    for (const rawSyn of syndicates ?? []) {
+        const syn = rawSyn && typeof rawSyn === "object" ? rawSyn as Record<string, unknown> : {};
         const syndicateId = typeof syn?.id === "string" ? syn.id : "";
         const syndicateName =
             typeof syn?.name === "string" && syn.name
@@ -49,8 +50,8 @@ export function computeDerivedReservesFromSyndicates(
                 : syndicateId
                     ? getSyndicateDisplayName(syndicateId)
                     : "Unknown Syndicate";
-        const nr = syn?.nextRankUp;
-        if (!nr || typeof nr !== "object") continue;
+        if (!syn.nextRankUp || typeof syn.nextRankUp !== "object" || Array.isArray(syn.nextRankUp)) continue;
+        const nr = syn.nextRankUp as Record<string, unknown>;
 
         const credits = Number(nr.credits ?? 0);
         if (Number.isFinite(credits) && credits > 0) {
@@ -83,11 +84,13 @@ export function computeDerivedReservesFromSyndicates(
         }
 
         const items = Array.isArray(nr.items) ? nr.items : [];
-        for (const it of items) {
-            const key = typeof it?.key === "string" ? it.key : "";
+        for (const rawItem of items) {
+            if (!rawItem || typeof rawItem !== "object") continue;
+            const it = rawItem as Record<string, unknown>;
+            const key = typeof it.key === "string" ? it.key : "";
             if (!key) continue;
 
-            const count = Number(it?.count ?? 0);
+            const count = Number(it.count ?? 0);
             if (!Number.isFinite(count) || count <= 0) continue;
 
             if (!isAccessibleReserveKey(key, completedPrereqs, masteryRank)) {
@@ -100,7 +103,7 @@ export function computeDerivedReservesFromSyndicates(
                 syndicateId,
                 syndicateName,
                 amount: Math.floor(count),
-                label: typeof it?.label === "string" ? it.label : undefined,
+                label: typeof it.label === "string" ? it.label : undefined,
             });
         }
     }

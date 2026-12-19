@@ -46,19 +46,19 @@ export default function DashboardWeeklyInitiative({ onImport }: { onImport: () =
 
     const initiative = asRecord(data?.clanWeeklyInitiative);
     const currentWeek = initiative ? asFiniteNumber(initiative.week ?? initiative.WeekCount) : null;
-    const entries = snapshot?.weeklyGuildVaultBonusInfo
-        .map(asRecord)
-        .filter((entry): entry is SourceRecord => !!entry) ?? [];
+    const weeklyGuildVaultBonusInfo = snapshot?.weeklyGuildVaultBonusInfo;
+    const entries = useMemo(
+        () => weeklyGuildVaultBonusInfo
+            ?.map(asRecord)
+            .filter((entry): entry is SourceRecord => !!entry) ?? [],
+        [weeklyGuildVaultBonusInfo],
+    );
 
-    const selected = useMemo(() => {
-        if (currentWeek !== null) {
-            const currentEntry = entries.find((entry) => getWeekCount(entry) === currentWeek);
-            if (currentEntry) return currentEntry;
-        }
-        return [...entries].sort((left, right) =>
+    const selected = (currentWeek !== null
+        ? entries.find((entry) => getWeekCount(entry) === currentWeek)
+        : null) ?? [...entries].sort((left, right) =>
             (getWeekCount(right) ?? -Infinity) - (getWeekCount(left) ?? -Infinity),
         )[0] ?? null;
-    }, [currentWeek, entries]);
 
     const selectedWeek = selected ? getWeekCount(selected) : null;
     const matchedCurrentWeek = currentWeek !== null && selectedWeek === currentWeek;

@@ -1,4 +1,5 @@
 import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
+import { readField } from "./catalogRecordUtils";
 
 export type AcquisitionDef = {
     sources: string[];
@@ -222,13 +223,13 @@ function inferSources(path: string, name: string): string[] | null {
 
 export function deriveModAndArcaneFamilyAcquisitionByCatalogId(): Record<string, AcquisitionDef> {
     const out: Record<string, AcquisitionDef> = {};
-    const recordsById: Record<string, any> = (FULL_CATALOG as any).recordsById ?? {};
+    const recordsById = FULL_CATALOG.recordsById;
 
     for (const [catalogId, rec] of Object.entries(recordsById)) {
         const path = String(rec?.path ?? "");
         if (!path.startsWith("/Lotus/")) continue;
 
-        const name = String(rec?.displayName ?? rec?.name ?? "");
+        const name = String(rec?.displayName ?? readField(rec?.raw, "name") ?? "");
         const sources = inferSources(path, name);
         if (!sources?.length) continue;
 

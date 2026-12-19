@@ -70,11 +70,11 @@ function buildAcquisitionDefects(): void {
     const ids = FULL_CATALOG.displayableInventoryItemIds;
 
     for (const id of ids) {
-        const rec = (FULL_CATALOG as any).recordsById?.[id];
+        const rec = FULL_CATALOG.recordsById[id];
         const name = typeof rec?.displayName === "string" ? rec.displayName : String(id);
 
         const acq = getAcquisitionByCatalogId(id);
-        const srcs: string[] = Array.isArray((acq as any)?.sources) ? (acq as any).sources : [];
+        const srcs: string[] = acq && "sources" in acq && Array.isArray(acq.sources) ? acq.sources : [];
 
         if (!acq || srcs.length === 0) {
             _defects.push({
@@ -96,15 +96,15 @@ function buildUnknownSourceDefects(): void {
     const ids = FULL_CATALOG.displayableInventoryItemIds;
 
     for (const id of ids) {
-        const rec = (FULL_CATALOG as any).recordsById?.[id];
+        const rec = FULL_CATALOG.recordsById[id];
         const name = typeof rec?.displayName === "string" ? rec.displayName : String(id);
 
         const acq = getAcquisitionByCatalogId(id);
-        const srcs: string[] = Array.isArray((acq as any)?.sources) ? (acq as any).sources : [];
+        const srcs: string[] = acq && "sources" in acq && Array.isArray(acq.sources) ? acq.sources : [];
 
         if (srcs.length === 0) continue; // already flagged as missing-acquisition
 
-        const unknown = srcs.filter((s) => !SOURCE_INDEX[s as any]);
+        const unknown = srcs.filter((s) => !SOURCE_INDEX[s as keyof typeof SOURCE_INDEX]);
         if (unknown.length === 0) continue;
 
         _defects.push({

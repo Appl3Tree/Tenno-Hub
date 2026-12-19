@@ -9,7 +9,7 @@ export default function DailyChecklist({ expanded = false, embedded = false }: {
     const [editValue, setEditValue]   = useState("");
     const editInputRef                = useRef<HTMLInputElement>(null);
 
-    const dailyTasks      = useTrackerStore((s) => s.state.dailyTasks) ?? [];
+    const dailyTasks      = useTrackerStore((s) => s.state.dailyTasks);
     const upsertDailyTask = useTrackerStore((s) => s.upsertDailyTask);
     const toggleDailyTask = useTrackerStore((s) => s.toggleDailyTask);
     const deleteDailyTask = useTrackerStore((s) => s.deleteDailyTask);

@@ -433,7 +433,6 @@ export default function StarChartMap(props: {
             if (!last) last = t;
             const dt = Math.min(64, t - last);
             last = t;
-            // eslint-disable-next-line react-hooks/set-state-in-effect
             setKuvaPhase((prev) => prev + dt * KUVA_RAD_PER_MS);
             raf = requestAnimationFrame(step);
         };
@@ -441,7 +440,7 @@ export default function StarChartMap(props: {
         return () => {
             if (raf) cancelAnimationFrame(raf);
         };
-    }, [KUVA_RAD_PER_MS]);
+    }, []);
 
     const overviewPlanets = useMemo((): PlanetLayout[] => {
         const filtered = sortedPlanets.filter((p) => planetFilter(p));
@@ -473,7 +472,7 @@ export default function StarChartMap(props: {
         }
 
         return out;
-    }, [sortedPlanets, kuvaPhase]);
+    }, [sortedPlanets, kuvaPhase, planetFilter]);
 
     // Fast lookup for click-to-zoom
     const planetCenterById = useMemo(() => {
@@ -974,13 +973,13 @@ export default function StarChartMap(props: {
     }
 
     // Stable layout: only recomputes when planet groupings change, not on zoom/pan.
-    const planetNodeLayouts = useMemo(() => {
+    const planetNodeLayouts = (() => {
         const out = new Map<string, { layouts: NodeLayout[]; links: Array<{ a: NodeLayout; b: NodeLayout }> }>();
         for (const [planetId, groups] of groupedByPlanet) {
             out.set(planetId, computePlanetNodeLayout({ planetId: planetId as PlanetId, groups }));
         }
         return out;
-    }, [groupedByPlanet, edgesById]);
+    })();
 
     const zoomedPlanetLayers = useMemo(() => {
         if (reveal <= 0.01) {

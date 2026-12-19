@@ -7,6 +7,7 @@ import { STAR_CHART_DATA } from "../../domain/catalog/starChart";
 import type { NodeId, PlanetId, StarChartNode, StarChartPlanet } from "../../domain/models/starChart";
 import { getDropSourcesForStarChartNode } from "../../domain/catalog/starChart/nodeDropSourceMap";
 import { SOURCE_INDEX } from "../../catalog/sources/sourceCatalog";
+import type { SourceId } from "../../domain/ids/sourceIds";
 import { formatSourceDisplayLabel } from "../../utils/sourceLabels";
 import type { ItemRow } from "./starChartUtils";
 import { safeNormalizeSourceId, itemNameKey, dedupeItemsByName } from "./starChartUtils";
@@ -564,7 +565,7 @@ export function buildTabSpecRaw(args: { group: NodeGroup; kind: NodeGroupKind; s
 
     const dropSourceDetails = dropSources.map((sid) => ({
         sid,
-        label: formatSourceDisplayLabel(SOURCE_INDEX[sid as any]?.label ?? sid)
+        label: formatSourceDisplayLabel(SOURCE_INDEX[sid as SourceId]?.label ?? sid)
     }));
 
     const items = computeItemsForSources({ dropSources, sourceToItemsIndex });

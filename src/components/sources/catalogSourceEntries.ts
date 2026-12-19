@@ -2,7 +2,7 @@ import { PREREQ_REGISTRY, describePrereqCondition } from "../../catalog/prereqs/
 import { SOURCE_INDEX } from "../../catalog/sources/sourceCatalog";
 import { buildPrereqIndex } from "../../domain/logic/prereqEngine";
 import { getAcquisitionByCatalogId } from "../../catalog/items/itemAcquisition";
-import { classifySourceFamilyFromCatalog, type GroupedSourceEntry } from "./GroupedSourceList";
+import { classifySourceFamilyFromCatalog, type GroupedSourceEntry } from "./groupedSourceHelpers";
 
 const PREREQ_INDEX = buildPrereqIndex(PREREQ_REGISTRY);
 

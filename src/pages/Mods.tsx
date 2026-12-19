@@ -25,12 +25,12 @@ import {
 import { CollectionCatalogToolbar } from "../components/collection/CollectionCatalogToolbar";
 import { useCollectionVirtualWindow } from "../components/collection/useCollectionVirtualWindow";
 import { getEntityImageUrl } from "../utils/entityImage";
+import { GroupedSourceList } from "../components/sources/GroupedSourceList";
 import {
-  GroupedSourceList,
   classifySourceFamilyFromDropLocation,
   extractInlinePriceMeta,
   type GroupedSourceEntry,
-} from "../components/sources/GroupedSourceList";
+} from "../components/sources/groupedSourceHelpers";
 import { buildCatalogSourceEntries } from "../components/sources/catalogSourceEntries";
 import ModRankInventoryEditor from "../components/ModRankInventoryEditor";
 import { getModRankInventorySnapshot } from "../domain/logic/modInventory";
@@ -1169,6 +1169,7 @@ function getModTaxonomy(entry: ModEntry): ModTaxonomy {
 }
 
 // ─── Data Preparation ─────────────────────────────────────────────────────────
+type RawSupplementEntry = { category?: string; name?: string; type?: string; compatName?: string; uniqueName?: string };
 
 // Build mod-location lookup by name (lowercase)
 type EnemyDrop = {
@@ -1180,9 +1181,7 @@ type EnemyDrop = {
 type ModLocationEntry = { modName: string; enemies: EnemyDrop[] };
 
 const modLocationLookup = new Map<string, EnemyDrop[]>();
-const rawLocations = (MOD_LOCATIONS_RAW as any).modLocations as
-  | ModLocationEntry[]
-  | undefined;
+const rawLocations = (MOD_LOCATIONS_RAW as { modLocations?: ModLocationEntry[] }).modLocations;
 if (Array.isArray(rawLocations)) {
   for (const entry of rawLocations) {
     if (entry.modName && Array.isArray(entry.enemies)) {
@@ -1192,8 +1191,8 @@ if (Array.isArray(rawLocations)) {
 }
 
 // Parse mods.json
-const ALL_ENTRIES: ModEntry[] = Object.entries(MODS_RAW as Record<string, any>)
-  .map(([path, val]) => ({ path, ...val }) as ModEntry)
+const ALL_ENTRIES: ModEntry[] = Object.entries(MODS_RAW as Record<string, Record<string, unknown>>)
+  .map(([path, val]) => ({ path, ...val }) as unknown as ModEntry)
   .filter((e) => e.name && typeof e.name === "string" && !isHiddenModPath(e.path));
 
 // Mods (category "mod"), excluding OperatorSuit ones (those are arcanes)
@@ -1206,7 +1205,7 @@ const MOD_ENTRIES_BASE: ModEntry[] = ALL_ENTRIES.filter(
 // Supplement with mods from All.json that are missing from mods.json.
 // This catches PvP/event/oddball mods like Air Martial that the builder can still surface.
 const MODS_BASE_PATHS = new Set(MOD_ENTRIES_BASE.map((e) => e.path));
-const ALL_MODS_SUPPLEMENT: ModEntry[] = (ALL_RAW as any[])
+const ALL_MODS_SUPPLEMENT: ModEntry[] = (ALL_RAW as RawSupplementEntry[])
   .filter(
     (item) =>
       item.category === "Mods" &&
@@ -1219,7 +1218,7 @@ const ALL_MODS_SUPPLEMENT: ModEntry[] = (ALL_RAW as any[])
       item.compatName !== "Operator" &&
       !isLegacyFocusNodePath(String(item.uniqueName ?? "")) &&
       !isHiddenModPath(String(item.uniqueName ?? "")) &&
-      !MODS_BASE_PATHS.has(item.uniqueName),
+      !MODS_BASE_PATHS.has(String(item.uniqueName ?? "")),
   )
   .map((item) => ({
     path: item.uniqueName as string,
@@ -1398,6 +1397,20 @@ function CustomRivenModal({
   onClose: () => void;
   onSave: (record: CustomRivenInventoryRecord) => void;
 }) {
+  if (!open) return null;
+  const modalKey = initial ? `${initial.id}:${initial.updatedAtIso}` : "new";
+  return <CustomRivenModalInner key={modalKey} initial={initial} onClose={onClose} onSave={onSave} />;
+}
+
+function CustomRivenModalInner({
+  initial,
+  onClose,
+  onSave,
+}: {
+  initial: CustomRivenInventoryRecord | null;
+  onClose: () => void;
+  onSave: (record: CustomRivenInventoryRecord) => void;
+}) {
   const eligibleWeapons = useMemo(
     () => {
       const combined = new Map<string, ReturnType<typeof getWeaponCatalog>[number]>();
@@ -1411,75 +1424,41 @@ function CustomRivenModal({
     },
     [],
   );
-  const [weaponUniqueName, setWeaponUniqueName] = useState("");
-  const [weaponQuery, setWeaponQuery] = useState("");
+  const initialStats = initial && initial.stats.length > 0 ? normalizeCustomRivenStats(initial) : null;
+  const defaultWeapon = eligibleWeapons[0] ?? null;
+  const [weaponUniqueName, setWeaponUniqueName] = useState(
+    () => initial?.sourceWeaponUniqueName ?? defaultWeapon?.uniqueName ?? "",
+  );
+  const [weaponQuery, setWeaponQuery] = useState(
+    () => initial?.sourceWeaponName ?? defaultWeapon?.name ?? "",
+  );
   const [weaponPickerOpen, setWeaponPickerOpen] = useState(false);
-  const [name, setName] = useState("");
-  const [nameDirty, setNameDirty] = useState(false);
-  const [drain, setDrain] = useState(16);
-  const [polarity, setPolarity] = useState("");
+  const [customName, setCustomName] = useState<string | null>(() => (initial ? initial.name : null));
+  const [drain, setDrain] = useState(() => initial?.drain ?? 16);
+  const [polarity, setPolarity] = useState(() => initial?.polarity ?? "");
   const [polarityPickerOpen, setPolarityPickerOpen] = useState(false);
-  const [stats, setStats] = useState<CustomRivenStatValue[]>([
-    { stat: "damage", value: 0 },
-    { stat: "criticalChance", value: 0 },
-  ]);
-  const [statQueries, setStatQueries] = useState(["Damage", "Critical Chance"]);
+  const [stats, setStats] = useState<CustomRivenStatValue[]>(() =>
+    initialStats
+      ? initialStats.map((stat) => ({ ...stat, stat: getCustomRivenStatDef(stat.stat)?.key ?? stat.stat }))
+      : [{ stat: "damage", value: 0 }, { stat: "criticalChance", value: 0 }],
+  );
+  const [statQueries, setStatQueries] = useState<string[]>(() =>
+    initialStats
+      ? initialStats.map((stat) => getCustomRivenStatDef(stat.stat)?.label ?? stat.stat)
+      : ["Damage", "Critical Chance"],
+  );
   const [openStatPickerIndex, setOpenStatPickerIndex] = useState<number | null>(null);
-  const [statSigns, setStatSigns] = useState<Array<1 | -1>>([1, 1]);
-  const initialId = initial?.id ?? null;
-  const initialUpdatedAtIso = initial?.updatedAtIso ?? null;
-  const defaultWeaponUniqueName = eligibleWeapons[0]?.uniqueName ?? "";
+  const [statSigns, setStatSigns] = useState<Array<1 | -1>>(() =>
+    (initialStats ? initialStats.map((stat) => (stat.value < 0 ? -1 : 1)) : [1, 1]) as Array<1 | -1>,
+  );
   const weaponPickerRef = useRef<HTMLDivElement | null>(null);
   const polarityPickerRef = useRef<HTMLDivElement | null>(null);
   const statPickerRefs = useRef<Array<HTMLDivElement | null>>([]);
 
-  useEffect(() => {
-    if (!open) return;
-    if (initial) {
-      setWeaponUniqueName(initial.sourceWeaponUniqueName);
-      setWeaponQuery(initial.sourceWeaponName);
-      setWeaponPickerOpen(false);
-      setPolarityPickerOpen(false);
-      setName(initial.name);
-      setNameDirty(true);
-      setDrain(initial.drain);
-      setPolarity(initial.polarity);
-      setStats(
-        initial.stats.length > 0
-          ? normalizeCustomRivenStats(initial).map((stat) => ({ ...stat, stat: getCustomRivenStatDef(stat.stat)?.key ?? stat.stat }))
-          : [{ stat: "damage", value: 0 }, { stat: "criticalChance", value: 0 }],
-      );
-      setStatQueries(
-        initial.stats.length > 0
-          ? normalizeCustomRivenStats(initial).map((stat) => getCustomRivenStatDef(stat.stat)?.label ?? stat.stat)
-          : ["Damage", "Critical Chance"],
-      );
-      setOpenStatPickerIndex(null);
-      setStatSigns(
-        (initial.stats.length > 0
-          ? normalizeCustomRivenStats(initial).map((stat) => (stat.value < 0 ? -1 : 1))
-          : [1, 1]) as Array<1 | -1>,
-      );
-      return;
-    }
-    setWeaponUniqueName(defaultWeaponUniqueName);
-    setWeaponQuery(eligibleWeapons.find((weapon) => weapon.uniqueName === defaultWeaponUniqueName)?.name ?? "");
-    setWeaponPickerOpen(false);
-    setPolarityPickerOpen(false);
-    setNameDirty(false);
-    setName("");
-    setDrain(16);
-    setPolarity("");
-    setStats([
-      { stat: "damage", value: 0 },
-      { stat: "criticalChance", value: 0 },
-    ]);
-    setStatQueries(["Damage", "Critical Chance"]);
-    setOpenStatPickerIndex(null);
-    setStatSigns([1, 1]);
-  }, [open, initialId, initialUpdatedAtIso, defaultWeaponUniqueName, eligibleWeapons]);
-
-  const selectedWeapon = eligibleWeapons.find((weapon) => weapon.uniqueName === weaponUniqueName) ?? null;
+  const selectedWeapon = useMemo(
+    () => eligibleWeapons.find((weapon) => weapon.uniqueName === weaponUniqueName) ?? null,
+    [eligibleWeapons, weaponUniqueName],
+  );
   const filteredWeapons = useMemo(() => {
     const query = weaponQuery.trim().toLowerCase();
     if (!query) return eligibleWeapons.slice(0, 40);
@@ -1487,32 +1466,34 @@ function CustomRivenModal({
     return direct.slice(0, 40);
   }, [eligibleWeapons, weaponQuery]);
   const availableStats = getCustomRivenStatDefsForWeapon(selectedWeapon);
+  const selectedWeaponName = selectedWeapon?.name ?? "";
   const generatedName = useMemo(
-    () => (selectedWeapon ? generateCustomRivenName(selectedWeapon.name, stats) : ""),
-    [selectedWeapon, stats],
+    () => (selectedWeaponName ? generateCustomRivenName(selectedWeaponName, stats) : ""),
+    [selectedWeaponName, stats],
   );
-  const saveDisabled = !selectedWeapon || !name.trim() || stats.filter((stat) => stat.value !== 0).length === 0;
+  const effectiveName = customName !== null ? customName : generatedName;
+  const saveDisabled = !selectedWeapon || !effectiveName.trim() || stats.filter((stat) => stat.value !== 0).length === 0;
 
   useEffect(() => {
-    if (!open || !weaponPickerOpen) return;
+    if (!weaponPickerOpen) return;
     function handlePointerDown(event: MouseEvent) {
       if (!weaponPickerRef.current?.contains(event.target as Node)) setWeaponPickerOpen(false);
     }
     document.addEventListener("mousedown", handlePointerDown);
     return () => document.removeEventListener("mousedown", handlePointerDown);
-  }, [open, weaponPickerOpen]);
+  }, [weaponPickerOpen]);
 
   useEffect(() => {
-    if (!open || !polarityPickerOpen) return;
+    if (!polarityPickerOpen) return;
     function handlePointerDown(event: MouseEvent) {
       if (!polarityPickerRef.current?.contains(event.target as Node)) setPolarityPickerOpen(false);
     }
     document.addEventListener("mousedown", handlePointerDown);
     return () => document.removeEventListener("mousedown", handlePointerDown);
-  }, [open, polarityPickerOpen]);
+  }, [polarityPickerOpen]);
 
   useEffect(() => {
-    if (!open || openStatPickerIndex === null) return;
+    if (openStatPickerIndex === null) return;
     const activeIndex = openStatPickerIndex;
     function handlePointerDown(event: MouseEvent) {
       const activeRef = statPickerRefs.current[activeIndex];
@@ -1520,12 +1501,7 @@ function CustomRivenModal({
     }
     document.addEventListener("mousedown", handlePointerDown);
     return () => document.removeEventListener("mousedown", handlePointerDown);
-  }, [open, openStatPickerIndex]);
-
-  useEffect(() => {
-    if (!open || nameDirty || !generatedName || name === generatedName) return;
-    setName(generatedName);
-  }, [generatedName, name, nameDirty, open]);
+  }, [openStatPickerIndex]);
 
   function updateStat(index: number, next: Partial<CustomRivenStatValue>) {
     setStats((prev) =>
@@ -1577,11 +1553,11 @@ function CustomRivenModal({
   }
 
   function handleSave() {
-    if (!selectedWeapon || !name.trim()) return;
+    if (!selectedWeapon || !effectiveName.trim()) return;
     const now = new Date().toISOString();
     onSave({
       id: initial?.id ?? makeRivenId(),
-      name: name.trim(),
+      name: effectiveName.trim(),
       sourceWeaponUniqueName: selectedWeapon.uniqueName,
       sourceWeaponName: selectedWeapon.name,
       sourceWeaponDisposition: CURRENT_RIVEN_STAT_MULTIPLIER,
@@ -1603,8 +1579,6 @@ function CustomRivenModal({
 
   const selectedPolarity = POLARITIES.find((entry) => entry.key === polarity) ?? null;
   const selectedPolarityIcon = selectedPolarity ? polImg(selectedPolarity.ap) : null;
-
-  if (!open) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
@@ -1671,20 +1645,14 @@ function CustomRivenModal({
               <div className="flex gap-2">
                 <input
                   type="text"
-                  value={name}
-                  onChange={(e) => {
-                    setName(e.target.value);
-                    setNameDirty(true);
-                  }}
+                  value={effectiveName}
+                  onChange={(e) => setCustomName(e.target.value)}
                   placeholder={selectedWeapon ? generatedName || `${selectedWeapon.name} Crita-Visiata` : "Weapon Prefix-CoreSuffix"}
                   className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-600"
                 />
                 <button
                   type="button"
-                  onClick={() => {
-                    setName(generatedName);
-                    setNameDirty(false);
-                  }}
+                  onClick={() => setCustomName(null)}
                   disabled={!generatedName}
                   className="shrink-0 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-[11px] text-slate-300 hover:text-slate-100 disabled:opacity-40"
                 >
@@ -1885,9 +1853,9 @@ function CustomRivenModal({
             </div>
             <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-3">
               <div className="text-[10px] uppercase tracking-wide text-slate-500">Preview</div>
-              <div className="mt-2 text-sm font-semibold text-slate-100">{name.trim() || "Unnamed Riven"}</div>
+              <div className="mt-2 text-sm font-semibold text-slate-100">{effectiveName.trim() || "Unnamed Riven"}</div>
               <div className="mt-1 text-[11px] text-slate-500">{selectedWeapon?.name ?? "Select a weapon"}</div>
-              {generatedName && generatedName !== name.trim() && (
+              {generatedName && generatedName !== effectiveName.trim() && (
                 <div className="mt-1 text-[11px] text-slate-500">Suggested: {generatedName}</div>
               )}
               <div className="mt-2 text-[11px] leading-relaxed text-slate-300">

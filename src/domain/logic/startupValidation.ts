@@ -86,8 +86,9 @@ function validateSources(issues: ValidationIssue[]): void {
     const seen = new Set<string>();
 
     for (const s of SOURCE_CATALOG ?? []) {
-        const id = String((s as any)?.id ?? "").trim();
-        const label = String((s as any)?.label ?? "").trim();
+        const source = s && typeof s === "object" ? s : {};
+        const id = String("id" in source ? source.id ?? "" : "").trim();
+        const label = String("label" in source ? source.label ?? "" : "").trim();
 
         if (!id) {
             issues.push(issue("SOURCE_ID_INVALID", "error", "Source has missing id."));
@@ -142,10 +143,11 @@ async function validateStarChart(issues: ValidationIssue[]): Promise<void> {
     const nodeIds = new Set<string>();
 
     for (const p of data.planets) {
-        const id = String((p as any)?.id ?? "").trim();
-        const name = String((p as any)?.name ?? "").trim();
-        const kind = String((p as any)?.kind ?? "").trim();
-        const sortOrder = (p as any)?.sortOrder;
+        const planet = p && typeof p === "object" ? p : {};
+        const id = String("id" in planet ? planet.id ?? "" : "").trim();
+        const name = String("name" in planet ? planet.name ?? "" : "").trim();
+        const kind = String("kind" in planet ? planet.kind ?? "" : "").trim();
+        const sortOrder = "sortOrder" in planet ? planet.sortOrder : undefined;
 
         if (!id || id.includes(" ")) {
             issues.push(issue("STAR_CHART_PLANET_INVALID", "error", `Planet has invalid id: ${id || "(missing)"}`));
@@ -172,11 +174,12 @@ async function validateStarChart(issues: ValidationIssue[]): Promise<void> {
     }
 
     for (const n of data.nodes) {
-        const id = String((n as any)?.id ?? "").trim();
-        const planetId = String((n as any)?.planetId ?? "").trim();
-        const name = String((n as any)?.name ?? "").trim();
-        const nodeType = String((n as any)?.nodeType ?? "").trim();
-        const edges = (n as any)?.edges;
+        const node = n && typeof n === "object" ? n : {};
+        const id = String("id" in node ? node.id ?? "" : "").trim();
+        const planetId = String("planetId" in node ? node.planetId ?? "" : "").trim();
+        const name = String("name" in node ? node.name ?? "" : "").trim();
+        const nodeType = String("nodeType" in node ? node.nodeType ?? "" : "").trim();
+        const edges = "edges" in node ? node.edges : undefined;
 
         if (!id || id.includes(" ")) {
             issues.push(issue("STAR_CHART_NODE_INVALID", "error", `Node has invalid id: ${id || "(missing)"}`));
@@ -209,8 +212,9 @@ async function validateStarChart(issues: ValidationIssue[]): Promise<void> {
 
     // Edge validation: broken edge references are warnings (data defects, not structural failures).
     for (const n of data.nodes) {
-        const id = String((n as any)?.id ?? "").trim();
-        const edges = (n as any)?.edges;
+        const node = n && typeof n === "object" ? n : {};
+        const id = String("id" in node ? node.id ?? "" : "").trim();
+        const edges = "edges" in node ? node.edges : undefined;
 
         if (!Array.isArray(edges)) continue;
 
@@ -232,12 +236,13 @@ async function validateStarChart(issues: ValidationIssue[]): Promise<void> {
 
     // Junction-as-node validation
     for (const n of data.nodes) {
-        const id = String((n as any)?.id ?? "").trim();
-        const nodeType = String((n as any)?.nodeType ?? "").trim();
+        const node = n && typeof n === "object" ? n : {};
+        const id = String("id" in node ? node.id ?? "" : "").trim();
+        const nodeType = String("nodeType" in node ? node.nodeType ?? "" : "").trim();
 
         if (nodeType !== "junction") continue;
 
-        const unlocksPlanetId = String((n as any)?.unlocksPlanetId ?? "").trim();
+        const unlocksPlanetId = String("unlocksPlanetId" in node ? node.unlocksPlanetId ?? "" : "").trim();
         const prereqId = id.replace(/^node:/, "");
         const prereqDef = PREREQ_REGISTRY.find((def) => def.id === prereqId);
 
@@ -275,7 +280,7 @@ async function validateStarChart(issues: ValidationIssue[]): Promise<void> {
             }
         }
 
-        if ((n as any)?.prereqIds !== undefined) {
+        if ("prereqIds" in node && node.prereqIds !== undefined) {
             issues.push(issue(
                 "STAR_CHART_JUNCTION_NODE_INVALID",
                 "error",

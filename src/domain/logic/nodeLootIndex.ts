@@ -19,19 +19,18 @@ function buildLootIndex(): LootIndex {
     const bySourceId: Record<string, NodeLootItem[]> = Object.create(null);
 
     const acqByCatalogId = deriveDropDataAcquisitionByCatalogId();
-    const recordsById: Record<string, any> = (FULL_CATALOG as any)?.recordsById ?? {};
+    const recordsById = FULL_CATALOG.recordsById;
 
     for (const [catalogId, def] of Object.entries(acqByCatalogId)) {
-        const sources = Array.isArray((def as any)?.sources) ? (def as any).sources : [];
+        const sources = def && typeof def === "object" && "sources" in def && Array.isArray(def.sources)
+            ? def.sources : [];
         if (sources.length === 0) continue;
 
-        const rec = recordsById[catalogId];
+        const rec = recordsById[catalogId as keyof typeof recordsById];
         const name =
             typeof rec?.displayName === "string"
                 ? rec.displayName
-                : typeof rec?.name === "string"
-                    ? rec.name
-                    : String(catalogId);
+                : String(catalogId);
 
         const item: NodeLootItem = { catalogId: String(catalogId), name: String(name) };
 

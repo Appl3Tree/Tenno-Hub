@@ -1,5 +1,6 @@
 import { FULL_CATALOG } from "../../domain/catalog/loadFullCatalog";
 import type { AcquisitionDef } from "./acquisitionFromSources";
+import { getRawLotusPath } from "./catalogRecordUtils";
 
 const FATHER_WEAPON_BLUEPRINTS = new Set([
     "/Lotus/Types/Recipes/Weapons/ThanotechPistolBlueprint",
@@ -12,10 +13,10 @@ function safeString(value: unknown): string | null {
 
 export function deriveDeimosWeaponBlueprintFamilyAcquisitionByCatalogId(): Record<string, AcquisitionDef> {
     const out: Record<string, AcquisitionDef> = Object.create(null);
-    const recordsById: Record<string, any> = (FULL_CATALOG as any).recordsById ?? {};
+    const recordsById = FULL_CATALOG.recordsById;
 
     for (const [catalogId, rec] of Object.entries(recordsById)) {
-        const path = safeString(rec?.path) ?? safeString(rec?.raw?.rawLotus?.path);
+        const path = safeString(rec?.path) ?? getRawLotusPath(rec.raw);
         if (!path || !FATHER_WEAPON_BLUEPRINTS.has(path)) continue;
 
         out[catalogId] = { sources: ["data:vendor/deimos/father"] };

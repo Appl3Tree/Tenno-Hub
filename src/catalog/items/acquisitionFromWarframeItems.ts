@@ -1,8 +1,8 @@
 // ===== FILE: src/catalog/items/acquisitionFromWarframeItems.ts =====
 // src/catalog/items/acquisitionFromWarframeItems.ts
 
-import type { CatalogId } from "../../domain/catalog/loadFullCatalog";
-import { FULL_CATALOG } from "../../domain/catalog/loadFullCatalog";
+import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
+import { readField } from "./catalogRecordUtils";
 import type { AcquisitionDef } from "./acquisitionFromSources";
 import { canonicalizeWfItemsLocation } from "../sources/wfItemsLocCanonical";
 
@@ -435,14 +435,14 @@ function collectDropSourcesFromAllJson(): DropSourcesIndex {
     return { byUniqueName, byDropTypeName: finalizedDropTypeName };
 }
 
-function isBlueprintLikeRecord(catalogId: string, rec: any): boolean {
+function isBlueprintLikeRecord(catalogId: string, rec: { displayName?: unknown; name?: unknown }): boolean {
     const displayName = normalizeSpaces(String(rec?.displayName ?? rec?.name ?? ""));
     return catalogId.includes("Blueprint") || displayName.toLowerCase().endsWith(" blueprint");
 }
 
 function buildBlueprintAliasIndex(): Record<string, string[]> {
     const aliases = new Map<string, Set<string>>();
-    const recordsById: Record<string, any> = (FULL_CATALOG as any).recordsById ?? {};
+    const recordsById = FULL_CATALOG.recordsById;
 
     function addAlias(aliasRaw: string, catalogId: string): void {
         const alias = normalizeSpaces(aliasRaw);
@@ -459,16 +459,15 @@ function buildBlueprintAliasIndex(): Record<string, string[]> {
         if (!isBlueprintLikeRecord(catalogId, rec)) continue;
 
         addAlias(String(rec?.displayName ?? ""), catalogId);
-        addAlias(String(rec?.name ?? ""), catalogId);
+        addAlias(String(readField(rec, "name") ?? ""), catalogId);
 
-        const resultItemType = typeof rec?.raw?.rawLotus?.data?.resultItemType === "string"
-            ? rec.raw.rawLotus.data.resultItemType
-            : null;
+        const resultItemTypeVal = readField(readField(readField(rec?.raw, "rawLotus"), "data"), "resultItemType");
+        const resultItemType = typeof resultItemTypeVal === "string" ? resultItemTypeVal : null;
         if (!resultItemType) continue;
 
-        const resultCatalogId = `items:${resultItemType}`;
+        const resultCatalogId = `items:${resultItemType}` as CatalogId;
         const resultRec = recordsById[resultCatalogId];
-        const resultDisplayName = normalizeSpaces(String(resultRec?.displayName ?? resultRec?.name ?? ""));
+        const resultDisplayName = normalizeSpaces(String(resultRec?.displayName ?? readField(resultRec, "name") ?? ""));
         if (!resultDisplayName || resultDisplayName.startsWith("/Lotus/")) continue;
 
         addAlias(
@@ -732,14 +731,11 @@ function collectReferencedRecipeIds(value: unknown, maxNodes: number): Set<strin
 }
 
 function propagateSourcesToRecipes(out: Record<string, AcquisitionDef>): void {
-    const recordsById: Record<string, any> = (FULL_CATALOG as any).recordsById ?? {};
-    const allIds = Object.keys(recordsById);
-
+    const recordsById = FULL_CATALOG.recordsById;
     // Build recipeId -> parentIds[] where parent references recipeId somewhere in its record object.
     const recipeToParents = new Map<string, Set<string>>();
 
-    for (const parentId of allIds) {
-        const rec = recordsById[parentId];
+    for (const [parentId, rec] of Object.entries(recordsById)) {
         if (!rec) continue;
 
         // IMPORTANT: bounded traversal per record to avoid pathological blowups.

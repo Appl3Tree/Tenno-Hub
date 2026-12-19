@@ -47,10 +47,19 @@ function normalizeRankLabel(value: string): string {
     return normalize(String(value ?? "").replace(/^rank\s*\d+\s*[:\-\u00a0 ]\s*/i, ""));
 }
 
+function getSyndicatesRoot(raw: unknown): Record<string, unknown> | null {
+    if (!raw || typeof raw !== "object") return null;
+    const obj = raw as Record<string, unknown>;
+    const inner = obj.syndicates ?? obj;
+    return inner && typeof inner === "object" && !Array.isArray(inner)
+        ? (inner as Record<string, unknown>)
+        : null;
+}
+
 const SYNDICATE_RANK_ORDER = (() => {
     const out = new Map<string, number>();
-    const root = (syndicatesJson as any)?.syndicates ?? (syndicatesJson as any);
-    if (!root || typeof root !== "object") return out;
+    const root = getSyndicatesRoot(syndicatesJson);
+    if (!root) return out;
 
     for (const [vendorName, entries] of Object.entries(root as Record<string, unknown>)) {
         if (!Array.isArray(entries)) continue;
@@ -73,8 +82,8 @@ const SYNDICATE_RANK_ORDER = (() => {
 
 const SYNDICATE_VENDOR_PRICE_BY_ITEM_AND_PLACE = (() => {
     const out = new Map<string, number>();
-    const root = (syndicatesJson as any)?.syndicates ?? (syndicatesJson as any);
-    if (!root || typeof root !== "object") return out;
+    const root = getSyndicatesRoot(syndicatesJson);
+    if (!root) return out;
 
     for (const entries of Object.values(root as Record<string, unknown>)) {
         if (!Array.isArray(entries)) continue;
@@ -92,8 +101,8 @@ const SYNDICATE_VENDOR_PRICE_BY_ITEM_AND_PLACE = (() => {
 
 const SYNDICATE_VENDOR_OFFERS_BY_ITEM = (() => {
     const out = new Map<string, VendorOfferMatch[]>();
-    const root = (syndicatesJson as any)?.syndicates ?? (syndicatesJson as any);
-    if (!root || typeof root !== "object") return out;
+    const root = getSyndicatesRoot(syndicatesJson);
+    if (!root) return out;
 
     for (const [vendorName, entries] of Object.entries(root as Record<string, unknown>)) {
         if (!Array.isArray(entries)) continue;

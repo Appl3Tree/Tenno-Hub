@@ -2,6 +2,7 @@
 // src/catalog/items/acquisitionFromRecipeBuckets.ts
 
 import { FULL_CATALOG } from "../../domain/catalog/loadFullCatalog";
+import { readField } from "./catalogRecordUtils";
 
 export type AcquisitionDef = {
     sources: string[];
@@ -15,12 +16,15 @@ function safeString(v: unknown): string {
     return typeof v === "string" ? v : "";
 }
 
-function getRegularPrice(rec: any): number | null {
+function getRegularPrice(rec: unknown): number | null {
+    const raw = readField(rec, "raw");
+    const rawData = readField(raw, "data");
+    const lotusData = readField(readField(raw, "rawLotus"), "data");
     const candidates = [
-        rec?.raw?.data?.RegularPrice,
-        rec?.raw?.rawLotus?.data?.RegularPrice,
-        rec?.raw?.data?.regularPrice,
-        rec?.raw?.rawLotus?.data?.regularPrice,
+        readField(rawData, "RegularPrice"),
+        readField(lotusData, "RegularPrice"),
+        readField(rawData, "regularPrice"),
+        readField(lotusData, "regularPrice"),
     ];
 
     for (const value of candidates) {
@@ -34,12 +38,12 @@ function isRecipeCatalogId(catalogId: string): boolean {
     return catalogId.includes(":/Lotus/Types/Recipes/");
 }
 
-function isBlueprintCatalogIdOrName(catalogId: string, rec: any): boolean {
+function isBlueprintCatalogIdOrName(catalogId: string, rec: unknown): boolean {
     // Primary: Lotus path token convention
     if (catalogId.includes("Blueprint")) return true;
 
     // Secondary: display name convention
-    const name = safeString(rec?.displayName) || safeString(rec?.name);
+    const name = safeString(readField(rec, "displayName")) || safeString(readField(rec, "name"));
     if (name.toLowerCase().endsWith(" blueprint")) return true;
 
     return false;
@@ -56,20 +60,16 @@ function isBlueprintCatalogIdOrName(catalogId: string, rec: any): boolean {
 export function deriveRecipeBucketAcquisitionByCatalogId(): Record<string, AcquisitionDef> {
     const out: Record<string, AcquisitionDef> = {};
 
-    const recordsById: Record<string, any> = (FULL_CATALOG as any).recordsById ?? {};
-    const allIds = Object.keys(recordsById);
+    const recordsById = FULL_CATALOG.recordsById;
 
-    for (const id of allIds) {
-        const catalogId = String(id);
+    for (const [catalogId, rec] of Object.entries(recordsById)) {
         if (!isRecipeCatalogId(catalogId)) continue;
-
-        const rec: any = recordsById[catalogId] ?? null;
         if (!rec) continue;
 
         // Only bucket true blueprint-like entries.
         if (!isBlueprintCatalogIdOrName(catalogId, rec)) continue;
 
-        const displayName = safeString(rec?.displayName) || safeString(rec?.name);
+        const displayName = safeString(rec.displayName) || safeString(readField(rec, "name"));
         if (/^Tenet .* Blueprint$/i.test(displayName)) {
             out[catalogId] = { sources: [TENET_WEAPONS] };
             continue;

@@ -24,7 +24,7 @@ export function makeDefaultResetChecklistState(now = new Date()): ResetChecklist
     };
 }
 
-export function ensureResetChecklistState(state: any): void {
+export function ensureResetChecklistState(state: UserStateV2): void {
     const fallback = makeDefaultResetChecklistState();
 
     if (!state || typeof state !== "object") return;
@@ -34,7 +34,7 @@ export function ensureResetChecklistState(state: any): void {
         return;
     }
 
-    const raw = state.resetChecklist;
+    const raw = state.resetChecklist as unknown as Record<string, unknown>;
 
     state.resetChecklist = {
         primaryDailyResetKey:

@@ -1,5 +1,5 @@
 // src/pages/relics/RelicFarming.tsx
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { getAllRelics, getRelicByKey, type RelicEntry } from "../../domain/catalog/relicCatalog";
 import { RelicRewardName } from "./RelicRewardName";
 import { getRelicAvailabilityStatus, type RelicAvailabilityStatus } from "../../domain/catalog/relicAvailability";
@@ -11,8 +11,8 @@ import missionRewardsRaw from "../../../external/warframe-drop-data/raw/missionR
 // missionRewardsRaw has a single outer key "missionRewards" before the planet map.
 const _missionTypeByGroupKey = new Map<string, string>();
 {
-    const missionRewardsData = (missionRewardsRaw as any).missionRewards as
-        Record<string, Record<string, { gameMode?: string }>>;
+    const missionRewardsDocument = missionRewardsRaw as unknown as { missionRewards?: Record<string, Record<string, { gameMode?: string }>> };
+    const missionRewardsData = missionRewardsDocument.missionRewards ?? {};
     for (const [planet, nodes] of Object.entries(missionRewardsData ?? {})) {
         for (const [node, data] of Object.entries(nodes)) {
             if (data?.gameMode) {
@@ -366,7 +366,11 @@ interface RelicFarmingProps {
 export default function RelicFarming({ selectedKeys, setSelectedKeys }: RelicFarmingProps) {
     const worldState = useWorldStateData();
     const vaultTrader = worldState?.vaultTrader ?? null;
-    const now = Date.now();
+    const [now, setNow] = useState(() => Date.now());
+    useEffect(() => {
+        const timer = window.setInterval(() => setNow(Date.now()), 30_000);
+        return () => window.clearInterval(timer);
+    }, []);
     const activeFissures = (worldState?.fissures ?? [])
         .filter((fissure) => isWorldStateEntryActive(fissure, now))
         .sort((a, b) => a.tierNum - b.tierNum || Date.parse(a.expiry) - Date.parse(b.expiry));

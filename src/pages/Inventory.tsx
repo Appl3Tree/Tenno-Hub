@@ -12,23 +12,7 @@ import { ItemAcquisitionMethods } from "../components/acquisition/ItemAcquisitio
 import { describeAcquisitionPrerequisite } from "../components/acquisition/acquisitionPresentation";
 import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
 import { getAcquisitionByCatalogId } from "../catalog/items/itemAcquisition";
-import { SOURCE_INDEX } from "../catalog/sources/sourceCatalog";
-import { formatSourceDisplayLabel } from "../utils/sourceLabels";
-import ALL_RAW from "../data/_generated/warframe-items-all-lean.auto.json";
-import ITEM_DROPS_DERIVED from "../data/_generated/item-drops-derived.byUniqueName.auto.json";
-import missionRewardsJson from "../../external/warframe-drop-data/raw/missionRewards.json";
-import resourceByAvatarJson from "../../external/warframe-drop-data/raw/resourceByAvatar.json";
-import additionalItemByAvatarJson from "../../external/warframe-drop-data/raw/additionalItemByAvatar.json";
-import miscItemsJson from "../../external/warframe-drop-data/raw/miscItems.json";
-import solarisBountyRewardsJson from "../../external/warframe-drop-data/raw/solarisBountyRewards.json";
-import cetusBountyRewardsJson from "../../external/warframe-drop-data/raw/cetusBountyRewards.json";
-import deimosRewardsJson from "../../external/warframe-drop-data/raw/deimosRewards.json";
-import entratiLabRewardsJson from "../../external/warframe-drop-data/raw/entratiLabRewards.json";
-import hexRewardsJson from "../../external/warframe-drop-data/raw/hexRewards.json";
-import zarimanRewardsJson from "../../external/warframe-drop-data/raw/zarimanRewards.json";
-import { getRelicByKey } from "../domain/catalog/relicCatalog";
 import { getPrimeAvailabilityStatus } from "../domain/catalog/vaultedItems";
-import { getRelicAvailabilityStatus } from "../domain/catalog/relicAvailability";
 import { useWorldStateData } from "../lib/useWorldStateData";
 import { WorkspaceAction, WorkspaceHero, WorkspacePillButton, WorkspaceSection, WorkspaceSegmentedButton, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
 import {
@@ -55,23 +39,35 @@ import {
 import { useCollectionVirtualWindow } from "../components/collection/useCollectionVirtualWindow";
 import { getAllWikiBlueprintReferencedCatalogIds, getWikiBlueprintRequirements } from "../catalog/items/wikiBlueprintRequirements";
 import { getEntityImageUrl } from "../utils/entityImage";
-import { getSyndicateVendorOffer, getSyndicateVendorPrice, parseSyndicateVendorLabel } from "../catalog/sources/syndicateVendorPricing";
 import { buildCatalogSharedRequirementPlan, createCatalogSourceAccessEvaluator, getWfcdRequirementRecipes } from "../domain/logic/sharedRequirementCatalog";
-import { getManualReleaseDateFallback, withManualReleaseDateFallback } from "../catalog/items/manualReleaseDates";
+import { getManualReleaseDateFallback } from "../catalog/items/manualReleaseDates";
+import { normalize } from "./inventory/inventoryHelpers";
 import {
-  classifySourceFamilyFromCatalog,
-  classifySourceFamilyFromDropLocation,
-  extractInlinePriceMeta,
-  type SourceFamily,
-  type GroupedSourceBadge,
-  type GroupedSourceEntry,
-} from "../components/sources/GroupedSourceList";
+  ALL_BY_UNIQUE,
+  buildInventorySourceEntries,
+  getAllEntry,
+  isStarChartCollectionSource,
+  resolveComponentDrops,
+} from "./inventory/inventorySourceHelpers";
 
 const _statusImgs = import.meta.glob<string>("../assets/statuses/*.png", { eager: true, import: "default" });
 const STATUS_IMG_INV: Record<string, string> = {};
 for (const [p, url] of Object.entries(_statusImgs)) {
   const name = p.split("/").pop()!.replace(".png", "").toLowerCase();
   STATUS_IMG_INV[name] = url;
+}
+
+type FullCatalogRecord = (typeof FULL_CATALOG.recordsById)[CatalogId];
+
+function asRecord(value: unknown): Record<string, unknown> | null {
+  return value && typeof value === "object" && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : null;
+}
+
+function readRawField(value: unknown, key: string): unknown {
+  const rec = asRecord(value);
+  return rec ? rec[key] : undefined;
 }
 
 const EXCLUDED_INVENTORY_PATHS = new Set<string>([
@@ -85,681 +81,6 @@ const EXCLUDED_INVENTORY_PATHS = new Set<string>([
   "/Lotus/Types/Items/Research/DataMassPlus",
   "/Lotus/Types/Items/Research/DojoColors/GenericDojoColorPigment",
 ]);
-
-// ── Steel Path drop annotation ────────────────────────────────────────────────
-// Builds a lookup: (planet/baseNode/rotation, roundedChance) → true
-// when that chance value comes from an (Extra) / Steel Path node in missionRewards.json.
-// Used to annotate warframe-items drop location strings that cannot distinguish
-// Normal vs Steel Path on their own.
-const STEEL_PATH_DROP_CHANCES: Map<string, Set<number>> = (() => {
-  const out = new Map<string, Set<number>>();
-  const root: any = (missionRewardsJson as any)?.missionRewards ?? missionRewardsJson;
-  if (!root || typeof root !== "object") return out;
-
-  for (const [planetName, planetObj] of Object.entries(root as Record<string, any>)) {
-    if (!planetObj || typeof planetObj !== "object") continue;
-    for (const [nodeName, nodeObj] of Object.entries(planetObj as Record<string, any>)) {
-      if (!/\(Extra\)\s*$/i.test(String(nodeName))) continue; // only Steel Path nodes
-      const rewards = (nodeObj as any)?.rewards;
-      if (!rewards || typeof rewards !== "object") continue;
-
-      // Strip "(Extra)" to get the base node name for matching against location strings.
-      const baseNode = String(nodeName).replace(/\s*\(Extra\)\s*$/i, "").trim().toLowerCase();
-      const planet = String(planetName).toLowerCase();
-
-      for (const [rotLetter, entries] of Object.entries(rewards as Record<string, any>)) {
-        if (!Array.isArray(entries)) continue;
-        const rotation = String(rotLetter).toLowerCase();
-        const key = `${planet}/${baseNode}/${rotation}`;
-        for (const entry of entries) {
-          const chance = typeof (entry as any).chance === "number" ? (entry as any).chance : 0;
-          if (chance <= 0) continue;
-          // missionRewards chance is in %, multiply by 100 to get same scale as Math.round(wfChance * 10000)
-          const rounded = Math.round(chance * 100);
-          if (!out.has(key)) out.set(key, new Set());
-          out.get(key)!.add(rounded);
-        }
-      }
-    }
-  }
-  return out;
-})();
-
-/** Returns true when a warframe-items drop entry corresponds to a Steel Path node. */
-function isSteelPathDrop(drop: { location: string; chance: number }): boolean {
-  const loc = String(drop.location ?? "");
-  // Parse "Planet/Base Node (GameMode), Rotation X" → just take up to the first "("
-  const beforeParen = loc.split("(")[0].trim();
-  const parts = beforeParen.split("/").map(s => s.trim().toLowerCase()).filter(Boolean);
-  if (parts.length < 2) return false;
-
-  const planet = parts[0];
-  const node = parts.slice(1).join("/");
-
-  const rotMatch = loc.match(/\bRotation\s+([ABC])\b/i);
-  if (!rotMatch) return false;
-  const rotation = rotMatch[1].toLowerCase();
-
-  const key = `${planet}/${node}/${rotation}`;
-  const roundedChance = Math.round(drop.chance * 10000);
-  return STEEL_PATH_DROP_CHANCES.get(key)?.has(roundedChance) ?? false;
-}
-
-function isStarChartCollectionSource(sourceId: string): boolean {
-  return (
-    sourceId.startsWith("data:drop:node:") ||
-    sourceId.startsWith("data:missionreward/") ||
-    sourceId.startsWith("data:cache:")
-  );
-}
-
-type InventorySourceDrop = {
-  chance: number;
-  location: string;
-  rarity: string;
-  type?: string;
-};
-
-export function normalizeCacheKey(value: string): string | null {
-  const normalized = String(value ?? "").trim();
-  if (!normalized) return null;
-
-  const dropMatch = normalized.match(/^([^/]+)\/([^,(]+)\s+\(Caches\)/i);
-  if (dropMatch) {
-    return `cache:${dropMatch[1].trim().toLowerCase()}/${dropMatch[2].trim().toLowerCase()}`;
-  }
-
-  const labelMatch = normalized.match(/^Caches:\s+(.+?)\s*(?:\/|-)\s*(.+)$/i);
-  if (labelMatch) {
-    return `cache:${labelMatch[1].trim().toLowerCase()}/${labelMatch[2].trim().toLowerCase()}`;
-  }
-
-  const nodeLikeLabelMatch = normalized.match(/^(.+?)\s+-\s+(.+?)\s+\(Caches\)(?:\s+\(Caches\))?$/i);
-  if (nodeLikeLabelMatch) {
-    return `cache:${nodeLikeLabelMatch[1].trim().toLowerCase()}/${nodeLikeLabelMatch[2].trim().toLowerCase()}`;
-  }
-
-  return null;
-}
-
-function normalizeEnemyKey(value: string): string | null {
-  const normalized = String(value ?? "").trim();
-  if (!normalized) return null;
-
-  const prefixedMatch = normalized.match(
-    /^(?:Enemy(?:\s+Item)?\s+Drop|Resource\s+Drop\s+\(Avatar\)|Additional\s+Drop\s+\(Avatar\)|Enemy|Avatar\s+Drop):\s+(.+)$/i,
-  );
-  const enemyName = prefixedMatch?.[1]?.trim() ?? normalized;
-  if (!enemyName) return null;
-
-  return `enemy:${enemyName.toLowerCase()}`;
-}
-
-type NormalizedMissionNode = {
-  nodeKey: string;
-  rotation?: string;
-  isCacheNode: boolean;
-  title?: string;
-};
-
-type ParsedMissionLabel = {
-  planet: string;
-  node: string;
-  rotation?: string;
-  isCacheNode: boolean;
-  title: string;
-};
-
-function rememberRicherMissionTitle(store: Map<string, string>, nodeKey: string, candidate?: string) {
-  const normalizedNodeKey = String(nodeKey ?? "").trim();
-  const normalizedCandidate = String(candidate ?? "").trim();
-  if (!normalizedNodeKey || !normalizedCandidate) return;
-
-  const current = store.get(normalizedNodeKey);
-  if (!current || normalizedCandidate.length > current.length) {
-    store.set(normalizedNodeKey, normalizedCandidate);
-  }
-}
-
-function normalizeMissionNodeFromSourceId(sourceId: string): NormalizedMissionNode | null {
-  const normalized = String(sourceId ?? "").trim().toLowerCase();
-  if (!normalized) return null;
-
-  const cacheMatch = normalized.match(/^data:caches\/([^/]+)\/(.+)$/);
-  if (cacheMatch) {
-    return {
-      nodeKey: `${cacheMatch[1]}/${cacheMatch[2]}`,
-      isCacheNode: true,
-    };
-  }
-
-  const nodeCacheMatch = normalized.match(/^data:node\/([^/]+)\/(.+)-caches$/);
-  if (nodeCacheMatch) {
-    return {
-      nodeKey: `${nodeCacheMatch[1]}/${nodeCacheMatch[2]}`,
-      isCacheNode: true,
-    };
-  }
-
-  const missionMatch = normalized.match(/^data:missionreward\/([^/]+)\/([^/]+)(?:\/rotation([abc]))?$/);
-  if (missionMatch) {
-    return {
-      nodeKey: `${missionMatch[1]}/${missionMatch[2]}`,
-      rotation: missionMatch[3]?.toUpperCase(),
-      isCacheNode: false,
-    };
-  }
-
-  const embeddedMissionMatch = normalized.match(/missionreward[/:]([^/:]+)[/:]([^/:]+)(?:[/:]rotation([abc]))?$/);
-  if (embeddedMissionMatch) {
-    return {
-      nodeKey: `${embeddedMissionMatch[1]}/${embeddedMissionMatch[2]}`,
-      rotation: embeddedMissionMatch[3]?.toUpperCase(),
-      isCacheNode: false,
-    };
-  }
-
-  const dropNodeMatch = normalized.match(/^data:drop:node:([^:]+):(.+)$/);
-  if (dropNodeMatch) {
-    return {
-      nodeKey: `${dropNodeMatch[1]}/${dropNodeMatch[2]}`,
-      isCacheNode: false,
-    };
-  }
-
-  return null;
-}
-
-function normalizeMissionNodeFromDropLocation(location: string): NormalizedMissionNode | null {
-  const normalized = String(location ?? "").trim();
-  if (!normalized) return null;
-
-  const cacheMatch = normalized.match(/^([^/]+)\/([^,(]+)\s+\(Caches\)(?:,\s*Rotation\s+([ABC]))?$/i);
-  if (cacheMatch) {
-    return {
-      nodeKey: `${cacheMatch[1].trim().toLowerCase()}/${cacheMatch[2].trim().toLowerCase()}`,
-      rotation: cacheMatch[3]?.toUpperCase(),
-      isCacheNode: true,
-      title: `${cacheMatch[1].trim()}/${cacheMatch[2].trim()} (Caches)`,
-    };
-  }
-
-  const rotationMatch = normalized.match(/,\s*Rotation\s+([ABC])\s*$/i);
-  const title = rotationMatch ? normalized.slice(0, normalized.length - rotationMatch[0].length).trim() : normalized;
-  const missionMatch = title.match(/^([^/]+)\/([^,(]+)(?:\s+\([^)]*\))?$/i);
-  if (missionMatch) {
-    return {
-      nodeKey: `${missionMatch[1].trim().toLowerCase()}/${missionMatch[2].trim().toLowerCase()}`,
-      rotation: rotationMatch?.[1]?.toUpperCase(),
-      isCacheNode: false,
-      title,
-    };
-  }
-
-  return null;
-}
-
-function parseMissionLabelParts(rawLabel: string): ParsedMissionLabel | null {
-  const normalized = String(rawLabel ?? "").trim();
-  if (!normalized) return null;
-
-  const label = normalized
-    .replace(/^Mission Reward:\s*/i, "")
-    .replace(/^Missionreward\s*-\s*/i, "")
-    .trim();
-  if (!label) return null;
-
-  const technicalRotationMatch = label.match(/^(.+?)\s+-\s+(.+?)\s+-\s+Rotation\s+([ABC])$/i);
-  if (technicalRotationMatch) {
-    return {
-      planet: technicalRotationMatch[1].trim(),
-      node: technicalRotationMatch[2].trim(),
-      rotation: technicalRotationMatch[3].toUpperCase(),
-      isCacheNode: false,
-      title: `${technicalRotationMatch[1].trim()}/${technicalRotationMatch[2].trim()}`,
-    };
-  }
-
-  const slashMatch = label.match(/^([^/]+)\/(.+)$/);
-  const dashMatch = label.match(/^(.+?)\s+-\s+(.+)$/);
-  const planet = slashMatch?.[1] ?? dashMatch?.[1];
-  const rawRest = slashMatch?.[2] ?? dashMatch?.[2];
-  if (!planet || !rawRest) return null;
-
-  const rest = rawRest.trim();
-  const parenMatches = Array.from(rest.matchAll(/\(([^)]+)\)/g)).map((match) => match[1].trim());
-  const rotationToken = parenMatches.find((token) => /^rotation\s+[abc]$/i.test(token));
-  const rotation = rotationToken?.match(/^rotation\s+([abc])$/i)?.[1]?.toUpperCase();
-  const isCacheNode = parenMatches.some((token) => /^caches$/i.test(token));
-  const hasSteelPath = parenMatches.some((token) => /^steel path$/i.test(token));
-  const mode = parenMatches.find((token) => !/^rotation\s+[abc]$/i.test(token) && !/^caches$/i.test(token) && !/^steel path$/i.test(token));
-  const node = rest.replace(/\s*\([^)]*\)/g, "").trim();
-  if (!node) return null;
-
-  const titleSuffixes = [
-    hasSteelPath ? "Steel Path" : null,
-    mode ?? null,
-    isCacheNode ? "Caches" : null,
-  ].filter(Boolean);
-
-  return {
-    planet: planet.trim(),
-    node,
-    rotation,
-    isCacheNode,
-    title: `${planet.trim()}/${node}${titleSuffixes.length > 0 ? ` (${titleSuffixes.join(") (")})` : ""}`,
-  };
-}
-
-function normalizeMissionNodeFromCatalogLabel(label: string): NormalizedMissionNode | null {
-  const parsed = parseMissionLabelParts(label);
-  if (!parsed) return null;
-
-  return {
-    nodeKey: `${parsed.planet.toLowerCase()}/${parsed.node.toLowerCase()}`,
-    rotation: parsed.rotation,
-    isCacheNode: parsed.isCacheNode,
-    title: parsed.title,
-  };
-}
-
-function normalizeSemanticSourceToken(value: string): string {
-  return String(value ?? "")
-    .toLowerCase()
-    .replace(/^(?:mission reward|wfitems location|transient reward):\s*/i, "")
-    .replace(/\brotation\s+[abc]\b/gi, "")
-    .replace(/[():,/-]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function collectSemanticSourceKeys(args: {
-  family: Exclude<SourceFamily, "all">;
-  title: string;
-  sourceId?: string;
-}): string[] {
-  const title = String(args.title ?? "").trim();
-  const sourceId = String(args.sourceId ?? "").trim().toLowerCase();
-  const keys = new Set<string>();
-  if (!title) return [];
-
-  const push = (value?: string | null) => {
-    const normalized = normalizeSemanticSourceToken(String(value ?? ""));
-    if (normalized) keys.add(normalized);
-  };
-
-  push(title);
-
-  const colonIndex = title.indexOf(": ");
-  if (colonIndex > 0) {
-    push(title.slice(colonIndex + 2));
-  }
-
-  const parenMatches = Array.from(title.matchAll(/\(([^)]+)\)/g));
-  for (const match of parenMatches) {
-    push(match[1]);
-  }
-
-  const slashModeMatch = title.match(/^[^/]+\/[^()]+\s+\(([^)]+)\)$/);
-  if (slashModeMatch) {
-    push(slashModeMatch[1]);
-  }
-
-  if (sourceId.startsWith("data:bounty/")) {
-    push(sourceId.split("/").slice(2).join(" "));
-  }
-
-  if (sourceId.startsWith("data:transient/")) {
-    push(sourceId.split("/").slice(1).join(" "));
-  }
-
-  if (sourceId.startsWith("data:wfitems:loc:")) {
-    push(sourceId.replace(/^data:wfitems:loc:/, ""));
-  }
-
-  return [...keys];
-}
-
-function buildSemanticFallbackDedupeKey(args: {
-  family: Exclude<SourceFamily, "all">;
-  title: string;
-  sourceId?: string;
-}): string | null {
-  const ranked = collectSemanticSourceKeys(args)
-    .map((value) => normalizeSemanticSourceToken(value))
-    .filter((value) => value.split(" ").length >= 3)
-    .sort((a, b) => a.length - b.length || a.localeCompare(b));
-  const best = ranked[0];
-  return best ? `${args.family}:${best}` : null;
-}
-
-type SemanticDropClusterMeta = {
-  minChance: number;
-  maxChance: number;
-  rarities: Set<string>;
-  rotations: Set<string>;
-};
-
-function normalizeActivityDomainToken(value: string): string | null {
-  const normalized = normalizeSemanticSourceToken(value);
-  if (!normalized) return null;
-  if (normalized.includes("conclave")) return "conclave";
-  if (normalized.includes("circuit")) return "circuit";
-  if (normalized.includes("sortie")) return "sortie";
-  if (normalized.includes("sanctuary")) return "sanctuary";
-  if (normalized.includes("arbitration")) return "arbitration";
-  if (normalized.includes("invasion")) return "invasion";
-  return null;
-}
-
-function buildActivityDedupeKey(args: {
-  title: string;
-  sourceId?: string;
-  normalizedNode?: NormalizedMissionNode | null;
-}): string | null {
-  const sourceId = String(args.sourceId ?? "").trim().toLowerCase();
-  const normalizedNode = args.normalizedNode;
-
-  if (normalizedNode) {
-    return `activity:${normalizedNode.nodeKey}${normalizedNode.rotation ? `:rot${normalizedNode.rotation}` : ""}`;
-  }
-
-  if (sourceId === "data:conclave" || sourceId.startsWith("data:conclave/")) {
-    return sourceId === "data:conclave"
-      ? "activity:conclave"
-      : `activity:${sourceId.replace(/^data:/, "")}`;
-  }
-
-  const semanticKeys = collectSemanticSourceKeys({ family: "activity", title: args.title, sourceId: args.sourceId });
-  const domainToken =
-    semanticKeys.map((value) => normalizeActivityDomainToken(value)).find(Boolean)
-    ?? normalizeActivityDomainToken(sourceId.replace(/^data:/, "").replace(/[/:]+/g, " "));
-  if (domainToken) return `activity:${domainToken}`;
-
-  const fallback = semanticKeys[0];
-  return fallback ? `activity:${fallback}` : null;
-}
-
-export function buildInventorySourceEntries(args: {
-  itemName?: string | string[] | null;
-  sourceIds?: string[];
-  drops?: InventorySourceDrop[];
-  worldState?: import("../lib/worldStateCache").WorldStateData | null;
-  marketCreditsPrice?: number | null;
-  marketPlatinumPrice?: number | null;
-}): GroupedSourceEntry[] {
-  const itemName = args.itemName ?? null;
-  const sourceIds = args.sourceIds ?? [];
-  const drops = args.drops ?? [];
-  const worldState = args.worldState ?? null;
-  const marketCreditsPrice = args.marketCreditsPrice ?? null;
-  const marketPlatinumPrice = args.marketPlatinumPrice ?? null;
-
-  const knownCacheNodes = new Set<string>();
-  const knownMissionRotationKeys = new Set<string>();
-  const knownMissionTitles = new Map<string, string>();
-  let hasDetailedConclaveActivityDrops = false;
-
-  for (const sourceId of sourceIds) {
-    const sourceLabel = formatSourceDisplayLabel(SOURCE_INDEX[sourceId as keyof typeof SOURCE_INDEX]?.label ?? sourceId);
-    const normalizedNodeFromSourceId = normalizeMissionNodeFromSourceId(sourceId);
-    const normalizedNodeFromLabel = normalizeMissionNodeFromCatalogLabel(sourceLabel);
-    const normalizedNode = normalizedNodeFromSourceId
-      ? { ...normalizedNodeFromSourceId, title: normalizedNodeFromSourceId.title ?? normalizedNodeFromLabel?.title }
-      : normalizedNodeFromLabel;
-    if (!normalizedNode) continue;
-    if (normalizedNode.isCacheNode) {
-      knownCacheNodes.add(normalizedNode.nodeKey);
-    }
-    if (normalizedNode.rotation) {
-      knownMissionRotationKeys.add(`mission:${normalizedNode.nodeKey}:rot${normalizedNode.rotation}`);
-    }
-    if (!normalizedNode.isCacheNode) {
-      rememberRicherMissionTitle(knownMissionTitles, normalizedNode.nodeKey, normalizedNode.title);
-    }
-  }
-
-  for (const drop of drops) {
-    if (classifySourceFamilyFromDropLocation(drop.location) === "activity" && /\bconclave\b/i.test(drop.location)) {
-      hasDetailedConclaveActivityDrops = true;
-    }
-    const normalizedNode = normalizeMissionNodeFromDropLocation(drop.location);
-    if (!normalizedNode) continue;
-    if (normalizedNode.isCacheNode) {
-      knownCacheNodes.add(normalizedNode.nodeKey);
-    }
-    if (normalizedNode.rotation) {
-      knownMissionRotationKeys.add(`mission:${normalizedNode.nodeKey}:rot${normalizedNode.rotation}`);
-    }
-    if (!normalizedNode.isCacheNode) {
-      rememberRicherMissionTitle(knownMissionTitles, normalizedNode.nodeKey, normalizedNode.title);
-    }
-  }
-
-  const semanticDropMetaByKey = new Map<string, SemanticDropClusterMeta>();
-
-  const dropEntries: GroupedSourceEntry[] = drops.map((drop) => {
-    const family = classifySourceFamilyFromDropLocation(drop.location);
-    const badges: GroupedSourceBadge[] = [];
-    const rarity = drop.rarity?.trim();
-    const inlinePriceMeta = extractInlinePriceMeta(drop.location);
-    let title = drop.location;
-    let subtitle: string | undefined;
-    let meta = inlinePriceMeta ?? (family === "vendor" ? undefined : formatDropPercent(drop.chance));
-    let href = `https://wiki.warframe.com/w/${encodeURIComponent(drop.location.trim().replace(/\s+/g, "_"))}#Farming_Locations`;
-
-    if (family === "vendor") {
-      const commaIndex = drop.location.indexOf(", ");
-      if (commaIndex > 0) {
-        title = drop.location.slice(0, commaIndex);
-        subtitle = drop.location.slice(commaIndex + 2);
-        href = `https://wiki.warframe.com/w/${encodeURIComponent(title.trim().replace(/\s+/g, "_"))}`;
-      }
-    }
-
-    if (family === "mission" || family === "activity") {
-      const rotationMatch = drop.location.match(/,\s*Rotation\s+([ABC])\s*$/i);
-      if (rotationMatch) {
-        title = drop.location.slice(0, drop.location.length - rotationMatch[0].length).trim();
-        badges.push({ label: `Rot ${rotationMatch[1].toUpperCase()}`, tone: "mission" });
-      }
-      if (family === "mission" && isSteelPathDrop(drop)) {
-        badges.push({
-          label: "Steel Path",
-          tone: "warning",
-          title: "This drop rate is from the Steel Path variant of the mission.",
-        });
-      }
-    }
-
-    if (family === "relic") {
-      const baseName = drop.location.replace(/\s+\(.*?\)\s*$/, "").trim();
-      const relicKey = baseName.replace(/\s+Relic\s*$/i, "").trim().toLowerCase();
-      const relic = getRelicByKey(relicKey);
-      const availability = relic ? getRelicAvailabilityStatus(relic.key, relic.isActive, worldState?.vaultTrader, relic.availabilityUnknown) : "unknown";
-      const quality = drop.location.match(/\(([^)]+)\)$/)?.[1];
-      title = baseName;
-      href = `https://wiki.warframe.com/w/${encodeURIComponent(baseName.replace(/\s+/g, "_"))}`;
-      if (quality) badges.push({ label: quality, tone: "relic" });
-      if (availability === "vaulted") {
-        badges.push({ label: "Vaulted", tone: "warning", title: "This relic is currently vaulted." });
-      } else if (availability === "prime_resurgence") {
-        badges.push({ label: "Prime Resurgence", tone: "relic", title: "This relic is currently offered through Prime Resurgence." });
-      }
-    }
-
-    if (rarity && family !== "vendor") badges.push({ label: rarity, tone: "neutral" });
-    const cacheDedupeKey = family === "cache" ? normalizeCacheKey(drop.location) : null;
-    const missionDedupeKey = family === "mission"
-      ? (() => {
-          const normalizedNode = normalizeMissionNodeFromDropLocation(drop.location);
-          return normalizedNode
-            ? `mission:${normalizedNode.nodeKey}${normalizedNode.rotation ? `:rot${normalizedNode.rotation}` : ""}`
-            : null;
-        })()
-      : null;
-    const activityDedupeKey = family === "activity"
-      ? buildActivityDedupeKey({
-          title,
-          normalizedNode: normalizeMissionNodeFromDropLocation(drop.location),
-        })
-      : null;
-    const enemyDedupeKey = family === "enemy" ? normalizeEnemyKey(title) : null;
-    const semanticFallbackDedupeKey =
-      cacheDedupeKey || missionDedupeKey || activityDedupeKey || enemyDedupeKey
-        ? null
-        : buildSemanticFallbackDedupeKey({ family, title });
-
-    if (family === "mission" || family === "cache" || family === "activity") {
-      const rotationBadge = badges.find((badge) => /^Rot\s+[ABC]$/i.test(badge.label))?.label;
-      const rarityLabel = badges.find((badge) => badge.tone === "neutral")?.label;
-      for (const key of collectSemanticSourceKeys({ family, title })) {
-        const existing = semanticDropMetaByKey.get(key);
-        if (existing) {
-          existing.minChance = Math.min(existing.minChance, drop.chance);
-          existing.maxChance = Math.max(existing.maxChance, drop.chance);
-          if (rarityLabel) existing.rarities.add(rarityLabel);
-          if (rotationBadge) existing.rotations.add(rotationBadge);
-        } else {
-          semanticDropMetaByKey.set(key, {
-            minChance: drop.chance,
-            maxChance: drop.chance,
-            rarities: new Set(rarityLabel ? [rarityLabel] : []),
-            rotations: new Set(rotationBadge ? [rotationBadge] : []),
-          });
-        }
-      }
-    }
-
-    return {
-      id: `drop:${drop.location}:${drop.chance}:${drop.rarity ?? ""}`,
-      family,
-      dedupeKey: cacheDedupeKey ?? missionDedupeKey ?? activityDedupeKey ?? enemyDedupeKey ?? semanticFallbackDedupeKey ?? undefined,
-      title,
-      subtitle,
-      meta,
-      sortValue: Number.isFinite(drop.chance) ? drop.chance : undefined,
-      href,
-      badges,
-    };
-  });
-
-  const catalogEntries: GroupedSourceEntry[] = sourceIds
-    .filter((sourceId) => sourceId !== "data:crafting")
-    .flatMap((sourceId) => {
-      const label = formatSourceDisplayLabel(SOURCE_INDEX[sourceId as keyof typeof SOURCE_INDEX]?.label ?? sourceId);
-      const normalizedNodeFromSourceId = normalizeMissionNodeFromSourceId(sourceId);
-      const normalizedNodeFromLabel = normalizeMissionNodeFromCatalogLabel(label);
-      const normalizedNode = normalizedNodeFromSourceId
-        ? { ...normalizedNodeFromSourceId, title: normalizedNodeFromSourceId.title ?? normalizedNodeFromLabel?.title }
-        : normalizedNodeFromLabel;
-      const effectiveFamily =
-        normalizedNode?.isCacheNode || (normalizedNode && knownCacheNodes.has(normalizedNode.nodeKey))
-          ? "cache"
-          : classifySourceFamilyFromCatalog(sourceId, label);
-      if (effectiveFamily === "activity" && sourceId === "data:conclave" && hasDetailedConclaveActivityDrops) {
-        return [];
-      }
-      const syndicateVendor = parseSyndicateVendorLabel(label);
-      const vendorOffer =
-        itemName && effectiveFamily === "vendor"
-          ? getSyndicateVendorOffer(itemName, syndicateVendor?.vendorName ?? label.replace(/^Buy from\s+/i, "").trim())
-          : null;
-      const marketMeta =
-        sourceId === "data:market/credits" && marketCreditsPrice && Number.isFinite(marketCreditsPrice)
-          ? `${marketCreditsPrice.toLocaleString()} Credits`
-          : sourceId === "data:market/platinum" && marketPlatinumPrice && Number.isFinite(marketPlatinumPrice)
-            ? `${marketPlatinumPrice.toLocaleString()} Platinum`
-            : null;
-      const syndicateStanding =
-        itemName && label.toLowerCase().startsWith("syndicate vendor:")
-          ? getSyndicateVendorPrice(itemName, label)
-          : null;
-      const cacheDedupeKey = effectiveFamily === "cache"
-        ? (normalizedNode?.nodeKey ? `cache:${normalizedNode.nodeKey}` : normalizeCacheKey(label))
-        : null;
-      const missionDedupeKey = effectiveFamily === "mission" && normalizedNode
-        ? `mission:${normalizedNode.nodeKey}${normalizedNode.rotation ? `:rot${normalizedNode.rotation}` : ""}`
-        : null;
-      const enemyDedupeKey = effectiveFamily === "enemy" ? normalizeEnemyKey(label) : null;
-      const semanticFallbackDedupeKey =
-        cacheDedupeKey || missionDedupeKey || enemyDedupeKey
-          ? null
-          : buildSemanticFallbackDedupeKey({ family: effectiveFamily, title: label, sourceId });
-      const enemyTitle = effectiveFamily === "enemy"
-        ? label.replace(/^(?:Enemy(?:\s+Item)?\s+Drop|Resource\s+Drop\s+\(Avatar\)|Additional\s+Drop\s+\(Avatar\)|Enemy|Avatar\s+Drop):\s+/i, "").trim()
-        : null;
-      const missionBadges: GroupedSourceBadge[] = [];
-
-      if (effectiveFamily === "mission" && normalizedNode?.rotation) {
-        missionBadges.push({ label: `Rot ${normalizedNode.rotation}`, tone: "mission" });
-      }
-
-      const title = syndicateVendor?.vendorName
-        ?? vendorOffer?.vendorName
-        ?? enemyTitle
-        ?? (effectiveFamily === "mission" ? knownMissionTitles.get(normalizedNode?.nodeKey ?? "") ?? normalizedNode?.title : null)
-        ?? label.replace(/^Buy from\s+/i, "");
-      const subtitle = syndicateVendor?.rankName
-        ? `Rank ${syndicateVendor.rankNumber ?? "?"} · ${syndicateVendor.rankName}`
-        : vendorOffer?.rankName
-          ? `Rank ${vendorOffer.rankNumber ?? "?"} · ${vendorOffer.rankName}`
-          : vendorOffer?.place && vendorOffer.place.includes(",")
-            ? vendorOffer.place.split(",").slice(1).join(",").trim()
-            : undefined;
-      let meta = syndicateStanding != null
-        ? `${syndicateStanding.toLocaleString()} Standing`
-        : vendorOffer && vendorOffer.standing > 0
-          ? `${vendorOffer.standing.toLocaleString()} Standing`
-          : marketMeta ?? extractInlinePriceMeta(label) ?? undefined;
-      const badges = [...missionBadges];
-      let activityDedupeKey = effectiveFamily === "activity"
-        ? buildActivityDedupeKey({ title: label, sourceId, normalizedNode })
-        : null;
-
-      if (!meta && (effectiveFamily === "mission" || effectiveFamily === "cache" || effectiveFamily === "activity")) {
-        const semanticMatch = collectSemanticSourceKeys({ family: effectiveFamily, title, sourceId })
-          .map((key) => semanticDropMetaByKey.get(key))
-          .find(Boolean);
-
-        if (semanticMatch) {
-          meta = semanticMatch.minChance === semanticMatch.maxChance
-            ? formatDropPercent(semanticMatch.maxChance)
-            : `${formatDropPercent(semanticMatch.minChance)}-${formatDropPercent(semanticMatch.maxChance)}`;
-          if (!badges.some((badge) => /^Rot\s+[ABC]$/i.test(badge.label)) && semanticMatch.rotations.size === 1) {
-            const inferredRotation = [...semanticMatch.rotations][0];
-            badges.push({ label: inferredRotation, tone: "mission" });
-            if (effectiveFamily === "activity" && normalizedNode && !normalizedNode.rotation) {
-              const rotationLetter = inferredRotation.match(/^Rot\s+([ABC])$/i)?.[1]?.toUpperCase();
-              if (rotationLetter) {
-                activityDedupeKey = `activity:${normalizedNode.nodeKey}:rot${rotationLetter}`;
-              }
-            }
-          }
-          if (!badges.some((badge) => badge.tone === "neutral") && semanticMatch.rarities.size === 1) {
-            badges.push({ label: [...semanticMatch.rarities][0], tone: "neutral" });
-          }
-        }
-      }
-
-      return [{
-        id: `catalog:${sourceId}`,
-        family: effectiveFamily,
-        dedupeKey: syndicateVendor?.vendorName
-          ? `vendor:${syndicateVendor.vendorName}`
-          : vendorOffer?.vendorName
-            ? `vendor:${vendorOffer.vendorName}`
-            : cacheDedupeKey ?? missionDedupeKey ?? activityDedupeKey ?? enemyDedupeKey ?? semanticFallbackDedupeKey ?? undefined,
-        title,
-        subtitle,
-        meta,
-        sortValue: undefined,
-        badges,
-      }];
-    });
-
-  return [...catalogEntries, ...dropEntries];
-}
 
 type SortKey =
   | "az"
@@ -813,10 +134,6 @@ function getSortableReleaseDate(date: string | undefined, direction: "oldest" | 
   return date;
 }
 
-function formatDropPercent(chance: number): string {
-  return `${chance.toFixed(2)}%`;
-}
-
 type PrimaryTab =
   | "all"
   | "warframesVehicles"
@@ -839,10 +156,6 @@ type CompanionsTab =
   | "vulpaphyla";
 type WeaponClassTab = "all" | "primary" | "secondary" | "melee" | "companion";
 type TagFilterState = "include" | "exclude";
-
-function normalize(s: string): string {
-  return s.trim().toLowerCase();
-}
 
 function titleCase(s: string): string {
   if (!s) return s;
@@ -954,17 +267,17 @@ function loadVisibleInventoryColumns(): InventoryColumnKey[] {
   }
 }
 
-function resolveRecordPath(rec: any): string {
+function resolveRecordPath(rec: FullCatalogRecord): string {
   return String(
     rec?.path ??
-      rec?.raw?.rawLotus?.uniqueName ??
-      rec?.raw?.rawWfcd?.uniqueName ??
+      readRawField(readRawField(rec?.raw, "rawLotus"), "uniqueName") ??
+      readRawField(readRawField(rec?.raw, "rawWfcd"), "uniqueName") ??
       "",
   );
 }
 
 function isModularAssemblyPartCatalogId(id: CatalogId): boolean {
-  const rec: any = FULL_CATALOG.recordsById[id];
+  const rec = FULL_CATALOG.recordsById[id];
   if (!rec) return false;
 
   const path = resolveRecordPath(rec);
@@ -988,353 +301,6 @@ function isModularMasteryDriverPath(path: string): boolean {
     path.includes("/Weapons/SolarisUnited/Primary/SUModularPrimary") ||
     path.includes("/Weapons/SolarisUnited/Secondary/SUModularSecondary")
   );
-}
-
-// ─── All.json item index ───────────────────────────────────────────────────
-
-interface AllDrop {
-  chance: number;
-  location: string;
-  rarity: string;
-  type: string;
-}
-interface AllComponent {
-  name: string;
-  uniqueName?: string;
-  description?: string;
-  itemCount?: number;
-  drops?: AllDrop[];
-}
-interface AllAbility {
-  name: string;
-  description: string;
-}
-interface AllItemEntry {
-  uniqueName: string;
-  name: string;
-  category: string;
-  description?: string;
-  passiveDescription?: string;
-  type?: string;
-  imageName?: string;
-  // Build
-  buildPrice?: number;
-  buildQuantity?: number;
-  buildTime?: number;
-  bpCost?: number;
-  consumeOnBuild?: boolean;
-  components?: AllComponent[];
-  // Mastery / release
-  masteryReq?: number;
-  releaseDate?: string;
-  introduced?: { name: string };
-  vaulted?: boolean;
-  vaultDate?: string;
-  tradable?: boolean;
-  isPrime?: boolean;
-  // Warframe stats
-  health?: number;
-  shield?: number;
-  armor?: number;
-  power?: number;
-  sprintSpeed?: number;
-  polarities?: string[];
-  aura?: string;
-  abilities?: AllAbility[];
-  exalted?: string[];
-  // Weapon stats
-  damage?: Record<string, number>;
-  totalDamage?: number;
-  criticalChance?: number;
-  criticalMultiplier?: number;
-  procChance?: number;
-  fireRate?: number;
-  magazineSize?: number;
-  reloadTime?: number;
-  accuracy?: number;
-  multishot?: number;
-  noise?: string;
-  trigger?: string;
-  slot?: number;
-  disposition?: number;
-  omegaAttenuation?: number;
-  // Melee specific
-  range?: number;
-  followThrough?: number;
-  comboDuration?: number;
-  heavyAttackDamage?: number;
-  slamAttack?: number;
-  slideAttack?: number;
-  stancePolarity?: string;
-  // Companion stats
-  stamina?: number;
-  // Drops
-  drops?: AllDrop[];
-  // Wiki
-  wikiaUrl?: string;
-  wikiaThumbnail?: string;
-  // Nightwave challenges
-  required?: number;
-  standing?: number;
-}
-
-type DerivedDropIndex = Record<string, InventorySourceDrop[]>;
-
-const ALL_BY_UNIQUE: Record<string, AllItemEntry> = {};
-const ALL_BY_NAME: Record<string, AllItemEntry> = {};
-const DERIVED_DROPS_BY_UNIQUE = ITEM_DROPS_DERIVED as DerivedDropIndex;
-
-function foldDropEvidenceDiacritics(value: string): string {
-  return String(value ?? "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
-}
-
-function normalizeDropEvidenceName(value: string): string {
-  return foldDropEvidenceDiacritics(String(value ?? ""))
-    .replace(/^\s*\d[\d,]*\s*[xX]\s*/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9 ]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function buildUniqueNamesByNormalizedNameIndex(): Map<string, Set<string>> {
-  const out = new Map<string, Set<string>>();
-  for (const raw of ALL_RAW as AllItemEntry[]) {
-    if (!raw?.uniqueName || !raw?.name) continue;
-    const key = normalizeDropEvidenceName(raw.name);
-    if (!key) continue;
-    if (!out.has(key)) out.set(key, new Set<string>());
-    out.get(key)!.add(raw.uniqueName);
-  }
-  return out;
-}
-
-function pushFallbackDrop(
-  out: Map<string, InventorySourceDrop[]>,
-  uniqueNameIndex: Map<string, Set<string>>,
-  itemName: string,
-  drop: InventorySourceDrop,
-) {
-  const key = normalizeDropEvidenceName(itemName);
-  if (!key) return;
-  const uniqueNames = [...(uniqueNameIndex.get(key) ?? [])];
-  if (uniqueNames.length !== 1) return;
-  const uniqueName = uniqueNames[0];
-  const existing = out.get(uniqueName) ?? [];
-  if (
-    existing.some((entry) =>
-      entry.location === drop.location &&
-      entry.chance === drop.chance &&
-      (entry.rarity ?? "") === (drop.rarity ?? ""),
-    )
-  ) {
-    return;
-  }
-  out.set(uniqueName, [...existing, drop]);
-}
-
-function collectRewardEntries(node: unknown): Array<{ itemName: string; rarity: string; chance: number }> {
-  const out: Array<{ itemName: string; rarity: string; chance: number }> = [];
-  const visit = (value: unknown) => {
-    if (Array.isArray(value)) {
-      for (const entry of value) visit(entry);
-      return;
-    }
-    if (!value || typeof value !== "object") return;
-
-    const record = value as Record<string, unknown>;
-    const itemName =
-      typeof record.itemName === "string"
-        ? record.itemName
-        : typeof record.item === "string"
-          ? record.item
-          : null;
-    const chance = typeof record.chance === "number" ? record.chance : null;
-    if (itemName && chance != null) {
-      out.push({
-        itemName,
-        rarity: typeof record.rarity === "string" ? record.rarity : "",
-        chance,
-      });
-    }
-
-    for (const nested of Object.values(record)) visit(nested);
-  };
-
-  visit(node);
-  return out;
-}
-
-function buildFallbackDropsByUniqueIndex(): DerivedDropIndex {
-  const out = new Map<string, InventorySourceDrop[]>();
-  const uniqueNameIndex = buildUniqueNamesByNormalizedNameIndex();
-
-  const resourceRows = (resourceByAvatarJson as any)?.resourceByAvatar ?? resourceByAvatarJson;
-  if (Array.isArray(resourceRows)) {
-    for (const row of resourceRows) {
-      const source = typeof row?.source === "string" ? row.source.trim() : "";
-      if (!source) continue;
-      for (const item of Array.isArray(row?.items) ? row.items : []) {
-        if (typeof item?.item !== "string" || typeof item?.chance !== "number") continue;
-        pushFallbackDrop(out, uniqueNameIndex, item.item, {
-          location: `Resource Drop (Avatar): ${source}`,
-          chance: item.chance,
-          rarity: typeof item?.rarity === "string" ? item.rarity : "",
-          type: item.item,
-        });
-      }
-    }
-  }
-
-  const additionalRows = (additionalItemByAvatarJson as any)?.additionalItemByAvatar ?? additionalItemByAvatarJson;
-  if (Array.isArray(additionalRows)) {
-    for (const row of additionalRows) {
-      const source = typeof row?.source === "string" ? row.source.trim() : "";
-      if (!source) continue;
-      for (const item of Array.isArray(row?.items) ? row.items : []) {
-        if (typeof item?.item !== "string" || typeof item?.chance !== "number") continue;
-        pushFallbackDrop(out, uniqueNameIndex, item.item, {
-          location: `Additional Drop (Avatar): ${source}`,
-          chance: item.chance,
-          rarity: typeof item?.rarity === "string" ? item.rarity : "",
-          type: item.item,
-        });
-      }
-    }
-  }
-
-  const miscRows = (miscItemsJson as any)?.miscItems ?? miscItemsJson;
-  if (Array.isArray(miscRows)) {
-    for (const row of miscRows) {
-      const enemyName = typeof row?.enemyName === "string" ? row.enemyName.trim() : "";
-      if (!enemyName) continue;
-      for (const item of Array.isArray(row?.items) ? row.items : []) {
-        if (typeof item?.itemName !== "string" || typeof item?.chance !== "number") continue;
-        pushFallbackDrop(out, uniqueNameIndex, item.itemName, {
-          location: `Enemy Item Drop: ${enemyName}`,
-          chance: item.chance,
-          rarity: typeof item?.rarity === "string" ? item.rarity : "",
-          type: item.itemName,
-        });
-      }
-    }
-  }
-
-  const bountyDatasets: Array<{ root: unknown; key: string; label: string }> = [
-    { root: solarisBountyRewardsJson, key: "solarisBountyRewards", label: "Solaris Bounty" },
-    { root: cetusBountyRewardsJson, key: "cetusBountyRewards", label: "Cetus Bounty" },
-    { root: deimosRewardsJson, key: "deimosRewards", label: "Deimos Bounty" },
-    { root: entratiLabRewardsJson, key: "entratiLabRewards", label: "Entrati Lab Bounty" },
-    { root: hexRewardsJson, key: "hexRewards", label: "Hex Bounty" },
-    { root: zarimanRewardsJson, key: "zarimanRewards", label: "Zariman Bounty" },
-  ];
-  for (const dataset of bountyDatasets) {
-    const rows = (dataset.root as any)?.[dataset.key] ?? dataset.root;
-    if (!Array.isArray(rows)) continue;
-    for (const row of rows) {
-      const bountyLabel =
-        typeof row?.bountyLevel === "string"
-          ? row.bountyLevel.trim()
-          : typeof row?.bountyName === "string"
-            ? row.bountyName.trim()
-            : typeof row?.objectiveName === "string"
-              ? row.objectiveName.trim()
-              : typeof row?.name === "string"
-                ? row.name.trim()
-                : "";
-      if (!bountyLabel) continue;
-      const rewards = row?.rewards;
-      if (!rewards || typeof rewards !== "object") continue;
-      for (const [rotation, entries] of Object.entries(rewards as Record<string, unknown>)) {
-        const rewardsForRotation = collectRewardEntries(entries);
-        for (const reward of rewardsForRotation) {
-          pushFallbackDrop(out, uniqueNameIndex, reward.itemName, {
-            location: `${dataset.label}: ${bountyLabel}, Rotation ${String(rotation).toUpperCase()}`,
-            chance: reward.chance,
-            rarity: reward.rarity,
-            type: reward.itemName,
-          });
-        }
-      }
-    }
-  }
-
-  const missionRewardRoot = (missionRewardsJson as any)?.missionRewards ?? missionRewardsJson;
-  if (missionRewardRoot && typeof missionRewardRoot === "object" && !Array.isArray(missionRewardRoot)) {
-    for (const [planetName, planetObj] of Object.entries(missionRewardRoot as Record<string, any>)) {
-      if (!planetObj || typeof planetObj !== "object") continue;
-      for (const [nodeNameRaw, nodeObj] of Object.entries(planetObj as Record<string, any>)) {
-        if (!nodeObj || typeof nodeObj !== "object") continue;
-        const rewards = (nodeObj as any)?.rewards;
-        if (!rewards || typeof rewards !== "object") continue;
-        const gameMode = typeof (nodeObj as any)?.gameMode === "string" ? (nodeObj as any).gameMode.trim() : "";
-        const nodeName = String(nodeNameRaw ?? "").replace(/\s*\(Extra\)\s*$/i, " (Steel Path)").trim();
-        for (const [rotation, entries] of Object.entries(rewards as Record<string, unknown>)) {
-          const rewardsForRotation = collectRewardEntries(entries);
-          for (const reward of rewardsForRotation) {
-            pushFallbackDrop(out, uniqueNameIndex, reward.itemName, {
-              location: `${planetName}/${nodeName}${gameMode ? ` (${gameMode})` : ""}, Rotation ${String(rotation).toUpperCase()}`,
-              chance: reward.chance,
-              rarity: reward.rarity,
-              type: reward.itemName,
-            });
-          }
-        }
-      }
-    }
-  }
-
-  const finalized: DerivedDropIndex = {};
-  for (const [uniqueName, drops] of out.entries()) {
-    finalized[uniqueName] = [...drops].sort((a, b) => b.chance - a.chance || a.location.localeCompare(b.location));
-  }
-  return finalized;
-}
-
-const FALLBACK_DROPS_BY_UNIQUE = buildFallbackDropsByUniqueIndex();
-
-for (const raw of ALL_RAW as AllItemEntry[]) {
-  const entry = withManualReleaseDateFallback(raw);
-  if (entry.uniqueName) {
-    if (!ALL_BY_UNIQUE[entry.uniqueName]) ALL_BY_UNIQUE[entry.uniqueName] = entry;
-  }
-  if (entry.name && !ALL_BY_NAME[entry.name]) ALL_BY_NAME[entry.name] = entry;
-}
-
-function getAllEntry(
-  uniqueName?: string,
-  displayName?: string,
-): AllItemEntry | null {
-  if (uniqueName) {
-    const e = ALL_BY_UNIQUE[uniqueName];
-    if (e) return e;
-  }
-  if (displayName) {
-    const e = ALL_BY_NAME[displayName];
-    if (e) return e;
-  }
-  return null;
-}
-
-function resolveDropsForUniqueName(uniqueName?: string): InventorySourceDrop[] {
-  if (!uniqueName) return [];
-  const directDrops = getAllEntry(uniqueName)?.drops ?? [];
-  if (directDrops.length > 0) return directDrops;
-  const derivedDrops = DERIVED_DROPS_BY_UNIQUE[uniqueName] ?? [];
-  if (derivedDrops.length > 0) return derivedDrops;
-  return FALLBACK_DROPS_BY_UNIQUE[uniqueName] ?? [];
-}
-
-export function resolveComponentDrops(component: {
-  uniqueName?: string;
-  name: string;
-  drops?: InventorySourceDrop[];
-}): InventorySourceDrop[] {
-  if (Array.isArray(component.drops) && component.drops.length > 0) {
-    return component.drops;
-  }
-
-  return resolveDropsForUniqueName(component.uniqueName);
 }
 
 function fmtBuildTime(seconds: number): string {
@@ -1898,14 +864,14 @@ function classifyFromCategories(categories: string[]): Classification {
   return cls;
 }
 
-function getRawStringsForHeuristics(id: CatalogId, rec: any): string {
+function getRawStringsForHeuristics(id: CatalogId, rec: FullCatalogRecord): string {
   const parts: string[] = [];
 
   parts.push(String(id));
 
-  const raw: any = rec?.raw ?? {};
-  const wfcd: any = raw?.rawWfcd ?? null;
-  const lotus: any = raw?.rawLotus ?? null;
+  const raw = asRecord(rec?.raw);
+  const wfcd = asRecord(raw?.rawWfcd);
+  const lotus = asRecord(raw?.rawLotus);
 
   // Common names in various merges
   const uniq =
@@ -1961,7 +927,7 @@ function isCompanionLikeByRawHeuristic(h: string): boolean {
 
 function coerceCompanionSubtypeFromHeuristic(
   catalogId: string,
-  rec: any,
+  rec: FullCatalogRecord,
 ): Exclude<CompanionsTab, "all"> | null {
   const idh = normalize(String(catalogId));
   const name = normalize(String(rec?.displayName ?? ""));
@@ -2023,15 +989,17 @@ function isCompanionWeaponByCatalogId(catalogId: string): boolean {
   return false;
 }
 
-function isRelicProjectionItem(catalogId: CatalogId, rec: any): boolean {
+function isRelicProjectionItem(catalogId: CatalogId, rec: FullCatalogRecord): boolean {
   const cid = String(catalogId);
   if (/\/Types\/Game\/Projections\//i.test(cid)) return true;
 
-  const raw = rec?.raw as any;
+  const raw = asRecord(rec?.raw);
+  const rawWfcd = asRecord(raw?.rawWfcd);
+  const rawLotus = asRecord(raw?.rawLotus);
   const wfcdName =
-    raw?.rawWfcd?.uniqueName ?? raw?.rawWfcd?.unique_name ?? null;
+    rawWfcd?.uniqueName ?? rawWfcd?.unique_name ?? null;
   const lotusName =
-    raw?.rawLotus?.uniqueName ?? raw?.rawLotus?.unique_name ?? null;
+    rawLotus?.uniqueName ?? rawLotus?.unique_name ?? null;
 
   const u = String(wfcdName ?? lotusName ?? "");
   return /\/Types\/Game\/Projections\//i.test(u);
@@ -2046,7 +1014,7 @@ function relicTierFromName(displayName: string): string | null {
   return null;
 }
 
-function isBaseTemplateCompanion(catalogId: string, rec: any): boolean {
+function isBaseTemplateCompanion(catalogId: string, rec: FullCatalogRecord): boolean {
   const idh = normalize(String(catalogId));
   const name = String(rec?.displayName ?? "");
   const isAllCaps = name.length > 0 && name === name.toUpperCase();
@@ -2069,22 +1037,24 @@ function isBaseTemplateCompanion(catalogId: string, rec: any): boolean {
   );
 }
 
-function isRelicProjection(catalogId: string, rec: any): boolean {
+function isRelicProjection(catalogId: string, rec: FullCatalogRecord): boolean {
   const cid = String(catalogId);
 
   if (/\/Types\/Game\/Projections\//i.test(cid)) return true;
 
-  const raw = rec?.raw as any;
+  const raw = asRecord(rec?.raw);
+  const rawWfcd = asRecord(raw?.rawWfcd);
+  const rawLotus = asRecord(raw?.rawLotus);
   const wfcdName =
-    raw?.rawWfcd?.uniqueName ?? raw?.rawWfcd?.unique_name ?? null;
+    rawWfcd?.uniqueName ?? rawWfcd?.unique_name ?? null;
   const lotusName =
-    raw?.rawLotus?.uniqueName ?? raw?.rawLotus?.unique_name ?? null;
+    rawLotus?.uniqueName ?? rawLotus?.unique_name ?? null;
 
   const u = String(wfcdName ?? lotusName ?? "");
   return /\/Types\/Game\/Projections\//i.test(u);
 }
 
-function isBaseTemplateRelic(catalogId: string, rec: any): boolean {
+function isBaseTemplateRelic(catalogId: string, rec: FullCatalogRecord): boolean {
   // Hide base placeholder relic items like "Neo Relic", "Axi Relic", etc.
   // Keep actual projections like "Axi A1 Intact" etc.
   const name = String(rec?.displayName ?? "").trim();
@@ -2109,7 +1079,7 @@ function isBaseTemplateRelic(catalogId: string, rec: any): boolean {
  * If WFCD categories aren’t sufficient (common for Resources/Components),
  * also use rec.raw.type to bucket.
  */
-function classifyFromRecord(catalogId: string, rec: any): Classification {
+function classifyFromRecord(catalogId: string, rec: FullCatalogRecord): Classification {
   const categories = Array.isArray(rec?.categories)
     ? (rec.categories as string[])
     : [];
@@ -2121,7 +1091,7 @@ function classifyFromRecord(catalogId: string, rec: any): Classification {
   if (isCompanionWeaponByCatalogId(catalogId)) {
     cls.groups.delete("companions");
     cls.companionsSub.clear();
-    // Remove from any non-companion weapon classes
+    // Remove from unknown non-companion weapon classes
     cls.weaponClasses.clear();
     cls.weaponTypesByClass = { companion: new Set() };
 
@@ -2131,8 +1101,9 @@ function classifyFromRecord(catalogId: string, rec: any): Classification {
     return cls;
   }
 
+  const rawTypeValue = readRawField(rec?.raw, "type");
   const rawType =
-    typeof rec?.raw?.type === "string" ? normalize(rec.raw.type) : "";
+    typeof rawTypeValue === "string" ? normalize(rawTypeValue) : "";
 
   if (rawType === "resource") {
     cls.groups.add("resources");
@@ -2166,7 +1137,7 @@ function classifyFromRecord(catalogId: string, rec: any): Classification {
   // Heuristic companion detection + subtype fix-ups.
   // Needed because some companion entities have weak/empty categories (e.g. base VULPAPHYLA powersuit).
   {
-    const h = getRawStringsForHeuristics(catalogId as any, rec);
+    const h = getRawStringsForHeuristics(catalogId as CatalogId, rec);
 
     const cid = normalize(String(catalogId));
     const isPetEntity =
@@ -2283,14 +1254,14 @@ function isOverLevelWeaponPath(path: string): boolean {
   return OVERLEVEL_WEAPON_PATHS.has(path);
 }
 
-function isIncarnonCatalogRecord(rec: any): boolean {
+function isIncarnonCatalogRecord(rec: FullCatalogRecord): boolean {
   const rawPath = resolveRecordPath(rec).toLowerCase();
-  const displayName = String(rec?.displayName ?? rec?.name ?? "").trim().toLowerCase();
+  const displayName = String(rec?.displayName ?? readRawField(rec?.raw, "name") ?? "").trim().toLowerCase();
   const tagSets = [
-    rec?.tags,
-    rec?.raw?.tags,
-    rec?.raw?.rawWfcd?.tags,
-    rec?.raw?.rawLotus?.tags,
+    readRawField(rec, "tags"),
+    readRawField(rec?.raw, "tags"),
+    readRawField(readRawField(rec?.raw, "rawWfcd"), "tags"),
+    readRawField(readRawField(rec?.raw, "rawLotus"), "tags"),
   ];
 
   const hasIncarnonTag = tagSets.some((tags) =>
@@ -2386,6 +1357,9 @@ const DEFAULT_SAFE_TO_SELL_PROTECTIONS: Record<SafeToSellProtectionKey, boolean>
   weaponIngredients: true,
 };
 
+void buildInventorySourceEntries;
+void resolveComponentDrops;
+
 export default function Inventory() {
   const worldState = useWorldStateData();
   const counts = useTrackerStore(
@@ -2430,7 +1404,7 @@ export default function Inventory() {
   const setGoalQty = useTrackerStore((s) => s.setGoalQty);
 
   const goalByCatalogId = useMemo(() => {
-    const map = new Map<string, any>();
+    const map = new Map<string, (typeof goals)[number]>();
     for (const g of goals ?? []) {
       if (!g) continue;
       if (g.type !== "item") continue;
@@ -2621,7 +1595,7 @@ export default function Inventory() {
     setWeaponTypeFilters({});
   }
 
-  const columnMeta: Record<InventoryColumnKey, { label: string; width: string }> = {
+  const columnMeta = useMemo<Record<InventoryColumnKey, { label: string; width: string }>>(() => ({
     item: { label: "Item", width: "minmax(320px,1.8fr)" },
     type: { label: "Type", width: "210px" },
     release: { label: "Release", width: "170px" },
@@ -2630,7 +1604,7 @@ export default function Inventory() {
     count: { label: "Count", width: "160px" },
     mastered: { label: "Mastered", width: "140px" },
     goal: { label: "Goal Target", width: "170px" },
-  };
+  }), []);
 
   function toggleColumn(column: InventoryColumnKey) {
     if (column === "item") return;
@@ -2656,7 +1630,7 @@ export default function Inventory() {
 
     for (const id of FULL_CATALOG.displayableItemIds as CatalogId[]) {
       if (seen.has(id)) continue;
-      const rec: any = FULL_CATALOG.recordsById[id];
+      const rec = FULL_CATALOG.recordsById[id];
       if (!rec?.displayName) continue;
 
       const cls = classifyFromRecord(String(id), rec);
@@ -2679,7 +1653,7 @@ export default function Inventory() {
 
     for (const id of getAllWikiBlueprintReferencedCatalogIds()) {
       if (seen.has(id)) continue;
-      const rec: any = FULL_CATALOG.recordsById[id];
+      const rec = FULL_CATALOG.recordsById[id];
       if (!rec?.displayName) continue;
 
       seen.add(id);
@@ -2697,7 +1671,7 @@ export default function Inventory() {
 
     const base: Row[] = inventoryCatalogIds
       .map((id) => {
-        const rec: any = FULL_CATALOG.recordsById[id];
+        const rec = FULL_CATALOG.recordsById[id];
         if (!rec?.displayName) return null;
         const rawPath = resolveRecordPath(rec);
         const allEntry = getAllEntry(rawPath, rec.displayName);
@@ -2740,25 +1714,27 @@ export default function Inventory() {
           isMasterable: isMasterableItem(cls, rawPath),
           isOverLevel: isOverLevelWeaponPath(rawPath),
           itemType: getInventoryItemTypeLabel({
-            rawType:
+            rawType: String(
               allEntry?.type ??
-              rec.type ??
-              rec?.raw?.type ??
-              rec?.raw?.rawWfcd?.type ??
-              rec?.raw?.rawLotus?.type ??
-              "",
+                readRawField(rec, "type") ??
+                readRawField(rec?.raw, "type") ??
+                readRawField(readRawField(rec?.raw, "rawWfcd"), "type") ??
+                readRawField(readRawField(rec?.raw, "rawLotus"), "type") ??
+                "",
+            ),
             cls,
             label: rec.displayName,
             path: rawPath,
           }),
           releaseDate: allEntry?.releaseDate,
-          masteryReq:
+          masteryReq: Number(
             allEntry?.masteryReq ??
-            rec?.masteryReq ??
-            rec?.raw?.masteryReq ??
-            rec?.raw?.rawWfcd?.masteryReq ??
-            rec?.raw?.rawLotus?.masteryReq ??
-            0,
+              readRawField(rec, "masteryReq") ??
+              readRawField(rec?.raw, "masteryReq") ??
+              readRawField(readRawField(rec?.raw, "rawWfcd"), "masteryReq") ??
+              readRawField(readRawField(rec?.raw, "rawLotus"), "masteryReq") ??
+              0,
+          ),
           isPrime,
           isVaulted,
         } as Row;
@@ -2783,7 +1759,7 @@ export default function Inventory() {
 
         // Relic keyword augmentation:
         // If it’s a relic projection, allow "relic" to match even if displayName doesn’t include it.
-        const rec: any = FULL_CATALOG.recordsById[r.id];
+        const rec = FULL_CATALOG.recordsById[r.id];
         if (isRelicProjectionItem(r.id, rec)) {
           if ("relic".includes(q) || q.includes("relic")) return true;
 
@@ -2939,7 +1915,7 @@ export default function Inventory() {
           .map((blueprint) => ({ catalogId: blueprint.itemId, count: blueprint.count })),
       ]),
       isWeaponCatalogId: (catalogId) => {
-        const rec: any = FULL_CATALOG.recordsById[catalogId as CatalogId];
+        const rec = FULL_CATALOG.recordsById[catalogId as CatalogId];
         if (!rec) return false;
         const cls = classifyFromRecord(catalogId, rec);
         return cls.groups.has("weapons") && !cls.groups.has("components");
@@ -2958,7 +1934,7 @@ export default function Inventory() {
       if (protectionMemo.has(key)) return protectionMemo.get(key)!;
       if (seen.has(key)) return [];
 
-      const rec: any = FULL_CATALOG.recordsById[catalogId];
+      const rec = FULL_CATALOG.recordsById[catalogId];
       if (!rec) return [];
 
       const nextSeen = new Set(seen);
@@ -2981,7 +1957,7 @@ export default function Inventory() {
 
       const requirementCatalogId = siblingBlueprintCatalogId ?? catalogId;
       const inheritedProtections = getWikiBlueprintRequirements(requirementCatalogId).flatMap((requirement) => {
-        const requirementRec: any = FULL_CATALOG.recordsById[requirement.catalogId];
+        const requirementRec = FULL_CATALOG.recordsById[requirement.catalogId];
         if (!requirementRec) return [];
 
         const requirementCls = classifyFromRecord(String(requirement.catalogId), requirementRec);
@@ -2995,7 +1971,7 @@ export default function Inventory() {
       );
 
       // Components should keep their own result, but fully craftable outputs should inherit
-      // any sell-safety concerns from the blueprint and recipe tree.
+      // unknown sell-safety concerns from the blueprint and recipe tree.
       if (!cls.groups.has("resources")) {
         protectionMemo.set(key, combined);
       }
@@ -3325,7 +2301,7 @@ export default function Inventory() {
 
   const inventoryGridTemplate = useMemo(
     () => ["48px", ...visibleTableColumns.map((column) => columnMeta[column].width)].join(" "),
-    [visibleTableColumns],
+    [columnMeta, visibleTableColumns],
   );
 
   const tableTypeOptions = useMemo(() => {
@@ -3491,7 +2467,6 @@ export default function Inventory() {
   useEffect(() => {
     // After filters change, reset scroll and recompute.
     resetCollectionScroll();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     primaryTab,
     wfVehTab,
@@ -3520,8 +2495,7 @@ export default function Inventory() {
   useEffect(() => {
     // Recompute on data length changes.
     requestAnimationFrame(() => recomputeWindow());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [finalFiltered.length]);
+  }, [finalFiltered.length, recomputeWindow]);
 
   // -----------------------------------------------
 
@@ -3575,7 +2549,7 @@ export default function Inventory() {
   if (tableTypeFilter !== "all") activeFilters.push({ id: "table-type", label: `Type: ${tableTypeFilter}`, onRemove: () => setTableTypeFilter("all") });
   if (tableAccessFilter !== "all") activeFilters.push({ id: "table-access", label: `Access: ${tableAccessFilter === "available" ? "Accessible" : titleCase(tableAccessFilter)}`, onRemove: () => setTableAccessFilter("all") });
   if (tableMrFilterMode !== "all") {
-    const mrLabel = tableMrFilterMode === "exists" ? "Has MR" : tableMrFilterMode === "equals" ? `MR = ${tableMrFilterValue || "any"}` : tableMrFilterMode === "lte" ? `MR ≤ ${tableMrFilterValue || "any"}` : `MR ≥ ${tableMrFilterValue || "any"}`;
+    const mrLabel = tableMrFilterMode === "exists" ? "Has MR" : tableMrFilterMode === "equals" ? `MR = ${tableMrFilterValue || "unknown"}` : tableMrFilterMode === "lte" ? `MR ≤ ${tableMrFilterValue || "unknown"}` : `MR ≥ ${tableMrFilterValue || "unknown"}`;
     activeFilters.push({ id: "table-mr", label: mrLabel, onRemove: () => { setTableMrFilterMode("all"); setTableMrFilterValue(""); } });
   }
   if (tableMasteredFilter !== "all") {
@@ -3583,7 +2557,7 @@ export default function Inventory() {
     activeFilters.push({ id: "table-mastered", label: masteredLabel, onRemove: () => setTableMasteredFilter("all") });
   }
   if (tableReleaseFilterMode !== "all") {
-    const releaseLabel = tableReleaseFilterMode === "exists" ? "Release date exists" : `${tableReleaseFilterMode === "before" ? "Release before" : "Release after"} ${tableReleaseFilterValue || "any date"}`;
+    const releaseLabel = tableReleaseFilterMode === "exists" ? "Release date exists" : `${tableReleaseFilterMode === "before" ? "Release before" : "Release after"} ${tableReleaseFilterValue || "unknown date"}`;
     activeFilters.push({ id: "table-release", label: releaseLabel, onRemove: () => { setTableReleaseFilterMode("all"); setTableReleaseFilterValue(""); } });
   }
   if (primaryTab === "safeToSell") {
@@ -4096,7 +3070,7 @@ export default function Inventory() {
             <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-slate-400">
               <SafeToSellStatusPill tone="safe">Safe now: {safeToSellSafeCount}</SafeToSellStatusPill>
               <SafeToSellStatusPill tone="protected">Protected: {safeToSellProtectedCount}</SafeToSellStatusPill>
-              <SafeToSellStatusPill tone="neutral">Search below to check any item</SafeToSellStatusPill>
+              <SafeToSellStatusPill tone="neutral">Search below to check unknown item</SafeToSellStatusPill>
             </div>
           )}
 
@@ -4637,7 +3611,7 @@ export default function Inventory() {
 
       {selectedDetailId
         ? (() => {
-          const rec: any = FULL_CATALOG.recordsById[selectedDetailId];
+          const rec = FULL_CATALOG.recordsById[selectedDetailId];
           const name = rec?.displayName ?? String(selectedDetailId);
           const uniqueName = String(selectedDetailId).replace(/^[^:]+:/, "");
           const allE = getAllEntry(uniqueName, name);

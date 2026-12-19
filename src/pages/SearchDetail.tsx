@@ -7,18 +7,18 @@ import blueprintChassisUrl from "../assets/templates/240px-Chassis.png";
 import blueprintNeuropticsUrl from "../assets/templates/240px-Neuroptics.png";
 import blueprintSystemsUrl from "../assets/templates/240px-Systems.png";
 import { WorkspaceAction, WorkspaceHero, WorkspaceSection, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
+import { GroupedSourceList } from "../components/sources/GroupedSourceList";
 import {
-    GroupedSourceList,
     classifySourceFamilyFromCatalog,
     classifySourceFamilyFromDropLocation,
     extractInlinePriceMeta,
     type GroupedSourceEntry,
-} from "../components/sources/GroupedSourceList";
+} from "../components/sources/groupedSourceHelpers";
 import { getAcquisitionByCatalogId } from "../catalog/items/itemAcquisition";
 import { getItemRequirements } from "../catalog/items/itemRequirements";
 import { SOURCE_INDEX } from "../catalog/sources/sourceCatalog";
 import { getSyndicateVendorPrice, parseSyndicateVendorLabel } from "../catalog/sources/syndicateVendorPricing";
-import { FULL_CATALOG } from "../domain/catalog/loadFullCatalog";
+import { FULL_CATALOG, type CatalogId } from "../domain/catalog/loadFullCatalog";
 import { getWeaponCatalog, type WeaponAttack, type WeaponDamage, type WeaponEntry } from "../domain/catalog/weaponCatalog";
 import { useTrackerStore } from "../store/store";
 import { formatSourceDisplayLabel } from "../utils/sourceLabels";
@@ -263,7 +263,7 @@ function renderCodexText(text: string): ReactNode {
         .replace(/<LOWER_IS_BETTER>/g, "")
         .replace(/<[A-Z_]+_SECONDARY_COLOR>/g, "")
         .replace(/<\/[A-Z_]+_SECONDARY_COLOR>/g, "")
-        .replace(/<(?!DT_)[A-Z_\/]+>/g, "");
+        .replace(new RegExp("<(?!DT_)[A-Z_/]+>", "g"), "");
 
     const parts = cleaned.split(/(<DT_[A-Z_]+>|\|[A-Z_0-9]+\||\n)/);
     if (parts.length === 1) return cleaned;
@@ -838,9 +838,8 @@ export default function SearchDetail(props: {
         [catalogId, counts, inventoryCredits, completedPrereqs, detailRef?.kind, worldState?.vaultTrader],
     );
     const activeRequirement = catalogId ? activeRequirementById.get(String(catalogId)) : undefined;
-    const [craftedWithEntries, setCraftedWithEntries] = useState<CraftedWithEntry[]>([]);
-    const [craftedWithLoading, setCraftedWithLoading] = useState(false);
-    const [showAllCraftedWith, setShowAllCraftedWith] = useState(false);
+    const [asyncCraftedWith, setAsyncCraftedWith] = useState<{ catalogId: CatalogId; entries: CraftedWithEntry[] } | null>(null);
+    const [expandedCraftedWithCatalogId, setExpandedCraftedWithCatalogId] = useState<CatalogId | null>(null);
 
     const imageUrl = getSearchEntityImageUrl(entry);
     const isBlueprint = isBlueprintName(entity?.name ?? null) || (catalogId ? String(catalogId).toLowerCase().endsWith("blueprint") : false);
@@ -875,30 +874,27 @@ export default function SearchDetail(props: {
     const isMastered = catalogId ? Boolean(mastered[catalogId]) : null;
     const isOwned = detailRef?.kind === "arcane" ? highestOwnedArcaneRank !== null : ownedCount > 0;
 
+    const cachedCraftedWith = detailRef?.kind === "item" && catalogId ? CRAFTED_WITH_CACHE.get(catalogId) : undefined;
+    const craftedWithEntries = useMemo(() => {
+        if (detailRef?.kind !== "item" || !catalogId) return [];
+        if (cachedCraftedWith) return cachedCraftedWith.filter((entry) => entry.catalogId !== catalogId);
+        if (asyncCraftedWith?.catalogId === catalogId) return asyncCraftedWith.entries;
+        return [];
+    }, [asyncCraftedWith, cachedCraftedWith, catalogId, detailRef?.kind]);
+    const craftedWithLoading =
+        detailRef?.kind === "item" &&
+        Boolean(catalogId) &&
+        !cachedCraftedWith &&
+        asyncCraftedWith?.catalogId !== catalogId;
+    const showAllCraftedWith = Boolean(catalogId) && expandedCraftedWithCatalogId === catalogId;
+
     useEffect(() => {
-        setShowAllCraftedWith(false);
-
-        if (detailRef?.kind !== "item" || !catalogId) {
-            setCraftedWithEntries([]);
-            setCraftedWithLoading(false);
-            return;
-        }
-
-        const cached = CRAFTED_WITH_CACHE.get(catalogId);
-        if (cached) {
-            setCraftedWithEntries(cached.filter((entry) => entry.catalogId !== catalogId));
-            setCraftedWithLoading(false);
-            return;
-        }
-
-        setCraftedWithEntries([]);
-        setCraftedWithLoading(true);
+        if (detailRef?.kind !== "item" || !catalogId || CRAFTED_WITH_CACHE.has(catalogId)) return;
 
         const timer = window.setTimeout(() => {
             const nextEntries = computeCraftedWithEntries(catalogId).filter((entry) => entry.catalogId !== catalogId);
             startTransition(() => {
-                setCraftedWithEntries(nextEntries);
-                setCraftedWithLoading(false);
+                setAsyncCraftedWith({ catalogId, entries: nextEntries });
             });
         }, 0);
 
@@ -1364,7 +1360,7 @@ export default function SearchDetail(props: {
                             {craftedWithEntries.length > 10 ? (
                                 <button
                                     type="button"
-                                    onClick={() => setShowAllCraftedWith((value) => !value)}
+                                    onClick={() => setExpandedCraftedWithCatalogId((current: CatalogId | null) => (current === catalogId ? null : catalogId ?? null))}
                                     className="inline-flex items-center rounded-full border border-[color:var(--wf-border-subtle)] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)] transition hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)]"
                                 >
                                     {showAllCraftedWith ? "Show Top 10" : `Show All (${craftedWithEntries.length})`}

@@ -37,9 +37,37 @@ function tokenValid(): boolean {
 
 // ── Config check ──────────────────────────────────────────────────────────────
 
+interface GoogleTokenResponse {
+    access_token: string;
+    expires_in: number | string;
+    error?: string;
+    error_description?: string;
+}
+
+interface GoogleTokenError {
+    message?: string;
+}
+
+interface GoogleOAuth2 {
+    initTokenClient(config: {
+        client_id: string;
+        scope: string;
+        callback: (resp: GoogleTokenResponse) => void;
+        error_callback: (err: GoogleTokenError) => void;
+    }): {
+        requestAccessToken(options: { prompt: "" | "consent" }): void;
+    };
+    revoke(token: string, done: () => void): void;
+}
+
+function getGoogleOAuth2(): GoogleOAuth2 | undefined {
+    const win = window as Window & { google?: { accounts?: { oauth2?: GoogleOAuth2 } } };
+    return win.google?.accounts?.oauth2;
+}
+
 export function getClientId(): string {
     // Vite replaces import.meta.env.* at build time
-    return (import.meta as any).env?.VITE_GOOGLE_CLIENT_ID ?? "";
+    return (import.meta as ImportMeta & { env?: { VITE_GOOGLE_CLIENT_ID?: string } }).env?.VITE_GOOGLE_CLIENT_ID ?? "";
 }
 
 export function isConfigured(): boolean {
@@ -55,7 +83,7 @@ export function isConnected(): boolean {
 let _scriptPromise: Promise<void> | null = null;
 
 function loadGis(): Promise<void> {
-    if ((window as any).google?.accounts?.oauth2) return Promise.resolve();
+    if (getGoogleOAuth2()) return Promise.resolve();
     if (_scriptPromise) return _scriptPromise;
 
     _scriptPromise = new Promise((resolve, reject) => {
@@ -73,13 +101,13 @@ function loadGis(): Promise<void> {
 
 function acquireToken(prompt: "" | "consent"): Promise<string> {
     return new Promise((resolve, reject) => {
-        const g = (window as any).google?.accounts?.oauth2;
+        const g = getGoogleOAuth2();
         if (!g) { reject(new Error("Google Identity Services not loaded.")); return; }
 
         const client = g.initTokenClient({
             client_id: getClientId(),
             scope: GDRIVE_SCOPE,
-            callback: (resp: any) => {
+            callback: (resp) => {
                 if (resp.error) {
                     reject(new Error(resp.error_description ?? resp.error));
                     return;
@@ -90,7 +118,7 @@ function acquireToken(prompt: "" | "consent"): Promise<string> {
                 };
                 resolve(resp.access_token);
             },
-            error_callback: (err: any) => {
+            error_callback: (err) => {
                 reject(new Error(err?.message ?? "Authorization was cancelled."));
             },
         });
@@ -115,7 +143,7 @@ export async function connect(): Promise<void> {
 
 /** Revoke the in-memory token and clear stored file references. */
 export async function disconnect(): Promise<void> {
-    const g = (window as any).google?.accounts?.oauth2;
+    const g = getGoogleOAuth2();
     if (g && _token) g.revoke(_token.access_token, () => {});
     _token = null;
     localStorage.removeItem(FILE_ID_KEY);

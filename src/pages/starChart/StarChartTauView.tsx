@@ -83,15 +83,17 @@ function StarChartTauView({
         );
         if (!group) return;
 
-        setSelectedPlanetId(node.planetId);
-        setSelectedGroupKey(group.key);
-        setSelectedTab(DEFAULT_NODE_GROUP_TAB);
-        const manual = MANUAL_POS[node.planetId];
-        if (manual) {
-            const center = mapScalePos(manual);
-            setVb({ x: center.x - 10, y: center.y - 10, w: 20, h: 20 });
-        }
-        onPendingNodeHandled();
+        queueMicrotask(() => {
+            setSelectedPlanetId(node.planetId);
+            setSelectedGroupKey(group.key);
+            setSelectedTab(DEFAULT_NODE_GROUP_TAB);
+            const manual = MANUAL_POS[node.planetId];
+            if (manual) {
+                const center = mapScalePos(manual);
+                setVb({ x: center.x - 10, y: center.y - 10, w: 20, h: 20 });
+            }
+            onPendingNodeHandled();
+        });
     }, [isUnlocked, pendingNodeId, planetsById, groupedByPlanet, onPendingNodeHandled]);
 
     const tabsForPanel = useMemo(() => {
@@ -114,13 +116,9 @@ function StarChartTauView({
         return tabsForPanel.find((tab) => tab.kind === selectedTab) ?? tabsForPanel[0] ?? null;
     }, [selectedGroup, tabsForPanel, selectedTab]);
 
-    useEffect(() => {
-        if (!selectedGroupKey) return;
-        const allowed = new Set(tabsForPanel.map((tab) => tab.kind));
-        if (allowed.size > 0 && !allowed.has(selectedTab)) {
-            setSelectedTab(tabsForPanel[0]?.kind ?? DEFAULT_NODE_GROUP_TAB);
-        }
-    }, [selectedGroupKey, tabsForPanel, selectedTab]);
+    const effectiveSelectedTab = tabsForPanel.some((tab) => tab.kind === selectedTab)
+        ? selectedTab
+        : (tabsForPanel[0]?.kind ?? DEFAULT_NODE_GROUP_TAB);
 
     const scale = useMemo(() => viewBoxToScale(vb), [vb]);
     const focusedTitle = scale > 1.15 && focusedPlanet ? `Selected: ${focusedPlanet.name}` : null;
@@ -165,7 +163,7 @@ function StarChartTauView({
                     selectedPlanetId={selectedPlanetId} setSelectedPlanetId={setSelectedPlanetId}
                     selectedPlanetName={focusedPlanet?.name ?? null}
                     selectedGroupKey={selectedGroupKey} setSelectedGroupKey={setSelectedGroupKey}
-                    selectedTab={selectedTab} setSelectedTab={setSelectedTab}
+                    selectedTab={effectiveSelectedTab} setSelectedTab={setSelectedTab}
                     selectedGroupDisplayName={selectedGroup?.displayName ?? null}
                     tabsForPanel={tabsForPanel} activeTab={activeTab}
                     focusedTitle={focusedTitle}

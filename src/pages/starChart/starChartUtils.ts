@@ -3,7 +3,7 @@
 // shell, StarChartMap, and StarChartProximaView.
 
 import { normalizeSourceId } from "../../domain/ids/sourceIds";
-import { FULL_CATALOG } from "../../domain/catalog/loadFullCatalog";
+import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
 import { getAcquisitionByCatalogId } from "../../catalog/items/itemAcquisition";
 
 export type ItemRow = { catalogId: string; name: string };
@@ -75,24 +75,19 @@ export function buildSourceToItemsIndex(): Record<string, ItemRow[]> {
     // IMPORTANT:
     // For the Star Chart drop panel we want "any and all items that can be earned/dropped there".
     // Do NOT restrict to displayableInventoryItemIds, because that tends to exclude resources and other non-inventory records.
-    const recordsById: Record<string, any> = ((FULL_CATALOG as any).recordsById ?? {}) as any;
+    const recordsById = FULL_CATALOG.recordsById;
 
     // Prefer all records, but keep a fallback to the older list if needed.
     const allIds = Object.keys(recordsById);
     const ids = allIds.length > 0 ? allIds : (FULL_CATALOG.displayableInventoryItemIds ?? []);
 
     for (const catalogId of ids) {
-        const rec: any = recordsById?.[catalogId] ?? null;
+        const rec = recordsById[catalogId as keyof typeof recordsById] ?? null;
 
-        const name =
-            typeof rec?.displayName === "string"
-                ? rec.displayName
-                : typeof rec?.name === "string"
-                    ? rec.name
-                    : safeString(catalogId);
+        const name = rec?.displayName ?? safeString(catalogId);
 
-        const acq = getAcquisitionByCatalogId(catalogId as any);
-        const srcs: string[] = Array.isArray((acq as any)?.sources) ? (acq as any).sources.map(String) : [];
+        const acq = getAcquisitionByCatalogId(catalogId as CatalogId);
+        const srcs: string[] = acq?.sources ?? [];
 
         for (const s of srcs) {
             const norm = safeNormalizeSourceId(String(s ?? "").trim());

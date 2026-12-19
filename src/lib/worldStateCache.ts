@@ -14,6 +14,339 @@ import {
 } from "./worldStateNodeNames";
 import { WORLD_STATE_MAX_AGE_MS } from "./worldStateFreshness";
 
+interface RawCountedItem {
+    count?: number;
+    type?: string;
+    key?: string;
+}
+
+interface RawReward {
+    asString?: string;
+    items?: Array<string | null | undefined>;
+    countedItems?: RawCountedItem[];
+    credits?: number;
+}
+
+interface RawAlert {
+    id?: string;
+    description?: string;
+    activation?: string;
+    expiry?: string;
+    node?: string;
+    nodeKey?: string;
+    missionType?: string;
+    faction?: string;
+    reward?: RawReward;
+    mission?: {
+        node?: string;
+        nodeKey?: string;
+        description?: string;
+        type?: string;
+        faction?: string;
+        minEnemyLevel?: number;
+        maxEnemyLevel?: number;
+        reward?: RawReward;
+    };
+}
+
+type RawOfficialDate =
+    | { $date?: { $numberLong?: string | number }; $numberLong?: string | number }
+    | string
+    | number
+    | null
+    | undefined;
+
+interface RawOfficialAlert {
+    _id?: { $oid?: string };
+    id?: string;
+    Tag?: string;
+    Activation?: RawOfficialDate;
+    Expiry?: RawOfficialDate;
+    MissionInfo?: {
+        descText?: string;
+        location?: string;
+        missionType?: string;
+        faction?: string;
+        minEnemyLevel?: number;
+        maxEnemyLevel?: number;
+        missionReward?: {
+            credits?: number;
+            countedItems?: Array<{ ItemType?: string; ItemCount?: number }>;
+        };
+    };
+}
+
+interface RawVoidTrader {
+    active?: boolean;
+    expired?: boolean;
+    character?: string;
+    location?: string;
+    inventory?: Array<{ item?: string; ducats?: number | string; credits?: number | string }>;
+    activation?: string;
+    expiry?: string;
+    completed?: boolean;
+    schedule?: Array<{ expiry?: string; item?: string }>;
+}
+
+type RawCalendarNested = { title?: string; description?: string };
+type RawCalendarReward =
+    | string
+    | number
+    | {
+        en?: string;
+        asString?: string;
+        text?: string;
+        title?: string;
+        description?: string;
+        name?: string;
+        value?: string;
+        type?: string;
+        itemType?: string;
+        count?: number;
+    }
+    | RawCalendarReward[]
+    | null
+    | undefined;
+
+interface RawCalendarEvent {
+    type?: string;
+    category?: string;
+    kind?: string;
+    dialogueName?: string;
+    challenge?: RawCalendarNested;
+    upgrade?: RawCalendarNested;
+    title?: RawCalendarReward;
+    name?: RawCalendarReward;
+    description?: RawCalendarReward;
+    text?: RawCalendarReward;
+    objective?: RawCalendarReward;
+    goal?: RawCalendarReward;
+    reward?: RawCalendarReward;
+    rewards?: RawCalendarReward;
+    prize?: RawCalendarReward;
+    standing?: string | number;
+    [key: string]: unknown;
+}
+
+interface RawCalendarDay {
+    date?: string;
+    day?: string;
+    dayNumber?: string | number;
+    events?: RawCalendarEvent[];
+    jobs?: RawCalendarEvent[];
+}
+
+interface RawArchimedeaMission {
+    node?: string;
+    type?: string;
+    missionType?: string;
+    faction?: string;
+    factionKey?: string;
+    modifier?: string;
+    modifierDescription?: string;
+    deviation?: { name?: string; description?: string };
+    risks?: unknown[];
+}
+
+interface RawWorldStateJson {
+    timestamp?: unknown;
+    buildLabel?: unknown;
+    alerts?: RawAlert[];
+    cetusCycle?: WsCycle | null;
+    vallisCycle?: WsCycle | null;
+    valesCycle?: WsCycle | null;
+    cambionCycle?: WsCycle | null;
+    zarimanCycle?: WsCycle | null;
+    earthCycle?: WsCycle | null;
+    duviriCycle?: {
+        state?: string;
+        expiry?: string;
+        choices?: Array<{ category?: string; categoryKey?: string; choices?: unknown[] }>;
+    } | null;
+    sortie?: {
+        boss?: string;
+        faction?: string;
+        factionKey?: string;
+        rewardPool?: string;
+        variants?: SortieMission[];
+        activation?: string;
+        expiry?: string;
+        expired?: boolean;
+    } | null;
+    archonHunt?: ArchonHunt | null;
+    fissures?: Array<Partial<Fissure>>;
+    nightwave?: {
+        season?: number;
+        tag?: string;
+        phase?: number;
+        activeChallenges?: Array<Partial<NightwaveAct>>;
+        possibleChallenges?: Array<Partial<NightwaveAct>>;
+        expiry?: string;
+    } | null;
+    voidTrader?: RawVoidTrader | null;
+    voidTraders?: RawVoidTrader[];
+    vaultTrader?: {
+        activation?: string;
+        expiry?: string;
+        active?: boolean;
+        expired?: boolean;
+        character?: string;
+        location?: string;
+        inventory?: Array<{
+            item?: unknown;
+            uniqueName?: unknown;
+            ducats?: number;
+            credits?: number;
+            discount?: number;
+        }>;
+    } | null;
+    events?: Array<{
+        id?: string;
+        description?: string;
+        tooltip?: string;
+        expiry?: string;
+        active?: boolean;
+        expired?: boolean;
+        health?: number;
+        node?: string;
+        victimNode?: string;
+        affiliatedWith?: string;
+        currentScore?: number;
+        maximumScore?: number;
+        scoreLocTag?: string;
+        tag?: string;
+        regionDrops?: string[];
+        isPersonal?: boolean;
+        isCommunity?: boolean;
+        activation?: string;
+        rewards?: RawReward[];
+        interimSteps?: Array<{ goal?: number; reward?: RawReward }>;
+    }>;
+    invasions?: Array<{
+        id?: string;
+        node?: string;
+        nodeKey?: string;
+        desc?: string;
+        attacker?: { faction?: string; reward?: RawReward };
+        defender?: { faction?: string; reward?: RawReward };
+        attackingFaction?: string;
+        defendingFaction?: string;
+        attackerReward?: RawReward;
+        defenderReward?: RawReward;
+        completion?: number;
+        count?: number;
+        requiredRuns?: number;
+        completed?: boolean;
+        eta?: string;
+        vsInfestation?: boolean;
+        isAttackerWinning?: boolean;
+        rewardTypes?: string[];
+    }>;
+    steelPath?: {
+        currentReward?: { name: string; cost: number } | null;
+        expiry?: string;
+        rotation?: Array<{ name?: string; item?: string; cost?: number }>;
+        evergreens?: Array<{ name?: string; item?: string; cost?: number }>;
+    } | null;
+    constructionProgress?: Partial<ConstructionProgress> | null;
+    dailyDeals?: Array<Partial<DailyDeal> & { active?: boolean; expired?: boolean }>;
+    syndicateMissions?: Array<{
+        id?: string;
+        activation?: string;
+        expiry?: string;
+        active?: boolean;
+        expired?: boolean;
+        syndicate?: string;
+        syndicateKey?: string;
+        nodes?: Array<string | null | undefined>;
+        jobs?: Array<{
+            id?: string;
+            expiry?: string;
+            type?: string;
+            jobType?: string;
+            enemyLevels?: unknown[];
+            standingStages?: unknown[];
+            minMR?: number;
+            rewardPool?: Array<string | null | undefined>;
+        }>;
+    }>;
+    sentientOutposts?: {
+        active?: boolean;
+        expired?: boolean;
+        activation?: string;
+        expiry?: string;
+        missionType?: string;
+        mission?: { node?: string; faction?: string; type?: string } | null;
+    } | null;
+    archimedeas?: Array<{
+        id?: string;
+        tag?: string;
+        type?: string;
+        endDate?: string;
+        expiry?: string;
+        expired?: boolean;
+        personalModifiers?: unknown[];
+        deviations?: unknown[];
+        risks?: unknown[];
+        missions?: RawArchimedeaMission[];
+        variants?: RawArchimedeaMission[];
+    }>;
+    calendar?: {
+        days?: RawCalendarDay[];
+        currentDay?: string;
+        activeDayIndex?: string;
+        season?: string;
+        yearIteration?: number;
+    } | null;
+    simaris?: { target?: string; isTargetActive?: boolean } | null;
+    globalUpgrades?: Array<Partial<GlobalUpgrade> & { active?: boolean }>;
+    news?: Array<Partial<NewsItem>>;
+    arbitration?: {
+        node?: string;
+        location?: string;
+        type?: string;
+        missionType?: string;
+        enemy?: string;
+        faction?: string;
+        activation?: string;
+        expiry?: string;
+        active?: boolean;
+        isSteel?: boolean;
+        expired?: boolean;
+    } | null;
+    kuva?: Array<{
+        node?: string;
+        location?: string;
+        type?: string;
+        missionType?: string;
+        tier?: string;
+        activation?: string;
+        expiry?: string;
+        active?: boolean;
+        expired?: boolean;
+        isFlood?: boolean;
+    }>;
+    persistentEnemies?: Array<{
+        agentType?: string;
+        type?: string;
+        locationTag?: string;
+        rank?: number;
+        healthPercent?: number;
+        fleeDamage?: number;
+        region?: string;
+        lastDiscoveredTime?: string;
+        lastDiscoveredAt?: string;
+        isDiscovered?: boolean;
+    }>;
+    darkSectors?: unknown[];
+    flashSales?: Array<WorldStateRecord & { activation?: string; expiry?: string; active?: boolean; expired?: boolean }>;
+    conclaveChallenges?: Array<WorldStateRecord & { id?: unknown; title?: unknown; activation?: string; expiry?: string; active?: boolean; expired?: boolean }>;
+    descendia?: (WorldStateRecord & { activation?: string; expiry?: string; active?: boolean; expired?: boolean }) | null;
+    clanWeeklyInitiative?: (WorldStateRecord & { activation?: string; expiry?: string; active?: boolean; expired?: boolean }) | null;
+    faceoffBonus?: (WorldStateRecord & { activation?: string; expiry?: string; active?: boolean; expired?: boolean; next?: string }) | null;
+    kinepage?: (WorldStateRecord & { timestamp?: string; date?: string }) | null;
+}
+
 // ── Types ─────────────────────────────────────────────────────────────────────
 
 export type WsCycle = {
@@ -335,7 +668,7 @@ const WORLD_STATE_CLOCK_SKEW_MS = 60 * 1000;
 const OFFICIAL_ALERT_MAX_AGE_MS = 15 * 60 * 1000;
 const OFFICIAL_ALERT_CLOCK_SKEW_MS = 60 * 1000;
 
-function normalizeWarframestatAlert(alert: any): WorldStateAlert {
+function normalizeWarframestatAlert(alert: RawAlert): WorldStateAlert {
     const rawNode = alert.mission?.node ?? alert.node ?? "";
     const nodeKey = alert.mission?.nodeKey ?? alert.nodeKey;
     return {
@@ -354,7 +687,7 @@ function normalizeWarframestatAlert(alert: any): WorldStateAlert {
             if (rawReward.asString) return String(rawReward.asString);
             const items = [
                 ...(Array.isArray(rawReward.items) ? rawReward.items.filter(Boolean) : []),
-                ...(Array.isArray(rawReward.countedItems) ? rawReward.countedItems.map((item: any) => `${item.count > 1 ? `${item.count}× ` : ""}${item.type ?? item.key ?? ""}`).filter(Boolean) : []),
+                ...(Array.isArray(rawReward.countedItems) ? rawReward.countedItems.map((item) => `${(item.count ?? 0) > 1 ? `${item.count}× ` : ""}${item.type ?? item.key ?? ""}`).filter(Boolean) : []),
             ];
             if (Number(rawReward.credits) > 0) items.push(`${Number(rawReward.credits).toLocaleString()} Credits`);
             return items.join(", ");
@@ -363,15 +696,16 @@ function normalizeWarframestatAlert(alert: any): WorldStateAlert {
         items: (() => {
             const rawReward = alert.mission?.reward ?? alert.reward ?? {};
             return [
-                ...(Array.isArray(rawReward.items) ? rawReward.items.filter(Boolean) : []),
-                ...(Array.isArray(rawReward.countedItems) ? rawReward.countedItems.map((item: any) => `${item.count > 1 ? `${item.count}× ` : ""}${item.type ?? item.key ?? ""}`).filter(Boolean) : []),
+                ...(Array.isArray(rawReward.items) ? rawReward.items.filter((x): x is string => Boolean(x)) : []),
+                ...(Array.isArray(rawReward.countedItems) ? rawReward.countedItems.map((item) => `${(item.count ?? 0) > 1 ? `${item.count}× ` : ""}${item.type ?? item.key ?? ""}`).filter(Boolean) : []),
             ];
         })(),
     };
 }
 
-function parseOfficialWorldStateDate(value: any): string {
-    const milliseconds = Number(value?.$date?.$numberLong ?? value?.$numberLong ?? value);
+function parseOfficialWorldStateDate(value: RawOfficialDate): string {
+    const rawObj = value && typeof value === "object" ? value : null;
+    const milliseconds = Number(rawObj?.$date?.$numberLong ?? rawObj?.$numberLong ?? value);
     return Number.isFinite(milliseconds) && milliseconds > 0 ? new Date(milliseconds).toISOString() : "";
 }
 
@@ -382,7 +716,7 @@ function humanizeOfficialToken(value: unknown): string {
         : "";
 }
 
-function normalizeOfficialAlert(raw: any, knownAlerts: Map<string, WorldStateAlert>): WorldStateAlert {
+function normalizeOfficialAlert(raw: RawOfficialAlert, knownAlerts: Map<string, WorldStateAlert>): WorldStateAlert {
     const id = String(raw?._id?.$oid ?? raw?.id ?? "");
     const activation = parseOfficialWorldStateDate(raw?.Activation);
     const expiry = parseOfficialWorldStateDate(raw?.Expiry);
@@ -392,7 +726,7 @@ function normalizeOfficialAlert(raw: any, knownAlerts: Map<string, WorldStateAle
     const mission = raw?.MissionInfo ?? {};
     const reward = mission.missionReward ?? {};
     const countedItems = Array.isArray(reward.countedItems) ? reward.countedItems : [];
-    const items = countedItems.map((item: any) => {
+    const items = countedItems.map((item) => {
         const itemPath = String(item?.ItemType ?? "");
         const token = itemPath.split("/").pop() ?? itemPath;
         const itemName = token === "RoadToTauEventResource" ? "Moonflesh" : normalizeWorldStateLabel(token);
@@ -405,7 +739,7 @@ function normalizeOfficialAlert(raw: any, knownAlerts: Map<string, WorldStateAle
 
     const descKey = String(mission.descText ?? "").split("/").pop() ?? "";
     const isMoonfleshAlert = raw?.Tag === "RoadToTauEvent"
-        || countedItems.some((item: any) => String(item?.ItemType ?? "").endsWith("/RoadToTauEventResource"));
+        || countedItems.some((item) => String(item?.ItemType ?? "").endsWith("/RoadToTauEventResource"));
     const factionKey = String(mission.faction ?? "");
     const nodeId = String(mission.location ?? "");
     const faction = factionKey === "FC_INFESTATION" ? "Infested"
@@ -438,7 +772,8 @@ async function fetchFreshOfficialAlerts(
     try {
         const res = await fetch(`${OFFICIAL_WORLD_STATE_API}?_=${Date.now()}`, { cache: "no-store", signal });
         if (!res.ok) return null;
-        const raw = await res.json();
+        const rawJson: unknown = await res.json();
+        const raw = rawJson && typeof rawJson === "object" ? rawJson as { Time?: unknown; Alerts?: unknown } : null;
         const time = Number(raw?.Time) * 1000;
         const age = now - time;
         if (!Array.isArray(raw?.Alerts) || !Number.isFinite(time) || age > OFFICIAL_ALERT_MAX_AGE_MS || age < -OFFICIAL_ALERT_CLOCK_SKEW_MS) {
@@ -449,8 +784,8 @@ async function fetchFreshOfficialAlerts(
         return {
             timestamp: new Date(time).toISOString(),
             alerts: raw.Alerts
-                .filter((alert: unknown) => !!alert && typeof alert === "object")
-                .map((alert: any) => normalizeOfficialAlert(alert, knownById)),
+                .filter((alert: unknown): alert is RawOfficialAlert => !!alert && typeof alert === "object")
+                .map((alert) => normalizeOfficialAlert(alert, knownById)),
         };
     } catch (error) {
         if (signal.aborted) throw error;
@@ -458,16 +793,18 @@ async function fetchFreshOfficialAlerts(
     }
 }
 
-function activeInWindow(raw: any, now = Date.now()): boolean {
-    if (!raw || typeof raw !== "object" || raw.expired === true) return false;
-    const activation = typeof raw.activation === "string" ? Date.parse(raw.activation) : NaN;
-    const expiry = typeof raw.expiry === "string" ? Date.parse(raw.expiry) : NaN;
-    if (raw.activation && !Number.isFinite(activation)) return false;
-    if (raw.expiry && !Number.isFinite(expiry)) return false;
+function activeInWindow(raw: unknown, now = Date.now()): boolean {
+    if (!raw || typeof raw !== "object") return false;
+    const entry = raw as { expired?: unknown; activation?: unknown; expiry?: unknown; active?: unknown };
+    if (entry.expired === true) return false;
+    const activation = typeof entry.activation === "string" ? Date.parse(entry.activation) : NaN;
+    const expiry = typeof entry.expiry === "string" ? Date.parse(entry.expiry) : NaN;
+    if (entry.activation && !Number.isFinite(activation)) return false;
+    if (entry.expiry && !Number.isFinite(expiry)) return false;
     if (Number.isFinite(activation) && now < activation) return false;
     if (Number.isFinite(expiry) && now >= expiry) return false;
     if (Number.isFinite(activation) && Number.isFinite(expiry)) return now >= activation && now < expiry;
-    return raw.active !== false;
+    return entry.active !== false;
 }
 
 function sanitizeExternalUrl(value: unknown): string {
@@ -481,12 +818,12 @@ function sanitizeExternalUrl(value: unknown): string {
     }
 }
 
-function normalizeVoidTrader(raw: any, now = Date.now()): VoidTrader {
+function normalizeVoidTrader(raw: RawVoidTrader | null | undefined, now = Date.now()): VoidTrader {
     return {
         active: activeInWindow(raw, now),
         character: raw?.character ?? "",
         location: raw?.location ?? "",
-        inventory: Array.isArray(raw?.inventory) ? raw.inventory.map((item: any) => ({
+        inventory: Array.isArray(raw?.inventory) ? raw.inventory.map((item) => ({
             item: item?.item ?? "",
             ducats: Number(item?.ducats) || 0,
             credits: Number(item?.credits) || 0,
@@ -494,7 +831,7 @@ function normalizeVoidTrader(raw: any, now = Date.now()): VoidTrader {
         activation: raw?.activation ?? "",
         expiry: raw?.expiry ?? "",
         completed: !!raw?.completed,
-        schedule: Array.isArray(raw?.schedule) ? raw.schedule.map((item: any) => ({
+        schedule: Array.isArray(raw?.schedule) ? raw.schedule.map((item) => ({
             expiry: item?.expiry ?? "",
             item: item?.item ?? "",
         })) : [],
@@ -540,28 +877,32 @@ const _BIRTHDAY_DATES: Record<string, string> = {
     "12-21": "Velimir",    // Velimir Volkov II (Frost protoframe)
 };
 
-function _normCalEvents(d: any): CalendarEvent[] {
-    const toStr = (v: any): string => {
+function _normCalEvents(d: RawCalendarDay): CalendarEvent[] {
+    const toStr = (v: unknown): string => {
         if (!v && v !== 0) return "";
         if (typeof v === "string") return v;
         if (typeof v === "number") return String(v);
-        if (typeof v === "object") {
-            if (typeof v.en === "string") return v.en;
-            if (typeof v.asString === "string") return v.asString;
-            const pick = v.text ?? v.title ?? v.description ?? v.name ?? v.value;
+        if (typeof v === "object" && !Array.isArray(v)) {
+            const obj = v as Record<string, unknown>;
+            if (typeof obj.en === "string") return obj.en;
+            if (typeof obj.asString === "string") return obj.asString;
+            const pick = obj.text ?? obj.title ?? obj.description ?? obj.name ?? obj.value;
             if (pick != null) return toStr(pick);
         }
         return String(v);
     };
-    const toReward = (v: any): string => {
+    const toReward = (v: unknown): string => {
         if (!v) return "";
         if (typeof v === "string") return v;
         if (typeof v === "number") return String(v);
         if (Array.isArray(v)) return v.map(toReward).filter(Boolean).join(", ");
         if (typeof v === "object") {
-            if (typeof v.asString === "string") return v.asString;
-            const name = v.name ?? v.type ?? v.itemType?.split("/").pop() ?? "";
-            const count = v.count && v.count !== 1 ? ` ×${v.count}` : "";
+            const obj = v as Record<string, unknown>;
+            if (typeof obj.asString === "string") return obj.asString;
+            const itemTypeStr = typeof obj.itemType === "string" ? obj.itemType.split("/").pop() ?? "" : "";
+            const name = String(obj.name ?? obj.type ?? itemTypeStr);
+            const countNum = typeof obj.count === "number" ? obj.count : 0;
+            const count = countNum && countNum !== 1 ? ` ×${countNum}` : "";
             return name + count || toStr(v);
         }
         return String(v);
@@ -572,7 +913,7 @@ function _normCalEvents(d: any): CalendarEvent[] {
         "dialogueName","dialogueConvo","title","name","description","text","standing","variants",
         "jobs","events","expired","expiry","activation","id"]);
 
-    const toExtras = (raw: any): Record<string, string> => {
+    const toExtras = (raw: RawCalendarEvent): Record<string, string> => {
         const out: Record<string, string> = {};
         for (const [k, v] of Object.entries(raw)) {
             if (HANDLED.has(k) || v == null) continue;
@@ -583,7 +924,7 @@ function _normCalEvents(d: any): CalendarEvent[] {
         return out;
     };
 
-    const toEv = (raw: any): CalendarEvent => {
+    const toEv = (raw: RawCalendarEvent): CalendarEvent => {
         const typeRaw = String(raw.type ?? raw.category ?? raw.kind ?? "");
         const eventType = _normEvType(typeRaw);
 
@@ -599,7 +940,7 @@ function _normCalEvents(d: any): CalendarEvent[] {
 
         // ── Challenge (CET_CHALLENGE): challenge is a nested { title, description } object ──
         // ── Override (CET_UPGRADE):   upgrade  is a nested { title, description } object ──
-        const nested: { title: string; description: string } | null =
+        const nested: RawCalendarNested | null =
             (raw.challenge && typeof raw.challenge === "object" && raw.challenge.title) ? raw.challenge
             : (raw.upgrade && typeof raw.upgrade === "object" && raw.upgrade.title) ? raw.upgrade
             : null;
@@ -625,8 +966,8 @@ function _normCalEvents(d: any): CalendarEvent[] {
         };
     };
 
-    if (d.events && Array.isArray(d.events)) return (d.events as any[]).map(toEv);
-    if (d.jobs   && Array.isArray(d.jobs))   return (d.jobs   as any[]).map(toEv);
+    if (d.events && Array.isArray(d.events)) return d.events.map(toEv);
+    if (d.jobs   && Array.isArray(d.jobs))   return d.jobs.map(toEv);
     return [];
 }
 
@@ -1001,8 +1342,8 @@ export function subscribeWorldState(listener: () => void): () => void {
 type PrimeResurgenceRelicDisplayResolver = (input: string) => string | null;
 
 function normalizeVaultTraderItem(
-    rawItem: any,
-    rawUniqueName?: any,
+    rawItem: unknown,
+    rawUniqueName?: unknown,
     resolvePrimeResurgenceRelicDisplay?: PrimeResurgenceRelicDisplayResolver | null
 ): { item: string; uniqueName?: string } {
     const sourceUniqueName = String(rawUniqueName ?? "").trim();
@@ -1051,7 +1392,7 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                 signal: controller.signal,
             });
             if (!res.ok) throw new Error(`World state API returned ${res.status}`);
-            const j = await res.json();
+            const rawResponse: unknown = await res.json();
             // An aborted request can still resolve in some fetch implementations.
             // Its caller should receive the current refresh without changing the cache.
             if (requestId !== _requestId || controller.signal.aborted) {
@@ -1059,10 +1400,13 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                 if (_cache) return _cache.data;
                 throw new DOMException("World state refresh was superseded.", "AbortError");
             }
-            if (!j || typeof j !== "object") throw new Error("World state API returned an invalid response");
-            await prepareWorldStateNodeNames(j);
+            if (!rawResponse || typeof rawResponse !== "object" || Array.isArray(rawResponse)) {
+                throw new Error("World state API returned an invalid response");
+            }
+            await prepareWorldStateNodeNames(rawResponse);
             if (controller.signal.aborted || requestId !== _requestId) throw new DOMException("World state refresh was superseded.", "AbortError");
-            normalizeWorldStateNodeFields(j);
+            normalizeWorldStateNodeFields(rawResponse);
+            const j = rawResponse as RawWorldStateJson;
             const fetchedAt = Date.now();
             const apiTimestamp = typeof j.timestamp === "string" && Number.isFinite(Date.parse(j.timestamp)) ? j.timestamp : "";
             const apiTimestampMs = Date.parse(apiTimestamp);
@@ -1074,15 +1418,22 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                 throw new Error("World state API timestamp is too far in the future; the response was ignored.");
             }
             const cachedTimestampMs = Date.parse(_cache?.data.apiTimestamp ?? "");
-            if (Number.isFinite(cachedTimestampMs) && apiTimestampMs < cachedTimestampMs) {
-                throw new Error("World state API returned an older snapshot than the one already displayed; the response was ignored.");
+            if (Number.isFinite(cachedTimestampMs) && apiTimestampMs < cachedTimestampMs && _cache) {
+                const officialAlerts = await fetchFreshOfficialAlerts(_cache.data.alerts, controller.signal, fetchedAt);
+                const merged: WorldStateData = officialAlerts
+                    ? { ..._cache.data, alerts: officialAlerts.alerts, alertsApiTimestamp: officialAlerts.timestamp }
+                    : _cache.data;
+                _cache = { data: merged, fetchedAt };
+                succeeded = true;
+                nextRefreshDelay = CACHE_TTL;
+                return merged;
             }
             const defaultAlerts: WorldStateAlert[] = Array.isArray(j.alerts)
-                ? j.alerts.filter((alert: unknown) => !!alert && typeof alert === "object").map(normalizeWarframestatAlert)
+                ? j.alerts.filter((alert): alert is RawAlert => !!alert && typeof alert === "object").map(normalizeWarframestatAlert)
                 : [];
             let alerts = defaultAlerts;
             let alertsApiTimestamp = apiTimestamp;
-            const hasMoonfleshEvent = Array.isArray(j.events) && j.events.some((event: any) =>
+            const hasMoonfleshEvent = Array.isArray(j.events) && j.events.some((event) =>
                 event?.tag === "RoadToTauEvent" || event?.regionDrops?.includes?.("Moonflesh"));
             const hasActiveMoonfleshAlert = defaultAlerts.some((alert) =>
                 alert.items.some((item) => item.includes("Moonflesh")) && activeInWindow(alert, fetchedAt));
@@ -1096,7 +1447,7 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
             const rawVoidTraders = Array.isArray(j.voidTraders)
                 ? j.voidTraders
                 : (j.voidTrader ? [j.voidTrader] : []);
-            const normalizedVoidTraders = rawVoidTraders.map((trader: any) => normalizeVoidTrader(trader, fetchedAt));
+            const normalizedVoidTraders = rawVoidTraders.map((trader) => normalizeVoidTrader(trader, fetchedAt));
             const resolvePrimeResurgenceRelicDisplay =
                 j.vaultTrader?.inventory?.length
                     ? (await import("../domain/catalog/primeResurgence")).resolvePrimeResurgenceRelicDisplay
@@ -1118,11 +1469,11 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                         state:  j.duviriCycle.state  ?? "",
                         expiry: j.duviriCycle.expiry ?? "",
                         choices: Array.isArray(j.duviriCycle.choices)
-                            ? j.duviriCycle.choices.map((g: any) => ({
+                            ? j.duviriCycle.choices.map((g) => ({
                                 category:    g.category    ?? "",
                                 categoryKey: g.categoryKey ?? "",
                                 choices:     Array.isArray(g.choices)
-                                    ? g.choices.map((choice: unknown) => normalizeWorldStateLabel(String(choice ?? "")))
+                                    ? g.choices.map((choice) => normalizeWorldStateLabel(String(choice ?? "")))
                                     : [],
                             }))
                             : [],
@@ -1144,7 +1495,7 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                 archonHunt: j.archonHunt ?? null,
 
                 fissures: Array.isArray(j.fissures)
-                    ? (j.fissures as any[]).filter((f) => f && typeof f === "object").map((f): Fissure => ({
+                    ? j.fissures.filter((f): f is Partial<Fissure> => !!f && typeof f === "object").map((f): Fissure => ({
                         id:             f.id             ?? "",
                         node:           f.node           ?? "",
                         nodeKey:        f.nodeKey        ?? "",
@@ -1165,7 +1516,7 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
 
                 nightwave: j.nightwave
                     ? (() => {
-                        const mapAct = (c: any): NightwaveAct => ({
+                        const mapAct = (c: Partial<NightwaveAct>): NightwaveAct => ({
                             id:          c.id          ?? "",
                             isDaily:     !!c.isDaily,
                             isElite:     !!c.isElite,
@@ -1180,10 +1531,10 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                             tag:               j.nightwave.tag     ?? "",
                             phase:             j.nightwave.phase   ?? 0,
                             activeChallenges:  Array.isArray(j.nightwave.activeChallenges)
-                                ? j.nightwave.activeChallenges.filter((challenge: unknown) => !!challenge && typeof challenge === "object").map(mapAct)
+                                ? j.nightwave.activeChallenges.filter((challenge): challenge is Partial<NightwaveAct> => !!challenge && typeof challenge === "object").map(mapAct)
                                 : [],
                             possibleChallenges: Array.isArray(j.nightwave.possibleChallenges)
-                                ? j.nightwave.possibleChallenges.filter((challenge: unknown) => !!challenge && typeof challenge === "object").map(mapAct)
+                                ? j.nightwave.possibleChallenges.filter((challenge): challenge is Partial<NightwaveAct> => !!challenge && typeof challenge === "object").map(mapAct)
                                 : [],
                             expiry:            j.nightwave.expiry  ?? "",
                         };
@@ -1200,7 +1551,7 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                         character:  j.vaultTrader.character  ?? "",
                         location:   j.vaultTrader.location   ?? "",
                         inventory:  Array.isArray(j.vaultTrader.inventory)
-                            ? (j.vaultTrader.inventory as any[]).map((it): VaultTraderItem => {
+                            ? j.vaultTrader.inventory.map((it): VaultTraderItem => {
                                 const normalized = normalizeVaultTraderItem(
                                     it?.item,
                                     it?.uniqueName,
@@ -1221,12 +1572,12 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                     : null,
 
                 events: Array.isArray(j.events)
-                    ? (j.events as any[]).filter((e) => e && typeof e === "object").map((e): WsEvent => {
-                        function buildEvReward(r: any): WsEventReward {
+                    ? j.events.filter((e) => !!e && typeof e === "object").map((e): WsEvent => {
+                        function buildEvReward(r: RawReward | undefined): WsEventReward {
                             if (!r) return { asString: "", items: [], countedItems: [], credits: 0 };
-                            const items: string[] = Array.isArray(r.items) ? r.items.filter(Boolean) : [];
+                            const items: string[] = Array.isArray(r.items) ? r.items.filter((x): x is string => Boolean(x)) : [];
                             const countedItems: Array<{ type: string; count: number }> = Array.isArray(r.countedItems)
-                                ? r.countedItems.filter((ci: any) => ci?.type || ci?.key).map((ci: any) => ({ type: ci.type ?? ci.key ?? "", count: ci.count ?? 1 }))
+                                ? r.countedItems.filter((ci) => ci?.type || ci?.key).map((ci) => ({ type: ci.type ?? ci.key ?? "", count: ci.count ?? 1 }))
                                 : [];
                             const parts = [
                                 ...countedItems.map((ci) => ci.count > 1 ? `${ci.count}x ${ci.type}` : ci.type),
@@ -1240,7 +1591,7 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                             ? e.rewards.map(buildEvReward).filter((r: WsEventReward) => r.asString)
                             : [];
                         const interimSteps: WsEventInterimStep[] = Array.isArray(e.interimSteps)
-                            ? e.interimSteps.filter((s: any) => s?.goal != null).map((s: any) => ({
+                            ? e.interimSteps.filter((s): s is { goal: number; reward?: RawReward } => s?.goal != null).map((s) => ({
                                 goal: s.goal,
                                 reward: buildEvReward(s.reward),
                             }))
@@ -1269,16 +1620,18 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                     : [],
 
                 invasions: Array.isArray(j.invasions)
-                    ? (j.invasions as any[]).filter((inv) => inv && typeof inv === "object").map((inv): Invasion => {
+                    ? j.invasions.filter((inv) => !!inv && typeof inv === "object").map((inv): Invasion => {
                         const attackerData = inv.attacker ?? {};
                         const defenderData = inv.defender ?? {};
 
-                        function buildReward(r: any): InvasionReward | null {
+                        function buildReward(r: RawReward | undefined): InvasionReward | null {
                             if (!r) return null;
-                            const countedItems: Array<{ type: string; count: number }> = Array.isArray(r.countedItems) ? r.countedItems : [];
-                            const items: string[] = Array.isArray(r.items) ? r.items : [];
+                            const countedItems: Array<{ type: string; count: number }> = Array.isArray(r.countedItems)
+                                ? r.countedItems.map((ci) => ({ type: ci.type ?? ci.key ?? "", count: ci.count ?? 1 }))
+                                : [];
+                            const items: string[] = Array.isArray(r.items) ? r.items.filter((x): x is string => Boolean(x)) : [];
                             const parts: string[] = [
-                                ...countedItems.map((ci: any) => ci.count > 1 ? `${ci.count}x ${ci.type}` : ci.type),
+                                ...countedItems.map((ci) => ci.count > 1 ? `${ci.count}x ${ci.type}` : ci.type),
                                 ...items,
                             ];
                             if (parts.length === 0 && (r.credits ?? 0) > 0) parts.push(`${r.credits} Credits`);
@@ -1316,10 +1669,10 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                         currentReward: j.steelPath.currentReward ?? null,
                         expiry: j.steelPath.expiry,
                         rotation: Array.isArray(j.steelPath.rotation)
-                            ? j.steelPath.rotation.map((r: any) => ({ name: r.name ?? r.item ?? "", cost: r.cost ?? 0 }))
+                            ? j.steelPath.rotation.map((r) => ({ name: r.name ?? r.item ?? "", cost: r.cost ?? 0 }))
                             : [],
                         evergreens: Array.isArray(j.steelPath.evergreens)
-                            ? j.steelPath.evergreens.map((r: any) => ({ name: r.name ?? r.item ?? "", cost: r.cost ?? 0 }))
+                            ? j.steelPath.evergreens.map((r) => ({ name: r.name ?? r.item ?? "", cost: r.cost ?? 0 }))
                             : [],
                     }
                     : null,
@@ -1333,7 +1686,7 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                     : null,
 
                 dailyDeals: Array.isArray(j.dailyDeals)
-                    ? (j.dailyDeals as any[]).filter((d) => activeInWindow(d, fetchedAt)).map((d): DailyDeal => ({
+                    ? j.dailyDeals.filter((d) => activeInWindow(d, fetchedAt)).map((d): DailyDeal => ({
                         item:          d.item          ?? "",
                         uniqueName:    d.uniqueName    ?? "",
                         discount:      d.discount      ?? 0,
@@ -1347,22 +1700,22 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                     : [],
 
                 syndicateMissions: Array.isArray(j.syndicateMissions)
-                    ? (j.syndicateMissions as any[]).filter((m) => activeInWindow(m, fetchedAt)).map((m): SyndicateMissionBoard => ({
+                    ? j.syndicateMissions.filter((m) => activeInWindow(m, fetchedAt)).map((m): SyndicateMissionBoard => ({
                         id: m.id ?? "",
                         activation: m.activation ?? "",
                         expiry: m.expiry ?? "",
                         syndicate: m.syndicate ?? "",
                         syndicateKey: m.syndicateKey ?? "",
-                        nodes: Array.isArray(m.nodes) ? m.nodes.filter(Boolean) : [],
+                        nodes: Array.isArray(m.nodes) ? m.nodes.filter((x): x is string => Boolean(x)) : [],
                         jobs: Array.isArray(m.jobs)
-                            ? m.jobs.map((job: any): SyndicateMissionJob => ({
+                            ? m.jobs.map((job): SyndicateMissionJob => ({
                                 id: job.id ?? "",
                                 expiry: job.expiry ?? "",
                                 type: job.type ?? job.jobType ?? "",
-                                enemyLevels: Array.isArray(job.enemyLevels) ? job.enemyLevels.filter((n: unknown) => typeof n === "number") : [],
-                                standingStages: Array.isArray(job.standingStages) ? job.standingStages.filter((n: unknown) => typeof n === "number") : [],
+                                enemyLevels: Array.isArray(job.enemyLevels) ? job.enemyLevels.filter((n): n is number => typeof n === "number") : [],
+                                standingStages: Array.isArray(job.standingStages) ? job.standingStages.filter((n): n is number => typeof n === "number") : [],
                                 minMR: typeof job.minMR === "number" ? job.minMR : 0,
-                                rewardPool: Array.isArray(job.rewardPool) ? job.rewardPool.filter(Boolean) : [],
+                                rewardPool: Array.isArray(job.rewardPool) ? job.rewardPool.filter((x): x is string => Boolean(x)) : [],
                             }))
                             : [],
                     }))
@@ -1385,20 +1738,21 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                     : null,
 
                 archimedeas: Array.isArray(j.archimedeas)
-                    ? (j.archimedeas as any[]).filter((a) => a && typeof a === "object").map((a): Archimedea => {
-                        const mapModifier = (m: any): ArchimedeaModifier =>
-                            typeof m === "string"
-                                ? { tag: normalizeWorldStateLabel(m) }
-                                : {
-                                    tag: normalizeWorldStateLabel(String(m.tag ?? m.key ?? m.name ?? "")),
-                                    description: m.description,
-                                    rarity: m.rarity,
-                                };
+                    ? j.archimedeas.filter((a) => !!a && typeof a === "object").map((a): Archimedea => {
+                        const mapModifier = (m: unknown): ArchimedeaModifier => {
+                            if (typeof m === "string") return { tag: normalizeWorldStateLabel(m) };
+                            const mod = m && typeof m === "object" ? m as { tag?: unknown; key?: unknown; name?: unknown; description?: string; rarity?: string } : {};
+                            return {
+                                tag: normalizeWorldStateLabel(String(mod.tag ?? mod.key ?? mod.name ?? "")),
+                                description: typeof mod.description === "string" ? mod.description : undefined,
+                                rarity: typeof mod.rarity === "string" ? mod.rarity : undefined,
+                            };
+                        };
                         // The parser uses `missions` (new) or `variants` (old) — handle both
-                        const rawMissions: any[] = Array.isArray(a.missions) ? a.missions
+                        const rawMissions: RawArchimedeaMission[] = Array.isArray(a.missions) ? a.missions
                             : Array.isArray(a.variants) ? a.variants
                             : [];
-                        const variants: ArchimedeaMission[] = rawMissions.map((v: any) => ({
+                        const variants: ArchimedeaMission[] = rawMissions.map((v) => ({
                             node:                v.node                ?? "",
                             type:                v.type                ?? v.missionType   ?? "",
                             faction:             v.faction             ?? v.factionKey    ?? undefined,
@@ -1433,7 +1787,7 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                 calendar: j.calendar
                     ? {
                         days: Array.isArray(j.calendar.days)
-                            ? j.calendar.days.filter((d: unknown) => !!d && typeof d === "object").map((d: any) => {
+                            ? j.calendar.days.filter((d): d is RawCalendarDay => !!d && typeof d === "object").map((d) => {
                                 const date: string = d.date ?? d.day ?? String(d.dayNumber ?? "");
                                 let events = _normCalEvents(d);
                                 // If the API returned no events, check if this is a known birthday date
@@ -1472,7 +1826,7 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
 
                 // ── New fields ─────────────────────────────────────────────
                 globalUpgrades: Array.isArray(j.globalUpgrades)
-                    ? (j.globalUpgrades as any[]).filter((g) => activeInWindow(g, fetchedAt)).map((g): GlobalUpgrade => ({
+                    ? j.globalUpgrades.filter((g) => activeInWindow(g, fetchedAt)).map((g): GlobalUpgrade => ({
                         upgrade:               g.upgrade               ?? "",
                         operation:             g.operation             ?? "",
                         operationSymbol:       g.operationSymbol       ?? "",
@@ -1486,7 +1840,7 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                     : [],
 
                 news: Array.isArray(j.news)
-                    ? (j.news as any[]).filter((n) => {
+                    ? j.news.filter((n) => {
                         if (!n || typeof n !== "object") return false;
                         const published = Date.parse(n.date ?? "");
                         return !n.mobileOnly && !!String(n.message ?? "").trim()
@@ -1518,7 +1872,7 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                     : null,
 
                 kuva: Array.isArray(j.kuva)
-                    ? (j.kuva as any[]).filter((k) => activeInWindow(k, fetchedAt)).map((k): KuvaMission => ({
+                    ? j.kuva.filter((k) => activeInWindow(k, fetchedAt)).map((k): KuvaMission => ({
                         node:    k.node    ?? k.location ?? "",
                         type:    k.type    ?? k.missionType ?? "",
                         tier:    k.tier    ?? undefined,
@@ -1528,7 +1882,7 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                     : [],
 
                 persistentEnemies: Array.isArray(j.persistentEnemies)
-                    ? (j.persistentEnemies as any[]).map((e): PersistentEnemy => ({
+                    ? j.persistentEnemies.map((e): PersistentEnemy => ({
                         agentType:         e.agentType         ?? e.type ?? "",
                         locationTag:       e.locationTag       ?? "",
                         rank:              e.rank              ?? 0,
@@ -1541,20 +1895,20 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                     }))
                     : [],
                 darkSectors: Array.isArray(j.darkSectors)
-                    ? j.darkSectors.filter((record: unknown): record is WorldStateRecord => !!record && typeof record === "object" && !Array.isArray(record))
+                    ? j.darkSectors.filter((record): record is WorldStateRecord => !!record && typeof record === "object" && !Array.isArray(record))
                     : [],
                 flashSales: Array.isArray(j.flashSales)
-                    ? j.flashSales.filter((sale: any) => {
+                    ? j.flashSales.filter((sale) => {
                         const activation = Date.parse(sale.activation ?? "");
                         return activeInWindow(sale, fetchedAt)
                             && Number.isFinite(activation)
                             && fetchedAt - activation <= 45 * 24 * 60 * 60 * 1000;
-                    }).sort((a: any, b: any) => Date.parse(b.activation) - Date.parse(a.activation))
+                    }).sort((a, b) => Date.parse(b.activation ?? "") - Date.parse(a.activation ?? ""))
                     : [],
                 conclaveChallenges: Array.isArray(j.conclaveChallenges)
                     ? [...new Map<string, WorldStateRecord>(j.conclaveChallenges
-                        .filter((challenge: any) => activeInWindow(challenge, fetchedAt))
-                        .map((challenge: any) => [String(challenge.id ?? `${challenge.title}:${challenge.expiry}`), challenge as WorldStateRecord] as [string, WorldStateRecord])).values()]
+                        .filter((challenge) => activeInWindow(challenge, fetchedAt))
+                        .map((challenge) => [String(challenge.id ?? `${String(challenge.title)}:${challenge.expiry ?? ""}`), challenge as WorldStateRecord] as [string, WorldStateRecord])).values()]
                     : [],
                 descendia: j.descendia && activeInWindow(j.descendia, fetchedAt) ? j.descendia : null,
                 clanWeeklyInitiative: j.clanWeeklyInitiative && activeInWindow(j.clanWeeklyInitiative, fetchedAt)
@@ -1562,13 +1916,14 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                     : null,
                 faceoffBonus: j.faceoffBonus && (
                     activeInWindow(j.faceoffBonus, fetchedAt)
-                    || (Number.isFinite(Date.parse(j.faceoffBonus.next ?? "")) && Date.parse(j.faceoffBonus.next) > fetchedAt)
+                    || (Number.isFinite(Date.parse(j.faceoffBonus.next ?? "")) && Date.parse(j.faceoffBonus.next ?? "") > fetchedAt)
                 ) ? j.faceoffBonus : null,
-                kinepage: j.kinepage && (() => {
-                    const date = Date.parse(j.kinepage.timestamp ?? j.kinepage.date ?? "");
+                kinepage: j.kinepage ? (() => {
+                    const kp = j.kinepage;
+                    const date = Date.parse(kp.timestamp ?? kp.date ?? "");
                     const age = fetchedAt - date;
-                    return Number.isFinite(date) && age >= -24 * 60 * 60 * 1000 && age <= 7 * 24 * 60 * 60 * 1000 ? j.kinepage : null;
-                })(),
+                    return Number.isFinite(date) && age >= -24 * 60 * 60 * 1000 && age <= 7 * 24 * 60 * 60 * 1000 ? kp : null;
+                })() : null,
             };
 
             if (_cache && hasWorldStateContent(_cache.data) && !hasWorldStateContent(data)) {
@@ -1687,7 +2042,7 @@ export function processInvasions(invasions: Invasion[]): ProcessedInvasion[] {
 
     const deduped = Array.from(seen.values());
 
-    // Group by planet+node. If any invasion at a node is marked completed,
+    // Group by planet+node. If ExternalValue invasion at a node is marked completed,
     // the node is mid-transition (old invasion finished, new one queued) —
     // hide ALL invasions at that node until the API cleans up.
     const nodeGroups = new Map<string, ProcessedInvasion[]>();

@@ -162,12 +162,12 @@ export function normalizeChecklistKey(s: string): string {
 export function checklistKeyForCost(toRank: number, c: SyndicateCostLine): string {
     // Stable enough for your use: rank gate + cost signature.
     // If you later rename items in catalog, this will intentionally create a new checkbox.
-    const kind = (c as any)?.kind ?? "unknown";
-    if (kind === "standing") return normalizeChecklistKey(`to:${toRank}::standing::${(c as any)?.amount ?? 0}`);
-    if (kind === "credits") return normalizeChecklistKey(`to:${toRank}::credits::${(c as any)?.amount ?? 0}`);
-    if (kind === "currency") return normalizeChecklistKey(`to:${toRank}::currency::${(c as any)?.name ?? "Currency"}::${(c as any)?.amount ?? 0}`);
-    if (kind === "item") return normalizeChecklistKey(`to:${toRank}::item::${(c as any)?.name ?? "Item"}::${(c as any)?.qty ?? 0}`);
-    if (kind === "other") return normalizeChecklistKey(`to:${toRank}::other::${(c as any)?.label ?? "Other"}::${(c as any)?.amount ?? ""}`);
+    const kind = c.kind;
+    if (kind === "standing") return normalizeChecklistKey(`to:${toRank}::standing::${c.amount}`);
+    if (kind === "credits") return normalizeChecklistKey(`to:${toRank}::credits::${c.amount}`);
+    if (kind === "currency") return normalizeChecklistKey(`to:${toRank}::currency::${c.name}::${c.amount}`);
+    if (kind === "item") return normalizeChecklistKey(`to:${toRank}::item::${c.name}::${c.qty}`);
+    if (kind === "other") return normalizeChecklistKey(`to:${toRank}::other::${c.label}::${c.amount ?? ""}`);
     return normalizeChecklistKey(`to:${toRank}::unknown::${formatCostLine(c)}`);
 }
 

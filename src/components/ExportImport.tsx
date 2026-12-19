@@ -40,6 +40,9 @@ function formatRelativeTime(iso: string): string {
     return `${d} day${d === 1 ? "" : "s"} ago`;
 }
 
+function errorMessage(error: unknown, fallback: string): string {
+    return error instanceof Error ? error.message : fallback;
+}
 // ── Google Drive section ──────────────────────────────────────────────────────
 
 function GoogleDriveSection({ exportJson }: { exportJson: () => string }) {
@@ -69,8 +72,8 @@ function GoogleDriveSection({ exportJson }: { exportJson: () => string }) {
             await connect();
             setConnected(true);
             setDriveStatus({ msg: "Connected to Google Drive.", ok: true });
-        } catch (e: any) {
-            setDriveStatus({ msg: e.message ?? "Connection failed.", ok: false });
+        } catch (error: unknown) {
+            setDriveStatus({ msg: errorMessage(error, "Connection failed."), ok: false });
         } finally {
             setBusy(false);
         }
@@ -85,8 +88,8 @@ function GoogleDriveSection({ exportJson }: { exportJson: () => string }) {
             setLastSync(result.modifiedTime);
             setLastSyncLink(result.webViewLink ?? null);
             setDriveStatus({ msg: `Saved to Google Drive as ${getDriveBackupFileName()}.`, ok: true });
-        } catch (e: any) {
-            setDriveStatus({ msg: e.message ?? "Save failed.", ok: false });
+        } catch (error: unknown) {
+            setDriveStatus({ msg: errorMessage(error, "Save failed."), ok: false });
         } finally {
             setBusy(false);
         }
@@ -103,8 +106,8 @@ function GoogleDriveSection({ exportJson }: { exportJson: () => string }) {
                 msg: res.ok ? "Progress restored from Google Drive." : (res.error ?? "Restore failed."),
                 ok: res.ok,
             });
-        } catch (e: any) {
-            setDriveStatus({ msg: e.message ?? "Restore failed.", ok: false });
+        } catch (error: unknown) {
+            setDriveStatus({ msg: errorMessage(error, "Restore failed."), ok: false });
         } finally {
             setBusy(false);
         }

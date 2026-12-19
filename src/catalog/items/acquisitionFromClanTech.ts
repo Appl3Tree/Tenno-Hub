@@ -70,11 +70,15 @@ function deriveDojoSourceIdFromClanTechDisplayRecipe(displayRecipe: string): str
 export function deriveClanTechAcquisitionByCatalogId(): Record<string, AcquisitionDef> {
     const out: Record<string, AcquisitionDef> = Object.create(null);
 
-    const recordsById: Record<string, any> = (FULL_CATALOG as any).recordsById ?? {};
+    const recordsById = FULL_CATALOG.recordsById;
     for (const [id, rec] of Object.entries(recordsById)) {
         const cid = id as CatalogId;
 
-        const rawLotus: any = rec?.raw?.rawLotus ?? null;
+        const rawObj = rec?.raw && typeof rec.raw === "object" ? (rec.raw as { rawLotus?: unknown }) : null;
+        const rawLotus =
+            rawObj?.rawLotus && typeof rawObj.rawLotus === "object"
+                ? (rawObj.rawLotus as { storeData?: { DisplayRecipe?: unknown } })
+                : null;
         const dr = safeString(rawLotus?.storeData?.DisplayRecipe);
         if (!dr) continue;
 

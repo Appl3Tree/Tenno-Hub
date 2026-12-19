@@ -50,9 +50,9 @@ type AllLeanItemLike = {
     components?: AllComponentLike[];
 };
 
-function parseMap(raw: unknown): Record<string, any> {
+function parseMap(raw: unknown): Record<string, unknown> {
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
-    return raw as Record<string, any>;
+    return raw as Record<string, unknown>;
 }
 
 function safeCount(v: unknown): number {
@@ -65,6 +65,11 @@ function safeString(v: unknown): string | null {
     return typeof v === "string" && v.trim().length > 0 ? v.trim() : null;
 }
 
+function field(value: unknown, key: string): unknown {
+    if (!value || typeof value !== "object" || Array.isArray(value)) return undefined;
+    return (value as Record<string, unknown>)[key];
+}
+
 const ALL_ITEMS_BY_UNIQUE = new Map<string, AllLeanItemLike>();
 for (const raw of allItemsLeanJson as AllLeanItemLike[]) {
     const uniqueName = safeString(raw?.uniqueName);
@@ -72,22 +77,22 @@ for (const raw of allItemsLeanJson as AllLeanItemLike[]) {
     ALL_ITEMS_BY_UNIQUE.set(uniqueName, raw);
 }
 
-function isRecipeLike(rec: any): boolean {
-    const parent = safeString(rec?.parent) ?? "";
+function isRecipeLike(rec: unknown): boolean {
+    const parent = safeString(field(rec, "parent")) ?? "";
     if (parent === "/Lotus/Types/Game/RecipeItem") return true;
 
-    const pc = safeString(rec?.data?.ProductCategory);
+    const pc = safeString(field(field(rec, "data"), "ProductCategory"));
     if (pc === "Recipes") return true;
 
     return false;
 }
 
-function getResultItemTypePath(rec: any): string | null {
+function getResultItemTypePath(rec: unknown): string | null {
     // Different inputs use different keys.
-    const a = safeString(rec?.data?.resultItemType);
+    const a = safeString(field(field(rec, "data"), "resultItemType"));
     if (a) return a;
 
-    const b = safeString(rec?.data?.ResultItem);
+    const b = safeString(field(field(rec, "data"), "ResultItem"));
     if (b) return b;
 
     return null;
@@ -126,11 +131,11 @@ function canonicalizeComponentCatalogId(cid: CatalogId): CatalogId {
     const rec = FULL_CATALOG.recordsById[cid];
     if (!rec) return cid;
 
-    const raw: any = rec.raw as any;
+    const raw: unknown = rec.raw as unknown;
     // Our merged record shape:
     // raw.rawLotus is most likely to contain recipe metadata.
-    const lotus = raw?.rawLotus ?? null;
-    const wfcd = raw?.rawWfcd ?? null;
+    const lotus = field(raw, "rawLotus") ?? null;
+    const wfcd = field(raw, "rawWfcd") ?? null;
     const merged = lotus ?? wfcd ?? raw ?? null;
 
     if (!merged || !isRecipeLike(merged)) return cid;
@@ -162,7 +167,7 @@ function hasExplicitRecipeOutput(recipeCatalogId: CatalogId): boolean {
  * - If >1 recipes found, return null (ambiguity).
  * - If the recipe exists but has no wfcd-requirements entry, return null.
  */
-function resolveRecipeRequirementsKeyForOutput(outputCatalogId: CatalogId, reqMap: Record<string, any>): CatalogId | null {
+function resolveRecipeRequirementsKeyForOutput(outputCatalogId: CatalogId, reqMap: Record<string, unknown>): CatalogId | null {
     const outPath = catalogIdToLotusPath(outputCatalogId);
     if (!outPath) return null;
 
@@ -258,20 +263,20 @@ function getAllRequirementsForRecipeItem(recipeCatalogId: CatalogId): ItemRequir
     return requirementsFromAllOutputEntry(outputCatalogId, { excludeBlueprint: true });
 }
 
-function extractLotusIngredientsFromMergedRecipe(merged: any): LotusIngredientRow[] {
-    const data = merged?.data ?? merged ?? null;
+function extractLotusIngredientsFromMergedRecipe(merged: unknown): LotusIngredientRow[] {
+    const data = field(merged, "data") ?? merged ?? null;
     if (!data || typeof data !== "object") return [];
 
     // Warframe item schemas vary; try several known-ish containers deterministically.
     const candidates = [
-        (data as any).Ingredients,
-        (data as any).ingredients,
-        (data as any).mIngredients,
-        (data as any).Recipe,
-        (data as any).recipe
+        field(data, "Ingredients"),
+        field(data, "ingredients"),
+        field(data, "mIngredients"),
+        field(data, "Recipe"),
+        field(data, "recipe")
     ];
 
-    let arr: any[] = [];
+    let arr: unknown[] = [];
     for (const c of candidates) {
         if (Array.isArray(c)) {
             arr = c;
@@ -279,8 +284,8 @@ function extractLotusIngredientsFromMergedRecipe(merged: any): LotusIngredientRo
         }
         // Some schemas wrap the list under .ingredients/.Ingredients
         if (c && typeof c === "object") {
-            const innerA = (c as any).Ingredients;
-            const innerB = (c as any).ingredients;
+            const innerA = field(c, "Ingredients");
+            const innerB = field(c, "ingredients");
             if (Array.isArray(innerA)) {
                 arr = innerA;
                 break;
@@ -300,17 +305,17 @@ function extractLotusIngredientsFromMergedRecipe(merged: any): LotusIngredientRo
         if (!row || typeof row !== "object") continue;
 
         const itemType =
-            safeString((row as any).ItemType) ??
-            safeString((row as any).itemType) ??
-            safeString((row as any).type) ??
-            safeString((row as any).Type) ??
+            safeString(field(row, "ItemType")) ??
+            safeString(field(row, "itemType")) ??
+            safeString(field(row, "type")) ??
+            safeString(field(row, "Type")) ??
             null;
 
         const cnt =
-            safeCount((row as any).ItemCount) ||
-            safeCount((row as any).itemCount) ||
-            safeCount((row as any).Count) ||
-            safeCount((row as any).count) ||
+            safeCount(field(row, "ItemCount")) ||
+            safeCount(field(row, "itemCount")) ||
+            safeCount(field(row, "Count")) ||
+            safeCount(field(row, "count")) ||
             0;
 
         if (!itemType) continue;
@@ -322,13 +327,13 @@ function extractLotusIngredientsFromMergedRecipe(merged: any): LotusIngredientRo
     return out;
 }
 
-function getMergedRecordForCatalogId(catalogId: CatalogId): any | null {
+function getMergedRecordForCatalogId(catalogId: CatalogId): unknown | null {
     const rec = FULL_CATALOG.recordsById[catalogId];
     if (!rec) return null;
 
-    const raw: any = rec.raw as any;
-    const lotus = raw?.rawLotus ?? null;
-    const wfcd = raw?.rawWfcd ?? null;
+    const raw: unknown = rec.raw as unknown;
+    const lotus = field(raw, "rawLotus") ?? null;
+    const wfcd = field(raw, "rawWfcd") ?? null;
 
     // Prefer lotus for recipe ingredient fields when present.
     return lotus ?? wfcd ?? raw ?? null;
@@ -353,16 +358,16 @@ function isDirectMarketPurchasableOutput(catalogId: CatalogId): boolean {
     const rec = FULL_CATALOG.recordsById[catalogId];
     if (!rec) return false;
 
-    const raw: any = rec.raw as any;
+    const raw: unknown = rec.raw as unknown;
     const data =
-        raw?.rawLotus?.data
-        ?? raw?.data
+        field(field(raw, "rawLotus"), "data")
+        ?? field(raw, "data")
         ?? null;
 
     if (!data || typeof data !== "object") return false;
 
-    const regularPrice = Number((data as any).RegularPrice ?? 0);
-    const premiumPrice = Number((data as any).PremiumPrice ?? 0);
+    const regularPrice = Number(field(data, "RegularPrice") ?? 0);
+    const premiumPrice = Number(field(data, "PremiumPrice") ?? 0);
     return (Number.isFinite(regularPrice) && regularPrice > 0) || (Number.isFinite(premiumPrice) && premiumPrice > 0);
 }
 
@@ -396,18 +401,20 @@ function findUniqueBlueprintRecipeCatalogIdProducingOutput(outputCatalogId: Cata
  *
  * The blueprint (recipe item) is responsible for its own ingredient list.
  */
-function extractBlueprintComponentOnlyForOutput(outputCatalogId: CatalogId, def: any): ItemRequirement[] | null {
+function extractBlueprintComponentOnlyForOutput(outputCatalogId: CatalogId, def: unknown): ItemRequirement[] | null {
     const outPath = catalogIdToLotusPath(outputCatalogId);
     if (!outPath) return null;
 
-    const comps = Array.isArray(def?.components) ? def.components : [];
+    const rawComps = field(def, "components");
+    const comps = Array.isArray(rawComps) ? rawComps : [];
     if (comps.length === 0) return null;
 
     const blueprintCandidates: Array<{ cid: CatalogId; count: number }> = [];
 
     for (const c of comps) {
-        const cidRaw = typeof c?.catalogId === "string" ? c.catalogId : "";
-        const cnt = safeCount(c?.count ?? 0);
+        const cidVal = field(c, "catalogId");
+        const cidRaw = typeof cidVal === "string" ? cidVal : "";
+        const cnt = safeCount(field(c, "count") ?? 0);
 
         if (!cidRaw.startsWith("items:")) continue;
         if (cnt <= 0) continue;
@@ -500,11 +507,11 @@ function toRequirementEdges(
     }));
 }
 
-function recipeItemHasMeaningfulRequirements(recipeCatalogId: CatalogId, reqMap: Record<string, any>): boolean {
+function recipeItemHasMeaningfulRequirements(recipeCatalogId: CatalogId, reqMap: Record<string, unknown>): boolean {
     const def = reqMap[String(recipeCatalogId)];
     if (def && typeof def === "object") {
-        const comps = Array.isArray((def as any).components) ? (def as any).components : [];
-        if (comps.some((c: any) => typeof c?.catalogId === "string" && safeCount(c?.count ?? 0) > 0)) {
+        const comps = field(def, "components");
+        if (Array.isArray(comps) && comps.some((c) => typeof field(c, "catalogId") === "string" && safeCount(field(c, "count") ?? 0) > 0)) {
             return true;
         }
     }
@@ -638,12 +645,14 @@ export function resolveItemRequirementGraph(outputCatalogId: CatalogId, options?
         // Prefer WFCD requirements if keyed by this recipe id.
         const def = raw[String(outputCatalogId)];
         if (def && typeof def === "object") {
-            const comps = Array.isArray((def as any).components) ? (def as any).components : [];
+            const comps = field(def, "components");
+            const componentRows = Array.isArray(comps) ? comps : [];
             const out: ItemRequirement[] = [];
 
-            for (const c of comps) {
-                const cidRaw = typeof c?.catalogId === "string" ? c.catalogId : "";
-                const cnt = safeCount(c?.count ?? 0);
+            for (const c of componentRows) {
+                const cidValue = field(c, "catalogId");
+                const cidRaw = typeof cidValue === "string" ? cidValue : "";
+                const cnt = safeCount(field(c, "count") ?? 0);
 
                 if (!cidRaw.startsWith("items:")) continue;
                 if (cnt <= 0) continue;
@@ -749,12 +758,14 @@ export function resolveItemRequirementGraph(outputCatalogId: CatalogId, options?
         }
 
         // Otherwise, accept the WFCD component list (but still fail-closed on self-edges).
-        const comps = Array.isArray((def as any).components) ? (def as any).components : [];
+        const comps = field(def, "components");
+        const componentRows = Array.isArray(comps) ? comps : [];
         const out: ItemRequirement[] = [];
 
-        for (const c of comps) {
-            const cidRaw = typeof c?.catalogId === "string" ? c.catalogId : "";
-            const cnt = safeCount(c?.count ?? 0);
+        for (const c of componentRows) {
+            const cidValue = field(c, "catalogId");
+            const cidRaw = typeof cidValue === "string" ? cidValue : "";
+            const cnt = safeCount(field(c, "count") ?? 0);
 
             if (!cidRaw.startsWith("items:")) continue;
             if (cnt <= 0) continue;

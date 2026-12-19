@@ -191,14 +191,14 @@ export const ProgressPackSchemaV2 = z
     })
     .passthrough();
 
-export function ensureGoalsArray(state: any): void {
+export function ensureGoalsArray(state: UserStateV2): void {
     if (!state || typeof state !== "object") return;
     if (!Array.isArray(state.goals)) state.goals = [];
 }
 
-export function ensureUiExpansion(state: any): void {
+export function ensureUiExpansion(state: UserStateV2): void {
     if (!state || typeof state !== "object") return;
-    if (!state.ui || typeof state.ui !== "object") state.ui = { activePage: "dashboard" };
+    if (!state.ui || typeof state.ui !== "object") state.ui = { activePage: "dashboard", expandedGoalNodes: {} };
     if (!state.ui.expandedGoalNodes || typeof state.ui.expandedGoalNodes !== "object") {
         state.ui.expandedGoalNodes = {};
     }
@@ -215,7 +215,7 @@ function normalizeArcaneRanksMap(value: unknown): Record<string, Record<string, 
     return normalized;
 }
 
-export function mergeProgressPackIntoState(current: UserStateV2, incoming: any): UserStateV2 {
+export function mergeProgressPackIntoState(current: UserStateV2, incoming: z.infer<typeof ProgressPackSchemaV2>): UserStateV2 {
     // A fresh, untouched state has no account progress to contaminate. Legacy
     // identity-less data can otherwise only be restored through full replacement.
     const withoutMeta = (state: UserStateV2) => JSON.stringify({ ...state, meta: undefined });
@@ -252,10 +252,10 @@ function applyProgressPack(current: UserStateV2, incoming: z.infer<typeof Progre
             activePage: (rawPage as PageKey) ?? next.ui.activePage,
             expandedGoalNodes: {
                 ...next.ui.expandedGoalNodes,
-                ...((incoming.ui as any).expandedGoalNodes as Record<string, boolean> | undefined)
+                        ...((incoming.ui.expandedGoalNodes as Record<string, boolean> | undefined) ?? {})
             },
-            hiddenWorldStateCategories: Array.isArray((incoming.ui as any).hiddenWorldStateCategories)
-                ? ([...(incoming.ui as any).hiddenWorldStateCategories] as WorldStateCategoryKey[])
+            hiddenWorldStateCategories: Array.isArray(incoming.ui.hiddenWorldStateCategories)
+                ? ([...incoming.ui.hiddenWorldStateCategories] as WorldStateCategoryKey[])
                 : next.ui.hiddenWorldStateCategories
         };
     }
@@ -352,7 +352,7 @@ function applyProgressPack(current: UserStateV2, incoming: z.infer<typeof Progre
     }
 
     if (incoming.resetChecklist !== undefined) {
-        (next as any).resetChecklist = incoming.resetChecklist;
+        next.resetChecklist = incoming.resetChecklist;
     }
 
     if (incoming.goals !== undefined) {
@@ -383,10 +383,10 @@ function applyProgressPack(current: UserStateV2, incoming: z.infer<typeof Progre
 
     if (incoming.modBuilder !== undefined) {
         next.modBuilder = {
-            savedBuilds: Array.isArray(incoming.modBuilder?.savedBuilds)
+            savedBuilds: Array.isArray(incoming.modBuilder.savedBuilds)
                 ? incoming.modBuilder.savedBuilds
                 : next.modBuilder?.savedBuilds ?? [],
-            ownedModNames: Array.isArray(incoming.modBuilder?.ownedModNames)
+            ownedModNames: Array.isArray(incoming.modBuilder.ownedModNames)
                 ? incoming.modBuilder.ownedModNames
                 : next.modBuilder?.ownedModNames ?? []
         };

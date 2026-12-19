@@ -7,6 +7,7 @@ import itemAcquisitionJson from "../../data/_generated/item-acquisition.byCatalo
 import farmingSourceOverrides from "../../data/_generated/farming-source-overrides.v1.auto.json";
 import approvedFarmingSources from "../../data/_generated/farming-sources.v1.auto.json";
 import { canonicalizeWfItemsLocation } from "./wfItemsLocCanonical";
+import { readField } from "../items/catalogRecordUtils";
 import { CURATED_SOURCES } from "./curatedSources";
 import { STAR_CHART_NODES } from "../../domain/catalog/starChart/nodes";
 import { isRegionalResourceMission, regionalResourceSourceId } from "../../domain/catalog/starChart/regionalResourceMissions";
@@ -165,7 +166,7 @@ function inferExtraPrereqsFromSourceLabel(label: string, vendorName?: string): s
 
     if (normalizedVendor === "cephalon simaris") {
         // This exact WFItems phrase describes a quest specific source, while
-        // the generic Simaris vendor remains available through any Relay.
+        // the generic Simaris vendor remains available through Relay.
         if (/Complete The New Strange/i.test(raw)) out.add(PR.NEW_STRANGE);
 
         const labelToPrereqId: Array<[RegExp, string]> = [
@@ -234,7 +235,7 @@ function inferSourceMetadataFromLabel(label: string): Pick<RawSource, "label" | 
     // Update 43's two Uranus Proxima missions are named without "Proxima" in
     // several upstream source feeds. Gate their source rows on the shared
     // Uranus Proxima access milestone; completing either mission is not a
-    // prerequisite for accessing its rewards or any later progression.
+    // prerequisite for accessing its rewards or later progression.
     if (/\bUranus\b/i.test(quantityNormalized)) {
         const isUranusProximaMission = /\bScoria'?s?\s+Angel\b/i.test(quantityNormalized)
             || /\bKuva\s+Wytch\b/i.test(quantityNormalized);
@@ -1797,17 +1798,17 @@ function buildMissionNodeSources(): RawSource[] {
     const out: RawSource[] = [];
     const seen = new Set<string>();
 
-    const mrRoot = (missionRewardsJson as any)?.missionRewards ?? (missionRewardsJson as any);
-    if (!mrRoot || typeof mrRoot !== "object") return out;
+    const mrRoot = readField(missionRewardsJson, "missionRewards") ?? (missionRewardsJson as unknown);
+    if (!mrRoot || typeof mrRoot !== "object" || Array.isArray(mrRoot)) return out;
 
-    for (const [planetName, planetObj] of Object.entries(mrRoot as Record<string, any>)) {
-        if (!planetObj || typeof planetObj !== "object") continue;
+    for (const [planetName, planetObj] of Object.entries(mrRoot as Record<string, unknown>)) {
+        if (!planetObj || typeof planetObj !== "object" || Array.isArray(planetObj)) continue;
 
-        for (const [nodeName, nodeObj] of Object.entries(planetObj as Record<string, any>)) {
+        for (const [nodeName, nodeObj] of Object.entries(planetObj as Record<string, unknown>)) {
             if (!nodeObj || typeof nodeObj !== "object") continue;
 
             const id = dataId(["node", planetName, nodeName]);
-            const gameMode = safeString((nodeObj as any)?.gameMode);
+            const gameMode = safeString(readField(nodeObj, "gameMode"));
             const isConclave = gameMode?.toLowerCase() === "conclave";
             // The drop dataset also creates (Extra) Conclave rows. Those are not
             // Steel Path variants; preserve their stable IDs and show their mode.
@@ -1834,33 +1835,33 @@ function buildMissionDropNodeAliasSources(): RawSource[] {
     const out: RawSource[] = [];
     const seen = new Set<string>();
 
-    const mrRoot = (missionRewardsJson as any)?.missionRewards ?? (missionRewardsJson as any);
-    if (!mrRoot || typeof mrRoot !== "object") return out;
+    const mrRoot = readField(missionRewardsJson, "missionRewards") ?? (missionRewardsJson as unknown);
+    if (!mrRoot || typeof mrRoot !== "object" || Array.isArray(mrRoot)) return out;
 
     const conclaveNodeKeys = new Set<string>();
-    for (const [planetName, planetObj] of Object.entries(mrRoot as Record<string, any>)) {
-        if (!planetObj || typeof planetObj !== "object") continue;
-        for (const [nodeName, nodeObj] of Object.entries(planetObj as Record<string, any>)) {
-            if (safeString((nodeObj as any)?.gameMode)?.toLowerCase() !== "conclave") continue;
+    for (const [planetName, planetObj] of Object.entries(mrRoot as Record<string, unknown>)) {
+        if (!planetObj || typeof planetObj !== "object" || Array.isArray(planetObj)) continue;
+        for (const [nodeName, nodeObj] of Object.entries(planetObj as Record<string, unknown>)) {
+            if (safeString(readField(nodeObj, "gameMode"))?.toLowerCase() !== "conclave") continue;
             conclaveNodeKeys.add(`${slugifyDropNodeToken(planetName)}:${slugifyDropNodeToken(nodeName)}`);
         }
     }
 
-    for (const [planetNameRaw, planetObj] of Object.entries(mrRoot as Record<string, any>)) {
-        if (!planetObj || typeof planetObj !== "object") continue;
+    for (const [planetNameRaw, planetObj] of Object.entries(mrRoot as Record<string, unknown>)) {
+        if (!planetObj || typeof planetObj !== "object" || Array.isArray(planetObj)) continue;
 
         const planetName = String(planetNameRaw ?? "").trim();
         const planetToken = slugifyDropNodeToken(planetName);
         if (!planetName || !planetToken) continue;
 
-        for (const [nodeNameRaw, nodeObj] of Object.entries(planetObj as Record<string, any>)) {
+        for (const [nodeNameRaw, nodeObj] of Object.entries(planetObj as Record<string, unknown>)) {
             if (!nodeObj || typeof nodeObj !== "object") continue;
 
             const nodeName = String(nodeNameRaw ?? "").trim();
             const nodeToken = slugifyDropNodeToken(nodeName);
             if (!nodeName || !nodeToken) continue;
 
-            const gameMode = safeString((nodeObj as any)?.gameMode);
+            const gameMode = safeString(readField(nodeObj, "gameMode"));
             const isConclave = gameMode?.toLowerCase() === "conclave";
             const nodeNameDisplay = isConclave
                 ? nodeName.replace(/\s*\(Extra\)\s*$/i, "")
@@ -1879,9 +1880,8 @@ function buildMissionDropNodeAliasSources(): RawSource[] {
         }
     }
 
-    const sourcePool = Array.isArray((itemAcquisitionJson as any)?.sourcePool)
-        ? ((itemAcquisitionJson as any).sourcePool as unknown[])
-        : [];
+    const rawSourcePool = readField(itemAcquisitionJson, "sourcePool");
+    const sourcePool = Array.isArray(rawSourcePool) ? (rawSourcePool as unknown[]) : [];
 
     for (const rawSourceId of sourcePool) {
         if (typeof rawSourceId !== "string" || !rawSourceId.startsWith("data:drop:node:")) continue;
@@ -1985,21 +1985,21 @@ function buildMissionRewardSources(): RawSource[] {
     const out: RawSource[] = [];
     const seen = new Set<string>();
 
-    const mrRoot = (missionRewardsJson as any)?.missionRewards ?? (missionRewardsJson as any);
+    const mrRoot = readField(missionRewardsJson, "missionRewards") ?? (missionRewardsJson as unknown);
     if (!mrRoot || typeof mrRoot !== "object" || Array.isArray(mrRoot)) return out;
 
     // Only strip (Caches). For ordinary Star Chart nodes, (Extra) denotes Steel
     // Path; the Conclave dataset also uses it for duplicate reward rows.
     const stripNodeSuffix = (s: string): string => s.replace(/\s*\(Caches\)\s*$/i, "");
 
-    for (const [planetName, planetObj] of Object.entries(mrRoot as Record<string, any>)) {
-        if (!planetObj || typeof planetObj !== "object") continue;
+    for (const [planetName, planetObj] of Object.entries(mrRoot as Record<string, unknown>)) {
+        if (!planetObj || typeof planetObj !== "object" || Array.isArray(planetObj)) continue;
 
-        for (const [nodeNameRaw, nodeObj] of Object.entries(planetObj as Record<string, any>)) {
+        for (const [nodeNameRaw, nodeObj] of Object.entries(planetObj as Record<string, unknown>)) {
             if (!nodeObj || typeof nodeObj !== "object") continue;
 
             const nodeNameBase = stripNodeSuffix(String(nodeNameRaw));
-            const isConclave = safeString((nodeObj as any)?.gameMode)?.toLowerCase() === "conclave";
+            const isConclave = safeString(readField(nodeObj, "gameMode"))?.toLowerCase() === "conclave";
 
             // (Extra) suffix = Steel Path variant only for ordinary Star Chart nodes.
             const isSteelPath = !isConclave && /\s*\(Extra\)\s*$/i.test(nodeNameBase);
@@ -2021,7 +2021,7 @@ function buildMissionRewardSources(): RawSource[] {
                 };
             }
 
-            const rewards = (nodeObj as any)?.rewards;
+            const rewards = readField(nodeObj, "rewards");
             if (!rewards || typeof rewards !== "object" || Array.isArray(rewards)) continue;
 
             const hasA = Object.prototype.hasOwnProperty.call(rewards, "A");
@@ -2165,11 +2165,11 @@ function buildWfItemsCacheSources(): RawSource[] {
             if (v && (typeof v === "object" || Array.isArray(v))) stack.push(v);
         }
 
-        const drops = (obj as any).drops;
+        const drops = obj.drops;
         if (!Array.isArray(drops)) continue;
 
         for (const d of drops) {
-            const loc = safeString((d as any)?.location);
+            const loc = safeString(readField(d, "location"));
             if (!loc) continue;
             if (!/\(\s*Caches\s*\)/i.test(loc)) continue;
             locs.add(loc);
@@ -2335,8 +2335,8 @@ function buildDropDataSupplementSources(): RawSource[] {
     // ---- Relics ----
     if (Array.isArray(relicsJson)) {
         for (const r of relicsJson as Array<{ tier?: string; relicName?: string }>) {
-            const tier = safeString((r as any)?.tier) ?? "relic";
-            const relicName = safeString((r as any)?.relicName) ?? "unknown";
+            const tier = safeString(r?.tier) ?? "relic";
+            const relicName = safeString(r?.relicName) ?? "unknown";
             const id = dataId(["relic", tier, relicName]);
             const label = `Relic: ${tier} ${relicName}`;
             pushUnique(out, seen, id, label, "drop");
@@ -2344,12 +2344,13 @@ function buildDropDataSupplementSources(): RawSource[] {
     }
 
     // ---- Blueprint locations / enemy blueprint tables -> enemy-drop ----
-    const blArr = (blueprintLocationsJson as any)?.blueprintLocations ?? (blueprintLocationsJson as any);
+    const blArr = readField(blueprintLocationsJson, "blueprintLocations") ?? (blueprintLocationsJson as unknown);
     if (Array.isArray(blArr)) {
         for (const row of blArr) {
-            const enemies = Array.isArray((row as any)?.enemies) ? (row as any).enemies : [];
+            const rawEnemies = readField(row, "enemies");
+            const enemies = Array.isArray(rawEnemies) ? rawEnemies : [];
             for (const e of enemies) {
-                const enemyName = safeString((e as any)?.enemyName);
+                const enemyName = safeString(readField(e, "enemyName"));
                 if (!enemyName) continue;
                 const id = dataId(["enemy-drop", enemyName]);
                 const label = `Enemy Drop: ${enemyName}`;
@@ -2365,10 +2366,10 @@ function buildDropDataSupplementSources(): RawSource[] {
         }
     }
 
-    const ebtArr = (enemyBlueprintTablesJson as any)?.enemyBlueprintTables ?? (enemyBlueprintTablesJson as any);
+    const ebtArr = readField(enemyBlueprintTablesJson, "enemyBlueprintTables") ?? (enemyBlueprintTablesJson as unknown);
     if (Array.isArray(ebtArr)) {
         for (const row of ebtArr) {
-            const enemyName = safeString((row as any)?.enemyName);
+            const enemyName = safeString(readField(row, "enemyName"));
             if (!enemyName) continue;
             const id = dataId(["enemy-drop", enemyName]);
             const label = `Enemy Drop: ${enemyName}`;
@@ -2384,12 +2385,13 @@ function buildDropDataSupplementSources(): RawSource[] {
     }
 
     // ---- Mod locations / enemy mod tables -> enemy-mod ----
-    const mlArr = (modLocationsJson as any)?.modLocations ?? (modLocationsJson as any);
+    const mlArr = readField(modLocationsJson, "modLocations") ?? (modLocationsJson as unknown);
     if (Array.isArray(mlArr)) {
         for (const row of mlArr) {
-            const enemies = Array.isArray((row as any)?.enemies) ? (row as any).enemies : [];
+            const rawEnemies = readField(row, "enemies");
+            const enemies = Array.isArray(rawEnemies) ? rawEnemies : [];
             for (const e of enemies) {
-                const enemyName = safeString((e as any)?.enemyName);
+                const enemyName = safeString(readField(e, "enemyName"));
                 if (!enemyName) continue;
                 const id = dataId(["enemy-mod", enemyName]);
                 const label = `Enemy Mod Drop: ${enemyName}`;
@@ -2406,13 +2408,13 @@ function buildDropDataSupplementSources(): RawSource[] {
     }
 
     const emtArr =
-        (enemyModTablesJson as any)?.enemyModTables ??
-        (enemyModTablesJson as any)?.modLocations ??
-        (enemyModTablesJson as any);
+        readField(enemyModTablesJson, "enemyModTables") ??
+        readField(enemyModTablesJson, "modLocations") ??
+        (enemyModTablesJson as unknown);
 
     if (Array.isArray(emtArr)) {
         for (const row of emtArr) {
-            const enemyName = safeString((row as any)?.enemyName);
+            const enemyName = safeString(readField(row, "enemyName"));
             if (!enemyName) continue;
             const id = dataId(["enemy-mod", enemyName]);
             const label = `Enemy Mod Drop: ${enemyName}`;
@@ -2428,10 +2430,10 @@ function buildDropDataSupplementSources(): RawSource[] {
     }
 
     // ---- Transient rewards ----
-    const trArr = (transientRewardsJson as any)?.transientRewards ?? (transientRewardsJson as any);
+    const trArr = readField(transientRewardsJson, "transientRewards") ?? (transientRewardsJson as unknown);
     if (Array.isArray(trArr)) {
         for (const row of trArr) {
-            const objectiveName = safeString((row as any)?.objectiveName);
+            const objectiveName = safeString(readField(row, "objectiveName"));
             if (!objectiveName) continue;
             const id = dataId(["transient", objectiveName]);
             const label = `Transient Reward: ${objectiveName}`;
@@ -2447,7 +2449,7 @@ function buildDropDataSupplementSources(): RawSource[] {
     }
 
     // ---- Sortie ----
-    const srArr = (sortieRewardsJson as any)?.sortieRewards ?? (sortieRewardsJson as any);
+    const srArr = readField(sortieRewardsJson, "sortieRewards") ?? (sortieRewardsJson as unknown);
     if (Array.isArray(srArr) && srArr.length > 0) {
         const label = "Sortie Rewards";
         const inferred = inferSourceMetadataFromLabel(label);
@@ -2461,10 +2463,10 @@ function buildDropDataSupplementSources(): RawSource[] {
     }
 
     // ---- Key rewards ----
-    const krArr = (keyRewardsJson as any)?.keyRewards ?? (keyRewardsJson as any);
+    const krArr = readField(keyRewardsJson, "keyRewards") ?? (keyRewardsJson as unknown);
     if (Array.isArray(krArr)) {
         for (const row of krArr) {
-            const keyName = safeString((row as any)?.keyName);
+            const keyName = safeString(readField(row, "keyName"));
             if (!keyName) continue;
             const id = dataId(["key", keyName]);
             const label = `Key Rewards: ${keyName}`;
@@ -2480,10 +2482,10 @@ function buildDropDataSupplementSources(): RawSource[] {
     }
 
     // ---- Bounties (note: source ids use bountyLevel) ----
-    const cbArr = (cetusBountyRewardsJson as any)?.cetusBountyRewards ?? (cetusBountyRewardsJson as any);
+    const cbArr = readField(cetusBountyRewardsJson, "cetusBountyRewards") ?? (cetusBountyRewardsJson as unknown);
     if (Array.isArray(cbArr)) {
         for (const row of cbArr) {
-            const bountyLevel = safeString((row as any)?.bountyLevel);
+            const bountyLevel = safeString(readField(row, "bountyLevel"));
             if (!bountyLevel) continue;
             const id = dataId(["bounty", "cetus", bountyLevel]);
             const label = `Cetus Bounty: ${bountyLevel}`;
@@ -2498,10 +2500,10 @@ function buildDropDataSupplementSources(): RawSource[] {
         }
     }
 
-    const sbArr = (solarisBountyRewardsJson as any)?.solarisBountyRewards ?? (solarisBountyRewardsJson as any);
+    const sbArr = readField(solarisBountyRewardsJson, "solarisBountyRewards") ?? (solarisBountyRewardsJson as unknown);
     if (Array.isArray(sbArr)) {
         for (const row of sbArr) {
-            const bountyLevel = safeString((row as any)?.bountyLevel);
+            const bountyLevel = safeString(readField(row, "bountyLevel"));
             if (!bountyLevel) continue;
             const id = dataId(["bounty", "solaris", bountyLevel]);
             const label = `Solaris Bounty: ${bountyLevel}`;
@@ -2516,10 +2518,10 @@ function buildDropDataSupplementSources(): RawSource[] {
         }
     }
 
-    const drArr = (deimosRewardsJson as any)?.deimosRewards ?? (deimosRewardsJson as any);
+    const drArr = readField(deimosRewardsJson, "deimosRewards") ?? (deimosRewardsJson as unknown);
     if (Array.isArray(drArr)) {
         for (const row of drArr) {
-            const bountyLevel = safeString((row as any)?.bountyLevel);
+            const bountyLevel = safeString(readField(row, "bountyLevel"));
             if (!bountyLevel) continue;
             const id = dataId(["bounty", "deimos", bountyLevel]);
             const label = `Deimos Bounty: ${bountyLevel}`;
@@ -2534,10 +2536,10 @@ function buildDropDataSupplementSources(): RawSource[] {
         }
     }
 
-    const elArr = (entratiLabRewardsJson as any)?.entratiLabRewards ?? (entratiLabRewardsJson as any);
+    const elArr = readField(entratiLabRewardsJson, "entratiLabRewards") ?? (entratiLabRewardsJson as unknown);
     if (Array.isArray(elArr)) {
         for (const row of elArr) {
-            const bountyLevel = safeString((row as any)?.bountyLevel);
+            const bountyLevel = safeString(readField(row, "bountyLevel"));
             if (!bountyLevel) continue;
             const id = dataId(["bounty", "entrati-lab", bountyLevel]);
             const label = `Entrati Lab Reward: ${bountyLevel}`;
@@ -2545,10 +2547,10 @@ function buildDropDataSupplementSources(): RawSource[] {
         }
     }
 
-    const hxArr = (hexRewardsJson as any)?.hexRewards ?? (hexRewardsJson as any);
+    const hxArr = readField(hexRewardsJson, "hexRewards") ?? (hexRewardsJson as unknown);
     if (Array.isArray(hxArr)) {
         for (const row of hxArr) {
-            const bountyLevel = safeString((row as any)?.bountyLevel);
+            const bountyLevel = safeString(readField(row, "bountyLevel"));
             if (!bountyLevel) continue;
             const id = dataId(["bounty", "hex", bountyLevel]);
             const label = `Hex Reward: ${bountyLevel}`;
@@ -2563,10 +2565,10 @@ function buildDropDataSupplementSources(): RawSource[] {
         }
     }
 
-    const zrArr = (zarimanRewardsJson as any)?.zarimanRewards ?? (zarimanRewardsJson as any);
+    const zrArr = readField(zarimanRewardsJson, "zarimanRewards") ?? (zarimanRewardsJson as unknown);
     if (Array.isArray(zrArr)) {
         for (const row of zrArr) {
-            const bountyLevel = safeString((row as any)?.bountyLevel);
+            const bountyLevel = safeString(readField(row, "bountyLevel"));
             if (!bountyLevel) continue;
             const id = dataId(["bounty", "zariman", bountyLevel]);
             const label = `Zariman Bounty: ${bountyLevel}`;
@@ -2575,9 +2577,9 @@ function buildDropDataSupplementSources(): RawSource[] {
     }
 
     // ---- Syndicate vendors ----
-    const synRoot = (syndicatesJson as any)?.syndicates ?? (syndicatesJson as any);
+    const synRoot = readField(syndicatesJson, "syndicates") ?? (syndicatesJson as unknown);
     if (synRoot && typeof synRoot === "object" && !Array.isArray(synRoot)) {
-        for (const synName of Object.keys(synRoot as Record<string, any>)) {
+        for (const synName of Object.keys(synRoot as Record<string, unknown>)) {
             const id = dataId(["vendor", "syndicate", synName]);
             const override = getSyndicateVendorOverride(synName);
             pushUnique(out, seen, id, override?.label ?? `Syndicate Vendor: ${synName}`, "vendor");
@@ -2591,10 +2593,10 @@ function buildDropDataSupplementSources(): RawSource[] {
     }
 
     // ---- Misc enemy item drops (data:*) ----
-    const miArr = (miscItemsJson as any)?.miscItems ?? (miscItemsJson as any);
+    const miArr = readField(miscItemsJson, "miscItems") ?? (miscItemsJson as unknown);
     if (Array.isArray(miArr)) {
         for (const row of miArr) {
-            const enemyName = safeString((row as any)?.enemyName);
+            const enemyName = safeString(readField(row, "enemyName"));
             if (!enemyName) continue;
             const id = dataId(["enemy-item", enemyName]);
             const label = `Enemy Item Drop: ${enemyName}`;
@@ -2610,10 +2612,10 @@ function buildDropDataSupplementSources(): RawSource[] {
     }
 
     // ---- Resource by avatar (data:*) ----
-    const rbaArr = (resourceByAvatarJson as any)?.resourceByAvatar ?? (resourceByAvatarJson as any);
+    const rbaArr = readField(resourceByAvatarJson, "resourceByAvatar") ?? (resourceByAvatarJson as unknown);
     if (Array.isArray(rbaArr)) {
         for (const row of rbaArr) {
-            const srcName = safeString((row as any)?.source);
+            const srcName = safeString(readField(row, "source"));
             if (!srcName) continue;
             const id = dataId(["resource-by-avatar", srcName]);
             const label = `Resource Drop (Avatar): ${srcName}`;
@@ -2629,10 +2631,10 @@ function buildDropDataSupplementSources(): RawSource[] {
     }
 
     // ---- Additional item by avatar (data:*) ----
-    const aibaArr = (additionalItemByAvatarJson as any)?.additionalItemByAvatar ?? (additionalItemByAvatarJson as any);
+    const aibaArr = readField(additionalItemByAvatarJson, "additionalItemByAvatar") ?? (additionalItemByAvatarJson as unknown);
     if (Array.isArray(aibaArr)) {
         for (const row of aibaArr) {
-            const srcName = safeString((row as any)?.source);
+            const srcName = safeString(readField(row, "source"));
             if (!srcName) continue;
             const id = dataId(["additional-item-by-avatar", srcName]);
             const label = `Additional Drop (Avatar): ${srcName}`;
@@ -2660,10 +2662,10 @@ function buildDropDataRuntimeSrcSources(): RawSource[] {
     const seen = new Set<string>();
 
     // src:enemyitem/<enemyName>
-    const miArr = (miscItemsJson as any)?.miscItems ?? (miscItemsJson as any);
+    const miArr = readField(miscItemsJson, "miscItems") ?? (miscItemsJson as unknown);
     if (Array.isArray(miArr)) {
         for (const row of miArr) {
-            const enemyName = safeString((row as any)?.enemyName);
+            const enemyName = safeString(readField(row, "enemyName"));
             if (!enemyName) continue;
 
             const id = srcId(["enemyitem", enemyName]);
@@ -2680,10 +2682,10 @@ function buildDropDataRuntimeSrcSources(): RawSource[] {
     }
 
     // src:resourcebyavatar/<source>
-    const rbaArr = (resourceByAvatarJson as any)?.resourceByAvatar ?? (resourceByAvatarJson as any);
+    const rbaArr = readField(resourceByAvatarJson, "resourceByAvatar") ?? (resourceByAvatarJson as unknown);
     if (Array.isArray(rbaArr)) {
         for (const row of rbaArr) {
-            const srcName = safeString((row as any)?.source);
+            const srcName = safeString(readField(row, "source"));
             if (!srcName) continue;
 
             const id = srcId(["resourcebyavatar", srcName]);

@@ -24,17 +24,20 @@ const SOURCE_CRAFTING = "data:crafting";
 export function deriveComponentCraftabilityAcquisitionByCatalogId(): Record<string, AcquisitionDef> {
     const out: Record<string, AcquisitionDef> = Object.create(null);
 
-    for (const item of ALL as any[]) {
+    type LeanComponent = { drops?: unknown };
+    type LeanItem = { uniqueName?: unknown; components?: unknown };
+
+    for (const item of ALL as LeanItem[]) {
         const uniqueName = typeof item.uniqueName === "string" ? item.uniqueName : null;
         if (!uniqueName) continue;
 
-        const components: any[] = Array.isArray(item.components) ? item.components : [];
+        const components = Array.isArray(item.components) ? (item.components as LeanComponent[]) : [];
         if (components.length === 0) continue;
 
         // Require at least one component to have actual drop data so we don't mark
         // placeholder / stub items as craftable.
         const hasDroppableComponent = components.some(
-            (c: any) => Array.isArray(c.drops) && c.drops.length > 0
+            (c) => Boolean(c) && Array.isArray(c.drops) && c.drops.length > 0
         );
         if (!hasDroppableComponent) continue;
 

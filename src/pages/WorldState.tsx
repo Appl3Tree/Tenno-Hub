@@ -26,6 +26,7 @@ import {
     type WorldStateRecord,
 } from "../lib/worldStateCache";
 import { useWorldStateNow, useWorldStateSnapshot } from "../lib/useWorldStateData";
+import type { WorldStateCategoryKey } from "../domain/models/userState";
 import { useVisibleWorldActivitySummary } from "../lib/useVisibleWorldActivitySummary";
 
 const EMPTY_COMPLETION_IDS: string[] = [];
@@ -1572,7 +1573,7 @@ function ActivitiesTab({ data }: { data: WorldStateData }) {
             {/* Nightwave challenges */}
             {hasNightwave && data.nightwave && <NightwaveSection nightwave={{ ...data.nightwave, activeChallenges: currentNightwaveChallenges }} />}
 
-            {currentAlerts.length > 0 && !hiddenWorldStateCategories.includes("alerts" as any) && (
+            {currentAlerts.length > 0 && !hiddenWorldStateCategories.includes("alerts" as WorldStateCategoryKey) && (
                 <section>
                     <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Alerts ({currentAlerts.length})</div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">

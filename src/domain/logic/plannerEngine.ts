@@ -297,9 +297,10 @@ function isSourceAccessible(
 
         const missing = evaluateSourcePrerequisiteAccess(sourceId, completedMap).missingPrereqs as PrereqId[];
 
+        const mrRequired = "mrRequired" in src ? src.mrRequired : undefined;
         const mrReq =
-            typeof (src as any).mrRequired === "number"
-                ? Math.max(0, Math.floor((src as any).mrRequired))
+            typeof mrRequired === "number"
+                ? Math.max(0, Math.floor(mrRequired))
                 : null;
 
         const mrNow = normalizeMr(masteryRank);

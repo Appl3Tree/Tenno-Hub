@@ -2,8 +2,8 @@
 import { getAccountIdentity } from "./accountIdentity";
 import { reconcileSyndicateRows } from "../domain/account/standingReconciliation";
 import { z } from "zod";
-import type { UserStateV2 } from "../domain/models/userState";
-import type { ResetDisplayMode } from "../domain/types";
+import type { PlatformKey, UserStateV2 } from "../domain/models/userState";
+import type { AlecaFrameUnresolvedRecord, CustomRivenRecord, Inventory, ResetDisplayMode } from "../domain/types";
 import {
     nowIso,
     normalizeStringArray,
@@ -100,17 +100,18 @@ const UserStateV2Schema = z
     })
     .passthrough();
 
-function normalizeInventory(raw: any): any {
-    const inv = raw && typeof raw === "object" ? raw : {};
+function normalizeInventory(raw: unknown): Inventory {
+    const inv: Record<string, unknown> = raw && typeof raw === "object" && !Array.isArray(raw)
+        ? raw as Record<string, unknown> : {};
     const rawCounts =
-        (inv as any).counts && typeof (inv as any).counts === "object"
-            ? (inv as any).counts
-            : (inv as any).items && typeof (inv as any).items === "object"
-                ? (inv as any).items
+        inv.counts && typeof inv.counts === "object"
+            ? inv.counts
+        : inv.items && typeof inv.items === "object"
+            ? inv.items
                 : {};
 
-    const creditsCandidate = (inv as any).credits ?? (rawCounts as any)["credits"] ?? (rawCounts as any)["Credits"] ?? 0;
-    const platinumCandidate = (inv as any).platinum ?? (rawCounts as any)["platinum"] ?? (rawCounts as any)["Platinum"] ?? 0;
+    const creditsCandidate = inv.credits ?? (rawCounts as Record<string, unknown>)["credits"] ?? (rawCounts as Record<string, unknown>)["Credits"] ?? 0;
+    const platinumCandidate = inv.platinum ?? (rawCounts as Record<string, unknown>)["platinum"] ?? (rawCounts as Record<string, unknown>)["Platinum"] ?? 0;
 
     const credits = Number.isFinite(Number(creditsCandidate))
         ? Math.max(0, Math.floor(Number(creditsCandidate)))
@@ -129,8 +130,8 @@ function normalizeInventory(raw: any): any {
         counts[k] = Math.max(0, n);
     }
 
-    const rawModRanks = (inv as any).modRanks && typeof (inv as any).modRanks === "object"
-        ? (inv as any).modRanks
+    const rawModRanks = inv.modRanks && typeof inv.modRanks === "object"
+        ? inv.modRanks
         : {};
     const modRanks: Record<string, number> = {};
     for (const [k, v] of Object.entries(rawModRanks)) {
@@ -139,8 +140,8 @@ function normalizeInventory(raw: any): any {
         modRanks[k] = Math.max(0, Math.floor(n));
     }
 
-    const rawArcaneRanks = (inv as any).arcaneRanks && typeof (inv as any).arcaneRanks === "object"
-        ? (inv as any).arcaneRanks
+    const rawArcaneRanks = inv.arcaneRanks && typeof inv.arcaneRanks === "object"
+        ? inv.arcaneRanks
         : {};
     const arcaneRanks: Record<string, Record<string, number>> = {};
     for (const [path, byRank] of Object.entries(rawArcaneRanks)) {
@@ -154,17 +155,18 @@ function normalizeInventory(raw: any): any {
         arcaneRanks[path] = normalizeArcaneRankMap(normalizedByRank);
     }
 
-    const customRivens = Array.isArray((inv as any).customRivens)
-        ? (inv as any).customRivens.filter((entry: unknown) => !!entry && typeof entry === "object")
+    const customRivens: CustomRivenRecord[] = Array.isArray(inv.customRivens)
+        ? inv.customRivens.filter((entry: unknown): entry is CustomRivenRecord => !!entry && typeof entry === "object")
         : [];
 
-    const alecaFrameUnresolvedRecords = Array.isArray((inv as any).alecaFrameUnresolvedRecords)
-        ? (inv as any).alecaFrameUnresolvedRecords.slice(0, 100_000).flatMap((entry: unknown) => {
+    const alecaFrameUnresolvedRecords: AlecaFrameUnresolvedRecord[] = Array.isArray(inv.alecaFrameUnresolvedRecords)
+        ? inv.alecaFrameUnresolvedRecords.slice(0, 100_000).flatMap((entry: unknown): AlecaFrameUnresolvedRecord[] => {
             if (!entry || typeof entry !== "object") return [];
             const candidate = entry as Record<string, unknown>;
+            const kind = candidate.kind;
             if (typeof candidate.path !== "string" || !candidate.path.startsWith("/Lotus/") ||
                 candidate.path.length > 512 ||
-                (candidate.kind !== "item" && candidate.kind !== "upgrade") ||
+                (kind !== "item" && kind !== "upgrade") ||
                 !Number.isSafeInteger(candidate.quantity) || (candidate.quantity as number) < 0 ||
                 typeof candidate.reason !== "string") return [];
             const sourceSections = Array.isArray(candidate.sourceSections)
@@ -180,7 +182,7 @@ function normalizeInventory(raw: any): any {
             }
             return [{
                 path: candidate.path,
-                kind: candidate.kind,
+                kind,
                 sourceSections,
                 quantity: candidate.quantity as number,
                 ...(Object.keys(rankCounts).length > 0 ? { rankCounts } : {}),
@@ -192,7 +194,7 @@ function normalizeInventory(raw: any): any {
         : [];
 
     const modRankCounts: Record<string, Record<string, number>> = {};
-    const saved = (inv as any).modRankCounts;
+    const saved = inv.modRankCounts;
     if (saved && typeof saved === "object" && !Array.isArray(saved)) {
         for (const [path, ranks] of Object.entries(saved as Record<string, unknown>)) {
             if (!ranks || typeof ranks !== "object" || Array.isArray(ranks)) continue;
@@ -209,7 +211,7 @@ function normalizeInventory(raw: any): any {
     }
 
     const arcaneRankCounts: Record<string, Record<string, number>> = {};
-    const savedArcaneCounts = (inv as any).arcaneRankCounts;
+    const savedArcaneCounts = inv.arcaneRankCounts;
     if (savedArcaneCounts && typeof savedArcaneCounts === "object" && !Array.isArray(savedArcaneCounts)) {
         for (const [path, ranks] of Object.entries(savedArcaneCounts as Record<string, unknown>)) {
             if (!ranks || typeof ranks !== "object" || Array.isArray(ranks)) continue;
@@ -235,8 +237,8 @@ function normalizeInventory(raw: any): any {
         }
         return result;
     };
-    const modUnknownRankCounts = normalizeUnknownRankCounts((inv as any).modUnknownRankCounts);
-    const arcaneUnknownRankCounts = normalizeUnknownRankCounts((inv as any).arcaneUnknownRankCounts);
+    const modUnknownRankCounts = normalizeUnknownRankCounts(inv.modUnknownRankCounts);
+    const arcaneUnknownRankCounts = normalizeUnknownRankCounts(inv.arcaneUnknownRankCounts);
 
     const quantitySources: Record<string, "profile" | "alecaframe" | "manual"> = {};
     for (const [key, source] of Object.entries(inv.quantitySources ?? {})) {
@@ -249,25 +251,26 @@ function normalizeInventory(raw: any): any {
     };
 }
 
-function normalizeAlecaFrameProgress(raw: any): UserStateV2["alecaFrameProgress"] {
+function normalizeAlecaFrameProgress(raw: unknown): UserStateV2["alecaFrameProgress"] {
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) return undefined;
-    const source = raw.weeklyGuildVaultBonusInfo;
+    const rawRecord = raw as Record<string, unknown>;
+    const source = rawRecord.weeklyGuildVaultBonusInfo;
     const sourceEntries = Array.isArray(source) ? source : source && typeof source === "object" ? [source] : null;
     if (!sourceEntries) return undefined;
     const weeklyGuildVaultBonusInfo = sourceEntries.slice(0, 100).filter((entry: unknown): entry is Record<string, unknown> =>
         !!entry && typeof entry === "object" && !Array.isArray(entry),
     );
-    const importedAtIso = typeof raw.importedAtIso === "string" && raw.importedAtIso.length <= 64
-        ? raw.importedAtIso
+    const importedAtIso = typeof rawRecord.importedAtIso === "string" && rawRecord.importedAtIso.length <= 64
+        ? rawRecord.importedAtIso
         : nowIso();
     return { importedAtIso, weeklyGuildVaultBonusInfo };
 }
 
-function normalizeMastery(raw: any): { xpByItem: Record<string, number>; mastered: Record<string, boolean>; overLevelMastered: Record<string, boolean> } {
-    const m = raw && typeof raw === "object" ? raw : {};
-    const xp = (m as any).xpByItem && typeof (m as any).xpByItem === "object" ? (m as any).xpByItem : {};
-    const mastered = (m as any).mastered && typeof (m as any).mastered === "object" ? (m as any).mastered : {};
-    const overLevelRaw = (m as any).overLevelMastered && typeof (m as any).overLevelMastered === "object" ? (m as any).overLevelMastered : {};
+function normalizeMastery(raw: unknown): { xpByItem: Record<string, number>; mastered: Record<string, boolean>; overLevelMastered: Record<string, boolean> } {
+    const m: Record<string, unknown> = raw && typeof raw === "object" && !Array.isArray(raw) ? raw as Record<string, unknown> : {};
+    const xp = m.xpByItem && typeof m.xpByItem === "object" ? m.xpByItem : {};
+    const mastered = m.mastered && typeof m.mastered === "object" ? m.mastered : {};
+    const overLevelRaw = m.overLevelMastered && typeof m.overLevelMastered === "object" ? m.overLevelMastered : {};
 
     const xpByItem: Record<string, number> = {};
     for (const [k, v] of Object.entries(xp)) {
@@ -289,15 +292,15 @@ function normalizeMastery(raw: any): { xpByItem: Record<string, number>; mastere
     return { xpByItem, mastered: masteredMap, overLevelMastered };
 }
 
-function normalizeMissions(raw: any): {
+function normalizeMissions(raw: unknown): {
     completesByTag: Record<string, number>;
     nodeCompleted?: Record<string, boolean>;
     steelPathNodeCompleted?: Record<string, boolean>;
 } {
-    const m = raw && typeof raw === "object" ? raw : {};
+    const m: Record<string, unknown> = raw && typeof raw === "object" && !Array.isArray(raw) ? raw as Record<string, unknown> : {};
     const c =
-        (m as any).completesByTag && typeof (m as any).completesByTag === "object"
-            ? (m as any).completesByTag
+        m.completesByTag && typeof m.completesByTag === "object"
+            ? m.completesByTag
             : {};
 
     const completesByTag: Record<string, number> = {};
@@ -309,17 +312,17 @@ function normalizeMissions(raw: any): {
 
     const result: ReturnType<typeof normalizeMissions> = { completesByTag };
 
-    if ((m as any).nodeCompleted && typeof (m as any).nodeCompleted === "object") {
+    if (m.nodeCompleted && typeof m.nodeCompleted === "object") {
         const nc: Record<string, boolean> = {};
-        for (const [k, v] of Object.entries((m as any).nodeCompleted as Record<string, unknown>)) {
+        for (const [k, v] of Object.entries(m.nodeCompleted as Record<string, unknown>)) {
             if (v === true) nc[k] = true;
         }
         result.nodeCompleted = nc;
     }
 
-    if ((m as any).steelPathNodeCompleted && typeof (m as any).steelPathNodeCompleted === "object") {
+    if (m.steelPathNodeCompleted && typeof m.steelPathNodeCompleted === "object") {
         const sp: Record<string, boolean> = {};
-        for (const [k, v] of Object.entries((m as any).steelPathNodeCompleted as Record<string, unknown>)) {
+        for (const [k, v] of Object.entries(m.steelPathNodeCompleted as Record<string, unknown>)) {
             if (v === true) sp[k] = true;
         }
         result.steelPathNodeCompleted = sp;
@@ -328,7 +331,7 @@ function normalizeMissions(raw: any): {
     return result;
 }
 
-function normalizePrereqsCompleted(raw: any): Record<string, boolean> {
+function normalizePrereqsCompleted(raw: unknown): Record<string, boolean> {
     const out: Record<string, boolean> = {};
     if (!raw || typeof raw !== "object") return out;
 
@@ -345,40 +348,41 @@ function normalizePrereqsCompleted(raw: any): Record<string, boolean> {
     return migratePrereqCompletionAliases(out);
 }
 
-function normalizeGoals(raw: any): any[] {
+function normalizeGoals(raw: unknown): UserStateV2["goals"] {
     if (!Array.isArray(raw)) return [];
-    return raw.filter((g) => g && typeof g === "object");
+    return raw.filter((g): g is UserStateV2["goals"][number] => !!g && typeof g === "object");
 }
 
-function normalizeResetChecklist(raw: any) {
+function normalizeResetChecklist(raw: unknown) {
+    const candidate = raw && typeof raw === "object" && !Array.isArray(raw) ? raw as Record<string, unknown> : {};
     const now = new Date();
-    const timeMode: ResetDisplayMode = raw?.timeMode === "local" ? "local" : "utc";
+    const timeMode: ResetDisplayMode = candidate.timeMode === "local" ? "local" : "utc";
 
     return {
         primaryDailyResetKey:
-            typeof raw?.primaryDailyResetKey === "string" && raw.primaryDailyResetKey.trim()
-                ? raw.primaryDailyResetKey
-                : typeof raw?.dailyResetKey === "string" && raw.dailyResetKey.trim()
-                    ? raw.dailyResetKey
+            typeof candidate.primaryDailyResetKey === "string" && candidate.primaryDailyResetKey.trim()
+                ? candidate.primaryDailyResetKey
+                : typeof candidate.dailyResetKey === "string" && candidate.dailyResetKey.trim()
+                    ? candidate.dailyResetKey
                     : getCurrentPrimaryDailyResetKey(now),
         secondaryDailyResetKey:
-            typeof raw?.secondaryDailyResetKey === "string" && raw.secondaryDailyResetKey.trim()
-                ? raw.secondaryDailyResetKey
+            typeof candidate.secondaryDailyResetKey === "string" && candidate.secondaryDailyResetKey.trim()
+                ? candidate.secondaryDailyResetKey
                 : getCurrentSecondaryDailyResetKey(now),
         weeklyMondayResetKey:
-            typeof raw?.weeklyMondayResetKey === "string" && raw.weeklyMondayResetKey.trim()
-                ? raw.weeklyMondayResetKey
-                : typeof raw?.weeklyResetKey === "string" && raw.weeklyResetKey.trim()
-                    ? raw.weeklyResetKey
+            typeof candidate.weeklyMondayResetKey === "string" && candidate.weeklyMondayResetKey.trim()
+                ? candidate.weeklyMondayResetKey
+                : typeof candidate.weeklyResetKey === "string" && candidate.weeklyResetKey.trim()
+                    ? candidate.weeklyResetKey
                     : getCurrentWeeklyMondayResetKey(now),
         weeklyFridayResetKey:
-            typeof raw?.weeklyFridayResetKey === "string" && raw.weeklyFridayResetKey.trim()
-                ? raw.weeklyFridayResetKey
+            typeof candidate.weeklyFridayResetKey === "string" && candidate.weeklyFridayResetKey.trim()
+                ? candidate.weeklyFridayResetKey
                 : getCurrentWeeklyFridayResetKey(now),
-        completedPrimaryDailyTaskIds: normalizeStringArray(raw?.completedPrimaryDailyTaskIds ?? raw?.completedDailyTaskIds),
-        completedSecondaryDailyTaskIds: normalizeStringArray(raw?.completedSecondaryDailyTaskIds),
-        completedWeeklyMondayTaskIds: normalizeStringArray(raw?.completedWeeklyMondayTaskIds ?? raw?.completedWeeklyTaskIds),
-        completedWeeklyFridayTaskIds: normalizeStringArray(raw?.completedWeeklyFridayTaskIds),
+        completedPrimaryDailyTaskIds: normalizeStringArray(candidate.completedPrimaryDailyTaskIds ?? candidate.completedDailyTaskIds),
+        completedSecondaryDailyTaskIds: normalizeStringArray(candidate.completedSecondaryDailyTaskIds),
+        completedWeeklyMondayTaskIds: normalizeStringArray(candidate.completedWeeklyMondayTaskIds ?? candidate.completedWeeklyTaskIds),
+        completedWeeklyFridayTaskIds: normalizeStringArray(candidate.completedWeeklyFridayTaskIds),
         timeMode,
     };
 }
@@ -389,7 +393,7 @@ export function migrateToUserStateV2(raw: unknown): UserStateV2 | null {
     } catch { return null; }
     const v2 = UserStateV2Schema.safeParse(raw);
     if (v2.success) {
-        const data: any = v2.data;
+        const data = v2.data;
         data.inventory = normalizeInventory(data.inventory);
         data.alecaFrameProgress = normalizeAlecaFrameProgress(data.alecaFrameProgress);
         data.mastery = normalizeMastery(data.mastery);
@@ -412,9 +416,9 @@ export function migrateToUserStateV2(raw: unknown): UserStateV2 | null {
         data.resetChecklist = normalizeResetChecklist(data.resetChecklist);
         data.goals = normalizeGoals(data.goals);
 
-        normalizeWorldStateProgress(data as UserStateV2);
+        normalizeWorldStateProgress(data as unknown as UserStateV2);
 
-        return data as UserStateV2;
+        return data as unknown as UserStateV2;
     }
 
     // A malformed versioned profile must never be treated as a legacy payload.
@@ -431,21 +435,24 @@ export function migrateToUserStateV2(raw: unknown): UserStateV2 | null {
                 updatedAtIso: nowIso()
             },
             player: {
-                ...(v1.data.player as any),
+                ...v1.data.player,
+                platform: (["PC", "PlayStation", "Xbox", "Switch", "Mobile", "Android"].includes(v1.data.player.platform)
+                    ? v1.data.player.platform
+                    : "PC") as PlatformKey,
                 accountId: ""
             },
-            ui: v1.data.ui as any,
+            ui: v1.data.ui as unknown as UserStateV2["ui"],
             prereqs: {
                 completed: normalizePrereqsCompleted(v1.data.prereqs?.completed)
             },
             inventory: normalizeInventory(v1.data.inventory),
-            alecaFrameProgress: normalizeAlecaFrameProgress((v1.data as any).alecaFrameProgress),
-            syndicates: (v1.data as any).syndicates ?? [],
-            dailyTasks: (v1.data as any).dailyTasks ?? [],
+            alecaFrameProgress: normalizeAlecaFrameProgress(v1.data.alecaFrameProgress),
+            syndicates: v1.data.syndicates ?? [],
+            dailyTasks: v1.data.dailyTasks ?? [],
             resetChecklist: normalizeResetChecklist(undefined),
-            goals: normalizeGoals((v1.data as any).goals),
-            mastery: normalizeMastery((v1.data as any).mastery),
-            missions: normalizeMissions((v1.data as any).missions)
+            goals: normalizeGoals(v1.data.goals),
+            mastery: normalizeMastery(v1.data.mastery),
+            missions: normalizeMissions(v1.data.missions)
         };
 
         const ok = z
@@ -490,13 +497,13 @@ export function migrateToUserStateV2(raw: unknown): UserStateV2 | null {
                 completed: {}
             },
             inventory: normalizeInventory(legacy.data.inventory),
-            alecaFrameProgress: normalizeAlecaFrameProgress((legacy.data as any).alecaFrameProgress),
+            alecaFrameProgress: normalizeAlecaFrameProgress(legacy.data.alecaFrameProgress),
             syndicates: legacy.data.syndicates ?? [],
             dailyTasks: legacy.data.dailyTasks ?? [],
             resetChecklist: normalizeResetChecklist(undefined),
-            goals: normalizeGoals((legacy.data as any).goals),
-            mastery: normalizeMastery((legacy.data as any).mastery),
-            missions: normalizeMissions((legacy.data as any).missions)
+            goals: normalizeGoals(legacy.data.goals),
+            mastery: normalizeMastery(legacy.data.mastery),
+            missions: normalizeMissions(legacy.data.missions)
         };
 
         const ok = z

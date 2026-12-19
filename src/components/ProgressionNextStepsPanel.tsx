@@ -2,7 +2,7 @@
 import { useMemo } from "react";
 import { useTrackerStore } from "../store/store";
 import { useShallow } from "zustand/react/shallow";
-import { buildProgressionPlan } from "../domain/logic/plannerEngine";
+import { buildProgressionPlan, type ProgressionStep } from "../domain/logic/plannerEngine";
 import { buildPrereqIndex } from "../domain/logic/prereqEngine";
 import { PREREQ_REGISTRY } from "../catalog/prereqs/prereqRegistry";
 import { computeUnlockGraphSnapshot } from "../domain/logic/unlockGraph";
@@ -61,7 +61,7 @@ export default function ProgressionNextStepsPanel({ embedded = false }: { embedd
     const enrichedSteps = useMemo(() => {
         try {
             return (buildProgressionPlan(mergedMap, evalContext).steps ?? [])
-                .filter((s: any) => s.id !== "planner_error_no_steps");
+                .filter((s: ProgressionStep) => s.id !== "planner_error_no_steps");
         } catch { return []; }
     }, [mergedMap, evalContext]);
 

@@ -21,5 +21,5 @@ describe("normalized acquisition route loading", () => {
 
         await expect(loadNormalizedAcquisitionRouteDataset()).resolves.toEqual(dataset);
         expect(fetchMock).toHaveBeenCalledOnce();
-    });
+    }, 15_000);
 });

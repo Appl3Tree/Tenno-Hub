@@ -1,5 +1,5 @@
 // ===== FILE: src/components/ReservesPanel.tsx =====
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useTrackerStore } from "../store/store";
 import { FULL_CATALOG } from "../domain/catalog/loadFullCatalog";
 import {
@@ -7,11 +7,12 @@ import {
     computeDerivedReservesFromSyndicates,
 } from "../domain/logic/derivedReserves";
 import { WorkspacePanel } from "./workspace/WorkspaceChrome";
+import type { SyndicateState } from "../domain/types";
 
 function labelForKey(key: string): string {
     if (key === "credits") return "Credits";
     if (key === "platinum") return "Platinum";
-    const rec = FULL_CATALOG.recordsById[key as any];
+    const rec = FULL_CATALOG.recordsById[key as keyof typeof FULL_CATALOG.recordsById];
     if (rec?.displayName) return rec.displayName;
     return key;
 }
@@ -23,7 +24,7 @@ export default function ReservesPanel() {
     const masteryRank = useTrackerStore((s) => s.state.player?.masteryRank ?? null);
 
     const derived = useMemo(
-        () => computeDerivedReservesFromSyndicates(syndicates as any[], completedPrereqs, masteryRank),
+        () => computeDerivedReservesFromSyndicates(syndicates as SyndicateState[], completedPrereqs, masteryRank),
         [completedPrereqs, masteryRank, syndicates],
     );
     const keys    = useMemo(() => {
@@ -35,22 +36,19 @@ export default function ReservesPanel() {
     const [spendKey,    setSpendKey]    = useState("");
     const [spendAmount, setSpendAmount] = useState(0);
 
-    useEffect(() => {
-        if (!spendKey && keys.length > 0) setSpendKey(keys[0]);
-        if (spendKey && keys.length > 0 && !keys.includes(spendKey)) setSpendKey(keys[0]);
-    }, [keys, spendKey]);
+    const effectiveSpendKey = spendKey && keys.includes(spendKey) ? spendKey : (keys[0] ?? "");
 
     const check = useMemo(() => {
-        if (!spendKey) return { blocked: false, reasons: [] as string[] };
+        if (!effectiveSpendKey) return { blocked: false, reasons: [] as string[] };
         return checkSpendAgainstDerivedReserves({
-            key: spendKey,
+            key: effectiveSpendKey,
             spendAmount,
             currentCredits: inventory.credits ?? 0,
             currentPlatinum: inventory.platinum ?? 0,
             currentCounts: inventory.counts ?? {},
             derived,
         });
-    }, [derived, inventory.counts, inventory.credits, inventory.platinum, spendAmount, spendKey]);
+    }, [derived, effectiveSpendKey, inventory.counts, inventory.credits, inventory.platinum, spendAmount]);
 
     return (
         <WorkspacePanel className="p-4">
@@ -78,7 +76,7 @@ export default function ReservesPanel() {
                             <div className="text-xs text-slate-400">Item</div>
                             <select
                                 className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-slate-100"
-                                value={spendKey}
+                                value={effectiveSpendKey}
                                 onChange={(e) => setSpendKey(e.target.value)}
                             >
                                 {keys.map((k) => <option key={k} value={k}>{labelForKey(k)}</option>)}
@@ -97,7 +95,7 @@ export default function ReservesPanel() {
                     </div>
                 )}
 
-                {spendKey && keys.length > 0 && (
+                {effectiveSpendKey && keys.length > 0 && (
                     <div className="mt-3 text-sm">
                         {check.blocked ? (
                             <div className="rounded-lg border border-red-900/40 bg-red-950/20 px-3 py-2 text-red-200">

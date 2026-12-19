@@ -1,5 +1,6 @@
 import { FULL_CATALOG } from "../../domain/catalog/loadFullCatalog";
 import type { AcquisitionDef } from "./acquisitionFromSources";
+import { getRawLotusPath } from "./catalogRecordUtils";
 
 const PET_RECIPE_PREFIX = "/Lotus/Types/Recipes/DeimosRecipes/Pets/";
 const SON_BLUEPRINT_PREFIXES = ["InfestedCritter", "InfestedPredator"] as const;
@@ -10,10 +11,10 @@ function safeString(value: unknown): string | null {
 
 export function deriveDeimosPetBlueprintFamilyAcquisitionByCatalogId(): Record<string, AcquisitionDef> {
     const out: Record<string, AcquisitionDef> = Object.create(null);
-    const recordsById: Record<string, any> = (FULL_CATALOG as any).recordsById ?? {};
+    const recordsById = FULL_CATALOG.recordsById;
 
     for (const [catalogId, rec] of Object.entries(recordsById)) {
-        const path = safeString(rec?.path) ?? safeString(rec?.raw?.rawLotus?.path);
+        const path = safeString(rec?.path) ?? getRawLotusPath(rec.raw);
         if (!path?.startsWith(PET_RECIPE_PREFIX)) continue;
 
         const leaf = path.slice(PET_RECIPE_PREFIX.length);

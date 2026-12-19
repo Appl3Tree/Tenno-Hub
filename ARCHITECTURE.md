@@ -14,8 +14,9 @@ how data flows from raw upstream sources to the UI, and the responsibilities of 
 | Styling | TailwindCSS 4 |
 | State management | Zustand + Immer |
 | Validation | Zod |
+| Auth & Cloud Sync | Firebase Auth + Firestore (`src/cloud/`, `firestore.rules`) |
 | Date utilities | date-fns |
-| Deployment | GitHub Pages (`gh-pages`) |
+| Deployment | GitHub Pages (GitHub Actions `.github/workflows/deploy.yml`) |
 | CLI scripts | `tsx` |
 | HTML parsing | Cheerio |
 
@@ -28,13 +29,20 @@ Warframe-Progression-Tracker/
 ├── src/
 │   ├── app/              # Shell, routing, layout (Sidebar, Topbar)
 │   │   └── layout/       # Topbar.tsx (profile pop-out), Sidebar.tsx, Shell.tsx
-│   ├── pages/            # One file per page/route (14 pages)
+│   ├── pages/            # Lazy-loaded pages (20 routes + SearchDetail)
 │   │   ├── goals/        # GoalCard, GoalsTreeView, GoalsModal, goalsUtils
-│   │   └── starChart/    # Star chart subcomponents (8 files)
+│   │   ├── inventory/    # Inventory helper modules
+│   │   ├── relics/       # RelicFarming, VoidTraceCalc, RelicRewardName
+│   │   ├── starChart/    # Star chart subcomponents & Proxima/Tau views
+│   │   └── tools/        # ModBuilder, PortauSolver, KomiSolver
 │   ├── components/       # Page-specific composite components
-│   │   ├── ExportImport.tsx        # Progress Pack UI
-│   │   ├── WarframeResetTracker.tsx # Daily reset dashboard widget
-│   │   └── syndicates/             # Syndicate modals, offerings grid
+│   │   ├── acquisition/  # Normalized acquisition route presentation
+│   │   ├── collection/   # Virtualized ledger shell & toolbars
+│   │   ├── sources/      # GroupedSourceList & catalog source entries
+│   │   ├── syndicates/   # Syndicate modals, offerings grid
+│   │   └── workspace/    # WorkspaceChrome shared layout primitives
+│   ├── cloud/            # Firebase Auth + chunked Firestore sync
+│   ├── workers/          # Build optimizer Web Worker pool & protocol
 │   ├── ui/               # Reusable UI primitives (Badge, Card, DataTable, …)
 │   │   ├── components/   # Badge, Card, Collapsible, DataTable, ProgressBar, Tabs
 │   │   └── forms/        # FilePicker, SearchBox
@@ -169,7 +177,10 @@ Deterministic, pure-logic modules. No React dependencies. Each models one aspect
 | `unlockGraph.ts` | Computes what completing a node/item unlocks |
 | `prereqEngine.ts` | Evaluates prerequisite chains for a given player state |
 | `requirementEngine.ts` | Resolves crafting resource requirements |
-| `reserveEngine.ts` | Tracks player resource reserves vs. outstanding needs |
+| `derivedReserves.ts` | Derives player resource reserves vs. outstanding needs |
+| `damageCalc.ts` / `targetDamage.ts` | Weapon damage & finite-encounter TTK/strict-window DPS scoring |
+| `buildOptimizerCore.ts` | Bounded beam & neighborhood mod/arcane Build Planner optimizer |
+| `spoilerRegionAccess.ts` / `farmingPlannerAccess.ts` | Region spoiler protection and farming source access gating |
 | `masteryEngine.ts` | Mastery Rank gating logic |
 | `milestoneEngine.ts` | Milestone unlock gating |
 | `syndicateEngine.ts` | Syndicate standing math (rank bands, days to max) |
@@ -204,8 +215,9 @@ Global Zustand store persisted to `localStorage`.
 - `ui` — active page, expanded goal nodes
 
 **Persistence:**
-- Key: `wft_persist_v1` in `localStorage`
-- Schema version: 2 (see `migrations.ts` for upgrade chain)
+- Key: `wf_tracker_state_v3` (`PERSIST_KEY` in `src/store/persistence.ts`) in `localStorage`, scoped per signed-in cloud user via `scopedStorage.ts`
+- Schema version: 9 (`PERSIST_VERSION`; see `migrations.ts` for upgrade chain)
+- Cloud sync: chunked Firestore documents validated by `firestore.rules` (`src/cloud/cloudSync.ts`)
 - Theme: `wft_theme_v1` in `localStorage` (separate from Progress Pack)
 - Timezone: `wft_timezone_v1` in `localStorage`
 
@@ -216,19 +228,27 @@ Each file is a full page rendered at a named route via `NAV_ROUTES` in `src/app/
 | Page | Route Key | Purpose |
 |---|---|---|
 | `Dashboard.tsx` | `dashboard` | Today's checklist, reset timers, daily task tracking |
+| `WorldState.tsx` | `world_state` | Live Warframe cycles, fissures, Baro/Varzia, sorties, invasions |
+| `AccountProfile.tsx` | `account_profile` | Public profile API & AlecaFrame import and account overview |
 | `Inventory.tsx` | `inventory` | Item browsing and ownership tracking across all categories |
-| `Mods.tsx` | `mods` | Mods & Arcanes with drop locations, polarity icons, wiki links |
+| `Mods.tsx` | `mods` | Mods ledger with drop locations, polarity icons, custom Riven editor |
+| `Arcanes.tsx` | `arcanes` | Dedicated Arcanes ledger with rank-level ownership tracking |
+| `Relics.tsx` | `relics` | Relic farming planner & Void Trace calculator |
 | `Challenges.tsx` | `challenges` | Achievement challenge tracking with badge images |
-| `StarChart.tsx` | `starchart` | Interactive SVG star chart, node completion, drop panels |
+| `StarChart.tsx` | `starchart` | Interactive SVG star chart (Origin, Proxima, Tau), node completion, drop panels |
 | `Prerequisites.tsx` | `prereqs` | Quest/junction prerequisite chains and unlock gating |
 | `Syndicates.tsx` | `syndicates` | Syndicate progression, rank-up modals, offerings, pledge sim |
+| `Intrinsics.tsx` | `intrinsics` | Railjack & Duviri intrinsic skill tracking |
 | `Goals.tsx` | `goals` | Personal goal portfolio with dependency trees |
 | `Requirements.tsx` | `requirements` | Targeted + Overlap farming view across all goals |
-| `Handbook.tsx` | `handbook` | Tenno's Handbook — static educational guide for players |
+| `BuildPlanner.tsx` | `build_planner` | Weapon Build Planner (`tools/ModBuilder.tsx`) + multi-worker Auto Optimize |
+| `tools/PortauSolver.tsx` | `portau_solver` | Portau mini-game solver |
+| `tools/KomiSolver.tsx` | `komi_solver` | Komi mini-game solver |
+| `Handbook.tsx` | `handbook` | Tenno's Handbook — educational guide for players |
 | `Imports.tsx` | `imports` | Progress Pack backup/restore (Import / Export page) |
-| `Settings.tsx` | `settings` | Theme, timezone, compact rows, data reset |
+| `Settings.tsx` | `settings` | Theme, timezone, compact rows, spoiler protection, data reset |
 | `Diagnostics.tsx` | `diagnostics` | Catalog integrity tools, validation results, debug exports |
-| `Intrinsics.tsx` | `intrinsics` | Railjack & Duviri intrinsic skill tracking *(not yet in nav)* |
+| `SearchDetail.tsx` | `search_detail` | Global search item/source detail panel |
 
 ### 8. Layout (`src/app/layout/`)
 
@@ -294,9 +314,14 @@ src/pages/ + src/components/  (React UI — reads store, calls engines)
 |---|---|---|
 | Dev server | `npm run dev` | Vite (port 80, all interfaces) |
 | Production build | `npm run build` | `tsc -b && vite build` |
-| Deploy to GitHub Pages | `npm run deploy` | `gh-pages -d dist` |
+| Unit tests (fast) | `npm test` | `vitest run` (excludes exhaustive optimizer oracles) |
+| Exhaustive optimizer oracles | `npm run test:optimizer-exhaustive` | `vitest run src/domain/logic/__tests__/buildOptimizer.exhaustive.test.ts` |
 | Source validation | `npm run validate:sources` | `scripts/validateSources.cli.ts` |
+| Prerequisite audit | `npm run audit:prerequisites` | `scripts/auditPrerequisites.ts` |
+| Syndicate audit | `npm run audit:syndicate-integration` | `scripts/auditSyndicateIntegration.ts` |
+| Refresh upstream data | `npm run refresh:data` | Updates WFCD/Public Export raw data & regenerates snapshots |
 | Lint | `npm run lint` | ESLint |
+| Deploy to GitHub Pages | `npm run deploy` | `gh-pages -d dist` |
 
 ---
 

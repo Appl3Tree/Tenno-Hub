@@ -4,6 +4,17 @@ import CHALLENGES_RAW from "../../external/browse-wf/challenges.json";
 import DICT_RAW from "../../external/overframe-gg/dict.json";
 import { useTrackerStore } from "../store/store";
 import { isChallengeProgressComplete as isChallengeComplete } from "../domain/account/challengeIdentity";
+import {
+    WorkspaceAction,
+    WorkspaceFilterBar,
+    WorkspaceFilterGroup,
+    WorkspaceHero,
+    WorkspacePanel,
+    WorkspaceSection,
+    WorkspaceSegmented,
+    WorkspaceSegmentedButton,
+    WorkspaceStat,
+} from "../components/workspace/WorkspaceChrome";
 
 interface ChallengeEntry {
     uniqueName: string;
@@ -87,125 +98,106 @@ export default function Challenges() {
 
     return (
         <div className="space-y-5">
-            <section aria-labelledby="challenges-page-title" className="rounded-[24px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-5 py-4 shadow-[var(--wf-shadow-panel)]">
-                <div className="flex items-start justify-between gap-4 flex-wrap">
-                    <div className="max-w-3xl">
-                        <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-accent-primary)]">
-                            Progression Workspace
-                        </div>
-                        <h1 id="challenges-page-title" className="mt-1 text-2xl font-semibold text-[color:var(--wf-text-strong)]">Challenges</h1>
-                        <p className="mt-1 text-sm text-[color:var(--wf-text-muted)]">
-                            Track account challenges as a long-tail progression layer. Search them quickly, see completion velocity, and surface what remains once a profile import is available.
-                        </p>
-                    </div>
-                    <div className="flex items-center gap-2">
-                        <button
-                            className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm font-medium text-[color:var(--wf-text)] transition-colors hover:bg-[color:var(--wf-surface-strong)]"
-                            onClick={() => setActivePage("imports")}
-                        >
-                            Open Import
-                        </button>
-                    </div>
-                </div>
+            <WorkspaceHero
+                eyebrow="Progression Workspace"
+                title="Challenges"
+                titleId="challenges-page-title"
+                description="Track account challenges as a long-tail progression layer. Search them quickly, see completion velocity, and surface what remains once a profile import is available."
+                actions={
+                    <WorkspaceAction onClick={() => setActivePage("imports")}>
+                        Open Import
+                    </WorkspaceAction>
+                }
+                stats={
+                    <>
+                        <WorkspaceStat
+                            label="Challenge pool"
+                            value={ALL_CHALLENGES.length.toLocaleString()}
+                            hint="Visible account challenges in the current dataset."
+                        />
+                        <WorkspaceStat
+                            label="Completed"
+                            value={completedCount.toLocaleString()}
+                            hint="Imported or inferred completions on the current profile."
+                        />
+                        <WorkspaceStat
+                            label="Remaining"
+                            value={(ALL_CHALLENGES.length - completedCount).toLocaleString()}
+                            hint="Challenges not yet completed on imported data."
+                        />
+                        <WorkspaceStat
+                            label="Completion"
+                            value={hasImportedData ? `${Math.round((completedCount / ALL_CHALLENGES.length) * 100)}%` : "No import"}
+                            hint="Requires imported challenge data to become meaningful."
+                        />
+                    </>
+                }
+            />
 
-                <div className="mt-4 grid grid-cols-2 gap-3 xl:grid-cols-4">
-                    <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3">
-                        <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Challenge pool</div>
-                        <div className="mt-1 font-mono text-lg text-[color:var(--wf-text-strong)]">{ALL_CHALLENGES.length.toLocaleString()}</div>
-                        <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">Visible account challenges in the current dataset.</div>
-                    </div>
-                    <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3">
-                        <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Completed</div>
-                        <div className="mt-1 font-mono text-lg text-[color:var(--wf-text-strong)]">{completedCount.toLocaleString()}</div>
-                        <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">Imported or inferred completions on the current profile.</div>
-                    </div>
-                    <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3">
-                        <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Remaining</div>
-                        <div className="mt-1 font-mono text-lg text-[color:var(--wf-text-strong)]">{(ALL_CHALLENGES.length - completedCount).toLocaleString()}</div>
-                        <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">Challenges not yet completed on imported data.</div>
-                    </div>
-                    <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3">
-                        <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Completion</div>
-                        <div className="mt-1 font-mono text-lg text-[color:var(--wf-text-strong)]">
-                            {hasImportedData ? `${Math.round((completedCount / ALL_CHALLENGES.length) * 100)}%` : "No import"}
-                        </div>
-                        <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">Requires imported challenge data to become meaningful.</div>
-                    </div>
-                </div>
-            </section>
-
-            <div className="rounded-[24px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-4 shadow-[var(--wf-shadow-panel)]">
-                <div className="flex items-start justify-between gap-4 flex-wrap">
-                    <div>
-                        <h3 className="text-lg font-semibold text-[color:var(--wf-text-strong)]">Registry View</h3>
-                        <p className="text-sm text-[color:var(--wf-text-muted)] mt-0.5">
-                            {ALL_CHALLENGES.length} total
-                            {hasImportedData && (
-                                <span className="ml-2 text-[color:var(--wf-text)]">
-                                    — <span className="text-green-400 font-medium">{completedCount}</span> completed
-                                    <span className="text-[color:var(--wf-text-dim)] mx-1">·</span>
-                                    <span className="font-medium">{ALL_CHALLENGES.length - completedCount}</span> remaining
-                                </span>
-                            )}
-                        </p>
-                    </div>
-                    {hasImportedData && (
+            <WorkspaceSection
+                title="Registry View"
+                subtitle={
+                    hasImportedData
+                        ? `${ALL_CHALLENGES.length} total — ${completedCount} completed · ${ALL_CHALLENGES.length - completedCount} remaining`
+                        : `${ALL_CHALLENGES.length} total`
+                }
+                actions={
+                    hasImportedData ? (
                         <div className="text-right">
                             <div className="text-2xl font-bold text-[color:var(--wf-text-strong)]">
                                 {Math.round((completedCount / ALL_CHALLENGES.length) * 100)}%
                             </div>
                             <div className="text-xs text-[color:var(--wf-text-dim)]">completion</div>
                         </div>
-                    )}
-                </div>
-                {hasImportedData && (
-                    <div className="mt-3 w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                    ) : undefined
+                }
+            >
+                {hasImportedData ? (
+                    <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
                         <div
                             className="h-full rounded-full bg-gradient-to-r from-green-600 to-green-400 transition-all"
                             style={{ width: `${(completedCount / ALL_CHALLENGES.length) * 100}%` }}
                         />
                     </div>
-                )}
-                {!hasImportedData && (
-                    <div className="mt-3 rounded-lg bg-slate-900/60 border border-slate-700/60 px-3 py-2.5 text-sm text-slate-400">
-                        Import your profile on the <span className="text-slate-200 font-medium">Import / Export</span> page to track your challenge progress.
+                ) : (
+                    <div className="rounded-lg bg-[color:var(--wf-surface-soft)] border border-[color:var(--wf-border-subtle)] px-3 py-2.5 text-sm text-[color:var(--wf-text-muted)]">
+                        Import your profile on the <span className="text-[color:var(--wf-text-strong)] font-medium">Import / Export</span> page to track your challenge progress.
                     </div>
                 )}
-            </div>
+            </WorkspaceSection>
 
             {/* Filters */}
-            <div className="flex flex-wrap items-center gap-3">
-                <input
-                    aria-label="Search challenges"
-                    className="rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-slate-100 text-sm w-64 placeholder:text-slate-500 focus:outline-none focus:border-slate-500"
-                    value={search}
-                    onChange={e => setSearch(e.target.value)}
-                    placeholder="Search challenges…"
-                />
-                {hasImportedData && (
-                    <div className="flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 p-0.5">
-                        {(["all", "completed", "incomplete"] as const).map(f => (
-                            <button
-                                key={f}
-                                onClick={() => setFilter(f)}
-                                className={[
-                                    "px-3 py-1.5 rounded-md text-xs font-medium transition-colors",
-                                    filter === f ? "bg-slate-700 text-slate-100" : "text-slate-400 hover:text-slate-200"
-                                ].join(" ")}
-                            >
-                                {f === "all" ? "All" : f === "completed" ? "Completed" : "Incomplete"}
-                            </button>
-                        ))}
-                    </div>
-                )}
-                <span className="text-xs text-slate-500">{filtered.length} shown</span>
-            </div>
+            <WorkspaceFilterBar>
+                <WorkspaceFilterGroup>
+                    <input
+                        aria-label="Search challenges"
+                        className="rounded-lg bg-[color:var(--wf-surface-soft)] border border-[color:var(--wf-border-subtle)] px-3 py-2 text-[color:var(--wf-text-strong)] text-sm w-64 placeholder:text-[color:var(--wf-text-dim)] focus:outline-none focus:border-[color:var(--wf-border-strong)]"
+                        value={search}
+                        onChange={e => setSearch(e.target.value)}
+                        placeholder="Search challenges…"
+                    />
+                    {hasImportedData && (
+                        <WorkspaceSegmented>
+                            {(["all", "completed", "incomplete"] as const).map(f => (
+                                <WorkspaceSegmentedButton
+                                    key={f}
+                                    active={filter === f}
+                                    onClick={() => setFilter(f)}
+                                >
+                                    {f === "all" ? "All" : f === "completed" ? "Completed" : "Incomplete"}
+                                </WorkspaceSegmentedButton>
+                            ))}
+                        </WorkspaceSegmented>
+                    )}
+                    <span className="text-xs text-[color:var(--wf-text-dim)]">{filtered.length} shown</span>
+                </WorkspaceFilterGroup>
+            </WorkspaceFilterBar>
 
             {/* Grid */}
             {filtered.length === 0 ? (
-                <div className="rounded-2xl border border-slate-800 bg-slate-950/40 p-8 text-center text-sm text-slate-400">
+                <WorkspacePanel className="p-8 text-center text-sm text-[color:var(--wf-text-muted)]">
                     No challenges match your search.
-                </div>
+                </WorkspacePanel>
             ) : (
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3">
                     {filtered.map(c => {

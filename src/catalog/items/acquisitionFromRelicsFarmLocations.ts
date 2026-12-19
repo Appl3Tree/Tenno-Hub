@@ -48,11 +48,16 @@ function relicKeyFromName(name: string): { tier: string; code: string } | null {
     return { tier, code };
 }
 
-function isProjectionRelic(catalogId: CatalogId, rec: any): boolean {
+type RawProjectionMeta = {
+    rawWfcd?: { uniqueName?: unknown; unique_name?: unknown };
+    rawLotus?: { uniqueName?: unknown; unique_name?: unknown };
+};
+
+function isProjectionRelic(catalogId: CatalogId, rec: { raw?: unknown } | undefined): boolean {
     const cid = String(catalogId);
     if (/\/Types\/Game\/Projections\//i.test(cid)) return true;
 
-    const raw = rec?.raw as any;
+    const raw = rec?.raw && typeof rec.raw === "object" ? (rec.raw as RawProjectionMeta) : null;
     const wfcdName = raw?.rawWfcd?.uniqueName ?? raw?.rawWfcd?.unique_name ?? null;
     const lotusName = raw?.rawLotus?.uniqueName ?? raw?.rawLotus?.unique_name ?? null;
 
@@ -60,17 +65,26 @@ function isProjectionRelic(catalogId: CatalogId, rec: any): boolean {
     return /\/Types\/Game\/Projections\//i.test(u);
 }
 
+type LeanRelicDrop = {
+    location?: unknown;
+    place?: unknown;
+    node?: unknown;
+    mission?: unknown;
+};
+
 type LeanRelicEntry = {
     tier?: string;
     relicName?: string;
-    locations?: string[];
+    locations?: unknown[];
+    dropLocations?: unknown[];
+    drops?: LeanRelicDrop[];
 };
 
 function getRelicsArray(): LeanRelicEntry[] {
     return Array.isArray(relicsJson) ? (relicsJson as LeanRelicEntry[]) : [];
 }
 
-function getLocationStrings(relic: any): string[] {
+function getLocationStrings(relic: LeanRelicEntry): string[] {
     const out: string[] = [];
 
     const drops = Array.isArray(relic?.drops) ? relic.drops : [];
@@ -126,7 +140,7 @@ export function deriveRelicFarmLocationsAcquisitionByCatalogId(): Record<string,
     const out: Record<string, AcquisitionDef> = {};
 
     for (const id of FULL_CATALOG.displayableItemIds as CatalogId[]) {
-        const rec: any = FULL_CATALOG.recordsById[id];
+        const rec = FULL_CATALOG.recordsById[id];
         if (!isProjectionRelic(id, rec)) continue;
 
         const displayName = typeof rec?.displayName === "string" ? rec.displayName : "";

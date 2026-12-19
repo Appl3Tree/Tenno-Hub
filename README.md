@@ -30,14 +30,23 @@ Complete standing tracker for all 22+ syndicates (primary, open-world, Nightwave
 ### Star Chart
 Interactive SVG map of the full star chart with pan/zoom, node-level completion tracking, junction prerequisites, and drop panels per node showing mission rewards and cache drops. Includes a Steel Path mode toggle.
 
+### World State
+Live cycles, Void Fissures, Baro Ki'Teer / Varzia Prime Resurgence, Sorties, Archon Hunts, Invasions, and region-aware spoiler protection.
+
+### Account Profile
+Warframe public profile API and AlecaFrame import/reconciliation dashboard for mastery, syndicate standing, inventory counts, mod/arcane rank distributions, and mission completions.
+
 ### Mods & Arcanes
-Browse all mods and arcanes with drop locations, polarity icons, rarity colours, wiki links, and owned/unowned tracking.
+Dedicated Mods and Arcanes catalog ledgers with drop locations, polarity icons, rarity colours, rank-level ownership tracking, custom Riven editor, and wiki links.
 
-### Challenges
-Track all in-game achievement challenges with progress counters and completion status.
+### Intrinsics & Challenges
+Track Railjack and Duviri Intrinsic ranks alongside all in-game achievement challenges with progress counters and completion status.
 
-### Mod Builder
-Weapon build tool with mod slot editing, polarity/Forma planning, stat calculations, and build exports (SVG image + JSON snapshot) for sharing or optimizer debugging.
+### Build Planner (Mod Builder)
+Weapon build tool with mod/arcane slot editing, polarity/Forma planning, exact finite-encounter TTK & strict-window DPS scoring, multi-worker Auto Optimize, and build exports (SVG + JSON snapshot).
+
+### Mini-Games & Solvers
+Includes the Komi and Portau solvers.
 
 ### Tenno's Handbook
 In-app guide covering game mechanics that aren't obvious from the UI — quest order, nemesis systems (Lich/Sisters/Coda), Eidolons, Focus schools, companion breeding, syndicates, trading, and more.
@@ -45,8 +54,8 @@ In-app guide covering game mechanics that aren't obvious from the UI — quest o
 ### Relic Farming
 Void fissure tier optimizer and void trace calculator to help plan relic runs efficiently.
 
-### Import / Export
-Full Progress Pack backup and restore (JSON download or paste). Profile import from the official Warframe API syncs your inventory, mastery rank, syndicate standing, and completed missions.
+### Cloud Sync & Import / Export
+Optional Firebase Authentication (Email/Password & Google) with chunked Firestore cloud sync across devices, plus local Progress Pack JSON backup/restore and Warframe public profile API / AlecaFrame imports.
 
 ---
 
@@ -74,10 +83,13 @@ npm run dev
 Starts the Vite dev server at `http://localhost:80`.
 
 ```bash
-npm run build     # production build → dist/
-npm run deploy    # build + publish to GitHub Pages
-npm run test      # run unit tests
-npm run generate:data  # regenerate data files from external sources
+npm run build                     # production build (tsc -b && vite build) → dist/
+npm run lint                      # ESLint across src/ and scripts/
+npm run test                      # fast unit test suite
+npm run test:optimizer-exhaustive # long-running exhaustive Build Planner oracles
+npm run validate:sources          # validate curated & generated source catalog
+npm run refresh:data              # refresh external Warframe datasets & regenerate snapshots
+npm run deploy                    # build + publish to GitHub Pages
 ```
 
 ---
@@ -89,8 +101,9 @@ npm run generate:data  # regenerate data files from external sources
 | Raw data | `external/`, `src/data/` | Upstream datasets (warframe-items, drop data) |
 | Catalog / normalization | `src/catalog/`, `src/domain/catalog/` | Translate raw data into canonical acquisition and requirement models |
 | Logic engines | `src/domain/logic/` | Pure-function reasoning about progression, prerequisites, goals, and farming |
-| Player state | `src/store/` | Persisted Zustand + Immer store |
-| UI | `src/pages/`, `src/components/`, `src/ui/` | React pages and components |
+| Player state & cloud | `src/store/`, `src/cloud/` | Persisted Zustand + Immer store + Firebase Auth / chunked Firestore sync |
+| Workers | `src/workers/` | Bounded Web Worker pool for Build Planner Auto Optimize |
+| UI | `src/pages/`, `src/components/`, `src/ui/` | Lazy-loaded React pages and `WorkspaceChrome` UI components |
 
 See [ARCHITECTURE.md](./ARCHITECTURE.md) for the full data pipeline documentation.
 

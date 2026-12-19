@@ -105,7 +105,7 @@ function trimSamples(values: Iterable<string>, limit = 5): string[] {
 }
 
 function recordFor(catalogId: string): CatalogRecord | null {
-    return ((FULL_CATALOG as any).recordsById?.[catalogId] as CatalogRecord | undefined) ?? null;
+    return (FULL_CATALOG.recordsById[catalogId as CatalogId] as CatalogRecord | undefined) ?? null;
 }
 
 function displayNameFor(catalogId: string): string {
@@ -212,8 +212,9 @@ function buildWarframeDropTypeEvidence(): Map<string, Set<string>> {
 function buildBlueprintTableEvidence(): Map<string, Set<string>> {
     const evidence = new Map<string, Set<string>>();
 
-    const blueprintRows = Array.isArray((blueprintLocationsJson as any)?.blueprintLocations)
-        ? (blueprintLocationsJson as any).blueprintLocations
+    const blueprintRoot = blueprintLocationsJson as unknown;
+    const blueprintRows = blueprintRoot && typeof blueprintRoot === "object" && !Array.isArray(blueprintRoot) && Array.isArray((blueprintRoot as Record<string, unknown>).blueprintLocations)
+        ? (blueprintRoot as Record<string, unknown>).blueprintLocations
         : Array.isArray(blueprintLocationsJson)
           ? blueprintLocationsJson
           : [];
@@ -234,8 +235,9 @@ function buildBlueprintTableEvidence(): Map<string, Set<string>> {
         evidence.get(key)!.add(sample);
     }
 
-    const enemyRows = Array.isArray((enemyBlueprintTablesJson as any)?.enemyBlueprintTables)
-        ? (enemyBlueprintTablesJson as any).enemyBlueprintTables
+    const enemyRoot = enemyBlueprintTablesJson as unknown;
+    const enemyRows = enemyRoot && typeof enemyRoot === "object" && !Array.isArray(enemyRoot) && Array.isArray((enemyRoot as Record<string, unknown>).enemyBlueprintTables)
+        ? (enemyRoot as Record<string, unknown>).enemyBlueprintTables
         : Array.isArray(enemyBlueprintTablesJson)
           ? enemyBlueprintTablesJson
           : [];
@@ -260,7 +262,10 @@ function buildBlueprintTableEvidence(): Map<string, Set<string>> {
 
 function buildSyndicateEvidence(): Map<string, Set<string>> {
     const evidence = new Map<string, Set<string>>();
-    const root = (syndicatesJson as any)?.syndicates ?? syndicatesJson;
+    const syndicateValue = syndicatesJson as unknown;
+    const root = syndicateValue && typeof syndicateValue === "object" && !Array.isArray(syndicateValue)
+        ? ((syndicateValue as Record<string, unknown>).syndicates ?? syndicateValue)
+        : syndicateValue;
 
     for (const [syndicateName, entries] of Object.entries(root as Record<string, unknown>)) {
         if (!Array.isArray(entries)) continue;
@@ -313,7 +318,7 @@ function collectPlaceholderBlueprintRows(): AuditRow[] {
 
     const rows: AuditRow[] = [];
 
-    for (const catalogId of Object.keys((FULL_CATALOG as any).recordsById ?? {})) {
+    for (const catalogId of Object.keys(FULL_CATALOG.recordsById)) {
         const sources = getAcquisitionByCatalogId(catalogId as CatalogId)?.sources ?? [];
         if (!sources.includes(BLUEPRINT_UNCLASSIFIED)) continue;
 
@@ -366,7 +371,7 @@ function collectZeroSourceDisplayableRecipes(): Array<{
 
         const siblingBlueprintCatalogId = String(catalogId).includes("Blueprint")
             ? null
-            : ((FULL_CATALOG as any).recordsById?.[`${catalogId}Blueprint`] ? `${catalogId}Blueprint` : null);
+            : (FULL_CATALOG.recordsById[`${catalogId}Blueprint` as CatalogId] ? `${catalogId}Blueprint` : null);
 
         rows.push({
             catalogId: String(catalogId),
@@ -414,14 +419,14 @@ function collectDisplayableWithoutAcquisition(): {
 
 function collectCoarseManualMappings(): Array<{ catalogId: string; sources: string[] }> {
     return Object.entries(MANUAL_ACQUISITION_BY_CATALOG_ID)
-        .filter(([_, sources]) => sources.some((source) => source.startsWith("data:activity/")))
+        .filter(([, sources]) => sources.some((source) => source.startsWith("data:activity/")))
         .map(([catalogId, sources]) => ({ catalogId, sources: [...sources] }))
         .sort((a, b) => a.catalogId.localeCompare(b.catalogId));
 }
 
 function countCatalogWithAcquisition(): number {
     let count = 0;
-    for (const catalogId of Object.keys((FULL_CATALOG as any).recordsById ?? {})) {
+    for (const catalogId of Object.keys(FULL_CATALOG.recordsById)) {
         if ((getAcquisitionByCatalogId(catalogId as CatalogId)?.sources?.length ?? 0) > 0) count++;
     }
     return count;
@@ -552,7 +557,7 @@ async function main(): Promise<void> {
     const coarseManualMappings = collectCoarseManualMappings();
 
     const withAcquisition = countCatalogWithAcquisition();
-    const withoutAcquisition = Object.keys((FULL_CATALOG as any).recordsById ?? {}).length - withAcquisition;
+    const withoutAcquisition = Object.keys(FULL_CATALOG.recordsById).length - withAcquisition;
     const displayableWithoutAcquisitionCount = countDisplayableWithoutAcquisition();
 
     const byBucket = groupCounts(placeholderBlueprintRows.map((row) => row.bucket)).map(({ value, count }) => ({
@@ -567,7 +572,7 @@ async function main(): Promise<void> {
     const report: JsonReport = {
         generatedAt: new Date().toISOString(),
         summary: {
-            catalogCount: Object.keys((FULL_CATALOG as any).recordsById ?? {}).length,
+            catalogCount: Object.keys(FULL_CATALOG.recordsById).length,
             displayableCount: FULL_CATALOG.displayableItemIds.length,
             withAcquisition,
             withoutAcquisition,

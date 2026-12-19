@@ -22,6 +22,10 @@ export type DropMeta = {
 
 /** sourceId → normalized item name → best DropMeta for that (source, item) pair */
 export type DropMetaLookup = Record<string, Record<string, DropMeta>>;
+type JsonRecord = Record<string, unknown>;
+function asJsonRecord(value: unknown): JsonRecord | null {
+    return value && typeof value === "object" && !Array.isArray(value) ? value as JsonRecord : null;
+}
 
 // ── Tokenization (mirrors sourceCatalog.ts / nodeDropSourceMap.ts) ──────────
 
@@ -89,27 +93,34 @@ export function buildDropMetaLookup(): DropMetaLookup {
         }
     }
 
-    const root = (missionRewardsJson as any)?.missionRewards ?? (missionRewardsJson as any);
+    const document = asJsonRecord(missionRewardsJson);
+    const root = document?.missionRewards ?? document;
     if (!root || typeof root !== "object" || Array.isArray(root)) return out;
 
     // Only strip (Caches) — (Extra) is the Steel Path variant and gets its own source ID.
     const stripCachesSuffix = (s: string) =>
         String(s ?? "").replace(/\s*\(Caches\)\s*$/i, "").trim();
 
-    for (const [planetName, planetObj] of Object.entries(root as Record<string, any>)) {
-        if (!planetObj || typeof planetObj !== "object") continue;
+    const rootRecord = asJsonRecord(root);
+    if (!rootRecord) return out;
+    for (const [planetName, planetValue] of Object.entries(rootRecord)) {
+        const planetObj = asJsonRecord(planetValue);
+        if (!planetObj) continue;
 
-        for (const [nodeNameRaw, nodeObj] of Object.entries(planetObj as Record<string, any>)) {
-            if (!nodeObj || typeof nodeObj !== "object") continue;
+        for (const [nodeNameRaw, nodeValue] of Object.entries(planetObj)) {
+            const nodeObj = asJsonRecord(nodeValue);
+            if (!nodeObj) continue;
 
-            const rewards = (nodeObj as any)?.rewards;
+            const rewards = nodeObj.rewards;
             if (!rewards || typeof rewards !== "object" || Array.isArray(rewards)) continue;
 
             const nodeNameBase = stripCachesSuffix(String(nodeNameRaw));
             // Detect Steel Path: the raw name ends with (Extra) before we stripped anything
             const steelPath = /\s*\(Extra\)\s*$/i.test(String(nodeNameRaw));
 
-            for (const [rotLetter, entries] of Object.entries(rewards as Record<string, any>)) {
+            const rewardsRecord = asJsonRecord(rewards);
+            if (!rewardsRecord) continue;
+            for (const [rotLetter, entries] of Object.entries(rewardsRecord)) {
                 if (!Array.isArray(entries)) continue;
 
                 const rot = rotLetter.toUpperCase() as "A" | "B" | "C";
@@ -123,18 +134,16 @@ export function buildDropMetaLookup(): DropMetaLookup {
                 const itemChanceAccum = new Map<string, { chance: number; rarity: string }>();
 
                 for (const entry of entries) {
+                    const entryRecord = asJsonRecord(entry);
+                    if (!entryRecord) continue;
                     const itemName =
-                        typeof (entry as any).itemName === "string"
-                            ? String((entry as any).itemName).trim()
+                        typeof entryRecord.itemName === "string"
+                            ? entryRecord.itemName.trim()
                             : null;
                     if (!itemName) continue;
 
-                    const chance =
-                        typeof (entry as any).chance === "number" ? (entry as any).chance : 0;
-                    const rarity =
-                        typeof (entry as any).rarity === "string"
-                            ? String((entry as any).rarity)
-                            : "Unknown";
+                    const chance = typeof entryRecord.chance === "number" ? entryRecord.chance : 0;
+                    const rarity = typeof entryRecord.rarity === "string" ? entryRecord.rarity : "Unknown";
 
                     const prev = itemChanceAccum.get(itemName);
                     if (!prev) {
