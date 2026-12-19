@@ -1,0 +1,868 @@
+import { type RefObject } from "react";
+import { type CatalogId } from "../../domain/catalog/loadFullCatalog";
+import { getPrimeAvailabilityStatus } from "../../domain/catalog/vaultedItems";
+import { SAFE_TO_SELL_PROTECTION_META, type SafeToSellProtectionKey } from "../../domain/logic/safeToSell";
+import { type createCatalogSourceAccessEvaluator } from "../../domain/logic/sharedRequirementCatalog";
+import { WorkspaceAction } from "../../components/workspace/WorkspaceChrome";
+import { CollectionFiltersToggle } from "../../components/collection/CollectionLedgerShell";
+import { type WorldStateData } from "../../lib/worldStateCache";
+import { type UserGoalV1 } from "../../domain/models/userState";
+import {
+  DEFAULT_INVENTORY_COLUMNS,
+  formatReleaseDate,
+  type InventoryColumnKey,
+  type PrimaryTab,
+  type SortKey,
+} from "./inventoryClassification";
+import { safeInt } from "./inventoryFormatters";
+import { SafeToSellStatusPill } from "./InventoryDetailComponents";
+import {
+  checkMastered,
+  type AccessFilter,
+  type MasteredColumnFilter,
+  type MrColumnFilterMode,
+  type ReleaseColumnFilterMode,
+  type Row,
+  type SellSafetyInfo,
+} from "./inventoryRows";
+import { ALL_BY_UNIQUE } from "./inventorySourceHelpers";
+
+export interface InventorySearchAndBulkBarProps {
+  query: string;
+  setQuery: (q: string) => void;
+  activeFilterCount: number;
+  filtersExpanded: boolean;
+  setFiltersExpanded: (updater: (open: boolean) => boolean) => void;
+  allDisplayedChecked: boolean;
+  toggleDisplayedSelection: (checked: boolean) => void;
+  selectedDisplayedCount: number;
+  actionsMenuOpen: boolean;
+  setActionsMenuOpen: (updater: (open: boolean) => boolean) => void;
+  applySelectedGoalAdd: () => void;
+  applySelectedGoalRemove: () => void;
+  applySelectedCountUpdate: () => void;
+  applySelectedMastery: (marked: boolean) => void;
+  sortKey: SortKey;
+  setSortKey: (key: SortKey) => void;
+  columnMenuOpen: boolean;
+  setColumnMenuOpen: (updater: (open: boolean) => boolean) => void;
+  visibleTableColumns: InventoryColumnKey[];
+  toggleColumn: (column: InventoryColumnKey) => void;
+  columnMeta: Record<InventoryColumnKey, { label: string; width: string }>;
+  finalFilteredLength: number;
+  moreMenuOpen: boolean;
+  setMoreMenuOpen: (updater: (open: boolean) => boolean) => void;
+}
+
+export function InventorySearchAndBulkBar({
+  query,
+  setQuery,
+  activeFilterCount,
+  filtersExpanded,
+  setFiltersExpanded,
+  allDisplayedChecked,
+  toggleDisplayedSelection,
+  selectedDisplayedCount,
+  actionsMenuOpen,
+  setActionsMenuOpen,
+  applySelectedGoalAdd,
+  applySelectedGoalRemove,
+  applySelectedCountUpdate,
+  applySelectedMastery,
+  sortKey,
+  setSortKey,
+  columnMenuOpen,
+  setColumnMenuOpen,
+  visibleTableColumns,
+  toggleColumn,
+  columnMeta,
+  finalFilteredLength,
+  moreMenuOpen,
+  setMoreMenuOpen,
+}: InventorySearchAndBulkBarProps) {
+  return (
+            <div className="grid grid-cols-[76px_86px_minmax(0,1fr)_48px] items-center gap-1 p-1.5 sm:flex sm:gap-2 sm:p-2">
+              <input
+                aria-label="Search inventory items"
+                className="col-span-full min-h-10 min-w-0 rounded-xl border border-slate-700 bg-slate-950/80 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 sm:flex-1 sm:text-base"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search inventory..."
+              />
+              <CollectionFiltersToggle
+                count={activeFilterCount}
+                expanded={filtersExpanded}
+                onClick={() => setFiltersExpanded((open) => !open)}
+                controlsId="inventory-advanced-filters"
+                className="w-full gap-1 px-1.5 text-xs sm:w-auto sm:gap-2 sm:px-3 sm:text-sm"
+              />
+              <div className="relative hidden min-h-10 items-center gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-2.5 sm:flex">
+                <input type="checkbox" checked={allDisplayedChecked} onChange={(event) => toggleDisplayedSelection(event.target.checked)} aria-label="Select all displayed items" />
+                <button
+                  className="rounded-lg border border-slate-700 px-2.5 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-slate-500 hover:text-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
+                  disabled={selectedDisplayedCount === 0}
+                  onClick={() => setActionsMenuOpen((open) => !open)}
+                >
+                  Actions
+                </button>
+                <span className="whitespace-nowrap text-xs text-slate-500">{selectedDisplayedCount} checked</span>
+                {actionsMenuOpen && selectedDisplayedCount > 0 && (
+                  <div className="wf-popover absolute left-0 top-[calc(100%+0.5rem)] z-40 w-56 rounded-2xl border p-2 backdrop-blur">
+                    <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-slate-200 hover:bg-slate-900" onClick={applySelectedGoalAdd}>Add to Goals</button>
+                    <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-slate-200 hover:bg-slate-900" onClick={applySelectedGoalRemove}>Remove from Goals</button>
+                    <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-slate-200 hover:bg-slate-900" onClick={applySelectedCountUpdate}>Update Count</button>
+                    <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-slate-200 hover:bg-slate-900" onClick={() => applySelectedMastery(true)}>Mark Mastery</button>
+                    <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-slate-200 hover:bg-slate-900" onClick={() => applySelectedMastery(false)}>Unmark Mastery</button>
+                  </div>
+                )}
+              </div>
+              <label className="sr-only" htmlFor="inventory-sort">Sort inventory</label>
+              <select
+                id="inventory-sort"
+                aria-label="Sort inventory"
+                className="col-start-2 min-h-10 w-full min-w-0 rounded-xl border border-slate-700 bg-slate-950 px-1.5 text-[11px] text-slate-200 sm:col-auto sm:w-auto sm:px-2.5 sm:text-xs"
+                value={sortKey}
+                onChange={(event) => setSortKey(event.target.value as SortKey)}
+              >
+                <option value="az">Item A→Z</option>
+                <option value="za">Item Z→A</option>
+                <option value="type-asc">Type A→Z</option>
+                <option value="type-desc">Type Z→A</option>
+                <option value="release-newest">Release newest</option>
+                <option value="release-oldest">Release oldest</option>
+                <option value="mr-asc">Mastery rank low to high</option>
+                <option value="mr-desc">Mastery rank high to low</option>
+                <option value="count-desc">Count high to low</option>
+                <option value="count-asc">Count low to high</option>
+                <option value="owned-first">Owned first</option>
+                <option value="unowned-first">Unowned first</option>
+                <option value="mastered-last">Unmastered first</option>
+              </select>
+              <div className="relative hidden sm:block">
+                <WorkspaceAction
+                  className="min-h-10 whitespace-nowrap rounded-xl px-2.5 py-2 text-xs"
+                  onClick={() => setColumnMenuOpen((open) => !open)}
+                >
+                  Columns
+                </WorkspaceAction>
+                {columnMenuOpen && (
+                  <div className="wf-popover absolute right-0 top-[calc(100%+0.5rem)] z-40 w-56 rounded-2xl border p-3 backdrop-blur">
+                    <div className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Visible Columns</div>
+                    <div className="space-y-2">
+                      {DEFAULT_INVENTORY_COLUMNS.map((column) => (
+                        <label key={column} className="flex items-center gap-2 text-sm text-slate-300">
+                          <input type="checkbox" checked={visibleTableColumns.includes(column)} disabled={column === "item"} onChange={() => toggleColumn(column)} />
+                          <span>{columnMeta[column].label}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+              <span aria-label={`${finalFilteredLength.toLocaleString()} inventory rows`} className="col-start-3 justify-self-center whitespace-nowrap rounded-full border border-slate-800 bg-slate-900/80 px-1.5 py-2 text-[10px] text-slate-300 sm:col-auto sm:px-2.5 sm:text-xs">
+                <span className="sm:hidden">{finalFilteredLength.toLocaleString()}</span>
+                <span className="hidden sm:inline">{finalFilteredLength.toLocaleString()} rows</span>
+              </span>
+              <div className="relative col-start-4 sm:hidden">
+                <button
+                  type="button"
+                  aria-expanded={moreMenuOpen}
+                  aria-controls="inventory-mobile-tools"
+                  aria-label="More inventory actions and columns"
+                  onClick={() => setMoreMenuOpen((open) => !open)}
+                  className="inline-flex min-h-10 w-full items-center justify-center rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] text-sm font-semibold text-[color:var(--wf-text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--wf-accent-primary)]"
+                >
+                  ···
+                </button>
+                {moreMenuOpen && (
+                  <div id="inventory-mobile-tools" className="wf-popover absolute right-0 top-[calc(100%+0.5rem)] z-40 max-h-[min(70vh,28rem)] w-64 max-w-[calc(100vw-1.5rem)] overflow-y-auto rounded-2xl border p-3 backdrop-blur">
+                    <label className="flex items-center gap-2 border-b border-slate-800 pb-3 text-sm text-slate-200">
+                      <input type="checkbox" checked={allDisplayedChecked} onChange={(event) => toggleDisplayedSelection(event.target.checked)} />
+                      Select all displayed items
+                    </label>
+                    <div className="border-b border-slate-800 py-3">
+                      <div className="mb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">Actions · {selectedDisplayedCount} selected</div>
+                      <button disabled={selectedDisplayedCount === 0} className="flex w-full rounded-lg px-2 py-1.5 text-left text-sm text-slate-200 hover:bg-slate-900 disabled:opacity-40" onClick={applySelectedGoalAdd}>Add to Goals</button>
+                      <button disabled={selectedDisplayedCount === 0} className="flex w-full rounded-lg px-2 py-1.5 text-left text-sm text-slate-200 hover:bg-slate-900 disabled:opacity-40" onClick={applySelectedGoalRemove}>Remove from Goals</button>
+                      <button disabled={selectedDisplayedCount === 0} className="flex w-full rounded-lg px-2 py-1.5 text-left text-sm text-slate-200 hover:bg-slate-900 disabled:opacity-40" onClick={applySelectedCountUpdate}>Update Count</button>
+                      <button disabled={selectedDisplayedCount === 0} className="flex w-full rounded-lg px-2 py-1.5 text-left text-sm text-slate-200 hover:bg-slate-900 disabled:opacity-40" onClick={() => applySelectedMastery(true)}>Mark Mastery</button>
+                      <button disabled={selectedDisplayedCount === 0} className="flex w-full rounded-lg px-2 py-1.5 text-left text-sm text-slate-200 hover:bg-slate-900 disabled:opacity-40" onClick={() => applySelectedMastery(false)}>Unmark Mastery</button>
+                    </div>
+                    <div className="pt-3">
+                      <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">Visible Columns</div>
+                      <div className="space-y-2">
+                        {DEFAULT_INVENTORY_COLUMNS.map((column) => (
+                          <label key={column} className="flex items-center gap-2 text-sm text-slate-300">
+                            <input type="checkbox" checked={visibleTableColumns.includes(column)} disabled={column === "item"} onChange={() => toggleColumn(column)} />
+                            <span>{columnMeta[column].label}</span>
+                          </label>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+  );
+}
+
+export interface InventoryTableSectionProps {
+  primaryTab: PrimaryTab;
+  safeToSellSafeCount: number;
+  safeToSellProtectedCount: number;
+  inventoryGridTemplate: string;
+  visibleTableColumns: InventoryColumnKey[];
+  sortKey: SortKey;
+  cycleSort: (nextKey: SortKey, alternateKey?: SortKey) => void;
+  columnMeta: Record<InventoryColumnKey, { label: string; width: string }>;
+  allDisplayedChecked: boolean;
+  toggleDisplayedSelection: (checked: boolean) => void;
+  selectedDisplayedCount: number;
+  actionsMenuOpen: boolean;
+  setActionsMenuOpen: (updater: (open: boolean) => boolean) => void;
+  applySelectedGoalAdd: () => void;
+  applySelectedGoalRemove: () => void;
+  applySelectedCountUpdate: () => void;
+  applySelectedMastery: (marked: boolean) => void;
+  tableTypeFilter: string;
+  setTableTypeFilter: (value: string) => void;
+  tableTypeOptions: string[];
+  tableReleaseFilterMode: ReleaseColumnFilterMode;
+  setTableReleaseFilterMode: (mode: ReleaseColumnFilterMode) => void;
+  tableReleaseFilterValue: string;
+  setTableReleaseFilterValue: (value: string) => void;
+  tableAccessFilter: AccessFilter;
+  setTableAccessFilter: (filter: AccessFilter) => void;
+  tableMrFilterMode: MrColumnFilterMode;
+  setTableMrFilterMode: (mode: MrColumnFilterMode) => void;
+  tableMrFilterValue: string;
+  setTableMrFilterValue: (value: string) => void;
+  tableMrOptions: number[];
+  tableMasteredFilter: MasteredColumnFilter;
+  setTableMasteredFilter: (filter: MasteredColumnFilter) => void;
+  rowsAnchorRef: RefObject<HTMLDivElement | null>;
+  totalHeight: number;
+  translateY: number;
+  slice: Row[];
+  finalFilteredLength: number;
+  rowHeight: number;
+  goalByCatalogId: Map<string, UserGoalV1>;
+  sellSafetyById: Map<string, SellSafetyInfo>;
+  safeToSellProtections: Record<SafeToSellProtectionKey, boolean>;
+  selectedDetailId: CatalogId | null;
+  setSelectedDetailId: (id: CatalogId | null) => void;
+  selectedRowIds: Set<string>;
+  toggleRowSelection: (id: string, checked: boolean) => void;
+  mastered: Record<string, boolean>;
+  overLevelMastered: Record<string, boolean>;
+  evaluateSourceAccess: ReturnType<typeof createCatalogSourceAccessEvaluator>;
+  worldState: WorldStateData | null;
+  setCount: (id: string, count: number) => void;
+  setOverLevelMastered: (id: string, marked: boolean) => void;
+  setMastered: (id: string, marked: boolean) => void;
+  removeGoal: (id: string) => void;
+  addGoalItem: (catalogId: string, qty: number) => void;
+  setGoalQty: (id: string, qty: number) => void;
+}
+
+export function InventoryTableSection({
+  primaryTab,
+  safeToSellSafeCount,
+  safeToSellProtectedCount,
+  inventoryGridTemplate,
+  visibleTableColumns,
+  sortKey,
+  cycleSort,
+  columnMeta,
+  allDisplayedChecked,
+  toggleDisplayedSelection,
+  selectedDisplayedCount,
+  actionsMenuOpen,
+  setActionsMenuOpen,
+  applySelectedGoalAdd,
+  applySelectedGoalRemove,
+  applySelectedCountUpdate,
+  applySelectedMastery,
+  tableTypeFilter,
+  setTableTypeFilter,
+  tableTypeOptions,
+  tableReleaseFilterMode,
+  setTableReleaseFilterMode,
+  tableReleaseFilterValue,
+  setTableReleaseFilterValue,
+  tableAccessFilter,
+  setTableAccessFilter,
+  tableMrFilterMode,
+  setTableMrFilterMode,
+  tableMrFilterValue,
+  setTableMrFilterValue,
+  tableMrOptions,
+  tableMasteredFilter,
+  setTableMasteredFilter,
+  rowsAnchorRef,
+  totalHeight,
+  translateY,
+  slice,
+  finalFilteredLength,
+  rowHeight,
+  goalByCatalogId,
+  sellSafetyById,
+  safeToSellProtections,
+  selectedDetailId,
+  setSelectedDetailId,
+  selectedRowIds,
+  toggleRowSelection,
+  mastered,
+  overLevelMastered,
+  evaluateSourceAccess,
+  worldState,
+  setCount,
+  setOverLevelMastered,
+  setMastered,
+  removeGoal,
+  addGoalItem,
+  setGoalQty,
+}: InventoryTableSectionProps) {
+  return (
+    <>
+          {primaryTab === "safeToSell" && (
+            <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-slate-400">
+              <SafeToSellStatusPill tone="safe">Safe now: {safeToSellSafeCount}</SafeToSellStatusPill>
+              <SafeToSellStatusPill tone="protected">Protected: {safeToSellProtectedCount}</SafeToSellStatusPill>
+              <SafeToSellStatusPill tone="neutral">Search below to check unknown item</SafeToSellStatusPill>
+            </div>
+          )}
+
+          <div>
+            <div className="min-w-max">
+            {/* Header */}
+            <div className="sticky top-36 z-20 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] backdrop-blur sm:top-44 lg:top-28">
+              <div
+                className="grid gap-0 text-sm"
+                style={{ gridTemplateColumns: inventoryGridTemplate }}
+              >
+                <div
+                  className="flex items-center justify-center px-2 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500"
+                  title="Selection"
+                  aria-label="Selection column"
+                />
+                {visibleTableColumns.map((column) => {
+                  const sortable =
+                    column === "item" ||
+                    column === "type" ||
+                    column === "release" ||
+                    column === "mr" ||
+                    column === "count";
+                  const sortLabel =
+                    column === "item"
+                      ? sortKey === "az"
+                        ? "A→Z"
+                        : sortKey === "za"
+                          ? "Z→A"
+                          : null
+                      : column === "type"
+                        ? sortKey === "type-asc"
+                          ? "A→Z"
+                          : sortKey === "type-desc"
+                            ? "Z→A"
+                            : null
+                        : column === "release"
+                          ? sortKey === "release-newest"
+                            ? "Newest"
+                            : sortKey === "release-oldest"
+                              ? "Oldest"
+                              : null
+                          : column === "mr"
+                            ? sortKey === "mr-asc"
+                              ? "Low→High"
+                              : sortKey === "mr-desc"
+                                ? "High→Low"
+                                : null
+                            : column === "count"
+                              ? sortKey === "count-desc"
+                                ? "High→Low"
+                                : sortKey === "count-asc"
+                                  ? "Low→High"
+                                  : null
+                              : null;
+
+                  return (
+                    <button
+                      key={column}
+                      className={[
+                        "flex items-center gap-2 px-3 py-2 text-left font-semibold",
+                        sortable ? "text-slate-200 hover:bg-slate-900/70" : "text-slate-300",
+                        column === "mastered" ? "justify-center" : "",
+                      ].join(" ")}
+                      disabled={!sortable}
+                      onClick={() => {
+                        if (column === "item") cycleSort("az", "za");
+                        else if (column === "type") cycleSort("type-asc", "type-desc");
+                        else if (column === "release") cycleSort("release-newest", "release-oldest");
+                        else if (column === "mr") cycleSort("mr-asc", "mr-desc");
+                        else if (column === "count") cycleSort("count-desc", "count-asc");
+                      }}
+                    >
+                      <span>{columnMeta[column].label}</span>
+                      {sortLabel && (
+                        <span className="text-[10px] font-medium uppercase tracking-wide text-slate-500">
+                          {sortLabel}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+              <div
+                className="hidden"
+                style={{ gridTemplateColumns: inventoryGridTemplate }}
+              >
+                <div style={{ gridColumn: "span 2 / span 2" }}>
+                  <div
+                    className="grid items-center"
+                    style={{ gridTemplateColumns: "48px minmax(320px,1.8fr)" }}
+                  >
+                    <div className="flex items-center justify-center px-2 py-2">
+                      <input
+                        type="checkbox"
+                        checked={allDisplayedChecked}
+                        onChange={(e) => toggleDisplayedSelection(e.target.checked)}
+                        aria-label="Select all displayed items"
+                      />
+                    </div>
+                    <div className="flex items-center gap-3 px-3 py-2">
+                      <span className="text-xs text-slate-300">Select all</span>
+                      <div className="relative">
+                        <button
+                          className="rounded-lg border border-slate-700 px-2.5 py-1.5 text-xs font-medium text-slate-300 transition-colors hover:border-slate-500 hover:text-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
+                          disabled={selectedDisplayedCount === 0}
+                          onClick={() => setActionsMenuOpen((open) => !open)}
+                        >
+                          Actions
+                        </button>
+                        {actionsMenuOpen && selectedDisplayedCount > 0 && (
+                          <div className="wf-popover absolute left-0 top-[calc(100%+0.5rem)] z-20 w-56 rounded-2xl border p-2 backdrop-blur">
+                            <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-slate-200 hover:bg-slate-900" onClick={applySelectedGoalAdd}>Add to Goals</button>
+                            <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-slate-200 hover:bg-slate-900" onClick={applySelectedGoalRemove}>Remove from Goals</button>
+                            <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-slate-200 hover:bg-slate-900" onClick={applySelectedCountUpdate}>Update Count</button>
+                            <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-slate-200 hover:bg-slate-900" onClick={() => applySelectedMastery(true)}>Mark Mastery</button>
+                            <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-slate-200 hover:bg-slate-900" onClick={() => applySelectedMastery(false)}>Unmark Mastery</button>
+                          </div>
+                        )}
+                      </div>
+                      <span className="text-xs text-slate-500">{selectedDisplayedCount} checked</span>
+                    </div>
+                  </div>
+                </div>
+                {visibleTableColumns.filter((column) => column !== "item").map((column) => {
+                  if (column === "type") {
+                    return (
+                      <div key={column} className="px-2 py-2">
+                        <select
+                          className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-xs text-slate-200"
+                          value={tableTypeFilter}
+                          onChange={(e) => setTableTypeFilter(e.target.value)}
+                        >
+                          <option value="all">All types</option>
+                          {tableTypeOptions.map((type) => (
+                            <option key={type} value={type}>
+                              {type}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    );
+                  }
+                  if (column === "release") {
+                    return (
+                      <div key={column} className="px-2 py-2 space-y-1">
+                        <select
+                          className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-xs text-slate-200"
+                          value={tableReleaseFilterMode}
+                          onChange={(e) => setTableReleaseFilterMode(e.target.value as ReleaseColumnFilterMode)}
+                        >
+                          <option value="all">All release</option>
+                          <option value="exists">Has date</option>
+                          <option value="before">Before</option>
+                          <option value="after">After</option>
+                        </select>
+                        {(tableReleaseFilterMode === "before" || tableReleaseFilterMode === "after") && (
+                          <input
+                            className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-xs text-slate-200"
+                            type="date"
+                            value={tableReleaseFilterValue}
+                            onChange={(e) => setTableReleaseFilterValue(e.target.value)}
+                          />
+                        )}
+                      </div>
+                    );
+                  }
+                  if (column === "available") {
+                    return (
+                      <div key={column} className="px-2 py-2">
+                        <select
+                          className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-xs text-slate-200"
+                          value={tableAccessFilter}
+                          onChange={(e) => setTableAccessFilter(e.target.value as AccessFilter)}
+                        >
+                          <option value="all">All access</option>
+                          <option value="available">Accessible</option>
+                          <option value="partial">Partial</option>
+                          <option value="blocked">Blocked</option>
+                      <option value="unknown">Unverified</option>
+                        </select>
+                      </div>
+                    );
+                  }
+                  if (column === "mr") {
+                    return (
+                      <div key={column} className="px-2 py-2 space-y-1">
+                        <select
+                          className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-xs text-slate-200"
+                          value={tableMrFilterMode}
+                          onChange={(e) => setTableMrFilterMode(e.target.value as MrColumnFilterMode)}
+                        >
+                          <option value="all">All MR</option>
+                          <option value="exists">Has MR</option>
+                          <option value="equals">Equals</option>
+                          <option value="lte">At or under</option>
+                          <option value="gte">At or above</option>
+                        </select>
+                        {(tableMrFilterMode === "equals" ||
+                          tableMrFilterMode === "lte" ||
+                          tableMrFilterMode === "gte") && (
+                          <select
+                            className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-xs text-slate-200"
+                            value={tableMrFilterValue}
+                            onChange={(e) => setTableMrFilterValue(e.target.value)}
+                          >
+                            <option value="">Any MR</option>
+                            {tableMrOptions.map((mr) => (
+                              <option key={mr} value={String(mr)}>
+                                MR {mr}
+                              </option>
+                            ))}
+                          </select>
+                        )}
+                      </div>
+                    );
+                  }
+                  if (column === "mastered") {
+                    return (
+                      <div key={column} className="px-2 py-2">
+                        <select
+                          className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-xs text-slate-200"
+                          value={tableMasteredFilter}
+                          onChange={(e) => setTableMasteredFilter(e.target.value as MasteredColumnFilter)}
+                        >
+                          <option value="all">All states</option>
+                          <option value="mastered">Mastered</option>
+                          <option value="unmastered">Not mastered</option>
+                          <option value="na">N/A</option>
+                        </select>
+                      </div>
+                    );
+                  }
+
+                  return <div key={column} className="px-2 py-2" />;
+                })}
+              </div>
+            </div>
+
+            {/* Body spacer + window */}
+            <div ref={rowsAnchorRef} className="relative" style={{ height: totalHeight }}>
+              <div
+                className="absolute left-0 right-0"
+                style={{ transform: `translateY(${translateY}px)` }}
+              >
+                {slice.map((r) => {
+                  const goal = goalByCatalogId.get(String(r.id));
+                  const goalTarget = goal ? safeInt(goal.qty ?? 1, 1) : 0;
+                  const sellSafety = sellSafetyById.get(String(r.id));
+                  const weaponRecipeUses = sellSafety?.weaponRecipeUses ?? [];
+                  const activeGoalNeeds = sellSafety?.activeGoalNeeds ?? [];
+                  const activeSellProtections = (sellSafety?.protectionKeys ?? []).filter((key) => safeToSellProtections[key]);
+                  const isSafeToSell = primaryTab === "safeToSell" ? activeSellProtections.length === 0 : false;
+                  const isSelected = selectedDetailId === r.id;
+                  const isChecked = selectedRowIds.has(String(r.id));
+                  const isOwned = r.value > 0;
+                  const isMastered =
+                    r.isMasterable &&
+                    checkMastered(
+                      mastered,
+                      overLevelMastered,
+                      String(r.id),
+                      r.path,
+                    );
+                  const rowAllE = ALL_BY_UNIQUE[r.path];
+                  const availability = evaluateSourceAccess(r.id).state;
+                  const availabilityLabel =
+                    availability === "available" ? "Accessible" : availability === "partial" ? "Partial"
+                      : availability === "unknown" ? "Unverified" : "Blocked";
+                  const availabilityTone =
+                    availability === "available"
+                      ? "text-emerald-300 border-emerald-800/50 bg-emerald-950/30"
+                      : availability === "partial"
+                        ? "text-amber-300 border-amber-800/50 bg-amber-950/30"
+                        : availability === "unknown" ? "text-slate-400 border-slate-700/50 bg-slate-950/30"
+                        : "text-rose-300 border-rose-800/50 bg-rose-950/30";
+                  const primeAvailability = getPrimeAvailabilityStatus(String(r.id), worldState);
+                  const isVaulted = primeAvailability === "vaulted";
+                  const isPrimeResurgence = primeAvailability === "prime_resurgence";
+                  const hasVaultedParts =
+                    !isVaulted &&
+                    (rowAllE?.components?.some(
+                      (comp) =>
+                        comp.uniqueName &&
+                        getPrimeAvailabilityStatus(`items:${comp.uniqueName}`, worldState) === "vaulted",
+                    ) ??
+                      false);
+
+                  return (
+                    <div
+                      key={String(r.id)}
+                      className={[
+                        "grid border-b border-slate-800/70 items-center",
+                        isSelected ? "bg-slate-900/60" : "",
+                      ].join(" ")}
+                      style={{ gridTemplateColumns: inventoryGridTemplate, height: rowHeight }}
+                    >
+                      <div className="px-2 py-2 flex items-center justify-center">
+                        <input
+                          type="checkbox"
+                          checked={isChecked}
+                          onChange={(e) => toggleRowSelection(String(r.id), e.target.checked)}
+                          aria-label={`Select ${r.label}`}
+                        />
+                      </div>
+                      {visibleTableColumns.map((column) => {
+                        if (column === "item") {
+                          return (
+                            <div key={column} className="px-3 py-2 flex items-center gap-2 min-w-0">
+                              <span
+                                className={[
+                                  "shrink-0 w-2 h-2 rounded-full",
+                                  isMastered ? "bg-cyan-400" : isOwned ? "bg-emerald-500" : "bg-slate-700",
+                                ].join(" ")}
+                                title={isMastered ? "Mastered" : isOwned ? "Owned" : "Not owned"}
+                              />
+                              <div className="min-w-0 flex-1 overflow-hidden">
+                                <div className="flex items-center gap-1.5 min-w-0">
+                                  <button
+                                    className={[
+                                      "min-w-0 truncate text-left text-sm transition-colors hover:text-cyan-300",
+                                      isMastered ? "text-cyan-400/80" : isOwned ? "text-slate-100" : "text-slate-400",
+                                    ].join(" ")}
+                                    onClick={() => setSelectedDetailId(isSelected ? null : r.id)}
+                                    title="Click for details"
+                                  >
+                                    {r.label}
+                                  </button>
+                                  {isPrimeResurgence && (
+                                    <span className="shrink-0 rounded border border-violet-700/50 bg-violet-950/40 px-1.5 py-0.5 text-[10px] font-semibold text-violet-300">
+                                      PRIME RESURGENCE
+                                    </span>
+                                  )}
+                                  {isVaulted && (
+                                    <span className="shrink-0 rounded border border-rose-700/50 bg-rose-950/40 px-1.5 py-0.5 text-[10px] font-semibold text-rose-400">
+                                      VAULTED
+                                    </span>
+                                  )}
+                                  {hasVaultedParts && (
+                                    <span className="shrink-0 rounded border border-orange-700/50 bg-orange-950/40 px-1.5 py-0.5 text-[10px] font-semibold text-orange-400">
+                                      VAULTED PARTS
+                                    </span>
+                                  )}
+                                  {weaponRecipeUses.length > 0 && (
+                                    <span
+                                      className="shrink-0 rounded border border-amber-700/50 bg-amber-950/40 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300"
+                                      title={`Used in weapon recipes: ${weaponRecipeUses.map((use) => `${use.outputName} ${use.minCount === use.maxCount ? `×${use.maxCount}` : `×${use.minCount}–${use.maxCount}`}`).join(", ")}`}
+                                    >
+                                      WEAPON INGREDIENT
+                                    </span>
+                                  )}
+                                  {activeGoalNeeds.length > 0 && (
+                                    <span
+                                      className="shrink-0 rounded border border-cyan-700/50 bg-cyan-950/40 px-1.5 py-0.5 text-[10px] font-semibold text-cyan-200"
+                                      title={`Active goals: ${activeGoalNeeds.map((need) => `${need.goalName} needs ${need.quantity}; ${need.owned} owned and allocated`).join("; ")}`}
+                                    >
+                                      GOAL NEED
+                                    </span>
+                                  )}
+                                  {primaryTab === "safeToSell" && (
+                                    <span
+                                      className={[
+                                        "shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-semibold",
+                                        isSafeToSell
+                                          ? "border-emerald-700/50 bg-emerald-950/40 text-emerald-300"
+                                          : "border-slate-700/60 bg-slate-900 text-slate-200",
+                                      ].join(" ")}
+                                      title={
+                                        isSafeToSell
+                                          ? "Safe to sell under the current rules."
+                                          : `Protected by ${activeSellProtections.map((key) => SAFE_TO_SELL_PROTECTION_META[key].label).join(", ")}`
+                                      }
+                                    >
+                                      {isSafeToSell ? "SAFE" : "PROTECTED"}
+                                    </span>
+                                  )}
+                                </div>
+                                {primaryTab === "safeToSell" && activeSellProtections.length > 0 && (
+                                  <div className="mt-1 flex flex-wrap gap-1">
+                                    {activeSellProtections.slice(0, 3).map((key) => (
+                                      <span
+                                        key={key}
+                                        className="rounded-full border border-amber-800/40 bg-amber-950/20 px-1.5 py-0.5 text-[10px] text-amber-200"
+                                      >
+                                        {SAFE_TO_SELL_PROTECTION_META[key].label}
+                                      </span>
+                                    ))}
+                                    {activeSellProtections.length > 3 && (
+                                      <span className="text-[10px] text-slate-500">+{activeSellProtections.length - 3} more</span>
+                                    )}
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+                          );
+                        }
+
+                        if (column === "type") {
+                          return (
+                            <div key={column} className="px-3 py-2 text-sm text-slate-300">
+                              {r.itemType || "—"}
+                            </div>
+                          );
+                        }
+
+                        if (column === "release") {
+                          return (
+                            <div key={column} className="px-3 py-2 text-sm text-slate-300">
+                              {formatReleaseDate(r.releaseDate) ?? "—"}
+                            </div>
+                          );
+                        }
+
+                        if (column === "mr") {
+                          return (
+                            <div key={column} className="px-3 py-2 text-sm text-slate-300">
+                              {r.masteryReq > 0 ? `MR ${r.masteryReq}` : "—"}
+                            </div>
+                          );
+                        }
+
+                        if (column === "available") {
+                          return (
+                            <div key={column} className="px-3 py-2">
+                              <span className={["inline-flex rounded-full border px-2 py-1 text-xs font-semibold", availabilityTone].join(" ")}>
+                                {availabilityLabel}
+                              </span>
+                            </div>
+                          );
+                        }
+
+                        if (column === "count") {
+                          return (
+                            <div key={column} className="px-2 py-2 flex items-center gap-1">
+                              <button
+                                className="shrink-0 w-7 h-8 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-base font-bold leading-none flex items-center justify-center"
+                                onClick={() => setCount(String(r.id), Math.max(0, r.value - 1))}
+                                tabIndex={-1}
+                              >
+                                −
+                              </button>
+                              <input
+                                className="w-14 rounded-lg border border-slate-700 bg-slate-900 py-1.5 text-center text-sm text-slate-100"
+                                type="number"
+                                min={0}
+                                value={r.value}
+                                onChange={(e) => {
+                                  const n = Number(e.target.value);
+                                  setCount(String(r.id), Number.isFinite(n) ? n : 0);
+                                }}
+                              />
+                              <button
+                                className="shrink-0 w-7 h-8 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 text-base font-bold leading-none flex items-center justify-center"
+                                onClick={() => setCount(String(r.id), r.value + 1)}
+                                tabIndex={-1}
+                              >
+                                +
+                              </button>
+                            </div>
+                          );
+                        }
+
+                        if (column === "mastered") {
+                          return (
+                            <div key={column} className="px-2 py-2 flex items-center justify-center">
+                              {r.isMasterable && (
+                                <button
+                                  title={isMastered ? "Marked as mastered — click to unmark" : "Click to mark as mastered"}
+                                  className={[
+                                    "flex h-8 w-8 items-center justify-center rounded-full border text-sm font-bold transition-colors",
+                                    isMastered
+                                      ? "border-cyan-700 bg-cyan-900/60 text-cyan-300 hover:bg-cyan-900"
+                                      : "border-slate-700 bg-slate-800 text-slate-500 hover:bg-slate-700 hover:text-slate-300",
+                                  ].join(" ")}
+                                  onClick={() => {
+                                    if (r.path === "/Lotus/Types/Game/CrewShip/RailJack/DefaultHarness") {
+                                      setOverLevelMastered(String(r.id), !isMastered);
+                                    } else {
+                                      setMastered(String(r.id), !isMastered);
+                                    }
+                                  }}
+                                >
+                                  {isMastered ? "✓" : "M"}
+                                </button>
+                              )}
+                            </div>
+                          );
+                        }
+
+                        return (
+                          <div key={column} className="px-2 py-2">
+                            <div className="flex items-center gap-1.5">
+                              <input
+                                className={[
+                                  "w-full rounded-lg border px-2 py-1.5 text-sm text-slate-100",
+                                  goal ? "border-slate-700 bg-slate-900" : "border-slate-800 bg-slate-950/40 text-slate-400",
+                                ].join(" ")}
+                                type="number"
+                                min={0}
+                                value={goalTarget}
+                                onChange={(e) => {
+                                  const next = safeInt(e.target.value, 0);
+                                  if (next <= 0) {
+                                    if (goal) removeGoal(goal.id);
+                                    return;
+                                  }
+                                  if (!goal) {
+                                    addGoalItem(String(r.id), next);
+                                    return;
+                                  }
+                                  setGoalQty(goal.id, next);
+                                }}
+                              />
+                              <div className={["text-xs whitespace-nowrap", goal ? "text-emerald-400" : "text-slate-600"].join(" ")}>
+                                {goal ? "On" : "Off"}
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+            </div>
+
+            {finalFilteredLength === 0 && (
+              <div className="px-3 py-3 text-sm text-slate-400">
+                No matches.
+              </div>
+            )}
+          </div>
+    </>
+  );
+}
