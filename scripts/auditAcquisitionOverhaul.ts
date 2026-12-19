@@ -1,3 +1,4 @@
+import { auditJunctionWeaponRewards } from "./lib/junctionWeaponRewards";
 import { auditCircuitBlueprints } from "./lib/duviriCircuitBlueprints";
 import { auditCreditBlueprintCertifications } from "./lib/creditBlueprintCertifications";
 import { auditProfitTakerRadiantRewards } from "./lib/profitTakerRadiantRewards";
@@ -747,6 +748,7 @@ if (candidate) {
     auditQuestBossCellSources(routes, official.rows);
     const relicDefinitionBytes = await readFile("external/warframe-items/raw/Relics.json");
     auditRelicRefinementRoutes(routes, relicDefinitionBytes, FULL_CATALOG.recordsById);
+    auditJunctionWeaponRewards(routes, FULL_CATALOG.recordsById);
     auditCircuitBlueprints(routes, official.rows, official.sha256);
     auditCreditBlueprintCertifications(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"));
     auditRadiantVoidStormRewards(routes, official.rows, JSON.parse(relicDefinitionBytes.toString("utf8")));

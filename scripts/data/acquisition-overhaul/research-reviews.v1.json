@@ -124470,6 +124470,384 @@
         }
       ],
       "nextAction": "Recheck the item acquisition page and vendor evidence when either source changes."
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Pistol/AutoPistol|data:junction/venus-mercury",
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistol/AutoPistol",
+      "sourceId": "data:junction/venus-mercury",
+      "routeIds": [
+        "route:junction-weapon-reward/venus"
+      ],
+      "fingerprint": "35e19951057e92ef7755310badb28cbf044e88f110b9543c9bfe8eb7dd0d4441",
+      "scope": "official-one-time-weapon-reward",
+      "status": "in progress",
+      "nextAction": "Review the other acquisition methods for this identity.",
+      "disposition": "Official one-time grant of the named weapon or blueprint",
+      "fields": {
+        "routeIds": "[\"route:junction-weapon-reward/venus\"]",
+        "quantity": "1",
+        "chance": "Guaranteed on completion",
+        "availability": "One-time completion; claim state untracked"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Official completion reward and identity",
+          "version": "Update notes"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Rifle/BoltoRifle|data:junction/mercury-venus",
+      "itemId": "items:/Lotus/Weapons/Tenno/Rifle/BoltoRifle",
+      "sourceId": "data:junction/mercury-venus",
+      "routeIds": [
+        "route:junction-weapon-reward/mercury"
+      ],
+      "fingerprint": "a837661742c70d9b3a8f1f8733b7d656a2f5c399354c62d0d5059e06b9b778d3",
+      "scope": "official-one-time-weapon-reward",
+      "status": "in progress",
+      "nextAction": "Review the other acquisition methods for this identity.",
+      "disposition": "Official one-time grant of the named weapon or blueprint",
+      "fields": {
+        "routeIds": "[\"route:junction-weapon-reward/mercury\"]",
+        "quantity": "1",
+        "chance": "Guaranteed on completion",
+        "availability": "One-time completion; claim state untracked"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Official completion reward and identity",
+          "version": "Update notes"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Weapons/Tenno/Melee/Hammer/HammerWeapon|data:junction/earth-mars",
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Hammer/HammerWeapon",
+      "sourceId": "data:junction/earth-mars",
+      "routeIds": [
+        "route:junction-weapon-reward/mars"
+      ],
+      "fingerprint": "1e77cb12df229fb7f8584e336eef7927ed93f451544b8434f2fe17512f5f2802",
+      "scope": "official-one-time-weapon-reward",
+      "status": "in progress",
+      "nextAction": "Review the other acquisition methods for this identity.",
+      "disposition": "Official one-time grant of the named weapon or blueprint",
+      "fields": {
+        "routeIds": "[\"route:junction-weapon-reward/mars\"]",
+        "quantity": "1",
+        "chance": "Guaranteed on completion",
+        "availability": "One-time completion; claim state untracked"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Official completion reward and identity",
+          "version": "Update notes"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnStaffBlueprint|data:junction/ceres-jupiter",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnStaffBlueprint",
+      "sourceId": "data:junction/ceres-jupiter",
+      "routeIds": [
+        "route:junction-weapon-reward/jupiter"
+      ],
+      "fingerprint": "b47b071fb92f2a66af12d23590658c5f6cc6fb6c18d0d15d99825ea08ff60333",
+      "scope": "official-one-time-weapon-reward",
+      "status": "in progress",
+      "nextAction": "Review the other acquisition methods for this identity.",
+      "disposition": "Official one-time grant of the named weapon or blueprint",
+      "fields": {
+        "routeIds": "[\"route:junction-weapon-reward/jupiter\"]",
+        "quantity": "1",
+        "chance": "Guaranteed on completion",
+        "availability": "One-time completion; claim state untracked"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Official completion reward and identity",
+          "version": "Update notes"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrenadeLauncherBlueprint|data:junction/europa-saturn",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrenadeLauncherBlueprint",
+      "sourceId": "data:junction/europa-saturn",
+      "routeIds": [
+        "route:junction-weapon-reward/saturn"
+      ],
+      "fingerprint": "555c87a00ebbf9955dbbbd83cbd9d36f900edddf8ca702e0dc669395ed76d3ae",
+      "scope": "official-one-time-weapon-reward",
+      "status": "in progress",
+      "nextAction": "Review the other acquisition methods for this identity.",
+      "disposition": "Official one-time grant of the named weapon or blueprint",
+      "fields": {
+        "routeIds": "[\"route:junction-weapon-reward/saturn\"]",
+        "quantity": "1",
+        "chance": "Guaranteed on completion",
+        "availability": "One-time completion; claim state untracked"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Official completion reward and identity",
+          "version": "Update notes"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/CorpusWhipBlueprint|data:junction/saturn-uranus",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusWhipBlueprint",
+      "sourceId": "data:junction/saturn-uranus",
+      "routeIds": [
+        "route:junction-weapon-reward/uranus"
+      ],
+      "fingerprint": "3f06bc542263d843229b84941f75db6b0c8e53a75d8339a383a9ed819b3ef8bf",
+      "scope": "official-one-time-weapon-reward",
+      "status": "in progress",
+      "nextAction": "Review the other acquisition methods for this identity.",
+      "disposition": "Official one-time grant of the named weapon or blueprint",
+      "fields": {
+        "routeIds": "[\"route:junction-weapon-reward/uranus\"]",
+        "quantity": "1",
+        "chance": "Guaranteed on completion",
+        "availability": "One-time completion; claim state untracked"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Official completion reward and identity",
+          "version": "Update notes"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/ReconnasorBlueprint|data:junction/uranus-neptune",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ReconnasorBlueprint",
+      "sourceId": "data:junction/uranus-neptune",
+      "routeIds": [
+        "route:junction-weapon-reward/neptune"
+      ],
+      "fingerprint": "fea576ab369d7aa5d01ce7904fafc47fb6aa1eae22015ee78746100a7cbe8aff",
+      "scope": "official-one-time-weapon-reward",
+      "status": "in progress",
+      "nextAction": "Review the other acquisition methods for this identity.",
+      "disposition": "Official one-time grant of the named weapon or blueprint",
+      "fields": {
+        "routeIds": "[\"route:junction-weapon-reward/neptune\"]",
+        "quantity": "1",
+        "chance": "Guaranteed on completion",
+        "availability": "One-time completion; claim state untracked"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Official completion reward and identity",
+          "version": "Update notes"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrineerFlakCannonBlueprint|data:junction/neptune-pluto",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerFlakCannonBlueprint",
+      "sourceId": "data:junction/neptune-pluto",
+      "routeIds": [
+        "route:junction-weapon-reward/pluto"
+      ],
+      "fingerprint": "ae6ca69cc896d7e16a6c5c93f8943e76507036cb0268d9886dfc29f891c58e1f",
+      "scope": "official-one-time-weapon-reward",
+      "status": "in progress",
+      "nextAction": "Review the other acquisition methods for this identity.",
+      "disposition": "Official one-time grant of the named weapon or blueprint",
+      "fields": {
+        "routeIds": "[\"route:junction-weapon-reward/pluto\"]",
+        "quantity": "1",
+        "chance": "Guaranteed on completion",
+        "availability": "One-time completion; claim state untracked"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Official completion reward and identity",
+          "version": "Update notes"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/MireSwordBlueprint|data:junction/pluto-sedna",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/MireSwordBlueprint",
+      "sourceId": "data:junction/pluto-sedna",
+      "routeIds": [
+        "route:junction-weapon-reward/eris"
+      ],
+      "fingerprint": "b30882230447340ec20445e6628ac85c8f2de34dc5a97dc493e85ea8176dadb8",
+      "scope": "official-one-time-weapon-reward",
+      "status": "in progress",
+      "nextAction": "Review the other acquisition methods for this identity.",
+      "disposition": "Official one-time grant of the named weapon or blueprint",
+      "fields": {
+        "routeIds": "[\"route:junction-weapon-reward/eris\"]",
+        "quantity": "1",
+        "chance": "Guaranteed on completion",
+        "availability": "One-time completion; claim state untracked"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Official completion reward and identity",
+          "version": "Update notes"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/DualDaggerBlueprint|data:junction/sedna-eris",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualDaggerBlueprint",
+      "sourceId": "data:junction/sedna-eris",
+      "routeIds": [
+        "route:junction-weapon-reward/sedna"
+      ],
+      "fingerprint": "5e896f953e0620c48e0b16adc6cdc164b55e6deaf1d76b255e2088398500adf5",
+      "scope": "official-one-time-weapon-reward",
+      "status": "in progress",
+      "nextAction": "Review the other acquisition methods for this identity.",
+      "disposition": "Official one-time grant of the named weapon or blueprint",
+      "fields": {
+        "routeIds": "[\"route:junction-weapon-reward/sedna\"]",
+        "quantity": "1",
+        "chance": "Guaranteed on completion",
+        "availability": "One-time completion; claim state untracked"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Official completion reward and identity",
+          "version": "Update notes"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnHeavyPistolBlueprint|data:junction/mars-phobos",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnHeavyPistolBlueprint",
+      "sourceId": "data:junction/mars-phobos",
+      "routeIds": [
+        "route:junction-weapon-reward/phobos"
+      ],
+      "fingerprint": "ad13e7a273fc33320982f47df20de9e0ae3b15d37f246310a52dc8c2c108c8a0",
+      "scope": "official-one-time-weapon-reward",
+      "status": "in progress",
+      "nextAction": "Review the other acquisition methods for this identity.",
+      "disposition": "Official one-time grant of the named weapon or blueprint",
+      "fields": {
+        "routeIds": "[\"route:junction-weapon-reward/phobos\"]",
+        "quantity": "1",
+        "chance": "Guaranteed on completion",
+        "availability": "One-time completion; claim state untracked"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Official completion reward and identity",
+          "version": "Update notes"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/GrnSniperRifleBlueprint|data:junction/mars-ceres",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnSniperRifleBlueprint",
+      "sourceId": "data:junction/mars-ceres",
+      "routeIds": [
+        "route:junction-weapon-reward/ceres"
+      ],
+      "fingerprint": "34e9351ef64711d44647123e7aea1ea2bddbfe47a453bf9f02f936b81ca57b9e",
+      "scope": "official-one-time-weapon-reward",
+      "status": "in progress",
+      "nextAction": "Review the other acquisition methods for this identity.",
+      "disposition": "Official one-time grant of the named weapon or blueprint",
+      "fields": {
+        "routeIds": "[\"route:junction-weapon-reward/ceres\"]",
+        "quantity": "1",
+        "chance": "Guaranteed on completion",
+        "availability": "One-time completion; claim state untracked"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Official completion reward and identity",
+          "version": "Update notes"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/CorpusMinigunBlueprint|data:junction/jupiter-europa",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusMinigunBlueprint",
+      "sourceId": "data:junction/jupiter-europa",
+      "routeIds": [
+        "route:junction-weapon-reward/europa"
+      ],
+      "fingerprint": "6228f3580b37909a7e93cdd4782a0f6f2e7fd3528932048c4b279df6d25d8eb5",
+      "scope": "official-one-time-weapon-reward",
+      "status": "in progress",
+      "nextAction": "Review the other acquisition methods for this identity.",
+      "disposition": "Official one-time grant of the named weapon or blueprint",
+      "fields": {
+        "routeIds": "[\"route:junction-weapon-reward/europa\"]",
+        "quantity": "1",
+        "chance": "Guaranteed on completion",
+        "availability": "One-time completion; claim state untracked"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
+          "scope": "Official completion reward and identity",
+          "version": "Update notes"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/Weapons/BurstonRifleBlueprint|data:quest/vors-prize",
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/BurstonRifleBlueprint",
+      "sourceId": "data:quest/vors-prize",
+      "routeIds": [
+        "route:vors-prize/burston-blueprint"
+      ],
+      "fingerprint": "ca34f250503659654387178b3684a77c73357c23d193ceabf4de31a723e13a79",
+      "scope": "official-one-time-weapon-reward",
+      "status": "in progress",
+      "nextAction": "Review the other acquisition methods for this identity.",
+      "disposition": "Official one-time grant of the named weapon or blueprint",
+      "fields": {
+        "routeIds": "[\"route:vors-prize/burston-blueprint\"]",
+        "quantity": "1",
+        "chance": "Guaranteed on completion",
+        "availability": "One-time completion; claim state untracked"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/36-0-5",
+          "scope": "Official completion reward and identity",
+          "version": "Update notes"
+        }
+      ],
+      "reviewedAt": "2026-12-18"
     }
   ]
 }

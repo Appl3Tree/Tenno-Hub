@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Pistol/AutoPistol",
+      "name": "Furis",
+      "junction": "Venus",
+      "sourceId": "data:junction/venus-mercury",
+      "gate": "JUNCTION_VENUS_EARTH"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Rifle/BoltoRifle",
+      "name": "Boltor",
+      "junction": "Mercury",
+      "sourceId": "data:junction/mercury-venus",
+      "gate": "JUNCTION_MERCURY_VENUS"
+    },
+    {
+      "itemId": "items:/Lotus/Weapons/Tenno/Melee/Hammer/HammerWeapon",
+      "name": "Fragor",
+      "junction": "Mars",
+      "sourceId": "data:junction/earth-mars",
+      "gate": "JUNCTION_EARTH_MARS"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnStaffBlueprint",
+      "name": "Amphis Blueprint",
+      "junction": "Jupiter",
+      "sourceId": "data:junction/ceres-jupiter",
+      "gate": "JUNCTION_CERES_JUPITER"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrenadeLauncherBlueprint",
+      "name": "Penta Blueprint",
+      "junction": "Saturn",
+      "sourceId": "data:junction/europa-saturn",
+      "gate": "JUNCTION_EUROPA_SATURN"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusWhipBlueprint",
+      "name": "Lecta Blueprint",
+      "junction": "Uranus",
+      "sourceId": "data:junction/saturn-uranus",
+      "gate": "JUNCTION_SATURN_URANUS"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/ReconnasorBlueprint",
+      "name": "Gammacor Blueprint",
+      "junction": "Neptune",
+      "sourceId": "data:junction/uranus-neptune",
+      "gate": "JUNCTION_URANUS_NEPTUNE"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerFlakCannonBlueprint",
+      "name": "Drakgoon Blueprint",
+      "junction": "Pluto",
+      "sourceId": "data:junction/neptune-pluto",
+      "gate": "JUNCTION_NEPTUNE_PLUTO"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/MireSwordBlueprint",
+      "name": "Mire Blueprint",
+      "junction": "Eris",
+      "sourceId": "data:junction/pluto-sedna",
+      "gate": "JUNCTION_PLUTO_SEDNA"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DualDaggerBlueprint",
+      "name": "Fang Blueprint",
+      "junction": "Sedna",
+      "sourceId": "data:junction/sedna-eris",
+      "gate": "JUNCTION_SEDNA_ERIS"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnHeavyPistolBlueprint",
+      "name": "Kraken Blueprint",
+      "junction": "Phobos",
+      "sourceId": "data:junction/mars-phobos",
+      "gate": "JUNCTION_MARS_PHOBOS"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrnSniperRifleBlueprint",
+      "name": "Vulkar Blueprint",
+      "junction": "Ceres",
+      "sourceId": "data:junction/mars-ceres",
+      "gate": "JUNCTION_MARS_CERES"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusMinigunBlueprint",
+      "name": "Cestra Blueprint",
+      "junction": "Europa",
+      "sourceId": "data:junction/jupiter-europa",
+      "gate": "JUNCTION_JUPITER_EUROPA"
+    }
+  ]
+}

@@ -97,6 +97,8 @@ const report = {
         unknownAvailabilityRoutes: routes.filter(r => r.availability === "unknown").length,
         unrecordedQuantityRoutes: routes.filter(r => r.quantityMin === null || r.quantityMax === null).length },
     correctionsAgainstBaseline: { addedRouteIds: added, removedRouteIds: removed, changedExistingRouteIds: changed,
+        burstonQuestRewardAdded: routes.filter(r => r.id === "route:vors-prize/burston-blueprint").length,
+        junctionWeaponRewardsAdded: routes.filter(r => r.id.startsWith("route:junction-weapon-reward/")).length,
         circuitBlueprintSlotsCorrected: routes.filter(r => r.evidence.some(e => e.field === "Normal Circuit Tier 6 blueprint reward and chance")).length,
         creditBlueprintsCertified: routes.filter(r => r.evidence.some(e => e.dataset === "Warframe Wiki: Credit blueprint acquisition")).length,
         radiantProfitTakerSlotsReviewed: routes.filter(r => r.evidence.some(e => e.dataset === "WFCD: Profit-Taker phase reward slots")).length,

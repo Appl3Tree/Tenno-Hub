@@ -1,3 +1,4 @@
+import { buildBurstonQuestReward, buildJunctionWeaponRewards } from "../lib/junctionWeaponRewards";
 import { reconcileCircuitBlueprints } from "../lib/duviriCircuitBlueprints";
 import { reconcileCreditBlueprintCertifications } from "../lib/creditBlueprintCertifications";
 import { reconcileProfitTakerRadiantRewards } from "../lib/profitTakerRadiantRewards";
@@ -1100,6 +1101,7 @@ async function main(): Promise<void> {
         JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256, entries: perita.removed }, null, 2) + "\n");
     const publishableRoutes = [...annotateConflictingTables(reconcileDistinctEnemyModTables(perita.routes, officialRows), officialSnapshot.rows, rawFiles["resourceByAvatar.json"]),
         ...buildWeeklyTrackBoosters(officialRows, effectiveCatalog.recordsById)];
+    publishableRoutes.push(...buildJunctionWeaponRewards(effectiveCatalog.recordsById), buildBurstonQuestReward(effectiveCatalog.recordsById));
     publishableRoutes.splice(0, publishableRoutes.length, ...reconcileCircuitBlueprints(publishableRoutes, officialSnapshot.rows, officialSnapshot.sha256));
     publishableRoutes.splice(0, publishableRoutes.length, ...reconcileCreditBlueprintCertifications(publishableRoutes,
         await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportRecipes.json"))));

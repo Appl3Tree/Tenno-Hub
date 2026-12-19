@@ -26,12 +26,12 @@
       "vaulted-relic-required": 575
     }
   },
-  "routeSnapshotSha256": "0dff9241e92970256c00827b634127851644a31279b25ede03378d0e71994def",
+  "routeSnapshotSha256": "125b66e9592a8a3ddeb63e079f9c946a85d6b81dd4d1aed5f51c70cba8b3c639",
   "totalIdentities": 24555,
   "canonicalCatalog": 24555,
   "displayableInventory": 5996,
   "missingCatalogReferences": [],
-  "totalRoutes": 52700,
+  "totalRoutes": 52714,
   "recipeCount": 1889,
   "candidateDuplicateGroups": 0,
   "candidateDuplicateExamples": [],
@@ -41,30 +41,30 @@
       "enemy": 9121,
       "relic": 20144,
       "vendor": 2962,
-      "other": 615,
+      "other": 628,
       "circuit": 93,
       "market": 1000,
       "event": 176,
       "clan": 211,
-      "quest": 63,
+      "quest": 64,
       "nightwave": 143,
       "invasion": 47,
       "alert": 2,
       "crafting": 5010
     },
     "chance": {
-      "known": 39838,
+      "known": 39852,
       "unknown": 3398,
       "conditional": 9464
     },
     "availability": {
-      "available": 30335,
+      "available": 30349,
       "unknown": 22223,
       "retired": 75,
       "temporarily-unavailable": 67
     },
     "cost": {
-      "none": 40426,
+      "none": 40440,
       "unknown": 4307,
       "known": 7790,
       "partially-known": 177
@@ -72,12 +72,12 @@
     "prerequisites": {
       "partially-known": 24163,
       "unknown": 21779,
-      "known": 6698,
+      "known": 6712,
       "none": 60
     },
     "quantity": {
       "unrecorded": 12803,
-      "recorded": 39897
+      "recorded": 39911
     },
     "categories": {
       "Skins": 6879,
@@ -1037,7 +1037,7 @@
     },
     "verifiedNonItemEntities": 921,
     "verifiedAcquisitionItems": 157,
-    "fieldReviews": 12406,
+    "fieldReviews": 12420,
     "identifiedModReviews": 13,
     "abyssalVainthornReviews": 6,
     "sortieRewardReviews": 16,
@@ -1053,7 +1053,7 @@
     "officialArcaneQuantityReviews": 6,
     "relicRefinementReviews": 2505,
     "officialModQuantityReviews": 4093,
-    "reviewedRoutes": 15178,
+    "reviewedRoutes": 15192,
     "itemStatuses": {
       "pending": 18777,
       "in progress": 4697,

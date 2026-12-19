@@ -36,6 +36,9 @@ export function describeAcquisitionChance(chance: AcquisitionRoute["chance"]): s
 export function acquisitionRouteGroup(route: AcquisitionRoute): "current" | "owned" | "limited" | "historical" | "unverified" | "platform" {
     if (route.id.startsWith("route:syandana-tennogen/") && route.evidence.some(e => e.dataset === "Warframe: TennoGen 101")) return "platform";
     if (route.sourceKind === "relic" && route.context.baseRelicId) return "owned";
+    if (route.id === "route:vors-prize/burston-blueprint") return "limited";
+    if (route.context.availabilityWindow === "One-time Junction completion"
+        && route.evidence.some(e => e.dataset === "Warframe Update 39: Junction completion rewards")) return "limited";
     const availability = classifyRouteAvailability(route);
     if (["retired", "currently-inaccessible", "vaulted"].includes(availability)) return "historical";
     if (availability === "event-limited" || availability === "rotational") return "limited";

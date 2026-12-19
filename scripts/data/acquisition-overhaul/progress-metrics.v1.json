@@ -22,7 +22,7 @@
     "blockedAcquisition": 3
   },
   "acquisition": {
-    "routes": 52700,
+    "routes": 52714,
     "recipes": 1889,
     "unknownChanceRoutes": 3398,
     "explicitlyUnpublishedChanceRoutes": 24,
@@ -34,9 +34,11 @@
     "unrecordedQuantityRoutes": 12803
   },
   "correctionsAgainstBaseline": {
-    "addedRouteIds": 14202,
+    "addedRouteIds": 14216,
     "removedRouteIds": 8090,
     "changedExistingRouteIds": 30518,
+    "burstonQuestRewardAdded": 1,
+    "junctionWeaponRewardsAdded": 13,
     "circuitBlueprintSlotsCorrected": 29,
     "creditBlueprintsCertified": 72,
     "radiantProfitTakerSlotsReviewed": 8,
@@ -121,8 +123,8 @@
       "remaining": 67
     },
     "itemCompletionPercent": 4.39,
-    "scopedFieldReviews": 12406,
-    "reviewedRoutes": 15178,
+    "scopedFieldReviews": 12420,
+    "reviewedRoutes": 15192,
     "sourceQueue": 840,
     "sourceStatuses": {
       "blocked": 16,
@@ -144,7 +146,7 @@
       "exactKeyDuplicateGroups": 0,
       "crossSourceSemanticClearance": "open",
       "sourceCatalogEntries": 17008,
-      "sourcesUsedByRoutes": 3341,
+      "sourcesUsedByRoutes": 3342,
       "sourceReviewQueue": 840,
       "verifiedSourceReviews": 14
     },
@@ -160,8 +162,8 @@
       "fullConsumerReview": "open"
     },
     "durability": {
-      "scopedFieldReviews": 12406,
-      "reviewedRoutes": 15178,
+      "scopedFieldReviews": 12420,
+      "reviewedRoutes": 15192,
       "deterministicCheck": "required"
     },
     "practicalQuality": {
