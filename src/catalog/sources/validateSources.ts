@@ -104,6 +104,7 @@ function isExpectedUnusedCuratedLeaf(sourceId: string): boolean {
         sourceId === "data:vendor/deimos/mother" ||
         sourceId === "data:vendor/zariman/holdfasts" ||
         sourceId === "data:vendor/zariman/cavalero" ||
+        sourceId === "data:vendor/zariman/melica" ||
         sourceId === "data:vendor/zariman/yonta" ||
         sourceId === "data:vendor/sanctum/cavia" ||
         sourceId === "data:vendor/kahl-garrison/chipper" ||

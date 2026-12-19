@@ -5,24 +5,24 @@
   "officialSnapshot": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
   "identities": {
     "total": 24555,
-    "certifiedAcquisition": 318,
+    "certifiedAcquisition": 322,
     "verifiedNonItem": 921,
-    "fullyVerifiedIncludingNonItems": 1239,
-    "remainingUnverified": 23316,
+    "fullyVerifiedIncludingNonItems": 1243,
+    "remainingUnverified": 23312,
     "statuses": {
-      "pending": 18716,
-      "in progress": 4597,
-      "verified": 1239,
+      "pending": 18713,
+      "in progress": 4596,
+      "verified": 1243,
       "blocked": 3
     },
     "noDirectRouteOrRecipe": 13880,
-    "unprovenStructuralPath": 21673,
-    "unknownAcquisitionDisposition": 23316,
+    "unprovenStructuralPath": 21668,
+    "unknownAcquisitionDisposition": 23312,
     "noRecordedMethodExcludingNonItems": 12959,
     "blockedAcquisition": 3
   },
   "acquisition": {
-    "routes": 52887,
+    "routes": 52891,
     "recipes": 1889,
     "unknownChanceRoutes": 3471,
     "explicitlyUnpublishedChanceRoutes": 185,
@@ -37,16 +37,17 @@
     "simarisVendorAliasesRemoved": 28,
     "semanticDuplicateGroups": 0,
     "excessSemanticRoutes": 0,
-    "unknownAvailabilityRoutes": 22090,
-    "unrecordedQuantityRoutes": 12674
+    "unknownAvailabilityRoutes": 22079,
+    "unrecordedQuantityRoutes": 12665
   },
   "correctionsAgainstBaseline": {
-    "addedRouteIds": 14495,
+    "addedRouteIds": 14499,
     "removedRouteIds": 8196,
-    "changedExistingRouteIds": 30577,
-    "implementedRouteChangesIncludingMigrations": 53268,
+    "changedExistingRouteIds": 30586,
+    "implementedRouteChangesIncludingMigrations": 53281,
     "dailyTributeWarframeBlueprintsAdded": 25,
     "normalCircuitWarframeBlueprintsAdded": 33,
+    "narinBlueprintsReviewed": 4,
     "lavosBlueprintsReviewed": 4,
     "kullervoBlueprintsReviewed": 4,
     "gyreBlueprintsReviewed": 5,
@@ -143,10 +144,10 @@
   "research": {
     "itemQueue": 24555,
     "itemStatuses": {
-      "in progress": 4597,
-      "verified": 1239,
+      "in progress": 4596,
+      "verified": 1243,
       "blocked": 3,
-      "pending": 18716
+      "pending": 18713
     },
     "creditWeaponBlueprintInventory": {
       "total": 136,
@@ -155,12 +156,12 @@
     },
     "warframeBlueprintInventory": {
       "total": 66,
-      "certified": 59,
-      "remaining": 7
+      "certified": 60,
+      "remaining": 6
     },
-    "itemCompletionPercent": 5.046,
-    "scopedFieldReviews": 12753,
-    "reviewedRoutes": 15521,
+    "itemCompletionPercent": 5.062,
+    "scopedFieldReviews": 12760,
+    "reviewedRoutes": 15534,
     "sourceQueue": 840,
     "sourceStatuses": {
       "blocked": 16,
@@ -173,16 +174,16 @@
   "acceptanceMeasurements": {
     "universe": {
       "identities": 24555,
-      "verified": 1239,
-      "unverified": 23316,
+      "verified": 1243,
+      "unverified": 23312,
       "targetUnverified": 0
     },
     "acquisitionCompleteness": {
       "noRecordedMethod": 12959,
       "exactKeyDuplicateGroups": 0,
       "crossSourceSemanticClearance": "open",
-      "sourceCatalogEntries": 17018,
-      "sourcesUsedByRoutes": 3355,
+      "sourceCatalogEntries": 17019,
+      "sourcesUsedByRoutes": 3356,
       "sourceReviewQueue": 840,
       "verifiedSourceReviews": 14
     },
@@ -191,15 +192,15 @@
       "unpublishedChanceRoutes": 185,
       "documentedProbabilityLeads": 1,
       "conflictingProbabilityLeads": 1,
-      "unrecordedQuantityRoutes": 12674
+      "unrecordedQuantityRoutes": 12665
     },
     "consistency": {
-      "unknownAvailabilityRoutes": 22090,
+      "unknownAvailabilityRoutes": 22079,
       "fullConsumerReview": "open"
     },
     "durability": {
-      "scopedFieldReviews": 12753,
-      "reviewedRoutes": 15521,
+      "scopedFieldReviews": 12760,
+      "reviewedRoutes": 15534,
       "deterministicCheck": "required"
     },
     "practicalQuality": {
@@ -374,8 +375,8 @@
     },
     "blueprint": {
       "identities": 925,
-      "verified": 17,
-      "unverified": 908,
+      "verified": 21,
+      "unverified": 904,
       "noRecordedMethod": 506
     },
     "pet-kubrow": {
@@ -440,8 +441,8 @@
     },
     "Components": {
       "identities": 2258,
-      "verified": 207,
-      "unverified": 2051,
+      "verified": 208,
+      "unverified": 2050,
       "noRecordedMethod": 350
     },
     "Resources": {

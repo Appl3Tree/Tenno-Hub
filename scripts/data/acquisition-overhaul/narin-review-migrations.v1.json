@@ -1,0 +1,1360 @@
+{
+  "schemaVersion": 1,
+  "migrations": [
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinBlueprint",
+      "previousRoutes": [
+        {
+          "id": "local-route:14928d9a31ab557c66de6f11",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinBlueprint",
+          "rewardAlias": {
+            "value": "Narin Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:node/zariman/the-greenway",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "json/Components.json",
+            "nodeId": "data:node/zariman/the-greenway",
+            "gameMode": "Mobile Defense",
+            "isEvent": false,
+            "locationLabel": "Zariman/The Greenway (Mobile Defense)"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 0.0889,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinBlueprint",
+              "field": "drops[1].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinBlueprint",
+              "field": "drops[1].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinBlueprint",
+              "field": "drops[1].rarity",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinBlueprint",
+              "field": "drops[1].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinBlueprint",
+              "field": "name",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "deb33aed4306c65e731ef45bd0678bbe",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "deb33aed4306c65e731ef45bd0678bbe",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Missions",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+              "field": "One item per named published blueprint or component slot",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "inferred"
+            }
+          ]
+        },
+        {
+          "id": "local-route:4042681a9fd273e7508d4812",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinBlueprint",
+          "rewardAlias": {
+            "value": "Narin Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label matched one exact local catalog alias; ambiguous and unmatched labels were left unresolved and the enclosing record was not used as the reward identity.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:node/zariman/halako-perimeter",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "json/Components.json",
+            "nodeId": "data:node/zariman/halako-perimeter",
+            "gameMode": "Exterminate",
+            "isEvent": false,
+            "locationLabel": "Zariman/Halako Perimeter (Exterminate)"
+          },
+          "quantityMin": 1,
+          "quantityMax": 1,
+          "chance": {
+            "kind": "known",
+            "value": 0.0889,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "custom/basic.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinBlueprint",
+              "field": "items display metadata",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinBlueprint",
+              "field": "drops[0].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinBlueprint",
+              "field": "drops[0].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinBlueprint",
+              "field": "drops[0].rarity",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinBlueprint",
+              "field": "drops[0].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "overframe",
+              "dataset": "external/overframe-gg/items.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinBlueprint",
+              "field": "name",
+              "sourceUrl": "https://github.com/Appl3Tree/Tenno-Hub",
+              "confidence": "inferred"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "deb33aed4306c65e731ef45bd0678bbe",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "deb33aed4306c65e731ef45bd0678bbe",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Missions",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
+              "field": "One item per named published blueprint or component slot",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "inferred"
+            }
+          ]
+        }
+      ],
+      "from": "a4a11cc08dc3f0eb77fd32639e9ab06bb77f52956fc6408053ab76fba868e9dd",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinBlueprint|data:node/zariman/the-greenway",
+          "fingerprint": "e04cc04ea8392e04f5bd8825e41f3363c9cf19d05b91609598cc547361997434"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinBlueprint|data:node/zariman/halako-perimeter",
+          "fingerprint": "ac33909f632ab0112e91947da5c674e809745ed353eb816ec6d46efc83d6837c"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinBlueprint|data:vendor/zariman/melica",
+          "fingerprint": "6117fa159f73c2414d7ade7ebba3e7a19edb30a4a419a60fc69dde7d2adb9e94"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinChassisBlueprint",
+      "previousRoutes": [
+        {
+          "id": "local-route:14fcf766fb8a9e29ef088c5e",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinChassisBlueprint",
+          "rewardAlias": {
+            "value": "Narin Chassis Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label exactly matches the enclosing output's name, and that exact output recipe requires one explicitly identified blueprint; the reward was joined to that blueprint edge.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinChassisComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:node/zariman/everview-arc",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "json/Components.json",
+            "nodeId": "data:node/zariman/everview-arc",
+            "rotation": "A",
+            "gameMode": "Void Flood",
+            "isEvent": false,
+            "locationLabel": "Zariman/Everview Arc (Void Flood), Rotation A"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.042300000000000004,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinChassisComponent",
+              "field": "components[0].componentType",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinChassisComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinChassisComponent",
+              "field": "drops[0].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinChassisComponent",
+              "field": "drops[0].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinChassisComponent",
+              "field": "drops[0].rarity",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinChassisComponent",
+              "field": "drops[0].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "src/data/_generated/public-export-items.auto.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinChassisBlueprint",
+              "field": "name",
+              "sourceUrl": "https://github.com/calamity-inc/warframe-public-export-plus",
+              "confidence": "inferred"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "d10fcb4ba0d41cdfcae0ba1f16f6a402",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "d10fcb4ba0d41cdfcae0ba1f16f6a402",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Missions",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "local-route:9a73488636a14b031d85cf63",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinChassisBlueprint",
+          "rewardAlias": {
+            "value": "Narin Chassis Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label exactly matches the enclosing output's name, and that exact output recipe requires one explicitly identified blueprint; the reward was joined to that blueprint edge.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinChassisComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:node/zariman/everview-arc",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "json/Components.json",
+            "nodeId": "data:node/zariman/everview-arc",
+            "rotation": "C",
+            "gameMode": "Void Flood",
+            "isEvent": false,
+            "locationLabel": "Zariman/Everview Arc (Void Flood), Rotation C"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.0833,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinChassisComponent",
+              "field": "components[0].componentType",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinChassisComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinChassisComponent",
+              "field": "drops[2].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinChassisComponent",
+              "field": "drops[2].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinChassisComponent",
+              "field": "drops[2].rarity",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinChassisComponent",
+              "field": "drops[2].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "src/data/_generated/public-export-items.auto.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinChassisBlueprint",
+              "field": "name",
+              "sourceUrl": "https://github.com/calamity-inc/warframe-public-export-plus",
+              "confidence": "inferred"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "d10fcb4ba0d41cdfcae0ba1f16f6a402",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "d10fcb4ba0d41cdfcae0ba1f16f6a402",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Missions",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "local-route:c3cb639fa74aeec5d78ae062",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinChassisBlueprint",
+          "rewardAlias": {
+            "value": "Narin Chassis Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label exactly matches the enclosing output's name, and that exact output recipe requires one explicitly identified blueprint; the reward was joined to that blueprint edge.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinChassisComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:node/zariman/everview-arc",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "json/Components.json",
+            "nodeId": "data:node/zariman/everview-arc",
+            "rotation": "B",
+            "gameMode": "Void Flood",
+            "isEvent": false,
+            "locationLabel": "Zariman/Everview Arc (Void Flood), Rotation B"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.046,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinChassisComponent",
+              "field": "components[0].componentType",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinChassisComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinChassisComponent",
+              "field": "drops[1].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinChassisComponent",
+              "field": "drops[1].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinChassisComponent",
+              "field": "drops[1].rarity",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinChassisComponent",
+              "field": "drops[1].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "src/data/_generated/public-export-items.auto.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinChassisBlueprint",
+              "field": "name",
+              "sourceUrl": "https://github.com/calamity-inc/warframe-public-export-plus",
+              "confidence": "inferred"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "d10fcb4ba0d41cdfcae0ba1f16f6a402",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "d10fcb4ba0d41cdfcae0ba1f16f6a402",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Missions",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ],
+      "from": "e96c9a7c91104669c11f854e04aeeac9e7b7bb588e9f6dc3318eafeac0813573",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinChassisBlueprint|data:node/zariman/everview-arc",
+          "fingerprint": "5f8209743e9861b723597d1aa9020a278dff0dc4e6ebc9e0ae96f5c71d769fb2"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinChassisBlueprint|data:vendor/zariman/melica",
+          "fingerprint": "cab9020a59366a38a63704329dce7e6ccc76cca5a985c121259ef6d1574e4310"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetBlueprint",
+      "previousRoutes": [
+        {
+          "id": "local-route:19933c5fe0033a1fa293c917",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetBlueprint",
+          "rewardAlias": {
+            "value": "Narin Neuroptics Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label exactly matches the enclosing output's name, and that exact output recipe requires one explicitly identified blueprint; the reward was joined to that blueprint edge.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:node/zariman/tuvul-commons",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "json/Components.json",
+            "nodeId": "data:node/zariman/tuvul-commons",
+            "rotation": "B",
+            "gameMode": "Void Cascade",
+            "isEvent": false,
+            "locationLabel": "Zariman/Tuvul Commons (Void Cascade), Rotation B"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.046,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetComponent",
+              "field": "components[0].componentType",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetComponent",
+              "field": "drops[1].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetComponent",
+              "field": "drops[1].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetComponent",
+              "field": "drops[1].rarity",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetComponent",
+              "field": "drops[1].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "src/data/_generated/public-export-items.auto.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetBlueprint",
+              "field": "name",
+              "sourceUrl": "https://github.com/calamity-inc/warframe-public-export-plus",
+              "confidence": "inferred"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "86c8fd1d600b6c68679e66c41505b2be",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "86c8fd1d600b6c68679e66c41505b2be",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Missions",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "local-route:920fbcd85493b145fc4f184f",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetBlueprint",
+          "rewardAlias": {
+            "value": "Narin Neuroptics Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label exactly matches the enclosing output's name, and that exact output recipe requires one explicitly identified blueprint; the reward was joined to that blueprint edge.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:node/zariman/tuvul-commons",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "json/Components.json",
+            "nodeId": "data:node/zariman/tuvul-commons",
+            "rotation": "C",
+            "gameMode": "Void Cascade",
+            "isEvent": false,
+            "locationLabel": "Zariman/Tuvul Commons (Void Cascade), Rotation C"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.0833,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetComponent",
+              "field": "components[0].componentType",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetComponent",
+              "field": "drops[2].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetComponent",
+              "field": "drops[2].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetComponent",
+              "field": "drops[2].rarity",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetComponent",
+              "field": "drops[2].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "src/data/_generated/public-export-items.auto.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetBlueprint",
+              "field": "name",
+              "sourceUrl": "https://github.com/calamity-inc/warframe-public-export-plus",
+              "confidence": "inferred"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "86c8fd1d600b6c68679e66c41505b2be",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "86c8fd1d600b6c68679e66c41505b2be",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Missions",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "local-route:a997afa09cea75a2bee53f6d",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetBlueprint",
+          "rewardAlias": {
+            "value": "Narin Neuroptics Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label exactly matches the enclosing output's name, and that exact output recipe requires one explicitly identified blueprint; the reward was joined to that blueprint edge.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:node/zariman/tuvul-commons",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "json/Components.json",
+            "nodeId": "data:node/zariman/tuvul-commons",
+            "rotation": "A",
+            "gameMode": "Void Cascade",
+            "isEvent": false,
+            "locationLabel": "Zariman/Tuvul Commons (Void Cascade), Rotation A"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.042300000000000004,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetComponent",
+              "field": "components[0].componentType",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetComponent",
+              "field": "drops[0].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetComponent",
+              "field": "drops[0].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetComponent",
+              "field": "drops[0].rarity",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetComponent",
+              "field": "drops[0].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "src/data/_generated/public-export-items.auto.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetBlueprint",
+              "field": "name",
+              "sourceUrl": "https://github.com/calamity-inc/warframe-public-export-plus",
+              "confidence": "inferred"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "86c8fd1d600b6c68679e66c41505b2be",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "86c8fd1d600b6c68679e66c41505b2be",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Missions",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ],
+      "from": "5354a430655e7774dc1c2df96cfdf72c682468c68e7db4253a9f983186b122ea",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetBlueprint|data:node/zariman/tuvul-commons",
+          "fingerprint": "f725a4beac1245c20dfee8ff52a7db614c78d06433abf3e9d26100538e5e8f70"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetBlueprint|data:vendor/zariman/melica",
+          "fingerprint": "d4e5e64e9f1bdab45820618ed65e868ae1e86a1077f59794a8a7158c08c8227b"
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsBlueprint",
+      "previousRoutes": [
+        {
+          "id": "local-route:998862de6546ff6051acdb7c",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsBlueprint",
+          "rewardAlias": {
+            "value": "Narin Systems Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label exactly matches the enclosing output's name, and that exact output recipe requires one explicitly identified blueprint; the reward was joined to that blueprint edge.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:node/zariman/oro-works",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "json/Components.json",
+            "nodeId": "data:node/zariman/oro-works",
+            "rotation": "B",
+            "gameMode": "Void Armageddon",
+            "isEvent": false,
+            "locationLabel": "Zariman/Oro Works (Void Armageddon), Rotation B"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.046,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsComponent",
+              "field": "components[0].componentType",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsComponent",
+              "field": "drops[1].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsComponent",
+              "field": "drops[1].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsComponent",
+              "field": "drops[1].rarity",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsComponent",
+              "field": "drops[1].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "src/data/_generated/public-export-items.auto.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsBlueprint",
+              "field": "name",
+              "sourceUrl": "https://github.com/calamity-inc/warframe-public-export-plus",
+              "confidence": "inferred"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "2bfc85ca85674cc12a8da81779de6883",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "2bfc85ca85674cc12a8da81779de6883",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Missions",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "local-route:b180991993979ff3b64a2dab",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsBlueprint",
+          "rewardAlias": {
+            "value": "Narin Systems Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label exactly matches the enclosing output's name, and that exact output recipe requires one explicitly identified blueprint; the reward was joined to that blueprint edge.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:node/zariman/oro-works",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "json/Components.json",
+            "nodeId": "data:node/zariman/oro-works",
+            "rotation": "A",
+            "gameMode": "Void Armageddon",
+            "isEvent": false,
+            "locationLabel": "Zariman/Oro Works (Void Armageddon), Rotation A"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.042300000000000004,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsComponent",
+              "field": "components[0].componentType",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsComponent",
+              "field": "drops[0].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsComponent",
+              "field": "drops[0].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsComponent",
+              "field": "drops[0].rarity",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsComponent",
+              "field": "drops[0].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "src/data/_generated/public-export-items.auto.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsBlueprint",
+              "field": "name",
+              "sourceUrl": "https://github.com/calamity-inc/warframe-public-export-plus",
+              "confidence": "inferred"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "2bfc85ca85674cc12a8da81779de6883",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "2bfc85ca85674cc12a8da81779de6883",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Missions",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          ]
+        },
+        {
+          "id": "local-route:cebf70cfa59cac0aa2756e2e",
+          "rewardItemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsBlueprint",
+          "rewardAlias": {
+            "value": "Narin Systems Blueprint",
+            "scope": "exact-source",
+            "sourceDataset": "json/Components.json",
+            "rationale": "The source reward label exactly matches the enclosing output's name, and that exact output recipe requires one explicitly identified blueprint; the reward was joined to that blueprint edge.",
+            "evidence": {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            }
+          },
+          "sourceId": "data:node/zariman/oro-works",
+          "sourceKind": "mission",
+          "context": {
+            "tableId": "json/Components.json",
+            "nodeId": "data:node/zariman/oro-works",
+            "rotation": "C",
+            "gameMode": "Void Armageddon",
+            "isEvent": false,
+            "locationLabel": "Zariman/Oro Works (Void Armageddon), Rotation C"
+          },
+          "quantityMin": null,
+          "quantityMax": null,
+          "chance": {
+            "kind": "known",
+            "value": 0.0833,
+            "semantics": "table-slot"
+          },
+          "inputDisposition": "unknown",
+          "inputs": [],
+          "costsDisposition": "none",
+          "costs": [],
+          "prerequisitesDisposition": "unknown",
+          "prerequisites": [],
+          "availability": "unknown",
+          "evidence": [
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsComponent",
+              "field": "components[0].componentType",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "custom/crafting.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsComponent",
+              "field": "explicit recipe blueprint requirement",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsComponent",
+              "field": "drops[2].chance",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsComponent",
+              "field": "drops[2].location",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsComponent",
+              "field": "drops[2].rarity",
+              "confidence": "verified"
+            },
+            {
+              "source": "alecaframe",
+              "dataset": "json/Components.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsComponent",
+              "field": "drops[2].type",
+              "confidence": "verified"
+            },
+            {
+              "source": "public-export",
+              "dataset": "src/data/_generated/public-export-items.auto.json",
+              "recordPath": "/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsBlueprint",
+              "field": "name",
+              "sourceUrl": "https://github.com/calamity-inc/warframe-public-export-plus",
+              "confidence": "inferred"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "2bfc85ca85674cc12a8da81779de6883",
+              "field": "chance",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "wfcd",
+              "dataset": "external/warframe-drop-data/raw/missionRewards.json",
+              "recordKey": "2bfc85ca85674cc12a8da81779de6883",
+              "field": "itemName",
+              "sourceUrl": "https://github.com/WFCD/warframe-drop-data",
+              "confidence": "verified"
+            },
+            {
+              "source": "official",
+              "dataset": "Digital Extremes published drop tables",
+              "recordKey": "Missions",
+              "field": "drop chance",
+              "sourceUrl": "https://www.warframe.com/droptables",
+              "confidence": "verified"
+            }
+          ]
+        }
+      ],
+      "from": "ce24bc820cd8c476676d9627507f7c1984e49f41c3f15f34d37152000057e788",
+      "current": [
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsBlueprint|data:node/zariman/oro-works",
+          "fingerprint": "4f8d65242cf928ac3138162ee0bcd6395f48a12af357cfce5a8f3ce36c0a7984"
+        },
+        {
+          "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsBlueprint|data:vendor/zariman/melica",
+          "fingerprint": "6c73c8b14a24245ee52d71855f3f530f30f2d25bf923cc6d44268c82221eeb8f"
+        }
+      ]
+    }
+  ]
+}

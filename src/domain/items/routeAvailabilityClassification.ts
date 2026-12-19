@@ -488,6 +488,18 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
             && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Support: PvP and Duelling")
             ? "permanent" : "unknown";
     }
+    if (route.sourceKind === "mission" && route.availability === "available"
+        && new RegExp("^items:/Lotus/Types/Recipes/WarframeRecipes/Narin(?:Chassis|Helmet|Systems)?Blueprint$").test(route.rewardItemId)
+        && ["halako-perimeter", "the-greenway", "everview-arc", "tuvul-commons", "oro-works"].some(n => route.sourceId === "data:node/zariman/" + n)
+        && route.prerequisites.some(p => p.id === "quest_angels_of_the_zariman")
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe: Update 44: Iceblade of Narin" && e.confidence === "verified"))
+        return "permanent";
+    if (route.sourceKind === "vendor" && route.sourceId === "data:vendor/zariman/melica" && route.availability === "available"
+        && /^items:.*\/Narin(?:Chassis|Helmet|Systems)?Blueprint$/.test(route.rewardItemId)
+        && route.prerequisites.some(p => p.id === "quest_angels_of_the_zariman")
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe: Update 44: Iceblade of Narin" && e.confidence === "verified")
+        && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Narin acquisition" && e.confidence === "verified"))
+        return "permanent";
     if (route.sourceKind === "vendor" && route.sourceId === "data:vendor/deimos/father" && route.availability === "available"
         && /^items:\/Lotus\/Types\/Recipes\/WarframeRecipes\/Lavos(?:Chassis|Helmet|Systems)?Blueprint$/.test(route.rewardItemId)
         && route.prerequisites.some(p => p.id === "quest_heart_of_deimos")

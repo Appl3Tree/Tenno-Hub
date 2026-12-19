@@ -8712,6 +8712,236 @@
         }
       ],
       "fingerprint": "cd0e17e82ac8e1b9576420fa98f4df3be9a5e4f79636b407315cc67b6476269f"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/NarinBlueprint|data:node/zariman/the-greenway",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/NarinBlueprint|data:node/zariman/halako-perimeter",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/NarinBlueprint|data:vendor/zariman/melica"
+      ],
+      "scope": "All documented blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/44-0-0",
+          "scope": "Zariman mission rewards and Melica's Classroom Supplies exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Narin Zariman mission reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/44-0-0",
+          "scope": "Zariman mission rewards and Melica's Classroom Supplies exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Narin Zariman mission reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/44-0-0",
+          "scope": "Zariman mission rewards and Melica's Classroom Supplies exchanges",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "1e4bf9639a07ccfb4bd4a0f7d659312b56142c91ca77e58292ace7b3f3286f69"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinChassisBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/NarinChassisBlueprint|data:node/zariman/everview-arc",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/NarinChassisBlueprint|data:vendor/zariman/melica"
+      ],
+      "scope": "All documented blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/44-0-0",
+          "scope": "Zariman mission rewards and Melica's Classroom Supplies exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Narin Chassis Zariman mission reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/44-0-0",
+          "scope": "Zariman mission rewards and Melica's Classroom Supplies exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Narin Chassis Zariman mission reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/44-0-0",
+          "scope": "Zariman mission rewards and Melica's Classroom Supplies exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Narin Chassis Zariman mission reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/44-0-0",
+          "scope": "Zariman mission rewards and Melica's Classroom Supplies exchanges",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "0ac068ec67b779aba5c2b0c7b5c90a3bb2b4eabf729a158ec681ed03fbeed49f"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetBlueprint|data:node/zariman/tuvul-commons",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetBlueprint|data:vendor/zariman/melica"
+      ],
+      "scope": "All documented blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/44-0-0",
+          "scope": "Zariman mission rewards and Melica's Classroom Supplies exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Narin Neuroptics Zariman mission reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/44-0-0",
+          "scope": "Zariman mission rewards and Melica's Classroom Supplies exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Narin Neuroptics Zariman mission reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/44-0-0",
+          "scope": "Zariman mission rewards and Melica's Classroom Supplies exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Narin Neuroptics Zariman mission reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/44-0-0",
+          "scope": "Zariman mission rewards and Melica's Classroom Supplies exchanges",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "3a7d7b481a841763e449dc64eda5d38579562a51039bdaae1496afa762197e87"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsBlueprint",
+      "reviewKeys": [
+        "items:/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsBlueprint|data:node/zariman/oro-works",
+        "items:/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsBlueprint|data:vendor/zariman/melica"
+      ],
+      "scope": "All documented blueprint acquisition methods",
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/44-0-0",
+          "scope": "Zariman mission rewards and Melica's Classroom Supplies exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Narin Systems Zariman mission reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/44-0-0",
+          "scope": "Zariman mission rewards and Melica's Classroom Supplies exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Narin Systems Zariman mission reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/44-0-0",
+          "scope": "Zariman mission rewards and Melica's Classroom Supplies exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Narin Systems Zariman mission reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/44-0-0",
+          "scope": "Zariman mission rewards and Melica's Classroom Supplies exchanges",
+          "version": "2026-12-18"
+        }
+      ],
+      "fingerprint": "b9b429a1f81a2fffe7d6c021cb089e4e8c0777a05fda29f18ffe6b23a39c0d94"
     }
   ]
 }

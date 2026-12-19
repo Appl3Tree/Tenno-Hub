@@ -262,6 +262,7 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
 
     { id: "data:vendor/zariman/holdfasts", label: "Buy from the Holdfasts (Zariman)", type: "vendor", prereqIds: ["hub_zariman"] },
     { id: "data:vendor/zariman/cavalero", label: "Buy from Cavalero (Zariman)", type: "vendor", prereqIds: ["hub_zariman"] },
+    { id: "data:vendor/zariman/melica", label: "Buy from Cephalon Melica (Classroom Supplies)", type: "vendor", prereqIds: ["hub_zariman"] },
     { id: "data:vendor/zariman/yonta", label: "Buy from Archimedean Yonta (Zariman)", type: "vendor", prereqIds: ["hub_zariman"] },
 
     { id: "data:vendor/sanctum/cavia", label: "Buy from Cavia (Sanctum Anatomica)", type: "vendor", prereqIds: ["hub_sanctum_anatomica"] },

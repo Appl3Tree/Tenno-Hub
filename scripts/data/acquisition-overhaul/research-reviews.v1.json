@@ -137112,6 +137112,420 @@
       "nextAction": "Recheck Father offers and historical event source changes.",
       "reviewedAt": "2026-12-18",
       "fingerprint": "08411580b3271962144f2298cde14358d62eff10601e9c6acca7a1e4979d5476"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinBlueprint|data:node/zariman/the-greenway",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinBlueprint",
+      "sourceId": "data:node/zariman/the-greenway",
+      "scope": "narin-blueprint",
+      "status": "verified",
+      "disposition": "Zariman mission rewards",
+      "fields": {
+        "routeIds": "[\"local-route:14928d9a31ab557c66de6f11\"]",
+        "quantity": "1",
+        "chance": "8.89%",
+        "cost": "None",
+        "prerequisites": "Angels of the Zariman",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/44-0-0",
+          "scope": "Zariman mission rewards and Melica's Classroom Supplies exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Narin Zariman mission reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "nextAction": "Recheck Zariman mission tables and Melica prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "e04cc04ea8392e04f5bd8825e41f3363c9cf19d05b91609598cc547361997434"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinBlueprint|data:node/zariman/halako-perimeter",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinBlueprint",
+      "sourceId": "data:node/zariman/halako-perimeter",
+      "scope": "narin-blueprint",
+      "status": "verified",
+      "disposition": "Zariman mission rewards",
+      "fields": {
+        "routeIds": "[\"local-route:4042681a9fd273e7508d4812\"]",
+        "quantity": "1",
+        "chance": "8.89%",
+        "cost": "None",
+        "prerequisites": "Angels of the Zariman",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/44-0-0",
+          "scope": "Zariman mission rewards and Melica's Classroom Supplies exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Narin Zariman mission reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "nextAction": "Recheck Zariman mission tables and Melica prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "ac33909f632ab0112e91947da5c674e809745ed353eb816ec6d46efc83d6837c"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinBlueprint|data:vendor/zariman/melica",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinBlueprint",
+      "sourceId": "data:vendor/zariman/melica",
+      "scope": "narin-blueprint",
+      "status": "verified",
+      "disposition": "Melica Classroom Supplies",
+      "fields": {
+        "routeIds": "[\"route:narin-melica/d66cbf7279e864f805aa5012\"]",
+        "quantity": "1",
+        "chance": "Guaranteed",
+        "cost": "400 Entropic Kuva",
+        "prerequisites": "Angels of the Zariman",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/44-0-0",
+          "scope": "Zariman mission rewards and Melica's Classroom Supplies exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Narin",
+          "scope": "Narin blueprint acquisition and Melica's Entropic Kuva prices",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://gamesfuze.com/guides/warframe-how-to-get-narin/",
+          "scope": "400 Entropic Kuva for the main blueprint and 130 per component blueprint",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Zariman mission tables and Melica prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "6117fa159f73c2414d7ade7ebba3e7a19edb30a4a419a60fc69dde7d2adb9e94"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinChassisBlueprint|data:node/zariman/everview-arc",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinChassisBlueprint",
+      "sourceId": "data:node/zariman/everview-arc",
+      "scope": "narin-blueprint",
+      "status": "verified",
+      "disposition": "Zariman mission rewards",
+      "fields": {
+        "routeIds": "[\"local-route:14fcf766fb8a9e29ef088c5e\",\"local-route:9a73488636a14b031d85cf63\",\"local-route:c3cb639fa74aeec5d78ae062\"]",
+        "quantity": "1",
+        "chance": "A 4.23%, B 4.6%, C 8.33%",
+        "cost": "None",
+        "prerequisites": "Angels of the Zariman",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/44-0-0",
+          "scope": "Zariman mission rewards and Melica's Classroom Supplies exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Narin Chassis Zariman mission reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/44-0-0",
+          "scope": "Zariman mission rewards and Melica's Classroom Supplies exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Narin Chassis Zariman mission reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/44-0-0",
+          "scope": "Zariman mission rewards and Melica's Classroom Supplies exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Narin Chassis Zariman mission reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "nextAction": "Recheck Zariman mission tables and Melica prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "5f8209743e9861b723597d1aa9020a278dff0dc4e6ebc9e0ae96f5c71d769fb2"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinChassisBlueprint|data:vendor/zariman/melica",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinChassisBlueprint",
+      "sourceId": "data:vendor/zariman/melica",
+      "scope": "narin-blueprint",
+      "status": "verified",
+      "disposition": "Melica Classroom Supplies",
+      "fields": {
+        "routeIds": "[\"route:narin-melica/ecd8cb1a10936d9c10a61721\"]",
+        "quantity": "1",
+        "chance": "Guaranteed",
+        "cost": "130 Entropic Kuva",
+        "prerequisites": "Angels of the Zariman",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/44-0-0",
+          "scope": "Zariman mission rewards and Melica's Classroom Supplies exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Narin",
+          "scope": "Narin blueprint acquisition and Melica's Entropic Kuva prices",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://gamesfuze.com/guides/warframe-how-to-get-narin/",
+          "scope": "400 Entropic Kuva for the main blueprint and 130 per component blueprint",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Zariman mission tables and Melica prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "cab9020a59366a38a63704329dce7e6ccc76cca5a985c121259ef6d1574e4310"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetBlueprint|data:node/zariman/tuvul-commons",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetBlueprint",
+      "sourceId": "data:node/zariman/tuvul-commons",
+      "scope": "narin-blueprint",
+      "status": "verified",
+      "disposition": "Zariman mission rewards",
+      "fields": {
+        "routeIds": "[\"local-route:19933c5fe0033a1fa293c917\",\"local-route:920fbcd85493b145fc4f184f\",\"local-route:a997afa09cea75a2bee53f6d\"]",
+        "quantity": "1",
+        "chance": "A 4.23%, B 4.6%, C 8.33%",
+        "cost": "None",
+        "prerequisites": "Angels of the Zariman",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/44-0-0",
+          "scope": "Zariman mission rewards and Melica's Classroom Supplies exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Narin Neuroptics Zariman mission reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/44-0-0",
+          "scope": "Zariman mission rewards and Melica's Classroom Supplies exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Narin Neuroptics Zariman mission reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/44-0-0",
+          "scope": "Zariman mission rewards and Melica's Classroom Supplies exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Narin Neuroptics Zariman mission reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "nextAction": "Recheck Zariman mission tables and Melica prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "f725a4beac1245c20dfee8ff52a7db614c78d06433abf3e9d26100538e5e8f70"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetBlueprint|data:vendor/zariman/melica",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinHelmetBlueprint",
+      "sourceId": "data:vendor/zariman/melica",
+      "scope": "narin-blueprint",
+      "status": "verified",
+      "disposition": "Melica Classroom Supplies",
+      "fields": {
+        "routeIds": "[\"route:narin-melica/49680147335244ea8618fd80\"]",
+        "quantity": "1",
+        "chance": "Guaranteed",
+        "cost": "130 Entropic Kuva",
+        "prerequisites": "Angels of the Zariman",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/44-0-0",
+          "scope": "Zariman mission rewards and Melica's Classroom Supplies exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Narin",
+          "scope": "Narin blueprint acquisition and Melica's Entropic Kuva prices",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://gamesfuze.com/guides/warframe-how-to-get-narin/",
+          "scope": "400 Entropic Kuva for the main blueprint and 130 per component blueprint",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Zariman mission tables and Melica prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "d4e5e64e9f1bdab45820618ed65e868ae1e86a1077f59794a8a7158c08c8227b"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsBlueprint|data:node/zariman/oro-works",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsBlueprint",
+      "sourceId": "data:node/zariman/oro-works",
+      "scope": "narin-blueprint",
+      "status": "verified",
+      "disposition": "Zariman mission rewards",
+      "fields": {
+        "routeIds": "[\"local-route:998862de6546ff6051acdb7c\",\"local-route:b180991993979ff3b64a2dab\",\"local-route:cebf70cfa59cac0aa2756e2e\"]",
+        "quantity": "1",
+        "chance": "A 4.23%, B 4.6%, C 8.33%",
+        "cost": "None",
+        "prerequisites": "Angels of the Zariman",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/44-0-0",
+          "scope": "Zariman mission rewards and Melica's Classroom Supplies exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Narin Systems Zariman mission reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/44-0-0",
+          "scope": "Zariman mission rewards and Melica's Classroom Supplies exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Narin Systems Zariman mission reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "drop chance",
+          "version": "Missions"
+        },
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/44-0-0",
+          "scope": "Zariman mission rewards and Melica's Classroom Supplies exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://www.warframe.com/droptables",
+          "scope": "Narin Systems Zariman mission reward",
+          "version": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3"
+        }
+      ],
+      "nextAction": "Recheck Zariman mission tables and Melica prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "4f8d65242cf928ac3138162ee0bcd6395f48a12af357cfce5a8f3ce36c0a7984"
+    },
+    {
+      "key": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsBlueprint|data:vendor/zariman/melica",
+      "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NarinSystemsBlueprint",
+      "sourceId": "data:vendor/zariman/melica",
+      "scope": "narin-blueprint",
+      "status": "verified",
+      "disposition": "Melica Classroom Supplies",
+      "fields": {
+        "routeIds": "[\"route:narin-melica/dd9ee3d75732adab0463bf8a\"]",
+        "quantity": "1",
+        "chance": "Guaranteed",
+        "cost": "130 Entropic Kuva",
+        "prerequisites": "Angels of the Zariman",
+        "availability": "Permanent"
+      },
+      "evidence": [
+        {
+          "url": "https://www.warframe.com/en/patch-notes/pc/44-0-0",
+          "scope": "Zariman mission rewards and Melica's Classroom Supplies exchanges",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://wiki.warframe.com/w/Narin",
+          "scope": "Narin blueprint acquisition and Melica's Entropic Kuva prices",
+          "version": "2026-12-18"
+        },
+        {
+          "url": "https://gamesfuze.com/guides/warframe-how-to-get-narin/",
+          "scope": "400 Entropic Kuva for the main blueprint and 130 per component blueprint",
+          "version": "2026-12-18"
+        }
+      ],
+      "nextAction": "Recheck Zariman mission tables and Melica prices when sources change.",
+      "reviewedAt": "2026-12-18",
+      "fingerprint": "6c73c8b14a24245ee52d71855f3f530f30f2d25bf923cc6d44268c82221eeb8f"
     }
   ]
 }
