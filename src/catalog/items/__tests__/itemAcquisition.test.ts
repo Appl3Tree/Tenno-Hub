@@ -73,4 +73,14 @@ describe("itemAcquisition vendor synthesis and alias canonicalization", () => {
         expect(cyteRoutes.some(route => route.sourceId === "data:vendor/hollvania/the-hex")).toBe(false);
         expect(cyteRoutes.some(route => route.sourceId === "data:vendor/syndicate/the-hex")).toBe(true);
     });
+
+    it("resolves Arcane Energize through the mods namespace for item IDs", async () => {
+        stubBucketFetch();
+        const itemId = "items:/Lotus/Upgrades/CosmeticEnhancers/Utility/GolemArcaneRadialEnergyOnEnergyPickup" as CatalogId;
+        const modId = "mods:/Lotus/Upgrades/CosmeticEnhancers/Utility/GolemArcaneRadialEnergyOnEnergyPickup";
+        expect(getAcquisitionByCatalogId(itemId)?.sources.length).toBeGreaterThan(0);
+        const routes = await getAcquisitionRoutesByCatalogId(itemId);
+        expect(routes.length).toBeGreaterThan(0);
+        expect(routes.every((route) => route.rewardItemId === modId)).toBe(true);
+    });
 });

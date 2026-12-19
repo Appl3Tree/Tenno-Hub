@@ -48,6 +48,7 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:companions/precept-kubrow", label: "Granted upon obtaining the relevant Kubrow breed", type: "other", prereqIds: ["quest_howl_of_the_kubrow", "segment_incubator"] },
     { id: "data:companions/precept-kavat", label: "Granted upon obtaining the relevant Kavat breed", type: "other", prereqIds: ["segment_incubator"] },
     { id: "data:companions/precept-deimos-pet", label: "Granted upon obtaining the relevant Deimos companion", type: "other", prereqIds: ["hub_necralisk"] },
+    { id: "data:companions/precept-tau-pet", label: "Granted with the relevant Tau companion", type: "other", prereqIds: ["quest_tau"] },
     { id: "data:companions/posture-vendors", label: "Buy posture mods from Teasonai, The Business, or Son", type: "vendor" },
 
     { id: "data:activity/requiem/thralls", label: "Kuva Lich Thralls", type: "drop", prereqIds: ["quest_the_war_within", "mastery_rank_5"] },
@@ -302,6 +303,8 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:activity/kuva-flood", label: "Harvest Kuva Floods", type: "other", prereqIds: ["quest_the_war_within", "mastery_rank_5"] },
     { id: "data:activity/kuva-survival", label: "Defend Kuva harvesters on Taveuni", type: "other", prereqIds: ["quest_the_war_within"] },
     { id: "data:vendor/uranus-proxima/hunhow", label: "Buy from Hunhow at Pontis Tower", type: "vendor", prereqIds: ["quest_jade_shadows_constellations", "system_uranus_proxima"] },
+    { id: "data:vendor/tau/praghasa", label: "Buy Haalvu from Praghasa during Epoch Operation: Taubound", type: "vendor", prereqIds: ["quest_tau"] },
+    { id: "data:events/taubound", label: "Earn Moonflesh from Eris nodes during Epoch Operation: Taubound", type: "drop", prereqIds: ["quest_vors_prize"] },
     { id: "data:activity/fables-frontiers/weekly-exterminate", label: "Complete the Fables & Frontiers weekly Exterminate mission with Amir", type: "drop" },
 
     // Lich systems

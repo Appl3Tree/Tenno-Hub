@@ -197,6 +197,7 @@ import { MILESTONE5_CERT_SCOPE, MILESTONE5_REVIEW_SCOPES, reconcileMilestone5Rou
 import { sha256SourceText } from "../lib/sourceTextHash";
 import { buildPriorityResourceRoutes } from "../lib/priorityResourceRoutes";
 import { buildAdversaryWeaponRoutes } from "../lib/adversaryWeaponRoutes";
+import { reconcileMissingPlayerAcquisitionRoutes } from "../lib/reconcileMissingPlayerAcquisitionRoutes";
 import { buildCatulastAyaRoutes } from "../lib/catulastAyaRoutes";
 import { buildPeritaThumperRoutes } from "../lib/peritaThumperRoutes";
 import { buildSalvageExtractorRoutes } from "../lib/salvageRoutes";
@@ -748,6 +749,7 @@ async function main(): Promise<void> {
         ...reconcileEternaRelic(reconcileRequiemRelics(reconcileLandingCraftBlueprints([...overriddenRoutes, ...preparedAlecaRoutes.filter((route) => route.sourceKind !== "unknown")], landingCraftRewards),
             effectiveCatalog.recordsById), effectiveCatalog.recordsById), ...wikiCircuit.routes,
         ...buildAdversaryWeaponRoutes(effectiveCatalog.recordsById),
+        ...reconcileMissingPlayerAcquisitionRoutes([], effectiveCatalog.recordsById),
     ], { linkedEnemyTables });
     const names = new Map<string, Map<string, typeof effectiveCatalog.recordsById[string]>>();
     for (const record of Object.values(effectiveCatalog.recordsById)) {

@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
   "methodology": "Counts each production route. Uses explicit route availability before unanimous source or relic availability. Prerequisite counts include tracked route and inherited source gates; inherited gates do not establish completeness. Live World State is excluded.",
-  "routesWithInheritedGates": 13637,
-  "routeCount": 52690,
+  "routesWithInheritedGates": 13658,
+  "routeCount": 52769,
   "byAvailability": {
     "currently-inaccessible": 56,
-    "event-limited": 1616,
-    "permanent": 38180,
-    "retired": 95,
+    "event-limited": 1623,
+    "permanent": 38182,
+    "retired": 100,
     "rotational": 618,
-    "unknown": 12125
+    "unknown": 12190
   },
   "byPrerequisites": {
-    "known": 8116,
-    "partially-known": 15345,
-    "unknown": 29229
+    "known": 8155,
+    "partially-known": 15375,
+    "unknown": 29239
   },
   "bySourceKind": {
     "alert": {
@@ -36,11 +36,11 @@
       "permanent": 1175,
       "retired": 1,
       "rotational": 57,
-      "unknown": 7888
+      "unknown": 7891
     },
     "event": {
       "currently-inaccessible": 55,
-      "event-limited": 101,
+      "event-limited": 108,
       "retired": 22
     },
     "invasion": {
@@ -54,10 +54,10 @@
     },
     "mission": {
       "event-limited": 1449,
-      "permanent": 8497,
+      "permanent": 8499,
       "retired": 4,
       "rotational": 81,
-      "unknown": 3089
+      "unknown": 3095
     },
     "nightwave": {
       "permanent": 6,
@@ -68,9 +68,9 @@
     "other": {
       "event-limited": 10,
       "permanent": 370,
-      "retired": 22,
+      "retired": 27,
       "rotational": 89,
-      "unknown": 365
+      "unknown": 401
     },
     "quest": {
       "permanent": 19,
@@ -83,7 +83,7 @@
       "event-limited": 42,
       "permanent": 2095,
       "rotational": 124,
-      "unknown": 369
+      "unknown": 389
     }
   },
   "unknownSources": [
@@ -236,16 +236,16 @@
       "routes": 42
     },
     {
+      "sourceId": "data:baro/void-trader",
+      "routes": 39
+    },
+    {
       "sourceId": "data:bounty/cetus/level-50-70-cetus-bounty",
       "routes": 39
     },
     {
       "sourceId": "data:bounty/solaris/level-50-70-orb-vallis-bounty",
       "routes": 39
-    },
-    {
-      "sourceId": "data:baro/void-trader",
-      "routes": 29
     },
     {
       "sourceId": "data:transient/arbitrations",

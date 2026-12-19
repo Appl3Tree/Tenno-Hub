@@ -4,12 +4,12 @@
   "totals": {
     "displayable": 6866,
     "legacyItemsWithHints": 4992,
-    "direct": 3938,
+    "direct": 4011,
     "craftableOnly": 955,
     "internal": 723,
     "inherent": 37,
     "explicitlyUnavailable": 23,
-    "unresolved": 1190
+    "unresolved": 1117
   },
   "byCategory": {
     "Arch-Gun": {
@@ -59,27 +59,27 @@
     },
     "blueprint": {
       "total": 749,
-      "direct": 482,
+      "direct": 519,
       "craftableOnly": 0,
-      "unresolved": 183,
+      "unresolved": 146,
       "internal": 81,
       "inherent": 0,
       "unavailable": 3
     },
     "component": {
       "total": 1376,
-      "direct": 829,
+      "direct": 838,
       "craftableOnly": 457,
-      "unresolved": 83,
+      "unresolved": 74,
       "internal": 0,
       "inherent": 0,
       "unavailable": 7
     },
     "Components": {
       "total": 2120,
-      "direct": 1565,
+      "direct": 1605,
       "craftableOnly": 410,
-      "unresolved": 141,
+      "unresolved": 101,
       "internal": 1,
       "inherent": 0,
       "unavailable": 3
@@ -167,18 +167,18 @@
     },
     "melee": {
       "total": 268,
-      "direct": 151,
+      "direct": 156,
       "craftableOnly": 87,
-      "unresolved": 6,
+      "unresolved": 1,
       "internal": 0,
       "inherent": 24,
       "unavailable": 0
     },
     "Melee": {
       "total": 274,
-      "direct": 147,
+      "direct": 154,
       "craftableOnly": 119,
-      "unresolved": 8,
+      "unresolved": 1,
       "internal": 0,
       "inherent": 0,
       "unavailable": 0
@@ -230,9 +230,9 @@
     },
     "melee-dualsword": {
       "total": 20,
-      "direct": 13,
+      "direct": 14,
       "craftableOnly": 6,
-      "unresolved": 1,
+      "unresolved": 0,
       "internal": 0,
       "inherent": 0,
       "unavailable": 0
@@ -248,9 +248,9 @@
     },
     "melee-glaive": {
       "total": 12,
-      "direct": 6,
+      "direct": 7,
       "craftableOnly": 5,
-      "unresolved": 1,
+      "unresolved": 0,
       "internal": 0,
       "inherent": 0,
       "unavailable": 0
@@ -284,18 +284,18 @@
     },
     "melee-machete": {
       "total": 10,
-      "direct": 6,
+      "direct": 8,
       "craftableOnly": 2,
-      "unresolved": 2,
+      "unresolved": 0,
       "internal": 0,
       "inherent": 0,
       "unavailable": 0
     },
     "melee-nikana": {
       "total": 6,
-      "direct": 3,
+      "direct": 4,
       "craftableOnly": 2,
-      "unresolved": 1,
+      "unresolved": 0,
       "internal": 0,
       "inherent": 0,
       "unavailable": 0
@@ -401,9 +401,9 @@
     },
     "Misc": {
       "total": 1318,
-      "direct": 459,
+      "direct": 460,
       "craftableOnly": 118,
-      "unresolved": 470,
+      "unresolved": 469,
       "internal": 227,
       "inherent": 36,
       "unavailable": 8
@@ -491,27 +491,27 @@
     },
     "Pets": {
       "total": 67,
-      "direct": 17,
+      "direct": 18,
       "craftableOnly": 49,
-      "unresolved": 1,
+      "unresolved": 0,
       "internal": 0,
       "inherent": 0,
       "unavailable": 0
     },
     "primary": {
       "total": 194,
-      "direct": 125,
+      "direct": 132,
       "craftableOnly": 59,
-      "unresolved": 7,
+      "unresolved": 0,
       "internal": 0,
       "inherent": 3,
       "unavailable": 0
     },
     "Primary": {
       "total": 223,
-      "direct": 146,
+      "direct": 154,
       "craftableOnly": 69,
-      "unresolved": 8,
+      "unresolved": 0,
       "internal": 0,
       "inherent": 0,
       "unavailable": 0
@@ -527,9 +527,9 @@
     },
     "primary-rifle": {
       "total": 118,
-      "direct": 75,
+      "direct": 81,
       "craftableOnly": 37,
-      "unresolved": 6,
+      "unresolved": 0,
       "internal": 0,
       "inherent": 0,
       "unavailable": 0
@@ -545,9 +545,9 @@
     },
     "primary-sniper": {
       "total": 15,
-      "direct": 6,
+      "direct": 7,
       "craftableOnly": 7,
-      "unresolved": 1,
+      "unresolved": 0,
       "internal": 0,
       "inherent": 1,
       "unavailable": 0
@@ -581,36 +581,36 @@
     },
     "resource": {
       "total": 323,
-      "direct": 235,
+      "direct": 238,
       "craftableOnly": 39,
-      "unresolved": 43,
+      "unresolved": 40,
       "internal": 0,
       "inherent": 0,
       "unavailable": 6
     },
     "Resources": {
       "total": 257,
-      "direct": 187,
+      "direct": 200,
       "craftableOnly": 26,
-      "unresolved": 44,
+      "unresolved": 31,
       "internal": 0,
       "inherent": 0,
       "unavailable": 0
     },
     "secondary": {
       "total": 163,
-      "direct": 103,
+      "direct": 106,
       "craftableOnly": 48,
-      "unresolved": 4,
+      "unresolved": 1,
       "internal": 0,
       "inherent": 8,
       "unavailable": 0
     },
     "Secondary": {
       "total": 149,
-      "direct": 101,
+      "direct": 104,
       "craftableOnly": 44,
-      "unresolved": 4,
+      "unresolved": 1,
       "internal": 0,
       "inherent": 0,
       "unavailable": 0
@@ -689,9 +689,9 @@
     },
     "unique": {
       "total": 22,
-      "direct": 15,
+      "direct": 16,
       "craftableOnly": 6,
-      "unresolved": 1,
+      "unresolved": 0,
       "internal": 0,
       "inherent": 0,
       "unavailable": 0
@@ -716,9 +716,9 @@
     },
     "weapon": {
       "total": 662,
-      "direct": 407,
+      "direct": 422,
       "craftableOnly": 202,
-      "unresolved": 17,
+      "unresolved": 2,
       "internal": 0,
       "inherent": 36,
       "unavailable": 0
@@ -746,21 +746,21 @@
     "alert": 2,
     "circuit": 88,
     "clan": 214,
-    "enemy": 292,
-    "event": 56,
+    "enemy": 295,
+    "event": 63,
     "invasion": 36,
     "market": 604,
-    "mission": 654,
+    "mission": 662,
     "nightwave": 144,
-    "other": 464,
+    "other": 499,
     "quest": 90,
     "relic": 607,
-    "vendor": 1416
+    "vendor": 1436
   },
   "unresolvedByCause": {
     "blueprint-without-source": 1,
-    "legacy-source-without-exact-route": 459,
-    "no-source-evidence": 687,
+    "legacy-source-without-exact-route": 396,
+    "no-source-evidence": 677,
     "recipe-input-without-source": 3,
     "unclassified-blueprint": 40
   },
@@ -998,18 +998,6 @@
       "legacyHints": [
         "data:blueprint/unclassified"
       ]
-    },
-    {
-      "id": "items:/Lotus/Powersuits/Brysko/Hound/BryskoHoundSuit",
-      "name": "Laika",
-      "categories": [
-        "Pets"
-      ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": []
     },
     {
       "id": "items:/Lotus/Powersuits/Choir/ChoirEruptWeapon",
@@ -7765,51 +7753,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Gameplay/1999Wf/Resources/1999ResourceDefense",
-      "name": "Beating Heartstrings",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:1999/resources"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Gameplay/1999Wf/Resources/HexDogTagQuincy",
-      "name": "35mm Film",
-      "categories": [
-        "Resources",
-        "component"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:1999/resources"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Gameplay/1999Wf/Resources/HexDogTagUncommon",
-      "name": "Argon Burger Meal",
-      "categories": [
-        "Resources"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:1999/resources"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Gameplay/1999Wf/Resources/HexSyndicateDogTag",
       "name": "Hexsyndicatedogtag",
       "categories": [
@@ -7821,22 +7764,6 @@
       "usedInRecipe": false,
       "legacyHints": [
         "data:1999/resources"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Gameplay/Duviri/Resource/DuviriDragonDropItem",
-      "name": "Pathos Clamp",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:openworld/duviri"
       ]
     },
     {
@@ -7966,21 +7893,6 @@
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Gameplay/Eidolon/Resources/QuillsRareDogTag",
-      "name": "Flawless Sentient Core",
-      "categories": [
-        "Resources",
-        "component"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:eidolon/tridolon"
-      ]
     },
     {
       "id": "items:/Lotus/Types/Gameplay/Eidolon/Resources/QuillsUncommonDogTag",
@@ -8175,18 +8087,6 @@
       "name": "Eris Dermacrust",
       "categories": [
         "LevelKeys"
-      ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Gameplay/Events/RoadToTauEvent/RoadToTauEventResource",
-      "name": "Moonflesh",
-      "categories": [
-        "Misc"
       ],
       "cause": "unresolved",
       "rootCause": "no-source-evidence",
@@ -8446,21 +8346,6 @@
       "legacyHints": []
     },
     {
-      "id": "items:/Lotus/Types/Gameplay/JadeShadows/Resources/AscensionResourceItem",
-      "name": "Vestigial Motes",
-      "categories": [
-        "Resources",
-        "component"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:activity/ascension"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Gameplay/JadeShadows/Resources/BioplasmaItem",
       "name": "Bioplasma",
       "categories": [
@@ -8535,68 +8420,8 @@
       "legacyHints": []
     },
     {
-      "id": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxDogTagAce",
-      "name": "Fornax Alliance Ace Card",
-      "categories": [
-        "Resources"
-      ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": []
-    },
-    {
       "id": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxDogTagBase",
       "name": "Taufornaxdogtagbase",
-      "categories": [
-        "Resources"
-      ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxDogTagJack",
-      "name": "Fornax Alliance Jack Card",
-      "categories": [
-        "Resources"
-      ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxDogTagJoker",
-      "name": "Fornax Alliance Joker Card",
-      "categories": [
-        "Resources"
-      ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxDogTagKing",
-      "name": "Fornax Alliance King Card",
-      "categories": [
-        "Resources"
-      ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Gameplay/TauFornax/Resources/TauFornaxDogTagQueen",
-      "name": "Fornax Alliance Queen Card",
       "categories": [
         "Resources"
       ],
@@ -8646,20 +8471,6 @@
       "usedInRecipe": false,
       "legacyHints": [
         "data:openworld/fortuna/gathering"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Gameplay/Zariman/Resources/EntropicKuvaItem",
-      "name": "Entropic Kuva",
-      "categories": [
-        "Resources"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:openworld/zariman"
       ]
     },
     {
@@ -12339,22 +12150,6 @@
         "data:node/uranus/prospero-caches",
         "data:node/uranus/setebos-caches",
         "data:node/venus/ishtar-caches"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Items/MiscItems/RazorbackCipherPart",
-      "name": "Cryptographic Alu",
-      "categories": [
-        "Resources",
-        "component",
-        "resource"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:events/razorback-armada"
       ]
     },
     {
@@ -31065,51 +30860,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Recipes/Weapons/CrpBigSlashBlueprint",
-      "name": "Tenet Exec Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/tenet"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/CrpBriefcase2HKatanaBlueprint",
-      "name": "Tenet Livia Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/tenet"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/CrpHammerShieldBlueprint",
-      "name": "Tenet Agendus Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/tenet"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Recipes/Weapons/EventSnipetronBlueprint",
       "name": "Snipetron Blueprint",
       "categories": [
@@ -31165,321 +30915,6 @@
       "usedInRecipe": true,
       "legacyHints": [
         "data:market/credits"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/GrnHeavyGrenadeLauncherBlueprint",
-      "name": "Kuva Ayanga Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/GrnKuvaLichRifleWeaponBlueprint",
-      "name": "Kuva Chakkhurr Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/GrnKuvaLichScytheBlueprint",
-      "name": "Kuva Shildeg Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaBrakkBlueprint",
-      "name": "Kuva Brakk Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaDrakgoonBlueprint",
-      "name": "Kuva Drakgoon Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaGhoulSawBlueprint",
-      "name": "Kuva Ghoulsaw Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaGrattlerBlueprint",
-      "name": "Kuva Grattler Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaGrnBowBlueprint",
-      "name": "Kuva Bramma Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaHekBlueprint",
-      "name": "Kuva Hek Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaHindBlueprint",
-      "name": "Kuva Hind Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaKarakBlueprint",
-      "name": "Kuva Karak Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaKohmBlueprint",
-      "name": "Kuva Kohm Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaKrakenBlueprint",
-      "name": "Kuva Kraken Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaNukorBlueprint",
-      "name": "Kuva Nukor Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaOgrisBlueprint",
-      "name": "Kuva Ogris Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaQuartakkBlueprint",
-      "name": "Kuva Quartakk Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaSeerBlueprint",
-      "name": "Kuva Seer Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaSobekBlueprint",
-      "name": "Kuva Sobek Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaStubbaBlueprint",
-      "name": "Kuva Twin Stubbas Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaTonkorBlueprint",
-      "name": "Kuva Tonkor Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/kuva"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/KuvaWeapons/KuvaZarrBlueprint",
-      "name": "Kuva Zarr Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/kuva"
       ]
     },
     {
@@ -31550,201 +30985,6 @@
       "usedInRecipe": true,
       "legacyHints": [
         "data:market/credits"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEArcaPlasmorBlueprint",
-      "name": "Tenet Arca Plasmor Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/tenet"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBECycronBlueprint",
-      "name": "Tenet Cycron Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/tenet"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEDetronBlueprint",
-      "name": "Tenet Detron Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/tenet"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEFerroxBlueprint",
-      "name": "Tenet Ferrox Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/tenet"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEFluxRifleBlueprint",
-      "name": "Tenet Flux Rifle Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/tenet"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEGlaxionBlueprint",
-      "name": "Tenet Glaxion Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/tenet"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEPlinxBlueprint",
-      "name": "Tenet Plinx Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/tenet"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBEQuantaBlueprint",
-      "name": "Tenet Quanta Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/tenet"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBETetraBlueprint",
-      "name": "Tenet Tetra Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/tenet"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBriefcaseAkimboPistolBlueprint",
-      "name": "Tenet Diplos Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/tenet"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBriefcaseLauncherBlueprint",
-      "name": "Tenet Envoy Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/tenet"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpBriefcaseScytheBlueprint",
-      "name": "Tenet Grigori Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/tenet"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/LawyerWeapons/CrpIgniterPistolBlueprint",
-      "name": "Tenet Spirex Blueprint",
-      "categories": [
-        "Components",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:lich/tenet"
       ]
     },
     {
@@ -33227,51 +32467,6 @@
       "usedInRecipe": true,
       "legacyHints": [
         "data:drop:node:uranus:scorias-angel"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/PaxDuviricusShotgunBarrel",
-      "name": "Rauta Barrel",
-      "categories": [
-        "Components",
-        "component"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:openworld/duviri"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/PaxDuviricusShotgunReceiver",
-      "name": "Rauta Receiver",
-      "categories": [
-        "Components",
-        "component"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:openworld/duviri"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/PaxDuviricusShotgunStock",
-      "name": "Rauta Stock",
-      "categories": [
-        "Components",
-        "component"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": true,
-      "legacyHints": [
-        "data:openworld/duviri"
       ]
     },
     {
@@ -38506,76 +37701,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Weapons/ClanTech/Energy/VandalElectroProd",
-      "name": "Prova Vandal",
-      "categories": [
-        "Melee",
-        "melee",
-        "melee-machete",
-        "weapon"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:dojo/energy-lab",
-        "data:variants/vandal"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Corpus/LongGuns/CrpBFG/Vandal/VandalCrpBFG",
-      "name": "Opticor Vandal",
-      "categories": [
-        "Primary",
-        "primary",
-        "primary-rifle",
-        "unique",
-        "weapon"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:variants/vandal"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Corpus/LongGuns/CrpFreezeRay/Vandal/CrpFreezeRayVandalRifle",
-      "name": "Glaxion Vandal",
-      "categories": [
-        "Primary",
-        "primary",
-        "primary-rifle",
-        "weapon"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:variants/vandal"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Corpus/LongGuns/CrpShockRifle/QuantaVandal",
-      "name": "Quanta Vandal",
-      "categories": [
-        "Primary",
-        "primary",
-        "primary-rifle",
-        "weapon"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:variants/vandal"
-      ]
-    },
-    {
       "id": "items:/Lotus/Weapons/Corpus/LongGuns/GrenadeLauncher/CarminePenta",
       "name": "Carmine Penta",
       "categories": [
@@ -38591,23 +37716,6 @@
       "usedInRecipe": false,
       "legacyHints": [
         "data:crafting"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Corpus/LongGuns/Machinegun/SupraVandal",
-      "name": "Supra Vandal",
-      "categories": [
-        "Primary",
-        "primary",
-        "primary-rifle",
-        "weapon"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:variants/vandal"
       ]
     },
     {
@@ -39632,40 +38740,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Weapons/Grineer/LongGuns/GrineerSniperRifle/VulkarWraith",
-      "name": "Vulkar Wraith",
-      "categories": [
-        "Primary",
-        "primary",
-        "primary-sniper",
-        "weapon"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:variants/wraith"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Grineer/LongGuns/GrnOrokinRifle/GrnOrokinRifleWeapon",
-      "name": "Gotva Prime",
-      "categories": [
-        "Primary",
-        "primary",
-        "primary-rifle",
-        "weapon"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:variants/prime"
-      ]
-    },
-    {
       "id": "items:/Lotus/Weapons/Grineer/LongGuns/WraithGorgon/WraithGorgon",
       "name": "Gorgon Wraith",
       "categories": [
@@ -39716,40 +38790,6 @@
         "data:crafting",
         "data:drop:3af9940f6d",
         "data:market/platinum"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Grineer/Melee/GrineerMachetteAndCleaver/WraithMacheteWeapon",
-      "name": "Machete Wraith",
-      "categories": [
-        "Melee",
-        "melee",
-        "melee-machete",
-        "weapon"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:variants/wraith"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Grineer/Melee/GrnBoomerang/HalikarWraithWeapon",
-      "name": "Halikar Wraith",
-      "categories": [
-        "Melee",
-        "melee",
-        "melee-glaive",
-        "weapon"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:variants/wraith"
       ]
     },
     {
@@ -39852,22 +38892,6 @@
       "usedInRecipe": false,
       "legacyHints": [
         "data:crafting"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Grineer/Pistols/WraithSingleViper/WraithSingleViper",
-      "name": "Viper Wraith",
-      "categories": [
-        "Secondary",
-        "secondary",
-        "weapon"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:variants/wraith"
       ]
     },
     {
@@ -41027,18 +40051,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Weapons/Sentients/SentOctaMiniGun/SentOctaMiniGun",
-      "name": "Haalvu",
-      "categories": [
-        "Primary"
-      ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": []
-    },
-    {
       "id": "items:/Lotus/Weapons/Sentients/SentRifleNewWar/SentRifleNewWarGun",
       "name": "Basmu",
       "categories": [
@@ -41679,18 +40691,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Weapons/Tenno/Bayonet/TnBayonetMeleeWeapon",
-      "name": "Vinquibus (Melee)",
-      "categories": [
-        "Melee"
-      ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": []
-    },
-    {
       "id": "items:/Lotus/Weapons/Tenno/Bows/DuelistBow/DuelistBow",
       "name": "Nunchasa",
       "categories": [
@@ -41787,23 +40787,6 @@
       "usedInRecipe": false,
       "legacyHints": [
         "data:crafting"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Tenno/LongGuns/DexTheThird/DexTheThird",
-      "name": "Dex Sybaris",
-      "categories": [
-        "Primary",
-        "primary",
-        "primary-rifle",
-        "weapon"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:events/anniversary"
       ]
     },
     {
@@ -42976,23 +41959,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Weapons/Tenno/Melee/Swords/DexTheSecond/DexTheSecond",
-      "name": "Dex Dakra",
-      "categories": [
-        "Melee",
-        "melee",
-        "melee-dualsword",
-        "weapon"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:events/anniversary"
-      ]
-    },
-    {
       "id": "items:/Lotus/Weapons/Tenno/Melee/Swords/HeatSword/HeatLongSword",
       "name": "Heat Sword",
       "categories": [
@@ -43024,23 +41990,6 @@
       "usedInRecipe": false,
       "legacyHints": [
         "data:crafting"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Tenno/Melee/Swords/KatanaAndWakizashi/Dex2023Nikana/Dex2023Nikana",
-      "name": "Dex Nikana",
-      "categories": [
-        "Melee",
-        "melee",
-        "melee-nikana",
-        "weapon"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:events/anniversary"
       ]
     },
     {
@@ -43297,18 +42246,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Weapons/Tenno/Melee/Swords/PrimeWar/PrimeWarWeapon",
-      "name": "War Prime",
-      "categories": [
-        "Melee"
-      ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": []
-    },
-    {
       "id": "items:/Lotus/Weapons/Tenno/Melee/Swords/StalkerMios/OperationsLacera",
       "name": "Ceti Lacera",
       "categories": [
@@ -43540,38 +42477,6 @@
       "usedInRecipe": false,
       "legacyHints": [
         "data:crafting"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Tenno/Pistols/ConclaveLeverPistol/ConclaveLeverPistol",
-      "name": "Zylok",
-      "categories": [
-        "Secondary",
-        "secondary",
-        "weapon"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:conclave"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Weapons/Tenno/Pistols/DexFuris/DexFuris",
-      "name": "Dex Furis",
-      "categories": [
-        "Secondary",
-        "secondary",
-        "weapon"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:events/anniversary"
       ]
     },
     {

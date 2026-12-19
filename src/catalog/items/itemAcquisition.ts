@@ -117,6 +117,29 @@ function canonicalSourceId(sourceId: string): string {
     return canonicalizeVendorSourceId(sourceId);
 }
 
+function alternatePrefixCatalogId(id: string): string | null {
+    if (id.startsWith("items:")) return `mods:${id.slice("items:".length)}`;
+    if (id.startsWith("mods:")) return `items:${id.slice("mods:".length)}`;
+    return null;
+}
+
+function hasCatalogAcquisition(canonicalId: string, requestedId: string): boolean {
+    return Boolean(ACQUISITION_BY_CATALOG_ID[canonicalId]
+        || routeIndex.byCatalogId[canonicalId]
+        || routeIndex.byCatalogId[requestedId]
+        || getSyndicateAcquisitionRoutes(canonicalId).length);
+}
+
+/** Resolve aliases and the parallel items:/mods: namespace used by WFCD exports. */
+export function resolveAcquisitionCatalogId(requested: string): string {
+    const canonical = getCanonicalCatalogId(routeIndex.canonicalByCatalogId?.[requested] ?? requested);
+    if (hasCatalogAcquisition(canonical, requested)) return canonical;
+    const alternate = alternatePrefixCatalogId(requested);
+    if (!alternate) return canonical;
+    const alternateCanonical = getCanonicalCatalogId(routeIndex.canonicalByCatalogId?.[alternate] ?? alternate);
+    return hasCatalogAcquisition(alternateCanonical, alternate) ? alternateCanonical : canonical;
+}
+
 function normalizeAcquisitionRoute(route: AcquisitionRoute): AcquisitionRoute {
     const sourceId = canonicalSourceId(route.sourceId);
     return sourceId === route.sourceId ? route : { ...route, sourceId, context: { ...route.context, vendorId: route.context.vendorId ? canonicalSourceId(route.context.vendorId) : undefined } };
@@ -169,7 +192,7 @@ function synthesizeVendorRoute(catalogId: string, route: SyndicateAcquisitionRou
 
 export function getAcquisitionByCatalogId(catalogId: CatalogId): AcquisitionDef | null {
     const requested = String(catalogId);
-    const canonical = getCanonicalCatalogId(routeIndex.canonicalByCatalogId?.[requested] ?? requested);
+    const canonical = resolveAcquisitionCatalogId(requested);
     const existing = ACQUISITION_BY_CATALOG_ID[canonical] ?? ACQUISITION_BY_CATALOG_ID[requested];
     const sources = normalizeSources([...(existing?.sources ?? []).map(canonicalSourceId), ...getSyndicateAcquisitionRoutes(canonical).map(route => canonicalSourceId(route.sourceId))]);
     return sources.length ? { sources, routes: existing?.routes ?? [] } : null;
@@ -177,8 +200,8 @@ export function getAcquisitionByCatalogId(catalogId: CatalogId): AcquisitionDef 
 
 export async function getAcquisitionRoutesByCatalogId(catalogId: CatalogId): Promise<readonly AcquisitionRoute[]> {
     const requested = String(catalogId);
-    const canonical = getCanonicalCatalogId(routeIndex.canonicalByCatalogId?.[requested] ?? requested);
-    const hasBucketRoutes = Boolean(ACQUISITION_BY_CATALOG_ID[canonical] || routeIndex.byCatalogId[requested]);
+    const canonical = resolveAcquisitionCatalogId(requested);
+    const hasBucketRoutes = Boolean(ACQUISITION_BY_CATALOG_ID[canonical] || routeIndex.byCatalogId[canonical] || routeIndex.byCatalogId[requested]);
     const bucketRoutes = hasBucketRoutes ? await loadAcquisitionBucket(acquisitionBucketForId(canonical)) : null;
     const normalizedRoutes = (bucketRoutes?.get(canonical) ?? []).map(normalizeAcquisitionRoute);
     const representedSources = new Set(normalizedRoutes.map((route) => canonicalSourceId(route.sourceId)));
