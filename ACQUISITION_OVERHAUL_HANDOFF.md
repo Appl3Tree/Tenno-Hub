@@ -116,3 +116,22 @@ The recorded bounded retry command is in `ACQUISITION_OVERHAUL_VALIDATION.md`. I
 - `scripts/data/acquisition-overhaul/` contains the machine-readable queues, reviews, certifications, migrations, crosswalks, metrics and regression records.
 - Update these records with each meaningful batch. Keep the exact next ID or source, blockers and commands. Commit regularly and push the feature branch. Keep the draft PR honest about incomplete gates.
 - Before final delivery, regenerate from clean approved inputs, independently audit the whole corpus and source families, run all applicable tests and validators, review actual UI flows and performance, and document rollback. Include final metrics and open evidence limitations in the PR. Ask for explicit release approval. Never merge or deploy without it.
+
+## Moving to another computer
+
+The acquisition worktree is clean and its tracked files are published on the feature branch in PR #483. All acquisition research ledgers, generated snapshots, source inputs and handoff documents are tracked. No ignored files were found under external, scripts/data or public/data in that worktree. Node dependencies and local build outputs are recreated on the new computer.
+
+~~~powershell
+git clone --branch codex/acquisition-data-overhaul-current-main https://github.com/Appl3Tree/Tenno-Hub.git Tenno-Hub
+Set-Location Tenno-Hub
+npm ci
+git status --short --branch
+npx tsx scripts/buildAcquisitionSemanticReview.ts --check
+npx tsx scripts/reportAcquisitionProgress.ts --check
+~~~
+
+Use the new checkout path on the new computer. No access to the old Windows worktree path is required. Read the continuation prompt above. Fetch main and inspect PR #483 before integrating upstream changes.
+
+The original account-integration checkout is separate. It had 208 modified and 748 untracked files. Of the untracked files, 634 are already tracked in the acquisition branch and 114 are absent there. These additional files belong mostly to separate account and syndicate work. They have not been merged into this acquisition branch.
+
+A local, unvalidated account snapshot branch named codex/account-api-workspace-handoff was prepared without modifying the original checkout. It excludes private profiling and account synchronization metadata. Publication of that separate snapshot was rejected by automatic approval review because the remaining workspace content may contain sensitive information and the destination was not verified for it. It is not available from GitHub. Review the separate workspace and its data permissions before transferring it. Keep private files in an approved secure channel.
