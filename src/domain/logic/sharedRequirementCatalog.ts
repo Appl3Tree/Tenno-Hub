@@ -1,6 +1,8 @@
 import { FACTION_INITIATIONS, FACTION_OFFER_RANK_IDS } from "../catalog/syndicates/factionAugmentRanks";
 import { getRelicRefinementInputOptions, VOID_TRACES_ID } from "../items/relicRefinementInputs";
 import { canonicalizeCatalogCounts, getCanonicalCatalogId } from "../catalog/catalogIdentity";
+import { getSyndicateAcquisitionRoutes, getSyndicateSourcePrerequisites, evaluateSyndicateAcquisitionRoute } from "../syndicates/vendorAcquisition";
+import type { SyndicateState } from "../types";
 import acquisitionRouteSourcesJson from "../../data/_generated/acquisition-route-sources.v2.auto.json";
 import routeAccessJson from "../../data/_generated/farming-route-access.v2.auto.json";
 import { getRelicInventoryIds } from "../items/relicInventory";
@@ -57,6 +59,7 @@ export type SharedCatalogPlanArgs = {
     maxDepth?: number;
     maxWork?: number;
     vaultTrader?: VaultTrader | null;
+    syndicates?: Record<string, SyndicateState>;
 };
 
 type CatalogRecipeIndex = {
@@ -96,6 +99,7 @@ function sourceOptionsForCatalogId(
     vaultTrader?: VaultTrader | null,
     counts: Record<string, number> = {},
     accessCache = new Map<string, Pick<RequirementAcquisitionOption, "state" | "availability" | "missingPrereqs" | "unconfirmedPrereqs">>(),
+    syndicates?: Record<string, SyndicateState>,
 ): { options: RequirementAcquisitionOption[]; hiddenBySpoiler: boolean } {
     if (!canShowFarmingCatalogItem(catalogId, explicitCompletedPrereqs, spoilerProtection)) {
         return { options: [], hiddenBySpoiler: true };
@@ -104,7 +108,8 @@ function sourceOptionsForCatalogId(
     const publicSourceIds = Array.isArray(sourceIndexes)
         ? sourceIndexes.map((value) => typeof value === "number" ? ROUTE_SOURCE_POOL[value] : null).filter((value): value is string => Boolean(value))
         : [];
-    const sourceIds = [...new Set(publicSourceIds)];
+    const vendorRoutes = getSyndicateAcquisitionRoutes(catalogId);
+    const sourceIds = [...new Set([...publicSourceIds, ...vendorRoutes.map(route => route.sourceId)])];
     const output: RequirementAcquisitionOption[] = [];
     let spoilerHiddenSourceCount = 0;
     let nonSpoilerSourceCount = 0;
@@ -130,7 +135,8 @@ function sourceOptionsForCatalogId(
             const knownWindows = scoped.map((row) => row.availability).filter((value) => value !== "unknown");
             const restricted = scoped.length > 0 && scoped.every((row) => row.availability === scoped[0]!.availability)
                 && ["retired", "currently-inaccessible", "event-limited"].includes(scoped[0]!.availability) ? scoped[0]!.availability : null;
-            const availability = restricted ?? (globalAvailability !== "unknown" ? globalAvailability
+            const vendorRoute = vendorRoutes.find(route => route.sourceId === sourceId);
+            const availability = vendorRoute ? (vendorRoute.rotating ? "rotational" as const : "permanent" as const) : restricted ?? (globalAvailability !== "unknown" ? globalAvailability
                 : knownWindows.includes("permanent") ? "permanent"
                 : knownWindows.length && knownWindows.every((value) => value === knownWindows[0]) ? knownWindows[0]!
                 : "unknown");
@@ -140,6 +146,14 @@ function sourceOptionsForCatalogId(
             const ownedRelic = relicIds.some((id) => (counts[id] ?? 0) > 0) ? true
                 : relicIds.length && relicIds.every((id) => Object.prototype.hasOwnProperty.call(counts, id)) ? false : undefined;
             let state: RequirementAcquisitionOption["state"] = access.state;
+            const vendor = vendorRoute;
+            if (vendor) {
+                const prereq = getSyndicateSourcePrerequisites(catalogId, sourceId, completedPrereqs);
+                const rank = evaluateSyndicateAcquisitionRoute(vendor, syndicates ?? {}, { counts }, catalogId).rank;
+                missingPrereqs.push(...prereq.missing);
+                state = !prereq.accessible && !prereq.unknown || rank === "locked" ? "progression-locked"
+                    : prereq.unknown || rank === "unknown" ? "unknown" : "available";
+            }
             if (relic && relic[1]?.toLowerCase() !== "requiem"
                 && (ownedRelic || availability === "permanent" || availability === "vaulted" || isActiveRelicOffer(sourceId, vaultTrader))) {
                 const segment = completedPrereqs[PR.JUNCTION_EARTH_MARS];
@@ -248,7 +262,7 @@ function buildSharedRequirementInput(args: SharedCatalogPlanArgs): SharedRequire
         const record = FULL_CATALOG.recordsById[itemId as CatalogId];
         const isInternal = internalRecordIds.has(itemId) || isInternalFarmingRecord(itemId, record?.displayName) || isInherentFarmingRecord(itemId)
             || isMissionLaunchDescriptor(itemId, record?.categories ?? []);
-        const sourceResolution = sourceOptionsForCatalogId(itemId, args.completedPrereqs, explicitCompletedPrereqs, spoilerProtection, args.vaultTrader, args.inventory.counts, accessCache);
+        const sourceResolution = sourceOptionsForCatalogId(itemId, args.completedPrereqs, explicitCompletedPrereqs, spoilerProtection, args.vaultTrader, args.inventory.counts, accessCache, args.syndicates);
         items[itemId] = {
             itemId,
             name: sourceResolution.hiddenBySpoiler ? "Spoiler-protected item" : catalogItemName(itemId),

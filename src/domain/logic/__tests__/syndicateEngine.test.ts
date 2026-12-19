@@ -8,6 +8,11 @@ vi.mock("../../catalog/syndicates/syndicateVendorCatalog", () => ({
             name: "Steel Meridian",
             rankUps: [
                 {
+                    rank: 0,
+                    minimumStanding: 0,
+                    costs: [{ kind: "credits", amount: 50_000 }],
+                },
+                {
                     rank: 1,
                     minimumStanding: 1_000,
                     costs: [
@@ -31,6 +36,12 @@ vi.mock("../../catalog/syndicates/syndicateVendorCatalog", () => ({
                         { kind: "standing", amount: 15_000 },
                         { kind: "credits", amount: 20_000 },
                     ],
+                },
+                {
+                    rank: 4,
+                    minimumStanding: 20_000,
+                    costs: [],
+                    incomplete: true,
                 },
             ],
         },
@@ -187,6 +198,17 @@ describe("calculateStandingNeeded", () => {
             targetRank: 1,
         });
         expect(result?.requiresNegativeRecovery).toBe(true);
+    });
+
+    it("declines to estimate through incomplete or missing rank requirements", () => {
+        for (const targetRank of [4, 5]) {
+            expect(calculateStandingNeeded({
+                syndicateId: "syn:steel-meridian",
+                currentRank: 3,
+                currentStanding: 0,
+                targetRank,
+            })).toBeNull();
+        }
     });
 
     it("does not set requiresNegativeRecovery when currentRank >= 0", () => {

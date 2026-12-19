@@ -87,7 +87,7 @@ export const ARBITERS_OF_HEXIS_VENDOR_ENTRY: SyndicateVendorEntry = {
     offerings: [
         // Rank 1: Principled
         { name: "Arbiter Of Hexis Sigil", rankRequired: 1, costs: [{ kind: "standing", amount: 1_000 }] },
-        { name: "5x Corrupted Lancer Specter", rankRequired: 1, costs: [{ kind: "standing", amount: 2_500 }] },
+        { name: "5x Corrupted Lancer Specter", quantityGranted: 5, repeatable: true, rankRequired: 1, costs: [{ kind: "standing", amount: 2_500 }] },
         { name: "Guiding Path Sigil", rankRequired: 1, costs: [{ kind: "standing", amount: 2_500 }] },
         { name: "Bending Will Sigil", rankRequired: 1, costs: [{ kind: "standing", amount: 5_000 }] },
         { name: "Discipline Sigil", rankRequired: 1, costs: [{ kind: "standing", amount: 7_500 }] },

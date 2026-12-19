@@ -288,8 +288,17 @@ export const FACTION_DAMAGE_TYPE_MODIFIERS: Readonly<
     anarchs: { impact: 0.5, electricity: 0.5, radiation: -0.5 },
 });
 
+const FACTION_DAMAGE_TYPE_LOOKUP_CACHE = new Map<string, Partial<Record<DamageType, number>> | null>();
+
 export function factionDamageTypeModifier(faction: string, damageType: DamageType): number {
-    return FACTION_DAMAGE_TYPE_MODIFIERS[faction.trim().toLowerCase()]?.[damageType] ?? 0;
+    let table = FACTION_DAMAGE_TYPE_LOOKUP_CACHE.get(faction);
+    if (table === undefined) {
+        table = FACTION_DAMAGE_TYPE_MODIFIERS[faction.trim().toLowerCase()] ?? null;
+        if (FACTION_DAMAGE_TYPE_LOOKUP_CACHE.size < 64) {
+            FACTION_DAMAGE_TYPE_LOOKUP_CACHE.set(faction, table);
+        }
+    }
+    return table?.[damageType] ?? 0;
 }
 
 // Only absorb floating-point arithmetic noise at an integer boundary.

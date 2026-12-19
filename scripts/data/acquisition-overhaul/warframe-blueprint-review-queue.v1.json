@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "recipeSha256": "88396a22a89392703fef4cfb0a42bdc6332cc75dfa24cb066e7e6e285db3a5da",
-  "warframeSha256": "6dfb6151677eb5181b1ece89f818beb0fd2b666121009458de513b50820ce224",
+  "recipeSha256": "133fd4b890cd11ffc22a674ce309adbe139207720c4d2343ab7a252aa9e9c781",
+  "warframeSha256": "a23497f71dd33c2a34425f2f7ed9d330cfb2376c59ff8284efeec3036313bb94",
   "total": 66,
-  "certified": 62,
+  "certified": 66,
   "entries": [
     {
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/AshBlueprint",
@@ -347,11 +347,12 @@
       "name": "Koumei Blueprint",
       "result": "/Lotus/Powersuits/Koumei/Koumei",
       "excludedFromMarket": true,
-      "certified": false,
+      "certified": true,
       "sourceIds": [
-        "data:node/earth/sayas-visions"
+        "data:node/earth/sayas-visions",
+        "data:vendor/cetus/koumei-shrine"
       ],
-      "routeCount": 1
+      "routeCount": 2
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/PaxDuviricusBlueprint",
@@ -654,7 +655,7 @@
       "name": "Sirius & Orion Blueprint",
       "result": "/Lotus/Powersuits/SiriusOrion/SiriusSuit",
       "excludedFromMarket": true,
-      "certified": false,
+      "certified": true,
       "sourceIds": [
         "data:node/uranus/scorias-angel",
         "data:node/uranus/the-kuva-wytch",
@@ -679,11 +680,12 @@
       "name": "Temple Blueprint",
       "result": "/Lotus/Powersuits/Temple/Temple",
       "excludedFromMarket": true,
-      "certified": false,
+      "certified": true,
       "sourceIds": [
-        "data:node/hollvania/solstice-square"
+        "data:node/hollvania/solstice-square",
+        "data:vendor/hollvania/flare"
       ],
-      "routeCount": 3
+      "routeCount": 4
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/FairyBlueprint",
@@ -716,9 +718,12 @@
       "name": "Uriel Blueprint",
       "result": "/Lotus/Powersuits/DemonFrame/DemonFrame",
       "excludedFromMarket": true,
-      "certified": false,
-      "sourceIds": [],
-      "routeCount": 0
+      "certified": true,
+      "sourceIds": [
+        "data:quest/the-old-peace",
+        "data:vendor/roathe/la-cathedrale"
+      ],
+      "routeCount": 2
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerBlueprint",

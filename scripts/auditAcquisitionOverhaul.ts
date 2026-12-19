@@ -1,5 +1,9 @@
 import { auditSimarisVendorAliases, readSimarisVendorAliasCrosswalk } from "./lib/reconcileSimarisVendorAliases";
 import { auditOraxiaBlueprints } from "./lib/oraxiaBlueprints";
+import { auditKoumeiBlueprints } from "./lib/koumeiBlueprints";
+import { auditSiriusOrionBlueprints } from "./lib/siriusOrionBlueprints";
+import { auditTempleBlueprints } from "./lib/templeBlueprints";
+import { auditUrielBlueprints } from "./lib/urielBlueprints";
 import { auditNokkoBlueprints } from "./lib/nokkoBlueprints";
 import { auditNarinBlueprints } from "./lib/narinBlueprints";
 import { auditLavosBlueprints } from "./lib/lavosBlueprints";
@@ -195,7 +199,7 @@ if (candidate) {
     auditMarketBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"));
     const operational = routes.filter(r => r.sourceId === OPERATIONAL_SUPPLY_SOURCE
         && r.evidence.some(e => e.dataset === "Warframe Wiki: Operational Supply"));
-    if (operational.length !== 36 || operational.some(r => r.quantityMin !== 1 || r.quantityMax !== 1
+    if (operational.length !== 37 || operational.some(r => r.quantityMin !== 1 || r.quantityMax !== 1
         || r.costsDisposition !== "known" || r.costs.length !== 2 || r.costs[0]?.currencyId !== "currency:standing/operational-supply"
         || r.costs[1]?.currencyId !== "currency:credits" || classifyRouteAvailability(r) !== "event-limited"
         || r.availability !== "unknown" || !r.context.vendorId?.includes("nakak")))
@@ -774,6 +778,11 @@ if (candidate) {
         await readFile("external/warframe-public-export-plus/raw/ExportWarframes.json"));
     auditSimarisVendorAliases(routes, readSimarisVendorAliasCrosswalk());
     auditOraxiaBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"), official.rows, official.sha256);
+    const finalWarframeRecipes = await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json");
+    auditKoumeiBlueprints(routes, finalWarframeRecipes, official.rows, official.sha256);
+    auditSiriusOrionBlueprints(routes, finalWarframeRecipes, official.rows, official.sha256);
+    auditTempleBlueprints(routes, finalWarframeRecipes, official.rows, official.sha256);
+    auditUrielBlueprints(routes, finalWarframeRecipes, official.rows, official.sha256);
     auditNokkoBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"), official.rows, official.sha256);
     auditNarinBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"), official.rows, official.sha256);
     auditLavosBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"));
@@ -1311,6 +1320,18 @@ const dagathMarketMigration = candidate ? JSON.parse(await readFile("scripts/dat
     migrations: Array<{previousRoutes: AcquisitionRoute[]; previousReview?: {key: string; fingerprint: string}; current: Array<{key: string; fingerprint: string}>}> } : null;
 const dagathMarketByKey = new Map((dagathMarketMigration?.migrations ?? []).flatMap(m => m.previousReview
     ? m.current.map(c => [c.key, {from: m.previousReview!.fingerprint, to: c.fingerprint}] as const) : []));
+const dec18MainReconcile = candidate ? JSON.parse(await readFile("scripts/data/acquisition-overhaul/dec18-main-reconcile-migration.v1.json", "utf8")) as {
+    schemaVersion: number; reason: string; previousAllSha256: string; currentAllSha256: string;
+    previousAllUrl: string; currentAllUrl: string; previousDropUrl: string; currentDropUrl: string;
+    previousRecipesSha256: string; currentRecipesSha256: string;
+    migrations: Array<{ key: string; scope: string; from: string; to: string }>;
+    certificationMigrations: Array<{ itemId: string; from: string; to: string }>;
+} : null;
+const dec18ReconcileByKey = new Map((dec18MainReconcile?.migrations ?? []).map(m => [m.key, m]));
+function followDec18Reconcile(key: string, fingerprint: string): string {
+    const entry = dec18ReconcileByKey.get(key);
+    return entry?.from === fingerprint ? entry.to : fingerprint;
+}
 function followMarketRefresh(key: string, fingerprint: string): string {
     const migration = marketRefreshByKey.get(key);
     const refreshed = migration?.from === fingerprint ? migration.to : fingerprint;
@@ -1321,7 +1342,8 @@ function followMarketRefresh(key: string, fingerprint: string): string {
     const frame = frameBlueprintByKey.get(key);
     const framed = frame?.from === corrected ? frame.to : corrected;
     const dagath = dagathMarketByKey.get(key);
-    return dagath?.from === framed ? dagath.to : framed;
+    const dagathed = dagath?.from === framed ? dagath.to : framed;
+    return followDec18Reconcile(key, dagathed);
 }
 const reviewKeys = new Set<string>();
 for (const review of reviews.reviews) {
@@ -1365,7 +1387,7 @@ for (const review of reviews.reviews) {
             || routes.some(route => route.rewardItemId === review.itemId)))
         throw new Error("Recheck excluded rare resource blueprint: " + review.itemId);
     if (review.previousSourceFingerprint && (review.scope !== "landing-craft-drop"
-        || review.previousSourceFingerprint !== "4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb"
+        || !["4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb", "f4bcb6c2268e899860c659d8d417fd03100a5a5db037ff63fe737adc0ef3840e"].includes(review.previousSourceFingerprint)
         || !review.sourceRefreshReason)) throw new Error("Invalid source refresh lineage: " + review.key);
     if (review.scope === "landing-craft-drop") {
         const entry = landingCraftIndex.get(String(review.fields?.identity ?? "").toLowerCase());
@@ -1397,10 +1419,11 @@ if (candidate) {
             priorReview: { key: string; fingerprint: string; scope: string }; priorRoutes: typeof routes }> };
     const entry = migration.migrations[0];
     const review = reviews.reviews.find((r: { key: string }) => r.key === entry?.key);
+    const cipherExpected = entry ? followDec18Reconcile(entry.key, entry.to) : "";
     if (migration.schemaVersion !== 1 || !migration.reason || migration.migrations.length !== 1 || !entry
         || entry.priorReview.key !== entry.key || entry.priorReview.fingerprint !== entry.from
         || researchFingerprint(entry.priorRoutes) !== entry.from || entry.from === entry.to
-        || researchFingerprint(routeFacts.get(entry.key)) !== entry.to || review?.fingerprint !== entry.to
+        || researchFingerprint(routeFacts.get(entry.key)) !== cipherExpected || review?.fingerprint !== cipherExpected
         || review.scope !== entry.priorReview.scope)
         throw new Error("Stale Cipher research review migration.");
 }
@@ -1584,18 +1607,33 @@ if (candidate) {
 }
 if (candidate) {
     const migration = marketRefresh!;
-
+    const dec18 = dec18MainReconcile!;
+    const currentAllSha = hashText(await readFile("external/warframe-items/raw/All.json"));
+    const currentRecipesSha = hashText(await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"));
     const byKey = new Map(reviews.reviews.map((review: {key: string; fingerprint?: string}) => [review.key, review.fingerprint]));
     const hex = (value: string) => /^[a-f0-9]{64}$/.test(value);
+    if (dec18.schemaVersion !== 1 || !dec18.reason
+        || dec18.previousAllSha256 !== migration.currentSourceSha256
+        || dec18.currentAllSha256 !== currentAllSha
+        || dec18.currentRecipesSha256 !== currentRecipesSha
+        || !dec18.migrations.length || new Set(dec18.migrations.map(m => m.key)).size !== dec18.migrations.length)
+        throw new Error("Invalid Dec 18 main reconcile migration.");
+    for (const entry of dec18.migrations) {
+        if (!hex(entry.from) || !hex(entry.to) || entry.from === entry.to || byKey.get(entry.key) !== entry.to)
+            throw new Error("Stale Dec 18 reconcile entry: " + entry.key);
+    }
     if (migration.schemaVersion !== 1 || !migration.reason
-        || migration.currentSourceSha256 !== hash(await readFile("external/warframe-items/raw/All.json")) || !hex(migration.previousSourceSha256)
+        || migration.currentSourceSha256 !== dec18.previousAllSha256 || !hex(migration.previousSourceSha256)
         || migration.migrations.length !== 336 || new Set(migration.migrations.map(m => m.key)).size !== 336)
         throw new Error("Invalid Market source refresh migration.");
     for (const entry of migration.migrations) {
         const dagath = dagathMarketMigration?.migrations.find(m => m.previousReview?.key === entry.key
             && m.previousReview.fingerprint === entry.to);
-        const facts = (dagath ? dagath.previousRoutes.filter(r => r.rewardItemId + "|" + r.sourceId === entry.key)
+        const rawFacts = (dagath ? dagath.previousRoutes.filter(r => r.rewardItemId + "|" + r.sourceId === entry.key)
             : routeFacts.get(entry.key)) as AcquisitionRoute[] | undefined;
+        const facts = dagath ? rawFacts : rawFacts?.map(route => ({ ...route, evidence: route.evidence.map(e =>
+            e.dataset === "WFCD: Market item prices" && e.recordKey === dec18.currentAllSha256 && e.sourceUrl === dec18.currentAllUrl
+                ? { ...e, recordKey: dec18.previousAllSha256, sourceUrl: dec18.previousAllUrl } : e) }));
         if (!facts || !hex(entry.from) || !hex(entry.to) || entry.from === entry.to
             || byKey.get(entry.key) !== followMarketRefresh(entry.key, entry.to)
             || researchFingerprint(facts) !== entry.to) throw new Error("Stale Market refresh: " + entry.key);
@@ -1810,7 +1848,7 @@ if (candidate) {
 }
 const certifications = candidate ? JSON.parse(await readFile("scripts/data/acquisition-overhaul/item-certifications.v1.json", "utf8")) : { items: [] };
 const nonItemSourceBytes = candidate ? await readFile("external/warframe-items/raw/All.json") : null;
-if (nonItemSourceBytes && hash(nonItemSourceBytes) !== "f4bcb6c2268e899860c659d8d417fd03100a5a5db037ff63fe737adc0ef3840e".toLowerCase())
+if (nonItemSourceBytes && hashText(nonItemSourceBytes) !== "0cd42f80ef9f151def9202fc1264f74ca5961296ac8eb2734dbda629f1b0fcb8")
     throw new Error("Review non-item dispositions against the updated WFCD source.");
 const nonItemDispositions = nonItemSourceBytes ? buildNonItemDispositions(items, JSON.parse(nonItemSourceBytes.toString("utf8")),
     id => Boolean(catalog[id as keyof typeof catalog]?.isInventoryItem)) : [];
@@ -1846,13 +1884,25 @@ for (const recipe of Object.values(auditRecipes).flat()) {
 if (candidate) {
     if (creditBlueprintMigrations?.schemaVersion !== 1 || !creditBlueprintMigrations.reason
         || creditBlueprintByKey.size !== 138) throw new Error("Invalid credit blueprint review migrations.");
+    const dec18 = dec18MainReconcile!;
+    const restoreRecipesSha = (r: AcquisitionRoute): AcquisitionRoute => ({
+        ...r,
+        rewardAlias: r.rewardAlias?.evidence.recordKey === dec18.currentRecipesSha256
+            ? { ...r.rewardAlias, evidence: { ...r.rewardAlias.evidence, recordKey: dec18.previousRecipesSha256 } }
+            : r.rewardAlias,
+        evidence: r.evidence.map(e => e.recordKey === dec18.currentRecipesSha256
+            ? { ...e, recordKey: dec18.previousRecipesSha256 } : e),
+    });
     for (const m of creditBlueprintMigrations.migrations) {
         const group = routeFacts.get(m.key) as AcquisitionRoute[] | undefined;
-        const previous = group?.map(r => ({ ...r, prerequisitesDisposition: "unknown",
+        const preDec18 = group?.map(restoreRecipesSha);
+        const previous = preDec18?.map(r => ({ ...r, prerequisitesDisposition: "unknown",
             evidence: r.evidence.filter(e => e.dataset !== "Warframe Wiki: Credit blueprint acquisition" && e.dataset !== "Warframe Wiki: Weapon blueprint Mastery Rank") }));
-        if (!group || !previous || m.from === m.to || !/^[a-f0-9]{64}$/.test(m.from) || !/^[a-f0-9]{64}$/.test(m.to)
-            || researchFingerprint(previous) !== m.from || researchFingerprint(group) !== m.to
-            || reviews.reviews.find((r: { key: string }) => r.key === m.key)?.fingerprint !== m.to)
+        const expectedCurrent = followDec18Reconcile(m.key, m.to);
+        if (!group || !preDec18 || !previous || m.from === m.to || !/^[a-f0-9]{64}$/.test(m.from) || !/^[a-f0-9]{64}$/.test(m.to)
+            || researchFingerprint(previous) !== m.from || researchFingerprint(preDec18) !== m.to
+            || researchFingerprint(group) !== expectedCurrent
+            || reviews.reviews.find((r: { key: string }) => r.key === m.key)?.fingerprint !== expectedCurrent)
             throw new Error("Stale credit blueprint review migration: " + m.key);
     }
 }
@@ -1861,8 +1911,10 @@ if (candidate) {
         schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };
     if (dagath.schemaVersion !== 1 || dagath.migrations.length !== 8) throw new Error("Invalid Dagath migrations.");
     for (const migration of dagath.migrations) {
-        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c =>
-            researchFingerprint(routeFacts.get(c.key)) !== c.fingerprint || reviewsByKey.get(c.key)?.fingerprint !== c.fingerprint))
+        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c => {
+            const expected = followDec18Reconcile(c.key, c.fingerprint);
+            return researchFingerprint(routeFacts.get(c.key)) !== expected || reviewsByKey.get(c.key)?.fingerprint !== expected;
+        }))
             throw new Error("Stale Dagath migration: " + migration.itemId);
     }
     const oraxia = JSON.parse(await readFile("scripts/data/acquisition-overhaul/oraxia-review-migrations.v1.json", "utf8")) as {
@@ -2002,20 +2054,23 @@ if (candidate) {
         schemaVersion: number; migrations: Array<{ oldKey: string; key: string; from: string; to: string; previousRoutes: typeof routes }> };
     if (tennoLabMigration.schemaVersion !== 1 || tennoLabMigration.migrations.length !== 5) throw new Error("Invalid Tenno Lab review migration.");
     for (const m of tennoLabMigration.migrations) {
-        if (researchFingerprint(m.previousRoutes) !== m.from || researchFingerprint(routeFacts.get(m.key)) !== m.to
-            || reviewsByKey.get(m.key)?.fingerprint !== m.to || reviewsByKey.has(m.oldKey))
+        const expected = followDec18Reconcile(m.key, m.to);
+        if (researchFingerprint(m.previousRoutes) !== m.from || researchFingerprint(routeFacts.get(m.key)) !== expected
+            || reviewsByKey.get(m.key)?.fingerprint !== expected || reviewsByKey.has(m.oldKey))
             throw new Error("Stale Tenno Lab review migration: " + m.key);
     }
     if (frameBlueprintMigrations?.schemaVersion !== 1 || frameBlueprintMigrations.migrations.length !== 25)
         throw new Error("Invalid Warframe blueprint review migration.");
     for (const m of frameBlueprintMigrations.migrations) {
-        if (researchFingerprint(m.previousRoutes) !== m.from || researchFingerprint(routeFacts.get(m.key)) !== m.to
-            || reviewsByKey.get(m.key)?.fingerprint !== m.to) throw new Error("Stale Warframe blueprint migration: " + m.key);
+        const expected = followDec18Reconcile(m.key, m.to);
+        if (researchFingerprint(m.previousRoutes) !== m.from || researchFingerprint(routeFacts.get(m.key)) !== expected
+            || reviewsByKey.get(m.key)?.fingerprint !== expected) throw new Error("Stale Warframe blueprint migration: " + m.key);
     }
     if (macheteMigrations?.schemaVersion !== 1 || macheteMigrations.migrations.length !== 3) throw new Error("Invalid Machete review migration.");
     for (const m of macheteMigrations.migrations) {
-        if (researchFingerprint(m.previousRoutes) !== m.from || researchFingerprint(routeFacts.get(m.key)) !== m.to
-            || reviewsByKey.get(m.key)?.fingerprint !== m.to) throw new Error("Stale Machete review migration: " + m.key);
+        const expected = followDec18Reconcile(m.key, m.to);
+        if (researchFingerprint(m.previousRoutes) !== m.from || researchFingerprint(routeFacts.get(m.key)) !== expected
+            || reviewsByKey.get(m.key)?.fingerprint !== expected) throw new Error("Stale Machete review migration: " + m.key);
     }
 }
 for (const certificate of certifications.items) {

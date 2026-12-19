@@ -112,6 +112,18 @@ describe("curated syndicate vendor route generation", () => {
         expect(result.diagnostics).not.toContainEqual(expect.objectContaining({ offer: "Seriglass Shard" }));
     });
 
+    it("preserves reviewed prospecting routes when display aliases are ambiguous", () => {
+        const aliases = buildExactCatalogAliasIndex([
+            candidate("items:/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisCommonOreBAlloyBlueprint", "Axidrol Alloy Blueprint"),
+            candidate("items:/Lotus/Types/Recipes/SolarisRecipes/Prospecting/OtherBlueprint", "Axidrol Alloy Blueprint"),
+        ]);
+        const id = "data:vendor/fortuna/smokefinger";
+        const result = buildCuratedSyndicateVendorRoutes(aliases, { [id]: { id, label: "Smokefinger", type: "vendor" } });
+        expect(result.routes.find(row => row.rewardAlias.value === "Axidrol Alloy X20 Blueprint")).toMatchObject({
+            rewardItemId: "items:/Lotus/Types/Recipes/SolarisRecipes/Prospecting/SolarisCommonOreBAlloyBlueprint", sourceId: id,
+        });
+    });
+
     it("preserves daily Grandmother decoration offers without inventing fixed token prices", () => {
         const aliases = buildExactCatalogAliasIndex(Object.entries(grandmotherDecorations.items)
             .map(([name, id]) => candidate(id, name)));

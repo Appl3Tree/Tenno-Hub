@@ -1,7 +1,7 @@
+import { readProgressExtra, writeProgressExtra } from "../../store/progressExtras";
 // SyndicateDetailsModal — rank tracker and offerings browser.
 // Extracted from SyndicateDetailsModal.tsx as part of Phase 5 file decomposition.
 
-import { readProgressExtra, writeProgressExtra } from "../../store/progressExtras";
 import { useEffect, useMemo, useState } from "react";
 import type {
     SyndicateCostLine,
@@ -11,10 +11,10 @@ import type {
 } from "../../domain/catalog/syndicates/syndicateVendorCatalog";
 import {
     offeringKey as _offeringKey,
-    readOwnedMap,
-    writeOwnedMap,
-    type OwnedMap
 } from "../../domain/syndicates/ownedOfferings";
+import { getOfferingOwnership } from "../../domain/syndicates/offeringOwnership";
+import { getOfferingRankGate, type OfferingRankGate } from "../../domain/syndicates/offeringRankGate";
+import { useTrackerStore } from "../../store/store";
 import {
     sumCosts,
     mergeCostSums,
@@ -36,7 +36,7 @@ type ChecklistMap = Record<string, boolean>;
 
 type OfferSortKey = "rankAsc" | "rankDesc" | "nameAsc" | "nameDesc" | "standingAsc" | "standingDesc";
 
-type OwnedFilter = "all" | "owned" | "unowned";
+type OwnedFilter = "all" | "owned" | "unowned" | "unknown" | "available" | "rankLocked" | "repeatable";
 
 type CategoryFilter = "all" | "mod" | "sigil" | "misc";
 
@@ -53,8 +53,9 @@ type CategoryFilter = "all" | "mod" | "sigil" | "misc";
  *
  * Misc:   Everything else — specters, blueprints, weapons, decorations, etc.
  */
-function getOfferingCategory(name: string): "mod" | "sigil" | "misc" {
+function getOfferingCategory(name: string, notes?: string): "mod" | "sigil" | "misc" {
     if (/sigil/i.test(name)) return "sigil";
+    if (/augment/i.test(notes ?? "")) return "mod";
     if (/\([^(),\d]+\)$/.test(name)) return "mod";
     return "misc";
 }
@@ -62,6 +63,7 @@ function getOfferingCategory(name: string): "mod" | "sigil" | "misc" {
 type VendorOfferingGroup = {
     id: string;
     name: string;
+    rankRequired?: number;
     offerings: SyndicateOffering[];
 };
 
@@ -70,12 +72,26 @@ type VendorishEntry = SyndicateVendorEntry & {
 };
 
 type OfferingWithVendor = SyndicateOffering & {
+    vendorRankRequired?: number;
     vendorId: string;      // "zuud", "legs", etc. OR "main"
     vendorName: string;    // "Rude Zuud", etc. OR entry.name
 };
 
-function offeringRankRequired(o: { rankRequired?: number }): number {
-    return typeof o.rankRequired === "number" ? o.rankRequired : 0;
+function offeringSortCost(o: SyndicateOffering): number | null {
+    const standing = countCostLineStanding(o.costs);
+    if (standing) return standing;
+
+    const nightwaveCred = o.costs.find((cost) => cost.kind === "item" && cost.name === "Nightwave Cred");
+    return nightwaveCred?.kind === "item" ? nightwaveCred.qty : null;
+}
+
+function compareOfferingCost(a: SyndicateOffering, b: SyndicateOffering, direction: 1 | -1): number {
+    const aCost = offeringSortCost(a);
+    const bCost = offeringSortCost(b);
+    if (aCost === null && bCost !== null) return 1;
+    if (bCost === null && aCost !== null) return -1;
+    if (aCost === null || bCost === null) return a.name.localeCompare(b.name);
+    return direction * (aCost - bCost) || a.name.localeCompare(b.name);
 }
 
 function offeringKey(o: OfferingWithVendor): string {
@@ -185,7 +201,7 @@ function RankUpTransitionsList(props: {
                 const fromRank = toRank - 1;
                 const from = byRank.get(fromRank);
 
-                const costs = Array.isArray((to as any).costs) ? ((to as any).costs as SyndicateCostLine[]) : [];
+                const costs = Array.isArray(to.costs) ? to.costs : [];
                 const hasAnyCost = costs.length > 0;
 
                 const keys = costs.map((c) => checklistKeyForCost(toRank, c));
@@ -336,7 +352,14 @@ function RankUpTransitionsList(props: {
 function OfferingRow(props: {
     offering: OfferingWithVendor;
     owned: boolean;
-    onToggleOwned: () => void;
+    onToggleOwned?: () => void;
+    status: "owned" | "missing" | "unknown";
+    quantity?: number;
+    wallet?: "credits";
+    rankProgress?: { required: number; highestKnown?: number; unknownCopies: number };
+    previousAcquisition: boolean;
+    manual: boolean;
+    rankGate: OfferingRankGate;
 }) {
     const o = props.offering;
     const standingCost = countCostLineStanding(o.costs);
@@ -346,6 +369,7 @@ function OfferingRow(props: {
             <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0 flex items-start gap-3">
                     <button
+                        disabled={!props.onToggleOwned}
                         className={[
                             "mt-0.5 h-5 w-5 rounded border transition flex items-center justify-center",
                             props.owned
@@ -353,8 +377,8 @@ function OfferingRow(props: {
                                 : "border-slate-700 bg-slate-950/30 text-slate-400 hover:bg-slate-900"
                         ].join(" ")}
                         onClick={props.onToggleOwned}
-                        title={props.owned ? "Mark as unowned" : "Mark as owned"}
-                        aria-label={props.owned ? "Owned" : "Unowned"}
+                        title={props.onToggleOwned ? "Set manual ownership" : "Update this item in Inventory"}
+                        aria-label={props.status}
                     >
                         {props.owned ? (
                             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -384,31 +408,44 @@ function OfferingRow(props: {
                                     Owned
                                 </span>
                             ) : null}
+                            {props.status === "unknown" && !props.wallet && <span className="text-xs text-slate-400">Unknown</span>}
+                            {props.quantity !== undefined && <span className="text-xs text-slate-400">{props.wallet ? "Credits balance" : "Quantity"} {props.quantity}</span>}
+                            {props.rankProgress && <span className="text-xs text-slate-400">
+                                Rank {props.rankProgress.highestKnown ?? "unknown"} / {props.rankProgress.required} required
+                            </span>}
+                            {props.manual && <span className="text-xs text-slate-400">Manual</span>}
+                            {props.previousAcquisition && <span className="text-xs text-slate-400">Previously marked acquired</span>}
 
                             {o.notes ? (
                                 <span className="text-[11px] rounded-full border border-slate-700 bg-slate-950/30 px-2 py-0.5 text-slate-300">
                                     {o.notes}
                                 </span>
                             ) : null}
+
                         </div>
 
                         <div className="mt-2 flex flex-wrap gap-2">
-                            {o.costs.map((c, i) => (
+                            {o.costs.length ? o.costs.map((c, i) => (
                                 <span key={i} className={chipClass()}>
                                     {formatCostLine(c)}
                                 </span>
-                            ))}
+                            )) : <span className={chipClass()}>Price not listed</span>}
                         </div>
                     </div>
                 </div>
 
                 <div className="shrink-0 text-right">
                     <div className="text-xs text-slate-400">
-                        Rank <span className="font-mono text-slate-200">{o.rankRequired}</span>
+                        Rank <span className="font-mono text-slate-200">{props.rankGate.kind === "rank" ? props.rankGate.rank : props.rankGate.kind === "none" ? "none" : "unknown"}</span>
                     </div>
-                    <div className="mt-1 text-xs text-slate-400">
-                        Standing <span className="font-mono text-slate-200">{standingCost.toLocaleString()}</span>
-                    </div>
+                    {o.vendorRankRequired !== undefined && <div className="text-xs text-slate-400">
+                        Vendor requires rank {o.vendorRankRequired}
+                    </div>}
+                    {standingCost > 0 ? (
+                        <div className="mt-1 text-xs text-slate-400">
+                            Standing <span className="font-mono text-slate-200">{standingCost.toLocaleString()}</span>
+                        </div>
+                    ) : null}
                 </div>
             </div>
         </div>
@@ -418,7 +455,9 @@ function OfferingRow(props: {
 function tipsBlock(entry: SyndicateVendorEntry | null) {
     if (!entry) return null;
 
-    const tips = (entry as any)?.standingGainTips as Array<{ title: string; body: string; sources?: string[] }> | undefined;
+    const tips = (entry as SyndicateVendorEntry & {
+        standingGainTips?: Array<{ title: string; body: string; sources?: string[] }>
+    }).standingGainTips;
     if (!Array.isArray(tips) || !tips.length) return null;
 
     return (
@@ -474,61 +513,46 @@ export default function SyndicateDetailsModal(props: {
     const [sortKey, setSortKey] = useState<OfferSortKey>("rankAsc");
     const [selectedVendorId, setSelectedVendorId] = useState<string>("all");
 
-    // Owned toggle map (persisted per syndicate)
+    const { open, onClose } = props;
     const syndicateId = props.entry?.id ?? "";
-    const [owned, setOwned] = useState<OwnedMap>({});
+    const inventory = useTrackerStore(s => s.state.inventory);
+    const evidence = useTrackerStore(s => s.state.vendorAcquisitionEvidence);
+    const setVendorEvidence = useTrackerStore(s => s.setVendorEvidence);
 
     // Rank-up checklist map (persisted per syndicate)
     const [rankChecklist, setRankChecklist] = useState<ChecklistMap>({});
 
     useEffect(() => {
-        // eslint-disable-next-line react-hooks/set-state-in-effect
         if (props.open) setTab(props.initialTab);
     }, [props.open, props.initialTab]);
 
     // Reset controls when opening, applying any open-context props
     useEffect(() => {
         if (!props.open) return;
-        /* eslint-disable react-hooks/set-state-in-effect */
         setQuery(props.initialQuery ?? "");
         setMaxRank(props.initialMaxRank !== undefined ? props.initialMaxRank : null);
         setOwnedFilter(props.initialOwnedFilter ?? "all");
         setSortKey(props.initialSortKey ?? "rankAsc");
         setSelectedVendorId(props.initialVendorId ?? "all");
-        /* eslint-enable react-hooks/set-state-in-effect */
-    }, [props.open, syndicateId]); // eslint-disable-line react-hooks/exhaustive-deps
+    }, [props.open, props.initialQuery, props.initialMaxRank, props.initialOwnedFilter,
+        props.initialSortKey, props.initialVendorId, syndicateId]);
 
     // ESC close
     useEffect(() => {
-        if (!props.open) return;
+        if (!open) return;
 
         function onKeyDown(e: KeyboardEvent) {
-            if (e.key === "Escape") props.onClose();
+            if (e.key === "Escape") onClose();
         }
 
         document.addEventListener("keydown", onKeyDown);
         return () => document.removeEventListener("keydown", onKeyDown);
-    }, [props.open, props.onClose]);
-
-    // Load owned map for this syndicate on open / id change
-    useEffect(() => {
-        if (!props.open) return;
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        setOwned(readOwnedMap(syndicateId));
-    }, [props.open, syndicateId]);
-
-    // Persist owned map whenever it changes
-    useEffect(() => {
-        if (!props.open) return;
-        if (!syndicateId) return;
-        writeOwnedMap(syndicateId, owned);
-    }, [props.open, syndicateId, owned]);
+    }, [open, onClose]);
 
     // Load rank-up checklist on open / id change
     useEffect(() => {
         if (!props.open) return;
         if (!syndicateId) {
-            // eslint-disable-next-line react-hooks/set-state-in-effect
             setRankChecklist({});
             return;
         }
@@ -558,14 +582,6 @@ export default function SyndicateDetailsModal(props: {
         }
     }, [props.open, syndicateId, rankChecklist]);
 
-    function toggleOwned(key: string) {
-        setOwned((prev) => {
-            const next = { ...prev };
-            next[key] = !next[key];
-            return next;
-        });
-    }
-
     function toggleRankChecklist(key: string) {
         setRankChecklist((prev) => {
             const next = { ...prev };
@@ -583,7 +599,6 @@ export default function SyndicateDetailsModal(props: {
     }
 
     const entry = props.entry;
-
     const rankUps = useMemo(() => entry?.rankUps ?? [], [entry]);
 
     const { vendorGroups, offerings } = useMemo(() => {
@@ -605,7 +620,8 @@ export default function SyndicateDetailsModal(props: {
             (g.offerings ?? []).map((o) => ({
                 ...o,
                 vendorId: g.id,
-                vendorName: g.name
+                vendorName: g.name,
+                vendorRankRequired: g.rankRequired
             }))
         );
 
@@ -619,11 +635,28 @@ export default function SyndicateDetailsModal(props: {
         };
     }, [entry, selectedVendorId]);
 
+    function offeringRankRequired(o: OfferingWithVendor): number {
+        const gate = getOfferingRankGate(o, o.vendorId, syndicateId, o.vendorRankRequired);
+        return gate.kind === "rank" ? gate.rank : gate.kind === "none" ? 0 : Number.POSITIVE_INFINITY;
+    }
+
     const maxRankOptions = useMemo(() => {
         const ranks = new Set<number>();
-        for (const o of offerings) ranks.add(offeringRankRequired(o));
+        for (const o of offerings) {
+            const rank = offeringRankRequired(o);
+            if (Number.isFinite(rank)) ranks.add(rank);
+        }
         return [...ranks].sort((a, b) => a - b);
-    }, [offerings]);
+        // The helper depends on the selected syndicate.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [offerings, syndicateId]);
+
+    const ownership = useMemo(() => Object.fromEntries(offerings.map(o =>
+        [offeringKey(o), getOfferingOwnership(o, o.vendorId, syndicateId, inventory, evidence)]
+    )), [offerings, syndicateId, inventory, evidence]);
+    const owned = useMemo(() => Object.fromEntries(Object.entries(ownership).map(([key, value]) =>
+        [key, value.status === "owned"]
+    )), [ownership]);
 
     // ---- Derived offerings view (filter + sort) ----
     const filteredOfferings = useMemo(() => {
@@ -633,14 +666,23 @@ export default function SyndicateDetailsModal(props: {
         const filtered = rows.filter((o) => {
             const isOwned = Boolean(owned[offeringKey(o)]);
             if (ownedFilter === "owned" && !isOwned) return false;
-            if (ownedFilter === "unowned" && isOwned) return false;
+            const info = ownership[offeringKey(o)];
+            if (ownedFilter === "unowned" && info.status !== "missing") return false;
+            if (ownedFilter === "unknown" && info.status !== "unknown") return false;
+            if (ownedFilter === "repeatable" && !info.repeatable) return false;
+            if (ownedFilter === "available") {
+                const gate = getOfferingRankGate(o, o.vendorId, syndicateId, o.vendorRankRequired);
+                if (gate.kind !== "none" && (props.playerRank == null || offeringRankRequired(o) > props.playerRank)) return false;
+            }
+            if (ownedFilter === "rankLocked" &&
+                (!Number.isFinite(offeringRankRequired(o)) || props.playerRank == null || offeringRankRequired(o) <= props.playerRank)) return false;
 
             if (maxRank !== null && offeringRankRequired(o) > maxRank) return false;
 
-            if (categoryFilter !== "all" && getOfferingCategory(o.name) !== categoryFilter) return false;
-
+            if (categoryFilter !== "all" && getOfferingCategory(o.name, o.notes) !== categoryFilter) return false;
             if (!q) return true;
-            const hay = `${o.name} ${o.notes ?? ""}`.toLowerCase();
+            const costText = o.costs.map(formatCostLine).join(" ");
+            const hay = `${o.name} ${o.notes ?? ""} ${costText}`.toLowerCase();
             return hay.includes(q);
         });
 
@@ -649,29 +691,31 @@ export default function SyndicateDetailsModal(props: {
             if (sortKey === "rankDesc") return offeringRankRequired(b) - offeringRankRequired(a) || a.name.localeCompare(b.name);
             if (sortKey === "nameAsc") return a.name.localeCompare(b.name);
             if (sortKey === "nameDesc") return b.name.localeCompare(a.name);
-            if (sortKey === "standingAsc")
-                return countCostLineStanding(a.costs) - countCostLineStanding(b.costs) || a.name.localeCompare(b.name);
-            if (sortKey === "standingDesc")
-                return countCostLineStanding(b.costs) - countCostLineStanding(a.costs) || a.name.localeCompare(b.name);
+            if (sortKey === "standingAsc") return compareOfferingCost(a, b, 1);
+            if (sortKey === "standingDesc") return compareOfferingCost(a, b, -1);
             return 0;
         });
 
         return sorted;
-    }, [offerings, query, ownedFilter, categoryFilter, maxRank, sortKey, owned]);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [offerings, query, ownedFilter, categoryFilter, maxRank, sortKey, owned, ownership, props.playerRank, syndicateId]);
 
     const offerStats = useMemo(() => {
         const total = offerings.length;
         const shown = filteredOfferings.length;
         let ownedShown = 0;
         let unownedShown = 0;
+        let unknownShown = 0;
 
         for (const o of filteredOfferings) {
-            if (owned[offeringKey(o)]) ownedShown++;
-            else unownedShown++;
+            const status = ownership[offeringKey(o)]?.status;
+            if (status === "owned") ownedShown++;
+            else if (status === "missing") unownedShown++;
+            else unknownShown++;
         }
 
-        return { total, shown, ownedShown, unownedShown };
-    }, [offerings.length, filteredOfferings, owned]);
+        return { total, shown, ownedShown, unownedShown, unknownShown };
+    }, [offerings.length, filteredOfferings, ownership]);
 
     const offerSumFiltered = useMemo(() => {
         return filteredOfferings.reduce((acc, o) => mergeCostSums(acc, sumCosts(o.costs)), sumCosts([]));
@@ -679,10 +723,10 @@ export default function SyndicateDetailsModal(props: {
 
     const offerSumUnowned = useMemo(() => {
         return filteredOfferings.reduce((acc, o) => {
-            if (owned[offeringKey(o)]) return acc;
+            if (ownership[offeringKey(o)]?.status !== "missing") return acc;
             return mergeCostSums(acc, sumCosts(o.costs));
         }, sumCosts([]));
-    }, [filteredOfferings, owned]);
+    }, [filteredOfferings, ownership]);
 
     const { rankUpSum, rankUpIsComplete } = useMemo(() => {
         if (!rankUps.length) return { rankUpSum: sumCosts([]), rankUpIsComplete: false };
@@ -706,7 +750,7 @@ export default function SyndicateDetailsModal(props: {
         // Sum only unchecked costs in pending transitions
         const sum = pendingRanks.reduce((acc, toRank) => {
             const to = byRank.get(toRank);
-            const costs = Array.isArray((to as any)?.costs) ? ((to as any).costs as SyndicateCostLine[]) : [];
+            const costs = Array.isArray(to?.costs) ? to.costs : [];
             const unchecked = costs.filter((c) => !rankChecklist[checklistKeyForCost(toRank, c)]);
             return mergeCostSums(acc, sumCosts(unchecked));
         }, sumCosts([]));
@@ -730,7 +774,7 @@ export default function SyndicateDetailsModal(props: {
                         <div className="min-w-0">
                             <div className="text-lg font-semibold text-slate-100 truncate">{props.title}</div>
                             <div className="mt-1 text-xs text-slate-400">
-                                {entry ? "Mark offerings as owned to track your collection and see what you still need." : "No data available for this syndicate yet."}
+                                {entry ? "Ownership follows your inventory. Unmatched offerings can be tracked manually." : "No data available for this syndicate yet."}
                             </div>
                         </div>
 
@@ -814,6 +858,10 @@ export default function SyndicateDetailsModal(props: {
                                         <option value="all">All</option>
                                         <option value="unowned">Unowned only</option>
                                         <option value="owned">Owned only</option>
+                                        <option value="unknown">Unknown ownership</option>
+                                        <option value="available">Rank eligible</option>
+                                        <option value="rankLocked">Rank locked</option>
+                                        <option value="repeatable">Repeatable</option>
                                     </select>
                                 </div>
 
@@ -824,10 +872,11 @@ export default function SyndicateDetailsModal(props: {
                                         <option value="rankDesc">Rank ↓</option>
                                         <option value="nameAsc">Name A→Z</option>
                                         <option value="nameDesc">Name Z→A</option>
-                                        <option value="standingAsc">Standing ↑</option>
-                                        <option value="standingDesc">Standing ↓</option>
+                                        <option value="standingAsc">Cost ↑</option>
+                                        <option value="standingDesc">Cost ↓</option>
                                     </select>
                                 </div>
+
                             </div>
                         ) : null}
                     </div>
@@ -879,7 +928,15 @@ export default function SyndicateDetailsModal(props: {
                                                         key={offeringKey(o)}
                                                         offering={o}
                                                         owned={Boolean(owned[offeringKey(o)])}
-                                                        onToggleOwned={() => toggleOwned(offeringKey(o))}
+                                                        status={ownership[offeringKey(o)].status}
+                                                        quantity={ownership[offeringKey(o)].quantity}
+                                                        wallet={ownership[offeringKey(o)].wallet}
+                                                        rankProgress={ownership[offeringKey(o)].rankProgress}
+                                                        manual={ownership[offeringKey(o)].manual}
+                                                        rankGate={getOfferingRankGate(o, o.vendorId, syndicateId, o.vendorRankRequired)}
+                                                        previousAcquisition={ownership[offeringKey(o)].previousAcquisition}
+                                                        onToggleOwned={ownership[offeringKey(o)].catalogId || ownership[offeringKey(o)].wallet ? undefined : () =>
+                                                            setVendorEvidence("manual::" + syndicateId + "::" + offeringKey(o), !owned[offeringKey(o)])}
                                                     />
                                                 ))}
                                             </div>
@@ -909,7 +966,8 @@ export default function SyndicateDetailsModal(props: {
                                                 <>
                                                     {" "}
                                                     (<span className="font-mono text-slate-200">{offerStats.unownedShown.toLocaleString()}</span> unowned,{" "}
-                                                    <span className="font-mono text-slate-200">{offerStats.ownedShown.toLocaleString()}</span> owned)
+                                                    <span className="font-mono text-slate-200">{offerStats.ownedShown.toLocaleString()}</span> owned, {" "}
+                                                    <span className="font-mono text-slate-200">{offerStats.unknownShown.toLocaleString()}</span> unknown)
                                                 </>
                                             ) : null}
                                         </div>
@@ -935,7 +993,7 @@ export default function SyndicateDetailsModal(props: {
                                                     }}
                                                     title="Switch to a shopping-focused view"
                                                 >
-                                                    Plan Purchases (Unowned + lowest standing first)
+                                                    Plan Purchases (Unowned + lowest cost first)
                                                 </button>
 
                                                 <button
@@ -954,7 +1012,7 @@ export default function SyndicateDetailsModal(props: {
                                         </div>
 
                                         <div className="mt-4 text-[11px] text-slate-500">
-                                            Owned state is stored locally per syndicate (browser localStorage).
+                                            Matched offerings use inventory ownership. Unmatched offerings can be tracked manually.
                                         </div>
                                     </>
                                 ) : (

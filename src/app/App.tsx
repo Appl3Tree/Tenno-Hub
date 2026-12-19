@@ -9,6 +9,7 @@ import { buildSearchDetailHash, parseSearchDetailHash, type SearchDetailRef } fr
 import { appendSearchDetailRef, searchDetailRefsEqual, syncSearchDetailStack } from "../domain/search/searchDetailNavigation";
 
 const Dashboard = lazy(() => import("../pages/Dashboard"));
+const AccountProfile = lazy(() => import("../pages/AccountProfile"));
 const WorldState = lazy(() => import("../pages/WorldState"));
 const SearchDetail = lazy(() => import("../pages/SearchDetail"));
 const Inventory = lazy(() => import("../pages/Inventory"));
@@ -30,8 +31,10 @@ const BuildPlanner = lazy(() => import("../pages/BuildPlanner"));
 const PortauSolver = lazy(() => import("../pages/tools/PortauSolver"));
 const KomiSolver = lazy(() => import("../pages/tools/KomiSolver"));
 
+
 const PAGE_COMPONENTS: Record<PageKey, React.ComponentType> = {
     dashboard: Dashboard,
+    account_profile: AccountProfile,
     world_state: WorldState,
     search_detail: Dashboard,
     inventory: Inventory,
@@ -51,6 +54,7 @@ const PAGE_COMPONENTS: Record<PageKey, React.ComponentType> = {
     build_planner: BuildPlanner,
     portau_solver: PortauSolver,
     komi_solver: KomiSolver,
+
     relic_planner: RelicPlanner,
     relics: RelicPlanner,
 };

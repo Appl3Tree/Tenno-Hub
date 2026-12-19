@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "officialSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
-  "wfcdFingerprint": "9120393289c541be6655925566417118362b94d60714995108625311e6738385",
+  "wfcdFingerprint": "1868c3d60209f3ce19cadcaa558460dd4929366fa87730a09e3ca065dfc6b7fd",
   "duplicateAliases": [
     {
       "duplicateSourceId": "data:enemymod/cannon-battery",

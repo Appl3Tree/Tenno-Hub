@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "catalogSha256": "f4bcb6c2268e899860c659d8d417fd03100a5a5db037ff63fe737adc0ef3840e",
+  "catalogSha256": "0cd42f80ef9f151def9202fc1264f74ca5961296ac8eb2734dbda629f1b0fcb8",
   "officialSnapshotSha256": "f8dffbae1742110ae3a40141a7418ca010943daee3642292bbdde96d255186c2",
-  "regionalPoolSha256": "90b50e695d339b18b43b6a69cd473561f7bf3edc3eb908d29137e841677a86fb",
+  "regionalPoolSha256": "f4f4fde364aae73d9c4e779a43b7d5c8f53d03a069c0f82c6ef27a31fd6fadb6",
   "sourceCount": 710,
   "candidateSourceCount": 217,
   "scope": "Provisional name and region-bit research leads. No mission spawn or acquisition is certified."

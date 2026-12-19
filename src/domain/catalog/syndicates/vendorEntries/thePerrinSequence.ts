@@ -87,7 +87,7 @@ export const THE_PERRIN_SEQUENCE_VENDOR_ENTRY: SyndicateVendorEntry = {
     offerings: [
         // Rank 1: Associate
         { name: "Perrin Sequence Sigil", rankRequired: 1, costs: [{ kind: "standing", amount: 1_000 }] },
-        { name: "5x Moa Specter", rankRequired: 1, costs: [{ kind: "standing", amount: 2_500 }] },
+        { name: "5x Moa Specter", quantityGranted: 5, repeatable: true, rankRequired: 1, costs: [{ kind: "standing", amount: 2_500 }] },
         { name: "Progress Sigil", rankRequired: 1, costs: [{ kind: "standing", amount: 2_500 }] },
         { name: "Opportunity Sigil", rankRequired: 1, costs: [{ kind: "standing", amount: 5_000 }] },
         { name: "Calculating Sigil", rankRequired: 1, costs: [{ kind: "standing", amount: 7_500 }] },

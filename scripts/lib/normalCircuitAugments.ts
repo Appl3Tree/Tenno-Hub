@@ -9,7 +9,6 @@ type CatalogRecord = { id: string; displayName: string | null };
 const normalize = (name: string) => name.normalize("NFKC").trim().toLowerCase();
 const idFor = (value: string) => createHash("sha256").update(value).digest("hex").slice(0, 24);
 const circuitSource = "data:node/duviri/endless-tier-7";
-const enduring = "mods:/Lotus/Powersuits/Trapper/LevTrapAugmentCard";
 const patch: SourceEvidence = { source: "official", dataset: "Warframe Update 33: Circuit",
     sourceUrl: "https://www.warframe.com/en/patch-notes/pc/33-0-0", field: "Normal Circuit weekly reward selection", confidence: "verified" };
 
@@ -53,12 +52,14 @@ export function buildNormalCircuitAugments(routes: readonly AcquisitionRoute[], 
             prerequisitesDisposition: "known", prerequisites: [{ kind: "quest", id: PR.DUVIRI_PARADOX }, { kind: "other", id: PR.ACTIVITY_CIRCUIT }],
             availability: "available", evidence: [patch, evidence],
         }));
-        if (reward.itemId !== enduring) continue;
-        if (existing.length) throw new Error("Review existing Enduring Bastille routes.");
         for (const offer of reward.factions) {
+            if (offer.name === "Conclave") continue;
             const faction = FACTION_AUGMENT_RANKS.find(f => f.name === offer.name && f.title === offer.rank);
-            if (!faction) throw new Error("Review Enduring Bastille faction: " + offer.name);
+            if (!faction) throw new Error("Review augment faction: " + reward.augment + "/" + offer.name);
             const vendor = "data:vendor/syndicate/" + faction.slug;
+            const currentVendor = existing.filter(route => route.sourceId === vendor);
+            if (currentVendor.length > 1) throw new Error("Review duplicate augment vendor: " + reward.augment + "/" + offer.name);
+            if (currentVendor.length === 1) continue;
             const rankEvidence: SourceEvidence = { ...evidence, dataset: "Warframe Wiki: Warframe Augment Mods",
                 field: "Warframe augment purchase rank and Standing" };
             added.push(AcquisitionRouteSchema.parse({

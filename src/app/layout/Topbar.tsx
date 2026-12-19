@@ -10,11 +10,12 @@ import { CloudAccountControl } from "../../cloud/CloudAccount";
 import {
     alertCompletionKey,
     eventCompletionKey,
-    getCurrentWorldActivitySummary,
     getInvasionCompletionPercent,
     isWorldStateEntryActive,
 } from "../../lib/worldStateCache";
 import { useWorldStateNow, useWorldStateSnapshot } from "../../lib/useWorldStateData";
+import { useVisibleWorldActivitySummary } from "../../lib/useVisibleWorldActivitySummary";
+import { getWarframeStatProfileUrl } from "../../lib/warframeStatProfile";
 import CatalogSearchPalette from "../../components/search/CatalogSearchPalette";
 import PageJumpPalette from "../../components/search/PageJumpPalette";
 
@@ -158,16 +159,16 @@ function InlineStat({
     return (
         <div
             className={[
-                "wf-inline-stat rounded-lg border px-2 py-2 transition-colors group",
+                "wf-inline-stat min-w-0 rounded-lg border px-3 py-2.5 transition-colors",
                 isEditing
                     ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-surface-2)]"
                     : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] cursor-text hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)]",
             ].join(" ")}
         >
             <div className="flex items-center justify-between">
-                <span className="text-[11px] text-[color:var(--wf-text-muted)]">{label}</span>
+                <span className="text-xs text-[color:var(--wf-text-muted)]">{label}</span>
                 {!isEditing && (
-                    <span className="text-[10px] text-[color:var(--wf-text-dim)] opacity-0 group-hover:opacity-100 transition-opacity select-none">
+                    <span aria-hidden="true" className="text-xs text-[color:var(--wf-text-dim)] select-none">
                         ✎
                     </span>
                 )}
@@ -194,7 +195,7 @@ function InlineStat({
                     onClick={onActivate}
                     aria-label={`Edit ${label}`}
                     title={`Edit ${label}`}
-                    className="mt-0.5 block w-full truncate text-left font-mono text-sm text-[color:var(--wf-text-strong)] focus-visible:rounded-sm"
+                    className={["mt-1 block w-full text-left font-mono text-[color:var(--wf-text-strong)] focus-visible:rounded-sm", inputType === "text" ? "break-all text-sm" : "break-words text-base font-semibold"].join(" ")}
                 >
                     {display}
                 </button>
@@ -241,7 +242,7 @@ function NotificationBell({ onNavigateWorldState }: { onNavigateWorldState: () =
     const doneActivityInstances = useTrackerStore((s) => s.state.worldState?.doneWorldStateActivityInstances ?? EMPTY_WORLD_STATE_IDS);
     const setWorldStateActivityInstanceDone = useTrackerStore((s) => s.setWorldStateActivityInstanceDone);
     const hiddenWorldStateCategories = useTrackerStore((s) => s.state.ui.hiddenWorldStateCategories ?? EMPTY_WORLD_STATE_IDS);
-    const activitySummary = getCurrentWorldActivitySummary(data, now);
+    const activitySummary = useVisibleWorldActivitySummary(data, now);
     const currentEvents = activitySummary.events;
     const currentAlerts = activitySummary.alerts;
     const currentNightwave = activitySummary.nightwave;
@@ -829,6 +830,7 @@ export default function Topbar({ onMenuToggle, mobileNavOpen }: { onMenuToggle: 
     const setAccountId                 = useTrackerStore((s) => s.setAccountId);
     const setPlatform                  = useTrackerStore((s) => s.setPlatform);
     const importProfileViewingDataJson = useTrackerStore((s) => s.importProfileViewingDataJson);
+    const importProfileFromWarframeStatApi = useTrackerStore((s) => s.importProfileFromWarframeStatApi);
 
     const [open,         setOpen]         = useState(false);
     const [activeField,  setActiveField]  = useState<ActiveField>(null);
@@ -837,7 +839,6 @@ export default function Topbar({ onMenuToggle, mobileNavOpen }: { onMenuToggle: 
     const [platDraft,    setPlatDraft]    = useState("");
     const [accountDraft, setAccountDraft] = useState("");
     const [profileStatus, setProfileStatus] = useState("");
-    const [platformOpen,  setPlatformOpen]  = useState(false);
     const [showPastePanel, setShowPastePanel] = useState(false);
     const [pasteText, setPasteText] = useState("");
     const [apiImporting, setApiImporting] = useState(false);
@@ -857,7 +858,6 @@ export default function Topbar({ onMenuToggle, mobileNavOpen }: { onMenuToggle: 
 
     const fileRef         = useRef<HTMLInputElement | null>(null);
     const panelRef        = useRef<HTMLDivElement | null>(null);
-    const platformDropRef = useRef<HTMLDivElement | null>(null);
     const profileToggleRef = useRef<HTMLButtonElement | null>(null);
 
     // Close panel on outside click; commit any in-progress edit first
@@ -875,7 +875,6 @@ export default function Topbar({ onMenuToggle, mobileNavOpen }: { onMenuToggle: 
             e.preventDefault();
             setOpen(false);
             setActiveField(null);
-            setPlatformOpen(false);
             profileToggleRef.current?.focus();
         }
         document.addEventListener("mousedown", onMouseDown);
@@ -885,18 +884,6 @@ export default function Topbar({ onMenuToggle, mobileNavOpen }: { onMenuToggle: 
             document.removeEventListener("keydown", onKeyDown);
         };
     }, [open]);
-
-    // Close platform dropdown on outside click
-    useEffect(() => {
-        if (!platformOpen) return;
-        function onMouseDown(e: MouseEvent) {
-            if (platformDropRef.current && !platformDropRef.current.contains(e.target as Node)) {
-                setPlatformOpen(false);
-            }
-        }
-        document.addEventListener("mousedown", onMouseDown);
-        return () => document.removeEventListener("mousedown", onMouseDown);
-    }, [platformOpen]);
 
     // ── Per-field activate / commit / cancel ──
 
@@ -916,7 +903,9 @@ export default function Topbar({ onMenuToggle, mobileNavOpen }: { onMenuToggle: 
             case "mr":        setMasteryRank(mrDraft.trim() === "" ? null : clampInt(mrDraft, 0)); break;
             case "credits":   setCredits(clampInt(creditsDraft, 0)); break;
             case "platinum":  setPlatinum(clampInt(platDraft, 0)); break;
-            case "accountId": setAccountId(accountDraft.trim()); break;
+            case "accountId":
+                if (!setAccountId(accountDraft.trim())) setProfileStatus("Use a separate profile or replace the full backup to change accounts.");
+                break;
         }
         setActiveField(null);
     }
@@ -926,25 +915,23 @@ export default function Topbar({ onMenuToggle, mobileNavOpen }: { onMenuToggle: 
     async function handleApiImport() {
         const id = String(accountId ?? "").trim();
         if (!id) { setProfileStatus("Set Account ID first."); return; }
-        if (!profileViewingDataUrl) { setProfileStatus("Profile API URL is unavailable for the selected platform."); return; }
         setApiImporting(true);
-        setProfileStatus("Fetching fresh profile data from the official Warframe API…");
+        setProfileStatus("Fetching profile from warframestat.us...");
         try {
-            const { fetchOfficialProfileViewingData } = await import("../../lib/profileApi");
-            const profile = await fetchOfficialProfileViewingData(profileViewingDataUrl);
+            const { fetchWarframeStatProfile } = await import("../../lib/warframeStatProfile");
+            const profile = await fetchWarframeStatProfile(id);
             setProfileStatus("");
             setPendingImport({
-                label: `Official ${platformLabel(platform)} profile — ${profile.displayName} (MR ${profile.masteryRank})`,
-                execute: () => handleImportResult(importProfileViewingDataJson(profile.raw)),
+                label: `WarframeStatus profile - ${profile.displayName}`,
+                execute: () => handleImportResult(importProfileFromWarframeStatApi(profile)),
             });
         } catch (e: unknown) {
             const message = e instanceof Error ? e.message : String(e);
-            setProfileStatus(`Official profile fetch failed: ${message}. Try opening the profile data page and pasting its JSON.`);
+            setProfileStatus(`WarframeStatus fetch failed: ${message}. Try opening the official profile page and pasting its JSON.`);
         } finally {
             setApiImporting(false);
         }
     }
-
     async function handleImportResult(
         result: Promise<{ ok: boolean; error?: string }> | { ok: boolean; error?: string }
     ) {
@@ -962,18 +949,17 @@ export default function Topbar({ onMenuToggle, mobileNavOpen }: { onMenuToggle: 
     }
 
     function choosePlatform(next: PlatformKey) {
-        setPlatformOpen(false);
         setPlatform(platformLabel(next));
         setProfileStatus("");
     }
 
-    function handleOpenProfileViewingDataPage() {
-        if (!profileViewingDataUrl) {
+    function handleOpenWarframeStatProfilePage() {
+        if (!getWarframeStatProfileUrl(accountId)) {
             setProfileStatus("Enter your Account ID above before opening the profile data page.");
             activate("accountId");
             return;
         }
-        window.open(profileViewingDataUrl, "_blank", "noopener,noreferrer");
+        window.open(getWarframeStatProfileUrl(accountId), "_blank", "noopener,noreferrer");
         setProfileStatus("");
     }
 
@@ -1068,275 +1054,164 @@ export default function Topbar({ onMenuToggle, mobileNavOpen }: { onMenuToggle: 
                 </div>
             </div>
 
-            {/* ── Dropdown panel ── */}
+            {/* Profile settings */}
             {open && (
-                <div id="profile-popover" role="region" aria-label="Profile settings" className="wf-popover absolute right-4 top-full z-50 mt-1 w-[480px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-xl border">
-
-                    <div className="flex items-center justify-between px-4 py-3 border-b border-slate-800">
-                        <span className="text-sm font-semibold text-slate-200">Profile</span>
-                        <span className="text-[11px] text-slate-500">Click any value to edit</span>
+                <div
+                    id="profile-popover"
+                    role="region"
+                    aria-label="Profile settings"
+                    className="wf-popover absolute right-4 top-full z-50 mt-1 max-h-[calc(100dvh-8rem)] w-[440px] max-w-[calc(100vw-2rem)] overflow-y-auto rounded-2xl border lg:max-h-[calc(100dvh-5rem)]"
+                >
+                    <div className="sticky top-0 z-10 flex items-center gap-3 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-dialog)] px-5 py-4">
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)]">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6" aria-hidden="true">
+                                <circle cx="12" cy="8" r="3.2" />
+                                <path d="M5.5 19c.6-3.4 2.9-5.4 6.5-5.4s5.9 2 6.5 5.4" />
+                            </svg>
+                        </div>
+                        <div className="min-w-0 flex-1">
+                            <div className="text-xs font-medium text-[color:var(--wf-text-muted)]">Warframe profile</div>
+                            <div className="truncate text-lg font-semibold leading-tight text-[color:var(--wf-text-strong)]">{displayName || "Unnamed profile"}</div>
+                            {clanName && <div className="mt-0.5 truncate text-xs text-[color:var(--wf-text-muted)]" title={clanName}>{clanName}</div>}
+                        </div>
+                        <button
+                            type="button"
+                            aria-label="Close profile settings"
+                            onClick={() => { setOpen(false); setActiveField(null); profileToggleRef.current?.focus(); }}
+                            className="self-start rounded-lg p-2 text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]"
+                        >
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="h-4 w-4" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+                        </button>
                     </div>
 
-                    <div className="px-4 py-3 space-y-2">
-
-                        {/* MR / Credits / Platinum */}
-                        <div className="grid grid-cols-3 gap-2">
-                            <InlineStat
-                                label="MR"
-                                display={formatInt(masteryRank)}
-                                draft={mrDraft}
-                                isEditing={activeField === "mr"}
-                                onActivate={() => activate("mr")}
-                                onChange={setMrDraft}
-                                onCommit={() => commit("mr")}
-                                onCancel={cancel}
-                            />
-                            <InlineStat
-                                label="Credits"
-                                display={Number(credits ?? 0).toLocaleString()}
-                                draft={creditsDraft}
-                                isEditing={activeField === "credits"}
-                                onActivate={() => activate("credits")}
-                                onChange={setCreditsDraft}
-                                onCommit={() => commit("credits")}
-                                onCancel={cancel}
-                            />
-                            <InlineStat
-                                label="Platinum"
-                                display={Number(platinum ?? 0).toLocaleString()}
-                                draft={platDraft}
-                                isEditing={activeField === "platinum"}
-                                onActivate={() => activate("platinum")}
-                                onChange={setPlatDraft}
-                                onCommit={() => commit("platinum")}
-                                onCancel={cancel}
-                            />
-                        </div>
-
-                        {/* Name (read-only) / Account ID */}
-                        <div className="grid grid-cols-2 gap-2">
-                            <div className="rounded-lg border border-slate-800 bg-slate-950/50 px-2 py-2">
-                                <div className="text-[11px] text-slate-400">Name</div>
-                                <div className="mt-0.5 font-mono text-sm text-slate-100">{displayName || "—"}</div>
-                                {clanName && (
-                                    <div className="mt-1 text-[11px] text-slate-400 truncate" title={clanName}>
-                                        <span className="text-slate-500">Clan: </span>{clanName}
-                                    </div>
-                                )}
+                    <div className="space-y-5 px-5 py-4">
+                        <section aria-label="Profile details" className="space-y-3">
+                            <div className="grid grid-cols-3 gap-2">
+                                <InlineStat label="MR" display={formatInt(masteryRank)} draft={mrDraft}
+                                    isEditing={activeField === "mr"} onActivate={() => activate("mr")}
+                                    onChange={setMrDraft} onCommit={() => commit("mr")} onCancel={cancel} />
+                                <InlineStat label="Credits" display={Number(credits ?? 0).toLocaleString()} draft={creditsDraft}
+                                    isEditing={activeField === "credits"} onActivate={() => activate("credits")}
+                                    onChange={setCreditsDraft} onCommit={() => commit("credits")} onCancel={cancel} />
+                                <InlineStat label="Platinum" display={Number(platinum ?? 0).toLocaleString()} draft={platDraft}
+                                    isEditing={activeField === "platinum"} onActivate={() => activate("platinum")}
+                                    onChange={setPlatDraft} onCommit={() => commit("platinum")} onCancel={cancel} />
                             </div>
-                            <InlineStat
-                                label="Account ID"
-                                display={accountId || "—"}
-                                draft={accountDraft}
-                                isEditing={activeField === "accountId"}
-                                onActivate={() => activate("accountId")}
-                                onChange={setAccountDraft}
-                                onCommit={() => commit("accountId")}
-                                onCancel={cancel}
-                                inputType="text"
-                                placeholder="e.g., 51c925bd1a4d80502e000046"
-                            />
-                        </div>
+                            <div className="space-y-2">
+                                <InlineStat label="Account ID" display={accountId || "Set account ID"} draft={accountDraft}
+                                    isEditing={activeField === "accountId"} onActivate={() => activate("accountId")}
+                                    onChange={setAccountDraft} onCommit={() => commit("accountId")} onCancel={cancel}
+                                    inputType="text" placeholder="Enter your Warframe Account ID" />
+                                <label className="flex items-center justify-between gap-3 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2">
+                                    <span className="text-sm text-[color:var(--wf-text-muted)]">Platform</span>
+                                    <span className="flex items-center gap-2 text-[color:var(--wf-text-strong)]">
+                                        <PlatformIcon platform={platform} className="h-4 w-4" />
+                                        <select
+                                            aria-label="Warframe platform"
+                                            value={platform}
+                                            onChange={event => choosePlatform(normalizePlatformKey(event.target.value))}
+                                            className="rounded bg-[color:var(--wf-surface-dialog)] px-1 py-1 text-sm text-[color:var(--wf-text-strong)]"
+                                        >
+                                            {PLATFORM_OPTIONS.map(option => <option key={option.key} value={option.key}>{option.label}</option>)}
+                                        </select>
+                                    </span>
+                                </label>
+                            </div>
+                        </section>
 
-                        {/* Actions */}
-                        <div className="flex flex-wrap items-center gap-2 pt-1">
+                        <section aria-label="Import profile" className="space-y-3 border-t border-[color:var(--wf-border-subtle)] pt-4">
+                            <div>
+                                <h2 className="text-base font-semibold text-[color:var(--wf-text-strong)]">Import profile</h2>
+                                <p className="mt-0.5 text-sm text-[color:var(--wf-text-muted)]">Update your progress from Warframe.</p>
+                            </div>
                             <button
-                                className="rounded-lg bg-blue-700 px-3 py-1.5 text-xs text-white font-semibold hover:bg-blue-600 disabled:opacity-50 transition-colors"
+                                type="button"
                                 onClick={handleApiImport}
                                 disabled={!String(accountId ?? "").trim() || apiImporting}
-                                title={!String(accountId ?? "").trim() ? "Set Account ID first" : "Fetch fresh profile data from the official Warframe API"}
+                                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[color:var(--wf-accent-primary)] px-4 py-2.5 text-sm font-semibold text-[#101326] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
                             >
-                                {apiImporting ? "Fetching…" : "Import via API"}
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4" /></svg>
+                                {apiImporting ? "Importing…" : "Import via API"}
                             </button>
-
-                            <button
-                                className="rounded-lg border border-slate-700 px-3 py-1.5 text-xs text-slate-100 hover:bg-slate-900"
-                                onClick={() => setShowPastePanel(v => !v)}
-                            >
-                                {showPastePanel ? "Hide Paste" : "Paste JSON"}
-                            </button>
-
-                            <button
-                                className="rounded-lg border border-slate-700 px-3 py-1.5 text-xs text-slate-100 hover:bg-slate-900"
-                                onClick={() => fileRef.current?.click()}
-                            >
-                                Import File
-                            </button>
-
-                            {/* Platform selector */}
-                            <div className="relative" ref={platformDropRef}>
-                                <button
-                                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-700 bg-slate-950/40 text-slate-200 hover:bg-slate-900"
-                                    onClick={() => setPlatformOpen((v) => !v)}
-                                    title={`Platform: ${platformLabel(platform)}`}
-                                >
-                                    <PlatformIcon platform={platform} className="h-4 w-4" />
+                            <div className="grid grid-cols-2 gap-2">
+                                <button type="button" onClick={() => setShowPastePanel(v => !v)} aria-expanded={showPastePanel}
+                                    className="rounded-lg border border-[color:var(--wf-border-strong)] px-3 py-2 text-sm font-medium text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]">
+                                    {showPastePanel ? "Hide paste" : "Paste JSON"}
                                 </button>
-
-                                {platformOpen && (
-                                    <div className="wf-popover absolute right-0 z-50 mt-2 w-48 rounded-xl border shadow-lg">
-                                        <div className="px-3 py-2 text-[11px] text-slate-400 border-b border-slate-800">
-                                            Select Platform
-                                        </div>
-                                        <div className="p-1">
-                                            {PLATFORM_OPTIONS.map((opt) => (
-                                                <button
-                                                    key={opt.key}
-                                                    className={[
-                                                        "w-full flex items-center gap-2 rounded-lg px-2 py-2 text-sm",
-                                                        opt.key === platform
-                                                            ? "bg-slate-100 text-slate-900"
-                                                            : "text-slate-200 hover:bg-slate-900",
-                                                    ].join(" ")}
-                                                    onClick={() => choosePlatform(opt.key)}
-                                                >
-                                                    <PlatformIcon platform={opt.key} className="h-4 w-4" />
-                                                    <span>{opt.label}</span>
-                                                </button>
-                                            ))}
-                                        </div>
-                                    </div>
-                                )}
+                                <button type="button" onClick={() => fileRef.current?.click()}
+                                    className="rounded-lg border border-[color:var(--wf-border-strong)] px-3 py-2 text-sm font-medium text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]">
+                                    Import file
+                                </button>
                             </div>
-
                             <input
                                 ref={fileRef}
                                 type="file"
                                 accept="application/json,.json,text/html,.htm,.html"
                                 className="hidden"
-                                onChange={async (e) => {
-                                    const file = e.target.files?.[0];
+                                onChange={async (event) => {
+                                    const input = event.currentTarget;
+                                    const file = input.files?.[0];
                                     if (!file) return;
                                     const raw = await file.text();
                                     setPendingImport({
-                                        label: `File: ${file.name}`,
+                                        label: "File: " + file.name,
                                         execute: () => handleImportResult(importProfileViewingDataJson(raw)),
                                     });
-                                    e.target.value = "";
+                                    input.value = "";
                                 }}
                             />
-                        </div>
-
-                        {/* Paste JSON panel */}
-                        {showPastePanel && (
-                            <div className="mt-2 space-y-2">
-                                <div className="text-[11px] text-slate-400">
-                                    Paste the full JSON content from the profile page below:
-                                </div>
-                                <textarea
-                                    className="w-full h-28 rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-slate-100 font-mono text-[11px] resize-none focus:outline-none focus:border-slate-500 placeholder:text-slate-600"
-                                    value={pasteText}
-                                    onChange={e => setPasteText(e.target.value)}
-                                    placeholder='Paste profile JSON here (starts with {"Results":[...]})'
-                                />
-                                <div className="flex gap-2">
-                                    <button
-                                        className="rounded-lg bg-slate-100 px-3 py-1.5 text-xs text-slate-900 font-semibold hover:bg-white disabled:opacity-50"
-                                        disabled={!pasteText.trim()}
-                                        onClick={() => setPendingImport({
-                                            label: "Pasted JSON",
-                                            execute: () => handleImportResult(importProfileViewingDataJson(pasteText)),
-                                        })}
-                                    >
-                                        Import Pasted JSON
-                                    </button>
-                                    <button
-                                        className="rounded-lg border border-slate-700 px-3 py-1.5 text-xs text-slate-300 hover:bg-slate-900"
-                                        onClick={() => { setPasteText(""); setShowPastePanel(false); }}
-                                    >
-                                        Cancel
-                                    </button>
-                                </div>
-                            </div>
-                        )}
-
-                        {/* Confirmation step */}
-                        {pendingImport && (
-                            <div className="rounded-lg border border-amber-700/50 bg-amber-950/20 px-3 py-3 space-y-2">
-                                <div className="text-xs font-semibold text-amber-300">Confirm import?</div>
-                                <div className="text-[11px] text-slate-400 leading-relaxed">
-                                    Importing{" "}
-                                    <span className="text-slate-200 font-mono break-all">{pendingImport.label}</span>
-                                    {" "}will overwrite matching items in your current profile. This cannot be undone.
-                                </div>
-                                <div className="flex gap-2">
-                                    <button
-                                        className="rounded-lg bg-amber-600 px-3 py-1.5 text-xs text-white font-semibold hover:bg-amber-500 transition-colors"
-                                        onClick={async () => {
-                                            await pendingImport.execute();
-                                            setPendingImport(null);
-                                        }}
-                                    >
-                                        Confirm Import
-                                    </button>
-                                    <button
-                                        className="rounded-lg border border-slate-700 px-3 py-1.5 text-xs text-slate-300 hover:bg-slate-900 transition-colors"
-                                        onClick={() => setPendingImport(null)}
-                                    >
-                                        Cancel
-                                    </button>
-                                </div>
-                            </div>
-                        )}
-
-                        {/* Status + last imported */}
-                        <div className="space-y-0.5 pt-1">
-                            {profileStatus && (
-                                <div className="text-xs text-slate-300">{profileStatus}</div>
-                            )}
-                            {lastImportedAt && !profileStatus && (
-                                <div className="text-[11px] text-slate-500">
-                                    Last imported: <span className="text-slate-400">{lastImportedAt}</span>
+                            {showPastePanel && (
+                                <div className="space-y-2">
+                                    <label className="block text-sm text-[color:var(--wf-text-muted)]" htmlFor="profile-json">Profile JSON</label>
+                                    <textarea id="profile-json" value={pasteText} onChange={event => setPasteText(event.target.value)}
+                                        placeholder='{"Results":[…]}'
+                                        className="h-28 w-full resize-y rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-3 py-2 font-mono text-xs text-[color:var(--wf-text-strong)]" />
+                                    <div className="flex gap-2">
+                                        <button type="button" disabled={!pasteText.trim()}
+                                            onClick={() => setPendingImport({ label: "Pasted JSON", execute: () => handleImportResult(importProfileViewingDataJson(pasteText)) })}
+                                            className="rounded-lg bg-[color:var(--wf-accent-soft)] px-3 py-2 text-sm font-medium text-[color:var(--wf-accent-text)] disabled:opacity-50">
+                                            Import JSON
+                                        </button>
+                                        <button type="button" onClick={() => { setPasteText(""); setShowPastePanel(false); }}
+                                            className="rounded-lg px-3 py-2 text-sm text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)]">Cancel</button>
+                                    </div>
                                 </div>
                             )}
-                        </div>
+                            {pendingImport && (
+                                <div className="space-y-2 rounded-lg border border-[color:var(--wf-warning)] bg-[color:var(--wf-warning-soft)] p-3">
+                                    <div className="text-sm font-semibold text-[color:var(--wf-warning)]">Confirm import</div>
+                                    <p className="break-words text-sm text-[color:var(--wf-text)]">{pendingImport.label} will overwrite matching items in your current profile.</p>
+                                    <div className="flex gap-2">
+                                        <button type="button" onClick={async () => { await pendingImport.execute(); setPendingImport(null); }}
+                                            className="rounded-lg bg-amber-600 px-3 py-2 text-sm font-semibold text-white hover:bg-amber-700">Confirm import</button>
+                                        <button type="button" onClick={() => setPendingImport(null)}
+                                            className="rounded-lg px-3 py-2 text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]">Cancel</button>
+                                    </div>
+                                </div>
+                            )}
+                            {(profileStatus || lastImportedAt) && (
+                                <p role="status" className="text-xs leading-relaxed text-[color:var(--wf-text-muted)]">
+                                    {profileStatus || "Last imported: " + lastImportedAt}
+                                </p>
+                            )}
+                        </section>
 
-                        {/* How to find Account ID + import instructions */}
-                        <div className="rounded-lg border border-slate-800 bg-slate-950/40 px-3 py-2.5 space-y-2 mt-1">
-                            <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wide">
-                                How to import your profile
-                            </div>
-                            <div className="space-y-1.5 text-[11px] text-slate-400 leading-relaxed">
-                                <div>
-                                    <span className="text-slate-300 font-medium">1. </span>
-                                    Enter your Account ID above, then click{" "}
-                                    <span className="text-blue-300 font-medium">Import via API</span>
-                                    {" "}— Tenno Hub fetches the selected platform's official profile data directly, bypassing browser caches.
-                                </div>
-                                <div>
-                                    <span className="text-slate-300 font-medium">Finding your Account ID: </span>
-                                    Sign in at{" "}
-                                    <a href="https://www.warframe.com/" target="_blank" rel="noreferrer" className="text-blue-300 underline underline-offset-2">
-                                        warframe.com
-                                    </a>
-                                    , then open browser DevTools (F12 or Ctrl+Shift+I). In Chrome or Edge, go to{" "}
-                                    <span className="text-slate-300">Application → Storage → Cookies → warframe.com</span>
-                                    ; in Firefox, use <span className="text-slate-300">Storage → Cookies → warframe.com</span>.
-                                    Copy the <code className="rounded bg-slate-800 px-1 py-0.5 font-mono text-slate-300">Value</code>{" "}
-                                    from the <code className="rounded bg-slate-800 px-1 py-0.5 font-mono text-slate-300">gid</code> row.
-                                    Its HttpOnly flag means Tenno Hub cannot read it automatically; DevTools can display it. Copy only{" "}
-                                    <code className="rounded bg-slate-800 px-1 py-0.5 font-mono text-slate-300">gid</code>, not the other cookies.
-                                </div>
-                                <div>
-                                    <span className="text-slate-300 font-medium">Console / manual: </span>
-                                    Use <span className="text-slate-300">Paste JSON</span> or{" "}
-                                    <span className="text-slate-300">Import File</span> with data from the official profile data page.
-                                </div>
-                                <div className="pt-1">
-                                    <button
-                                        type="button"
-                                        className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-slate-100 transition-colors hover:bg-slate-800"
-                                        onClick={handleOpenProfileViewingDataPage}
-                                        title={profileViewingDataUrl || "Enter your Account ID above first"}
-                                    >
-                                        Open profile data page in new tab
-                                    </button>
+                        <details className="group border-t border-[color:var(--wf-border-subtle)] pt-3">
+                            <summary className="flex cursor-pointer list-none items-center justify-between gap-2 rounded-lg py-1 text-sm font-medium text-[color:var(--wf-text)] [&::-webkit-details-marker]:hidden">
+                                <span>Import help and Account ID</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4 text-[color:var(--wf-text-muted)] transition-transform group-open:rotate-180" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                            </summary>
+                            <div className="space-y-3 pt-3 text-sm leading-relaxed text-[color:var(--wf-text-muted)]">
+                                <p>API imports use the third-party warframestat.us service. For full official data, paste or import the official profile JSON.</p>
+                                <p>To find your Account ID, sign in at <a className="text-[color:var(--wf-accent-text)] underline underline-offset-2" href="https://www.warframe.com/" target="_blank" rel="noreferrer">warframe.com</a>. Open DevTools and find the <code>gid</code> value under Application → Storage → Cookies → warframe.com. In Firefox, use Storage → Cookies. Copy only the <code>gid</code> value.</p>
+                                <div className="flex flex-wrap gap-2">
+                                    <button type="button" onClick={handleOpenWarframeStatProfilePage} disabled={!getWarframeStatProfileUrl(accountId)}
+                                        className="rounded-lg border border-[color:var(--wf-border-strong)] px-3 py-2 text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] disabled:opacity-50">WarframeStatus data ↗</button>
+                                    <button type="button" onClick={() => profileViewingDataUrl && window.open(profileViewingDataUrl, "_blank", "noopener,noreferrer")} disabled={!profileViewingDataUrl}
+                                        className="rounded-lg border border-[color:var(--wf-border-strong)] px-3 py-2 text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] disabled:opacity-50">Official profile JSON ↗</button>
                                 </div>
                             </div>
-                            <div className="text-[10px] text-slate-600 pt-0.5">
-                                Account ID and platform are stored with your progress. As of update 38.0.8, IDs can no longer be looked up by username.
-                            </div>
-                        </div>
+                        </details>
                     </div>
                 </div>
             )}

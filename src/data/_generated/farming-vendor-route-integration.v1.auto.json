@@ -10,6 +10,14 @@
     "data:vendor/fortuna/nightcap": 45,
     "data:vendor/deimos/grandmother": 33
   },
-  "unresolvedByReason": {},
-  "unresolvedOffers": []
+  "unresolvedByReason": {
+    "reward-missing": 1
+  },
+  "unresolvedOffers": [
+    {
+      "sourceId": "data:vendor/deimos/otak",
+      "offer": "Stellated Necrathene X10 Blueprint",
+      "reason": "reward-missing"
+    }
+  ]
 }

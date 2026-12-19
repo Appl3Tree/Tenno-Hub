@@ -1,12 +1,15 @@
 // src/pages/Handbook.tsx  (Tenno's Handbook)
 //
 // Player guidance for game mechanics, quest progression, and farming.
-// Content is static — no store reads needed.
+// Quest and syndicate progress use the shared tracker state.
 
-import { Fragment, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { QUEST_GUIDE_ENTRIES, QUEST_GUIDE_GROUPS, type QuestClassification } from "../catalog/quests/questCatalog";
 import { describePrereqCondition, PREREQ_REGISTRY } from "../catalog/prereqs/prereqRegistry";
 import { WorkspaceHero, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
+import { useTrackerStore } from "../store/store";
+import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
+import { getSyndicateDisplayName } from "../domain/ids/syndicateIds";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Layout primitives
@@ -157,7 +160,7 @@ function QuestBadge({ type }: { type: QuestType }) {
     );
 }
 
-function QuestEntry({ quest, index }: { quest: Quest; index: number }) {
+function QuestEntry({ quest, index, completed }: { quest: Quest; index: number; completed: boolean }) {
     return (
         <li className="py-3 border-b border-slate-800/40 last:border-0">
             <div className="flex items-start gap-2">
@@ -166,6 +169,7 @@ function QuestEntry({ quest, index }: { quest: Quest; index: number }) {
                     <div className="flex items-center gap-2 flex-wrap">
                         <span className="font-semibold text-slate-100 text-sm">{quest.name}</span>
                         <QuestBadge type={quest.type} />
+                        {completed && <span className="text-xs text-emerald-400">Completed</span>}
                     </div>
                     <p className="mt-1 text-xs text-slate-400 leading-relaxed">{quest.note}</p>
                     {quest.requirements.length > 0 && (
@@ -195,6 +199,14 @@ function QuestEntry({ quest, index }: { quest: Quest; index: number }) {
 
 function QuestOrderSection() {
     const [filter, setFilter] = useState<"all" | QuestType>("all");
+    const prereqs = useTrackerStore(s => s.state.prereqs.completed);
+    const syndicates = useTrackerStore(s => s.state.syndicates);
+    const masteryRank = useTrackerStore(s => s.state.player.masteryRank);
+    const nodes = useTrackerStore(s => s.state.missions.nodeCompleted);
+    const railjack = useTrackerStore(s => s.state.intrinsics?.railjack);
+    const inventoryCounts = useTrackerStore(s => s.state.inventory.counts);
+    const completed = useMemo(() => deriveCompletedMap(prereqs, syndicates, masteryRank, nodes, railjack, inventoryCounts),
+        [prereqs, syndicates, masteryRank, nodes, railjack, inventoryCounts]);
 
     const counts = {
         all: QUESTS.length,
@@ -237,6 +249,7 @@ function QuestOrderSection() {
 
             <p className="text-xs text-slate-500">
                 Requirements are the direct access gates recorded for each quest. The Prologue to Tau group lists its three permanent chapters: Lua, Vessel, and Eris Mortem.
+
             </p>
 
             {/* Quest identity and requirements come from the shared progression registry. */}
@@ -255,6 +268,7 @@ function QuestOrderSection() {
                                 )}
                                 <QuestEntry
                                     quest={quest}
+                                    completed={completed[quest.prereqId] === true}
                                     index={QUESTS.findIndex((item) => item.prereqId === quest.prereqId) + 1}
                                 />
                             </Fragment>
@@ -264,6 +278,22 @@ function QuestOrderSection() {
             </ol>
         </>
     );
+}
+
+function SyndicateHandbookProgress() {
+    const syndicates = useTrackerStore(s => s.state.syndicates);
+    const setActivePage = useTrackerStore(s => s.setActivePage);
+    return <details className="rounded-xl border border-slate-700 p-3 text-sm">
+        <summary className="cursor-pointer font-semibold">Your tracked syndicate ranks</summary>
+        <div className="mt-3 grid gap-2 sm:grid-cols-2">
+            {syndicates.map(s => <div key={s.id} className="rounded border border-slate-800 p-2">
+                <div>{getSyndicateDisplayName(s.id)} · Rank {s.rank}</div>
+                <div className="text-xs text-slate-400">{s.standingKnown !== false && s.standing !== undefined
+                    ? `${s.standing.toLocaleString()} standing` : "Standing unknown"}</div>
+            </div>)}
+        </div>
+        <button className="mt-3 text-cyan-300" onClick={() => setActivePage("syndicates")}>Open Syndicates</button>
+    </details>;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1265,6 +1295,7 @@ const SECTIONS: Section[] = [
         summary: "Faction reputation systems that reward exclusive mods, augments, and weapons. Which ones you choose early matters.",
         content: (
             <>
+                <SyndicateHandbookProgress />
                 <Callout color="green">
                     The <B>Syndicates page</B> in this app includes a simulator that helps you identify
                     which factions to pledge to, preview rank-up requirements, and browse the full

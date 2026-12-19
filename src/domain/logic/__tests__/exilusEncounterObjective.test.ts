@@ -87,7 +87,7 @@ describe("Exilus encounter selection", () => {
             [{ mod: result.exilusMod!, rank: result.exilusRank, polarity: result.exilusPolarity }])).toBe(true);
     });
 
-    it("matches direct encounter comparisons for real rifle, pistol and melee Exilus options", { timeout: 300_000 }, () => {
+    it("matches direct encounter comparisons for real rifle, pistol and melee Exilus options", { timeout: 300_000, tags: ["exhaustive"] }, () => {
         const cases = [
             { weapon: "Braton Prime", main: "Serration" },
             { weapon: "Lex Prime", main: "Hornet Strike" },

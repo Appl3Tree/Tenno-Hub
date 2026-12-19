@@ -7,6 +7,7 @@ import grandmotherDecorations from "../data/grandmother-decoration-offers.v1.jso
 import { SYNDICATE_VENDOR_CATALOG, type SyndicateCostLine } from "../../src/domain/catalog/syndicates/syndicateVendorCatalog";
 import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
 import { resolveExactCatalogAlias, type CatalogAliasCandidate } from "./normalizedAcquisitionRoutes";
+import offeringIdentities from "../../src/data/_generated/syndicate-offering-identities.auto.json";
 import { getProductionRecipesForBlueprint } from "../../src/domain/items/productionFarmingRecipes";
 
 type SourceRecord = { id: string; label: string; type: string; prereqIds?: string[] };
@@ -144,7 +145,7 @@ export function buildCuratedSyndicateVendorRoutes(
         const evidence = sourceEvidence(configuredSource);
         for (const offering of selected.offerings) {
             if (configuredSource.offeringType === "nightwave-alt-helmet"
-                && (offering.notes !== "Alt Helmet Blueprint (Temporary)" || offering.costs.length !== 1
+                && (!["Alt Helmet Blueprint (Temporary)", "Alternate Helmets Blueprints · Rotating"].includes(offering.notes ?? "") || offering.costs.length !== 1
                     || offering.costs[0].kind !== "item" || offering.costs[0].name !== "Nightwave Cred"
                     || offering.costs[0].qty !== 35)) continue;
             const prospecting = configuredSource.offeringType === "prospecting-blueprint"
@@ -161,6 +162,22 @@ export function buildCuratedSyndicateVendorRoutes(
                 candidate.lotusPath.startsWith(prospectingPrefix)
                 && getProductionRecipesForBlueprint(candidate.catalogId).some((recipe) => recipe.blueprintRequirements.some((bp) =>
                     bp.itemId === candidate.catalogId && bp.consumption === "reusable"))) : resolveExactCatalogAlias(aliasIndex, offering.name);
+            // The account catalog can introduce a second display alias for a blueprint.
+            // Prefer the reviewed vendor identity when its reusable recipe proves the
+            // advertised output quantity, keeping the upstream vendor route intact.
+            if (prospecting && configuredSource.vendorId) {
+                const key = `${configuredSource.syndicateId}::${configuredSource.vendorId}::${offering.name}`;
+                const id = (offeringIdentities as Record<string, string>)[key];
+                const path = id?.startsWith("items:") ? id.slice(6) : undefined;
+                const recipes = id ? getProductionRecipesForBlueprint(id) : [];
+                if (path?.startsWith(prospectingPrefix) && recipes.some(recipe => recipe.outputQuantity === Number(prospecting[2])
+                    && recipe.blueprintRequirements.some(bp => bp.itemId === id && bp.consumption === "reusable"))) {
+                    reward = { kind: "resolved", candidate: { catalogId: id, lotusPath: path, alias: offering.name,
+                        evidence: { source: "public-export", dataset: "src/data/_generated/syndicate-offering-identities.auto.json",
+                            recordPath: path, field: "reviewed vendor identity and reusable recipe",
+                            sourceUrl: configuredSource.sourceUrl, confidence: "verified" } } };
+                }
+            }
             if (prospecting && reward.kind === "resolved") {
                 const recipes = getProductionRecipesForBlueprint(reward.candidate.catalogId);
                 if (!recipes.some((recipe) => recipe.outputQuantity === Number(prospecting[2]))) continue;

@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
   "methodology": "Counts each production route. Uses explicit route availability before unanimous source or relic availability. Prerequisite counts include tracked route and inherited source gates; inherited gates do not establish completeness. Live World State is excluded.",
-  "routesWithInheritedGates": 15042,
-  "routeCount": 52700,
+  "routesWithInheritedGates": 15032,
+  "routeCount": 52958,
   "byAvailability": {
-    "currently-inaccessible": 67,
-    "event-limited": 1615,
-    "permanent": 36482,
-    "retired": 75,
-    "rotational": 579,
-    "unknown": 13882
+    "currently-inaccessible": 55,
+    "event-limited": 1613,
+    "permanent": 36628,
+    "retired": 92,
+    "rotational": 612,
+    "unknown": 13958
   },
   "byPrerequisites": {
-    "known": 6436,
-    "partially-known": 16842,
-    "unknown": 29422
+    "known": 7046,
+    "partially-known": 16671,
+    "unknown": 29241
   },
   "bySourceKind": {
     "alert": {
@@ -22,11 +22,12 @@
       "rotational": 1
     },
     "circuit": {
-      "rotational": 82,
-      "unknown": 11
+      "rotational": 115,
+      "unknown": 10
     },
     "clan": {
-      "unknown": 211
+      "permanent": 9,
+      "unknown": 201
     },
     "crafting": {
       "permanent": 5010
@@ -38,9 +39,9 @@
       "unknown": 7906
     },
     "event": {
-      "currently-inaccessible": 66,
-      "event-limited": 103,
-      "retired": 7
+      "currently-inaccessible": 54,
+      "event-limited": 100,
+      "retired": 19
     },
     "invasion": {
       "rotational": 47
@@ -48,14 +49,15 @@
     "market": {
       "event-limited": 14,
       "permanent": 719,
-      "retired": 40,
+      "retired": 41,
       "unknown": 227
     },
     "mission": {
       "event-limited": 1449,
-      "permanent": 8451,
+      "permanent": 8491,
+      "retired": 4,
       "rotational": 81,
-      "unknown": 3132
+      "unknown": 3080
     },
     "nightwave": {
       "permanent": 6,
@@ -68,38 +70,38 @@
       "permanent": 311,
       "retired": 22,
       "rotational": 89,
-      "unknown": 183
+      "unknown": 352
     },
     "quest": {
-      "permanent": 1,
-      "unknown": 62
+      "permanent": 19,
+      "unknown": 61
     },
     "relic": {
       "permanent": 20144
     },
     "vendor": {
-      "event-limited": 39,
-      "permanent": 683,
+      "event-limited": 40,
+      "permanent": 762,
       "rotational": 119,
-      "unknown": 2121
+      "unknown": 2092
     }
   },
   "unknownSources": [
+    {
+      "sourceId": "data:vendor/syndicate/ostron",
+      "routes": 188
+    },
     {
       "sourceId": "data:vendor/syndicate/the-holdfasts",
       "routes": 186
     },
     {
-      "sourceId": "data:vendor/syndicate/ostron",
-      "routes": 168
+      "sourceId": "data:system/daily-tribute",
+      "routes": 164
     },
     {
       "sourceId": "data:vendor/syndicate/conclave",
       "routes": 147
-    },
-    {
-      "sourceId": "data:vendor/syndicate/cephalon-simaris",
-      "routes": 143
     },
     {
       "sourceId": "data:market/tennogen-non-pc",
@@ -114,20 +116,20 @@
       "routes": 123
     },
     {
+      "sourceId": "data:vendor/syndicate/cephalon-simaris",
+      "routes": 115
+    },
+    {
+      "sourceId": "data:vendor/syndicate/solaris-united",
+      "routes": 112
+    },
+    {
       "sourceId": "data:bounty/deimos/level-30-40-arcana-isolation-vault",
       "routes": 111
     },
     {
-      "sourceId": "data:vendor/syndicate/solaris-united",
-      "routes": 102
-    },
-    {
       "sourceId": "data:bounty/cetus/level-15-25-plague-star",
       "routes": 98
-    },
-    {
-      "sourceId": "data:dojo/research",
-      "routes": 94
     },
     {
       "sourceId": "data:bounty/deimos/level-25-30-cambion-drift-bounty",
@@ -135,7 +137,11 @@
     },
     {
       "sourceId": "data:vendor/syndicate/entrati",
-      "routes": 84
+      "routes": 91
+    },
+    {
+      "sourceId": "data:dojo/research",
+      "routes": 88
     },
     {
       "sourceId": "data:bounty/deimos/level-15-25-cambion-drift-bounty",
@@ -215,7 +221,7 @@
     },
     {
       "sourceId": "data:vendor/syndicate/vox-solaris",
-      "routes": 56
+      "routes": 54
     },
     {
       "sourceId": "data:bounty/deimos/level-30-40-cambion-drift-bounty",
@@ -254,11 +260,11 @@
       "routes": 45
     },
     {
-      "sourceId": "data:vendor/syndicate/new-loka",
-      "routes": 44
+      "sourceId": "data:vendor/syndicate/red-veil",
+      "routes": 45
     },
     {
-      "sourceId": "data:vendor/syndicate/red-veil",
+      "sourceId": "data:vendor/syndicate/new-loka",
       "routes": 44
     },
     {
@@ -275,10 +281,6 @@
     },
     {
       "sourceId": "data:conclave/typhoon",
-      "routes": 43
-    },
-    {
-      "sourceId": "data:vendor/fortuna/nightcap",
       "routes": 43
     },
     {

@@ -1,8 +1,8 @@
 {
   "dataset": "warframe-drop-data",
-  "syncedAt": "2026-12-12T01:35:38.293Z",
-  "sourceCommitSha": "470842072676eb07f817a6b46091252268b03a2a",
-  "sourceTreeUrl": "https://api.github.com/repos/WFCD/warframe-drop-data/git/trees/470842072676eb07f817a6b46091252268b03a2a?recursive=1",
+  "syncedAt": "2026-12-18T15:04:05.517Z",
+  "sourceCommitSha": "6e95fef8c4aa2f083688d0e3aefa3ea1ffd7b264",
+  "sourceTreeUrl": "https://api.github.com/repos/WFCD/warframe-drop-data/git/trees/6e95fef8c4aa2f083688d0e3aefa3ea1ffd7b264?recursive=1",
   "sourceBaseUrl": "https://raw.githubusercontent.com/WFCD/warframe-drop-data/<commit-sha>/data",
   "upstreamFiles": [
     "additionalItemByAvatar.json",
@@ -32,15 +32,9 @@
   "changedFiles": [
     "all.json",
     "all.slim.json",
-    "deimosRewards.json",
     "enemyModTables.json",
     "info.json",
-    "keyRewards.json",
-    "missionRewards.json",
     "modLocations.json",
-    "relics.json",
-    "resourceByAvatar.json",
-    "syndicates.json",
-    "transientRewards.json"
+    "syndicates.json"
   ]
 }

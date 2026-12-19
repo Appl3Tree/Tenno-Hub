@@ -1,0 +1,12 @@
+{
+  "syndicate_fornax_alliance": {
+    "source": "https://wiki.warframe.com/w/Fornax_Alliance",
+    "rankZeroCapacity": 5000,
+    "rankCapacities": [22000, 44000, 70000, 99000, 132000]
+  },
+  "syndicate_cleaving_glaive": {
+    "source": "https://wiki.warframe.com/w/Cleaving_Glaive",
+    "rankZeroCapacity": 5000,
+    "rankCapacities": [22000, 44000, 70000, 99000, 132000]
+  }
+}

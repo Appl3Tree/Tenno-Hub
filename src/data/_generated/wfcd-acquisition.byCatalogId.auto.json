@@ -1,10 +1,5 @@
 {
-  "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilSteelMeridianA": {
-    "sources": [
-      "data:drop:e42a46c596"
-    ]
-  },
-  "items:/Lotus/Types/Restoratives/Consumable/RollerBall": {
+  "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilSteelMeridianC": {
     "sources": [
       "data:drop:e42a46c596"
     ]
@@ -14,7 +9,7 @@
       "data:drop:e42a46c596"
     ]
   },
-  "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilSteelMeridianC": {
+  "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilSteelMeridianA": {
     "sources": [
       "data:drop:e42a46c596"
     ]
@@ -24,12 +19,22 @@
       "data:drop:e42a46c596"
     ]
   },
+  "items:/Lotus/Types/Restoratives/Consumable/RollerBall": {
+    "sources": [
+      "data:drop:e42a46c596"
+    ]
+  },
+  "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilSteelMeridianF": {
+    "sources": [
+      "data:drop:f247506c01"
+    ]
+  },
   "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilSteelMeridianE": {
     "sources": [
       "data:drop:f247506c01"
     ]
   },
-  "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilSteelMeridianF": {
+  "items:/Lotus/Types/Recipes/Weapons/WeaponParts/ArchCannonStock": {
     "sources": [
       "data:drop:f247506c01"
     ]
@@ -44,17 +49,12 @@
       "data:drop:f247506c01"
     ]
   },
-  "items:/Lotus/Types/Recipes/Weapons/WeaponParts/ArchCannonStock": {
-    "sources": [
-      "data:drop:f247506c01"
-    ]
-  },
-  "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilSteelMeridianG": {
+  "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilSteelMeridianH": {
     "sources": [
       "data:drop:f67730c5b8"
     ]
   },
-  "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilSteelMeridianH": {
+  "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilSteelMeridianG": {
     "sources": [
       "data:drop:f67730c5b8"
     ]
@@ -90,33 +90,33 @@
       "data:drop:d84463789d"
     ]
   },
-  "items:/Lotus/Powersuits/Brawler/BrawlerPunchAugmentCard": {
-    "sources": [
-      "data:drop:b0f824d818",
-      "data:drop:ff7bd0405c"
-    ]
-  },
-  "items:/Lotus/Powersuits/Brawler/BrawlerBarrierAugmentCard": {
-    "sources": [
-      "data:drop:b0f824d818",
-      "data:drop:ff7bd0405c"
-    ]
-  },
   "items:/Lotus/Powersuits/Brawler/BrawlerGazeAugmentCard": {
     "sources": [
-      "data:drop:b0f824d818",
+      "data:drop:12a0daae35",
       "data:drop:ff7bd0405c"
     ]
   },
-  "items:/Lotus/Powersuits/Brawler/BrawlerSummonAugmentCard": {
+  "items:/Lotus/Powersuits/Brawler/BrawlerPunchAugmentCard": {
     "sources": [
-      "data:drop:b0f824d818",
+      "data:drop:12a0daae35",
       "data:drop:ff7bd0405c"
     ]
   },
   "items:/Lotus/Powersuits/Brawler/BrawlerPassiveAugmentCard": {
     "sources": [
-      "data:drop:b0f824d818",
+      "data:drop:12a0daae35",
+      "data:drop:ff7bd0405c"
+    ]
+  },
+  "items:/Lotus/Powersuits/Brawler/BrawlerBarrierAugmentCard": {
+    "sources": [
+      "data:drop:12a0daae35",
+      "data:drop:ff7bd0405c"
+    ]
+  },
+  "items:/Lotus/Powersuits/Brawler/BrawlerSummonAugmentCard": {
+    "sources": [
+      "data:drop:12a0daae35",
       "data:drop:ff7bd0405c"
     ]
   },
@@ -132,37 +132,31 @@
       "data:drop:ff7bd0405c"
     ]
   },
-  "items:/Lotus/Powersuits/Ember/FireBallAugmentCard": {
+  "items:/Lotus/Powersuits/Ember/WorldOnFireAugmentCard": {
     "sources": [
-      "data:drop:b0f824d818",
+      "data:drop:12a0daae35",
       "data:drop:ff7bd0405c"
     ]
   },
-  "items:/Lotus/Powersuits/Ember/FireSkinAugmentCard": {
+  "items:/Lotus/Powersuits/Ember/FireBallAugmentCard": {
     "sources": [
-      "data:drop:b0f824d818",
+      "data:drop:12a0daae35",
       "data:drop:ff7bd0405c"
     ]
   },
   "items:/Lotus/Powersuits/Ember/FireBlastAugmentCard": {
     "sources": [
-      "data:drop:b0f824d818",
+      "data:drop:12a0daae35",
       "data:drop:ff7bd0405c"
     ]
   },
-  "items:/Lotus/Powersuits/Ember/WorldOnFireAugmentCard": {
+  "items:/Lotus/Powersuits/Ember/FireSkinAugmentCard": {
     "sources": [
-      "data:drop:b0f824d818",
+      "data:drop:12a0daae35",
       "data:drop:ff7bd0405c"
     ]
   },
-  "items:/Lotus/Powersuits/Excalibur/SlashDashAugmentCard": {
-    "sources": [
-      "data:drop:cc8ccd45bf",
-      "data:drop:ff7bd0405c"
-    ]
-  },
-  "items:/Lotus/Powersuits/Excalibur/RadialBlindAugmentCard": {
+  "items:/Lotus/Powersuits/Excalibur/SwordOfDoomAugmentCard": {
     "sources": [
       "data:drop:cc8ccd45bf",
       "data:drop:ff7bd0405c"
@@ -174,9 +168,27 @@
       "data:drop:ff7bd0405c"
     ]
   },
-  "items:/Lotus/Powersuits/Excalibur/SwordOfDoomAugmentCard": {
+  "items:/Lotus/Powersuits/Excalibur/RadialBlindAugmentCard": {
     "sources": [
       "data:drop:cc8ccd45bf",
+      "data:drop:ff7bd0405c"
+    ]
+  },
+  "items:/Lotus/Powersuits/Excalibur/SlashDashAugmentCard": {
+    "sources": [
+      "data:drop:cc8ccd45bf",
+      "data:drop:ff7bd0405c"
+    ]
+  },
+  "items:/Lotus/Powersuits/Frost/FrostPassiveAugmentCard": {
+    "sources": [
+      "data:drop:35ef64fb69",
+      "data:drop:ff7bd0405c"
+    ]
+  },
+  "items:/Lotus/Powersuits/Frost/IceShieldAugmentCard": {
+    "sources": [
+      "data:drop:35ef64fb69",
       "data:drop:ff7bd0405c"
     ]
   },
@@ -193,63 +205,57 @@
       "data:drop:ff7bd0405c"
     ]
   },
-  "items:/Lotus/Powersuits/Frost/IceShieldAugmentCard": {
-    "sources": [
-      "data:drop:35ef64fb69",
-      "data:drop:ff7bd0405c"
-    ]
-  },
   "items:/Lotus/Powersuits/Frost/AvalancheAugmentCard": {
     "sources": [
       "data:drop:35ef64fb69",
       "data:drop:ff7bd0405c"
     ]
   },
-  "items:/Lotus/Powersuits/Frost/FrostPassiveAugmentCard": {
+  "items:/Lotus/Powersuits/Garuda/GarudaUnstoppableAugmentCard": {
     "sources": [
-      "data:drop:35ef64fb69",
-      "data:drop:ff7bd0405c"
-    ]
-  },
-  "items:/Lotus/Powersuits/Garuda/GarudaShieldAugmentCard": {
-    "sources": [
-      "data:drop:b0f824d818",
+      "data:drop:12a0daae35",
       "data:drop:ff7bd0405c"
     ]
   },
   "items:/Lotus/Powersuits/Garuda/GarudaBloodAugmentCard": {
     "sources": [
-      "data:drop:b0f824d818",
+      "data:drop:12a0daae35",
       "data:drop:ff7bd0405c"
     ]
   },
-  "items:/Lotus/Powersuits/Garuda/GarudaUnstoppableAugmentCard": {
+  "items:/Lotus/Powersuits/Garuda/GarudaShieldAugmentCard": {
     "sources": [
-      "data:drop:b0f824d818",
-      "data:drop:ff7bd0405c"
-    ]
-  },
-  "items:/Lotus/Powersuits/Devourer/DevourerDevourAugmentCard": {
-    "sources": [
-      "data:drop:b0f824d818",
-      "data:drop:ff7bd0405c"
-    ]
-  },
-  "items:/Lotus/Powersuits/Devourer/DevourerConsumeAugmentCard": {
-    "sources": [
-      "data:drop:b0f824d818",
+      "data:drop:12a0daae35",
       "data:drop:ff7bd0405c"
     ]
   },
   "items:/Lotus/Powersuits/Devourer/DevourerBowlAugmentCard": {
     "sources": [
-      "data:drop:b0f824d818",
+      "data:drop:12a0daae35",
       "data:drop:ff7bd0405c"
     ]
   },
   "items:/Lotus/Powersuits/Devourer/DevourerRegurgitateAugmentCard": {
     "sources": [
-      "data:drop:b0f824d818",
+      "data:drop:12a0daae35",
+      "data:drop:ff7bd0405c"
+    ]
+  },
+  "items:/Lotus/Powersuits/Devourer/DevourerPassiveAugmentCard": {
+    "sources": [
+      "data:drop:12a0daae35",
+      "data:drop:ff7bd0405c"
+    ]
+  },
+  "items:/Lotus/Powersuits/Devourer/DevourerDevourAugmentCard": {
+    "sources": [
+      "data:drop:12a0daae35",
+      "data:drop:ff7bd0405c"
+    ]
+  },
+  "items:/Lotus/Powersuits/Devourer/DevourerConsumeAugmentCard": {
+    "sources": [
+      "data:drop:12a0daae35",
       "data:drop:ff7bd0405c"
     ]
   },
@@ -259,13 +265,13 @@
       "data:drop:ff7bd0405c"
     ]
   },
-  "items:/Lotus/Powersuits/Khora/KhoraKavatAugmentCard": {
+  "items:/Lotus/Powersuits/Khora/KhoraCageAugmentCard": {
     "sources": [
       "data:drop:b0f824d818",
       "data:drop:ff7bd0405c"
     ]
   },
-  "items:/Lotus/Powersuits/Khora/KhoraCageAugmentCard": {
+  "items:/Lotus/Powersuits/Khora/KhoraKavatAugmentCard": {
     "sources": [
       "data:drop:b0f824d818",
       "data:drop:ff7bd0405c"
@@ -289,8 +295,9 @@
       "data:drop:ff7bd0405c"
     ]
   },
-  "items:/Lotus/Powersuits/Cowgirl/RicochetArmourAugmentCard": {
+  "items:/Lotus/Powersuits/Cowgirl/GunFuPvPAugmentCard": {
     "sources": [
+      "data:drop:4ad6802383",
       "data:drop:b0f824d818",
       "data:drop:ff7bd0405c"
     ]
@@ -301,9 +308,8 @@
       "data:drop:ff7bd0405c"
     ]
   },
-  "items:/Lotus/Powersuits/Cowgirl/GunFuPvPAugmentCard": {
+  "items:/Lotus/Powersuits/Cowgirl/RicochetArmourAugmentCard": {
     "sources": [
-      "data:drop:4ad6802383",
       "data:drop:b0f824d818",
       "data:drop:ff7bd0405c"
     ]
@@ -326,7 +332,13 @@
       "data:drop:ff7bd0405c"
     ]
   },
-  "items:/Lotus/Powersuits/Infestation/InfestRuptureAugmentCard": {
+  "items:/Lotus/Powersuits/Infestation/InfestPassiveAugmentCard": {
+    "sources": [
+      "data:drop:d21d2bc036",
+      "data:drop:ff7bd0405c"
+    ]
+  },
+  "items:/Lotus/Powersuits/Infestation/InfestPodsAugmentCard": {
     "sources": [
       "data:drop:d21d2bc036",
       "data:drop:ff7bd0405c"
@@ -344,21 +356,9 @@
       "data:drop:ff7bd0405c"
     ]
   },
-  "items:/Lotus/Powersuits/Infestation/InfestPodsAugmentCard": {
+  "items:/Lotus/Powersuits/Infestation/InfestRuptureAugmentCard": {
     "sources": [
       "data:drop:d21d2bc036",
-      "data:drop:ff7bd0405c"
-    ]
-  },
-  "items:/Lotus/Powersuits/Infestation/InfestPassiveAugmentCard": {
-    "sources": [
-      "data:drop:d21d2bc036",
-      "data:drop:ff7bd0405c"
-    ]
-  },
-  "items:/Lotus/Powersuits/AntiMatter/NullStarAugmentCard": {
-    "sources": [
-      "data:drop:35ef64fb69",
       "data:drop:ff7bd0405c"
     ]
   },
@@ -380,19 +380,13 @@
       "data:drop:ff7bd0405c"
     ]
   },
-  "items:/Lotus/Powersuits/Paladin/SmiteAugmentCard": {
+  "items:/Lotus/Powersuits/AntiMatter/NullStarAugmentCard": {
     "sources": [
-      "data:drop:6123248cd2",
+      "data:drop:35ef64fb69",
       "data:drop:ff7bd0405c"
     ]
   },
   "items:/Lotus/Powersuits/Paladin/StairwayToHeavenAugmentCard": {
-    "sources": [
-      "data:drop:6123248cd2",
-      "data:drop:ff7bd0405c"
-    ]
-  },
-  "items:/Lotus/Powersuits/Paladin/RegenerationAugmentCard": {
     "sources": [
       "data:drop:6123248cd2",
       "data:drop:ff7bd0405c"
@@ -404,9 +398,15 @@
       "data:drop:ff7bd0405c"
     ]
   },
-  "items:/Lotus/Powersuits/ConcreteFrame/ConcreteWallAugmentCard": {
+  "items:/Lotus/Powersuits/Paladin/RegenerationAugmentCard": {
     "sources": [
-      "data:drop:35ef64fb69",
+      "data:drop:6123248cd2",
+      "data:drop:ff7bd0405c"
+    ]
+  },
+  "items:/Lotus/Powersuits/Paladin/SmiteAugmentCard": {
+    "sources": [
+      "data:drop:6123248cd2",
       "data:drop:ff7bd0405c"
     ]
   },
@@ -416,15 +416,21 @@
       "data:drop:ff7bd0405c"
     ]
   },
-  "items:/Lotus/Powersuits/Rhino/RhinoChargeAugmentCard": {
+  "items:/Lotus/Powersuits/ConcreteFrame/ConcreteWallAugmentCard": {
     "sources": [
-      "data:drop:d21d2bc036",
+      "data:drop:35ef64fb69",
       "data:drop:ff7bd0405c"
     ]
   },
   "items:/Lotus/Powersuits/Rhino/IronSkinAugmentCard": {
     "sources": [
       "data:drop:4ad6802383",
+      "data:drop:d21d2bc036",
+      "data:drop:ff7bd0405c"
+    ]
+  },
+  "items:/Lotus/Powersuits/Rhino/RhinoChargeAugmentCard": {
+    "sources": [
       "data:drop:d21d2bc036",
       "data:drop:ff7bd0405c"
     ]
@@ -441,7 +447,7 @@
       "data:drop:ff7bd0405c"
     ]
   },
-  "items:/Lotus/Powersuits/Saryn/PoisonAugmentCard": {
+  "items:/Lotus/Powersuits/Saryn/WeaponPoisonAugmentCard": {
     "sources": [
       "data:drop:b0f824d818",
       "data:drop:ff7bd0405c"
@@ -453,9 +459,14 @@
       "data:drop:ff7bd0405c"
     ]
   },
-  "items:/Lotus/Powersuits/Saryn/WeaponPoisonAugmentCard": {
+  "items:/Lotus/Powersuits/Saryn/PoisonAugmentCard": {
     "sources": [
       "data:drop:b0f824d818",
+      "data:drop:ff7bd0405c"
+    ]
+  },
+  "items:/Lotus/Powersuits/DemonFrame/DemonFrameFireBallAugmentCard": {
+    "sources": [
       "data:drop:ff7bd0405c"
     ]
   },
@@ -471,12 +482,6 @@
       "data:drop:ff7bd0405c"
     ]
   },
-  "items:/Lotus/Powersuits/BrokenFrame/GraspAugmentCard": {
-    "sources": [
-      "data:drop:35ef64fb69",
-      "data:drop:ff7bd0405c"
-    ]
-  },
   "items:/Lotus/Powersuits/BrokenFrame/EmbraceAugmentCard": {
     "sources": [
       "data:drop:35ef64fb69",
@@ -489,17 +494,23 @@
       "data:drop:ff7bd0405c"
     ]
   },
+  "items:/Lotus/Powersuits/BrokenFrame/GraspAugmentCard": {
+    "sources": [
+      "data:drop:35ef64fb69",
+      "data:drop:ff7bd0405c"
+    ]
+  },
   "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilSteelMeridianK": {
     "sources": [
       "data:drop:ff7bd0405c"
     ]
   },
-  "items:/Lotus/Weapons/Syndicates/SteelMeridian/Pistols/SMMarelok": {
+  "items:/Lotus/Weapons/Syndicates/SteelMeridian/LongGuns/SMHek": {
     "sources": [
       "data:drop:ff7bd0405c"
     ]
   },
-  "items:/Lotus/Weapons/Syndicates/SteelMeridian/LongGuns/SMHek": {
+  "items:/Lotus/Weapons/Syndicates/SteelMeridian/Pistols/SMMarelok": {
     "sources": [
       "data:drop:ff7bd0405c"
     ]
@@ -549,17 +560,17 @@
       "data:drop:ff7bd0405c"
     ]
   },
+  "items:/Lotus/Types/Items/Emotes/Syndicate/SMSurvivabilityEmote": {
+    "sources": [
+      "data:drop:ff7bd0405c"
+    ]
+  },
   "items:/Lotus/Types/Items/Emotes/Syndicate/SMGunneryEmote": {
     "sources": [
       "data:drop:ff7bd0405c"
     ]
   },
   "items:/Lotus/Types/Items/Emotes/Syndicate/SMPilotingEmote": {
-    "sources": [
-      "data:drop:ff7bd0405c"
-    ]
-  },
-  "items:/Lotus/Types/Items/Emotes/Syndicate/SMSurvivabilityEmote": {
     "sources": [
       "data:drop:ff7bd0405c"
     ]
@@ -1180,6 +1191,12 @@
       "data:drop:d21d2bc036"
     ]
   },
+  "items:/Lotus/Powersuits/Banshee/EarthQuakeAugmentCard": {
+    "sources": [
+      "data:drop:35ef64fb69",
+      "data:drop:d21d2bc036"
+    ]
+  },
   "items:/Lotus/Powersuits/Sentient/SentientWhirlwindAugmentCard": {
     "sources": [
       "data:drop:35ef64fb69",
@@ -1690,16 +1707,6 @@
       "data:drop:d21d2bc036"
     ]
   },
-  "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilRedVeilA": {
-    "sources": [
-      "data:drop:ae0599c269"
-    ]
-  },
-  "items:/Lotus/Types/Restoratives/Consumable/ChargerBall": {
-    "sources": [
-      "data:drop:ae0599c269"
-    ]
-  },
   "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilRedVeilB": {
     "sources": [
       "data:drop:ae0599c269"
@@ -1710,17 +1717,27 @@
       "data:drop:ae0599c269"
     ]
   },
+  "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilRedVeilA": {
+    "sources": [
+      "data:drop:ae0599c269"
+    ]
+  },
   "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilRedVeilD": {
     "sources": [
       "data:drop:ae0599c269"
     ]
   },
-  "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilRedVeilE": {
+  "items:/Lotus/Types/Restoratives/Consumable/ChargerBall": {
+    "sources": [
+      "data:drop:ae0599c269"
+    ]
+  },
+  "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilRedVeilF": {
     "sources": [
       "data:drop:e7c47bb515"
     ]
   },
-  "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilRedVeilF": {
+  "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilRedVeilE": {
     "sources": [
       "data:drop:e7c47bb515"
     ]
@@ -1730,12 +1747,12 @@
       "data:drop:e7c47bb515"
     ]
   },
-  "items:/Lotus/Types/Recipes/Weapons/WeaponParts/ArchRailgunStock": {
+  "items:/Lotus/Types/Recipes/Weapons/WeaponParts/ArchHammerHandle": {
     "sources": [
       "data:drop:e7c47bb515"
     ]
   },
-  "items:/Lotus/Types/Recipes/Weapons/WeaponParts/ArchHammerHandle": {
+  "items:/Lotus/Types/Recipes/Weapons/WeaponParts/ArchRailgunStock": {
     "sources": [
       "data:drop:e7c47bb515"
     ]
@@ -1765,12 +1782,12 @@
       "data:drop:2704d8259c"
     ]
   },
-  "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilRedVeilI": {
+  "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilRedVeilJ": {
     "sources": [
       "data:drop:6c2a0895f3"
     ]
   },
-  "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilRedVeilJ": {
+  "items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilRedVeilI": {
     "sources": [
       "data:drop:6c2a0895f3"
     ]
@@ -1778,6 +1795,17 @@
   "items:/Lotus/Types/Items/ShipDecos/RedVeilSyndicateOrnament": {
     "sources": [
       "data:drop:6c2a0895f3"
+    ]
+  },
+  "items:/Lotus/Powersuits/Choir/ChoirEruptAugmentCard": {
+    "sources": [
+      "data:drop:b0f824d818"
+    ]
+  },
+  "items:/Lotus/Powersuits/Alchemist/AlchemistTransmuteAugmentCard": {
+    "sources": [
+      "data:drop:6123248cd2",
+      "data:drop:b0f824d818"
     ]
   },
   "items:/Lotus/Powersuits/Alchemist/SerpentAugmentCard": {
@@ -1789,18 +1817,6 @@
   "items:/Lotus/Powersuits/Alchemist/AlchemistPassiveAugmentCard": {
     "sources": [
       "data:drop:6123248cd2",
-      "data:drop:b0f824d818"
-    ]
-  },
-  "items:/Lotus/Powersuits/Alchemist/AlchemistTransmuteAugmentCard": {
-    "sources": [
-      "data:drop:6123248cd2",
-      "data:drop:b0f824d818"
-    ]
-  },
-  "items:/Lotus/Powersuits/Fairy/FairyDustAugmentCard": {
-    "sources": [
-      "data:drop:2e51dc1afd",
       "data:drop:b0f824d818"
     ]
   },
@@ -1816,13 +1832,19 @@
       "data:drop:b0f824d818"
     ]
   },
-  "items:/Lotus/Powersuits/Tengu/DiveBombAugmentCard": {
+  "items:/Lotus/Powersuits/Fairy/FairyDustAugmentCard": {
+    "sources": [
+      "data:drop:2e51dc1afd",
+      "data:drop:b0f824d818"
+    ]
+  },
+  "items:/Lotus/Powersuits/Tengu/TenguBurstAugmentCard": {
     "sources": [
       "data:drop:6123248cd2",
       "data:drop:b0f824d818"
     ]
   },
-  "items:/Lotus/Powersuits/Tengu/TenguBurstAugmentCard": {
+  "items:/Lotus/Powersuits/Tengu/TornadoAugmentCard": {
     "sources": [
       "data:drop:6123248cd2",
       "data:drop:b0f824d818"
@@ -1834,7 +1856,7 @@
       "data:drop:b0f824d818"
     ]
   },
-  "items:/Lotus/Powersuits/Tengu/TornadoAugmentCard": {
+  "items:/Lotus/Powersuits/Tengu/DiveBombAugmentCard": {
     "sources": [
       "data:drop:6123248cd2",
       "data:drop:b0f824d818"

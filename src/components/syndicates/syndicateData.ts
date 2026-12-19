@@ -23,6 +23,7 @@ export type TabKey =
     | "necralisk"
     | "chrysalith"
     | "1999"
+    | "tau"
     | "misc"
     | "other";
 
@@ -60,11 +61,16 @@ export const TABS: Array<{ key: TabKey; label: string }> = [
     { key: "necralisk", label: "Necralisk" },
     { key: "chrysalith", label: "Chrysalith" },
     { key: "1999", label: "1999" },
+    { key: "tau", label: "Tau" },
     { key: "misc", label: "Miscellaneous" },
     { key: "other", label: "Other" }
 ];
 
 export const CANONICAL_SYNDICATES: CanonicalSyndicate[] = [
+    { id: SY.FORNAX_ALLIANCE, name: "Fornax Alliance", tab: "tau", model: "standing",
+      detail: "Earn Standing through Fornax Bounties and Portau Cards.", bg: "#33364c", fg: "#e4dfef" },
+    { id: SY.CLEAVING_GLAIVE, name: "Cleaving Glaive", tab: "tau", model: "standing",
+      detail: "Exchange Rare Specimens with Catulast in the World-Seeder Oasis.", bg: "#424032", fg: "#ede1bd" },
     // Primary (Relay faction syndicates)
     {
         id: SY.STEEL_MERIDIAN,
@@ -315,7 +321,8 @@ export const CANONICAL_SYNDICATES: CanonicalSyndicate[] = [
         detail: "Limited-time event syndicate run by Operational Supply. Standing is earned during active operations only.",
         iconFile: "120px-OperationSyndicateSigil.png",
         bg: "#6A5574",
-        fg: "#ffffff"
+        fg: "#ffffff",
+        maxRank: 3
     },
     {
         id: SY.NIGHTWAVE,

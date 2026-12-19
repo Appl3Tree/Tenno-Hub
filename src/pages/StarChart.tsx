@@ -58,6 +58,7 @@ export default function StarChart() {
     const canViewTau = canAccessTauStarChart(completedPrereqs, spoilerProtection);
     const tauPrologueComplete = hasTauProloguePrerequisites(completedPrereqs);
     const setPrereqCompleted = useTrackerStore((s) => s.setPrereqCompleted);
+
     const [selectedPlanetId, setSelectedPlanetId] = useState<PlanetId | null>(null);
     const [selectedGroupKey, setSelectedGroupKey] = useState<string | null>(null);
     const [selectedTab, setSelectedTab] = useState<NodeGroupKind>(DEFAULT_NODE_GROUP_TAB);

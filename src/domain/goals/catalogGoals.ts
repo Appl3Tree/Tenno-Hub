@@ -10,6 +10,8 @@ export type GoalCatalogKind = "item" | "mod" | "arcane";
 type InventoryLike = {
     counts?: Record<string, number>;
     arcaneRanks?: Record<string, Record<string, number>>;
+    arcaneRankCounts?: Record<string, Record<string, number>>;
+    arcaneUnknownRankCounts?: Record<string, number>;
 } | null | undefined;
 
 function safeInt(v: unknown, fallback = 0): number {
@@ -45,6 +47,12 @@ export function getOwnedCountForCatalogId(catalogId: CatalogId | string, invento
 
     if (getGoalCatalogKindForCatalogId(key) !== "arcane") return flatCount;
     const rawPath = key.startsWith("mods:") ? key.slice("mods:".length) : key;
+    if (inventory?.counts?.[key] !== undefined) return flatCount;
+    const rankCounts = inventory?.arcaneRankCounts?.[rawPath];
+    const unknownCount = safeInt(inventory?.arcaneUnknownRankCounts?.[rawPath] ?? 0);
+    if (rankCounts || unknownCount) {
+        return Object.values(rankCounts ?? {}).reduce((sum, count) => sum + safeInt(count), unknownCount);
+    }
     const highestOwnedRank = getHighestOwnedArcaneRankWithFallback(inventory?.arcaneRanks?.[rawPath], flatCount);
     return highestOwnedRank === null ? 0 : 1;
 }

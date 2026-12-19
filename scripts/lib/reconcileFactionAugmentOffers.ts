@@ -6,14 +6,22 @@ type Offer = { _id: string; item: string; place: string; standing: number; chanc
 type Mod = { uniqueName: string; name: string };
 type OfferData = { syndicates: Record<string, Offer[]> };
 const field = "Warframe augment purchase rank and Standing";
-// WFCD labels this New Loka offer with Red Veil's rank title. The item page
-// explicitly lists both rank-5 vendors and their respective titles.
+// WFCD occasionally stamps a Warframe augment with the paired syndicate's
+// rank-5 title (e.g. "New Loka, Exalted" on Spellbound Harvest, or
+// "Red Veil, General" on Atlas/Ember/Garuda/Grendel Red Veil augments).
 const rankCorrection = {
     itemId: "mods:/Lotus/Powersuits/Fairy/FairyDustAugmentCard",
     sourceId: "data:vendor/syndicate/new-loka",
     item: "Spellbound Harvest (Titania)",
     originalPlace: "New Loka, Exalted",
     sourceUrl: "https://wiki.warframe.com/w/Spellbound_Harvest",
+};
+const RED_VEIL_GENERAL_FRAMES = new Set(["Atlas", "Ember", "Garuda", "Grendel"]);
+const RED_VEIL_RANK_CORRECTION_URL = "https://wiki.warframe.com/w/Red_Veil";
+const isRedVeilGeneralTypo = (slug: string, item: string, place: string) => {
+    if (slug !== "red-veil" || place !== "Red Veil, General") return false;
+    const matchFrame = item.match(/\(([^()]+)\)$/);
+    return Boolean(matchFrame && RED_VEIL_GENERAL_FRAMES.has(matchFrame[1]!));
 };
 const normalize = (s: string) => s.normalize("NFKC").trim().toLowerCase();
 
@@ -27,7 +35,9 @@ function buildIndex(data: OfferData, mods: readonly Mod[]) {
     const offers = new Map<string, Offer[]>();
     for (const faction of FACTION_AUGMENT_RANKS) {
         for (const offer of data.syndicates[faction.name] ?? []) {
-            const corrected = faction.slug === "new-loka" && offer.item === rankCorrection.item && offer.place === rankCorrection.originalPlace;
+            const corrected =
+                (faction.slug === "new-loka" && offer.item === rankCorrection.item && offer.place === rankCorrection.originalPlace) ||
+                isRedVeilGeneralTypo(faction.slug, offer.item, offer.place);
             if ((!corrected && offer.place !== `${faction.name}, ${faction.title}`) || offer.standing !== 25000 || offer.chance !== 100) continue;
             const key = faction.slug + "|" + offer.item;
             offers.set(key, [...offers.get(key) ?? [], offer]);
@@ -48,12 +58,14 @@ function match(route: AcquisitionRoute, index: ReturnType<typeof buildIndex>) {
     const matches = index.offers.get(faction.slug + "|" + route.rewardAlias.value) ?? [];
     const offer = matches.length === 1 ? matches[0] : undefined;
     if (!offer) return null;
-    const correction = route.rewardItemId === rankCorrection.itemId && route.sourceId === rankCorrection.sourceId
+    const newLokaCorrection = route.rewardItemId === rankCorrection.itemId && route.sourceId === rankCorrection.sourceId
         && offer.item === rankCorrection.item && offer.place === rankCorrection.originalPlace;
+    const redVeilCorrection = isRedVeilGeneralTypo(faction.slug, offer.item, offer.place);
+    const correction = newLokaCorrection || redVeilCorrection;
     const canonicalPlace = `${faction.name}, ${faction.title}`;
     if (route.context.tableId !== `syndicates/${faction.name}/${offer.place}/${label[2]}`
         && !(correction && route.context.tableId === `syndicates/${faction.name}/${canonicalPlace}/${label[2]}`)) return null;
-    return { faction, offer, correction, canonicalPlace, frame: label[2]! };
+    return { faction, offer, correction, newLokaCorrection, redVeilCorrection, canonicalPlace, frame: label[2]! };
 }
 
 /** Resolve only uniquely named Warframe augments at the documented final faction rank. */
@@ -76,8 +88,10 @@ export function reconcileFactionAugmentOffers(routes: readonly AcquisitionRoute[
             { source: "warframe-wiki", dataset: "Warframe Wiki: Warframe Augment Mods", field,
                 sourceUrl: "https://wiki.warframe.com/w/Warframe_Augment_Mods", confidence: "verified" },
         ];
-        if (found.correction) evidence.push({ source: "warframe-wiki", dataset: "Warframe Wiki: Spellbound Harvest",
+        if (found.newLokaCorrection) evidence.push({ source: "warframe-wiki", dataset: "Warframe Wiki: Spellbound Harvest",
             field: "New Loka rank title correction", sourceUrl: rankCorrection.sourceUrl, confidence: "verified" });
+        if (found.redVeilCorrection) evidence.push({ source: "warframe-wiki", dataset: "Warframe Wiki: Red Veil",
+            field: "Red Veil rank title correction", sourceUrl: RED_VEIL_RANK_CORRECTION_URL, confidence: "verified" });
         const context = found.correction ? { ...route.context,
             tableId: `syndicates/${found.faction.name}/${found.canonicalPlace}/${found.frame}` } : route.context;
         return { ...route, context, quantityMin: 1, quantityMax: 1, chance: { kind: "known" as const, value: 1, semantics: "guaranteed" as const },
@@ -85,7 +99,8 @@ export function reconcileFactionAugmentOffers(routes: readonly AcquisitionRoute[
             prerequisitesDisposition: "known" as const, prerequisites: [{ kind: "syndicate-rank" as const, id: found.faction.rankId }],
             availability: "available" as const, evidence: [...route.evidence.filter(e => e.dataset !== "WFCD: Syndicate offerings"
                 && e.dataset !== "WFCD: Warframe augment identity" && e.field !== field
-                && e.field !== "New Loka rank title correction"), ...evidence] };
+                && e.field !== "New Loka rank title correction"
+                && e.field !== "Red Veil rank title correction"), ...evidence] };
     });
 }
 

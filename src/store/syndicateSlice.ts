@@ -2,6 +2,7 @@
 
 import type { SyndicateState } from "../domain/types";
 import { SY } from "../domain/ids/syndicateIds";
+import { reconcileSyndicatePatch } from "../domain/account/standingReconciliation";
 
 export function normalizeSyndicatePatch(input: any): Partial<SyndicateState> {
     const out: Partial<SyndicateState> = {};
@@ -13,6 +14,9 @@ export function normalizeSyndicatePatch(input: any): Partial<SyndicateState> {
 
     if (typeof input.rank === "number" && Number.isFinite(input.rank)) out.rank = Math.floor(input.rank);
     if (typeof input.standing === "number" && Number.isFinite(input.standing)) out.standing = Math.floor(input.standing);
+    if (typeof input.standingKnown === "boolean") out.standingKnown = input.standingKnown;
+    if (["manual", "profile-coordinate", "wiki-coordinate", "rankless-wiki"].includes(input.standingSource)) out.standingSource = input.standingSource;
+    if (typeof input.rawStanding === "number" && Number.isSafeInteger(input.rawStanding)) out.rawStanding = input.rawStanding;
 
     if (typeof input.pledged === "boolean") out.pledged = input.pledged;
     if (typeof input.initiated === "boolean" || input.initiated === null) out.initiated = input.initiated;
@@ -34,6 +38,7 @@ export function upsertSyndicateIntoList(list: SyndicateState[], patch: Partial<S
     // Positive rank and a current pledge both establish prior initiation.
     if ((patch.rank ?? 0) > 0 || patch.pledged === true) patch = { ...patch, initiated: true };
     const idx = list.findIndex((s) => s.id === id);
+    patch = reconcileSyndicatePatch(idx >= 0 ? list[idx] : undefined, patch);
     if (idx >= 0) {
         const prev = list[idx];
         list[idx] = {
@@ -50,7 +55,10 @@ export function upsertSyndicateIntoList(list: SyndicateState[], patch: Partial<S
         id,
         name,
         rank: typeof patch.rank === "number" ? patch.rank : 0,
-        standing: typeof patch.standing === "number" ? patch.standing : 0,
+        standing: patch.standing,
+        standingKnown: patch.standingKnown ?? (typeof patch.standing === "number" ? true : false),
+        standingSource: patch.standingSource,
+        rawStanding: patch.rawStanding,
         ...(patch.initiated !== undefined ? { initiated: patch.initiated } : {}),
         pledged: typeof patch.pledged === "boolean" ? patch.pledged : false
     });

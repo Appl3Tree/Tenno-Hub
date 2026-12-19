@@ -97,8 +97,10 @@ const DATASETS: Record<DatasetKey, DatasetConfig> = {
             "ExportArcanes.json",
             "ExportAvionics.json",
             "ExportBoosterPacks.json",
+            "ExportCodex.json",
             "ExportCustoms.json",
             "ExportDrones.json",
+            "ExportEnemies.json",
             "ExportFlavour.json",
             "ExportGear.json",
             "ExportKeys.json",
@@ -106,6 +108,7 @@ const DATASETS: Record<DatasetKey, DatasetConfig> = {
             "ExportRecipes.json",
             "ExportResources.json",
             "ExportSentinels.json",
+            "ExportSyndicates.json",
             "ExportUpgrades.json",
             "ExportWarframes.json",
             "ExportWeapons.json",
@@ -116,8 +119,10 @@ const DATASETS: Record<DatasetKey, DatasetConfig> = {
             "ExportArcanes.json",
             "ExportAvionics.json",
             "ExportBoosterPacks.json",
+            "ExportCodex.json",
             "ExportCustoms.json",
             "ExportDrones.json",
+            "ExportEnemies.json",
             "ExportFlavour.json",
             "ExportGear.json",
             "ExportKeys.json",
@@ -125,6 +130,7 @@ const DATASETS: Record<DatasetKey, DatasetConfig> = {
             "ExportRecipes.json",
             "ExportResources.json",
             "ExportSentinels.json",
+            "ExportSyndicates.json",
             "ExportUpgrades.json",
             "ExportWarframes.json",
             "ExportWeapons.json",
@@ -172,6 +178,31 @@ function validatePublicExportJson(fileName: string, value: unknown): void {
         for (const [key, label] of Object.entries(records)) {
             if (!key || typeof label !== "string") {
                 throw new Error(`${fileName}: invalid English localization entry`);
+            }
+        }
+        return;
+    }
+    if (fileName === "ExportEnemies.json" || fileName === "ExportCodex.json") {
+        if (fileName === "ExportEnemies.json" && (!records.agents || !records.avatars)) {
+            throw new Error(`${fileName}: missing agent or avatar map`);
+        }
+        for (const [group, entries] of Object.entries(records)) {
+            if (!entries || typeof entries !== "object" || Array.isArray(entries)) {
+                throw new Error(`${fileName}: invalid group ${group}`);
+            }
+            for (const [path, entry] of Object.entries(entries)) {
+                if (!/^\/(Lotus|EE)\//.test(path) || !entry || typeof entry !== "object" || Array.isArray(entry)) {
+                    throw new Error(`${fileName}: invalid entry in ${group}`);
+                }
+            }
+        }
+        return;
+    }
+    if (fileName === "ExportSyndicates.json") {
+        for (const [tag, entry] of Object.entries(records)) {
+            if (!tag || !entry || typeof entry !== "object" || Array.isArray(entry) ||
+                !String((entry as Record<string, unknown>).uniqueName ?? "").startsWith("/Lotus/Syndicates/")) {
+                throw new Error(`${fileName}: invalid syndicate definition`);
             }
         }
         return;

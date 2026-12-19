@@ -1,4 +1,6 @@
 // ===== FILE: src/store/migrations.ts =====
+import { getAccountIdentity } from "./accountIdentity";
+import { reconcileSyndicateRows } from "../domain/account/standingReconciliation";
 import { z } from "zod";
 import type { UserStateV2 } from "../domain/models/userState";
 import type { ResetDisplayMode } from "../domain/types";
@@ -236,8 +238,12 @@ function normalizeInventory(raw: any): any {
     const modUnknownRankCounts = normalizeUnknownRankCounts((inv as any).modUnknownRankCounts);
     const arcaneUnknownRankCounts = normalizeUnknownRankCounts((inv as any).arcaneUnknownRankCounts);
 
+    const quantitySources: Record<string, "profile" | "alecaframe" | "manual"> = {};
+    for (const [key, source] of Object.entries(inv.quantitySources ?? {})) {
+        if (Object.hasOwn(counts, key) && (source === "profile" || source === "alecaframe" || source === "manual")) quantitySources[key] = source;
+    }
     return {
-        credits, platinum, counts, modRanks, modRankCounts, modUnknownRankCounts,
+        credits, platinum, counts, quantitySources, modRanks, modRankCounts, modUnknownRankCounts,
         arcaneRanks, arcaneRankCounts, arcaneUnknownRankCounts,
         customRivens, alecaFrameUnresolvedRecords,
     };
@@ -378,6 +384,9 @@ function normalizeResetChecklist(raw: any) {
 }
 
 export function migrateToUserStateV2(raw: unknown): UserStateV2 | null {
+    try {
+        if (raw && typeof raw === "object") getAccountIdentity(raw as Parameters<typeof getAccountIdentity>[0]);
+    } catch { return null; }
     const v2 = UserStateV2Schema.safeParse(raw);
     if (v2.success) {
         const data: any = v2.data;
@@ -397,6 +406,7 @@ export function migrateToUserStateV2(raw: unknown): UserStateV2 | null {
         }
 
         if (!Array.isArray(data.syndicates)) data.syndicates = [];
+        else data.syndicates = reconcileSyndicateRows(data.syndicates);
         if (!Array.isArray(data.dailyTasks)) data.dailyTasks = [];
 
         data.resetChecklist = normalizeResetChecklist(data.resetChecklist);
@@ -406,6 +416,11 @@ export function migrateToUserStateV2(raw: unknown): UserStateV2 | null {
 
         return data as UserStateV2;
     }
+
+    // A malformed versioned profile must never be treated as a legacy payload.
+    if (raw && typeof raw === "object" && "meta" in raw &&
+        raw.meta && typeof raw.meta === "object" && "schemaVersion" in raw.meta &&
+        raw.meta.schemaVersion === 2) return null;
 
     const v1 = UserStateV1Schema.safeParse(raw);
     if (v1.success) {

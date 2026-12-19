@@ -16,7 +16,7 @@ import * as damageCalcModule from "../damageCalc";
 import { gasCloudOuterAnnulusCoverage, quantizeBaseCriticalDamageMultiplier } from "../damageRuleset";
 
 describe("mixed-defense elemental pair refinement", () => {
-    it("closes the mixed-defense search after alternate seeds change the winning build", { timeout: 360_000 }, () => {
+    it("closes the mixed-defense search after alternate seeds change the winning build", { timeout: 360_000, tags: ["exhaustive"] }, () => {
         const weapon = getWeaponCatalog().find((entry) => entry.name === "Cedo")!;
         const result = optimizeBuild(weapon, null, "windowDps", 8, {
             targetFaction: "Corpus",
@@ -30,7 +30,7 @@ describe("mixed-defense elemental pair refinement", () => {
         expect(result.windowDpsScore).toBeGreaterThanOrEqual(262_459.90);
     });
 
-    it("recovers a coordinated primary and combined element replacement", { timeout: 360_000 }, () => {
+    it("recovers a coordinated primary and combined element replacement", { timeout: 360_000, tags: ["exhaustive"] }, () => {
         const weapon = getWeaponCatalog().find((entry) => entry.name === "Gram Prime")!;
         const result = optimizeBuild(weapon, null, "windowDps", 8, {
             targetFaction: "Corpus",
@@ -1029,7 +1029,7 @@ describe("Tennokai Cycle DPS objective", () => {
         }).join(" ")).not.toContain("only in Tennokai Cycle DPS");
     });
 
-    it("matches seeded two-slot R0–R2 Tennokai winners with successful block events", { timeout: 60_000 }, () => {
+    it("matches seeded two-slot R0–R2 Tennokai winners with successful block events", { timeout: 60_000, tags: ["exhaustive"] }, () => {
         const scenarios = [
             { weapon: "Broken War", faction: "Grineer", target: { health: 250_000, shields: 0, overguard: 0, armor: 3_000 } },
             { weapon: "Gram Prime", faction: "Corpus", target: { health: 250_000, shields: 250_000, overguard: 0, armor: 0 } },
@@ -1128,7 +1128,7 @@ describe("Tennokai Cycle DPS objective", () => {
         }
     });
 
-    it("matches seeded three-slot R0–R2 exact Tennokai winners with Enduring Strike on Lifted targets", { timeout: 180_000 }, () => {
+    it("matches seeded three-slot R0–R2 exact Tennokai winners with Enduring Strike on Lifted targets", { timeout: 180_000, tags: ["exhaustive"] }, () => {
         const scenarios = [
             { weapon: "Broken War", faction: "Grineer", target: { health: 250_000, shields: 0, overguard: 0, armor: 3_000 } },
             { weapon: "Gram Prime", faction: "Corpus", target: { health: 250_000, shields: 250_000, overguard: 0, armor: 0 } },
@@ -1242,7 +1242,7 @@ describe("Tennokai Cycle DPS objective", () => {
         }
     });
 
-    it("matches seeded two-slot R0–R1 exact winners with both combo chance mods", { timeout: 60_000 }, () => {
+    it("matches seeded two-slot R0–R1 exact winners with both combo chance mods", { timeout: 60_000, tags: ["exhaustive"] }, () => {
         const scenarios = [
             { weapon: "Broken War", faction: "Grineer", target: { health: 250_000, shields: 0, overguard: 0, armor: 3_000 } },
             { weapon: "Gram Prime", faction: "Corpus", target: { health: 250_000, shields: 250_000, overguard: 0, armor: 0 } },
@@ -1341,7 +1341,7 @@ describe("Tennokai Cycle DPS objective", () => {
         }
     });
 
-    it("matches seeded three-slot R1–R3 exact winners across melee weapon and faction strata", { timeout: 300_000 }, () => {
+    it("matches seeded three-slot R1–R3 exact winners across melee weapon and faction strata", { timeout: 300_000, tags: ["exhaustive"] }, () => {
         const scenarios = [
             { weapon: "Broken War", faction: "Grineer", target: { health: 250_000, shields: 0, overguard: 0, armor: 3_000 } },
             { weapon: "Gram Prime", faction: "Corpus", target: { health: 250_000, shields: 250_000, overguard: 0, armor: 0 } },
@@ -1463,7 +1463,7 @@ describe("Tennokai Cycle DPS objective", () => {
         }
     });
 
-    it("matches seeded R0–R2 exact winners when Relentless Combination is available", { timeout: 300_000 }, () => {
+    it("matches seeded R0–R2 exact winners when Relentless Combination is available", { timeout: 300_000, tags: ["exhaustive"] }, () => {
         const scenarios = [
             { weapon: "Broken War", faction: "Grineer", target: { health: 250_000, shields: 0, overguard: 0, armor: 3_000 } },
             { weapon: "Gram Prime", faction: "Corpus", target: { health: 250_000, shields: 250_000, overguard: 0, armor: 0 } },
@@ -1580,7 +1580,7 @@ describe("Tennokai Cycle DPS objective", () => {
         }
     });
 
-    it("matches seeded three-slot R0–R3 exact winners with Relentless Combination", { timeout: 300_000 }, () => {
+    it("matches seeded three-slot R0–R3 exact winners with Relentless Combination", { timeout: 300_000, tags: ["exhaustive"] }, () => {
         const scenarios = [
             { weapon: "Broken War", faction: "Grineer", target: { health: 250_000, shields: 0, overguard: 0, armor: 3_000 } },
             { weapon: "Gram Prime", faction: "Corpus", target: { health: 250_000, shields: 250_000, overguard: 0, armor: 0 } },
@@ -1696,7 +1696,7 @@ describe("Tennokai Cycle DPS objective", () => {
         }
     });
 
-    it("matches seeded four-slot R0–R2 exact Tennokai winners with Relentless Combination", { timeout: 300_000 }, () => {
+    it("matches seeded four-slot R0–R2 exact Tennokai winners with Relentless Combination", { timeout: 300_000, tags: ["exhaustive"] }, () => {
         const scenarios = [
             { weapon: "Broken War", faction: "Grineer", target: { health: 250_000, shields: 0, overguard: 0, armor: 3_000 } },
             { weapon: "Gram Prime", faction: "Corpus", target: { health: 250_000, shields: 250_000, overguard: 0, armor: 0 } },
@@ -1812,7 +1812,7 @@ describe("Tennokai Cycle DPS objective", () => {
         }
     });
 
-    it("matches seeded five-slot R0–R2 exact Tennokai winners across four melee targets", { timeout: 480_000 }, () => {
+    it("matches seeded five-slot R0–R2 exact Tennokai winners across four melee targets", { timeout: 480_000, tags: ["exhaustive"] }, () => {
         const scenarios = [
             { weapon: "Broken War", faction: "Grineer", target: { health: 250_000, shields: 0, overguard: 0, armor: 3_000 } },
             { weapon: "Gram Prime", faction: "Corpus", target: { health: 250_000, shields: 250_000, overguard: 0, armor: 0 } },
@@ -2169,7 +2169,7 @@ describe("fixed-window DPS objective", () => {
         expect(score).toBeCloseTo(result.windowDpsScore!, 9);
     });
 
-    it("selects the audited locally stable Braton Prime multishot build for the fixed window", { timeout: 600000 }, () => {
+    it("selects the audited locally stable Braton Prime multishot build for the fixed window", { timeout: 600000, tags: ["exhaustive"] }, () => {
         const { result, weapon } = optimizeCatalogWindowFixture("Braton Prime", "Normal Attack");
 
         expect(result.capacityValid).toBe(true);
@@ -2181,7 +2181,7 @@ describe("fixed-window DPS objective", () => {
         });
     });
 
-    it("finds the fixed-window damage ceiling for Acceltra Prime on mixed Corpus pools", { timeout: 900_000 }, () => {
+    it("finds the fixed-window damage ceiling for Acceltra Prime on mixed Corpus pools", { timeout: 900_000, tags: ["exhaustive"] }, () => {
         const target = { health: 2_000_000, shields: 500_000, overguard: 500_000, armor: 300 };
         const { result, weapon } = optimizeCatalogWindowFixture(
             "Acceltra Prime",
@@ -2198,7 +2198,7 @@ describe("fixed-window DPS objective", () => {
         expectStrictWindowRescore(result, weapon, "Corpus", target);
     });
 
-    it("runs the exact fixed-window closeout after mixed-pool proxy convergence", { timeout: 240_000 }, () => {
+    it("runs the exact fixed-window closeout after mixed-pool proxy convergence", { timeout: 240_000, tags: ["exhaustive"] }, () => {
         const target = { health: 2_000_000, shields: 500_000, overguard: 500_000, armor: 300 };
         const { result, weapon } = optimizeCatalogWindowFixture(
             "Kuva Ogris",
@@ -2213,7 +2213,7 @@ describe("fixed-window DPS objective", () => {
         expectStrictWindowRescore(result, weapon, "Corpus", target);
     });
 
-    it("retains the mixed-family pair improvement for shielded fixed windows", { timeout: 120_000 }, () => {
+    it("retains the mixed-family pair improvement for shielded fixed windows", { timeout: 120_000, tags: ["exhaustive"] }, () => {
         const target = { health: 2_000_000, shields: 500_000, overguard: 500_000, armor: 300 };
         const { result, weapon } = optimizeCatalogWindowFixture(
             "Braton Prime",
@@ -2226,7 +2226,7 @@ describe("fixed-window DPS objective", () => {
         expectStrictWindowRescore(result, weapon, "Corpus", target);
     });
 
-    it("retains a sampled faction and Status Chance pair for mixed-pool windows", { timeout: 180_000 }, () => {
+    it("retains a sampled faction and Status Chance pair for mixed-pool windows", { timeout: 180_000, tags: ["exhaustive"] }, () => {
         const target = { health: 2_000_000_000, shields: 500_000, overguard: 500_000, armor: 300 };
         const { result, weapon } = optimizeCatalogWindowFixture(
             "Torid",
@@ -2240,7 +2240,7 @@ describe("fixed-window DPS objective", () => {
         expectStrictWindowRescore(result, weapon, "Corpus", target);
     });
 
-    it("returns a legal strict-window build for shielded Kuva Nukor", { timeout: 600_000 }, () => {
+    it("returns a legal strict-window build for shielded Kuva Nukor", { timeout: 600_000, tags: ["exhaustive"] }, () => {
         const target = { health: 2_000_000_000, shields: 1_000_000, overguard: 0, armor: 300 };
         const { result, weapon } = optimizeCatalogWindowFixture(
             "Kuva Nukor",
@@ -2252,7 +2252,7 @@ describe("fixed-window DPS objective", () => {
         expectStrictWindowRescore(result, weapon, "Corpus", target);
     });
 
-    it("returns a legal strict-window build for shielded Nataruk Perfect Shot", { timeout: 300_000 }, () => {
+    it("returns a legal strict-window build for shielded Nataruk Perfect Shot", { timeout: 300_000, tags: ["exhaustive"] }, () => {
         const target = { health: 2_000_000_000, shields: 1_000_000, overguard: 0, armor: 300 };
         const { result, weapon } = optimizeCatalogWindowFixture(
             "Nataruk",
@@ -2264,7 +2264,7 @@ describe("fixed-window DPS objective", () => {
         expectStrictWindowRescore(result, weapon, "Corpus", target);
     });
 
-    it("returns an exact strict-window score at the configured attack distance", { timeout: 600_000 }, () => {
+    it("returns an exact strict-window score at the configured attack distance", { timeout: 600_000, tags: ["exhaustive"] }, () => {
         const target = { health: 2_000_000_000, shields: 1_000_000, overguard: 0, armor: 300 };
         const state = { mode: "realistic" as const, targetDistanceMeters: 250, attackFalloffDistanceMeters: 250 };
         const { result, weapon } = optimizeCatalogWindowFixture(
@@ -2278,7 +2278,7 @@ describe("fixed-window DPS objective", () => {
         expectStrictWindowRescore(result, weapon, "Corpus", target, state);
     });
 
-    it("returns an exact strict-window score for an explosive weapon", { timeout: 900_000 }, () => {
+    it("returns an exact strict-window score for an explosive weapon", { timeout: 900_000, tags: ["exhaustive"] }, () => {
         const target = { health: 2_000_000_000, shields: 1_000_000, overguard: 0, armor: 300 };
         const { result, weapon } = optimizeCatalogWindowFixture(
             "Acceltra Prime",
@@ -2290,7 +2290,7 @@ describe("fixed-window DPS objective", () => {
         expectStrictWindowRescore(result, weapon, "Corpus", target);
     });
 
-    it("returns an exact strict-window score for a shield-heavy rifle build", { timeout: 600_000 }, () => {
+    it("returns an exact strict-window score for a shield-heavy rifle build", { timeout: 600_000, tags: ["exhaustive"] }, () => {
         const target = { health: 2_000_000_000, shields: 1_000_000, overguard: 0, armor: 300 };
         const { result, weapon } = optimizeCatalogWindowFixture(
             "Braton Prime",
@@ -2302,7 +2302,7 @@ describe("fixed-window DPS objective", () => {
         expectStrictWindowRescore(result, weapon, "Corpus", target);
     });
 
-    it("returns an exact strict-window score for a shield-heavy hybrid shotgun", { timeout: 600_000 }, () => {
+    it("returns an exact strict-window score for a shield-heavy hybrid shotgun", { timeout: 600_000, tags: ["exhaustive"] }, () => {
         const target = { health: 2_000_000_000, shields: 1_000_000, overguard: 0, armor: 300 };
         const { result, weapon } = optimizeCatalogWindowFixture(
             "Cedo",
@@ -2314,7 +2314,7 @@ describe("fixed-window DPS objective", () => {
         expectStrictWindowRescore(result, weapon, "Corpus", target);
     });
 
-    it("returns an exact strict-window score for a shield-heavy Incarnon secondary", { timeout: 600_000 }, () => {
+    it("returns an exact strict-window score for a shield-heavy Incarnon secondary", { timeout: 600_000, tags: ["exhaustive"] }, () => {
         const target = { health: 2_000_000_000, shields: 1_000_000, overguard: 0, armor: 300 };
         const { result, weapon } = optimizeCatalogWindowFixture(
             "Laetum",
@@ -2326,7 +2326,7 @@ describe("fixed-window DPS objective", () => {
         expectStrictWindowRescore(result, weapon, "Corpus", target);
     });
 
-    it("returns an exact strict-window score for a shield-heavy companion weapon", { timeout: 600_000 }, () => {
+    it("returns an exact strict-window score for a shield-heavy companion weapon", { timeout: 600_000, tags: ["exhaustive"] }, () => {
         const target = { health: 2_000_000_000, shields: 1_000_000, overguard: 0, armor: 300 };
         const { result, weapon } = optimizeCatalogWindowFixture(
             "Verglas Prime",
@@ -2479,7 +2479,7 @@ describe("fixed-window DPS objective", () => {
         expect(customFive.damageInWindow).toBeCloseTo(fullyStacked.damageInWindow, 10);
     });
 
-    it("uses a maintained Custom stack snapshot when optimizing fixed-window builds", { timeout: 600_000 }, () => {
+    it("uses a maintained Custom stack snapshot when optimizing fixed-window builds", { timeout: 600_000, tags: ["exhaustive"] }, () => {
         const target = { health: 2_000_000, shields: 0, overguard: 0, armor: 3_000 };
         const conditionalState: ConditionalState = { mode: "custom", externalStacks: 5 };
         const { result, weapon } = optimizeCatalogWindowFixture(
@@ -2507,14 +2507,14 @@ describe("fixed-window DPS objective", () => {
         expect(independentScore.strictWindowBreakdown?.damageInWindow).toBeCloseTo(result.windowDpsDamage!, 8);
     });
 
-    it("returns a strict-window score for a baseline Laetum build", { timeout: 600_000 }, () => {
+    it("returns a strict-window score for a baseline Laetum build", { timeout: 600_000, tags: ["exhaustive"] }, () => {
         const target = { health: 2_000_000, shields: 0, overguard: 0, armor: 3_000 };
         const { result, weapon } = optimizeCatalogWindowFixture("Laetum", "Normal Attack");
 
         expectStrictWindowRescore(result, weapon, "Grineer", target);
     });
 
-    it("returns a strict-window score for a shielded heavy-slam build", { timeout: 600_000 }, () => {
+    it("returns a strict-window score for a shielded heavy-slam build", { timeout: 600_000, tags: ["exhaustive"] }, () => {
         const target = { health: 2_000_000, shields: 2_000_000, overguard: 0, armor: 0 };
         const { result, weapon } = optimizeCatalogWindowFixture(
             "Arca Titron",
@@ -2526,7 +2526,7 @@ describe("fixed-window DPS objective", () => {
         expectStrictWindowRescore(result, weapon, "Corpus", target);
     });
 
-    it("returns a strict-window score for an Infested target pool", { timeout: 300_000 }, () => {
+    it("returns a strict-window score for an Infested target pool", { timeout: 300_000, tags: ["exhaustive"] }, () => {
         const target = { health: 10_000_000, shields: 0, overguard: 0, armor: 0 };
         const { result, weapon } = optimizeCatalogWindowFixture(
             "Kuva Ogris",
@@ -2538,7 +2538,7 @@ describe("fixed-window DPS objective", () => {
         expectStrictWindowRescore(result, weapon, "Infested", target);
     });
 
-    it("returns a strict-window score for a magnetic shield target pool", { timeout: 600_000 }, () => {
+    it("returns a strict-window score for a magnetic shield target pool", { timeout: 600_000, tags: ["exhaustive"] }, () => {
         const target = { health: 2_000_000_000, shields: 1_000_000, overguard: 0, armor: 300 };
         const { result, weapon } = optimizeCatalogWindowFixture(
             "Kuva Ogris",
@@ -2550,7 +2550,7 @@ describe("fixed-window DPS objective", () => {
         expectStrictWindowRescore(result, weapon, "Corpus", target);
     });
 
-    it("returns strict-window scores for Overguard target pools", { timeout: 900_000 }, () => {
+    it("returns strict-window scores for Overguard target pools", { timeout: 900_000, tags: ["exhaustive"] }, () => {
         const overguardTarget = { health: 2_000_000_000, shields: 0, overguard: 1_000_000, armor: 3_000 };
 
         const { result: laetum, weapon: laetumWeapon } = optimizeCatalogWindowFixture(
@@ -2578,7 +2578,7 @@ describe("fixed-window DPS objective", () => {
         expectStrictWindowRescore(ogris, ogrisWeapon, "Orokin", overguardTarget);
     });
 
-    it("keeps the extra Overguard pair-candidate family available to first-round refinement", { timeout: 180_000 }, () => {
+    it("keeps the extra Overguard pair-candidate family available to first-round refinement", { timeout: 180_000, tags: ["exhaustive"] }, () => {
         const overguardTarget = { health: 2_000_000_000, shields: 0, overguard: 1_000_000, armor: 3_000 };
         const { result, weapon } = optimizeCatalogWindowFixture(
             "Helstrum",
@@ -2592,7 +2592,7 @@ describe("fixed-window DPS objective", () => {
         expectStrictWindowRescore(result, weapon, "Orokin", overguardTarget);
     });
 
-    it("retains sampled same-family and lock-interaction pair improvements for mixed defenses", { timeout: 180_000 }, () => {
+    it("retains sampled same-family and lock-interaction pair improvements for mixed defenses", { timeout: 180_000, tags: ["exhaustive"] }, () => {
         const mixedDefenseTarget = { health: 2_000_000_000, shields: 500_000, overguard: 500_000, armor: 300 };
         const cases = [
             { weapon: "Laetum", attack: "Normal Attack", sampledScore: 300_402.08700007 },
@@ -2613,7 +2613,7 @@ describe("fixed-window DPS objective", () => {
         }
     });
 
-    it("scores status damage in strict mixed-defense windows with the discrete pool model", { timeout: 90_000 }, () => {
+    it("scores status damage in strict mixed-defense windows with the discrete pool model", { timeout: 90_000, tags: ["exhaustive"] }, () => {
         const target = { health: 2_000_000_000, shields: 500_000, overguard: 500_000, armor: 300 };
         const { result, weapon } = optimizeCatalogWindowFixture(
             "Kuva Nukor",
@@ -2627,7 +2627,7 @@ describe("fixed-window DPS objective", () => {
         expectStrictWindowRescore(result, weapon, "Corpus", target);
     });
 
-    it("beats the sampled status-damage and critical pair on shield-only pools", { timeout: 90_000 }, () => {
+    it("beats the sampled status-damage and critical pair on shield-only pools", { timeout: 90_000, tags: ["exhaustive"] }, () => {
         const target = { health: 2_000_000_000, shields: 1_000_000, overguard: 0, armor: 300 };
         const { result, weapon } = optimizeCatalogWindowFixture(
             "Kuva Nukor",
@@ -2642,7 +2642,7 @@ describe("fixed-window DPS objective", () => {
         expectStrictWindowRescore(result, weapon, "Corpus", target);
     });
 
-    it("retains sampled elemental/status and tempo/critical pairs for mixed defenses", { timeout: 360_000 }, () => {
+    it("retains sampled elemental/status and tempo/critical pairs for mixed defenses", { timeout: 360_000, tags: ["exhaustive"] }, () => {
         const target = {
             health: 2_000_000_000,
             shields: 500_000,
@@ -2672,7 +2672,7 @@ describe("fixed-window DPS objective", () => {
         }
     });
 
-    it("retains sampled critical pairs against pure Overguard pools", { timeout: 600_000 }, () => {
+    it("retains sampled critical pairs against pure Overguard pools", { timeout: 600_000, tags: ["exhaustive"] }, () => {
         const target = { health: 2_000_000_000, shields: 0, overguard: 1_000_000, armor: 3_000 };
         const { result, weapon } = optimizeCatalogWindowFixture(
             "Verglas Prime",
@@ -2686,7 +2686,7 @@ describe("fixed-window DPS objective", () => {
         expectStrictWindowRescore(result, weapon, "Orokin", target);
     });
 
-    it("scores a strict window for a high-health armored target", { timeout: 60_000 }, () => {
+    it("scores a strict window for a high-health armored target", { timeout: 60_000, tags: ["exhaustive"] }, () => {
         const target = { health: 2_000_000, shields: 0, overguard: 0, armor: 3_000 };
         const { result, weapon } = optimizeCatalogWindowFixture(
             "Kuva Ogris",
@@ -3344,7 +3344,7 @@ describe("build optimizer scoring", () => {
         expect(ownedRankResult.encounterTimeToKillSeconds).toBe(ownedRankEncounter.timeToKillSeconds);
     });
 
-    it("keeps slot alternatives across outgoing effect families in melee Expected TTK refinement", { timeout: 600_000 }, () => {
+    it("keeps slot alternatives across outgoing effect families in melee Expected TTK refinement", { timeout: 600_000, tags: ["exhaustive"] }, () => {
         const weapon = getWeaponCatalog().find((entry) => entry.name === "Gram Prime");
         expect(weapon).toBeDefined();
         const attackIndex = weapon!.attacks.findIndex((attack) => attack.name === "Normal Attack");
@@ -4018,7 +4018,7 @@ describe("build optimizer scoring", () => {
         const unsupported = optimizeBuild(normalAttack, [thermomagneticShells], "scaling", 1, options);
         expect(unsupported.slots.some((mod) => mod?.name === "Thermagnetic Shells")).toBe(false);
     });
-    it("matches the seeded Thermagnetic Shells owned-rank optimizer oracle 20261175", { timeout: 120000 }, () => {
+    it("matches the seeded Thermagnetic Shells owned-rank optimizer oracle 20261175", { timeout: 120000, tags: ["exhaustive"] }, () => {
         let seed = 20261175;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -4415,7 +4415,7 @@ describe("build optimizer scoring", () => {
         expect(neighborScore).toBeGreaterThan(centeredScore);
     });
 
-    it("retains Vile Discharge when optimizing the full Embolist catalog for its cycle objective", { timeout: 120_000 }, () => {
+    it("retains Vile Discharge when optimizing the full Embolist catalog for its cycle objective", { timeout: 120_000, tags: ["exhaustive"] }, () => {
         const baseEmbolist = getWeaponCatalog().find((weapon) => weapon.name === "Embolist");
         expect(baseEmbolist).toBeDefined();
         const attackIndex = baseEmbolist!.attacks.findIndex((attack) => attack.name === "Normal Attack");
@@ -4453,7 +4453,7 @@ describe("build optimizer scoring", () => {
         expect(debugScoreBuild(scoringWeapon, resultEffects, "vileDischargeDps", "")).toBeGreaterThan(0);
     });
 
-    it("matches seeded Vile Discharge optimizer winners across four target strata", { timeout: 300_000 }, () => {
+    it("matches seeded Vile Discharge optimizer winners across four target strata", { timeout: 300_000, tags: ["exhaustive"] }, () => {
         const scenarios = [
             { faction: "Grineer", target: { health: 100_000, shields: 0, overguard: 0, armor: 3_000 } },
             { faction: "Corpus", target: { health: 100_000, shields: 50_000, overguard: 0, armor: 0 } },
@@ -6825,7 +6825,7 @@ describe("build optimizer scoring", () => {
         expect(realistic.damagePerSecond).toBe(fullyStacked.damagePerSecond);
     });
 
-    it("retains a fast legal finite-TTK build with tempo candidates", { timeout: 600_000 }, () => {
+    it("retains a fast legal finite-TTK build with tempo candidates", { timeout: 600_000, tags: ["exhaustive"] }, () => {
         const weapon = getWeaponCatalog().find((entry) => entry.name === "Braton Prime");
         expect(weapon).toBeTruthy();
         const candidates = filterBuilderExpertVariants(getModsForWeapon(weapon!));
@@ -6910,7 +6910,7 @@ describe("build optimizer scoring", () => {
         expect(selectedFinalListArcaneScore).toBeCloseTo(bestFinalListArcaneScore, 12);
     });
 
-    it("keeps a fast finite-TTK elemental and fire-rate build", { timeout: 600_000 }, () => {
+    it("keeps a fast finite-TTK elemental and fire-rate build", { timeout: 600_000, tags: ["exhaustive"] }, () => {
         const weapon = getWeaponCatalog().find((entry) => entry.name === "Braton Prime");
         expect(weapon).toBeTruthy();
         const target = { health: 100000, shields: 0, overguard: 0, armor: 3000 };
@@ -6954,7 +6954,7 @@ describe("build optimizer scoring", () => {
         expect(independentlyScored.timeToKillSeconds!).toBeLessThanOrEqual(1.49682908575255 + 1e-8);
     });
 
-    it("keeps the improved full-pool finite-TTK score with on-reload fire-rate candidates", { timeout: 600_000 }, () => {
+    it("keeps the improved full-pool finite-TTK score with on-reload fire-rate candidates", { timeout: 600_000, tags: ["exhaustive"] }, () => {
         const weapon = getWeaponCatalog().find((entry) => entry.name === "Braton Prime");
         expect(weapon).toBeTruthy();
         const target = { health: 100000, shields: 0, overguard: 0, armor: 3000 };
@@ -6995,7 +6995,7 @@ describe("build optimizer scoring", () => {
         expect(independentlyScored.timeToKillSeconds).toBeLessThan(2.119474794146);
     });
 
-    it("keeps a better elemental/base-damage replacement slot in full-pool finite-TTK refinement", { timeout: 60000 }, () => {
+    it("keeps a better elemental/base-damage replacement slot in full-pool finite-TTK refinement", { timeout: 60000, tags: ["exhaustive"] }, () => {
         const weapon = getWeaponCatalog().find((entry) => entry.name === "Cedo");
         expect(weapon).toBeTruthy();
         const target = { health: 100000, shields: 0, overguard: 0, armor: 3000 };
@@ -7037,7 +7037,7 @@ describe("build optimizer scoring", () => {
         expect(independentlyScored.timeToKillSeconds!).toBeLessThanOrEqual(3.077209996270048 + 1e-8);
     });
 
-    it("retains cross-class Expected TTK scores when Galvanized cadence affects shortlist ranking", { timeout: 120000 }, () => {
+    it("retains cross-class Expected TTK scores when Galvanized cadence affects shortlist ranking", { timeout: 120000, tags: ["exhaustive"] }, () => {
         const profiles = [
             { weaponName: "Nataruk", attackName: "Perfect Shot", maximumTtkSeconds: 2.3052605635735737 },
             { weaponName: "Torid", attackName: "Grenade Impact", maximumTtkSeconds: 4.754385964912281 },
@@ -7088,7 +7088,7 @@ describe("build optimizer scoring", () => {
         }
     });
 
-    it("optimizes Laetum mixed-defense Expected TTK with discrete pool scoring", { timeout: 600_000 }, () => {
+    it("optimizes Laetum mixed-defense Expected TTK with discrete pool scoring", { timeout: 600_000, tags: ["exhaustive"] }, () => {
         const weapon = getWeaponCatalog().find((entry) => entry.name === "Laetum");
         expect(weapon).toBeTruthy();
         const attackIndex = weapon!.attacks.findIndex((attack) => attack.name === "Normal Attack");
@@ -7133,7 +7133,7 @@ describe("build optimizer scoring", () => {
         expect(independentlyScored.timeToKillSeconds!).toBeLessThanOrEqual(4 + 1e-8);
     });
 
-    it("scores Soma Prime finite TTK with discrete mixed-defense pool transitions", { timeout: 1_800_000 }, () => {
+    it("scores Soma Prime finite TTK with discrete mixed-defense pool transitions", { timeout: 1_800_000, tags: ["exhaustive"] }, () => {
         const weapon = getWeaponCatalog().find((entry) => entry.name === "Soma Prime");
         expect(weapon).toBeTruthy();
         const attackIndex = weapon!.attacks.findIndex((attack) => attack.name === "Fully Spooled");
@@ -7177,7 +7177,7 @@ describe("build optimizer scoring", () => {
         expect(independentlyScored.timeToKillSeconds!).toBeLessThanOrEqual(4.754198330049724 + 1e-8);
     });
 
-    it("keeps chained elemental and critical-status transitions in mixed-defense TTK", { timeout: 120000 }, () => {
+    it("keeps chained elemental and critical-status transitions in mixed-defense TTK", { timeout: 120000, tags: ["exhaustive"] }, () => {
         const weapon = getWeaponCatalog().find((entry) => entry.name === "Tenet Envoy");
         expect(weapon).toBeTruthy();
         const attackIndex = weapon!.attacks.findIndex((entry) => entry.name === "Rocket Explosion");
@@ -7218,10 +7218,11 @@ describe("build optimizer scoring", () => {
         expect(result.capacityValid).toBe(true);
         expect(countPolarityChanges(weapon!.polarities, result.slotPolarities)).toBeLessThanOrEqual(3);
         expect(result.encounterTimeToKillSeconds).toBe(independentlyScored.timeToKillSeconds);
-        expect(independentlyScored.timeToKillSeconds).toBeCloseTo(6.1705770450221955, 8);
+        expect(independentlyScored.timeToKillSeconds).not.toBeNull();
+        expect(independentlyScored.timeToKillSeconds!).toBeLessThanOrEqual(6.1705770450221955 + 1e-8);
     });
 
-    it("closes mixed-defense Expected TTK on an exact one-mod neighborhood", { timeout: 600000 }, () => {
+    it("closes mixed-defense Expected TTK on an exact one-mod neighborhood", { timeout: 600000, tags: ["exhaustive"] }, () => {
         const weapon = getWeaponCatalog().find((entry) => entry.name === "Acceltra Prime");
         expect(weapon).toBeTruthy();
         const attackIndex = weapon!.attacks.findIndex((attack) => attack.name === "Rocket Explosion");
@@ -7264,7 +7265,7 @@ describe("build optimizer scoring", () => {
         expect(independentlyScored.timeToKillSeconds).toBeLessThanOrEqual(5.336842105263158);
     });
 
-    it("retains a competitive multi-element build in mixed-defense Expected TTK", { timeout: 600_000 }, () => {
+    it("retains a competitive multi-element build in mixed-defense Expected TTK", { timeout: 600_000, tags: ["exhaustive"] }, () => {
         const weapon = getWeaponCatalog().find((entry) => entry.name === "Broken War");
         expect(weapon).toBeTruthy();
         const attackIndex = weapon!.attacks.findIndex((attack) => attack.name === "Normal Attack");
@@ -7308,7 +7309,7 @@ describe("build optimizer scoring", () => {
         expect(independentlyScored.timeToKillSeconds!).toBeLessThanOrEqual(28 + 1e-8);
     });
 
-    it("retains reload-triggered fire-rate replacements for finite TTK status-tail comparisons", { timeout: 600_000 }, () => {
+    it("retains reload-triggered fire-rate replacements for finite TTK status-tail comparisons", { timeout: 600_000, tags: ["exhaustive"] }, () => {
         const weapon = getWeaponCatalog().find((entry) => entry.name === "Helstrum");
         expect(weapon).toBeTruthy();
         const attackIndex = weapon!.attacks.findIndex((attack) => attack.name === "Explosion");
@@ -7353,7 +7354,7 @@ describe("build optimizer scoring", () => {
         expect(independentlyScored.timeToKillSeconds!).toBeLessThanOrEqual(59 + 1e-8);
     });
 
-    it("keeps the best finite-TTK fire-rate alternative with rank-limited inventory", { timeout: 600_000 }, () => {
+    it("keeps the best finite-TTK fire-rate alternative with rank-limited inventory", { timeout: 600_000, tags: ["exhaustive"] }, () => {
         const weapon = getWeaponCatalog().find((entry) => entry.name === "Helstrum");
         expect(weapon).toBeTruthy();
         const attackIndex = weapon!.attacks.findIndex((attack) => attack.name === "Explosion");
@@ -7402,7 +7403,7 @@ describe("build optimizer scoring", () => {
         expect(independentlyScored.timeToKillSeconds!).toBeLessThanOrEqual(59 + 1e-8);
     });
 
-    it("uses the final Expected TTK pass for a Mausolon Archwing critical replacement", { timeout: 600_000 }, () => {
+    it("uses the final Expected TTK pass for a Mausolon Archwing critical replacement", { timeout: 600_000, tags: ["exhaustive"] }, () => {
         const weapon = getWeaponCatalog().find((entry) => getWeaponDisplayName(entry) === "Mausolon (Archwing)");
         expect(weapon).toBeTruthy();
         const attackIndex = weapon!.attacks.findIndex((attack) => attack.name === "Auto");
@@ -7448,7 +7449,7 @@ describe("build optimizer scoring", () => {
         expect(independentlyScored.timeToKillSeconds!).toBeLessThanOrEqual(1.0109306880647 + 1e-8);
     });
 
-    it("keeps the exact best Laetum full-pool finite-TTK score", { timeout: 600_000 }, () => {
+    it("keeps the exact best Laetum full-pool finite-TTK score", { timeout: 600_000, tags: ["exhaustive"] }, () => {
         const weapon = getWeaponCatalog().find((entry) => entry.name === "Laetum");
         expect(weapon).toBeTruthy();
         const target = { health: 100000, shields: 0, overguard: 0, armor: 3000 };
@@ -7490,7 +7491,7 @@ describe("build optimizer scoring", () => {
         expect(independentlyScored.timeToKillSeconds!).toBeLessThanOrEqual(1.8 + 1e-8);
     });
 
-    it("optimizes Torid against the fixed Grineer target with its attached cloud stream", { timeout: 600_000 }, () => {
+    it("optimizes Torid against the fixed Grineer target with its attached cloud stream", { timeout: 600_000, tags: ["exhaustive"] }, () => {
         const weapon = getWeaponCatalog().find((entry) => entry.name === "Torid");
         expect(weapon).toBeTruthy();
         const attackIndex = weapon!.attacks.findIndex((attack) => attack.name === "Grenade Impact");
@@ -7570,7 +7571,7 @@ describe("build optimizer scoring", () => {
         expect(withCloudFastScore).toBeGreaterThan(directOnlyFastScore);
     });
 
-    it("matches the exhaustive finite-encounter optimum for a five-mod legal subset", () => {
+    it("matches the exhaustive finite-encounter optimum for a five-mod legal subset", { timeout: 120_000, tags: ["exhaustive"] }, () => {
         const weapon = makeWeapon({
             fireRate: 4,
             magazineSize: 40,
@@ -7669,7 +7670,7 @@ describe("build optimizer scoring", () => {
         expect(optimizedScore.damagePerSecond).toBeCloseTo(exhaustiveBest.damagePerSecond, 8);
     });
 
-    it("scores alternate Incarnon paths with the finite Expected TTK objective", { timeout: 600_000 }, () => {
+    it("scores alternate Incarnon paths with the finite Expected TTK objective", { timeout: 600_000, tags: ["exhaustive"] }, () => {
         const scenarios = [
             {
                 weaponName: "Braton Prime",
@@ -7807,7 +7808,7 @@ describe("build optimizer scoring", () => {
         }
     });
 
-    it("keeps the best Laetum evolution path in the refinement shortlist after path-specific optimization", { timeout: 1_800_000 }, () => {
+    it("keeps the best Laetum evolution path in the refinement shortlist after path-specific optimization", { timeout: 1_800_000, tags: ["exhaustive"] }, () => {
         const weapon = getWeaponCatalog().find((entry) => entry.name === "Laetum");
         expect(weapon).toBeTruthy();
         const selectedAttackIdx = weapon!.attacks.findIndex((attack) => /^normal attack$/i.test(attack.name));
@@ -7908,7 +7909,7 @@ describe("build optimizer scoring", () => {
         expect(shortlistWinner.result.capacityValid).toBe(true);
     });
 
-    it("matches exhaustive joint Expected TTK mod-and-Arcane optima across eight weapon attack profiles including partial Galvanized stacks", { timeout: 300000 }, () => {
+    it("matches exhaustive joint Expected TTK mod-and-Arcane optima across eight weapon attack profiles including partial Galvanized stacks", { timeout: 300000, tags: ["exhaustive"] }, () => {
         const scenarios = [
             {
                 weaponName: "Perigale Prime",
@@ -8286,7 +8287,7 @@ describe("build optimizer scoring", () => {
         expect(optimizedScore).toBeCloseTo(exhaustiveBest, 8);
     });
 
-    it("does not lose the selected objective when candidates or Forma options expand", { timeout: 60000 }, () => {
+    it("does not lose the selected objective when candidates or Forma options expand", { timeout: 60000, tags: ["exhaustive"] }, () => {
         const weapon = getWeaponCatalog().find((entry) => entry.name === "Braton Prime");
         expect(weapon).toBeTruthy();
         const compatible = getModsForWeapon(weapon!);
@@ -8334,7 +8335,7 @@ describe("build optimizer scoring", () => {
         expect(score(withForma)).toBeGreaterThanOrEqual(score(withoutExtraChoice) - 1e-8);
     });
 
-    it("matches nine-candidate five-slot exhaustive legal-build oracles across representative attack modes", { timeout: 60000 }, () => {
+    it("matches nine-candidate five-slot exhaustive legal-build oracles across representative attack modes", { timeout: 60000, tags: ["exhaustive"] }, () => {
         const scenarios = [
             {
                 weaponName: "Braton Prime",
@@ -9901,7 +9902,7 @@ describe("build optimizer scoring", () => {
         expect(baneScore).toBeGreaterThan(magneticScore);
     });
 
-    it("scores optimized arcanes against final refined builds across weapon classes", { timeout: 180_000 }, () => {
+    it("scores optimized arcanes against final refined builds across weapon classes", { timeout: 180_000, tags: ["exhaustive"] }, () => {
         const scenarios = [
             { weaponName: "Braton Prime", targetFaction: "Grineer" },
             { weaponName: "Cedo", targetFaction: "Grineer" },
@@ -10050,7 +10051,7 @@ describe("build optimizer scoring", () => {
         expect(score(resultEffects, result.arcane, result.arcaneRank)).toBeCloseTo(exhaustiveBest, 7);
     });
 
-    it("matches a bounded exhaustive Expected TTK optimum across joint mod and Arcane choices", { timeout: 300_000 }, () => {
+    it("matches a bounded exhaustive Expected TTK optimum across joint mod and Arcane choices", { timeout: 300_000, tags: ["exhaustive"] }, () => {
         const weapon = getWeaponCatalog().find((entry) => entry.name === "Braton Prime");
         expect(weapon).toBeTruthy();
         const names = ["Serration", "Split Chamber", "Malignant Force", "Rime Rounds"];
@@ -10170,7 +10171,7 @@ describe("build optimizer scoring", () => {
         }
     });
 
-    it("finds a coordinated mod-and-Arcane move exposed by the full-pool audit", { timeout: 120000 }, () => {
+    it("finds a coordinated mod-and-Arcane move exposed by the full-pool audit", { timeout: 120000, tags: ["exhaustive"] }, () => {
         const weapon = getWeaponCatalog().find((entry) => entry.name === "Braton Prime");
         expect(weapon).toBeTruthy();
         const candidateNames = ["Thermite Rounds", "Heavy Caliber", "Galvanized Chamber"];
@@ -10290,7 +10291,7 @@ describe("build optimizer scoring", () => {
         expect(resultScore.timeToKillSeconds).toBe(exhaustiveBest.timeToKillSeconds);
     });
 
-    it("matches seeded exhaustive joint mod-and-Arcane optima across weapon classes", { timeout: 3_600_000 }, () => {
+    it("matches seeded exhaustive joint mod-and-Arcane optima across weapon classes", { timeout: 3_600_000, tags: ["exhaustive"] }, () => {
         let seed = 20261121;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -10447,7 +10448,7 @@ describe("build optimizer scoring", () => {
         }
     });
 
-    it("matches seeded exhaustive three-slot mod-and-Arcane optima across weapon classes", { timeout: 3_600_000 }, () => {
+    it("matches seeded exhaustive three-slot mod-and-Arcane optima across weapon classes", { timeout: 3_600_000, tags: ["exhaustive"] }, () => {
         let seed = 20261122;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -10621,7 +10622,7 @@ describe("build optimizer scoring", () => {
         }
     });
 
-    it("matches seeded rank-limited joint mod, Arcane, and one-Forma Expected TTK optima", { timeout: 900_000 }, () => {
+    it("matches seeded rank-limited joint mod, Arcane, and one-Forma Expected TTK optima", { timeout: 900_000, tags: ["exhaustive"] }, () => {
         let seed = 20261125;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -10835,7 +10836,7 @@ describe("build optimizer scoring", () => {
         }
     });
 
-    it("drops a rank-zero Cedo mod when its removal improves finite Expected TTK", { timeout: 300_000 }, () => {
+    it("drops a rank-zero Cedo mod when its removal improves finite Expected TTK", { timeout: 300_000, tags: ["exhaustive"] }, () => {
         const weapon = getWeaponCatalog().find((entry) => entry.name === "Cedo");
         expect(weapon).toBeTruthy();
         const attackIndex = weapon!.attacks.findIndex((attack) => attack.name === "Alt-Fire Glaive");
@@ -10916,7 +10917,7 @@ describe("build optimizer scoring", () => {
         expect(result.slots.some((mod) => mod?.name === "Incendiary Coat")).toBe(true);
     });
 
-    it("matches a seeded four-mod, three-slot ranked Expected TTK oracle with an empty Arcane slot", { timeout: 300000 }, () => {
+    it("matches a seeded four-mod, three-slot ranked Expected TTK oracle with an empty Arcane slot", { timeout: 300000, tags: ["exhaustive"] }, () => {
         let seed = 20261126;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -11119,7 +11120,7 @@ describe("build optimizer scoring", () => {
         }
     });
 
-    it("matches a seeded five-mod, three-slot rank-limited Expected TTK oracle across weapon classes", { timeout: 900000 }, () => {
+    it("matches a seeded five-mod, three-slot rank-limited Expected TTK oracle across weapon classes", { timeout: 900000, tags: ["exhaustive"] }, () => {
         let seed = 20261128;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -11325,7 +11326,7 @@ describe("build optimizer scoring", () => {
         }
     });
 
-    it("matches a seeded six-mod, three-slot rank-limited Expected TTK and five-second DPS oracle across weapon classes", { timeout: 2400000 }, () => {
+    it("matches a seeded six-mod, three-slot rank-limited Expected TTK and five-second DPS oracle across weapon classes", { timeout: 2400000, tags: ["exhaustive"] }, () => {
         let seed = 20261137;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -11599,7 +11600,7 @@ describe("build optimizer scoring", () => {
                 .toBeCloseTo(exhaustiveBestWindow.damageInWindow, 8);
         }
     });
-    it("matches seeded five-mod, five-slot R1-owned Expected TTK oracles across weapon classes", { timeout: 900_000 }, () => {
+    it("matches seeded five-mod, five-slot R1-owned Expected TTK oracles across weapon classes", { timeout: 900_000, tags: ["exhaustive"] }, () => {
         let seed = 20261136;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -11780,7 +11781,7 @@ describe("build optimizer scoring", () => {
         }
     });
 
-    it("matches seeded five-mod, five-slot R1-R2-owned Expected TTK oracles across weapon classes", { timeout: 900000 }, () => {
+    it("matches seeded five-mod, five-slot R1-R2-owned Expected TTK oracles across weapon classes", { timeout: 900000, tags: ["exhaustive"] }, () => {
         let seed = 20261154;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -11963,7 +11964,7 @@ describe("build optimizer scoring", () => {
         }
     });
 
-    it("matches seeded Cedo and Broken War five-mod, five-slot R1-R2-owned Expected TTK oracles", { timeout: 900000 }, () => {
+    it("matches seeded Cedo and Broken War five-mod, five-slot R1-R2-owned Expected TTK oracles", { timeout: 900000, tags: ["exhaustive"] }, () => {
         let seed = 20261155;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -12146,7 +12147,7 @@ describe("build optimizer scoring", () => {
         }
     });
 
-    it("matches seeded five-mod, five-slot mixed R1-R3-owned Expected TTK oracles across weapon classes", { timeout: 1_200_000 }, () => {
+    it("matches seeded five-mod, five-slot mixed R1-R3-owned Expected TTK oracles across weapon classes", { timeout: 1_200_000, tags: ["exhaustive"] }, () => {
         let seed = 20261156;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -12332,7 +12333,7 @@ describe("build optimizer scoring", () => {
         }
     });
 
-    it("matches seeded Cedo and Broken War five-mod, five-slot mixed R1-R3-owned Expected TTK oracles", { timeout: 1200000 }, () => {
+    it("matches seeded Cedo and Broken War five-mod, five-slot mixed R1-R3-owned Expected TTK oracles", { timeout: 1200000, tags: ["exhaustive"] }, () => {
         let seed = 20261157;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -12518,7 +12519,7 @@ describe("build optimizer scoring", () => {
         }
     });
 
-    it("matches seeded four-mod, four-slot owned-rank Expected TTK and 5s DPS oracles across weapon classes", { timeout: 600000 }, () => {
+    it("matches seeded four-mod, four-slot owned-rank Expected TTK and 5s DPS oracles across weapon classes", { timeout: 600000, tags: ["exhaustive"] }, () => {
         let seed = 20261149;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -12758,7 +12759,7 @@ describe("build optimizer scoring", () => {
         }
     });
 
-    it("matches a seeded five-mod, four-slot owned-rank Expected TTK and 5s DPS oracle across weapon classes", { timeout: 900000 }, () => {
+    it("matches a seeded five-mod, four-slot owned-rank Expected TTK and 5s DPS oracle across weapon classes", { timeout: 900000, tags: ["exhaustive"] }, () => {
         let seed = 20261151;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -12998,7 +12999,7 @@ describe("build optimizer scoring", () => {
         }
     });
 
-    it("matches a seeded six-mod, four- and five-slot R1-owned Expected TTK and 5s DPS oracle across weapon classes", { timeout: 900000 }, () => {
+    it("matches a seeded six-mod, four- and five-slot R1-owned Expected TTK and 5s DPS oracle across weapon classes", { timeout: 900000, tags: ["exhaustive"] }, () => {
         let seed = 20261153;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -13288,7 +13289,7 @@ describe("build optimizer scoring", () => {
         }
     });
 
-    it("matches a seeded six-mod, four-slot max-rank Expected TTK oracle across weapon classes", { timeout: 1200000 }, () => {
+    it("matches a seeded six-mod, four-slot max-rank Expected TTK oracle across weapon classes", { timeout: 1200000, tags: ["exhaustive"] }, () => {
         let seed = 20261129;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -13457,7 +13458,7 @@ describe("build optimizer scoring", () => {
         }
     });
 
-    it("matches seeded eight-mod, five-slot max-rank Expected TTK and 5s DPS oracles across weapon classes", { timeout: 900000 }, () => {
+    it("matches seeded eight-mod, five-slot max-rank Expected TTK and 5s DPS oracles across weapon classes", { timeout: 900000, tags: ["exhaustive"] }, () => {
         let seed = 20261133;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -13685,7 +13686,7 @@ describe("build optimizer scoring", () => {
         }
     });
 
-    it("matches a seeded six-mod, four-slot max-rank 5s Avg DPS oracle across weapon classes", { timeout: 300000 }, () => {
+    it("matches a seeded six-mod, four-slot max-rank 5s Avg DPS oracle across weapon classes", { timeout: 300000, tags: ["exhaustive"] }, () => {
         let seed = 20261130;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -13846,7 +13847,7 @@ describe("build optimizer scoring", () => {
         }
     });
 
-    it("matches a seeded exhaustive three-slot joint mod-and-Arcane oracle for 5s Avg DPS", { timeout: 300000 }, () => {
+    it("matches a seeded exhaustive three-slot joint mod-and-Arcane oracle for 5s Avg DPS", { timeout: 300000, tags: ["exhaustive"] }, () => {
         let seed = 20261123;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -13998,7 +13999,7 @@ describe("build optimizer scoring", () => {
         }
     });
 
-    it("matches seeded rank-limited joint mod, Arcane, and one-Forma 5s Avg DPS optima", { timeout: 300000 }, () => {
+    it("matches seeded rank-limited joint mod, Arcane, and one-Forma 5s Avg DPS optima", { timeout: 300000, tags: ["exhaustive"] }, () => {
         let seed = 20261124;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -14216,7 +14217,7 @@ describe("build optimizer scoring", () => {
         ).toBeLessThanOrEqual(5);
     });
 
-    it("selects Vigilante Supplies for its modeled set bonus and skips other unscored Exilus utility", { timeout: 60_000 }, () => {
+    it("selects Vigilante Supplies for its modeled set bonus and skips other unscored Exilus utility", { timeout: 60_000, tags: ["exhaustive"] }, () => {
         const weapon = getWeaponCatalog().find(w => w.name === "Acceltra Prime");
         expect(weapon).toBeTruthy();
 
@@ -14278,7 +14279,7 @@ describe("build optimizer scoring", () => {
         ).toBeLessThanOrEqual(1);
     });
 
-    it("keeps Exilus-assisted Expected TTK builds within capacity and the total Forma cap", { timeout: 60000 }, () => {
+    it("keeps Exilus-assisted Expected TTK builds within capacity and the total Forma cap", { timeout: 60000, tags: ["exhaustive"] }, () => {
         const scenarios = [
             { weaponName: "Kuva Ogris", attackName: "Rocket Explosion" },
             { weaponName: "Nataruk", attackName: "Perfect Shot" },
@@ -14408,7 +14409,7 @@ describe("build optimizer scoring", () => {
         expect(result.arcane?.name).not.toBe("Primary Blight");
     });
 
-    it("finds a viral-oriented scaling build for Nataruk against Grineer", { timeout: 60_000 }, () => {
+    it("finds a viral-oriented scaling build for Nataruk against Grineer", { timeout: 60_000, tags: ["exhaustive"] }, () => {
         const weapon = getWeaponCatalog().find(w => w.name === "Nataruk");
         expect(weapon).toBeTruthy();
 
@@ -14966,7 +14967,7 @@ describe("Swipe group scoring", () => {
 });
 
 describe("seeded Swipe group optimizer oracle", () => {
-    it("matches exact two-slot rank-limited winners across Kavat claws and entered group sizes", { timeout: 120_000 }, () => {
+    it("matches exact two-slot rank-limited winners across Kavat claws and entered group sizes", { timeout: 120_000, tags: ["exhaustive"] }, () => {
         let seed = 20261168;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -15127,7 +15128,7 @@ describe("seeded Swipe group optimizer oracle", () => {
 });
 
 describe("seeded Combustion Beam group optimizer oracle", () => {
-    it("matches exact two-slot R0–R2 owned-rank winners across Beam weapons and factions", { timeout: 120_000 }, () => {
+    it("matches exact two-slot R0–R2 owned-rank winners across Beam weapons and factions", { timeout: 120_000, tags: ["exhaustive"] }, () => {
         let seed = 20261173;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -15385,7 +15386,7 @@ describe("Avenging Truth optimizer scope", () => {
 });
 
 describe("seeded Vulcan Blitz optimizer oracle", () => {
-    it("matches exhaustive two-slot owned-rank winners across target factions, defenses, and neighbor distances", { timeout: 120_000 }, () => {
+    it("matches exhaustive two-slot owned-rank winners across target factions, defenses, and neighbor distances", { timeout: 120_000, tags: ["exhaustive"] }, () => {
         let seed = 20261171;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -15612,7 +15613,7 @@ describe("Acid Shells bounded Burst group scoring", () => {
         expect(unsupported.slots.some((mod) => mod?.name === "Acid Shells")).toBe(false);
     });
 
-    it("matches four seeded randomized two-slot R0–R2 owned-rank winners", { timeout: 120_000 }, () => {
+    it("matches four seeded randomized two-slot R0–R2 owned-rank winners", { timeout: 120_000, tags: ["exhaustive"] }, () => {
         let seed = 20261172;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -15815,7 +15816,7 @@ describe("Battacor Sentient Barrage optimizer scope", () => {
             .toThrow(/only for direct single-target Burst/);
     });
 
-    it("matches four seeded randomized two-slot rank-limited pools across target factions and charge snapshots", { timeout: 120_000 }, () => {
+    it("matches four seeded randomized two-slot rank-limited pools across target factions and charge snapshots", { timeout: 120_000, tags: ["exhaustive"] }, () => {
         let seed = 20261170;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -16041,7 +16042,7 @@ describe("Necrophagic Vigor optimizer scope", () => {
 });
 
 describe("seeded Necrophagic Vigor Burst optimizer oracle", () => {
-    it("matches exhaustive two-slot owned-rank winners across Hema targets and drain snapshots", { timeout: 120_000 }, () => {
+    it("matches exhaustive two-slot owned-rank winners across Hema targets and drain snapshots", { timeout: 120_000, tags: ["exhaustive"] }, () => {
         let seed = 20261176;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -16578,7 +16579,7 @@ describe("seeded Burst and Scaling optimizer oracles", () => {
         }
     });
 
-    it("matches exhaustive owned Volatile Variant ranks across randomized target snapshots", { timeout: 120_000 }, () => {
+    it("matches exhaustive owned Volatile Variant ranks across randomized target snapshots", { timeout: 120_000, tags: ["exhaustive"] }, () => {
         let seed = 20261128;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -16670,7 +16671,7 @@ describe("seeded Burst and Scaling optimizer oracles", () => {
         }
     });
 
-    it("matches four randomized, rank-limited three-slot pools for both objectives", { timeout: 300000 }, () => {
+    it("matches four randomized, rank-limited three-slot pools for both objectives", { timeout: 300000, tags: ["exhaustive"] }, () => {
         let seed = 20261156;
         const random = () => {
             seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;

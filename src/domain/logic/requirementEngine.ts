@@ -188,6 +188,7 @@ export function buildRequirementsSnapshot(args: {
                 isActive: goal.isActive,
             })),
         inventory,
+        syndicates: Object.fromEntries((args.syndicates ?? []).map(s => [s.id, s])),
         completedPrereqs: args.completedPrereqs ?? {},
         explicitCompletedPrereqs,
         spoilerProtection: args.spoilerProtection,

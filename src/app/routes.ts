@@ -20,6 +20,7 @@ export const NAV_ROUTES: NavRoute[] = [
     { key: "syndicates", label: "Syndicates", shortLabel: "Syndis", desc: "Syndicate standing and ranks.", mode: "progression" },
     { key: "intrinsics", label: "Intrinsics", desc: "Railjack and Duviri intrinsic progression.", mode: "progression" },
     { key: "challenges", label: "Challenges", desc: "Track your achievement challenges and progress.", mode: "progression" },
+    { key: "account_profile", label: "Account Profile", desc: "Review imported account statistics and progression.", mode: "progression" },
     { key: "handbook", label: "Tenno's Handbook", shortLabel: "Handbook", desc: "Quest order, game mechanics, and farming guides for new players.", mode: "progression" },
 
     { key: "inventory", label: "Inventory", desc: "Full catalog by category with filters.", mode: "collection" },
@@ -32,6 +33,7 @@ export const NAV_ROUTES: NavRoute[] = [
     { key: "build_planner", label: "Build Planner", shortLabel: "Builds", desc: "Build and optimize weapon loadouts using the damage model.", mode: "planning" },
     { key: "portau_solver", label: "Portau Solver", shortLabel: "Portau", desc: "Compare visible hands and score likely Portau moves.", mode: "mini_games" },
     { key: "komi_solver", label: "Komi Solver", shortLabel: "Komi", desc: "Track captures, follow the Duviri corner trap, and practice Komi.", mode: "mini_games" },
+
 
     { key: "imports", label: "Import / Export", shortLabel: "Import", desc: "Progress Pack tools.", mode: "system" },
     { key: "settings", label: "Settings", desc: "App preferences.", mode: "system" },

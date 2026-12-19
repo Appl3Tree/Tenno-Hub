@@ -29,7 +29,7 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
     if (route.sourceKind === "clan" && route.sourceId === "data:clan/tenno-lab" && route.availability === "available"
         && route.evidence.some(e => e.dataset === "Warframe Wiki: Tenno Lab Warframe blueprint" && e.confidence === "verified")
         && route.prerequisites.some(p => p.kind === "clan-research")) return "permanent";
-    if (route.id.startsWith("route:prime-syandana/") && route.sourceId === "data:vendor/relay/varzia"
+    if (route.id?.startsWith("route:prime-syandana/") && route.sourceId === "data:vendor/relay/varzia"
         && route.availability === "available" && route.evidence.some(e => e.dataset === "Warframe Wiki: Prime Syandana acquisition" && e.confidence === "verified")) {
         return route.context.availabilityWindow ? "rotational" : "permanent";
     }
@@ -108,7 +108,7 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
                 && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Citrine acquisition" && e.confidence === "verified"))))
         return "permanent";
     if (route.sourceKind === "mission" && route.sourceId === "data:node/mars/tyana-pass" && route.availability === "available"
-        && route.id.startsWith("route:tyana-fragment/") && route.evidence.some(e => e.source === "official"
+        && route.id?.startsWith("route:tyana-fragment/") && route.evidence.some(e => e.source === "official"
             && e.dataset === "Warframe Update 32.3: Tyana Pass" && e.field === "Guaranteed rotation and Citrine Remnant fragment rewards"
             && e.confidence === "verified")) return "permanent";
     if (route.sourceKind === "mission" && route.sourceId === "data:key/abyssal-beacon" && route.availability === "available"
@@ -193,7 +193,7 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         if (route.sourceId.includes("/tusk-") && route.evidence.some(e => e.dataset === "Warframe Update 24.6: Plains of Eidolon Remaster"))
             return "permanent";
     }
-    if (route.id.startsWith("route:seasonal-vendor-cosmetic/") && route.sourceId === "data:baro/void-trader"
+    if (route.id?.startsWith("route:seasonal-vendor-cosmetic/") && route.sourceId === "data:baro/void-trader"
         && route.availability === "available" && route.evidence.some(e => e.dataset === "Warframe Wiki: Seasonal vendor cosmetics"
             && e.confidence === "verified")) return "rotational";
     if (route.context.isEvent === true) return "event-limited";
@@ -247,7 +247,7 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
     if (route.sourceId === "data:vendor/sanctum/loid" && route.context.variant === "Research Dante"
         && route.context.availabilityWindow === "One-time access unlock") return "unknown";
     if (route.availability === "available" && route.evidence.some(e => e.source === "warframe-wiki" && e.confidence === "verified"
-        && ((route.sourceKind === "enemy" && route.id.startsWith("route:research-dante/capillaries/")
+        && ((route.sourceKind === "enemy" && route.id?.startsWith("route:research-dante/capillaries/")
             && ["data:activity/armatus/demolisher-bonewidow", "data:activity/armatus/demolisher-voidrig"].includes(route.sourceId)
             && e.dataset === "Warframe Wiki: Vessel Capillaries")
             || (route.sourceKind === "vendor" && route.sourceId === "data:vendor/sanctum/loid"
@@ -259,7 +259,7 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
     if (route.sourceKind === "relic" && route.availability === "available" && route.context.baseRelicId
         && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Void Relics" && e.confidence === "verified"))
         return "permanent";
-    if (route.sourceKind === "enemy" && route.id.startsWith("route:regional-enemy-resource/")
+    if (route.sourceKind === "enemy" && route.id?.startsWith("route:regional-enemy-resource/")
         && route.availability === "available" && route.context.enemyId === route.sourceId
         && route.evidence.some(e => e.source === "official" && (e.field === "Enemy Region Resource roll" || (route.sourceId === "data:resourcebyavatar/tusk-hellion"
             && e.field === "Enemy Region Resource roll (identical published rows consolidated)")) && e.confidence === "verified")
@@ -392,7 +392,7 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
                 || route.sourceId === "data:transient/the-descendia-rare-rewards-steel-path"
                 || route.sourceId === "data:transient/the-icebind-crested-frozen-chests"
                 || route.sourceId === "data:vendor/baro-ki-teer/void-surplus")) return "rotational";
-        if (route.id.startsWith("route:omni-forma/") && route.evidence.some(e => e.source === "warframe-wiki" && e.confidence === "verified")
+        if (route.id?.startsWith("route:omni-forma/") && route.evidence.some(e => e.source === "warframe-wiki" && e.confidence === "verified")
             && ["data:activity/1999-calendar", "data:activity/clan-weekly-initiatives"].includes(route.sourceId)) return "rotational";
     }
     // These offers have documented schedules, but their selection weights are unpublished.
@@ -408,14 +408,14 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
     // A quest completion inbox can already have been claimed.
     if (route.sourceId === "data:quest/the-hex" && route.evidence.some(e => e.dataset === "Warframe Update 38: The Hex")) return "unknown";
     if (route.sourceKind === "market" && route.sourceId === "data:market/platinum" && route.availability === "available"
-        && (route.id.startsWith("route:syandana-expanded/") || route.id.startsWith("route:syandana-suparna/")) && route.evidence.some(e => e.source === "warframe-wiki"
+        && (route.id?.startsWith("route:syandana-expanded/") || route.id?.startsWith("route:syandana-suparna/")) && route.evidence.some(e => e.source === "warframe-wiki"
             && e.dataset === "Warframe Wiki: Expanded Syandana Market" && e.confidence === "verified")) return "permanent";
     if (route.sourceKind === "market" && route.sourceId === "data:market/platinum" && route.availability === "available"
-        && route.id.startsWith("route:seasonal-syandana/")
+        && route.id?.startsWith("route:seasonal-syandana/")
         && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Seasonal Syandanas" && e.confidence === "verified"))
         return "permanent";
     if (route.sourceKind === "market" && route.sourceId === "data:market/platinum" && route.availability === "available"
-        && route.id.startsWith("route:syandana-market/") && route.evidence.some(e => e.source === "warframe-wiki"
+        && route.id?.startsWith("route:syandana-market/") && route.evidence.some(e => e.source === "warframe-wiki"
             && e.dataset === "Warframe Wiki: Syandana Market" && ["Individual Market price and availability",
                 "Individual Market availability; listed price superseded"].includes(e.field ?? "")
             && e.confidence === "verified")) return "permanent";
@@ -479,6 +479,33 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
     if (route.sourceKind === "mission" && route.context.gameMode === "Skirmish"
         && ["data:node/uranus/scorias-angel", "data:node/uranus/the-kuva-wytch"].includes(route.sourceId)
         && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 43: Jade Shadows: Constellations"))
+        return "permanent";
+    if (route.sourceKind === "quest" && route.sourceId === "data:quest/jade-shadows-constellations" && route.availability === "available"
+        && route.rewardItemId === "items:/Lotus/Types/Recipes/WarframeRecipes/SiriusOrionBlueprint"
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 43: Jade Shadows: Constellations" && e.confidence === "verified"))
+        return "permanent";
+    if (route.availability === "available" && /^items:\/Lotus\/Types\/Recipes\/WarframeRecipes\/Koumei(?:Chassis|Helmet|Systems)?Blueprint$/.test(route.rewardItemId)
+        && route.prerequisites.some(p => p.id === "quest_once_awake") && route.prerequisites.some(p => p.id === "quest_sayas_vigil")
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 37: Koumei & the Five Fates" && e.confidence === "verified")
+        && ((route.sourceKind === "mission" && route.sourceId === "data:node/earth/sayas-visions")
+            || (route.sourceKind === "vendor" && route.sourceId === "data:vendor/cetus/koumei-shrine"
+                && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Koumei acquisition" && e.confidence === "verified"))))
+        return "permanent";
+    if (route.availability === "available" && /^items:\/Lotus\/Types\/Recipes\/WarframeRecipes\/Temple(?:Chassis|Helmet|Systems)?Blueprint$/.test(route.rewardItemId)
+        && route.prerequisites.some(p => p.id === "quest_the_hex")
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 38.5: Techrot Encore" && e.confidence === "verified")
+        && ((route.sourceKind === "mission" && route.sourceId === "data:node/hollvania/solstice-square")
+            || (route.sourceKind === "vendor" && route.sourceId === "data:vendor/hollvania/flare"
+                && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Temple acquisition" && e.confidence === "verified"))))
+        return "permanent";
+    if (route.availability === "available" && /^items:\/Lotus\/Types\/Recipes\/WarframeRecipes\/Uriel(?:Chassis|Helmet|Systems)?Blueprint$/.test(route.rewardItemId)
+        && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 41: The Old Peace" && e.confidence === "verified")
+        && ((route.sourceKind === "quest" && route.sourceId === "data:quest/the-old-peace" && route.context.availabilityWindow === "First quest completion")
+            || (route.sourceKind === "mission" && route.sourceId === "data:transient/the-descendia-roathe"
+                && route.prerequisites.some(p => p.id === "quest_the_old_peace"))
+            || (route.sourceKind === "vendor" && route.sourceId === "data:vendor/roathe/la-cathedrale"
+                && route.prerequisites.some(p => p.id === "quest_the_old_peace")
+                && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Uriel acquisition" && e.confidence === "verified"))))
         return "permanent";
     if (route.sourceKind === "mission" && route.context.gameMode === "Conclave") {
         return route.availability === "available" && (route.sourceId === "data:conclave"

@@ -72,14 +72,14 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
 
     // Market (only two useful buckets)
     { id: "data:market/credits", label: "Buy from the Market (Credits)", type: "vendor" },
-    { id: "data:market/prime-access", label: "Prime Access", type: "vendor" },
+    { id: "data:market/prime-access", label: "Buy from Prime Access", type: "vendor" },
     { id: "data:market/platinum", label: "Buy from the Market (Platinum)", type: "vendor" },
     { id: "data:event/tennobaum", label: "Tennobaum community rewards", type: "other" },
     { id: "data:event/gift-from-the-lotus", label: "Gift from the Lotus alerts", type: "other" },
-    { id: "data:vendor/fortuna/ticker", label: "Ticker, Fortuna", type: "vendor" },
+    { id: "data:vendor/fortuna/ticker", label: "Buy from Ticker (Fortuna)", type: "vendor" },
     { id: "data:event/level-up-for-st-jude-2026", label: "Level Up for St. Jude 2026", type: "other" },
-    { id: "data:market/tennogen-steam", label: "TennoGen on Steam", type: "vendor" },
-    { id: "data:market/tennogen-non-pc", label: "TennoGen Market", type: "vendor" },
+    { id: "data:market/tennogen-steam", label: "Buy from TennoGen on Steam", type: "vendor" },
+    { id: "data:market/tennogen-non-pc", label: "Buy from TennoGen Market", type: "vendor" },
 
     { id: "data:extractor/europa", label: "Resource Extractor on Europa", type: "other" },
     { id: "data:extractor/void", label: "Resource Extractor on the Void", type: "other" },
@@ -323,7 +323,7 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:activity/deimos/conservation", label: "Earn from conservation in Cambion Drift", type: "drop", prereqIds: ["hub_necralisk"] },
     { id: "data:activity/fortuna/conservation", label: "Earn from conservation in Orb Vallis", type: "drop", prereqIds: ["hub_fortuna"] },
     { id: "data:activity/plants/scanning", label: "Scan plants in missions with a Codex or Synthesis Scanner", type: "drop" },
-    { id: "data:vendor/earth/ordis/vestigial-motes", label: "Exchange Vestigial Motes with Ordis (Drifter�s Camp)", type: "vendor", prereqIds: ["quest_jade_shadows"] },
+    { id: "data:vendor/earth/ordis/vestigial-motes", label: "Buy from Ordis with Vestigial Motes (Drifter's Camp)", type: "vendor", prereqIds: ["quest_jade_shadows"] },
     { id: "data:activity/ascension", label: "Earn from Ascension missions", type: "drop", prereqIds: ["quest_jade_shadows"] },
     { id: "data:duviri/intrinsics/riding-9", label: "Earn by reaching Riding Intrinsics Rank 9 in Duviri", type: "other", prereqIds: ["quest_the_duviri_paradox"] },
     { id: "data:railjack/intrinsics/command-9", label: "Earn by reaching Command Intrinsics Rank 9 in Railjack", type: "other", prereqIds: ["quest_rising_tide", "system_railjack_intrinsics"] },
@@ -427,6 +427,7 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:vendor/fortuna/legs", label: "Buy from Legs (Fortuna)", type: "vendor", prereqIds: ["hub_fortuna"] },
     { id: "data:vendor/fortuna/rude-zuud", label: "Buy from Rude Zuud (Fortuna)", type: "vendor", prereqIds: ["hub_fortuna"] },
     { id: "data:vendor/hollvania/the-hex", label: "Buy from The Hex (Höllvania)", type: "vendor", prereqIds: ["hub_hollvania"] },
+    { id: "data:vendor/hollvania/flare", label: "Buy from Flare Varleon (Höllvania Central Mall)", type: "vendor", prereqIds: ["quest_the_hex"] },
 
     { id: "data:node/deimos/albrechts-laboratories", label: "Node: Deimos - Albrecht’s Laboratories", type: "drop", prereqIds: ["hub_sanctum_anatomica"] },
     { id: "data:node/earth/cetus", label: "Node: Earth - Cetus", type: "drop", prereqIds: ["hub_cetus"] },
