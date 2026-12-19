@@ -820,11 +820,13 @@ export function calculateDirectDamageToInitialPools(
     const maximumAttackMultiplier = hitDamageMultiplierOutcomes && projectileCount > 0
         ? (Math.ceil(projectileCount) + singleProjectileDamageBonus) * maximumHitDamageMultiplier
         : 0;
-    const anySupportedPoolCapCanTrigger = TARGET_POOLS.some((pool) => {
-        const remainingPool = pool === "overguard" ? overguard : pool === "shields" ? shields : health;
-        return remainingPool > 0 && damagePerProjectileByPool[pool] > 0 &&
-            remainingPool <= damagePerProjectileByPool[pool] * maximumAttackMultiplier + 1e-9;
-    });
+    const anySupportedPoolCapCanTrigger =
+        (overguard > 0 && damagePerProjectileByPool.overguard > 0 &&
+            overguard <= damagePerProjectileByPool.overguard * maximumAttackMultiplier + 1e-9) ||
+        (shields > 0 && damagePerProjectileByPool.shields > 0 &&
+            shields <= damagePerProjectileByPool.shields * maximumAttackMultiplier + 1e-9) ||
+        (health > 0 && damagePerProjectileByPool.health > 0 &&
+            health <= damagePerProjectileByPool.health * maximumAttackMultiplier + 1e-9);
     const exactOutcomeSupported = hitDamageMultiplierOutcomes !== null &&
         Math.abs(expectedDamageMultiplier - projectileCount) <= 1e-9 &&
         !(projectileCount <= 0 && singleProjectileDamageBonus > 0);
@@ -1509,7 +1511,83 @@ interface HeatDotState {
  * Enemy Shield Gates reduce direct
  * Health damage for a short window; scheduled status ticks remain ungated.
  */
+const MAX_ENCOUNTER_CACHE_ENTRIES = 2048;
+const expectedEncounterCache = new Map<string, ExpectedWeaponEncounterResult>();
+
+function serializeEncounterCacheValue(value: unknown): string {
+    if (value === null) return "null";
+    const t = typeof value;
+    if (t === "undefined") return "undef";
+    if (t === "boolean") return value ? "true" : "false";
+    if (t === "number") {
+        const n = value as number;
+        if (Number.isNaN(n)) return "NaN";
+        if (n === Infinity) return "Inf";
+        if (n === -Infinity) return "-Inf";
+        return n === 0 ? "0" : String(n);
+    }
+    if (t === "string") return JSON.stringify(value);
+    if (value instanceof Set) {
+        const items = [...value].map(serializeEncounterCacheValue).sort();
+        return `Set[${items.join(",")}]`;
+    }
+    if (Array.isArray(value)) {
+        const parts: string[] = new Array(value.length);
+        for (let i = 0; i < value.length; i++) parts[i] = serializeEncounterCacheValue(value[i]);
+        return `[${parts.join(",")}]`;
+    }
+    if (t === "object") {
+        const rec = value as Record<string, unknown>;
+        const keys = Object.keys(rec).sort();
+        const parts: string[] = [];
+        for (let i = 0; i < keys.length; i++) {
+            const k = keys[i]!;
+            const v = rec[k];
+            if (v === undefined) continue;
+            if (k === "statusImmuneTypes" && v !== null && typeof v === "object" && Symbol.iterator in (v as object)) {
+                const sorted = [...(v as Iterable<unknown>)].map(serializeEncounterCacheValue).sort();
+                parts.push(`${JSON.stringify(k)}:Iter[${sorted.join(",")}]`);
+            } else {
+                parts.push(`${JSON.stringify(k)}:${serializeEncounterCacheValue(v)}`);
+            }
+        }
+        return `{${parts.join(",")}}`;
+    }
+    return "";
+}
+
+function cloneEncounterResult(r: ExpectedWeaponEncounterResult): ExpectedWeaponEncounterResult {
+    return {
+        ...r,
+        directDamageByPool: { ...r.directDamageByPool },
+        statusDamageByPool: { ...r.statusDamageByPool },
+        statusApplicationsByType: { ...r.statusApplicationsByType },
+        blastCollateralDamageByPool: { ...r.blastCollateralDamageByPool },
+        electricGasCollateralDamageByPool: { ...r.electricGasCollateralDamageByPool },
+        remainingPools: { ...r.remainingPools },
+    };
+}
+
 export function simulateExpectedWeaponEncounter(
+    input: ExpectedWeaponEncounterInput,
+): ExpectedWeaponEncounterResult {
+    const cacheKey = serializeEncounterCacheValue(input);
+    const cached = expectedEncounterCache.get(cacheKey);
+    if (cached !== undefined) {
+        expectedEncounterCache.delete(cacheKey);
+        expectedEncounterCache.set(cacheKey, cached);
+        return cloneEncounterResult(cached);
+    }
+    const computed = simulateExpectedWeaponEncounterUncached(input);
+    if (expectedEncounterCache.size >= MAX_ENCOUNTER_CACHE_ENTRIES) {
+        const oldestKey = expectedEncounterCache.keys().next().value;
+        if (oldestKey !== undefined) expectedEncounterCache.delete(oldestKey);
+    }
+    expectedEncounterCache.set(cacheKey, computed);
+    return cloneEncounterResult(computed);
+}
+
+function simulateExpectedWeaponEncounterUncached(
     input: ExpectedWeaponEncounterInput,
 ): ExpectedWeaponEncounterResult {
     const remainingPools = {
@@ -2000,18 +2078,23 @@ export function simulateExpectedWeaponEncounter(
         remainingPools.shields = alive > 0 ? shields / alive : 0;
         remainingPools.health = alive > 0 ? health / alive : 0;
     };
+    type MergePoolBucket =
+        | EncounterPoolState
+        | EncounterPoolState[]
+        | Map<number, EncounterPoolState | EncounterPoolState[]>;
+    const mergePoolBuckets = new Map<number, MergePoolBucket>();
     const mergeEncounterPoolStates = (
         states: EncounterPoolState[],
         newlyActiveDotStatusSlots: readonly number[] = [],
+        reuseStates = false,
     ): EncounterPoolState[] => {
         // A single history cannot merge with another. Avoid sorting status slots
         // and allocating key maps on the common unbranched encounter path.
         if (states.length === 0) return [];
         if (states.length === 1) {
             const state = states[0]!;
-            return state.probability <= 0 || isEncounterTargetDefeated(initialHealth, state.pools)
-                ? []
-                : [{ ...state, pools: { ...state.pools } }];
+            if (state.probability <= 0 || isEncounterTargetDefeated(initialHealth, state.pools)) return [];
+            return [reuseStates ? state : { ...state, pools: { ...state.pools } }];
         }
         if (states.length <= 8) {
             let distinctPools = true;
@@ -2031,7 +2114,7 @@ export function simulateExpectedWeaponEncounter(
                 for (let i = 0; i < states.length; i++) {
                     const state = states[i]!;
                     if (state.probability <= 0 || isEncounterTargetDefeated(initialHealth, state.pools)) continue;
-                    copies.push({ ...state, pools: { ...state.pools } });
+                    copies.push(reuseStates ? state : { ...state, pools: { ...state.pools } });
                 }
                 return copies;
             }
@@ -2052,11 +2135,8 @@ export function simulateExpectedWeaponEncounter(
         // first so unique-pool histories never touch status-history fields; only on
         // pool collision compare full state (and promote large same-pool buckets to
         // a full-state hash sub-map).
-        type PoolBucket =
-            | EncounterPoolState
-            | EncounterPoolState[]
-            | Map<number, EncounterPoolState | EncounterPoolState[]>;
-        const buckets = new Map<number, PoolBucket>();
+        mergePoolBuckets.clear();
+        const buckets = mergePoolBuckets;
         const result: EncounterPoolState[] = [];
         for (let i = 0; i < states.length; i++) {
             const state = states[i]!;
@@ -2067,23 +2147,23 @@ export function simulateExpectedWeaponEncounter(
             poolHash = mixHashNum(poolHash, state.pools.health);
             const bucket = buckets.get(poolHash);
             if (bucket === undefined) {
-                const copy = { ...state, pools: { ...state.pools } };
-                buckets.set(poolHash, copy);
-                result.push(copy);
+                const entry = reuseStates ? state : { ...state, pools: { ...state.pools } };
+                buckets.set(poolHash, entry);
+                result.push(entry);
             } else if (bucket instanceof Map) {
                 const fullHash = hashEncounterPoolState(state, activeDotStatusSlotIndexes);
                 const sub = bucket.get(fullHash);
                 if (sub === undefined) {
-                    const copy = { ...state, pools: { ...state.pools } };
-                    bucket.set(fullHash, copy);
-                    result.push(copy);
+                    const entry = reuseStates ? state : { ...state, pools: { ...state.pools } };
+                    bucket.set(fullHash, entry);
+                    result.push(entry);
                 } else if (!Array.isArray(sub)) {
                     if (encounterPoolStatesEqual(sub, state, activeDotStatusSlotIndexes)) {
                         sub.probability += state.probability;
                     } else {
-                        const copy = { ...state, pools: { ...state.pools } };
-                        bucket.set(fullHash, [sub, copy]);
-                        result.push(copy);
+                        const entry = reuseStates ? state : { ...state, pools: { ...state.pools } };
+                        bucket.set(fullHash, [sub, entry]);
+                        result.push(entry);
                     }
                 } else {
                     let matched = false;
@@ -2095,18 +2175,18 @@ export function simulateExpectedWeaponEncounter(
                         }
                     }
                     if (!matched) {
-                        const copy = { ...state, pools: { ...state.pools } };
-                        sub.push(copy);
-                        result.push(copy);
+                        const entry = reuseStates ? state : { ...state, pools: { ...state.pools } };
+                        sub.push(entry);
+                        result.push(entry);
                     }
                 }
             } else if (!Array.isArray(bucket)) {
                 if (encounterPoolStatesEqual(bucket, state, activeDotStatusSlotIndexes)) {
                     bucket.probability += state.probability;
                 } else {
-                    const copy = { ...state, pools: { ...state.pools } };
-                    buckets.set(poolHash, [bucket, copy]);
-                    result.push(copy);
+                    const entry = reuseStates ? state : { ...state, pools: { ...state.pools } };
+                    buckets.set(poolHash, [bucket, entry]);
+                    result.push(entry);
                 }
             } else {
                 let matched = false;
@@ -2119,18 +2199,18 @@ export function simulateExpectedWeaponEncounter(
                     }
                 }
                 if (!matched) {
-                    const copy = { ...state, pools: { ...state.pools } };
-                    bucket.push(copy);
-                    result.push(copy);
+                    const entry = reuseStates ? state : { ...state, pools: { ...state.pools } };
+                    bucket.push(entry);
+                    result.push(entry);
                     if (bucket.length > 6) {
                         const subMap = new Map<number, EncounterPoolState | EncounterPoolState[]>();
                         for (let k = 0; k < bucket.length; k++) {
-                            const entry = bucket[k]!;
-                            const fh = hashEncounterPoolState(entry, activeDotStatusSlotIndexes);
+                            const existingEntry = bucket[k]!;
+                            const fh = hashEncounterPoolState(existingEntry, activeDotStatusSlotIndexes);
                             const existingSub = subMap.get(fh);
-                            if (existingSub === undefined) subMap.set(fh, entry);
-                            else if (Array.isArray(existingSub)) existingSub.push(entry);
-                            else subMap.set(fh, [existingSub, entry]);
+                            if (existingSub === undefined) subMap.set(fh, existingEntry);
+                            else if (Array.isArray(existingSub)) existingSub.push(existingEntry);
+                            else subMap.set(fh, [existingSub, existingEntry]);
                         }
                         buckets.set(poolHash, subMap);
                     }
@@ -2266,8 +2346,11 @@ export function simulateExpectedWeaponEncounter(
         poolStateDistributionExact = false;
         updateConditionalRemainingPools();
     };
-    const finishEncounterPoolTransition = (newlyActiveDotStatusSlots: readonly number[] = []) => {
-        encounterPoolStates = mergeEncounterPoolStates(encounterPoolStates, newlyActiveDotStatusSlots);
+    const finishEncounterPoolTransition = (
+        newlyActiveDotStatusSlots: readonly number[] = [],
+        reuseStates = false,
+    ) => {
+        encounterPoolStates = mergeEncounterPoolStates(encounterPoolStates, newlyActiveDotStatusSlots, reuseStates);
         if (encounterPoolStates.length > maxEncounterPoolStates) {
             collapseEncounterPoolStates(newlyActiveDotStatusSlots);
         }
@@ -2954,27 +3037,34 @@ export function simulateExpectedWeaponEncounter(
     ): Pick<EncounterPoolState,
         "magneticBreakProcTimes" | "magneticBreakProcEventIds" | "magneticBreakProcStackCounts"
     > => {
+        if (!procActive) return state;
+        const overguardBroke = state.pools.overguard > 0 && nextPools.overguard <= Number.EPSILON &&
+            state.magneticBreakProcEventIds.overguard === null;
+        const shieldsBroke = state.pools.shields > 0 && nextPools.shields <= Number.EPSILON &&
+            state.magneticBreakProcEventIds.shields === null;
+        if (!overguardBroke && !shieldsBroke) return state;
         const procTimes = { ...state.magneticBreakProcTimes };
         const procEventIds = { ...state.magneticBreakProcEventIds };
         const procStackCounts = { ...state.magneticBreakProcStackCounts };
-        if (!procActive) return {
-            magneticBreakProcTimes: procTimes,
-            magneticBreakProcEventIds: procEventIds,
-            magneticBreakProcStackCounts: procStackCounts,
-        };
-        for (const pool of ["overguard", "shields"] as const) {
-            if (
-                state.pools[pool] > 0 && nextPools[pool] <= Number.EPSILON && procEventIds[pool] === null
-            ) {
-                procTimes[pool] = eventTime;
-                procEventIds[pool] = eventId;
-                procStackCounts[pool] = exactMagneticBreakStackHistoryEnabled &&
-                    state.statusCountStackExpiriesByType !== undefined
-                    ? (state.statusCountStackExpiriesByType.magnetic ?? []).filter(
-                        (expiresAt) => isAfterEncounterTime(expiresAt, eventTime),
-                    ).length
-                    : null;
+        let activeMagneticStacks: number | null | undefined;
+        const resolveStacks = () => {
+            if (activeMagneticStacks !== undefined) return activeMagneticStacks;
+            if (!exactMagneticBreakStackHistoryEnabled || state.statusCountStackExpiriesByType === undefined) {
+                activeMagneticStacks = null;
+            } else {
+                activeMagneticStacks = countAfterExpiries(state.statusCountStackExpiriesByType.magnetic, eventTime);
             }
+            return activeMagneticStacks;
+        };
+        if (overguardBroke) {
+            procTimes.overguard = eventTime;
+            procEventIds.overguard = eventId;
+            procStackCounts.overguard = resolveStacks();
+        }
+        if (shieldsBroke) {
+            procTimes.shields = eventTime;
+            procEventIds.shields = eventId;
+            procStackCounts.shields = resolveStacks();
         }
         return {
             magneticBreakProcTimes: procTimes,
@@ -2982,6 +3072,10 @@ export function simulateExpectedWeaponEncounter(
             magneticBreakProcStackCounts: procStackCounts,
         };
     };
+    const encounterAttackDamageMultiplierOutcomesCache = new WeakMap<
+        readonly HitDamageMultiplierOutcome[],
+        Map<string, AttackDamageMultiplierOutcome[] | null>
+    >();
     const applyEncounterDirectAttack = (
         directInput: DirectTargetDamageInput,
         eventTime: number,
@@ -2992,10 +3086,7 @@ export function simulateExpectedWeaponEncounter(
         exactSameVolleyStatusHistoryBranchedByDirectAttack = false;
         exactSameVolleyStatusProjectionForDirectAttack = undefined;
         const poolsBefore = { ...remainingPools };
-        const attackDamageMultiplierOutcomesCache = new WeakMap<
-            readonly HitDamageMultiplierOutcome[],
-            Map<string, AttackDamageMultiplierOutcome[] | null>
-        >();
+        const mergedCriticalRoll = directInput.mergedProjectileCriticalRoll === true;
         const getCachedAttackDamageMultiplierOutcomes = (
             expectedProjectiles: number,
             singleProjectileDamageBonus: number,
@@ -3003,17 +3094,12 @@ export function simulateExpectedWeaponEncounter(
             trackFractionalProjectilePresence: boolean,
             trackProjectileDotCritStatus: boolean,
         ): AttackDamageMultiplierOutcome[] | null => {
-            let outcomesByConfiguration = attackDamageMultiplierOutcomesCache.get(projectileOutcomes);
+            let outcomesByConfiguration = encounterAttackDamageMultiplierOutcomesCache.get(projectileOutcomes);
             if (!outcomesByConfiguration) {
                 outcomesByConfiguration = new Map();
-                attackDamageMultiplierOutcomesCache.set(projectileOutcomes, outcomesByConfiguration);
+                encounterAttackDamageMultiplierOutcomesCache.set(projectileOutcomes, outcomesByConfiguration);
             }
-            const key = [
-                expectedProjectiles,
-                singleProjectileDamageBonus,
-                trackFractionalProjectilePresence ? 1 : 0,
-                trackProjectileDotCritStatus ? 1 : 0,
-            ].join("|");
+            const key = `${expectedProjectiles}|${singleProjectileDamageBonus}|${trackFractionalProjectilePresence ? 1 : 0}|${trackProjectileDotCritStatus ? 1 : 0}|${mergedCriticalRoll ? 1 : 0}`;
             if (outcomesByConfiguration.has(key)) return outcomesByConfiguration.get(key) ?? null;
             const outcomes = getAttackDamageMultiplierOutcomes(
                 expectedProjectiles,
@@ -3022,7 +3108,7 @@ export function simulateExpectedWeaponEncounter(
                 MAX_ENCOUNTER_ATTACK_DAMAGE_OUTCOMES,
                 trackFractionalProjectilePresence,
                 trackProjectileDotCritStatus,
-                directInput.mergedProjectileCriticalRoll === true,
+                mergedCriticalRoll,
             );
             outcomesByConfiguration.set(key, outcomes);
             return outcomes;
@@ -4785,6 +4871,17 @@ export function simulateExpectedWeaponEncounter(
         const dealt = zeroPools();
         const poolBreakProbability = zeroPools();
         const tickDamage = finiteNonNegative(damage);
+        const isSlashBleed = statusType === "slash";
+        const defaultFaction = statusModifiers.faction ?? input.faction;
+        const defaultTypeMultiplier = isSlashBleed
+            ? 1
+            : Math.max(0, 1 + factionDamageTypeModifier(defaultFaction, statusType));
+        const defaultArmor = statusModifiers.armor ?? input.armor;
+        const defaultArmorMultiplier = isSlashBleed ? 1 : enemyArmorDamageMultiplier(defaultArmor);
+        const defaultHasArmor = Number.isFinite(defaultArmor) && defaultArmor > 0 && !isSlashBleed;
+        const defaultViralBonus = statusModifiers.viralHealthDamageBonus ?? input.viralHealthDamageBonus ?? 0;
+        const defaultMagneticBonus = statusModifiers.magneticDefenseDamageBonus ?? input.magneticDefenseDamageBonus ?? 0;
+        const defaultToxinBypassesShields = (statusModifiers.toxinBypassesShields ?? input.toxinBypassesShields) !== false;
         const nextStates: EncounterPoolState[] = [];
         for (const state of encounterPoolStates) {
             if (magneticBreakEvent) {
@@ -4916,34 +5013,54 @@ export function simulateExpectedWeaponEncounter(
             } else {
                 resolvedTickDamage = tickDamage;
             }
-            const eventDamage = calculateStatusTickToTargetPools(
-                {
-                    faction: stateStatusModifiers.faction ?? input.faction,
-                    armor: stateStatusModifiers.armor ?? input.armor,
-                    viralHealthDamageBonus: stateStatusModifiers.viralHealthDamageBonus ?? input.viralHealthDamageBonus,
-                    magneticDefenseDamageBonus:
-                        stateStatusModifiers.magneticDefenseDamageBonus ?? input.magneticDefenseDamageBonus,
-                    toxinBypassesShields: stateStatusModifiers.toxinBypassesShields ?? input.toxinBypassesShields,
-                },
-                targetPools,
-                statusType,
-                resolvedTickDamage,
-            );
-            const nextPools = {
-                overguard: Math.max(0, state.pools.overguard - eventDamage.overguard),
-                shields: Math.max(0, state.pools.shields - eventDamage.shields),
-                health: Math.max(0, state.pools.health - eventDamage.health),
-            };
-            for (const pool of TARGET_POOLS) {
-                dealt[pool] += eventDamage[pool] * state.probability;
-                if (state.pools[pool] > 0 && nextPools[pool] <= Number.EPSILON) {
-                    poolBreakProbability[pool] += state.probability;
+            let dealtOverguard = 0;
+            let dealtShields = 0;
+            let dealtHealth = 0;
+            const finiteTick = finiteNonNegative(resolvedTickDamage);
+            if (finiteTick > 0) {
+                const stateMagneticBonus = clonedStatusModifiers
+                    ? (stateStatusModifiers.magneticDefenseDamageBonus ?? input.magneticDefenseDamageBonus ?? 0)
+                    : defaultMagneticBonus;
+                const magneticMultiplier = Math.max(0, 1 + finiteSigned(stateMagneticBonus));
+                if (targetPools.overguard > 0) {
+                    dealtOverguard = Math.min(targetPools.overguard, finiteTick * defaultTypeMultiplier * magneticMultiplier);
+                } else if (targetPools.shields > 0 && !(statusType === "toxin" && defaultToxinBypassesShields)) {
+                    dealtShields = Math.min(targetPools.shields, finiteTick * defaultTypeMultiplier * magneticMultiplier);
+                } else {
+                    const stateViralBonus = clonedStatusModifiers
+                        ? (stateStatusModifiers.viralHealthDamageBonus ?? input.viralHealthDamageBonus ?? 0)
+                        : defaultViralBonus;
+                    const viralMultiplier = Math.max(0, 1 + finiteSigned(stateViralBonus));
+                    const stateArmor = clonedStatusModifiers ? (stateStatusModifiers.armor ?? input.armor) : defaultArmor;
+                    const hasArmor = clonedStatusModifiers
+                        ? (Number.isFinite(stateArmor) && stateArmor > 0 && !isSlashBleed)
+                        : defaultHasArmor;
+                    const armorMultiplier = clonedStatusModifiers
+                        ? (isSlashBleed ? 1 : enemyArmorDamageMultiplier(stateArmor))
+                        : defaultArmorMultiplier;
+                    const healthDamage = finiteTick * defaultTypeMultiplier * viralMultiplier;
+                    const mitigatedHealthDamage = hasArmor
+                        ? Math.max(1, healthDamage * armorMultiplier)
+                        : healthDamage;
+                    dealtHealth = Math.min(targetPools.health, mitigatedHealthDamage);
                 }
             }
+            const nextPools = {
+                overguard: Math.max(0, state.pools.overguard - dealtOverguard),
+                shields: Math.max(0, state.pools.shields - dealtShields),
+                health: Math.max(0, state.pools.health - dealtHealth),
+            };
+            const prob = state.probability;
+            dealt.overguard += dealtOverguard * prob;
+            dealt.shields += dealtShields * prob;
+            dealt.health += dealtHealth * prob;
+            if (state.pools.overguard > 0 && nextPools.overguard <= Number.EPSILON) poolBreakProbability.overguard += prob;
+            if (state.pools.shields > 0 && nextPools.shields <= Number.EPSILON) poolBreakProbability.shields += prob;
+            if (state.pools.health > 0 && nextPools.health <= Number.EPSILON) poolBreakProbability.health += prob;
             const nextShieldGateUntil = state.pools.shields > 0 && nextPools.shields <= Number.EPSILON
                 ? eventTime + ENEMY_SHIELD_GATE_DURATION_SECONDS
                 : state.enemyShieldGateUntil;
-            const magneticBreakProcState = magneticBreakProcTimesAfterPoolTransition(
+            let magneticBreakProcState = magneticBreakProcTimesAfterPoolTransition(
                 state,
                 nextPools,
                 eventTime,
@@ -4955,9 +5072,17 @@ export function simulateExpectedWeaponEncounter(
                 eventTime >= magneticBreakEvent.lastTickTime - 1e-9 &&
                 magneticBreakProcState.magneticBreakProcEventIds[magneticBreakEvent.sourcePool] === magneticBreakEvent.eventId
             ) {
-                magneticBreakProcState.magneticBreakProcEventIds[magneticBreakEvent.sourcePool] = null;
-                magneticBreakProcState.magneticBreakProcTimes[magneticBreakEvent.sourcePool] = null;
-                magneticBreakProcState.magneticBreakProcStackCounts[magneticBreakEvent.sourcePool] = null;
+                const clearedEventIds = { ...magneticBreakProcState.magneticBreakProcEventIds };
+                const clearedTimes = { ...magneticBreakProcState.magneticBreakProcTimes };
+                const clearedCounts = { ...magneticBreakProcState.magneticBreakProcStackCounts };
+                clearedEventIds[magneticBreakEvent.sourcePool] = null;
+                clearedTimes[magneticBreakEvent.sourcePool] = null;
+                clearedCounts[magneticBreakEvent.sourcePool] = null;
+                magneticBreakProcState = {
+                    magneticBreakProcTimes: clearedTimes,
+                    magneticBreakProcEventIds: clearedEventIds,
+                    magneticBreakProcStackCounts: clearedCounts,
+                };
             }
             if (isEncounterTargetDefeated(initialHealth, nextPools)) {
                 expectedKillTimeWeightedSum += state.probability * eventTime;
@@ -5006,7 +5131,7 @@ export function simulateExpectedWeaponEncounter(
             }
         }
         encounterPoolStates = nextStates;
-        finishEncounterPoolTransition();
+        finishEncounterPoolTransition([], true);
         return { dealt, poolBreakProbability };
     };
     const durationMultiplier = Math.max(0, finiteNonNegative(input.statusDurationMultiplier ?? 1));
@@ -8696,7 +8821,9 @@ function addPools(
     target: Record<TargetDamagePool, number>,
     amount: Record<TargetDamagePool, number>,
 ): void {
-    for (const pool of TARGET_POOLS) target[pool] += amount[pool];
+    target.overguard += amount.overguard;
+    target.shields += amount.shields;
+    target.health += amount.health;
 }
 
 function subtractPools(

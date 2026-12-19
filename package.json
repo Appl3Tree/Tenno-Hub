@@ -44,7 +44,7 @@
     "refresh:wiki-circuit": "tsx scripts/refreshWikiCircuitRewards.ts",
     "refresh:alecaframe": "tsx scripts/refreshAlecaFrameData.ts",
     "test": "vitest run --tags-filter=\"!exhaustive\"",
-    "test:optimizer-exhaustive": "vitest run --tags-filter=\"exhaustive\"",
+    "test:optimizer-exhaustive": "vitest run --tags-filter=\"exhaustive\" --reporter=verbose",
     "test:farming-shards": "node scripts/runFarmingRegressionShards.mjs",
     "validate:farming-production": "tsx scripts/validateProductionFarming.ts",
     "validate:farming-recommendations": "tsx scripts/validateFarmingRecommendations.ts",
