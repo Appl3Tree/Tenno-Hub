@@ -1,6 +1,7 @@
 import { prepareCatalogSearchIndex, searchPreparedCatalogIndex } from "./catalogSearchIndex";
 import { isAdversaryBlueprintWrapperId } from "../catalog/adversaryBlueprintWrappers";
 import { getResourceRewardInventoryId } from "../catalog/resourceRewardRecords";
+import { isInternalFarmingRecord, isMissionLaunchDescriptor } from "../items/internalFarmingRecord";
 import { TIMED_BOOSTER_EFFECT_IDS } from "../items/timedBoosterEffects";
 import { getInventoryMetaGeneration, getLoadedInventoryMeta, loadInventoryMeta } from "../catalog/inventoryMetaLoader";
 import { FULL_CATALOG, type CatalogId, type CatalogSource } from "../catalog/loadFullCatalog";
@@ -61,8 +62,14 @@ function getEntityKind(entry: SearchEntityRecord): SearchEntityKind {
     return "item";
 }
 
-function isNonPlayerInternalPath(path: string): boolean {
-    return path.startsWith("/Lotus/StoreItems/") || /(?:utilityunlocker|debug|placeholder|testitem)/i.test(path);
+function isNonPlayerInternalPath(path: string, displayName?: string | null, categories?: readonly string[]): boolean {
+    if (path.startsWith("/Lotus/StoreItems/") || /(?:utilityunlocker|debug|placeholder|testitem)/i.test(path)) return true;
+    if (/\/ZanukaPet[ABC]PowerSuit$/i.test(path)) return false;
+    const itemId = `items:${path}`;
+    const record = FULL_CATALOG.recordsById[itemId as CatalogId];
+    const effectiveCategories = categories ?? record?.categories ?? [];
+    return isInternalFarmingRecord(itemId, displayName ?? record?.displayName)
+        || isMissionLaunchDescriptor(itemId, effectiveCategories);
 }
 
 function duplicateVariant(path: string): string {
@@ -131,7 +138,7 @@ function ensureHydratedMeta(): void {
         const raw = withManualReleaseDateFallback(rawEntry);
         const id = typeof raw.uniqueName === "string" ? raw.uniqueName.trim() : "";
         const name = typeof raw.name === "string" ? raw.name.trim() : "";
-        if (!id || !name || isNonPlayerInternalPath(id)) continue;
+        if (!id || !name || isNonPlayerInternalPath(id, name, typeof raw.category === "string" ? [raw.category] : undefined)) continue;
 
         if (!entityDataById.has(id)) entityDataById.set(id, raw);
         if (isAdversaryBlueprintWrapperId(id)) continue;
@@ -208,7 +215,7 @@ function getSearchEntities(): { entities: SearchEntityResult[]; byKey: Map<strin
         if (!record) continue;
         if (getResourceRewardInventoryId(catalogId) || isAdversaryBlueprintWrapperId(catalogId)) continue;
         const path = record.path;
-        if (isNonPlayerInternalPath(path)) continue;
+        if (isNonPlayerInternalPath(path, record.displayName, record.categories)) continue;
         if (!record.categories.includes("resource") && (["item", "mod", "arcane"] as const).some(kind => byKey.has(`${kind}:${path}`))) continue;
         const kind: SearchEntityKind = record.categories.includes("Arcanes") ? "arcane" : "item";
         const entity = getFallbackSearchEntity({ kind, id: path });
@@ -219,7 +226,7 @@ function getSearchEntities(): { entities: SearchEntityResult[]; byKey: Map<strin
         if (!record?.isDisplayable || !item.displayName) continue;
         if (isAdversaryBlueprintWrapperId(item.catalogId)) continue;
         const path = item.lotusPath;
-        if (isNonPlayerInternalPath(path)) continue;
+        if (isNonPlayerInternalPath(path, record.displayName, record.categories)) continue;
         const existing = (["item", "mod", "arcane"] as const)
             .map((kind) => byKey.get(`${kind}:${path}`)).find(Boolean);
         const kind: SearchEntityKind = existing?.kind

@@ -82,9 +82,10 @@ export function getAbilityOverrideResult(id: string, raw: unknown): string | nul
 
 /** LevelKeys identify mission launches. Quest stages, tests and alerts are not inventory rewards. */
 export function isMissionLaunchDescriptor(id: string, categories: readonly string[]): boolean {
+    if (id === "items:/Lotus/Types/Gameplay/ErisMortem/ErisMortemMissionKey") return true;
     if (!categories.includes("LevelKeys") || !id.startsWith("items:/Lotus/Types/Keys/")) return false;
     const path = id.slice("items:/Lotus/Types/Keys/".length);
-    return /Quest|TestKey|TacAlert|^WeeklyMissions\/|^1999Missions\/|^JadeShadowsPart2Constellations\/|^TauPrequel\//i.test(path);
+    return /Quest|TestKey|TacAlert|^WeeklyMissions\/|^1999Missions\/|^JadeShadowsPart2Constellations\/|^TauPrequel\/|^KahlMissions\/|^NokkoColony\/|^DuviriMITW\/|^TauPrologue\/|^ColonistRescue|^DuviriLandscape|^DuviriWF$|^EventKeyOrokinDerelictSabotage|^ForestHaloweenCacheExterminate$|^FrameFighter|^GalleonRobberyAlert|^InfestedCorpusHiveEventKey$|^JadeShadowsEventMission$|^LanternEndlessEventKey|^MechSurvival|^NewPlayerExperienceTest$|^ProjectSinister|^RailjackKeyHuntMission$|^RelayReconstructionKeys\/|^ShadowgrapherEventMission$|^SortieBossKey|^StalkerHideoutKey$|^Dojo(?:CustomObstacleCourse|Duel)Key$/i.test(path);
 }
 
 /** The Tower Void Keys were replaced by Relics in Specters of the Rail. */

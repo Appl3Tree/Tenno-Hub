@@ -1,5 +1,11 @@
 import { buildAcquisitionQuarantineLedger, reconcileWave1SecondaryRoutes } from "../lib/reconcileWave1SecondaryRoutes";
 import { reconcileWave3And4Obtainability } from "../lib/reconcileWave3And4Obtainability";
+import { buildRuntimeAcquisitionDispositions, reconcileCatalogAcquisitionCoverage } from "../lib/reconcileCatalogAcquisitionCoverage";
+import relicVaultStatusJson from "../../src/data/_generated/relic-vault-status.v1.auto.json";
+import inventoryMetaJson from "../../src/data/_generated/inventory-item-meta.auto.json";
+import { seedInventoryMeta, type InventoryMetaRecord } from "../../src/domain/catalog/inventoryMetaLoader";
+import { getCatalogSearchEntries } from "../../src/domain/search/globalSearch";
+import { PRODUCTION_CRAFTING_RECIPES } from "../../src/domain/items/productionFarmingRecipes";
 import { readSimarisVendorAliasCrosswalk, reconcileSimarisVendorAliases } from "../lib/reconcileSimarisVendorAliases";
 import { reconcileOraxiaBlueprints } from "../lib/oraxiaBlueprints";
 import { reconcileKoumeiBlueprints } from "../lib/koumeiBlueprints";
@@ -1306,6 +1312,18 @@ async function main(): Promise<void> {
     });
     publishableRoutes.splice(0, publishableRoutes.length, ...wave1Reconciliation.routes);
     publishableRoutes.splice(0, publishableRoutes.length, ...reconcileWave3And4Obtainability(publishableRoutes, effectiveCatalog.recordsById, certifiedItemIds));
+    publishableRoutes.splice(
+        0,
+        publishableRoutes.length,
+        ...reconcileCatalogAcquisitionCoverage({
+            routes: publishableRoutes,
+            catalog: effectiveCatalog.recordsById,
+            sourceIndex: effectiveSourceIndex,
+            officialSnapshot,
+            certifiedItems: certifiedItemIds,
+            baroRelicKeys: relicVaultStatusJson.baro ?? [],
+        }),
+    );
     const wave1QuarantineLedger = buildAcquisitionQuarantineLedger(wave1Reconciliation.quarantined);
     await writeGzipIfChanged(
         path.join(ROOT, "public/data/acquisition-quarantine.v1.auto.json.gz"),
@@ -1725,6 +1743,51 @@ async function main(): Promise<void> {
     await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/catalog-identity-aliases.v1.auto.json"),
         JSON.stringify({ schemaVersion: 1, rule: "Identical Lotus path and matching display name across namespaces, or verified Forma, Orokin blueprint StoreItems, sentinel base links and Tau specimen projections.", aliases: catalogIdentityAliases }, null, 2) + "\n");
     await writeFileAtomically(ROUTE_SOURCE_INDEX_OUTPUT, JSON.stringify(routeSourceIndex));
+
+    // Generate compact gzipped runtime dispositions asset for searchable items without direct routes or recipes.
+    seedInventoryMeta(inventoryMetaJson as InventoryMetaRecord[]);
+    const searchableEntries = getCatalogSearchEntries();
+    const searchableCatalogIds = searchableEntries.map((entry) =>
+        entry.kind === "mod" || entry.kind === "arcane"
+            ? (effectiveCatalog.recordsById[`mods:${entry.id}`] ? `mods:${entry.id}` : `items:${entry.id}`)
+            : `items:${entry.id}`,
+    );
+    const remainingDispositionsRaw = JSON.parse(
+        await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/remaining-item-dispositions.v1.json"), "utf8"),
+    ) as { entries?: Array<{ itemId: string; name: string; disposition: string; reason: string; evidenceUrl: string }> };
+    const exportCustomsRaw = JSON.parse(
+        await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportCustoms.json"), "utf8"),
+    ) as Record<string, unknown>;
+    const exportFlavourRaw = JSON.parse(
+        await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportFlavour.json"), "utf8"),
+    ) as Record<string, unknown>;
+    const marketMetaByPath = new Map<string, { uniqueName?: string; name?: string; marketCost?: number; tradable?: boolean; category?: string; type?: string; description?: string }>();
+    for (const raw of inventoryMetaJson as Array<{ uniqueName?: string; name?: string; marketCost?: number; tradable?: boolean; category?: string; type?: string; description?: string }>) {
+        if (raw.uniqueName && !marketMetaByPath.has(raw.uniqueName)) marketMetaByPath.set(raw.uniqueName, raw);
+    }
+    const recipeOutputIds = new Set<string>([
+        ...Object.keys(PRODUCTION_CRAFTING_RECIPES),
+        ...craftingProducts.recipes.map((recipe) => recipe.outputItemId),
+        ...approvedAlecaFrame.recipes.map((recipe) => recipe.outputItemId),
+    ]);
+    const dispositionsSnapshot = buildRuntimeAcquisitionDispositions({
+        catalog: effectiveCatalog.recordsById,
+        searchableCatalogIds,
+        routedCatalogIds,
+        recipeOutputIds,
+        remainingDispositions: remainingDispositionsRaw.entries ?? [],
+        vaultedRelicKeys: relicVaultStatusJson.vaulted ?? [],
+        baroRelicKeys: relicVaultStatusJson.baro ?? [],
+        marketMetaByPath,
+        exportCustomsPaths: new Set(Object.keys(exportCustomsRaw)),
+        exportFlavourPaths: new Set(Object.keys(exportFlavourRaw)),
+    });
+    await writeGzipIfChanged(
+        path.join(ROOT, "public/data/acquisition-dispositions.v1.auto.json.gz"),
+        JSON.stringify(dispositionsSnapshot),
+        9,
+    );
+    console.log(`Runtime acquisition dispositions: ${Object.keys(dispositionsSnapshot.byCatalogId).length} entries written.`);
     await writeFileAtomically(ROUTE_AUDIT_OUTPUT, JSON.stringify(routeAudit, null, 2));
     await writeFileAtomically(path.join(ROOT, "src/data/_generated/farming-acquisition-gaps.v1.auto.json"), JSON.stringify(coverageReport, null, 2));
     const unclassifiedByLabel = new Map<string, { count: number; examples: string[] }>();

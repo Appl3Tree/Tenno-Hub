@@ -159,7 +159,7 @@ export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInacti
             </div>
 
             {/* Details panel: qty, note, requirements tree */}
-            {showDetails && <div className="mt-2"><ItemAcquisitionMethods catalogId={catalogId} /></div>}
+            {showDetails && <div className="mt-2"><ItemAcquisitionMethods catalogId={catalogId} defaultExpanded={false} /></div>}
             {showDetails && (
                 <div className="mt-3 border-t border-slate-800 pt-3 space-y-2">
                     <div className="grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-2">

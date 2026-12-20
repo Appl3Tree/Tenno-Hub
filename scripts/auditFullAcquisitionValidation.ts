@@ -3,6 +3,14 @@ import { gunzipSync } from "node:zlib";
 import type { NormalizedAcquisitionRouteDataset } from "../src/domain/items/normalizedFarmingData";
 import { parseAcquisitionQuarantineLedger, type AcquisitionQuarantineLedger } from "../src/domain/items/acquisitionQuarantine";
 import { classifyRouteAvailability } from "../src/domain/items/routeAvailabilityClassification";
+import { FULL_CATALOG } from "../src/domain/catalog/loadFullCatalog";
+import { PRODUCTION_CRAFTING_RECIPES } from "../src/domain/items/productionFarmingRecipes";
+import { getCatalogSearchEntries } from "../src/domain/search/globalSearch";
+import { seedInventoryMeta, type InventoryMetaRecord } from "../src/domain/catalog/inventoryMetaLoader";
+import inventoryMetaJson from "../src/data/_generated/inventory-item-meta.auto.json";
+import { getAcquisitionByCatalogId } from "../src/catalog/items/itemAcquisition";
+import { createCatalogSourceAccessEvaluator } from "../src/domain/logic/sharedRequirementCatalog";
+import { isInternalFarmingRecord, isMissionLaunchDescriptor } from "../src/domain/items/internalFarmingRecord";
 
 type CandidateSummary = {
     totalRoutes?: number;
@@ -218,4 +226,56 @@ if (invalidDispositionEntries > 0) {
 }
 if (missingIngredientCount > 0 || missingBlueprintCount > 0) {
     throw new Error(`Unresolved crafting dependencies remain (missing-ingredient=${missingIngredientCount}, missing-blueprint=${missingBlueprintCount}).`);
+}
+
+// Hard gate: 0 searchable Codex items may lack all three of { normalizedRoute, craftingRecipe, runtimeDisposition }.
+const DISPOSITIONS_PATH = "public/data/acquisition-dispositions.v1.auto.json.gz";
+const dispositionsData = JSON.parse(gunzipSync(await readFile(DISPOSITIONS_PATH)).toString("utf8")) as {
+    schemaVersion: number;
+    byCatalogId: Record<string, { status: string; label: string; reason: string; wikiUrl: string }>;
+};
+seedInventoryMeta(inventoryMetaJson as InventoryMetaRecord[]);
+const routedRewardIds = new Set(routesData.acquisitionRoutes.map((route) => route.rewardItemId));
+const searchableEntries = getCatalogSearchEntries();
+const uncoveredSearchable: string[] = [];
+for (const entry of searchableEntries) {
+    const modId = `mods:${entry.id}`;
+    const itemId = `items:${entry.id}`;
+    const hasRoute = routedRewardIds.has(itemId)
+        || routedRewardIds.has(modId)
+        || Boolean(getAcquisitionByCatalogId(itemId as Parameters<typeof getAcquisitionByCatalogId>[0])?.sources.length)
+        || Boolean(getAcquisitionByCatalogId(modId as Parameters<typeof getAcquisitionByCatalogId>[0])?.sources.length);
+    const hasRecipe = Boolean(PRODUCTION_CRAFTING_RECIPES[itemId]?.length || PRODUCTION_CRAFTING_RECIPES[modId]?.length);
+    const hasDisposition = Boolean(dispositionsData.byCatalogId[itemId] || dispositionsData.byCatalogId[modId]);
+    if (!hasRoute && !hasRecipe && !hasDisposition) {
+        uncoveredSearchable.push(`${entry.name} (${entry.kind}:${entry.id})`);
+    }
+}
+if (uncoveredSearchable.length > 0) {
+    throw new Error(`Uncovered searchable Codex entries remain (${uncoveredSearchable.length}): ${uncoveredSearchable.slice(0, 10).join(", ")}`);
+}
+
+// Hard gate: < 2% of core gameplay Warframes/Weapons/Companions/Arcanes/Mods evaluate to "unknown" in createCatalogSourceAccessEvaluator.
+const evaluateAccess = createCatalogSourceAccessEvaluator({ completedPrereqs: {}, counts: {} });
+const coreGameplayCategories = new Set(["Warframes", "Primary", "Secondary", "Melee", "Arch-Gun", "Arch-Melee", "Archwing", "Sentinels", "Pets", "Arcanes"]);
+let coreGameplayTotal = 0;
+let coreGameplayUnknown = 0;
+for (const [catalogId, record] of Object.entries(FULL_CATALOG.recordsById)) {
+    if (!record.isDisplayable) continue;
+    if (isInternalFarmingRecord(catalogId, record.displayName) || isMissionLaunchDescriptor(catalogId, record.categories)) continue;
+    if (!record.categories.some((cat) => coreGameplayCategories.has(cat))) continue;
+    coreGameplayTotal++;
+    if (evaluateAccess(catalogId).state === "unknown") coreGameplayUnknown++;
+}
+const coreUnknownPct = coreGameplayTotal === 0 ? 0 : (coreGameplayUnknown / coreGameplayTotal) * 100;
+console.log(JSON.stringify({
+    searchableCodexTotal: searchableEntries.length,
+    uncoveredSearchableCodex: uncoveredSearchable.length,
+    runtimeDispositionsCount: Object.keys(dispositionsData.byCatalogId).length,
+    coreGameplayTotal,
+    coreGameplayUnknown,
+    coreGameplayUnknownPct: Number(coreUnknownPct.toFixed(2)),
+}, null, 2));
+if (coreUnknownPct >= 2.0) {
+    throw new Error(`Core gameplay Inventory Access unknown rate is ${coreUnknownPct.toFixed(2)}% (${coreGameplayUnknown}/${coreGameplayTotal}), exceeding 2% threshold.`);
 }

@@ -140,7 +140,7 @@ function ReqItemRow(props: { catalogId: CatalogId; name: string; totalNeed: numb
                 </div>
             </div>
 
-            <div className="mt-2"><ItemAcquisitionMethods catalogId={catalogId} /></div>
+            <div className="mt-2"><ItemAcquisitionMethods catalogId={catalogId} defaultExpanded={false} /></div>
             {/* Flat ingredient list */}
             {expanded && ingredients.length > 0 && (
                 <div className="mt-2 ml-4 space-y-1 border-l-2 border-[color:var(--wf-border-subtle)] pl-3">

@@ -52,6 +52,41 @@ describe("ItemAcquisitionMethods blueprint and vendor resolution", () => {
         expect(html).toContain("Cavia");
     });
 
+    it("loads blueprint acquisition routes even when a crafted item also has a direct Market route (Lavos)", async () => {
+        stubBucketFetch();
+        const lavos = "items:/Lotus/Powersuits/Alchemist/Alchemist";
+        const data = await loadItemAcquisitionMethodsData(lavos);
+
+        expect(data.error).toBe(false);
+        expect(data.routes.some((route) => route.sourceKind === "market")).toBe(true);
+        expect(data.recipes.length).toBeGreaterThan(0);
+        expect(data.blueprintRoutes.length).toBeGreaterThan(0);
+
+        const html = renderToStaticMarkup(createElement(ItemAcquisitionMethodsBody, { loading: false, ...data }));
+        expect(html).toContain("Foundry crafting");
+        expect(html).toContain("Crafted in Foundry — Blueprint acquisition:");
+        expect(html).toContain("Market / Platinum purchase");
+    });
+
+    it("renders a structured disposition status card when an item has no routes or crafting recipes", () => {
+        const html = renderToStaticMarkup(createElement(ItemAcquisitionMethodsBody, {
+            loading: false,
+            error: false,
+            routes: [],
+            blueprintRoutes: [],
+            recipes: [],
+            disposition: {
+                status: "vaulted",
+                label: "Vaulted Relic",
+                reason: "Vaulted Void Relic removed from active mission drop tables.",
+                wikiUrl: "https://wiki.warframe.com/w/Axi_A1",
+            },
+        }));
+        expect(html).toContain("Vaulted Relic");
+        expect(html).toContain("Vaulted Void Relic removed from active mission drop tables.");
+        expect(html).toContain("https://wiki.warframe.com/w/Axi_A1");
+    });
+
     it("never presents Kuva/Tenet Blueprint wrappers as literal Lich, Sister, or Ergo Glast rewards in UI or Codex search", async () => {
         stubBucketFetch();
         const cases = [

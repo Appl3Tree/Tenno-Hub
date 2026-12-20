@@ -1,6 +1,6 @@
 import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
 import { getAcquisitionByCatalogId } from "../../catalog/items/itemAcquisition";
-import { getWfcdRequirementRecipes } from "../../domain/logic/sharedRequirementCatalog";
+import { getWfcdRequirementRecipes, type CatalogSourceAccessState } from "../../domain/logic/sharedRequirementCatalog";
 import { type SafeToSellProtectionKey, type WeaponIngredientUse } from "../../domain/logic/safeToSell";
 import { type Classification } from "./inventoryClassification";
 
@@ -142,7 +142,69 @@ export const EMPTY_ARRAY: never[] = [];
 
 // 5.2 Filter mode types
 export type OwnershipFilter = "all" | "owned" | "unowned" | "mastered";
-export type AccessFilter = "all" | "available" | "partial" | "blocked" | "unknown";
+export type AccessFilter = "all" | CatalogSourceAccessState;
+
+export const CATALOG_ACCESS_STATE_META: Record<
+  CatalogSourceAccessState,
+  { label: string; defaultExplanation: string; badgeTone: string; textTone: string; sectionTitle: string }
+> = {
+  available: {
+    label: "Available",
+    defaultExplanation: "All prerequisites met or farmable now.",
+    badgeTone: "border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]",
+    textTone: "text-[color:var(--wf-success)]",
+    sectionTitle: "Available",
+  },
+  partial: {
+    label: "Partial",
+    defaultExplanation: "Some routes are available; other alternate routes require progression.",
+    badgeTone: "border-[color:var(--wf-warning)]/40 bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-warning)]",
+    textTone: "text-[color:var(--wf-warning)]",
+    sectionTitle: "Some routes locked",
+  },
+  blocked: {
+    label: "Locked",
+    defaultExplanation: "Missing progression prerequisites.",
+    badgeTone: "border-[color:var(--wf-danger)]/40 bg-[color:var(--wf-danger-soft)] text-[color:var(--wf-danger)]",
+    textTone: "text-[color:var(--wf-danger)]",
+    sectionTitle: "Missing prerequisites",
+  },
+  vaulted: {
+    label: "Vaulted",
+    defaultExplanation: "Vaulted Prime Relic source (owned relics remain openable).",
+    badgeTone: "border-[color:var(--wf-warning)]/40 bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-warning)]",
+    textTone: "text-[color:var(--wf-warning)]",
+    sectionTitle: "Prime Vault",
+  },
+  limited: {
+    label: "Limited",
+    defaultExplanation: "Rotating vendor (Baro, Varzia, Nightwave) or limited-time event.",
+    badgeTone: "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)]",
+    textTone: "text-[color:var(--wf-accent-text)]",
+    sectionTitle: "Rotating or event-limited",
+  },
+  retired: {
+    label: "Retired",
+    defaultExplanation: "Retired, Founders-exclusive, or no longer obtainable.",
+    badgeTone: "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)]",
+    textTone: "text-[color:var(--wf-text-muted)]",
+    sectionTitle: "Retired or unavailable",
+  },
+  market: {
+    label: "Market",
+    defaultExplanation: "Available via Platinum or TennoGen Market purchase.",
+    badgeTone: "border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)] text-[color:var(--wf-info)]",
+    textTone: "text-[color:var(--wf-info)]",
+    sectionTitle: "Market purchase",
+  },
+  unknown: {
+    label: "Unknown",
+    defaultExplanation: "No structured source recorded yet.",
+    badgeTone: "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)]",
+    textTone: "text-[color:var(--wf-text-muted)]",
+    sectionTitle: "Requirements unknown",
+  },
+};
 export type MrColumnFilterMode = "all" | "exists" | "equals" | "lte" | "gte";
 export type MasteredColumnFilter = "all" | "mastered" | "unmastered" | "na";
 export type ReleaseColumnFilterMode = "all" | "exists" | "before" | "after";

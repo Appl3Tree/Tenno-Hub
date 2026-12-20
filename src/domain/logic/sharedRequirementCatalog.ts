@@ -12,15 +12,17 @@ import { PR } from "../ids/prereqIds";
 import { PERITA_GARNET_PRECEDING_NODES } from "../catalog/starChart/peritaAccess";
 import internalFarmingRecords from "../../data/_generated/internal-farming-exceptions.v1.auto.json";
 import { SOURCE_INDEX } from "../../catalog/sources/sourceCatalog";
+import { alternatePrefixCatalogId } from "../../catalog/items/itemAcquisition";
 import { getOwnedCountForCatalogId } from "../goals/catalogGoals";
 import { FULL_CATALOG, type CatalogId } from "../catalog/loadFullCatalog";
+import { getPrimeAvailabilityStatus } from "../catalog/vaultedItems";
 import { PRODUCTION_CRAFTING_RECIPES } from "../items/productionFarmingRecipes";
-import { isInternalFarmingRecord, isInherentFarmingRecord, isMissionLaunchDescriptor } from "../items/internalFarmingRecord";
+import { isInternalFarmingRecord, isInherentFarmingRecord, isMissionLaunchDescriptor, isRetiredTowerKey } from "../items/internalFarmingRecord";
 import { evaluateFarmingRouteAccess, isClaimedOneTimeQuestReward } from "./sourcePrerequisiteAccess";
 import { canShowFarmingCatalogItem, canShowFarmingSource } from "./farmingPlannerAccess";
 import type { FarmingAccessibilityMode } from "../../lib/farmingPlannerPreferences";
 import type { VaultTrader } from "../../lib/worldStateCache";
-import { getAcquisitionSourceAvailability, isActiveRelicOffer } from "./acquisitionAvailability";
+import { getAcquisitionSourceAvailability, getReconciledRelicAvailabilityStatus, isActiveRelicOffer } from "./acquisitionAvailability";
 import {
     buildSharedRequirementPlan,
     isActionableAcquisitionSource,
@@ -78,13 +80,16 @@ for (const sources of Object.values(acquisitionInputs)) for (const options of Ob
     for (const option of options) for (const part of option.inputs) acquisitionInputIds.add(part.itemId);
 const trackedPrerequisites = new Set<string>([...Object.values(PR), ...PERITA_GARNET_PRECEDING_NODES, ...FACTION_OFFER_RANK_IDS, ...FACTION_INITIATIONS.flatMap(f => [f.initiationId, f.firstInitiationId, f.disfavorId])]);
 
-type CompactRouteSourceIndex = { sourcePool?: unknown; byCatalogId?: unknown };
+type CompactRouteSourceIndex = { sourcePool?: unknown; byCatalogId?: unknown; canonicalByCatalogId?: unknown };
 const COMPACT_ROUTE_SOURCE_INDEX = acquisitionRouteSourcesJson as CompactRouteSourceIndex;
 const ROUTE_SOURCE_POOL = Array.isArray(COMPACT_ROUTE_SOURCE_INDEX.sourcePool)
     ? COMPACT_ROUTE_SOURCE_INDEX.sourcePool.filter((value): value is string => typeof value === "string")
     : [];
 const ROUTE_SOURCE_IDS_BY_CATALOG_ID = COMPACT_ROUTE_SOURCE_INDEX.byCatalogId && typeof COMPACT_ROUTE_SOURCE_INDEX.byCatalogId === "object" && !Array.isArray(COMPACT_ROUTE_SOURCE_INDEX.byCatalogId)
     ? COMPACT_ROUTE_SOURCE_INDEX.byCatalogId as Record<string, unknown>
+    : {};
+const ROUTE_CANONICAL_BY_CATALOG_ID = COMPACT_ROUTE_SOURCE_INDEX.canonicalByCatalogId && typeof COMPACT_ROUTE_SOURCE_INDEX.canonicalByCatalogId === "object" && !Array.isArray(COMPACT_ROUTE_SOURCE_INDEX.canonicalByCatalogId)
+    ? COMPACT_ROUTE_SOURCE_INDEX.canonicalByCatalogId as Record<string, string>
     : {};
 
 function asCatalogId(value: string): CatalogId {
@@ -104,11 +109,17 @@ function sourceOptionsForCatalogId(
     if (!canShowFarmingCatalogItem(catalogId, explicitCompletedPrereqs, spoilerProtection)) {
         return { options: [], hiddenBySpoiler: true };
     }
-    const sourceIndexes = ROUTE_SOURCE_IDS_BY_CATALOG_ID[catalogId];
+    const altId = alternatePrefixCatalogId(catalogId);
+    const mappedId = ROUTE_CANONICAL_BY_CATALOG_ID[catalogId] ?? (altId ? ROUTE_CANONICAL_BY_CATALOG_ID[altId] : undefined);
+    const lookupIds = [...new Set([catalogId, mappedId, altId].filter((value): value is string => Boolean(value)))];
+    const sourceIndexes = lookupIds.map((id) => ROUTE_SOURCE_IDS_BY_CATALOG_ID[id]).find((value) => Array.isArray(value));
     const publicSourceIds = Array.isArray(sourceIndexes)
         ? sourceIndexes.map((value) => typeof value === "number" ? ROUTE_SOURCE_POOL[value] : null).filter((value): value is string => Boolean(value))
         : [];
-    const vendorRoutes = getSyndicateAcquisitionRoutes(catalogId);
+    const vendorRoutes = [
+        ...getSyndicateAcquisitionRoutes(catalogId),
+        ...(altId ? getSyndicateAcquisitionRoutes(altId) : []),
+    ];
     const sourceIds = [...new Set([...publicSourceIds, ...vendorRoutes.map(route => route.sourceId)])];
     const output: RequirementAcquisitionOption[] = [];
     let spoilerHiddenSourceCount = 0;
@@ -130,7 +141,13 @@ function sourceOptionsForCatalogId(
         const accessKey = `${catalogId}\0${sourceId}`;
         let sourceAccess = accessCache.get(accessKey);
         if (!sourceAccess) {
-            const scoped = getCompactFarmingRouteAccess(routeAccess, catalogId, sourceId);
+            let scoped = getCompactFarmingRouteAccess(routeAccess, catalogId, sourceId);
+            if (!scoped.length && mappedId && mappedId !== catalogId) {
+                scoped = getCompactFarmingRouteAccess(routeAccess, mappedId, sourceId);
+            }
+            if (!scoped.length && altId) {
+                scoped = getCompactFarmingRouteAccess(routeAccess, altId, sourceId);
+            }
             const globalAvailability = getAcquisitionSourceAvailability(sourceId, vaultTrader);
             const knownWindows = scoped.map((row) => row.availability).filter((value) => value !== "unknown");
             const restricted = scoped.length > 0 && scoped.every((row) => row.availability === scoped[0]!.availability)
@@ -195,28 +212,333 @@ function sourceOptionsForCatalogId(
     };
 }
 
-/** Summarize the same source access decisions used by the shared planner. */
+export type CatalogSourceAccessState =
+    | "available"
+    | "partial"
+    | "blocked"
+    | "vaulted"
+    | "limited"
+    | "retired"
+    | "market"
+    | "unknown";
+
+export type CatalogSourceAccessSummary = {
+    state: CatalogSourceAccessState;
+    missing: string[];
+    reason?: string;
+};
+
+const MARKET_ONLY_SOURCE_RE = /^data:market\/(?:platinum|tennogen(?:-|$))/;
+const RELIC_DISPLAY_NAME_RE = /^(Lith|Meso|Neo|Axi|Requiem|Vanguard)\s+([A-Za-z0-9]+)(?:\s+Relic)?(?:\s+\((?:Intact|Exceptional|Flawless|Radiant)\))?$/i;
+
+
+const ACCESS_STATE_RANK: Record<CatalogSourceAccessState, number> = {
+    available: 7,
+    partial: 6,
+    blocked: 5,
+    limited: 4,
+    vaulted: 3,
+    market: 2,
+    retired: 1,
+    unknown: 0,
+};
+
+/** Summarize the same source access decisions used by the shared planner, including crafting recipes. */
 export function createCatalogSourceAccessEvaluator(args: {
     completedPrereqs: Record<string, boolean>;
     counts?: Record<string, number>;
     vaultTrader?: VaultTrader | null;
-}) {
+}): (id: string) => CatalogSourceAccessSummary {
     const accessCache = new Map<string, Pick<RequirementAcquisitionOption, "state" | "availability" | "missingPrereqs" | "unconfirmedPrereqs">>();
-    const summaries = new Map<string, { state: "available" | "partial" | "blocked" | "unknown"; missing: string[] }>();
-    return (id: string) => {
+    const summaries = new Map<string, CatalogSourceAccessSummary>();
+    const counts = args.counts ?? {};
+    const hasRecordedProgression = Object.keys(args.completedPrereqs).length > 0;
+    const junctionEarthMarsBlocked = args.completedPrereqs[PR.JUNCTION_EARTH_MARS] === false;
+
+    const isOptionEffectivelyActionable = (option: RequirementAcquisitionOption): boolean => {
+        if (isActionableAcquisitionSource(option)) return true;
+        if (option.state === "progression-locked" || option.state === "unavailable") return false;
+        if (option.sourceId.startsWith("data:relic/") && !junctionEarthMarsBlocked) {
+            if (option.ownedRelic === true || option.availability === "permanent" || option.availabilityConfirmed === true) {
+                return true;
+            }
+        }
+        if (option.availability === "permanent" || (option.availability === "unknown" && option.sourceId.startsWith("data:vendor/"))) {
+            if (!hasRecordedProgression) return true;
+            if (!(option.missingPrereqs?.length) && !(option.unconfirmedPrereqs?.length)
+                && !option.sourceId.startsWith("data:vendor/")) {
+                return true;
+            }
+        }
+        return false;
+    };
+
+    const classifyDirectOptions = (options: RequirementAcquisitionOption[]): CatalogSourceAccessSummary | null => {
+        if (!options.length) return null;
+        const gameplay = options.filter((option) => !MARKET_ONLY_SOURCE_RE.test(option.sourceId));
+        const market = options.filter((option) => MARKET_ONLY_SOURCE_RE.test(option.sourceId));
+
+        if (gameplay.length > 0) {
+            const actionable = gameplay.filter(isOptionEffectivelyActionable);
+            const blocked = gameplay.filter((option) =>
+                !isOptionEffectivelyActionable(option)
+                && (option.state === "progression-locked"
+                    || (option.availability === "permanent" && option.state === "unknown")),
+            );
+            const limited = gameplay.filter((option) =>
+                option.availability === "event-limited" || option.availability === "rotational",
+            );
+            const vaulted = gameplay.filter((option) =>
+                option.availability === "vaulted" && option.ownedRelic !== true,
+            );
+            const retired = gameplay.filter((option) =>
+                option.availability === "retired"
+                || option.availability === "currently-inaccessible"
+                || option.state === "unavailable",
+            );
+
+            if (actionable.length > 0) {
+                if (blocked.length > 0) {
+                    return {
+                        state: "partial",
+                        missing: [...new Set(blocked.flatMap((option) => option.missingPrereqs ?? option.unconfirmedPrereqs ?? []))],
+                        reason: "At least one farmable route is available; other permanent routes require additional progression.",
+                    };
+                }
+                return { state: "available", missing: [] };
+            }
+            if (blocked.length > 0) {
+                const missing = [...new Set(blocked.flatMap((option) => option.missingPrereqs ?? option.unconfirmedPrereqs ?? []))];
+                return {
+                    state: "blocked",
+                    missing,
+                    reason: missing.length > 0
+                        ? "Farmable routes require prerequisites not yet completed."
+                        : "Permanent vendor or progression requirements are not yet met.",
+                };
+            }
+            if (limited.length > 0) {
+                return {
+                    state: "limited",
+                    missing: [],
+                    reason: "Available only during rotating vendors (Baro Ki'Teer, Prime Resurgence, Nightwave) or limited-time events.",
+                };
+            }
+            if (vaulted.length > 0) {
+                return {
+                    state: "vaulted",
+                    missing: [],
+                    reason: "Only drops from vaulted Void Relics not currently in active drop tables.",
+                };
+            }
+            if (retired.length === gameplay.length) {
+                return {
+                    state: "retired",
+                    missing: [],
+                    reason: "All known gameplay sources are retired, one-time claimed, or currently inaccessible.",
+                };
+            }
+        }
+
+        if (market.length > 0) {
+            return {
+                state: "market",
+                missing: [],
+                reason: "Available via Platinum or TennoGen Market purchase.",
+            };
+        }
+
+        return null;
+    };
+
+    const evaluateRecursive = (canonical: string, visited: Set<string>, depth: number): CatalogSourceAccessSummary => {
+        const cached = summaries.get(canonical);
+        if (cached) return cached;
+        if (visited.has(canonical) || depth > 4) {
+            return { state: "unknown", missing: [] };
+        }
+        visited.add(canonical);
+
+        const { options } = sourceOptionsForCatalogId(
+            canonical,
+            args.completedPrereqs,
+            args.completedPrereqs,
+            false,
+            args.vaultTrader,
+            counts,
+            accessCache,
+        );
+        const direct = classifyDirectOptions(options);
+        if (direct && (direct.state === "available" || direct.state === "partial")) {
+            visited.delete(canonical);
+            summaries.set(canonical, direct);
+            return direct;
+        }
+
+        const recipes = PRODUCTION_CRAFTING_RECIPES[canonical];
+        let bestRecipeSummary: CatalogSourceAccessSummary | null = null;
+        if (recipes && recipes.length > 0 && depth < 4) {
+            for (const recipe of recipes) {
+                const requirements = [
+                    ...recipe.blueprints.map((part) => ({ itemId: part.itemId, count: part.count })),
+                    ...recipe.ingredients.map((part) => ({ itemId: part.itemId, count: part.count })),
+                ];
+                if (!requirements.length) continue;
+
+                const partSummaries: CatalogSourceAccessSummary[] = requirements.map((part) => {
+                    const partCanonical = getCanonicalCatalogId(part.itemId);
+                    const owned = counts[partCanonical] ?? counts[part.itemId] ?? 0;
+                    if (owned >= part.count) {
+                        return { state: "available", missing: [] };
+                    }
+                    return evaluateRecursive(partCanonical, visited, depth + 1);
+                });
+
+                const states = partSummaries.map((entry) => entry.state);
+                let recipeSummary: CatalogSourceAccessSummary;
+                if (states.every((s) => s === "available")) {
+                    recipeSummary = {
+                        state: "available",
+                        missing: [],
+                        reason: "Craftable in Foundry; blueprint and all required ingredients are currently farmable or owned.",
+                    };
+                } else if (states.every((s) => s === "available" || s === "partial")) {
+                    recipeSummary = {
+                        state: "partial",
+                        missing: [...new Set(partSummaries.flatMap((entry) => entry.missing))],
+                        reason: "Craftable in Foundry; all parts have at least one available route while some alternate routes are locked.",
+                    };
+                } else if (states.includes("retired")) {
+                    recipeSummary = {
+                        state: "retired",
+                        missing: [],
+                        reason: "Crafting requires a retired or currently inaccessible blueprint or component.",
+                    };
+                } else if (states.includes("vaulted")) {
+                    recipeSummary = {
+                        state: "vaulted",
+                        missing: [],
+                        reason: "Crafting requires vaulted Prime Relic blueprints or components.",
+                    };
+                } else if (states.includes("limited")) {
+                    recipeSummary = {
+                        state: "limited",
+                        missing: [],
+                        reason: "Crafting requires a rotating or event-limited blueprint or component.",
+                    };
+                } else if (states.includes("blocked")) {
+                    const missing = [...new Set(partSummaries.flatMap((entry) => entry.missing))];
+                    recipeSummary = {
+                        state: "blocked",
+                        missing,
+                        reason: "Crafting requires progression prerequisites for its blueprint or components.",
+                    };
+                } else if (states.includes("market")) {
+                    recipeSummary = {
+                        state: "market",
+                        missing: [],
+                        reason: "Crafting requires a Market-purchased component.",
+                    };
+                } else {
+                    recipeSummary = { state: "unknown", missing: [] };
+                }
+
+                if (!bestRecipeSummary || ACCESS_STATE_RANK[recipeSummary.state] > ACCESS_STATE_RANK[bestRecipeSummary.state]) {
+                    bestRecipeSummary = recipeSummary;
+                }
+            }
+        }
+
+        let summary: CatalogSourceAccessSummary | null = null;
+        if (direct && bestRecipeSummary) {
+            if (direct.state === "market" && bestRecipeSummary.state !== "unknown") {
+                summary = bestRecipeSummary;
+            } else {
+                summary = ACCESS_STATE_RANK[bestRecipeSummary.state] > ACCESS_STATE_RANK[direct.state]
+                    ? bestRecipeSummary
+                    : direct;
+            }
+        } else {
+            summary = bestRecipeSummary ?? direct;
+        }
+
+        if (!summary || summary.state === "unknown") {
+            const record = FULL_CATALOG.recordsById[canonical as CatalogId];
+            if (record) {
+                if (isInherentFarmingRecord(canonical)) {
+                    summary = {
+                        state: "available",
+                        missing: [],
+                        reason: "Inherent form or default equipment granted automatically with its parent Warframe or progression unlock.",
+                    };
+                } else if (isRetiredTowerKey(canonical, record.categories)) {
+                    summary = {
+                        state: "retired",
+                        missing: [],
+                        reason: "Legacy Tower Void Key replaced by Void Relics.",
+                    };
+                } else if (
+                    record.categories.includes("Arcanes")
+                    && /(?:Puncture|Poison|Gas|Corrosive|Impact)ProcResist$|SlowerBleedOutOnPredeath$|DamageReductionDuringRevive$/i.test(canonical)
+                ) {
+                    summary = {
+                        state: "retired",
+                        missing: [],
+                        reason: "Legacy or unreleased Arcane variant not present in active drop tables.",
+                    };
+                } else if (record.categories.includes("Relics") || canonical.includes("/Types/Game/Projections/")) {
+                    const relicMatch = record.displayName.match(RELIC_DISPLAY_NAME_RE);
+                    if (relicMatch) {
+                        const relicStatus = getReconciledRelicAvailabilityStatus(
+                            `${relicMatch[1]} ${relicMatch[2]}`,
+                            args.vaultTrader,
+                        );
+                        if (relicStatus === "available") {
+                            summary = { state: "available", missing: [], reason: "Actively drops from Star Chart missions." };
+                        } else if (relicStatus === "prime_resurgence" || relicStatus === "baro") {
+                            summary = {
+                                state: "limited",
+                                missing: [],
+                                reason: relicStatus === "baro"
+                                    ? "Rotating Baro Ki'Teer Void Trader relic."
+                                    : "Currently available via Varzia's Prime Resurgence.",
+                            };
+                        } else if (relicStatus === "vaulted") {
+                            summary = {
+                                state: "vaulted",
+                                missing: [],
+                                reason: "Vaulted Void Relic (no longer drops from active missions; owned copies remain openable).",
+                            };
+                        } else if (relicStatus === "retired") {
+                            summary = {
+                                state: "retired",
+                                missing: [],
+                                reason: "Retired Void Relic removed from drop tables.",
+                            };
+                        }
+                    }
+                } else {
+                    const primeStatus = getPrimeAvailabilityStatus(canonical, args.vaultTrader ? { vaultTrader: args.vaultTrader } as Parameters<typeof getPrimeAvailabilityStatus>[1] : null);
+                    if (primeStatus === "vaulted") {
+                        summary = { state: "vaulted", missing: [], reason: "Vaulted Prime item." };
+                    } else if (primeStatus === "prime_resurgence") {
+                        summary = { state: "limited", missing: [], reason: "Available during Prime Resurgence rotation." };
+                    }
+                }
+            }
+        }
+
+        const resolved: CatalogSourceAccessSummary = summary ?? { state: "unknown", missing: [] };
+        visited.delete(canonical);
+        summaries.set(canonical, resolved);
+        return resolved;
+    };
+
+    return (id: string): CatalogSourceAccessSummary => {
         const canonical = getCanonicalCatalogId(id);
         const cached = summaries.get(canonical);
         if (cached) return cached;
-        const { options } = sourceOptionsForCatalogId(canonical, args.completedPrereqs, args.completedPrereqs,
-            false, args.vaultTrader, args.counts, accessCache);
-        const accessible = options.filter(option => isActionableAcquisitionSource(option));
-        const state = accessible.length
-            ? accessible.length === options.length ? "available" as const : "partial" as const
-            : !options.length || options.some(option => option.state === "unknown") ? "unknown" as const : "blocked" as const;
-        const missing = state === "blocked" ? [...new Set(options.flatMap(option => option.missingPrereqs ?? []))] : [];
-        const summary = { state, missing };
-        summaries.set(canonical, summary);
-        return summary;
+        return evaluateRecursive(canonical, new Set<string>(), 0);
     };
 }
 

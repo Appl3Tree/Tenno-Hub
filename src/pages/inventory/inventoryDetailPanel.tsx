@@ -24,7 +24,7 @@ import { useEffect, useState, type ReactNode, type RefObject } from "react";
 import { loadEntityDetail, type EntityDetail } from "../../domain/catalog/entityDetailsLoader";
 import { getAllEntry, type AllItemEntry } from "./inventorySourceHelpers";
 import { formatReleaseDate, isOverLevelWeaponPath, resolveRecordPath } from "./inventoryClassification";
-import { checkMastered, type SellSafetyInfo } from "./inventoryRows";
+import { CATALOG_ACCESS_STATE_META, checkMastered, type SellSafetyInfo } from "./inventoryRows";
 
 const _statusImgs = import.meta.glob<string>("../../assets/statuses/*.png", { eager: true, import: "default" });
 const STATUS_IMG_INV: Record<string, string> = {};
@@ -175,9 +175,10 @@ export function InventoryDetailPanel({
   const recordPath = resolveRecordPath(rec);
   const isOverLevel = isOverLevelWeaponPath(recordPath);
   const isMastered = checkMastered(mastered, overLevelMastered, String(selectedDetailId), recordPath);
-  const availColor = avail === "available" ? "text-emerald-400" : avail === "partial" ? "text-amber-400" : avail === "unknown" ? "text-[color:var(--wf-text-muted)]" : "text-rose-400";
-  const availLabel = avail === "available" ? "Available" : avail === "partial" ? "Partial" : avail === "unknown" ? "Unknown" : "Locked";
-  const accessExplanation = avail === "available" ? "All prerequisites met." : avail === "partial" ? "Some routes are available; others are locked or unknown." : avail === "unknown" ? "Requirements unknown." : "Missing prerequisites.";
+  const accessMeta = CATALOG_ACCESS_STATE_META[avail];
+  const availColor = accessMeta.textTone;
+  const availLabel = accessMeta.label;
+  const accessExplanation = sourceAccess.reason ?? accessMeta.defaultExplanation;
   const cat = allE?.category ?? "";
   const isWeapon = ["Primary", "Secondary", "Melee", "Arch-Gun", "Arch-Melee"].includes(cat);
   const isFrame = cat === "Warframes" || cat === "Archwing";
@@ -578,10 +579,10 @@ export function InventoryDetailPanel({
                   {/* Access explanation */}
                   {avail !== "available" && (
                     <div className="rounded-[30px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-5 py-5">
-                      <Label color={avail === "partial" ? "text-amber-400" : avail === "unknown" ? "text-[color:var(--wf-text-muted)]" : "text-rose-400"}>
-                        {avail === "partial" ? "Some routes locked" : avail === "unknown" ? "Requirements unknown" : "Missing prerequisites"}
+                      <Label color={availColor}>
+                        {accessMeta.sectionTitle}
                       </Label>
-                      <p className={["mb-2 text-xs leading-relaxed", avail === "partial" ? "text-amber-200" : "text-rose-300"].join(" ")}>
+                      <p className="mb-2 text-xs leading-relaxed text-[color:var(--wf-text)]">
                         {accessExplanation}
                       </p>
                       {blockingReasons.length > 0 && (
@@ -589,7 +590,7 @@ export function InventoryDetailPanel({
                         {blockingReasons.map((r, i) => (
                           <li
                             key={i}
-                            className={["flex items-start gap-1 text-xs", avail === "partial" ? "text-amber-200" : "text-rose-300"].join(" ")}
+                            className="flex items-start gap-1 text-xs text-[color:var(--wf-text-muted)]"
                           >
                             <span className="mt-0.5 shrink-0">—</span>
                             <span>{r}</span>

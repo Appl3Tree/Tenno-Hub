@@ -117,7 +117,7 @@ function canonicalSourceId(sourceId: string): string {
     return canonicalizeVendorSourceId(sourceId);
 }
 
-function alternatePrefixCatalogId(id: string): string | null {
+export function alternatePrefixCatalogId(id: string): string | null {
     if (id.startsWith("items:")) return `mods:${id.slice("items:".length)}`;
     if (id.startsWith("mods:")) return `items:${id.slice("mods:".length)}`;
     return null;

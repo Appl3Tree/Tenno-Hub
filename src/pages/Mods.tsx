@@ -28,18 +28,10 @@ import {
 import { CollectionCatalogToolbar } from "../components/collection/CollectionCatalogToolbar";
 import { useCollectionVirtualWindow } from "../components/collection/useCollectionVirtualWindow";
 import { getEntityImageUrl } from "../utils/entityImage";
-import { GroupedSourceList } from "../components/sources/GroupedSourceList";
-import {
-  classifySourceFamilyFromDropLocation,
-  extractInlinePriceMeta,
-  type GroupedSourceEntry,
-} from "../components/sources/groupedSourceHelpers";
-import { buildCatalogSourceEntries } from "../components/sources/catalogSourceEntries";
+import { ItemAcquisitionMethods } from "../components/acquisition/ItemAcquisitionMethods";
 import ModRankInventoryEditor from "../components/ModRankInventoryEditor";
 import { getModRankInventorySnapshot } from "../domain/logic/modInventory";
 import { InfoHint } from "../ui/components/InfoHint";
-
-import MOD_LOCATIONS_RAW from "../../external/warframe-drop-data/raw/modLocations.json";
 
 const EMPTY_CUSTOM_RIVENS: CustomRivenInventoryRecord[] = [];
 const RIVEN_TEMPLATE_CATALOG = FULL_CATALOG.idsBySource.rivens.flatMap((catalogId) => {
@@ -97,9 +89,6 @@ function getSortableReleaseDate(date: string | undefined, direction: "oldest" | 
   return date;
 }
 
-function formatDropPercent(chance: number): string {
-  return `${chance.toFixed(2)}%`;
-}
 
 function isLegacyFocusNodePath(path: string | undefined): boolean {
   return typeof path === "string" && path.startsWith("/Lotus/Upgrades/Focus/");
@@ -739,14 +728,6 @@ function getModAvailabilityNote(entry: ModEntry): string | null {
   return null;
 }
 
-function shouldUseLegacyNameDrops(entry: ModEntry): boolean {
-  return getModVariantTier(entry) === "standard";
-}
-
-function shouldSuppressExactDrops(entry: ModEntry, allEntry: AllModEntry | undefined): boolean {
-  if (getModVariantTier(entry) === "flawed") return true;
-  return getModVariantTier(entry) === "expert" && !allEntry?.introduced && !allEntry?.releaseDate;
-}
 
 function getFlawedModCreditCost(rarity: string | undefined): number {
   switch ((rarity ?? "").toUpperCase()) {
@@ -1062,24 +1043,6 @@ function getModTaxonomy(entry: ModEntry): ModTaxonomy {
 // ─── Data Preparation ─────────────────────────────────────────────────────────
 type RawSupplementEntry = { category?: string; name?: string; type?: string; compatName?: string; uniqueName?: string };
 
-// Build mod-location lookup by name (lowercase)
-type EnemyDrop = {
-  enemyName: string;
-  rarity: string;
-  chance: number;
-  enemyModDropChance: number;
-};
-type ModLocationEntry = { modName: string; enemies: EnemyDrop[] };
-
-const modLocationLookup = new Map<string, EnemyDrop[]>();
-const rawLocations = (MOD_LOCATIONS_RAW as { modLocations?: ModLocationEntry[] }).modLocations;
-if (Array.isArray(rawLocations)) {
-  for (const entry of rawLocations) {
-    if (entry.modName && Array.isArray(entry.enemies)) {
-      modLocationLookup.set(normalize(entry.modName), entry.enemies);
-    }
-  }
-}
 
 // Parse mods.json
 const ALL_ENTRIES: ModEntry[] = Object.entries(MODS_RAW as Record<string, Record<string, unknown>>)
@@ -1359,44 +1322,6 @@ function RankCostCalculator({
 }
 
 
-function DropsSection({ drops, name }: { drops: AllModDrop[]; name: string }) {
-  if (drops.length === 0) {
-    return (
-      <div className="text-xs text-[color:var(--wf-text-dim)] flex items-center gap-2">
-        No drop data available.
-        <a href={wikiUrl(name) + "#Acquisition"} target="_blank" rel="noopener noreferrer"
-          className="text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text)] transition-colors flex items-center gap-1">
-          <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-            <polyline points="15 3 21 3 21 9" /><line x1="10" y1="14" x2="21" y2="3" />
-          </svg>
-          Wiki
-        </a>
-      </div>
-    );
-  }
-  const entries: GroupedSourceEntry[] = [...drops]
-    .sort((a, b) => b.chance - a.chance)
-    .map((drop) => ({
-      id: `${drop.location}:${drop.chance}:${drop.rarity ?? ""}`,
-      family: classifySourceFamilyFromDropLocation(drop.location),
-      title: drop.location,
-      meta: extractInlinePriceMeta(drop.location) ?? formatDropPercent(drop.chance),
-      href: wikiUrl(drop.location) + "#Farming_Locations",
-      badges: drop.rarity ? [{ label: drop.rarity, tone: "neutral" }] : [],
-    }));
-  return (
-    <GroupedSourceList entries={entries} maxHeightClassName="max-h-72" />
-  );
-}
-
-function CatalogAcquisitionSection({ catalogId, fallbackDrops, name }: { catalogId?: string; fallbackDrops: AllModDrop[]; name: string }) {
-  const entries = buildCatalogSourceEntries(catalogId);
-  if (entries.length > 0) {
-    return <GroupedSourceList entries={entries} maxHeightClassName="max-h-72" />;
-  }
-  return <DropsSection drops={fallbackDrops} name={name} />;
-}
 
 // ─── Drop Locations (legacy — uses modLocations.json enemy data) ───────────────
 
@@ -1482,12 +1407,10 @@ function ModModal({
   const rarity = rarityRaw.toUpperCase();
   // Clamp levelStats to maxRank+1 — All.json occasionally has more entries than fusionLimit
   const levelStats = (allEntry?.levelStats ?? []).slice(0, maxRank + 1);
-  const exactDrops: AllModDrop[] = shouldSuppressExactDrops(entry, allEntry) ? [] : (allEntry?.drops ?? []);
-  // Only standard variants are allowed to borrow the old name-based fallback.
-  const legacyDrops = shouldUseLegacyNameDrops(entry) ? (modLocationLookup.get(normalize(entry.name)) ?? []) : [];
-  const drops: AllModDrop[] = exactDrops.length > 0
-    ? exactDrops
-    : legacyDrops.map(d => ({ chance: d.chance, location: d.enemyName, rarity: d.rarity, type: entry.name }));
+  const canonicalCatalogId = allEntry?.catalogId
+    ?? (FULL_CATALOG.recordsById[`mods:${entry.path}` as keyof typeof FULL_CATALOG.recordsById]
+      ? `mods:${entry.path}`
+      : `items:${entry.path}`);
   const displayName = getDisplayModName(entry);
   const availabilityNote = getModAvailabilityNote(entry);
   const flawedPurchaseNote = getModVariantTier(entry) === "flawed"
@@ -1701,7 +1624,7 @@ function ModModal({
                 {availabilityNote}
               </div>
             )}
-            <CatalogAcquisitionSection catalogId={allEntry?.catalogId ?? `items:${entry.path}`} fallbackDrops={drops} name={entry.name} />
+            <ItemAcquisitionMethods catalogId={canonicalCatalogId} defaultExpanded />
           </div>
             </div>
           </div>

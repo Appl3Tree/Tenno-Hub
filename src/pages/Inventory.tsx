@@ -48,12 +48,11 @@ import { getManualReleaseDateFallback } from "../catalog/items/manualReleaseDate
 import { normalize } from "./inventory/inventoryHelpers";
 import {
   ALL_BY_UNIQUE,
-  buildInventorySourceEntries,
   ensureInventorySourceMeta,
   getAllEntry,
   isStarChartCollectionSource,
-  resolveComponentDrops,
 } from "./inventory/inventorySourceHelpers";
+import { isInternalFarmingRecord, isMissionLaunchDescriptor } from "../domain/items/internalFarmingRecord";
 import { getLoadedInventoryMeta } from "../domain/catalog/inventoryMetaLoader";
 import {
   DEFAULT_INVENTORY_COLUMNS,
@@ -85,6 +84,7 @@ import {
   type WeaponClassTab,
 } from "./inventory/inventoryClassification";
 import {
+  CATALOG_ACCESS_STATE_META,
   DEFAULT_SAFE_TO_SELL_PROTECTIONS,
   EMPTY_ARCANE_RANKS,
   EMPTY_ARRAY,
@@ -109,8 +109,6 @@ import {
 import { InventoryDetailPanel } from "./inventory/inventoryDetailPanel";
 import { InventorySearchAndBulkBar, InventoryTableSection } from "./inventory/inventoryTableSection";
 
-void buildInventorySourceEntries;
-void resolveComponentDrops;
 
 export default function Inventory() {
   const worldState = useWorldStateData();
@@ -452,7 +450,11 @@ export default function Inventory() {
         const categories = rec.categories ?? [];
         const cls = classifyFromRecord(String(id), rec);
 
-        if (EXCLUDED_INVENTORY_PATHS.has(rawPath)) {
+        if (
+          EXCLUDED_INVENTORY_PATHS.has(rawPath) ||
+          isInternalFarmingRecord(String(id), rec.displayName) ||
+          isMissionLaunchDescriptor(String(id), categories)
+        ) {
           return null;
         }
 
@@ -1325,14 +1327,7 @@ export default function Inventory() {
   }
   if (tableTypeFilter !== "all") activeFilters.push({ id: "table-type", label: `Type: ${tableTypeFilter}`, onRemove: () => setTableTypeFilter("all") });
   if (tableAccessFilter !== "all") {
-    const accessLabel =
-      tableAccessFilter === "available"
-        ? "Available"
-        : tableAccessFilter === "blocked"
-          ? "Locked"
-          : tableAccessFilter === "unknown"
-            ? "Unknown"
-            : "Partial";
+    const accessLabel = CATALOG_ACCESS_STATE_META[tableAccessFilter].label;
     activeFilters.push({ id: "table-access", label: `Access: ${accessLabel}`, onRemove: () => setTableAccessFilter("all") });
   }
   if (tableMrFilterMode !== "all") {
@@ -1519,6 +1514,10 @@ export default function Inventory() {
                       <option value="available">Available</option>
                       <option value="partial">Partial</option>
                       <option value="blocked">Locked</option>
+                      <option value="vaulted">Vaulted</option>
+                      <option value="limited">Limited</option>
+                      <option value="market">Market</option>
+                      <option value="retired">Retired</option>
                       <option value="unknown">Unknown</option>
                     </select>
                   </label>

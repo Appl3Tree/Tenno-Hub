@@ -14,6 +14,7 @@ import {
 } from "../domain/logic/requirementEngine";
 import type { CurrencyRequirementLine } from "../domain/logic/requirementEngine";
 import { getPrimeAvailabilityStatus } from "../domain/catalog/vaultedItems";
+import { createCatalogSourceAccessEvaluator } from "../domain/logic/sharedRequirementCatalog";
 import { useWorldStateData } from "../lib/useWorldStateData";
 import { WorkspaceAction, WorkspaceFilterBar, WorkspaceFilterGroup, WorkspaceHero, WorkspacePanel, WorkspacePillButton, WorkspaceSection, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
 import { InfoHint } from "../ui/components/InfoHint";
@@ -143,15 +144,33 @@ function MiniStat(props: { label: string; value: string }) {
     return <WorkspaceStat label={props.label} value={props.value} className="p-3 [&>div:nth-child(2)]:mt-0.5 [&>div:nth-child(2)]:text-sm" />;
 }
 
-const HIDDEN_REASON_LABEL: Record<string, string> = {
-    "out-of-scope": "Out of scope",
-    "unknown-acquisition": "Blueprint source missing",
-    "unknown-recipe-acquisition": "Blueprint source missing",
-    "internal-record": "No drop data",
-    "missing-prereqs": "Missing prerequisites",
-    "unconfirmed-prereqs": "Check progression",
-    "no-accessible-sources": "No accessible sources",
-};
+function getHiddenReasonLabel(
+    item: { key: unknown; name: string; reason: string; blockedBySources?: readonly unknown[] },
+    evaluateAccess: (id: string) => { state: string },
+): string {
+    const id = String(item.key);
+    const isBlueprint = /blueprint/i.test(item.name) || id.includes("/Types/Recipes/");
+    const state = evaluateAccess(id).state;
+    if (item.reason === "unknown-acquisition" || item.reason === "unknown-recipe-acquisition") {
+        if (state === "retired") return "Retired or unavailable";
+        if (state === "vaulted") return "Vaulted (no owned relic)";
+        if (state === "limited") return "Rotating or event-limited";
+        return isBlueprint ? "Blueprint source missing" : "No verified drop route";
+    }
+    if (item.reason === "no-accessible-sources") {
+        if (state === "retired") return "Retired or unavailable";
+        if (state === "vaulted") return "Vaulted (no owned relic)";
+        if (state === "limited") return "Rotating or event-limited";
+        return "No accessible sources";
+    }
+    const labels: Record<string, string> = {
+        "out-of-scope": "Out of scope",
+        "internal-record": "No drop data",
+        "missing-prereqs": "Missing prerequisites",
+        "unconfirmed-prereqs": "Check progression",
+    };
+    return labels[item.reason] ?? item.reason;
+}
 
 const PREREQUISITE_LABEL_BY_ID = new Map<string, string>(PREREQ_REGISTRY.map((definition) => [definition.id, definition.label]));
 
@@ -217,7 +236,7 @@ function formatRouteContext(route: AcquisitionRoute): string[] {
 
 function SourceRouteDetails(props: { catalogId: string; sourceIds: string[] }) {
     return <ItemAcquisitionMethods key={props.catalogId + props.sourceIds.join("|")}
-        catalogId={props.catalogId} sourceIds={props.sourceIds} />;
+        catalogId={props.catalogId} sourceIds={props.sourceIds} defaultExpanded={false} />;
 }
 
 function OverlapRouteDetails(props: {
@@ -512,6 +531,7 @@ export default function Requirements() {
         () => deriveCompletedMap(completedPrereqs, syndicates, masteryRank, nodeCompletedMap, railjackIntrinsics, inventory.counts ?? {}),
         [completedPrereqs, syndicates, masteryRank, nodeCompletedMap, railjackIntrinsics, inventory.counts],
     );
+
     const visibleGoalLabelsById = useMemo(
         () => getVisibleFarmingGoalLabelsById(goals, completedPrereqs, spoilerProtection),
         [goals, completedPrereqs, spoilerProtection],
@@ -521,6 +541,14 @@ export default function Requirements() {
     const [query, setQuery] = useState("");
     const [showHidden, setShowHidden] = useState(false);
     const worldState = useWorldStateData();
+    const evaluateSourceAccess = useMemo(
+        () => createCatalogSourceAccessEvaluator({
+            completedPrereqs: effectiveCompletedPrereqs,
+            counts: inventory.counts ?? {},
+            vaultTrader: worldState?.vaultTrader,
+        }),
+        [effectiveCompletedPrereqs, inventory.counts, worldState?.vaultTrader],
+    );
     const [storedHiddenSourceFilters, setHiddenSourceFilters] = useState<Set<string>>(() => loadHiddenSourceFilters());
     const [sourceMenuOpen, setSourceMenuOpen] = useState(false);
     const [sourceFilterGranularity, setSourceFilterGranularity] = useState<SourceFilterGranularity>(() => loadSourceFilterGranularity());
@@ -1085,7 +1113,7 @@ export default function Requirements() {
                                         <div className="flex items-center gap-2 shrink-0">
                                             <span className="text-xs text-[color:var(--wf-text-muted)]">Need {h.remaining.toLocaleString()}</span>
                                             <span className="text-[10px] rounded-full border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-2 py-0.5 text-[color:var(--wf-text-muted)] font-mono">
-                                                {HIDDEN_REASON_LABEL[h.reason] ?? h.reason}
+                                                {getHiddenReasonLabel(h, evaluateSourceAccess)}
                                             </span>
                                         </div>
                                     </div>

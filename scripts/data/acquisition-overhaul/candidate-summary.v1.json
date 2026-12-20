@@ -2,79 +2,79 @@
   "schemaVersion": 1,
   "canonicalNamespaceAliases": 2074,
   "structuralPaths": {
-    "permanent": 6416,
-    "conditional": 953,
-    "unproven": 17186
+    "permanent": 6421,
+    "conditional": 963,
+    "unproven": 17171
   },
   "plannerObtainability": {
     "total": 6866,
-    "candidateDenominator": 5808,
-    "supported": 4835,
+    "candidateDenominator": 5759,
+    "supported": 4843,
     "byStatus": {
       "alternative": 1687,
       "craftable": 612,
       "currently-inaccessible": 3,
-      "direct": 1887,
-      "event-or-rotation": 649,
+      "direct": 1893,
+      "event-or-rotation": 651,
       "inherent": 41,
-      "internal": 902,
+      "internal": 951,
       "unavailable": 115,
-      "unknown": 395,
+      "unknown": 338,
       "vaulted-relic-required": 575
     }
   },
-  "routeSnapshotSha256": "404410e1a9192e2aafd514b936acfb9e1daad4c06cc2880675448c11b91258dd",
+  "routeSnapshotSha256": "00cdcf1478ebcca90c95bbc8aca56416a5207b3eebc95d33959376d65e7d6e78",
   "totalIdentities": 24555,
   "canonicalCatalog": 24555,
   "displayableInventory": 6866,
   "missingCatalogReferences": [],
-  "totalRoutes": 52761,
+  "totalRoutes": 52777,
   "recipeCount": 1881,
   "candidateDuplicateGroups": 0,
   "candidateDuplicateExamples": [],
   "counts": {
     "sourceKinds": {
-      "mission": 12810,
+      "mission": 12813,
       "relic": 20144,
-      "enemy": 8949,
-      "vendor": 2751,
-      "other": 1130,
+      "enemy": 8951,
+      "vendor": 2753,
+      "other": 1132,
       "circuit": 170,
       "market": 1004,
-      "event": 196,
+      "event": 201,
       "nightwave": 231,
       "clan": 221,
-      "quest": 95,
-      "invasion": 48,
+      "quest": 96,
+      "invasion": 49,
       "alert": 2,
       "crafting": 5010
     },
     "chance": {
-      "known": 41443,
+      "known": 41456,
       "conditional": 9447,
-      "unknown": 1871
+      "unknown": 1874
     },
     "availability": {
-      "available": 34214,
+      "available": 34230,
       "unknown": 18333,
       "retired": 158,
       "temporarily-unavailable": 56
     },
     "cost": {
-      "none": 42869,
-      "unknown": 1469,
-      "known": 8246,
+      "none": 42883,
+      "unknown": 1470,
+      "known": 8247,
       "partially-known": 177
     },
     "prerequisites": {
       "partially-known": 23844,
       "unknown": 11932,
-      "known": 16815,
-      "none": 170
+      "known": 16825,
+      "none": 176
     },
     "quantity": {
-      "unrecorded": 8714,
-      "recorded": 44047
+      "unrecorded": 8717,
+      "recorded": 44060
     },
     "categories": {
       "Skins": 6879,
@@ -169,8 +169,8 @@
       "arcane": 140
     },
     "itemRoutePresence": {
-      "neither": 13021,
-      "direct": 10256,
+      "neither": 12999,
+      "direct": 10278,
       "recipe-only": 1278
     }
   },

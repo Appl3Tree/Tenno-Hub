@@ -4,7 +4,6 @@ import ModRankInventoryEditor from "../components/ModRankInventoryEditor";
 import { useTrackerStore } from "../store/store";
 import MODS_RAW from "../data/_generated/mods-lean.auto.json";
 import ALL_RAW from "../../external/warframe-items/raw/Arcanes.json";
-import MOD_LOCATIONS_RAW from "../../external/warframe-drop-data/raw/modLocations.json";
 import { WorkspaceFilterGroup, WorkspacePillButton } from "../components/workspace/WorkspaceChrome";
 import {
   arcaneCopiesForRank,
@@ -25,8 +24,8 @@ import {
 import { CollectionCatalogToolbar } from "../components/collection/CollectionCatalogToolbar";
 import { useCollectionVirtualWindow } from "../components/collection/useCollectionVirtualWindow";
 import { getEntityImageUrl } from "../utils/entityImage";
-import { GroupedSourceList } from "../components/sources/GroupedSourceList";
-import { buildCatalogSourceEntries } from "../components/sources/catalogSourceEntries";
+import { ItemAcquisitionMethods } from "../components/acquisition/ItemAcquisitionMethods";
+import { FULL_CATALOG } from "../domain/catalog/loadFullCatalog";
 import { buildArcaneBrowseEntries, type ArcaneBrowseEntry as ModEntry, type ArcaneBrowseUpgrade as ModUpgrade } from "../domain/catalog/arcaneBrowseCatalog";
 
 type TagFilterState = "include" | "exclude";
@@ -81,15 +80,6 @@ interface AllModEntry {
   wikiaThumbnail?: string;
 }
 
-type EnemyDrop = {
-  enemyName: string;
-  rarity: string;
-  chance: number;
-  enemyModDropChance: number;
-};
-
-type ModLocationEntry = { modName: string; enemies: EnemyDrop[] };
-type DropKind = "syndicate" | "enemy" | "mission" | "relic" | "other";
 
 const EMPTY_COUNTS: Record<string, number> = {};
 const EMPTY_ARCANE_RANKS: Record<string, Record<string, number>> = {};
@@ -168,22 +158,6 @@ const UPGRADE_TYPE_LABELS: Record<string, string> = {
 };
 
 const RARITY_ORDER: Record<string, number> = { COMMON: 0, UNCOMMON: 1, RARE: 2, LEGENDARY: 3 };
-const SYNDICATE_ORGS = new Set([
-  "Arbiters of Hexis",
-  "Cephalon Suda",
-  "New Loka",
-  "Perrin Sequence",
-  "Red Veil",
-  "Steel Meridian",
-  "Ostron",
-  "Solaris United",
-  "The Quills",
-  "Vox Solaris",
-  "Entrati",
-  "Necraloid",
-  "The Holdfasts",
-  "Cavia",
-]);
 
 const _statusImgs = import.meta.glob<string>("../assets/statuses/*.png", {
   eager: true,
@@ -233,15 +207,6 @@ for (const item of ALL_RAW as AllModEntry[]) {
   if (item.name) ALL_ARCANES_BY_NAME[item.name] = item;
 }
 
-const modLocationLookup = new Map<string, EnemyDrop[]>();
-const rawLocations = (MOD_LOCATIONS_RAW as { modLocations?: ModLocationEntry[] }).modLocations;
-if (Array.isArray(rawLocations)) {
-  for (const entry of rawLocations) {
-    if (entry.modName && Array.isArray(entry.enemies)) {
-      modLocationLookup.set(normalize(entry.modName), entry.enemies);
-    }
-  }
-}
 
 const ARCANE_ENTRIES = buildArcaneBrowseEntries(MODS_RAW as Record<string, unknown>, ALL_RAW as AllModEntry[]);
 
@@ -266,9 +231,6 @@ function getSortableReleaseDate(date: string | undefined, direction: "oldest" | 
   return date;
 }
 
-function formatDropPercent(chance: number): string {
-  return `${chance.toFixed(2)}%`;
-}
 
 function decodeMaxRank(qa: string | undefined): number {
   switch (qa) {
@@ -412,10 +374,6 @@ function wikiUrl(name: string) {
   return `https://wiki.warframe.com/w/${encodeURIComponent(slug)}`;
 }
 
-function enemyWikiUrl(name: string) {
-  const slug = name.trim().replace(/\s+/g, "_");
-  return `https://wiki.warframe.com/w/${encodeURIComponent(slug)}#Farming_Locations`;
-}
 
 function WikiLink({ name }: { name: string }) {
   return (
@@ -437,151 +395,6 @@ function WikiLink({ name }: { name: string }) {
   );
 }
 
-function classifyDrop(location: string): DropKind {
-  if (location.includes("Relic")) return "relic";
-  if (/^[A-Z][a-zA-Z ]+\/[A-Z]/.test(location) || location.startsWith("Duviri/")) return "mission";
-  const commaIndex = location.indexOf(", ");
-  if (commaIndex > 0) {
-    const org = location.slice(0, commaIndex);
-    for (const syndicate of SYNDICATE_ORGS) {
-      if (org.startsWith(syndicate)) return "syndicate";
-    }
-  }
-  if (!location.includes("/") && !location.includes(", ")) return "enemy";
-  return "other";
-}
-
-function DropRow({ drop }: { drop: AllModDrop }) {
-  const kind = classifyDrop(drop.location);
-  const rarityClass =
-    drop.rarity === "Common"
-      ? "text-[color:var(--wf-text-muted)]"
-      : drop.rarity === "Uncommon"
-        ? "text-blue-300"
-        : drop.rarity === "Rare"
-          ? "text-amber-300"
-          : "text-rose-300";
-
-  const wikiIcon = (
-    <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-      <polyline points="15 3 21 3 21 9" />
-      <line x1="10" y1="14" x2="21" y2="3" />
-    </svg>
-  );
-
-  if (kind === "syndicate") {
-    const commaIndex = drop.location.indexOf(", ");
-    const syndicateName = commaIndex > 0 ? drop.location.slice(0, commaIndex) : drop.location;
-    const rankLabel = commaIndex > 0 ? drop.location.slice(commaIndex + 2) : "";
-    return (
-      <div className="flex items-center gap-2 rounded border border-indigo-800/30 bg-indigo-950/20 px-2 py-1.5 text-xs">
-        <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wide text-indigo-400">Purchase</span>
-        <a
-          href={wikiUrl(syndicateName)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="min-w-0 flex-1 truncate text-[color:var(--wf-text)] transition-colors hover:text-indigo-300 hover:underline"
-        >
-          {syndicateName}
-        </a>
-        {rankLabel ? <span className="shrink-0 text-[11px] text-[color:var(--wf-text-dim)]">{rankLabel}</span> : null}
-        <a
-          href={wikiUrl(syndicateName)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="shrink-0 text-[color:var(--wf-text-dim)] transition-colors hover:text-[color:var(--wf-text)]"
-        >
-          {wikiIcon}
-        </a>
-      </div>
-    );
-  }
-
-  if (kind === "enemy") {
-    return (
-      <div className="flex items-center gap-2 rounded border border-slate-800/50 bg-slate-900/50 px-2 py-1.5 text-xs">
-        <a
-          href={enemyWikiUrl(drop.location)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="min-w-0 flex-1 truncate text-[color:var(--wf-text)] transition-colors hover:text-cyan-300 hover:underline"
-        >
-          {drop.location}
-        </a>
-        <span className={["shrink-0 text-[11px] font-semibold", rarityClass].join(" ")}>{drop.rarity}</span>
-        <span className="shrink-0 font-mono text-[11px] text-[color:var(--wf-text-dim)]">{formatDropPercent(drop.chance)}</span>
-        <a
-          href={enemyWikiUrl(drop.location)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="shrink-0 text-[color:var(--wf-text-dim)] transition-colors hover:text-[color:var(--wf-text)]"
-        >
-          {wikiIcon}
-        </a>
-      </div>
-    );
-  }
-
-  return (
-    <div className="flex items-center gap-2 rounded border border-slate-800/50 bg-slate-900/50 px-2 py-1.5 text-xs">
-      <span className="min-w-0 flex-1 truncate text-[color:var(--wf-text)]">{drop.location}</span>
-      <span className={["shrink-0 text-[11px] font-semibold", rarityClass].join(" ")}>{drop.rarity}</span>
-      <span className="shrink-0 font-mono text-[11px] text-[color:var(--wf-text-dim)]">{formatDropPercent(drop.chance)}</span>
-    </div>
-  );
-}
-
-function DropsSection({ drops, name }: { drops: AllModDrop[]; name: string }) {
-  if (drops.length === 0) {
-    return (
-      <div className="flex items-center gap-2 text-xs text-[color:var(--wf-text-dim)]">
-        No drop data available.
-        <a
-          href={`${wikiUrl(name)}#Acquisition`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center gap-1 text-[color:var(--wf-text-dim)] transition-colors hover:text-[color:var(--wf-text)]"
-        >
-          <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-            <polyline points="15 3 21 3 21 9" />
-            <line x1="10" y1="14" x2="21" y2="3" />
-          </svg>
-          Wiki
-        </a>
-      </div>
-    );
-  }
-
-  const sorted = [...drops].sort((left, right) => {
-    const leftSyndicate = classifyDrop(left.location) === "syndicate";
-    const rightSyndicate = classifyDrop(right.location) === "syndicate";
-    if (leftSyndicate !== rightSyndicate) return leftSyndicate ? -1 : 1;
-    return right.chance - left.chance;
-  });
-
-  return (
-    <div>
-      <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-[color:var(--wf-text-dim)]">
-        Acquisition <span className="normal-case font-normal text-[color:var(--wf-text-dim)]">({drops.length})</span>
-      </div>
-      <div className="max-h-64 space-y-0.5 overflow-y-auto pr-1">
-        {sorted.map((drop, index) => (
-          <DropRow key={`${drop.location}-${index}`} drop={drop} />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function CatalogAcquisitionSection({ catalogId, fallbackDrops, name }: { catalogId?: string; fallbackDrops: AllModDrop[]; name: string }) {
-  const entries = buildCatalogSourceEntries(catalogId);
-  if (entries.length > 0) {
-    return <GroupedSourceList entries={entries} maxHeightClassName="max-h-72" />;
-  }
-  return <DropsSection drops={fallbackDrops} name={name} />;
-}
 
 function classifyArcaneCategory(entry: ModEntry): ArcaneFilterCategory | null {
   if (entry.arcaneCategory) return entry.arcaneCategory;
@@ -750,16 +563,10 @@ function ArcaneDetail({ entry, onClose }: { entry: ModEntry; onClose: () => void
   const r0CopiesRemaining = Math.max(0, r0CopiesToMax - r0EquivalentOwned);
   const upgrades = (data?.Upgrades ?? []).concat(data?.ExtraUpgrades ?? []);
   const allEntry = ALL_ARCANES_BY_PATH[entry.path] ?? ALL_ARCANES_BY_NAME[entry.name];
-  const allDrops = allEntry?.drops ?? [];
-  const legacyDrops = modLocationLookup.get(normalize(entry.name)) ?? [];
-  const drops: AllModDrop[] = allDrops.length > 0
-    ? allDrops
-    : legacyDrops.map((drop) => ({
-        chance: drop.chance,
-        location: drop.enemyName,
-        rarity: drop.rarity,
-        type: entry.name,
-      }));
+  const canonicalCatalogId = allEntry?.catalogId
+    ?? (FULL_CATALOG.recordsById[`mods:${entry.path}` as keyof typeof FULL_CATALOG.recordsById]
+      ? `mods:${entry.path}`
+      : `items:${entry.path}`);
   const imageUrl = getEntityImageUrl(allEntry);
 
   const modDesc = MODDESC[entry.path];
@@ -955,7 +762,7 @@ function ArcaneDetail({ entry, onClose }: { entry: ModEntry; onClose: () => void
             </div>
 
             <div>
-              <CatalogAcquisitionSection catalogId={allEntry?.catalogId ?? `items:${entry.path}`} fallbackDrops={drops} name={entry.name} />
+              <ItemAcquisitionMethods catalogId={canonicalCatalogId} defaultExpanded />
             </div>
           </div>
         </div>

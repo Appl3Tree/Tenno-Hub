@@ -17,6 +17,7 @@ import {
 import { safeInt } from "./inventoryFormatters";
 import { SafeToSellStatusPill } from "./InventoryDetailComponents";
 import {
+  CATALOG_ACCESS_STATE_META,
   checkMastered,
   type AccessFilter,
   type MasteredColumnFilter,
@@ -501,7 +502,7 @@ export function InventoryTableSection({
                     return (
                       <div key={column} className="px-2 py-2">
                         <select
-                          className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-xs text-[color:var(--wf-text)]"
+                          className="w-full rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 py-1.5 text-xs text-[color:var(--wf-text)]"
                           value={tableAccessFilter}
                           onChange={(e) => setTableAccessFilter(e.target.value as AccessFilter)}
                         >
@@ -509,6 +510,10 @@ export function InventoryTableSection({
                           <option value="available">Available</option>
                           <option value="partial">Partial</option>
                           <option value="blocked">Locked</option>
+                          <option value="vaulted">Vaulted</option>
+                          <option value="limited">Limited</option>
+                          <option value="market">Market</option>
+                          <option value="retired">Retired</option>
                           <option value="unknown">Unknown</option>
                         </select>
                       </div>
@@ -595,17 +600,10 @@ export function InventoryTableSection({
                       r.path,
                     );
                   const rowAllE = ALL_BY_UNIQUE[r.path];
-                  const availability = evaluateSourceAccess(r.id).state;
-                  const availabilityLabel =
-                    availability === "available" ? "Available" : availability === "partial" ? "Partial"
-                      : availability === "unknown" ? "Unknown" : "Locked";
-                  const availabilityTone =
-                    availability === "available"
-                      ? "text-emerald-300 border-emerald-800/50 bg-emerald-950/30"
-                      : availability === "partial"
-                        ? "text-amber-300 border-amber-800/50 bg-amber-950/30"
-                        : availability === "unknown" ? "text-[color:var(--wf-text-muted)] border-slate-700/50 bg-slate-950/30"
-                        : "text-rose-300 border-rose-800/50 bg-rose-950/30";
+                  const sourceAccess = evaluateSourceAccess(r.id);
+                  const availabilityMeta = CATALOG_ACCESS_STATE_META[sourceAccess.state];
+                  const availabilityLabel = availabilityMeta.label;
+                  const availabilityTone = availabilityMeta.badgeTone;
                   const primeAvailability = getPrimeAvailabilityStatus(String(r.id), worldState);
                   const isVaulted = primeAvailability === "vaulted";
                   const isPrimeResurgence = primeAvailability === "prime_resurgence";

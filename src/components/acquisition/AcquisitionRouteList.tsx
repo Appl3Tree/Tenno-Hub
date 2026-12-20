@@ -33,9 +33,9 @@ export function AcquisitionRouteList({ routes, relicMissionStatus }: {
     relicMissionStatus?: "available" | "unavailable" | "unknown";
 }) {
     const [query, setQuery] = useState("");
-    const [limit, setLimit] = useState(20);
+    const [limit, setLimit] = useState(5);
     const [method, setMethod] = useState<MethodFilter>("all");
-    const [sort, setSort] = useState<RouteSort>("source");
+    const [sort, setSort] = useState<RouteSort>("chance");
     const methods = useMemo(() => [...new Set(routes.map(r => r.sourceKind))]
         .sort((a, b) => methodNames[a].localeCompare(methodNames[b])), [routes]);
     const groups = useMemo(() => {
@@ -67,25 +67,24 @@ export function AcquisitionRouteList({ routes, relicMissionStatus }: {
         {routes.length > 1 && <div className="flex flex-wrap items-end gap-2 text-xs text-[color:var(--wf-text-muted)]">
             {routes.length > 6 && <label className="block">
                 Search methods
-                <input value={query} onChange={event => { setQuery(event.target.value); setLimit(20); }}
-                    className="mt-1 block rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface)] px-2 py-1"
+                <input value={query} onChange={event => { setQuery(event.target.value); setLimit(5); }}
+                    className="mt-1 block rounded border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 py-1 text-[color:var(--wf-text-strong)]"
                     placeholder="Location or condition" />
             </label>}
             {methods.length > 1 && <label className="block">Method
-                <select value={method} onChange={event => { setMethod(event.target.value as MethodFilter); setLimit(20); }}
-                    className="mt-1 block rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface)] px-2 py-1">
+                <select value={method} onChange={event => { setMethod(event.target.value as MethodFilter); setLimit(5); }}
+                    className="mt-1 block rounded border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 py-1 text-[color:var(--wf-text-strong)]">
                     <option value="all">All methods</option>
                     {methods.map(m => <option key={m} value={m}>{methodNames[m]}</option>)}
                 </select>
             </label>}
             <label className="block">Sort
-                <select value={sort} onChange={event => { setSort(event.target.value as RouteSort); setLimit(20); }}
-                    className="mt-1 block rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface)] px-2 py-1">
-                    <option value="source">Source name</option>
+                <select value={sort} onChange={event => { setSort(event.target.value as RouteSort); setLimit(5); }}
+                    className="mt-1 block rounded border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 py-1 text-[color:var(--wf-text-strong)]">
                     <option value="chance">Published chance</option>
+                    <option value="source">Source name</option>
                 </select>
             </label>
-            {sort === "chance" && <p className="w-full">Chances apply to the listed roll. Conditions and reward tables can differ.</p>}
         </div>}
         {(Object.keys(headings) as Array<keyof typeof headings>).map(group => {
             const rows = grouped[group];
@@ -111,10 +110,20 @@ export function AcquisitionRouteList({ routes, relicMissionStatus }: {
         })}
         {!Object.values(groups).some(rows => rows.length) && <div className="text-xs">
             No matching methods. {(query || method !== "all") && <button type="button" className="underline"
-                onClick={() => { setQuery(""); setMethod("all"); setLimit(20); }}>Clear filters</button>}
+                onClick={() => { setQuery(""); setMethod("all"); setLimit(5); }}>Clear filters</button>}
         </div>}
-        {Object.values(grouped).reduce((sum, rows) => sum + rows.length, 0) > limit &&
-            <button type="button" onClick={() => setLimit(limit + 20)} className="text-xs underline">Show more methods</button>}
+        {(() => {
+            const totalGrouped = Object.values(grouped).reduce((sum, rows) => sum + rows.length, 0);
+            return totalGrouped > limit ? (
+                <button
+                    type="button"
+                    onClick={() => setLimit(totalGrouped)}
+                    className="text-xs font-medium text-[color:var(--wf-accent-text)] underline"
+                >
+                    Show all {totalGrouped} methods
+                </button>
+            ) : null;
+        })()}
     </div>;
 }
 

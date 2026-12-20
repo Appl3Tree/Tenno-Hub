@@ -4,12 +4,12 @@
   "totals": {
     "displayable": 6866,
     "legacyItemsWithHints": 4992,
-    "direct": 4444,
+    "direct": 4452,
     "craftableOnly": 954,
-    "internal": 902,
+    "internal": 951,
     "inherent": 41,
     "explicitlyUnavailable": 115,
-    "unresolved": 410
+    "unresolved": 353
   },
   "byCategory": {
     "Arch-Gun": {
@@ -59,9 +59,9 @@
     },
     "blueprint": {
       "total": 749,
-      "direct": 603,
+      "direct": 604,
       "craftableOnly": 0,
-      "unresolved": 10,
+      "unresolved": 9,
       "internal": 127,
       "inherent": 0,
       "unavailable": 9
@@ -113,9 +113,9 @@
     },
     "Gear": {
       "total": 184,
-      "direct": 109,
+      "direct": 111,
       "craftableOnly": 39,
-      "unresolved": 18,
+      "unresolved": 16,
       "internal": 8,
       "inherent": 0,
       "unavailable": 10
@@ -151,8 +151,8 @@
       "total": 513,
       "direct": 5,
       "craftableOnly": 0,
-      "unresolved": 51,
-      "internal": 425,
+      "unresolved": 2,
+      "internal": 474,
       "inherent": 0,
       "unavailable": 32
     },
@@ -563,9 +563,9 @@
     },
     "Recipes": {
       "total": 213,
-      "direct": 114,
+      "direct": 115,
       "craftableOnly": 0,
-      "unresolved": 7,
+      "unresolved": 6,
       "internal": 89,
       "inherent": 0,
       "unavailable": 3
@@ -590,9 +590,9 @@
     },
     "Resources": {
       "total": 257,
-      "direct": 199,
+      "direct": 201,
       "craftableOnly": 26,
-      "unresolved": 11,
+      "unresolved": 9,
       "internal": 10,
       "inherent": 0,
       "unavailable": 11
@@ -680,9 +680,9 @@
     },
     "unclassified": {
       "total": 444,
-      "direct": 440,
+      "direct": 443,
       "craftableOnly": 0,
-      "unresolved": 3,
+      "unresolved": 0,
       "internal": 0,
       "inherent": 0,
       "unavailable": 1
@@ -746,20 +746,20 @@
     "alert": 2,
     "circuit": 133,
     "clan": 221,
-    "enemy": 295,
-    "event": 62,
-    "invasion": 36,
+    "enemy": 297,
+    "event": 63,
+    "invasion": 37,
     "market": 607,
     "mission": 661,
     "nightwave": 202,
-    "other": 698,
-    "quest": 95,
+    "other": 700,
+    "quest": 96,
     "relic": 607,
-    "vendor": 1542
+    "vendor": 1543
   },
   "unresolvedByCause": {
-    "legacy-source-without-exact-route": 46,
-    "no-source-evidence": 355,
+    "legacy-source-without-exact-route": 38,
+    "no-source-evidence": 306,
     "recipe-input-without-source": 3,
     "unclassified-blueprint": 6
   },
@@ -7044,34 +7044,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Gameplay/Duviri/Resource/DuviriEndlessItem",
-      "name": "Tertium",
-      "categories": [
-        "Resources"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:openworld/duviri"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Gameplay/Duviri/Resource/DuviriMushroomSeed",
-      "name": "Tasoma Spore",
-      "categories": [
-        "Resources"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:openworld/duviri"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Gameplay/DuviriMITW/Resources/DuviriMurmurItemEvent",
       "name": "Dominus Aureus",
       "categories": [
@@ -7255,8 +7227,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -12760,8 +12732,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -12772,8 +12744,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -12832,8 +12804,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -12844,8 +12816,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -12856,8 +12828,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -12868,8 +12840,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -13048,8 +13020,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -13300,8 +13272,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -13312,8 +13284,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -13324,8 +13296,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -13336,8 +13308,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -13384,8 +13356,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -13396,8 +13368,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -13408,8 +13380,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -13420,8 +13392,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -13432,8 +13404,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -13444,8 +13416,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -13792,8 +13764,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -13948,8 +13920,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -14128,8 +14100,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -14140,8 +14112,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -14152,8 +14124,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -14272,8 +14244,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -14284,8 +14256,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -14296,8 +14268,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -14308,8 +14280,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -14404,8 +14376,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -14416,8 +14388,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -14428,8 +14400,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -14440,8 +14412,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -14452,8 +14424,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -15004,8 +14976,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -15346,8 +15318,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -15358,8 +15330,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -15370,8 +15342,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -15826,8 +15798,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -15838,8 +15810,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -15850,8 +15822,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -15862,8 +15834,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -15874,8 +15846,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -15886,8 +15858,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -16066,8 +16038,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -16078,8 +16050,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -16222,8 +16194,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -16246,8 +16218,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -16258,8 +16230,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -16330,8 +16302,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -17305,8 +17277,8 @@
       "categories": [
         "LevelKeys"
       ],
-      "cause": "unresolved",
-      "rootCause": "no-source-evidence",
+      "cause": "internal",
+      "rootCause": "internal",
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
@@ -26829,20 +26801,6 @@
       ]
     },
     {
-      "id": "items:/Lotus/Types/Recipes/Weapons/CorpusHandcannonBlueprint",
-      "name": "Detron Blueprint",
-      "categories": [
-        "unclassified"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:enemydrop/zanuka-hunter"
-      ]
-    },
-    {
       "id": "items:/Lotus/Types/Recipes/Weapons/CrpBigSlashBlueprint",
       "name": "Tenet Exec Blueprint",
       "categories": [
@@ -26885,50 +26843,6 @@
       "usedInRecipe": true,
       "legacyHints": [
         "data:lich/tenet"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/EventSnipetronBlueprint",
-      "name": "Snipetron Blueprint",
-      "categories": [
-        "unclassified"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:market/credits",
-        "data:vendor/syndicate/operational-supply"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/GrineerCombatKnifeBlueprint",
-      "name": "Sheev Blueprint",
-      "categories": [
-        "unclassified"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:market/credits"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Recipes/Weapons/GrineerHandcannonBlueprint",
-      "name": "Brakk Blueprint",
-      "categories": [
-        "Recipes",
-        "blueprint"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:enemydrop/vem-tabook"
       ]
     },
     {
@@ -29479,66 +29393,6 @@
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
-    },
-    {
-      "id": "items:/Lotus/Types/Restoratives/Consumable/RepairTool",
-      "name": "Omni",
-      "categories": [
-        "Gear"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:drop:node:ceres:lex",
-        "data:drop:node:earth:mantle",
-        "data:drop:node:eris-mortem:cosis",
-        "data:drop:node:eris-mortem:isos",
-        "data:drop:node:europa:abaddon",
-        "data:drop:node:europa:beleth",
-        "data:drop:node:europa:cryotic-front",
-        "data:drop:node:jupiter:ananke",
-        "data:drop:node:lua:copernicus",
-        "data:drop:node:mars:ara",
-        "data:drop:node:mars:quirinus",
-        "data:drop:node:mercury:elion",
-        "data:drop:node:neptune:galatea",
-        "data:drop:node:phobos:limtoc",
-        "data:drop:node:phobos:skyresh",
-        "data:drop:node:phobos:todd",
-        "data:drop:node:pluto:corb",
-        "data:drop:node:pluto:hydra",
-        "data:drop:node:saturn:cassini",
-        "data:drop:node:saturn:phoebe",
-        "data:drop:node:uranus:ariel",
-        "data:drop:node:uranus:trinculo",
-        "data:drop:node:venus:venera",
-        "data:wfitems:loc:arbitrations-rotation-a",
-        "data:wfitems:loc:arbitrations-rotation-b",
-        "data:wfitems:loc:arbitrations-rotation-c",
-        "data:wfitems:loc:operational-supply-champion",
-        "data:wfitems:loc:temporal-archimedea-gold-rewards",
-        "data:wfitems:loc:temporal-archimedea-legendary-rewards",
-        "data:wfitems:loc:temporal-archimedea-silver-rewards",
-        "data:wfitems:loc:the-descendia-rare-rewards-steel-path",
-        "data:wfitems:loc:the-icebind-crested-frozen-chests-rotation-a",
-        "data:wfitems:loc:void-surplus"
-      ]
-    },
-    {
-      "id": "items:/Lotus/Types/Restoratives/Consumable/Scanner",
-      "name": "Codex Scanner",
-      "categories": [
-        "Gear"
-      ],
-      "cause": "unresolved",
-      "rootCause": "legacy-source-without-exact-route",
-      "craftable": false,
-      "usedInRecipe": false,
-      "legacyHints": [
-        "data:market/credits"
-      ]
     },
     {
       "id": "items:/Lotus/Types/Restoratives/Consumable/SilverSpectre",
