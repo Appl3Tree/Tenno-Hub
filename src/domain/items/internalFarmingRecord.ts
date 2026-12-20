@@ -1,8 +1,52 @@
 import { isAdversaryBlueprintWrapperId } from "../catalog/adversaryBlueprintWrappers";
 
 /** Mission keys, Nightwave challenge definitions, and adversary Foundry delivery wrappers are internal game records. */
+const INTERNAL_ENGINE_STUB_RE = new RegExp(
+    "^items:/Lotus/(?:"
+    + "StoreItems/Types/Items/FusionTreasures/"
+    + "|StoreItems/Types/Recipes/"
+    + "|StoreItems/Types/Items/MiscItems/(?:Kuva|UtilityUnlocker)$"
+    + "|StoreItems/Upgrades/Mods/(?:FusionBundles|Fusers|Randomized)/"
+    + "|Upgrades/Mods/FusionBundles/"
+    + "|Types/StoreItems/Boosters/(?:Affinity|ModDropChance|ResourceDropChance)BoosterStoreItem$"
+    + "|Types/StoreItems/Packages/MegaPrimeVault/LastChanceItem[ABC]$"
+    + "|Types/Gameplay/1999Wf/Quest/LoanerWeaponsItem$"
+    + "|Types/Gameplay/1999Wf/Resources/HexSyndicateDogTag$"
+    + "|Types/Gameplay/EntratiLab/Resources/EntratiLabDogTag$"
+    + "|Types/Gameplay/TauFornax/Resources/TauFornaxDogTagBase$"
+    + "|Types/Gameplay/Zariman/Resources/ZarimanDogTag$"
+    + "|Types/Items/DangerRoom/DangerRoomTile$"
+    + "|Types/Items/Deimos/EntratiFragmentBase$"
+    + "|Types/Items/MiscItems/(?:PhotoboothTile|TNWArchonItemBase)$"
+    + "|Types/Items/Plants/MiscItems/PlantItem$"
+    + "|Types/Items/Research/DojoColors/GenericDojoColorPigment$"
+    + "|Types/Items/ShipFeatureItems/(?:AdvancedOrdisFeatureItem|AlchemyRoomFeatureItem|FoundryConcurrentBuildFormaFeatureItem|MarketTier(?:One|Two)FeatureItem)$"
+    + "|Types/Items/UnlockArbitrationKeyItem$"
+    + "|Types/Items/ShipFeatureItems/ShipFeatureItem$"
+    + "|Types/Items/SyndicateDogTags/(?:AutoSharedDogTag|DogTag|MuseumDogTag|NoraDogTag)$"
+    + "|Types/Game/KubrowPet/DistillPrintRecipe$"
+    + "|Types/Game/Nemesis/KuvaLich/Captured(?:CorpusLich|GrineerLich|Infested(?:DJRom|DrillBit|HardDrive|Lich|Packet|Zeke))Token$"
+    + "|Types/Keys/KelaKeys/[^/]+$"
+    + "|Types/Keys/KahlMissions/KahlCrewshipEarthKey$"
+    + "|Types/Keys/1999PlayableDemo/[^/]+$"
+    + "|Types/Keys/VorsPrize/[^/]+$"
+    + "|Types/Restoratives/Liset(?:AmmoDrop|BlackHole|LaserTurret|Shield)$"
+    + "|Types/Restoratives/Consumable/BaseSpearFishingSpear$"
+    + "|Types/Restoratives/Conservation/UpgradedAnimalLureGearItem$"
+    + "|Types/Recipes/Components/BrandRemovalFakeItem$"
+    + "|Types/Recipes/Weapons/BratonBlueprint$"
+    + "|Types/Friendly/Pets/(?:CreaturePets/LotusGildCreaturePetBlueprint|MoaPets/LotusGildMoaPetBlueprint|ZanukaPets/ZanukaPet[ABC]PowerSuit)$"
+    + "|Types/Vehicles/Hoverboard/LotusGildHoverboardBlueprint$"
+    + "|Weapons/Ostron/Melee/(?:LotusGildWeaponBlueprint|ModularMelee01/Tip/PvPVariantTip(?:One|Two|Three|Four|Five|Six))$"
+    + "|Weapons/Sentients/OperatorAmplifiers/OperatorGildAmp(?:Fortuna)?Blueprint$"
+    + "|Weapons/SolarisUnited/LotusGild(?:Infested)?KitgunBlueprint$"
+    + "|Weapons/Tenno/Melee/(?:Polearms/DaxDuviriPolearm/DaxDuviriPolearmSpearPlayerWeapon|Swords/DaxDuviriTwoHandedKatana/DaxDuviriTwoHandedKatanaPlayerWeapon)$"
+    + ")",
+);
+
 export function isInternalFarmingRecord(id: string, displayName?: string | null, sources: readonly string[] = []): boolean {
-    return id === "items:/Lotus/Types/Keys/FairyQuest/FairyQuestKeyChain"
+    return INTERNAL_ENGINE_STUB_RE.test(id)
+        || id === "items:/Lotus/Types/Keys/FairyQuest/FairyQuestKeyChain"
         || id === "items:/Lotus/Types/Keys/FairyQuestKeyBlueprint"
         || /^\[HC\]/i.test(displayName?.trim() ?? "")
         || id === "items:/Lotus/Powersuits/PowersuitAbilities/Helminth"
@@ -18,7 +62,11 @@ export function isInternalFarmingRecord(id: string, displayName?: string | null,
  * https://www.warframe.com/en/patch-notes/pc/43-0-0
  */
 export function isInherentFarmingRecord(id: string): boolean {
-    return id === "items:/Lotus/Powersuits/SiriusOrion/OrionSuit";
+    return id === "items:/Lotus/Powersuits/SiriusOrion/OrionSuit"
+        || id === "items:/Lotus/Powersuits/Brysko/BryskoRevolver"
+        || id === "items:/Lotus/Types/Items/Ships/DefaultShip"
+        || id === "items:/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/SentAmpTrainingChassis"
+        || id === "items:/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/SentAmpTrainingGrip";
 }
 
 /** Ability override recipes target ability definitions, not inventory items. */
@@ -41,5 +89,6 @@ export function isMissionLaunchDescriptor(id: string, categories: readonly strin
 
 /** The Tower Void Keys were replaced by Relics in Specters of the Rail. */
 export function isRetiredTowerKey(id: string, categories: readonly string[]): boolean {
-    return categories.includes("LevelKeys") && /^items:\/Lotus\/Types\/Keys\/(?:OrokinTowerKeys\/|OrokinTowerSurvivalT3Key$)/.test(id);
+    if (!categories.includes("LevelKeys")) return false;
+    return /^items:\/Lotus\/Types\/Keys\/(?:OrokinTowerKeys\/|OrokinTowerSurvivalT3Key$|OrokinCaptureKey[A-C]$|OrokinDefenseKey[A-C]$|OrokinKey[A-E]$|OrokinMobileDefenseKey[A-C]$|DevilTower\/DevilTowerKey$|CorpusCaptureKey$)/.test(id);
 }

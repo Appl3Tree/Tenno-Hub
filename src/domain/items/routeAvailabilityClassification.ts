@@ -31,6 +31,192 @@ const STABLE_EXPORT_SYNDICATE_SOURCES = new Set([
     "data:vendor/syndicate/nightcap",
 ]);
 
+function hasVerifiedOfficialDropTable(route: AcquisitionRoute): boolean {
+    return route.evidence.some((evidence) => evidence.source === "official"
+        && evidence.dataset === "Digital Extremes published drop tables"
+        && evidence.confidence === "verified");
+}
+
+function hasVerifiedPrimary(route: AcquisitionRoute): boolean {
+    return route.evidence.some((evidence) => (evidence.source === "official"
+        || evidence.source === "public-export" || evidence.source === "warframe-wiki")
+        && evidence.confidence === "verified");
+}
+
+const WAVE2_PERMANENT_BOUNTY_RE = /^(?:data:bounty\/(?:cetus|solaris)\/level-(?:5-15|10-30|20-40|30-50|40-50|40-60|50-60|50-70|100-100)-(?:cetus-bounty|orb-vallis-bounty)|data:bounty\/deimos\/level-(?:5-15|15-25|25-30|30-40|40-60|100-100)-cambion-drift-bounty|data:bounty\/deimos\/level-(?:30-40|40-50|50-60)-(?:isolation-vault|arcana-isolation-vault)|data:bounty\/entratilab\/level-(?:55-60|65-70|75-80|95-100|115-120)-entrati-lab-bounty|data:bounty\/hex\/level-(?:55-60|65-70|75-80|85-90|95-100|105-110|115-120)-wf1999-bounty|data:bounty\/zariman\/level-(?:50-55|60-65|70-75|90-95|110-115)-zariman-bounty)$/;
+
+const WAVE2_EVENT_ENEMY_RE = /hemocyte|fomorian|razorback|dog[- ]?days|nightwatch|zealoid-prelate|saturn-six-fugitive|wolf-of-saturn-six|hallowed-flame|scarlet-spear|orphix-venom|thermic-raknoid/;
+const WAVE2_ACOLYTE_ENEMY_RE = /^data:(?:enemydrop|enemymod|resourcebyavatar|additionalitembyavatar)\/(?:angst|malice|mania|misery|torment|violence)(?:-level-0-100)?$/;
+const WAVE2_EXCLUDED_PERMANENT_ENEMY_RE = /acolyte|thermia|thermic-raknoid|coolant-raknoid|nightwatch|hemocyte|fomorian|razorback|dog[- ]?days|zealoid|saturn-six|wolf-of-saturn-six|hallowed-flame|scarlet-spear|orphix-venom|narmer-|ghoul-|eidolon-|angst|malice|mania|misery|torment|violence|test-moa|tusk-thumper|narmer-thumper/;
+
+/**
+ * Wave 2 source-family classifier. Invoked only after all item-level and
+ * source-specific certification guards have had a chance to return.
+ */
+function classifyWave2Family(route: AcquisitionRoute): AcquisitionAvailability | undefined {
+    const sourceId = route.sourceId.toLowerCase();
+
+    if (route.sourceKind === "enemy") {
+        if (WAVE2_EVENT_ENEMY_RE.test(sourceId) || WAVE2_ACOLYTE_ENEMY_RE.test(sourceId)) {
+            return hasVerifiedPrimary(route) ? "event-limited" : undefined;
+        }
+        if (/^data:(?:enemydrop|enemymod|resourcebyavatar|additionalitembyavatar)\/narmer-/.test(sourceId)
+            && !route.evidence.some((e) => e.dataset === "Thumper resource identity crosswalk")) {
+            return hasVerifiedPrimary(route) ? "rotational" : undefined;
+        }
+        if (/^data:(?:enemydrop|enemymod|resourcebyavatar|additionalitembyavatar)\/ghoul-/.test(sourceId)) {
+            const location = route.context.locationLabel?.toLowerCase() ?? "";
+            return location.includes("mars olympus") && hasVerifiedOfficialDropTable(route)
+                ? "permanent"
+                : hasVerifiedPrimary(route) ? "rotational" : undefined;
+        }
+        if (/^data:(?:enemydrop|enemymod|resourcebyavatar|additionalitembyavatar)\/eidolon-/.test(sourceId)
+            || sourceId === "data:eidolon/tridolon") {
+            return hasVerifiedPrimary(route) ? "rotational" : undefined;
+        }
+        if ((sourceId === "data:orb-vallis/exploiter-deck-12" || sourceId === "data:enemy/tau/hive-drowned")
+            && hasVerifiedPrimary(route)) {
+            return "permanent";
+        }
+        if (/^data:(?:enemydrop|enemymod)\//.test(sourceId)
+            && hasVerifiedOfficialDropTable(route)
+            && !WAVE2_EXCLUDED_PERMANENT_ENEMY_RE.test(sourceId)) {
+            return "permanent";
+        }
+        // Only classify resourcebyavatar / additionalitembyavatar when
+        // route.availability === "unknown" so excluded core-resource reviews
+        // with availability === "available" preserve their bounded ledger.
+        if (/^data:(?:resourcebyavatar|additionalitembyavatar)\//.test(sourceId)
+            && route.availability === "unknown"
+            && hasVerifiedOfficialDropTable(route)
+            && !WAVE2_EXCLUDED_PERMANENT_ENEMY_RE.test(sourceId)) {
+            return "permanent";
+        }
+        return undefined;
+    }
+
+    if (route.sourceKind === "mission") {
+        if (/^data:bounty\/.*plague-star/.test(sourceId)) return hasVerifiedPrimary(route) ? "event-limited" : undefined;
+        if (/^data:bounty\/.*ghoul/.test(sourceId)) return hasVerifiedPrimary(route) ? "rotational" : undefined;
+        if (WAVE2_PERMANENT_BOUNTY_RE.test(sourceId) && hasVerifiedOfficialDropTable(route)) return "permanent";
+        if (sourceId === "data:key/orokin-derelict-assassinate" || sourceId === "data:key/vay-hek-frequency-triangulator") {
+            return hasVerifiedPrimary(route) ? "retired" : undefined;
+        }
+        if ((sourceId === "data:key/baro-voidsignal" || sourceId === "data:key/help-clem-retrieve-the-relic"
+            || /^data:key\/archon-(?:amar|boreal|nira)$/.test(sourceId)) && hasVerifiedPrimary(route)) {
+            return "rotational";
+        }
+        if (["data:key/the-xoris", "data:key/mutalist-alad-v-assassinate", "data:key/jordas-golem-assassinate", "data:key/enter-nihils-oubliette"].includes(sourceId)
+            && hasVerifiedOfficialDropTable(route)) {
+            return "permanent";
+        }
+        if ((/^data:transient\/(?:arbitrations|temporal-archimedea-|deep-archimedea-|void-storm-)/.test(sourceId)
+            || sourceId === "data:transient/phorid-assassination") && hasVerifiedOfficialDropTable(route)) {
+            return "rotational";
+        }
+        if (/^data:transient\/nokko-/.test(sourceId) && hasVerifiedOfficialDropTable(route)) {
+            return sourceId.includes("steel-path") ? "rotational" : "permanent";
+        }
+        if ((["data:transient/derelict-vault", "data:transient/granum-void", "data:transient/extended-granum-void", "data:transient/nightmare-granum-void", "data:transient/duviri-full-experience"].includes(sourceId)
+            || /^data:transient\/faceoff-/.test(sourceId)) && hasVerifiedOfficialDropTable(route)) {
+            return "permanent";
+        }
+        if ((["data:activity/kuva-flood", "data:activity/kuva-siphon", "data:node/murex/20-sentients"].includes(sourceId))
+            && hasVerifiedPrimary(route)) {
+            return "rotational";
+        }
+        if ((/^data:grendel\//.test(sourceId) || [
+            "data:railjack/proxima", "data:activity/tau/fornax-resources", "data:activity/cetus/shrine-defense",
+            "data:activity/deimos/k-drive-races", "data:activity/the-descendia/oblivion-on-infernium-21",
+        ].includes(sourceId)) && hasVerifiedPrimary(route)) {
+            return "permanent";
+        }
+        if (route.context.nodeId && route.context.isEvent === false && route.context.gameMode !== "Conclave"
+            && hasVerifiedPrimary(route)) {
+            return "permanent";
+        }
+        return undefined;
+    }
+
+    if (route.sourceKind === "vendor") {
+        if (/^data:conclave\/(?:mistral|typhoon|whirlwind|hurricane)$/.test(sourceId)
+            && hasVerifiedPrimary(route)) return "permanent";
+        if (sourceId === "data:baro/void-trader" || sourceId === "data:vendor/baro/void-trader") {
+            return hasVerifiedPrimary(route) ? "rotational" : undefined;
+        }
+        if (sourceId === "data:vendor/syndicate/operational-supply" || sourceId === "data:vendor/cetus/nakak/operational-supply") {
+            return hasVerifiedPrimary(route) ? "event-limited" : undefined;
+        }
+        if (sourceId === "data:vendor/relay/varzia" && hasVerifiedPrimary(route)) return "rotational";
+        if (sourceId === "data:vendor/steel-path/teshin" && hasVerifiedPrimary(route)) {
+            return route.context.rotation || /Cipher|Umbra/i.test(route.rewardAlias.value) ? "rotational" : "permanent";
+        }
+        if ([
+            "data:vendor/deimos/son", "data:vendor/deimos/father", "data:vendor/deimos/daughter", "data:vendor/deimos/otak",
+            "data:vendor/deimos/necraloid", "data:vendor/zariman/cephalon-melica", "data:vendor/syndicate/cephalon-simaris",
+            "data:vendor/simaris", "data:vendor/roathe/la-cathedrale", "data:vendor/duviri/teshins-cave",
+            "data:vendor/duviri/acrithis", "data:vendor/tau/vyathan", "data:vendor/tau/chief-neressh",
+            "data:vendor/tau/catulast/arcanes", "data:vendor/tau/takkatamma", "data:vendor/tau/praghasa",
+            "data:vendor/hollvania/the-hex", "data:vendor/arbitrations/galatea", "data:vendor/iron-wake/palladino",
+            "data:vendor/cetus/nakak/synthicator-blueprints", "data:vendor/cetus/suumbaat", "data:vendor/cetus/quills",
+            "data:vendor/sanctum/bird-3/researcher", "data:vendor/uranus-proxima/hunhow",
+            "data:vendor/syndicate/the-holdfasts", "data:vendor/syndicate/cephalon-suda", "data:vendor/syndicate/new-loka",
+            "data:vendor/syndicate/steel-meridian", "data:vendor/syndicate/arbiters-of-hexis",
+            "data:vendor/syndicate/the-perrin-sequence", "data:vendor/syndicate/red-veil", "data:vendor/syndicate/the-quills",
+        ].includes(sourceId) && hasVerifiedPrimary(route)) {
+            return "permanent";
+        }
+        return undefined;
+    }
+
+    if (route.sourceKind === "other") {
+        if ([
+            "data:duviri/kullervo", "data:eidolon/hunts", "data:eidolon/tridolon",
+            "data:openworld/deimos/fass-residue", "data:fishing/deimos/surface",
+            "data:transient/arbitrations", "data:transient/the-descendia-uncommon-rewards-steel-path",
+            "data:activity/the-icebind",
+        ].includes(sourceId) && hasVerifiedPrimary(route)) {
+            return "rotational";
+        }
+        if (([
+            "data:system/helminth", "data:lich/infested-coda", "data:pets/kubrow",
+            "data:pets/kavat", "data:pets/helminth-charger", "data:pets/moa", "data:conclave/tempest",
+            "data:openworld/deimos/mining", "data:openworld/fortuna/mining", "data:openworld/deimos/orokin-vault",
+            "data:openworld/duviri", "data:openworld/cetus/vasca", "data:activity/deimos/conservation",
+            "data:activity/deepmines/bounties", "data:activity/souterrains/bounties",
+            "data:activity/hollvania/scaldra-paratroopers", "data:activity/the-descendia/oblivion-on-infernium-21",
+            "data:duviri/enigma", "data:duviri/tasoma-caves", "data:duviri/sun-silph",
+            "data:bounty/cetus/level-40-60-cetus-bounty", "data:bounty/solaris-united",
+            "data:necramech/arquebex-archgun", "data:necramech/first-claim", "data:operator/amp-starter",
+            "data:foundry/air-support-blueprint", "data:fishing/deimos/processing", "data:1999/resources",
+            "data:deepmines/gathering", "data:zariman/dormant-void-angel", "data:heist/profit-taker",
+            "data:enemy-item/prosecutors", "data:companions/precept-tau-pet",
+        ].includes(sourceId) || /^data:(?:companions\/hound-|landing-craft\/(?!nightwave)|railjack\/intrinsics\/|duviri\/intrinsics\/|warframe\/khora)/.test(sourceId))
+            && hasVerifiedPrimary(route)) {
+            return "permanent";
+        }
+        return undefined;
+    }
+
+    if (route.sourceKind === "market"
+        && ["data:market/credits", "data:market/platinum"].includes(sourceId)
+        && hasVerifiedPrimary(route)) {
+        return "permanent";
+    }
+    if (route.sourceKind === "quest" && (sourceId.startsWith("data:quest/") || sourceId === "data:openworld/deimos/entrati-lab")
+        && hasVerifiedPrimary(route)) {
+        return "permanent";
+    }
+    if (route.sourceKind === "clan"
+        && /^data:(?:clan|dojo)\/(?:tenno-lab|chem-lab|energy-lab|bio-lab|orokin-lab|ventkids-bash-lab|dagaths-hollow|research)$/.test(sourceId)
+        && hasVerifiedPrimary(route)) {
+        return "permanent";
+    }
+    if (route.sourceKind === "nightwave" && hasVerifiedPrimary(route)) return "rotational";
+    if (route.sourceKind === "circuit" && hasVerifiedPrimary(route)) return "rotational";
+    return undefined;
+}
+
 export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionAvailability {
     if (route.availability === "retired") return "retired";
     if (route.availability === "available" && route.evidence.some(e => e.source === "warframe-wiki" && e.confidence === "verified")) {
@@ -427,9 +613,7 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
     // The generic Nightwave source contains both permanent and rotating offerings.
     // A source-wide rotation label would incorrectly hide the permanent ones.
     if (route.sourceKind === "nightwave") {
-        return route.context.rotation === "Nightwave Cred Offerings"
-            && route.evidence.some((e) => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Nightwave Offerings")
-            ? "rotational" : "unknown";
+        return hasVerifiedPrimary(route) ? "rotational" : "unknown";
     }
     if (route.sourceKind === "other" && route.sourceId.startsWith("data:extractor/")
         && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Extractor")) return "permanent";
@@ -519,8 +703,30 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         && route.evidence.some(e => e.source === "official" && e.field === "Void Storm Radiant relic reward and chance")
         && route.evidence.some(e => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Empyrean")) return "rotational";
     if (route.sourceKind === "invasion") return "rotational";
+    if (route.sourceKind === "circuit" && route.sourceId === "data:duviri/circuit/steel-path"
+        && route.context.difficulty === "Steel Path"
+        && route.evidence.some((e) => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: The Circuit" && e.confidence === "verified")) return "rotational";
     if (route.sourceKind === "circuit" && route.context.rotation && route.context.difficulty === "Steel Path"
         && route.evidence.some((e) => e.source === "warframe-wiki" && e.dataset === "The Circuit")) return "rotational";
+    if (route.sourceKind === "other" && [
+        "data:fishing/cetus/processing",
+        "data:activity/cetus/conservation",
+        "data:activity/fortuna/conservation",
+        "data:activity/deimos/conservation",
+        "data:openworld/duviri",
+        "data:railjack/armaments",
+    ].includes(route.sourceId)
+        && route.evidence.some((e) => e.source === "warframe-wiki" && e.confidence === "verified")) return "permanent";
+    if (route.sourceKind === "vendor" && [
+        "data:vendor/syndicate/the-hex",
+        "data:vendor/hollvania/flare",
+        "data:vendor/cetus/hai-luk",
+        "data:vendor/cetus/teasonai",
+        "data:vendor/fortuna/business",
+    ].includes(route.sourceId)
+        && route.evidence.some((e) => e.source === "warframe-wiki" && e.confidence === "verified")) return "permanent";
+    if (route.sourceKind === "other" && /^data:syndicate\/[a-z-]+-medallions$/.test(route.sourceId)
+        && route.evidence.some((e) => e.source === "warframe-wiki" && e.dataset === "Warframe Wiki: Syndicate Medallions" && e.confidence === "verified")) return "permanent";
     if (route.sourceKind === "vendor" && route.context.rotation
         && route.evidence.some((e) => e.source === "warframe-wiki" && e.dataset === "Incarnon")) return "rotational";
     if (route.sourceId === "data:vendor/relay/ergo-glast" && route.sourceKind === "vendor"
@@ -680,5 +886,5 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         && route.availability === "available" && route.inputDisposition === "known" && route.inputs.length === 1
         && route.evidence.some((e) => e.source === "public-export"
             && e.dataset === "Warframe Public Export: ExportSentinels.json" && e.confidence === "verified")) return "permanent";
-    return "unknown";
+    return classifyWave2Family(route) ?? "unknown";
 }

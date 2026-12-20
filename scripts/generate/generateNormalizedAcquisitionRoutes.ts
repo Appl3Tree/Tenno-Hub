@@ -1,4 +1,5 @@
 import { buildAcquisitionQuarantineLedger, reconcileWave1SecondaryRoutes } from "../lib/reconcileWave1SecondaryRoutes";
+import { reconcileWave3And4Obtainability } from "../lib/reconcileWave3And4Obtainability";
 import { readSimarisVendorAliasCrosswalk, reconcileSimarisVendorAliases } from "../lib/reconcileSimarisVendorAliases";
 import { reconcileOraxiaBlueprints } from "../lib/oraxiaBlueprints";
 import { reconcileKoumeiBlueprints } from "../lib/koumeiBlueprints";
@@ -1304,6 +1305,7 @@ async function main(): Promise<void> {
         protectedItems: certifiedItemIds,
     });
     publishableRoutes.splice(0, publishableRoutes.length, ...wave1Reconciliation.routes);
+    publishableRoutes.splice(0, publishableRoutes.length, ...reconcileWave3And4Obtainability(publishableRoutes, effectiveCatalog.recordsById, certifiedItemIds));
     const wave1QuarantineLedger = buildAcquisitionQuarantineLedger(wave1Reconciliation.quarantined);
     await writeGzipIfChanged(
         path.join(ROOT, "public/data/acquisition-quarantine.v1.auto.json.gz"),
@@ -1547,6 +1549,17 @@ async function main(): Promise<void> {
             } else if (sourceIds.some((sourceId) => sourceId.startsWith("data:unobtainable/"))) {
                 explicitlyUnavailableIds.add(catalogId);
             }
+        }
+    }
+    const nonRetiredRoutedIds = new Set(publishableRoutes
+        .filter((route) => route.sourceKind !== "unknown" && route.sourceKind !== "crafting" && route.availability !== "retired")
+        .map((route) => route.rewardItemId));
+    for (const route of publishableRoutes) {
+        if (route.availability !== "retired" || nonRetiredRoutedIds.has(route.rewardItemId)) continue;
+        explicitlyUnavailableIds.add(route.rewardItemId);
+        const existingHints = legacySourcesById.get(route.rewardItemId) ?? [];
+        if (!existingHints.some((hint) => hint.startsWith("data:unobtainable/"))) {
+            legacySourcesById.set(route.rewardItemId, [...existingHints, "data:unobtainable/legacy"]);
         }
     }
     const noRouteIds = displayableCatalogIds.filter((catalogId) => !routedCatalogIds.has(catalogId));

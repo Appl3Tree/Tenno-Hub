@@ -1,0 +1,3166 @@
+{
+  "schemaVersion": 1,
+  "reviewedDate": "2026-12-19",
+  "entries": [
+    {
+      "itemId": "items:/Lotus/Types/Game/CatbrowPet/CatbrowGeneticSignatureStarterPack",
+      "name": "Kavat Genetic Code",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Market/starter Kavat Genetic Code pack identity distinct from scan-farmed CatbrowGeneticSignature; no published drop-table route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Kavat_Genetic_Code",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Game/CatbrowPet/CatbrowPetRecipe",
+      "name": "Adarza Kavat Blueprint",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Internal Incubator random-incubation recipe variant for Adarza Kavat Blueprint; obtained via Incubator breeding rather than a drop table.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Kavat",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Game/CatbrowPet/CatbrowPetUpgradedRecipe",
+      "name": "Adarza Kavat Blueprint",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Internal Incubator random-incubation recipe variant for Adarza Kavat Blueprint; obtained via Incubator breeding rather than a drop table.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Kavat",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Game/KubrowPet/KubrowPetRecipe",
+      "name": "Sahasa Kubrow Blueprint",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Internal Incubator random-incubation recipe variant for Sahasa Kubrow Blueprint; obtained via Incubator breeding rather than a drop table.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Kubrow",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Game/KubrowPet/KubrowPetUpgradedRecipe",
+      "name": "Sahasa Kubrow Blueprint",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Internal Incubator random-incubation recipe variant for Sahasa Kubrow Blueprint; obtained via Incubator breeding rather than a drop table.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Kubrow",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Game/KubrowPet/KubrowQuestPetRecipe",
+      "name": "Sahasa Kubrow Blueprint",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Internal Incubator random-incubation recipe variant for Sahasa Kubrow Blueprint; obtained via Incubator breeding rather than a drop table.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Kubrow",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Game/ShipScenes/ChineseNewYearScene",
+      "name": "Spring Festival Interior Decorations",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Spring Festival Interior Decorations is a seasonal holiday Orbiter interior scene toggle not backed by an automated primary drop/vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Game/ShipScenes/ChristmasScene",
+      "name": "Festive Interior Decorations",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Festive Interior Decorations is a seasonal holiday Orbiter interior scene toggle not backed by an automated primary drop/vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Game/ShipScenes/CorpusShipScene",
+      "name": "Corpus Interior Decorations",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Corpus Interior Decorations is a Prime Access or Market Orbiter interior scene cosmetic lacking an automated primary route entry.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Game/ShipScenes/HalloweenScene",
+      "name": "Haunted Interior Decorations",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Haunted Interior Decorations is a seasonal holiday Orbiter interior scene toggle not backed by an automated primary drop/vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Game/ShipScenes/NidusPrimeScene",
+      "name": "Infested Orbiter Decorations",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Infested Orbiter Decorations is a Prime Access or Market Orbiter interior scene cosmetic lacking an automated primary route entry.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Game/ShipScenes/PrimeLisetFiligreeScene",
+      "name": "Filigree Prime Decoration",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Filigree Prime Decoration is a Prime Access or Market Orbiter interior scene cosmetic lacking an automated primary route entry.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Gameplay/Duviri/Resource/DuviriEndlessItem",
+      "name": "Tertium",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Tertium is a Duviri/Isleweaver endless resource lacking a published official drop-table row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Duviri",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Gameplay/Duviri/Resource/DuviriMushroomSeed",
+      "name": "Tasoma Spore",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Tasoma Spore is an alternate Duviri resource variant distinct from Tasoma Extract without a published drop-table row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Tasoma_Extract",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Gameplay/EntratiLab/Resources/EntratiLanthornBundle",
+      "name": "Entrati Lanthorn",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Entrati Lanthorn bundle catalog identity distinct from the canonical EntratiLanthorn item.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Entrati_Lanthorn",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Gameplay/ErisMortem/ErisMortemMissionKey",
+      "name": "Eris Dermacrust",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Eris Dermacrust is an Eris Mortem mission key item lacking an automated primary drop/vendor entry.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Eris",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Gameplay/JadeShadows/Resources/BioplasmaItem",
+      "name": "Bioplasma",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Bioplasma is a Jade Shadows / Constellations resource lacking a published official drop-table row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Jade_Shadows",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Gameplay/TauPerita/Resources/TauPeritaResourceRare",
+      "name": "Anarch Inductor",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Anarch Inductor is a Tau Perita Rebellion rare resource not yet linked to a published official drop-table row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Perita_Rebellion",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Gameplay/Venus/Resources/OrokinSensorItem",
+      "name": "Orokin Monitor",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Orokin Monitor is a Deepmines / Vallis Undermind Orb Vallis resource lacking a published official drop-table entry.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orb_Vallis",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Gameplay/Venus/Resources/VenusMushroomItem",
+      "name": "Frostcap",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Frostcap is a Deepmines / Vallis Undermind Orb Vallis resource lacking a published official drop-table entry.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orb_Vallis",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/DangerRoom/DangerRoomTileArena",
+      "name": "The Ballroom Simulacrum",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "The Ballroom Simulacrum is a Simulacrum arena unlock (obtained via events, Baro Ki'Teer, or hub vendors) without an automated primary export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Simulacrum",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/DangerRoom/DangerRoomTileDefault",
+      "name": "The Citadel Simulacrum",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "The Citadel Simulacrum is a Simulacrum arena unlock (obtained via events, Baro Ki'Teer, or hub vendors) without an automated primary export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Simulacrum",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/DangerRoom/DangerRoomTileDevilTowerUrielArena",
+      "name": "Roathe's Oblivion Arena",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Roathe's Oblivion Arena is a Simulacrum arena unlock (obtained via events, Baro Ki'Teer, or hub vendors) without an automated primary export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Simulacrum",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/DangerRoom/DangerRoomTileDuviriDragonArena",
+      "name": "Orowyrm Arena Simulacrum",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Orowyrm Arena Simulacrum is a Simulacrum arena unlock (obtained via events, Baro Ki'Teer, or hub vendors) without an automated primary export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Simulacrum",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/Emotes/GeminiEmote",
+      "name": "Universal Gemini Emote",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Universal Gemini Emote is a cosmetic Emote unlocked via Market collections or promotional bundles without a standalone primary drop row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Emotes",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/Emotes/PlatFlipEmote",
+      "name": "Plat Flip Emote",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Plat Flip Emote is a cosmetic Emote unlocked via Market collections or promotional bundles without a standalone primary drop row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Emotes",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/1999FixedStickersPack",
+      "name": "Owned Peely Pak",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Owned Peely Pak is a Temporal Archimedea Peely Pix pack container without a standalone drop-table row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Temporal_Archimedea",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/1999FreeStickersPack",
+      "name": "Owned Peely Pak",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Owned Peely Pak is a Temporal Archimedea Peely Pix pack container without a standalone drop-table row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Temporal_Archimedea",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/AlphaCorruptorResource",
+      "name": "Alpha Corruptor",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Alpha Corruptor is a retired Operation: Sling-Stone corruptor resource/gear variant.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Operation:_Sling-Stone",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/ArchWingNavCode",
+      "name": "Orokin Archive",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Orokin Archive is a mission quest progression resource collected during The Archwing quest.",
+      "evidenceUrl": "https://wiki.warframe.com/w/The_Archwing",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/BetaCorruptorResource",
+      "name": "Beta Corruptor",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Beta Corruptor is a retired Operation: Sling-Stone corruptor resource/gear variant.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Operation:_Sling-Stone",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/CodaWeaponBucks",
+      "name": "Live Heartcell",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Live Heartcell is earned by vanquishing a Technocyte Coda without a published single official drop-table probability.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Technocyte_Coda",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/CustomizationSlotUnlocker",
+      "name": "Additional Appearance Config Slot For This Item",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Additional Appearance Config Slot For This Item is an Arsenal Platinum slot expansion purchased inline rather than an exported drop-table item.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Arsenal",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/DuviriGuidingHandPuzzleUpgrade",
+      "name": "Enigma Sense",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Enigma Sense is an internal Duviri Guiding Hand puzzle progression upgrade rather than a drop-table item.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Drifter_Intrinsics",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/FoilModUnlocker",
+      "name": "Chromatic Atramentum",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Chromatic Atramentum is a foil mod cosmetic adapter lacking an automated primary drop/vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Mods",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/KelaArenaToken",
+      "name": "Judgement Points",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Judgement Points are earned by completing Rathuum arena matches on Sedna.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Rathuum",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/LibraryScannerUpgrade",
+      "name": "Libraryscannerupgrade",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Libraryscannerupgrade is a Cephalon Simaris Synthesis Scanner widget identity lacking an exported vendor favour row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Synthesis_Scanner",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/ModSlotUnlocker",
+      "name": "Additional Mod Config Slot For This Item",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Additional Mod Config Slot For This Item is an Arsenal Platinum slot expansion purchased inline rather than an exported drop-table item.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Arsenal",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/NoraIntermissionSixteenCreds",
+      "name": "Amir's Shockwave Cred",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Amir's Shockwave Cred is a seasonal Nightwave series currency without a permanent drop-table source.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Nightwave",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileBeach",
+      "name": "Dog Days Scene",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Dog Days Scene is a Dog Days seasonal event Captura scene from Nakak's Beach Toys without an automated drop-table entry.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Dog_Days",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileBeachNight",
+      "name": "Dog Days Night Scene",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Dog Days Night Scene is a Dog Days seasonal event Captura scene from Nakak's Beach Toys without an automated drop-table entry.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Dog_Days",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileCorpusShipMedCargoRoom",
+      "name": "Artillery Battery Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Artillery Battery Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDateLyonHarrowRedVeilTemple",
+      "name": "Lyon's Temple Date",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Lyon's Temple Date is a recent-update Protoframe KIM date Captura scene lacking an automated vendor/drop export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDateLyonLuasPrey",
+      "name": "Lyon's Lua Circulus Date",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Lyon's Lua Circulus Date is a recent-update Protoframe KIM date Captura scene lacking an automated vendor/drop export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDateLyonUmbraShrine",
+      "name": "Lyon's Umbra Courtyard Date",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Lyon's Umbra Courtyard Date is a recent-update Protoframe KIM date Captura scene lacking an automated vendor/drop export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDateLyonWraithQuestVallaGlariosArena",
+      "name": "Lyon's Cold Below Date",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Lyon's Cold Below Date is a recent-update Protoframe KIM date Captura scene lacking an automated vendor/drop export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDateLyonZarParkHub",
+      "name": "Lyon's Chrysalith Date",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Lyon's Chrysalith Date is a recent-update Protoframe KIM date Captura scene lacking an automated vendor/drop export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDateMarieCapRoomNarrow",
+      "name": "Marie's Sanctum Date",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Marie's Sanctum Date is a recent-update Protoframe KIM date Captura scene lacking an automated vendor/drop export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDateMarieCetusTown",
+      "name": "Marie's Cetus Date",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Marie's Cetus Date is a recent-update Protoframe KIM date Captura scene lacking an automated vendor/drop export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDateMarieDrifterCamp",
+      "name": "Marie's Drifter Camp Date",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Marie's Drifter Camp Date is a recent-update Protoframe KIM date Captura scene lacking an automated vendor/drop export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDateMarieDuviriIsleSignatureAmphitheatre",
+      "name": "Marie's Amphitheater Date",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Marie's Amphitheater Date is a recent-update Protoframe KIM date Captura scene lacking an automated vendor/drop export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDateMarieVentKids",
+      "name": "Marie's Ventkid Clubhouse Date",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Marie's Ventkid Clubhouse Date is a recent-update Protoframe KIM date Captura scene lacking an automated vendor/drop export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDateRoatheDerelictHub",
+      "name": "Roathe's Orokin Ruins Date",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Roathe's Orokin Ruins Date is a recent-update Protoframe KIM date Captura scene lacking an automated vendor/drop export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDateRoatheDuviriThroneRoom",
+      "name": "Roathe's Duviri Throneroom Date",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Roathe's Duviri Throneroom Date is a recent-update Protoframe KIM date Captura scene lacking an automated vendor/drop export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDateRoatheSentientConTallJunctionOne",
+      "name": "Roathe's Murex Date",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Roathe's Murex Date is a recent-update Protoframe KIM date Captura scene lacking an automated vendor/drop export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDateRoatheUmbraChamber",
+      "name": "Roathe's Lua Containment Date",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Roathe's Lua Containment Date is a recent-update Protoframe KIM date Captura scene lacking an automated vendor/drop export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDateRoatheZarParkA",
+      "name": "Roathe's Zariman Park Date",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Roathe's Zariman Park Date is a recent-update Protoframe KIM date Captura scene lacking an automated vendor/drop export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeckTwelve",
+      "name": "Deck 12 Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Deck 12 Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosBurialChamber",
+      "name": "Deimos Crypt Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Deimos Crypt Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosCalamity",
+      "name": "Deimos Depths Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Deimos Depths Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosCenote",
+      "name": "Deimos Cenote Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Deimos Cenote Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosForsaken",
+      "name": "Deimos Forsaken Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Deimos Forsaken Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosHeart",
+      "name": "Deimos Heart Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Deimos Heart Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosHub",
+      "name": "Deimos Necralisk Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Deimos Necralisk Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosSchism",
+      "name": "Deimos Membrane Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Deimos Membrane Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDeimosSpawn",
+      "name": "Deimos Verge Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Deimos Verge Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDrifterCamp",
+      "name": "The Drifter Camp Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "The Drifter Camp Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriArenaDaxCamp",
+      "name": "Undercroft Dax Camp Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Undercroft Dax Camp Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriArenaLivingQuarters",
+      "name": "Undercroft Lodging Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Undercroft Lodging Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriArenaLunaro",
+      "name": "Undercroft Lunaro Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Undercroft Lunaro Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriArenaOpera",
+      "name": "Undercroft Opera Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Undercroft Opera Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriArenaPark",
+      "name": "Undercroft Park Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Undercroft Park Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriArenaTown",
+      "name": "Undercroft Township Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Undercroft Township Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriArenaVoidNether",
+      "name": "Undercroft Outskirts Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Undercroft Outskirts Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriDragonArena",
+      "name": "Orowyrm Arena Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Orowyrm Arena Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriDragonArenaMITW",
+      "name": "Octopede Arena Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Octopede Arena Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriIsleCapA",
+      "name": "Crater Cay Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Crater Cay Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriIsleCapB",
+      "name": "Dais Cay Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Dais Cay Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriIsleCapC",
+      "name": "Winding Isles Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Winding Isles Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriIsleCapD",
+      "name": "Little Cay Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Little Cay Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriIsleCapE",
+      "name": "Basin Cay Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Basin Cay Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriIsleCapJ",
+      "name": "Isleweaver Cloud Islet Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Isleweaver Cloud Islet Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriIsleCapK",
+      "name": "Isleweaver Drift Atoll Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Isleweaver Drift Atoll Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriIsleSignatureAmphitheatre",
+      "name": "Amphitheater Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Amphitheater Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriIsleSignatureDungeon",
+      "name": "Kullervo's Hold Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Kullervo's Hold Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriIsleSignatureLibrary",
+      "name": "Archarbor Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Archarbor Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriMainlandA",
+      "name": "Mainland Hamlets Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Mainland Hamlets Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriMainlandAEast",
+      "name": "Netherbarrow Region Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Netherbarrow Region Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriMainlandAWest",
+      "name": "Upperhaven Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Upperhaven Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriMainlandTown",
+      "name": "Castle Town Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Castle Town Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriScholarsLandingMITW",
+      "name": "Scholar's Landing Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Scholar's Landing Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriTeshinsCave",
+      "name": "Teshin's Cave Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Teshin's Cave Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileDuviriThroneRoom",
+      "name": "Duviri Throne Room Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Duviri Throne Room Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileGasCityAssassinate",
+      "name": "Gas City Alad's Laboratory Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Gas City Alad's Laboratory Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileGasCityConCornerA",
+      "name": "Gas City Upper Logistics Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Gas City Upper Logistics Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileGasCityConCornerEOpen",
+      "name": "Gas City Dead Exit Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Gas City Dead Exit Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileGasCityConPlusDOpen",
+      "name": "Gas City Central Drop Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Gas City Central Drop Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileGasCityConStraightEOpen",
+      "name": "Gas City Walkway Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Gas City Walkway Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileGasCityConVerticalA",
+      "name": "Gas City Lifts Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Gas City Lifts Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileGasCityConnector14Alt",
+      "name": "Gas City Cloud Vista Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Gas City Cloud Vista Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileGasCityConnectorTwo",
+      "name": "Gas City Corridors Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Gas City Corridors Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileGasCityExitFour",
+      "name": "Gas City Lower Foyer Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Gas City Lower Foyer Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileGasCityGasConPlusC",
+      "name": "Gas City Element Distribution Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Gas City Element Distribution Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileGasCityIntermediateFive",
+      "name": "Gas City Regulators Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Gas City Regulators Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileGasCityIntermediateSix",
+      "name": "Gas City Elemental Refinement Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Gas City Elemental Refinement Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileGasCitySpawnTwo",
+      "name": "Gas City Lobby Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Gas City Lobby Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileGrineerGalleonDefense",
+      "name": "Grineer Galleon Cargo Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Grineer Galleon Cargo Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileHydroidRelay",
+      "name": "Hydroid's Relay Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Hydroid's Relay Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileInarosTomb",
+      "name": "Inaros Tomb Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Inaros Tomb Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileInfestedPurify02Objective",
+      "name": "Infested Ship Hologram Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Infested Ship Hologram Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileIronwakeHub",
+      "name": "Iron Wake Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Iron Wake Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileMuseHub",
+      "name": "Haunted Vesper Relay Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Haunted Vesper Relay Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileOrokinExtraction",
+      "name": "Orokin Tower Extraction Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Orokin Tower Extraction Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTilePlayerShip",
+      "name": "Orbiter Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Orbiter Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileProtoframeRoomHarrow",
+      "name": "Lyon's Room Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Lyon's Room Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileProtoframeRoomWisp",
+      "name": "Marie's Room Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Marie's Room Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTilePurgatory",
+      "name": "Granum Void Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Granum Void Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileQuestTauNarmerThroneRoom",
+      "name": "Praghasa Awakened Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Praghasa Awakened Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileSacrificeCourtyard",
+      "name": "Umbra's Courtyard Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Umbra's Courtyard Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileTWWMountainPeakHub",
+      "name": "Yuvan Peak Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Yuvan Peak Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileTWWTeshinEnding",
+      "name": "The War Within Choice Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "The War Within Choice Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileWolfSixPrison",
+      "name": "Saturn Six Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Saturn Six Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PhotoboothTileWraithQuestArena",
+      "name": "The Cold Below Scene",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "The Cold Below Scene is a Captura scene cosmetic unlocked via quests, syndicates, Baro, or mission caches without an automated per-scene route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle240TutorialQuest",
+      "name": "Polymer Bundle",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Fixed-quantity reward wrapper (PolymerBundle240TutorialQuest) for Polymer Bundle distinct from the canonical base resource.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Junction",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundleRaidTutorial",
+      "name": "Polymer Bundle",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Fixed-quantity reward wrapper (PolymerBundleRaidTutorial) for Polymer Bundle distinct from the canonical base resource.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Junction",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage1000JunctionReward",
+      "name": "Salvage",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Fixed-quantity reward wrapper (Salvage1000JunctionReward) for Salvage distinct from the canonical base resource.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Junction",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage450TutorialQuest",
+      "name": "Salvage",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Fixed-quantity reward wrapper (Salvage450TutorialQuest) for Salvage distinct from the canonical base resource.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Junction",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage500JunctionReward",
+      "name": "Salvage",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Fixed-quantity reward wrapper (Salvage500JunctionReward) for Salvage distinct from the canonical base resource.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Junction",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/SalvageRaidTutorial",
+      "name": "Salvage",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Fixed-quantity reward wrapper (SalvageRaidTutorial) for Salvage distinct from the canonical base resource.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Junction",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/SolarisMiningToolUpgrade",
+      "name": "Solarisminingtoolupgrade",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Solarisminingtoolupgrade is a Smokefinger Sunpoint Plasma Drill widget identity lacking an exported vendor favour row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Sunpoint_Plasma_Drill",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/StableCorruptorResource",
+      "name": "Stable Corruptor",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Stable Corruptor is a retired Operation: Sling-Stone corruptor resource/gear variant.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Operation:_Sling-Stone",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/SteelEssence20Pack",
+      "name": "Steel Essence",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Fixed-quantity reward wrapper (SteelEssence20Pack) for Steel Essence distinct from the canonical base resource.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Junction",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/MiscItems/WaterFightBucks",
+      "name": "Nakak Pearls",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Nakak Pearls are earned exclusively during the seasonal Dog Days event.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Dog_Days",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/2025FallUpdate/PhotoboothFiveFates",
+      "name": "Five Fates Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Five Fates Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/2025FallUpdate/PhotoboothTheTeacherDojo",
+      "name": "The Teacher Dojo Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "The Teacher Dojo Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/2025FallUpdate/PhotoboothTheTeacherEarth",
+      "name": "The Teacher Earth Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "The Teacher Earth Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/2025FallUpdate/PhotoboothTheTeacherReactor",
+      "name": "The Teacher Reactor Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "The Teacher Reactor Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/2025FallUpdate/PhotoboothTheTeacherShip",
+      "name": "The Teacher Ship Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "The Teacher Ship Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/CinematicTiles/YareliPrimeEndPose",
+      "name": "Yareli And Merulina Prime Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Yareli And Merulina Prime Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/JadeShadows/PhotoboothTileJS2AshShipInterior",
+      "name": "Scoria's Angel Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Scoria's Angel Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/JadeShadows/PhotoboothTileJS2GarShipInterior",
+      "name": "Kuva Wytch Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Kuva Wytch Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/JadeShadows/PhotoboothTileJS2Hub",
+      "name": "Pontis Tower Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Pontis Tower Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/JadeShadows/PhotoboothTileStalkerCave",
+      "name": "Stalker's Lair Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Stalker's Lair Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/PhotoboothCitrinesLastWish",
+      "name": "Citrine's Last Wish Factory Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Citrine's Last Wish Factory Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/PhotoboothTileLuasPrey",
+      "name": "Lua Circulus Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Lua Circulus Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/PhotoboothTileRJLasXStadiumBossArena",
+      "name": "Technocyte Coda Stadium Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Technocyte Coda Stadium Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/PhotoboothTileSentientConTallJunctionOne",
+      "name": "Sentient Balcony Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Sentient Balcony Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/PhotoboothTileSentientConTransitionPlusOne",
+      "name": "Sentient Fountain Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Sentient Fountain Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/PhotoboothTileSentientIntCaveDescent",
+      "name": "Sentient Basin Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Sentient Basin Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/PhotoboothTileSentientIntDescent",
+      "name": "Sentient Concourse Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Sentient Concourse Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/PhotoboothTileSentientIntReverence",
+      "name": "Sentient Altar Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Sentient Altar Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileHubCasino",
+      "name": "Lastbloom Lounge Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Lastbloom Lounge Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileHubDocks",
+      "name": "Manifold 90-BF Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Manifold 90-BF Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileHubJunkyard",
+      "name": "Elder Rustgarden Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Elder Rustgarden Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileLandmarkCasino",
+      "name": "New Caradosi Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "New Caradosi Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileLandmarkDocks",
+      "name": "Plantux Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Plantux Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileLandmarkJunkyard",
+      "name": "Locorda Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Locorda Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileObjSpyVaultFiltration",
+      "name": "Fornax Filtration Vault Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Fornax Filtration Vault Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileObjSpyVaultIncubation",
+      "name": "Fornax Incubation Vault Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Fornax Incubation Vault Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileObjSpyVaultNostalgia",
+      "name": "Fornax Trophy Vault Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Fornax Trophy Vault Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileQuestAlbrechtsHideaway",
+      "name": "Sanctum Novum Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Sanctum Novum Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/TauHM/PhotoboothHMPeritaBoss",
+      "name": "Thumper Graveyard Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Thumper Graveyard Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/TauHM/PhotoboothHMPeritaCannon",
+      "name": "Wartorn Perita Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Wartorn Perita Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/TauHM/PhotoboothHMPeritaHub",
+      "name": "Keepers of the Old Ways Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Keepers of the Old Ways Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/TauHM/PhotoboothPeritaHMFlora",
+      "name": "Oasis of Hope Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Oasis of Hope Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/TauOldPeace/PhotoboothTileTauOldPeaceCathedral1799ProtoframeRoom",
+      "name": "La Cathédrale Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "La Cathédrale Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/TauOldPeace/PhotoboothTileTauOldPeaceIntBoroOverlook",
+      "name": "Boro Overlook Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Boro Overlook Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/TauOldPeace/PhotoboothTileTauOldPeaceIntMakvossCannon",
+      "name": "Makvos Cannon Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Makvos Cannon Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/TauOldPeace/PhotoboothTileTauOldPeaceIntTerraformerEgg",
+      "name": "World-Seeder Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "World-Seeder Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/TauOldPeace/PhotoboothTileTauOldPeaceObjLiminalBossArena",
+      "name": "Perita Manifestation Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Perita Manifestation Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/TauOldPeace/PhotoboothTileTauOldPeaceQuestFortTennadis",
+      "name": "Fort Tennadis Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Fort Tennadis Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/Vania/PhotoboothTileMallHubTennoProtoRelayBase",
+      "name": "Dominion Of Höllvandeim Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Dominion Of Höllvandeim Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/Vania/PhotoboothTileVaniaObjTempleDefense",
+      "name": "Solstice Square Stage Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Solstice Square Stage Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/Zariman/PhotoboothTileZarMelicaLab",
+      "name": "Melica's Laboratory Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Melica's Laboratory Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/PhotoBooth/Zariman/PhotoboothTileZarMelicaLabTreasureRoom",
+      "name": "Glacial Laboratory Scene",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Glacial Laboratory Scene is a recent-update Captura scene (2025 Fall / Tau / Fornax / Old Peace / Jade Shadows) lacking an automated drop-table export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Captura",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/Plants/MiscItems/IresPlantItem",
+      "name": "Skateweed Extract",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Skateweed Extract is a plant extract item lacking a published official drop-table or automated scanner route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Plants",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/Plants/MiscItems/OroFungusAPlantItem",
+      "name": "Cerulean Fungus Extract",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Cerulean Fungus Extract is a plant extract item lacking a published official drop-table or automated scanner route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Plants",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/Plants/MiscItems/OroPorcelainBushAPlantItem",
+      "name": "Ghost Brush Extract",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Ghost Brush Extract is a plant extract item lacking a published official drop-table or automated scanner route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Plants",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipChristmasifier",
+      "name": "Festive Interior Decorations",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Festive Interior Decorations is a seasonal holiday Orbiter interior scene toggle not backed by an automated primary drop/vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/CleavingGlaiveScrawlPosterA",
+      "name": "Cleaving Glaive Scrawl Stencil",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Cleaving Glaive Scrawl Stencil is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/CleavingGlaiveScrawlPosterB",
+      "name": "Cleaving Glaive The Old Ways Stencil",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Cleaving Glaive The Old Ways Stencil is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/CleavingGlaiveScrawlPosterC",
+      "name": "Cleaving Glaive Blazon Stencil",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Cleaving Glaive Blazon Stencil is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/EmberVermillionBobbleHead",
+      "name": "Noggle Statue - Ember Vermillion",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Noggle Statue - Ember Vermillion is an Orbiter ship decoration acquired via Market, Simaris, or syndicate offerings without an automated export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/FrostHarkaBobbleHead",
+      "name": "Noggle Statue - Frost Harka",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Noggle Statue - Frost Harka is an Orbiter ship decoration acquired via Market, Simaris, or syndicate offerings without an automated export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/GlaiveExcaliburMuralPoster",
+      "name": "Excalibur Mural",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Excalibur Mural is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/GlaiveUrielMuralPoster",
+      "name": "Uriel Mural",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Uriel Mural is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/KineticSiphonTrapLiset",
+      "name": "Kinetic Siphon Trap Decoration",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Kinetic Siphon Trap Decoration is an Orbiter ship decoration acquired via Market, Simaris, or syndicate offerings without an automated export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/OfficeChairItem",
+      "name": "Normal Office Chair",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Normal Office Chair is an Orbiter ship decoration acquired via Market, Simaris, or syndicate offerings without an automated export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/Plushies/PlushyAdis",
+      "name": "Adis Floof Bloom",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Adis Floof Bloom is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/Plushies/PlushyKubrodonRareDirty",
+      "name": "Gral's Kubrodon Floof",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Gral's Kubrodon Floof is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/Plushies/PlushyPobbersUncommonDirty",
+      "name": "Gral's Pobber Floof",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Gral's Pobber Floof is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/Plushies/PlushyThumperMediumDirty",
+      "name": "Gral's Thumper Floof",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Gral's Thumper Floof is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/SumpScrawlPosterA",
+      "name": "Sump Kigah Stencil",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Sump Kigah Stencil is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/SumpScrawlPosterB",
+      "name": "Sump War Scrawl Stencil",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Sump War Scrawl Stencil is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/SumpScrawlPosterC",
+      "name": "Sump Raid Stencil",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Sump Raid Stencil is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/AlbrechtsChair",
+      "name": "Albrecht's Workstool Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Albrecht's Workstool Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/AlbrechtsDesk",
+      "name": "Albrecht's Workbench Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Albrecht's Workbench Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/CasinoBarA",
+      "name": "Lastbloom Bartop Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Lastbloom Bartop Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/CasinoBedA",
+      "name": "Lastbloom Lounger Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Lastbloom Lounger Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/CasinoLandmarkFernA",
+      "name": "Lastbloom Frondulyte Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Lastbloom Frondulyte Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/CasinoLandmarkPalmA",
+      "name": "Lastbloom Dendric Topiaroid Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Lastbloom Dendric Topiaroid Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/CasinoLandmarkPalmB",
+      "name": "Lastbloom Dendric Tower Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Lastbloom Dendric Tower Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/CasinoPlantA",
+      "name": "Lastbloom Sprathic Bud Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Lastbloom Sprathic Bud Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/CasinoPlantB",
+      "name": "Lastbloom Sprathic Shrub Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Lastbloom Sprathic Shrub Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/CasinoPlantC",
+      "name": "Lastbloom Nikean Sprout Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Lastbloom Nikean Sprout Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/CasinoPlantD",
+      "name": "Lastbloom Nikean Sapling Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Lastbloom Nikean Sapling Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/CasinoPlantE",
+      "name": "Lastbloom Nikean Foliax",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Lastbloom Nikean Foliax is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/NewsStandCasinoA",
+      "name": "The Fornax Informer Lastbloom Newsstand",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "The Fornax Informer Lastbloom Newsstand is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/NewsStandDocksA",
+      "name": "The Fornax Informer Manifold Newsstand",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "The Fornax Informer Manifold Newsstand is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/NewsStandJunkyardA",
+      "name": "The Fornax Informer Rustgarden Newsstand",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "The Fornax Informer Rustgarden Newsstand is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/NewspaperStackA",
+      "name": "The Fornax Informer Newspaper Stack",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "The Fornax Informer Newspaper Stack is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardAceBloom",
+      "name": "Ace of Blooms Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Ace of Blooms Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardAceCore",
+      "name": "Ace of Cores Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Ace of Cores Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardAceMoon",
+      "name": "Ace of Moons Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Ace of Moons Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardAceSun",
+      "name": "Ace of Suns Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Ace of Suns Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardJackBloom",
+      "name": "Jack of Blooms Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Jack of Blooms Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardJackCore",
+      "name": "Jack of Cores Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Jack of Cores Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardJackMoon",
+      "name": "Jack of Moons Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Jack of Moons Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardJackSun",
+      "name": "Jack of Suns Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Jack of Suns Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardJoker",
+      "name": "Joker Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Joker Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardKingBloom",
+      "name": "King of Blooms Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "King of Blooms Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardKingCore",
+      "name": "King of Cores Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "King of Cores Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardKingMoon",
+      "name": "King of Moons Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "King of Moons Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardKingSun",
+      "name": "King of Suns Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "King of Suns Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardQueenBloom",
+      "name": "Queen of Blooms Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Queen of Blooms Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardQueenCore",
+      "name": "Queen of Cores Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Queen of Cores Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardQueenMoon",
+      "name": "Queen of Moons Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Queen of Moons Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PlayingCardQueenSun",
+      "name": "Queen of Suns Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Queen of Suns Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChip",
+      "name": "Lastbloom Chip Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Lastbloom Chip Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommon",
+      "name": "Fornax Bit Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Fornax Bit Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonPileA",
+      "name": "Handful of Bits Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Handful of Bits Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonPileB",
+      "name": "Small Pile of Bits Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Small Pile of Bits Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonPileC",
+      "name": "Large Pile of Bits Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Large Pile of Bits Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipCommonPileD",
+      "name": "Stack of Bits Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Stack of Bits Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipPileA",
+      "name": "Handful of Chips Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Handful of Chips Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipPileB",
+      "name": "Small Pile of Chips Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Small Pile of Chips Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipPileC",
+      "name": "Large Pile of Chips Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Large Pile of Chips Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipPileD",
+      "name": "Stack of Chips Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Stack of Chips Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipStolen",
+      "name": "Stolen Lastbloom Chip Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Stolen Lastbloom Chip Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipStolenPileA",
+      "name": "Handful of Stolen Chips Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Handful of Stolen Chips Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipStolenPileB",
+      "name": "Small Pile of Stolen Chips Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Small Pile of Stolen Chips Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipStolenPileC",
+      "name": "Large Pile of Stolen Chips Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Large Pile of Stolen Chips Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/PortauPokerChipStolenPileD",
+      "name": "Stack of Stolen Chips Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Stack of Stolen Chips Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/SecurityBypass",
+      "name": "Fornax Security Bypass Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Fornax Security Bypass Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/SentientCageLarge",
+      "name": "Large Fornax Strongbox Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Large Fornax Strongbox Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/SentientCageSmall",
+      "name": "Small Fornax Strongbox Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Small Fornax Strongbox Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/SentientDrugCrate",
+      "name": "Bloom Consignment Crate Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Bloom Consignment Crate Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/SentientDrugUrn",
+      "name": "Closed Flora Planter Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Closed Flora Planter Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/SentientDrugUrnEmpty",
+      "name": "Empty Flora Planter Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Empty Flora Planter Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/SentientDrugUrnOpen",
+      "name": "Open Flora Planter Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Open Flora Planter Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/TauFornax/SentientFinalSafeClosed",
+      "name": "Hunra's Safe Decoration",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Hunra's Safe Decoration is a recent-update Tau/Fornax/Old Peace Orbiter decoration lacking an automated primary vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/VoidPlumeAOrnament",
+      "name": "Voidplume Down Ornament",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Voidplume Down Ornament is an Orbiter ship decoration acquired via Market, Simaris, or syndicate offerings without an automated export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipDecos/VoidPlumeBOrnament",
+      "name": "Voidplume Vane Ornament",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Voidplume Vane Ornament is an Orbiter ship decoration acquired via Market, Simaris, or syndicate offerings without an automated export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/ShipLayerCNY",
+      "name": "Spring Festival Interior Decorations",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Spring Festival Interior Decorations is a seasonal holiday Orbiter interior scene toggle not backed by an automated primary drop/vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Orbiter",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/Titles/BryskoTitle",
+      "name": "The Last 'Frame Of Fornax Honoria",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "The Last 'Frame Of Fornax Honoria is a Tau/Fornax Honoria profile title lacking an automated primary vendor/achievement route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Honoria",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/Titles/HaulersTitle",
+      "name": "Clocked In Honoria",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Clocked In Honoria is a Tau/Fornax Honoria profile title lacking an automated primary vendor/achievement route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Honoria",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/Titles/LoungeTitle",
+      "name": "Larynde's Front Row Honoria",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Larynde's Front Row Honoria is a Tau/Fornax Honoria profile title lacking an automated primary vendor/achievement route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Honoria",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Items/Titles/RustgardenTitle",
+      "name": "Amn-Orlin Honoria",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Amn-Orlin Honoria is a Tau/Fornax Honoria profile title lacking an automated primary vendor/achievement route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Honoria",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/AssassinateVayHekKey",
+      "name": "Mutalist Alad V Assassinate",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Mutalist Alad V Assassinate is a mission/game-mode/quest launch key (AssassinateVayHekKey) rather than a drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Mission",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/DojoCustomObstacleCourseKey",
+      "name": "Clan Key",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Clan Key is a mission/game-mode/quest launch key (DojoCustomObstacleCourseKey) rather than a drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Mission",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/DojoDuelKey",
+      "name": "Clan Key",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Clan Key is a mission/game-mode/quest launch key (DojoDuelKey) rather than a drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Mission",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/DuviriLandscapeFull",
+      "name": "DUVIRI LANDSCAPE NO QUEST",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "DUVIRI LANDSCAPE NO QUEST is a mission/game-mode/quest launch key (DuviriLandscapeFull) rather than a drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Mission",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/DuviriLandscapeStoryOnly",
+      "name": "DUVIRI LANDSCAPE NO QUEST",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "DUVIRI LANDSCAPE NO QUEST is a mission/game-mode/quest launch key (DuviriLandscapeStoryOnly) rather than a drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Mission",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/DuviriMITW/DuviriMITWEventKey",
+      "name": "Isleweaver",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Isleweaver is a mission/game-mode/quest launch key (DuviriMITWEventKey) rather than a drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Mission",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/DuviriMITW/DuviriMITWKey",
+      "name": "Isleweaver",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Isleweaver is a mission/game-mode/quest launch key (DuviriMITWKey) rather than a drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Mission",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/DuviriWF",
+      "name": "DUVIRI LANDSCAPE WARFRAME MODE",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "DUVIRI LANDSCAPE WARFRAME MODE is a mission/game-mode/quest launch key (DuviriWF) rather than a drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Mission",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/EventKeyOrokinDerelictSabotageForest",
+      "name": "Test Derelict Sabotage Forest",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Test Derelict Sabotage Forest is a mission/game-mode/quest launch key (EventKeyOrokinDerelictSabotageForest) rather than a drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Mission",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/EventKeyOrokinDerelictSabotageSettlement",
+      "name": "Test Derelict Sabotage Settlement",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Test Derelict Sabotage Settlement is a mission/game-mode/quest launch key (EventKeyOrokinDerelictSabotageSettlement) rather than a drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Mission",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/EventKeyOrokinDerelictSabotageSettlementChallenge",
+      "name": "Test Derelict Sabotage Settlement",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Test Derelict Sabotage Settlement is a mission/game-mode/quest launch key (EventKeyOrokinDerelictSabotageSettlementChallenge) rather than a drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Mission",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/EventKeyOrokinDerelictSabotageShipyards",
+      "name": "Test Derelict Sabotage Shipyards",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Test Derelict Sabotage Shipyards is a mission/game-mode/quest launch key (EventKeyOrokinDerelictSabotageShipyards) rather than a drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Mission",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/ForestHaloweenCacheExterminate",
+      "name": "Forest Exterminate",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Forest Exterminate is an event/alert mission launch key (ForestHaloweenCacheExterminate) rather than a permanent drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Event",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/FrameFighterKey",
+      "name": "Frame Fighter",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Frame Fighter is a mission/game-mode/quest launch key (FrameFighterKey) rather than a drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Mission",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/FrameFighterSoloKey",
+      "name": "Frame Fighter Solo",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Frame Fighter Solo is a mission/game-mode/quest launch key (FrameFighterSoloKey) rather than a drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Mission",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/GalleonRobberyAlert",
+      "name": "Galleon of Ghouls",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Galleon of Ghouls is an event/alert mission launch key (GalleonRobberyAlert) rather than a permanent drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Event",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/GalleonRobberyAlertB",
+      "name": "Galleon of Ghouls",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Galleon of Ghouls is an event/alert mission launch key (GalleonRobberyAlertB) rather than a permanent drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Event",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/GalleonRobberyAlertC",
+      "name": "Galleon of Ghouls",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Galleon of Ghouls is an event/alert mission launch key (GalleonRobberyAlertC) rather than a permanent drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Event",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/InfestedCorpusHiveEventKey",
+      "name": "Breeding Grounds",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Breeding Grounds is an event/alert mission launch key (InfestedCorpusHiveEventKey) rather than a permanent drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Event",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/JadeShadowsEventMission",
+      "name": "ProjectMutalistBonus",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "ProjectMutalistBonus is an event/alert mission launch key (JadeShadowsEventMission) rather than a permanent drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Event",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/KahlMissions/KahlGrineerForestThumperKey",
+      "name": "Earth Forests",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Earth Forests is a mission/game-mode/quest launch key (KahlGrineerForestThumperKey) rather than a drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Mission",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/KahlMissions/KahlNarmerVenusKey",
+      "name": "Orb Vallis Veil Factory",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Orb Vallis Veil Factory is a mission/game-mode/quest launch key (KahlNarmerVenusKey) rather than a drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Mission",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/KahlMissions/KahlSentientDevourerKey",
+      "name": "Narmer Murex",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Narmer Murex is a mission/game-mode/quest launch key (KahlSentientDevourerKey) rather than a drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Mission",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/LanternEndlessEventKeyA",
+      "name": "HALLOWED FLAME",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "HALLOWED FLAME is an event/alert mission launch key (LanternEndlessEventKeyA) rather than a permanent drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Event",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/LanternEndlessEventKeyB",
+      "name": "HALLOWED FLAME",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "HALLOWED FLAME is an event/alert mission launch key (LanternEndlessEventKeyB) rather than a permanent drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Event",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/LanternEndlessEventKeyC",
+      "name": "HALLOWED FLAME",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "HALLOWED FLAME is an event/alert mission launch key (LanternEndlessEventKeyC) rather than a permanent drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Event",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/LanternEndlessEventKeyD",
+      "name": "HALLOWED FLAME - ENDURANCE",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "HALLOWED FLAME - ENDURANCE is an event/alert mission launch key (LanternEndlessEventKeyD) rather than a permanent drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Event",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/MechSurvivalCorpusShip",
+      "name": "Operation: Orphix Venom",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Operation: Orphix Venom is an event/alert mission launch key (MechSurvivalCorpusShip) rather than a permanent drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Event",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/MechSurvivalCorpusShipEndurance",
+      "name": "Operation: Orphix Venom",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Operation: Orphix Venom is an event/alert mission launch key (MechSurvivalCorpusShipEndurance) rather than a permanent drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Event",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/MechSurvivalGasCity",
+      "name": "Operation: Orphix Venom",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Operation: Orphix Venom is an event/alert mission launch key (MechSurvivalGasCity) rather than a permanent drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Event",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/MechSurvivalGrineerGalleon",
+      "name": "Operation: Orphix Venom",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Operation: Orphix Venom is an event/alert mission launch key (MechSurvivalGrineerGalleon) rather than a permanent drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Event",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/MechSurvivalGrineerGalleonEndurance",
+      "name": "Operation: Orphix Venom",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Operation: Orphix Venom is an event/alert mission launch key (MechSurvivalGrineerGalleonEndurance) rather than a permanent drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Event",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/NewPlayerExperienceTest",
+      "name": "New Player Experience Test",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "New Player Experience Test is a mission/game-mode/quest launch key (NewPlayerExperienceTest) rather than a drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Mission",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/NokkoColony/ThePrinceVision1Key",
+      "name": "Purple Stem Path",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Purple Stem Path is a mission/game-mode/quest launch key (ThePrinceVision1Key) rather than a drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Mission",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/NokkoColony/ThePrinceVision2Key",
+      "name": "Blue Stem Path",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Blue Stem Path is a mission/game-mode/quest launch key (ThePrinceVision2Key) rather than a drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Mission",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/NokkoColony/ThePrinceVision3Key",
+      "name": "Green Stem Path",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Green Stem Path is a mission/game-mode/quest launch key (ThePrinceVision3Key) rather than a drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Mission",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/ProjectSinisterBonusKey",
+      "name": "Sinister Endurance",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Sinister Endurance is an event/alert mission launch key (ProjectSinisterBonusKey) rather than a permanent drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Event",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/ProjectSinisterFinalKey",
+      "name": "Hidden Factory",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Hidden Factory is an event/alert mission launch key (ProjectSinisterFinalKey) rather than a permanent drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Event",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/ProjectSinisterIntroKeyA",
+      "name": "Ravaged Galleon",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Ravaged Galleon is an event/alert mission launch key (ProjectSinisterIntroKeyA) rather than a permanent drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Event",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/ProjectSinisterIntroKeyB",
+      "name": "Sabotaged Frigate",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Sabotaged Frigate is an event/alert mission launch key (ProjectSinisterIntroKeyB) rather than a permanent drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Event",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/ProjectSinisterIntroKeyC",
+      "name": "Ravaged Galleon",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Ravaged Galleon is an event/alert mission launch key (ProjectSinisterIntroKeyC) rather than a permanent drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Event",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/ProjectSinisterIntroKeyD",
+      "name": "Irradiated Laboratory",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Irradiated Laboratory is an event/alert mission launch key (ProjectSinisterIntroKeyD) rather than a permanent drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Event",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/RailjackKeyHuntMission",
+      "name": "INVESTIGATE COORDINATES ON LUA",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "INVESTIGATE COORDINATES ON LUA is a mission/game-mode/quest launch key (RailjackKeyHuntMission) rather than a drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Mission",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/RelayReconstructionKeys/EmberRelayKey",
+      "name": "Relay Attack",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Relay Attack is an event/alert mission launch key (EmberRelayKey) rather than a permanent drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Event",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/ShadowgrapherEventMission",
+      "name": "ProjectMutalistBonus",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "ProjectMutalistBonus is an event/alert mission launch key (ShadowgrapherEventMission) rather than a permanent drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Event",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/SortieBossKeyInfestedAladV",
+      "name": "Mutalist Alad V Assassinate",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Mutalist Alad V Assassinate is a mission/game-mode/quest launch key (SortieBossKeyInfestedAladV) rather than a drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Mission",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/SortieBossKeyLephantis",
+      "name": "Orokin Derelict Assassinate",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Orokin Derelict Assassinate is a mission/game-mode/quest launch key (SortieBossKeyLephantis) rather than a drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Mission",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/StalkerHideoutKey",
+      "name": "Stalker Hideout",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Stalker Hideout is a mission/game-mode/quest launch key (StalkerHideoutKey) rather than a drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Mission",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/TauPrologue/TauPrologueAStage1Lua",
+      "name": "The First Dream",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "The First Dream is a mission/game-mode/quest launch key (TauPrologueAStage1Lua) rather than a drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Mission",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Keys/VeyHekKey",
+      "name": "Vay Hek Frequency Triangulator",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Vay Hek Frequency Triangulator is a mission/game-mode/quest launch key (VeyHekKey) rather than a drop-table reward.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Mission",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Components/ControlModuleResourceBlueprint",
+      "name": "Control Module Blueprint",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Control Module Blueprint is a Market-excluded rare resource blueprint audited under rare-resource-market-excluded.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Resource_Blueprint",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Components/GalliumResourceBlueprint",
+      "name": "Gallium Blueprint",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Gallium Blueprint is a Market-excluded rare resource blueprint audited under rare-resource-market-excluded.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Resource_Blueprint",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Components/MorphicsResourceBlueprint",
+      "name": "Morphics Blueprint",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Morphics Blueprint is a Market-excluded rare resource blueprint audited under rare-resource-market-excluded.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Resource_Blueprint",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/OperatorArmour/Hood/RealOperatorWolfHoodBlueprint",
+      "name": "Wolf Hood blueprint",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Wolf Hood blueprint is a Nightwave Saturn Six Operator cosmetic blueprint lacking an automated primary offer row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Saturn_Six_Armor_Bundle",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/CorpusHandcannonBlueprint",
+      "name": "Detron Blueprint",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Alternate or non-market recipe catalog identity (CorpusHandcannonBlueprint) for Detron distinct from the canonical player acquisition route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Detron",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/EventSnipetronBlueprint",
+      "name": "Snipetron Blueprint",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Alternate or non-market recipe catalog identity (EventSnipetronBlueprint) for Snipetron distinct from the canonical player acquisition route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Snipetron",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerCombatKnifeBlueprint",
+      "name": "Sheev Blueprint",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Alternate or non-market recipe catalog identity (GrineerCombatKnifeBlueprint) for Sheev distinct from the canonical player acquisition route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Sheev",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/GrineerHandcannonBlueprint",
+      "name": "Brakk Blueprint",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Alternate or non-market recipe catalog identity (GrineerHandcannonBlueprint) for Brakk distinct from the canonical player acquisition route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Brakk",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/LatoBlueprint",
+      "name": "Lato Blueprint",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Alternate or non-market recipe catalog identity (LatoBlueprint) for Lato distinct from the canonical player acquisition route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Lato",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/LowKatanaBlueprint",
+      "name": "Dragon Nikana Blueprint",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Alternate or non-market recipe catalog identity (LowKatanaBlueprint) for Dragon Nikana distinct from the canonical player acquisition route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Dragon_Nikana",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Restoratives/Consumable/CorruptedHeavyGunnerBall",
+      "name": "Corrupted Heavy Gunner Specter",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Corrupted Heavy Gunner Specter is a mission/Market Gear consumable without an automated primary route entry on this exact ID.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Gear",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Restoratives/Consumable/Eidolon/LandscapeTrapLightGear",
+      "name": "Beckonsnare",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Beckonsnare is a mission/Market Gear consumable without an automated primary route entry on this exact ID.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Gear",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Restoratives/Consumable/FireWorksCrate",
+      "name": "Grand Finale",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Grand Finale is a seasonal holiday Gear consumable sold during event celebrations.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Star_Days",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Restoratives/Consumable/FireWorksSingle",
+      "name": "Starburst",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Starburst is a seasonal holiday Gear consumable sold during event celebrations.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Star_Days",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Restoratives/Consumable/MacheteWomanBall",
+      "name": "Scorpion Specter",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Scorpion Specter is a mission/Market Gear consumable without an automated primary route entry on this exact ID.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Gear",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Restoratives/Consumable/RecallToRailjack",
+      "name": "Railjack Recall",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Railjack Recall is a mission/Market Gear consumable without an automated primary route entry on this exact ID.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Gear",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Restoratives/Consumable/RepairTool",
+      "name": "Omni",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Omni is a mission/Market Gear consumable without an automated primary route entry on this exact ID.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Gear",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Restoratives/Consumable/Scanner",
+      "name": "Codex Scanner",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Codex Scanner is a mission/Market Gear consumable without an automated primary route entry on this exact ID.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Gear",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Restoratives/Consumable/SkateBall",
+      "name": "Desert Skate Specter",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Desert Skate Specter is a mission/Market Gear consumable without an automated primary route entry on this exact ID.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Gear",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Restoratives/Consumable/StableCorruptor",
+      "name": "Stable Corruptor",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Stable Corruptor is a retired Operation: Sling-Stone corruptor resource/gear variant.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Operation:_Sling-Stone",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Restoratives/Consumable/ValentinesArrowBundle",
+      "name": "Eros Arrow Skin",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Eros Arrow Skin is a seasonal holiday Gear consumable sold during event celebrations.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Star_Days",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Restoratives/SelfHealSmall",
+      "name": "Health Restore (Small)",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Health Restore (Small) is a legacy/retired Gear restorative variant no longer sold in the Market.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Gear",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Restoratives/SelfPistolAmmo",
+      "name": "Pistol Ammo Box",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Pistol Ammo Box is a legacy/retired Gear restorative variant no longer sold in the Market.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Gear",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Restoratives/SelfRifleAmmo",
+      "name": "Rifle Ammo Box",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Rifle Ammo Box is a legacy/retired Gear restorative variant no longer sold in the Market.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Gear",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Restoratives/SelfShieldHeal",
+      "name": "Shield Restore (Small)",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Shield Restore (Small) is a legacy/retired Gear restorative variant no longer sold in the Market.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Gear",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Restoratives/SelfShotgunAmmo",
+      "name": "Shotgun Ammo Box",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Shotgun Ammo Box is a legacy/retired Gear restorative variant no longer sold in the Market.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Gear",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Restoratives/SelfSniperAmmo",
+      "name": "Sniper Ammo Box",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Sniper Ammo Box is a legacy/retired Gear restorative variant no longer sold in the Market.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Gear",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/Restoratives/TeamHeal",
+      "name": "Squad Health Restore (Small)",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "Squad Health Restore (Small) is a legacy/retired Gear restorative variant no longer sold in the Market.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Gear",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/StoreItems/AvatarImages/FireIceCompanionGlyph",
+      "name": "Contrathermal Companion Glyph",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Contrathermal Companion Glyph is a seasonal or promotional Glyph lacking an automated primary drop/vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Glyph",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/StoreItems/AvatarImages/Seasonal/DOTD2025NoraGlyph",
+      "name": "Nora Night Catrina Glyph",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Nora Night Catrina Glyph is a seasonal or promotional Glyph lacking an automated primary drop/vendor export.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Glyph",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/MapMarkerBlueprint",
+      "name": "Loc-Pin Blueprint",
+      "disposition": "verified-unproven-gameplay",
+      "reason": "StoreItems wrapper for Loc-Pin Blueprint (researched in the Clan Dojo Tenno Lab).",
+      "evidenceUrl": "https://wiki.warframe.com/w/Loc-Pin",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/StoreItems/Consumables/Restoratives/RazorbackCipherBlueprint",
+      "name": "Razorback Cipher Blueprint",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "StoreItems wrapper for Razorback Cipher Blueprint (delivered via inbox during Razorback Armada).",
+      "evidenceUrl": "https://wiki.warframe.com/w/Razorback_Armada",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerGammaItemA",
+      "name": "Gamma",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Gamma is a commemorative or Twitch-drop Color Palette not sold through standard Market Platinum routes.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Color_Picker_Extension",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerTransmissionItemA",
+      "name": "Transmission",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Transmission is a commemorative or Twitch-drop Color Palette not sold through standard Market Platinum routes.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Color_Picker_Extension",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Types/TauFornax/Quest/OneMillionChipsItem",
+      "name": "One Million Chips Stake",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "One Million Chips Stake is a Tau Fornax quest item lacking an automated drop/vendor route.",
+      "evidenceUrl": "https://wiki.warframe.com/w/The_Shadowgrapher",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Armor/SumpDaxBruteArmour/SumpDaxBruteArmourA",
+      "name": "Sump Pauldrons",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Sump Pauldrons is a recent-update Tau/Fornax/Cleaving Glaive cosmetic or syndicate sigil lacking an automated export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Cosmetics",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Dax/SumpDaxArchgunSkin",
+      "name": "Dazannah Archgun Skin",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Dazannah Archgun Skin is a recent-update Tau/Fornax/Cleaving Glaive cosmetic or syndicate sigil lacking an automated export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Cosmetics",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Dax/SumpDaxBowSkin",
+      "name": "Dazannah Bow Skin",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Dazannah Bow Skin is a recent-update Tau/Fornax/Cleaving Glaive cosmetic or syndicate sigil lacking an automated export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Cosmetics",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Dax/SumpDaxHammerSkin",
+      "name": "Dazannah Hammer Skin",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Dazannah Hammer Skin is a recent-update Tau/Fornax/Cleaving Glaive cosmetic or syndicate sigil lacking an automated export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Cosmetics",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Dax/SumpDaxKatanaSkin",
+      "name": "Dazannah Nikana Skin",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Dazannah Nikana Skin is a recent-update Tau/Fornax/Cleaving Glaive cosmetic or syndicate sigil lacking an automated export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Cosmetics",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Dax/SumpDaxKunaiSkin",
+      "name": "Dazannah Kunai Skin",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Dazannah Kunai Skin is a recent-update Tau/Fornax/Cleaving Glaive cosmetic or syndicate sigil lacking an automated export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Cosmetics",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Dax/SumpDaxLeverRifleSkin",
+      "name": "Dazannah Lever Rifle Skin",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Dazannah Lever Rifle Skin is a recent-update Tau/Fornax/Cleaving Glaive cosmetic or syndicate sigil lacking an automated export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Cosmetics",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Dax/SumpDaxMageStaffSkin",
+      "name": "Dazannah Staff Skin",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Dazannah Staff Skin is a recent-update Tau/Fornax/Cleaving Glaive cosmetic or syndicate sigil lacking an automated export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Cosmetics",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Dax/SumpDaxTeshinGlaiveSkin",
+      "name": "Dazannah Glaive Skin",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Dazannah Glaive Skin is a recent-update Tau/Fornax/Cleaving Glaive cosmetic or syndicate sigil lacking an automated export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Cosmetics",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Effects/LushEphemera",
+      "name": "Verdant Ephemera",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Verdant Ephemera is a seasonal/promotional Ephemera cosmetic not in permanent drop tables.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Ephemera",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Halloween/DOTD2025AtomosSkin",
+      "name": "Atomos Day Of The Dead Skin",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Atomos Day Of The Dead Skin is a seasonal Day of the Dead 2025 cosmetic skin not covered by permanent Market exports.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Day_of_the_Dead",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Halloween/DOTD2025OkinaSkin",
+      "name": "Okina Day Of The Dead Skin",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Okina Day Of The Dead Skin is a seasonal Day of the Dead 2025 cosmetic skin not covered by permanent Market exports.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Day_of_the_Dead",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Halloween/DOTD2025OperatorMask",
+      "name": "Kayota Day Of The Dead Mask",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Kayota Day Of The Dead Mask is a seasonal Day of the Dead 2025 cosmetic skin not covered by permanent Market exports.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Day_of_the_Dead",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Halloween/DOTD2025SentinelMask",
+      "name": "Calaverita Sentinel Mask",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Calaverita Sentinel Mask is a seasonal Day of the Dead 2025 cosmetic skin not covered by permanent Market exports.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Day_of_the_Dead",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Halloween/DOTD2025SentinelTail",
+      "name": "Calaverita Sentinel Tail",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Calaverita Sentinel Tail is a seasonal Day of the Dead 2025 cosmetic skin not covered by permanent Market exports.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Day_of_the_Dead",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Halloween/DOTD2025SentinelWings",
+      "name": "Calaverita Sentinel Wing",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Calaverita Sentinel Wing is a seasonal Day of the Dead 2025 cosmetic skin not covered by permanent Market exports.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Day_of_the_Dead",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Halloween/DOTD2025SheduSkin",
+      "name": "Shedu Day Of The Dead Skin",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Shedu Day Of The Dead Skin is a seasonal Day of the Dead 2025 cosmetic skin not covered by permanent Market exports.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Day_of_the_Dead",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Halloween/DOTD2025TaxonSkin",
+      "name": "Taxon Day Of The Dead Skin",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Taxon Day Of The Dead Skin is a seasonal Day of the Dead 2025 cosmetic skin not covered by permanent Market exports.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Day_of_the_Dead",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Horse/HorseHelmetDrapery",
+      "name": "Aumen Chamfron",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Aumen Chamfron is a Kaithe cosmetic armor item without an automated Market Platinum export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Kaithe",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Horse/HorseSaddleDrapery",
+      "name": "Aumen Saddle",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Aumen Saddle is a Kaithe cosmetic armor item without an automated Market Platinum export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Kaithe",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Horse/HorseTailDrapery",
+      "name": "Aumen Tail",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Aumen Tail is a Kaithe cosmetic armor item without an automated Market Platinum export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Kaithe",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Horse/SumpDaxHorseHelmet",
+      "name": "Dazannah Chamfron",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Dazannah Chamfron is a recent-update Tau/Fornax/Cleaving Glaive cosmetic or syndicate sigil lacking an automated export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Cosmetics",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Horse/SumpDaxHorseSaddle",
+      "name": "Dazannah Saddle",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Dazannah Saddle is a recent-update Tau/Fornax/Cleaving Glaive cosmetic or syndicate sigil lacking an automated export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Cosmetics",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Horse/SumpOrokinHorseBodySkin",
+      "name": "Sump Kaithe Skin",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Sump Kaithe Skin is a Kaithe cosmetic armor item without an automated Market Platinum export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Kaithe",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Hoverboard/HoverboardStickerInfested",
+      "name": "Ancient",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Ancient is a K-Drive scrawl or Duviri cosmetic sigil without an automated primary export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Sigil",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Liset/GrineerShip/LisetGrineerShipDOTD",
+      "name": "Skaut Day Of The Dead Skin",
+      "disposition": "verified-unproven-event-or-promo",
+      "reason": "Skaut Day Of The Dead Skin is a seasonal Day of the Dead 2025 cosmetic skin not covered by permanent Market exports.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Day_of_the_Dead",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Operator/Hair/HairRBun",
+      "name": "Coiffed Bun",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Coiffed Bun is an Operator/Drifter hairstyle cosmetic purchased in customization without an automated Market export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Operator",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Operator/Hair/HairRBunBraid",
+      "name": "Coiffed Braids",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Coiffed Braids is an Operator/Drifter hairstyle cosmetic purchased in customization without an automated Market export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Operator",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Operator/Hair/HairRPonytail",
+      "name": "Coiffed Kaithetail",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Coiffed Kaithetail is an Operator/Drifter hairstyle cosmetic purchased in customization without an automated Market export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Operator",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Operator/Hair/HairS",
+      "name": "Bob Tendrils",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Bob Tendrils is an Operator/Drifter hairstyle cosmetic purchased in customization without an automated Market export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Operator",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Operator/Hair/HairSLong",
+      "name": "Midlength Sidepart",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Midlength Sidepart is an Operator/Drifter hairstyle cosmetic purchased in customization without an automated Market export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Operator",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Operator/Hair/HairSShort",
+      "name": "Bob Short",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Bob Short is an Operator/Drifter hairstyle cosmetic purchased in customization without an automated Market export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Operator",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Operator/Hair/HairTBraid",
+      "name": "Braid Forelocks",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Braid Forelocks is an Operator/Drifter hairstyle cosmetic purchased in customization without an automated Market export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Operator",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Operator/Hair/HairTBun",
+      "name": "Bun Tendrils",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Bun Tendrils is an Operator/Drifter hairstyle cosmetic purchased in customization without an automated Market export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Operator",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Operator/Hair/HairTPonytail",
+      "name": "Tied Back Tendrils",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Tied Back Tendrils is an Operator/Drifter hairstyle cosmetic purchased in customization without an automated Market export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Operator",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Operator/Hair/HairUThreeBraid",
+      "name": "Braid Kaithetail",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Braid Kaithetail is an Operator/Drifter hairstyle cosmetic purchased in customization without an automated Market export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Operator",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Operator/Hair/HairUTwoBraid",
+      "name": "Braid Undercut",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Braid Undercut is an Operator/Drifter hairstyle cosmetic purchased in customization without an automated Market export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Operator",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Operator/Hair/HairWDreadShortTail",
+      "name": "Tied Back Short Kaithetail",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Tied Back Short Kaithetail is an Operator/Drifter hairstyle cosmetic purchased in customization without an automated Market export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Operator",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Operator/Hair/HairWDreadTail",
+      "name": "Tied Back Long Kaithetail",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Tied Back Long Kaithetail is an Operator/Drifter hairstyle cosmetic purchased in customization without an automated Market export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Operator",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Operator/Hair/HairWFuzzyBall",
+      "name": "Bun Low Curl",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Bun Low Curl is an Operator/Drifter hairstyle cosmetic purchased in customization without an automated Market export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Operator",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Operator/Hair/HairXDreadShortTail",
+      "name": "Tied Back High Kaithetail",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Tied Back High Kaithetail is an Operator/Drifter hairstyle cosmetic purchased in customization without an automated Market export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Operator",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Operator/Hair/HairXDreadTail",
+      "name": "Tied Back Full Kaithetail",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Tied Back Full Kaithetail is an Operator/Drifter hairstyle cosmetic purchased in customization without an automated Market export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Operator",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Operator/Hair/HairXFuzzyBall",
+      "name": "Bun High Curl",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Bun High Curl is an Operator/Drifter hairstyle cosmetic purchased in customization without an automated Market export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Operator",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Operator/Skirts/SkirtOperatorCatulast",
+      "name": "Catulast Operator Sylket",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Catulast Operator Sylket is a recent-update Tau/Fornax/Cleaving Glaive cosmetic or syndicate sigil lacking an automated export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Cosmetics",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/CGlaiveDaxSquareCape",
+      "name": "Cleaving Glaive Square Syandana",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Cleaving Glaive Square Syandana is a recent-update Tau/Fornax/Cleaving Glaive cosmetic or syndicate sigil lacking an automated export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Cosmetics",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Scarves/CGlaiveDaxTwoTailsCape",
+      "name": "Cleaving Glaive Two Tails Syandana",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Cleaving Glaive Two Tails Syandana is a recent-update Tau/Fornax/Cleaving Glaive cosmetic or syndicate sigil lacking an automated export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Cosmetics",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Sigils/DuvDragonSigil",
+      "name": "Orowyrm's Rage Sigil",
+      "disposition": "verified-unproven-cosmetic",
+      "reason": "Orowyrm's Rage Sigil is a K-Drive scrawl or Duviri cosmetic sigil without an automated primary export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Sigil",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Sigils/Syndicate/TauFornax/TauFornaxRankFive",
+      "name": "Blockbuster Sigil",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Blockbuster Sigil is a recent-update Tau/Fornax/Cleaving Glaive cosmetic or syndicate sigil lacking an automated export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Cosmetics",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Sigils/Syndicate/TauFornax/TauFornaxRankFour",
+      "name": "Celebrity Sigil",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Celebrity Sigil is a recent-update Tau/Fornax/Cleaving Glaive cosmetic or syndicate sigil lacking an automated export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Cosmetics",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Sigils/Syndicate/TauFornax/TauFornaxRankOne",
+      "name": "Curiosity Sigil",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Curiosity Sigil is a recent-update Tau/Fornax/Cleaving Glaive cosmetic or syndicate sigil lacking an automated export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Cosmetics",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Sigils/Syndicate/TauFornax/TauFornaxRankThree",
+      "name": "Headliner Sigil",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Headliner Sigil is a recent-update Tau/Fornax/Cleaving Glaive cosmetic or syndicate sigil lacking an automated export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Cosmetics",
+      "reviewedDate": "2026-12-19"
+    },
+    {
+      "itemId": "items:/Lotus/Upgrades/Skins/Sigils/Syndicate/TauFornax/TauFornaxRankTwo",
+      "name": "Feature Sigil",
+      "disposition": "verified-unproven-recent-update",
+      "reason": "Feature Sigil is a recent-update Tau/Fornax/Cleaving Glaive cosmetic or syndicate sigil lacking an automated export row.",
+      "evidenceUrl": "https://wiki.warframe.com/w/Cosmetics",
+      "reviewedDate": "2026-12-19"
+    }
+  ]
+}

@@ -405,9 +405,9 @@
     "resolvedSourceRows": 13605,
     "unmatchedLabels": -7945,
     "ambiguousLabels": -5654,
-    "rawDropRouteCount": 16813,
-    "allRouteCount": 17818,
-    "routeRewardCatalogIds": 7105,
+    "rawDropRouteCount": 17372,
+    "allRouteCount": 18377,
+    "routeRewardCatalogIds": 7664,
     "displayableCoverage": null
   },
   "current": {
@@ -418,19 +418,19 @@
     "addedMarketRoutes": 581,
     "addedMaintainerRoutes": 424,
     "duplicateRowsRemoved": 512,
-    "routeCount": 52202,
-    "routeRewardCatalogIds": 9697,
-    "routeRewardCatalogIdsOutsideDisplayable": 5711,
+    "routeCount": 52761,
+    "routeRewardCatalogIds": 10256,
+    "routeRewardCatalogIdsOutsideDisplayable": 5721,
     "displayableCatalogItems": 6866,
-    "catalogItemsWithRoutes": 3986,
-    "catalogItemsWithoutRoutes": 2880,
-    "explicitlyUnavailableCatalogItems": 14,
-    "catalogItemsWithRetiredRoutes": 112,
+    "catalogItemsWithRoutes": 4535,
+    "catalogItemsWithoutRoutes": 2331,
+    "explicitlyUnavailableCatalogItems": 98,
+    "catalogItemsWithRetiredRoutes": 147,
     "internalCatalogItems": 4,
     "noRouteItemsByStatus": {
       "internal": 0,
       "explicitlyUnavailable": 7,
-      "unclassifiedGap": 2873
+      "unclassifiedGap": 2324
     },
     "byCatalogCategory": {
       "Arch-Gun": {
@@ -460,23 +460,23 @@
       },
       "blueprint": {
         "total": 749,
-        "withRoutes": 489,
-        "withoutRoutes": 260
+        "withRoutes": 613,
+        "withoutRoutes": 136
       },
       "component": {
         "total": 1376,
-        "withRoutes": 832,
-        "withoutRoutes": 544
+        "withRoutes": 884,
+        "withoutRoutes": 492
       },
       "Components": {
         "total": 2120,
-        "withRoutes": 1578,
-        "withoutRoutes": 542
+        "withRoutes": 1647,
+        "withoutRoutes": 473
       },
       "CrewShipWeapons": {
         "total": 12,
-        "withRoutes": 0,
-        "withoutRoutes": 12
+        "withRoutes": 12,
+        "withoutRoutes": 0
       },
       "DrifterMelee": {
         "total": 2,
@@ -490,13 +490,13 @@
       },
       "Gear": {
         "total": 184,
-        "withRoutes": 107,
-        "withoutRoutes": 77
+        "withRoutes": 121,
+        "withoutRoutes": 63
       },
       "Glyphs": {
         "total": 36,
-        "withRoutes": 31,
-        "withoutRoutes": 5
+        "withRoutes": 34,
+        "withoutRoutes": 2
       },
       "Honoria": {
         "total": 4,
@@ -510,8 +510,8 @@
       },
       "LevelKeys": {
         "total": 513,
-        "withRoutes": 4,
-        "withoutRoutes": 509
+        "withRoutes": 11,
+        "withoutRoutes": 502
       },
       "mech": {
         "total": 2,
@@ -650,13 +650,13 @@
       },
       "Misc": {
         "total": 1318,
-        "withRoutes": 459,
-        "withoutRoutes": 859
+        "withRoutes": 685,
+        "withoutRoutes": 633
       },
       "MiscItems": {
         "total": 2,
-        "withRoutes": 0,
-        "withoutRoutes": 2
+        "withRoutes": 1,
+        "withoutRoutes": 1
       },
       "MoaPets": {
         "total": 3,
@@ -665,8 +665,8 @@
       },
       "Peely Pix": {
         "total": 25,
-        "withRoutes": 0,
-        "withoutRoutes": 25
+        "withRoutes": 25,
+        "withoutRoutes": 0
       },
       "pet": {
         "total": 41,
@@ -735,13 +735,13 @@
       },
       "Railjack": {
         "total": 143,
-        "withRoutes": 108,
-        "withoutRoutes": 35
+        "withRoutes": 143,
+        "withoutRoutes": 0
       },
       "Recipes": {
         "total": 213,
-        "withRoutes": 50,
-        "withoutRoutes": 163
+        "withRoutes": 117,
+        "withoutRoutes": 96
       },
       "Relics": {
         "total": 22,
@@ -750,13 +750,13 @@
       },
       "resource": {
         "total": 323,
-        "withRoutes": 239,
-        "withoutRoutes": 84
+        "withRoutes": 271,
+        "withoutRoutes": 52
       },
       "Resources": {
         "total": 257,
-        "withRoutes": 204,
-        "withoutRoutes": 53
+        "withRoutes": 210,
+        "withoutRoutes": 47
       },
       "secondary": {
         "total": 163,
@@ -780,13 +780,13 @@
       },
       "Sigils": {
         "total": 141,
-        "withRoutes": 130,
-        "withoutRoutes": 11
+        "withRoutes": 135,
+        "withoutRoutes": 6
       },
       "Skins": {
         "total": 483,
-        "withRoutes": 305,
-        "withoutRoutes": 178
+        "withRoutes": 373,
+        "withoutRoutes": 110
       },
       "speargun": {
         "total": 6,
@@ -805,8 +805,8 @@
       },
       "unclassified": {
         "total": 444,
-        "withRoutes": 430,
-        "withoutRoutes": 14
+        "withRoutes": 441,
+        "withoutRoutes": 3
       },
       "unique": {
         "total": 22,
@@ -841,40 +841,40 @@
     },
     "bySourceKind": {
       "alert": 2,
-      "circuit": 125,
-      "clan": 208,
+      "circuit": 170,
+      "clan": 221,
       "crafting": 5010,
-      "enemy": 8948,
-      "event": 185,
+      "enemy": 8949,
+      "event": 196,
       "invasion": 48,
-      "market": 1001,
-      "mission": 12804,
-      "nightwave": 151,
-      "other": 862,
-      "quest": 90,
+      "market": 1004,
+      "mission": 12810,
+      "nightwave": 231,
+      "other": 1130,
+      "quest": 95,
       "relic": 20144,
-      "vendor": 2624
+      "vendor": 2751
     },
     "byChanceKnowledge": {
       "conditional": 9447,
-      "known": 41392,
-      "unknown": 1363
+      "known": 41443,
+      "unknown": 1871
     },
     "byCostKnowledge": {
       "known": 8246,
-      "none": 42312,
+      "none": 42869,
       "partially-known": 177,
-      "unknown": 1467
+      "unknown": 1469
     },
     "byPrerequisiteKnowledge": {
-      "known": 16415,
-      "none": 60,
-      "partially-known": 23795,
+      "known": 16815,
+      "none": 170,
+      "partially-known": 23844,
       "unknown": 11932
     },
     "byAvailability": {
-      "available": 33690,
-      "retired": 123,
+      "available": 34214,
+      "retired": 158,
       "temporarily-unavailable": 56,
       "unknown": 18333
     },

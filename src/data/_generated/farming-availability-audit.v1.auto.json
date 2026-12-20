@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
   "methodology": "Counts each production route. Uses explicit route availability before unanimous source or relic availability. Prerequisite counts include tracked route and inherited source gates; inherited gates do not establish completeness. Live World State is excluded.",
-  "routesWithInheritedGates": 7772,
-  "routeCount": 52202,
+  "routesWithInheritedGates": 8051,
+  "routeCount": 52761,
   "byAvailability": {
     "currently-inaccessible": 56,
-    "event-limited": 1593,
-    "permanent": 39372,
-    "retired": 123,
-    "rotational": 618,
-    "unknown": 10440
+    "event-limited": 1786,
+    "permanent": 47998,
+    "retired": 164,
+    "rotational": 1576,
+    "unknown": 1181
   },
   "byPrerequisites": {
-    "known": 15850,
-    "partially-known": 7830,
-    "unknown": 28522
+    "known": 16350,
+    "partially-known": 7858,
+    "unknown": 28553
   },
   "bySourceKind": {
     "alert": {
@@ -22,90 +22,80 @@
       "rotational": 1
     },
     "circuit": {
-      "rotational": 115,
-      "unknown": 10
+      "rotational": 170
     },
     "clan": {
-      "permanent": 145,
-      "unknown": 63
+      "permanent": 221
     },
     "crafting": {
       "permanent": 5010
     },
     "enemy": {
-      "permanent": 1175,
+      "event-limited": 93,
+      "permanent": 8085,
       "retired": 1,
-      "rotational": 57,
-      "unknown": 7715
+      "rotational": 579,
+      "unknown": 191
     },
     "event": {
       "currently-inaccessible": 55,
-      "event-limited": 106,
-      "retired": 24
+      "event-limited": 107,
+      "retired": 34
     },
     "invasion": {
       "rotational": 48
     },
     "market": {
       "event-limited": 14,
-      "permanent": 719,
+      "permanent": 736,
       "retired": 41,
-      "unknown": 227
+      "unknown": 213
     },
     "mission": {
-      "event-limited": 1421,
-      "permanent": 9689,
-      "retired": 4,
-      "rotational": 81,
-      "unknown": 1609
+      "event-limited": 1519,
+      "permanent": 10472,
+      "retired": 10,
+      "rotational": 292,
+      "unknown": 517
     },
     "nightwave": {
       "permanent": 6,
       "retired": 26,
-      "rotational": 103,
-      "unknown": 16
+      "rotational": 199
     },
     "other": {
       "event-limited": 10,
-      "permanent": 370,
-      "retired": 27,
-      "rotational": 89,
-      "unknown": 366
+      "permanent": 694,
+      "retired": 52,
+      "rotational": 116,
+      "unknown": 258
     },
     "quest": {
-      "permanent": 19,
-      "unknown": 71
+      "permanent": 94,
+      "unknown": 1
     },
     "relic": {
       "permanent": 20144
     },
     "vendor": {
-      "event-limited": 42,
-      "permanent": 2095,
-      "rotational": 124,
-      "unknown": 363
+      "event-limited": 43,
+      "permanent": 2536,
+      "rotational": 171,
+      "unknown": 1
     }
   },
   "unknownSources": [
     {
       "sourceId": "data:system/daily-tribute",
-      "routes": 164
+      "routes": 213
     },
     {
       "sourceId": "data:market/tennogen-non-pc",
       "routes": 141
     },
     {
-      "sourceId": "data:bounty/cetus/level-15-25-plague-star",
-      "routes": 98
-    },
-    {
       "sourceId": "data:market/tennogen-steam",
       "routes": 72
-    },
-    {
-      "sourceId": "data:conclave/mistral",
-      "routes": 62
     },
     {
       "sourceId": "data:key/another-betrayer",
@@ -140,152 +130,160 @@
       "routes": 62
     },
     {
-      "sourceId": "data:conclave/typhoon",
-      "routes": 43
+      "sourceId": "data:resourcebyavatar/tusk-thumper",
+      "routes": 11
     },
     {
-      "sourceId": "data:vendor/deimos/son",
-      "routes": 43
+      "sourceId": "data:enemymod/coolant-raknoid",
+      "routes": 9
     },
     {
-      "sourceId": "data:baro/void-trader",
-      "routes": 39
+      "sourceId": "data:enemymod/tusk-thumper",
+      "routes": 8
     },
     {
-      "sourceId": "data:clan/tenno-lab",
-      "routes": 38
+      "sourceId": "data:enemymod/tusk-thumper-bull",
+      "routes": 8
     },
     {
-      "sourceId": "data:bounty/cetus/level-40-60-cetus-bounty",
-      "routes": 32
+      "sourceId": "data:enemymod/tusk-thumper-doma",
+      "routes": 8
     },
     {
-      "sourceId": "data:transient/arbitrations",
-      "routes": 28
+      "sourceId": "data:resourcebyavatar/tusk-thumper-bull",
+      "routes": 7
     },
     {
-      "sourceId": "data:bounty/cetus/level-100-100-cetus-bounty",
-      "routes": 27
+      "sourceId": "data:conclave",
+      "routes": 6
     },
     {
-      "sourceId": "data:bounty/solaris/level-100-100-orb-vallis-bounty",
-      "routes": 27
+      "sourceId": "data:enemydrop/exploiter-orb",
+      "routes": 6
     },
     {
-      "sourceId": "data:bounty/solaris/level-40-60-orb-vallis-bounty",
-      "routes": 27
+      "sourceId": "data:enemymod/test-moa",
+      "routes": 5
     },
     {
-      "sourceId": "data:conclave/tempest",
-      "routes": 26
+      "sourceId": "data:missionreward/lua/apollo/rotationc",
+      "routes": 5
     },
     {
-      "sourceId": "data:conclave/whirlwind",
-      "routes": 25
+      "sourceId": "data:resourcebyavatar/ambulas",
+      "routes": 5
     },
     {
-      "sourceId": "data:bounty/cetus/level-10-30-cetus-bounty",
-      "routes": 24
+      "sourceId": "data:resourcebyavatar/mutalist-alad-v",
+      "routes": 5
     },
     {
-      "sourceId": "data:enemymod/scrofa-shield-osprey",
-      "routes": 24
+      "sourceId": "data:resourcebyavatar/raptor-mt",
+      "routes": 5
     },
     {
-      "sourceId": "data:enemymod/terra-attack-drone",
-      "routes": 24
+      "sourceId": "data:resourcebyavatar/raptor-ns",
+      "routes": 5
     },
     {
-      "sourceId": "data:enemymod/terra-oxium-osprey",
-      "routes": 24
+      "sourceId": "data:resourcebyavatar/raptor-rv",
+      "routes": 5
     },
     {
-      "sourceId": "data:enemymod/terra-shield-osprey",
-      "routes": 24
+      "sourceId": "data:enemymod/elite-exo-flak",
+      "routes": 4
     },
     {
-      "sourceId": "data:transient/derelict-vault",
-      "routes": 24
+      "sourceId": "data:junction/earth-mars",
+      "routes": 4
     },
     {
-      "sourceId": "data:transient/faceoff-single-squad",
-      "routes": 23
+      "sourceId": "data:lich/tenet",
+      "routes": 4
     },
     {
-      "sourceId": "data:transient/faceoff-single-squad-steel-path",
-      "routes": 23
+      "sourceId": "data:resourcebyavatar/councilor-vay-hek",
+      "routes": 4
     },
     {
-      "sourceId": "data:transient/faceoff-squad-vs-squad",
-      "routes": 23
+      "sourceId": "data:resourcebyavatar/jordas-golem",
+      "routes": 4
     },
     {
-      "sourceId": "data:transient/faceoff-squad-vs-squad-steel-path",
-      "routes": 23
+      "sourceId": "data:enemymod/corpus-ramsled",
+      "routes": 3
     },
     {
-      "sourceId": "data:bounty/cetus/level-15-25-ghoul-bounty",
-      "routes": 22
+      "sourceId": "data:activity/archon-hunt",
+      "routes": 2
     },
     {
-      "sourceId": "data:bounty/cetus/level-40-50-ghoul-bounty",
-      "routes": 22
+      "sourceId": "data:bounty/solaris/level-40-60-profittaker-phase-3",
+      "routes": 2
     },
     {
-      "sourceId": "data:enemymod/scrofa-crewman",
-      "routes": 22
+      "sourceId": "data:enemymod/asteroid-raknoid",
+      "routes": 2
     },
     {
-      "sourceId": "data:enemymod/scrofa-heavy-trencher",
-      "routes": 22
+      "sourceId": "data:enemymod/bloodfrenzy-dreg",
+      "routes": 2
     },
     {
-      "sourceId": "data:enemymod/scrofa-legionary",
-      "routes": 22
+      "sourceId": "data:enemymod/bloodfrenzy-elite-outrider",
+      "routes": 2
     },
     {
-      "sourceId": "data:enemymod/scrofa-light-trencher",
-      "routes": 22
+      "sourceId": "data:enemymod/bloodfrenzy-exo-cutter",
+      "routes": 2
     },
     {
-      "sourceId": "data:enemymod/scrofa-plasmor-crewman",
-      "routes": 22
+      "sourceId": "data:enemymod/bloodfrenzy-gox",
+      "routes": 2
     },
     {
-      "sourceId": "data:enemymod/scrofa-provisor",
-      "routes": 22
+      "sourceId": "data:enemymod/bloodfrenzy-harpi",
+      "routes": 2
     },
     {
-      "sourceId": "data:enemymod/scrofa-sniper-ranger",
-      "routes": 22
+      "sourceId": "data:enemymod/bloodfrenzy-orm-gox",
+      "routes": 2
     },
     {
-      "sourceId": "data:enemymod/syzygy-light-trencher",
-      "routes": 22
+      "sourceId": "data:enemymod/bloodfrenzy-ramsled",
+      "routes": 2
     },
     {
-      "sourceId": "data:enemymod/syzygy-prod-crewman",
-      "routes": 22
+      "sourceId": "data:enemymod/bloodfrenzy-raptor",
+      "routes": 2
     },
     {
-      "sourceId": "data:enemymod/syzygy-sniper-ranger",
-      "routes": 22
+      "sourceId": "data:enemymod/bloodfrenzy-trencher",
+      "routes": 2
     },
     {
-      "sourceId": "data:enemymod/terra-crewman",
-      "routes": 22
+      "sourceId": "data:enemymod/cannon-battery",
+      "routes": 2
     },
     {
-      "sourceId": "data:enemymod/terra-manker",
-      "routes": 22
+      "sourceId": "data:enemymod/corpus-mining-turret",
+      "routes": 2
     },
     {
-      "sourceId": "data:enemymod/terra-overtaker",
-      "routes": 22
+      "sourceId": "data:enemymod/dreg",
+      "routes": 2
     },
     {
-      "sourceId": "data:enemymod/terra-plasmor-crewman",
-      "routes": 22
+      "sourceId": "data:enemymod/elite-exo-cutter",
+      "routes": 2
+    },
+    {
+      "sourceId": "data:enemymod/elite-exo-taktis",
+      "routes": 2
+    },
+    {
+      "sourceId": "data:enemymod/elite-orm-harpi",
+      "routes": 2
     }
   ]
 }
