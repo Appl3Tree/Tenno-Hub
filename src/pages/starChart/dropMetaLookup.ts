@@ -63,7 +63,10 @@ function normItemName(s: string): string {
 
 // ── Builder ──────────────────────────────────────────────────────────────────
 
+let cachedDropMetaLookup: DropMetaLookup | null = null;
+
 export function buildDropMetaLookup(): DropMetaLookup {
+    if (cachedDropMetaLookup) return cachedDropMetaLookup;
     const out: DropMetaLookup = Object.create(null);
 
     function register(sourceId: string, itemName: string, meta: DropMeta) {
@@ -164,5 +167,6 @@ export function buildDropMetaLookup(): DropMetaLookup {
         }
     }
 
+    cachedDropMetaLookup = out;
     return out;
 }

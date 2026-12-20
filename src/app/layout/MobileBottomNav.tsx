@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
+import { startTransition, useEffect, useState } from "react";
 import type { PageKey } from "../../domain/models/userState";
 import { getRouteByKey } from "../routes";
 import { NavRouteIcon, TOP_NAV_GROUPS } from "./TopNavMenus";
 import { setAppTheme, useAppTheme } from "../../lib/settingsPreferences";
+import { preloadPage } from "../pagePreload";
 
 export default function MobileBottomNav({
     activePage,
@@ -36,8 +37,11 @@ export default function MobileBottomNav({
     const starChartActive = activePage === "starchart";
 
     function navigate(page: PageKey) {
-        onSelectPage(page);
+        preloadPage(page);
         setMoreOpen(false);
+        startTransition(() => {
+            onSelectPage(page);
+        });
     }
 
     return (

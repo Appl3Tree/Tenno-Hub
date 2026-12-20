@@ -30,6 +30,7 @@ import {
   type CollectionActiveFilter,
 } from "../components/collection/CollectionLedgerShell";
 import { useCollectionVirtualWindow } from "../components/collection/useCollectionVirtualWindow";
+import { CatalogThumb } from "../components/media/CatalogThumb";
 import { buildArcaneBrowseEntries, type ArcaneBrowseEntry as ModEntry } from "../domain/catalog/arcaneBrowseCatalog";
 
 type TagFilterState = "include" | "exclude";
@@ -528,7 +529,7 @@ export default function ArcanesPage() {
         className="shrink-0"
         stats={(
           <>
-            <WorkspaceStat label="Showing" value={filteredArcanes.length.toLocaleString()} />
+            <WorkspaceStat label="Catalog" value={ARCANE_ENTRIES.length.toLocaleString()} />
             <WorkspaceStat label="Owned Arcanes" value={ownedArcanesCount.toLocaleString()} />
           </>
         )}
@@ -628,14 +629,17 @@ export default function ArcanesPage() {
                               : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)]",
                           ].join(" ")}
                         >
-                          <button
-                            type="button"
-                            className="flex w-full min-w-0 items-start justify-between gap-3 text-left"
-                            onClick={() => openArcaneDossier(entry)}
-                          >
-                            <span className="min-w-0 truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">{entry.name}</span>
-                            <WikiLink name={entry.name} />
-                          </button>
+                          <div className="flex min-w-0 items-start gap-2.5">
+                            <CatalogThumb name={entry.name} imageName={ALL_ARCANES_BY_NAME[entry.name]?.imageName} wikiaThumbnail={ALL_ARCANES_BY_NAME[entry.name]?.wikiaThumbnail} size="md" />
+                            <button
+                              type="button"
+                              className="flex min-w-0 flex-1 items-start justify-between gap-3 text-left"
+                              onClick={() => openArcaneDossier(entry)}
+                            >
+                              <span className="min-w-0 truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">{entry.name}</span>
+                              <WikiLink name={entry.name} />
+                            </button>
+                          </div>
                           <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[10px]">
                             <span className={["rounded-full border px-2 py-0.5 font-medium", rarityBg(rarity), rarityColor(rarity)].join(" ")}>
                               {rarity ? rarity.charAt(0) + rarity.slice(1).toLowerCase() : "Arcane"}
@@ -759,6 +763,7 @@ export default function ArcanesPage() {
                                   ].join(" ")}
                                   onClick={() => openArcaneDossier(entry)}
                                 >
+                                  <CatalogThumb name={entry.name} imageName={ALL_ARCANES_BY_NAME[entry.name]?.imageName} wikiaThumbnail={ALL_ARCANES_BY_NAME[entry.name]?.wikiaThumbnail} size="xs" />
                                   <span className="truncate font-medium">{entry.name}</span>
                                   {highestOwnedRank !== null || unknownRankCopies > 0 ? (
                                     <span

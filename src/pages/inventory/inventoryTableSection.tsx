@@ -27,6 +27,7 @@ import {
   type SellSafetyInfo,
 } from "./inventoryRows";
 import { ALL_BY_UNIQUE } from "./inventorySourceHelpers";
+import { CatalogThumb } from "../../components/media/CatalogThumb";
 
 export interface InventorySearchAndBulkBarProps {
   query: string;
@@ -77,12 +78,11 @@ export function InventorySearchAndBulkBar({
   visibleTableColumns,
   toggleColumn,
   columnMeta,
-  finalFilteredLength,
   moreMenuOpen,
   setMoreMenuOpen,
 }: InventorySearchAndBulkBarProps) {
   return (
-            <div className="grid grid-cols-[76px_86px_minmax(0,1fr)_48px] items-center gap-1 p-1.5 sm:flex sm:gap-2 sm:p-2">
+            <div className="grid grid-cols-[76px_minmax(0,1fr)_48px] items-center gap-1.5 p-1.5 sm:flex sm:gap-2 sm:p-2">
               <input
                 aria-label="Search inventory items"
                 className="col-span-full min-h-10 min-w-0 rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] sm:flex-1 sm:text-base"
@@ -160,11 +160,7 @@ export function InventorySearchAndBulkBar({
                   </div>
                 )}
               </div>
-              <span aria-label={`${finalFilteredLength.toLocaleString()} inventory rows`} className="col-start-3 justify-self-center whitespace-nowrap rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-1.5 py-2 text-[10px] text-[color:var(--wf-text)] sm:col-auto sm:px-2.5 sm:text-xs">
-                <span className="sm:hidden">{finalFilteredLength.toLocaleString()}</span>
-                <span className="hidden sm:inline">{finalFilteredLength.toLocaleString()} rows</span>
-              </span>
-              <div className="relative col-start-4 sm:hidden">
+              <div className="relative col-start-3 sm:hidden">
                 <button
                   type="button"
                   aria-expanded={moreMenuOpen}
@@ -409,6 +405,7 @@ export function InventoryTableSection({
                   ].join(" ")}
                 >
                   <div className="flex items-start justify-between gap-2">
+                    <CatalogThumb name={r.label} imageName={rowAllE?.imageName} size="md" />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 min-w-0">
                         <span
@@ -857,6 +854,7 @@ export function InventoryTableSection({
                         if (column === "item") {
                           return (
                             <div key={column} className="px-3 py-2 flex items-center gap-2 min-w-0">
+                              <CatalogThumb name={r.label} imageName={rowAllE?.imageName} size="sm" />
                               <span
                                 className={[
                                   "shrink-0 w-2 h-2 rounded-full",

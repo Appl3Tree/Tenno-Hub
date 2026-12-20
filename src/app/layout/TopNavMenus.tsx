@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { startTransition, useEffect, useRef, useState } from "react";
 import type { PageKey } from "../../domain/models/userState";
 import { getRouteByKey, type NavRoute } from "../routes";
+import { preloadPage } from "../pagePreload";
 
 export type NavGroupKey = "live" | "progression" | "arsenal" | "plan" | "tools" | "system";
 
@@ -240,6 +241,9 @@ export default function TopNavMenus({
                     <div key={group.key} className="relative">
                         <button
                             type="button"
+                            onMouseEnter={() => {
+                                for (const pageKey of group.pageKeys) preloadPage(pageKey);
+                            }}
                             onClick={() => setOpenGroup((prev) => (prev === group.key ? null : group.key))}
                             aria-expanded={isOpen}
                             aria-haspopup="menu"
@@ -281,9 +285,14 @@ export default function TopNavMenus({
                                             type="button"
                                             role="menuitem"
                                             aria-current={isCurrent ? "page" : undefined}
+                                            onMouseEnter={() => preloadPage(route.key)}
+                                            onFocus={() => preloadPage(route.key)}
                                             onClick={() => {
-                                                onSelectPage(route.key);
+                                                preloadPage(route.key);
                                                 setOpenGroup(null);
+                                                startTransition(() => {
+                                                    onSelectPage(route.key);
+                                                });
                                             }}
                                             className={[
                                                 "flex w-full items-start gap-2.5 rounded-lg px-2.5 py-2 text-left transition-colors",

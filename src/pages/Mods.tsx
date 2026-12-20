@@ -35,6 +35,7 @@ import {
   type CollectionActiveFilter,
 } from "../components/collection/CollectionLedgerShell";
 import { useCollectionVirtualWindow } from "../components/collection/useCollectionVirtualWindow";
+import { CatalogThumb } from "../components/media/CatalogThumb";
 import ModRankInventoryEditor from "../components/ModRankInventoryEditor";
 import { getModRankInventorySnapshot } from "../domain/logic/modInventory";
 import { InfoHint } from "../ui/components/InfoHint";
@@ -1440,7 +1441,7 @@ function ModsPage() {
         className="shrink-0"
         stats={(
           <>
-            <WorkspaceStat label="Showing" value={shownRowCount.toLocaleString()} />
+            <WorkspaceStat label="Catalog" value={MOD_ENTRIES.length.toLocaleString()} />
             <WorkspaceStat label="Owned Mods" value={ownedModEntriesCount.toLocaleString()} />
             <WorkspaceStat label="Custom Rivens" value={customRivens.length.toLocaleString()} />
           </>
@@ -1761,14 +1762,17 @@ function ModsPage() {
                               : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)]",
                           ].join(" ")}
                         >
-                          <button
-                            type="button"
-                            className="flex w-full min-w-0 items-start justify-between gap-3 text-left"
-                            onClick={() => openModDossier(entry)}
-                          >
-                            <span className="min-w-0 truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">{getDisplayModName(entry)}</span>
-                            <WikiLink name={entry.name} />
-                          </button>
+                          <div className="flex min-w-0 items-start gap-2.5">
+                            <CatalogThumb name={getDisplayModName(entry)} imageName={allEntry?.imageName} wikiaThumbnail={allEntry?.wikiaThumbnail} size="md" />
+                            <button
+                              type="button"
+                              className="flex min-w-0 flex-1 items-start justify-between gap-3 text-left"
+                              onClick={() => openModDossier(entry)}
+                            >
+                              <span className="min-w-0 truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">{getDisplayModName(entry)}</span>
+                              <WikiLink name={entry.name} />
+                            </button>
+                          </div>
                           <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[10px]">
                             <span className={["rounded-full border px-2 py-0.5 font-medium", rarityBg(rarity), rarityColor(rarity)].join(" ")}>
                               {rarity ? rarity.charAt(0) + rarity.slice(1).toLowerCase() : "Mod"}
@@ -1942,6 +1946,7 @@ function ModsPage() {
                                   ].join(" ")}
                                   onClick={() => openModDossier(entry)}
                                 >
+                                  <CatalogThumb name={getDisplayModName(entry)} imageName={allEntry?.imageName} wikiaThumbnail={allEntry?.wikiaThumbnail} size="xs" />
                                   <span className="truncate font-medium">{getDisplayModName(entry)}</span>
                                 </button>
                               </div>

@@ -100,7 +100,7 @@ export function CollectionScrollSurface({
       tabIndex={0}
       onKeyDown={handleScrollKeyDown}
       onScroll={onScroll}
-      className={["min-h-0 flex-1 overflow-auto overscroll-contain focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[color:var(--wf-accent-primary)]", className].join(" ")}
+      className={["min-h-0 flex-1 overflow-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[color:var(--wf-accent-primary)]", className].join(" ")}
     >
       <div ref={contentRef} className="flex min-h-full flex-col">
         {children}

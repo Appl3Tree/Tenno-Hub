@@ -69,7 +69,10 @@ export function dedupeItemsByName(items: ItemRow[]): ItemRow[] {
     return out;
 }
 
+let cachedSourceToItemsIndex: Record<string, ItemRow[]> | null = null;
+
 export function buildSourceToItemsIndex(): Record<string, ItemRow[]> {
+    if (cachedSourceToItemsIndex) return cachedSourceToItemsIndex;
     const out: Record<string, ItemRow[]> = Object.create(null);
 
     // IMPORTANT:
@@ -103,5 +106,6 @@ export function buildSourceToItemsIndex(): Record<string, ItemRow[]> {
         out[k].sort((a, b) => a.name.localeCompare(b.name) || a.catalogId.localeCompare(b.catalogId));
     }
 
+    cachedSourceToItemsIndex = out;
     return out;
 }

@@ -1,5 +1,5 @@
 // ===== FILE: src/app/App.tsx =====
-import React, { Suspense, lazy, useEffect, useRef, useState } from "react";
+import React, { Suspense, lazy, startTransition, useEffect, useRef, useState } from "react";
 import Shell from "./layout/Shell";
 import ErrorBoundary from "./ErrorBoundary";
 import { useTrackerStore } from "../store/store";
@@ -8,29 +8,30 @@ import type { PageKey } from "../domain/models/userState";
 import { buildSearchDetailHash, parseSearchDetailHash, type SearchDetailRef } from "../domain/search/searchDetailHash";
 import { appendSearchDetailRef, searchDetailRefsEqual, syncSearchDetailStack } from "../domain/search/searchDetailNavigation";
 import { buildRouteHash, normalizePageKey, parseRouteHash } from "./routeHash";
+import { PAGE_LOADERS, scheduleIdlePagePreload } from "./pagePreload";
 
-const Dashboard = lazy(() => import("../pages/Dashboard"));
-const AccountProfile = lazy(() => import("../pages/AccountProfile"));
-const Mastery = lazy(() => import("../pages/Mastery"));
-const WorldState = lazy(() => import("../pages/WorldState"));
-const SearchDetail = lazy(() => import("../pages/SearchDetail"));
-const Inventory = lazy(() => import("../pages/Inventory"));
-const Arcanes = lazy(() => import("../pages/Arcanes"));
-const StarChart = lazy(() => import("../pages/StarChart"));
-const Prerequisites = lazy(() => import("../pages/Prerequisites"));
-const Syndicates = lazy(() => import("../pages/Syndicates"));
-const Goals = lazy(() => import("../pages/Goals"));
-const Requirements = lazy(() => import("../pages/Requirements"));
-const Handbook = lazy(() => import("../pages/Handbook"));
-const Imports = lazy(() => import("../pages/Imports"));
-const Settings = lazy(() => import("../pages/Settings"));
-const Mods = lazy(() => import("../pages/Mods"));
-const Challenges = lazy(() => import("../pages/Challenges"));
-const Intrinsics = lazy(() => import("../pages/Intrinsics"));
-const RelicPlanner = lazy(() => import("../pages/Relics"));
-const BuildPlanner = lazy(() => import("../pages/BuildPlanner"));
-const PortauSolver = lazy(() => import("../pages/tools/PortauSolver"));
-const KomiSolver = lazy(() => import("../pages/tools/KomiSolver"));
+const Dashboard = lazy(PAGE_LOADERS.dashboard);
+const AccountProfile = lazy(PAGE_LOADERS.account_profile);
+const Mastery = lazy(PAGE_LOADERS.mastery);
+const WorldState = lazy(PAGE_LOADERS.world_state);
+const SearchDetail = lazy(PAGE_LOADERS.search_detail);
+const Inventory = lazy(PAGE_LOADERS.inventory);
+const Arcanes = lazy(PAGE_LOADERS.arcanes);
+const StarChart = lazy(PAGE_LOADERS.starchart);
+const Prerequisites = lazy(PAGE_LOADERS.prereqs);
+const Syndicates = lazy(PAGE_LOADERS.syndicates);
+const Goals = lazy(PAGE_LOADERS.goals);
+const Requirements = lazy(PAGE_LOADERS.requirements);
+const Handbook = lazy(PAGE_LOADERS.handbook);
+const Imports = lazy(PAGE_LOADERS.imports);
+const Settings = lazy(PAGE_LOADERS.settings);
+const Mods = lazy(PAGE_LOADERS.mods);
+const Challenges = lazy(PAGE_LOADERS.challenges);
+const Intrinsics = lazy(PAGE_LOADERS.intrinsics);
+const RelicPlanner = lazy(PAGE_LOADERS.relic_planner);
+const BuildPlanner = lazy(PAGE_LOADERS.build_planner);
+const PortauSolver = lazy(PAGE_LOADERS.portau_solver);
+const KomiSolver = lazy(PAGE_LOADERS.komi_solver);
 
 
 const PAGE_COMPONENTS: Record<PageKey, React.ComponentType> = {
@@ -350,7 +351,9 @@ function useRouteHashSync(activePage: PageKey, setActivePage: (page: PageKey) =>
             const parsed = parseRouteHash(window.location.hash);
             if (!parsed) return;
             if (normalizePageKey(activePageRef.current) !== parsed.page) {
-                setActivePage(parsed.page);
+                startTransition(() => {
+                    setActivePage(parsed.page);
+                });
             }
         }
 
@@ -392,6 +395,9 @@ function useRouteHashSync(activePage: PageKey, setActivePage: (page: PageKey) =>
 
 function AppWorkspace() {
     useDevStartupValidation();
+    useEffect(() => {
+        scheduleIdlePagePreload();
+    }, []);
     const activePage = useTrackerStore((s) => s.state.ui.activePage);
     const setActivePage = useTrackerStore((s) => s.setActivePage);
     useRouteHashSync(activePage, setActivePage);

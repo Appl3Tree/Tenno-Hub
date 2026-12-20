@@ -416,10 +416,10 @@ export function getSearchEntityData(ref: SearchDetailRef, _loadedMeta?: readonly
 
 export function getSearchEntityImageUrl(entry: SearchEntityRecord | null): string | null {
     if (!entry) return null;
-    if (typeof entry.wikiaThumbnail === "string" && entry.wikiaThumbnail.trim()) return entry.wikiaThumbnail.trim();
     if (typeof entry.imageName === "string" && entry.imageName.trim()) {
-        return `https://cdn.warframestat.us/img/${entry.imageName.trim()}`;
+        return `https://raw.githubusercontent.com/WFCD/warframe-items/master/data/img/${encodeURIComponent(entry.imageName.trim())}`;
     }
+    if (typeof entry.wikiaThumbnail === "string" && entry.wikiaThumbnail.trim()) return entry.wikiaThumbnail.trim();
     if (typeof entry.texture_new === "string" && /^https?:\/\//i.test(entry.texture_new.trim())) return entry.texture_new.trim();
     if (typeof entry.texture === "string" && /^https?:\/\//i.test(entry.texture.trim())) return entry.texture.trim();
     return null;

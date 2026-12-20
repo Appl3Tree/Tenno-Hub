@@ -111,6 +111,7 @@ import {
 import { InventorySearchAndBulkBar, InventoryTableSection } from "./inventory/inventoryTableSection";
 
 
+
 export default function Inventory() {
   const worldState = useWorldStateData();
   const [inventoryMeta, setInventoryMeta] = useState(() => getLoadedInventoryMeta());
@@ -176,24 +177,28 @@ export default function Inventory() {
     return map;
   }, [goals]);
 
-  const sharedGoalPlan = useMemo(() => buildCatalogSharedRequirementPlan({
-    goals: (goals ?? [])
-      .filter((goal) => goal && (goal.type === "item" || goal.type === "mod" || goal.type === "arcane"))
+  const sharedGoalPlan = useMemo(() => {
+    const activeGoals = (goals ?? [])
+      .filter((goal) => goal && goal.isActive !== false && (goal.type === "item" || goal.type === "mod" || goal.type === "arcane"))
       .map((goal) => ({
         id: goal.id,
         type: goal.type,
         catalogId: String(goal.catalogId),
         qty: goal.qty,
         isActive: goal.isActive,
-      })),
-    inventory: { counts, credits: inventoryCredits, arcaneRanks },
-    completedPrereqs: effectiveCompletedPrereqs,
-    vaultTrader: worldState?.vaultTrader,
-  }), [goals, counts, inventoryCredits, arcaneRanks, effectiveCompletedPrereqs, worldState?.vaultTrader]);
+      }));
+    if (activeGoals.length === 0) return null;
+    return buildCatalogSharedRequirementPlan({
+      goals: activeGoals,
+      inventory: { counts, credits: inventoryCredits, arcaneRanks },
+      completedPrereqs: effectiveCompletedPrereqs,
+      vaultTrader: worldState?.vaultTrader,
+    });
+  }, [goals, counts, inventoryCredits, arcaneRanks, effectiveCompletedPrereqs, worldState?.vaultTrader]);
 
   const activeGoalNeedsByCatalogId = useMemo(() => {
     const byItemId = new Map<string, ActiveGoalRequirement[]>();
-    for (const goal of sharedGoalPlan.goals) {
+    for (const goal of sharedGoalPlan?.goals ?? []) {
       const perGoal = new Map<string, ActiveGoalRequirement>();
       const visit = (node: typeof goal.root) => {
         if (node.requested > 0) {
@@ -237,6 +242,7 @@ export default function Inventory() {
   // 5.2: Additional filter state
   const [ownershipFilter, setOwnershipFilter] =
     useState<OwnershipFilter>("all");
+  const [goalsOnly, setGoalsOnly] = useState(false);
   const [showAvailableNow, setShowAvailableNow] = useState(false);
   const [showAvailableOnly, setShowAvailableOnly] = useState(false);
   const [variantFilters, setVariantFilters] = useState<Partial<Record<VariantFilter, TagFilterState>>>({});
@@ -980,6 +986,10 @@ export default function Inventory() {
       });
     }
 
+    if (goalsOnly) {
+      result = result.filter((r) => goalByCatalogId.has(String(r.id)) || activeGoalNeedsByCatalogId.has(String(r.id)));
+    }
+
     if (tableReleaseFilterMode !== "all") {
       result = result.filter((r) => {
         if (tableReleaseFilterMode === "exists") return Boolean(r.releaseDate);
@@ -995,6 +1005,9 @@ export default function Inventory() {
     filtered,
     primaryTab,
     ownershipFilter,
+    goalsOnly,
+    goalByCatalogId,
+    activeGoalNeedsByCatalogId,
     showAvailableNow,
     showAvailableOnly,
     variantFilters,
@@ -1071,6 +1084,7 @@ export default function Inventory() {
     selectPrimaryTab("all");
     setWeaponClassTab("all");
     setOwnershipFilter("all");
+    setGoalsOnly(false);
     setShowAvailableNow(false);
     setShowAvailableOnly(false);
     setVariantFilters({});
@@ -1200,6 +1214,7 @@ export default function Inventory() {
     safeToSellOwnedOnly,
     query,
     ownershipFilter,
+    goalsOnly,
     showAvailableNow,
     showAvailableOnly,
     variantFilters,
@@ -1248,6 +1263,9 @@ export default function Inventory() {
   if (ownershipFilter !== "all") {
     const label = ownershipFilter === "mastered" ? "Mastered" : ownershipFilter === "owned" ? "Owned" : "Unowned";
     activeFilters.push({ id: "ownership", label, onRemove: () => setOwnershipFilter("all") });
+  }
+  if (goalsOnly) {
+    activeFilters.push({ id: "goals-only", label: "In Goals", onRemove: () => setGoalsOnly(false) });
   }
   if (showAvailableNow) activeFilters.push({ id: "available-now", label: `Within current MR${masteryRank === null ? "" : ` (${masteryRank})`}`, onRemove: () => setShowAvailableNow(false) });
   if (showAvailableOnly) activeFilters.push({ id: "accessible-sources", label: "Available sources", onRemove: () => setShowAvailableOnly(false) });
@@ -1299,16 +1317,24 @@ export default function Inventory() {
     }
   }
 
+  const ownedShownCount = useMemo(
+    () => finalFiltered.reduce((sum, row) => sum + (row.value > 0 ? 1 : 0), 0),
+    [finalFiltered],
+  );
+
   return (
-    <section aria-labelledby="inventory-page-title" className="flex min-h-0 flex-1 flex-col gap-2">
+    <section aria-labelledby="inventory-page-title" className="flex min-h-0 flex-1 flex-col gap-2 lg:h-full">
       <WorkspaceCommandBar className="shrink-0 space-y-2 p-2 sm:p-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2 px-1">
           <div className="flex items-baseline gap-2.5">
             <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-accent-primary)]">Inventory &amp; Catalog</span>
             <h1 id="inventory-page-title" className="text-lg font-semibold tracking-tight text-[color:var(--wf-text-strong)] sm:text-xl">Inventory</h1>
           </div>
-          <span className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-0.5 text-xs tabular-nums text-[color:var(--wf-text-muted)]">
-            {finalFiltered.length.toLocaleString()} shown
+          <span
+            aria-label={`${finalFiltered.length.toLocaleString()} inventory rows`}
+            className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-0.5 text-xs tabular-nums text-[color:var(--wf-text-muted)]"
+          >
+            {finalFiltered.length.toLocaleString()} item{finalFiltered.length === 1 ? "" : "s"} · {ownedShownCount.toLocaleString()} owned
           </span>
         </div>
 
@@ -1386,6 +1412,18 @@ export default function Inventory() {
             onClick={() => selectPrimaryTab(primaryTab === "safeToSell" ? "all" : "safeToSell")}
           />
         </CollectionModeBand>
+
+        {primaryTab !== "safeToSell" && (
+          <div className="flex items-center gap-1.5 overflow-x-auto px-1 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Quick</span>
+            <PillButton label="Owned" active={ownershipFilter === "owned"} onClick={() => setOwnershipFilter(ownershipFilter === "owned" ? "all" : "owned")} />
+            <PillButton label="Unowned" active={ownershipFilter === "unowned"} onClick={() => setOwnershipFilter(ownershipFilter === "unowned" ? "all" : "unowned")} />
+            <PillButton label="Unmastered" active={tableMasteredFilter === "unmastered"} onClick={() => setTableMasteredFilter(tableMasteredFilter === "unmastered" ? "all" : "unmastered")} />
+            <PillButton label="In Goals" active={goalsOnly} onClick={() => setGoalsOnly((v) => !v)} />
+            <FilterTagButton label="Prime" state={variantFilters.prime} title="Toggle Prime items" onClick={() => toggleVariantFilter("prime")} />
+            <FilterTagButton label="Vaulted" state={variantFilters.vaulted} title="Toggle Vaulted items" onClick={() => toggleVariantFilter("vaulted")} />
+          </div>
+        )}
       </WorkspaceCommandBar>
 
       <div className={COLLECTION_LEDGER_SHELL_CLASS}>

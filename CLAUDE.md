@@ -15,7 +15,11 @@ Tasks are organized by priority. Update this list as work progresses.
 
 ### Working Queue
 
-- [ ] No queued follow-up tasks right now
+- [x] Wave 1: Snappy page swaps (prefetch + startTransition + cached static indices), fast CDN+Cache API `<CatalogThumb>`, and Arsenal (Inventory/Mods/Arcanes) scroll/virtualization/UX overhaul
+- [ ] Wave 2: Account Profile friendly-name cleanup across all 9 tabs (Death Marks, Nightwave seasons, Equipment, Enemies, Scans, Abilities, Missions, Conclave, Races)
+- [ ] Wave 3: Star Chart fixes (collapse 5× Index Endurance, Fornax focus oval + panel scroll, Open Map realm switcher, Uranus Proxima + Wiki image, List mission-type search, Junction/Relay direction + rewards, connected-node lock symbols)
+- [ ] Wave 4: Codex Dossier balance + rank-by-rank mod effects + strip raw Variant names, fast thumbnails across progression pages, World State left pulse rail declutter
+- [ ] Wave 5: Prerequisites scope & lock enforcement, Syndicates 3-vs-4 standing balance guide, Farming Planner Forma/source grouping, Relic Farmer Omnia fix, Handbook Tips & Tricks section
 
 ### Intake Rule
 
