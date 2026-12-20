@@ -1,30 +1,81 @@
 import { useEffect, useMemo, useState } from "react";
 import { getAllRelics, getRelicByKey, type RelicEntry } from "../../domain/catalog/relicCatalog";
-import { RelicRewardName } from "./RelicRewardName";
-import { getRelicAvailabilityStatus, type RelicAvailabilityStatus } from "../../domain/catalog/relicAvailability";
+import { getReconciledRelicAvailabilityStatus } from "../../domain/logic/acquisitionAvailability";
+import type { RelicAvailabilityStatus } from "../../domain/catalog/relicAvailability";
+import { expectedDucatsPerRelic } from "../../domain/logic/relicEfficiency";
 import { useWorldStateData } from "../../lib/useWorldStateData";
 import { isWorldStateEntryActive } from "../../lib/worldStateCache";
 import missionRewardsRaw from "../../../external/warframe-drop-data/raw/missionRewards.json";
-import { WorkspaceAction, WorkspaceEmptyState, WorkspacePillButton, WorkspaceSection } from "../../components/workspace/WorkspaceChrome";
+import { InfoHint } from "../../ui/components/InfoHint";
+import {
+    WorkspaceAction,
+    WorkspaceEmptyState,
+    WorkspacePanel,
+    WorkspacePillButton,
+    WorkspaceSection,
+} from "../../components/workspace/WorkspaceChrome";
+import { RelicRewardName } from "./RelicRewardName";
 
-type FarmingMode = "coverage" | "total-chance";
-interface RelicFarmingProps {
+const missionTypesByNode = new Map<string, string>();
+{
+    const doc = missionRewardsRaw as unknown as { missionRewards?: Record<string, Record<string, { gameMode?: string }>> };
+    for (const [planet, nodes] of Object.entries(doc.missionRewards ?? {})) {
+        for (const [node, data] of Object.entries(nodes)) {
+            if (data?.gameMode) missionTypesByNode.set(`${planet} / ${node}`, data.gameMode);
+        }
+    }
+}
+
+const TIER_ORDER = ["Lith", "Meso", "Neo", "Axi", "Requiem", "Omnia"] as const;
+const TIER_FILTERS = ["all", "lith", "meso", "neo", "axi", "requiem", "omnia"] as const;
+
+type FarmingMode = "max-drops" | "coverage" | "total-chance";
+type RotationLimit = null | "A" | "B";
+
+const ROTATION_TOOLTIPS: Record<string, Record<string, string>> = {
+    Defense: { A: "Waves 3, 6, 15, 18, 27, 30…", B: "Waves 9, 21, 33…", C: "Waves 12, 24, 36…" },
+    Survival: { A: "5, 10, 25, 30… min", B: "15, 35, 55… min", C: "20, 40, 60… min" },
+    Interception: { A: "Rounds 1, 2, 5, 6, 9, 10…", B: "Rounds 3, 7, 11…", C: "Rounds 4, 8, 12…" },
+    Excavation: { A: "Drills 1, 2, 5, 6, 9, 10…", B: "Drills 3, 7, 11…", C: "Drills 4, 8, 12…" },
+    Defection: { A: "2, 4, 10, 12… squads escorted", B: "6, 14… squads escorted", C: "8, 16… squads escorted" },
+    "Infested Salvage": { A: "Rounds 1, 2, 5, 6…", B: "Rounds 3, 7…", C: "Rounds 4, 8…" },
+    "Sanctuary Onslaught": { A: "Zones 2, 4, 10, 12…", B: "Zones 6, 14…", C: "Zones 8, 16…" },
+    "Void Armageddon": { A: "Angel kills 1, 2, 5, 6…", B: "Angel kills 3, 7…", C: "Angel kills 4, 8…" },
+    "Void Cascade": { A: "4, 8, 20, 24 Exolizers retired", B: "12, 28 Exolizers retired", C: "16, 32 Exolizers retired" },
+    "Void Flood": { A: "3, 6, 15, 18 Void Ruptures sealed", B: "9, 21 Void Ruptures sealed", C: "12, 24 Void Ruptures sealed" },
+    Alchemy: { A: "Crucibles 1, 2, 5, 6…", B: "Crucibles 3, 7…", C: "Crucibles 4, 8…" },
+    "Legacyte Harvest": { A: "Legacytes 1, 2, 5, 6… captured", B: "Legacytes 3, 7…", C: "Legacytes 4, 8…" },
+    Disruption: { A: "Earlier rounds or fewer conduits defended", B: "Round 3+ with 2–3 conduits", C: "Round 3+ with 3–4 conduits" },
+    Spy: { A: "1st vault hacked", B: "2nd vault hacked", C: "3rd vault hacked" },
+    Caches: { A: "1st cache found", B: "2nd cache found", C: "3rd cache found" },
+    Sabotage: { A: "1st cache found", B: "2nd cache found", C: "3rd cache found" },
+    Skirmish: { A: "Runs 1, 2, 5, 6…", B: "Runs 3, 7…", C: "Runs 4, 8…" },
+    Rush: { A: "1 transport destroyed", B: "2 transports destroyed", C: "All 3 transports destroyed" },
+};
+
+interface RotationEntry {
+    rotation: string;
+    relics: Array<{ relic: RelicEntry; chance: number }>;
+}
+
+interface ScoredNode {
+    groupKey: string;
+    planet: string;
+    node: string;
+    rotations: RotationEntry[];
+    totalDropCount: number;
+    uniqueRelicCount: number;
+    totalChance: number;
+    missionType: string | undefined;
+}
+
+export interface RelicFarmingProps {
     selectedKeys: Set<string>;
     setSelectedKeys: React.Dispatch<React.SetStateAction<Set<string>>>;
-}
-interface MissionRow { planet: string; node: string; rotation: string; relic: RelicEntry; chance: number; }
-
-const missionTypes = new Map<string, string>();
-const missionDocument = missionRewardsRaw as unknown as { missionRewards?: Record<string, Record<string, { gameMode?: string }>> };
-for (const [planet, nodes] of Object.entries(missionDocument.missionRewards ?? {})) {
-    for (const [node, data] of Object.entries(nodes)) if (data.gameMode) missionTypes.set(`${planet} / ${node}`, data.gameMode);
+    goalKeys?: ReadonlySet<string>;
 }
 
-function parseMission(pathLabel: string) {
-    const parts = pathLabel.replace(/^missionRewards\s*\/\s*/, "").split(/\s*\/\s*/);
-    return { planet: parts[0] ?? "", node: parts[1] ?? "", rotation: parts[2] ?? "" };
-}
-function tierClass(tier: string) {
+function tierClass(tier: string): string {
     const colors: Record<string, string> = {
         Lith: "border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)] text-[color:var(--wf-info)]",
         Meso: "border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]",
@@ -35,71 +86,559 @@ function tierClass(tier: string) {
     };
     return colors[tier] ?? "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)]";
 }
-function availabilityLabel(status: RelicAvailabilityStatus) {
-    return status === "available" ? "Current" : status === "prime_resurgence" ? "Resurgence" : status === "baro" ? "Baro" : status === "vaulted" ? "Vaulted" : status === "retired" ? "Retired" : "Unconfirmed";
+
+function tierLabelClass(tier: string): string {
+    const colors: Record<string, string> = {
+        Lith: "text-[color:var(--wf-info)]",
+        Meso: "text-[color:var(--wf-success)]",
+        Neo: "text-[color:var(--wf-accent-text)]",
+        Axi: "text-[color:var(--wf-accent-gold)]",
+        Requiem: "text-[color:var(--wf-danger)]",
+        Omnia: "text-[color:var(--wf-accent-teal)]",
+    };
+    return colors[tier] ?? "text-[color:var(--wf-text-muted)]";
 }
 
-function RelicPicker({ relics, selectedKeys, setSelectedKeys, availabilityByKey }: {
-    relics: RelicEntry[]; selectedKeys: Set<string>; setSelectedKeys: React.Dispatch<React.SetStateAction<Set<string>>>; availabilityByKey: Map<string, RelicAvailabilityStatus>;
+function parsePath(pathLabel: string): { planet: string; node: string; rotation: string } {
+    const parts = pathLabel.replace(/^missionRewards\s*\/\s*/, "").split(/\s*\/\s*/);
+    return { planet: parts[0] ?? "", node: parts[1] ?? "", rotation: parts[2] ?? "" };
+}
+
+function computeScores(rotations: RotationEntry[]): Pick<ScoredNode, "totalDropCount" | "uniqueRelicCount" | "totalChance"> {
+    const seenKeys = new Set<string>();
+    let totalDropCount = 0;
+    let totalChance = 0;
+    for (const rot of rotations) {
+        totalDropCount += rot.relics.length;
+        for (const item of rot.relics) {
+            seenKeys.add(item.relic.key);
+            totalChance += item.chance;
+        }
+    }
+    return { totalDropCount, uniqueRelicCount: seenKeys.size, totalChance };
+}
+
+function AvailBadge({ avail }: { avail: RelicAvailabilityStatus }) {
+    if (avail === "available") return null;
+    if (avail === "prime_resurgence") {
+        return <span className="shrink-0 rounded border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-1.5 py-0.5 text-[9px] font-semibold text-[color:var(--wf-accent-text)]">PR</span>;
+    }
+    if (avail === "baro") {
+        return <span className="shrink-0 rounded border border-[color:var(--wf-accent-gold)]/40 bg-[color:var(--wf-warning-soft)] px-1.5 py-0.5 text-[9px] font-semibold text-[color:var(--wf-accent-gold)]">BARO</span>;
+    }
+    if (avail === "vaulted" || avail === "retired") {
+        return <span className="shrink-0 rounded border border-[color:var(--wf-danger)]/40 bg-[color:var(--wf-danger-soft)] px-1.5 py-0.5 text-[9px] font-semibold text-[color:var(--wf-danger)]">{avail === "retired" ? "RET" : "V"}</span>;
+    }
+    return <span className="shrink-0 text-[9px] text-[color:var(--wf-text-dim)]">UNCONFIRMED</span>;
+}
+
+function NodeCard({
+    node,
+    availabilityByKey,
+    mode,
+}: {
+    node: ScoredNode;
+    availabilityByKey: Map<string, RelicAvailabilityStatus>;
+    mode: FarmingMode;
 }) {
-    const [query, setQuery] = useState("");
-    const filtered = useMemo(() => {
-        const needle = query.trim().toLowerCase();
-        return relics.filter((relic) => !needle || relic.displayName.toLowerCase().includes(needle) || relic.rewards.some((reward) => reward.itemName.toLowerCase().includes(needle))).slice(0, 80);
-    }, [query, relics]);
-    return <div className="space-y-3">
-        <div className="flex items-center justify-between gap-2"><div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Top farm nodes</div><span className="text-xs tabular-nums text-[color:var(--wf-text-muted)]">{selectedKeys.size} selected</span></div>
-        <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search relics" aria-label="Search relics" className="w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] outline-none focus:border-[color:var(--wf-accent-border)]" />
-        <div className="max-h-[28rem] space-y-1 overflow-y-auto pr-1">
-            {filtered.map((relic) => {
-                const selected = selectedKeys.has(relic.key);
-                return <button key={relic.key} type="button" onClick={() => setSelectedKeys((current) => { const next = new Set(current); if (selected) next.delete(relic.key); else next.add(relic.key); return next; })} className={`flex w-full min-w-0 items-center gap-2 rounded-xl border px-3 py-2 text-left text-xs transition-colors ${selected ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-text-strong)]" : "border-transparent text-[color:var(--wf-text-muted)] hover:border-[color:var(--wf-border-subtle)] hover:bg-[color:var(--wf-hover)]"}`}>
-                    <span className={`shrink-0 rounded-md border px-1.5 py-0.5 text-[9px] font-bold ${tierClass(relic.tier)}`}>{relic.tier}</span><RelicRewardName relic={relic} className="min-w-0 flex-1 truncate cursor-help" /><span className="shrink-0 text-[10px] text-[color:var(--wf-text-dim)]">{availabilityLabel(availabilityByKey.get(relic.key) ?? "unknown")}</span>
-                </button>;
-            })}
-            {filtered.length === 0 && <WorkspaceEmptyState title="No relics match" description="Try a different relic or reward name." className="py-6" />}
-        </div>
-    </div>;
+    const { planet, node: nodeName, rotations, totalDropCount, uniqueRelicCount, totalChance, missionType } = node;
+    const multiRotation = rotations.length > 1 || (rotations.length === 1 && rotations[0]?.rotation !== "");
+    const primaryScore = mode === "coverage" ? uniqueRelicCount : mode === "total-chance" ? totalChance : totalDropCount;
+    const badgeHighlight = mode === "total-chance" ? primaryScore >= 25 : primaryScore >= 3;
+    const badgeLabel = mode === "coverage"
+        ? `${uniqueRelicCount} unique`
+        : mode === "total-chance"
+            ? `${totalChance.toFixed(1)}%`
+            : `${totalDropCount} drop${totalDropCount === 1 ? "" : "s"}`;
+
+    return (
+        <article className="min-w-0 rounded-2xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] p-3.5 shadow-[var(--wf-shadow-panel)]">
+            <div className="mb-2 flex items-center gap-2">
+                <div className="flex min-w-0 flex-1 items-center gap-1.5 text-sm font-semibold text-[color:var(--wf-text-strong)]">
+                    <span className="shrink-0 text-xs text-[color:var(--wf-text-muted)]">{planet}</span>
+                    <span className="shrink-0 text-[color:var(--wf-text-dim)]">›</span>
+                    <span className="truncate">{nodeName}</span>
+                    {missionType ? <span className="shrink-0 text-[11px] font-normal text-[color:var(--wf-text-dim)]">{missionType}</span> : null}
+                </div>
+                <div className="flex shrink-0 items-center gap-2">
+                    {mode !== "total-chance" ? (
+                        <span className="font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]" title="Combined drop % across shown rotations">
+                            {totalChance.toFixed(1)}%
+                        </span>
+                    ) : null}
+                    <span
+                        className={`rounded-full border px-2 py-0.5 text-[10px] font-bold tabular-nums ${
+                            badgeHighlight
+                                ? "border-[color:var(--wf-accent-gold)]/50 bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-accent-gold)]"
+                                : "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)]"
+                        }`}
+                    >
+                        {badgeLabel}
+                    </span>
+                </div>
+            </div>
+
+            <div className={multiRotation ? "space-y-2.5" : "space-y-1.5"}>
+                {rotations.map((rot) => {
+                    const tip = rot.rotation ? ROTATION_TOOLTIPS[missionType ?? ""]?.[rot.rotation] : undefined;
+                    return (
+                        <div key={rot.rotation || "__"}>
+                            {multiRotation ? (
+                                <div
+                                    className={`mb-1 w-fit text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)] ${tip ? "cursor-help underline decoration-dotted" : ""}`}
+                                    title={tip}
+                                >
+                                    {rot.rotation ? `Rotation ${rot.rotation}` : "Drop"}
+                                </div>
+                            ) : null}
+                            <div className="space-y-1">
+                                {rot.relics.map(({ relic, chance }) => {
+                                    const avail = availabilityByKey.get(relic.key) ?? "vaulted";
+                                    return (
+                                        <div key={relic.key} className="flex min-w-0 items-center gap-2 text-xs">
+                                            <span className={`shrink-0 rounded-md border px-1.5 py-0.5 text-[9px] font-bold uppercase ${tierClass(relic.tier)}`}>
+                                                {relic.tier}
+                                            </span>
+                                            <RelicRewardName
+                                                relic={relic}
+                                                className={`min-w-0 flex-1 truncate cursor-help ${
+                                                    avail === "vaulted" || avail === "retired"
+                                                        ? "text-[color:var(--wf-text-dim)]"
+                                                        : "text-[color:var(--wf-text)]"
+                                                }`}
+                                            />
+                                            <AvailBadge avail={avail} />
+                                            <span className="shrink-0 font-mono tabular-nums text-[color:var(--wf-text-muted)]">
+                                                {chance.toFixed(1)}%
+                                            </span>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                    );
+                })}
+            </div>
+        </article>
+    );
 }
 
-export default function RelicFarming({ selectedKeys, setSelectedKeys }: RelicFarmingProps) {
+export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }: RelicFarmingProps) {
     const worldState = useWorldStateData();
     const vaultTrader = worldState?.vaultTrader ?? null;
-    const [mode, setMode] = useState<FarmingMode>("coverage");
     const [now, setNow] = useState(() => Date.now());
     useEffect(() => {
         const timer = window.setInterval(() => setNow(Date.now()), 30_000);
         return () => window.clearInterval(timer);
     }, []);
-    const relics = useMemo(() => getAllRelics().slice().sort((a, b) => a.displayName.localeCompare(b.displayName)), []);
-    const availabilityByKey = useMemo(() => new Map(relics.map((relic) => [relic.key, getRelicAvailabilityStatus(relic.key, relic.isActive, vaultTrader, relic.availabilityUnknown)] as const)), [relics, vaultTrader]);
-    const activeFissures = useMemo(
-        () => (worldState?.fissures ?? []).filter((entry) => isWorldStateEntryActive(entry, now)).sort((a, b) => a.tierNum - b.tierNum).slice(0, 8),
-        [now, worldState],
+
+    const allRelics = useMemo(() => getAllRelics().slice().sort((a, b) => a.relicName.localeCompare(b.relicName)), []);
+    const availabilityByKey = useMemo(
+        () => new Map(allRelics.map((relic) => [relic.key, getReconciledRelicAvailabilityStatus(relic.key, vaultTrader)] as const)),
+        [allRelics, vaultTrader],
     );
-    const rows = useMemo(() => {
-        const byNode = new Map<string, MissionRow[]>();
+
+    const [showVaulted, setShowVaulted] = useState(false);
+    const [tierFilter, setTierFilter] = useState("all");
+    const [search, setSearch] = useState("");
+    const [farmingMode, setFarmingMode] = useState<FarmingMode>("max-drops");
+    const [rotationLimit, setRotationLimit] = useState<RotationLimit>(null);
+    const [excludedMissionTypes, setExcludedMissionTypes] = useState<Set<string>>(new Set());
+
+    const activeGoalRelicKeys = useMemo(() => {
+        if (!goalKeys || goalKeys.size === 0) return [];
+        return [...goalKeys].filter((key) => {
+            const avail = availabilityByKey.get(key);
+            const relic = getRelicByKey(key);
+            return Boolean(relic && relic.missions.length > 0 && avail !== "vaulted" && avail !== "retired");
+        });
+    }, [availabilityByKey, goalKeys]);
+
+    const filteredRelics = useMemo(() => {
+        const q = search.trim().toLowerCase();
+        return allRelics.filter((relic) => {
+            const avail = availabilityByKey.get(relic.key) ?? "vaulted";
+            if (!showVaulted && (avail === "vaulted" || avail === "retired")) return false;
+            if (tierFilter !== "all" && tierFilter !== "omnia" && relic.tier.toLowerCase() !== tierFilter) return false;
+            if (!q) return true;
+            return relic.displayName.toLowerCase().includes(q) || relic.rewards.some((rw) => rw.itemName.toLowerCase().includes(q));
+        });
+    }, [allRelics, availabilityByKey, search, showVaulted, tierFilter]);
+
+    const byTier = useMemo(() => {
+        const groups = new Map<string, RelicEntry[]>(TIER_ORDER.map((t) => [t, []]));
+        for (const relic of filteredRelics) groups.get(relic.tier)?.push(relic);
+        return groups;
+    }, [filteredRelics]);
+
+    const scoredNodes = useMemo((): ScoredNode[] => {
+        if (selectedKeys.size === 0) return [];
+        type RotationMap = Map<string, Map<string, { relic: RelicEntry; chance: number }>>;
+        const nodeMap = new Map<string, { planet: string; node: string; rotationMap: RotationMap }>();
+
         for (const key of selectedKeys) {
             const relic = getRelicByKey(key);
             if (!relic) continue;
+            const bestByPath = new Map<string, number>();
             for (const mission of relic.missions) {
-                const parsed = parseMission(mission.pathLabel);
-                const nodeKey = `${parsed.planet} / ${parsed.node}`;
-                const current = byNode.get(nodeKey) ?? [];
-                current.push({ ...parsed, relic, chance: mission.chance });
-                byNode.set(nodeKey, current);
+                const prev = bestByPath.get(mission.pathLabel) ?? 0;
+                if (mission.chance > prev) bestByPath.set(mission.pathLabel, mission.chance);
+            }
+            for (const [pathLabel, chance] of bestByPath) {
+                const { planet, node, rotation } = parsePath(pathLabel);
+                const groupKey = `${planet} / ${node}`;
+                if (!nodeMap.has(groupKey)) nodeMap.set(groupKey, { planet, node, rotationMap: new Map() });
+                const entry = nodeMap.get(groupKey)!;
+                if (!entry.rotationMap.has(rotation)) entry.rotationMap.set(rotation, new Map());
+                const prev = entry.rotationMap.get(rotation)!.get(key);
+                if (!prev || chance > prev.chance) entry.rotationMap.get(rotation)!.set(key, { relic, chance });
             }
         }
-        return [...byNode.entries()].map(([node, missions]) => ({ node, missions, unique: new Set(missions.map((entry) => entry.relic.key)).size, chance: missions.reduce((sum, entry) => sum + entry.chance, 0) })).sort((a, b) => mode === "coverage" ? b.unique - a.unique || b.chance - a.chance : b.chance - a.chance || b.unique - a.unique).slice(0, 20);
-    }, [mode, selectedKeys]);
-    return <div className="grid min-w-0 gap-4 lg:grid-cols-[280px_minmax(0,1fr)]">
-        <section className="min-w-0 rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3"><RelicPicker relics={relics} selectedKeys={selectedKeys} setSelectedKeys={setSelectedKeys} availabilityByKey={availabilityByKey} /></section>
-        <div className="min-w-0 space-y-4">
-            {activeFissures.length > 0 && <WorkspaceSection title="Live matching fissures" subtitle="Current World State missions accepting the selected era." bodyClassName="mt-3"><div className="grid min-w-0 gap-2 sm:grid-cols-2 xl:grid-cols-3">{activeFissures.map((fissure) => <div key={fissure.id} className="min-w-0 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"><div className="flex items-center justify-between gap-2 text-xs font-semibold text-[color:var(--wf-text-strong)]"><span>{fissure.tier}{fissure.isStorm ? " Storm" : ""}</span><span className="font-mono text-[color:var(--wf-text-dim)]">{fissure.eta ?? "active"}</span></div><div className="mt-1 truncate text-[11px] text-[color:var(--wf-text-muted)]">{fissure.node} · {fissure.missionType}</div></div>)}</div></WorkspaceSection>}
-            <WorkspaceSection title="Best farm nodes" subtitle={selectedKeys.size ? "Nodes ranked by unique selected relic coverage and combined published chance." : "Select relics to rank nodes that can supply them."} actions={<div className="flex gap-1"><WorkspacePillButton label="Coverage" active={mode === "coverage"} onClick={() => setMode("coverage")} /><WorkspacePillButton label="Total chance" active={mode === "total-chance"} onClick={() => setMode("total-chance")} /></div>}>
-                {rows.length === 0 ? <WorkspaceEmptyState title="Top Farm Nodes" description="Choose one or more relics to see mission rotations and drop chances." /> : <div className="space-y-2">{rows.map((row) => <div key={row.node} className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"><div className="flex min-w-0 items-center justify-between gap-2"><div className="min-w-0 truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">{row.node}</div><span className="shrink-0 rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-0.5 text-[10px] font-mono text-[color:var(--wf-accent-text)]">{mode === "coverage" ? `${row.unique} relics` : `${row.chance.toFixed(1)}%`}</span></div><div className="mt-2 space-y-1">{row.missions.slice(0, 8).map((entry, index) => <div key={`${entry.relic.key}-${entry.rotation}-${index}`} className="flex min-w-0 items-center gap-2 text-[11px]"><span className={`shrink-0 rounded-md border px-1.5 py-0.5 text-[9px] font-bold ${tierClass(entry.relic.tier)}`}>{entry.relic.tier}</span><RelicRewardName relic={entry.relic} className="min-w-0 flex-1 truncate cursor-help text-[color:var(--wf-text)]" /><span className="shrink-0 text-[color:var(--wf-text-dim)]">Rot {entry.rotation || "drop"}</span><span className="shrink-0 font-mono text-[color:var(--wf-text-muted)]">{entry.chance.toFixed(1)}%</span></div>)}</div><div className="mt-2 text-[10px] text-[color:var(--wf-text-dim)]">{missionTypes.get(row.node) ?? "Mission reward table"}</div></div>)}</div>}
-            </WorkspaceSection>
-            {selectedKeys.size > 0 && <WorkspaceAction onClick={() => setSelectedKeys(new Set())}>Clear selected relics</WorkspaceAction>}
+
+        return Array.from(nodeMap.values()).map(({ planet, node, rotationMap }) => {
+            const rotations: RotationEntry[] = Array.from(rotationMap.entries())
+                .map(([rotation, relicMap]) => ({
+                    rotation,
+                    relics: Array.from(relicMap.values()).sort((a, b) => b.chance - a.chance),
+                }))
+                .sort((a, b) => a.rotation.localeCompare(b.rotation));
+            const groupKey = `${planet} / ${node}`;
+            return { groupKey, planet, node, rotations, ...computeScores(rotations), missionType: missionTypesByNode.get(groupKey) };
+        });
+    }, [selectedKeys]);
+
+    const allMissionTypes = useMemo(() => {
+        const set = new Set<string>();
+        for (const node of scoredNodes) set.add(node.missionType ?? "Unknown");
+        return Array.from(set).sort();
+    }, [scoredNodes]);
+
+    const sortedNodes = useMemo(() => {
+        const list = scoredNodes
+            .map((node) => {
+                const allowedRotations = node.rotations.filter((rot) => {
+                    if (rotationLimit === null || rot.rotation === "") return true;
+                    return rotationLimit === "A" ? rot.rotation === "A" : rot.rotation === "A" || rot.rotation === "B";
+                });
+                if (allowedRotations.length === 0) return null;
+                if (excludedMissionTypes.has(node.missionType ?? "Unknown")) return null;
+                return { ...node, rotations: allowedRotations, ...computeScores(allowedRotations) };
+            })
+            .filter((node): node is ScoredNode => node !== null);
+
+        if (farmingMode === "coverage") {
+            list.sort((a, b) => b.uniqueRelicCount - a.uniqueRelicCount || b.totalChance - a.totalChance);
+        } else if (farmingMode === "total-chance") {
+            list.sort((a, b) => b.totalChance - a.totalChance || b.totalDropCount - a.totalDropCount);
+        } else {
+            list.sort((a, b) => b.totalDropCount - a.totalDropCount || b.totalChance - a.totalChance);
+        }
+        return list;
+    }, [excludedMissionTypes, farmingMode, rotationLimit, scoredNodes]);
+
+    const selectedTiers = useMemo(() => {
+        const tiers = new Set<string>();
+        for (const key of selectedKeys) {
+            const relic = getRelicByKey(key);
+            if (relic) tiers.add(relic.tier);
+        }
+        return tiers;
+    }, [selectedKeys]);
+
+    const activeFissures = useMemo(
+        () => (worldState?.fissures ?? [])
+            .filter((fissure) => isWorldStateEntryActive(fissure, now))
+            .filter((fissure) => selectedTiers.size === 0 || fissure.tier === "Omnia" || selectedTiers.has(fissure.tier))
+            .sort((a, b) => a.tierNum - b.tierNum || Date.parse(a.expiry) - Date.parse(b.expiry)),
+        [now, selectedTiers, worldState],
+    );
+
+    const vaultedSelectedCount = Array.from(selectedKeys).filter(
+        (key) => (availabilityByKey.get(key) ?? "vaulted") === "vaulted",
+    ).length;
+
+    const modeDescriptions: Record<FarmingMode, string> = {
+        "max-drops": "Sorted by total relic drops across all rotations — a relic in two rotations counts twice.",
+        coverage: "Sorted by unique relics per node — duplicate rotations do not inflate score.",
+        "total-chance": "Sorted by highest summed drop % across all rotations.",
+    };
+
+    const hasResults = selectedKeys.size > 0 && scoredNodes.length > 0;
+
+    return (
+        <div className="grid min-w-0 grid-cols-1 items-start gap-4 lg:grid-cols-[340px_minmax(0,1fr)] xl:grid-cols-[380px_minmax(0,1fr)]">
+            <WorkspacePanel className="min-w-0 space-y-3 p-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="text-xs font-semibold uppercase tracking-wide text-[color:var(--wf-text-muted)]">
+                        Select Relics
+                        {selectedKeys.size > 0 ? <span className="ml-1.5 text-[color:var(--wf-text-strong)]">{selectedKeys.size} selected</span> : null}
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                        {activeGoalRelicKeys.length > 0 ? (
+                            <button
+                                type="button"
+                                onClick={() => setSelectedKeys(new Set(activeGoalRelicKeys))}
+                                className="min-h-9 rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2.5 text-[11px] font-medium text-[color:var(--wf-accent-text)] transition-colors hover:bg-[color:var(--wf-selection)]"
+                            >
+                                Select all active goal relics ({activeGoalRelicKeys.length})
+                            </button>
+                        ) : null}
+                        {selectedKeys.size > 0 ? (
+                            <button
+                                type="button"
+                                onClick={() => setSelectedKeys(new Set())}
+                                className="min-h-9 px-2 text-xs text-[color:var(--wf-text-muted)] underline hover:text-[color:var(--wf-text-strong)]"
+                            >
+                                Clear
+                            </button>
+                        ) : null}
+                    </div>
+                </div>
+
+                <input
+                    type="text"
+                    value={search}
+                    onChange={(event) => setSearch(event.target.value)}
+                    placeholder="Search relic name or reward…"
+                    aria-label="Search relic name or reward"
+                    className="min-h-10 w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] outline-none focus:border-[color:var(--wf-accent-border)]"
+                />
+
+                <div className="flex flex-wrap items-center gap-1.5">
+                    {TIER_FILTERS.map((t) => (
+                        <WorkspacePillButton
+                            key={t}
+                            label={t === "all" ? "All" : t === "omnia" ? "Omnia" : t[0]!.toUpperCase() + t.slice(1)}
+                            active={tierFilter === t}
+                            onClick={() => setTierFilter(t)}
+                            className="min-h-10 px-2.5 py-1 text-xs"
+                        />
+                    ))}
+                    <WorkspacePillButton
+                        label={showVaulted ? "Hide vaulted" : "Show vaulted"}
+                        active={showVaulted}
+                        onClick={() => setShowVaulted((value) => !value)}
+                        className="ml-auto min-h-10 px-2.5 py-1 text-xs"
+                    />
+                </div>
+
+                {tierFilter === "omnia" ? (
+                    <div className="rounded-xl border border-[color:var(--wf-accent-teal)]/40 bg-[color:var(--wf-info-soft)] px-3 py-2 text-xs text-[color:var(--wf-accent-teal)]">
+                        Omnia Void Fissures accept relics from any era (Lith, Meso, Neo, Axi, Requiem).
+                    </div>
+                ) : null}
+
+                <div role="region" aria-label="Available relics" tabIndex={0} className="max-h-[34rem] space-y-4 overflow-y-auto pr-1">
+                    {TIER_ORDER.map((tier) => {
+                        const relics = byTier.get(tier) ?? [];
+                        if (!relics.length) return null;
+                        return (
+                            <div key={tier}>
+                                <div className={`mb-1.5 text-[10px] font-bold uppercase tracking-widest ${tierLabelClass(tier)}`}>
+                                    {tier === "Omnia" ? "Omnia (Any-Era Void Fissure)" : tier}
+                                </div>
+                                <div className="space-y-1">
+                                    {relics.map((relic) => {
+                                        const avail = availabilityByKey.get(relic.key) ?? "vaulted";
+                                        const checked = selectedKeys.has(relic.key);
+                                        return (
+                                            <label
+                                                key={relic.key}
+                                                className={`flex min-h-10 cursor-pointer select-none items-center gap-2 rounded-xl border px-2.5 py-1.5 text-xs transition-colors ${
+                                                    checked
+                                                        ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-text-strong)]"
+                                                        : "border-transparent text-[color:var(--wf-text-muted)] hover:border-[color:var(--wf-border-subtle)] hover:bg-[color:var(--wf-hover)]"
+                                                } ${avail === "vaulted" || avail === "retired" ? "opacity-70" : ""}`}
+                                            >
+                                                <input
+                                                    type="checkbox"
+                                                    checked={checked}
+                                                    onChange={() => setSelectedKeys((prev) => {
+                                                        const next = new Set(prev);
+                                                        if (next.has(relic.key)) next.delete(relic.key);
+                                                        else next.add(relic.key);
+                                                        return next;
+                                                    })}
+                                                    className="h-4 w-4 shrink-0 rounded border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] accent-[color:var(--wf-accent-primary)]"
+                                                />
+                                                <RelicRewardName relic={relic} className="min-w-0 flex-1 truncate cursor-help" />
+                                                <span className="shrink-0 font-mono text-[10px] tabular-nums text-[color:var(--wf-accent-gold)]" title="Expected Ducats per intact relic">
+                                                    ~{expectedDucatsPerRelic(relic.rewards.map((reward) => ({ rarity: reward.rarity, itemName: reward.itemName }))).toFixed(0)}D
+                                                </span>
+                                                <AvailBadge avail={avail} />
+                                            </label>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                        );
+                    })}
+                    {filteredRelics.length === 0 ? (
+                        <WorkspaceEmptyState title="No relics match" description="Try another era, availability toggle, or search query." className="py-6" />
+                    ) : null}
+                </div>
+            </WorkspacePanel>
+
+            <div className="min-w-0 space-y-4">
+                {activeFissures.length > 0 ? (
+                    <WorkspaceSection
+                        title="Live matching fissures"
+                        subtitle="Active World State fissures to crack your farmed relics."
+                        bodyClassName="mt-3"
+                    >
+                        <div className="grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
+                            {activeFissures.slice(0, 9).map((fissure) => {
+                                const minutes = Math.max(0, Math.floor((Date.parse(fissure.expiry) - now) / 60_000));
+                                return (
+                                    <div key={fissure.id} className="min-w-0 rounded-xl border border-[color:var(--wf-info)]/30 bg-[color:var(--wf-info-soft)] p-2.5 text-xs">
+                                        <div className="flex items-center justify-between gap-2">
+                                            <span className="font-semibold text-[color:var(--wf-text-strong)]">
+                                                {fissure.tier}{fissure.isStorm ? " Storm" : ""}
+                                            </span>
+                                            <div className="flex items-center gap-1.5">
+                                                <span className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold ${fissure.isHard ? "bg-[color:var(--wf-danger-soft)] text-[color:var(--wf-danger)]" : "bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"}`}>
+                                                    {fissure.isHard ? "Steel Path" : "Normal"}
+                                                </span>
+                                                <span className="font-mono text-[10px] tabular-nums text-[color:var(--wf-text-muted)]">{minutes}m</span>
+                                            </div>
+                                        </div>
+                                        <div className="mt-1 truncate text-[11px] text-[color:var(--wf-text-muted)]">
+                                            {fissure.missionType} · {fissure.node}
+                                        </div>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    </WorkspaceSection>
+                ) : null}
+
+                {hasResults ? (
+                    <WorkspacePanel className="space-y-3 p-3.5">
+                        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                            <div className="space-y-1.5">
+                                <div className="text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Ranking mode</div>
+                                <div className="grid grid-cols-3 gap-1.5">
+                                    {([
+                                        { key: "max-drops" as FarmingMode, label: "Max Drops", desc: "Every relic × rotation counts" },
+                                        { key: "coverage" as FarmingMode, label: "Coverage", desc: "Count each unique relic once per node" },
+                                        { key: "total-chance" as FarmingMode, label: "Total %", desc: "Highest combined drop %" },
+                                    ] as const).map((entry) => (
+                                        <button
+                                            key={entry.key}
+                                            type="button"
+                                            title={entry.desc}
+                                            onClick={() => setFarmingMode(entry.key)}
+                                            className={`min-h-10 rounded-xl border px-2.5 py-2 text-xs font-semibold transition-colors ${
+                                                farmingMode === entry.key
+                                                    ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                                                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]"
+                                            }`}
+                                        >
+                                            {entry.label}
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+
+                            <div className="space-y-1.5">
+                                <div className="text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Rotation limit</div>
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                    {([
+                                        { key: null as RotationLimit, label: "All rotations" },
+                                        { key: "A" as RotationLimit, label: "Stop at A" },
+                                        { key: "B" as RotationLimit, label: "Stop at B" },
+                                    ] as const).map((opt) => (
+                                        <WorkspacePillButton
+                                            key={opt.label}
+                                            label={opt.label}
+                                            active={rotationLimit === opt.key}
+                                            onClick={() => setRotationLimit(opt.key)}
+                                            className="min-h-10 text-xs"
+                                        />
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+
+                        {allMissionTypes.length > 1 ? (
+                            <div className="space-y-1.5 border-t border-[color:var(--wf-border-subtle)] pt-3">
+                                <div className="flex items-center gap-2">
+                                    <span className="text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Mission type</span>
+                                    {excludedMissionTypes.size > 0 ? (
+                                        <button
+                                            type="button"
+                                            onClick={() => setExcludedMissionTypes(new Set())}
+                                            className="text-xs text-[color:var(--wf-accent-text)] underline"
+                                        >
+                                            Show all
+                                        </button>
+                                    ) : null}
+                                </div>
+                                <div className="flex flex-wrap gap-1.5">
+                                    {allMissionTypes.map((type) => {
+                                        const excluded = excludedMissionTypes.has(type);
+                                        return (
+                                            <WorkspacePillButton
+                                                key={type}
+                                                label={type}
+                                                active={!excluded}
+                                                onClick={() => setExcludedMissionTypes((prev) => {
+                                                    const next = new Set(prev);
+                                                    if (next.has(type)) next.delete(type);
+                                                    else next.add(type);
+                                                    return next;
+                                                })}
+                                                className={`min-h-10 text-xs ${excluded ? "line-through opacity-60" : ""}`}
+                                            />
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                        ) : null}
+                    </WorkspacePanel>
+                ) : null}
+
+                {selectedKeys.size === 0 ? (
+                    <WorkspaceEmptyState
+                        title="Select relics to rank drop nodes"
+                        description="Pick relics from the list or load all currently farmable relics from your active goals."
+                        actionLabel={activeGoalRelicKeys.length > 0 ? `Select all active goal relics (${activeGoalRelicKeys.length})` : undefined}
+                        onAction={activeGoalRelicKeys.length > 0 ? () => setSelectedKeys(new Set(activeGoalRelicKeys)) : undefined}
+                    />
+                ) : sortedNodes.length === 0 ? (
+                    <WorkspaceEmptyState
+                        title="No nodes match the current filters"
+                        description="Try relaxing the rotation limit or re-enabling excluded mission types."
+                        actionLabel="Reset node filters"
+                        onAction={() => {
+                            setRotationLimit(null);
+                            setExcludedMissionTypes(new Set());
+                        }}
+                    />
+                ) : (
+                    <div className="space-y-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[color:var(--wf-text-muted)]">
+                            <span>
+                                {sortedNodes.length} node{sortedNodes.length === 1 ? "" : "s"} reward your {selectedKeys.size} selected relic{selectedKeys.size === 1 ? "" : "s"}.{" "}
+                                <InfoHint label="Ranking mode details">{modeDescriptions[farmingMode]}</InfoHint>
+                                {vaultedSelectedCount > 0 ? (
+                                    <span className="ml-1.5 text-[color:var(--wf-danger)]">
+                                        ({vaultedSelectedCount} vaulted relic{vaultedSelectedCount === 1 ? "" : "s"} have no active drops.)
+                                    </span>
+                                ) : null}
+                            </span>
+                            <WorkspaceAction onClick={() => setSelectedKeys(new Set())} className="min-h-10 py-1.5 text-xs">
+                                Clear selected relics
+                            </WorkspaceAction>
+                        </div>
+                        <div className="grid min-w-0 grid-cols-1 gap-3 xl:grid-cols-2">
+                            {sortedNodes.map((node) => (
+                                <NodeCard key={node.groupKey} node={node} availabilityByKey={availabilityByKey} mode={farmingMode} />
+                            ))}
+                        </div>
+                    </div>
+                )}
+            </div>
         </div>
-    </div>;
+    );
 }

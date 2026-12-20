@@ -419,22 +419,36 @@ function CalendarModal({ calendar, onClose, doneActivityInstances, onToggleActiv
     const months = useMemo(() => groupCalendarByMonth(calendar.days ?? []), [calendar.days]);
     const todayDayIndex = calendar.currentDay !== undefined ? Number(calendar.currentDay) : -1;
 
+    useEffect(() => {
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === "Escape") {
+                event.preventDefault();
+                onClose();
+            }
+        };
+        document.addEventListener("keydown", onKeyDown);
+        return () => document.removeEventListener("keydown", onKeyDown);
+    }, [onClose]);
+
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4" onClick={onClose}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4" onClick={onClose}>
             <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
             <div
+                role="dialog"
+                aria-modal="true"
+                aria-label="1999 Calendar"
                 className="relative z-10 rounded-2xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] shadow-2xl max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden"
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Header */}
-                <div className="flex items-center justify-between px-5 py-4 border-b border-[color:var(--wf-border-subtle)] sticky top-0 bg-[color:var(--wf-surface-input)] z-10">
+                <div className="flex items-center justify-between px-4 py-3 sm:px-5 sm:py-4 border-b border-[color:var(--wf-border-subtle)] sticky top-0 bg-[color:var(--wf-surface-input)] z-10">
                     <div>
                         <div className="text-base font-semibold text-[color:var(--wf-text-strong)]">1999 Calendar</div>
                         {calendar.season && (
                             <div className="text-xs text-[color:var(--wf-text-dim)] mt-0.5">{calendar.season}</div>
                         )}
                     </div>
-                    <button onClick={onClose} className="text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text)] p-1 rounded-lg hover:bg-[color:var(--wf-hover)] transition-colors">
+                    <button type="button" onClick={onClose} aria-label="Close 1999 Calendar" className="min-h-10 min-w-10 flex items-center justify-center text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text)] p-1 rounded-lg hover:bg-[color:var(--wf-hover)] transition-colors">
                         <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none">
                             <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                         </svg>
@@ -442,7 +456,7 @@ function CalendarModal({ calendar, onClose, doneActivityInstances, onToggleActiv
                 </div>
 
                 {/* Legend */}
-                <div className="flex items-center gap-5 px-5 py-2.5 border-b border-[color:var(--wf-border-subtle)]/50 bg-[color:var(--wf-surface-input)]/80">
+                <div className="flex flex-wrap items-center gap-3 sm:gap-5 px-4 sm:px-5 py-2.5 border-b border-[color:var(--wf-border-subtle)]/50 bg-[color:var(--wf-surface-input)]/80">
                     {Object.entries(CAL_META).filter(([key]) => key !== "Birthday").map(([key, meta]) => (
                         <div key={key} className="flex items-center gap-1.5">
                             <div className={`w-2 h-2 rounded-full ${meta.dot}`} />
@@ -2423,7 +2437,7 @@ export default function WorldState() {
     const traderInventory = baro && baroActive ? baro.inventory.length : 0;
 
     return (
-        <div className="flex flex-col gap-4 pb-4">
+        <div className="mx-auto flex w-full max-w-[1760px] min-w-0 flex-col gap-4 pb-4">
             <WorkspaceHero
                 eyebrow="Command Workspace"
                 title="World State"
@@ -2537,22 +2551,25 @@ export default function WorldState() {
 
                     {/* Mobile: Pulse / Fissures / Activities / Traders */}
                     <div className="lg:hidden space-y-3">
-                        <div className="flex w-full max-w-full overflow-x-auto">
-                            <WorkspaceSegmented className="min-w-max">
-                                {([
-                                    ["overview", "Pulse"],
-                                    ["fissures", "Fissures"],
-                                    ["activities", "Activities"],
-                                    ["traders", "Traders"],
-                                ] as Array<[Tab, string]>).map(([key, label]) => (
-                                    <WorkspaceSegmentedButton key={key} active={(activeTab === key) || (key === "overview" && activeTab === "missions")} onClick={() => setActiveTab(key)}>
-                                        {label}
-                                    </WorkspaceSegmentedButton>
-                                ))}
-                            </WorkspaceSegmented>
-                        </div>
+                        <WorkspaceSegmented className="grid w-full grid-cols-4 gap-1">
+                            {([
+                                ["overview", "Pulse"],
+                                ["fissures", "Fissures"],
+                                ["activities", "Activities"],
+                                ["traders", "Traders"],
+                            ] as Array<[Tab, string]>).map(([key, label]) => (
+                                <WorkspaceSegmentedButton
+                                    key={key}
+                                    className="min-h-10 px-1.5 text-center"
+                                    active={(activeTab === key) || (key === "overview" && activeTab === "missions")}
+                                    onClick={() => setActiveTab(key)}
+                                >
+                                    {label}
+                                </WorkspaceSegmentedButton>
+                            ))}
+                        </WorkspaceSegmented>
                         <div className="flex justify-end">
-                            {matchCount > 0 && <WorkspacePillButton label={`Matches my goals (${matchCount})`} active={matchesOnly} onClick={() => setMatchesOnly((value) => !value)} />}
+                            {matchCount > 0 && <WorkspacePillButton className="min-h-10" label={`Matches my goals (${matchCount})`} active={matchesOnly} onClick={() => setMatchesOnly((value) => !value)} />}
                         </div>
                         {activeTab === "overview" || activeTab === "missions" ? <WorldStatePulseRail><OverviewTab data={data} /><MissionsTab data={data} /></WorldStatePulseRail> : null}
                         {activeTab === "fissures" && <WorldStateFissuresPanel><FissuresTab fissures={data.fissures} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} /></WorldStateFissuresPanel>}
@@ -2561,7 +2578,7 @@ export default function WorldState() {
                     </div>
 
                     {/* Desktop: sticky pulse rail + active operations pane. */}
-                    <div className="hidden lg:grid lg:grid-cols-[380px_minmax(0,1fr)] lg:items-start lg:gap-4">
+                    <div className="hidden lg:grid lg:grid-cols-[400px_minmax(0,1fr)] lg:items-start lg:gap-4">
                         <WorldStatePulseRail><OverviewTab data={data} /><MissionsTab data={data} /></WorldStatePulseRail>
                         <main className="min-w-0 space-y-3" aria-label="Active operations">
                             <div className="flex flex-wrap items-center justify-between gap-2">

@@ -54,7 +54,7 @@ function Section(props: { title: string; subtitle?: string; actions?: ReactNode;
 }
 
 function PillButton(props: { label: string; active: boolean; onClick: () => void }) {
-    return <WorkspacePillButton label={props.label} active={props.active} onClick={props.onClick} />;
+    return <WorkspacePillButton label={props.label} active={props.active} onClick={props.onClick} className="min-h-10" />;
 }
 
 const FARMING_SOURCE_FILTER_STORAGE_KEY = "tnh.requirements.hiddenSourceFilters";
@@ -962,7 +962,7 @@ export default function Requirements() {
     const platinumLine = requirements.currencyLines.find((cl) => cl.key === "platinum");
 
     return (
-        <div className="min-w-0 max-w-full space-y-6">
+        <div className="mx-auto w-full max-w-[1760px] min-w-0 space-y-6">
             <WorkspaceHero
                 eyebrow="Planning Workspace"
                 title="Farming Planner"
@@ -999,7 +999,7 @@ export default function Requirements() {
                 onPlatViewChange={setPlatView}
             />
 
-            <div className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
+            <div className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start">
                 <div className="min-w-0 space-y-4">
                     <FarmRightNowPanel
                 matches={farmRightNowMatches}
@@ -1032,16 +1032,18 @@ export default function Requirements() {
                 <WorkspaceCommandBar className="mt-4">
                     {/* Targeting and overlap views use the same shared recursive plan. */}
                 <WorkspaceFilterBar>
-                    <WorkspaceSegmented>
+                    <WorkspaceSegmented className="max-w-full flex-wrap">
                         <WorkspaceSegmentedButton
                             active={mode === "overlap"}
                             onClick={() => setMode("overlap")}
+                            className="min-h-10"
                         >
                             Overlap & Top Routes
                         </WorkspaceSegmentedButton>
                         <WorkspaceSegmentedButton
                             active={mode === "targeted"}
                             onClick={() => setMode("targeted")}
+                            className="min-h-10"
                         >
                             Targeted Farming
                         </WorkspaceSegmentedButton>
@@ -1049,14 +1051,14 @@ export default function Requirements() {
 
                     <WorkspaceFilterGroup>
                         <WorkspaceAction
-                            className="rounded-lg border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-surface-strong)]"
+                            className="min-h-10 rounded-lg border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-surface-strong)]"
                             onClick={() => setActivePage("inventory")}
                         >
                             Open Inventory
                         </WorkspaceAction>
                         <div className="relative">
                             <WorkspaceAction
-                                className="rounded-lg border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-surface-strong)]"
+                                className="min-h-10 rounded-lg border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-surface-strong)]"
                                 onClick={() => setSourceMenuOpen((open) => !open)}
                             >
                                 {hiddenSourceFilters.size > 0
@@ -1152,7 +1154,7 @@ export default function Requirements() {
                 <div className="mt-4">
                     <input
                         aria-label="Search items or farming sources"
-                        className="w-full rounded-lg bg-[color:var(--wf-surface-1)] border border-[color:var(--wf-border-strong)] px-3 py-2 text-[color:var(--wf-text-strong)] text-sm placeholder:text-[color:var(--wf-text-dim)] focus:outline-none focus:border-[color:var(--wf-border-strong)]"
+                        className="min-h-10 w-full rounded-lg bg-[color:var(--wf-surface-1)] border border-[color:var(--wf-border-strong)] px-3 py-2 text-[color:var(--wf-text-strong)] text-sm placeholder:text-[color:var(--wf-text-dim)] focus:outline-none focus:border-[color:var(--wf-border-strong)]"
                         value={query}
                         onChange={e => setQuery(e.target.value)}
                         placeholder="Search items or sources…"

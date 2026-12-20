@@ -8,9 +8,11 @@ import { useTrackerStore } from "../../store/store";
 import { useShallow } from "zustand/react/shallow";
 import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
 import { CARD_STYLE, safeInt } from "./goalsUtils";
-import { TreeModal } from "./GoalsModal";
+import { CraftingTreeModal } from "./GoalsTreeView";
 import { getGoalCatalogKind, getOwnedCountForGoal } from "../../domain/goals/catalogGoals";
 import type { RequirementPlanNode, RequirementStatus } from "../../domain/logic/sharedRequirementEngine";
+import { buildSearchDetailHash } from "../../domain/search/searchDetailHash";
+import { getSearchDetailRefForCatalogId } from "../../domain/search/globalSearch";
 
 function getGoalStatusBadge(status: RequirementStatus): { label: string; className: string } {
     if (status === "complete" || status === "craftable-now") {
@@ -22,12 +24,10 @@ function getGoalStatusBadge(status: RequirementStatus): { label: string; classNa
     return { label: "Needs materials", className: "border-[color:var(--wf-warning)]/50 bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-warning)]" };
 }
 
-export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInactiveGoal, selected = false, onSelect }: {
+export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInactiveGoal }: {
     goalId: string;
     planRoot?: RequirementPlanNode;
     previewInactiveGoal: (goalId: string) => RequirementPlanNode | undefined;
-    selected?: boolean;
-    onSelect?: (goalId: string) => void;
 }) {
     const d = useTrackerStore(useShallow((s) => {
         const goals = s.state.goals;
@@ -62,7 +62,7 @@ export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInacti
 
     const openTree = useCallback(() => {
         if (!d?.catalogId) return;
-        if (!planRoot && !d.isActive) setInactiveRoot(previewInactiveGoal(goalId));
+        if (!planRoot) setInactiveRoot(previewInactiveGoal(goalId));
         setIsTreeOpen(true);
     }, [d, goalId, planRoot, previewInactiveGoal]);
 
@@ -76,32 +76,34 @@ export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInacti
     const done = remaining === 0;
     const nearlyDone = !done && pct >= 90;
     const kindLabel = goalKind === "arcane" ? "Arcane" : goalKind === "mod" ? "Mod" : "Item";
+    const detailRef = getSearchDetailRefForCatalogId(catalogId);
+    const activeTreeRoot = planRoot ?? inactiveRoot;
 
     return (
         <div
             className={[
-                "rounded-xl border p-3 transition-colors",
-                selected ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)]" :
+                "flex flex-col justify-between rounded-2xl border p-3.5 transition-colors",
                 done ? "border-[color:var(--wf-success)]/50 bg-[color:var(--wf-success-soft)]" :
                 nearlyDone ? "border-[color:var(--wf-warning)]/50 bg-[color:var(--wf-warning-soft)]" :
                 "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]",
             ].join(" ")}
             style={CARD_STYLE}
-            onClick={() => onSelect?.(goalId)}
-            role={onSelect ? "button" : undefined}
-            aria-selected={onSelect ? selected : undefined}
-            tabIndex={onSelect ? 0 : undefined}
-            onKeyDown={(event) => {
-                if (onSelect && (event.key === "Enter" || event.key === " ")) {
-                    event.preventDefault();
-                    onSelect(goalId);
-                }
-            }}
         >
+            <div>
             {/* Row 1: name + active badge + have/need */}
             <div className="flex flex-wrap items-start gap-x-3 gap-y-1">
                 <div className="flex-1 min-w-0 flex flex-wrap items-center gap-1.5">
-                    <span className="text-sm font-semibold break-words">{name}</span>
+                    {detailRef ? (
+                        <button
+                            type="button"
+                            onClick={() => { window.location.hash = buildSearchDetailHash(detailRef); }}
+                            className="text-left text-sm font-semibold break-words text-[color:var(--wf-accent-text)] hover:underline"
+                        >
+                            {name}
+                        </button>
+                    ) : (
+                        <span className="text-sm font-semibold break-words text-[color:var(--wf-text-strong)]">{name}</span>
+                    )}
                     <span className={[
                         "text-[10px] rounded-full border px-1.5 py-0.5 shrink-0",
                         isActive ? "border-[color:var(--wf-success)]/60 text-[color:var(--wf-success)]" : "border-[color:var(--wf-border-subtle)] text-[color:var(--wf-text-dim)]"
@@ -144,95 +146,96 @@ export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInacti
             })()}
 
 
+            </div>
+
             {/* Actions row */}
-            <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                <div className="flex min-h-9 items-center rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)]" onClick={(event) => event.stopPropagation()}>
+            <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                <div className="flex min-h-10 items-center rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)]">
                     <button
                         type="button"
-                        className="min-h-9 min-w-9 rounded-l-md text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
+                        className="min-h-10 min-w-10 rounded-l-lg text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
                         aria-label={`Decrease ${name} goal quantity`}
                         onClick={() => setGoalQty(goalId, Math.max(1, qty - 1))}
                     >−</button>
                     <span className="min-w-8 px-1 text-center font-mono text-xs tabular-nums text-[color:var(--wf-text-strong)]">{qty}</span>
                     <button
                         type="button"
-                        className="min-h-9 min-w-9 rounded-r-md text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
+                        className="min-h-10 min-w-10 rounded-r-lg text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
                         aria-label={`Increase ${name} goal quantity`}
                         onClick={() => setGoalQty(goalId, qty + 1)}
                     >+</button>
                 </div>
+                {goalKind === "item" && (
+                    <button
+                        type="button"
+                        className="min-h-10 rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 py-1.5 text-xs font-semibold text-[color:var(--wf-accent-text)] hover:brightness-105"
+                        onClick={openTree}
+                    >
+                        Crafting Tree
+                    </button>
+                )}
                 <button
-                    className="min-h-9 rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-2 py-1 text-[color:var(--wf-text)] text-xs hover:bg-[color:var(--wf-hover)]"
-                    onClick={(event) => { event.stopPropagation(); toggleGoalActive(goalId); }}
+                    type="button"
+                    className="min-h-10 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-2.5 py-1.5 text-[color:var(--wf-text)] text-xs hover:bg-[color:var(--wf-hover)]"
+                    onClick={() => toggleGoalActive(goalId)}
                 >
                     {isActive ? "Set Inactive" : "Set Active"}
                 </button>
                 <button
+                    type="button"
                     className={[
-                        "min-h-9 rounded-md border px-2 py-1 text-xs",
+                        "min-h-10 rounded-lg border px-2.5 py-1.5 text-xs",
                         showDetails
                             ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
                             : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)]"
                     ].join(" ")}
-                    onClick={(event) => { event.stopPropagation(); setShowDetails((v) => !v); }}
+                    onClick={() => setShowDetails((v) => !v)}
                 >
-                    {showDetails ? "Hide Details" : "Qty / Note / Tree"}
+                    {showDetails ? "Hide Details" : "Edit / Routes"}
                 </button>
                 <button
-                    className="min-h-9 rounded-md border border-[color:var(--wf-danger)]/40 bg-[color:var(--wf-danger-soft)] px-2 py-1 text-[color:var(--wf-danger)] text-xs hover:brightness-110"
-                    onClick={(event) => { event.stopPropagation(); removeGoal(goalId); }}
+                    type="button"
+                    className="min-h-10 rounded-lg border border-[color:var(--wf-danger)]/40 bg-[color:var(--wf-danger-soft)] px-2.5 py-1.5 text-[color:var(--wf-danger)] text-xs hover:brightness-110"
+                    onClick={() => removeGoal(goalId)}
                 >
                     Remove
                 </button>
             </div>
 
-            {/* Details panel: qty, note, requirements tree */}
-            {showDetails && <div className="mt-2"><ItemAcquisitionMethods catalogId={catalogId} defaultExpanded={false} /></div>}
+            {/* Details panel: qty, note, acquisition routes */}
             {showDetails && (
-                <div className="mt-3 border-t border-[color:var(--wf-border-subtle)] pt-3 space-y-2">
+                <div className="mt-3 border-t border-[color:var(--wf-border-subtle)] pt-3 space-y-2.5">
                     <div className="grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-2">
                         <label className="flex flex-col gap-1">
                             <span className="text-xs text-[color:var(--wf-text-muted)]">Goal Qty</span>
                             <input
-                                className="min-h-9 w-full rounded-lg bg-[color:var(--wf-surface-input)] border border-[color:var(--wf-border-input)] px-2 py-1.5 text-[color:var(--wf-text-strong)] text-sm"
+                                className="min-h-10 w-full rounded-lg bg-[color:var(--wf-surface-input)] border border-[color:var(--wf-border-input)] px-2.5 py-1.5 text-[color:var(--wf-text-strong)] text-sm"
                                 type="number"
                                 min={1}
                                 value={qty}
-                                onClick={(event) => event.stopPropagation()}
                                 onChange={(e) => setGoalQty(goalId, Math.max(1, Math.floor(Number(e.target.value) || 1)))}
                             />
                         </label>
                         <label className="flex flex-col gap-1">
                             <span className="text-xs text-[color:var(--wf-text-muted)]">Note</span>
                             <input
-                                className="min-h-9 rounded-lg bg-[color:var(--wf-surface-input)] border border-[color:var(--wf-border-input)] px-2 py-1.5 text-[color:var(--wf-text-strong)] text-sm"
+                                className="min-h-10 rounded-lg bg-[color:var(--wf-surface-input)] border border-[color:var(--wf-border-input)] px-2.5 py-1.5 text-[color:var(--wf-text-strong)] text-sm"
                                 value={note}
-                                onClick={(event) => event.stopPropagation()}
                                 onChange={(e) => setGoalNote(goalId, e.target.value)}
                                 placeholder="Optional note"
                             />
                         </label>
                     </div>
-                    {goalKind === "item" && (
-                        <div className="flex items-center gap-2 flex-wrap">
-                            <button
-                                className="min-h-9 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-3 py-1.5 text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
-                                onClick={(event) => { event.stopPropagation(); openTree(); }}
-                            >
-                                Open Requirements Tree
-                            </button>
-                        </div>
-                    )}
+                    <ItemAcquisitionMethods catalogId={catalogId} defaultExpanded={false} />
                 </div>
             )}
 
-            {goalKind === "item" && isTreeOpen && (planRoot ?? inactiveRoot) && createPortal(
-                <TreeModal
-                    isOpen={true}
+            {goalKind === "item" && isTreeOpen && activeTreeRoot && createPortal(
+                <CraftingTreeModal
                     title={name}
                     subtitle={`Need ${qty.toLocaleString()} · Have ${have.toLocaleString()} · Remaining ${remaining.toLocaleString()}`}
                     onClose={() => setIsTreeOpen(false)}
-                    root={(planRoot ?? inactiveRoot)!}
+                    root={activeTreeRoot}
                 />,
                 document.body
             )}

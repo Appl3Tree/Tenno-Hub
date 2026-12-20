@@ -1,6 +1,9 @@
-import { useId, useLayoutEffect, useRef, useState } from "react";
+import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import type { RelicEntry, RelicRarity } from "../../domain/catalog/relicCatalog";
+import type { CatalogId } from "../../domain/catalog/loadFullCatalog";
+import type { RelicEntry, RelicRarity, RelicReward } from "../../domain/catalog/relicCatalog";
+import { getSearchDetailRefForCatalogId } from "../../domain/search/globalSearch";
+import { buildSearchDetailHash } from "../../domain/search/searchDetailHash";
 
 const RARITIES: readonly RelicRarity[] = ["Common", "Uncommon", "Rare"];
 const RARITY_COLORS: Record<RelicRarity, string> = {
@@ -8,6 +11,41 @@ const RARITY_COLORS: Record<RelicRarity, string> = {
     Uncommon: "text-[color:var(--wf-info)]",
     Rare: "text-[color:var(--wf-accent-gold)]",
 };
+
+export function RelicRewardLink({
+    reward,
+    label,
+    className = "",
+}: {
+    reward: RelicReward;
+    label?: ReactNode;
+    className?: string;
+}) {
+    const ref = reward.catalogId ? getSearchDetailRefForCatalogId(reward.catalogId as CatalogId) : null;
+    const prefix = reward.quantity && reward.quantity > 1 ? `${reward.quantity}× ` : "";
+    const content = (
+        <>
+            {prefix}
+            {label ?? reward.itemName}
+        </>
+    );
+
+    if (!ref) {
+        return <span className={className}>{content}</span>;
+    }
+
+    return (
+        <button
+            type="button"
+            onClick={() => {
+                window.location.hash = buildSearchDetailHash(ref);
+            }}
+            className={`min-h-9 min-w-0 truncate text-left underline-offset-2 transition-colors hover:text-[color:var(--wf-accent-text)] hover:underline ${className}`}
+        >
+            {content}
+        </button>
+    );
+}
 
 export function RelicRewardName({ relic, className }: { relic: RelicEntry; className: string }) {
     const id = useId();

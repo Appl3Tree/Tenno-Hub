@@ -11,6 +11,12 @@ import {
     safeInt, fmtI, clamp,
     isExplicitBlueprintItem,
 } from "./goalsUtils";
+import { useTrackerStore } from "../../store/store";
+import { buildSearchDetailHash } from "../../domain/search/searchDetailHash";
+import { getSearchDetailRefForCatalogId } from "../../domain/search/globalSearch";
+import { getAcquisitionByCatalogId } from "../../catalog/items/itemAcquisition";
+import { SOURCE_INDEX } from "../../catalog/sources/sourceCatalog";
+import { ItemAcquisitionMethods } from "../../components/acquisition/ItemAcquisitionMethods";
 
 export function ZoomableTreeViewport(props: { children: ReactNode }) {
     const outerRef = useRef<HTMLDivElement | null>(null);
@@ -323,7 +329,7 @@ export function TreeStyles() {
     position: fixed;
     inset: 0;
     z-index: 50;
-    background: rgba(2, 6, 23, 0.72);
+    background: rgba(0, 0, 0, 0.72);
     backdrop-filter: blur(6px);
     display: flex;
     align-items: center;
@@ -784,6 +790,358 @@ function InspectorTreeNode({ node, depth = 0 }: { node: RequirementPlanNode; dep
 }
 
 /** Inline, pannable dependency tree used by the Goals master-detail inspector. */
+
+type ShoppingEntry = {
+    itemId: string;
+    name: string;
+    required: number;
+    owned: number;
+    pending: number;
+    missing: number;
+    sourceHint?: string;
+};
+
+function fallbackSourceHint(itemId: string): string | undefined {
+    const acq = getAcquisitionByCatalogId(itemId as CatalogId);
+    if (!acq?.sources?.length) return undefined;
+    const labels = acq.sources
+        .slice(0, 2)
+        .map((sourceId) => SOURCE_INDEX[sourceId as keyof typeof SOURCE_INDEX]?.label ?? String(sourceId))
+        .filter(Boolean);
+    return labels.length > 0 ? labels.join(" · ") : undefined;
+}
+
+function collectShoppingList(root: RequirementPlanNode): ShoppingEntry[] {
+    const byId = new Map<string, ShoppingEntry>();
+    const visit = (node: RequirementPlanNode, isRoot: boolean) => {
+        const record = FULL_CATALOG.recordsById[node.itemId as CatalogId];
+        const isBlueprint = isExplicitBlueprintItem(node.itemId as CatalogId, record?.displayName ?? node.name);
+        if (!isRoot && (node.children.length === 0 || isBlueprint)) {
+            const existing = byId.get(node.itemId);
+            const required = (existing?.required ?? 0) + Math.max(0, Math.floor(node.requested));
+            const owned = (existing?.owned ?? 0) + Math.max(0, Math.floor(node.owned));
+            const pending = (existing?.pending ?? 0) + Math.max(0, Math.floor(node.pending));
+            const nodeSourceHint = node.sources.map((source) => source.label).filter(Boolean).slice(0, 2).join(" · ");
+            const sourceHint = existing?.sourceHint ?? (nodeSourceHint || fallbackSourceHint(node.itemId));
+            byId.set(node.itemId, {
+                itemId: node.itemId,
+                name: node.name,
+                required,
+                owned,
+                pending,
+                missing: Math.max(0, required - owned - pending),
+                sourceHint: sourceHint || undefined,
+            });
+        }
+        node.children.forEach((child) => visit(child, false));
+    };
+    visit(root, true);
+    return Array.from(byId.values()).sort((a, b) => b.missing - a.missing || a.name.localeCompare(b.name));
+}
+
+function collectTreePaths(root: RequirementPlanNode): string[] {
+    const paths: string[] = [];
+    const visit = (node: RequirementPlanNode, path: string) => {
+        if (node.children.length > 0) paths.push(path);
+        node.children.forEach((child, index) => visit(child, `${path}.${index}`));
+    };
+    visit(root, "0");
+    return paths;
+}
+
+function openCatalogDetail(itemId: string): void {
+    const ref = getSearchDetailRefForCatalogId(itemId as CatalogId);
+    if (ref) window.location.hash = buildSearchDetailHash(ref);
+}
+
+function CraftingTreeRow(props: {
+    node: RequirementPlanNode;
+    path: string;
+    depth: number;
+    expandedPaths: Set<string>;
+    onToggle: (path: string) => void;
+}) {
+    const { node, path, depth, expandedPaths, onToggle } = props;
+    const expanded = expandedPaths.has(path);
+    const completion = node.requested > 0
+        ? Math.min(100, Math.round(((node.owned + node.pending + node.planned) / node.requested) * 100))
+        : 100;
+    const complete = node.remaining <= 0;
+    const canOpenDetail = Boolean(getSearchDetailRefForCatalogId(node.itemId as CatalogId));
+    const statusLabel = complete
+        ? "Ready"
+        : node.status === "progression-locked" || node.status === "unavailable" || node.status === "cycle" || node.status === "work-limit"
+            ? "Blocked"
+            : "Needs materials";
+
+    return (
+        <>
+            <div
+                className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-3 sm:px-4"
+                style={{ marginLeft: `${Math.min(depth, 5) * 1.1}rem` }}
+            >
+                <div className="flex min-w-0 items-start gap-2.5">
+                    {node.children.length > 0 ? (
+                        <button
+                            type="button"
+                            onClick={() => onToggle(path)}
+                            aria-expanded={expanded}
+                            aria-label={`${expanded ? "Collapse" : "Expand"} ${node.name}`}
+                            className="min-h-10 min-w-10 shrink-0 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
+                        >
+                            {expanded ? "▾" : "▸"}
+                        </button>
+                    ) : (
+                        <span className="min-w-10 shrink-0" aria-hidden="true" />
+                    )}
+                    <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                            {canOpenDetail ? (
+                                <button
+                                    type="button"
+                                    onClick={() => openCatalogDetail(node.itemId)}
+                                    className="max-w-full truncate text-left text-sm font-semibold text-[color:var(--wf-accent-text)] hover:underline"
+                                >
+                                    {node.name}
+                                </button>
+                            ) : (
+                                <div className="truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">{node.name}</div>
+                            )}
+                            <span
+                                className={[
+                                    "shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-semibold",
+                                    complete
+                                        ? "border-[color:var(--wf-success)]/50 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
+                                        : statusLabel === "Blocked"
+                                            ? "border-[color:var(--wf-danger)]/50 bg-[color:var(--wf-danger-soft)] text-[color:var(--wf-danger)]"
+                                            : "border-[color:var(--wf-warning)]/50 bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-warning)]",
+                                ].join(" ")}
+                            >
+                                {statusLabel}
+                            </span>
+                        </div>
+                        <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
+                            <span>Need {fmtI(node.requested)}</span>
+                            <span>Have {fmtI(node.owned)}</span>
+                            {node.pending > 0 ? <span>Pending {fmtI(node.pending)}</span> : null}
+                            <span className={complete ? "text-[color:var(--wf-success)]" : "text-[color:var(--wf-warning)]"}>
+                                Left {fmtI(node.remaining)}
+                            </span>
+                        </div>
+                        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[color:var(--wf-progress-track)]">
+                            <div
+                                className={complete ? "h-full rounded-full bg-[color:var(--wf-success)] transition-[width]" : "h-full rounded-full bg-[color:var(--wf-progress-fill)] transition-[width]"}
+                                style={{ width: `${completion}%` }}
+                            />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {expanded && node.children.length > 0 ? (
+                <div className="mt-2 space-y-2">
+                    {node.children.map((child, index) => (
+                        <CraftingTreeRow
+                            key={`${child.itemId}:${index}`}
+                            node={child}
+                            path={`${path}.${index}`}
+                            depth={depth + 1}
+                            expandedPaths={expandedPaths}
+                            onToggle={onToggle}
+                        />
+                    ))}
+                </div>
+            ) : null}
+        </>
+    );
+}
+
+export function CraftingTreeModal({ title, subtitle, root, onClose }: { title: string; subtitle?: string; root: RequirementPlanNode; onClose: () => void }) {
+    const setCount = useTrackerStore((state) => state.setCount);
+    const inventoryCounts = useTrackerStore((state) => state.state.inventory.counts);
+    const [expandedPaths, setExpandedPaths] = useState<Set<string>>(() => new Set(["0"]));
+    const shopping = useMemo(() => collectShoppingList(root), [root]);
+    const missingEntries = useMemo(() => shopping.filter((entry) => entry.missing > 0), [shopping]);
+    const allPaths = useMemo(() => collectTreePaths(root), [root]);
+    const canOpenRootDetail = Boolean(getSearchDetailRefForCatalogId(root.itemId as CatalogId));
+
+    useEffect(() => {
+        const previousOverflow = document.documentElement.style.overflow;
+        document.documentElement.style.overflow = "hidden";
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === "Escape") {
+                event.preventDefault();
+                onClose();
+            }
+        };
+        document.addEventListener("keydown", onKeyDown);
+        return () => {
+            document.documentElement.style.overflow = previousOverflow;
+            document.removeEventListener("keydown", onKeyDown);
+        };
+    }, [onClose]);
+
+    const togglePath = useCallback((path: string) => setExpandedPaths((previous) => {
+        const next = new Set(previous);
+        if (next.has(path)) next.delete(path);
+        else next.add(path);
+        return next;
+    }), []);
+    const openAll = useCallback(() => setExpandedPaths(new Set(allPaths)), [allPaths]);
+    const closeAll = useCallback(() => setExpandedPaths(new Set()), []);
+
+    return (
+        <div
+            className="fixed inset-0 z-[65] flex items-center justify-center p-2 sm:p-4 lg:p-6"
+            role="presentation"
+            onClick={onClose}
+        >
+            <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" />
+            <section
+                role="dialog"
+                aria-modal="true"
+                aria-label={`${title} crafting tree`}
+                className="relative z-10 flex max-h-[88dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] shadow-[var(--wf-shadow-overlay)]"
+                onClick={(event) => event.stopPropagation()}
+            >
+                <header className="flex flex-wrap items-start justify-between gap-3 border-b border-[color:var(--wf-border-subtle)] px-4 py-3 sm:px-5">
+                    <div className="min-w-0 flex-1">
+                        <h2 className="truncate text-base font-semibold text-[color:var(--wf-text-strong)]">{title} · Crafting Tree</h2>
+                        <p className="mt-1 text-xs text-[color:var(--wf-text-muted)]">{subtitle ?? "Plan every component and resource in this build."}</p>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                        {canOpenRootDetail ? (
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    onClose();
+                                    openCatalogDetail(root.itemId);
+                                }}
+                                className="min-h-10 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 text-xs font-semibold text-[color:var(--wf-accent-text)] hover:brightness-105"
+                            >
+                                Open in Codex Dossier
+                            </button>
+                        ) : null}
+                        <button
+                            type="button"
+                            onClick={onClose}
+                            className="min-h-10 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-3 text-xs font-medium text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
+                        >
+                            Close
+                        </button>
+                    </div>
+                </header>
+
+                <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-3 sm:p-5">
+                    <section className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3 sm:p-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-accent-primary)]">Still Needed</div>
+                                <div className="mt-1 text-sm font-semibold text-[color:var(--wf-text-strong)]">
+                                    {missingEntries.length === 0
+                                        ? "Ready to Craft!"
+                                        : `${missingEntries.length} resource${missingEntries.length === 1 ? "" : "s"} still needed`}
+                                </div>
+                            </div>
+                            <div className="flex flex-wrap gap-2">
+                                <button
+                                    type="button"
+                                    onClick={openAll}
+                                    className="min-h-10 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 text-xs font-medium text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
+                                >
+                                    Expand All
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={closeAll}
+                                    className="min-h-10 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 text-xs font-medium text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
+                                >
+                                    Collapse All
+                                </button>
+                            </div>
+                        </div>
+
+                        {missingEntries.length === 0 ? (
+                            <div className="mt-3 rounded-xl border border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] px-3 py-3 text-sm font-medium text-[color:var(--wf-success)]">
+                                Ready to Craft! All required components and resources are covered.
+                            </div>
+                        ) : (
+                            <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                                {shopping.map((entry) => {
+                                    const actualOwned = safeInt(inventoryCounts?.[entry.itemId] ?? 0, 0);
+                                    const canOpenDetail = Boolean(getSearchDetailRefForCatalogId(entry.itemId as CatalogId));
+                                    return (
+                                        <div key={entry.itemId} className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3">
+                                            <div className="flex items-start justify-between gap-2">
+                                                {canOpenDetail ? (
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => openCatalogDetail(entry.itemId)}
+                                                        className="min-w-0 truncate text-left text-xs font-semibold text-[color:var(--wf-accent-text)] hover:underline"
+                                                    >
+                                                        {entry.name}
+                                                    </button>
+                                                ) : (
+                                                    <span className="min-w-0 truncate text-xs font-semibold text-[color:var(--wf-text-strong)]">{entry.name}</span>
+                                                )}
+                                                <span className={entry.missing > 0 ? "shrink-0 text-xs font-semibold text-[color:var(--wf-warning)]" : "shrink-0 text-xs font-semibold text-[color:var(--wf-success)]"}>
+                                                    {entry.missing > 0 ? `${entry.missing.toLocaleString()} needed` : "Ready to Craft!"}
+                                                </span>
+                                            </div>
+                                            <div className="mt-1 text-[11px] text-[color:var(--wf-text-muted)]">
+                                                Owned {entry.owned.toLocaleString()} / {entry.required.toLocaleString()}
+                                                {entry.pending > 0 ? ` · Pending ${entry.pending.toLocaleString()}` : ""}
+                                            </div>
+                                            {entry.sourceHint ? (
+                                                <div className="mt-1 truncate text-[10px] text-[color:var(--wf-text-dim)]">Source: {entry.sourceHint}</div>
+                                            ) : null}
+                                            <div className="mt-2 flex items-center justify-end gap-1">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setCount(entry.itemId, Math.max(0, actualOwned - 1))}
+                                                    disabled={actualOwned <= 0}
+                                                    aria-label={`Decrease owned ${entry.name}`}
+                                                    className="min-h-10 min-w-10 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] disabled:opacity-40"
+                                                >
+                                                    −
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setCount(entry.itemId, actualOwned + 1)}
+                                                    aria-label={`Increase owned ${entry.name}`}
+                                                    className="min-h-10 min-w-10 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
+                                                >
+                                                    +
+                                                </button>
+                                            </div>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        )}
+                    </section>
+
+                    <section className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3 sm:p-4">
+                        <div className="mb-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-accent-primary)]">Component Tree</div>
+                        <div className="space-y-2">
+                            <CraftingTreeRow
+                                node={root}
+                                path="0"
+                                depth={0}
+                                expandedPaths={expandedPaths}
+                                onToggle={togglePath}
+                            />
+                        </div>
+                    </section>
+
+                    <section className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3 sm:p-4">
+                        <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-accent-primary)]">Acquisition Routes</div>
+                        <ItemAcquisitionMethods catalogId={root.itemId as CatalogId} defaultExpanded />
+                    </section>
+                </div>
+            </section>
+        </div>
+    );
+}
 export function GoalTreeInspector({ root }: { root: RequirementPlanNode }) {
     const shared = useMemo(() => {
         const byId = new Map<string, { name: string; remaining: number }>();

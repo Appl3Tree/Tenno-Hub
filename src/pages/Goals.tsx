@@ -17,11 +17,11 @@ import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
 import { getItemRequirements } from "../catalog/items/itemRequirements";
 import { FULL_CATALOG, type CatalogId } from "../domain/catalog/loadFullCatalog";
 import { EMPTY_OBJ, EMPTY_ARR, type GoalRow, type GoalsTab, safeInt } from "./goals/goalsUtils";
-import { createPortal } from "react-dom";
 import { GoalCard } from "./goals/GoalCard";
-import { TreeModal } from "./goals/GoalsModal";
-import { GoalTreeInspector, TreeStyles } from "./goals/GoalsTreeView";
-import { WorkspaceAction, WorkspaceCommandBar, WorkspaceEmptyState, WorkspaceFilterBar, WorkspaceFilterGroup, WorkspaceHero, WorkspacePillButton, WorkspaceSection, WorkspaceSegmented, WorkspaceSegmentedButton, WorkspaceSplitPane, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
+import { TreeStyles } from "./goals/GoalsTreeView";
+import { WorkspaceAction, WorkspaceCommandBar, WorkspaceFilterBar, WorkspaceFilterGroup, WorkspaceHero, WorkspacePillButton, WorkspaceSection, WorkspaceSegmented, WorkspaceSegmentedButton, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
+import { buildSearchDetailHash } from "../domain/search/searchDetailHash";
+import { getSearchDetailRefForCatalogId } from "../domain/search/globalSearch";
 import { getOwnedCountForCatalogId } from "../domain/goals/catalogGoals";
 import { buildCatalogSharedRequirementPlan, type SharedCatalogGoal } from "../domain/logic/sharedRequirementCatalog";
 import type { RequirementPlanNode } from "../domain/logic/sharedRequirementEngine";
@@ -36,7 +36,7 @@ function Section(props: { title: string; subtitle?: string; children: ReactNode 
 }
 
 function PillButton(props: { label: string; active: boolean; onClick: () => void }) {
-    return <WorkspacePillButton label={props.label} active={props.active} onClick={props.onClick} />;
+    return <WorkspacePillButton label={props.label} active={props.active} onClick={props.onClick} className="min-h-10" />;
 }
 
 // Inline count editor for requirements items — updates the shared inventory counts.
@@ -105,13 +105,24 @@ function ReqItemRow(props: { catalogId: CatalogId; name: string; totalNeed: numb
 
     const pct = totalNeed > 0 ? Math.min(100, Math.round((have / totalNeed) * 100)) : 0;
     const done = remaining === 0;
+    const detailRef = getSearchDetailRefForCatalogId(catalogId);
 
     return (
         <div className={["rounded-xl border bg-[color:var(--wf-surface-input)]/30 p-3", done ? "border-[color:var(--wf-border-subtle)]/40 opacity-60" : "border-[color:var(--wf-border-subtle)]"].join(" ")}>
             <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                        <div className="text-sm font-semibold break-words">{name}</div>
+                        {detailRef ? (
+                            <button
+                                type="button"
+                                onClick={() => { window.location.hash = buildSearchDetailHash(detailRef); }}
+                                className="text-left text-sm font-semibold break-words text-[color:var(--wf-accent-text)] hover:underline"
+                            >
+                                {name}
+                            </button>
+                        ) : (
+                            <div className="text-sm font-semibold break-words">{name}</div>
+                        )}
                         {done && <span className="text-[10px] text-[color:var(--wf-success)] font-mono">✓ done</span>}
                     </div>
                     {syndicateLabel && (
@@ -132,11 +143,12 @@ function ReqItemRow(props: { catalogId: CatalogId; name: string; totalNeed: numb
                     </div>
                     {ingredients.length > 0 && (
                         <button
+                            type="button"
                             onClick={() => setExpanded((v) => !v)}
-                            className="text-[10px] rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-strong)] transition-colors"
+                            className="min-h-10 text-xs rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-1 text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-strong)] transition-colors"
                             title={expanded ? "Hide crafting ingredients" : "Show crafting ingredients"}
                         >
-                            {expanded ? "▲ hide" : "▼ crafting"}
+                            {expanded ? "▲ Hide" : "▼ Crafting"}
                         </button>
                     )}
                 </div>
@@ -200,11 +212,8 @@ export default function Goals() {
     }, [planContext, visiblePlanGoals]);
 
     const [tab, setTab] = useState<GoalsTab>("personal");
-    const [selectedGoalId, setSelectedGoalId] = useState<string | null>(null);
-    const [selectedItemId, setSelectedItemId] = useState<CatalogId | null>(null);
     const [goalPickerOpen, setGoalPickerOpen] = useState(false);
     const [goalPickerSearch, setGoalPickerSearch] = useState("");
-    const [fullscreenTreeOpen, setFullscreenTreeOpen] = useState(false);
 
     // Requirements Goals scope toggle
     const [reqScope, setReqScope] = useState<SyndicateScopeMode>("nextOnly");
@@ -363,36 +372,9 @@ export default function Goals() {
         return have >= qty;
     }).length;
     const totalRemaining = totalLines.reduce((sum, line) => sum + line.remaining, 0);
-    const selectedGoal = selectedGoalId ? goals.find((goal) => String(goal?.id) === selectedGoalId) : undefined;
-    const selectedCatalogId = selectedGoal ? String(selectedGoal.catalogId) as CatalogId : selectedItemId ?? undefined;
-    const selectedRoot = selectedGoalId ? goalRoots.get(selectedGoalId) : undefined;
-    const selectedDisplayName = selectedCatalogId
-        ? (FULL_CATALOG.recordsById[selectedCatalogId]?.displayName ?? "Goal inspector")
-        : "Goal inspector";
-    const inspector = selectedCatalogId ? (
-        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
-            {selectedRoot ? (
-                <>
-                    <div className="flex items-center justify-between gap-2 border-b border-[color:var(--wf-border-subtle)] px-3 py-2.5 sm:px-4">
-                        <div className="min-w-0 truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">{selectedDisplayName}</div>
-                        <WorkspaceAction className="min-h-9 shrink-0 px-2.5 py-1 text-xs" onClick={() => setFullscreenTreeOpen(true)}>
-                            Fullscreen Tree
-                        </WorkspaceAction>
-                    </div>
-                    <GoalTreeInspector root={selectedRoot} />
-                </>
-            ) : (
-                <WorkspaceEmptyState title="Dependency tree unavailable" description="This entry has no active personal plan root. Acquisition methods are still shown below." className="m-3" />
-            )}
-            <div className="border-t border-[color:var(--wf-border-subtle)] p-3 sm:p-4">
-                <h3 className="mb-2 text-sm font-semibold text-[color:var(--wf-text-strong)]">Acquisition methods</h3>
-                <ItemAcquisitionMethods catalogId={selectedCatalogId} defaultExpanded />
-            </div>
-        </div>
-    ) : null;
 
     return (
-        <div className="flex min-h-0 min-w-0 flex-col gap-3 lg:h-full">
+        <div className="mx-auto flex w-full max-w-[1760px] min-w-0 flex-col gap-3">
             <TreeStyles />
 
             <WorkspaceHero
@@ -419,50 +401,50 @@ export default function Goals() {
                 }
             />
 
-            <WorkspaceSplitPane
-                master={
-                    <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-3 lg:overflow-y-auto lg:pr-1">
+            <div className="flex min-w-0 flex-col gap-3">
                         <WorkspaceCommandBar>
                             <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
                                 <div className="flex min-w-0 flex-wrap items-center gap-1.5">
                                     <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-accent-primary)]">Goal queue</span>
-                                    <span className="text-xs text-[color:var(--wf-text-muted)]">Select a row to inspect its dependency tree and acquisition routes.</span>
+                                    <span className="text-xs text-[color:var(--wf-text-muted)]">Open Crafting Tree on any goal for full-width breakdowns and missing resources.</span>
                                 </div>
-                                <div className="relative flex items-center gap-2">
-                                    <WorkspaceAction variant="primary" onClick={() => setGoalPickerOpen((value) => !value)}>Add goal</WorkspaceAction>
-                                    {goalPickerOpen ? (
-                                        <div className="wf-popover absolute right-0 top-full z-20 mt-2 w-[min(360px,calc(100vw-2rem))] rounded-2xl border p-3 shadow-[var(--wf-shadow-overlay)]">
-                                            <input
-                                                autoFocus
-                                                type="search"
-                                                value={goalPickerSearch}
-                                                onChange={(event) => setGoalPickerSearch(event.target.value)}
-                                                placeholder="Search catalog…"
-                                                aria-label="Search catalog to add a goal"
-                                                className="min-h-9 w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 text-sm text-[color:var(--wf-text-strong)]"
-                                            />
-                                            <div className="mt-2 max-h-64 space-y-1 overflow-y-auto">
-                                                {goalPickerCandidates.map((record) => (
-                                                    <button
-                                                        key={record.id}
-                                                        type="button"
-                                                        className="flex min-h-9 w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
-                                                        onClick={() => { addGoalItem(record.id, 1); setGoalPickerOpen(false); setGoalPickerSearch(""); }}
-                                                    >
-                                                        <span className="min-w-0 truncate font-medium">{record.displayName}</span>
-                                                        <span className="shrink-0 text-[10px] text-[color:var(--wf-text-dim)]">{record.categories[0] ?? "Item"}</span>
-                                                    </button>
-                                                ))}
-                                                {goalPickerCandidates.length === 0 ? <div className="px-2 py-3 text-xs text-[color:var(--wf-text-muted)]">No catalog entries match.</div> : null}
+                                <div className="flex flex-wrap items-center gap-2">
+                                    <div className="relative flex items-center gap-2">
+                                        <WorkspaceAction variant="primary" className="min-h-10" onClick={() => setGoalPickerOpen((value) => !value)}>Add goal</WorkspaceAction>
+                                        {goalPickerOpen ? (
+                                            <div className="wf-popover absolute left-0 sm:left-auto sm:right-0 top-full z-20 mt-2 w-[min(360px,calc(100vw-2rem))] rounded-2xl border p-3 shadow-[var(--wf-shadow-overlay)]">
+                                                <input
+                                                    autoFocus
+                                                    type="search"
+                                                    value={goalPickerSearch}
+                                                    onChange={(event) => setGoalPickerSearch(event.target.value)}
+                                                    placeholder="Search catalog…"
+                                                    aria-label="Search catalog to add a goal"
+                                                    className="min-h-10 w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 text-sm text-[color:var(--wf-text-strong)]"
+                                                />
+                                                <div className="mt-2 max-h-64 space-y-1 overflow-y-auto">
+                                                    {goalPickerCandidates.map((record) => (
+                                                        <button
+                                                            key={record.id}
+                                                            type="button"
+                                                            className="flex min-h-10 w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
+                                                            onClick={() => { addGoalItem(record.id, 1); setGoalPickerOpen(false); setGoalPickerSearch(""); }}
+                                                        >
+                                                            <span className="min-w-0 truncate font-medium">{record.displayName}</span>
+                                                            <span className="shrink-0 text-[10px] text-[color:var(--wf-text-dim)]">{record.categories[0] ?? "Item"}</span>
+                                                        </button>
+                                                    ))}
+                                                    {goalPickerCandidates.length === 0 ? <div className="px-2 py-3 text-xs text-[color:var(--wf-text-muted)]">No catalog entries match.</div> : null}
+                                                </div>
                                             </div>
-                                        </div>
-                                    ) : null}
+                                        ) : null}
+                                    </div>
+                                    <WorkspaceSegmented>
+                                        <WorkspaceSegmentedButton className="min-h-10" active={tab === "personal"} onClick={() => setTab("personal")}>Personal</WorkspaceSegmentedButton>
+                                        <WorkspaceSegmentedButton className="min-h-10" active={tab === "requirements"} onClick={() => setTab("requirements")}>Requirements</WorkspaceSegmentedButton>
+                                        <WorkspaceSegmentedButton className="min-h-10" active={tab === "total"} onClick={() => setTab("total")}>Combined</WorkspaceSegmentedButton>
+                                    </WorkspaceSegmented>
                                 </div>
-                                <WorkspaceSegmented>
-                                    <WorkspaceSegmentedButton active={tab === "personal"} onClick={() => setTab("personal")}>Personal</WorkspaceSegmentedButton>
-                                    <WorkspaceSegmentedButton active={tab === "requirements"} onClick={() => setTab("requirements")}>Requirements</WorkspaceSegmentedButton>
-                                    <WorkspaceSegmentedButton active={tab === "total"} onClick={() => setTab("total")}>Combined</WorkspaceSegmentedButton>
-                                </WorkspaceSegmented>
                             </div>
                         </WorkspaceCommandBar>
 
@@ -483,7 +465,7 @@ export default function Goals() {
                             placeholder="Search by name…"
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            className="flex-1 min-w-[160px] rounded-lg bg-[color:var(--wf-surface-soft)] border border-[color:var(--wf-border-subtle)] px-3 py-1.5 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)]"
+                            className="min-h-10 flex-1 min-w-[160px] rounded-lg bg-[color:var(--wf-surface-soft)] border border-[color:var(--wf-border-subtle)] px-3 py-1.5 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)]"
                         />
 
                         {/* Active filter */}
@@ -494,7 +476,7 @@ export default function Goals() {
                                     key={s}
                                     onClick={() => setFilterStatus(s)}
                                     active={filterStatus === s}
-                                    className="px-2.5 py-1"
+                                    className="min-h-10 px-2.5 py-1"
                                 >
                                     {s === "all" ? "All" : s.charAt(0).toUpperCase() + s.slice(1)}
                                 </WorkspaceSegmentedButton>
@@ -508,7 +490,7 @@ export default function Goals() {
                                     key={s}
                                     onClick={() => setFilterDone(s)}
                                     active={filterDone === s}
-                                    className="px-2.5 py-1"
+                                    className="min-h-10 px-2.5 py-1"
                                 >
                                     {s === "all" ? "All" : s === "remaining" ? "In Progress" : "Done"}
                                 </WorkspaceSegmentedButton>
@@ -521,7 +503,7 @@ export default function Goals() {
                             <select
                                 value={sortBy}
                                 onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-                                className="rounded-lg bg-[color:var(--wf-surface-soft)] border border-[color:var(--wf-border-subtle)] px-2.5 py-1.5 text-xs text-[color:var(--wf-text)]"
+                                className="min-h-10 rounded-lg bg-[color:var(--wf-surface-soft)] border border-[color:var(--wf-border-subtle)] px-2.5 py-1.5 text-xs text-[color:var(--wf-text)]"
                             >
                                 <option value="default">Active first</option>
                                 <option value="nameAZ">Name A → Z</option>
@@ -549,15 +531,13 @@ export default function Goals() {
                             </button>
                         </div>
                     ) : (
-                        <div className="space-y-2">
+                        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
                             {sortedGoalIds.map((goalId) => (
                                 <GoalCard
                                     key={goalId}
                                     goalId={goalId}
                                     planRoot={goalRoots.get(goalId)}
                                     previewInactiveGoal={previewInactiveGoal}
-                                    selected={selectedGoalId === goalId}
-                                    onSelect={(goalId) => { setSelectedItemId(null); setSelectedGoalId(goalId); }}
                                 />
                             ))}
                         </div>
@@ -590,7 +570,7 @@ export default function Goals() {
                             No requirements right now. Make sure syndicates are configured on the Syndicates page.
                         </div>
                     ) : (
-                        <div className="space-y-2">
+                        <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
                             {requirementsLines.map((l) => {
                                 // Build a short label showing which syndicate(s) need this item.
                                 const synLabels = l.sources
@@ -600,7 +580,7 @@ export default function Goals() {
                                     .slice(0, 3)
                                     .join(" · ");
                                 return (
-                                    <div key={String(l.key)} onClick={() => { setSelectedGoalId(null); setSelectedItemId(l.key); }}>
+                                    <div key={String(l.key)}>
                                         <ReqItemRow
                                             catalogId={l.key}
                                             name={l.name}
@@ -626,31 +606,29 @@ export default function Goals() {
                     ) : (
                         <>
                             <div className="space-y-2 md:hidden">
-                                {totalLines.map((r) => (
-                                    <button
-                                        key={String(r.catalogId)}
-                                        type="button"
-                                        onClick={() => { setSelectedGoalId(null); setSelectedItemId(r.catalogId); }}
-                                        className={[
-                                            "w-full min-w-0 rounded-xl border p-3 text-left transition-colors",
-                                            selectedItemId === r.catalogId
-                                                ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)]"
-                                                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]",
-                                        ].join(" ")}
-                                    >
-                                        <div className="flex items-center justify-between gap-2">
-                                            <span className="min-w-0 truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">{r.name}</span>
-                                            <span className="shrink-0 font-mono text-xs font-semibold tabular-nums text-[color:var(--wf-warning)]">
-                                                {r.remaining.toLocaleString()} left
-                                            </span>
-                                        </div>
-                                        <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
-                                            <span>Personal {r.personalNeed.toLocaleString()}</span>
-                                            <span>Req {r.requirementsNeed.toLocaleString()}</span>
-                                            <span>Have {r.have.toLocaleString()} / {r.totalNeed.toLocaleString()}</span>
-                                        </div>
-                                    </button>
-                                ))}
+                                {totalLines.map((r) => {
+                                    const detailRef = getSearchDetailRefForCatalogId(r.catalogId);
+                                    return (
+                                        <button
+                                            key={String(r.catalogId)}
+                                            type="button"
+                                            onClick={() => { if (detailRef) window.location.hash = buildSearchDetailHash(detailRef); }}
+                                            className="min-h-10 w-full min-w-0 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-left transition-colors hover:bg-[color:var(--wf-hover)]"
+                                        >
+                                            <div className="flex items-center justify-between gap-2">
+                                                <span className="min-w-0 truncate text-sm font-semibold text-[color:var(--wf-accent-text)]">{r.name}</span>
+                                                <span className="shrink-0 font-mono text-xs font-semibold tabular-nums text-[color:var(--wf-warning)]">
+                                                    {r.remaining.toLocaleString()} left
+                                                </span>
+                                            </div>
+                                            <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
+                                                <span>Personal {r.personalNeed.toLocaleString()}</span>
+                                                <span>Req {r.requirementsNeed.toLocaleString()}</span>
+                                                <span>Have {r.have.toLocaleString()} / {r.totalNeed.toLocaleString()}</span>
+                                            </div>
+                                        </button>
+                                    );
+                                })}
                             </div>
                             <div className="hidden max-h-[70vh] overflow-auto rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)]/30 md:block">
                                 <table className="w-full text-sm">
@@ -665,25 +643,25 @@ export default function Goals() {
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        {totalLines.map((r) => (
-                                            <tr
-                                                key={String(r.catalogId)}
-                                                onClick={() => { setSelectedGoalId(null); setSelectedItemId(r.catalogId); }}
-                                                className={[
-                                                    "cursor-pointer border-b border-[color:var(--wf-border-subtle)]/70 transition-colors hover:bg-[color:var(--wf-hover)]",
-                                                    selectedItemId === r.catalogId ? "bg-[color:var(--wf-selection)]" : "",
-                                                ].join(" ")}
-                                            >
-                                                <td className="px-3 py-2 text-[color:var(--wf-text-strong)]">
-                                                    <div className="font-semibold">{r.name}</div>
-                                                </td>
-                                                <td className="px-3 py-2 text-right font-mono tabular-nums text-[color:var(--wf-text)]">{r.personalNeed.toLocaleString()}</td>
-                                                <td className="px-3 py-2 text-right font-mono tabular-nums text-[color:var(--wf-text)]">{r.requirementsNeed.toLocaleString()}</td>
-                                                <td className="px-3 py-2 text-right font-mono tabular-nums text-[color:var(--wf-text-strong)] font-semibold">{r.totalNeed.toLocaleString()}</td>
-                                                <td className="px-3 py-2 text-right font-mono tabular-nums text-[color:var(--wf-text)]">{r.have.toLocaleString()}</td>
-                                                <td className="px-3 py-2 text-right font-mono tabular-nums text-[color:var(--wf-text-strong)] font-semibold">{r.remaining.toLocaleString()}</td>
-                                            </tr>
-                                        ))}
+                                        {totalLines.map((r) => {
+                                            const detailRef = getSearchDetailRefForCatalogId(r.catalogId);
+                                            return (
+                                                <tr
+                                                    key={String(r.catalogId)}
+                                                    onClick={() => { if (detailRef) window.location.hash = buildSearchDetailHash(detailRef); }}
+                                                    className="cursor-pointer border-b border-[color:var(--wf-border-subtle)]/70 transition-colors hover:bg-[color:var(--wf-hover)]"
+                                                >
+                                                    <td className="px-3 py-2 text-[color:var(--wf-accent-text)]">
+                                                        <div className="font-semibold">{r.name}</div>
+                                                    </td>
+                                                    <td className="px-3 py-2 text-right font-mono tabular-nums text-[color:var(--wf-text)]">{r.personalNeed.toLocaleString()}</td>
+                                                    <td className="px-3 py-2 text-right font-mono tabular-nums text-[color:var(--wf-text)]">{r.requirementsNeed.toLocaleString()}</td>
+                                                    <td className="px-3 py-2 text-right font-mono tabular-nums text-[color:var(--wf-text-strong)] font-semibold">{r.totalNeed.toLocaleString()}</td>
+                                                    <td className="px-3 py-2 text-right font-mono tabular-nums text-[color:var(--wf-text)]">{r.have.toLocaleString()}</td>
+                                                    <td className="px-3 py-2 text-right font-mono tabular-nums text-[color:var(--wf-text-strong)] font-semibold">{r.remaining.toLocaleString()}</td>
+                                                </tr>
+                                            );
+                                        })}
                                     </tbody>
                                 </table>
                             </div>
@@ -691,26 +669,7 @@ export default function Goals() {
                     )}
                 </Section>
             )}
-                    </div>
-                }
-                inspector={inspector}
-                inspectorOpen={Boolean(selectedCatalogId)}
-                inspectorTitle={selectedDisplayName}
-                onCloseInspector={() => { setSelectedGoalId(null); setSelectedItemId(null); }}
-                className="min-h-0"
-                masterClassName="min-h-0"
-                inspectorClassName="min-h-0"
-            />
-            {fullscreenTreeOpen && selectedRoot && createPortal(
-                <TreeModal
-                    isOpen={true}
-                    title={selectedDisplayName}
-                    subtitle={`Need ${selectedRoot.requested.toLocaleString()} · Have ${selectedRoot.owned.toLocaleString()} · Remaining ${selectedRoot.remaining.toLocaleString()}`}
-                    onClose={() => setFullscreenTreeOpen(false)}
-                    root={selectedRoot}
-                />,
-                document.body
-            )}
+            </div>
         </div>
     );
 }
