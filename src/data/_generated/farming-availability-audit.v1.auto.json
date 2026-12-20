@@ -1,18 +1,18 @@
 {
   "schemaVersion": 1,
   "methodology": "Counts each production route. Uses explicit route availability before unanimous source or relic availability. Prerequisite counts include tracked route and inherited source gates; inherited gates do not establish completeness. Live World State is excluded.",
-  "routesWithInheritedGates": 8051,
-  "routeCount": 52761,
+  "routesWithInheritedGates": 8060,
+  "routeCount": 52777,
   "byAvailability": {
     "currently-inaccessible": 56,
-    "event-limited": 1786,
-    "permanent": 47998,
+    "event-limited": 1791,
+    "permanent": 48003,
     "retired": 164,
-    "rotational": 1576,
-    "unknown": 1181
+    "rotational": 1577,
+    "unknown": 1186
   },
   "byPrerequisites": {
-    "known": 16350,
+    "known": 16366,
     "partially-known": 7858,
     "unknown": 28553
   },
@@ -35,15 +35,15 @@
       "permanent": 8085,
       "retired": 1,
       "rotational": 579,
-      "unknown": 191
+      "unknown": 193
     },
     "event": {
       "currently-inaccessible": 55,
-      "event-limited": 107,
+      "event-limited": 112,
       "retired": 34
     },
     "invasion": {
-      "rotational": 48
+      "rotational": 49
     },
     "market": {
       "event-limited": 14,
@@ -53,10 +53,10 @@
     },
     "mission": {
       "event-limited": 1519,
-      "permanent": 10472,
+      "permanent": 10473,
       "retired": 10,
       "rotational": 292,
-      "unknown": 517
+      "unknown": 519
     },
     "nightwave": {
       "permanent": 6,
@@ -65,13 +65,13 @@
     },
     "other": {
       "event-limited": 10,
-      "permanent": 694,
+      "permanent": 696,
       "retired": 52,
       "rotational": 116,
       "unknown": 258
     },
     "quest": {
-      "permanent": 94,
+      "permanent": 95,
       "unknown": 1
     },
     "relic": {
@@ -79,9 +79,9 @@
     },
     "vendor": {
       "event-limited": 43,
-      "permanent": 2536,
+      "permanent": 2537,
       "rotational": 171,
-      "unknown": 1
+      "unknown": 2
     }
   },
   "unknownSources": [
@@ -210,6 +210,10 @@
       "routes": 4
     },
     {
+      "sourceId": "data:transient/arbitrations",
+      "routes": 4
+    },
+    {
       "sourceId": "data:enemymod/corpus-ramsled",
       "routes": 3
     },
@@ -219,6 +223,14 @@
     },
     {
       "sourceId": "data:bounty/solaris/level-40-60-profittaker-phase-3",
+      "routes": 2
+    },
+    {
+      "sourceId": "data:enemydrop/vem-tabook",
+      "routes": 2
+    },
+    {
+      "sourceId": "data:enemydrop/zanuka-hunter",
       "routes": 2
     },
     {
@@ -271,18 +283,6 @@
     },
     {
       "sourceId": "data:enemymod/dreg",
-      "routes": 2
-    },
-    {
-      "sourceId": "data:enemymod/elite-exo-cutter",
-      "routes": 2
-    },
-    {
-      "sourceId": "data:enemymod/elite-exo-taktis",
-      "routes": 2
-    },
-    {
-      "sourceId": "data:enemymod/elite-orm-harpi",
       "routes": 2
     }
   ]
