@@ -68,9 +68,8 @@ export default function StarChart() {
     // Steel Path tracking toggle — declared early so tabsForPanel can read it.
     const [steelPathMode, setSteelPathMode] = useState(false);
 
-    // ~35% zoom (vb.w=286 → scale=100/286≈0.35), centered on the actual planet
-    // cluster centroid rather than the mathematical world center.
-    const INITIAL_VB: ViewBox = { x: -100, y: -109, w: 286, h: 286 };
+    // Fitted ViewBox showing Sedna through Uranus and Zariman/Void through Pluto on 1080p.
+    const INITIAL_VB: ViewBox = { x: -102, y: -104, w: 292, h: 292 };
     const [vb, setVb] = useState<ViewBox>(INITIAL_VB);
 
     const sourceToItemsIndex = useMemo(() => buildSourceToItemsIndex(), []);
@@ -277,69 +276,12 @@ export default function StarChart() {
     const totalStarChartXp = visibleNodeCatalog.reduce((sum, node) => sum + nodeMasteryXp(node), 0);
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-3">
             <StarChartModalStyles />
-
-            <section className="rounded-[24px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-5 py-4 shadow-[var(--wf-shadow-panel)]">
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                    <div className="max-w-3xl">
-                        <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-accent-primary)]">
-                            Collection Workspace
-                        </div>
-                        <h1 className="mt-1 text-2xl font-semibold text-[color:var(--wf-text-strong)]">Star Chart</h1>
-                        <p className="mt-1 text-sm text-[color:var(--wf-text-muted)]">
-                            Track node completion and inspect mission rewards.
-                        </p>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2">
-                        <button
-                            className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm font-medium text-[color:var(--wf-text)] transition-colors hover:bg-[color:var(--wf-surface-strong)]"
-                            onClick={() => setViewMode("map")}
-                        >
-                            Map View
-                        </button>
-                        <button
-                            className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm font-medium text-[color:var(--wf-text)] transition-colors hover:bg-[color:var(--wf-surface-strong)]"
-                            onClick={() => setViewMode("list")}
-                        >
-                            List View
-                        </button>
-                    </div>
-                </div>
-
-                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                    <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3">
-                        <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Completed</div>
-                        <div className="mt-1 font-mono text-lg text-[color:var(--wf-text-strong)]">
-                            {completedNodeCount.toLocaleString()} <span className="text-sm text-[color:var(--wf-text-dim)]">/ {totalNodeCount.toLocaleString()}</span>
-                        </div>
-                        <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">{steelPathMode ? "Steel Path" : "Normal"} nodes</div>
-                    </div>
-                    <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3">
-                        <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Mastery XP</div>
-                        <div className="mt-1 font-mono text-lg text-[color:var(--wf-text-strong)]">
-                            {earnedStarChartXp.toLocaleString()} <span className="text-sm text-[color:var(--wf-text-dim)]">/ {totalStarChartXp.toLocaleString()}</span>
-                        </div>
-                        <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">Junctions (1,000) &amp; mission nodes</div>
-                    </div>
-                    <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3">
-                        <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Mode</div>
-                        <div className="mt-1 font-mono text-lg text-[color:var(--wf-text-strong)]">{viewMode === "map" ? "Map" : "List"}</div>
-                        <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
-                            {visibleMapMode === "normal" ? "Origin System" : visibleMapMode === "proxima" ? "Proxima regions" : visibleMapMode === "duviri" ? "Duviri" : "Tau System"}
-                        </div>
-                    </div>
-                    <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3">
-                        <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Selected planet</div>
-                        <div className="mt-1 truncate font-mono text-lg text-[color:var(--wf-text-strong)]">{focusedPlanet?.name ?? "None"}</div>
-                        <div className="mt-1 truncate text-xs text-[color:var(--wf-text-muted)]">{selectedGroup ? selectedGroup.displayName : "Select a planet on the map"}</div>
-                    </div>
-                </div>
-            </section>
 
             <Section
                 title="Star Chart"
-                subtitle={sectionSubtitle}
+                subtitle={`${completedNodeCount.toLocaleString()}/${totalNodeCount.toLocaleString()} ${steelPathMode ? "Steel Path" : "Normal"} nodes · ${earnedStarChartXp.toLocaleString()}/${totalStarChartXp.toLocaleString()} XP · ${sectionSubtitle}`}
                 actions={
                     <>
                         {/* Map / List toggle */}

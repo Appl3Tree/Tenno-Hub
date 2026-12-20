@@ -101,44 +101,36 @@ export function planetImgUrl(planetId: string): string | null {
 }
 
 export const MANUAL_POS: Record<string, ManualPos> = {
-    // Positions matched against the in-game star chart screenshot.
-    // Coordinate space: 0–100 before MAP_POS_SCALE is applied, origin top-left.
+    // Positions matched against the 2560x1440 in-game Warframe Star Chart reference.
+    // Coordinate space: 0–100 before MAP_POS_SCALE is applied, Sun at (50, 50).
 
     // Far left
-    "region:void":    { x: 14, y: 44 },
-    "region:zariman": { x: 13, y: 29 },
-
-    // Top cluster (inner system / Grineer territory)
-    "planet:sedna":  { x: 51, y: 10 },
-    "planet:ceres":  { x: 41, y: 26 },
-    "planet:phobos": { x: 67, y: 22 },
-    "planet:mars":   { x: 61, y: 35 },
-    "planet:eris":   { x: 75, y: 29 },
+    "region:zariman": { x: 12.5, y: 34 },
+    "region:void":    { x: 12.5, y: 50 },
 
     // Mid left
-    "planet:europa":  { x: 25, y: 46 },
-    "planet:jupiter": { x: 33, y: 43 },
+    "planet:europa":  { x: 22.5, y: 50 },
+    "planet:jupiter": { x: 30.5, y: 49.5 },
 
-    // Mid centre
-    "planet:deimos":  { x: 55, y: 33 },
+    // Top / upper-right cluster
+    "planet:sedna":   { x: 50, y: 11 },
+    "planet:ceres":   { x: 40.5, y: 29 },
+    "planet:deimos":  { x: 54, y: 37.5 },
+    "planet:mars":    { x: 60.5, y: 33.5 },
+    "planet:phobos":  { x: 65, y: 25 },
+    "planet:eris":    { x: 74, y: 32.5 },
 
-    // Mid right — Earth/Lua/Pluto band
-    "planet:earth":   { x: 64, y: 47 },
-    "region:lua":     { x: 69, y: 46 },
-    "planet:pluto":   { x: 83, y: 47 },
+    // Mid right — Earth/Lua/Pluto horizontal midline
+    "planet:earth":   { x: 63.2, y: 50 },
+    "region:lua":     { x: 68.5, y: 50 },
+    "planet:pluto":   { x: 83.6, y: 50 },
 
-    // Lower centre
-    "planet:mercury": { x: 43, y: 53 },
-    "planet:venus":   { x: 53, y: 61 },
-
-    // Lower right
-    "planet:neptune": { x: 73, y: 73 },
-
-    // Lower left
-    "planet:saturn":  { x: 37, y: 70 },
-
-    // Bottom centre
-    "planet:uranus":  { x: 50, y: 81 },
+    // Lower centre / bottom
+    "planet:mercury": { x: 44, y: 59 },
+    "planet:venus":   { x: 54.5, y: 66.5 },
+    "planet:saturn":  { x: 36, y: 74 },
+    "planet:uranus":  { x: 50, y: 84.5 },
+    "planet:neptune": { x: 73, y: 77.5 },
 
     // Kuva Fortress: orbit anchor — x/y ignored, position computed from MAP_CENTER.
     "region:kuva_fortress": { x: 50, y: 50 },
@@ -314,6 +306,13 @@ export function getPlanetRadius(p: StarChartPlanet): number {
     if (p.id === "region:tau_natahgasa") return 8.5;
     if (p.id === "region:tau_fornax") return 17;
     if (p.id === "region:tau_perita") return 4.5;
+    if (p.id === "planet:jupiter") return 7.4;
+    if (p.id === "planet:saturn") return 6.8;
+    if (p.id === "planet:uranus") return 6.2;
+    if (p.id === "planet:earth" || p.id === "planet:venus" || p.id === "planet:neptune" || p.id === "planet:mars") return 5.6;
+    if (p.id === "planet:ceres" || p.id === "planet:sedna" || p.id === "planet:eris" || p.id === "planet:pluto" || p.id === "planet:mercury" || p.id === "planet:europa") return 4.8;
+    if (p.id === "region:lua" || p.id === "planet:phobos" || p.id === "planet:deimos") return 3.8;
+    if (p.id === "region:void" || p.id === "region:zariman") return 5.5;
     if (p.kind === "planet") return 5.5;
     if (p.kind === "region") return 5.0;
     return 4.5;
@@ -364,10 +363,40 @@ function parseNodeVariant(n: StarChartNode): { baseKey: string; kind: Exclude<No
     return { baseKey: baseKeyFromNode(n), kind: "base" };
 }
 
+const RETIRED_MAP_NODE_IDS: Record<string, true> = {
+    "node:mr/venus/vesper-relay": true,
+    "node:mr/europa/cryotic-front": true,
+    "node:mr/europa/eligor": true,
+    "node:mr/europa/shax": true,
+    "node:mr/pluto/corb": true,
+    "node:mr/mercury/caduceus": true,
+    "node:mr/uranus/miranda": true,
+    "node:mr/eris/ixodes": true,
+    "node:mr/saturn/annihilation": true,
+    "node:mr/saturn/cephalon-capture": true,
+    "node:mr/saturn/team-annihilation": true,
+    "node:mr/saturn/lunaro-arena": true,
+    "node:mr/saturn/variant-annihilation": true,
+    "node:mr/saturn/variant-cephalon-capture": true,
+    "node:mr/saturn/variant-team-annihilation": true,
+    "node:mr/neptune/cephalon-capture": true,
+    "node:mr/neptune/the-index-endurance-high-risk": true,
+    "node:mr/neptune/the-index-endurance-low-risk": true,
+    "node:mr/neptune/the-index-endurance-medium-risk": true,
+};
+
+function isRetiredOrClutterMapNode(n: StarChartNode): boolean {
+    if (n.missionType === "Ancient Retribution") return true;
+    const id = String(n.id);
+    if (RETIRED_MAP_NODE_IDS[id]) return true;
+    return false;
+}
+
 export function groupPlanetNodesForDisplay(nodes: StarChartNode[]): NodeGroup[] {
     const byKey = new Map<string, NodeGroup>();
 
     for (const n of nodes) {
+        if (isRetiredOrClutterMapNode(n)) continue;
         const v = parseNodeVariant(n);
         const key = v.baseKey;
 

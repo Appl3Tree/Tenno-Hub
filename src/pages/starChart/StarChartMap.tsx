@@ -519,16 +519,33 @@ export default function StarChartMap(props: {
         return m;
     }, [overviewPlanets]);
 
-    // Lines between planets derived from junction nodes — shown in the overview layer.
+    // Lines between planets derived from junction nodes + Update 38.5+ progression links.
     const junctionEdges = useMemo(() => {
         const out: Array<{ from: { x: number; y: number }; to: { x: number; y: number } }> = [];
+        const seen = new Set<string>();
+        const addLink = (aId: string, bId: string) => {
+            const key = aId < bId ? `${aId}|${bId}` : `${bId}|${aId}`;
+            if (seen.has(key)) return;
+            const from = planetCenterById.get(aId);
+            const to = planetCenterById.get(bId);
+            if (!from || !to) return;
+            seen.add(key);
+            out.push({ from, to });
+        };
+
         for (const node of STAR_CHART_DATA.nodes) {
             if (node.nodeType !== "junction" || !node.unlocksPlanetId) continue;
-            const from = planetCenterById.get(node.planetId);
-            const to = planetCenterById.get(node.unlocksPlanetId);
-            if (!from || !to) continue;
-            out.push({ from, to });
+            addLink(String(node.planetId), String(node.unlocksPlanetId));
         }
+
+        // Non-junction progression links (Lua, Void branches, Zariman)
+        addLink("planet:earth", "region:lua");
+        addLink("planet:phobos", "region:void");
+        addLink("planet:europa", "region:void");
+        addLink("planet:neptune", "region:void");
+        addLink("planet:sedna", "region:void");
+        addLink("planet:sedna", "region:zariman");
+
         return out;
     }, [planetCenterById]);
 
@@ -1462,7 +1479,7 @@ export default function StarChartMap(props: {
     }, [tabsForPanel, regionResources, selectedPlanetId, dropMetaLookup, missionRewardNameKeys]);
 
     return (
-        <div className={["relative w-full", isInModal ? "h-full" : "h-[72vh] min-h-[560px]"].join(" ")}>
+        <div className={["relative w-full", isInModal ? "h-full" : "h-[calc(100dvh-215px)] min-h-[540px]"].join(" ")}>
             {showDropsPanel && (
                 <div className="fixed inset-x-0 bottom-0 z-40 max-h-[75dvh] pointer-events-none lg:absolute lg:inset-y-4 lg:bottom-auto lg:left-auto lg:right-4 lg:w-[520px] lg:max-w-[42vw]">
                     <div className="pointer-events-auto h-full max-h-[75dvh] overflow-hidden rounded-t-3xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-inspector)] shadow-[var(--wf-shadow-overlay)] backdrop-blur-sm lg:max-h-none lg:rounded-2xl">
@@ -1960,17 +1977,18 @@ export default function StarChartMap(props: {
                         ))}
                     </g>
 
-                    {/* ── Orbital rings (dashed, fade with zoom) ─────────────────── */}
-                    <g opacity={overviewLayerOpacity * 0.6} pointerEvents="none">
+                    {/* ── Elliptical orbital rings (tilted Navigation rings, fade with zoom) ── */}
+                    <g opacity={overviewLayerOpacity * 0.52} pointerEvents="none">
                         {orbitRings.map((r, idx) => (
-                            <circle
+                            <ellipse
                                 key={`ring-${idx}`}
                                 cx={MAP_CENTER.x}
                                 cy={MAP_CENTER.y}
-                                r={r}
+                                rx={r}
+                                ry={r * 0.62}
                                 fill="none"
-                                stroke="rgba(80,130,220,0.22)"
-                                strokeWidth={lineStroke * 0.75}
+                                stroke="rgba(90,145,235,0.22)"
+                                strokeWidth={lineStroke * 0.72}
                                 strokeDasharray="0.9 1.8"
                             />
                         ))}

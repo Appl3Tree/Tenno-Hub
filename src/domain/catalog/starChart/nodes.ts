@@ -2,6 +2,7 @@
 
 import type { StarChartNode } from "../../models/starChart";
 import nodeJson from "../../../../external/warframe-items/raw/Node.json";
+import { STAR_CHART_NODE_TOPOLOGY } from "./starChartTopology";
 
 /**
  * Authoritative node registry.
@@ -5395,10 +5396,15 @@ const VERIFIED_MISSION_METADATA: Record<string, Partial<Pick<StarChartNode, "nam
 
 export const STAR_CHART_NODES: StarChartNode[] = CURATED_STAR_CHART_NODES.map((node) => {
     const source = SOURCE_BY_CURATED_NODE_ID.get(node.id);
-    if (!source) return node;
+    const topo = STAR_CHART_NODE_TOPOLOGY[node.id];
+
+    if (!source) {
+        return topo ? { ...node, pos: topo.pos, edges: topo.edges } : node;
+    }
 
     return {
         ...node,
+        ...(topo ? { pos: topo.pos, edges: topo.edges } : {}),
         ...(source.uniqueName && node.id.endsWith("-(caches)") ? { name: node.name.replace(/ \(Caches\)$/i, "") } : {}),
         ...VERIFIED_MISSION_METADATA[source.uniqueName],
         sourceUniqueName: source.uniqueName,
