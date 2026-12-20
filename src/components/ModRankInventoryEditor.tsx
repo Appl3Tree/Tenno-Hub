@@ -54,7 +54,7 @@ export default function ModRankInventoryEditor({
         <div className={["relative", className].filter(Boolean).join(" ")} onClick={(event) => event.stopPropagation()}>
             <button
                 type="button"
-                className="rounded-md border border-slate-700 bg-slate-900/80 px-2 py-1 text-[10px] font-medium text-slate-300 hover:border-slate-500 hover:text-white"
+                className="rounded-md border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-2 py-1 text-[10px] font-medium text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-accent)] hover:text-[color:var(--wf-text-strong)]"
                 aria-expanded={expanded}
                 aria-label={ariaLabel}
                 title={ariaLabel}
@@ -64,27 +64,27 @@ export default function ModRankInventoryEditor({
             </button>
             {expanded && (
                 <div className={[
-                    "rounded-lg border border-slate-700 bg-slate-950 p-3 shadow-xl",
+                    "rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] p-3 shadow-xl",
                     popover
                         ? "absolute right-0 top-full z-50 mt-1 max-h-[min(70vh,32rem)] w-[min(28rem,calc(100vw-2rem))] overflow-y-auto"
                         : "mt-2",
                 ].join(" ")}>
                     <div className="mb-2 flex items-center justify-between gap-3">
                         <div>
-                            <div className="text-xs font-semibold text-slate-100">Owned copies by rank</div>
-                            <div className="mt-0.5 max-w-64 text-[10px] leading-4 text-slate-500">{summary}</div>
+                            <div className="text-xs font-semibold text-[color:var(--wf-text-strong)]">Owned copies by rank</div>
+                            <div className="mt-0.5 max-w-64 text-[10px] leading-4 text-[color:var(--wf-text-dim)]">{summary}</div>
                         </div>
-                        <button type="button" className="text-xs text-slate-500 hover:text-white" onClick={() => setExpanded(false)} aria-label="Close rank editor">✕</button>
+                        <button type="button" className="text-xs text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text-strong)]" onClick={() => setExpanded(false)} aria-label="Close rank editor">✕</button>
                     </div>
                     <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
                         {ranks.map((rank) => {
                             const count = rankCounts[String(rank)] ?? 0;
                             return (
-                                <div key={rank} className="flex items-center justify-between gap-1 rounded border border-slate-800 bg-slate-900/60 px-1.5 py-1">
-                                    <span className="w-7 text-[10px] font-mono text-slate-400">R{rank}</span>
-                                    <button type="button" className="h-5 w-5 rounded bg-slate-800 text-slate-300 disabled:opacity-30" disabled={count <= 0} onClick={() => changeRank(rank, -1)} aria-label={`Remove one rank ${rank} copy`}>−</button>
-                                    <span className="min-w-4 text-center text-[10px] font-mono text-slate-200">{count}</span>
-                                    <button type="button" className="h-5 w-5 rounded bg-slate-800 text-slate-300" onClick={() => changeRank(rank, 1)} aria-label={`Add one rank ${rank} copy`}>+</button>
+                                <div key={rank} className="flex items-center justify-between gap-1 rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-1.5 py-1">
+                                    <span className="w-7 text-[10px] font-mono text-[color:var(--wf-text-muted)]">R{rank}</span>
+                                    <button type="button" className="h-5 w-5 rounded bg-[color:var(--wf-surface-2)] text-[color:var(--wf-text)] disabled:opacity-30" disabled={count <= 0} onClick={() => changeRank(rank, -1)} aria-label={`Remove one rank ${rank} copy`}>−</button>
+                                    <span className="min-w-4 text-center text-[10px] font-mono text-[color:var(--wf-text-strong)]">{count}</span>
+                                    <button type="button" className="h-5 w-5 rounded bg-[color:var(--wf-surface-2)] text-[color:var(--wf-text)]" onClick={() => changeRank(rank, 1)} aria-label={`Add one rank ${rank} copy`}>+</button>
                                     {unknownCount > 0 ? (
                                         <button type="button" className="rounded px-1 text-[9px] text-cyan-300 hover:bg-cyan-950/50" onClick={() => changeRank(rank, 0, true)} title="Assign one unranked copy here">↥</button>
                                     ) : <span className="w-4" />}
@@ -93,7 +93,7 @@ export default function ModRankInventoryEditor({
                         })}
                     </div>
                     {unknownCount > 0 && <div className="mt-2 text-[10px] text-amber-300">{unknownCount} copy/copies still have no recorded rank. Use ↥ to assign one to a rank.</div>}
-                    <div className="mt-2 text-right text-[10px] text-slate-500">Total owned: {totalCount}</div>
+                    <div className="mt-2 text-right text-[10px] text-[color:var(--wf-text-dim)]">Total owned: {totalCount}</div>
                 </div>
             )}
         </div>

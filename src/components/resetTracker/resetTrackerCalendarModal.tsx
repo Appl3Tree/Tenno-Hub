@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import type { CalendarEvent, WorldStateData } from "../../lib/worldStateCache";
 
-export function WsChip({ children, color = "text-slate-400", bg = "bg-slate-800/60", border = "border-slate-700/50" }: {
+export function WsChip({ children, color = "text-[color:var(--wf-text-muted)]", bg = "bg-[color:var(--wf-surface-2)]", border = "border-[color:var(--wf-border-strong)]" }: {
     children: React.ReactNode; color?: string; bg?: string; border?: string;
 }) {
     return (
@@ -27,23 +27,23 @@ function CalEventCard({ ev }: { ev: CalendarEvent }) {
     }
 
     return (
-        <div className="rounded-lg border border-slate-800 bg-slate-950/60 px-3 py-2.5">
+        <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2.5">
             {/* Category label */}
             <div className="flex items-center gap-1.5 mb-1.5">
-                <div className={`w-2 h-2 rounded-full shrink-0 ${meta?.dot ?? "bg-slate-500"}`} />
-                <div className={`text-xs font-semibold ${meta?.textColor ?? "text-slate-400"}`}>{meta?.label ?? (ev.type || "Event")}</div>
+                <div className={`w-2 h-2 rounded-full shrink-0 ${meta?.dot ?? "bg-[color:var(--wf-text-dim)]"}`} />
+                <div className={`text-xs font-semibold ${meta?.textColor ?? "text-[color:var(--wf-text-muted)]"}`}>{meta?.label ?? (ev.type || "Event")}</div>
             </div>
 
             {/* Title — what the challenge/override is called */}
-            {ev.title && <div className="text-sm text-slate-200 font-medium leading-snug">{ev.title}</div>}
+            {ev.title && <div className="text-sm text-[color:var(--wf-text-strong)] font-medium leading-snug">{ev.title}</div>}
 
             {/* Description — what the player actually has to do, or what the override does */}
-            {ev.description && <div className="text-xs text-slate-400 mt-1 leading-snug">{ev.description}</div>}
+            {ev.description && <div className="text-xs text-[color:var(--wf-text-muted)] mt-1 leading-snug">{ev.description}</div>}
 
             {/* Reward */}
             {ev.reward && (
                 <div className="mt-2 flex items-center gap-1.5">
-                    <span className="text-[10px] text-slate-500">Reward:</span>
+                    <span className="text-[10px] text-[color:var(--wf-text-dim)]">Reward:</span>
                     <span className="text-[10px] text-amber-300 font-medium">{ev.reward}</span>
                 </div>
             )}
@@ -100,16 +100,16 @@ function TrackerCalendarModal({ calendar, onClose }: {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4" onClick={onClose}>
             <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
             <div
-                className="relative z-10 rounded-2xl border border-slate-700 bg-slate-950 shadow-2xl max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden"
+                className="relative z-10 rounded-2xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] shadow-2xl max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden"
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Header */}
-                <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800 sticky top-0 bg-slate-950 z-10">
+                <div className="flex items-center justify-between px-5 py-4 border-b border-[color:var(--wf-border-subtle)] sticky top-0 bg-[color:var(--wf-surface-dialog)] z-10">
                     <div>
-                        <div className="text-base font-semibold text-slate-100">1999 Calendar Season</div>
-                        <div className="text-xs text-slate-500 mt-0.5">Weekly challenges, prizes, and Hex Override choices</div>
+                        <div className="text-base font-semibold text-[color:var(--wf-text-strong)]">1999 Calendar Season</div>
+                        <div className="text-xs text-[color:var(--wf-text-dim)] mt-0.5">Weekly challenges, prizes, and Hex Override choices</div>
                     </div>
-                    <button onClick={onClose} className="text-slate-500 hover:text-slate-300 p-1 rounded-lg hover:bg-slate-800 transition-colors">
+                    <button onClick={onClose} className="text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text)] p-1 rounded-lg hover:bg-[color:var(--wf-hover)] transition-colors">
                         <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none">
                             <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                         </svg>
@@ -117,7 +117,7 @@ function TrackerCalendarModal({ calendar, onClose }: {
                 </div>
 
                 {/* Legend */}
-                <div className="flex items-center gap-5 px-5 py-2.5 border-b border-slate-800/50 bg-slate-950/80">
+                <div className="flex items-center gap-5 px-5 py-2.5 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-dialog)]">
                     {Object.entries(CAL_EVENT_META).filter(([key]) => key !== "Birthday").map(([key, meta]) => (
                         <div key={key} className="flex items-center gap-1.5">
                             <div className={`w-2 h-2 rounded-full ${meta.dot}`} />
@@ -128,7 +128,7 @@ function TrackerCalendarModal({ calendar, onClose }: {
                         <span className="text-[11px] leading-none">🎂</span>
                         <span className="text-[11px] text-pink-300">Birthday</span>
                     </div>
-                    <span className="ml-auto text-[11px] text-slate-600">Click a day for details</span>
+                    <span className="ml-auto text-[11px] text-[color:var(--wf-text-dim)]">Click a day for details</span>
                 </div>
 
                 {/* Content: calendar grids + side detail panel */}
@@ -139,10 +139,10 @@ function TrackerCalendarModal({ calendar, onClose }: {
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                             {months.map((month) => (
                                 <div key={month.key}>
-                                    <div className="text-sm font-semibold text-slate-300 mb-3">{month.label}</div>
+                                    <div className="text-sm font-semibold text-[color:var(--wf-text)] mb-3">{month.label}</div>
                                     <div className="grid grid-cols-7 mb-1">
                                         {DOW_LABELS.map((l) => (
-                                            <div key={l} className="text-center text-[10px] text-slate-600 font-medium py-1">{l}</div>
+                                            <div key={l} className="text-center text-[10px] text-[color:var(--wf-text-dim)] font-medium py-1">{l}</div>
                                         ))}
                                     </div>
                                     <div className="grid grid-cols-7 gap-0.5">
@@ -162,12 +162,12 @@ function TrackerCalendarModal({ calendar, onClose }: {
                                                     disabled={!entry}
                                                     className={[
                                                         "relative flex flex-col items-center rounded-lg py-1 px-0.5 min-h-[40px] transition-colors",
-                                                        entry ? "hover:bg-slate-800 cursor-pointer" : "cursor-default",
-                                                        isToday ? "ring-1 ring-blue-500/60 bg-slate-800/70" : "",
-                                                        isSelected ? "bg-slate-700 ring-1 ring-slate-500" : "",
+                                                        entry ? "hover:bg-[color:var(--wf-hover)] cursor-pointer" : "cursor-default",
+                                                        isToday ? "ring-1 ring-blue-500/60 bg-[color:var(--wf-surface-2)]" : "",
+                                                        isSelected ? "bg-[color:var(--wf-surface-strong)] ring-1 ring-slate-500" : "",
                                                     ].join(" ")}
                                                 >
-                                                    <span className={`text-[11px] font-medium ${isToday ? "text-blue-300" : entry ? "text-slate-300" : "text-slate-700"}`}>
+                                                    <span className={`text-[11px] font-medium ${isToday ? "text-blue-300" : entry ? "text-[color:var(--wf-text)]" : "text-[color:var(--wf-text-dim)]"}`}>
                                                         {dayNum}
                                                     </span>
                                                     {eventKeys.length > 0 && (
@@ -175,7 +175,7 @@ function TrackerCalendarModal({ calendar, onClose }: {
                                                             {eventKeys.map((k, ki) =>
                                                                 k === "Birthday"
                                                                     ? <span key={ki} className="text-[9px] leading-none">🎂</span>
-                                                                    : <div key={ki} className={`w-1.5 h-1.5 rounded-full ${CAL_EVENT_META[k]?.dot ?? "bg-slate-500"}`} />
+                                                                    : <div key={ki} className={`w-1.5 h-1.5 rounded-full ${CAL_EVENT_META[k]?.dot ?? "bg-[color:var(--wf-text-dim)]"}`} />
                                                             )}
                                                         </div>
                                                     )}
@@ -190,12 +190,12 @@ function TrackerCalendarModal({ calendar, onClose }: {
 
                     {/* Day detail — side panel on desktop, below on mobile */}
                     <div className={[
-                        "md:w-72 shrink-0 overflow-y-auto border-slate-800",
+                        "md:w-72 shrink-0 overflow-y-auto border-[color:var(--wf-border-subtle)]",
                         selectedEntry ? "block border-t md:border-t-0 md:border-l" : "hidden md:flex md:border-l",
                     ].join(" ")}>
                         {selectedEntry ? (
                             <div className="p-4">
-                                <div className="text-xs font-medium text-slate-400 mb-3">
+                                <div className="text-xs font-medium text-[color:var(--wf-text-muted)] mb-3">
                                     {selectedEntry.date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}
                                 </div>
                                 <div className="space-y-2">
@@ -205,7 +205,7 @@ function TrackerCalendarModal({ calendar, onClose }: {
                                 </div>
                             </div>
                         ) : (
-                            <div className="flex-1 flex items-center justify-center text-xs text-slate-600 p-6 text-center">
+                            <div className="flex-1 flex items-center justify-center text-xs text-[color:var(--wf-text-dim)] p-6 text-center">
                                 Click a day to see event details
                             </div>
                         )}
@@ -225,7 +225,7 @@ export function CalendarHint({ calendar }: { calendar: NonNullable<WorldStateDat
             <div className="mt-1.5 flex items-center">
                 <button
                     onClick={(e) => { e.stopPropagation(); setOpen(true); }}
-                    className="ml-auto flex items-center gap-1 text-[9px] text-slate-500 hover:text-slate-300 border border-slate-700 hover:border-slate-500 rounded px-1.5 py-0.5 transition-colors"
+                    className="ml-auto flex items-center gap-1 text-[9px] text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text)] border border-[color:var(--wf-border-strong)] hover:border-[color:var(--wf-border-accent)] rounded px-1.5 py-0.5 transition-colors"
                 >
                     <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none">
                         <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="1.75" />

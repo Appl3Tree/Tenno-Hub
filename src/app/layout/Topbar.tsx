@@ -1016,7 +1016,7 @@ export default function Topbar({ onMenuToggle, mobileNavOpen }: { onMenuToggle: 
                     </div>
                 </div>
 
-                <div className="border-t border-slate-900/70 px-3 py-2 lg:hidden md:px-4">
+                <div className="border-t border-[color:var(--wf-border-subtle)] px-3 py-2 lg:hidden md:px-4">
                     <div className="flex items-center gap-2">
                         <PageJumpPalette activePage={activePage} onSelectPage={(route) => setActivePage(route.key)} />
                         <div className="min-w-0 flex-1">

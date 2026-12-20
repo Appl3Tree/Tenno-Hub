@@ -8,9 +8,9 @@ type Props = {
 export default function NumberField(props: Props) {
     return (
         <label className="flex flex-col gap-1">
-            <span className="text-sm text-slate-300">{props.label}</span>
+            <span className="text-sm text-[color:var(--wf-text)]">{props.label}</span>
             <input
-                className="rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-slate-100"
+                className="rounded-lg bg-[color:var(--wf-surface-input)] border border-[color:var(--wf-border-input)] px-3 py-2 text-[color:var(--wf-text-strong)]"
                 type="number"
                 min={props.min ?? 0}
                 value={Number.isFinite(props.value) ? props.value : 0}

@@ -21,7 +21,7 @@ function PrereqsLink() {
     return (
         <button
             onClick={() => setActivePage("prereqs")}
-            className="text-[11px] text-slate-500 hover:text-slate-300 underline underline-offset-2 transition-colors"
+            className="text-[11px] text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text)] underline underline-offset-2 transition-colors"
         >
             Prerequisites
         </button>
@@ -92,24 +92,24 @@ export default function ProgressionNextStepsPanel({ embedded = false }: { embedd
         <div
             className={[
                 "h-full flex flex-col overflow-hidden",
-                embedded ? "" : "rounded-2xl border border-slate-800 bg-slate-950/40",
+                embedded ? "" : "rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]",
             ].join(" ")}
         >
 
             {/* ── Fixed header ── */}
             <div className={[
                 "flex items-start justify-between gap-3 shrink-0",
-                embedded ? "px-0 pb-4" : "border-b border-slate-800/60 px-4 pt-4 pb-3",
+                embedded ? "px-0 pb-4" : "border-b border-[color:var(--wf-border-subtle)] px-4 pt-4 pb-3",
             ].join(" ")}>
                 <div>
                     <div className="text-base font-semibold">Progression Goals</div>
-                    <div className="text-xs text-slate-400 mt-0.5">
+                    <div className="text-xs text-[color:var(--wf-text-muted)] mt-0.5">
                         Mark complete to advance recommended next steps.
                     </div>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                     <PrereqsLink />
-                    <span className="text-xs text-slate-600 font-mono">{enrichedSteps.length} remaining</span>
+                    <span className="text-xs text-[color:var(--wf-text-dim)] font-mono">{enrichedSteps.length} remaining</span>
                 </div>
             </div>
 
@@ -124,19 +124,19 @@ export default function ProgressionNextStepsPanel({ embedded = false }: { embedd
                                 "rounded-xl border px-3 py-2.5 transition-colors",
                                 completed
                                     ? "border-emerald-900/30 bg-emerald-950/10 opacity-60"
-                                    : "border-slate-800 bg-slate-950/30"
+                                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]"
                             ].join(" ")}
                         >
                             <div className="flex items-start justify-between gap-3">
                                 <div className="min-w-0">
                                     <div className={[
                                         "text-sm font-semibold break-words",
-                                        completed ? "line-through text-slate-500" : "text-slate-100"
+                                        completed ? "line-through text-[color:var(--wf-text-dim)]" : "text-[color:var(--wf-text-strong)]"
                                     ].join(" ")}>
                                         {step.title}
                                     </div>
                                     {step.description && !completed && (
-                                        <div className="text-xs text-slate-400 break-words mt-0.5">
+                                        <div className="text-xs text-[color:var(--wf-text-muted)] break-words mt-0.5">
                                             {step.description}
                                         </div>
                                     )}
@@ -145,7 +145,7 @@ export default function ProgressionNextStepsPanel({ embedded = false }: { embedd
                                             {step.tags.map((t: string) => (
                                                 <span
                                                     key={t}
-                                                    className="text-[10px] rounded-full border border-slate-700 bg-slate-950/40 px-2 py-0.5 text-slate-400"
+                                                    className="text-[10px] rounded-full border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[color:var(--wf-text-muted)]"
                                                 >
                                                     {t}
                                                 </span>
@@ -155,8 +155,8 @@ export default function ProgressionNextStepsPanel({ embedded = false }: { embedd
                                 </div>
                                 {isAutoTrackedPrereq(step.prereqId) ? (
                                     <div className="shrink-0 text-right">
-                                        <div className="text-[10px] text-slate-500 leading-tight">Auto-tracked</div>
-                                        <div className="text-[11px] text-slate-400 leading-tight mt-0.5">
+                                        <div className="text-[10px] text-[color:var(--wf-text-dim)] leading-tight">Auto-tracked</div>
+                                        <div className="text-[11px] text-[color:var(--wf-text-muted)] leading-tight mt-0.5">
                                             Update from your <span className="text-sky-400 font-medium">profile or trackers</span>
                                         </div>
                                     </div>
@@ -165,7 +165,7 @@ export default function ProgressionNextStepsPanel({ embedded = false }: { embedd
                                         Locked
                                     </span>
                                 ) : (
-                                    <label className="flex items-center gap-2 text-xs text-slate-400 shrink-0 cursor-pointer hover:text-slate-200 transition-colors">
+                                    <label className="flex items-center gap-2 text-xs text-[color:var(--wf-text-muted)] shrink-0 cursor-pointer hover:text-[color:var(--wf-text-strong)] transition-colors">
                                         <input
                                             type="checkbox"
                                             checked={completed}

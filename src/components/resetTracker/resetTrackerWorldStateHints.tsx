@@ -34,7 +34,7 @@ export function buildWorldStateHints(data: WorldStateData | null): HintMaps {
                     {s.rewardPool && <WsChip color="text-amber-300" bg="bg-amber-950/30" border="border-amber-700/40">{s.rewardPool}</WsChip>}
                 </div>
                 {s.variants.map((v, i) => (
-                    <div key={i} className="rounded-lg border border-slate-800 bg-slate-900/50 px-2 py-1">
+                    <div key={i} className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1">
                         <div className="flex items-center justify-between gap-1.5">
                             <span className="text-[10px] font-medium text-[color:var(--wf-text)]">{v.missionType}</span>
                             {v.modifier && <WsChip color="text-orange-300" bg="bg-orange-950/20" border="border-orange-700/40">{v.modifier}</WsChip>}
@@ -60,7 +60,7 @@ export function buildWorldStateHints(data: WorldStateData | null): HintMaps {
                     <span className="text-[color:var(--wf-text-dim)]">{ah.boss}</span>
                 </div>
                 {ah.missions.map((m, i) => (
-                    <div key={i} className="flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/50 px-2 py-1">
+                    <div key={i} className="flex items-center gap-1.5 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1">
                         <span className="text-[9px] font-bold text-[color:var(--wf-text-dim)]">{i + 1}</span>
                         <span className="text-[10px] font-medium text-[color:var(--wf-text)]">{m.type}</span>
                         <span className="text-[9px] text-[color:var(--wf-text-dim)] truncate">{m.node}</span>
@@ -80,7 +80,7 @@ export function buildWorldStateHints(data: WorldStateData | null): HintMaps {
         const renderActs = (acts: typeof daily) => acts.length === 0 ? null : (
             <div className="mt-1.5 space-y-1">
                 {acts.map((act) => (
-                    <div key={act.id} className="rounded-lg border border-slate-800 bg-slate-900/50 px-2 py-1">
+                    <div key={act.id} className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1">
                         <div className="flex items-center justify-between gap-1">
                             <span className="text-[10px] font-medium text-[color:var(--wf-text)] leading-tight">{act.title}</span>
                             <span className="shrink-0 text-[9px] font-bold text-blue-300">{act.reputation.toLocaleString()}</span>
@@ -139,7 +139,7 @@ export function buildWorldStateHints(data: WorldStateData | null): HintMaps {
         hints[taskId] = (
             <div className="mt-1.5 space-y-1">
                 {arch.variants.map((v, i) => (
-                    <div key={i} className="rounded-lg border border-slate-800 bg-slate-900/50 px-2 py-1">
+                    <div key={i} className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1">
                         <div className="flex items-center justify-between gap-1.5">
                             <span className="text-[10px] font-medium text-[color:var(--wf-text)]">{v.type}</span>
                             {v.modifier && <WsChip color="text-orange-300" bg="bg-orange-950/20" border="border-orange-700/40">{v.modifier}</WsChip>}
@@ -175,7 +175,7 @@ export function buildWorldStateHints(data: WorldStateData | null): HintMaps {
     }
 
     hints["chipper_weekly"] = (
-        <div className="mt-1.5 rounded-lg border border-slate-800 bg-slate-900/50 px-2 py-1.5">
+        <div className="mt-1.5 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1.5">
             <div className="text-[10px] font-medium text-[color:var(--wf-text)]">Kahl's Garrison</div>
             <div className="text-[9px] text-[color:var(--wf-text-dim)] mt-0.5">
                 Check Chipper's weekly stock after the Monday reset and before spending Stock elsewhere.
@@ -183,7 +183,7 @@ export function buildWorldStateHints(data: WorldStateData | null): HintMaps {
         </div>
     );
     hints["nightwave_cred_offerings"] = (
-        <div className="mt-1.5 rounded-lg border border-slate-800 bg-slate-900/50 px-2 py-1.5">
+        <div className="mt-1.5 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1.5">
             <div className="text-[10px] font-medium text-[color:var(--wf-text)]">Nightwave Store</div>
             <div className="text-[9px] text-[color:var(--wf-text-dim)] mt-0.5">
                 Review Nora's current Cred offerings after the weekly reset.
@@ -191,7 +191,7 @@ export function buildWorldStateHints(data: WorldStateData | null): HintMaps {
         </div>
     );
     hints["cavalero_incarnon_market"] = (
-        <div className="mt-1.5 rounded-lg border border-slate-800 bg-slate-900/50 px-2 py-1.5">
+        <div className="mt-1.5 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1.5">
             <div className="text-[10px] font-medium text-[color:var(--wf-text)]">Cavalero</div>
             <div className="text-[9px] text-[color:var(--wf-text-dim)] mt-0.5">
                 Review this week's Incarnon market stock in the Chrysalith.
@@ -199,7 +199,7 @@ export function buildWorldStateHints(data: WorldStateData | null): HintMaps {
         </div>
     );
     hints["k_drive_races"] = (
-        <div className="mt-1.5 rounded-lg border border-slate-800 bg-slate-900/50 px-2 py-1.5">
+        <div className="mt-1.5 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1.5">
             <div className="text-[10px] font-medium text-[color:var(--wf-text)]">Orb Vallis</div>
             <div className="text-[9px] text-[color:var(--wf-text-dim)] mt-0.5">
                 Five active K-Drive races rotate with the daily reset.
@@ -207,7 +207,7 @@ export function buildWorldStateHints(data: WorldStateData | null): HintMaps {
         </div>
     );
     hints["ergo_glast_tenet_rotation"] = (
-        <div className="mt-1.5 rounded-lg border border-slate-800 bg-slate-900/50 px-2 py-1.5">
+        <div className="mt-1.5 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1.5">
             <div className="text-[10px] font-medium text-[color:var(--wf-text)]">Ergo Glast</div>
             <div className="text-[9px] text-[color:var(--wf-text-dim)] mt-0.5">
                 Tenet melee and weapon bonus stock rotates every four days.
@@ -215,7 +215,7 @@ export function buildWorldStateHints(data: WorldStateData | null): HintMaps {
         </div>
     );
     hints["eleanor_coda_rotation"] = (
-        <div className="mt-1.5 rounded-lg border border-slate-800 bg-slate-900/50 px-2 py-1.5">
+        <div className="mt-1.5 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1.5">
             <div className="text-[10px] font-medium text-[color:var(--wf-text)]">Eleanor</div>
             <div className="text-[9px] text-[color:var(--wf-text-dim)] mt-0.5">
                 Coda weapon availability rotates every four days.
@@ -233,7 +233,7 @@ export function buildWorldStateHints(data: WorldStateData | null): HintMaps {
         );
 
         hints["simaris_daily_synthesis"] = (
-            <div className="mt-1.5 rounded-lg border border-slate-800 bg-slate-900/50 px-2 py-1.5">
+            <div className="mt-1.5 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1.5">
                 <div className="text-[10px] font-medium text-[color:var(--wf-text)]">{data.simaris.target}</div>
                 <div className="text-[9px] text-[color:var(--wf-text-dim)] mt-0.5">
                     {data.simaris.isTargetActive ? "Active in current mission" : "Pick up and finish today's synthesis target."}
@@ -245,7 +245,7 @@ export function buildWorldStateHints(data: WorldStateData | null): HintMaps {
     if (data.dailyDeals.length > 0) {
         const deal = data.dailyDeals[0];
         hints["darvo_daily_deal"] = (
-            <div className="mt-1.5 rounded-lg border border-slate-800 bg-slate-900/50 px-2 py-1.5">
+            <div className="mt-1.5 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1.5">
                 <div className="flex items-center justify-between gap-1.5">
                     <span className="text-[10px] font-medium text-[color:var(--wf-text)] truncate">{deal.item}</span>
                     <WsChip color="text-green-300" bg="bg-green-950/20" border="border-green-700/40">{deal.discount}% off</WsChip>
@@ -271,7 +271,7 @@ export function buildWorldStateHints(data: WorldStateData | null): HintMaps {
         hints[taskId] = (
             <div className="mt-1.5 space-y-1">
                 {board.jobs.slice(0, 4).map((job) => (
-                    <div key={job.id} className="rounded-lg border border-slate-800 bg-slate-900/50 px-2 py-1">
+                    <div key={job.id} className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1">
                         <div className="flex items-center justify-between gap-1.5">
                             <span className="text-[10px] font-medium text-[color:var(--wf-text)]">{job.type}</span>
                             {job.enemyLevels.length >= 2 && (
@@ -292,7 +292,7 @@ export function buildWorldStateHints(data: WorldStateData | null): HintMaps {
 
     if (data.arbitration) {
         hints["arbitration"] = (
-            <div className="mt-1.5 rounded-lg border border-slate-800 bg-slate-900/50 px-2 py-1.5">
+            <div className="mt-1.5 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1.5">
                 <div className="text-[10px] font-medium text-[color:var(--wf-text)]">{data.arbitration.type}</div>
                 <div className="text-[9px] text-[color:var(--wf-text-dim)] mt-0.5">{data.arbitration.node}</div>
                 <div className="text-[9px] text-[color:var(--wf-text-dim)]">{data.arbitration.enemy}</div>
@@ -303,7 +303,7 @@ export function buildWorldStateHints(data: WorldStateData | null): HintMaps {
     const kuvaFlood = data.kuva.find((k) => k.isFlood);
     if (kuvaFlood) {
         hints["kuva_flood"] = (
-            <div className="mt-1.5 rounded-lg border border-slate-800 bg-slate-900/50 px-2 py-1.5">
+            <div className="mt-1.5 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1.5">
                 <div className="text-[10px] font-medium text-[color:var(--wf-text)]">{kuvaFlood.type}</div>
                 <div className="text-[9px] text-[color:var(--wf-text-dim)] mt-0.5">{kuvaFlood.node}</div>
             </div>
@@ -315,7 +315,7 @@ export function buildWorldStateHints(data: WorldStateData | null): HintMaps {
         hints["kuva_siphons"] = (
             <div className="mt-1.5 space-y-1">
                 {kuvaSiphons.slice(0, 4).map((mission, i) => (
-                    <div key={i} className="rounded-lg border border-slate-800 bg-slate-900/50 px-2 py-1">
+                    <div key={i} className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1">
                         <div className="text-[10px] font-medium text-[color:var(--wf-text)]">{mission.type}</div>
                         <div className="text-[9px] text-[color:var(--wf-text-dim)]">{mission.node}</div>
                     </div>
@@ -330,9 +330,9 @@ export function buildWorldStateHints(data: WorldStateData | null): HintMaps {
     if (data.voidTrader) {
         const trader = data.voidTrader;
         hints["baro_visit"] = (
-            <div className="mt-1.5 rounded-lg border border-slate-800 bg-slate-900/50 px-2 py-1.5">
+            <div className="mt-1.5 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1.5">
                 <div className="flex items-center gap-1.5">
-                    <span className={`w-2 h-2 rounded-full ${trader.active ? "bg-amber-400" : "bg-slate-500"}`} />
+                    <span className={`w-2 h-2 rounded-full ${trader.active ? "bg-amber-400" : "bg-[color:var(--wf-text-dim)]"}`} />
                     <span className="text-[10px] font-medium text-[color:var(--wf-text)]">{trader.active ? "Here now" : "Next visit"}</span>
                 </div>
                 <div className="text-[9px] text-[color:var(--wf-text-dim)] mt-0.5">{trader.location || "Relay"}</div>
@@ -346,9 +346,9 @@ export function buildWorldStateHints(data: WorldStateData | null): HintMaps {
     if (data.vaultTrader) {
         const trader = data.vaultTrader;
         hints["varzia_rotation"] = (
-            <div className="mt-1.5 rounded-lg border border-slate-800 bg-slate-900/50 px-2 py-1.5">
+            <div className="mt-1.5 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1.5">
                 <div className="flex items-center gap-1.5">
-                    <span className={`w-2 h-2 rounded-full ${trader.active ? "bg-violet-400" : "bg-slate-500"}`} />
+                    <span className={`w-2 h-2 rounded-full ${trader.active ? "bg-violet-400" : "bg-[color:var(--wf-text-dim)]"}`} />
                     <span className="text-[10px] font-medium text-[color:var(--wf-text)]">{trader.active ? "Active" : "Inactive"}</span>
                 </div>
                 <div className="text-[9px] text-[color:var(--wf-text-dim)] mt-0.5">{trader.location || "Maroo's Bazaar"}</div>
@@ -363,7 +363,7 @@ export function buildWorldStateHints(data: WorldStateData | null): HintMaps {
         const outpost = data.sentientOutposts;
         const mission = outpost.mission!;
         hints["sentient_outpost"] = (
-            <div className="mt-1.5 rounded-lg border border-slate-800 bg-slate-900/50 px-2 py-1.5">
+            <div className="mt-1.5 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1.5">
                 <div className="text-[10px] font-medium text-[color:var(--wf-text)]">{mission.type}</div>
                 <div className="text-[9px] text-[color:var(--wf-text-dim)] mt-0.5">{mission.node}</div>
                 <div className="text-[9px] text-[color:var(--wf-text-dim)]">{mission.faction}</div>

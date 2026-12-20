@@ -75,7 +75,7 @@ export default function DailyChecklist({ expanded = false, embedded = false }: {
                 "flex items-start gap-2.5 rounded-xl border px-3 py-2 group",
                 t.isDone
                     ? "border-emerald-900/30 bg-emerald-950/10 opacity-60"
-                    : "border-slate-800 bg-slate-950/30"
+                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]"
             ].join(" ")}>
                 <input
                     type="checkbox"
@@ -87,7 +87,7 @@ export default function DailyChecklist({ expanded = false, embedded = false }: {
                     {isEditing ? (
                         <input
                             ref={editInputRef}
-                            className="w-full rounded border border-slate-600 bg-slate-900 px-2 py-0.5 text-sm text-slate-100 focus:outline-none focus:border-slate-400"
+                            className="w-full rounded border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 py-0.5 text-sm text-[color:var(--wf-text-strong)] focus:outline-none focus:border-[color:var(--wf-border-accent)]"
                             value={editValue}
                             onChange={(e) => setEditValue(e.target.value)}
                             onKeyDown={(e) => {
@@ -100,7 +100,7 @@ export default function DailyChecklist({ expanded = false, embedded = false }: {
                         <div
                             className={[
                                 "text-sm font-medium break-words cursor-text",
-                                t.isDone ? "line-through text-emerald-600" : "text-slate-200"
+                                t.isDone ? "line-through text-emerald-600" : "text-[color:var(--wf-text-strong)]"
                             ].join(" ")}
                             onClick={() => !t.isDone && startEdit(t)}
                             title={t.isDone ? undefined : "Click to edit"}
@@ -109,13 +109,13 @@ export default function DailyChecklist({ expanded = false, embedded = false }: {
                         </div>
                     )}
                     {(t.syndicate || t.details) && !isEditing && (
-                        <div className="text-xs text-slate-500 mt-0.5">
+                        <div className="text-xs text-[color:var(--wf-text-dim)] mt-0.5">
                             {t.syndicate ? `[${t.syndicate}] ` : ""}{t.details ?? ""}
                         </div>
                     )}
                 </div>
                 <button
-                    className="shrink-0 rounded px-1.5 py-0.5 text-[11px] text-slate-600 hover:text-red-400 opacity-0 group-hover:opacity-100 transition-opacity"
+                    className="shrink-0 rounded px-1.5 py-0.5 text-[11px] text-[color:var(--wf-text-dim)] hover:text-red-400 opacity-0 group-hover:opacity-100 transition-opacity"
                     onClick={() => deleteDailyTask(t.id)}
                     title="Delete task"
                 >
@@ -129,20 +129,20 @@ export default function DailyChecklist({ expanded = false, embedded = false }: {
         <div
             className={[
                 "h-full flex flex-col overflow-hidden",
-                embedded ? "" : "rounded-2xl border border-slate-800 bg-slate-950/40",
+                embedded ? "" : "rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]",
             ].join(" ")}
         >
 
             {/* ── Fixed header ── */}
             <div className={[
                 "flex items-center justify-between gap-3 shrink-0",
-                embedded ? "px-0 pb-4" : "border-b border-slate-800/60 px-4 pt-4 pb-3",
+                embedded ? "px-0 pb-4" : "border-b border-[color:var(--wf-border-subtle)] px-4 pt-4 pb-3",
             ].join(" ")}>
                 <div>
                     <div className="text-base font-semibold">Personal Checklist</div>
-                    <div className="text-xs text-slate-400 mt-0.5">Click a task to edit it.</div>
+                    <div className="text-xs text-[color:var(--wf-text-muted)] mt-0.5">Click a task to edit it.</div>
                 </div>
-                <span className="text-xs text-slate-500 font-mono shrink-0">
+                <span className="text-xs text-[color:var(--wf-text-dim)] font-mono shrink-0">
                     {doneCount}/{todayTasks.length} done
                 </span>
             </div>
@@ -150,17 +150,17 @@ export default function DailyChecklist({ expanded = false, embedded = false }: {
             {/* ── Fixed add-task row ── */}
             <div className={[
                 "flex gap-2 shrink-0",
-                embedded ? "pb-4" : "border-b border-slate-800/40 px-4 py-2.5",
+                embedded ? "pb-4" : "border-b border-[color:var(--wf-border-subtle)] px-4 py-2.5",
             ].join(" ")}>
                 <input
-                    className="flex-1 min-w-0 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-sm text-slate-100 placeholder:text-slate-600 focus:outline-none focus:border-slate-500"
+                    className="flex-1 min-w-0 rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-1.5 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus:outline-none focus:border-[color:var(--wf-border-accent)]"
                     value={label}
                     onChange={(e) => setLabel(e.target.value)}
                     onKeyDown={(e) => { if (e.key === "Enter") handleAdd(); }}
                     placeholder="Add a task for today…"
                 />
                 <button
-                    className="shrink-0 rounded-lg bg-slate-100 px-3 py-1.5 text-slate-900 text-sm font-semibold hover:bg-white transition-colors"
+                    className="shrink-0 rounded-lg bg-[color:var(--wf-accent-primary)] px-3 py-1.5 text-white text-sm font-semibold hover:opacity-90 transition-opacity"
                     onClick={handleAdd}
                 >
                     Add
@@ -170,7 +170,7 @@ export default function DailyChecklist({ expanded = false, embedded = false }: {
             {/* ── Scrollable task list ── */}
             <div className={["flex-1 overflow-y-auto", embedded ? "px-0 py-0" : "px-4 py-3"].join(" ")}>
                 {todayTasks.length === 0 && (
-                    <div className="text-sm text-slate-500 mt-1">
+                    <div className="text-sm text-[color:var(--wf-text-dim)] mt-1">
                         No tasks yet. Add your first task above.
                     </div>
                 )}
@@ -184,11 +184,11 @@ export default function DailyChecklist({ expanded = false, embedded = false }: {
                                 "flex items-center gap-3 py-1",
                                 expanded ? "col-span-full" : ""
                             ].join(" ")}>
-                                <div className="flex-1 h-px bg-slate-800" />
-                                <span className="text-[10px] text-slate-600">
+                                <div className="flex-1 h-px bg-[color:var(--wf-border-subtle)]" />
+                                <span className="text-[10px] text-[color:var(--wf-text-dim)]">
                                     Completed · {completed.length}
                                 </span>
-                                <div className="flex-1 h-px bg-slate-800" />
+                                <div className="flex-1 h-px bg-[color:var(--wf-border-subtle)]" />
                             </div>
                         )}
 

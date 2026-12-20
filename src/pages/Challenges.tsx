@@ -6,10 +6,12 @@ import { useTrackerStore } from "../store/store";
 import { isChallengeProgressComplete as isChallengeComplete } from "../domain/account/challengeIdentity";
 import {
     WorkspaceAction,
+    WorkspaceCommandBar,
+    WorkspaceEmptyState,
     WorkspaceFilterBar,
     WorkspaceFilterGroup,
     WorkspaceHero,
-    WorkspacePanel,
+    WorkspacePillButton,
     WorkspaceSection,
     WorkspaceSegmented,
     WorkspaceSegmentedButton,
@@ -23,6 +25,53 @@ interface ChallengeEntry {
     icon?: string;
     requiredCount?: number;
     hidden?: boolean;
+}
+
+type ChallengeCategory =
+    | "All"
+    | "Combat"
+    | "Exploration"
+    | "Mastery"
+    | "Syndicate"
+    | "Eidolon & Open World"
+    | "Railjack & Endgame"
+    | "General";
+
+const CHALLENGE_CATEGORIES: ChallengeCategory[] = [
+    "All",
+    "Combat",
+    "Exploration",
+    "Mastery",
+    "Syndicate",
+    "Eidolon & Open World",
+    "Railjack & Endgame",
+    "General",
+];
+
+type ChallengeSortMode = "default" | "almost-complete" | "name-asc";
+
+function classifyChallengeCategory(entry: ChallengeEntry): Exclude<ChallengeCategory, "All"> {
+    const text = `${entry.uniqueName} ${loc(entry.name)} ${loc(entry.description)}`.toLowerCase();
+
+    if (/(railjack|proxima|dry dock|crewship|command rank|kuva lich|sisters of parvos|tenet weapon|sortie|nightmare|void fissure|void exterminate|dark sector|invasion|focus skill tree|lua)/.test(text)) {
+        return "Railjack & Endgame";
+    }
+    if (/(eidolon|teralyst|plains of|ostron|orb vallis|solaris|ventkids|k-drive|cambion drift|deimos|dargyn|raknoid|velocipod|ganglion|haptic frond|catch \d+ fish|deposits|conservation|zaw|moa companion|plague|archwing)/.test(text)) {
+        return "Eidolon & Open World";
+    }
+    if (/(syndicate|top standing)/.test(text)) {
+        return "Syndicate";
+    }
+    if (/(mastery|proficiency|reach rank|achieve the rank|obtain .*warframe|obtain a sentinel|foundry|polarize|mods?\b|mod transmute)/.test(text)) {
+        return "Mastery";
+    }
+    if (/(complete quest:|cipher|spy mission|data caches|seven principles|caves|hostages)/.test(text)) {
+        return "Exploration";
+    }
+    if (/(kill|headshot|stealth|deflect|explosion|melee|boss|saviour of|phorid|defense|hijack|interception|hive|revive|helmets|security cameras)/.test(text)) {
+        return "Combat";
+    }
+    return "General";
 }
 
 function loc(value: string | undefined): string {
@@ -64,12 +113,18 @@ const EMPTY_COMPLETED: Record<string, boolean> = {};
 
 type FilterMode = "all" | "completed" | "incomplete";
 
+const CHALLENGE_CATEGORY_BY_ID = new Map<string, Exclude<ChallengeCategory, "All">>(
+    ALL_CHALLENGES.map((c) => [c.uniqueName, classifyChallengeCategory(c)])
+);
+
 export default function Challenges() {
     const setActivePage = useTrackerStore((s) => s.setActivePage);
     const challengeProgress = useTrackerStore(s => s.state.challenges?.progress ?? EMPTY_PROGRESS);
     const challengeCompleted = useTrackerStore(s => s.state.challenges?.completed ?? EMPTY_COMPLETED);
     const [search, setSearch] = useState("");
     const [filter, setFilter] = useState<FilterMode>("all");
+    const [category, setCategory] = useState<ChallengeCategory>("All");
+    const [sortMode, setSortMode] = useState<ChallengeSortMode>("default");
 
     const hasImportedData = Object.keys(challengeProgress).length > 0 || Object.keys(challengeCompleted).length > 0;
 
@@ -80,7 +135,10 @@ export default function Challenges() {
 
     const filtered = useMemo(() => {
         const q = search.trim().toLowerCase();
-        return ALL_CHALLENGES.filter(c => {
+        const matches = ALL_CHALLENGES.filter(c => {
+            if (category !== "All" && CHALLENGE_CATEGORY_BY_ID.get(c.uniqueName) !== category) {
+                return false;
+            }
             const name = loc(c.name).toLowerCase();
             const desc = loc(c.description).toLowerCase();
             if (q && !name.includes(q) && !desc.includes(q)) return false;
@@ -89,17 +147,39 @@ export default function Challenges() {
             if (filter === "incomplete") return !done;
             return true;
         });
-    }, [search, filter, challengeProgress, challengeCompleted]);
+
+        if (sortMode === "name-asc") {
+            return [...matches].sort((a, b) => loc(a.name).localeCompare(loc(b.name)));
+        }
+
+        if (sortMode === "almost-complete") {
+            return [...matches].sort((a, b) => {
+                const aDone = isChallengeComplete(a, challengeProgress, challengeCompleted);
+                const bDone = isChallengeComplete(b, challengeProgress, challengeCompleted);
+                if (aDone !== bDone) return aDone ? 1 : -1;
+                const aReq = a.requiredCount && a.requiredCount > 0 ? a.requiredCount : 0;
+                const bReq = b.requiredCount && b.requiredCount > 0 ? b.requiredCount : 0;
+                const aPct = aReq > 0 ? Math.min(1, (challengeProgress[a.uniqueName] ?? 0) / aReq) : -1;
+                const bPct = bReq > 0 ? Math.min(1, (challengeProgress[b.uniqueName] ?? 0) / bReq) : -1;
+                if (aPct !== bPct) return bPct - aPct;
+                return loc(a.name).localeCompare(loc(b.name));
+            });
+        }
+
+        return matches;
+    }, [search, filter, category, sortMode, challengeProgress, challengeCompleted]);
+
+    const completionPct = ALL_CHALLENGES.length > 0 ? Math.round((completedCount / ALL_CHALLENGES.length) * 100) : 0;
 
     return (
-        <div className="space-y-5">
+        <div className="space-y-4">
             <WorkspaceHero
                 eyebrow="Progression Workspace"
                 title="Challenges"
                 titleId="challenges-page-title"
-                description="Track unfinished Warframe account challenges."
+                description="Track Warframe account achievements, category milestones, and challenges closest to completion."
                 actions={
-                    <WorkspaceAction onClick={() => setActivePage("imports")}>
+                    <WorkspaceAction variant="primary" onClick={() => setActivePage("imports")}>
                         Open Import
                     </WorkspaceAction>
                 }
@@ -122,7 +202,7 @@ export default function Challenges() {
                         />
                         <WorkspaceStat
                             label="Completion"
-                            value={hasImportedData ? `${Math.round((completedCount / ALL_CHALLENGES.length) * 100)}%` : "No import"}
+                            value={hasImportedData ? `${completionPct}%` : "No import"}
                             hint="Import your profile to track completion."
                         />
                     </>
@@ -130,7 +210,7 @@ export default function Challenges() {
             />
 
             <WorkspaceSection
-                title="Challenge List"
+                title="Challenge Progress"
                 subtitle={
                     hasImportedData
                         ? `${ALL_CHALLENGES.length} total — ${completedCount} completed · ${ALL_CHALLENGES.length - completedCount} remaining`
@@ -139,8 +219,8 @@ export default function Challenges() {
                 actions={
                     hasImportedData ? (
                         <div className="text-right">
-                            <div className="text-2xl font-bold text-[color:var(--wf-text-strong)]">
-                                {Math.round((completedCount / ALL_CHALLENGES.length) * 100)}%
+                            <div className="text-2xl font-bold text-[color:var(--wf-text-strong)] tabular-nums">
+                                {completionPct}%
                             </div>
                             <div className="text-xs text-[color:var(--wf-text-dim)]">completion</div>
                         </div>
@@ -148,53 +228,92 @@ export default function Challenges() {
                 }
             >
                 {hasImportedData ? (
-                    <div className="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                    <div
+                        role="progressbar"
+                        aria-label="Overall challenge completion"
+                        aria-valuenow={completedCount}
+                        aria-valuemin={0}
+                        aria-valuemax={ALL_CHALLENGES.length}
+                        className="h-2.5 w-full overflow-hidden rounded-full bg-[color:var(--wf-surface-strong)]"
+                    >
                         <div
-                            className="h-full rounded-full bg-gradient-to-r from-green-600 to-green-400 transition-all"
+                            className="h-full rounded-full bg-[color:var(--wf-success)] transition-all"
                             style={{ width: `${(completedCount / ALL_CHALLENGES.length) * 100}%` }}
                         />
                     </div>
                 ) : (
-                    <div className="rounded-lg bg-[color:var(--wf-surface-soft)] border border-[color:var(--wf-border-subtle)] px-3 py-2.5 text-sm text-[color:var(--wf-text-muted)]">
-                        Import your profile on the <span className="text-[color:var(--wf-text-strong)] font-medium">Import / Export</span> page to track your challenge progress.
+                    <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2.5 text-sm text-[color:var(--wf-text-muted)]">
+                        Import your profile on the <span className="font-medium text-[color:var(--wf-text-strong)]">Imports & Backups</span> page to track your challenge progress.
                     </div>
                 )}
             </WorkspaceSection>
 
-            {/* Filters */}
-            <WorkspaceFilterBar>
-                <WorkspaceFilterGroup>
-                    <input
-                        aria-label="Search challenges"
-                        className="rounded-lg bg-[color:var(--wf-surface-soft)] border border-[color:var(--wf-border-subtle)] px-3 py-2 text-[color:var(--wf-text-strong)] text-sm w-64 placeholder:text-[color:var(--wf-text-dim)] focus:outline-none focus:border-[color:var(--wf-border-strong)]"
-                        value={search}
-                        onChange={e => setSearch(e.target.value)}
-                        placeholder="Search challenges…"
-                    />
-                    {hasImportedData && (
-                        <WorkspaceSegmented>
-                            {(["all", "completed", "incomplete"] as const).map(f => (
-                                <WorkspaceSegmentedButton
-                                    key={f}
-                                    active={filter === f}
-                                    onClick={() => setFilter(f)}
-                                >
-                                    {f === "all" ? "All" : f === "completed" ? "Completed" : "Incomplete"}
-                                </WorkspaceSegmentedButton>
-                            ))}
-                        </WorkspaceSegmented>
-                    )}
-                    <span className="text-xs text-[color:var(--wf-text-dim)]">{filtered.length} shown</span>
-                </WorkspaceFilterGroup>
-            </WorkspaceFilterBar>
+            {/* Command & Filter Bar */}
+            <WorkspaceCommandBar className="space-y-2.5 p-3">
+                <WorkspaceFilterBar>
+                    <WorkspaceFilterGroup className="w-full sm:w-auto">
+                        <input
+                            aria-label="Search challenges"
+                            className="w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus:border-[color:var(--wf-accent-border)] focus:outline-none sm:w-64"
+                            value={search}
+                            onChange={e => setSearch(e.target.value)}
+                            placeholder="Search challenges…"
+                        />
+                        {hasImportedData && (
+                            <WorkspaceSegmented>
+                                {(["all", "completed", "incomplete"] as const).map(f => (
+                                    <WorkspaceSegmentedButton
+                                        key={f}
+                                        active={filter === f}
+                                        onClick={() => setFilter(f)}
+                                    >
+                                        {f === "all" ? "All" : f === "completed" ? "Completed" : "Incomplete"}
+                                    </WorkspaceSegmentedButton>
+                                ))}
+                            </WorkspaceSegmented>
+                        )}
+                    </WorkspaceFilterGroup>
+                    <WorkspaceFilterGroup>
+                        <select
+                            aria-label="Sort challenges"
+                            value={sortMode}
+                            onChange={e => setSortMode(e.target.value as ChallengeSortMode)}
+                            className="rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] focus:border-[color:var(--wf-accent-border)] focus:outline-none"
+                        >
+                            <option value="default">Sort: Default</option>
+                            <option value="almost-complete">Sort: Almost Complete</option>
+                            <option value="name-asc">Sort: Name A→Z</option>
+                        </select>
+                        <span className="text-xs text-[color:var(--wf-text-dim)] tabular-nums">{filtered.length} shown</span>
+                    </WorkspaceFilterGroup>
+                </WorkspaceFilterBar>
+
+                <div className="flex flex-wrap gap-1.5 border-t border-[color:var(--wf-border-subtle)] pt-2.5" role="group" aria-label="Challenge categories">
+                    {CHALLENGE_CATEGORIES.map((cat) => (
+                        <WorkspacePillButton
+                            key={cat}
+                            label={cat}
+                            active={category === cat}
+                            onClick={() => setCategory(cat)}
+                        />
+                    ))}
+                </div>
+            </WorkspaceCommandBar>
 
             {/* Grid */}
             {filtered.length === 0 ? (
-                <WorkspacePanel className="p-8 text-center text-sm text-[color:var(--wf-text-muted)]">
-                    No challenges match your search.
-                </WorkspacePanel>
+                <WorkspaceEmptyState
+                    title="No challenges match your filter"
+                    description="Try clearing your search or selecting another category."
+                    actionLabel="Reset filters"
+                    onAction={() => {
+                        setSearch("");
+                        setFilter("all");
+                        setCategory("All");
+                    }}
+                />
             ) : (
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                     {filtered.map(c => {
                         const name = loc(c.name);
                         const desc = loc(c.description);
@@ -202,88 +321,107 @@ export default function Challenges() {
                         const done = isChallengeComplete(c, challengeProgress, challengeCompleted);
                         const hasRequired = c.requiredCount !== undefined && c.requiredCount > 0;
                         const imgUrl = getChallengeImage(c);
+                        const cat = CHALLENGE_CATEGORY_BY_ID.get(c.uniqueName) ?? "General";
+                        const pct = hasRequired && progress !== undefined
+                            ? Math.min(100, Math.max(0, Math.round((progress / c.requiredCount!) * 100)))
+                            : null;
 
                         return (
-                            <div
+                            <article
                                 key={c.uniqueName}
                                 className={[
-                                    "relative flex flex-col rounded-xl border transition-all",
+                                    "relative flex flex-col rounded-2xl border p-3.5 transition-colors",
                                     done
-                                        ? "border-green-600/50 bg-green-950/20"
-                                        : "border-slate-700/60 bg-slate-900/40 hover:bg-slate-900/70"
+                                        ? "border-[color:var(--wf-success)]/45 bg-[color:var(--wf-success-soft)]"
+                                        : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] hover:border-[color:var(--wf-border-strong)]",
                                 ].join(" ")}
                             >
-                                {/* Completion badge */}
-                                {done && hasImportedData && (
-                                    <div className="absolute top-1.5 right-1.5 z-10 w-5 h-5 rounded-full bg-green-500 flex items-center justify-center shadow">
-                                        <svg className="w-3 h-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
-                                            <polyline points="20 6 9 17 4 12" />
-                                        </svg>
+                                <div className="flex items-start gap-3">
+                                    <div
+                                        className={[
+                                            "flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]",
+                                            done ? "" : "opacity-75 grayscale",
+                                        ].join(" ")}
+                                    >
+                                        {imgUrl ? (
+                                            <img
+                                                src={imgUrl}
+                                                alt={name}
+                                                className="h-11 w-11 object-contain"
+                                            />
+                                        ) : (
+                                            <svg className="h-7 w-7 text-[color:var(--wf-text-dim)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                                                <circle cx="12" cy="12" r="10" />
+                                                <polyline points="12 6 12 12 16 14" />
+                                            </svg>
+                                        )}
                                     </div>
+
+                                    <div className="min-w-0 flex-1">
+                                        <div className="flex items-start justify-between gap-2">
+                                            <h2
+                                                className={[
+                                                    "text-sm font-semibold leading-snug break-words",
+                                                    done ? "text-[color:var(--wf-success)]" : "text-[color:var(--wf-text-strong)]",
+                                                ].join(" ")}
+                                            >
+                                                {name}
+                                            </h2>
+                                            {done && hasImportedData && (
+                                                <span
+                                                    aria-label="Completed"
+                                                    className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[color:var(--wf-success)] text-white"
+                                                >
+                                                    <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
+                                                        <polyline points="20 6 9 17 4 12" />
+                                                    </svg>
+                                                </span>
+                                            )}
+                                        </div>
+                                        <div className="mt-1 inline-flex rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[10px] font-medium text-[color:var(--wf-text-muted)]">
+                                            {cat}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {desc && (
+                                    <p className="mt-2.5 text-xs leading-relaxed text-[color:var(--wf-text-muted)] line-clamp-3">
+                                        {desc}
+                                    </p>
                                 )}
 
-                                {/* Image — full width, square */}
-                                <div className={[
-                                    "w-full aspect-square flex items-center justify-center rounded-t-xl overflow-hidden bg-slate-800/40",
-                                    done ? "" : "opacity-60 grayscale"
-                                ].join(" ")}>
-                                    {imgUrl ? (
-                                        <img
-                                            src={imgUrl}
-                                            alt={name}
-                                            className="w-4/5 h-4/5 object-contain"
-                                        />
-                                    ) : (
-                                        <svg className="w-10 h-10 text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                                            <circle cx="12" cy="12" r="10" />
-                                            <polyline points="12 6 12 12 16 14" />
-                                        </svg>
-                                    )}
-                                </div>
-
-                                {/* Text content */}
-                                <div className="p-2 flex flex-col gap-1">
-                                    <div className={[
-                                        "text-[11px] font-semibold leading-tight",
-                                        done ? "text-green-300" : "text-slate-200"
-                                    ].join(" ")}>
-                                        {name}
+                                {/* Progress bar / counter */}
+                                {hasImportedData && (
+                                    <div className="mt-auto pt-3">
+                                        {done ? (
+                                            <div className="text-[11px] font-medium text-[color:var(--wf-success)]">
+                                                Completed
+                                            </div>
+                                        ) : hasRequired && progress !== undefined ? (
+                                            <div className="space-y-1">
+                                                <div className="flex items-center justify-between text-[11px] tabular-nums">
+                                                    <span className="font-mono text-[color:var(--wf-text-strong)]">
+                                                        {progress.toLocaleString()} / {c.requiredCount!.toLocaleString()}
+                                                    </span>
+                                                    <span className="text-[color:var(--wf-text-dim)]">{pct ?? 0}%</span>
+                                                </div>
+                                                <div className="h-1.5 w-full overflow-hidden rounded-full bg-[color:var(--wf-surface-strong)]">
+                                                    <div
+                                                        className="h-full rounded-full bg-[color:var(--wf-accent-primary)] transition-all"
+                                                        style={{ width: `${pct ?? 0}%` }}
+                                                    />
+                                                </div>
+                                            </div>
+                                        ) : (
+                                            <div className="flex items-center">
+                                                <InfoHint label="Numeric progress not provided by profile import">
+                                                    Numeric progress not provided by profile import
+                                                </InfoHint>
+                                            </div>
+                                        )}
                                     </div>
-                                    {desc && (
-                                        <div className="text-[10px] text-slate-400 leading-snug line-clamp-3">
-                                            {desc}
-                                        </div>
-                                    )}
-
-                                    {/* In-progress bar */}
-                                    {hasImportedData && hasRequired && !done && progress !== undefined && progress > 0 && (
-                                        <div className="mt-0.5">
-                                            <div className="w-full h-1 rounded-full bg-slate-700 overflow-hidden">
-                                                <div
-                                                    className="h-full rounded-full bg-blue-500"
-                                                    style={{ width: `${Math.min(100, (progress / c.requiredCount!) * 100)}%` }}
-                                                />
-                                            </div>
-                                            <div className="text-[9px] text-slate-500 font-mono mt-0.5">
-                                                {progress.toLocaleString()} / {c.requiredCount!.toLocaleString()}
-                                            </div>
-                                        </div>
-                                    )}
-                                    {hasImportedData && hasRequired && !done && progress === 0 && (
-                                        <div className="text-[9px] text-slate-600 font-mono">
-                                            0 / {c.requiredCount!.toLocaleString()}
-                                        </div>
-                                    )}
-                                    {hasImportedData && !done && (progress === undefined || !hasRequired) && (
-                                        <div className="mt-0.5 flex items-center">
-                                            <InfoHint label="Numeric progress not provided by profile import">
-                                                Numeric progress not provided by profile import
-                                            </InfoHint>
-                                        </div>
-                                    )}
-
-                                </div>
-                            </div>
+                                )}
+                            </article>
                         );
                     })}
                 </div>

@@ -55,27 +55,27 @@ export default function ReservesPanel() {
             <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                     <div className="text-lg font-semibold">Reserves</div>
-                    <div className="text-sm text-slate-400 mt-1">
+                    <div className="text-sm text-[color:var(--wf-text-muted)] mt-1">
                         Reserves are computed automatically from your current accessible progression requirements
                         (conservative, fail-closed). They are not edited manually.
                     </div>
                 </div>
             </div>
 
-            <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950/30 p-3">
+            <div className="mt-4 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3">
                 <div className="text-sm font-semibold">Quick "Would this spend be blocked?"</div>
 
                 {keys.length === 0 ? (
-                    <div className="mt-2 text-sm text-slate-400">
+                    <div className="mt-2 text-sm text-[color:var(--wf-text-muted)]">
                         No derived reserves yet. This is expected until syndicate next-rank requirements exist in state
                         and are accessible via your current prerequisites.
                     </div>
                 ) : (
                     <div className="mt-2 grid grid-cols-1 md:grid-cols-2 gap-2">
                         <div className="flex flex-col gap-1">
-                            <div className="text-xs text-slate-400">Item</div>
+                            <div className="text-xs text-[color:var(--wf-text-muted)]">Item</div>
                             <select
-                                className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-slate-100"
+                                className="rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-[color:var(--wf-text-strong)]"
                                 value={effectiveSpendKey}
                                 onChange={(e) => setSpendKey(e.target.value)}
                             >
@@ -83,9 +83,9 @@ export default function ReservesPanel() {
                             </select>
                         </div>
                         <div className="flex flex-col gap-1">
-                            <div className="text-xs text-slate-400">Spend amount</div>
+                            <div className="text-xs text-[color:var(--wf-text-muted)]">Spend amount</div>
                             <input
-                                className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-slate-100"
+                                className="rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-[color:var(--wf-text-strong)]"
                                 type="number"
                                 min={0}
                                 value={spendAmount}
@@ -113,11 +113,11 @@ export default function ReservesPanel() {
                 )}
             </div>
 
-            <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950/30 p-3">
+            <div className="mt-4 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3">
                 <div className="text-sm font-semibold">Derived Reserve Floors</div>
 
                 {derived.length === 0 ? (
-                    <div className="mt-2 text-sm text-slate-400">No derived reserve floors yet.</div>
+                    <div className="mt-2 text-sm text-[color:var(--wf-text-muted)]">No derived reserve floors yet.</div>
                 ) : (
                     <div className="mt-2 space-y-3">
                         {derived.map((r) => {
@@ -128,16 +128,16 @@ export default function ReservesPanel() {
                             const ok = have >= r.minKeep;
 
                             return (
-                                <div key={r.key} className="rounded-lg border border-slate-800 bg-slate-950/40 p-3">
+                                <div key={r.key} className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3">
                                     <div className="flex items-start justify-between gap-3">
                                         <div className="min-w-0">
                                             <div className="font-semibold break-words">{labelForKey(r.key)}</div>
-                                            <div className="text-xs text-slate-400 break-words mt-1">
+                                            <div className="text-xs text-[color:var(--wf-text-muted)] break-words mt-1">
                                                 Key: <span className="font-mono">{r.key}</span>
                                             </div>
                                         </div>
                                         <div className="text-right">
-                                            <div className="font-mono text-slate-100">
+                                            <div className="font-mono text-[color:var(--wf-text-strong)]">
                                                 {Number(have).toLocaleString()} / {Number(r.minKeep).toLocaleString()}
                                             </div>
                                             <div className={ok ? "text-emerald-300 text-sm" : "text-amber-300 text-sm"}>
@@ -146,9 +146,9 @@ export default function ReservesPanel() {
                                         </div>
                                     </div>
 
-                                    <div className="mt-3 text-sm text-slate-300">
+                                    <div className="mt-3 text-sm text-[color:var(--wf-text)]">
                                         Reserved for:
-                                        <ul className="mt-1 list-disc pl-5 space-y-1 text-slate-400">
+                                        <ul className="mt-1 list-disc pl-5 space-y-1 text-[color:var(--wf-text-muted)]">
                                             {[...(r.sources ?? [])]
                                                 .sort((a, b) => (b.amount ?? 0) - (a.amount ?? 0))
                                                 .map((s, idx) => (

@@ -499,14 +499,19 @@ async function run() {
       { mode: "Today", route: "Dashboard", heading: /Dashboard|Today/i, expectedHash: "#/dashboard" },
       { mode: "Today", route: "World State", heading: /World State/i, expectedHash: "#/world-state" },
       { mode: "Progression", route: "Goals", heading: /Goals/i, expectedHash: "#/goals" },
+      { mode: "Progression", route: "Prerequisites", heading: /Prerequisites/i, expectedHash: "#/prereqs" },
       { mode: "Progression", route: "Mastery", heading: /Mastery/i, expectedHash: "#/mastery" },
       { mode: "Progression", route: "Syndicates", heading: /Syndicates/i, expectedHash: "#/syndicates" },
       { mode: "Progression", route: "Challenges", heading: /Challenges/i },
       { mode: "Inventory & Catalog", route: "Inventory", heading: /Inventory/i },
       { mode: "Inventory & Catalog", route: "Mods", heading: /Mods/i },
       { mode: "Inventory & Catalog", route: "Arcanes", heading: /Arcanes/i },
+      { mode: "Inventory & Catalog", route: "Star Chart", heading: /Star Chart/i },
       { mode: "Farm & Plan", route: "Farming", heading: /Farming/i },
+      { mode: "Farm & Plan", route: "Relic Planner", heading: /Relic/i },
       { mode: "Farm & Plan", route: "Build Planner", heading: /Build Planner|Mod Builder/i },
+      { mode: "Progression", route: "Account Profile", heading: /Account profile/i },
+      { mode: "App & Data", route: "Import / Export", heading: /Imports/i },
       { mode: "App & Data", route: "Settings", heading: /Settings/i },
     ];
 
@@ -970,7 +975,159 @@ async function run() {
       });
     }
 
+    // Full 18-route Mobile Dark + Light 0px overflow sweep
+    const allHashes = [
+      "#/dashboard", "#/world-state", "#/goals", "#/farming", "#/star-chart",
+      "#/syndicates", "#/prereqs", "#/inventory", "#/mods", "#/arcanes",
+      "#/relic-planner", "#/mastery", "#/build-planner", "#/challenges", "#/account-profile",
+      "#/imports", "#/settings", "#/handbook",
+    ];
+    await recordCheck("mobile.full_18_route_dark_and_light_overflow", async () => {
+      const overflows = {};
+      for (const theme of ["dark", "light"]) {
+        await mobilePage.evaluate((t) => document.documentElement.classList.toggle("theme-light", t === "light"), theme);
+        for (const hash of allHashes) {
+          await mobilePage.evaluate((targetHash) => { window.location.hash = targetHash; }, hash);
+          await mobilePage.waitForSelector("main h1, main h2", { timeout: DEFAULT_TIMEOUT_MS });
+          await mobilePage.waitForTimeout(120);
+          const overflowX = await mobilePage.evaluate(() => Math.max(0, document.documentElement.scrollWidth - window.innerWidth));
+          overflows[`${theme}:${hash}`] = overflowX;
+          if (overflowX > 1) {
+            throw new Error(`Mobile ${theme} overflow on ${hash}: ${overflowX}px`);
+          }
+        }
+      }
+      await mobilePage.evaluate(() => document.documentElement.classList.remove("theme-light"));
+      return { checked: allHashes.length * 2, maxOverflow: Math.max(...Object.values(overflows)) };
+    });
+
     await mobileCtx.close();
+
+    // ── End-to-End Functional Assertions (Slices 1–5) ───────────────────────
+    const qaCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    await stubWorldStateEndpoint(qaCtx);
+    const qaPage = await qaCtx.newPage();
+    qaPage.setDefaultTimeout(DEFAULT_TIMEOUT_MS);
+    attachNetworkAndErrorListeners(qaPage, localOrigin);
+
+    try {
+      await recordCheck("qa.inventory_access_never_unknown_and_expanded_inspector", async () => {
+        await qaPage.goto(`${baseUrl}#/inventory`, { waitUntil: "domcontentloaded" });
+        await assertPageHealthy(qaPage, /Inventory/i);
+        const searchInput = qaPage.locator('input[aria-label="Search inventory items"]');
+        await searchInput.waitFor({ state: "visible", timeout: DEFAULT_TIMEOUT_MS });
+
+        const accessResults = {};
+        for (const name of ["Lavos", "Nova", "Braton Prime"]) {
+          await searchInput.fill(name);
+          await qaPage.waitForTimeout(250);
+          const rowBtn = qaPage.locator('button[title="Click for details"]').filter({ hasText: new RegExp(`^${escapeRegExp(name)}$`) }).first();
+          await rowBtn.waitFor({ state: "visible", timeout: 5_000 });
+          const rowText = await rowBtn.locator("xpath=ancestor::div[contains(@style,'grid-template-columns')]").textContent();
+          if (!rowText || /\bUnknown\b/.test(rowText)) {
+            throw new Error(`Expected ${name} Inventory Access not to be Unknown, got row: ${rowText}`);
+          }
+          accessResults[name] = rowText.includes("Available") ? "Available" : rowText.includes("Vaulted") ? "Vaulted" : "Resolved";
+          if (name === "Lavos") {
+            await rowBtn.click();
+            await qaPage.waitForFunction(
+              () => {
+                const aside = document.querySelector("aside #inventory-detail-title")?.closest("aside");
+                const text = aside?.textContent ?? "";
+                return text.includes("Foundry crafting") && text.includes("Crafted in Foundry — Blueprint acquisition:");
+              },
+              undefined,
+              { timeout: 10_000 },
+            );
+          }
+        }
+        return accessResults;
+      });
+
+      await recordCheck("qa.mods_and_arcanes_inline_inspector", async () => {
+        await qaPage.goto(`${baseUrl}#/mods`, { waitUntil: "domcontentloaded" });
+        await assertPageHealthy(qaPage, /Mods/i);
+        const modSearch = qaPage.locator('main input[placeholder*="Search"]').first();
+        await modSearch.waitFor({ state: "visible", timeout: 5_000 });
+        await modSearch.fill("Serration");
+        await qaPage.waitForTimeout(250);
+        await qaPage.locator("main [data-collection-scrollport]").getByText("Serration", { exact: true }).locator("visible=true").first().click();
+        await qaPage.waitForFunction(
+          () => {
+            const asides = Array.from(document.querySelectorAll("main aside"));
+            return asides.some((el) => (el.textContent ?? "").includes("Serration") && (el.textContent ?? "").includes("methods"));
+          },
+          undefined,
+          { timeout: 10_000 },
+        );
+
+        await qaPage.evaluate(() => { window.location.hash = "#/arcanes"; });
+        await assertPageHealthy(qaPage, /Arcanes/i);
+        const arcaneSearch = qaPage.locator('main input[placeholder*="Search"]').first();
+        await arcaneSearch.waitFor({ state: "visible", timeout: 5_000 });
+        await arcaneSearch.fill("Arcane Energize");
+        await qaPage.waitForTimeout(250);
+        await qaPage.locator("main [data-collection-scrollport]").getByText("Arcane Energize", { exact: true }).locator("visible=true").first().click();
+        await qaPage.waitForFunction(
+          () => {
+            const asides = Array.from(document.querySelectorAll("aside"));
+            return asides.some((el) => (el.textContent ?? "").includes("Arcane Energize") && (el.textContent ?? "").includes("methods"));
+          },
+          undefined,
+          { timeout: 10_000 },
+        );
+        return { modsInline: true, arcanesInline: true };
+      });
+
+      await recordCheck("qa.search_detail_blueprint_and_crafting", async () => {
+        const lavosHash = `#search-detail?kind=item&id=${encodeURIComponent("/Lotus/Powersuits/Alchemist/Alchemist")}`;
+        await qaPage.evaluate((h) => { window.location.hash = h; }, lavosHash);
+        await qaPage.waitForFunction(
+          () => {
+            const text = document.body.textContent ?? "";
+            return text.includes("Lavos") && text.includes("Foundry crafting") && text.includes("Crafted in Foundry — Blueprint acquisition:");
+          },
+          undefined,
+          { timeout: 10_000 },
+        );
+        await qaPage.keyboard.press("Escape");
+        return { lavosDossierVerified: true };
+      });
+
+      await recordCheck("qa.star_chart_canvas_controls", async () => {
+        await qaPage.goto(`${baseUrl}#/star-chart`, { waitUntil: "domcontentloaded" });
+        await assertPageHealthy(qaPage, /Star Chart/i);
+        const hasControls = await qaPage.evaluate(() => {
+          const text = document.querySelector("main")?.textContent ?? "";
+          return /Proxima/i.test(text) && /Normal/i.test(text) && /Steel Path/i.test(text);
+        });
+        if (!hasControls) {
+          throw new Error("Expected Proxima and Normal/Steel Path controls on Star Chart canvas");
+        }
+        return { canvasControls: true };
+      });
+
+      await recordCheck("qa.settings_confirm_modal_no_native_dialog", async () => {
+        let sawNativeDialog = false;
+        qaPage.on("dialog", async (dialog) => {
+          sawNativeDialog = true;
+          await dialog.dismiss();
+        });
+        await qaPage.goto(`${baseUrl}#/settings`, { waitUntil: "domcontentloaded" });
+        await assertPageHealthy(qaPage, /Settings/i);
+        await qaPage.getByRole("button", { name: /^Reset to Defaults$/ }).click();
+        const alertDialog = qaPage.locator('[role="alertdialog"]');
+        await alertDialog.waitFor({ state: "visible", timeout: 5_000 });
+        if (sawNativeDialog) {
+          throw new Error("Native window.confirm dialog fired instead of WorkspaceConfirmModal");
+        }
+        await alertDialog.getByRole("button", { name: /^Cancel$/ }).click();
+        await alertDialog.waitFor({ state: "detached", timeout: 5_000 });
+        return { alertDialogOpened: true, sawNativeDialog: false };
+      });
+    } finally {
+      await qaCtx.close();
+    }
 
     // ── Runtime Hygiene Assertions ──────────────────────────────────────────
     await recordCheck("hygiene.no_lean_bundle_and_no_errors", async () => {

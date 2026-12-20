@@ -7,19 +7,19 @@ export { type GroupedSourceEntry, type SourceFamily } from "./groupedSourceHelpe
 type SourceFamilyMeta = { label: string; pillActiveClassName: string; pillIdleClassName: string; accentClassName: string; emptyLabel: string };
 const FAMILY_ORDER: SourceFamily[] = ["all", "vendor", "mission", "cache", "relic", "enemy", "activity", "market", "quest", "crafting", "other"];
 const FAMILY_META: Record<SourceFamily, SourceFamilyMeta> = {
-    all: { label: "All", pillActiveClassName: "border-slate-300/70 bg-slate-100 text-slate-950 shadow-[0_8px_24px_rgba(226,232,240,0.18)]", pillIdleClassName: "border-slate-700/70 bg-slate-900/55 text-slate-300 hover:border-slate-500/70 hover:bg-slate-800/80", accentClassName: "from-slate-200/16 via-slate-200/6 to-transparent", emptyLabel: "sources" },
+    all: { label: "All", pillActiveClassName: "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]", pillIdleClassName: "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-accent)] hover:bg-[color:var(--wf-hover)]", accentClassName: "from-[color:var(--wf-surface-soft)] via-transparent to-transparent", emptyLabel: "sources" },
     vendor: { label: "Vendor", pillActiveClassName: "border-amber-300/70 bg-amber-100 text-amber-950 shadow-[0_10px_24px_rgba(251,191,36,0.18)]", pillIdleClassName: "border-amber-700/35 bg-amber-950/18 text-amber-200 hover:border-amber-500/50 hover:bg-amber-900/28", accentClassName: "from-amber-300/18 via-amber-200/6 to-transparent", emptyLabel: "vendor sources" },
     mission: { label: "Mission Reward", pillActiveClassName: "border-cyan-300/70 bg-cyan-100 text-cyan-950 shadow-[0_10px_24px_rgba(34,211,238,0.18)]", pillIdleClassName: "border-cyan-700/35 bg-cyan-950/18 text-cyan-200 hover:border-cyan-500/50 hover:bg-cyan-900/28", accentClassName: "from-cyan-300/18 via-cyan-200/6 to-transparent", emptyLabel: "mission rewards" },
     cache: { label: "Cache", pillActiveClassName: "border-teal-300/70 bg-teal-100 text-teal-950 shadow-[0_10px_24px_rgba(45,212,191,0.16)]", pillIdleClassName: "border-teal-700/35 bg-teal-950/18 text-teal-200 hover:border-teal-500/50 hover:bg-teal-900/28", accentClassName: "from-teal-300/18 via-teal-200/6 to-transparent", emptyLabel: "cache drops" },
     relic: { label: "Relic", pillActiveClassName: "border-violet-300/70 bg-violet-100 text-violet-950 shadow-[0_10px_24px_rgba(167,139,250,0.18)]", pillIdleClassName: "border-violet-700/35 bg-violet-950/18 text-violet-200 hover:border-violet-500/50 hover:bg-violet-900/28", accentClassName: "from-violet-300/18 via-violet-200/6 to-transparent", emptyLabel: "relic paths" },
-    enemy: { label: "Enemy", pillActiveClassName: "border-slate-300/70 bg-slate-200 text-slate-950 shadow-[0_10px_24px_rgba(148,163,184,0.18)]", pillIdleClassName: "border-slate-700/70 bg-slate-950/28 text-slate-200 hover:border-slate-500/70 hover:bg-slate-900/65", accentClassName: "from-slate-300/16 via-slate-300/6 to-transparent", emptyLabel: "enemy drops" },
+    enemy: { label: "Enemy", pillActiveClassName: "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]", pillIdleClassName: "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-strong)] hover:border-[color:var(--wf-border-accent)] hover:bg-[color:var(--wf-hover)]", accentClassName: "from-[color:var(--wf-surface-soft)] via-transparent to-transparent", emptyLabel: "enemy drops" },
     activity: { label: "Activity", pillActiveClassName: "border-lime-300/70 bg-lime-100 text-lime-950 shadow-[0_10px_24px_rgba(190,242,100,0.18)]", pillIdleClassName: "border-lime-700/35 bg-lime-950/18 text-lime-200 hover:border-lime-500/50 hover:bg-lime-900/28", accentClassName: "from-lime-300/18 via-lime-200/6 to-transparent", emptyLabel: "activity sources" },
     market: { label: "Market", pillActiveClassName: "border-fuchsia-300/70 bg-fuchsia-100 text-fuchsia-950 shadow-[0_10px_24px_rgba(244,114,182,0.16)]", pillIdleClassName: "border-fuchsia-700/35 bg-fuchsia-950/18 text-fuchsia-200 hover:border-fuchsia-500/50 hover:bg-fuchsia-900/28", accentClassName: "from-fuchsia-300/18 via-fuchsia-200/6 to-transparent", emptyLabel: "market sources" },
     quest: { label: "Quest", pillActiveClassName: "border-emerald-300/70 bg-emerald-100 text-emerald-950 shadow-[0_10px_24px_rgba(110,231,183,0.18)]", pillIdleClassName: "border-emerald-700/35 bg-emerald-950/18 text-emerald-200 hover:border-emerald-500/50 hover:bg-emerald-900/28", accentClassName: "from-emerald-300/18 via-emerald-200/6 to-transparent", emptyLabel: "quest sources" },
     crafting: { label: "Crafting", pillActiveClassName: "border-orange-300/70 bg-orange-100 text-orange-950 shadow-[0_10px_24px_rgba(253,186,116,0.18)]", pillIdleClassName: "border-orange-700/35 bg-orange-950/18 text-orange-200 hover:border-orange-500/50 hover:bg-orange-900/28", accentClassName: "from-orange-300/18 via-orange-200/6 to-transparent", emptyLabel: "crafting paths" },
-    other: { label: "Other", pillActiveClassName: "border-slate-300/70 bg-slate-100 text-slate-950 shadow-[0_10px_24px_rgba(148,163,184,0.16)]", pillIdleClassName: "border-slate-700/70 bg-slate-950/28 text-slate-300 hover:border-slate-500/70 hover:bg-slate-900/65", accentClassName: "from-slate-300/16 via-slate-300/6 to-transparent", emptyLabel: "other sources" },
+    other: { label: "Other", pillActiveClassName: "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]", pillIdleClassName: "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-accent)] hover:bg-[color:var(--wf-hover)]", accentClassName: "from-[color:var(--wf-surface-soft)] via-transparent to-transparent", emptyLabel: "other sources" },
 };
-const BADGE_TONE_CLASSNAMES: Record<import("./groupedSourceHelpers").SourceBadgeTone, string> = { neutral: "border-slate-700/70 bg-slate-900/75 text-slate-200", vendor: "border-amber-700/45 bg-amber-950/45 text-amber-200", mission: "border-cyan-700/45 bg-cyan-950/40 text-cyan-200", cache: "border-teal-700/45 bg-teal-950/40 text-teal-200", relic: "border-violet-700/45 bg-violet-950/40 text-violet-200", warning: "border-rose-700/45 bg-rose-950/40 text-rose-200", success: "border-emerald-700/45 bg-emerald-950/40 text-emerald-200" };
+const BADGE_TONE_CLASSNAMES: Record<import("./groupedSourceHelpers").SourceBadgeTone, string> = { neutral: "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text-strong)]", vendor: "border-amber-700/45 bg-amber-950/45 text-amber-200", mission: "border-cyan-700/45 bg-cyan-950/40 text-cyan-200", cache: "border-teal-700/45 bg-teal-950/40 text-teal-200", relic: "border-violet-700/45 bg-violet-950/40 text-violet-200", warning: "border-rose-700/45 bg-rose-950/40 text-rose-200", success: "border-emerald-700/45 bg-emerald-950/40 text-emerald-200" };
 function joinClasses(...parts: Array<string | false | null | undefined>) { return parts.filter(Boolean).join(" "); }
 
 export function GroupedSourceList(props: {
@@ -68,7 +68,7 @@ export function GroupedSourceList(props: {
     );
 
     if (dedupedEntries.length === 0) {
-        return <>{emptyState ?? <div className="text-sm text-slate-500">No source data available.</div>}</>;
+        return <>{emptyState ?? <div className="text-sm text-[color:var(--wf-text-dim)]">No source data available.</div>}</>;
     }
 
     const activeMeta = FAMILY_META[selectedFamily];
@@ -82,11 +82,11 @@ export function GroupedSourceList(props: {
             className={joinClasses(
                 compact
                     ? "overflow-hidden"
-                    : "overflow-hidden rounded-[26px] border border-slate-800/70 bg-[rgba(5,10,20,0.34)] backdrop-blur-sm",
+                    : "overflow-hidden rounded-[26px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] backdrop-blur-sm",
                 className,
             )}
         >
-            <div className={joinClasses(compact ? "pb-2" : "border-b border-slate-800/70 px-3 py-3 sm:px-4")}>
+            <div className={joinClasses(compact ? "pb-2" : "border-b border-[color:var(--wf-border-subtle)] px-3 py-3 sm:px-4")}>
                 <div className="flex flex-wrap items-center gap-2">
                     {availableFamilies.map((family) => {
                         const meta = FAMILY_META[family];
@@ -116,16 +116,15 @@ export function GroupedSourceList(props: {
                 {!compact ? <div className={joinClasses("absolute inset-x-0 top-0 h-16 bg-gradient-to-b", activeMeta.accentClassName)} /> : null}
                 <div className={joinClasses("relative", compact ? "px-2.5 py-1.5" : "px-3 py-2.5 sm:px-4")}>
                     <div className={joinClasses("flex items-center justify-between gap-3", compact ? "mb-1" : "mb-2")}>
-                        <div className={joinClasses("font-semibold uppercase tracking-[0.16em] text-slate-400", compact ? "text-[10px]" : "text-[11px]")}>
+                        <div className={joinClasses("font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-text-muted)]", compact ? "text-[10px]" : "text-[11px]")}>
                             {selectedFamily === "all" ? "Sources" : activeMeta.label}
                         </div>
-                        <div className={joinClasses("text-slate-500", compact ? "text-[10px]" : "text-[11px]")}>
+                        <div className={joinClasses("text-[color:var(--wf-text-dim)]", compact ? "text-[10px]" : "text-[11px]")}>
                             {visibleEntries.length}
                         </div>
                     </div>
-
                     {visibleEntries.length === 0 ? (
-                        <div className="rounded-2xl border border-dashed border-slate-700/70 bg-slate-950/35 px-4 py-6 text-sm text-slate-500">
+                        <div className="rounded-2xl border border-dashed border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-4 py-6 text-sm text-[color:var(--wf-text-dim)]">
                             No {activeMeta.emptyLabel} available.
                         </div>
                     ) : (
@@ -136,15 +135,15 @@ export function GroupedSourceList(props: {
                                         key={entry.id}
                                         className={joinClasses(
                                             compact
-                                                ? "border-b border-slate-800/70 py-2 last:border-b-0"
-                                                : "border-b border-slate-800/70 py-3.5 last:border-b-0",
+                                                ? "border-b border-[color:var(--wf-border-subtle)] py-2 last:border-b-0"
+                                                : "border-b border-[color:var(--wf-border-subtle)] py-3.5 last:border-b-0",
                                             rowPadding,
                                         )}
                                     >
                                         {compact ? (
                                             <div className="space-y-1.5">
                                                 {selectedFamily === "all" ? (
-                                                    <div className="mb-0.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+                                                    <div className="mb-0.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">
                                                         {FAMILY_META[entry.family].label}
                                                     </div>
                                                 ) : null}
@@ -155,19 +154,19 @@ export function GroupedSourceList(props: {
                                                             target="_blank"
                                                             rel="noopener noreferrer"
                                                             className={joinClasses(
-                                                                "block min-w-0 break-words font-medium leading-snug text-slate-100 transition-colors hover:text-cyan-200 hover:underline",
+                                                                "block min-w-0 break-words font-medium leading-snug text-[color:var(--wf-text-strong)] transition-colors hover:text-cyan-200 hover:underline",
                                                                 titleClassName,
                                                             )}
                                                         >
                                                             {entry.title}
                                                         </a>
                                                     ) : (
-                                                        <div className={joinClasses("min-w-0 break-words font-medium leading-snug text-slate-100", titleClassName)}>
+                                                        <div className={joinClasses("min-w-0 break-words font-medium leading-snug text-[color:var(--wf-text-strong)]", titleClassName)}>
                                                             {entry.title}
                                                         </div>
                                                     )}
                                                     {entry.subtitle ? (
-                                                        <div className="mt-0.5 leading-snug text-[11px] text-slate-500">
+                                                        <div className="mt-0.5 leading-snug text-[11px] text-[color:var(--wf-text-dim)]">
                                                             {entry.subtitle}
                                                         </div>
                                                     ) : null}
@@ -187,7 +186,7 @@ export function GroupedSourceList(props: {
                                                             </span>
                                                         ))}
                                                         {entry.meta ? (
-                                                            <span className="rounded-full border border-slate-700/60 bg-slate-900 px-1.5 py-0.5 font-mono text-[9px] text-slate-300">
+                                                            <span className="rounded-full border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-1.5 py-0.5 font-mono text-[9px] text-[color:var(--wf-text)]">
                                                                 {entry.meta}
                                                             </span>
                                                         ) : null}
@@ -198,7 +197,7 @@ export function GroupedSourceList(props: {
                                             <div className="flex flex-wrap items-start justify-between gap-3">
                                                 <div className="min-w-0 flex-1">
                                                     {selectedFamily === "all" ? (
-                                                        <div className="mb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+                                                        <div className="mb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">
                                                             {FAMILY_META[entry.family].label}
                                                         </div>
                                                     ) : null}
@@ -208,16 +207,16 @@ export function GroupedSourceList(props: {
                                                             target="_blank"
                                                             rel="noopener noreferrer"
                                                             className={joinClasses(
-                                                                "block min-w-0 font-medium text-slate-100 transition-colors hover:text-cyan-200 hover:underline",
+                                                                "block min-w-0 font-medium text-[color:var(--wf-text-strong)] transition-colors hover:text-cyan-200 hover:underline",
                                                                 titleClassName,
                                                             )}
                                                         >
                                                             {entry.title}
                                                         </a>
                                                     ) : (
-                                                        <div className={joinClasses("min-w-0 font-medium text-slate-100", titleClassName)}>{entry.title}</div>
+                                                        <div className={joinClasses("min-w-0 font-medium text-[color:var(--wf-text-strong)]", titleClassName)}>{entry.title}</div>
                                                     )}
-                                                    {entry.subtitle ? <div className={joinClasses("mt-1 max-w-[52ch] leading-relaxed text-slate-400", subtitleClassName)}>{entry.subtitle}</div> : null}
+                                                    {entry.subtitle ? <div className={joinClasses("mt-1 max-w-[52ch] leading-relaxed text-[color:var(--wf-text-muted)]", subtitleClassName)}>{entry.subtitle}</div> : null}
                                                 </div>
 
                                                 <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
@@ -234,7 +233,7 @@ export function GroupedSourceList(props: {
                                                         </span>
                                                     ))}
                                                     {entry.meta ? (
-                                                        <span className="rounded-full border border-slate-700/70 bg-slate-950/75 px-2 py-1 font-mono text-[10px] text-slate-300">
+                                                        <span className="rounded-full border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-2 py-1 font-mono text-[10px] text-[color:var(--wf-text)]">
                                                             {entry.meta}
                                                         </span>
                                                     ) : null}
@@ -245,11 +244,11 @@ export function GroupedSourceList(props: {
                                 ))}
                             </div>
                             {compact && visibleEntries.length > compactPreviewCount ? (
-                                <div className="border-t border-slate-800/70 pt-2">
+                                <div className="border-t border-[color:var(--wf-border-subtle)] pt-2">
                                     <button
                                         type="button"
                                         onClick={() => setCompactExpanded((value) => !value)}
-                                        className="inline-flex items-center rounded-full border border-slate-700/70 bg-slate-900/70 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-300 transition hover:border-slate-500/70 hover:bg-slate-800"
+                                        className="inline-flex items-center rounded-full border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[color:var(--wf-text)] transition hover:border-[color:var(--wf-border-accent)] hover:bg-[color:var(--wf-hover)]"
                                     >
                                         {compactExpanded
                                             ? "Show Less"

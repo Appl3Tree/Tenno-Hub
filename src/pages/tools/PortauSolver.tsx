@@ -171,14 +171,14 @@ function CardPicker(props: {
         >
             {props.value ? (
                 <>
-                    <span className="absolute left-1.5 top-1.5 text-sm font-black leading-none text-slate-900">{props.value}</span>
+                    <span className="absolute left-1.5 top-1.5 text-sm font-black leading-none text-[color:var(--wf-selection-text)]">{props.value}</span>
                     <span className={"portau-card-glyph " + accent} aria-hidden="true">✦</span>
-                    <span className="absolute bottom-1.5 right-1.5 rotate-180 text-sm font-black leading-none text-slate-900">{props.value}</span>
+                    <span className="absolute bottom-1.5 right-1.5 rotate-180 text-sm font-black leading-none text-[color:var(--wf-selection-text)]">{props.value}</span>
                     {props.canSelect ? <button type="button" className="portau-card-play-button" aria-label={"Select " + sideName + " card " + (props.index + 1) + " to play or discard"} title="Double-click to play on its matching rank. Jokers must be placed manually." aria-pressed={props.selected} onClick={props.onSelect} onDoubleClick={(event) => { event.preventDefault(); event.stopPropagation(); props.onPlayCard(); }} /> : null}
                     <span className="portau-card-edit-icon" aria-hidden="true">⌄</span>
                 </>
             ) : (
-                <span className="flex h-full flex-col items-center justify-center gap-0.5 text-slate-400" aria-hidden="true">
+                <span className="flex h-full flex-col items-center justify-center gap-0.5 text-[color:var(--wf-text-muted)]" aria-hidden="true">
                     <span className="text-xl leading-none">＋</span>
                     <span className="text-[7px] font-semibold uppercase tracking-[0.12em]">Add</span>
                 </span>
@@ -224,7 +224,7 @@ function ScoreControl(props: {
                 {isYou ? "P" : "H"}
             </div>
             <div className="min-w-0">
-                <div className="text-[9px] font-bold uppercase tracking-[0.18em] text-slate-300">{isYou ? "You" : "House"}</div>
+                <div className="text-[9px] font-bold uppercase tracking-[0.18em] text-[color:var(--wf-text)]">{isYou ? "You" : "House"}</div>
                 <label className="mt-0.5 flex items-center gap-1.5">
                     <span className="sr-only">{isYou ? "Your" : "House"} score</span>
                     <input
@@ -235,7 +235,7 @@ function ScoreControl(props: {
                         aria-label={isYou ? "Your score" : "House score"}
                         onChange={(event) => props.onChange(event.target.value)}
                     />
-                    <span className="text-[9px] uppercase tracking-wider text-slate-400">pts</span>
+                    <span className="text-[9px] uppercase tracking-wider text-[color:var(--wf-text-muted)]">pts</span>
                 </label>
             </div>
         </div>
@@ -303,7 +303,7 @@ function BoardTrack(props: {
             <div className="mb-2 flex items-center justify-between gap-3 px-1">
                 <div>
                     <h2 id="portau-table-title" className="text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-100">Table</h2>
-                    <p className="mt-0.5 text-[9px] text-slate-400">Select a card, tap a rank · S start · Y you · H House</p>
+                    <p className="mt-0.5 text-[9px] text-[color:var(--wf-text-muted)]">Select a card, tap a rank · S start · Y you · H House</p>
                 </div>
                 <div className="portau-table-status">
                     <span className="shrink-0 rounded-full border border-cyan-200/20 bg-cyan-300/10 px-2.5 py-1 text-[10px] font-semibold text-cyan-100">
@@ -425,7 +425,7 @@ function Recommendation(props: { evaluation: PortauActionEvaluation; evaluations
                     <button type="button" className="portau-hide-move-button" onClick={props.onHide}>Hide</button>
                 </div>
                 <h2 id="portau-recommendation-title" className="mt-1 text-xl font-bold leading-tight text-white sm:text-2xl">{actionTitle(props.evaluation.action)}</h2>
-                <p className="mt-1 text-xs text-slate-300">{actionDetail(props.evaluation.action)}</p>
+                <p className="mt-1 text-xs text-[color:var(--wf-text)]">{actionDetail(props.evaluation.action)}</p>
             </div>
             <div className="portau-win-chance" role="img" aria-label={"Estimated win chance " + percent + " percent"}>
                 <span className="text-2xl font-bold tabular-nums text-white">{percent}%</span>
@@ -440,16 +440,16 @@ function Recommendation(props: { evaluation: PortauActionEvaluation; evaluations
                     <div className="mt-2 divide-y divide-white/10">
                         {props.evaluations.slice(1, 5).map((evaluation) => (
                             <div key={actionKey(evaluation.action)} className="flex items-center justify-between gap-3 py-1.5 text-xs">
-                                <span className="min-w-0 text-slate-200">{actionTitle(evaluation.action)} <span className="text-slate-400">· {actionDetail(evaluation.action)}</span></span>
+                                <span className="min-w-0 text-[color:var(--wf-text-strong)]">{actionTitle(evaluation.action)} <span className="text-[color:var(--wf-text-muted)]">· {actionDetail(evaluation.action)}</span></span>
                                 <span className="shrink-0 font-semibold tabular-nums text-white">{Math.round(evaluation.winProbability * 100)}%</span>
                             </div>
                         ))}
                     </div>
-                    <p className="mt-2 text-[10px] leading-4 text-slate-300">{props.evaluation.samples} simulated continuations; House play is approximated.</p>
+                    <p className="mt-2 text-[10px] leading-4 text-[color:var(--wf-text)]">{props.evaluation.samples} simulated continuations; House play is approximated.</p>
                 </details>
             ) : <details className="portau-details sm:col-span-2">
                 <summary>How the estimate works</summary>
-                <p className="mt-2 text-[10px] leading-4 text-slate-300">{props.evaluation.samples} simulated continuations; House play is approximated.</p>
+                <p className="mt-2 text-[10px] leading-4 text-[color:var(--wf-text)]">{props.evaluation.samples} simulated continuations; House play is approximated.</p>
             </details>}
         </section>
     );
@@ -939,7 +939,7 @@ export default function PortauSolver() {
                 </button>
                 <div className="text-center">
                     <div className="text-[10px] font-semibold tracking-[0.34em] text-cyan-300">✦ &nbsp; PORTAU &nbsp; ✦</div>
-                    <h1 className="mt-1 text-[10px] font-medium text-slate-300">
+                    <h1 className="mt-1 text-[10px] font-medium text-[color:var(--wf-text)]">
                         {lastHouseAction || (practiceMode ? "Random practice" : isYourTurn ? "Find your best move" : "Record the House move")}
                     </h1>
                     <label className="portau-difficulty-control">
@@ -1088,7 +1088,7 @@ export default function PortauSolver() {
                                 <div>
                                     <div className="text-[9px] font-bold uppercase tracking-[0.2em] text-cyan-200">Find Move</div>
                                     <h2 className="mt-1 text-sm font-semibold leading-tight text-white">{movePanelMessage || (isAnalyzing ? "Finding a move…" : "Recommendation ready")}</h2>
-                                    <p className="mt-1 text-[10px] text-slate-300">Updates automatically when your position changes.</p>
+                                    <p className="mt-1 text-[10px] text-[color:var(--wf-text)]">Updates automatically when your position changes.</p>
                                 </div>
                                 <button type="button" className="portau-hide-move-button" onClick={() => setShowMovePanel(false)}>Hide</button>
                             </div>

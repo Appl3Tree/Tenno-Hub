@@ -587,7 +587,7 @@ function CraftingTreeNode(props: { node: CraftingNode; depth: number; onOpenDeta
                             <button
                                 type="button"
                                 onClick={() => props.onOpenDetail?.(props.node.catalogId)}
-                                className="text-left text-sm font-medium text-[color:var(--wf-accent-strong)] underline decoration-transparent underline-offset-4 transition hover:decoration-current"
+                                className="text-left text-sm font-medium text-[color:var(--wf-accent-primary)] underline decoration-transparent underline-offset-4 transition hover:decoration-current"
                             >
                                 {props.node.name}
                             </button>
@@ -614,12 +614,12 @@ function CraftingTreeNode(props: { node: CraftingNode; depth: number; onOpenDeta
                             {props.node.planned > 0 ? ` · Planned ${props.node.planned}` : ""}
                         </div>
                         <div
-                            className="flex items-center overflow-hidden rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface)]"
+                            className="flex items-center overflow-hidden rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)]"
                             onClick={(event) => event.stopPropagation()}
                         >
                             <button
                                 type="button"
-                                className="flex h-8 w-8 items-center justify-center text-base text-[color:var(--wf-text-dim)] transition hover:bg-white/5 hover:text-[color:var(--wf-text-strong)] disabled:cursor-not-allowed disabled:opacity-35"
+                                className="flex h-8 w-8 items-center justify-center text-base text-[color:var(--wf-text-dim)] transition hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] disabled:cursor-not-allowed disabled:opacity-35"
                                 onClick={() => setCount(props.node.catalogId, Math.max(0, props.node.inventoryQuantity - 1))}
                                 disabled={props.node.inventoryQuantity <= 0}
                                 aria-label={`Decrease owned ${props.node.name}`}
@@ -631,7 +631,7 @@ function CraftingTreeNode(props: { node: CraftingNode; depth: number; onOpenDeta
                             </div>
                             <button
                                 type="button"
-                                className="flex h-8 w-8 items-center justify-center text-base text-[color:var(--wf-text-dim)] transition hover:bg-white/5 hover:text-[color:var(--wf-text-strong)]"
+                                className="flex h-8 w-8 items-center justify-center text-base text-[color:var(--wf-text-dim)] transition hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]"
                                 onClick={() => setCount(props.node.catalogId, props.node.inventoryQuantity + 1)}
                                 aria-label={`Increase owned ${props.node.name}`}
                             >
@@ -686,10 +686,10 @@ function StepperControl(props: StepperControlProps) {
                     <div className="text-[11px] uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">{props.label}</div>
                     {props.hint ? <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">{props.hint}</div> : null}
                 </div>
-                <div className="flex items-center overflow-hidden rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface)]">
+                <div className="flex items-center overflow-hidden rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)]">
                     <button
                         type="button"
-                        className="flex h-10 w-10 items-center justify-center text-lg text-[color:var(--wf-text-dim)] transition hover:bg-white/5 hover:text-[color:var(--wf-text-strong)] disabled:cursor-not-allowed disabled:opacity-35"
+                        className="flex h-10 w-10 items-center justify-center text-lg text-[color:var(--wf-text-dim)] transition hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] disabled:cursor-not-allowed disabled:opacity-35"
                         onClick={props.onDecrease}
                         disabled={props.decreaseDisabled}
                     >
@@ -700,7 +700,7 @@ function StepperControl(props: StepperControlProps) {
                     </div>
                     <button
                         type="button"
-                        className="flex h-10 w-10 items-center justify-center text-lg text-[color:var(--wf-text-dim)] transition hover:bg-white/5 hover:text-[color:var(--wf-text-strong)] disabled:cursor-not-allowed disabled:opacity-35"
+                        className="flex h-10 w-10 items-center justify-center text-lg text-[color:var(--wf-text-dim)] transition hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] disabled:cursor-not-allowed disabled:opacity-35"
                         onClick={props.onIncrease}
                         disabled={props.increaseDisabled}
                     >
@@ -1098,422 +1098,429 @@ export default function SearchDetail(props: {
                 {descriptionNode}
             </div>
 
-            {isAppliedEffect ? <div className="px-1 text-sm text-[color:var(--wf-text-muted)]">
-                This reward applies a timed booster effect. Its duration is shown with each acquisition method.
-            </div> : <WorkspaceSection
-                title="Collection"
-        subtitle={detailRef.kind === "arcane" ? "Track the highest owned arcane rank directly from the inspector." : detailRef.kind === "mod" ? "Record how many copies you own at each mod rank." : "Update owned state and collection progress without leaving the panel."}
-            >
-                {detailRef.kind === "arcane" ? (
-                    <div className="space-y-4">
-                        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-4">
-                            <div>
-                                <div className="text-[11px] uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">Ownership</div>
-                                <div className="mt-2 text-lg font-medium text-[color:var(--wf-text-strong)]">{isOwned ? "Owned" : "Not owned"}</div>
-                                <div className="mt-1 text-sm text-[color:var(--wf-text-muted)]">
-                                    {highestOwnedArcaneRank === null ? "No owned rank tracked yet." : exactArcaneSummary || `Highest owned rank: R${highestOwnedArcaneRank}`}
-                                </div>
-                            </div>
-                            {isOwned ? (
-                                <WorkspaceAction onClick={() => clearDetailAndGo("arcanes")}>Open in Arcanes</WorkspaceAction>
-                            ) : (
-                                <WorkspaceAction onClick={toggleOwnedState}>Mark Owned at Rank 0</WorkspaceAction>
-                            )}
-                        </div>
-                        <div className="flex items-center gap-1.5 overflow-x-auto pr-1">
-                            {Array.from({ length: maxRank + 1 }, (_, rank) => {
-                                const countAtRank = Math.max(0, Math.floor(Number(displayArcaneRankCounts[String(rank)] ?? 0) || 0));
-                                const isSelected = countAtRank > 0 || (highestOwnedArcaneRank === rank && Object.keys(displayArcaneRankCounts).length === 0);
-                                return (
-                                    <button
-                                        key={rank}
-                                        className={[
-                                            "w-[68px] shrink-0 rounded-xl border px-2 py-2 text-[11px] font-semibold transition-colors",
-                                            isSelected
-                                                ? "border-emerald-700/60 bg-emerald-950/35 text-emerald-200"
-                                                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)]",
-                                        ].join(" ")}
-                                        onClick={() => {
-                                            const nextCounts: Record<string, number> = { ...displayArcaneRankCounts };
-                                            if (isSelected) delete nextCounts[String(rank)];
-                                            else nextCounts[String(rank)] = 1;
-                                            setArcaneRankInventory(detailRef.id, nextCounts, unknownArcaneCount);
-                                        }}
-                                    >
-                                        <span className="block text-[10px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">
-                                            R{rank}{countAtRank > 1 ? ` ×${countAtRank}` : ""}
-                                        </span>
-                                    </button>
-                                );
-                            })}
-                            <button
-                                className="shrink-0 rounded-xl border border-[color:var(--wf-border-subtle)] bg-transparent px-3 py-2 text-[11px] font-semibold text-[color:var(--wf-text-dim)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)]"
-                                onClick={() => setArcaneRankInventory(detailRef.id, {}, 0)}
-                            >
-                                Clear
-                            </button>
-                        </div>
-                    </div>
-                ) : (
-                    <div className="grid gap-3 lg:grid-cols-2">
-                        <StepperControl
-                            label="Owned Copies"
-                            value={ownedCount}
-                            hint={detailRef.kind === "mod" ? "Collection count for this mod" : "Collection count for this item"}
-                            onDecrease={() => {
-                                if (!countKey) return;
-                                const nextCount = Math.max(0, ownedCount - 1);
-                                if (detailRef.kind === "mod") setModCount(detailRef.id, nextCount, ownedRank ?? maxRank);
-                                else setCount(countKey, nextCount);
-                            }}
-                            onIncrease={() => {
-                                if (!countKey) return;
-                                const wasUnowned = ownedCount <= 0;
-                                if (detailRef.kind === "mod") setModCount(detailRef.id, ownedCount + 1, wasUnowned ? maxRank : ownedRank ?? maxRank);
-                                else setCount(countKey, ownedCount + 1);
-                            }}
-                            decreaseDisabled={ownedCount <= 0}
-                        />
-                        {detailRef.kind === "mod" ? (
-                            <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-4">
-                                <div className="text-[11px] uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">Owned rank inventory</div>
-                                <div className="mt-2">
-                                    <ModRankInventoryEditor
-                                        maxRank={maxRank}
-                                        rankCounts={modRankInventory?.rankCounts ?? {}}
-                                        unknownCount={modRankInventory?.unknownCount ?? 0}
-                                        totalCount={ownedCount}
-                                        onChange={(nextRanks, nextUnknown) => setModRankInventory(detailRef.id, nextRanks, nextUnknown)}
-                                    />
-                                </div>
-                                <div className="mt-2 text-xs leading-5 text-[color:var(--wf-text-muted)]">Build Planner uses recorded ranks; assign unranked copies before building.</div>
-                            </div>
-                        ) : (
-                            <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-4">
-                                <div className="text-[11px] uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">Ownership</div>
-                                <div className="mt-2 text-lg font-medium text-[color:var(--wf-text-strong)]">{isOwned ? "Owned" : "Not owned"}</div>
-                                <div className="mt-1 text-sm leading-6 text-[color:var(--wf-text-muted)]">
-                                    Use the counter to reflect how many copies you currently have in inventory.
-                                </div>
-                            </div>
-                        )}
-                    </div>
-                )}
-            </WorkspaceSection>}
-
-            <div className="grid gap-4 xl:grid-cols-[1.35fr_0.65fr]">
-                <WorkspaceSection
-                    title="Overview"
-                    subtitle="Reference details at a glance."
-                >
-                    <div className="grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(280px,0.9fr)]">
-                        <div className="overflow-hidden rounded-[28px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)]">
-                            {isBlueprint ? (
-                                <div className="relative flex min-h-[280px] items-center justify-center overflow-hidden px-6 py-8">
-                                    <img
-                                        src={blueprintTemplateUrl}
-                                        alt="Blueprint template"
-                                        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-95"
-                                        loading="lazy"
-                                    />
-                                <div className="pointer-events-none absolute inset-0 bg-[color:var(--wf-hover)]" />
-                                    {blueprintOverlayUrl ? (
+            <div className={mode === "panel" ? "space-y-4" : "space-y-4 lg:grid lg:grid-cols-[380px_minmax(0,1fr)] lg:items-start lg:gap-5 lg:space-y-0"}>
+                {/* Left sticky column: Hero artwork/metadata, ownership/mastery/goal controls, key effects, and base stats */}
+                <div className={mode === "panel" ? "space-y-4 min-w-0" : "space-y-4 min-w-0 lg:sticky lg:top-3"}>
+                    <WorkspaceSection
+                        title="Overview"
+                        subtitle="Reference details at a glance."
+                    >
+                        <div className="space-y-4">
+                            <div className="overflow-hidden rounded-[24px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)]">
+                                {isBlueprint ? (
+                                    <div className="relative flex min-h-[220px] items-center justify-center overflow-hidden px-5 py-6">
                                         <img
-                                            src={blueprintOverlayUrl}
-                                            alt={entity.name}
-                                            className="relative z-[1] h-full max-h-[220px] w-full max-w-[320px] object-contain drop-shadow-[0_22px_36px_rgba(2,6,23,0.55)]"
+                                            src={blueprintTemplateUrl}
+                                            alt="Blueprint template"
+                                            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-95"
                                             loading="lazy"
                                         />
+                                        <div className="pointer-events-none absolute inset-0 bg-[color:var(--wf-hover)]" />
+                                        {blueprintOverlayUrl ? (
+                                            <img
+                                                src={blueprintOverlayUrl}
+                                                alt={entity.name}
+                                                className="relative z-[1] h-full max-h-[190px] w-full max-w-[280px] object-contain drop-shadow-[0_22px_36px_rgba(2,6,23,0.55)]"
+                                                loading="lazy"
+                                            />
+                                        ) : (
+                                            <div className="relative z-[1] rounded-full border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-4 py-2 text-xs font-medium uppercase tracking-[0.18em] text-[color:var(--wf-text-strong)]">
+                                                Blueprint
+                                            </div>
+                                        )}
+                                    </div>
+                                ) : imageUrl ? (
+                                    <img
+                                        src={imageUrl}
+                                        alt={entity.name}
+                                        className="h-full min-h-[220px] max-h-[260px] w-full object-contain p-5"
+                                        loading="lazy"
+                                    />
+                                ) : (
+                                    <div className="flex min-h-[200px] items-center justify-center bg-[color:var(--wf-surface-2)] px-6 text-center text-sm text-[color:var(--wf-text-dim)]">
+                                        No artwork available for this entry.
+                                    </div>
+                                )}
+                            </div>
+
+                            <div className="grid grid-cols-2 gap-2.5">
+                                {overviewStats.map((item) => (
+                                    <div key={item.label} className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3.5 py-3">
+                                        <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">{item.label}</div>
+                                        <div className="mt-1.5 text-base font-medium leading-tight text-[color:var(--wf-text-strong)]">{item.value}</div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </WorkspaceSection>
+
+                    {isAppliedEffect ? (
+                        <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3 text-sm text-[color:var(--wf-text-muted)]">
+                            This reward applies a timed booster effect. Its duration is shown with each acquisition method.
+                        </div>
+                    ) : (
+                        <WorkspaceSection
+                            title="Collection"
+                            subtitle={detailRef.kind === "arcane" ? "Track the highest owned arcane rank directly from the inspector." : detailRef.kind === "mod" ? "Record how many copies you own at each mod rank." : "Update owned state and collection progress without leaving the panel."}
+                        >
+                            {detailRef.kind === "arcane" ? (
+                                <div className="space-y-4">
+                                    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-4">
+                                        <div>
+                                            <div className="text-[11px] uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">Ownership</div>
+                                            <div className="mt-2 text-lg font-medium text-[color:var(--wf-text-strong)]">{isOwned ? "Owned" : "Not owned"}</div>
+                                            <div className="mt-1 text-sm text-[color:var(--wf-text-muted)]">
+                                                {highestOwnedArcaneRank === null ? "No owned rank tracked yet." : exactArcaneSummary || `Highest owned rank: R${highestOwnedArcaneRank}`}
+                                            </div>
+                                        </div>
+                                        {isOwned ? (
+                                            <WorkspaceAction onClick={() => clearDetailAndGo("arcanes")}>Open in Arcanes</WorkspaceAction>
+                                        ) : (
+                                            <WorkspaceAction onClick={toggleOwnedState}>Mark Owned at Rank 0</WorkspaceAction>
+                                        )}
+                                    </div>
+                                    <div className="flex items-center gap-1.5 overflow-x-auto pr-1">
+                                        {Array.from({ length: maxRank + 1 }, (_, rank) => {
+                                            const countAtRank = Math.max(0, Math.floor(Number(displayArcaneRankCounts[String(rank)] ?? 0) || 0));
+                                            const isSelected = countAtRank > 0 || (highestOwnedArcaneRank === rank && Object.keys(displayArcaneRankCounts).length === 0);
+                                            return (
+                                                <button
+                                                    key={rank}
+                                                    className={[
+                                                        "w-[68px] shrink-0 rounded-xl border px-2 py-2 text-[11px] font-semibold transition-colors",
+                                                        isSelected
+                                                            ? "border-[color:var(--wf-success)]/50 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
+                                                            : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)]",
+                                                    ].join(" ")}
+                                                    onClick={() => {
+                                                        const nextCounts: Record<string, number> = { ...displayArcaneRankCounts };
+                                                        if (isSelected) delete nextCounts[String(rank)];
+                                                        else nextCounts[String(rank)] = 1;
+                                                        setArcaneRankInventory(detailRef.id, nextCounts, unknownArcaneCount);
+                                                    }}
+                                                >
+                                                    <span className="block text-[10px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">
+                                                        R{rank}{countAtRank > 1 ? ` ×${countAtRank}` : ""}
+                                                    </span>
+                                                </button>
+                                            );
+                                        })}
+                                        <button
+                                            className="shrink-0 rounded-xl border border-[color:var(--wf-border-subtle)] bg-transparent px-3 py-2 text-[11px] font-semibold text-[color:var(--wf-text-dim)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)]"
+                                            onClick={() => setArcaneRankInventory(detailRef.id, {}, 0)}
+                                        >
+                                            Clear
+                                        </button>
+                                    </div>
+                                </div>
+                            ) : (
+                                <div className="grid gap-3">
+                                    <StepperControl
+                                        label="Owned Copies"
+                                        value={ownedCount}
+                                        hint={detailRef.kind === "mod" ? "Collection count for this mod" : "Collection count for this item"}
+                                        onDecrease={() => {
+                                            if (!countKey) return;
+                                            const nextCount = Math.max(0, ownedCount - 1);
+                                            if (detailRef.kind === "mod") setModCount(detailRef.id, nextCount, ownedRank ?? maxRank);
+                                            else setCount(countKey, nextCount);
+                                        }}
+                                        onIncrease={() => {
+                                            if (!countKey) return;
+                                            const wasUnowned = ownedCount <= 0;
+                                            if (detailRef.kind === "mod") setModCount(detailRef.id, ownedCount + 1, wasUnowned ? maxRank : ownedRank ?? maxRank);
+                                            else setCount(countKey, ownedCount + 1);
+                                        }}
+                                        decreaseDisabled={ownedCount <= 0}
+                                    />
+                                    {detailRef.kind === "mod" ? (
+                                        <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-4">
+                                            <div className="text-[11px] uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">Owned rank inventory</div>
+                                            <div className="mt-2">
+                                                <ModRankInventoryEditor
+                                                    maxRank={maxRank}
+                                                    rankCounts={modRankInventory?.rankCounts ?? {}}
+                                                    unknownCount={modRankInventory?.unknownCount ?? 0}
+                                                    totalCount={ownedCount}
+                                                    onChange={(nextRanks, nextUnknown) => setModRankInventory(detailRef.id, nextRanks, nextUnknown)}
+                                                />
+                                            </div>
+                                            <div className="mt-2 text-xs leading-5 text-[color:var(--wf-text-muted)]">Build Planner uses recorded ranks; assign unranked copies before building.</div>
+                                        </div>
                                     ) : (
-                                        <div className="relative z-[1] rounded-full border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-4 py-2 text-xs font-medium uppercase tracking-[0.18em] text-[color:var(--wf-text-strong)]">
-                                            Blueprint
+                                        <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-4">
+                                            <div className="text-[11px] uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">Ownership</div>
+                                            <div className="mt-2 text-lg font-medium text-[color:var(--wf-text-strong)]">{isOwned ? "Owned" : "Not owned"}</div>
+                                            <div className="mt-1 text-sm leading-6 text-[color:var(--wf-text-muted)]">
+                                                Use the counter to reflect how many copies you currently have in inventory.
+                                            </div>
                                         </div>
                                     )}
                                 </div>
-                            ) : imageUrl ? (
-                                <img
-                                    src={imageUrl}
-                                    alt={entity.name}
-                                    className="h-full min-h-[280px] w-full object-contain p-6"
-                                    loading="lazy"
-                                />
-                            ) : (
-                                <div className="flex min-h-[280px] items-center justify-center bg-[color:var(--wf-surface-2)] px-6 text-center text-sm text-[color:var(--wf-text-dim)]">
-                                    No artwork available for this entry.
-                                </div>
                             )}
-                        </div>
+                        </WorkspaceSection>
+                    )}
 
-                        <div className="grid gap-3 sm:grid-cols-2">
-                            {overviewStats.map((item) => (
-                                <div key={item.label} className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-4">
-                                    <div className="text-[11px] uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">{item.label}</div>
-                                    <div className="mt-2 text-lg font-medium leading-tight text-[color:var(--wf-text-strong)]">{item.value}</div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </WorkspaceSection>
-
-                <WorkspaceSection
-                    title="Actions"
-                    subtitle="Jump to related tools."
-                >
-                    <div className="grid gap-3">
-                        {!isAppliedEffect && <>
-                            <WorkspaceAction onClick={() => clearDetailAndGo("inventory")} className="justify-start">
-                                Open Inventory Workspace
-                            </WorkspaceAction>
-                            <WorkspaceAction onClick={() => clearDetailAndGo(weapon ? "mods" : detailRef.kind === "arcane" ? "arcanes" : "mods")} className="justify-start">
-                                {weapon ? "Open Mod Builder Workspace" : detailRef.kind === "arcane" ? "Open Arcanes Workspace" : "Open Mods Workspace"}
-                            </WorkspaceAction>
-                        </>}
-                        <WorkspaceAction
-                            onClick={copyDetailLink}
-                            className="justify-start"
-                        >
-                            {copiedLink ? "Link Copied!" : "Copy Deep Link"}
-                        </WorkspaceAction>
-                        <div className="rounded-2xl border border-dashed border-[color:var(--wf-border-subtle)] px-4 py-3 text-sm leading-relaxed text-[color:var(--wf-text-muted)]">
-                            Browse related builds, drops, and mods.
-                        </div>
-                    </div>
-                </WorkspaceSection>
-            </div>
-
-            {stats.length > 0 ? (
-                <WorkspaceSection title="Key Effects" subtitle="Highest-rank effect lines at a glance.">
-                    <div className="grid gap-2 md:grid-cols-2">
-                        {stats.map((line) => (
-                            <div
-                                key={line}
-                                className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3 text-sm leading-6 text-[color:var(--wf-text)]"
+                    <WorkspaceSection
+                        title="Actions"
+                        subtitle="Jump to related tools."
+                    >
+                        <div className="grid gap-2.5">
+                            {!isAppliedEffect && <>
+                                <WorkspaceAction onClick={() => clearDetailAndGo("inventory")} className="justify-start">
+                                    Open Inventory Workspace
+                                </WorkspaceAction>
+                                <WorkspaceAction onClick={() => clearDetailAndGo(weapon ? "mods" : detailRef.kind === "arcane" ? "arcanes" : "mods")} className="justify-start">
+                                    {weapon ? "Open Mod Builder Workspace" : detailRef.kind === "arcane" ? "Open Arcanes Workspace" : "Open Mods Workspace"}
+                                </WorkspaceAction>
+                            </>}
+                            <WorkspaceAction
+                                onClick={copyDetailLink}
+                                className="justify-start"
                             >
-                                {renderCodexText(line)}
-                            </div>
-                        ))}
-                    </div>
-                </WorkspaceSection>
-            ) : null}
-
-            {weapon ? (
-                <>
-                    <WorkspaceSection title="Weapon Stats" subtitle="Full base weapon profile from the normalized weapon catalog.">
-                        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-                            {weaponStats.map((item) => (
-                                <div key={item.label} className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-4">
-                                    <div className="text-[11px] uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">{item.label}</div>
-                                    <div className="mt-2 text-lg font-medium leading-tight text-[color:var(--wf-text-strong)]">{item.value}</div>
-                                    {item.hint ? <div className="mt-1 text-sm text-[color:var(--wf-text-muted)]">{item.hint}</div> : null}
-                                </div>
-                            ))}
+                                {copiedLink ? "Link Copied!" : "Copy Deep Link"}
+                            </WorkspaceAction>
                         </div>
                     </WorkspaceSection>
 
-                    <WorkspaceSection title="Damage Breakdown" subtitle={`Base damage split across all active types (${formatDecimal(weapon.damage.total, 2)} total).`}>
-                        <div className="space-y-3">
-                            {weaponDamageRows.map((row) => (
-                                <div key={row.label} className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-4">
-                                    <div className="flex flex-wrap items-center justify-between gap-3">
-                                        <div>
-                                            <div className="text-[11px] uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">{row.label}</div>
-                                            <div className="mt-2 text-lg font-medium text-[color:var(--wf-text-strong)]">{formatDecimal(row.value, 2)}</div>
-                                        </div>
-                                        <div className="min-w-[140px] text-right">
-                                            <div className="text-sm font-medium text-[color:var(--wf-text-strong)]">{formatCompactPercent(row.share, 1)}</div>
-                                            <div className="mt-2 h-2 overflow-hidden rounded-full bg-black/20">
-                                                <div
-                                                    className="h-full rounded-full bg-[color:var(--wf-accent-strong)]"
-                                                    style={{ width: `${Math.max(4, Math.min(100, row.share * 100))}%` }}
-                                                />
-                                            </div>
-                                        </div>
+                    {stats.length > 0 ? (
+                        <WorkspaceSection title="Key Effects" subtitle="Highest-rank effect lines at a glance.">
+                            <div className="grid gap-2">
+                                {stats.map((line) => (
+                                    <div
+                                        key={line}
+                                        className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3 text-sm leading-6 text-[color:var(--wf-text)]"
+                                    >
+                                        {renderCodexText(line)}
                                     </div>
-                                </div>
-                            ))}
-                        </div>
-                    </WorkspaceSection>
-
-                    {weapon.attacks.length > 0 ? (
-                        <WorkspaceSection title="Attack Profiles" subtitle="Named attacks available on this weapon and their individual stats.">
-                            <div className="grid gap-4 xl:grid-cols-2">
-                                {weapon.attacks.map((attack) => {
-                                    const attackDamageRows = getWeaponDamageRows(attack.damage);
-                                    return (
-                                        <div key={attack.name} className="rounded-[28px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-5 py-5">
-                                            <div className="flex items-start justify-between gap-4">
-                                                <div>
-                                                    <div className="text-[11px] uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">Attack</div>
-                                                    <div className="mt-2 text-xl font-semibold text-[color:var(--wf-text-strong)]">{attack.name}</div>
-                                                </div>
-                                                <div className="rounded-full border border-[color:var(--wf-border-subtle)] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[color:var(--wf-text-dim)]">
-                                                    {formatDecimal(attack.damageTotal, 2)} dmg
-                                                </div>
-                                            </div>
-                                            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                                                {getAttackStatRows(attack).map((item) => (
-                                                    <div key={`${attack.name}-${item.label}`} className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface)] px-4 py-3">
-                                                        <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">{item.label}</div>
-                                                        <div className="mt-2 text-base font-medium text-[color:var(--wf-text-strong)]">{item.value}</div>
-                                                    </div>
-                                                ))}
-                                            </div>
-                                            {attackDamageRows.length > 0 ? (
-                                                <div className="mt-4 space-y-2">
-                                                    {attackDamageRows.map((row) => (
-                                                        <div key={`${attack.name}-${row.label}`} className="flex items-center justify-between gap-4 rounded-2xl border border-[color:var(--wf-border-subtle)] px-4 py-3 text-sm">
-                                                            <div className="text-[color:var(--wf-text-strong)]">{row.label}</div>
-                                                            <div className="text-right text-[color:var(--wf-text-muted)]">
-                                                                {formatDecimal(row.value, 2)} · {formatCompactPercent(row.share, 1)}
-                                                            </div>
-                                                        </div>
-                                                    ))}
-                                                </div>
-                                            ) : null}
-                                        </div>
-                                    );
-                                })}
+                                ))}
                             </div>
                         </WorkspaceSection>
                     ) : null}
-                </>
-            ) : null}
 
-            {catalogId ? (
-                <WorkspaceSection title="Acquisition" subtitle={isAppliedEffect
-                    ? "Inspect the sources and durations of this booster effect."
-                    : adversaryWrapper
-                        ? `Internal Foundry wrapper for built weapon ${adversaryWrapper.weaponName}.`
-                        : "Inspect methods, requirements, and source evidence for this exact item."}>
-                    {adversaryWrapper ? (
-                        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3 text-xs text-[color:var(--wf-text-muted)]">
-                            <span>{adversaryWrapper.rationale}</span>
-                            <button
-                                type="button"
-                                onClick={() => openCatalogDetail(adversaryWrapper.parentWeaponId)}
-                                className="shrink-0 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface)] px-3 py-1.5 font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]"
-                            >
-                                View {adversaryWrapper.weaponName} →
-                            </button>
-                        </div>
-                    ) : null}
-                    <ItemAcquisitionMethods key={catalogId} catalogId={catalogId} />
-                </WorkspaceSection>
-            ) : sourceEntries.length > 0 ? (
-                <WorkspaceSection title="Drop locations" subtitle="Where to find this item.">
-                    <GroupedSourceList entries={sourceEntries} />
-                </WorkspaceSection>
-            ) : null}
+                    {weapon ? (
+                        <>
+                            <WorkspaceSection title="Weapon Stats" subtitle="Full base weapon profile from the normalized weapon catalog.">
+                                <div className="grid grid-cols-2 gap-2.5">
+                                    {weaponStats.map((item) => (
+                                        <div key={item.label} className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3.5 py-3">
+                                            <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">{item.label}</div>
+                                            <div className="mt-1.5 text-base font-medium leading-tight text-[color:var(--wf-text-strong)]">{item.value}</div>
+                                            {item.hint ? <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">{item.hint}</div> : null}
+                                        </div>
+                                    ))}
+                                </div>
+                            </WorkspaceSection>
 
-            {craftingTree.length > 0 ? (
-                <WorkspaceSection title="Crafting Tree" subtitle="Build path and component requirements for this crafted item.">
-                    <CraftingTreeList nodes={craftingTree} onOpenDetail={openCatalogDetail} />
-                </WorkspaceSection>
-            ) : null}
+                            <WorkspaceSection title="Damage Breakdown" subtitle={`Base damage split across all active types (${formatDecimal(weapon.damage.total, 2)} total).`}>
+                                <div className="space-y-2.5">
+                                    {weaponDamageRows.map((row) => (
+                                        <div key={row.label} className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3">
+                                            <div className="flex flex-wrap items-center justify-between gap-3">
+                                                <div>
+                                                    <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">{row.label}</div>
+                                                    <div className="mt-1 text-base font-medium text-[color:var(--wf-text-strong)]">{formatDecimal(row.value, 2)}</div>
+                                                </div>
+                                                <div className="min-w-[120px] text-right">
+                                                    <div className="text-sm font-medium text-[color:var(--wf-text-strong)]">{formatCompactPercent(row.share, 1)}</div>
+                                                    <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-[color:var(--wf-surface-2)]">
+                                                        <div
+                                                            className="h-full rounded-full bg-[color:var(--wf-accent-primary)]"
+                                                            style={{ width: `${Math.max(4, Math.min(100, row.share * 100))}%` }}
+                                                        />
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </WorkspaceSection>
 
-            {activeRequirement ? (
-                <WorkspaceSection
-                    title="Active Goal Demand"
-                    subtitle="Tracked in your active goals."
-                >
-                    <div className="rounded-2xl border border-cyan-800/40 bg-cyan-950/15 px-4 py-3 text-sm text-[color:var(--wf-text-muted)]">
-                        <div className="font-medium text-[color:var(--wf-text-strong)]">
-                            {activeRequirement.need.totalDemand} needed · {activeRequirement.need.ownedAllocated} owned and allocated
-                            {activeRequirement.need.pending > 0 ? ` · ${activeRequirement.need.pending} pending` : ""}
-                            {activeRequirement.need.planned > 0 ? ` · ${activeRequirement.need.planned} planned` : ""}
-                            {activeRequirement.need.remainingToPlan > 0 ? ` · ${activeRequirement.need.remainingToPlan} still to plan` : ""}
-                        </div>
-                        {activeRequirement.goalNames.length > 0 ? (
-                            <div className="mt-1">Goals: {activeRequirement.goalNames.join(", ")}</div>
-                        ) : null}
-                        {!activeRequirement.need.inventoryRecorded ? (
-                            <div className="mt-1 text-amber-200">Owned count not set yet.</div>
-                        ) : null}
-                    </div>
-                </WorkspaceSection>
-            ) : null}
-
-            {craftedWithLoading || craftedWithEntries.length > 0 ? (
-                <WorkspaceSection
-                    title="Used In"
-                    subtitle="Exact recipes that use this entry. Alternative recipes may require different quantities or blueprint handling."
-                >
-                    <div className="space-y-4">
-                        <div className="flex flex-wrap items-center justify-between gap-3">
-                            <div className="text-sm text-[color:var(--wf-text-muted)]">
-                                {craftedWithLoading
-                                    ? "Scanning direct crafting results..."
-                                    : `${craftedWithEntries.length} recipe output${craftedWithEntries.length === 1 ? "" : "s"}`}
-                            </div>
-                            {craftedWithEntries.length > 10 ? (
-                                <button
-                                    type="button"
-                                    onClick={() => setExpandedCraftedWithCatalogId((current: CatalogId | null) => (current === catalogId ? null : catalogId ?? null))}
-                                    className="inline-flex items-center rounded-full border border-[color:var(--wf-border-subtle)] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)] transition hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)]"
-                                >
-                                    {showAllCraftedWith ? "Show Top 10" : `Show All (${craftedWithEntries.length})`}
-                                </button>
+                            {weapon.attacks.length > 0 ? (
+                                <WorkspaceSection title="Attack Profiles" subtitle="Named attacks available on this weapon and their individual stats.">
+                                    <div className="space-y-3">
+                                        {weapon.attacks.map((attack) => {
+                                            const attackDamageRows = getWeaponDamageRows(attack.damage);
+                                            return (
+                                                <div key={attack.name} className="rounded-[24px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-4">
+                                                    <div className="flex items-start justify-between gap-3">
+                                                        <div>
+                                                            <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Attack</div>
+                                                            <div className="mt-1 text-lg font-semibold text-[color:var(--wf-text-strong)]">{attack.name}</div>
+                                                        </div>
+                                                        <div className="rounded-full border border-[color:var(--wf-border-subtle)] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[color:var(--wf-text-dim)]">
+                                                            {formatDecimal(attack.damageTotal, 2)} dmg
+                                                        </div>
+                                                    </div>
+                                                    <div className="mt-3 grid grid-cols-2 gap-2.5">
+                                                        {getAttackStatRows(attack).map((item) => (
+                                                            <div key={`${attack.name}-${item.label}`} className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-2.5">
+                                                                <div className="text-[11px] uppercase tracking-[0.12em] text-[color:var(--wf-text-dim)]">{item.label}</div>
+                                                                <div className="mt-1 text-sm font-medium text-[color:var(--wf-text-strong)]">{item.value}</div>
+                                                            </div>
+                                                        ))}
+                                                    </div>
+                                                    {attackDamageRows.length > 0 ? (
+                                                        <div className="mt-3 space-y-1.5">
+                                                            {attackDamageRows.map((row) => (
+                                                                <div key={`${attack.name}-${row.label}`} className="flex items-center justify-between gap-3 rounded-xl border border-[color:var(--wf-border-subtle)] px-3 py-2 text-xs">
+                                                                    <div className="text-[color:var(--wf-text-strong)]">{row.label}</div>
+                                                                    <div className="text-right text-[color:var(--wf-text-muted)]">
+                                                                        {formatDecimal(row.value, 2)} · {formatCompactPercent(row.share, 1)}
+                                                                    </div>
+                                                                </div>
+                                                            ))}
+                                                        </div>
+                                                    ) : null}
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+                                </WorkspaceSection>
                             ) : null}
-                        </div>
+                        </>
+                    ) : null}
+                </div>
 
-                        <div
-                            className={[
-                                "overflow-hidden rounded-[24px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]",
-                                showAllCraftedWith && craftedWithEntries.length > 10 ? "max-h-[26rem] overflow-y-auto" : "",
-                            ].join(" ")}
-                        >
-                            {craftedWithLoading ? (
-                                <div className="px-4 py-4 text-sm text-[color:var(--wf-text-muted)]">
-                                    Loading recipes...
+                {/* Right main column: Acquisition (prominently at top), Active Goal Demand, Crafting Tree, and Used In */}
+                <div className="min-w-0 space-y-4">
+                    {catalogId ? (
+                        <WorkspaceSection title="Acquisition" subtitle={isAppliedEffect
+                            ? "Inspect the sources and durations of this booster effect."
+                            : adversaryWrapper
+                                ? `Internal Foundry wrapper for built weapon ${adversaryWrapper.weaponName}.`
+                                : "Inspect methods, requirements, and source evidence for this exact item."}>
+                            {adversaryWrapper ? (
+                                <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3 text-xs text-[color:var(--wf-text-muted)]">
+                                    <span>{adversaryWrapper.rationale}</span>
+                                    <button
+                                        type="button"
+                                        onClick={() => openCatalogDetail(adversaryWrapper.parentWeaponId)}
+                                        className="shrink-0 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-3 py-1.5 font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]"
+                                    >
+                                        View {adversaryWrapper.weaponName} →
+                                    </button>
                                 </div>
                             ) : null}
-                            {(showAllCraftedWith ? craftedWithEntries : craftedWithEntries.slice(0, 10)).map((crafted) => {
-                                const canOpenDetail = Boolean(getSearchDetailRefForCatalogId(crafted.catalogId as never));
-                                const goalNeed = activeRequirementById.get(crafted.catalogId);
-                                const goalBenefit = goalNeed
-                                    ? `Active plan: ${goalNeed.goalNames.join(", ") || "active goal"} (${goalNeed.need.totalDemand} required, ${goalNeed.need.remainingToPlan} still to plan)`
-                                    : null;
-                                const row = (
-                                    <>
-                                        <div className="min-w-0">
-                                            <div className="text-sm font-medium text-[color:var(--wf-text-strong)]">{crafted.name}</div>
-                                            <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
-                                                Needed {crafted.count === crafted.maxCount ? crafted.count : `${crafted.count}–${crafted.maxCount}`} per craft · {crafted.usage.join(", ")}
-                                            </div>
-                                            {goalBenefit ? <div className="mt-1 text-xs text-cyan-200">{goalBenefit}</div> : null}
-                                        </div>
-                                        <div className="shrink-0 rounded-full border border-[color:var(--wf-border-subtle)] px-2.5 py-1 text-[11px] font-semibold text-[color:var(--wf-text-dim)]">
-                                            {crafted.count === crafted.maxCount ? `×${crafted.count}` : `×${crafted.count}–${crafted.maxCount}`}
-                                        </div>
-                                    </>
-                                );
+                            <ItemAcquisitionMethods key={catalogId} catalogId={catalogId} defaultExpanded />
+                        </WorkspaceSection>
+                    ) : sourceEntries.length > 0 ? (
+                        <WorkspaceSection title="Drop locations" subtitle="Where to find this item.">
+                            <GroupedSourceList entries={sourceEntries} />
+                        </WorkspaceSection>
+                    ) : null}
 
-                                if (canOpenDetail) {
-                                    return (
-                                        <button
-                                            key={`${crafted.catalogId}-${crafted.count}`}
-                                            type="button"
-                                            onClick={() => openCatalogDetail(crafted.catalogId)}
-                                            className="flex w-full items-center justify-between gap-4 border-t border-[color:var(--wf-border-subtle)] px-4 py-3 text-left transition first:border-t-0 hover:bg-white/5"
-                                        >
-                                            {row}
-                                        </button>
-                                    );
-                                }
+                    {activeRequirement ? (
+                        <WorkspaceSection
+                            title="Active Goal Demand"
+                            subtitle="Tracked in your active goals."
+                        >
+                            <div className="rounded-2xl border border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)] px-4 py-3 text-sm text-[color:var(--wf-text-muted)]">
+                                <div className="font-medium text-[color:var(--wf-text-strong)]">
+                                    {activeRequirement.need.totalDemand} needed · {activeRequirement.need.ownedAllocated} owned and allocated
+                                    {activeRequirement.need.pending > 0 ? ` · ${activeRequirement.need.pending} pending` : ""}
+                                    {activeRequirement.need.planned > 0 ? ` · ${activeRequirement.need.planned} planned` : ""}
+                                    {activeRequirement.need.remainingToPlan > 0 ? ` · ${activeRequirement.need.remainingToPlan} still to plan` : ""}
+                                </div>
+                                {activeRequirement.goalNames.length > 0 ? (
+                                    <div className="mt-1">Goals: {activeRequirement.goalNames.join(", ")}</div>
+                                ) : null}
+                                {!activeRequirement.need.inventoryRecorded ? (
+                                    <div className="mt-1 text-[color:var(--wf-warning)]">Owned count not set yet.</div>
+                                ) : null}
+                            </div>
+                        </WorkspaceSection>
+                    ) : null}
 
-                                return (
-                                    <div
-                                        key={`${crafted.catalogId}-${crafted.count}`}
-                                        className="flex items-center justify-between gap-4 border-t border-[color:var(--wf-border-subtle)] px-4 py-3 first:border-t-0"
-                                    >
-                                        {row}
+                    {craftingTree.length > 0 ? (
+                        <WorkspaceSection title="Crafting Tree" subtitle="Build path and component requirements for this crafted item.">
+                            <CraftingTreeList nodes={craftingTree} onOpenDetail={openCatalogDetail} />
+                        </WorkspaceSection>
+                    ) : null}
+
+                    {craftedWithLoading || craftedWithEntries.length > 0 ? (
+                        <WorkspaceSection
+                            title="Used In"
+                            subtitle="Exact recipes that use this entry. Alternative recipes may require different quantities or blueprint handling."
+                        >
+                            <div className="space-y-4">
+                                <div className="flex flex-wrap items-center justify-between gap-3">
+                                    <div className="text-sm text-[color:var(--wf-text-muted)]">
+                                        {craftedWithLoading
+                                            ? "Scanning direct crafting results..."
+                                            : `${craftedWithEntries.length} recipe output${craftedWithEntries.length === 1 ? "" : "s"}`}
                                     </div>
-                                );
-                            })}
-                        </div>
-                    </div>
-                </WorkspaceSection>
-            ) : null}
+                                    {craftedWithEntries.length > 10 ? (
+                                        <button
+                                            type="button"
+                                            onClick={() => setExpandedCraftedWithCatalogId((current: CatalogId | null) => (current === catalogId ? null : catalogId ?? null))}
+                                            className="inline-flex items-center rounded-full border border-[color:var(--wf-border-subtle)] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)] transition hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)]"
+                                        >
+                                            {showAllCraftedWith ? "Show Top 10" : `Show All (${craftedWithEntries.length})`}
+                                        </button>
+                                    ) : null}
+                                </div>
+
+                                <div
+                                    className={[
+                                        "overflow-hidden rounded-[24px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]",
+                                        showAllCraftedWith && craftedWithEntries.length > 10 ? "max-h-[26rem] overflow-y-auto" : "",
+                                    ].join(" ")}
+                                >
+                                    {craftedWithLoading ? (
+                                        <div className="px-4 py-4 text-sm text-[color:var(--wf-text-muted)]">
+                                            Loading recipes...
+                                        </div>
+                                    ) : null}
+                                    {(showAllCraftedWith ? craftedWithEntries : craftedWithEntries.slice(0, 10)).map((crafted) => {
+                                        const canOpenDetail = Boolean(getSearchDetailRefForCatalogId(crafted.catalogId as never));
+                                        const goalNeed = activeRequirementById.get(crafted.catalogId);
+                                        const goalBenefit = goalNeed
+                                            ? `Active plan: ${goalNeed.goalNames.join(", ") || "active goal"} (${goalNeed.need.totalDemand} required, ${goalNeed.need.remainingToPlan} still to plan)`
+                                            : null;
+                                        const row = (
+                                            <>
+                                                <div className="min-w-0">
+                                                    <div className="text-sm font-medium text-[color:var(--wf-text-strong)]">{crafted.name}</div>
+                                                    <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
+                                                        Needed {crafted.count === crafted.maxCount ? crafted.count : `${crafted.count}–${crafted.maxCount}`} per craft · {crafted.usage.join(", ")}
+                                                    </div>
+                                                    {goalBenefit ? <div className="mt-1 text-xs text-[color:var(--wf-info)]">{goalBenefit}</div> : null}
+                                                </div>
+                                                <div className="shrink-0 rounded-full border border-[color:var(--wf-border-subtle)] px-2.5 py-1 text-[11px] font-semibold text-[color:var(--wf-text-dim)]">
+                                                    {crafted.count === crafted.maxCount ? `×${crafted.count}` : `×${crafted.count}–${crafted.maxCount}`}
+                                                </div>
+                                            </>
+                                        );
+
+                                        if (canOpenDetail) {
+                                            return (
+                                                <button
+                                                    key={`${crafted.catalogId}-${crafted.count}`}
+                                                    type="button"
+                                                    onClick={() => openCatalogDetail(crafted.catalogId)}
+                                                    className="flex w-full items-center justify-between gap-4 border-t border-[color:var(--wf-border-subtle)] px-4 py-3 text-left transition first:border-t-0 hover:bg-[color:var(--wf-hover)]"
+                                                >
+                                                    {row}
+                                                </button>
+                                            );
+                                        }
+
+                                        return (
+                                            <div
+                                                key={`${crafted.catalogId}-${crafted.count}`}
+                                                className="flex items-center justify-between gap-4 border-t border-[color:var(--wf-border-subtle)] px-4 py-3 first:border-t-0"
+                                            >
+                                                {row}
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                        </WorkspaceSection>
+                    ) : null}
+                </div>
+            </div>
 
         </div>
     );

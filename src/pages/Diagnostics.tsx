@@ -582,7 +582,7 @@ export default function Diagnostics() {
                         <div className="text-[11px] uppercase tracking-wide text-amber-400">Warnings</div>
                         <div className="mt-1 font-mono text-xl text-amber-300">{defectSummary.bySeverity["warning"] ?? 0}</div>
                     </div>
-                    <div className="rounded-xl border border-slate-700 bg-slate-950/30 p-3 text-center">
+                    <div className="rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] p-3 text-center">
                         <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-muted)]">Info</div>
                         <div className="mt-1 font-mono text-xl text-[color:var(--wf-text)]">{defectSummary.bySeverity["info"] ?? 0}</div>
                     </div>
@@ -600,9 +600,9 @@ export default function Diagnostics() {
                     <StatCard label="Missing acquisition" value={fmtI(dataCoverage.missing)} />
                     <StatCard label="Coverage %" value={`${dataCoverage.pct}%`} />
                 </div>
-                <div className="mt-4 rounded-xl bg-slate-900 border border-slate-800 p-3">
+                <div className="mt-4 rounded-xl bg-[color:var(--wf-surface-1)] border border-[color:var(--wf-border-subtle)] p-3">
                     <div className="text-xs text-[color:var(--wf-text-muted)] mb-2">Acquisition coverage</div>
-                    <div className="h-3 rounded-full bg-slate-800 overflow-hidden">
+                    <div className="h-3 rounded-full bg-[color:var(--wf-surface-2)] overflow-hidden">
                         <div
                             className="h-full rounded-full bg-emerald-600 transition-all"
                             style={{ width: `${dataCoverage.pct}%` }}
@@ -631,10 +631,10 @@ export default function Diagnostics() {
                         <div className="text-xs font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wide mb-2">
                             Top resource shortages (actionable items, by remaining)
                         </div>
-                        <div className="max-h-64 overflow-auto rounded-xl border border-slate-800 bg-slate-950/30">
+                        <div className="max-h-64 overflow-auto rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]">
                             <table className="w-full text-sm">
-                                <thead className="sticky top-0 bg-slate-950/90">
-                                    <tr className="border-b border-slate-800">
+                                <thead className="sticky top-0 bg-[color:var(--wf-surface-1)]">
+                                    <tr className="border-b border-[color:var(--wf-border-subtle)]">
                                         <th className="text-left px-3 py-2 text-[color:var(--wf-text)] font-semibold">Item</th>
                                         <th className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold w-24">Need</th>
                                         <th className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold w-24">Have</th>
@@ -643,7 +643,7 @@ export default function Diagnostics() {
                                 </thead>
                                 <tbody>
                                     {progressAudit.resourceShortages.map((r) => (
-                                        <tr key={r.name} className="border-b border-slate-800/50 hover:bg-slate-900/20">
+                                        <tr key={r.name} className="border-b border-[color:var(--wf-border-subtle)] hover:bg-[color:var(--wf-hover)]">
                                             <td className="px-3 py-2 text-[color:var(--wf-text-strong)] break-words">{r.name}</td>
                                             <td className="px-3 py-2 text-right text-[color:var(--wf-text)]">{r.totalNeed.toLocaleString()}</td>
                                             <td className="px-3 py-2 text-right text-[color:var(--wf-text)]">{r.have.toLocaleString()}</td>
@@ -663,18 +663,18 @@ export default function Diagnostics() {
                 subtitle={`Acquisition entries from the WFCD data that could not be mapped to a catalogId. ${unresolvedDefects.length} unresolved items.`}
             >
                 {unresolvedDefects.length === 0 ? (
-                    <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3 text-sm text-[color:var(--wf-text-muted)]">
+                    <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-sm text-[color:var(--wf-text-muted)]">
                         No unresolved defects.
                     </div>
                 ) : (
                     <details>
-                        <summary className="cursor-pointer text-sm text-[color:var(--wf-text)] rounded-lg border border-slate-700 bg-slate-950/40 px-3 py-2 inline-block hover:bg-slate-900">
+                        <summary className="cursor-pointer text-sm text-[color:var(--wf-text)] rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 inline-block hover:bg-[color:var(--wf-hover)]">
                             Show {unresolvedDefects.length} unresolved entries
                         </summary>
-                        <div className="mt-3 max-h-96 overflow-auto rounded-xl border border-slate-800 bg-slate-950/30">
+                        <div className="mt-3 max-h-96 overflow-auto rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]">
                             <table className="w-full text-sm">
-                                <thead className="sticky top-0 bg-slate-950/90">
-                                    <tr className="border-b border-slate-800">
+                                <thead className="sticky top-0 bg-[color:var(--wf-surface-1)]">
+                                    <tr className="border-b border-[color:var(--wf-border-subtle)]">
                                         <th className="text-left px-3 py-2 text-[color:var(--wf-text)] font-semibold">Item Name</th>
                                         <th className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold w-20">Count</th>
                                         <th className="text-left px-3 py-2 text-[color:var(--wf-text)] font-semibold">Example Sources</th>
@@ -682,7 +682,7 @@ export default function Diagnostics() {
                                 </thead>
                                 <tbody>
                                     {unresolvedDefects.map(([key, def]) => (
-                                        <tr key={key} className="border-b border-slate-800/50 hover:bg-slate-900/20">
+                                        <tr key={key} className="border-b border-[color:var(--wf-border-subtle)] hover:bg-[color:var(--wf-hover)]">
                                             <td className="px-3 py-2 text-[color:var(--wf-text-strong)] break-words">{def.itemName}</td>
                                             <td className="px-3 py-2 text-right text-[color:var(--wf-text-muted)]">{def.count}</td>
                                             <td className="px-3 py-2 text-[color:var(--wf-text-dim)] text-xs break-words">
@@ -706,7 +706,7 @@ export default function Diagnostics() {
             >
                 <div className="flex flex-wrap gap-2">
                     <button
-                        className="rounded-lg border border-slate-700 bg-slate-950/40 px-3 py-2 text-sm text-[color:var(--wf-text)] hover:bg-slate-900"
+                        className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
                         onClick={() => {
                             const stamp = snapshotStamp();
                             downloadJson(`requirements-snapshot-${stamp}.json`, requirements);
@@ -716,7 +716,7 @@ export default function Diagnostics() {
                     </button>
 
                     <button
-                        className="rounded-lg border border-slate-700 bg-slate-950/40 px-3 py-2 text-sm text-[color:var(--wf-text)] hover:bg-slate-900"
+                        className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
                         onClick={() => {
                             const stamp = snapshotStamp();
                             downloadJson(`farming-snapshot-${stamp}.json`, farming);
@@ -726,7 +726,7 @@ export default function Diagnostics() {
                     </button>
 
                     <button
-                        className="rounded-lg border border-slate-700 bg-slate-950/40 px-3 py-2 text-sm text-[color:var(--wf-text)] hover:bg-slate-900"
+                        className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
                         onClick={() => {
                             const stamp = snapshotStamp();
                             downloadJson(`planner-snapshots-${stamp}.json`, {
@@ -752,14 +752,14 @@ export default function Diagnostics() {
             >
                 <div className="flex flex-wrap gap-2">
                     <button
-                        className="rounded-lg border border-slate-700 bg-slate-950/40 px-3 py-2 text-sm text-[color:var(--wf-text)] hover:bg-slate-900"
+                        className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
                         onClick={() => downloadJson("drop-map-sanity.json", dropMapSanity)}
                     >
                         Download sanity JSON
                     </button>
 
                     <button
-                        className="rounded-lg border border-slate-700 bg-slate-950/40 px-3 py-2 text-sm text-[color:var(--wf-text)] hover:bg-slate-900"
+                        className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
                         onClick={() => {
                             const m = deriveDropDataAcquisitionByCatalogId();
                             downloadJson("drop-data-acquisition-map.json", m);
@@ -797,7 +797,7 @@ export default function Diagnostics() {
                 </div>
 
                 <div className="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-3">
-                    <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
+                    <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3">
                         <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-dim)] mb-2">
                             Missing acquisition (first 50)
                         </div>
@@ -820,7 +820,7 @@ export default function Diagnostics() {
                         )}
                     </div>
 
-                    <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
+                    <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3">
                         <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-dim)] mb-2">
                             Unknown source refs (first 50)
                         </div>
@@ -831,7 +831,7 @@ export default function Diagnostics() {
                                 {completeness.unknownSourceRefs.slice(0, 50).map((x) => (
                                     <div
                                         key={`unknownsrc:${x.catalogId}`}
-                                        className="rounded-xl border border-slate-800 bg-slate-950/30 p-3"
+                                        className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"
                                     >
                                         <div className="text-sm font-semibold break-words">{x.name}</div>
                                         <div className="text-[11px] text-[color:var(--wf-text-dim)] mt-1 break-words">
@@ -853,13 +853,13 @@ export default function Diagnostics() {
                     </div>
                 </div>
 
-                <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950/30 p-3">
+                <div className="mt-4 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3">
                     <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
                         <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">
                             Completeness export (JSON)
                         </div>
                         <button
-                            className="rounded-lg border border-slate-700 bg-slate-950/40 px-3 py-1.5 text-xs text-[color:var(--wf-text)] hover:bg-slate-900"
+                            className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
                             onClick={() => {
                                 const stamp = snapshotStamp();
 
@@ -919,7 +919,7 @@ export default function Diagnostics() {
 
                 <div className="mt-4 flex flex-wrap gap-2">
                     <button
-                        className="rounded-lg border border-slate-700 bg-slate-950/40 px-3 py-2 text-sm text-[color:var(--wf-text)] hover:bg-slate-900"
+                        className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
                         onClick={() => downloadJson("unknown-acq-crosscheck.json", unknownAcqCrossCheck)}
                     >
                         Download cross-check (JSON)
@@ -943,7 +943,7 @@ export default function Diagnostics() {
 
                 <div className="mt-4 flex flex-wrap gap-2">
                     <button
-                        className="rounded-lg border border-slate-700 bg-slate-950/40 px-3 py-2 text-sm text-[color:var(--wf-text)] hover:bg-slate-900"
+                        className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
                         onClick={() => downloadJson("unknown-recipe-acq-crosscheck.json", unknownRecipeAcqCrossCheck)}
                     >
                         Download cross-check (JSON)
@@ -973,13 +973,13 @@ export default function Diagnostics() {
                 subtitle="Prereqs whose completion would unlock the largest number of currently blocked required items."
             >
                 {blocking.length === 0 ? (
-                    <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3 text-sm text-[color:var(--wf-text-muted)]">
+                    <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-sm text-[color:var(--wf-text-muted)]">
                         No prereq blockers detected (or all blockers are uncurated source gates).
                     </div>
                 ) : (
                     <div className="space-y-2">
                         {blocking.map((b) => (
-                            <div key={b.prereqId} className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
+                            <div key={b.prereqId} className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3">
                                 <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-2">
                                     <div className="text-sm font-semibold break-words">{b.prereqId}</div>
                                     <div className="text-xs text-[color:var(--wf-text-muted)]">
@@ -1012,13 +1012,13 @@ export default function Diagnostics() {
                 subtitle="Non-blueprint items required by goals or syndicates that have no acquisition mapping at all."
             >
                 {unknownAcquisition.length === 0 ? (
-                    <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3 text-sm text-[color:var(--wf-text-muted)]">
+                    <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-sm text-[color:var(--wf-text-muted)]">
                         No unknown-acquisition items detected.
                     </div>
                 ) : (
                     <div className="space-y-2">
                         {unknownAcquisition.slice(0, 500).map((h) => (
-                            <div key={String(h.key)} className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
+                            <div key={String(h.key)} className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3">
                                 <div className="text-sm font-semibold break-words">{String(h.name ?? "Unknown")}</div>
                                 <div className="text-xs text-[color:var(--wf-text-muted)] mt-1">Remaining {fmtN(h.remaining)}</div>
                                 <div className="text-[11px] text-[color:var(--wf-text-dim)] mt-1 break-words">
@@ -1028,7 +1028,7 @@ export default function Diagnostics() {
                         ))}
 
                         {unknownAcquisition.length > 500 && (
-                            <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3 text-xs text-[color:var(--wf-text-muted)]">
+                            <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-xs text-[color:var(--wf-text-muted)]">
                                 Rendering capped at 500 items to keep the page responsive. Use the download buttons above for full
                                 exports.
                             </div>
@@ -1042,13 +1042,13 @@ export default function Diagnostics() {
                 subtitle="Blueprint/recipe items that should be purchasable/researchable/droppable, but are not yet mapped to acquisition sources."
             >
                 {unknownRecipeAcquisition.length === 0 ? (
-                    <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3 text-sm text-[color:var(--wf-text-muted)]">
+                    <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-sm text-[color:var(--wf-text-muted)]">
                         No recipe/blueprint acquisition gaps detected.
                     </div>
                 ) : (
                     <div className="space-y-2">
                         {unknownRecipeAcquisition.slice(0, 500).map((h) => (
-                            <div key={String(h.key)} className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
+                            <div key={String(h.key)} className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3">
                                 <div className="text-sm font-semibold break-words">{String(h.name ?? "Unknown")}</div>
                                 <div className="text-xs text-[color:var(--wf-text-muted)] mt-1">Remaining {fmtN(h.remaining)}</div>
                                 <div className="text-[11px] text-[color:var(--wf-text-dim)] mt-1 break-words">
@@ -1058,7 +1058,7 @@ export default function Diagnostics() {
                         ))}
 
                         {unknownRecipeAcquisition.length > 500 && (
-                            <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3 text-xs text-[color:var(--wf-text-muted)]">
+                            <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-xs text-[color:var(--wf-text-muted)]">
                                 Rendering capped at 500 items to keep the page responsive. Use the download buttons above for full
                                 exports.
                             </div>
@@ -1073,7 +1073,7 @@ export default function Diagnostics() {
             >
                 <div className="flex flex-wrap gap-2 mb-3">
                     <button
-                        className="rounded-lg border border-slate-700 bg-slate-950/40 px-3 py-2 text-sm text-[color:var(--wf-text)] hover:bg-slate-900"
+                        className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
                         onClick={() => downloadJson(`mastery-debug-${snapshotStamp()}.json`, masteryDebug)}
                     >
                         Download mastered list (JSON)
@@ -1083,7 +1083,7 @@ export default function Diagnostics() {
                     Total mastered: <span className="font-mono text-[color:var(--wf-text)]">{masteryDebug.length}</span>
                 </div>
                 {masteryDebug.length === 0 ? (
-                    <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3 text-sm text-[color:var(--wf-text-muted)]">
+                    <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-sm text-[color:var(--wf-text-muted)]">
                         No mastered items in store. Import a profile first.
                     </div>
                 ) : (
@@ -1148,7 +1148,7 @@ function StarChartBrowser() {
                 <div>
                     <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-dim)] mb-1">Planet</div>
                     <select
-                        className="w-full rounded-lg border border-slate-700 bg-slate-950/40 px-3 py-2 text-sm text-[color:var(--wf-text)]"
+                        className="w-full rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)]"
                         value={planetId}
                         onChange={(e) => setPlanetId(e.target.value)}
                     >
@@ -1160,7 +1160,7 @@ function StarChartBrowser() {
                 <div>
                     <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-dim)] mb-1">Node</div>
                     <select
-                        className="w-full rounded-lg border border-slate-700 bg-slate-950/40 px-3 py-2 text-sm text-[color:var(--wf-text)]"
+                        className="w-full rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)]"
                         value={validNodeId}
                         onChange={(e) => setNodeId(e.target.value)}
                         disabled={nodesForPlanet.length === 0}
@@ -1174,7 +1174,7 @@ function StarChartBrowser() {
                 </div>
             </div>
 
-            <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950/30 p-3">
+            <div className="mt-4 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3">
                 <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-dim)] mb-2">Selection</div>
                 {selectedNode ? (
                     <div className="text-sm text-[color:var(--wf-text)] break-words">
@@ -1205,7 +1205,7 @@ function StarChartBrowser() {
                 )}
             </div>
 
-            <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950/30 p-3">
+            <div className="mt-4 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3">
                 <div className="flex items-baseline justify-between gap-2">
                     <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Obtainable items (by source reference)</div>
                     <div className="text-xs text-[color:var(--wf-text-muted)]">Count: <span className="font-mono">{loot.length}</span></div>
@@ -1509,14 +1509,14 @@ function CatalogEntryBrowser() {
             <div className="flex gap-2">
                 <input
                     aria-label="Search catalog entries by name or ID"
-                    className="flex-1 rounded-lg border border-slate-700 bg-slate-950/40 px-3 py-2 text-sm text-[color:var(--wf-text)] placeholder-slate-500"
+                    className="flex-1 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)] placeholder-slate-500"
                     placeholder="Search by name or catalog ID..."
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     onKeyDown={(e) => { if (e.key === "Enter") setSubmittedQuery(query); }}
                 />
                 <button
-                    className="rounded-lg border border-slate-700 bg-slate-950/40 px-3 py-2 text-sm text-[color:var(--wf-text)] hover:bg-slate-900"
+                    className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
                     onClick={() => setSubmittedQuery(query)}
                 >
                     Search
@@ -1528,11 +1528,11 @@ function CatalogEntryBrowser() {
             )}
 
             {searchResults.length > 0 && (
-                <div className="mt-3 max-h-48 overflow-auto rounded-xl border border-slate-800 bg-slate-950/30">
+                <div className="mt-3 max-h-48 overflow-auto rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]">
                     {searchResults.map((r) => (
                         <button
                             key={r.id}
-                            className={["w-full text-left px-3 py-2 text-sm border-b border-slate-800/50 hover:bg-slate-900/40", selectedId === r.id ? "bg-slate-800/50" : ""].join(" ")}
+                            className={["w-full text-left px-3 py-2 text-sm border-b border-[color:var(--wf-border-subtle)] hover:bg-[color:var(--wf-hover)]", selectedId === r.id ? "bg-[color:var(--wf-surface-2)]" : ""].join(" ")}
                             onClick={() => setSelectedId(r.id)}
                         >
                             <span className="font-semibold text-[color:var(--wf-text-strong)]">{r.name}</span>
@@ -1547,7 +1547,7 @@ function CatalogEntryBrowser() {
 
             {selectedId && selectedRec && (
                 <div className="mt-4 space-y-3">
-                    <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
+                    <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3">
                         <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-dim)] mb-2">Catalog Record</div>
                         <div className="text-sm text-[color:var(--wf-text-strong)] font-semibold break-words">
                             {selectedRec.displayName ?? selectedId}
@@ -1563,7 +1563,7 @@ function CatalogEntryBrowser() {
                             </pre>
                         </details>
                     </div>
-                    <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
+                    <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3">
                         <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-dim)] mb-2">Acquisition Data</div>
                         {selectedAcq ? (
                             <div>

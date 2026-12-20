@@ -145,7 +145,7 @@ function TimelineSpan({
                         e.stopPropagation();
                         onOpenDetails(event.id);
                     }}
-                    className="absolute top-1.5 flex shrink-0 items-center justify-center rounded-[14px] border border-slate-700/80 bg-slate-950/52 text-[color:var(--wf-text)] shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-sm transition-all hover:border-slate-500 hover:bg-slate-900/78 hover:text-white"
+                    className="absolute top-1.5 flex shrink-0 items-center justify-center rounded-[14px] border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-sm transition-all hover:border-[color:var(--wf-border-accent)] hover:bg-[color:var(--wf-hover)] hover:text-white"
                     style={{ left: buttonLeft, width: buttonWidth, height: buttonHeight }}
                     title="View details"
                     aria-label={`View details for ${event.task.label}`}
@@ -296,10 +296,10 @@ function ScheduleCanvas({
     }, []);
 
     return (
-        <div className="overflow-hidden rounded-[32px] border border-slate-800 bg-[linear-gradient(180deg,rgba(2,6,23,0.96),rgba(15,23,42,0.92))]">
+        <div className="overflow-hidden rounded-[32px] border border-[color:var(--wf-border-subtle)] bg-[linear-gradient(180deg,rgba(2,6,23,0.96),rgba(15,23,42,0.92))]">
             <div className="grid grid-cols-[220px_minmax(0,1fr)]">
-                <div className="border-r border-slate-800/80 bg-slate-950/45">
-                    <div className="flex h-[78px] items-end border-b border-slate-800/80 px-5 pb-4">
+                <div className="border-r border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]">
+                    <div className="flex h-[78px] items-end border-b border-[color:var(--wf-border-subtle)] px-5 pb-4">
                         <div className="text-[11px] uppercase tracking-[0.24em] text-[color:var(--wf-text-dim)]">Reset Tasks</div>
                     </div>
                     {rows.map((task) => (
@@ -310,7 +310,7 @@ function ScheduleCanvas({
                                 if (firstEvent) onOpenDetails(firstEvent.id);
                             }}
                             className={[
-                                "flex h-[58px] w-full cursor-pointer items-center gap-3 border-b border-slate-900/80 px-5 text-left last:border-b-0 hover:bg-slate-900/50",
+                                "flex h-[58px] w-full cursor-pointer items-center gap-3 border-b border-[color:var(--wf-border-subtle)] px-5 text-left last:border-b-0 hover:bg-[color:var(--wf-hover)]",
                                 taskStateById[task.id] === "pending" ? "" : "opacity-45",
                             ].join(" ")}
                             style={{ height: rowHeight }}
@@ -319,7 +319,7 @@ function ScheduleCanvas({
                                 className={[
                                     "flex h-5 w-5 shrink-0 items-center justify-center rounded border transition-colors",
                                     taskStateById[task.id] === "pending"
-                                        ? "border-slate-600 bg-slate-950 hover:border-slate-400"
+                                        ? "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] hover:border-[color:var(--wf-border-accent)]"
                                         : taskStateById[task.id] === "auto_blocked"
                                             ? "border-amber-800/60 bg-amber-950/20 text-amber-300"
                                             : "border-emerald-800 bg-emerald-950/30 text-emerald-300",
@@ -350,9 +350,9 @@ function ScheduleCanvas({
                     }}
                 >
                     <div style={{ minWidth: canvasMinWidth }}>
-                        <div className="grid border-b border-slate-800/80 bg-slate-950/80" style={{ gridTemplateColumns: headerTemplate, height: 78 }}>
+                        <div className="grid border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)]" style={{ gridTemplateColumns: headerTemplate, height: 78 }}>
                         {header.map((tick) => (
-                            <div key={tick.toISOString()} className="border-l border-slate-800/80 px-2 py-4 text-center first:border-l-0">
+                            <div key={tick.toISOString()} className="border-l border-[color:var(--wf-border-subtle)] px-2 py-4 text-center first:border-l-0">
                                 {scale === "day" ? (
                                     <div className="pt-1 text-[10px] uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">
                                         {formatTimelineTime(tick, timeMode)}
@@ -374,21 +374,21 @@ function ScheduleCanvas({
                         {minorLines.map((ratio, index) => (
                             <div
                                 key={index}
-                                className={`absolute bottom-0 top-0 ${scale === "week" && index % 4 === 0 ? "border-l border-slate-700/80" : "border-l border-slate-800/50"}`}
+                                className={`absolute bottom-0 top-0 ${scale === "week" && index % 4 === 0 ? "border-l border-[color:var(--wf-border-strong)]" : "border-l border-[color:var(--wf-border-subtle)]"}`}
                                 style={{ left: `${ratio * 100}%` }}
                             />
                         ))}
                         {rows.map((task, index) => (
                             <div
                                 key={task.id}
-                                className="absolute inset-x-0 border-t border-slate-900/80"
+                                className="absolute inset-x-0 border-t border-[color:var(--wf-border-subtle)]"
                                 style={{ top: index * rowHeight }}
                             />
                         ))}
                         {nowLeft !== null && (
                             <div className="absolute bottom-0 top-0 z-20" style={{ left: `${nowLeft}%` }}>
                                 <div className="absolute bottom-0 top-0 w-px bg-amber-300/90" />
-                                <div className="absolute -left-[5px] top-3 h-3 w-3 rounded-full border-2 border-amber-300 bg-slate-950" />
+                                <div className="absolute -left-[5px] top-3 h-3 w-3 rounded-full border-2 border-amber-300 bg-[color:var(--wf-surface-1)]" />
                             </div>
                         )}
                         {clippedEvents.map((event) => {
@@ -497,7 +497,7 @@ export function CalendarAgenda({
     if (scale === "day") {
         return (
             events.length === 0 ? (
-                <div className="rounded-2xl border border-slate-800 bg-slate-950/30 px-4 py-8 text-center text-sm text-[color:var(--wf-text-dim)]">
+                <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-8 text-center text-sm text-[color:var(--wf-text-dim)]">
                     No reset windows today.
                 </div>
             ) : (
@@ -582,12 +582,12 @@ export function CalendarDetailModal({
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4" onClick={onClose}>
-            <div className="absolute inset-0 bg-slate-950/78 backdrop-blur-sm" />
+            <div className="absolute inset-0 bg-[color:var(--wf-surface-1)] backdrop-blur-sm" />
             <div
-                className="relative z-10 w-full max-w-3xl overflow-hidden rounded-[32px] border border-slate-700/80 bg-[linear-gradient(180deg,rgba(2,6,23,0.98),rgba(15,23,42,0.96))] shadow-[0_40px_120px_rgba(2,6,23,0.7)]"
+                className="relative z-10 w-full max-w-3xl overflow-hidden rounded-[32px] border border-[color:var(--wf-border-strong)] bg-[linear-gradient(180deg,rgba(2,6,23,0.98),rgba(15,23,42,0.96))] shadow-[0_40px_120px_rgba(2,6,23,0.7)]"
                 onClick={(e) => e.stopPropagation()}
             >
-                <div className="flex items-start justify-between gap-4 border-b border-slate-800/80 px-6 py-5">
+                <div className="flex items-start justify-between gap-4 border-b border-[color:var(--wf-border-subtle)] px-6 py-5">
                     <div>
                         <div className="text-[11px] uppercase tracking-[0.24em] text-[color:var(--wf-text-dim)]">{event.bucketLabel}</div>
                         <div className="mt-2 text-3xl font-semibold text-[color:var(--wf-text-strong)]">{event.task.label}</div>
@@ -603,7 +603,7 @@ export function CalendarDetailModal({
                                     ? "border-emerald-700/60 text-emerald-300 hover:bg-emerald-950/20"
                                     : taskState === "auto_blocked"
                                         ? "border-amber-700/60 text-amber-300"
-                                        : "border-slate-700 text-[color:var(--wf-text)] hover:bg-slate-900/70",
+                                        : "border-[color:var(--wf-border-strong)] text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]",
                                 event.task.id === NETRACELLS_TASK_ID ? "opacity-40 cursor-not-allowed" : "",
                             ].join(" ")}
                         >
@@ -611,7 +611,7 @@ export function CalendarDetailModal({
                         </button>
                         <button
                             onClick={onClose}
-                            className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-700 text-[color:var(--wf-text)] transition-colors hover:border-slate-500 hover:text-[color:var(--wf-text-strong)]"
+                            className="flex h-9 w-9 items-center justify-center rounded-full border border-[color:var(--wf-border-strong)] text-[color:var(--wf-text)] transition-colors hover:border-[color:var(--wf-border-accent)] hover:text-[color:var(--wf-text-strong)]"
                             aria-label="Close details"
                         >
                             <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none">
@@ -623,17 +623,17 @@ export function CalendarDetailModal({
                 <div className="grid gap-6 px-6 py-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(260px,0.8fr)]">
                     <div className="space-y-4">
                         {inlineHints[event.task.id] && (
-                            <div className="rounded-[24px] border border-slate-800 bg-slate-950/35 p-4">
+                            <div className="rounded-[24px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-4">
                                 {inlineHints[event.task.id]}
                             </div>
                         )}
                         {expandableHints[event.task.id] && (
-                            <div className="rounded-[24px] border border-slate-800 bg-slate-950/35 p-4">
+                            <div className="rounded-[24px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-4">
                                 {expandableHints[event.task.id]}
                             </div>
                         )}
                     </div>
-                    <div className="rounded-[24px] border border-slate-800 bg-slate-950/35 p-4">
+                    <div className="rounded-[24px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-4">
                         <div className="text-[11px] uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">Availability</div>
                         <div className="mt-4 font-mono text-base text-amber-300">{fmtAbs(event.startAt, timeMode)}</div>
                         <div className="font-mono text-base text-[color:var(--wf-text)]">{fmtAbs(event.endAt, timeMode)}</div>

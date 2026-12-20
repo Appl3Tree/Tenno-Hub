@@ -313,7 +313,7 @@ export default function AlecaFrameImport() {
               accept=".dat,application/octet-stream"
               disabled={busy}
               aria-label="Select AlecaFrame lastData.dat"
-              className="mt-2 block w-full rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-2 text-[color:var(--wf-text-strong)] file:mr-3 file:rounded-md file:border-0 file:bg-[color:var(--wf-accent)] file:px-3 file:py-2 file:font-medium file:text-[color:var(--wf-accent-contrast)]"
+              className="mt-2 block w-full rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-2 text-[color:var(--wf-text-strong)] file:mr-3 file:rounded-md file:border-0 file:bg-[color:var(--wf-accent-primary)] file:px-3 file:py-2 file:font-medium file:text-white"
               onChange={(event) => {
                 const file = event.currentTarget.files?.[0];
                 if (file) void readFile(file);
@@ -699,12 +699,12 @@ export default function AlecaFrameImport() {
             <div className="flex flex-wrap gap-2 border-t border-[color:var(--wf-border-subtle)] pt-3">
               <button type="button" onClick={openImportConfirmation}
                 disabled={!(preview.importable || (importProgression && accountProgress.parsed)) || !!preview.issues.length || !plannedChanges || busy}
-                className="rounded-lg bg-[color:var(--wf-accent)] px-4 py-2 text-sm font-semibold text-[color:var(--wf-accent-contrast)] disabled:opacity-40">
+                className="rounded-lg bg-[color:var(--wf-accent-primary)] px-4 py-2 text-sm font-semibold text-white disabled:opacity-40">
                 Review {plannedChanges.toLocaleString()} planned changes
               </button>
             </div>
             {confirmOpen ? (
-              <section role="dialog" aria-labelledby="alecaframe-confirm-title" className="rounded-lg border border-[color:var(--wf-accent)] bg-[color:var(--wf-surface-1)] p-4">
+              <section role="dialog" aria-labelledby="alecaframe-confirm-title" className="rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-surface-1)] p-4">
                 <h3 id="alecaframe-confirm-title" className="font-semibold text-[color:var(--wf-text-strong)]">Confirm AlecaFrame import</h3>
                 <p className="mt-1 text-sm text-[color:var(--wf-text-muted)]">
                   Apply {plannedChanges.toLocaleString()} reviewed changes using “{mode}”. Goals and saved builds remain unchanged.
@@ -733,7 +733,7 @@ export default function AlecaFrameImport() {
                     Cancel
                   </button>
                   <button type="button" onClick={applyImport}
-                    className="rounded-lg bg-[color:var(--wf-accent)] px-4 py-2 text-sm font-semibold text-[color:var(--wf-accent-contrast)]">
+                    className="rounded-lg bg-[color:var(--wf-accent-primary)] px-4 py-2 text-sm font-semibold text-white">
                     {downloadBackupBeforeImport ? "Download backup and import" : "Import without backup"}
                   </button>
                 </div>

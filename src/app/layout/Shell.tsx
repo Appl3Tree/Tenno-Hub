@@ -13,7 +13,7 @@ export default function Shell(props: { children: React.ReactNode }) {
     const activeRoute = getRouteByKey(activePage);
     const isHandbookMode = activeRoute.key === "handbook";
     const wideWorkspace = activeRoute.mode === "planning" || activeRoute.mode === "collection" || activeRoute.mode === "mini_games";
-    const singleScrollCatalogRoute = ["inventory", "mods", "arcanes", "relics", "goals", "syndicates"].includes(activeRoute.key);
+    const singleScrollCatalogRoute = ["inventory", "mods", "arcanes", "relics", "relic_planner", "goals", "syndicates"].includes(activeRoute.key);
 
     return (
         <div className="wf-app-shell h-dvh flex flex-col overflow-hidden text-[color:var(--wf-text)]">

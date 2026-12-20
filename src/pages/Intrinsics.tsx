@@ -30,46 +30,46 @@ function IntrinsicsSection(props: {
             <div className="relative p-5 sm:p-6">
                 <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
                     <div className="max-w-2xl">
-                        <div className="text-[10px] font-semibold uppercase tracking-[0.24em] text-slate-500">
+                        <div className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[color:var(--wf-text-dim)]">
                             {eyebrow}
                         </div>
                         <h2 className="mt-2 text-xl font-semibold text-[color:var(--wf-text-strong)]">
                             {title}
                         </h2>
-                        <p className="mt-2 max-w-xl text-sm leading-6 text-slate-400">
+                        <p className="mt-2 max-w-xl text-sm leading-6 text-[color:var(--wf-text-muted)]">
                             {description}
                         </p>
                     </div>
                     <div className="min-w-[220px] lg:text-right">
-                        <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">Overall Progress</div>
+                        <div className="text-[11px] uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">Overall Progress</div>
                         <div className="mt-3 space-y-2">
                             <div>
-                                <div className="mb-1 flex items-center justify-between text-[10px] uppercase tracking-[0.16em] text-slate-500 lg:justify-end lg:gap-4">
+                                <div className="mb-1 flex items-center justify-between text-[10px] uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)] lg:justify-end lg:gap-4">
                                     <span>Rank</span>
                                     <span>{total} / {max}</span>
                                 </div>
-                                <div className="h-2 w-full overflow-hidden rounded-full bg-slate-900">
+                                <div className="h-2 w-full overflow-hidden rounded-full bg-[color:var(--wf-surface-1)]">
                                     <div className={["h-full rounded-full", accentClassName].join(" ")} style={{ width: `${rankPct}%` }} />
                                 </div>
                             </div>
                             <div>
-                                <div className="mb-1 flex items-center justify-between text-[10px] uppercase tracking-[0.16em] text-slate-500 lg:justify-end lg:gap-4">
+                                <div className="mb-1 flex items-center justify-between text-[10px] uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)] lg:justify-end lg:gap-4">
                                     <span>Points spent</span>
                                     <span>{costTotal.toLocaleString()} / {costMax.toLocaleString()}</span>
                                 </div>
-                                <div className="h-2 w-full overflow-hidden rounded-full bg-slate-900">
+                                <div className="h-2 w-full overflow-hidden rounded-full bg-[color:var(--wf-surface-1)]">
                                     <div className={["h-full rounded-full", accentClassName].join(" ")} style={{ width: `${costPct}%` }} />
                                 </div>
                             </div>
                         </div>
-                        <div className="mt-2 text-xs text-slate-500">
+                        <div className="mt-2 text-xs text-[color:var(--wf-text-dim)]">
                             {rankPct.toFixed(0)}% ranks · {costPct.toFixed(0)}% points spent
                         </div>
                     </div>
                 </div>
 
                 <div className="mt-6 border-t border-[color:var(--wf-border-subtle)] pt-5">
-                    <div className="mb-3 text-xs text-slate-500">Select a discipline pane to review every rank reward and update its tracked rank.</div>
+                    <div className="mb-3 text-xs text-[color:var(--wf-text-dim)]">Select a discipline pane to review every rank reward and update its tracked rank.</div>
                     <IntrinsicDisciplineBoard mode={mode} />
                 </div>
             </div>
@@ -107,33 +107,33 @@ export default function Intrinsics() {
             <WorkspacePanel className="overflow-hidden border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-5 sm:p-6" aria-labelledby="intrinsics-page-title">
                 <div className="flex items-start justify-between gap-6 flex-wrap">
                     <div>
-                        <div className="text-[10px] font-semibold uppercase tracking-[0.28em] text-slate-500">
+                        <div className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[color:var(--wf-text-dim)]">
                             Profile Systems
                         </div>
                         <h1 id="intrinsics-page-title" className="mt-2 text-2xl font-semibold text-[color:var(--wf-text-strong)]">Intrinsics</h1>
-                        <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">
+                        <p className="mt-2 max-w-2xl text-sm leading-6 text-[color:var(--wf-text-muted)]">
                             Review Railjack and Duviri progression at a glance. Open any discipline pane to see each rank reward and adjust the rank saved in your tracker.
                         </p>
                     </div>
                     {hasData && (
                         <div className="flex gap-6 text-right">
                             <div>
-                                <div className="text-2xl font-semibold text-slate-100 font-mono">{railjackTotal}<span className="text-sm text-slate-600">/{railjackMax}</span></div>
-                                <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">Railjack</div>
-                                <div className="text-[11px] text-slate-600">{railjackCostTotal.toLocaleString()} / {railjackCostMax.toLocaleString()} pts</div>
+                                <div className="text-2xl font-semibold text-[color:var(--wf-text-strong)] font-mono">{railjackTotal}<span className="text-sm text-[color:var(--wf-text-dim)]">/{railjackMax}</span></div>
+                                <div className="text-[11px] uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">Railjack</div>
+                                <div className="text-[11px] text-[color:var(--wf-text-dim)]">{railjackCostTotal.toLocaleString()} / {railjackCostMax.toLocaleString()} pts</div>
                             </div>
                             <div>
-                                <div className="text-2xl font-semibold text-slate-100 font-mono">{duviriTotal}<span className="text-sm text-slate-600">/{duviriMax}</span></div>
-                                <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">Duviri</div>
-                                <div className="text-[11px] text-slate-600">{duviriCostTotal.toLocaleString()} / {duviriCostMax.toLocaleString()} pts</div>
+                                <div className="text-2xl font-semibold text-[color:var(--wf-text-strong)] font-mono">{duviriTotal}<span className="text-sm text-[color:var(--wf-text-dim)]">/{duviriMax}</span></div>
+                                <div className="text-[11px] uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">Duviri</div>
+                                <div className="text-[11px] text-[color:var(--wf-text-dim)]">{duviriCostTotal.toLocaleString()} / {duviriCostMax.toLocaleString()} pts</div>
                             </div>
                         </div>
                     )}
                 </div>
 
                 {!hasData && (
-                    <div className="mt-4 rounded-xl border border-slate-700/60 bg-slate-900/60 px-4 py-3 text-sm text-slate-400">
-                        Import your profile on the <span className="text-slate-200 font-medium">Import / Export</span> page to fill in your ranks, or update them manually below.
+                    <div className="mt-4 rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-4 py-3 text-sm text-[color:var(--wf-text-muted)]">
+                        Import your profile on the <span className="text-[color:var(--wf-text-strong)] font-medium">Import / Export</span> page to fill in your ranks, or update them manually below.
                     </div>
                 )}
 

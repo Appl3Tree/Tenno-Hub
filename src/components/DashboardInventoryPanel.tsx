@@ -89,12 +89,12 @@ export default function DashboardInventoryPanel() {
             <div className="flex items-start justify-between gap-3">
                 <div>
                     <div className="text-lg font-semibold">Inventory (Work on Next)</div>
-                    <div className="text-sm text-slate-400 mt-1">
+                    <div className="text-sm text-[color:var(--wf-text-muted)] mt-1">
                         Items still needed for accessible syndicate rank-ups, sorted by remaining quantity.
                     </div>
                 </div>
                 <WorkspaceAction
-                    className="shrink-0 rounded-lg border-slate-700 bg-slate-950/20 px-3 py-1.5 text-sm font-semibold text-slate-100 hover:bg-slate-900/40"
+                    className="shrink-0 rounded-lg border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-sm font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]"
                     onClick={() => setActivePage("inventory")}
                 >
                     Full Inventory
@@ -103,7 +103,7 @@ export default function DashboardInventoryPanel() {
 
             <div className="mt-4 flex flex-col gap-2">
                 {accessibleLines.length === 0 ? (
-                    <div className="text-sm text-slate-400">
+                    <div className="text-sm text-[color:var(--wf-text-muted)]">
                         No accessible items needed — either all requirements are met or no syndicate rank-up data is loaded.
                     </div>
                 ) : (
@@ -114,22 +114,22 @@ export default function DashboardInventoryPanel() {
                             .join(", ");
 
                         return (
-                            <div key={String(line.catalogId)} className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
+                            <div key={String(line.catalogId)} className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3">
                                 <div className="flex items-start justify-between gap-3">
                                     <div className="min-w-0">
                                         <div className="text-sm font-semibold break-words">{line.itemName}</div>
-                                        <div className="text-xs text-slate-400 break-words mt-1">{forList}</div>
+                                        <div className="text-xs text-[color:var(--wf-text-muted)] break-words mt-1">{forList}</div>
                                     </div>
                                     <div className="text-right shrink-0">
                                         <div className="font-mono text-sm text-amber-300">
                                             {line.have.toLocaleString()} / {line.totalNeed.toLocaleString()}
                                         </div>
-                                        <div className="text-xs text-slate-400 mt-0.5">
+                                        <div className="text-xs text-[color:var(--wf-text-muted)] mt-0.5">
                                             Need {line.remaining.toLocaleString()} more
                                         </div>
                                     </div>
                                 </div>
-                                <div className="mt-2 h-1 rounded-full bg-slate-800 overflow-hidden">
+                                <div className="mt-2 h-1 rounded-full bg-[color:var(--wf-surface-2)] overflow-hidden">
                                     <div
                                         className="h-full rounded-full bg-amber-500 transition-all"
                                         style={{ width: `${pct}%` }}

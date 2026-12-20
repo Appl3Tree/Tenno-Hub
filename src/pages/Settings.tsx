@@ -2,7 +2,7 @@
 import { lazy, Suspense, useId, useState } from "react";
 import { useTrackerStore } from "../store/store";
 import { useShallow } from "zustand/react/shallow";
-import { WorkspacePanel, WorkspaceSegmented, WorkspaceSegmentedButton } from "../components/workspace/WorkspaceChrome";
+import { WorkspaceConfirmModal, WorkspacePanel, WorkspaceSegmented, WorkspaceSegmentedButton } from "../components/workspace/WorkspaceChrome";
 import {
     getCompactRows,
     getStoredTimezone,
@@ -109,7 +109,7 @@ function CompactPreview({ compact }: { compact: boolean }) {
 
 const WORLD_STATE_CATEGORIES: Array<{ key: string; label: string; description: string }> = [
     { key: "baro",      label: "Baro Ki'Teer",     description: "Void Trader visits and inventory" },
-    { key: "varzia",    label: "Varzia",            description: "                                Prime Resurgence vault trader" },
+    { key: "varzia",    label: "Varzia",            description: "Prime Resurgence vault trader" },
     { key: "sentient",  label: "Sentient Outpost",  description: "Roaming sentient outpost alerts" },
     { key: "alerts",    label: "Alert missions",    description: "Limited-time global mission rewards" },
     { key: "invasions", label: "Invasions",         description: "Active invasion missions" },
@@ -190,6 +190,8 @@ export default function Settings(props: { initialTab?: "preferences" | "troubles
     const [compact, setCompact]     = useState(getCompactRows);
     const [timezone, setTimezone]   = useState(getStoredTimezone);
     const [tab, setTab] = useState<"preferences" | "troubleshooting">(props.initialTab ?? "preferences");
+    const [confirmResetMode, setConfirmResetMode] = useState<"defaults" | "all" | null>(null);
+    const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
     function handleTheme(t: AppTheme) {
         setAppTheme(t);
@@ -218,10 +220,27 @@ export default function Settings(props: { initialTab?: "preferences" | "troubles
                 <WorkspaceSegmentedButton active={tab === "troubleshooting"} onClick={() => setTab("troubleshooting")} className="flex-1 sm:flex-none">Troubleshooting</WorkspaceSegmentedButton>
             </WorkspaceSegmented>
 
-            {tab === "troubleshooting" ? <TroubleshootingTab /> : null}
-            {tab === "preferences" ? <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+            {statusMessage ? (
+                <div
+                    role="status"
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[color:var(--wf-border-accent)] bg-[color:var(--wf-success-soft)] px-4 py-3 text-sm text-[color:var(--wf-text-strong)]"
+                >
+                    <span>{statusMessage}</span>
+                    <button
+                        type="button"
+                        onClick={() => setStatusMessage(null)}
+                        className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 py-1 text-xs font-medium text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]"
+                    >
+                        Dismiss
+                    </button>
+                </div>
+            ) : null}
 
-                {/* Left column: Appearance + Data & Reset */}
+            {tab === "troubleshooting" ? <TroubleshootingTab /> : null}
+            {tab === "preferences" ? <div className="space-y-4">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+
+                {/* Left column: Appearance + Farming Planner */}
                 <div className="space-y-4">
 
                     {/* Appearance */}
@@ -249,7 +268,7 @@ export default function Settings(props: { initialTab?: "preferences" | "troubles
                                                 : <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><circle cx="12" cy="12" r="5" /><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" /></svg>
                                             }
                                             {t.charAt(0).toUpperCase() + t.slice(1)}
-                                            {theme === t && <svg className="w-3.5 h-3.5 text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><polyline points="20 6 9 17 4 12" /></svg>}
+                                            {theme === t && <svg className="w-3.5 h-3.5 text-[color:var(--wf-accent-text)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><polyline points="20 6 9 17 4 12" /></svg>}
                                         </WorkspaceSegmentedButton>
                                     ))}
                                 </WorkspaceSegmented>
@@ -301,36 +320,6 @@ export default function Settings(props: { initialTab?: "preferences" | "troubles
                         </div>
                     </SettingsSection>
 
-                    {/* Data & Reset */}
-                    <SettingsSection title="Data & Reset" description="Reset options control both what you see now and what remains saved in your browser.">
-                        <div className="space-y-3">
-                            <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] p-3">
-                                <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">Reset to Defaults</div>
-                                <div className="mt-1 text-sm text-[color:var(--wf-text-muted)]">Resets tracked progress; your browser save remains available.</div>
-                                <div className="mt-3">
-                                    <button
-                                        className="rounded-lg border border-[color:var(--wf-border-strong)] px-4 py-2 text-[color:var(--wf-text-strong)] text-sm hover:bg-[color:var(--wf-surface-2)]"
-                                        onClick={() => { if (confirm("Reset progress to defaults? If signed in, this also syncs to your cloud account.")) { resetToDefaults(); alert("Reset complete."); } }}
-                                    >
-                                        Reset to Defaults
-                                    </button>
-                                </div>
-                            </div>
-                            <div className="rounded-xl border border-rose-900/70 bg-rose-950/10 p-3">
-                                <div className="text-sm font-semibold text-rose-200">Reset All Local Data</div>
-                                <div className="mt-1 text-sm text-[color:var(--wf-text-muted)]">Deletes all saved browser data. This cannot be undone.</div>
-                                <div className="mt-3">
-                                    <button
-                                        className="rounded-lg border border-rose-700 px-4 py-2 text-rose-200 text-sm hover:bg-rose-950/30"
-                                        onClick={() => { if (confirm("Reset all progress? If signed in, this also replaces your cloud progress.")) { resetAllLocalData(); alert("Hard reset complete."); } }}
-                                    >
-                                        Reset All Local Data
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </SettingsSection>
-
                 </div>
 
                 {/* Right column: Time & Timezone + About */}
@@ -375,7 +364,7 @@ export default function Settings(props: { initialTab?: "preferences" | "troubles
                                                 "shrink-0 relative inline-flex h-5 w-9 rounded-full border transition-colors focus:outline-none",
                                                 hidden
                                                     ? "bg-[color:var(--wf-surface-2)] border-[color:var(--wf-border-strong)]"
-                                                    : "bg-blue-600 border-blue-500"
+                                                    : "bg-[color:var(--wf-accent-primary)] border-transparent"
                                             ].join(" ")}
                                             aria-pressed={!hidden}
                                             title={hidden ? `Show ${cat.label}` : `Hide ${cat.label}`}
@@ -397,7 +386,7 @@ export default function Settings(props: { initialTab?: "preferences" | "troubles
                             <p>Tenno Hub is a fan-made progression tool. Not affiliated with Digital Extremes.</p>
                             <div className="flex flex-wrap gap-3">
                                 <a href="https://ko-fi.com/appl3tree" target="_blank" rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 rounded-lg border border-amber-700/60 bg-amber-950/20 px-4 py-2 text-sm font-semibold text-amber-300 hover:bg-amber-950/40 transition-colors">
+                                    className="inline-flex items-center gap-2 rounded-lg border border-[color:var(--wf-accent-gold)]/40 bg-[color:var(--wf-warning-soft)] px-4 py-2 text-sm font-semibold text-[color:var(--wf-accent-gold)] hover:brightness-110 transition-colors">
                                     <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23.881 8.948c-.773-4.085-4.859-4.593-4.859-4.593H.723c-.604 0-.679.798-.679.798s-.082 7.324-.022 11.822c.164 2.424 2.586 2.672 2.586 2.672s8.267-.023 11.966-.049c2.438-.426 2.683-2.566 2.658-3.734 4.352.24 7.422-2.831 6.649-6.916zm-11.062 3.511c-1.246 1.453-4.011 3.976-4.011 3.976s-.121.119-.31.023c-.076-.057-.108-.09-.108-.09-.443-.441-3.368-3.049-4.034-3.954-.709-.965-1.041-2.7-.091-3.71.951-1.01 3.005-1.086 4.363.407 0 0 1.565-1.782 3.468-.963 1.904.82 1.832 3.011.723 4.311zm6.173.478c-.928.116-1.682.028-1.682.028V7.284h1.77s1.971.551 1.971 2.638c0 1.913-.985 2.667-2.059 3.015z"/></svg>
                                     Support on Ko-fi
                                 </a>
@@ -411,7 +400,70 @@ export default function Settings(props: { initialTab?: "preferences" | "troubles
                     </SettingsSection>
 
                 </div>
+            </div>
+
+            <section
+                aria-labelledby="settings-danger-zone-title"
+                className="rounded-xl border border-[color:var(--wf-danger)]/40 bg-[color:var(--wf-danger-soft)] p-4"
+            >
+                <h2 id="settings-danger-zone-title" className="text-sm font-semibold text-[color:var(--wf-danger)]">Danger Zone</h2>
+                <p className="mt-1 text-sm text-[color:var(--wf-text-muted)]">
+                    Reset options control both what you see now and what remains saved in your browser.
+                </p>
+                <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-2">
+                    <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3">
+                        <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">Reset to Defaults</div>
+                        <div className="mt-1 text-sm text-[color:var(--wf-text-muted)]">Resets tracked progress; your browser save remains available.</div>
+                        <div className="mt-3">
+                            <button
+                                type="button"
+                                className="min-h-10 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-4 py-2 text-sm font-medium text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]"
+                                onClick={() => setConfirmResetMode("defaults")}
+                            >
+                                Reset to Defaults
+                            </button>
+                        </div>
+                    </div>
+                    <div className="rounded-xl border border-[color:var(--wf-danger)]/40 bg-[color:var(--wf-surface-1)] p-3">
+                        <div className="text-sm font-semibold text-[color:var(--wf-danger)]">Reset All Local Data</div>
+                        <div className="mt-1 text-sm text-[color:var(--wf-text-muted)]">Deletes all saved browser data. This cannot be undone.</div>
+                        <div className="mt-3">
+                            <button
+                                type="button"
+                                className="min-h-10 rounded-lg border border-[color:var(--wf-danger)]/50 bg-[color:var(--wf-danger-soft)] px-4 py-2 text-sm font-semibold text-[color:var(--wf-danger)] hover:brightness-110"
+                                onClick={() => setConfirmResetMode("all")}
+                            >
+                                Reset All Local Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
             </div> : null}
+
+            <WorkspaceConfirmModal
+                open={confirmResetMode !== null}
+                title={confirmResetMode === "all" ? "Reset All Local Data?" : "Reset Progress to Defaults?"}
+                message={
+                    confirmResetMode === "all"
+                        ? "Reset all progress? This deletes all saved browser data and cannot be undone. If signed in, this also replaces your cloud progress."
+                        : "Reset progress to defaults? Your browser save remains available, and if signed in, this also syncs to your cloud account."
+                }
+                confirmLabel={confirmResetMode === "all" ? "Reset All Local Data" : "Reset to Defaults"}
+                danger={confirmResetMode === "all"}
+                onCancel={() => setConfirmResetMode(null)}
+                onConfirm={() => {
+                    const mode = confirmResetMode;
+                    setConfirmResetMode(null);
+                    if (mode === "all") {
+                        resetAllLocalData();
+                        setStatusMessage("All local data has been reset.");
+                    } else if (mode === "defaults") {
+                        resetToDefaults();
+                        setStatusMessage("Progress reset to defaults.");
+                    }
+                }}
+            />
         </div>
     );
 }
