@@ -3,6 +3,7 @@
 
 import { useEffect, useRef, useState, memo, useCallback, useMemo } from "react";
 import type { ReactNode } from "react";
+import type { RequirementPlanNode } from "../../domain/logic/sharedRequirementEngine";
 import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
 import { resolveItemRequirementGraph } from "../../catalog/items/itemRequirements";
 import {
@@ -263,7 +264,7 @@ export function ZoomableTreeViewport(props: { children: ReactNode }) {
         <div className="relative h-full w-full overflow-hidden select-none" ref={outerRef} style={{ touchAction: "none" }}>
             <div className="absolute left-3 top-3 z-10 flex items-center gap-2">
                 <button
-                    className="rounded-lg border border-slate-700 bg-slate-950/60 px-3 py-1.5 text-xs text-slate-200 hover:bg-slate-900"
+                    className="min-h-9 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-3 py-1.5 text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
                     onClick={() =>
                         setZ((prev) => ({ ...prev, scale: clamp(prev.scale / 1.1, 0.25, 2.75) }))
                     }
@@ -273,12 +274,12 @@ export function ZoomableTreeViewport(props: { children: ReactNode }) {
                     −
                 </button>
 
-                <div className="rounded-lg border border-slate-800 bg-slate-950/40 px-3 py-1.5 text-xs text-slate-300">
+                <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-xs text-[color:var(--wf-text-muted)]">
                     {Math.round(z.scale * 100)}%
                 </div>
 
                 <button
-                    className="rounded-lg border border-slate-700 bg-slate-950/60 px-3 py-1.5 text-xs text-slate-200 hover:bg-slate-900"
+                    className="min-h-9 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-3 py-1.5 text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
                     onClick={() =>
                         setZ((prev) => ({ ...prev, scale: clamp(prev.scale * 1.1, 0.25, 2.75) }))
                     }
@@ -289,14 +290,14 @@ export function ZoomableTreeViewport(props: { children: ReactNode }) {
                 </button>
 
                 <button
-                    className="ml-2 rounded-lg border border-slate-700 bg-slate-950/60 px-3 py-1.5 text-xs text-slate-200 hover:bg-slate-900"
+                    className="ml-2 min-h-9 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-3 py-1.5 text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
                     onClick={() => recenterToContent(1)}
                     data-wf-no-pan="true"
                 >
                     Reset Zoom
                 </button>
 
-                <div className="ml-2 hidden sm:block text-[11px] text-slate-500">
+                <div className="ml-2 hidden sm:block text-[11px] text-[color:var(--wf-text-dim)]">
                     Drag to pan · Pinch to zoom · Ctrl+wheel to zoom
                 </div>
             </div>
@@ -755,4 +756,52 @@ export const ChildrenList = memo(function ChildrenList(props: ChildrenListProps)
         </ul>
     );
 });
+
+function InspectorTreeNode({ node, depth = 0 }: { node: RequirementPlanNode; depth?: number }) {
+    const [expanded, setExpanded] = useState(depth < 1);
+    const hasChildren = node.children.length > 0;
+    const statusLabel = node.status === "complete" || node.status === "craftable-now"
+        ? "Ready"
+        : node.status === "missing-inputs" || node.status === "pending"
+            ? "Needs materials"
+            : "Blocked";
+    return (
+        <li className="list-none">
+            <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3">
+                <div className="flex min-w-0 items-start gap-2">
+                    {hasChildren ? (
+                        <button type="button" className="min-h-8 min-w-8 shrink-0 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] text-[color:var(--wf-text)]" aria-expanded={expanded} aria-label={`${expanded ? "Collapse" : "Expand"} ${node.name}`} onClick={() => setExpanded((value) => !value)}>{expanded ? "▾" : "▸"}</button>
+                    ) : <span className="min-w-8" aria-hidden="true" />}
+                    <div className="min-w-0 flex-1">
+                        <div className="truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">{node.name}</div>
+                        <div className="mt-1 flex flex-wrap gap-1.5 text-[10px]"><span className="rounded-full border border-[color:var(--wf-border-subtle)] px-2 py-0.5 text-[color:var(--wf-text-muted)]">{statusLabel}</span><span className="rounded-full border border-[color:var(--wf-border-subtle)] px-2 py-0.5 font-mono tabular-nums text-[color:var(--wf-text-dim)]">Need {fmtI(node.requested)} · Have {fmtI(node.owned)} · Left {fmtI(node.remaining)}</span></div>
+                    </div>
+                </div>
+            </div>
+            {expanded && hasChildren ? <ul className="ml-4 mt-2 space-y-2 border-l border-[color:var(--wf-border-subtle)] pl-3">{node.children.map((child, index) => <InspectorTreeNode key={`${child.itemId}:${index}`} node={child} depth={depth + 1} />)}</ul> : null}
+        </li>
+    );
+}
+
+/** Inline, pannable dependency tree used by the Goals master-detail inspector. */
+export function GoalTreeInspector({ root }: { root: RequirementPlanNode }) {
+    const shared = useMemo(() => {
+        const byId = new Map<string, { name: string; remaining: number }>();
+        const visit = (node: RequirementPlanNode, isRoot: boolean) => {
+            if (!isRoot && node.remaining > 0) {
+                const current = byId.get(node.itemId);
+                byId.set(node.itemId, { name: node.name, remaining: (current?.remaining ?? 0) + node.remaining });
+            }
+            node.children.forEach((child) => visit(child, false));
+        };
+        visit(root, true);
+        return Array.from(byId.values()).sort((a, b) => b.remaining - a.remaining || a.name.localeCompare(b.name)).slice(0, 12);
+    }, [root]);
+
+    return <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-3 sm:p-4">
+        <section className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"><div className="text-xs font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-accent-primary)]">Dependency tree</div><div className="mt-1 text-sm font-semibold text-[color:var(--wf-text-strong)]">{root.name}</div><div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">{fmtI(root.remaining)} remaining · {root.status === "complete" ? "complete" : "expand branches to inspect inputs"}</div></section>
+        <div className="h-[min(48vh,460px)] min-h-[260px] overflow-hidden rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)]"><ZoomableTreeViewport><div className="min-w-[270px] p-4"><ul className="space-y-2"><InspectorTreeNode node={root} /></ul></div></ZoomableTreeViewport></div>
+        <section className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3"><h3 className="text-sm font-semibold text-[color:var(--wf-text-strong)]">Shared ingredient pressure</h3>{shared.length > 0 ? <div className="mt-2 space-y-1.5">{shared.map((entry) => <div key={entry.name} className="flex items-center justify-between gap-2 rounded-lg bg-[color:var(--wf-surface-soft)] px-2.5 py-2 text-xs"><span className="min-w-0 truncate text-[color:var(--wf-text)]">{entry.name}</span><span className="shrink-0 font-mono tabular-nums text-[color:var(--wf-warning)]">{fmtI(entry.remaining)} left</span></div>)}</div> : <p className="mt-1 text-xs text-[color:var(--wf-text-muted)]">All tracked inputs are covered by inventory or pending work.</p>}</section>
+    </div>;
+}
 

@@ -16,7 +16,20 @@ import type { CurrencyRequirementLine } from "../domain/logic/requirementEngine"
 import { getPrimeAvailabilityStatus } from "../domain/catalog/vaultedItems";
 import { createCatalogSourceAccessEvaluator } from "../domain/logic/sharedRequirementCatalog";
 import { useWorldStateData } from "../lib/useWorldStateData";
-import { WorkspaceAction, WorkspaceFilterBar, WorkspaceFilterGroup, WorkspaceHero, WorkspacePanel, WorkspacePillButton, WorkspaceSection, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
+import {
+    WorkspaceAction,
+    WorkspaceCommandBar,
+    WorkspaceEmptyState,
+    WorkspaceFilterBar,
+    WorkspaceFilterGroup,
+    WorkspaceHero,
+    WorkspacePanel,
+    WorkspacePillButton,
+    WorkspaceSection,
+    WorkspaceSegmented,
+    WorkspaceSegmentedButton,
+    WorkspaceStat,
+} from "../components/workspace/WorkspaceChrome";
 import { InfoHint } from "../ui/components/InfoHint";
 import { FULL_CATALOG } from "../domain/catalog/loadFullCatalog";
 import { getAcquisitionByCatalogId, getAcquisitionRoutesByCatalogId } from "../catalog/items/itemAcquisition";
@@ -36,8 +49,8 @@ function normalize(s: string): string {
     return s.trim().toLowerCase();
 }
 
-function Section(props: { title: string; subtitle?: string; children: ReactNode }) {
-    return <WorkspaceSection title={props.title} subtitle={props.subtitle}>{props.children}</WorkspaceSection>;
+function Section(props: { title: string; subtitle?: string; actions?: ReactNode; children: ReactNode }) {
+    return <WorkspaceSection title={props.title} subtitle={props.subtitle} actions={props.actions}>{props.children}</WorkspaceSection>;
 }
 
 function PillButton(props: { label: string; active: boolean; onClick: () => void }) {
@@ -276,14 +289,14 @@ function OverlapRouteDetails(props: {
                 type="button"
                 aria-expanded={expanded}
                 onClick={toggle}
-                className="text-[11px] text-cyan-300 underline decoration-cyan-700 underline-offset-2 hover:text-cyan-200"
+                className="text-[11px] text-[color:var(--wf-accent-text)] underline decoration-[color:var(--wf-accent-border)] underline-offset-2 hover:text-[color:var(--wf-text-strong)]"
             >
                 {expanded ? "Hide route evidence" : "Show drop chance, rotation, and evidence"}
             </button>
             {expanded && (
                 <div className="mt-2 space-y-1.5">
                     {loading && <div className="text-xs text-[color:var(--wf-text-muted)]">Loading route evidence…</div>}
-                    {error && <div className="text-xs text-rose-300">{error}</div>}
+                    {error && <div className="text-xs text-[color:var(--wf-danger)]">{error}</div>}
                     {routes?.length === 0 && !loading && <div className="text-xs text-[color:var(--wf-text-muted)]">No detailed route records are available for this source.</div>}
                     {routes?.slice(0, 12).map(({ itemName, route }) => {
                         const context = formatRouteContext(route);
@@ -300,7 +313,7 @@ function OverlapRouteDetails(props: {
                                         {evidence.map((entry, index) => (
                                             <span key={`${entry.source}:${entry.dataset}:${index}`} className="mr-2 inline-block">
                                                 {entry.source} · {entry.dataset} · {entry.confidence}
-                                                {entry.sourceUrl && <a className="ml-1 text-cyan-300 underline" href={entry.sourceUrl} target="_blank" rel="noreferrer">Evidence</a>}
+                                                {entry.sourceUrl && <a className="ml-1 text-[color:var(--wf-accent-text)] underline" href={entry.sourceUrl} target="_blank" rel="noreferrer">Evidence</a>}
                                             </span>
                                         ))}
                                     </div>
@@ -381,15 +394,15 @@ function CurrencyCostChip(props: { line: CurrencyRequirementLine }) {
         <div className={[
             "rounded-xl border px-4 py-3 flex items-center gap-3",
             isMet
-                ? "border-green-800/40 bg-green-950/20"
+                ? "border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)]"
                 : isPlatinum
-                    ? "border-indigo-800/40 bg-indigo-950/20"
-                    : "border-yellow-800/40 bg-yellow-950/10"
+                    ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)]"
+                    : "border-[color:var(--wf-warning)]/40 bg-[color:var(--wf-warning-soft)]"
         ].join(" ")}>
             <div className="text-2xl">{isPlatinum ? "◈" : "🪙"}</div>
             <div>
                 <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">{cl.name}</div>
-                <div className={["text-xs font-mono", isMet ? "text-green-400" : "text-[color:var(--wf-text)]"].join(" ")}>
+                <div className={["text-xs font-mono", isMet ? "text-[color:var(--wf-success)]" : "text-[color:var(--wf-text)]"].join(" ")}>
                     {isMet
                         ? `✓ ${cl.totalNeed.toLocaleString()} (covered)`
                         : `Need ${cl.totalNeed.toLocaleString()}${cl.have > 0 ? ` · Have ${cl.have.toLocaleString()} · Still need ${remaining.toLocaleString()}` : ""}`}
@@ -509,6 +522,136 @@ function FarmRightNowPanel(props: {
                 ))}
             </div>
         </WorkspacePanel>
+    );
+}
+
+type PlannerSummaryRailProps = {
+    variant: "mobile" | "desktop";
+    craftableNow: Array<{ key: CatalogId; name: string; quantity: number; goalId: string }>;
+    pending: Array<{ key: CatalogId; name: string; quantity: number; goalId: string }>;
+    currencyLines: CurrencyRequirementLine[];
+    counts: Record<string, number>;
+    hidden: Array<{ key: unknown; name: string; reason: string; remaining: number; blockedBySources?: readonly unknown[] }>;
+    evaluateAccess: (id: string) => { state: string };
+    platView: "farming" | "platinum";
+    onPlatViewChange: (view: "farming" | "platinum") => void;
+};
+
+function PlannerSummaryRail(props: PlannerSummaryRailProps) {
+    const setCount = useTrackerStore((state) => state.setCount);
+    const creditLine = props.currencyLines.find((line) => line.key === "credits");
+    const platinumLine = props.currencyLines.find((line) => line.key === "platinum");
+
+    const content = (
+        <div className="space-y-4">
+            <WorkspaceSection
+                title="Craftable Now"
+                subtitle="Inputs are recorded in your inventory."
+                bodyClassName="space-y-2"
+            >
+                {props.craftableNow.length === 0 ? (
+                    <WorkspaceEmptyState
+                        title="Nothing ready to craft"
+                        description="When all planned components are owned, craftable outputs appear here."
+                        className="px-4 py-6"
+                    />
+                ) : props.craftableNow.map((task) => {
+                    const catalogId = String(task.key);
+                    const owned = props.counts[catalogId] ?? 0;
+                    return (
+                        <div key={`${task.goalId}:${catalogId}`} className="rounded-xl border border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] px-3 py-2">
+                            <div className="flex min-w-0 items-start justify-between gap-2">
+                                <div className="min-w-0">
+                                    <div className="truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">{task.name}</div>
+                                    <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">{task.quantity.toLocaleString()} ready · {owned.toLocaleString()} owned</div>
+                                </div>
+                                <span className="shrink-0 rounded-full border border-[color:var(--wf-success)]/40 bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[10px] font-mono text-[color:var(--wf-success)]">READY</span>
+                            </div>
+                            <div className="mt-2 flex flex-wrap gap-2">
+                                <WorkspaceAction
+                                    variant="primary"
+                                    className="min-h-10 flex-1 px-2 text-xs"
+                                    onClick={() => setCount(catalogId, owned + task.quantity)}
+                                >
+                                    Mark Crafted
+                                </WorkspaceAction>
+                                <WorkspaceAction
+                                    className="min-h-10 flex-1 px-2 text-xs"
+                                    onClick={() => setCount(catalogId, Math.max(owned, 1))}
+                                >
+                                    Mark Owned
+                                </WorkspaceAction>
+                            </div>
+                        </div>
+                    );
+                })}
+            </WorkspaceSection>
+
+            <WorkspaceSection
+                title="Foundry In Progress"
+                subtitle="Pending output stays separate from owned inventory."
+                bodyClassName="space-y-2"
+            >
+                {props.pending.length === 0 ? (
+                    <WorkspaceEmptyState title="Foundry queue is clear" description="Pending crafts will show here when reported by your profile." className="px-4 py-6" />
+                ) : props.pending.map((task) => (
+                    <div key={`${task.goalId}:${String(task.key)}`} className="rounded-xl border border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)] px-3 py-2">
+                        <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">{task.name}</div>
+                        <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">{task.quantity.toLocaleString()} pending · not counted as owned</div>
+                    </div>
+                ))}
+            </WorkspaceSection>
+
+            <WorkspaceSection
+                title="Platinum / Currency Summary"
+                subtitle="Tracked costs and quick links for currencies managed elsewhere."
+                actions={
+                    <WorkspaceSegmented>
+                        <WorkspaceSegmentedButton active={props.platView === "farming"} onClick={() => props.onPlatViewChange("farming")}>Farming</WorkspaceSegmentedButton>
+                        <WorkspaceSegmentedButton active={props.platView === "platinum"} onClick={() => props.onPlatViewChange("platinum")}>Platinum</WorkspaceSegmentedButton>
+                    </WorkspaceSegmented>
+                }
+                bodyClassName="grid grid-cols-2 gap-2"
+            >
+                <WorkspaceStat label="Credits" value={creditLine ? (creditLine.remaining > 0 ? `${creditLine.remaining.toLocaleString()} needed` : "Covered") : "No costs"} />
+                <WorkspaceStat label="Platinum" value={platinumLine ? (platinumLine.remaining > 0 ? `${platinumLine.remaining.toLocaleString()} needed` : "Covered") : "No costs"} />
+                <WorkspaceStat label="Standing" value="Syndicates" hint="View balances in Syndicates." />
+                <WorkspaceStat label="Ducats" value="Relics" hint="Plan conversions in Relic Planner." />
+            </WorkspaceSection>
+
+            <WorkspaceSection title="Hidden / Unobtainable Items" subtitle="Locked, unavailable, or incomplete acquisition records." bodyClassName="space-y-2">
+                {props.hidden.length === 0 ? (
+                    <div className="text-sm text-[color:var(--wf-text-muted)]">No hidden items in the current plan.</div>
+                ) : props.hidden.slice(0, 8).map((item) => (
+                    <div key={String(item.key)} className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2">
+                        <div className="flex min-w-0 items-start justify-between gap-2">
+                            <div className="min-w-0 truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">{item.name}</div>
+                            <span className="shrink-0 text-xs font-mono text-[color:var(--wf-text-muted)]">×{item.remaining.toLocaleString()}</span>
+                        </div>
+                        <div className="mt-1 text-[11px] text-[color:var(--wf-text-muted)]">{getHiddenReasonLabel(item, props.evaluateAccess)}</div>
+                    </div>
+                ))}
+                {props.hidden.length > 8 ? <div className="text-xs text-[color:var(--wf-text-dim)]">Showing 8 of {props.hidden.length}; use “Show hidden items” for the full list.</div> : null}
+            </WorkspaceSection>
+        </div>
+    );
+
+    if (props.variant === "desktop") {
+        return content;
+    }
+
+    return (
+        <div className="sticky top-2 z-20 lg:hidden">
+            <details className="group rounded-2xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] shadow-[var(--wf-shadow-overlay)] backdrop-blur">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 py-2.5 text-sm font-semibold text-[color:var(--wf-text-strong)] [&::-webkit-details-marker]:hidden">
+                    <span>Planner summary</span>
+                    <span className="text-xs font-normal text-[color:var(--wf-text-muted)]">
+                        {props.craftableNow.length} craft · {props.pending.length} foundry · {props.hidden.length} hidden
+                    </span>
+                </summary>
+                <div className="max-h-[70dvh] overflow-y-auto border-t border-[color:var(--wf-border-subtle)] p-3">{content}</div>
+            </details>
+        </div>
     );
 }
 
@@ -844,7 +987,21 @@ export default function Requirements() {
                 }
             />
 
-            <FarmRightNowPanel
+            <PlannerSummaryRail
+                variant="mobile"
+                craftableNow={farming.craftableNow}
+                pending={farming.pending}
+                currencyLines={requirements.currencyLines}
+                counts={inventory.counts ?? {}}
+                hidden={farming.hidden.filter((item) => item.reason !== "internal-record")}
+                evaluateAccess={evaluateSourceAccess}
+                platView={platView}
+                onPlatViewChange={setPlatView}
+            />
+
+            <div className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
+                <div className="min-w-0 space-y-4">
+                    <FarmRightNowPanel
                 matches={farmRightNowMatches}
                 worldStateLoaded={Boolean(worldState)}
                 onWorldState={() => setActivePage("world_state")}
@@ -872,32 +1029,34 @@ export default function Requirements() {
                 title="Farming"
                 subtitle="Farm routes that advance your active goals."
             >
-                {/* Targeting and overlap views use the same shared recursive plan. */}
+                <WorkspaceCommandBar className="mt-4">
+                    {/* Targeting and overlap views use the same shared recursive plan. */}
                 <WorkspaceFilterBar>
-                    <WorkspaceFilterGroup>
-                        <PillButton
-                            label="Targeted Farming"
-                            active={mode === "targeted"}
-                            onClick={() => setMode("targeted")}
-                        />
-                        <PillButton
-                            label="Overlap & Top Routes"
+                    <WorkspaceSegmented>
+                        <WorkspaceSegmentedButton
                             active={mode === "overlap"}
                             onClick={() => setMode("overlap")}
-                        />
-
-                    </WorkspaceFilterGroup>
+                        >
+                            Overlap & Top Routes
+                        </WorkspaceSegmentedButton>
+                        <WorkspaceSegmentedButton
+                            active={mode === "targeted"}
+                            onClick={() => setMode("targeted")}
+                        >
+                            Targeted Farming
+                        </WorkspaceSegmentedButton>
+                    </WorkspaceSegmented>
 
                     <WorkspaceFilterGroup>
                         <WorkspaceAction
-                            className="rounded-lg border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-surface-soft)]"
+                            className="rounded-lg border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-surface-strong)]"
                             onClick={() => setActivePage("inventory")}
                         >
                             Open Inventory
                         </WorkspaceAction>
                         <div className="relative">
                             <WorkspaceAction
-                                className="rounded-lg border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-surface-soft)]"
+                                className="rounded-lg border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-surface-strong)]"
                                 onClick={() => setSourceMenuOpen((open) => !open)}
                             >
                                 {hiddenSourceFilters.size > 0
@@ -905,7 +1064,7 @@ export default function Requirements() {
                                     : "Customize Sources"}
                             </WorkspaceAction>
                             {sourceMenuOpen && (
-                                <div className="wf-popover absolute right-0 top-[calc(100%+0.5rem)] z-20 w-72 rounded-2xl border p-3 backdrop-blur">
+                                <div className="wf-popover absolute left-0 sm:left-auto sm:right-0 top-[calc(100%+0.5rem)] z-20 w-72 max-w-[calc(100vw-2rem)] rounded-2xl border p-3 backdrop-blur">
                                     <div className="flex items-center justify-between gap-3">
                                         <div className="text-xs font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">
                                             Source Filters
@@ -923,7 +1082,7 @@ export default function Requirements() {
                                             className={[
                                                 "flex-1 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors",
                                                 sourceFilterGranularity === "category"
-                                                    ? "bg-[color:var(--wf-text-strong)] text-[color:var(--wf-text-strong)]"
+                                                    ? "bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
                                                     : "text-[color:var(--wf-text)] hover:text-[color:var(--wf-text-strong)]",
                                             ].join(" ")}
                                             onClick={() => setSourceFilterGranularity("category")}
@@ -934,7 +1093,7 @@ export default function Requirements() {
                                             className={[
                                                 "flex-1 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors",
                                                 sourceFilterGranularity === "source"
-                                                    ? "bg-[color:var(--wf-text-strong)] text-[color:var(--wf-text-strong)]"
+                                                    ? "bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
                                                     : "text-[color:var(--wf-text)] hover:text-[color:var(--wf-text-strong)]",
                                             ].join(" ")}
                                             onClick={() => setSourceFilterGranularity("source")}
@@ -1017,6 +1176,22 @@ export default function Requirements() {
                         onClick={() => setPlatView("platinum")}
                     />
                 </WorkspaceFilterGroup>
+                <WorkspaceFilterGroup className="mt-3">
+                    {([
+                        ["all", "All sources"],
+                        ["direct", "Direct"],
+                        ["relic", "Relic"],
+                        ["vendor-quest", "Vendors / quests"],
+                    ] as Array<[FarmingRouteFamily, string]>).map(([family, label]) => (
+                        <PillButton
+                            key={family}
+                            label={`${label} (${routeFamilyCounts[family]})`}
+                            active={targetFamily === family}
+                            onClick={() => setTargetFamily(family)}
+                        />
+                    ))}
+                </WorkspaceFilterGroup>
+                </WorkspaceCommandBar>
             </Section>
 
             {/* Platinum view */}
@@ -1124,53 +1299,12 @@ export default function Requirements() {
                 </Section>
             )}
 
-            {platView === "farming" && farming.craftableNow.length > 0 && (
-                <Section title="Crafting Ready" subtitle="Outputs ready to assemble from your inventory.">
-                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                        {farming.craftableNow.map((task) => (
-                            <div key={`${task.goalId}:${String(task.key)}`} className="rounded-xl border border-emerald-800/50 bg-emerald-950/20 px-3 py-2">
-                                <div className="text-sm font-semibold text-emerald-100">{task.name}</div>
-                                <div className="mt-1 text-xs text-emerald-200/80">Craft {task.quantity.toLocaleString()} · all planned inputs are in recorded inventory</div>
-                            </div>
-                        ))}
-                    </div>
-                </Section>
-            )}
-
-            {platView === "farming" && farming.pending.length > 0 && (
-                <Section title="Foundry In Progress" subtitle="Reported pending output is tracked separately from owned inventory.">
-                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                        {farming.pending.map((task) => (
-                            <div key={`${task.goalId}:${String(task.key)}`} className="rounded-xl border border-sky-800/50 bg-sky-950/20 px-3 py-2">
-                                <div className="text-sm font-semibold text-sky-100">{task.name}</div>
-                                <div className="mt-1 text-xs text-sky-200/80">{task.quantity.toLocaleString()} pending · not counted as owned</div>
-                            </div>
-                        ))}
-                    </div>
-                </Section>
-            )}
-
             {/* Targeted farming */}
             {platView === "farming" && mode === "targeted" && (
                 <Section
                     title="Targeted Farming"
                     subtitle={`${visibleTargeted.length.toLocaleString()} item${visibleTargeted.length !== 1 ? "s" : ""} in ${targetFamily === "all" ? "all source types" : targetFamily === "direct" ? "direct farming" : targetFamily === "relic" ? "relic opening" : "vendors and quests"}`}
                 >
-                    <WorkspaceFilterGroup className="mb-3">
-                        {([
-                            ["all", "All sources"],
-                            ["direct", "Direct farming"],
-                            ["relic", "Relic opening"],
-                            ["vendor-quest", "Vendors & quests"],
-                        ] as Array<[FarmingRouteFamily, string]>).map(([family, label]) => (
-                            <PillButton
-                                key={family}
-                                label={`${label} (${routeFamilyCounts[family]})`}
-                                active={targetFamily === family}
-                                onClick={() => setTargetFamily(family)}
-                            />
-                        ))}
-                    </WorkspaceFilterGroup>
                     {visibleTargeted.length === 0 ? (
                         <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-sm text-[color:var(--wf-text-muted)]">
                             {query ? "No items match the search." : targetFamily !== "all" ? "No items have sources in this group." : "No actionable items. Add goals or syndicate rank-ups to get started."}
@@ -1479,8 +1613,21 @@ export default function Requirements() {
                     {!showHidden && unverifiedGroups.length > 8 && <div className="mt-2 text-xs text-[color:var(--wf-text-muted)]">Showing 8 of {unverifiedGroups.length} sources. Show hidden items to see all.</div>}
                 </Section>
             )}
-
-
+                </div>
+                <aside className="hidden min-w-0 lg:block lg:sticky lg:top-3 lg:max-h-[calc(100dvh-110px)] lg:overflow-y-auto lg:space-y-4">
+                    <PlannerSummaryRail
+                        variant="desktop"
+                        craftableNow={farming.craftableNow}
+                        pending={farming.pending}
+                        currencyLines={requirements.currencyLines}
+                        counts={inventory.counts ?? {}}
+                        hidden={farming.hidden.filter((item) => item.reason !== "internal-record")}
+                        evaluateAccess={evaluateSourceAccess}
+                        platView={platView}
+                        onPlatViewChange={setPlatView}
+                    />
+                </aside>
+            </div>
         </div>
     );
 }

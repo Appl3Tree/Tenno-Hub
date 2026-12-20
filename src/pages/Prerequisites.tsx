@@ -27,7 +27,7 @@ const SPOILER_GATED_QUEST_IDS = new Set<string>([
 function Chevron({ open }: { open: boolean }) {
     return (
         <svg
-            className={`w-4 h-4 text-slate-500 transition-transform duration-200 shrink-0 ${open ? "rotate-90" : ""}`}
+            className={`h-4 w-4 shrink-0 text-[color:var(--wf-text-dim)] transition-transform duration-200 ${open ? "rotate-90" : ""}`}
             viewBox="0 0 16 16"
             fill="none"
             stroke="currentColor"
@@ -44,9 +44,9 @@ function Chevron({ open }: { open: boolean }) {
 function ProgressBar({ done, total, className = "" }: { done: number; total: number; className?: string }) {
     const pct = total > 0 ? Math.round((done / total) * 100) : 0;
     return (
-        <div className={`h-1.5 rounded-full bg-slate-800 overflow-hidden ${className}`}>
+        <div className={`h-1.5 overflow-hidden rounded-full bg-[color:var(--wf-surface-strong)] ${className}`}>
             <div
-                className="h-full rounded-full bg-emerald-500 transition-all duration-300"
+                className="h-full rounded-full bg-[color:var(--wf-success)] transition-all duration-300"
                 style={{ width: `${pct}%` }}
             />
         </div>
@@ -177,6 +177,30 @@ export default function Prerequisites() {
     const queuedCount = snap.statuses.filter((status) =>
         !status.completed && status.unlocked && !status.progressionReady,
     ).length;
+    const readyToUnlock = useMemo(() => snap.statuses
+        .filter((status) => {
+            const current = statusById[status.id];
+            const spoilerGated = SPOILER_GATED_QUEST_IDS.has(status.id);
+            return Boolean(current?.isUnlocked && !current.completed)
+                && snap.index[status.id]?.showInPlanner !== false
+                && (!spoilerGated || current.missingPrereqs.length === 0);
+        })
+        .map((status) => {
+            const definition = snap.index[status.id];
+            const downstream = PREREQ_REGISTRY
+                .filter((candidate) => candidate.id !== status.id && (
+                    candidate.prerequisites.includes(status.id) ||
+                    candidate.anyPrerequisites?.includes(status.id) ||
+                    candidate.progressionAfter?.includes(status.id) ||
+                    candidate.conditions?.some((condition) =>
+                        (condition.type === "quest_complete" && condition.prereqId === status.id) ||
+                        (condition.type === "junction_complete" && condition.junctionId === status.id)
+                    )
+                ))
+                .map((candidate) => candidate.label)
+                .slice(0, 5);
+            return { status, definition, downstream };
+        }), [snap, statusById]);
 
     return (
         <div className="flex flex-col gap-4">
@@ -220,7 +244,7 @@ export default function Prerequisites() {
                 <WorkspaceFilterBar className="mt-3 sm:flex-nowrap">
                     <input
                         aria-label="Search prerequisites"
-                        className="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-slate-600"
+                        className="min-h-11 flex-1 rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus:outline-none focus:ring-1 focus:ring-[color:var(--wf-accent-primary)]"
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                         placeholder="Search prerequisites…"
@@ -232,7 +256,7 @@ export default function Prerequisites() {
                                     key={s}
                                     onClick={() => setStatusFilter(s)}
                                     active={statusFilter === s}
-                                    className="capitalize"
+                                    className="min-h-11 capitalize"
                                 >
                                     {s}
                                 </WorkspaceSegmentedButton>
@@ -242,9 +266,47 @@ export default function Prerequisites() {
                 </WorkspaceFilterBar>
             </WorkspaceSection>
 
+            <WorkspaceSection
+                title="Ready to Unlock Next"
+                subtitle="All prerequisites are satisfied; mark the next quest, junction, or system complete when you finish it."
+                className="border-t-[color:var(--wf-accent-gold)]"
+            >
+                {readyToUnlock.length === 0 ? (
+                    <div className="rounded-xl border border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-4 text-sm text-[color:var(--wf-text-muted)]">
+                        No unlocks are ready right now. Complete a blocked prerequisite below to advance the frontier.
+                    </div>
+                ) : (
+                    <div className="grid gap-2 lg:grid-cols-2">
+                        {readyToUnlock.map(({ status, definition, downstream }) => (
+                            <div key={status.id} className="rounded-xl border border-[color:var(--wf-accent-gold)]/30 bg-[color:var(--wf-warning-soft)]/40 p-3">
+                                <div className="flex flex-wrap items-start justify-between gap-2">
+                                    <div className="min-w-0">
+                                        <div className="font-semibold text-[color:var(--wf-text-strong)]">{definition.label}</div>
+                                        <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">{definition.category} · all prerequisites satisfied</div>
+                                    </div>
+                                    <WorkspaceAction variant="gold" className="min-h-11 shrink-0" onClick={() => setPrereqCompleted(status.id, true)}>
+                                        Mark Complete
+                                    </WorkspaceAction>
+                                </div>
+                                {downstream.length > 0 ? (
+                                    <div className="mt-3">
+                                        <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[color:var(--wf-text-dim)]">Unlocks next</div>
+                                        <div className="mt-1.5 flex flex-wrap gap-1.5">
+                                            {downstream.map((label) => (
+                                                <span key={label} className="rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-1 text-[11px] text-[color:var(--wf-accent-text)]">{label}</span>
+                                            ))}
+                                        </div>
+                                    </div>
+                                ) : null}
+                            </div>
+                        ))}
+                    </div>
+                )}
+            </WorkspaceSection>
+
             {/* ── Empty state ─────────────────────────────────────────────────── */}
             {categories.length === 0 && (
-                <div className="rounded-2xl border border-slate-800 bg-slate-950/40 p-6 text-sm text-slate-400 text-center">
+                    <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-6 text-center text-sm text-[color:var(--wf-text-muted)]">
                     No prerequisites match your filter.
                 </div>
             )}
@@ -257,20 +319,20 @@ export default function Prerequisites() {
                 const allDone = cats.done === cats.total;
 
                 return (
-                    <div key={category} className="rounded-2xl border border-slate-800 bg-slate-950/40 overflow-hidden">
+                    <div key={category} className="overflow-hidden rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)]">
 
                         {/* Category header — clickable */}
                         <button
-                            className="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-slate-900/50 transition-colors"
+                            className="min-h-11 flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-[color:var(--wf-hover)]"
                             onClick={() => toggleCollapse(category)}
                         >
                             <Chevron open={isOpen} />
 
-                            <span className={`font-semibold flex-1 ${allDone ? "text-emerald-400" : ""}`}>
+                            <span className={`flex-1 font-semibold ${allDone ? "text-[color:var(--wf-success)]" : "text-[color:var(--wf-text-strong)]"}`}>
                                 {category}
                             </span>
 
-                            <span className="text-xs text-slate-400 shrink-0">{cats.done}/{cats.total}</span>
+                            <span className="shrink-0 text-xs text-[color:var(--wf-text-muted)]">{cats.done}/{cats.total}</span>
 
                             <ProgressBar done={cats.done} total={cats.total} className="w-20 shrink-0" />
                         </button>
@@ -316,38 +378,45 @@ export default function Prerequisites() {
                                             className={[
                                                 "rounded-xl border px-3 py-2",
                                                 st.completed
-                                                    ? "border-emerald-900/40 bg-emerald-950/10"
-                                                    : "border-slate-800 bg-slate-950/30",
+                                                    ? "border-[color:var(--wf-success)]/30 bg-[color:var(--wf-success-soft)]"
+                                                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]",
                                             ].join(" ")}
                                         >
                                             <div className="flex items-start gap-3">
                                                 {/* Checkbox / auto-tracked indicator */}
-                                                <div className="shrink-0 mt-0.5">
+                                                <div className="shrink-0">
                                                     {autoTracked ? (
                                                         <div
                                                             title="Tracked automatically from inventory, Star Chart, Syndicate, or Mastery Rank data"
-                                                            className={[
-                                                                "w-4 h-4 rounded border flex items-center justify-center",
-                                                                st.completed
-                                                                    ? "border-sky-700 bg-sky-950"
-                                                                    : "border-slate-600 bg-slate-800",
-                                                            ].join(" ")}
+                                                            className="flex min-h-11 min-w-11 items-center justify-center"
                                                         >
-                                                            {st.completed && (
-                                                                <span className="text-[8px] leading-none text-sky-400">✓</span>
-                                                            )}
+                                                            <div
+                                                                className={[
+                                                                    "flex h-4 w-4 items-center justify-center rounded border",
+                                                                    st.completed
+                                                                        ? "border-[color:var(--wf-info)]/60 bg-[color:var(--wf-info-soft)]"
+                                                                        : "border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)]",
+                                                                ].join(" ")}
+                                                            >
+                                                                {st.completed && (
+                                                                    <span className="text-[8px] leading-none text-[color:var(--wf-info)]">✓</span>
+                                                                )}
+                                                            </div>
                                                         </div>
                                                     ) : (
-                                                        <input
-                                                            type="checkbox"
-                                                            checked={st.completed}
-                                                            disabled={completionCheckboxDisabled}
-                                                            title={completionCheckboxTitle ?? (missingProgressionLabels.length > 0 && !st.completed
-                                                                ? `Available in the progression plan after ${missingProgressionLabels.join(", ")}.`
-                                                                : undefined)}
-                                                            onChange={(e) => setPrereqCompleted(d.id, e.target.checked)}
-                                                            className="w-4 h-4 accent-emerald-500"
-                                                        />
+                                                        <label className="flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-lg hover:bg-[color:var(--wf-hover)]">
+                                                            <input
+                                                                type="checkbox"
+                                                                aria-label={`Mark ${d.label} complete`}
+                                                                checked={st.completed}
+                                                                disabled={completionCheckboxDisabled}
+                                                                title={completionCheckboxTitle ?? (missingProgressionLabels.length > 0 && !st.completed
+                                                                    ? `Available in the progression plan after ${missingProgressionLabels.join(", ")}.`
+                                                                    : undefined)}
+                                                                onChange={(e) => setPrereqCompleted(d.id, e.target.checked)}
+                                                                className="h-4 w-4 accent-[var(--wf-success)]"
+                                                            />
+                                                        </label>
                                                     )}
                                                 </div>
 
@@ -357,30 +426,30 @@ export default function Prerequisites() {
                                                         <span className={[
                                                             "text-sm font-medium leading-snug",
                                                             st.completed
-                                                                ? "text-slate-400 line-through decoration-slate-600"
-                                                                : "text-slate-100",
+                                                                ? "text-[color:var(--wf-text-muted)] line-through decoration-[color:var(--wf-text-dim)]"
+                                                                    : "text-[color:var(--wf-text-strong)]",
                                                         ].join(" ")}>
                                                             {d.label}
                                                         </span>
 
                                                         {d.partOf && (
-                                                            <span className="text-[10px] rounded-full border border-sky-800/60 bg-sky-950/40 px-1.5 py-0.5 text-sky-300 leading-tight">
+                                                            <span className="rounded-full border border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)] px-1.5 py-0.5 text-[10px] leading-tight text-[color:var(--wf-info)]">
                                                                 Ch.{d.chapterIndex} · {d.partOf}
                                                             </span>
                                                         )}
 
                                                         {autoTracked && !st.completed && (
-                                                            <span className="text-[10px] text-sky-500">auto</span>
+                                                            <span className="text-[10px] text-[color:var(--wf-info)]">auto</span>
                                                         )}
                                                         {fromProfile && (
-                                                            <span className="text-[10px] text-sky-400">From profile</span>
+                                                            <span className="text-[10px] text-[color:var(--wf-info)]">From profile</span>
                                                         )}
 
                                                         {locked && !st.completed && (
-                                                            <span className="text-[10px] text-amber-400/80">locked</span>
+                                                            <span className="text-[10px] text-[color:var(--wf-warning)]">locked</span>
                                                         )}
                                                         {missingProgressionLabels.length > 0 && !st.completed && (
-                                                            <span className="text-[10px] text-sky-400/80">After {missingProgressionLabels.join(", ")}</span>
+                                                            <span className="text-[10px] text-[color:var(--wf-info)]">After {missingProgressionLabels.join(", ")}</span>
                                                         )}
                                                     </div>
 
@@ -392,7 +461,7 @@ export default function Prerequisites() {
 
                                                     {/* Missing prereqs — compact inline */}
                                                     {locked && !st.completed && missingLabels.length > 0 && (
-                                                        <div className="mt-1 text-[11px] text-amber-500/70">
+                                                        <div className="mt-1 text-[11px] text-[color:var(--wf-warning)]">
                                                             Needs: {missingLabels.join(", ")}
                                                         </div>
                                                     )}

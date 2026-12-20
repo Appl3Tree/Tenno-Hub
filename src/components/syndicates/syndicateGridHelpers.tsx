@@ -12,8 +12,8 @@ export function pillClass(active: boolean): string {
     return [
         "rounded-full border px-3 py-1 text-xs font-semibold",
         active
-            ? "bg-slate-100 text-slate-900 border-slate-100"
-            : "bg-slate-950/30 text-slate-200 border-slate-700 hover:bg-slate-900"
+            ? "bg-[color:var(--wf-surface-strong)] text-[color:var(--wf-text-strong)] border-[color:var(--wf-border-strong)]"
+            : "bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] border-[color:var(--wf-border-subtle)] hover:bg-[color:var(--wf-hover)]"
     ].join(" ");
 }
 
@@ -68,7 +68,7 @@ export function RelationshipPill(props: { label: string; ids: string[]; tone: "a
 
     return (
         <div className="flex flex-col gap-1">
-            <div className="text-[11px] text-slate-400">{props.label}</div>
+            <div className="text-[11px] text-[color:var(--wf-text-muted)]">{props.label}</div>
             <div className="flex flex-wrap gap-2">
                 {props.ids.map((id) => (
                     <span
@@ -111,7 +111,7 @@ export function PlaceholderIcon(props: { className?: string }) {
 export function pledgeIconButtonClass(active: boolean, disabled: boolean): string {
     const base = "rounded-xl border p-2 transition";
     if (disabled) {
-        return `${base} border-slate-700 bg-slate-950/20 text-slate-400 opacity-50 cursor-not-allowed`;
+        return `${base} border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] opacity-50 cursor-not-allowed`;
     }
     if (active) {
         return [
@@ -123,7 +123,7 @@ export function pledgeIconButtonClass(active: boolean, disabled: boolean): strin
             "shadow-[0_0_0_1px_rgba(16,185,129,0.12)]"
         ].join(" ");
     }
-    return `${base} border-slate-700 bg-slate-950/30 text-slate-200 hover:bg-slate-900`;
+    return `${base} border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]`;
 }
 
 export function cardActionButtonClass(): string {

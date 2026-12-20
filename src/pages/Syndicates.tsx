@@ -13,7 +13,7 @@ export default function Syndicates() {
     );
 
     return (
-        <div className="flex flex-col gap-4">
+        <div className="flex min-h-0 min-w-0 flex-col gap-3 lg:h-full">
             <WorkspaceHero
                 eyebrow="Progression Workspace"
                 title="Syndicates"

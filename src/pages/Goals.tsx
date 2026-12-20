@@ -17,9 +17,11 @@ import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
 import { getItemRequirements } from "../catalog/items/itemRequirements";
 import { FULL_CATALOG, type CatalogId } from "../domain/catalog/loadFullCatalog";
 import { EMPTY_OBJ, EMPTY_ARR, type GoalRow, type GoalsTab, safeInt } from "./goals/goalsUtils";
+import { createPortal } from "react-dom";
 import { GoalCard } from "./goals/GoalCard";
-import { TreeStyles } from "./goals/GoalsTreeView";
-import { WorkspaceAction, WorkspaceFilterBar, WorkspaceFilterGroup, WorkspaceHero, WorkspacePillButton, WorkspaceSection, WorkspaceSegmented, WorkspaceSegmentedButton, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
+import { TreeModal } from "./goals/GoalsModal";
+import { GoalTreeInspector, TreeStyles } from "./goals/GoalsTreeView";
+import { WorkspaceAction, WorkspaceCommandBar, WorkspaceEmptyState, WorkspaceFilterBar, WorkspaceFilterGroup, WorkspaceHero, WorkspacePillButton, WorkspaceSection, WorkspaceSegmented, WorkspaceSegmentedButton, WorkspaceSplitPane, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
 import { getOwnedCountForCatalogId } from "../domain/goals/catalogGoals";
 import { buildCatalogSharedRequirementPlan, type SharedCatalogGoal } from "../domain/logic/sharedRequirementCatalog";
 import type { RequirementPlanNode } from "../domain/logic/sharedRequirementEngine";
@@ -110,7 +112,7 @@ function ReqItemRow(props: { catalogId: CatalogId; name: string; totalNeed: numb
                 <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
                         <div className="text-sm font-semibold break-words">{name}</div>
-                        {done && <span className="text-[10px] text-green-500 font-mono">✓ done</span>}
+                        {done && <span className="text-[10px] text-[color:var(--wf-success)] font-mono">✓ done</span>}
                     </div>
                     {syndicateLabel && (
                         <div className="text-[11px] text-[color:var(--wf-text-dim)] mt-0.5">{syndicateLabel}</div>
@@ -118,7 +120,7 @@ function ReqItemRow(props: { catalogId: CatalogId; name: string; totalNeed: numb
                     {/* Progress bar */}
                     <div className="mt-1.5 flex items-center gap-2">
                         <div className="flex-1 h-1.5 rounded-full bg-[color:var(--wf-surface-strong)] overflow-hidden">
-                            <div className="h-full rounded-full bg-sky-500 transition-all" style={{ width: `${pct}%` }} />
+                            <div className="h-full rounded-full bg-[color:var(--wf-progress-fill)] transition-all" style={{ width: `${pct}%` }} />
                         </div>
                         <InlineCountEditor catalogId={String(catalogId)} have={have} totalNeed={totalNeed} />
                     </div>
@@ -160,6 +162,7 @@ export default function Goals() {
     const worldState = useWorldStateData();
     const { accessibilityMode, spoilerProtection } = useFarmingPlannerPreferences();
     const setActivePage = useTrackerStore((s) => s.setActivePage);
+    const addGoalItem = useTrackerStore((s) => s.addGoalItem);
 
     const { goals, syndicates, completedPrereqs, inventory, masteryRank, nodeCompletedMap, railjackIntrinsics } = useTrackerStore(
         useShallow((s) => ({
@@ -197,6 +200,11 @@ export default function Goals() {
     }, [planContext, visiblePlanGoals]);
 
     const [tab, setTab] = useState<GoalsTab>("personal");
+    const [selectedGoalId, setSelectedGoalId] = useState<string | null>(null);
+    const [selectedItemId, setSelectedItemId] = useState<CatalogId | null>(null);
+    const [goalPickerOpen, setGoalPickerOpen] = useState(false);
+    const [goalPickerSearch, setGoalPickerSearch] = useState("");
+    const [fullscreenTreeOpen, setFullscreenTreeOpen] = useState(false);
 
     // Requirements Goals scope toggle
     const [reqScope, setReqScope] = useState<SyndicateScopeMode>("nextOnly");
@@ -275,6 +283,15 @@ export default function Goals() {
     }, [goals, inventory, search, filterStatus, filterDone, sortBy, completedPrereqs, spoilerProtection]);
 
     // Requirements goals lines (actionable items; remaining > 0 already filtered by engine)
+    const goalPickerCandidates = useMemo(() => {
+        const query = goalPickerSearch.trim().toLowerCase();
+        if (!goalPickerOpen) return [];
+        return Object.values(FULL_CATALOG.recordsById)
+            .filter((record) => record.isDisplayable && (!query || record.displayName.toLowerCase().includes(query)))
+            .sort((a, b) => a.displayName.localeCompare(b.displayName))
+            .slice(0, 12);
+    }, [goalPickerOpen, goalPickerSearch]);
+
     const requirementsLines = useMemo(() => {
         const base = requirementsOnly.itemLines.slice();
         base.sort((a, b) => {
@@ -346,9 +363,36 @@ export default function Goals() {
         return have >= qty;
     }).length;
     const totalRemaining = totalLines.reduce((sum, line) => sum + line.remaining, 0);
+    const selectedGoal = selectedGoalId ? goals.find((goal) => String(goal?.id) === selectedGoalId) : undefined;
+    const selectedCatalogId = selectedGoal ? String(selectedGoal.catalogId) as CatalogId : selectedItemId ?? undefined;
+    const selectedRoot = selectedGoalId ? goalRoots.get(selectedGoalId) : undefined;
+    const selectedDisplayName = selectedCatalogId
+        ? (FULL_CATALOG.recordsById[selectedCatalogId]?.displayName ?? "Goal inspector")
+        : "Goal inspector";
+    const inspector = selectedCatalogId ? (
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+            {selectedRoot ? (
+                <>
+                    <div className="flex items-center justify-between gap-2 border-b border-[color:var(--wf-border-subtle)] px-3 py-2.5 sm:px-4">
+                        <div className="min-w-0 truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">{selectedDisplayName}</div>
+                        <WorkspaceAction className="min-h-9 shrink-0 px-2.5 py-1 text-xs" onClick={() => setFullscreenTreeOpen(true)}>
+                            Fullscreen Tree
+                        </WorkspaceAction>
+                    </div>
+                    <GoalTreeInspector root={selectedRoot} />
+                </>
+            ) : (
+                <WorkspaceEmptyState title="Dependency tree unavailable" description="This entry has no active personal plan root. Acquisition methods are still shown below." className="m-3" />
+            )}
+            <div className="border-t border-[color:var(--wf-border-subtle)] p-3 sm:p-4">
+                <h3 className="mb-2 text-sm font-semibold text-[color:var(--wf-text-strong)]">Acquisition methods</h3>
+                <ItemAcquisitionMethods catalogId={selectedCatalogId} defaultExpanded />
+            </div>
+        </div>
+    ) : null;
 
     return (
-        <div className="space-y-6">
+        <div className="flex min-h-0 min-w-0 flex-col gap-3 lg:h-full">
             <TreeStyles />
 
             <WorkspaceHero
@@ -375,34 +419,52 @@ export default function Goals() {
                 }
             />
 
-            <Section
-                title="Goals"
-                subtitle="Track farming targets and upcoming syndicate requirements."
-            >
-                <WorkspaceFilterBar>
-                    <WorkspaceFilterGroup>
-                        <PillButton label="Personal Goals" active={tab === "personal"} onClick={() => setTab("personal")} />
-                        <PillButton label="Syndicate sacrifices" active={tab === "requirements"} onClick={() => setTab("requirements")} />
-                        <PillButton label="Combined shopping list" active={tab === "total"} onClick={() => setTab("total")} />
-                    </WorkspaceFilterGroup>
-
-                    <WorkspaceFilterGroup>
-                        <WorkspaceAction
-                            className="rounded-lg border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)]/20 text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-surface-soft)]/40"
-                            onClick={() => setActivePage("requirements")}
-                        >
-                            Open Farming
-                        </WorkspaceAction>
-
-                        <WorkspaceAction
-                            className="rounded-lg border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)]/20 text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-surface-soft)]/40"
-                            onClick={() => setActivePage("requirements")}
-                        >
-                            Open Farming
-                        </WorkspaceAction>
-                    </WorkspaceFilterGroup>
-                </WorkspaceFilterBar>
-            </Section>
+            <WorkspaceSplitPane
+                master={
+                    <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-3 lg:overflow-y-auto lg:pr-1">
+                        <WorkspaceCommandBar>
+                            <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+                                <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+                                    <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-accent-primary)]">Goal queue</span>
+                                    <span className="text-xs text-[color:var(--wf-text-muted)]">Select a row to inspect its dependency tree and acquisition routes.</span>
+                                </div>
+                                <div className="relative flex items-center gap-2">
+                                    <WorkspaceAction variant="primary" onClick={() => setGoalPickerOpen((value) => !value)}>Add goal</WorkspaceAction>
+                                    {goalPickerOpen ? (
+                                        <div className="wf-popover absolute right-0 top-full z-20 mt-2 w-[min(360px,calc(100vw-2rem))] rounded-2xl border p-3 shadow-[var(--wf-shadow-overlay)]">
+                                            <input
+                                                autoFocus
+                                                type="search"
+                                                value={goalPickerSearch}
+                                                onChange={(event) => setGoalPickerSearch(event.target.value)}
+                                                placeholder="Search catalog…"
+                                                aria-label="Search catalog to add a goal"
+                                                className="min-h-9 w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 text-sm text-[color:var(--wf-text-strong)]"
+                                            />
+                                            <div className="mt-2 max-h-64 space-y-1 overflow-y-auto">
+                                                {goalPickerCandidates.map((record) => (
+                                                    <button
+                                                        key={record.id}
+                                                        type="button"
+                                                        className="flex min-h-9 w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
+                                                        onClick={() => { addGoalItem(record.id, 1); setGoalPickerOpen(false); setGoalPickerSearch(""); }}
+                                                    >
+                                                        <span className="min-w-0 truncate font-medium">{record.displayName}</span>
+                                                        <span className="shrink-0 text-[10px] text-[color:var(--wf-text-dim)]">{record.categories[0] ?? "Item"}</span>
+                                                    </button>
+                                                ))}
+                                                {goalPickerCandidates.length === 0 ? <div className="px-2 py-3 text-xs text-[color:var(--wf-text-muted)]">No catalog entries match.</div> : null}
+                                            </div>
+                                        </div>
+                                    ) : null}
+                                </div>
+                                <WorkspaceSegmented>
+                                    <WorkspaceSegmentedButton active={tab === "personal"} onClick={() => setTab("personal")}>Personal</WorkspaceSegmentedButton>
+                                    <WorkspaceSegmentedButton active={tab === "requirements"} onClick={() => setTab("requirements")}>Requirements</WorkspaceSegmentedButton>
+                                    <WorkspaceSegmentedButton active={tab === "total"} onClick={() => setTab("total")}>Combined</WorkspaceSegmentedButton>
+                                </WorkspaceSegmented>
+                            </div>
+                        </WorkspaceCommandBar>
 
             {tab === "personal" && (
                 <Section
@@ -489,7 +551,14 @@ export default function Goals() {
                     ) : (
                         <div className="space-y-2">
                             {sortedGoalIds.map((goalId) => (
-                                <GoalCard key={goalId} goalId={goalId} planRoot={goalRoots.get(goalId)} previewInactiveGoal={previewInactiveGoal} />
+                                <GoalCard
+                                    key={goalId}
+                                    goalId={goalId}
+                                    planRoot={goalRoots.get(goalId)}
+                                    previewInactiveGoal={previewInactiveGoal}
+                                    selected={selectedGoalId === goalId}
+                                    onSelect={(goalId) => { setSelectedItemId(null); setSelectedGoalId(goalId); }}
+                                />
                             ))}
                         </div>
                     )}
@@ -531,15 +600,16 @@ export default function Goals() {
                                     .slice(0, 3)
                                     .join(" · ");
                                 return (
-                                    <ReqItemRow
-                                        key={String(l.key)}
-                                        catalogId={l.key}
-                                        name={l.name}
-                                        totalNeed={l.totalNeed}
-                                        have={l.have}
-                                        remaining={l.remaining}
-                                        syndicateLabel={synLabels || undefined}
-                                    />
+                                    <div key={String(l.key)} onClick={() => { setSelectedGoalId(null); setSelectedItemId(l.key); }}>
+                                        <ReqItemRow
+                                            catalogId={l.key}
+                                            name={l.name}
+                                            totalNeed={l.totalNeed}
+                                            have={l.have}
+                                            remaining={l.remaining}
+                                            syndicateLabel={synLabels || undefined}
+                                        />
+                                    </div>
                                 );
                             })}
                         </div>
@@ -554,36 +624,92 @@ export default function Goals() {
                             No goals to compile yet.
                         </div>
                     ) : (
-                        <div className="max-h-[70vh] overflow-auto rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)]/30">
-                            <table className="w-full text-sm">
-                                <thead className="sticky top-0 bg-[color:var(--wf-surface-input)]/90">
-                                    <tr className="border-b border-[color:var(--wf-border-subtle)]">
-                                        <th className="text-left px-3 py-2 text-[color:var(--wf-text)] font-semibold">Item</th>
-                                        <th className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold w-[140px]">Personal</th>
-                                        <th className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold w-[160px]">Requirements</th>
-                                        <th className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold w-[140px]">Total</th>
-                                        <th className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold w-[120px]">Have</th>
-                                        <th className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold w-[140px]">Remaining</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {totalLines.map((r) => (
-                                        <tr key={String(r.catalogId)} className="border-b border-[color:var(--wf-border-subtle)]/70">
-                                            <td className="px-3 py-2 text-[color:var(--wf-text-strong)]">
-                                                <div className="font-semibold">{r.name}</div>
-                                            </td>
-                                            <td className="px-3 py-2 text-right text-[color:var(--wf-text)]">{r.personalNeed.toLocaleString()}</td>
-                                            <td className="px-3 py-2 text-right text-[color:var(--wf-text)]">{r.requirementsNeed.toLocaleString()}</td>
-                                            <td className="px-3 py-2 text-right text-[color:var(--wf-text-strong)] font-semibold">{r.totalNeed.toLocaleString()}</td>
-                                            <td className="px-3 py-2 text-right text-[color:var(--wf-text)]">{r.have.toLocaleString()}</td>
-                                            <td className="px-3 py-2 text-right text-[color:var(--wf-text-strong)] font-semibold">{r.remaining.toLocaleString()}</td>
+                        <>
+                            <div className="space-y-2 md:hidden">
+                                {totalLines.map((r) => (
+                                    <button
+                                        key={String(r.catalogId)}
+                                        type="button"
+                                        onClick={() => { setSelectedGoalId(null); setSelectedItemId(r.catalogId); }}
+                                        className={[
+                                            "w-full min-w-0 rounded-xl border p-3 text-left transition-colors",
+                                            selectedItemId === r.catalogId
+                                                ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)]"
+                                                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]",
+                                        ].join(" ")}
+                                    >
+                                        <div className="flex items-center justify-between gap-2">
+                                            <span className="min-w-0 truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">{r.name}</span>
+                                            <span className="shrink-0 font-mono text-xs font-semibold tabular-nums text-[color:var(--wf-warning)]">
+                                                {r.remaining.toLocaleString()} left
+                                            </span>
+                                        </div>
+                                        <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
+                                            <span>Personal {r.personalNeed.toLocaleString()}</span>
+                                            <span>Req {r.requirementsNeed.toLocaleString()}</span>
+                                            <span>Have {r.have.toLocaleString()} / {r.totalNeed.toLocaleString()}</span>
+                                        </div>
+                                    </button>
+                                ))}
+                            </div>
+                            <div className="hidden max-h-[70vh] overflow-auto rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)]/30 md:block">
+                                <table className="w-full text-sm">
+                                    <thead className="sticky top-0 bg-[color:var(--wf-surface-input)]/90">
+                                        <tr className="border-b border-[color:var(--wf-border-subtle)]">
+                                            <th className="text-left px-3 py-2 text-[color:var(--wf-text)] font-semibold">Item</th>
+                                            <th className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold">Personal</th>
+                                            <th className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold">Requirements</th>
+                                            <th className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold">Total</th>
+                                            <th className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold">Have</th>
+                                            <th className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold">Remaining</th>
                                         </tr>
-                                    ))}
-                                </tbody>
-                            </table>
-                        </div>
+                                    </thead>
+                                    <tbody>
+                                        {totalLines.map((r) => (
+                                            <tr
+                                                key={String(r.catalogId)}
+                                                onClick={() => { setSelectedGoalId(null); setSelectedItemId(r.catalogId); }}
+                                                className={[
+                                                    "cursor-pointer border-b border-[color:var(--wf-border-subtle)]/70 transition-colors hover:bg-[color:var(--wf-hover)]",
+                                                    selectedItemId === r.catalogId ? "bg-[color:var(--wf-selection)]" : "",
+                                                ].join(" ")}
+                                            >
+                                                <td className="px-3 py-2 text-[color:var(--wf-text-strong)]">
+                                                    <div className="font-semibold">{r.name}</div>
+                                                </td>
+                                                <td className="px-3 py-2 text-right font-mono tabular-nums text-[color:var(--wf-text)]">{r.personalNeed.toLocaleString()}</td>
+                                                <td className="px-3 py-2 text-right font-mono tabular-nums text-[color:var(--wf-text)]">{r.requirementsNeed.toLocaleString()}</td>
+                                                <td className="px-3 py-2 text-right font-mono tabular-nums text-[color:var(--wf-text-strong)] font-semibold">{r.totalNeed.toLocaleString()}</td>
+                                                <td className="px-3 py-2 text-right font-mono tabular-nums text-[color:var(--wf-text)]">{r.have.toLocaleString()}</td>
+                                                <td className="px-3 py-2 text-right font-mono tabular-nums text-[color:var(--wf-text-strong)] font-semibold">{r.remaining.toLocaleString()}</td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </>
                     )}
                 </Section>
+            )}
+                    </div>
+                }
+                inspector={inspector}
+                inspectorOpen={Boolean(selectedCatalogId)}
+                inspectorTitle={selectedDisplayName}
+                onCloseInspector={() => { setSelectedGoalId(null); setSelectedItemId(null); }}
+                className="min-h-0"
+                masterClassName="min-h-0"
+                inspectorClassName="min-h-0"
+            />
+            {fullscreenTreeOpen && selectedRoot && createPortal(
+                <TreeModal
+                    isOpen={true}
+                    title={selectedDisplayName}
+                    subtitle={`Need ${selectedRoot.requested.toLocaleString()} · Have ${selectedRoot.owned.toLocaleString()} · Remaining ${selectedRoot.remaining.toLocaleString()}`}
+                    onClose={() => setFullscreenTreeOpen(false)}
+                    root={selectedRoot}
+                />,
+                document.body
             )}
         </div>
     );

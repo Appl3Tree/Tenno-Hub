@@ -180,7 +180,7 @@ function RankUpTransitionsList(props: {
         <div className="flex flex-col gap-3">
             {completedRanks.length > 0 && (
                 <button
-                    className="self-start rounded-lg border border-slate-700 bg-slate-950/30 px-2.5 py-1 text-[11px] text-[color:var(--wf-text-muted)] hover:bg-slate-900 hover:text-[color:var(--wf-text)]"
+                    className="self-start rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-[11px] text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text)]"
                     onClick={() => setShowCompleted((v) => !v)}
                 >
                     {showCompleted
@@ -189,7 +189,7 @@ function RankUpTransitionsList(props: {
                 </button>
             )}
             {visibleRanks.length === 0 && pendingRanks.length === 0 && (
-                <div className="rounded-2xl border border-slate-800 bg-slate-950/30 p-4 text-sm text-[color:var(--wf-text-muted)]">
+                <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-4 text-sm text-[color:var(--wf-text-muted)]">
                     All rank-up transitions completed.
                 </div>
             )}
@@ -214,7 +214,7 @@ function RankUpTransitionsList(props: {
                             "rounded-2xl border p-4",
                             completed
                                 ? "border-emerald-900/40 bg-emerald-950/10 opacity-60"
-                                : "border-slate-800 bg-slate-950/30"
+                                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]"
                         ].join(" ")}
                     >
                         <div className="flex items-start justify-between gap-3">
@@ -251,14 +251,14 @@ function RankUpTransitionsList(props: {
                                 {keys.length ? (
                                     <div className="mt-2 flex items-center justify-end gap-2">
                                         <button
-                                            className="rounded-lg border border-slate-700 bg-slate-950/30 px-2 py-1 text-[11px] text-[color:var(--wf-text)] hover:bg-slate-900"
+                                            className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-1 text-[11px] text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
                                             onClick={() => props.onSetChecklistMany(keys, true)}
                                             title="Mark all costs for this transition as owned"
                                         >
                                             Mark all
                                         </button>
                                         <button
-                                            className="rounded-lg border border-slate-700 bg-slate-950/30 px-2 py-1 text-[11px] text-[color:var(--wf-text)] hover:bg-slate-900"
+                                            className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-1 text-[11px] text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
                                             onClick={() => props.onSetChecklistMany(keys, false)}
                                             title="Clear all checkmarks for this transition"
                                         >
@@ -301,7 +301,7 @@ function RankUpTransitionsList(props: {
                                                                 "mt-0.5 h-5 w-5 rounded border flex items-center justify-center",
                                                                 checked
                                                                     ? "border-emerald-400/40 bg-emerald-400/15 text-emerald-200"
-                                                                    : "border-slate-600 bg-slate-950/30 text-[color:var(--wf-text-muted)]"
+                                                                    : "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)]"
                                                             ].join(" ")}
                                                             aria-label={checked ? "Owned" : "Unowned"}
                                                         >
@@ -371,7 +371,7 @@ function OfferingRow(props: {
                             "mt-0.5 h-5 w-5 rounded border transition flex items-center justify-center",
                             props.owned
                                 ? "border-emerald-400/40 bg-emerald-400/15 text-emerald-200"
-                                : "border-slate-700 bg-slate-950/30 text-[color:var(--wf-text-muted)] hover:bg-slate-900"
+                                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)]"
                         ].join(" ")}
                         onClick={props.onToggleOwned}
                         title={props.onToggleOwned ? "Set manual ownership" : "Update this item in Inventory"}
@@ -395,7 +395,7 @@ function OfferingRow(props: {
                             <div className="text-sm font-semibold text-[color:var(--wf-text-strong)] break-words">{o.name}</div>
 
                             {o.vendorId !== "main" ? (
-                                <span className="text-[11px] rounded-full border border-slate-700 bg-slate-950/30 px-2 py-0.5 text-[color:var(--wf-text)]">
+                                <span className="text-[11px] rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[color:var(--wf-text)]">
                                     {o.vendorName}
                                 </span>
                             ) : null}
@@ -414,7 +414,7 @@ function OfferingRow(props: {
                             {props.previousAcquisition && <span className="text-xs text-[color:var(--wf-text-muted)]">Previously marked acquired</span>}
 
                             {o.notes ? (
-                                <span className="text-[11px] rounded-full border border-slate-700 bg-slate-950/30 px-2 py-0.5 text-[color:var(--wf-text)]">
+                                <span className="text-[11px] rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[color:var(--wf-text)]">
                                     {o.notes}
                                 </span>
                             ) : null}
@@ -464,7 +464,7 @@ function tipsBlock(entry: SyndicateVendorEntry | null) {
     if (!Array.isArray(tips) || !tips.length) return null;
 
     return (
-        <div className="rounded-2xl border border-slate-800 bg-slate-950/30 p-4">
+        <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-4">
             <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">Optimal Standing Gain</div>
             <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
                 Notes are rendered from your syndicate catalog (community/wiki-derived).
@@ -472,7 +472,7 @@ function tipsBlock(entry: SyndicateVendorEntry | null) {
 
             <div className="mt-3 flex flex-col gap-3">
                 {tips.map((t, idx) => (
-                    <div key={`tip-${idx}`} className="rounded-xl border border-slate-800 bg-slate-950/20 p-3">
+                    <div key={`tip-${idx}`} className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3">
                         <div className="text-xs font-semibold text-[color:var(--wf-text)]">{t.title}</div>
                         <div className="mt-1 text-xs text-[color:var(--wf-text-muted)] whitespace-pre-wrap">{t.body}</div>
                         {Array.isArray(t.sources) && t.sources.length ? (
@@ -910,7 +910,7 @@ export default function SyndicateDetailsModal(props: {
                                                         playerRank={props.playerRank ?? 0}
                                                     />
                                                 ) : entry.rankInfo ? (
-                                                    <div className="rounded-2xl border border-slate-800 bg-slate-950/30 p-4">
+                                                    <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-4">
                                                         <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">Ranks</div>
                                                         <div className="mt-2 text-xs text-[color:var(--wf-text-muted)] whitespace-pre-wrap">{entry.rankInfo}</div>
                                                     </div>
@@ -927,13 +927,13 @@ export default function SyndicateDetailsModal(props: {
                                     )
                                 ) : entry ? (
                                     offerings.length ? (
-                                        <div className="rounded-2xl border border-slate-800 bg-slate-950/30 overflow-hidden">
-                                            <div className="grid grid-cols-[1fr_auto] gap-2 px-4 py-3 border-b border-slate-800 text-xs text-[color:var(--wf-text-muted)]">
+                                        <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] overflow-hidden">
+                                            <div className="grid grid-cols-[1fr_auto] gap-2 px-4 py-3 border-b border-[color:var(--wf-border-subtle)] text-xs text-[color:var(--wf-text-muted)]">
                                                 <div>Item</div>
                                                 <div className="text-right">Unlock rank / Price</div>
                                             </div>
 
-                                            <div className="divide-y divide-slate-800">
+                                            <div className="divide-y divide-[color:var(--wf-border-subtle)]">
                                                 {filteredOfferings.map((o) => (
                                                     <OfferingRow
                                                         key={offeringKey(o)}
@@ -965,7 +965,7 @@ export default function SyndicateDetailsModal(props: {
                         </div>
 
                         <div className="lg:col-span-4">
-                            <div className="rounded-2xl border border-slate-800 bg-slate-950/30 p-4">
+                            <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-4">
                                 <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">Summary</div>
 
                                 {tab === "offerings" ? (
@@ -997,7 +997,7 @@ export default function SyndicateDetailsModal(props: {
                                             <div className="text-xs text-[color:var(--wf-text-muted)] mb-2">Actions</div>
                                             <div className="flex flex-col gap-2">
                                                 <button
-                                                    className="rounded-xl border border-slate-700 bg-slate-950/30 px-3 py-2 text-xs text-[color:var(--wf-text)] hover:bg-slate-900"
+                                                    className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
                                                     onClick={() => {
                                                         setOwnedFilter("unowned");
                                                         setSortKey("standingAsc");
@@ -1008,7 +1008,7 @@ export default function SyndicateDetailsModal(props: {
                                                 </button>
 
                                                 <button
-                                                    className="rounded-xl border border-slate-700 bg-slate-950/30 px-3 py-2 text-xs text-[color:var(--wf-text)] hover:bg-slate-900"
+                                                    className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
                                                     onClick={() => {
                                                         setQuery("");
                                                         setMaxRank(null);

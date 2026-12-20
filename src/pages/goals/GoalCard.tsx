@@ -14,18 +14,20 @@ import type { RequirementPlanNode, RequirementStatus } from "../../domain/logic/
 
 function getGoalStatusBadge(status: RequirementStatus): { label: string; className: string } {
     if (status === "complete" || status === "craftable-now") {
-        return { label: "Ready", className: "border-emerald-800/60 text-emerald-300" };
+        return { label: "Ready", className: "border-[color:var(--wf-success)]/50 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]" };
     }
     if (status === "progression-locked" || status === "unavailable" || status === "cycle" || status === "work-limit") {
-        return { label: "Blocked", className: "border-rose-800/60 text-rose-300" };
+        return { label: "Blocked", className: "border-[color:var(--wf-danger)]/50 bg-[color:var(--wf-danger-soft)] text-[color:var(--wf-danger)]" };
     }
-    return { label: "Needs materials", className: "border-amber-800/60 text-amber-300" };
+    return { label: "Needs materials", className: "border-[color:var(--wf-warning)]/50 bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-warning)]" };
 }
 
-export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInactiveGoal }: {
+export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInactiveGoal, selected = false, onSelect }: {
     goalId: string;
     planRoot?: RequirementPlanNode;
     previewInactiveGoal: (goalId: string) => RequirementPlanNode | undefined;
+    selected?: boolean;
+    onSelect?: (goalId: string) => void;
 }) {
     const d = useTrackerStore(useShallow((s) => {
         const goals = s.state.goals;
@@ -78,12 +80,23 @@ export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInacti
     return (
         <div
             className={[
-                "rounded-xl border p-3",
-                done ? "border-emerald-800/50 bg-emerald-950/10" :
-                nearlyDone ? "border-amber-700/50 bg-amber-950/10" :
-                "border-slate-800 bg-slate-950/30",
+                "rounded-xl border p-3 transition-colors",
+                selected ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)]" :
+                done ? "border-[color:var(--wf-success)]/50 bg-[color:var(--wf-success-soft)]" :
+                nearlyDone ? "border-[color:var(--wf-warning)]/50 bg-[color:var(--wf-warning-soft)]" :
+                "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]",
             ].join(" ")}
             style={CARD_STYLE}
+            onClick={() => onSelect?.(goalId)}
+            role={onSelect ? "button" : undefined}
+            aria-selected={onSelect ? selected : undefined}
+            tabIndex={onSelect ? 0 : undefined}
+            onKeyDown={(event) => {
+                if (onSelect && (event.key === "Enter" || event.key === " ")) {
+                    event.preventDefault();
+                    onSelect(goalId);
+                }
+            }}
         >
             {/* Row 1: name + active badge + have/need */}
             <div className="flex flex-wrap items-start gap-x-3 gap-y-1">
@@ -91,32 +104,32 @@ export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInacti
                     <span className="text-sm font-semibold break-words">{name}</span>
                     <span className={[
                         "text-[10px] rounded-full border px-1.5 py-0.5 shrink-0",
-                        isActive ? "border-emerald-800 text-emerald-300" : "border-slate-700 text-slate-500"
+                        isActive ? "border-[color:var(--wf-success)]/60 text-[color:var(--wf-success)]" : "border-[color:var(--wf-border-subtle)] text-[color:var(--wf-text-dim)]"
                     ].join(" ")}>
                         {isActive ? "Active" : "Inactive"}
                     </span>
-                    <span className="text-[10px] rounded-full border border-slate-700 px-1.5 py-0.5 text-slate-400 shrink-0">
+                    <span className="text-[10px] rounded-full border border-[color:var(--wf-border-subtle)] px-1.5 py-0.5 text-[color:var(--wf-text-muted)] shrink-0">
                         {kindLabel}
                     </span>
                 </div>
                 <div className="shrink-0 flex items-center gap-1.5 text-xs">
-                    <span className="text-slate-400">{have.toLocaleString()} / {qty.toLocaleString()}</span>
-                    {!done && <span className="text-amber-300 font-semibold">{remaining.toLocaleString()} left</span>}
-                    {done && <span className="text-emerald-400 font-semibold">✓ Done</span>}
+                    <span className="text-[color:var(--wf-text-muted)]">{have.toLocaleString()} / {qty.toLocaleString()}</span>
+                    {!done && <span className="text-[color:var(--wf-warning)] font-semibold">{remaining.toLocaleString()} left</span>}
+                    {done && <span className="text-[color:var(--wf-success)] font-semibold">✓ Done</span>}
                 </div>
             </div>
 
             {/* Progress bar */}
-            <div className="mt-1.5 h-1 w-full rounded-full bg-slate-800 overflow-hidden">
+            <div className="mt-1.5 h-1 w-full rounded-full bg-[color:var(--wf-progress-track)] overflow-hidden">
                 <div
                     className={["h-full rounded-full transition-[width]",
-                        done ? "bg-emerald-500" : nearlyDone ? "bg-amber-500" : "bg-blue-500"
+                        done ? "bg-[color:var(--wf-success)]" : nearlyDone ? "bg-[color:var(--wf-warning)]" : "bg-[color:var(--wf-progress-fill)]"
                     ].join(" ")}
                     style={{ width: `${pct}%` }}
                 />
             </div>
             {nearlyDone && (
-                <div className="mt-1 text-[10px] text-amber-400/80 font-medium">{pct}% — almost done</div>
+                <div className="mt-1 text-[10px] text-[color:var(--wf-warning)] font-medium">{pct}% — almost done</div>
             )}
 
             {planRoot && (() => {
@@ -132,27 +145,42 @@ export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInacti
 
 
             {/* Actions row */}
-            <div className="mt-2 flex flex-wrap gap-1.5">
+            <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                <div className="flex min-h-9 items-center rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)]" onClick={(event) => event.stopPropagation()}>
+                    <button
+                        type="button"
+                        className="min-h-9 min-w-9 rounded-l-md text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
+                        aria-label={`Decrease ${name} goal quantity`}
+                        onClick={() => setGoalQty(goalId, Math.max(1, qty - 1))}
+                    >−</button>
+                    <span className="min-w-8 px-1 text-center font-mono text-xs tabular-nums text-[color:var(--wf-text-strong)]">{qty}</span>
+                    <button
+                        type="button"
+                        className="min-h-9 min-w-9 rounded-r-md text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
+                        aria-label={`Increase ${name} goal quantity`}
+                        onClick={() => setGoalQty(goalId, qty + 1)}
+                    >+</button>
+                </div>
                 <button
-                    className="rounded-md border border-slate-700 bg-slate-950/20 px-2 py-1 text-slate-300 text-xs hover:bg-slate-900/40"
-                    onClick={() => toggleGoalActive(goalId)}
+                    className="min-h-9 rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-2 py-1 text-[color:var(--wf-text)] text-xs hover:bg-[color:var(--wf-hover)]"
+                    onClick={(event) => { event.stopPropagation(); toggleGoalActive(goalId); }}
                 >
                     {isActive ? "Set Inactive" : "Set Active"}
                 </button>
                 <button
                     className={[
-                        "rounded-md border px-2 py-1 text-xs",
+                        "min-h-9 rounded-md border px-2 py-1 text-xs",
                         showDetails
-                            ? "border-slate-600 bg-slate-800 text-slate-200"
-                            : "border-slate-700 bg-slate-950/20 text-slate-400 hover:bg-slate-900/40"
+                            ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                            : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)]"
                     ].join(" ")}
-                    onClick={() => setShowDetails((v) => !v)}
+                    onClick={(event) => { event.stopPropagation(); setShowDetails((v) => !v); }}
                 >
                     {showDetails ? "Hide Details" : "Qty / Note / Tree"}
                 </button>
                 <button
-                    className="rounded-md border border-red-900/40 bg-red-950/20 px-2 py-1 text-red-300 text-xs hover:bg-red-950/30"
-                    onClick={() => removeGoal(goalId)}
+                    className="min-h-9 rounded-md border border-[color:var(--wf-danger)]/40 bg-[color:var(--wf-danger-soft)] px-2 py-1 text-[color:var(--wf-danger)] text-xs hover:brightness-110"
+                    onClick={(event) => { event.stopPropagation(); removeGoal(goalId); }}
                 >
                     Remove
                 </button>
@@ -161,23 +189,25 @@ export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInacti
             {/* Details panel: qty, note, requirements tree */}
             {showDetails && <div className="mt-2"><ItemAcquisitionMethods catalogId={catalogId} defaultExpanded={false} /></div>}
             {showDetails && (
-                <div className="mt-3 border-t border-slate-800 pt-3 space-y-2">
+                <div className="mt-3 border-t border-[color:var(--wf-border-subtle)] pt-3 space-y-2">
                     <div className="grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-2">
                         <label className="flex flex-col gap-1">
-                            <span className="text-xs text-slate-400">Goal Qty</span>
+                            <span className="text-xs text-[color:var(--wf-text-muted)]">Goal Qty</span>
                             <input
-                                className="rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-slate-100 text-sm"
+                                className="min-h-9 w-full rounded-lg bg-[color:var(--wf-surface-input)] border border-[color:var(--wf-border-input)] px-2 py-1.5 text-[color:var(--wf-text-strong)] text-sm"
                                 type="number"
                                 min={1}
                                 value={qty}
+                                onClick={(event) => event.stopPropagation()}
                                 onChange={(e) => setGoalQty(goalId, Math.max(1, Math.floor(Number(e.target.value) || 1)))}
                             />
                         </label>
                         <label className="flex flex-col gap-1">
-                            <span className="text-xs text-slate-400">Note</span>
+                            <span className="text-xs text-[color:var(--wf-text-muted)]">Note</span>
                             <input
-                                className="rounded-lg bg-slate-900 border border-slate-700 px-2 py-1.5 text-slate-100 text-sm"
+                                className="min-h-9 rounded-lg bg-[color:var(--wf-surface-input)] border border-[color:var(--wf-border-input)] px-2 py-1.5 text-[color:var(--wf-text-strong)] text-sm"
                                 value={note}
+                                onClick={(event) => event.stopPropagation()}
                                 onChange={(e) => setGoalNote(goalId, e.target.value)}
                                 placeholder="Optional note"
                             />
@@ -186,8 +216,8 @@ export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInacti
                     {goalKind === "item" && (
                         <div className="flex items-center gap-2 flex-wrap">
                             <button
-                                className="rounded-lg border border-slate-700 bg-slate-950/40 px-3 py-1.5 text-xs text-slate-200 hover:bg-slate-900"
-                                onClick={openTree}
+                                className="min-h-9 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-3 py-1.5 text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
+                                onClick={(event) => { event.stopPropagation(); openTree(); }}
                             >
                                 Open Requirements Tree
                             </button>

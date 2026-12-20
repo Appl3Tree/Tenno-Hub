@@ -132,7 +132,7 @@ export function TreeModal(props: {
                         </InfoHint>
                         <button
                             ref={closeButtonRef}
-                            className="rounded-lg border border-slate-700 bg-slate-950/40 px-3 py-1.5 text-xs text-slate-200 hover:bg-slate-900"
+                            className="min-h-9 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-3 py-1.5 text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
                             onClick={onClose}
                             data-wf-no-pan="true"
                         >
