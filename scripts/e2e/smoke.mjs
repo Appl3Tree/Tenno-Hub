@@ -209,15 +209,21 @@ async function dismissOnboardingModalIfPresent(page) {
 
 async function assertPageHealthy(page, expectedHeadingRegex) {
   await page.waitForFunction(
-    () => {
+    (pattern) => {
       const main = document.querySelector("main");
       if (!main) return false;
-      const heading = main.querySelector("h1, h2");
-      const hasHeading = Boolean(heading && heading.textContent && heading.textContent.trim().length > 0);
+      const headings = Array.from(main.querySelectorAll("h1, h2"))
+        .map((el) => el.textContent?.trim() ?? "")
+        .filter(Boolean);
+      if (headings.length === 0) return false;
+      if (pattern) {
+        const re = new RegExp(pattern.source, pattern.flags);
+        if (!headings.some((h) => re.test(h))) return false;
+      }
       const textLen = main.innerText ? main.innerText.trim().length : 0;
-      return hasHeading && textLen > 40;
+      return textLen > 40;
     },
-    undefined,
+    expectedHeadingRegex ? { source: expectedHeadingRegex.source, flags: expectedHeadingRegex.flags } : null,
     { timeout: DEFAULT_TIMEOUT_MS },
   );
 
@@ -515,11 +521,25 @@ async function run() {
       { mode: "App & Data", route: "Settings", heading: /Settings/i },
     ];
 
-    const fullRouteHashes = [
-      "#/dashboard", "#/world-state", "#/goals", "#/farming", "#/star-chart",
-      "#/syndicates", "#/prereqs", "#/inventory", "#/mods", "#/arcanes",
-      "#/relic-planner", "#/mastery", "#/build-planner", "#/challenges", "#/account-profile",
-      "#/imports", "#/settings", "#/handbook",
+    const fullRouteMatrix = [
+      { hash: "#/dashboard", routeKey: "dashboard", heading: /Dashboard|Orbiter|Today/i },
+      { hash: "#/world-state", routeKey: "world_state", heading: /World State/i },
+      { hash: "#/goals", routeKey: "goals", heading: /^Goals$/i },
+      { hash: "#/farming", routeKey: "requirements", heading: /Farming Planner/i },
+      { hash: "#/star-chart", routeKey: "starchart", heading: /Star Chart/i },
+      { hash: "#/syndicates", routeKey: "syndicates", heading: /^Syndicates$/i },
+      { hash: "#/prereqs", routeKey: "prereqs", heading: /Prerequisites/i },
+      { hash: "#/inventory", routeKey: "inventory", heading: /^Inventory$/i },
+      { hash: "#/mods", routeKey: "mods", heading: /^Mods$/i },
+      { hash: "#/arcanes", routeKey: "arcanes", heading: /^Arcanes$/i },
+      { hash: "#/relic-planner", routeKey: "relic_planner", heading: /Relic Planner/i },
+      { hash: "#/mastery", routeKey: "mastery", heading: /Mastery Rank Planner/i },
+      { hash: "#/build-planner", routeKey: "build_planner", heading: /Build Planner|Mod Builder/i },
+      { hash: "#/challenges", routeKey: "challenges", heading: /^Challenges$/i },
+      { hash: "#/account-profile", routeKey: "account_profile", heading: /Account profile/i },
+      { hash: "#/imports", routeKey: "imports", heading: /Imports & Backups/i },
+      { hash: "#/settings", routeKey: "settings", heading: /^Settings$/i },
+      { hash: "#/handbook", routeKey: "handbook", heading: /Quick Start|Tenno's Handbook|Myths/i },
     ];
 
     for (const item of desktopRoutes) {
@@ -560,22 +580,27 @@ async function run() {
       const overflows = {};
       for (const theme of ["dark", "light"]) {
         await page.evaluate((t) => document.documentElement.classList.toggle("theme-light", t === "light"), theme);
-        for (const hash of fullRouteHashes) {
-          await page.evaluate((targetHash) => { window.location.hash = targetHash; }, hash);
+        for (const entry of fullRouteMatrix) {
+          await page.evaluate((targetHash) => { window.location.hash = targetHash; }, entry.hash);
           await page.waitForFunction(
-            (targetHash) => window.location.hash === targetHash
-              && Boolean(document.querySelector("main h1, main h2")),
-            hash,
+            ({ targetHash, routeKey }) => window.location.hash === targetHash
+              && document.querySelector("main")?.getAttribute("data-active-route") === routeKey,
+            { targetHash: entry.hash, routeKey: entry.routeKey },
             { timeout: DEFAULT_TIMEOUT_MS },
           );
-          await page.waitForTimeout(120);
-          const metrics = await assertPageHealthy(page);
-          overflows[`${theme}:${hash}`] = metrics.overflowX;
+          const metrics = await assertPageHealthy(page, entry.heading);
+          await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+          const settledOverflowX = await page.evaluate(() => Math.max(0, document.documentElement.scrollWidth - window.innerWidth));
+          const maxEntryOverflow = Math.max(metrics.overflowX, settledOverflowX);
+          overflows[`${theme}:${entry.hash}`] = maxEntryOverflow;
+          if (maxEntryOverflow > 1) {
+            throw new Error(`Desktop ${theme} overflow on ${entry.hash}: ${maxEntryOverflow}px`);
+          }
           if (consoleErrors.length !== baseline.consoleErrors
             || pageErrors.length !== baseline.pageErrors
             || localHttpErrors.length !== baseline.localHttpErrors
             || forbiddenLeanRequests.length !== baseline.forbiddenLeanRequests) {
-            throw new Error(`Desktop ${theme} runtime hygiene failure on ${hash}: ${JSON.stringify({
+            throw new Error(`Desktop ${theme} runtime hygiene failure on ${entry.hash}: ${JSON.stringify({
               consoleErrors: consoleErrors.slice(baseline.consoleErrors),
               pageErrors: pageErrors.slice(baseline.pageErrors),
               localHttpErrors: localHttpErrors.slice(baseline.localHttpErrors),
@@ -588,9 +613,14 @@ async function run() {
         document.documentElement.classList.remove("theme-light");
         window.location.hash = "#/dashboard";
       });
+      await page.waitForFunction(
+        () => document.querySelector("main")?.getAttribute("data-active-route") === "dashboard",
+        undefined,
+        { timeout: 5_000 },
+      );
       await page.locator('aside[aria-label="Workspace controls"]').waitFor({ state: "visible", timeout: 5_000 });
       return {
-        checked: fullRouteHashes.length * 2,
+        checked: fullRouteMatrix.length * 2,
         maxOverflow: Math.max(...Object.values(overflows)),
         runtimeErrors: 0,
       };
@@ -1040,22 +1070,27 @@ async function run() {
       const overflows = {};
       for (const theme of ["dark", "light"]) {
         await mobilePage.evaluate((t) => document.documentElement.classList.toggle("theme-light", t === "light"), theme);
-        for (const hash of fullRouteHashes) {
-          await mobilePage.evaluate((targetHash) => { window.location.hash = targetHash; }, hash);
+        for (const entry of fullRouteMatrix) {
+          await mobilePage.evaluate((targetHash) => { window.location.hash = targetHash; }, entry.hash);
           await mobilePage.waitForFunction(
-            (targetHash) => window.location.hash === targetHash
-              && Boolean(document.querySelector("main h1, main h2")),
-            hash,
+            ({ targetHash, routeKey }) => window.location.hash === targetHash
+              && document.querySelector("main")?.getAttribute("data-active-route") === routeKey,
+            { targetHash: entry.hash, routeKey: entry.routeKey },
             { timeout: DEFAULT_TIMEOUT_MS },
           );
-          await mobilePage.waitForTimeout(120);
-          const metrics = await assertPageHealthy(mobilePage);
-          overflows[`${theme}:${hash}`] = metrics.overflowX;
+          const metrics = await assertPageHealthy(mobilePage, entry.heading);
+          await mobilePage.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+          const settledOverflowX = await mobilePage.evaluate(() => Math.max(0, document.documentElement.scrollWidth - window.innerWidth));
+          const maxEntryOverflow = Math.max(metrics.overflowX, settledOverflowX);
+          overflows[`${theme}:${entry.hash}`] = maxEntryOverflow;
+          if (maxEntryOverflow > 1) {
+            throw new Error(`Mobile ${theme} overflow on ${entry.hash}: ${maxEntryOverflow}px`);
+          }
           if (consoleErrors.length !== baseline.consoleErrors
             || pageErrors.length !== baseline.pageErrors
             || localHttpErrors.length !== baseline.localHttpErrors
             || forbiddenLeanRequests.length !== baseline.forbiddenLeanRequests) {
-            throw new Error(`Mobile ${theme} runtime hygiene failure on ${hash}: ${JSON.stringify({
+            throw new Error(`Mobile ${theme} runtime hygiene failure on ${entry.hash}: ${JSON.stringify({
               consoleErrors: consoleErrors.slice(baseline.consoleErrors),
               pageErrors: pageErrors.slice(baseline.pageErrors),
               localHttpErrors: localHttpErrors.slice(baseline.localHttpErrors),
@@ -1065,7 +1100,7 @@ async function run() {
         }
       }
       await mobilePage.evaluate(() => document.documentElement.classList.remove("theme-light"));
-      return { checked: fullRouteHashes.length * 2, maxOverflow: Math.max(...Object.values(overflows)), runtimeErrors: 0 };
+      return { checked: fullRouteMatrix.length * 2, maxOverflow: Math.max(...Object.values(overflows)), runtimeErrors: 0 };
     });
 
     await mobileCtx.close();

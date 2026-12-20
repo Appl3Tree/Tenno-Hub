@@ -35,6 +35,7 @@ export default function Shell(props: { children: React.ReactNode }) {
                 )}
 
                 <main
+                    data-active-route={activeRoute.key}
                     className={[
                         "wf-workspace min-w-0 flex-1",
                         isHandbookMode || mobileNavOpen
