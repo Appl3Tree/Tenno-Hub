@@ -1,3 +1,4 @@
+import { buildAcquisitionQuarantineLedger, reconcileWave1SecondaryRoutes } from "../lib/reconcileWave1SecondaryRoutes";
 import { readSimarisVendorAliasCrosswalk, reconcileSimarisVendorAliases } from "../lib/reconcileSimarisVendorAliases";
 import { reconcileOraxiaBlueprints } from "../lib/oraxiaBlueprints";
 import { reconcileKoumeiBlueprints } from "../lib/koumeiBlueprints";
@@ -1278,6 +1279,40 @@ async function main(): Promise<void> {
     const coreResourceNodes = JSON.parse(await readFile(path.join(ROOT, "external/warframe-items/raw/Node.json"), "utf8"));
     publishableRoutes.splice(0, publishableRoutes.length,
         ...reconcileCoreResourceFacts(publishableRoutes, officialRows, officialSnapshot.sha256, coreResourceNodes));
+    const wave1ExportFiles = [
+        "ExportSyndicates.json",
+        "ExportRecipes.json",
+        "ExportWeapons.json",
+        "ExportResources.json",
+        "ExportWarframes.json",
+        "ExportGear.json",
+        "ExportCustoms.json",
+        "ExportSentinels.json",
+        "ExportUpgrades.json",
+    ] as const;
+    const wave1ExportData = Object.fromEntries(await Promise.all(wave1ExportFiles.map(async (fileName) => [
+        fileName,
+        JSON.parse(await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw", fileName), "utf8")) as unknown,
+    ])));
+    const certifiedItemIds = new Set(existingCertifications.items.map((item) => item.itemId));
+    const wave1Reconciliation = reconcileWave1SecondaryRoutes({
+        routes: publishableRoutes,
+        officialRows,
+        officialSha256: officialSnapshot.sha256,
+        exportData: wave1ExportData,
+        catalogById: effectiveCatalog.recordsById,
+        protectedItems: certifiedItemIds,
+    });
+    publishableRoutes.splice(0, publishableRoutes.length, ...wave1Reconciliation.routes);
+    const wave1QuarantineLedger = buildAcquisitionQuarantineLedger(wave1Reconciliation.quarantined);
+    await writeGzipIfChanged(
+        path.join(ROOT, "public/data/acquisition-quarantine.v1.auto.json.gz"),
+        JSON.stringify(wave1QuarantineLedger),
+    );
+    await writeFileAtomically(
+        path.join(ROOT, "scripts/data/acquisition-overhaul/quarantined-routes.v1.auto.json"),
+        JSON.stringify(wave1QuarantineLedger, null, 2) + "\n",
+    );
     const boundedCoreReview = CORE_RESOURCE_IDS.map(itemId => {
         const itemRoutes = publishableRoutes.filter(route => route.rewardItemId === itemId).sort((a, b) => a.id.localeCompare(b.id));
         return { itemId, routeFingerprint: researchFingerprint(itemRoutes), completeRouteCount: itemRoutes.filter(isCompleteCoreRoute).length,
@@ -1781,6 +1816,7 @@ async function main(): Promise<void> {
         if (missingSamples.length > 0) console.log(`    unmatched labels: ${missingSamples.join("; ")}`);
         if (ambiguousSamples.length > 0) console.log(`    ambiguous labels: ${ambiguousSamples.join("; ")}`);
     }
+    console.log(`Wave 1 secondary route validation: ${wave1Reconciliation.stats.secondaryOnlyRoutes} reviewed; ${wave1Reconciliation.stats.upgradedOfficial} official, ${wave1Reconciliation.stats.upgradedPublicExport} public-export, ${wave1Reconciliation.stats.upgradedWiki} wiki, ${wave1Reconciliation.stats.retiredRoutes} retired, ${wave1Reconciliation.stats.quarantinedRoutes} quarantined (${JSON.stringify(wave1Reconciliation.stats.quarantinedByReason)}), ${wave1Reconciliation.stats.certificationConflicts} certificationConflicts (${wave1Reconciliation.stats.certificationConflictRouteIds.join(", ")}).`);
     console.log(`Written to ${OUTPUT}`);
 }
 

@@ -34,6 +34,7 @@
     "generate:catalog-search": "tsx scripts/generate/generateCatalogSearchIndex.ts",
     "audit:catalog-search": "tsx scripts/generate/generateCatalogSearchIndex.ts --check",
     "generate:normalized-acquisition": "tsx scripts/generate/generateNormalizedAcquisitionRoutes.ts",
+    "audit:acquisition-validation": "tsx scripts/auditFullAcquisitionValidation.ts",
     "generate:approved-alecaframe": "tsx scripts/generate/generateApprovedAlecaFrame.ts",
     "generate:production-crafting": "tsx scripts/generate/generateProductionCrafting.ts",
     "generate:source-catalog": "tsx scripts/generate/generateSourceCatalog.ts",

@@ -3703,10 +3703,6 @@
           "disposition": "Current availability is event-limited, rotational, retired, or unresolved."
         },
         {
-          "routeId": "route:000af5e5a206303810918c93",
-          "disposition": "Current availability is event-limited, rotational, retired, or unresolved."
-        },
-        {
           "routeId": "route:02bdd73febb66018c95180e7",
           "disposition": "Route access prerequisites remain unresolved."
         },
@@ -3717,10 +3713,6 @@
         {
           "routeId": "route:0cfe0a5385f2ff37e95062da",
           "disposition": "Chance or yield unpublished; retained outside permanent complete scope."
-        },
-        {
-          "routeId": "route:114cb52801e474e7c5a532ba",
-          "disposition": "Current availability is event-limited, rotational, retired, or unresolved."
         },
         {
           "routeId": "route:11f9c290ee9773af6644f9ea",
@@ -3745,10 +3737,6 @@
         {
           "routeId": "route:2dd34ca01b22a6732f803920",
           "disposition": "Chance or yield unpublished; retained outside permanent complete scope."
-        },
-        {
-          "routeId": "route:3e0a15a4b76b209eeb2ea0e9",
-          "disposition": "Current availability is event-limited, rotational, retired, or unresolved."
         },
         {
           "routeId": "route:44e89acb0f66ad8cde1a5d9c",
@@ -3779,20 +3767,12 @@
           "disposition": "Chance or yield unpublished; retained outside permanent complete scope."
         },
         {
-          "routeId": "route:82776471fb4df4c263acda7a",
-          "disposition": "Current availability is event-limited, rotational, retired, or unresolved."
-        },
-        {
           "routeId": "route:886ef02e474d079378abe5cd",
           "disposition": "Chance or yield unpublished; retained outside permanent complete scope."
         },
         {
           "routeId": "route:8b01cbae9543e35d192f5cf0",
           "disposition": "Chance or yield unpublished; retained outside permanent complete scope."
-        },
-        {
-          "routeId": "route:8fd0cd9900e4a93cf9732ce1",
-          "disposition": "Current availability is event-limited, rotational, retired, or unresolved."
         },
         {
           "routeId": "route:935e0b7f2b84797b8bc958ee",
@@ -3817,10 +3797,6 @@
         {
           "routeId": "route:b2bb9372a9ed8190af8c1632",
           "disposition": "Chance or yield unpublished; retained outside permanent complete scope."
-        },
-        {
-          "routeId": "route:c9b466cf2d3bcf082fb0182e",
-          "disposition": "Current availability is event-limited, rotational, retired, or unresolved."
         },
         {
           "routeId": "route:d30aa039feda0e2c8d133710",
@@ -6271,10 +6247,6 @@
           "disposition": "Current availability is event-limited, rotational, retired, or unresolved."
         },
         {
-          "routeId": "route:2114c6bd50dce0a84f5f43cc",
-          "disposition": "Current availability is event-limited, rotational, retired, or unresolved."
-        },
-        {
           "routeId": "route:237cdb9726adee8ab70e8ff1",
           "disposition": "Route fields are incomplete or source-specific facts remain unresolved."
         },
@@ -6591,14 +6563,6 @@
         {
           "routeId": "local-route:7a14e7e636f558df8a1ac9e8",
           "disposition": "Current availability is event-limited, rotational, retired, or unresolved."
-        },
-        {
-          "routeId": "local-route:d616f95617e8de5343a09898",
-          "disposition": "Chance or yield unpublished; retained outside permanent complete scope."
-        },
-        {
-          "routeId": "local-route:d80395cc7b0801b8ffcbe58d",
-          "disposition": "Chance or yield unpublished; retained outside permanent complete scope."
         },
         {
           "routeId": "route:1632b09a85ac9724439557ad",
@@ -8860,10 +8824,6 @@
         {
           "routeId": "local-route:3cf60090e4ee7a07e4adee28",
           "disposition": "Current availability is event-limited, rotational, retired, or unresolved."
-        },
-        {
-          "routeId": "local-route:3e4e52670897c42df7e5542e",
-          "disposition": "Chance or yield unpublished; retained outside permanent complete scope."
         },
         {
           "routeId": "local-route:457755d573082682ddb4cb95",

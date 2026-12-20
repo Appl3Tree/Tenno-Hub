@@ -4,12 +4,12 @@
   "totals": {
     "displayable": 6866,
     "legacyItemsWithHints": 4992,
-    "direct": 3974,
-    "craftableOnly": 955,
+    "direct": 3931,
+    "craftableOnly": 961,
     "internal": 760,
     "inherent": 37,
-    "explicitlyUnavailable": 23,
-    "unresolved": 1117
+    "explicitlyUnavailable": 25,
+    "unresolved": 1152
   },
   "byCategory": {
     "Arch-Gun": {
@@ -68,17 +68,17 @@
     },
     "component": {
       "total": 1376,
-      "direct": 838,
-      "craftableOnly": 457,
-      "unresolved": 74,
+      "direct": 822,
+      "craftableOnly": 463,
+      "unresolved": 82,
       "internal": 0,
       "inherent": 0,
-      "unavailable": 7
+      "unavailable": 9
     },
     "Components": {
       "total": 2120,
-      "direct": 1568,
-      "craftableOnly": 410,
+      "direct": 1562,
+      "craftableOnly": 416,
       "unresolved": 101,
       "internal": 38,
       "inherent": 0,
@@ -113,9 +113,9 @@
     },
     "Gear": {
       "total": 184,
-      "direct": 106,
+      "direct": 104,
       "craftableOnly": 42,
-      "unresolved": 34,
+      "unresolved": 36,
       "internal": 2,
       "inherent": 0,
       "unavailable": 0
@@ -176,9 +176,9 @@
     },
     "Melee": {
       "total": 274,
-      "direct": 154,
+      "direct": 148,
       "craftableOnly": 119,
-      "unresolved": 1,
+      "unresolved": 7,
       "internal": 0,
       "inherent": 0,
       "unavailable": 0
@@ -401,12 +401,12 @@
     },
     "Misc": {
       "total": 1318,
-      "direct": 460,
+      "direct": 432,
       "craftableOnly": 118,
-      "unresolved": 469,
+      "unresolved": 495,
       "internal": 227,
       "inherent": 36,
-      "unavailable": 8
+      "unavailable": 10
     },
     "MiscItems": {
       "total": 2,
@@ -581,18 +581,18 @@
     },
     "resource": {
       "total": 323,
-      "direct": 238,
+      "direct": 237,
       "craftableOnly": 39,
-      "unresolved": 40,
+      "unresolved": 41,
       "internal": 0,
       "inherent": 0,
       "unavailable": 6
     },
     "Resources": {
       "total": 257,
-      "direct": 200,
+      "direct": 199,
       "craftableOnly": 26,
-      "unresolved": 31,
+      "unresolved": 32,
       "internal": 0,
       "inherent": 0,
       "unavailable": 0
@@ -745,21 +745,21 @@
   "bySourceKind": {
     "alert": 2,
     "circuit": 88,
-    "clan": 214,
-    "enemy": 295,
-    "event": 63,
+    "clan": 208,
+    "enemy": 294,
+    "event": 61,
     "invasion": 36,
     "market": 604,
-    "mission": 662,
-    "nightwave": 144,
-    "other": 467,
+    "mission": 656,
+    "nightwave": 123,
+    "other": 464,
     "quest": 90,
     "relic": 607,
-    "vendor": 1431
+    "vendor": 1416
   },
   "unresolvedByCause": {
     "blueprint-without-source": 1,
-    "legacy-source-without-exact-route": 396,
+    "legacy-source-without-exact-route": 431,
     "no-source-evidence": 677,
     "recipe-input-without-source": 3,
     "unclassified-blueprint": 40
@@ -9211,6 +9211,26 @@
       ]
     },
     {
+      "id": "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/NightLegendaryFishAPartItem",
+      "name": "Seram Beetle Shell",
+      "categories": [
+        "Misc",
+        "component",
+        "resource"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:enemy/narmer-thumper-bull",
+        "data:enemy/narmer-thumper-doma",
+        "data:enemy/tusk-thumper-bull",
+        "data:enemy/tusk-thumper-doma",
+        "data:fishing/cetus/processing"
+      ]
+    },
+    {
       "id": "items:/Lotus/Types/Items/FusionTreasures/OroFusexH",
       "name": "Ayatan Zambuka Sculpture",
       "categories": [
@@ -10923,6 +10943,158 @@
       "legacyHints": []
     },
     {
+      "id": "items:/Lotus/Types/Items/MiscItems/NoraInfestedCreds",
+      "name": "Emissary Cred",
+      "categories": [
+        "Misc",
+        "component"
+      ],
+      "cause": "unavailable",
+      "rootCause": "unavailable",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:nightwave/general",
+        "data:nightwave/rank-reward",
+        "data:unobtainable/legacy"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/MiscItems/NoraIntermissionEightCreds",
+      "name": "Nora's Mix Vol. 4 Cred",
+      "categories": [
+        "Misc"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:nightwave/general",
+        "data:nightwave/rank-reward"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/MiscItems/NoraIntermissionElevenCreds",
+      "name": "Nora's Mix Vol. 7 Cred",
+      "categories": [
+        "Misc"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:nightwave/general",
+        "data:nightwave/rank-reward"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/MiscItems/NoraIntermissionFifteenCreds",
+      "name": "Nora's Mix: Time Tempests Cred",
+      "categories": [
+        "Misc"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:nightwave/general",
+        "data:nightwave/rank-reward"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/MiscItems/NoraIntermissionFiveCreds",
+      "name": "Nora's Mix Vol. 1 Cred",
+      "categories": [
+        "Misc"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:nightwave/general",
+        "data:nightwave/rank-reward"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/MiscItems/NoraIntermissionFourCreds",
+      "name": "Nora's Choice Cred",
+      "categories": [
+        "Misc"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:nightwave/general",
+        "data:nightwave/rank-reward"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/MiscItems/NoraIntermissionFourteenCreds",
+      "name": "Nora's Mix:\nDreams Of The Dead Cred",
+      "categories": [
+        "Misc"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:nightwave/general",
+        "data:nightwave/rank-reward"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/MiscItems/NoraIntermissionNineCreds",
+      "name": "Nora's Mix Vol. 5 Cred",
+      "categories": [
+        "Misc"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:nightwave/general",
+        "data:nightwave/rank-reward"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/MiscItems/NoraIntermissionSevenCreds",
+      "name": "Nora's Mix Vol. 3 Cred",
+      "categories": [
+        "Misc"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:nightwave/general",
+        "data:nightwave/rank-reward"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/MiscItems/NoraIntermissionSixCreds",
+      "name": "Nora's Mix Vol. 2 Cred",
+      "categories": [
+        "Misc"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:nightwave/general",
+        "data:nightwave/rank-reward"
+      ]
+    },
+    {
       "id": "items:/Lotus/Types/Items/MiscItems/NoraIntermissionSixteenCreds",
       "name": "Amir's Shockwave Cred",
       "categories": [
@@ -10934,6 +11106,128 @@
       "usedInRecipe": false,
       "legacyHints": [
         "data:nightwave/general"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/MiscItems/NoraIntermissionTenCreds",
+      "name": "Nora's Mix Vol. 6 Cred",
+      "categories": [
+        "Misc"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:nightwave/general",
+        "data:nightwave/rank-reward"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/MiscItems/NoraIntermissionThirteenCreds",
+      "name": "Nora's Mix Vol. 9 Cred",
+      "categories": [
+        "Misc"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:nightwave/general",
+        "data:nightwave/rank-reward"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/MiscItems/NoraIntermissionThreeCreds",
+      "name": "Intermission Iii Cred",
+      "categories": [
+        "Misc"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:nightwave/general",
+        "data:nightwave/rank-reward"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/MiscItems/NoraIntermissionTwelveCreds",
+      "name": "Nora's Mix Vol. 8 Cred",
+      "categories": [
+        "Misc"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:nightwave/general",
+        "data:nightwave/rank-reward"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/MiscItems/NoraIntermissionTwoCreds",
+      "name": "Intermission Ii Cred",
+      "categories": [
+        "Misc"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:nightwave/general",
+        "data:nightwave/rank-reward"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/MiscItems/NoraSeasonThreeCreds",
+      "name": "Crystal Cred",
+      "categories": [
+        "Misc"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:nightwave/general",
+        "data:nightwave/rank-reward"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/MiscItems/NoraWolfCreds",
+      "name": "Wolf Cred",
+      "categories": [
+        "Misc",
+        "component"
+      ],
+      "cause": "unavailable",
+      "rootCause": "unavailable",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:nightwave/general",
+        "data:nightwave/rank-reward",
+        "data:unobtainable/legacy"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/MiscItems/NoraWolfTwoCreds",
+      "name": "Intermission I Cred",
+      "categories": [
+        "Misc"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:nightwave/general",
+        "data:nightwave/rank-reward"
       ]
     },
     {
@@ -13062,6 +13356,21 @@
       "usedInRecipe": false,
       "legacyHints": [
         "data:blueprint/unclassified"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/Research/CipherPlus",
+      "name": "Corpus Cipher",
+      "categories": [
+        "Resources",
+        "component"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:events/arid-fear"
       ]
     },
     {
@@ -15621,6 +15930,25 @@
       ]
     },
     {
+      "id": "items:/Lotus/Types/Items/SyndicateDogTags/ArbitersUncommonDogTag",
+      "name": "Lawful Medallion",
+      "categories": [
+        "Misc",
+        "component"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:drop:node:venus:vesper-relay",
+        "data:missionreward/venus/vesper-relay",
+        "data:missionreward/venus/vesper-relay/rotationa",
+        "data:node/venus/vesper-relay-extra",
+        "data:syndicate/arbiters-medallions"
+      ]
+    },
+    {
       "id": "items:/Lotus/Types/Items/SyndicateDogTags/AutoSharedDogTag",
       "name": "Autoshareddogtag",
       "categories": [
@@ -15644,6 +15972,25 @@
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
+        "data:syndicate/cephalon-suda-medallions"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/SyndicateDogTags/CephalonUncommonDogTag",
+      "name": "Intriguing Datum",
+      "categories": [
+        "Misc",
+        "component"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:drop:node:venus:vesper-relay",
+        "data:missionreward/venus/vesper-relay",
+        "data:missionreward/venus/vesper-relay/rotationa",
+        "data:node/venus/vesper-relay-extra",
         "data:syndicate/cephalon-suda-medallions"
       ]
     },
@@ -15699,6 +16046,40 @@
       ]
     },
     {
+      "id": "items:/Lotus/Types/Items/SyndicateDogTags/NewLokaUncommonDogTag",
+      "name": "Bountiful Seed",
+      "categories": [
+        "Misc",
+        "component"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:drop:node:venus:vesper-relay",
+        "data:missionreward/venus/vesper-relay",
+        "data:missionreward/venus/vesper-relay/rotationa",
+        "data:node/venus/vesper-relay-extra",
+        "data:syndicate/new-loka-medallions"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/SyndicateDogTags/NoraDogTag",
+      "name": "Noradogtag",
+      "categories": [
+        "Misc"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:nightwave/general",
+        "data:nightwave/standing"
+      ]
+    },
+    {
       "id": "items:/Lotus/Types/Items/SyndicateDogTags/NoraGlassmakerDogTag",
       "name": "Glassmaker Standing",
       "categories": [
@@ -15714,6 +16095,36 @@
       ]
     },
     {
+      "id": "items:/Lotus/Types/Items/SyndicateDogTags/NoraInfestedDogTag",
+      "name": "Emissary Standing",
+      "categories": [
+        "Misc"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:nightwave/general",
+        "data:nightwave/standing"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/SyndicateDogTags/NoraWolfDogTag",
+      "name": "Nightwave Standing",
+      "categories": [
+        "Misc"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:nightwave/general",
+        "data:nightwave/standing"
+      ]
+    },
+    {
       "id": "items:/Lotus/Types/Items/SyndicateDogTags/PerrinRareDogTag",
       "name": "Partner Quittance",
       "categories": [
@@ -15725,6 +16136,25 @@
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
+        "data:syndicate/perrin-sequence-medallions"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/SyndicateDogTags/PerrinUncommonDogTag",
+      "name": "Executive Quittance",
+      "categories": [
+        "Misc",
+        "component"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:drop:node:venus:vesper-relay",
+        "data:missionreward/venus/vesper-relay",
+        "data:missionreward/venus/vesper-relay/rotationa",
+        "data:node/venus/vesper-relay-extra",
         "data:syndicate/perrin-sequence-medallions"
       ]
     },
@@ -15744,6 +16174,25 @@
       ]
     },
     {
+      "id": "items:/Lotus/Types/Items/SyndicateDogTags/RedVeilUncommonDogTag",
+      "name": "Honored Mark",
+      "categories": [
+        "Misc",
+        "component"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:drop:node:venus:vesper-relay",
+        "data:missionreward/venus/vesper-relay",
+        "data:missionreward/venus/vesper-relay/rotationa",
+        "data:node/venus/vesper-relay-extra",
+        "data:syndicate/red-veil-medallions"
+      ]
+    },
+    {
       "id": "items:/Lotus/Types/Items/SyndicateDogTags/SteelMeridianRareDogTag",
       "name": "General Insignia",
       "categories": [
@@ -15755,6 +16204,25 @@
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": [
+        "data:syndicate/steel-meridian-medallions"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Items/SyndicateDogTags/SteelMeridianUncommonDogTag",
+      "name": "Defender Insignia",
+      "categories": [
+        "Misc",
+        "component"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:drop:node:venus:vesper-relay",
+        "data:missionreward/venus/vesper-relay",
+        "data:missionreward/venus/vesper-relay/rotationa",
+        "data:node/venus/vesper-relay-extra",
         "data:syndicate/steel-meridian-medallions"
       ]
     },
@@ -30136,6 +30604,57 @@
       ]
     },
     {
+      "id": "items:/Lotus/Types/Recipes/WarframeRecipes/UrielChassisComponent",
+      "name": "Uriel Chassis",
+      "categories": [
+        "Components",
+        "component"
+      ],
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:activity/the-descendia/oblivion-on-infernium-21",
+        "data:vendor/roathe/la-cathedrale",
+        "data:wfitems:loc:the-descendia-roathe"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/WarframeRecipes/UrielHelmetComponent",
+      "name": "Uriel Neuroptics",
+      "categories": [
+        "Components",
+        "component"
+      ],
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:activity/the-descendia/oblivion-on-infernium-21",
+        "data:vendor/roathe/la-cathedrale",
+        "data:wfitems:loc:the-descendia-roathe"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/WarframeRecipes/UrielSystemsComponent",
+      "name": "Uriel Systems",
+      "categories": [
+        "Components",
+        "component"
+      ],
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:activity/the-descendia/oblivion-on-infernium-21",
+        "data:vendor/roathe/la-cathedrale",
+        "data:wfitems:loc:the-descendia-roathe"
+      ]
+    },
+    {
       "id": "items:/Lotus/Types/Recipes/WarframeRecipes/ValkyrPrimeChassisComponent",
       "name": "Valkyr Prime Chassis",
       "categories": [
@@ -32614,6 +33133,21 @@
       ]
     },
     {
+      "id": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/InfTransformClawsWeaponBlade",
+      "name": "Keratinos Blades",
+      "categories": [
+        "Components",
+        "component"
+      ],
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:vendor/deimos/father"
+      ]
+    },
+    {
       "id": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/InfTransformClawsWeaponGlove",
       "name": "Keratinos Gauntlet",
       "categories": [
@@ -33683,6 +34217,38 @@
       ]
     },
     {
+      "id": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/TnYareliPistolBarrel",
+      "name": "Kompressa Barrel",
+      "categories": [
+        "Components",
+        "component"
+      ],
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:0e007d222a",
+        "data:vendor/fortuna/ventkids"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/TnYareliPistolReceiver",
+      "name": "Kompressa Receiver",
+      "categories": [
+        "Components",
+        "component"
+      ],
+      "cause": "craftableOnly",
+      "rootCause": "craftableOnly",
+      "craftable": true,
+      "usedInRecipe": true,
+      "legacyHints": [
+        "data:drop:0e007d222a",
+        "data:vendor/fortuna/ventkids"
+      ]
+    },
+    {
       "id": "items:/Lotus/Types/Recipes/Weapons/WeaponParts/VinquibusBarrel",
       "name": "Vinquibus Barrel",
       "categories": [
@@ -33919,6 +34485,20 @@
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Restoratives/Consumable/BaseSpearFishingSpear",
+      "name": "A Fishing Spear",
+      "categories": [
+        "Gear"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:vendor/cetus/hai-luk"
+      ]
     },
     {
       "id": "items:/Lotus/Types/Restoratives/Consumable/BetaCorruptor",
@@ -34741,6 +35321,20 @@
       "craftable": false,
       "usedInRecipe": false,
       "legacyHints": []
+    },
+    {
+      "id": "items:/Lotus/Types/Restoratives/ScenarioBeacon",
+      "name": "Oplink",
+      "categories": [
+        "Gear"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:events/scarlet-spear"
+      ]
     },
     {
       "id": "items:/Lotus/Types/Restoratives/SelfHealSmall",
@@ -40060,6 +40654,120 @@
       "legacyHints": [
         "data:crafting",
         "data:vendor/cetus/hok"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/PvPVariantTipFive",
+      "name": "Dehtat",
+      "categories": [
+        "Melee"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:conclave",
+        "data:drop:0c817aa47e",
+        "data:vendor/cetus/hok",
+        "data:vendor/cetus/suumbaat",
+        "data:vendor/cetus/teasonai",
+        "data:wfitems:loc:ostron-fisher-hailuk-neutral"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/PvPVariantTipFour",
+      "name": "Cyath",
+      "categories": [
+        "Melee"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:conclave",
+        "data:drop:0c817aa47e",
+        "data:vendor/cetus/hok",
+        "data:vendor/cetus/suumbaat",
+        "data:vendor/cetus/teasonai",
+        "data:wfitems:loc:ostron-fisher-hailuk-neutral"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/PvPVariantTipOne",
+      "name": "Balla",
+      "categories": [
+        "Melee"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:conclave",
+        "data:drop:0c817aa47e",
+        "data:vendor/cetus/hok",
+        "data:vendor/cetus/suumbaat",
+        "data:vendor/cetus/teasonai",
+        "data:wfitems:loc:ostron-fisher-hailuk-neutral"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/PvPVariantTipSix",
+      "name": "Kronsh",
+      "categories": [
+        "Melee"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:conclave",
+        "data:drop:0c817aa47e",
+        "data:vendor/cetus/hok",
+        "data:vendor/cetus/suumbaat",
+        "data:vendor/cetus/teasonai",
+        "data:wfitems:loc:ostron-fisher-hailuk-neutral"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/PvPVariantTipThree",
+      "name": "Mewan",
+      "categories": [
+        "Melee"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:conclave",
+        "data:drop:0c817aa47e",
+        "data:vendor/cetus/hok",
+        "data:vendor/cetus/suumbaat",
+        "data:vendor/cetus/teasonai",
+        "data:wfitems:loc:ostron-fisher-hailuk-neutral"
+      ]
+    },
+    {
+      "id": "items:/Lotus/Weapons/Ostron/Melee/ModularMelee01/Tip/PvPVariantTipTwo",
+      "name": "Ooltha",
+      "categories": [
+        "Melee"
+      ],
+      "cause": "unresolved",
+      "rootCause": "legacy-source-without-exact-route",
+      "craftable": false,
+      "usedInRecipe": false,
+      "legacyHints": [
+        "data:conclave",
+        "data:drop:0c817aa47e",
+        "data:vendor/cetus/hok",
+        "data:vendor/cetus/suumbaat",
+        "data:vendor/cetus/teasonai",
+        "data:wfitems:loc:ostron-fisher-hailuk-neutral"
       ]
     },
     {

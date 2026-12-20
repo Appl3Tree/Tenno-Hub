@@ -405,9 +405,9 @@
     "resolvedSourceRows": 13605,
     "unmatchedLabels": -7945,
     "ambiguousLabels": -5654,
-    "rawDropRouteCount": 17343,
-    "allRouteCount": 18348,
-    "routeRewardCatalogIds": 7125,
+    "rawDropRouteCount": 16813,
+    "allRouteCount": 17818,
+    "routeRewardCatalogIds": 7105,
     "displayableCoverage": null
   },
   "current": {
@@ -418,19 +418,19 @@
     "addedMarketRoutes": 581,
     "addedMaintainerRoutes": 424,
     "duplicateRowsRemoved": 512,
-    "routeCount": 52732,
-    "routeRewardCatalogIds": 9717,
+    "routeCount": 52202,
+    "routeRewardCatalogIds": 9697,
     "routeRewardCatalogIdsOutsideDisplayable": 5711,
     "displayableCatalogItems": 6866,
-    "catalogItemsWithRoutes": 4006,
-    "catalogItemsWithoutRoutes": 2860,
+    "catalogItemsWithRoutes": 3986,
+    "catalogItemsWithoutRoutes": 2880,
     "explicitlyUnavailableCatalogItems": 14,
-    "catalogItemsWithRetiredRoutes": 89,
+    "catalogItemsWithRetiredRoutes": 112,
     "internalCatalogItems": 4,
     "noRouteItemsByStatus": {
       "internal": 0,
       "explicitlyUnavailable": 7,
-      "unclassifiedGap": 2853
+      "unclassifiedGap": 2873
     },
     "byCatalogCategory": {
       "Arch-Gun": {
@@ -465,13 +465,13 @@
       },
       "component": {
         "total": 1376,
-        "withRoutes": 845,
-        "withoutRoutes": 531
+        "withRoutes": 832,
+        "withoutRoutes": 544
       },
       "Components": {
         "total": 2120,
-        "withRoutes": 1584,
-        "withoutRoutes": 536
+        "withRoutes": 1578,
+        "withoutRoutes": 542
       },
       "CrewShipWeapons": {
         "total": 12,
@@ -490,8 +490,8 @@
       },
       "Gear": {
         "total": 184,
-        "withRoutes": 108,
-        "withoutRoutes": 76
+        "withRoutes": 107,
+        "withoutRoutes": 77
       },
       "Glyphs": {
         "total": 36,
@@ -525,8 +525,8 @@
       },
       "Melee": {
         "total": 274,
-        "withRoutes": 156,
-        "withoutRoutes": 118
+        "withRoutes": 150,
+        "withoutRoutes": 124
       },
       "melee-bignikana": {
         "total": 5,
@@ -650,8 +650,8 @@
       },
       "Misc": {
         "total": 1318,
-        "withRoutes": 466,
-        "withoutRoutes": 852
+        "withRoutes": 459,
+        "withoutRoutes": 859
       },
       "MiscItems": {
         "total": 2,
@@ -750,8 +750,8 @@
       },
       "resource": {
         "total": 323,
-        "withRoutes": 240,
-        "withoutRoutes": 83
+        "withRoutes": 239,
+        "withoutRoutes": 84
       },
       "Resources": {
         "total": 257,
@@ -842,41 +842,41 @@
     "bySourceKind": {
       "alert": 2,
       "circuit": 125,
-      "clan": 214,
+      "clan": 208,
       "crafting": 5010,
-      "enemy": 9124,
+      "enemy": 8948,
       "event": 185,
       "invasion": 48,
       "market": 1001,
-      "mission": 13128,
+      "mission": 12804,
       "nightwave": 151,
-      "other": 865,
+      "other": 862,
       "quest": 90,
       "relic": 20144,
-      "vendor": 2645
+      "vendor": 2624
     },
     "byChanceKnowledge": {
-      "conditional": 9464,
-      "known": 41559,
-      "unknown": 1709
+      "conditional": 9447,
+      "known": 41392,
+      "unknown": 1363
     },
     "byCostKnowledge": {
       "known": 8246,
-      "none": 42505,
+      "none": 42312,
       "partially-known": 177,
-      "unknown": 1804
+      "unknown": 1467
     },
     "byPrerequisiteKnowledge": {
       "known": 16415,
       "none": 60,
-      "partially-known": 23817,
-      "unknown": 12440
+      "partially-known": 23795,
+      "unknown": 11932
     },
     "byAvailability": {
-      "available": 33688,
-      "retired": 100,
+      "available": 33690,
+      "retired": 123,
       "temporarily-unavailable": 56,
-      "unknown": 18888
+      "unknown": 18333
     },
     "maintainerOverrides": {
       "schemaVersion": 1,

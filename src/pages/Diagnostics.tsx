@@ -1,7 +1,7 @@
 // ===== FILE: src/pages/Diagnostics.tsx =====
 // src/pages/Diagnostics.tsx
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTrackerStore } from "../store/store";
 import { buildRequirementsSnapshot, buildFarmingSnapshot, type FarmingItemLine } from "../domain/logic/requirementEngine";
 import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
@@ -16,6 +16,14 @@ import { STAR_CHART_DATA } from "../domain/catalog/starChart";
 import { getDropSourcesForStarChartNode } from "../domain/catalog/starChart/nodeDropSourceMap";
 import { getLootForStarChartNode } from "../domain/logic/nodeLootIndex";
 import { WorkspaceSection } from "../components/workspace/WorkspaceChrome";
+import {
+    QUARANTINE_REASON_LABELS,
+    QUARANTINE_REASONS,
+    filterQuarantinedRoutes,
+    loadAcquisitionQuarantineLedger,
+    type AcquisitionQuarantineLedger,
+    type QuarantineReason,
+} from "../domain/items/acquisitionQuarantine";
 
 type DropMap = Record<string, DropAcquisitionDef>;
 
@@ -690,6 +698,8 @@ export default function Diagnostics() {
                 )}
             </Section>
 
+            <QuarantinedRoutesReviewSection />
+
             <Section
                 title="Snapshot Export"
                 subtitle="Downloads the exact JSON used by the planner so you can run jq tests locally (no placeholders)."
@@ -1218,6 +1228,246 @@ function StarChartBrowser() {
                     <div className="mt-2 text-xs text-[color:var(--wf-text-dim)]">Rendering capped at 200 items.</div>
                 )}
             </div>
+        </Section>
+    );
+}
+
+const QUARANTINE_ROW_CAP = 100;
+
+function quarantineReasonBadgeStyle(reason: QuarantineReason): string {
+    switch (reason) {
+        case "uncorroborated-secondary":
+            return "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-warning)]";
+        case "invalid-source":
+            return "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-danger-soft)] text-[color:var(--wf-danger)]";
+        case "retired-replaced":
+            return "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-info-soft)] text-[color:var(--wf-info)]";
+        case "retired-obsolete":
+            return "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-strong)] text-[color:var(--wf-text-muted)]";
+        case "duplicate-alias":
+            return "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)]";
+    }
+}
+
+function QuarantinedRoutesReviewSection() {
+    const [ledger, setLedger] = useState<AcquisitionQuarantineLedger | null>(null);
+    const [loading, setLoading] = useState(true);
+    const [reasonFilter, setReasonFilter] = useState<QuarantineReason | "all">("all");
+    const [query, setQuery] = useState("");
+    const [showAll, setShowAll] = useState(false);
+
+    useEffect(() => {
+        let cancelled = false;
+        loadAcquisitionQuarantineLedger().then((loaded) => {
+            if (cancelled) return;
+            setLedger(loaded);
+            setLoading(false);
+        });
+        return () => {
+            cancelled = true;
+        };
+    }, []);
+
+    const filteredEntries = useMemo(() => {
+        if (!ledger) return [];
+        return filterQuarantinedRoutes(ledger.entries, { reason: reasonFilter, query });
+    }, [ledger, reasonFilter, query]);
+
+    const visibleEntries = useMemo(
+        () => (showAll ? filteredEntries : filteredEntries.slice(0, QUARANTINE_ROW_CAP)),
+        [filteredEntries, showAll],
+    );
+
+    const retiredOrReplacedCount = ledger
+        ? ledger.countsByReason["retired-replaced"] + ledger.countsByReason["retired-obsolete"]
+        : 0;
+
+    return (
+        <Section
+            title="Quarantined & Pruned Acquisition Routes (Review)"
+            subtitle="Lazily loaded audit ledger of uncorroborated secondary, invalid, replaced, or retired routes removed from player-facing acquisition tables."
+        >
+            {loading ? (
+                <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-4 text-sm text-[color:var(--wf-text-muted)]">
+                    Loading quarantine review ledger...
+                </div>
+            ) : !ledger ? (
+                <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-4 text-sm text-[color:var(--wf-text-muted)]">
+                    Quarantine ledger snapshot is unavailable in this environment (expected{" "}
+                    <span className="font-mono text-[color:var(--wf-text)]">data/acquisition-quarantine.v1.auto.json.gz</span>).
+                </div>
+            ) : (
+                <>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                        <StatCard label="Total Quarantined" value={fmtI(ledger.totalQuarantined)} />
+                        <StatCard label="Uncorroborated" value={fmtI(ledger.countsByReason["uncorroborated-secondary"])} />
+                        <StatCard label="Invalid / Ghost" value={fmtI(ledger.countsByReason["invalid-source"])} />
+                        <StatCard label="Retired / Replaced" value={fmtI(retiredOrReplacedCount)} />
+                    </div>
+
+                    <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filter quarantined routes by reason">
+                        <button
+                            type="button"
+                            aria-pressed={reasonFilter === "all"}
+                            className={[
+                                "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors",
+                                reasonFilter === "all"
+                                    ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)]",
+                            ].join(" ")}
+                            onClick={() => {
+                                setReasonFilter("all");
+                                setShowAll(false);
+                            }}
+                        >
+                            <span>All</span>
+                            <span className="font-mono text-[11px] opacity-80">{fmtI(ledger.totalQuarantined)}</span>
+                        </button>
+
+                        {QUARANTINE_REASONS.map((reason) => {
+                            const active = reasonFilter === reason;
+                            return (
+                                <button
+                                    key={reason}
+                                    type="button"
+                                    aria-pressed={active}
+                                    className={[
+                                        "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors",
+                                        active
+                                            ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                                            : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)]",
+                                    ].join(" ")}
+                                    onClick={() => {
+                                        setReasonFilter(reason);
+                                        setShowAll(false);
+                                    }}
+                                >
+                                    <span>{QUARANTINE_REASON_LABELS[reason]}</span>
+                                    <span className="font-mono text-[11px] opacity-80">{fmtI(ledger.countsByReason[reason])}</span>
+                                </button>
+                            );
+                        })}
+                    </div>
+
+                    <div className="mt-3 flex flex-col sm:flex-row gap-2 sm:items-center">
+                        <input
+                            type="search"
+                            aria-label="Search quarantined routes"
+                            placeholder="Search by item name, item ID, source ID, dataset, or explanation..."
+                            className="flex-1 rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus:border-[color:var(--wf-accent-border)] focus:outline-none"
+                            value={query}
+                            onChange={(e) => {
+                                setQuery(e.target.value);
+                                setShowAll(false);
+                            }}
+                        />
+                        <button
+                            type="button"
+                            className="shrink-0 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm font-medium text-[color:var(--wf-text-strong)] transition-colors hover:bg-[color:var(--wf-hover)]"
+                            onClick={() => downloadJson(`acquisition-quarantine-${snapshotStamp()}.json`, ledger)}
+                        >
+                            Download Quarantine JSON
+                        </button>
+                    </div>
+
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[color:var(--wf-text-muted)]">
+                        <div>
+                            Showing <span className="font-mono text-[color:var(--wf-text-strong)]">{fmtI(visibleEntries.length)}</span> of{" "}
+                            <span className="font-mono text-[color:var(--wf-text-strong)]">{fmtI(filteredEntries.length)}</span> matching routes
+                            {ledger.generatedBy && (
+                                <span className="ml-2 text-[color:var(--wf-text-dim)]">· Generated by {ledger.generatedBy}</span>
+                            )}
+                        </div>
+                        {filteredEntries.length > QUARANTINE_ROW_CAP && (
+                            <button
+                                type="button"
+                                className="rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-xs font-medium text-[color:var(--wf-text)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)]"
+                                onClick={() => setShowAll((prev) => !prev)}
+                            >
+                                {showAll ? `Show first ${QUARANTINE_ROW_CAP}` : `Show all (${fmtI(filteredEntries.length)})`}
+                            </button>
+                        )}
+                    </div>
+
+                    {filteredEntries.length === 0 ? (
+                        <div className="mt-3 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-4 text-sm text-[color:var(--wf-text-muted)]">
+                            No quarantined routes match the current filter.
+                        </div>
+                    ) : (
+                        <div className="mt-3 max-h-[32rem] overflow-auto rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)]">
+                            <table className="w-full text-left text-xs">
+                                <thead className="sticky top-0 z-10 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] text-[11px] uppercase tracking-wide text-[color:var(--wf-text-muted)]">
+                                    <tr>
+                                        <th className="px-3 py-2 font-semibold">Item</th>
+                                        <th className="px-3 py-2 font-semibold">Reason</th>
+                                        <th className="px-3 py-2 font-semibold">Source</th>
+                                        <th className="px-3 py-2 font-semibold">Original Datasets</th>
+                                        <th className="px-3 py-2 font-semibold">Explanation</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {visibleEntries.map((entry) => (
+                                        <tr
+                                            key={entry.routeId}
+                                            className="border-b border-[color:var(--wf-border-subtle)] align-top transition-colors hover:bg-[color:var(--wf-hover)]"
+                                        >
+                                            <td className="px-3 py-2.5 min-w-[11rem]">
+                                                <div className="font-semibold text-[color:var(--wf-text-strong)] break-words">
+                                                    {entry.rewardName || entry.rewardItemId}
+                                                </div>
+                                                <div className="mt-0.5 font-mono text-[11px] text-[color:var(--wf-text-dim)] break-all">
+                                                    {entry.rewardItemId}
+                                                </div>
+                                            </td>
+                                            <td className="px-3 py-2.5 whitespace-nowrap">
+                                                <span
+                                                    className={[
+                                                        "inline-flex rounded-full border px-2 py-0.5 text-[11px] font-medium",
+                                                        quarantineReasonBadgeStyle(entry.reason),
+                                                    ].join(" ")}
+                                                >
+                                                    {QUARANTINE_REASON_LABELS[entry.reason]}
+                                                </span>
+                                                <div className="mt-1 font-mono text-[10px] text-[color:var(--wf-text-dim)]">
+                                                    {entry.originalAvailability}
+                                                </div>
+                                            </td>
+                                            <td className="px-3 py-2.5 min-w-[12rem]">
+                                                <div className="font-mono text-[color:var(--wf-text)] break-all">{entry.sourceId}</div>
+                                                <div className="mt-0.5 text-[11px] text-[color:var(--wf-text-dim)]">{entry.sourceKind}</div>
+                                                {entry.replacementSourceId && (
+                                                    <div className="mt-1 text-[11px] text-[color:var(--wf-info)] break-all">
+                                                        → <span className="font-mono">{entry.replacementSourceId}</span>
+                                                    </div>
+                                                )}
+                                            </td>
+                                            <td className="px-3 py-2.5 min-w-[10rem]">
+                                                <div className="space-y-0.5 font-mono text-[11px] text-[color:var(--wf-text-muted)] break-all">
+                                                    {entry.originalDatasets.length > 0 ? (
+                                                        entry.originalDatasets.map((dataset) => (
+                                                            <div key={dataset}>{dataset}</div>
+                                                        ))
+                                                    ) : (
+                                                        <span className="text-[color:var(--wf-text-dim)]">—</span>
+                                                    )}
+                                                </div>
+                                                {entry.originalSources.length > 0 && (
+                                                    <div className="mt-1 text-[10px] text-[color:var(--wf-text-dim)]">
+                                                        Sources: {entry.originalSources.join(", ")}
+                                                    </div>
+                                                )}
+                                            </td>
+                                            <td className="px-3 py-2.5 min-w-[14rem] text-[color:var(--wf-text)] break-words">
+                                                {entry.explanation}
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    )}
+                </>
+            )}
         </Section>
     );
 }

@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
   "methodology": "Counts each production route. Uses explicit route availability before unanimous source or relic availability. Prerequisite counts include tracked route and inherited source gates; inherited gates do not establish completeness. Live World State is excluded.",
-  "routesWithInheritedGates": 8060,
-  "routeCount": 52732,
+  "routesWithInheritedGates": 7772,
+  "routeCount": 52202,
   "byAvailability": {
     "currently-inaccessible": 56,
-    "event-limited": 1623,
-    "permanent": 39497,
-    "retired": 100,
+    "event-limited": 1593,
+    "permanent": 39372,
+    "retired": 123,
     "rotational": 618,
-    "unknown": 10838
+    "unknown": 10440
   },
   "byPrerequisites": {
     "known": 15850,
-    "partially-known": 8140,
-    "unknown": 28742
+    "partially-known": 7830,
+    "unknown": 28522
   },
   "bySourceKind": {
     "alert": {
@@ -27,7 +27,7 @@
     },
     "clan": {
       "permanent": 145,
-      "unknown": 69
+      "unknown": 63
     },
     "crafting": {
       "permanent": 5010
@@ -36,12 +36,12 @@
       "permanent": 1175,
       "retired": 1,
       "rotational": 57,
-      "unknown": 7891
+      "unknown": 7715
     },
     "event": {
       "currently-inaccessible": 55,
-      "event-limited": 108,
-      "retired": 22
+      "event-limited": 106,
+      "retired": 24
     },
     "invasion": {
       "rotational": 48
@@ -53,24 +53,24 @@
       "unknown": 227
     },
     "mission": {
-      "event-limited": 1449,
-      "permanent": 9814,
+      "event-limited": 1421,
+      "permanent": 9689,
       "retired": 4,
       "rotational": 81,
-      "unknown": 1780
+      "unknown": 1609
     },
     "nightwave": {
       "permanent": 6,
-      "retired": 5,
+      "retired": 26,
       "rotational": 103,
-      "unknown": 37
+      "unknown": 16
     },
     "other": {
       "event-limited": 10,
       "permanent": 370,
       "retired": 27,
       "rotational": 89,
-      "unknown": 369
+      "unknown": 366
     },
     "quest": {
       "permanent": 19,
@@ -83,7 +83,7 @@
       "event-limited": 42,
       "permanent": 2095,
       "rotational": 124,
-      "unknown": 384
+      "unknown": 363
     }
   },
   "unknownSources": [
@@ -140,10 +140,6 @@
       "routes": 62
     },
     {
-      "sourceId": "data:clan/tenno-lab",
-      "routes": 44
-    },
-    {
       "sourceId": "data:conclave/typhoon",
       "routes": 43
     },
@@ -154,6 +150,10 @@
     {
       "sourceId": "data:baro/void-trader",
       "routes": 39
+    },
+    {
+      "sourceId": "data:clan/tenno-lab",
+      "routes": 38
     },
     {
       "sourceId": "data:bounty/cetus/level-40-60-cetus-bounty",
@@ -224,10 +224,6 @@
       "routes": 23
     },
     {
-      "sourceId": "data:vendor/deimos/father",
-      "routes": 23
-    },
-    {
       "sourceId": "data:bounty/cetus/level-15-25-ghoul-bounty",
       "routes": 22
     },
@@ -285,6 +281,10 @@
     },
     {
       "sourceId": "data:enemymod/terra-overtaker",
+      "routes": 22
+    },
+    {
+      "sourceId": "data:enemymod/terra-plasmor-crewman",
       "routes": 22
     }
   ]

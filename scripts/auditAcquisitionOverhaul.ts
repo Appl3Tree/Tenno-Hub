@@ -1882,6 +1882,11 @@ if (candidate) {
         throw new Error("Stale regional source registration review");
 }
 const certifications = candidate ? JSON.parse(await readFile("scripts/data/acquisition-overhaul/item-certifications.v1.json", "utf8")) : { items: [] };
+const wave1QuarantinedIds = candidate
+    ? new Set((JSON.parse(await readFile("scripts/data/acquisition-overhaul/quarantined-routes.v1.auto.json", "utf8")) as {
+        entries: Array<{ routeId: string }>;
+    }).entries.map((entry) => entry.routeId))
+    : new Set<string>();
 if (candidate) {
     const boundedLedger = JSON.parse(await readFile("scripts/data/acquisition-overhaul/bounded-resource-review-ledger.v1.json", "utf8")) as BoundedReviewLedger;
     validateBoundedReviewLedger(boundedLedger, routes, certifications.items as BoundedCertification[]);
@@ -2116,7 +2121,13 @@ for (const certificate of certifications.items) {
     const itemRoutes = [...(routesByItem.get(certificate.itemId) ?? [])].sort((a, b) => a.id.localeCompare(b.id));
     const itemRecipes = [...(recipesByOutput.get(certificate.itemId) ?? [])].sort((a, b) => a.id.localeCompare(b.id));
     if (certificate.scope === "bounded-core-resource" || certificate.scope === "relic-opening") {
-        validateBoundedCertification(certificate as BoundedCertification, itemRoutes, itemRecipes);
+        const effectiveCertificate = certificate.scope === "bounded-core-resource" && Array.isArray(certificate.excludedRoutes)
+            ? {
+                ...certificate,
+                excludedRoutes: certificate.excludedRoutes.filter((entry: { routeId: string }) => !wave1QuarantinedIds.has(entry.routeId)),
+            }
+            : certificate;
+        validateBoundedCertification(effectiveCertificate as BoundedCertification, itemRoutes, itemRecipes);
         certifiedItems.add(certificate.itemId);
         continue;
     }

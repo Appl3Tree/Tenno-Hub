@@ -33,9 +33,9 @@
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
-      "routeFingerprint": "3313277dcdd007d5e5391e476a18a2739a69bdc54d672b370afc7dc52730146e",
+      "routeFingerprint": "53457f0fa7087bd6941f20ae57baad9dca831a90b5fb72b935bb7e9acc05467d",
       "completeRouteCount": 112,
-      "excludedRouteCount": 98
+      "excludedRouteCount": 97
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
@@ -51,9 +51,9 @@
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Circuits",
-      "routeFingerprint": "4869bbd3e17b031cbf1bf0b2d188fdb6659414b07084f6c5a4cc8a83c8e767e2",
+      "routeFingerprint": "3d30aaa2a5f2f59b28c00fafff23df6e59fecc70fe95215f7805a9d6cf16d55c",
       "completeRouteCount": 69,
-      "excludedRouteCount": 40
+      "excludedRouteCount": 34
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Morphic",
@@ -93,9 +93,9 @@
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/OxiumAlloy",
-      "routeFingerprint": "d207e774909d1cf3eccc90c5f4bc2e51eb1bc2d4e532b5dca087a76d11add067",
+      "routeFingerprint": "b262c6a4846b2d7ba870ae4c6bcdc6529903fbe1dd96259d2c306489539c3c63",
       "completeRouteCount": 1,
-      "excludedRouteCount": 34
+      "excludedRouteCount": 32
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Cryotic",
@@ -105,9 +105,9 @@
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Tellurium",
-      "routeFingerprint": "a5dfc2e8eba9edc3549de969e655edc1dfa91228ed3f14104c19d5af9bf8596d",
+      "routeFingerprint": "11ce9a392ae12a928d73feb637f1fa99c8ef8e9e646e3a0ab6ab5466fed0738c",
       "completeRouteCount": 13,
-      "excludedRouteCount": 99
+      "excludedRouteCount": 98
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/ConcentratedGas",
