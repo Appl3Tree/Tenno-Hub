@@ -40,9 +40,15 @@ export default function Mastery() {
                 <div className="flex flex-wrap items-end justify-between gap-3">
                     <div>
                         <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">Rank progression</div>
-                        <div className="mt-1 text-lg font-semibold text-[color:var(--wf-text-strong)]">{currentLabel} <span className="text-[color:var(--wf-text-muted)]">→ {nextLabel}</span></div>
+                        <div className="mt-1 flex items-center gap-2 text-lg font-semibold tabular-nums text-[color:var(--wf-text-strong)]">
+                            <span>{currentLabel}</span>
+                            <svg className="h-4 w-4 text-[color:var(--wf-accent-gold)]" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M3 8h10m0 0-3.5-3.5M13 8l-3.5 3.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                            </svg>
+                            <span className="text-[color:var(--wf-text-muted)]">{nextLabel}</span>
+                        </div>
                     </div>
-                    <div className="text-right text-sm text-[color:var(--wf-text-muted)]">{mastery.isMaxRank ? "Legendary progress continues beyond the tracked cap." : `${mastery.xpRemainingToNextRank.toLocaleString()} XP remaining`}</div>
+                    <div className="text-right text-sm tabular-nums text-[color:var(--wf-text-muted)]">{mastery.isMaxRank ? "Legendary progress continues beyond the tracked cap." : `${mastery.xpRemainingToNextRank.toLocaleString()} XP remaining`}</div>
                 </div>
                 <div className="mt-4 h-3 overflow-hidden rounded-full bg-[color:var(--wf-surface-strong)]" role="progressbar" aria-valuenow={Math.round(mastery.progressFraction * 100)} aria-valuemin={0} aria-valuemax={100}>
                     <div className="h-full rounded-full bg-[color:var(--wf-accent-primary)] transition-[width]" style={{ width: progressWidth }} />
@@ -55,8 +61,8 @@ export default function Mastery() {
                     {summary.categories.map((entry) => (
                         <button key={entry.category} type="button" onClick={() => setCategory(category === entry.category ? "All" : entry.category)} aria-pressed={category === entry.category} className={`rounded-xl border p-3 text-left transition-colors ${category === entry.category ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)]" : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] hover:bg-[color:var(--wf-hover)]"}`}>
                             <div className="text-xs font-semibold text-[color:var(--wf-text-strong)]">{entry.category}</div>
-                            <div className="mt-1 text-sm text-[color:var(--wf-text-muted)]">{entry.masteredCount}/{entry.totalMasterableCount} mastered</div>
-                            <div className="mt-1 text-xs text-[color:var(--wf-text-dim)]">{formatXp(entry.remainingXp)} remaining</div>
+                            <div className="mt-1 text-sm tabular-nums text-[color:var(--wf-text-muted)]">{entry.masteredCount}/{entry.totalMasterableCount} mastered</div>
+                            <div className="mt-1 text-xs tabular-nums text-[color:var(--wf-text-dim)]">{formatXp(entry.remainingXp)} remaining</div>
                         </button>
                     ))}
                 </div>
@@ -83,10 +89,10 @@ export default function Mastery() {
                         return <div key={item.catalogId} className="flex flex-wrap items-center gap-3 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-3">
                             <div className="min-w-[180px] flex-1">
                                 <button type="button" className="text-left font-medium text-[color:var(--wf-text-strong)] hover:text-[color:var(--wf-accent-primary)]" onClick={() => { window.location.hash = buildSearchDetailHash({ kind: "item", id: item.catalogId }); }}>{item.name}</button>
-                                <div className="mt-1 flex flex-wrap gap-2 text-xs text-[color:var(--wf-text-muted)]"><span>{item.category}</span><span>+{item.xp.toLocaleString()} XP</span>{locked && <span className="rounded-full border border-[color:var(--wf-border-subtle)] px-2 py-0.5">MR {item.masteryReq} lock</span>}{missing && <span>Missing {missing.quantity}× {missing.name}</span>}</div>
+                                <div className="mt-1 flex flex-wrap gap-2 text-xs tabular-nums text-[color:var(--wf-text-muted)]"><span>{item.category}</span><span>+{item.xp.toLocaleString()} XP</span>{locked && <span className="rounded-full border border-[color:var(--wf-border-subtle)] px-2 py-0.5">MR {item.masteryReq} lock</span>}{missing && <span>Missing {missing.quantity}× {missing.name}</span>}</div>
                             </div>
                             <WorkspaceAction onClick={() => addGoalCatalog(item.catalogId, 1, "item")} disabled={pinned}>{pinned ? "Pinned" : "Pin as Goal"}</WorkspaceAction>
-                            <WorkspaceAction onClick={() => setMastered(item.catalogId, true)}>Mark Mastered</WorkspaceAction>
+                            <WorkspaceAction variant="primary" onClick={() => setMastered(item.catalogId, true)}>Mark Mastered</WorkspaceAction>
                         </div>;
                     })}
                 </div>

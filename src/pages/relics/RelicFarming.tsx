@@ -6,6 +6,7 @@ import { getRelicAvailabilityStatus, type RelicAvailabilityStatus } from "../../
 import { useWorldStateData } from "../../lib/useWorldStateData";
 import { isWorldStateEntryActive } from "../../lib/worldStateCache";
 import missionRewardsRaw from "../../../external/warframe-drop-data/raw/missionRewards.json";
+import { expectedDucatsPerRelic } from "../../domain/logic/relicEfficiency";
 
 // Build a static "Planet / Node" → gameMode lookup from the drop data.
 // missionRewardsRaw has a single outer key "missionRewards" before the planet map.
@@ -293,7 +294,7 @@ function NodeCard({
             : `${totalDropCount} drop${totalDropCount === 1 ? "" : "s"}`;
 
     return (
-        <div className="rounded-xl border border-slate-700 bg-slate-950/40 p-3">
+        <div className="rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] p-3">
             {/* Node header */}
             <div className="flex items-center gap-2 mb-2">
                 <div className="flex items-center gap-1.5 text-sm font-semibold text-[color:var(--wf-text-strong)] flex-1 min-w-0">
@@ -308,11 +309,11 @@ function NodeCard({
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
                     {mode !== "total-chance" && (
-                        <span className="text-[11px] font-mono text-[color:var(--wf-text-muted)]" title="Combined drop % across all rotations">
+                        <span className="text-[11px] font-mono tabular-nums text-[color:var(--wf-text-muted)]" title="Combined drop % across all rotations">
                             {totalChance.toFixed(1)}%
                         </span>
                     )}
-                    <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${countBadgeCls}`}>
+                    <span className={`text-[10px] font-bold tabular-nums px-1.5 py-0.5 rounded border ${countBadgeCls}`}>
                         {badgeLabel}
                     </span>
                 </div>
@@ -344,7 +345,7 @@ function NodeCard({
                                         <TierBadge tier={relic.tier} />
                                         <RelicRewardName relic={relic} className={`${avail === "vaulted" ? "text-[color:var(--wf-text-dim)]" : "text-[color:var(--wf-text)]"} cursor-help`} />
                                         <AvailBadge avail={avail} />
-                                        <span className="ml-auto font-mono text-[color:var(--wf-text-dim)] shrink-0">{chance.toFixed(1)}%</span>
+                                        <span className="ml-auto font-mono tabular-nums text-[color:var(--wf-text-dim)] shrink-0">{chance.toFixed(1)}%</span>
                                     </div>
                                 );
                             })}
@@ -642,8 +643,9 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys }: RelicFar
                                                     onChange={() => toggleRelic(relic.key)}
                                                     className="rounded border-slate-600 bg-slate-900 accent-slate-400 shrink-0"
                                                 />
-                                                <RelicRewardName relic={relic} className="flex-1 min-w-0 truncate cursor-help" />
-                                                <AvailBadge avail={avail} />
+                                        <RelicRewardName relic={relic} className="flex-1 min-w-0 truncate cursor-help" />
+                                        <span className="font-mono tabular-nums text-[10px] text-[color:var(--wf-accent-gold)]" title="Expected Ducats per intact relic">~{expectedDucatsPerRelic(relic.rewards.map((reward) => ({ rarity: reward.rarity, itemName: reward.itemName }))).toFixed(0)} D</span>
+                                        <AvailBadge avail={avail} />
                                             </label>
                                         );
                                     })}
@@ -674,7 +676,7 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys }: RelicFar
                                     <div key={fissure.id} className="min-w-0 rounded-lg border border-cyan-900/30 bg-slate-950/20 px-2.5 py-2">
                                         <div className="flex items-center justify-between gap-2">
                                             <span className="text-[10px] font-semibold text-[color:var(--wf-text)]">{fissure.tier}{fissure.isStorm ? " Storm" : ""}{fissure.isHard ? " · Steel Path" : ""}</span>
-                                            <span className="shrink-0 font-mono text-[9px] text-[color:var(--wf-text-dim)]">{minutes}m</span>
+                                            <span className="shrink-0 font-mono tabular-nums text-[9px] text-[color:var(--wf-text-dim)]">{minutes}m</span>
                                         </div>
                                         <div className="mt-0.5 truncate text-[10px] text-[color:var(--wf-text-muted)]">{fissure.missionType} · {fissure.node}</div>
                                     </div>

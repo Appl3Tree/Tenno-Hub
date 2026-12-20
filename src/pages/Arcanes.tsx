@@ -1082,7 +1082,15 @@ export default function ArcanesPage() {
         className="bg-[color:var(--wf-bg-canvas)]"
       >
         <section aria-labelledby="arcanes-page-title">
-          <h1 id="arcanes-page-title" className="px-3 py-1 text-lg font-semibold text-[color:var(--wf-text-strong)]">Arcanes</h1>
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-4 py-2.5">
+            <div>
+              <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-accent-primary)]">Inventory &amp; Catalog</div>
+              <h1 id="arcanes-page-title" className="text-xl font-semibold tracking-tight text-[color:var(--wf-text-strong)]">Arcanes</h1>
+            </div>
+            <span className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-xs tabular-nums text-[color:var(--wf-text-muted)]">
+              {filteredArcanes.length.toLocaleString()} shown
+            </span>
+          </div>
           <div>
             <div className="sticky top-0 z-30 bg-[color:var(--wf-surface-1)]/95 shadow-sm backdrop-blur">
           <CatalogControlBand
@@ -1138,7 +1146,7 @@ export default function ArcanesPage() {
           </CollectionFilterDisclosure>
 
             {filteredArcanes.length === 0 ? (
-              <div className="flex items-center justify-center border-t border-dashed border-slate-800 bg-slate-950/30 p-8 text-sm text-[color:var(--wf-text-muted)]">
+              <div className="flex items-center justify-center border-t border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-8 text-sm text-[color:var(--wf-text-muted)]">
                 No arcanes match the current filters.
               </div>
             ) : (

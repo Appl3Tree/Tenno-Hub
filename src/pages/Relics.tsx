@@ -18,6 +18,7 @@ import { WorkspaceSegmented, WorkspaceSegmentedButton } from "../components/work
 import { buildRelicGoalItemIds } from "../domain/logic/relicGoalExpansion";
 import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
 import { getOwnedRelicCount } from "../domain/items/relicInventory";
+import { expectedDucatsPerRelic, recommendRefinement, type RelicRarity } from "../domain/logic/relicEfficiency";
 
 const VoidTraceCalc = lazy(() => import("./relics/VoidTraceCalc"));
 const RelicFarming = lazy(() => import("./relics/RelicFarming"));
@@ -140,6 +141,12 @@ function RelicCard({
     const [refinement, setRefinement] = useState<(typeof REFINEMENT_COSTS)[number]["label"]>("Intact");
     const refinementConfig = REFINEMENT_COSTS.find((r) => r.label === refinement) ?? REFINEMENT_COSTS[0];
     const showAll = showAllLocalOverride ?? showAllRewardsByDefault;
+    const targetRarity = matchedItems[0]?.rarity as RelicRarity | undefined;
+    const recommended = targetRarity ? recommendRefinement(targetRarity) : null;
+    const expectedDucats = expectedDucatsPerRelic(relic.rewards.map((reward) => ({
+        rarity: reward.rarity,
+        itemName: reward.itemName,
+    })));
 
     // Separate matched rewards (from goals) from the rest
     const allRewards = relic.rewards;
@@ -149,13 +156,13 @@ function RelicCard({
         <div className={[
             "rounded-xl border p-3 transition-colors",
             availability !== "vaulted"
-                ? "border-slate-700 bg-slate-950/40"
-                : "border-slate-800/60 bg-slate-950/20 opacity-75",
+                ? "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)]"
+                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] opacity-75",
         ].join(" ")}>
             {/* Header */}
-            <div className="flex items-center gap-2 mb-2">
+            <div className="flex flex-wrap items-center gap-2 mb-2">
                 <TierBadge tier={relic.tier} />
-                <span className="text-sm font-semibold text-slate-100">
+                <span className="text-sm font-semibold text-[color:var(--wf-text-strong)]">
                     {renderHighlightedText(relic.displayName, searchQuery, "text-amber-200")}
                 </span>
                 {(availability === "available" || isSelectedForFarming) && <button
@@ -183,13 +190,15 @@ function RelicCard({
                     </span>
                 )}
                 {ownedCount > 0 && <span className="text-[10px] text-emerald-300">Owned ×{ownedCount.toLocaleString()}</span>}
-                <span className="text-[10px] text-slate-500">
+                <span className="text-[10px] tabular-nums text-[color:var(--wf-text-dim)]">
                     {matchedItems.length}/{allRewards.length} slots match
                 </span>
+                {recommended && <span className="rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-0.5 text-[10px] font-semibold text-[color:var(--wf-accent-text)]" title={recommended.reason}>Use {recommended.tier}</span>}
+                <span className="font-mono text-[10px] tabular-nums text-[color:var(--wf-accent-gold)]" title="Expected Ducats per intact relic">~{expectedDucats.toFixed(1)} Ducats</span>
             </div>
 
             <div className="mb-2 flex flex-wrap items-center gap-1.5">
-                <span className="text-[10px] uppercase tracking-wide text-slate-500">Refinement</span>
+                <span className="text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Refinement</span>
                 {REFINEMENT_COSTS.map((lvl) => (
                     <button
                         key={lvl.label}
@@ -197,8 +206,8 @@ function RelicCard({
                         className={[
                             "rounded-full border px-2 py-0.5 text-[10px] transition-colors",
                             refinement === lvl.label
-                                ? "border-slate-300 bg-slate-100 text-slate-900"
-                                : "border-slate-700 bg-slate-900/50 text-slate-400 hover:bg-slate-900 hover:text-slate-200",
+                                ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)] font-semibold"
+                                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)]",
                         ].join(" ")}
                     >
                         {lvl.label}
@@ -212,10 +221,10 @@ function RelicCard({
                     {matchedItems.map((rw) => (
                         <div key={String(rw.catalogId ?? rw.itemName) + ":" + String(rw.quantity ?? 1) + ":" + String(rw.chance)} className="flex items-center gap-1.5 text-xs">
                             <RarityBadge rarity={rw.rarity} />
-                            <span className="text-slate-200 font-medium">
+                            <span className="text-[color:var(--wf-text)] font-medium">
                                 {rw.quantity && rw.quantity > 1 ? `${rw.quantity}× ` : ""}{renderHighlightedText(rw.itemName, searchQuery, "text-amber-200")}
                             </span>
-                            <span className="ml-auto text-slate-500 text-[10px] font-mono">
+                            <span className="ml-auto text-[color:var(--wf-text-dim)] text-[10px] font-mono tabular-nums">
                                 {refinementConfig.dropRates[rw.rarity]}%
                             </span>
                         </div>
@@ -242,7 +251,7 @@ function RelicCard({
                                 <div key={String(rw.catalogId ?? rw.itemName) + ":" + String(rw.quantity ?? 1) + ":" + String(rw.chance)} className="flex items-center gap-1.5 text-[10px] text-slate-500">
                                     <RarityBadge rarity={rw.rarity} />
                                     <span>{rw.quantity && rw.quantity > 1 ? `${rw.quantity}× ` : ""}{renderHighlightedText(rw.itemName, searchQuery, "text-amber-200")}</span>
-                                    <span className="ml-auto font-mono">{refinementConfig.dropRates[rw.rarity]}%</span>
+                                    <span className="ml-auto font-mono tabular-nums">{refinementConfig.dropRates[rw.rarity]}%</span>
                                 </div>
                             ))}
                         </div>
@@ -397,15 +406,15 @@ export default function RelicPlanner() {
                         </div>
                         <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2">
                             <div className="text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Target parts</div>
-                            <div className="mt-1 font-mono text-[color:var(--wf-text-strong)]">{goalItemIds.size}</div>
+                            <div className="mt-1 font-mono tabular-nums text-[color:var(--wf-text-strong)]">{goalItemIds.size}</div>
                         </div>
                         <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2">
                             <div className="text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Relevant relics</div>
-                            <div className="mt-1 font-mono text-[color:var(--wf-text-strong)]">{relicPool.length}</div>
+                            <div className="mt-1 font-mono tabular-nums text-[color:var(--wf-text-strong)]">{relicPool.length}</div>
                         </div>
                         <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2">
                             <div className="text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Visible now</div>
-                            <div className="mt-1 font-mono text-[color:var(--wf-text-strong)]">{filteredRelics.length}</div>
+                            <div className="mt-1 font-mono tabular-nums text-[color:var(--wf-text-strong)]">{filteredRelics.length}</div>
                         </div>
                     </div>
                 </div>

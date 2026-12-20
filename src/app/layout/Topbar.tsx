@@ -5,23 +5,30 @@
 // The bar itself is always exactly h-12 (48px). The dropdown is absolutely positioned.
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 import { useTrackerStore } from "../../store/store";
 import { CloudAccountControl } from "../../cloud/CloudAccount";
-import {
-    alertCompletionKey,
-    eventCompletionKey,
-    getInvasionCompletionPercent,
-    isWorldStateEntryActive,
-} from "../../lib/worldStateCache";
+import { isWorldStateEntryActive } from "../../lib/worldStateCache";
 import { useWorldStateNow, useWorldStateSnapshot } from "../../lib/useWorldStateData";
-import type { WorldStateCategoryKey } from "../../domain/models/userState";
+import type { PageKey, WorldStateCategoryKey } from "../../domain/models/userState";
 import { useVisibleWorldActivitySummary } from "../../lib/useVisibleWorldActivitySummary";
 import { getWarframeStatProfileUrl } from "../../lib/warframeStatProfile";
+import { useFarmingPlannerPreferences } from "../../lib/farmingPlannerPreferences";
+import { buildLiveOpportunities } from "../../domain/logic/liveOpportunities";
+import { fmtMs, getNextResets } from "../../components/resetTracker/resetTrackerTime";
+import {
+    buildLiveBellSummary,
+    formatBellExpiry,
+    getBellBadgeCount,
+    type BellFactionTone,
+} from "./liveBellSummary";
 import CatalogSearchPalette from "../../components/search/CatalogSearchPalette";
 import PageJumpPalette from "../../components/search/PageJumpPalette";
 
 type PlatformKey = "pc" | "ps" | "xb" | "swi" | "mob" | "and";
 const EMPTY_WORLD_STATE_IDS: string[] = [];
+const EMPTY_GOALS: never[] = [];
+const EMPTY_COMPLETED_MAP: Record<string, boolean> = {};
 
 type PlatformOption = {
     key: PlatformKey;
@@ -207,602 +214,488 @@ function InlineStat({
 
 // ── Notification Bell ─────────────────────────────────────────────────────────
 
-function msToHms(ms: number): string {
-    if (ms <= 0) return "Expired";
-    const s = Math.floor(ms / 1000);
-    const m = Math.floor(s / 60);
-    const h = Math.floor(m / 60);
-    const d = Math.floor(h / 24);
-    if (d > 0) return `${d}d ${h % 24}h`;
-    if (h > 0) return `${h}h ${m % 60}m`;
-    return `${m}m ${s % 60}s`;
-}
-
-const BELL_FACTION_COLORS: Record<string, string> = {
-    Grineer:  "text-red-400",
-    Corpus:   "text-sky-400",
-    Infested: "text-green-400",
-    Orokin:   "text-yellow-300",
-    Tenno:    "text-cyan-300",
+const BELL_TONE_CLASS: Record<BellFactionTone, string> = {
+    grineer: "text-[color:var(--wf-danger)]",
+    corpus: "text-[color:var(--wf-info)]",
+    infested: "text-[color:var(--wf-success)]",
+    orokin: "text-[color:var(--wf-accent-gold)]",
+    tenno: "text-[color:var(--wf-accent-teal)]",
+    neutral: "text-[color:var(--wf-text-muted)]",
 };
 
-function NotificationBell({ onNavigateWorldState }: { onNavigateWorldState: () => void }) {
-    const [open, setOpen]       = useState(false);
+function NotificationBell({ onNavigatePage }: { onNavigatePage: (page: PageKey) => void }) {
+    const [open, setOpen] = useState(false);
     const snapshot = useWorldStateSnapshot();
     const { data, isLoading, isRefreshing, error, fetchedAt } = snapshot;
     const loading = isLoading || isRefreshing;
+    const now = useWorldStateNow();
     const bellRef = useRef<HTMLDivElement>(null);
     const bellButtonRef = useRef<HTMLButtonElement>(null);
-    const now = useWorldStateNow();
-    const toggleInvasionDone           = useTrackerStore((s) => s.toggleInvasionDone);
-    const doneInvasions = useTrackerStore((s) => s.state.worldState?.doneInvasions ?? EMPTY_WORLD_STATE_IDS);
-    const toggleNightwaveChallengeDone = useTrackerStore((s) => s.toggleNightwaveChallengeDone);
-    const doneNightwaveChallenges = useTrackerStore((s) => s.state.worldState?.doneNightwaveChallenges ?? EMPTY_WORLD_STATE_IDS);
-    const toggleEventInstanceDone = useTrackerStore((s) => s.toggleEventInstanceDone);
-    const doneEventInstances = useTrackerStore((s) => s.state.worldState?.doneEventInstances ?? EMPTY_WORLD_STATE_IDS);
-    const doneActivityInstances = useTrackerStore((s) => s.state.worldState?.doneWorldStateActivityInstances ?? EMPTY_WORLD_STATE_IDS);
-    const setWorldStateActivityInstanceDone = useTrackerStore((s) => s.setWorldStateActivityInstanceDone);
-    const hiddenWorldStateCategories = useTrackerStore((s) => s.state.ui.hiddenWorldStateCategories ?? EMPTY_WORLD_STATE_IDS);
-    const activitySummary = useVisibleWorldActivitySummary(data, now);
-    const currentEvents = activitySummary.events;
-    const currentAlerts = activitySummary.alerts;
-    const currentNightwave = activitySummary.nightwave;
-    const currentInvasions = activitySummary.invasions;
-    const isInvasionDone = (id: string) => doneInvasions.includes(id);
-    const isNightwaveChallengeDone = (id: string) => doneNightwaveChallenges.includes(id);
-    const isWorldStateCategoryHidden = (category: string) => hiddenWorldStateCategories.includes(category as WorldStateCategoryKey);
-    const [baroInventoryOpen, setBaroInventoryOpen] = useState(false);
-    const [varziaInventoryOpen, setVarziaInventoryOpen] = useState(false);
+    const { spoilerProtection } = useFarmingPlannerPreferences();
 
-    // Close on outside click
+    const {
+        doneInvasions,
+        doneNightwaveChallenges,
+        doneEventInstances,
+        doneActivityInstances,
+        hiddenWorldStateCategories,
+        goals,
+        inventory,
+        completedPrereqs,
+        nodeCompleted,
+        masteryRank,
+    } = useTrackerStore(
+        useShallow((s) => ({
+            doneInvasions: s.state.worldState?.doneInvasions ?? EMPTY_WORLD_STATE_IDS,
+            doneNightwaveChallenges: s.state.worldState?.doneNightwaveChallenges ?? EMPTY_WORLD_STATE_IDS,
+            doneEventInstances: s.state.worldState?.doneEventInstances ?? EMPTY_WORLD_STATE_IDS,
+            doneActivityInstances: s.state.worldState?.doneWorldStateActivityInstances ?? EMPTY_WORLD_STATE_IDS,
+            hiddenWorldStateCategories: s.state.ui.hiddenWorldStateCategories ?? EMPTY_WORLD_STATE_IDS,
+            goals: s.state.goals ?? EMPTY_GOALS,
+            inventory: s.state.inventory,
+            completedPrereqs: s.state.prereqs?.completed ?? EMPTY_COMPLETED_MAP,
+            nodeCompleted: s.state.missions?.nodeCompleted ?? EMPTY_COMPLETED_MAP,
+            masteryRank: s.state.player?.masteryRank ?? null,
+        })),
+    );
+
+    const setWorldStateActivityInstanceDone = useTrackerStore((s) => s.setWorldStateActivityInstanceDone);
+    const toggleInvasionDone = useTrackerStore((s) => s.toggleInvasionDone);
+    const toggleNightwaveChallengeDone = useTrackerStore((s) => s.toggleNightwaveChallengeDone);
+    const toggleEventInstanceDone = useTrackerStore((s) => s.toggleEventInstanceDone);
+
+    const activitySummary = useVisibleWorldActivitySummary(data, now);
+    const isHidden = (category: string) =>
+        hiddenWorldStateCategories.includes(category as WorldStateCategoryKey);
+    const baroActive = Boolean(data?.voidTrader && isWorldStateEntryActive(data.voidTrader, now));
+    const varziaActive = Boolean(data?.vaultTrader && isWorldStateEntryActive(data.vaultTrader, now));
+    const sentientActive = Boolean(data?.sentientOutposts && isWorldStateEntryActive(data.sentientOutposts, now));
+    const baroMs = data?.voidTrader ? new Date(data.voidTrader.activation).getTime() - now : 0;
+
+    const opportunities = useMemo(() => {
+        if (!data) return [];
+        return buildLiveOpportunities({
+            snapshot,
+            now,
+            goals,
+            inventory,
+            completedPrereqs,
+            starChartCompletedNodes: nodeCompleted,
+            spoilerProtectionEnabled: spoilerProtection,
+            masteryRank,
+        });
+    }, [completedPrereqs, data, goals, inventory, masteryRank, nodeCompleted, now, snapshot, spoilerProtection]);
+
+    const summary = useMemo(
+        () =>
+            buildLiveBellSummary({
+                invasions: isHidden("invasions") ? [] : activitySummary.invasions,
+                alerts: isHidden("alerts") ? [] : activitySummary.alerts,
+                events: isHidden("events") ? [] : activitySummary.events,
+                nightwave: isHidden("nightwave") ? [] : activitySummary.nightwave,
+                opportunities,
+                now,
+                doneInvasions: new Set(doneInvasions),
+                doneAlerts: new Set(doneActivityInstances),
+                doneEvents: new Set(doneEventInstances),
+                doneNightwave: new Set(doneNightwaveChallenges),
+            }),
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+        [
+            activitySummary.alerts,
+            activitySummary.events,
+            activitySummary.invasions,
+            activitySummary.nightwave,
+            doneActivityInstances,
+            doneEventInstances,
+            doneInvasions,
+            doneNightwaveChallenges,
+            hiddenWorldStateCategories,
+            now,
+            opportunities,
+        ],
+    );
+
+    const badgeCount = getBellBadgeCount(summary, {
+        baroActive: !isHidden("baro") && baroActive,
+        sentientActive: !isHidden("sentient") && sentientActive,
+        varziaActive: !isHidden("varzia") && varziaActive,
+    });
+
+    const dailyResetCountdown = useMemo(
+        () => fmtMs(getNextResets(new Date(now)).primary_daily.getTime() - now),
+        [now],
+    );
+
     useEffect(() => {
         if (!open) return;
-        function onDown(e: MouseEvent) {
-            if (bellRef.current && !bellRef.current.contains(e.target as Node)) setOpen(false);
+        function onOutsideClick(event: MouseEvent) {
+            if (bellRef.current && !bellRef.current.contains(event.target as Node)) setOpen(false);
         }
-        function onKeyDown(event: KeyboardEvent) {
+        function onEscape(event: KeyboardEvent) {
             if (event.key !== "Escape") return;
             event.preventDefault();
             setOpen(false);
             bellButtonRef.current?.focus();
         }
-        document.addEventListener("mousedown", onDown);
-        document.addEventListener("keydown", onKeyDown);
+        document.addEventListener("mousedown", onOutsideClick);
+        document.addEventListener("keydown", onEscape);
         return () => {
-            document.removeEventListener("mousedown", onDown);
-            document.removeEventListener("keydown", onKeyDown);
+            document.removeEventListener("mousedown", onOutsideClick);
+            document.removeEventListener("keydown", onEscape);
         };
     }, [open]);
 
-    // The bell indicates actionable current content; personal completion clears
-    // alerts, invasions, Nightwave acts, and event occurrences from the badge.
-    const baroActive     = data?.voidTrader ? isWorldStateEntryActive(data.voidTrader, now) : false;
-    const varziaActive   = data?.vaultTrader ? isWorldStateEntryActive(data.vaultTrader, now) : false;
-    const sentientActive = data?.sentientOutposts ? isWorldStateEntryActive(data.sentientOutposts, now) : false;
-    const pendingEvents = currentEvents.filter((ev) => {
-        const key = eventCompletionKey(ev);
-        return !key || !doneEventInstances.includes(key);
-    }).length;
-    const pendingAlerts = currentAlerts.filter((alert) => {
-        const key = alertCompletionKey(alert);
-        return !key || !doneActivityInstances.includes(key);
-    }).length;
-    const pendingInvasions = currentInvasions.filter((inv) => !doneInvasions.includes(inv.id)).length;
-    const pendingNightwave = currentNightwave.filter((act) => !doneNightwaveChallenges.includes(act.id)).length;
-    const showBadge = !!(
-        (baroActive && !isWorldStateCategoryHidden("baro"))
-        || (varziaActive && !isWorldStateCategoryHidden("varzia"))
-        || (sentientActive && !isWorldStateCategoryHidden("sentient"))
-        || (pendingAlerts && !isWorldStateCategoryHidden("alerts"))
-        || (pendingEvents && !isWorldStateCategoryHidden("events"))
-        || (pendingInvasions && !isWorldStateCategoryHidden("invasions"))
-        || (pendingNightwave && !isWorldStateCategoryHidden("nightwave"))
-    );
-
-    // Items to show in dropdown
-    const baroMs     = data?.voidTrader ? new Date(data.voidTrader.activation).getTime() - now : 0;
-    const baroDue    = data?.voidTrader && !baroActive && baroMs > 0;
-    const varziaStartMs = data?.vaultTrader ? new Date(data.vaultTrader.activation).getTime() - now : 0;
-    const varziaDue  = data?.vaultTrader && !varziaActive && varziaStartMs > 0;
-    const varziaMs   = data?.vaultTrader?.expiry ? new Date(data.vaultTrader.expiry).getTime() - now : 0;
-
-    const hasAnything = !!(
-        data?.voidTrader || data?.vaultTrader || sentientActive ||
-        currentAlerts.length > 0 ||
-        currentEvents.length > 0 ||
-        currentInvasions.length > 0 ||
-        currentNightwave.length > 0
-    );
+    const hasContent =
+        summary.urgentRewards.length > 0 ||
+        summary.goalSignals.length > 0 ||
+        summary.activeItems.length > 0 ||
+        (!isHidden("baro") && Boolean(data?.voidTrader)) ||
+        (!isHidden("varzia") && varziaActive) ||
+        (!isHidden("sentient") && sentientActive);
 
     return (
         <div className="relative" ref={bellRef}>
             <button
                 ref={bellButtonRef}
                 type="button"
-                onClick={() => setOpen((v) => !v)}
-                className={[
-                    "relative flex items-center justify-center w-9 h-9 rounded-lg border transition-colors",
+                onClick={() => setOpen((value) => !value)}
+                className={`relative flex h-9 w-9 items-center justify-center rounded-lg border transition-colors ${
                     open
                         ? "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-selection)] text-[color:var(--wf-text-strong)]"
-                        : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]",
-                ].join(" ")}
-                title="Notifications"
-                aria-label="World events"
+                        : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]"
+                }`}
+                title="Live events and urgent alerts"
+                aria-label={
+                    badgeCount > 0
+                        ? `Live events and urgent alerts (${badgeCount})`
+                        : "Live events and urgent alerts"
+                }
                 aria-expanded={open}
                 aria-controls="world-events-popover"
             >
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                    className="h-4 w-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                >
                     <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
                     <path d="M13.73 21a2 2 0 0 1-3.46 0" />
                 </svg>
-                {showBadge && (
-                    <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-amber-400 ring-2 ring-slate-950" />
+                {badgeCount > 0 && (
+                    <span className="absolute right-0.5 top-0.5 min-w-3.5 rounded-full bg-[color:var(--wf-accent-gold)] px-1 text-center font-mono text-[9px] font-bold leading-3.5 tabular-nums text-[color:var(--wf-bg-app)] ring-2 ring-[color:var(--wf-bg-topbar)]">
+                        {badgeCount > 9 ? "9+" : badgeCount}
+                    </span>
                 )}
             </button>
 
             {open && (
-                <div id="world-events-popover" role="region" aria-label="World events" className="wf-popover absolute right-0 top-full z-50 mt-1 flex max-h-[85vh] w-80 flex-col overflow-hidden rounded-xl border">
-                    <div className="flex items-center justify-between px-4 py-2.5 border-b border-[color:var(--wf-border-subtle)] shrink-0">
+                <div
+                    id="world-events-popover"
+                    role="dialog"
+                    aria-label="Live events and urgent alerts"
+                    className="wf-popover absolute right-0 top-full z-50 mt-1 flex max-h-[85vh] w-[min(24rem,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-xl border"
+                >
+                    <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[color:var(--wf-border-subtle)] px-4 py-3">
                         <div className="min-w-0">
-                            <span className="text-xs font-semibold text-[color:var(--wf-text)]">World Events</span>
-                            {fetchedAt && <div className="mt-0.5 text-[9px] text-[color:var(--wf-text-dim)]">Fetched {new Date(fetchedAt).toLocaleTimeString()}</div>}
-                            {data?.alertsApiTimestamp && <div className="text-[9px] text-[color:var(--wf-text-dim)]">Alerts API {new Date(data.alertsApiTimestamp).toLocaleString()}</div>}
+                            <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">
+                                Live events &amp; urgent alerts
+                            </div>
+                            <div className="mt-0.5 text-[10px] text-[color:var(--wf-text-dim)]">
+                                {fetchedAt
+                                    ? `Synced ${new Date(fetchedAt).toLocaleTimeString()}`
+                                    : "Awaiting world state sync"}
+                            </div>
                         </div>
                         {loading && (
-                            <svg className="w-3 h-3 animate-spin text-[color:var(--wf-text-dim)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                <polyline points="1 4 1 10 7 10" /><path d="M3.51 15a9 9 0 1 0 .49-4" />
+                            <svg
+                                className="h-3.5 w-3.5 animate-spin text-[color:var(--wf-text-dim)]"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                aria-label="Refreshing"
+                            >
+                                <path d="M12 3a9 9 0 1 0 8.5 6" />
                             </svg>
                         )}
                     </div>
 
-                    <div className="p-2 space-y-1 overflow-y-auto flex-1 min-h-0">
-                        {error && <div className="rounded-lg border border-amber-800/40 bg-amber-950/20 px-2.5 py-2 text-[10px] text-amber-200">Showing the last successful World State snapshot. Refresh failed.</div>}
+                    <div className="min-h-0 flex-1 space-y-2 overflow-y-auto p-2.5">
+                        {error && (
+                            <div className="rounded-lg border border-[color:var(--wf-warning)] bg-[color:var(--wf-warning-soft)] px-2.5 py-2 text-[10px] text-[color:var(--wf-warning)]">
+                                Showing the last successful snapshot. Refresh failed.
+                            </div>
+                        )}
                         {!data && !loading && (
-                            <div className="px-2 py-3 text-xs text-[color:var(--wf-text-dim)] text-center">No data available.</div>
+                            <div className="px-2 py-4 text-center text-xs text-[color:var(--wf-text-muted)]">
+                                No world state available.
+                            </div>
                         )}
 
-                        {!!currentAlerts.length && !isWorldStateCategoryHidden("alerts") && (
-                            <div className="rounded-lg px-3 py-2 bg-[color:var(--wf-surface-2)]">
-                                <div className="text-[10px] font-semibold text-[color:var(--wf-text-muted)] mb-1 uppercase tracking-wide">Alerts ({pendingAlerts} pending)</div>
-                                <div className="space-y-1.5">
-                                    {currentAlerts.slice(0, 5).map((alert) => {
-                                        const completionKey = alertCompletionKey(alert);
-                                        const done = completionKey != null && doneActivityInstances.includes(completionKey);
-                                        const label = alert.description || alert.missionType || "Alert";
-                                        if (done) {
-                                            return (
-                                                <div key={alert.id} className="border-t border-[color:var(--wf-border-subtle)] pt-1 first:border-0 first:pt-0 flex items-center gap-1.5">
-                                                    <span className="text-green-500 text-xs shrink-0" aria-hidden="true">✓</span>
-                                                    <span className="text-[10px] text-[color:var(--wf-text-dim)] truncate flex-1 line-through">{label} · {alert.node || "Unknown node"}</span>
-                                                    {alert.expiry && <span className="shrink-0 font-mono text-[9px] text-[color:var(--wf-text-dim)]">{msToHms(new Date(alert.expiry).getTime() - now)}</span>}
-                                                    {completionKey && <button
-                                                        type="button"
-                                                        onClick={() => setWorldStateActivityInstanceDone(completionKey, false)}
-                                                        aria-label={`Mark as not done: ${label}`}
-                                                        title="Mark as not done"
-                                                        className="shrink-0 text-[9px] text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text-muted)] transition-colors"
-                                                    >✕</button>}
-                                                </div>
-                                            );
-                                        }
-                                        return <div key={alert.id} className="border-t border-[color:var(--wf-border-subtle)] pt-1 first:border-0 first:pt-0">
+                        {summary.urgentRewards.length > 0 && (
+                            <section
+                                className="rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 py-2.5"
+                                aria-labelledby="bell-urgent-title"
+                            >
+                                <div
+                                    id="bell-urgent-title"
+                                    className="mb-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[color:var(--wf-accent-text)]"
+                                >
+                                    Urgent rewards &amp; invasions
+                                </div>
+                                <div className="space-y-2.5">
+                                    {summary.urgentRewards.slice(0, 4).map((item) => (
+                                        <div
+                                            key={item.invasionId}
+                                            className="border-t border-[color:var(--wf-border-subtle)] pt-2 first:border-0 first:pt-0"
+                                        >
                                             <div className="flex items-center justify-between gap-2">
-                                                <span className="text-[10px] text-[color:var(--wf-text)] truncate">{label} · {alert.node || "Unknown node"}</span>
-                                                <div className="flex items-center gap-1 shrink-0">
-                                                    {alert.expiry && <span className="font-mono text-[9px] text-[color:var(--wf-text-dim)]">{msToHms(new Date(alert.expiry).getTime() - now)}</span>}
-                                                    {completionKey && <button
-                                                        type="button"
-                                                        onClick={() => setWorldStateActivityInstanceDone(completionKey, true)}
-                                                        aria-pressed={false}
-                                                        aria-label={`Mark as done: ${label}`}
-                                                        title="Mark as done"
-                                                        className="rounded border border-transparent px-1 py-0.5 text-[9px] text-[color:var(--wf-text-dim)] transition-colors hover:border-emerald-700/60 hover:text-green-400"
-                                                    >✓</button>}
-                                                </div>
-                                            </div>
-                                            <div className="text-[9px] text-[color:var(--wf-text-dim)]">{alert.faction}{alert.minEnemyLevel != null ? ` · ${alert.minEnemyLevel}–${alert.maxEnemyLevel ?? alert.minEnemyLevel}` : ""}{alert.reward ? ` · ${alert.reward}` : ""}</div>
-                                        </div>;
-                                    })}
-                                </div>
-                            </div>
-                        )}
-
-                        {/* Baro Ki'Teer */}
-                        {data?.voidTrader && !isWorldStateCategoryHidden("baro") && (
-                            <div className={[
-                                "rounded-lg px-3 py-2",
-                                baroActive ? "bg-amber-950/30 border border-amber-800/40" : "bg-[color:var(--wf-surface-2)]",
-                            ].join(" ")}>
-                                <div className="flex items-center justify-between gap-2">
-                                    <div>
-                                        <div className={["text-xs font-semibold", baroActive ? "text-amber-300" : "text-[color:var(--wf-text)]"].join(" ")}>
-                                            {baroActive ? "● Baro Ki'Teer is HERE" : "Baro Ki'Teer"}
-                                        </div>
-                                        <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-0.5">
-                                            {data.voidTrader.location}
-                                        </div>
-                                        {baroActive && data.voidTrader.inventory.length > 0 && (
-                                            <div className="text-[10px] text-amber-400/70 mt-0.5">
-                                                {data.voidTrader.inventory.length} items available
-                                            </div>
-                                        )}
-                                    </div>
-                                    <div className="text-right shrink-0">
-                                        {baroActive ? (
-                                            <div className="text-[10px] text-[color:var(--wf-text-muted)]">
-                                                Leaves<br />
-                                                <span className="font-mono text-amber-300/80">{msToHms(new Date(data.voidTrader.expiry).getTime() - now)}</span>
-                                            </div>
-                                        ) : baroDue ? (
-                                            <div className="text-[10px] text-[color:var(--wf-text-muted)]">
-                                                Arrives<br />
-                                                <span className="font-mono text-[color:var(--wf-text)]">{msToHms(baroMs)}</span>
-                                            </div>
-                                        ) : null}
-                                    </div>
-                                </div>
-                                {/* Baro inventory — collapsible */}
-                                {baroActive && data.voidTrader.inventory.length > 0 && (
-                                    <div className="mt-1.5 border-t border-amber-800/20 pt-1.5">
-                                        <button
-                                            onClick={() => setBaroInventoryOpen((v) => !v)}
-                                            className="flex items-center gap-1 text-[10px] text-amber-400/80 hover:text-amber-300 transition-colors w-full"
-                                        >
-                                            <svg className={["w-2.5 h-2.5 transition-transform shrink-0", baroInventoryOpen ? "rotate-90" : ""].join(" ")} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                                <polyline points="9 18 15 12 9 6" />
-                                            </svg>
-                                            Inventory ({data.voidTrader.inventory.length} items
-                                            {data.voidTrader.inventory.some((it) => it.ducats === 0) && (
-                                                <span className="ml-1 rounded border border-green-600/60 bg-green-900/40 px-0.5 text-[8px] font-bold text-green-300">
-                                                    FREE items
-                                                </span>
-                                            )}
-                                            )
-                                        </button>
-                                        {baroInventoryOpen && (
-                                            <div className="mt-1 space-y-0.5">
-                                                {data.voidTrader.inventory.map((item, i) => {
-                                                    const free = item.ducats === 0;
-                                                    return (
-                                                        <div key={i} className={["flex items-center justify-between gap-1 rounded px-1.5 py-0.5", free ? "bg-green-950/30" : ""].join(" ")}>
-                                                            <span className={["text-[10px] min-w-0 truncate", free ? "text-green-200" : "text-[color:var(--wf-text)]"].join(" ")}>{item.item}</span>
-                                                            <span className={["text-[10px] shrink-0 whitespace-nowrap", free ? "text-green-300 font-semibold" : "text-amber-300/70"].join(" ")}>
-                                                                {free ? "FREE" : `${item.ducats}duc`} +{item.credits.toLocaleString()}cr
-                                                            </span>
-                                                        </div>
-                                                    );
-                                                })}
-                                            </div>
-                                        )}
-                                    </div>
-                                )}
-                            </div>
-                        )}
-
-                        {/* Varzia */}
-                        {data?.vaultTrader && !isWorldStateCategoryHidden("varzia") && (
-                            <div className={[
-                                "rounded-lg px-3 py-2",
-                                varziaActive ? "bg-violet-950/30 border border-violet-800/40" : "bg-[color:var(--wf-surface-2)]",
-                            ].join(" ")}>
-                                <div className="flex items-center justify-between gap-2">
-                                    <div>
-                                        <div className={["text-xs font-semibold", varziaActive ? "text-violet-300" : "text-[color:var(--wf-text-muted)]"].join(" ")}>
-                                            {varziaActive ? "● Varzia Active" : "Varzia"} — Primed Resurgence
-                                        </div>
-                                        {data.vaultTrader.location && (
-                                            <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-0.5">{data.vaultTrader.location}</div>
-                                        )}
-                                        {varziaActive && data.vaultTrader.inventory.length > 0 && (
-                                            <div className="text-[10px] text-violet-400/70 mt-0.5">
-                                                {data.vaultTrader.inventory.length} items available
-                                            </div>
-                                        )}
-                                    </div>
-                                    {(varziaMs > 0 || varziaDue) && (
-                                        <div className="text-right shrink-0">
-                                            <div className="text-[10px] text-[color:var(--wf-text-muted)]">
-                                                {varziaActive ? "Ends" : "Returns"}<br />
-                                                <span className="font-mono text-violet-300/80">{msToHms(varziaActive ? varziaMs : varziaStartMs)}</span>
-                                            </div>
-                                        </div>
-                                    )}
-                                </div>
-                                {/* Varzia inventory — collapsible */}
-                                {varziaActive && data.vaultTrader.inventory.length > 0 && (
-                                    <div className="mt-1.5 border-t border-violet-800/20 pt-1.5">
-                                        <button
-                                            onClick={() => setVarziaInventoryOpen((v) => !v)}
-                                            className="flex items-center gap-1 text-[10px] text-violet-400/80 hover:text-violet-300 transition-colors w-full"
-                                        >
-                                            <svg className={["w-2.5 h-2.5 transition-transform shrink-0", varziaInventoryOpen ? "rotate-90" : ""].join(" ")} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                                <polyline points="9 18 15 12 9 6" />
-                                            </svg>
-                                            Inventory ({data.vaultTrader.inventory.length} items
-                                            {data.vaultTrader.inventory.some((it) => (it.discount ?? 0) > 0) && (
                                                 <span
-                                                    className="ml-1 rounded border border-cyan-600/60 bg-cyan-900/40 px-0.5 text-[8px] font-bold text-cyan-300"
-                                                    title="Some items currently have a discount in Varzia's shop"
+                                                    className={`truncate text-xs font-semibold ${
+                                                        item.isDone
+                                                            ? "text-[color:var(--wf-text-disabled)] line-through"
+                                                            : "text-[color:var(--wf-text-strong)]"
+                                                    }`}
                                                 >
-                                                    Discounts
+                                                    <span className="text-[color:var(--wf-accent-gold)]">
+                                                        {item.highlightTag}
+                                                    </span>
+                                                    {" · "}
+                                                    {item.rewardSummary}
                                                 </span>
-                                            )}
-                                            )
+                                                <button
+                                                    type="button"
+                                                    onClick={() => toggleInvasionDone(item.invasionId)}
+                                                    aria-pressed={item.isDone}
+                                                    aria-label={`${
+                                                        item.isDone ? "Mark invasion not done" : "Mark invasion done"
+                                                    }: ${item.node}`}
+                                                    className={`shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-medium transition-colors ${
+                                                        item.isDone
+                                                            ? "border-[color:var(--wf-success)] bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
+                                                            : "border-[color:var(--wf-border-subtle)] text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]"
+                                                    }`}
+                                                >
+                                                    {item.isDone ? "Done ✓" : "Done"}
+                                                </button>
+                                            </div>
+                                            <div className="mt-0.5 flex items-center justify-between gap-2 text-[10px]">
+                                                <span className="truncate text-[color:var(--wf-text-muted)]">
+                                                    {item.displayLabel} ·{" "}
+                                                    <span className={BELL_TONE_CLASS[item.attackerTone]}>
+                                                        {item.attacker}
+                                                    </span>{" "}
+                                                    vs{" "}
+                                                    <span className={BELL_TONE_CLASS[item.defenderTone]}>
+                                                        {item.defender}
+                                                    </span>
+                                                </span>
+                                                <span className="shrink-0 font-mono tabular-nums text-[color:var(--wf-text-dim)]">
+                                                    {item.completion.toFixed(0)}%
+                                                </span>
+                                            </div>
+                                            <div className="mt-1 h-1 overflow-hidden rounded-full bg-[color:var(--wf-progress-track)]">
+                                                <div
+                                                    className="h-full rounded-full bg-[color:var(--wf-accent-gold)]"
+                                                    style={{ width: `${item.completion}%` }}
+                                                />
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </section>
+                        )}
+
+                        {summary.goalSignals.length > 0 && (
+                            <section
+                                className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-3 py-2.5"
+                                aria-labelledby="bell-goals-title"
+                            >
+                                <div
+                                    id="bell-goals-title"
+                                    className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[color:var(--wf-accent-teal)]"
+                                >
+                                    Goal-matched live signals
+                                </div>
+                                <div className="divide-y divide-[color:var(--wf-border-subtle)]">
+                                    {summary.goalSignals.map((signal) => (
+                                        <button
+                                            key={signal.id}
+                                            type="button"
+                                            onClick={() => {
+                                                setOpen(false);
+                                                onNavigatePage(signal.targetPage);
+                                            }}
+                                            className="flex w-full items-center justify-between gap-2 py-1.5 text-left text-xs transition-colors hover:text-[color:var(--wf-text-strong)]"
+                                        >
+                                            <span className="min-w-0 flex-1">
+                                                <span className="block truncate font-semibold text-[color:var(--wf-text-strong)]">
+                                                    {signal.title}
+                                                </span>
+                                                <span className="block truncate text-[10px] text-[color:var(--wf-text-muted)]">
+                                                    {signal.reason} · {signal.subtitle}
+                                                </span>
+                                            </span>
+                                            <svg
+                                                className="h-3.5 w-3.5 shrink-0 text-[color:var(--wf-accent-text)]"
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                strokeWidth="2"
+                                                aria-hidden="true"
+                                            >
+                                                <path d="M7 17 17 7M8 7h9v9" />
+                                            </svg>
                                         </button>
-                                        {varziaInventoryOpen && (
-                                            <div className="mt-1 space-y-0.5">
-                                                {data.vaultTrader.inventory.map((item, i) => {
-                                                    const discounted = (item.discount ?? 0) > 0;
-                                                    return (
-                                                        <div key={i} className={["flex items-center justify-between gap-1 rounded px-1.5 py-0.5", discounted ? "bg-cyan-950/20" : ""].join(" ")}>
-                                                            <span className="text-[10px] min-w-0 truncate text-[color:var(--wf-text)]">{item.item}</span>
-                                                            <span className="text-[10px] shrink-0 whitespace-nowrap text-violet-300/80">
-                                                                {(item.ducats ?? 0) > 0 ? `${item.ducats ?? 0} Regal Aya` : ""}
-                                                                {(item.ducats ?? 0) > 0 && (item.credits ?? 0) > 0 ? " +" : ""}
-                                                                {(item.credits ?? 0) > 0 ? `${(item.credits ?? 0).toLocaleString()} Aya` : ""}
-                                                                {discounted ? ` -${item.discount}%` : ""}
-                                                            </span>
-                                                        </div>
-                                                    );
-                                                })}
-                                            </div>
-                                        )}
-                                    </div>
-                                )}
-                            </div>
+                                    ))}
+                                </div>
+                            </section>
                         )}
 
-                        {/* Sentient Outpost */}
-                        {sentientActive && !isWorldStateCategoryHidden("sentient") && (
-                            <div className="rounded-lg px-3 py-2 bg-red-950/30 border border-red-800/40">
-                                <div className="text-xs font-semibold text-red-300">● Sentient Outpost Active</div>
-                                {data?.sentientOutposts?.missionType && (
-                                    <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-0.5">{data.sentientOutposts.missionType}</div>
-                                )}
-                                {data?.sentientOutposts?.expiry && (
-                                    <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-0.5">
-                                        Ends <span className="font-mono text-[color:var(--wf-text)]">{msToHms(new Date(data.sentientOutposts.expiry).getTime() - now)}</span>
-                                    </div>
-                                )}
-                            </div>
-                        )}
-
-                        {/* Invasions — show all with rewards */}
-                        {data && currentInvasions.length > 0 && !isWorldStateCategoryHidden("invasions") && (() => {
-                            const sorted = currentInvasions.slice().sort((a, b) => {
-                                const completion = getInvasionCompletionPercent(b) - getInvasionCompletionPercent(a);
-                                const aDone = isInvasionDone(a.id) ? 1 : 0;
-                                const bDone = isInvasionDone(b.id) ? 1 : 0;
-                                return completion || aDone - bDone;
-                            });
-                            return (
-                                <div className="rounded-lg px-3 py-2 bg-[color:var(--wf-surface-2)]">
-                                    <div className="text-[10px] font-semibold text-[color:var(--wf-text-muted)] mb-1.5 uppercase tracking-wide">
-                                        Invasions ({sorted.length})
-                                    </div>
-                                    <div className="space-y-2">
-                                        {sorted.map((inv) => {
-                                            const done = isInvasionDone(inv.id);
-                                            const runsCompleted = Math.abs(inv.count);
-                                            const pct = inv.requiredRuns > 0 ? (runsCompleted / inv.requiredRuns * 100) : inv.completion;
-                                            if (done) {
-                                                return (
-                                                    <div key={inv.id} className="border-t border-[color:var(--wf-border-subtle)] pt-1.5 first:border-0 first:pt-0 flex items-center gap-1.5">
-                                                        <span className="text-green-500 text-xs shrink-0">✓</span>
-                                                        <span className="text-[10px] text-[color:var(--wf-text-dim)] truncate flex-1">{inv.displayLabel}</span>
-                                                        <span className="text-[10px] font-mono text-[color:var(--wf-text-dim)] shrink-0">{pct.toFixed(1)}%</span>
-                                                        {inv.requiredRuns > 0 && (
-                                                            <span className="text-[10px] font-mono text-[color:var(--wf-text-dim)] shrink-0">
-                                                                {runsCompleted.toLocaleString()}/{inv.requiredRuns.toLocaleString()}
-                                                            </span>
-                                                        )}
-                                                        <button
-                                                            onClick={() => toggleInvasionDone(inv.id)}
-                                                            className="shrink-0 text-[9px] text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text-muted)] transition-colors"
-                                                            title="Mark as not done"
-                                                        >
-                                                            ✕
-                                                        </button>
-                                                    </div>
-                                                );
-                                            }
-                                            return (
-                                                <div key={inv.id} className="border-t border-[color:var(--wf-border-subtle)] pt-1.5 first:border-0 first:pt-0">
-                                                    <div className="flex items-center justify-between gap-1 mb-1">
-                                                        <span className="text-[11px] text-[color:var(--wf-text)] font-medium min-w-0 truncate">{inv.displayLabel}</span>
-                                                        <div className="flex items-center gap-1 shrink-0">
-                                                            <span className="text-[10px] font-mono text-[color:var(--wf-text-dim)]">{pct.toFixed(1)}%</span>
-                                                            {inv.requiredRuns > 0 && (
-                                                                <span className="text-[10px] font-mono text-[color:var(--wf-text-dim)]">
-                                                                    {runsCompleted.toLocaleString()}/{inv.requiredRuns.toLocaleString()}
-                                                                </span>
-                                                            )}
-                                                            <button
-                                                                onClick={() => toggleInvasionDone(inv.id)}
-                                                                className="text-[9px] text-[color:var(--wf-text-dim)] hover:text-green-400 transition-colors px-0.5"
-                                                                title="Mark as done"
-                                                            >
-                                                                ✓
-                                                            </button>
-                                                        </div>
-                                                    </div>
-                                                    <div className="h-1 bg-slate-800 rounded-full overflow-hidden mb-1">
-                                                        <div
-                                                            className={["h-full rounded-full", inv.vsInfestation ? "bg-green-600/60" : "bg-red-600/60"].join(" ")}
-                                                            style={{ width: `${Math.min(100, Math.max(0, pct))}%` }}
-                                                        />
-                                                    </div>
-                                                    <div className="grid grid-cols-[1fr_auto_1fr] items-start gap-0.5 text-[10px]">
-                                                        <div>
-                                                            <div className={BELL_FACTION_COLORS[inv.attackingFaction] ?? "text-[color:var(--wf-text-muted)]"}>
-                                                                {inv.attackingFaction}
-                                                            </div>
-                                                            {inv.attackerReward?.asString && (
-                                                                <div className="text-amber-300/70 leading-tight mt-0.5">{inv.attackerReward.asString}</div>
-                                                            )}
-                                                        </div>
-                                                        <div className="text-[color:var(--wf-text-dim)] px-0.5">vs</div>
-                                                        <div className="text-right">
-                                                            <div className={BELL_FACTION_COLORS[inv.defendingFaction] ?? "text-[color:var(--wf-text-muted)]"}>
-                                                                {inv.defendingFaction}
-                                                            </div>
-                                                            {inv.defenderReward?.asString && (
-                                                                <div className="text-amber-300/70 leading-tight mt-0.5">{inv.defenderReward.asString}</div>
-                                                            )}
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            );
-                                        })}
-                                    </div>
+                        {summary.activeItems.length > 0 && (
+                            <section
+                                className="rounded-lg bg-[color:var(--wf-surface-2)] px-3 py-2.5"
+                                aria-labelledby="bell-events-title"
+                            >
+                                <div
+                                    id="bell-events-title"
+                                    className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[color:var(--wf-text-muted)]"
+                                >
+                                    Active events &amp; alerts
                                 </div>
-                            );
-                        })()}
-
-                        {/* Nightwave active challenges */}
-                        {data?.nightwave && currentNightwave.length > 0 && !isWorldStateCategoryHidden("nightwave") && (() => {
-                            const sorted = currentNightwave
-                                .slice()
-                                .sort((a, b) => {
-                                    const aDone = isNightwaveChallengeDone(a.id) ? 1 : 0;
-                                    const bDone = isNightwaveChallengeDone(b.id) ? 1 : 0;
-                                    if (aDone !== bDone) return aDone - bDone;
-                                    if (a.isElite !== b.isElite) return a.isElite ? -1 : 1;
-                                    if (a.isDaily !== b.isDaily) return a.isDaily ? 1 : -1;
-                                    return b.reputation - a.reputation;
-                                });
-                            const doneCount = sorted.filter((a) => isNightwaveChallengeDone(a.id)).length;
-                            return (
-                            <div className="rounded-lg px-3 py-2 bg-[color:var(--wf-surface-2)]">
-                                <div className="flex items-center justify-between mb-1.5">
-                                    <div className="text-[10px] font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wide">
-                                        Nightwave S{data.nightwave.season}
-                                        {doneCount > 0 && <span className="normal-case font-normal text-green-500/70 ml-1">· {doneCount}/{sorted.length}</span>}
-                                    </div>
-                                    <div className="text-[9px] text-[color:var(--wf-text-dim)] font-mono">
-                                        {msToHms(new Date(data.nightwave.expiry).getTime() - now)}
-                                    </div>
-                                </div>
-                                <div className="space-y-1.5">
-                                    {sorted.map((act) => {
-                                        const done = isNightwaveChallengeDone(act.id);
-                                        const typeBadge = act.isElite
-                                            ? <span className="shrink-0 rounded border border-amber-700/50 bg-amber-950/30 px-0.5 text-[8px] font-bold text-amber-300">ELITE</span>
-                                            : act.isDaily
-                                                ? <span className="shrink-0 rounded border border-sky-700/50 bg-sky-950/30 px-0.5 text-[8px] font-bold text-sky-300">DAILY</span>
-                                                : <span className="shrink-0 rounded border border-slate-700 bg-slate-800/60 px-0.5 text-[8px] font-bold text-[color:var(--wf-text-muted)]">WK</span>;
-                                        if (done) {
-                                            return (
-                                                <div key={act.id} className="border-t border-[color:var(--wf-border-subtle)] pt-1 first:border-0 first:pt-0 flex items-center gap-1.5">
-                                                    <span className="text-green-500 text-xs shrink-0">✓</span>
-                                                    {typeBadge}
-                                                    <span className="text-[10px] text-[color:var(--wf-text-dim)] truncate flex-1 line-through">{act.title}</span>
-                                                    <span className="text-[10px] text-[color:var(--wf-text-dim)] line-through shrink-0">{act.reputation.toLocaleString()}</span>
-                                                    <button
-                                                        onClick={() => toggleNightwaveChallengeDone(act.id)}
-                                                        className="shrink-0 text-[9px] text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text-muted)] transition-colors"
-                                                        title="Mark as not done"
-                                                    >✕</button>
-                                                </div>
-                                            );
-                                        }
+                                <div className="divide-y divide-[color:var(--wf-border-subtle)]">
+                                    {summary.activeItems.slice(0, 8).map((item) => {
+                                        const completionKey = item.completionKey;
+                                        const done = item.isDone;
                                         return (
-                                            <div key={act.id} className="border-t border-[color:var(--wf-border-subtle)] pt-1 first:border-0 first:pt-0">
-                                                <div className="flex items-center justify-between gap-1">
-                                                    <div className="flex items-center gap-1 min-w-0">
-                                                        {typeBadge}
-                                                        <span className="text-[10px] text-[color:var(--wf-text)] truncate">{act.title}</span>
-                                                    </div>
-                                                    <div className="flex items-center gap-1 shrink-0">
-                                                        <span className="text-[10px] font-bold text-blue-300">{act.reputation.toLocaleString()}</span>
-                                                        <button
-                                                            onClick={() => toggleNightwaveChallengeDone(act.id)}
-                                                            className="text-[9px] text-[color:var(--wf-text-dim)] hover:text-green-400 transition-colors px-0.5"
-                                                            title="Mark as done"
-                                                        >✓</button>
-                                                    </div>
-                                                </div>
-                                                <div className="text-[9px] text-[color:var(--wf-text-dim)] mt-0.5 leading-snug">{act.desc}</div>
+                                            <div key={`${item.kind}:${item.id}`} className="flex items-center gap-2 py-2 text-xs">
+                                                <button
+                                                    type="button"
+                                                    disabled={!completionKey}
+                                                    onClick={() => {
+                                                        if (!completionKey) return;
+                                                        if (item.kind === "nightwave") {
+                                                            toggleNightwaveChallengeDone(completionKey);
+                                                        } else if (item.kind === "event") {
+                                                            toggleEventInstanceDone(completionKey);
+                                                        } else {
+                                                            setWorldStateActivityInstanceDone(completionKey, !done);
+                                                        }
+                                                    }}
+                                                    aria-pressed={done}
+                                                    aria-label={`${done ? "Mark as not done" : "Mark as done"}: ${item.label}`}
+                                                    className={`grid h-4 w-4 shrink-0 place-items-center rounded border border-[color:var(--wf-border-subtle)] text-[10px] transition-colors ${
+                                                        done
+                                                            ? "bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
+                                                            : "text-transparent hover:text-[color:var(--wf-text-dim)]"
+                                                    }`}
+                                                >
+                                                    ✓
+                                                </button>
+                                                <span className="shrink-0 rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-1 py-px font-mono text-[8px] font-bold text-[color:var(--wf-text-dim)]">
+                                                    {item.badge}
+                                                </span>
+                                                <span
+                                                    className={`min-w-0 flex-1 truncate ${
+                                                        done
+                                                            ? "text-[color:var(--wf-text-disabled)] line-through"
+                                                            : "text-[color:var(--wf-text)]"
+                                                    }`}
+                                                    title={item.subtitle || item.label}
+                                                >
+                                                    {item.label}
+                                                </span>
+                                                <span className="shrink-0 font-mono text-[10px] tabular-nums text-[color:var(--wf-text-dim)]">
+                                                    {formatBellExpiry(item.expiry, now)}
+                                                </span>
                                             </div>
                                         );
                                     })}
                                 </div>
-                            </div>
-                            );
-                        })()}
+                            </section>
+                        )}
 
-                        {/* Active events */}
-                        {data && currentEvents.length > 0 && !isWorldStateCategoryHidden("events") && (
-                            <div className="rounded-lg px-3 py-2 bg-[color:var(--wf-surface-2)]">
-                                <div className="text-[10px] font-semibold text-[color:var(--wf-text-muted)] mb-1 uppercase tracking-wide">
-                                    Events ({currentEvents.length})
-                                </div>
-                                <div className="space-y-1">
-                                    {currentEvents.map((ev) => {
-                                        const completionKey = eventCompletionKey(ev);
-                                        const done = completionKey != null && doneEventInstances.includes(completionKey);
-                                        const label = ev.description || ev.tooltip || "Active Event";
-                                        if (done) {
-                                            return (
-                                                <div key={ev.id} className="border-t border-[color:var(--wf-border-subtle)] pt-1 first:border-0 first:pt-0 flex items-center gap-1.5">
-                                                    <span className="text-green-500 text-xs shrink-0">✓</span>
-                                                    <span className="text-[10px] text-[color:var(--wf-text-dim)] truncate flex-1 line-through">{label}</span>
-                                                    {completionKey && <button
-                                                        onClick={() => toggleEventInstanceDone(completionKey)}
-                                                        className="shrink-0 text-[9px] text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text-muted)] transition-colors"
-                                                        title="Mark as not done"
-                                                    >✕</button>}
-                                                </div>
-                                            );
-                                        }
-                                        return (
-                                            <div key={ev.id} className="border-t border-[color:var(--wf-border-subtle)] pt-1 first:border-0 first:pt-0">
-                                                <div className="flex items-start justify-between gap-1">
-                                                    <span className="text-[11px] text-[color:var(--wf-text)] leading-snug min-w-0">{label}</span>
-                                                    <div className="flex items-center gap-1 shrink-0">
-                                                        {ev.expiry && (
-                                                            <span className="font-mono text-[10px] text-[color:var(--wf-text-dim)]">
-                                                                {msToHms(new Date(ev.expiry).getTime() - now)}
-                                                            </span>
-                                                        )}
-                                                        {completionKey && <button
-                                                            onClick={() => toggleEventInstanceDone(completionKey)}
-                                                            className="text-[9px] text-[color:var(--wf-text-dim)] hover:text-green-400 transition-colors px-0.5"
-                                                            title="Mark as done"
-                                                        >✓</button>}
-                                                    </div>
-                                                </div>
-                                                {ev.tooltip && ev.description && ev.tooltip !== ev.description && (
-                                                    <div className="text-[9px] text-[color:var(--wf-text-dim)] mt-0.5 leading-snug">{ev.tooltip}</div>
-                                                )}
-                                                {ev.rewards && ev.rewards.length > 0 && (
-                                                    <div className="text-[9px] text-amber-400/70 mt-0.5">{ev.rewards[0].asString}</div>
-                                                )}
-                                                {ev.health != null && (
-                                                    <div className="mt-1 h-1 bg-slate-800 rounded-full overflow-hidden">
-                                                        <div className="h-full bg-red-500/50 rounded-full" style={{ width: `${Math.min(100, Math.max(0, ev.health))}%` }} />
-                                                    </div>
-                                                )}
-                                            </div>
-                                        );
-                                    })}
-                                </div>
+                        {varziaActive && !isHidden("varzia") && (
+                            <div className="rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 py-2 text-xs font-semibold text-[color:var(--wf-accent-text)]">
+                                Varzia · Primed Resurgence active
+                                {data?.vaultTrader?.expiry
+                                    ? ` · ${formatBellExpiry(data.vaultTrader.expiry, now)}`
+                                    : ""}
                             </div>
                         )}
 
-                        {/* No alerts */}
-                        {data && !hasAnything && (
-                            <div className="px-2 py-3 text-xs text-[color:var(--wf-text-dim)] text-center">No active alerts.</div>
+                        {sentientActive && !isHidden("sentient") && (
+                            <div className="rounded-lg border border-[color:var(--wf-danger)] bg-[color:var(--wf-danger-soft)] px-3 py-2 text-xs font-semibold text-[color:var(--wf-danger)]">
+                                Sentient Outpost active
+                                {data?.sentientOutposts?.expiry
+                                    ? ` · ${formatBellExpiry(data.sentientOutposts.expiry, now)}`
+                                    : ""}
+                            </div>
+                        )}
+
+                        {!hasContent && (
+                            <div className="px-2 py-4 text-center text-xs text-[color:var(--wf-text-muted)]">
+                                No urgent events right now.
+                            </div>
                         )}
                     </div>
 
-                    {/* Footer: go to World State page */}
-                    <div className="px-3 py-2 border-t border-slate-800 shrink-0">
+                    <div className="flex shrink-0 items-center justify-between gap-2 border-t border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2">
+                        <div className="min-w-0 text-[10px] text-[color:var(--wf-text-muted)]">
+                            {data?.voidTrader && !isHidden("baro") ? (
+                                <span className="block truncate">
+                                    <span className="font-semibold text-[color:var(--wf-accent-gold)]">
+                                        Baro Ki&apos;Teer
+                                    </span>{" "}
+                                    ·{" "}
+                                    <span className="font-mono tabular-nums">
+                                        {baroActive
+                                            ? `Here now · ${formatBellExpiry(data.voidTrader.expiry, now)}`
+                                            : baroMs > 0
+                                              ? `In ${formatBellExpiry(data.voidTrader.activation, now)}`
+                                              : "Scheduled"}
+                                    </span>
+                                </span>
+                            ) : (
+                                <span>
+                                    Daily reset{" "}
+                                    <span className="font-mono font-semibold tabular-nums text-[color:var(--wf-text-strong)]">
+                                        {dailyResetCountdown}
+                                    </span>
+                                </span>
+                            )}
+                            {data?.voidTrader && !isHidden("baro") && (
+                                <span className="block text-[9px] text-[color:var(--wf-text-dim)]">
+                                    Daily reset{" "}
+                                    <span className="font-mono tabular-nums">{dailyResetCountdown}</span>
+                                </span>
+                            )}
+                        </div>
                         <button
-                            onClick={() => { setOpen(false); onNavigateWorldState(); }}
-                            className="w-full text-center text-[11px] text-blue-400 hover:text-blue-300 transition-colors"
+                            type="button"
+                            onClick={() => {
+                                setOpen(false);
+                                onNavigatePage("world_state");
+                            }}
+                            className="inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold text-[color:var(--wf-accent-text)] hover:underline"
                         >
-                            Open World State page →
+                            <span>Open World State</span>
+                            <svg
+                                className="h-3 w-3"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                aria-hidden="true"
+                            >
+                                <path d="M7 17 17 7M8 7h9v9" />
+                            </svg>
                         </button>
                     </div>
                 </div>
@@ -998,7 +891,7 @@ export default function Topbar({ onMenuToggle, mobileNavOpen }: { onMenuToggle: 
                     </div>
 
                     <div className="ml-auto flex shrink-0 items-center justify-end gap-2">
-                        <NotificationBell onNavigateWorldState={() => setActivePage("world_state")} />
+                        <NotificationBell onNavigatePage={setActivePage} />
                         <CloudAccountControl />
 
                         <button

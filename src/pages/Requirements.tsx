@@ -28,6 +28,7 @@ import { getVisibleFarmingGoalLabelsById } from "../domain/logic/farmingGoalLabe
 import type { AcquisitionRoute } from "../domain/items/normalizedFarmingData";
 import { expectedEligibleRolls } from "../domain/items/expectedAcquisitionRolls";
 import type { CatalogId } from "../domain/catalog/loadFullCatalog";
+import { buildFarmRightNowMatches, type FarmRightNowMatch } from "../domain/logic/farmRightNow";
 
 function normalize(s: string): string {
     return s.trim().toLowerCase();
@@ -384,6 +385,113 @@ function CurrencyCostChip(props: { line: CurrencyRequirementLine }) {
     );
 }
 
+function formatFarmMatchTime(milliseconds: number | null): string {
+    if (milliseconds === null) return "Live";
+    const minutes = Math.max(0, Math.floor(milliseconds / 60000));
+    if (minutes < 60) return `${minutes}m left`;
+    const hours = Math.floor(minutes / 60);
+    return `${hours}h ${minutes % 60}m left`;
+}
+
+function JumpArrowIcon() {
+    return (
+        <svg className="h-3 w-3 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+            <path d="M5 11L11 5M6 5h5v5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+    );
+}
+
+function FarmRightNowPanel(props: {
+    matches: ReadonlyArray<FarmRightNowMatch>;
+    worldStateLoaded: boolean;
+    onWorldState: () => void;
+    onStarChart: (nodeId: string) => void;
+}) {
+    const [expanded, setExpanded] = useState(false);
+
+    if (props.matches.length === 0) {
+        return (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-4 py-2.5 text-xs text-[color:var(--wf-text-muted)]">
+                <span>
+                    <span className="font-semibold text-[color:var(--wf-text-strong)]">Farm Right Now</span>
+                    <span className="mx-1.5 text-[color:var(--wf-text-dim)]">·</span>
+                    {props.worldStateLoaded
+                        ? "No active World State matches for your current goals right now."
+                        : "World State feed offline or loading — live fissure and invasion matches appear when synced."}
+                </span>
+                <button
+                    type="button"
+                    className="inline-flex items-center gap-1 font-medium text-[color:var(--wf-accent-text)] hover:text-[color:var(--wf-text-strong)] transition-colors"
+                    onClick={props.onWorldState}
+                >
+                    Open World State
+                    <JumpArrowIcon />
+                </button>
+            </div>
+        );
+    }
+
+    const visibleMatches = expanded ? props.matches : props.matches.slice(0, 3);
+    const hasMore = props.matches.length > 3;
+
+    return (
+        <WorkspacePanel className="border-[color:var(--wf-accent-border)] bg-[color:var(--wf-surface-1)] px-4 py-3 sm:px-5" aria-labelledby="farm-right-now-title">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                    <div>
+                        <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-accent-primary)]">Live World State Match</div>
+                        <h2 id="farm-right-now-title" className="mt-0.5 text-base font-semibold text-[color:var(--wf-text-strong)]">
+                            Farm Right Now
+                            <span className="ml-2 text-xs font-normal tabular-nums text-[color:var(--wf-text-muted)]">
+                                {props.matches.length} active
+                            </span>
+                        </h2>
+                    </div>
+                </div>
+                <div className="flex items-center gap-2">
+                    {hasMore && (
+                        <WorkspaceAction onClick={() => setExpanded((value) => !value)}>
+                            {expanded ? "Show top 3" : `Show all (${props.matches.length})`}
+                        </WorkspaceAction>
+                    )}
+                    <WorkspaceAction onClick={props.onWorldState}>Open World State</WorkspaceAction>
+                </div>
+            </div>
+            <div className="mt-2.5 space-y-1.5">
+                {visibleMatches.map((match) => (
+                    <div key={match.id} className="flex flex-wrap items-center gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2">
+                        <span className="rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-0.5 text-[10px] font-semibold text-[color:var(--wf-accent-text)]">
+                            {match.badge}
+                        </span>
+                        <span className="min-w-0 flex-1 truncate text-xs font-semibold text-[color:var(--wf-text-strong)]">{match.title}</span>
+                        <span className="text-[11px] text-[color:var(--wf-text-muted)]">{match.why}</span>
+                        <span className="font-mono text-[11px] tabular-nums text-[color:var(--wf-text-dim)]">{formatFarmMatchTime(match.timeRemainingMs)}</span>
+                        {match.starChartNodeId ? (
+                            <button
+                                type="button"
+                                className="inline-flex items-center gap-1 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-2 py-0.5 text-[11px] font-medium text-[color:var(--wf-accent-text)] hover:border-[color:var(--wf-accent-border)] hover:text-[color:var(--wf-text-strong)] transition-colors"
+                                onClick={() => props.onStarChart(match.starChartNodeId!)}
+                            >
+                                Star Chart
+                                <JumpArrowIcon />
+                            </button>
+                        ) : (
+                            <button
+                                type="button"
+                                className="inline-flex items-center gap-1 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-2 py-0.5 text-[11px] font-medium text-[color:var(--wf-text)] hover:border-[color:var(--wf-accent-border)] hover:text-[color:var(--wf-text-strong)] transition-colors"
+                                onClick={props.onWorldState}
+                            >
+                                World State
+                                <JumpArrowIcon />
+                            </button>
+                        )}
+                    </div>
+                ))}
+            </div>
+        </WorkspacePanel>
+    );
+}
+
 export default function Requirements() {
     const setActivePage = useTrackerStore((s) => s.setActivePage);
     const { accessibilityMode, spoilerProtection } = useFarmingPlannerPreferences();
@@ -453,6 +561,29 @@ export default function Requirements() {
             spoilerProtection,
         });
     }, [requirements, effectiveCompletedPrereqs, completedPrereqs, accessibilityMode, spoilerProtection]);
+
+    const farmRightNowMatches = useMemo(() => {
+        if (!worldState) return [];
+        const goalItems = requirements.itemLines
+            .filter((line) => line.remaining > 0)
+            .map((line) => ({ name: line.name, catalogId: String(line.key), remaining: line.remaining }));
+        const requiredSources = [
+            ...requirements.itemLines.flatMap((line) => line.sources.map((source) => ({
+                sourceId: source.id,
+                sourceLabel: source.label,
+            }))),
+            ...farming.targeted.flatMap((line) => (line.sources ?? []).map((source) => ({
+                sourceId: String(source.sourceId),
+                sourceLabel: source.sourceLabel,
+            }))),
+        ];
+        return buildFarmRightNowMatches({
+            snapshot: worldState,
+            goalItems,
+            requiredSources,
+            maxResults: 8,
+        });
+    }, [worldState, requirements.itemLines, farming.targeted]);
 
     const sourceOptions = useMemo(() => {
         const seen = new Map<string, SourceFilterOption>();
@@ -684,6 +815,16 @@ export default function Requirements() {
                         />
                     </>
                 }
+            />
+
+            <FarmRightNowPanel
+                matches={farmRightNowMatches}
+                worldStateLoaded={Boolean(worldState)}
+                onWorldState={() => setActivePage("world_state")}
+                onStarChart={(nodeId) => {
+                    setPendingStarChartNodeId(nodeId);
+                    setActivePage("starchart");
+                }}
             />
 
             {activeGoals === 0 ? (
@@ -1096,7 +1237,7 @@ export default function Requirements() {
                                                                         setActivePage("starchart");
                                                                     }}
                                                                 >
-                                                                    {formatSourceDisplayLabel(s.sourceLabel || String(s.sourceId))}{availabilityLabel}{s.progressionLocked ? " · Locked" : " ↗"}
+                                                                    <span className="inline-flex items-center gap-1">{formatSourceDisplayLabel(s.sourceLabel || String(s.sourceId))}{availabilityLabel}{s.progressionLocked ? " · Locked" : <JumpArrowIcon />}</span>
                                                                 </button>
                                                             );
                                                         }
@@ -1109,7 +1250,7 @@ export default function Requirements() {
                                                                     title={lockSummary || `Open ${navigationTarget === "relic_planner" ? "Relic Planner" : navigationTarget === "prereqs" ? "Prerequisites" : "Syndicates"}`}
                                                                     onClick={() => setActivePage(navigationTarget)}
                                                                 >
-                                                                    {formatSourceDisplayLabel(s.sourceLabel || String(s.sourceId))}{availabilityLabel}{s.progressionLocked ? " · Locked" : " ↗"}
+                                                                    <span className="inline-flex items-center gap-1">{formatSourceDisplayLabel(s.sourceLabel || String(s.sourceId))}{availabilityLabel}{s.progressionLocked ? " · Locked" : <JumpArrowIcon />}</span>
                                                                 </button>
                                                             );
                                                         }
@@ -1222,7 +1363,7 @@ export default function Requirements() {
                                                         setActivePage("starchart");
                                                     }}
                                                 >
-                                                    {formatSourceDisplayLabel(g.sourceLabel)} ↗
+                                                    <span className="inline-flex items-center gap-1">{formatSourceDisplayLabel(g.sourceLabel)}<JumpArrowIcon /></span>
                                                 </button>
                                             ) : <div className="text-sm font-semibold">{g.sourceLabel}</div>}
                                             {(() => {

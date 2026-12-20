@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTrackerStore } from "../store/store";
 import type { StatisticRow } from "../domain/account/profileObservations";
 import { FOCUS_SCHOOLS } from "../domain/account/profileObservations";
@@ -11,6 +11,7 @@ import { getNightwaveProgress } from "../domain/account/nightwaveProgress";
 import { fetchWorldState } from "../lib/worldStateCache";
 import { useWorldStateData } from "../lib/useWorldStateData";
 import { FULL_CATALOG, type CatalogId } from "../domain/catalog/loadFullCatalog";
+import { computeProfileImportDiff, formatSyncAge, type ProfileImportDiff } from "../utils/profileImportDiff";
 
 type Section = "totals" | "equipment" | "enemies" | "scans" | "abilities" | "missions" | "pvp" | "races" | "progress";
 const sections: Section[] = ["totals", "equipment", "enemies", "scans", "abilities", "missions", "pvp", "races", "progress"];
@@ -31,6 +32,7 @@ function statisticName(type: string, section: Section): string {
 
 export default function AccountProfile() {
     const snapshot = useTrackerStore(s => s.state.accountObservations);
+    const accountState = useTrackerStore(s => s.state);
     const rank = useTrackerStore(s => s.state.player.masteryRank);
     const clanName = useTrackerStore(s => s.state.player.clanName);
     const clanTier = useTrackerStore(s => s.state.player.clanTier);
@@ -44,6 +46,15 @@ export default function AccountProfile() {
     const [query, setQuery] = useState("");
     const [sort, setSort] = useState("");
     const [limit, setLimit] = useState(50);
+    const previousStateRef = useRef(accountState);
+    const [importDiff, setImportDiff] = useState<ProfileImportDiff | null>(null);
+    useEffect(() => {
+        const previous = previousStateRef.current;
+        if (previous !== accountState && previous.meta.updatedAtIso !== accountState.meta.updatedAtIso) {
+            setImportDiff(computeProfileImportDiff(previous, accountState));
+        }
+        previousStateRef.current = accountState;
+    }, [accountState]);
     const rows = useMemo((): StatisticRow[] => {
         if (!snapshot?.statistics || section === "progress") return [];
         if (section === "totals") return Object.entries(snapshot.statistics.totals)
@@ -59,6 +70,8 @@ export default function AccountProfile() {
     return <div className="flex flex-col gap-4">
         <WorkspaceHero eyebrow="Progression" title="Account profile"
             description="Review imported activity, progression, and daily allowances." />
+        {snapshot?.importedAt ? <div className="flex flex-wrap items-center gap-2 text-xs text-[color:var(--wf-text-dim)]"><span className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1">{formatSyncAge(snapshot.importedAt)}</span></div> : null}
+        {importDiff ? <div role="status" className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 py-2 text-sm text-[color:var(--wf-accent-text)]"><span>+{importDiff.newlyMasteredCount} mastered · +{importDiff.newModsCount} mods · +{importDiff.newOwnedItemsCount} items{importDiff.newArcanesCount ? ` · +${importDiff.newArcanesCount} arcanes` : ""}</span><button type="button" className="text-xs underline underline-offset-2" onClick={() => setImportDiff(null)}>Dismiss</button></div> : null}
         {!snapshot ? <div className={panel}>Import a Warframe profile in Import / Export to see account data.</div> : <>
             <div className={panel}>
                 <div>Last imported {new Date(snapshot.importedAt).toLocaleString()} · {snapshot.source}</div>

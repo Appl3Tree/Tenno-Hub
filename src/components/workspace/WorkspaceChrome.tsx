@@ -13,7 +13,7 @@ export function WorkspacePanel(props: {
     return (
         <section
             className={joinClasses(
-                "rounded-[24px] border border-[color:var(--wf-border-subtle)] border-t-[color:var(--wf-border-accent)] bg-[color:var(--wf-surface-1)] shadow-[var(--wf-shadow-panel)]",
+                "rounded-2xl border border-[color:var(--wf-border-subtle)] border-t-[color:var(--wf-border-accent)] bg-[color:var(--wf-surface-1)] shadow-[var(--wf-shadow-panel)]",
                 props.className
             )}
             aria-labelledby={props["aria-labelledby"]}
@@ -50,7 +50,13 @@ export function WorkspaceAction(props: {
     type?: "button" | "submit" | "reset";
     title?: string;
     disabled?: boolean;
+    variant?: "default" | "primary" | "gold";
 }) {
+    const variantClass = props.variant === "primary"
+        ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-selection)]"
+        : props.variant === "gold"
+            ? "border-[color:var(--wf-accent-gold)]/50 bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-text-strong)] hover:border-[color:var(--wf-accent-gold)]"
+            : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:bg-[color:var(--wf-surface-strong)]";
     return (
         <button
             type={props.type ?? "button"}
@@ -58,7 +64,8 @@ export function WorkspaceAction(props: {
             title={props.title}
             disabled={props.disabled}
             className={joinClasses(
-                "rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm font-medium text-[color:var(--wf-text)] transition-colors hover:bg-[color:var(--wf-surface-strong)]",
+                "rounded-xl border px-3 py-2 text-sm font-medium transition-colors",
+                variantClass,
                 props.disabled ? "cursor-not-allowed opacity-40" : null,
                 props.className
             )}

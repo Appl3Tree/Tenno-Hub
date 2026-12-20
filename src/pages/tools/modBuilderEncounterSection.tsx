@@ -52,7 +52,8 @@ import { useTrackerStore } from "../../store/store";
 import { getHighestOwnedArcaneRankWithFallback, hasOwnedArcane } from "../../domain/logic/arcaneInventory";
 import { getModRankInventorySnapshot } from "../../domain/logic/modInventory";
 import type { SavedBuild, SavedBuildPlannerConfig, SavedBuildTargetConfig } from "../../domain/models/userState";
-import { WorkspaceSegmented, WorkspaceSegmentedButton } from "../../components/workspace/WorkspaceChrome";
+import { WorkspaceAction, WorkspaceSegmented, WorkspaceSegmentedButton } from "../../components/workspace/WorkspaceChrome";
+import { getMissingModsGoalEntries } from "./modBuilderMissingModsGoal";
 import { OptimizerResultCache, OptimizerWorkerPool } from "../../workers/optimizerWorkerPool";
 import {
     SLOT_COUNT,
@@ -87,9 +88,15 @@ import { ModBuilderTargetPanel } from "./modBuilderTargetPanel";
 import { ModBuilderSlotsSection } from "./modBuilderSlotsSection";
 import { buildRouteHash } from "../../app/routeHash";
 import { decodeSharedBuild, encodeSharedBuild, parseSharedBuildFromHash, type SharedBuildPayloadV1 } from "./modBuilderShare";
+const EMPTY_ARCANE_RANK_COUNTS: Record<string, Record<string, number>> = {};
+const EMPTY_ARCANE_UNKNOWN_RANK_COUNTS: Record<string, number> = {};
+const EMPTY_GOALS: never[] = [];
+
 export function ModBuilderController() {
     const masteryRank      = useTrackerStore(s => s.state.player.masteryRank) ?? 0;
     const inventoryArcaneRanks = useTrackerStore(s => s.state.inventory.arcaneRanks ?? EMPTY_ARCANE_RANKS);
+    const inventoryArcaneRankCounts = useTrackerStore(s => s.state.inventory.arcaneRankCounts ?? EMPTY_ARCANE_RANK_COUNTS);
+    const inventoryArcaneUnknownRankCounts = useTrackerStore(s => s.state.inventory.arcaneUnknownRankCounts ?? EMPTY_ARCANE_UNKNOWN_RANK_COUNTS);
     const inventoryCounts = useTrackerStore(s => s.state.inventory.counts ?? EMPTY_COUNTS);
     const inventoryModRanks = useTrackerStore(s => s.state.inventory.modRanks ?? EMPTY_MOD_RANKS);
     const inventoryModRankCounts = useTrackerStore(s => s.state.inventory.modRankCounts ?? EMPTY_MOD_RANK_COUNTS);
@@ -97,6 +104,9 @@ export function ModBuilderController() {
     const inventoryCustomRivens = useTrackerStore(s => s.state.inventory.customRivens ?? EMPTY_CUSTOM_RIVENS);
     const savedBuilds = useTrackerStore(s => s.state.modBuilder?.savedBuilds ?? EMPTY_SAVED_BUILDS);
     const saveModBuild = useTrackerStore(s => s.saveModBuild);
+    const goals = useTrackerStore(s => s.state.goals ?? EMPTY_GOALS);
+    const addGoalCatalog = useTrackerStore(s => s.addGoalCatalog);
+    const setActivePage = useTrackerStore(s => s.setActivePage);
 
     const [weapon, setWeapon]          = useState<WeaponEntry | null>(null);
     const [slots, setSlots]            = useState<(ModEntry | null)[]>(Array(SLOT_COUNT).fill(null));
@@ -503,6 +513,7 @@ export function ModBuilderController() {
     const [copiedExport, setCopiedExport] = useState(false);
     const [sharingBuildImage, setSharingBuildImage] = useState(false);
     const [shareFeedback, setShareFeedback] = useState<string | null>(null);
+    const [missingAddedNotice, setMissingAddedNotice] = useState<number | null>(null);
     const [showImportCode, setShowImportCode] = useState(false);
     const [importCode, setImportCode] = useState("");
     const [sharedBuild, setSharedBuild] = useState<SharedBuildPayloadV1 | null>(null);
@@ -934,6 +945,20 @@ export function ModBuilderController() {
         }
         return out;
     }, [compatMods, stanceMods]);
+    const missingItems = useMemo(() => getMissingModsGoalEntries({
+        slots,
+        exilusMod,
+        stanceMod,
+        arcane: arcane1,
+        inventory: {
+            counts: inventoryCounts,
+            modRanks: inventoryModRanks,
+            arcaneRanks: inventoryArcaneRanks,
+            arcaneRankCounts: inventoryArcaneRankCounts,
+            arcaneUnknownRankCounts: inventoryArcaneUnknownRankCounts,
+        },
+        goals,
+    }), [slots, exilusMod, stanceMod, arcane1, inventoryCounts, inventoryModRanks, inventoryArcaneRanks, inventoryArcaneRankCounts, inventoryArcaneUnknownRankCounts, goals]);
     const ownedSet     = useMemo(() => new Set(
         trackableMods
             .filter(mod => mod.compatBucket === "Riven" || Number(inventoryCounts[`mods:${mod.path}`] ?? inventoryCounts[mod.path] ?? 0) > 0)
@@ -2197,6 +2222,23 @@ export function ModBuilderController() {
                                                     {activeBurstOnlyAttackLimitation?.reason} The Damage bonus is treated as additive with ordinary weapon Damage mods. {" "}
                                                     <a href={weapon.attacks[selectedAttackIdx].burstOnlyModelLimitation?.sourceUrl ?? "https://wiki.warframe.com/w/Spontaneous_Singularity"} target="_blank" rel="noreferrer" className="underline underline-offset-2">Wiki source</a>
                                                 </p>
+                                            )}
+                                            {missingItems.length > 0 && (
+                                                <WorkspaceAction
+                                                    className="rounded-full border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 py-1.5 text-[11px] font-medium text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-selection)]"
+                                                    onClick={() => {
+                                                        for (const item of missingItems) addGoalCatalog(item.catalogId, 1, item.kind);
+                                                        setMissingAddedNotice(missingItems.length);
+                                                    }}
+                                                    title="Add unowned slotted mods and arcanes to active goals"
+                                                >
+                                                    Add {missingItems.length} Missing to Goals
+                                                </WorkspaceAction>
+                                            )}
+                                            {missingAddedNotice !== null && (
+                                                <span role="status" className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-[11px] text-[color:var(--wf-text-muted)]">
+                                                    Added {missingAddedNotice} to Goals · <button type="button" className="text-[color:var(--wf-accent-text)] underline underline-offset-2" onClick={() => setActivePage("goals")}>Open Goals</button>
+                                                </span>
                                             )}
                                             <button
                                                 onClick={() => setShowOptimizeOptions(v => !v)}

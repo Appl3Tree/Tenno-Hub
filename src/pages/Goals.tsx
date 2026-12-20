@@ -19,7 +19,7 @@ import { FULL_CATALOG, type CatalogId } from "../domain/catalog/loadFullCatalog"
 import { EMPTY_OBJ, EMPTY_ARR, type GoalRow, type GoalsTab, safeInt } from "./goals/goalsUtils";
 import { GoalCard } from "./goals/GoalCard";
 import { TreeStyles } from "./goals/GoalsTreeView";
-import { WorkspaceAction, WorkspaceFilterBar, WorkspaceFilterGroup, WorkspacePillButton, WorkspaceSection, WorkspaceSegmented, WorkspaceSegmentedButton } from "../components/workspace/WorkspaceChrome";
+import { WorkspaceAction, WorkspaceFilterBar, WorkspaceFilterGroup, WorkspaceHero, WorkspacePillButton, WorkspaceSection, WorkspaceSegmented, WorkspaceSegmentedButton, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
 import { getOwnedCountForCatalogId } from "../domain/goals/catalogGoals";
 import { buildCatalogSharedRequirementPlan, type SharedCatalogGoal } from "../domain/logic/sharedRequirementCatalog";
 import type { RequirementPlanNode } from "../domain/logic/sharedRequirementEngine";
@@ -351,57 +351,29 @@ export default function Goals() {
         <div className="space-y-6">
             <TreeStyles />
 
-            <section className="rounded-[24px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-5 py-4 shadow-[var(--wf-shadow-panel)]">
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                    <div className="max-w-3xl">
-                        <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-accent-primary)]">
-                            Progression Workspace
-                        </div>
-                        <h1 className="mt-1 text-2xl font-semibold text-[color:var(--wf-text-strong)]">Goals</h1>
-                        <p className="mt-1 text-sm text-[color:var(--wf-text-muted)]">
-                            Track personal objectives and the inventory pressure behind every progression goal.
-                        </p>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-2">
-                        <button
-                            className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm font-medium text-[color:var(--wf-text)] transition-colors hover:bg-[color:var(--wf-surface-strong)]"
-                            onClick={() => setActivePage("inventory")}
-                        >
+            <WorkspaceHero
+                eyebrow="Progression Workspace"
+                title="Goals"
+                description="Track personal objectives and the inventory pressure behind every progression goal."
+                actions={
+                    <>
+                        <WorkspaceAction onClick={() => setActivePage("inventory")}>
                             Open Inventory
-                        </button>
-                        <button
-                            className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm font-medium text-[color:var(--wf-text)] transition-colors hover:bg-[color:var(--wf-surface-strong)]"
-                            onClick={() => setActivePage("requirements")}
-                        >
+                        </WorkspaceAction>
+                        <WorkspaceAction variant="primary" onClick={() => setActivePage("requirements")}>
                             Open Farming
-                        </button>
-                    </div>
-                </div>
-
-                <div className="mt-4 grid grid-cols-2 gap-3 xl:grid-cols-4">
-                    <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3">
-                        <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Tracked goals</div>
-                        <div className="mt-1 font-mono text-lg text-[color:var(--wf-text-strong)]">{totalGoalCount.toLocaleString()}</div>
-                        <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">All personal item goals currently stored.</div>
-                    </div>
-                    <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3">
-                        <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Active</div>
-                        <div className="mt-1 font-mono text-lg text-[color:var(--wf-text-strong)]">{activeGoalCount.toLocaleString()}</div>
-                        <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">Goals currently influencing planning and farming views.</div>
-                    </div>
-                    <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3">
-                        <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Completed</div>
-                        <div className="mt-1 font-mono text-lg text-[color:var(--wf-text-strong)]">{completedGoalCount.toLocaleString()}</div>
-                        <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">Goals already satisfied by current inventory counts.</div>
-                    </div>
-                    <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3">
-                        <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Remaining pressure</div>
-                        <div className="mt-1 font-mono text-lg text-[color:var(--wf-text-strong)]">{totalRemaining.toLocaleString()}</div>
-                        <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">Combined remaining units across total personal + requirements demand.</div>
-                    </div>
-                </div>
-            </section>
+                        </WorkspaceAction>
+                    </>
+                }
+                stats={
+                    <>
+                        <WorkspaceStat label="Tracked goals" value={totalGoalCount.toLocaleString()} hint="Stored personal targets" />
+                        <WorkspaceStat label="Active" value={activeGoalCount.toLocaleString()} hint="Included in farming plan" />
+                        <WorkspaceStat label="Completed" value={completedGoalCount.toLocaleString()} hint="Satisfied by inventory" />
+                        <WorkspaceStat label="Remaining" value={totalRemaining.toLocaleString()} hint="Personal + requirements units" />
+                    </>
+                }
+            />
 
             <Section
                 title="Goals"
