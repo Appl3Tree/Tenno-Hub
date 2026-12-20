@@ -137,18 +137,18 @@ function StarChartTauView({
 
     return (
         <div className="flex h-full flex-col">
-            <div className="flex items-center gap-3 border-b border-slate-800 px-4 py-3 flex-shrink-0">
+            <div className="flex flex-wrap items-center gap-2 border-b border-[color:var(--wf-border-subtle)] px-4 py-3 flex-shrink-0">
                 <button
-                    className="rounded-lg border border-slate-700 bg-slate-950/40 px-3 py-1.5 text-xs text-slate-300 hover:bg-slate-800"
+                    className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-3 py-1.5 text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
                     onClick={onBack}
                 >← Back to Star Chart</button>
                 <div className="flex-1 min-w-0">
-                    <div className="text-sm font-semibold text-slate-100">Tau System</div>
-                    <div className="text-xs text-slate-500">Natahgasa · Perita · Fornax</div>
+                    <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">Tau System</div>
+                    <div className="text-xs text-[color:var(--wf-text-muted)]">Natahgasa · Perita · Fornax</div>
 
                 </div>
                 <button
-                    className="rounded-lg border border-slate-700 bg-slate-950/20 px-3 py-1.5 text-xs text-slate-300 hover:bg-slate-800"
+                    className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
                     onClick={() => {
                         setSelectedGroupKey(null);
                         setSelectedTab(DEFAULT_NODE_GROUP_TAB);

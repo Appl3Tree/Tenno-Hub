@@ -33,6 +33,10 @@ import { useVisibleWorldActivitySummary } from "../lib/useVisibleWorldActivitySu
 import { useFarmingPlannerPreferences } from "../lib/farmingPlannerPreferences";
 import { consumePendingWorldStateTarget } from "../lib/worldStateNavigation";
 import { buildLiveOpportunities, buildWorldStateOpportunityIndex, isItemOwned, type WorldStateOpportunityIndex } from "../domain/logic/liveOpportunities";
+import { WorldStatePulseRail } from "./worldState/WorldStatePulseRail";
+import { WorldStateFissuresPanel } from "./worldState/WorldStateFissuresPanel";
+import { WorldStateActivitiesPanel } from "./worldState/WorldStateActivitiesPanel";
+import { WorldStateTradersPanel } from "./worldState/WorldStateTradersPanel";
 
 const EMPTY_COMPLETION_IDS: string[] = [];
 const EMPTY_BOOL_RECORD: Record<string, boolean> = {};
@@ -97,7 +101,7 @@ function WorldStateCompletionButton({ done, label, onToggle, compact = false }: 
                 "shrink-0 rounded border transition-colors",
                 compact ? "px-1 py-0.5 text-[10px]" : "px-1.5 py-1 text-xs",
                 done
-                    ? "border-[color:var(--wf-border-subtle)]/60 text-[color:var(--wf-text-disabled)] hover:border-slate-700 hover:text-[color:var(--wf-text)]"
+                    ? "border-[color:var(--wf-border-subtle)]/60 text-[color:var(--wf-text-disabled)] hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text)]"
                     : "border-transparent text-[color:var(--wf-text-disabled)] hover:border-emerald-800/50 hover:text-green-400",
             ].join(" ")}
         >
@@ -178,12 +182,12 @@ const CYCLE_VISUALS: Record<string, { label: string; color: string; dot: string 
     envy:    { label: "Envy",            color: "text-green-300",  dot: "bg-green-400" },
     fear:    { label: "Fear",            color: "text-violet-300", dot: "bg-violet-400" },
     joy:     { label: "Joy",             color: "text-yellow-300", dot: "bg-yellow-400" },
-    sorrow:  { label: "Sorrow",          color: "text-[color:var(--wf-text)]",  dot: "bg-slate-400" },
+    sorrow:  { label: "Sorrow",          color: "text-[color:var(--wf-text)]",  dot: "bg-[color:var(--wf-text-disabled)]" },
     envy2:   { label: "Envy",            color: "text-teal-300",   dot: "bg-teal-400" },
 };
 
 function getVisual(state: string) {
-    return CYCLE_VISUALS[state.toLowerCase()] ?? { label: state, color: "text-[color:var(--wf-text)]", dot: "bg-slate-400" };
+    return CYCLE_VISUALS[state.toLowerCase()] ?? { label: state, color: "text-[color:var(--wf-text)]", dot: "bg-[color:var(--wf-text-disabled)]" };
 }
 
 const FACTION_COLORS: Record<string, string> = {
@@ -198,7 +202,7 @@ const FACTION_COLORS: Record<string, string> = {
 
 const TIER_COLORS: Record<string, string> = {
     Lith:    "bg-amber-900/40 text-amber-300 border-amber-700/50",
-    Meso:    "bg-slate-700/40 text-[color:var(--wf-text)] border-slate-600/50",
+    Meso:    "bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] border-[color:var(--wf-border-subtle)]",
     Neo:     "bg-yellow-900/40 text-yellow-300 border-yellow-700/50",
     Axi:     "bg-violet-900/40 text-violet-300 border-violet-700/50",
     Requiem: "bg-red-900/40 text-red-300 border-red-700/50",
@@ -210,13 +214,6 @@ const TIER_ORDER = ["Lith", "Meso", "Neo", "Axi", "Requiem", "Omnia"];
 // ── Tab types ─────────────────────────────────────────────────────────────────
 
 type Tab = "overview" | "fissures" | "missions" | "activities" | "traders";
-const TABS: { key: Tab; label: string }[] = [
-    { key: "overview",    label: "Overview"    },
-    { key: "fissures",    label: "Fissures"    },
-    { key: "missions",    label: "Missions"    },
-    { key: "activities",  label: "Activities"  },
-    { key: "traders",     label: "Traders"     },
-];
 
 // ── Overview tab ──────────────────────────────────────────────────────────────
 
@@ -317,7 +314,7 @@ function SimarisCard({ target, isTargetActive }: { target: string; isTargetActiv
         <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-3 py-2.5">
             <div className="text-[11px] text-[color:var(--wf-text-dim)] mb-0.5">Sanctuary Onslaught Target</div>
             <div className="flex items-center gap-1.5">
-                <span className={["w-2 h-2 rounded-full shrink-0", isTargetActive ? "bg-green-400" : "bg-slate-600"].join(" ")} />
+                <span className={["w-2 h-2 rounded-full shrink-0", isTargetActive ? "bg-green-400" : "bg-[color:var(--wf-text-disabled)]"].join(" ")} />
                 <span className={["text-sm font-semibold", isTargetActive ? "text-green-300" : "text-[color:var(--wf-text)]"].join(" ")}>
                     {target || "Unknown"}
                 </span>
@@ -381,7 +378,7 @@ function CalEventCard({ ev, done, onToggle }: { ev: CalendarEvent; done: boolean
     return (
         <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)]/60 px-3 py-2.5">
             <div className="flex items-center gap-1.5 mb-1.5">
-                <div className={`w-2 h-2 rounded-full shrink-0 ${meta?.dot ?? "bg-slate-500"}`} />
+                <div className={`w-2 h-2 rounded-full shrink-0 ${meta?.dot ?? "bg-[color:var(--wf-text-disabled)]"}`} />
                 <div className={`text-xs font-semibold ${meta?.textColor ?? "text-[color:var(--wf-text-muted)]"}`}>{meta?.label ?? (ev.type || "Event")}</div>
             </div>
             {ev.title && <div className="text-sm text-[color:var(--wf-text)] font-medium leading-snug">{ev.title}</div>}
@@ -425,7 +422,7 @@ function CalendarModal({ calendar, onClose, doneActivityInstances, onToggleActiv
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4" onClick={onClose}>
             <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
             <div
-                className="relative z-10 rounded-2xl border border-slate-700 bg-[color:var(--wf-surface-input)] shadow-2xl max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden"
+                className="relative z-10 rounded-2xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] shadow-2xl max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden"
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Header */}
@@ -436,7 +433,7 @@ function CalendarModal({ calendar, onClose, doneActivityInstances, onToggleActiv
                             <div className="text-xs text-[color:var(--wf-text-dim)] mt-0.5">{calendar.season}</div>
                         )}
                     </div>
-                    <button onClick={onClose} className="text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text)] p-1 rounded-lg hover:bg-slate-800 transition-colors">
+                    <button onClick={onClose} className="text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text)] p-1 rounded-lg hover:bg-[color:var(--wf-hover)] transition-colors">
                         <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none">
                             <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                         </svg>
@@ -491,12 +488,12 @@ function CalendarModal({ calendar, onClose, doneActivityInstances, onToggleActiv
                                                         disabled={!entry}
                                                         className={[
                                                             "relative flex flex-col items-center rounded-lg py-1 px-0.5 min-h-[40px] transition-colors",
-                                                            entry ? "hover:bg-slate-800 cursor-pointer" : "cursor-default",
-                                                            isToday ? "ring-1 ring-blue-500/60 bg-slate-800/70" : "",
-                                                            isSelected ? "bg-slate-700 ring-1 ring-slate-500" : "",
+                                                            entry ? "hover:bg-[color:var(--wf-hover)] cursor-pointer" : "cursor-default",
+                                                            isToday ? "ring-1 ring-[color:var(--wf-accent-primary)]/60 bg-[color:var(--wf-surface-strong)]" : "",
+                                                            isSelected ? "bg-[color:var(--wf-selection)] ring-1 ring-[color:var(--wf-border-strong)]" : "",
                                                         ].join(" ")}
                                                     >
-                                                        <span className={`text-[11px] font-medium ${isToday ? "text-blue-300" : entry ? "text-[color:var(--wf-text)]" : "text-slate-700"}`}>
+                                                        <span className={`text-[11px] font-medium ${isToday ? "text-blue-300" : entry ? "text-[color:var(--wf-text)]" : "text-[color:var(--wf-text-disabled)]"}`}>
                                                             {dayNum}
                                                         </span>
                                                         {eventKeys.length > 0 && (
@@ -504,7 +501,7 @@ function CalendarModal({ calendar, onClose, doneActivityInstances, onToggleActiv
                                                                 {eventKeys.map((k, ki) =>
                                                                     k === "Birthday"
                                                                         ? <span key={ki} className="text-[9px] leading-none">🎂</span>
-                                                                        : <div key={ki} className={`w-1.5 h-1.5 rounded-full ${CAL_META[k]?.dot ?? "bg-slate-500"}`} />
+                                                                        : <div key={ki} className={`w-1.5 h-1.5 rounded-full ${CAL_META[k]?.dot ?? "bg-[color:var(--wf-text-disabled)]"}`} />
                                                                 )}
                                                             </div>
                                                         )}
@@ -606,7 +603,7 @@ function OverviewTab({ data }: { data: WorldStateData }) {
                     {data.calendar && (
                         <button
                             onClick={() => setCalendarOpen(true)}
-                            className="flex items-center gap-1.5 rounded-lg border border-slate-700 bg-[color:var(--wf-surface-soft)]/40 px-2.5 py-1 text-[11px] text-[color:var(--wf-text-muted)] hover:bg-slate-800 hover:text-[color:var(--wf-text)] transition-colors"
+                            className="flex items-center gap-1.5 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-[11px] text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text)] transition-colors"
                             title="1999 Calendar"
                         >
                             <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -823,7 +820,7 @@ function OverviewTab({ data }: { data: WorldStateData }) {
                                     { label: "Fomorian", value: cp.fomorianProgress, color: "bg-red-500/60",  text: "text-red-400"  },
                                     { label: "Razorback", value: cp.razorbackProgress, color: "bg-blue-500/60", text: "text-blue-400" },
                                     ...(parseFloat(cp.unknownProgress) > 0
-                                        ? [{ label: "Unknown", value: cp.unknownProgress, color: "bg-slate-500/60", text: "text-[color:var(--wf-text-muted)]" }]
+                                        ? [{ label: "Unknown", value: cp.unknownProgress, color: "bg-[color:var(--wf-text-disabled)]/60", text: "text-[color:var(--wf-text-muted)]" }]
                                         : []),
                                 ].map(({ label, value, color, text }) => (
                                     <div key={label}>
@@ -831,7 +828,7 @@ function OverviewTab({ data }: { data: WorldStateData }) {
                                             <span className={text}>{label}</span>
                                             <span className="text-[color:var(--wf-text)] font-mono">{parseFloat(value).toFixed(1)}%</span>
                                         </div>
-                                        <div className="h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                                        <div className="h-1.5 bg-[color:var(--wf-progress-track)] rounded-full overflow-hidden">
                                             <div className={`h-full ${color} rounded-full`} style={{ width: `${Math.min(100, parseFloat(value))}%` }} />
                                         </div>
                                     </div>
@@ -981,7 +978,7 @@ function OverviewTab({ data }: { data: WorldStateData }) {
                                 href={n.link || undefined}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-2.5 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-3 py-2 hover:bg-slate-800/60 transition-colors group"
+                                className="flex items-center gap-2.5 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-3 py-2 hover:bg-[color:var(--wf-hover)] transition-colors group"
                             >
                                 <div className="min-w-0 flex-1">
                                     <div className="flex flex-wrap items-center gap-1.5 mb-0.5">
@@ -1048,10 +1045,10 @@ function FissuresTab({ fissures, opportunityIndex, matchesOnly }: { fissures: Fi
                             className={[
                                 "rounded-full border px-2 py-px text-[11px] font-semibold transition-colors",
                                 tierFilter === t
-                                    ? "bg-slate-100 text-slate-900 border-slate-100"
+                                    ? "bg-[color:var(--wf-selection-text)] text-[color:var(--wf-bg-app)] border-[color:var(--wf-selection-text)]"
                                     : t === "All"
-                                        ? "border-slate-700 text-[color:var(--wf-text-muted)] hover:bg-slate-800"
-                                        : `${TIER_COLORS[t] ?? "border-slate-700 text-[color:var(--wf-text)]"} bg-transparent hover:opacity-80`,
+                                        ? "border-[color:var(--wf-border-subtle)] text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)]"
+                                        : `${TIER_COLORS[t] ?? "border-[color:var(--wf-border-subtle)] text-[color:var(--wf-text)]"} bg-transparent hover:opacity-80`,
                             ].join(" ")}
                         >
                             {t}
@@ -1081,7 +1078,7 @@ function FissuresTab({ fissures, opportunityIndex, matchesOnly }: { fissures: Fi
                         const ageMins = ageMs > 0 ? Math.floor(ageMs / 60000) : null;
                         return (
                             <div key={f.id} className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-3 py-2.5 flex items-start gap-2.5">
-                                <span className={["shrink-0 mt-0.5 rounded-full border px-1.5 py-px text-[10px] font-bold uppercase tracking-wide", TIER_COLORS[f.tier] ?? "border-slate-700 text-[color:var(--wf-text-muted)]"].join(" ")}>
+                                <span className={["shrink-0 mt-0.5 rounded-full border px-1.5 py-px text-[10px] font-bold uppercase tracking-wide", TIER_COLORS[f.tier] ?? "border-[color:var(--wf-border-subtle)] text-[color:var(--wf-text-muted)]"].join(" ")}>
                                     {f.tier}
                                 </span>
                                 <div className="min-w-0 flex-1">
@@ -1435,7 +1432,7 @@ function MissionsTab({ data }: { data: WorldStateData }) {
                         <div className="space-y-1.5">
                             {data.archonHunt.missions.map((m, i) => (
                                 <div key={i} className="flex items-center gap-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-2.5 py-2">
-                                    <span className="w-5 h-5 shrink-0 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px] font-bold text-[color:var(--wf-text-muted)]">
+                                    <span className="w-5 h-5 shrink-0 rounded-full bg-[color:var(--wf-surface-strong)] border border-[color:var(--wf-border-subtle)] flex items-center justify-center text-[10px] font-bold text-[color:var(--wf-text-muted)]">
                                         {i + 1}
                                     </span>
                                     <div>
@@ -1590,7 +1587,7 @@ function NightwaveSection({ nightwave }: { nightwave: Nightwave }) {
                                 "text-[10px] font-semibold uppercase tracking-wide px-2 py-1 rounded border transition-colors",
                                 showOptimizer
                                     ? "border-amber-700/60 bg-amber-950/30 text-amber-300 hover:bg-amber-950/50"
-                                    : "border-slate-700 bg-slate-800/60 text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text)] hover:border-slate-600",
+                                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-strong)] text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-strong)]",
                             ].join(" ")}
                             title="Sort acts by reputation"
                         >
@@ -1645,13 +1642,13 @@ function NightwaveSection({ nightwave }: { nightwave: Nightwave }) {
                                                 }
                                             }
                                             rows.push(
-                                                <div key={act.id} className="flex items-center gap-2 rounded px-2 py-1.5 hover:bg-slate-800/40 transition-colors">
+                                                <div key={act.id} className="flex items-center gap-2 rounded px-2 py-1.5 hover:bg-[color:var(--wf-hover)] transition-colors">
                                                     <span className="text-[10px] font-mono text-[color:var(--wf-text-disabled)] w-4 shrink-0">{idx + 1}.</span>
                                                     <div className="flex-1 min-w-0">
                                                         <div className="flex flex-wrap items-center gap-1">
                                                             {act.isElite && <span className="rounded border border-amber-700/50 bg-amber-950/30 px-1 py-px text-[9px] font-bold text-amber-300">ELITE</span>}
                                                             {act.isDaily && !act.isPermanent && <span className="rounded border border-sky-700/50 bg-sky-950/30 px-1 py-px text-[9px] font-bold text-sky-300">DAILY</span>}
-                                                            {!act.isDaily && !act.isElite && !act.isPermanent && <span className="rounded border border-slate-700 bg-slate-800/60 px-1 py-px text-[9px] font-bold text-[color:var(--wf-text-muted)]">WEEKLY</span>}
+                                                            {!act.isDaily && !act.isElite && !act.isPermanent && <span className="rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-strong)] px-1 py-px text-[9px] font-bold text-[color:var(--wf-text-muted)]">WEEKLY</span>}
                                                             <span className="text-xs font-medium text-[color:var(--wf-text)]">{act.title}</span>
                                                         </div>
                                                         <div className="text-[10px] text-[color:var(--wf-text-dim)] truncate">{act.desc}</div>
@@ -1696,7 +1693,7 @@ function NightwaveSection({ nightwave }: { nightwave: Nightwave }) {
                                             ? <span className="rounded border border-teal-700/50 bg-teal-950/30 px-1 py-px text-[9px] font-bold text-teal-300">STANDING</span>
                                             : act.isDaily
                                                 ? <span className="rounded border border-sky-700/50 bg-sky-950/30 px-1 py-px text-[9px] font-bold text-sky-300">DAILY</span>
-                                                : <span className="rounded border border-slate-700 bg-slate-800/60 px-1 py-px text-[9px] font-bold text-[color:var(--wf-text-muted)]">WEEKLY</span>;
+                                                : <span className="rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-strong)] px-1 py-px text-[9px] font-bold text-[color:var(--wf-text-muted)]">WEEKLY</span>;
                                     if (done) {
                                         return <CompletedActivitySummary
                                             key={act.id}
@@ -1718,7 +1715,7 @@ function NightwaveSection({ nightwave }: { nightwave: Nightwave }) {
                                                             {act.isElite && <span className="rounded border border-amber-700/50 bg-amber-950/30 px-1 py-px text-[9px] font-bold text-amber-300">ELITE</span>}
                                                             {act.isPermanent && <span className="rounded border border-teal-700/50 bg-teal-950/30 px-1 py-px text-[9px] font-bold text-teal-300">STANDING</span>}
                                                             {act.isDaily && !act.isPermanent && <span className="rounded border border-sky-700/50 bg-sky-950/30 px-1 py-px text-[9px] font-bold text-sky-300">DAILY</span>}
-                                                            {!act.isDaily && !act.isElite && !act.isPermanent && <span className="rounded border border-slate-700 bg-slate-800/60 px-1 py-px text-[9px] font-bold text-[color:var(--wf-text-muted)]">WEEKLY</span>}
+                                                            {!act.isDaily && !act.isElite && !act.isPermanent && <span className="rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-strong)] px-1 py-px text-[9px] font-bold text-[color:var(--wf-text-muted)]">WEEKLY</span>}
                                                             <span className={["text-xs font-medium", done ? "line-through text-[color:var(--wf-text-dim)]" : "text-[color:var(--wf-text)]"].join(" ")}>{act.title}</span>
                                                         </div>
                                                         <div className="text-[10px] text-[color:var(--wf-text-dim)]">{act.desc}</div>
@@ -1734,7 +1731,7 @@ function NightwaveSection({ nightwave }: { nightwave: Nightwave }) {
                                                     <div className="text-[9px] text-[color:var(--wf-text-dim)]">rep</div>
                                                     <button
                                                         onClick={() => toggleNightwaveChallengeDone(act.id)}
-                                                        className={["text-[9px] transition-colors px-0.5", done ? "text-slate-700 hover:text-[color:var(--wf-text-muted)]" : "text-[color:var(--wf-text-disabled)] hover:text-green-400"].join(" ")}
+                                                        className={["text-[9px] transition-colors px-0.5", done ? "text-[color:var(--wf-text-disabled)] hover:text-[color:var(--wf-text-muted)]" : "text-[color:var(--wf-text-disabled)] hover:text-green-400"].join(" ")}
                                                         title={done ? "Mark as not done" : "Mark as done"}
                                                     >{done ? "✕" : "✓"}</button>
                                                 </div>
@@ -1878,7 +1875,7 @@ function ActivitiesTab({ data, opportunityIndex, matchesOnly }: { data: WorldSta
                                             )}
                                             {completionKey && <button
                                                 onClick={() => toggleEventInstanceDone(completionKey)}
-                                                className={["text-[9px] transition-colors px-0.5", done ? "text-slate-700 hover:text-[color:var(--wf-text-muted)]" : "text-[color:var(--wf-text-disabled)] hover:text-green-400"].join(" ")}
+                                                className={["text-[9px] transition-colors px-0.5", done ? "text-[color:var(--wf-text-disabled)] hover:text-[color:var(--wf-text-muted)]" : "text-[color:var(--wf-text-disabled)] hover:text-green-400"].join(" ")}
                                                 title={done ? "Remove personal completion" : "Mark personally completed"}
                                             >{done ? "✕" : "✓"}</button>}
                                         </div>
@@ -1899,7 +1896,7 @@ function ActivitiesTab({ data, opportunityIndex, matchesOnly }: { data: WorldSta
                                                 <span>{ev.scoreLocTag || "Progress"}</span>
                                                 <span className="font-mono">{ev.currentScore!.toLocaleString()} / {ev.maximumScore!.toLocaleString()}</span>
                                             </div>
-                                            <div className="h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                                            <div className="h-1.5 bg-[color:var(--wf-progress-track)] rounded-full overflow-hidden">
                                                 <div className="h-full bg-blue-500/70 rounded-full" style={{ width: `${pct}%` }} />
                                             </div>
                                         </div>
@@ -1912,7 +1909,7 @@ function ActivitiesTab({ data, opportunityIndex, matchesOnly }: { data: WorldSta
                                                 <span>Progress</span>
                                                 <span className="font-mono">{ev.health.toFixed(1)}%</span>
                                             </div>
-                                            <div className="h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                                            <div className="h-1.5 bg-[color:var(--wf-progress-track)] rounded-full overflow-hidden">
                                                 <div className="h-full bg-blue-500/70 rounded-full" style={{ width: `${Math.min(100, ev.health)}%` }} />
                                             </div>
                                         </div>
@@ -1978,7 +1975,7 @@ function ActivitiesTab({ data, opportunityIndex, matchesOnly }: { data: WorldSta
                                                         </span>
                                                     )}
                                                 </div>
-                                                <div className="h-1 bg-slate-800 rounded-full overflow-hidden mt-1">
+                                                <div className="h-1 bg-[color:var(--wf-progress-track)] rounded-full overflow-hidden mt-1">
                                                     <div
                                                         className={["h-full rounded-full opacity-40", inv.vsInfestation ? "bg-green-600" : "bg-red-600"].join(" ")}
                                                         style={{ width: `${Math.min(100, Math.max(0, pct))}%` }}
@@ -2015,7 +2012,7 @@ function ActivitiesTab({ data, opportunityIndex, matchesOnly }: { data: WorldSta
                                                 </button>
                                             </div>
                                         </div>
-                                        <div className="h-1.5 bg-slate-800 rounded-full overflow-hidden mb-2">
+                                        <div className="h-1.5 bg-[color:var(--wf-progress-track)] rounded-full overflow-hidden mb-2">
                                             <div
                                                 className={["h-full rounded-full", inv.vsInfestation ? "bg-green-600/70" : "bg-red-600/70"].join(" ")}
                                                 style={{ width: `${Math.min(100, Math.max(0, pct))}%` }}
@@ -2073,7 +2070,7 @@ function ActivitiesTab({ data, opportunityIndex, matchesOnly }: { data: WorldSta
                                 <div className="flex items-start justify-between gap-2">
                                     <div>
                                         <div className="flex items-center gap-1.5">
-                                            <span className={["w-2 h-2 rounded-full shrink-0", enemy.isDiscovered ? "bg-rose-400" : "bg-slate-600"].join(" ")} />
+                                            <span className={["w-2 h-2 rounded-full shrink-0", enemy.isDiscovered ? "bg-rose-400" : "bg-[color:var(--wf-text-disabled)]"].join(" ")} />
                                             <span className="text-xs font-semibold text-[color:var(--wf-text)]">{enemy.agentType}</span>
                                         </div>
                                         <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-0.5">
@@ -2092,7 +2089,7 @@ function ActivitiesTab({ data, opportunityIndex, matchesOnly }: { data: WorldSta
                                     </div>
                                 </div>
                                 {enemy.healthPercent > 0 && (
-                                    <div className="mt-2 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                                    <div className="mt-2 h-1.5 bg-[color:var(--wf-progress-track)] rounded-full overflow-hidden">
                                         <div
                                             className="h-full bg-rose-600/70 rounded-full"
                                             style={{ width: `${Math.min(100, enemy.healthPercent)}%` }}
@@ -2190,7 +2187,7 @@ function TradersTab({ data, opportunityIndex, matchesOnly }: { data: WorldStateD
                                         </div>
                                     </div>
                                     <input
-                                        className="mb-2 w-full rounded-lg border border-slate-700 bg-[color:var(--wf-surface-soft)]/60 px-3 py-1.5 text-xs text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus:outline-none focus:border-amber-700/60"
+                                        className="mb-2 w-full rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-xs text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus:outline-none focus:border-amber-700/60"
                                         placeholder="Filter Baro's inventory…"
                                         value={baroSearch}
                                         onChange={(e) => setBaroSearch(e.target.value)}
@@ -2297,7 +2294,7 @@ function TradersTab({ data, opportunityIndex, matchesOnly }: { data: WorldStateD
                                             </div>
                                         </div>
                                         <input
-                                            className="mb-2 w-full rounded-lg border border-slate-700 bg-[color:var(--wf-surface-soft)]/60 px-3 py-1.5 text-xs text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus:outline-none focus:border-violet-700/60"
+                                            className="mb-2 w-full rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-xs text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus:outline-none focus:border-violet-700/60"
                                             placeholder="Filter Varzia's inventory…"
                                             value={varziaSearch}
                                             onChange={(e) => setVarziaSearch(e.target.value)}
@@ -2451,6 +2448,9 @@ export default function WorldState() {
                             </svg>
                             {isLoading || isRefreshing ? "Refreshing…" : "Refresh"}
                         </WorkspaceAction>
+                        <WorkspaceAction onClick={() => { window.location.hash = "#/settings"; }} className="text-xs">
+                            Settings
+                        </WorkspaceAction>
                     </>
                 }
                 stats={
@@ -2513,49 +2513,72 @@ export default function WorldState() {
             {/* Content */}
             {data && (
                 <>
-                    {/* Tabs + personalized match toggle */}
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                        <WorkspaceSegmented>
-                            {TABS.map((tab) => (
-                                <WorkspaceSegmentedButton
-                                    key={tab.key}
-                                    onClick={() => setActiveTab(tab.key)}
-                                    active={activeTab === tab.key}
-                                >
-                                    {tab.label}
-                                    {tab.key === "fissures" && (
-                                        <span className="ml-1.5 rounded-full bg-slate-700/60 px-1 text-[10px] text-[color:var(--wf-text)]">
-                                            {data.fissures.filter((f) => isWorldStateEntryActive(f, now)).length}
-                                        </span>
-                                    )}
-                                    {tab.key === "activities" && activeActivities > 0 && (
-                                        <span className="ml-1.5 rounded-full bg-blue-900/60 px-1 text-[10px] text-blue-300">
-                                            {activeActivities}
-                                        </span>
-                                    )}
-                                    {tab.key === "traders" && baro && baroActive && (
-                                        <span className="ml-1.5 rounded-full bg-amber-900/60 px-1 text-[10px] text-amber-300">
-                                            {baro.inventory.length}
-                                        </span>
-                                    )}
-                                </WorkspaceSegmentedButton>
-                            ))}
-                        </WorkspaceSegmented>
-                        {matchCount > 0 && (
-                            <WorkspacePillButton
-                                label={`Matches my goals (${matchCount})`}
-                                active={matchesOnly}
-                                onClick={() => setMatchesOnly((value) => !value)}
-                            />
-                        )}
+                    {/* Mobile cycle strip: the pulse stays reachable without a wide layout. */}
+                    <div className="lg:hidden">
+                        <WorldStatePulseRail compact>
+                            <div className="flex min-w-max gap-2">
+                                {[
+                                    data.cetusCycle && { name: "Cetus", cycle: data.cetusCycle, nextLabel: data.cetusCycle.state === "day" ? "Night" : "Day" },
+                                    data.vallisCycle && { name: "Vallis", cycle: data.vallisCycle, nextLabel: data.vallisCycle.state === "warm" ? "Cold" : "Warm" },
+                                    data.cambionCycle && { name: "Drift", cycle: data.cambionCycle, nextLabel: data.cambionCycle.state === "fass" ? "Vome" : "Fass" },
+                                    data.zarimanCycle && { name: "Zariman", cycle: data.zarimanCycle, nextLabel: "Next" },
+                                    data.duviriCycle && { name: "Duviri", cycle: { state: data.duviriCycle.state, expiry: data.duviriCycle.expiry, timeLeft: "" }, nextLabel: "Next" },
+                                    data.earthCycle && { name: "Earth", cycle: data.earthCycle, nextLabel: data.earthCycle.state === "day" ? "Night" : "Day" },
+                                ].filter(Boolean).map((cycle) => {
+                                    const item = cycle as { name: string; cycle: WsCycle; nextLabel: string };
+                                    return <CycleCard key={item.name} {...item} now={now} />;
+                                })}
+                            </div>
+                        </WorldStatePulseRail>
                     </div>
-                    {/* Tab content */}
-                    <div>
-                        {activeTab === "overview"    && <OverviewTab    data={data} />}
-                        {activeTab === "fissures"    && <FissuresTab    fissures={data.fissures} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} />}
-                        {activeTab === "missions"    && <MissionsTab    data={data} />}
-                        {activeTab === "activities"  && <ActivitiesTab  data={data} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} />}
-                        {activeTab === "traders"     && <TradersTab     data={data} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} />}
+
+                    {/* Mobile: Pulse / Fissures / Activities / Traders */}
+                    <div className="lg:hidden space-y-3">
+                        <div className="flex w-full max-w-full overflow-x-auto">
+                            <WorkspaceSegmented className="min-w-max">
+                                {([
+                                    ["overview", "Pulse"],
+                                    ["fissures", "Fissures"],
+                                    ["activities", "Activities"],
+                                    ["traders", "Traders"],
+                                ] as Array<[Tab, string]>).map(([key, label]) => (
+                                    <WorkspaceSegmentedButton key={key} active={(activeTab === key) || (key === "overview" && activeTab === "missions")} onClick={() => setActiveTab(key)}>
+                                        {label}
+                                    </WorkspaceSegmentedButton>
+                                ))}
+                            </WorkspaceSegmented>
+                        </div>
+                        <div className="flex justify-end">
+                            {matchCount > 0 && <WorkspacePillButton label={`Matches my goals (${matchCount})`} active={matchesOnly} onClick={() => setMatchesOnly((value) => !value)} />}
+                        </div>
+                        {activeTab === "overview" || activeTab === "missions" ? <WorldStatePulseRail><OverviewTab data={data} /><MissionsTab data={data} /></WorldStatePulseRail> : null}
+                        {activeTab === "fissures" && <WorldStateFissuresPanel><FissuresTab fissures={data.fissures} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} /></WorldStateFissuresPanel>}
+                        {activeTab === "activities" && <WorldStateActivitiesPanel><ActivitiesTab data={data} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} /></WorldStateActivitiesPanel>}
+                        {activeTab === "traders" && <WorldStateTradersPanel><TradersTab data={data} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} /></WorldStateTradersPanel>}
+                    </div>
+
+                    {/* Desktop: sticky pulse rail + active operations pane. */}
+                    <div className="hidden lg:grid lg:grid-cols-[380px_minmax(0,1fr)] lg:items-start lg:gap-4">
+                        <WorldStatePulseRail><OverviewTab data={data} /><MissionsTab data={data} /></WorldStatePulseRail>
+                        <main className="min-w-0 space-y-3" aria-label="Active operations">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                <WorkspaceSegmented>
+                                    {([
+                                        ["fissures", "Fissures & Storms"],
+                                        ["activities", "Events, Invasions & Nightwave"],
+                                        ["traders", "Traders & Bounties"],
+                                    ] as Array<[Tab, string]>).map(([key, label]) => (
+                                        <WorkspaceSegmentedButton key={key} active={(activeTab === key) || ((activeTab === "overview" || activeTab === "missions") && key === "fissures")} onClick={() => setActiveTab(key)}>
+                                            {label}
+                                        </WorkspaceSegmentedButton>
+                                    ))}
+                                </WorkspaceSegmented>
+                                {matchCount > 0 && <WorkspacePillButton label={`Matches my goals (${matchCount})`} active={matchesOnly} onClick={() => setMatchesOnly((value) => !value)} />}
+                            </div>
+                            {activeTab === "activities" && <WorldStateActivitiesPanel><ActivitiesTab data={data} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} /></WorldStateActivitiesPanel>}
+                            {activeTab === "traders" && <WorldStateTradersPanel><TradersTab data={data} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} /></WorldStateTradersPanel>}
+                            {(activeTab === "fissures" || activeTab === "overview" || activeTab === "missions") && <WorldStateFissuresPanel><FissuresTab fissures={data.fissures} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} /></WorldStateFissuresPanel>}
+                        </main>
                     </div>
                 </>
             )}

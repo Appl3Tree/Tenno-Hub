@@ -193,7 +193,7 @@ function DuviriArchway({
         </div>
 
         {/* Description */}
-        <div className="text-[11px] leading-relaxed text-slate-400 px-1">
+        <div className="text-[11px] leading-relaxed text-[#94a3b8] px-1">
           {exp.description}
         </div>
 
@@ -263,18 +263,18 @@ function StarChartDuviriView({ onBack, isUnlocked }: { onBack: () => void; isUnl
         />
       )}
       {/* Header */}
-      <div className="flex items-center gap-3 px-4 py-3 border-b border-slate-800 flex-shrink-0">
+      <div className="flex flex-wrap items-center gap-2 px-4 py-3 border-b border-[color:var(--wf-border-subtle)] flex-shrink-0">
         <button
-          className="rounded-lg border border-slate-700 bg-slate-950/40 px-3 py-1.5 text-xs text-slate-300 hover:bg-slate-800"
+          className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-3 py-1.5 text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
           onClick={onBack}
         >
           ← Back to Star Chart
         </button>
         <div className="flex-1 min-w-0">
-          <div className="text-sm font-semibold text-slate-100">
+          <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">
             Duviri Paradox
           </div>
-          <div className="text-xs text-slate-500">
+          <div className="text-xs text-[color:var(--wf-text-muted)]">
             {completedCount}/{DUVIRI_EXPERIENCES.length} complete
           </div>
 
@@ -289,7 +289,7 @@ function StarChartDuviriView({ onBack, isUnlocked }: { onBack: () => void; isUnl
 
       {/* Archway panels — dark atmospheric background */}
       <div
-        className="flex-1 overflow-auto"
+        className="wf-preserve-dark flex-1 overflow-auto"
         style={{
           background:
             "radial-gradient(ellipse at 50% 0%, rgba(40,30,80,0.40) 0%, rgba(2,6,23,0) 70%), rgb(2,6,23)",
@@ -297,13 +297,13 @@ function StarChartDuviriView({ onBack, isUnlocked }: { onBack: () => void; isUnl
       >
         {/* Sorrow Spiral header — references current Spiral emotion shown in-game */}
         <div className="flex flex-col items-center pt-6 pb-2">
-          <div className="text-[10px] uppercase tracking-[0.3em] text-slate-600 mb-1">
+          <div className="text-[10px] uppercase tracking-[0.3em] text-[#64748b] mb-1">
             The Spiral
           </div>
-          <div className="text-lg font-semibold text-slate-300 tracking-wide">
+          <div className="text-lg font-semibold text-[#e2e8f0] tracking-wide">
             Duviri
           </div>
-          <div className="mt-1 text-xs text-slate-500">
+          <div className="mt-1 text-xs text-[#94a3b8]">
             Choose your path through the Undercroft
           </div>
         </div>

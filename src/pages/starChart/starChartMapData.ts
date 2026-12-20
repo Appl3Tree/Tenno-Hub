@@ -111,8 +111,8 @@ export const MANUAL_POS: Record<string, ManualPos> = {
     // Top cluster (inner system / Grineer territory)
     "planet:sedna":  { x: 51, y: 10 },
     "planet:ceres":  { x: 41, y: 26 },
-    "planet:phobos": { x: 65, y: 22 },
-    "planet:mars":   { x: 60, y: 29 },
+    "planet:phobos": { x: 67, y: 22 },
+    "planet:mars":   { x: 61, y: 35 },
     "planet:eris":   { x: 75, y: 29 },
 
     // Mid left
@@ -123,13 +123,13 @@ export const MANUAL_POS: Record<string, ManualPos> = {
     "planet:deimos":  { x: 55, y: 33 },
 
     // Mid right — Earth/Lua/Pluto band
-    "planet:earth":   { x: 63, y: 46 },
-    "region:lua":     { x: 68, y: 47 },
+    "planet:earth":   { x: 64, y: 47 },
+    "region:lua":     { x: 69, y: 46 },
     "planet:pluto":   { x: 83, y: 47 },
 
     // Lower centre
-    "planet:mercury": { x: 45, y: 55 },
-    "planet:venus":   { x: 55, y: 62 },
+    "planet:mercury": { x: 43, y: 53 },
+    "planet:venus":   { x: 53, y: 61 },
 
     // Lower right
     "planet:neptune": { x: 73, y: 73 },

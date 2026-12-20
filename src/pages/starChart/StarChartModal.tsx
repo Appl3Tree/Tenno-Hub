@@ -11,7 +11,7 @@ function StarChartModalStyles() {
     position: fixed;
     inset: 0;
     z-index: 50;
-    background: rgba(2, 6, 23, 0.72);
+    background: var(--wf-backdrop);
     backdrop-filter: blur(6px);
     display: flex;
     align-items: center;
@@ -27,10 +27,10 @@ function StarChartModalStyles() {
 .wf-star-modal {
     width: 100%;
     height: 100%;
-    border: 1px solid rgba(30, 41, 59, 0.8);
-    background: rgba(2, 6, 23, 0.92);
+    border: 1px solid var(--wf-border-strong);
+    background: var(--wf-surface-dialog);
     border-radius: 16px;
-    box-shadow: 0 20px 80px rgba(0,0,0,0.55);
+    box-shadow: var(--wf-shadow-overlay);
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -42,7 +42,7 @@ function StarChartModalStyles() {
     justify-content: space-between;
     gap: 12px;
     padding: 10px 12px;
-    border-bottom: 1px solid rgba(30, 41, 59, 0.8);
+    border-bottom: 1px solid var(--wf-border-subtle);
 }
 
 .wf-star-modal-title {
@@ -55,7 +55,7 @@ function StarChartModalStyles() {
 .wf-star-modal-title .t1 {
     font-size: 14px;
     font-weight: 700;
-    color: rgba(226, 232, 240, 1);
+    color: var(--wf-text-strong);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -63,7 +63,7 @@ function StarChartModalStyles() {
 
 .wf-star-modal-title .t2 {
     font-size: 12px;
-    color: rgba(148, 163, 184, 1);
+    color: var(--wf-text-muted);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -111,7 +111,7 @@ function StarChartModal(props: { isOpen: boolean; title: string; subtitle: strin
 
                     <div className="wf-star-modal-actions">
                         <button
-                            className="rounded-lg border border-slate-700 bg-slate-950/40 px-3 py-1.5 text-xs text-slate-200 hover:bg-slate-900"
+                            className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-3 py-1.5 text-xs text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]"
                             onClick={onClose}
                         >
                             Close

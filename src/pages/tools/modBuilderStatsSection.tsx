@@ -147,15 +147,15 @@ export function ModBuilderSidebarSection({
     reasoning,
 }: ModBuilderSidebarSectionProps) {
     return (
-                                    <div className="rounded-2xl border border-slate-800 bg-slate-950/55 overflow-hidden">
-                                        <div className="border-b border-slate-800/70 px-4 py-3">
+                                    <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] overflow-hidden">
+                                        <div className="border-b border-[color:var(--wf-border-subtle)] px-4 py-3">
                                             <div className="flex items-center justify-between">
                                                 <div className="text-[11px] uppercase tracking-[0.22em] text-[color:var(--wf-warning)]">Capacity</div>
                                                 {displayedCapacity && (
                                                     <div className="font-mono text-lg">
                                                         <span className={displayedCapacity.over ? "text-red-400" : "text-[color:var(--wf-warning)]"}>{displayedCapacity.used}</span>
-                                                        <span className="text-slate-600">/</span>
-                                                        <span className="text-slate-200">{displayedCapacity.total}</span>
+                                                        <span className="text-[color:var(--wf-text-disabled)]">/</span>
+                                                        <span className="text-[color:var(--wf-text)]">{displayedCapacity.total}</span>
                                                     </div>
                                                 )}
                                             </div>
@@ -164,7 +164,7 @@ export function ModBuilderSidebarSection({
                                                     <div className="mt-2">
                                                         <CapBar used={displayedCapacity.used} total={displayedCapacity.total} over={displayedCapacity.over} />
                                                     </div>
-                                                    <div className="mt-2 flex items-center justify-between text-[10px] text-slate-500">
+                                                    <div className="mt-2 flex items-center justify-between text-[10px] text-[color:var(--wf-text-dim)]">
                                                         <span>{displayedCapacity.remaining >= 0 ? `${displayedCapacity.remaining} remaining` : `${Math.abs(displayedCapacity.remaining)} over`}</span>
                                                         <span>{buildCfg.hasCatalyst ? "Catalyzed" : "Uncatalyzed"} · MR {buildCfg.masteryRank}</span>
                                                     </div>
@@ -176,7 +176,7 @@ export function ModBuilderSidebarSection({
                                             <div className="space-y-4 px-4 py-4">
                                                 {weapon.attacks.length > 1 && (
                                                     <div className="space-y-2">
-                                                        <div className="text-[10px] uppercase tracking-[0.2em] text-slate-500">Attack Mode</div>
+                                                        <div className="text-[10px] uppercase tracking-[0.2em] text-[color:var(--wf-text-dim)]">Attack Mode</div>
                                                         <div className="flex flex-wrap gap-1.5">
                                                             {weapon.attacks.map((atk, i) => (
                                                                 <button
@@ -186,7 +186,7 @@ export function ModBuilderSidebarSection({
                                                                         "rounded-full border px-2.5 py-1 text-[10px] transition-colors",
                                                                         selectedAttackIdx === i
                                                                             ? "border-sky-400/60 bg-sky-950/40 text-sky-200"
-                                                                            : "border-slate-700 bg-slate-950/40 text-slate-400 hover:border-slate-500",
+                                                                            : "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] text-[color:var(--wf-text-muted)] hover:border-[color:var(--wf-border-strong)]",
                                                                     ].join(" ")}
                                                                 >
                                                                     {atk.name}
@@ -207,7 +207,7 @@ export function ModBuilderSidebarSection({
                                                                 "rounded-full border px-2.5 py-1 text-[10px] transition-colors",
                                                                 infoTab === key
                                                                     ? "border-sky-400/60 bg-sky-950/40 text-sky-200"
-                                                                    : "border-slate-700 bg-slate-950/40 text-slate-400 hover:border-slate-500",
+                                                                    : "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] text-[color:var(--wf-text-muted)] hover:border-[color:var(--wf-border-strong)]",
                                                             ].join(" ")}
                                                         >
                                                             {label}
@@ -250,7 +250,7 @@ export function ModBuilderSidebarSection({
                                                                                 ? Math.max(2, Math.min(maxAmmo, Math.round(nextAmmo)))
                                                                                 : 2);
                                                                         }}
-                                                                        className="w-20 rounded border border-amber-800/70 bg-slate-950 px-2 py-1 text-xs text-amber-100"
+                                                                        className="w-20 rounded border border-amber-800/70 bg-[color:var(--wf-surface-input)] px-2 py-1 text-xs text-amber-100"
                                                                     />
                                                                     <span>
                                                                         {fmt(activeMetrics?.modded.chargeTimeSeconds ?? 0, 3)} s at 11 ammo/s · {fmt(activeMetrics?.modded.totalDamage ?? 0)} selected-row damage
@@ -269,8 +269,8 @@ export function ModBuilderSidebarSection({
                                                             </div>
                                                         )}
                                                 {weapon && usesMeleeDamageModel(weapon.category) && (
-                                                    <div className="rounded-md border border-slate-700/70 bg-slate-900/40 px-3 py-3 space-y-2">
-                                                        <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-300">Wiki stance DPS estimate</div>
+                                                    <div className="rounded-md border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-3 py-3 space-y-2">
+                                                        <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text)]">Wiki stance DPS estimate</div>
                                                         {meleeAverageDps ? (
                                                             <div className="space-y-1 text-[11px] text-sky-200">
                                                                 <p>{meleeDpsInputs?.stanceName} · Neutral: {meleeDpsInputs?.comboName}</p>
@@ -278,7 +278,7 @@ export function ModBuilderSidebarSection({
                                                                 <p>{fmt(meleeAverageDps.directDamage)} direct + {fmt(meleeAverageDps.forcedSlashDamage)} forced Slash DoT = {fmt(meleeAverageDps.averageHit)} average combo damage · {fmt(meleeAverageDps.averageDps)} stance-average DPS</p>
                                                             </div>
                                                         ) : (
-                                                            <p className="text-[10px] leading-relaxed text-slate-500">
+                                                            <p className="text-[10px] leading-relaxed text-[color:var(--wf-text-dim)]">
                                                                 {stanceMod
                                                                     ? `The Wiki has no timed Neutral combo for ${stanceMod.name}; no stance estimate is shown.`
                                                                     : "Select a stance to calculate its Wiki-backed Neutral combo estimate automatically."}
@@ -288,7 +288,7 @@ export function ModBuilderSidebarSection({
                                                             href={WIKI_MELEE_STANCE_SOURCE_URL}
                                                             target="_blank"
                                                             rel="noreferrer"
-                                                            className="inline-block text-[10px] text-slate-400 underline decoration-slate-600 underline-offset-2 hover:text-slate-200"
+                                                            className="inline-block text-[10px] text-[color:var(--wf-text-muted)] underline decoration-slate-600 underline-offset-2 hover:text-[color:var(--wf-text)]"
                                                         >
                                                             Warframe Wiki stance comparison · checked {WIKI_MELEE_STANCE_VERIFIED_AT}
                                                         </a>
@@ -396,7 +396,7 @@ export function ModBuilderSidebarSection({
                                                                                 {dmgIcon && <img src={dmgIcon} alt={type} className="w-4 h-4 shrink-0" />}
                                                                                 <span>{capitalizeDamageType(type)}</span>
                                                                                 {parents && (
-                                                                                    <span className="flex items-center gap-0.5 text-slate-500 opacity-70">
+                                                                                    <span className="flex items-center gap-0.5 text-[color:var(--wf-text-dim)] opacity-70">
                                                                                         <span>(</span>
                                                                                         {DAMAGE_TYPE_ICON[parents[0]] && <img src={DAMAGE_TYPE_ICON[parents[0]]} alt={parents[0]} className="w-3.5 h-3.5" />}
                                                                                         <span>+</span>
@@ -429,13 +429,13 @@ export function ModBuilderSidebarSection({
                                                                         );
                                                                     })}
                                                                 {activeMetrics.modded.physicalDamageConversion && (
-                                                                    <div role="note" className="mt-2 text-[10px] leading-relaxed text-slate-500">
+                                                                    <div role="note" className="mt-2 text-[10px] leading-relaxed text-[color:var(--wf-text-dim)]">
                                                                         Beast Claw Conditioning converts all base physical damage to {capitalizeDamageType(activeMetrics.modded.physicalDamageConversion)}; elemental damage is unchanged.{" "}
                                                                         <a href={BEAST_CLAW_CONDITIONING_WIKI_URL[activeMetrics.modded.physicalDamageConversion]} target="_blank" rel="noreferrer" className="text-sky-400 underline underline-offset-2">WARFRAME Wiki</a>
                                                                     </div>
                                                                 )}
                                                                 {activeMetrics.modded.elementalDamageConversion && (
-                                                                    <div role="note" className="mt-2 text-[10px] leading-relaxed text-slate-500">
+                                                                    <div role="note" className="mt-2 text-[10px] leading-relaxed text-[color:var(--wf-text-dim)]">
                                                                         Beast Claw elemental conversion changes primary elemental damage to {capitalizeDamageType(activeMetrics.modded.elementalDamageConversion)}. Radiation/Magnetic and other secondary damage stay separate; Momentous Bond's separate bonus is not converted.{" "}
                                                                         <a href={BEAST_CLAW_ELEMENTAL_CONVERSION_WIKI_URL[activeMetrics.modded.elementalDamageConversion]} target="_blank" rel="noreferrer" className="text-sky-400 underline underline-offset-2">WARFRAME Wiki</a>
                                                                     </div>
@@ -449,12 +449,12 @@ export function ModBuilderSidebarSection({
                                                                     />
                                                                 </div>
                                                                 {activeCalcWeapon?.selectedAttackUsesMeleeComboMultiplier && (
-                                                                    <div role="note" className="mt-2 rounded-md border border-slate-700/70 bg-slate-900/40 px-3 py-2 text-[11px] leading-relaxed text-slate-300">
-                                                                        <div className="font-semibold text-slate-200">After one Heavy Attack</div>
+                                                                    <div role="note" className="mt-2 rounded-md border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-3 py-2 text-[11px] leading-relaxed text-[color:var(--wf-text)]">
+                                                                        <div className="font-semibold text-[color:var(--wf-text)]">After one Heavy Attack</div>
                                                                         <div>
                                                                             {fmt(activeMetrics.modded.meleeComboPointsBeforeHeavyAttack, 1)} combo points × {fmt(activeMetrics.modded.heavyAttackEfficiency * 100, 1)}% efficiency = {fmt(activeMetrics.modded.meleeComboPointsAfterHeavyAttack, 1)} retained points ({fmt(activeMetrics.modded.meleeComboMultiplierAfterHeavyAttack, 0)}× tier).
                                                                         </div>
-                                                                        <div className="text-slate-500">Uses the minimum points for the entered tier unless Initial Combo supplies the active tier. The direct-hit TTK applies retention and 40 points/s Initial Combo recovery; it excludes combo gained by the attack. DPS, finite status encounter, and optimizer scoring still hold the starting tier.</div>
+                                                                        <div className="text-[color:var(--wf-text-dim)]">Uses the minimum points for the entered tier unless Initial Combo supplies the active tier. The direct-hit TTK applies retention and 40 points/s Initial Combo recovery; it excludes combo gained by the attack. DPS, finite status encounter, and optimizer scoring still hold the starting tier.</div>
                                                                     </div>
                                                                 )}
                                                             </div>
@@ -464,12 +464,12 @@ export function ModBuilderSidebarSection({
 
                                                 {infoTab === "why" && (
                                                     <div className="space-y-3">
-                                                        <div className="rounded-lg border border-slate-800/70 bg-slate-950/40 px-3 py-3 space-y-2">
-                                                            <div className="text-[10px] uppercase tracking-wide text-slate-500">Score assumptions</div>
-                                                            <div className="grid gap-x-4 gap-y-1.5 text-[10px] text-slate-400 sm:grid-cols-2">
-                                                                <div><span className="text-slate-500">Objective:</span> {GOAL_OPTIONS.find((option) => option.key === goal)?.label ?? goal}</div>
-                                                                <div><span className="text-slate-500">Target:</span> {activeTargetSummary}</div>
-                                                                <div><span className="text-slate-500">Attack:</span> {weapon.attacks[selectedAttackIdx]?.name ?? "Normal attack"}</div>
+                                                        <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-3 py-3 space-y-2">
+                                                            <div className="text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Score assumptions</div>
+                                                            <div className="grid gap-x-4 gap-y-1.5 text-[10px] text-[color:var(--wf-text-muted)] sm:grid-cols-2">
+                                                                <div><span className="text-[color:var(--wf-text-dim)]">Objective:</span> {GOAL_OPTIONS.find((option) => option.key === goal)?.label ?? goal}</div>
+                                                                <div><span className="text-[color:var(--wf-text-dim)]">Target:</span> {activeTargetSummary}</div>
+                                                                <div><span className="text-[color:var(--wf-text-dim)]">Attack:</span> {weapon.attacks[selectedAttackIdx]?.name ?? "Normal attack"}</div>
                                                                 {activeCalcWeapon?.selectedAttackAutoSpoolTimingLimitation && (
                                                                     <div role="note" className="sm:col-span-2 text-amber-200">
                                                                         <span className="font-semibold">Finite Auto-Spool timing unavailable:</span> {activeCalcWeapon.selectedAttackAutoSpoolTimingLimitation.reason} Expected TTK and finite attack sequences are withheld; steady-state stats continue to use the fully spooled Arsenal rate. {" "}
@@ -478,18 +478,18 @@ export function ModBuilderSidebarSection({
                                                                 )}
                                                                 {activeCalcWeapon?.selectedAttackIsIncarnon && activeCalcWeapon.selectedAttackIncarnonAmmoCapacity !== undefined && (
                                                                     <div className="sm:col-span-2">
-                                                                        <span className="text-slate-500">Incarnon ammo:</span> one full transformation, {fmt(activeCalcWeapon.selectedAttackIncarnonAmmoCapacity, 0)} rounds. The finite encounter stops at this limit; burst attacks count individual rounds, and charge-building/reversion are not simulated.{" "}
+                                                                        <span className="text-[color:var(--wf-text-dim)]">Incarnon ammo:</span> one full transformation, {fmt(activeCalcWeapon.selectedAttackIncarnonAmmoCapacity, 0)} rounds. The finite encounter stops at this limit; burst attacks count individual rounds, and charge-building/reversion are not simulated.{" "}
                                                                         {activeCalcWeapon.selectedAttackIncarnonAmmoCapacitySourceUrl && (
                                                                             <a href={activeCalcWeapon.selectedAttackIncarnonAmmoCapacitySourceUrl} target="_blank" rel="noreferrer" className="text-sky-400 underline underline-offset-2">Wiki source</a>
                                                                         )}
                                                                     </div>
                                                                 )}
                                                                 {activeCalcWeapon?.selectedAttackAmmoCostModelNote && (
-                                                                    <div className="sm:col-span-2"><span className="text-slate-500">Ammo-cost assumption:</span> {activeCalcWeapon.selectedAttackAmmoCostModelNote}</div>
+                                                                    <div className="sm:col-span-2"><span className="text-[color:var(--wf-text-dim)]">Ammo-cost assumption:</span> {activeCalcWeapon.selectedAttackAmmoCostModelNote}</div>
                                                                 )}
                                                                 {activeWeaponState?.appliedIncarnonOptions.length ? (
                                                                     <div className="sm:col-span-2">
-                                                                        <span className="text-slate-500">Incarnon path:</span> {activeWeaponState.appliedIncarnonOptions.map((option) => option.name).join(" · ")} · modeled effects only
+                                                                        <span className="text-[color:var(--wf-text-dim)]">Incarnon path:</span> {activeWeaponState.appliedIncarnonOptions.map((option) => option.name).join(" · ")} · modeled effects only
                                                                     </div>
                                                                 ) : null}
                                                                 {activeIncarnonUnsupportedLines.length > 0 && (
@@ -499,57 +499,57 @@ export function ModBuilderSidebarSection({
                                                                 )}
                                                                 {activeIncarnonHasExpectedHitProcs && (
                                                                     <div className="sm:col-span-2">
-                                                                        <span className="text-slate-500">Stochastic Incarnon effect:</span> damage uses its probability-weighted mean; individual per-shot proc streaks are not simulated.
+                                                                        <span className="text-[color:var(--wf-text-dim)]">Stochastic Incarnon effect:</span> damage uses its probability-weighted mean; individual per-shot proc streaks are not simulated.
                                                                     </div>
                                                                 )}
-                                                                <div><span className="text-slate-500">Conditional state:</span> {conditionalState.mode}</div>
+                                                                <div><span className="text-[color:var(--wf-text-dim)]">Conditional state:</span> {conditionalState.mode}</div>
                                                                 {conditionalState.mode === "realistic" && activeCalcWeapon?.selectedAttackIsAreaDamage !== true && activeBuildEffects.some((effect) =>
                                                                     effect?.conditionalEffects?.some((conditional) =>
                                                                         conditional.trigger === "onKill" && (conditional.stats.directDamagePerStatusBonus ?? 0) > 0,
                                                                     ) === true,
                                                                 ) && (
                                                                     <div className="sm:col-span-2">
-                                                                        <span className="text-slate-500">Galvanized per-status kill cadence:</span>{" "}
+                                                                        <span className="text-[color:var(--wf-text-dim)]">Galvanized per-status kill cadence:</span>{" "}
                                                                         {expectedKillRatePerSecond && expectedKillRatePerSecond > 0
                                                                             ? `${fmt(1 / expectedKillRatePerSecond, 3)}s per repeated-target kill`
                                                                             : "unavailable for this attack/target"}; assumes repeated identical targets and a kill from the weapon with the mod. The Wiki timeout removes one stack and resets its timer; individual kill history and outside kill sources are not simulated. <a href="https://wiki.warframe.com/w/Galvanized_Mods" target="_blank" rel="noreferrer" className="text-sky-400 underline underline-offset-2">WARFRAME Wiki</a>
                                                                     </div>
                                                                 )}
                                                                 {(externalStatusTypeCount > 0 || externalStatusTypes.length > 0) && (
-                                                                    <div><span className="text-slate-500">External status assumption:</span> {externalStatusTypes.length > 0 ? externalStatusTypes.join(" · ") + " maintained throughout the encounter" : "none named"}{externalStatusTypeCount > 0 ? ` · ${externalStatusTypeCount} legacy unnamed type(s), Condition Overload only` : ""}</div>
+                                                                    <div><span className="text-[color:var(--wf-text-dim)]">External status assumption:</span> {externalStatusTypes.length > 0 ? externalStatusTypes.join(" · ") + " maintained throughout the encounter" : "none named"}{externalStatusTypeCount > 0 ? ` · ${externalStatusTypeCount} legacy unnamed type(s), Condition Overload only` : ""}</div>
                                                                 )}
                                                                 {usesMeleeDamageModel(weapon.category) && (
-                                                                    <div><span className="text-slate-500">Melee combo:</span> {fmt(activeMetrics?.modded.meleeComboMultiplier ?? 1, 0)}× for combo-scaled mods</div>
+                                                                    <div><span className="text-[color:var(--wf-text-dim)]">Melee combo:</span> {fmt(activeMetrics?.modded.meleeComboMultiplier ?? 1, 0)}× for combo-scaled mods</div>
                                                                 )}
                                                                 {activeMetrics && (
                                                                     <>
-                                                                        <div><span className="text-slate-500">Selected-state fresh-target crit:</span> {fmt((activeMetrics?.modded.critChance ?? 0) * 100, 1)}% at {fmt(activeMetrics?.modded.critMultiplier ?? 1, 2)}× · expected tier {fmt(activeMetrics?.modded.averageCritTier ?? 0, 2)}{activeMetrics.modded.strainInfectionCritDamageBonus > 0 ? ` · Burst assumes ${activeMetrics.modded.strainInfectionCystsAtImpact}/8 cysts at impact` : ""}{activeMetrics.modded.dreadfulKillshotBonus > 0 ? ` · Burst assumes Dreadful Killshot at ${fmt(activeMetrics.modded.dreadfulKillshotCurrentHealth)} Health` : ""}</div>
+                                                                        <div><span className="text-[color:var(--wf-text-dim)]">Selected-state fresh-target crit:</span> {fmt((activeMetrics?.modded.critChance ?? 0) * 100, 1)}% at {fmt(activeMetrics?.modded.critMultiplier ?? 1, 2)}× · expected tier {fmt(activeMetrics?.modded.averageCritTier ?? 0, 2)}{activeMetrics.modded.strainInfectionCritDamageBonus > 0 ? ` · Burst assumes ${activeMetrics.modded.strainInfectionCystsAtImpact}/8 cysts at impact` : ""}{activeMetrics.modded.dreadfulKillshotBonus > 0 ? ` · Burst assumes Dreadful Killshot at ${fmt(activeMetrics.modded.dreadfulKillshotCurrentHealth)} Health` : ""}</div>
                                                                         {activeMetrics.modded.strainFeverDamageBonus > 0 && (
-                                                                            <div className="sm:col-span-2"><span className="text-slate-500">Strain Fever Burst damage snapshot:</span> {activeMetrics.modded.strainInfectionCystsAtImpact}/8 active cysts · +{fmt(activeMetrics.modded.strainFeverDamageBonus * 100, 0)}% additive Damage on Helminth Claws. Cyst growth and uptime are not modeled.</div>
+                                                                            <div className="sm:col-span-2"><span className="text-[color:var(--wf-text-dim)]">Strain Fever Burst damage snapshot:</span> {activeMetrics.modded.strainInfectionCystsAtImpact}/8 active cysts · +{fmt(activeMetrics.modded.strainFeverDamageBonus * 100, 0)}% additive Damage on Helminth Claws. Cyst growth and uptime are not modeled.</div>
                                                                         )}
                                                                         {activeMetrics.modded.deadlyManeuversHeadshotCritChanceBonus > 0 && (
-                                                                            <div className="sm:col-span-2"><span className="text-slate-500">Deadly Maneuvers Burst snapshot:</span> {activeMetrics.modded.deadlyManeuversShotsRemaining} buffed shot(s) remain · ×{fmt(1 + activeMetrics.modded.deadlyManeuversHeadshotCritChanceBonus, 0)} headshot Critical Chance on each buffed shot · configured headshot share {fmt((activeMetrics.modded.hitLocation.headshotRate ?? 0) * 100, 1)}%. The next two shots are averaged.</div>
+                                                                            <div className="sm:col-span-2"><span className="text-[color:var(--wf-text-dim)]">Deadly Maneuvers Burst snapshot:</span> {activeMetrics.modded.deadlyManeuversShotsRemaining} buffed shot(s) remain · ×{fmt(1 + activeMetrics.modded.deadlyManeuversHeadshotCritChanceBonus, 0)} headshot Critical Chance on each buffed shot · configured headshot share {fmt((activeMetrics.modded.hitLocation.headshotRate ?? 0) * 100, 1)}%. The next two shots are averaged.</div>
                                                                         )}
                                                                         {activeMetrics.modded.criticalPrecisionCritChanceBonus > 0 && (
-                                                                            <div className="sm:col-span-2"><span className="text-slate-500">Critical Precision Burst snapshot:</span> {activeMetrics.modded.criticalPrecisionHeadshotProjectiles} prior headshot projectiles · +{fmt(activeMetrics.modded.criticalPrecisionCritChanceBonus * 100, 1)}% base Critical Chance, additive with similar mods and capped at +500%. Missed-burst decay is not modeled.</div>
+                                                                            <div className="sm:col-span-2"><span className="text-[color:var(--wf-text-dim)]">Critical Precision Burst snapshot:</span> {activeMetrics.modded.criticalPrecisionHeadshotProjectiles} prior headshot projectiles · +{fmt(activeMetrics.modded.criticalPrecisionCritChanceBonus * 100, 1)}% base Critical Chance, additive with similar mods and capped at +500%. Missed-burst decay is not modeled.</div>
                                                                         )}
                                                                         {activeMetrics.modded.unseenDreadCritDamageBonus > 0 && (
-                                                                            <div className="sm:col-span-2"><span className="text-slate-500">Unseen Dread Burst snapshot:</span> Dread is assumed invisible · +{fmt(activeMetrics.modded.unseenDreadCritDamageBonus * 100, 0)}% Critical Damage. The three-enemy trigger and five-second duration are not simulated.</div>
+                                                                            <div className="sm:col-span-2"><span className="text-[color:var(--wf-text-dim)]">Unseen Dread Burst snapshot:</span> Dread is assumed invisible · +{fmt(activeMetrics.modded.unseenDreadCritDamageBonus * 100, 0)}% Critical Damage. The three-enemy trigger and five-second duration are not simulated.</div>
                                                                         )}
                                                                         {activeMetrics.modded.criticalMutationBonus > 0 && (
-                                                                            <div className="sm:col-span-2"><span className="text-slate-500">Critical Mutation Burst snapshot:</span> {activeMetrics.modded.criticalMutationPriorKills} prior kills · +{fmt(activeMetrics.modded.criticalMutationBonus * 100, 0)}% Critical Chance and Critical Damage, capped at +300% each. Stack changes are not simulated.</div>
+                                                                            <div className="sm:col-span-2"><span className="text-[color:var(--wf-text-dim)]">Critical Mutation Burst snapshot:</span> {activeMetrics.modded.criticalMutationPriorKills} prior kills · +{fmt(activeMetrics.modded.criticalMutationBonus * 100, 0)}% Critical Chance and Critical Damage, capped at +300% each. Stack changes are not simulated.</div>
                                                                         )}
-                                                                        <div><span className="text-slate-500">{activeAttackDpsUnavailable ? "Reference per-attack damage:" : "Selected-state direct/attack:"}</span> {fmt(activeMetrics?.modded.averageShotDamage ?? 0)} {activeAttackDpsUnavailable ? "mean damage, not scored" : "mean damage before target pools"}</div>
+                                                                        <div><span className="text-[color:var(--wf-text-dim)]">{activeAttackDpsUnavailable ? "Reference per-attack damage:" : "Selected-state direct/attack:"}</span> {fmt(activeMetrics?.modded.averageShotDamage ?? 0)} {activeAttackDpsUnavailable ? "mean damage, not scored" : "mean damage before target pools"}</div>
                                                                         {activeTargetAttackDamage && (
                                                                             <div className="sm:col-span-2">
-                                                                                <span className="text-slate-500">Selected-state damage to initial pools:</span>{" "}
+                                                                                <span className="text-[color:var(--wf-text-dim)]">Selected-state damage to initial pools:</span>{" "}
                                                                                 {fmt(activeTargetAttackDamage.totalDamage)} capped mean damage/attack · {activeTargetAttackDamage.activePool}{" "}
                                                                                 (Overguard {fmt(activeTargetAttackDamage.damageByPool.overguard)}, Shields {fmt(activeTargetAttackDamage.damageByPool.shields)}, Health {fmt(activeTargetAttackDamage.damageByPool.health)})
                                                                             </div>
                                                                         )}
                                                                         {activeTargetAttackSequence && (
                                                                             <div className="sm:col-span-2">
-                                                                                <span className="text-slate-500">{hasBurstOnlyConditionalAssumption(conditionalState) ? "Finite direct-hit-only sequence (Burst-only assumptions excluded):" : "Selected-state direct-hit-only sequence:"}</span>{" "}
+                                                                                <span className="text-[color:var(--wf-text-dim)]">{hasBurstOnlyConditionalAssumption(conditionalState) ? "Finite direct-hit-only sequence (Burst-only assumptions excluded):" : "Selected-state direct-hit-only sequence:"}</span>{" "}
                                                                                 {activeTargetAttackSequence.attacksToKill === null
                                                                                     ? activeTargetAttackSequence.attackCountLimitReached
                                                                                         ? "not defeated within one full Incarnon magazine"
@@ -566,7 +566,7 @@ export function ModBuilderSidebarSection({
                                                                         )}
                                                                         {activeTargetEncounter && (
                                                                             <div className="sm:col-span-2">
-                                                                                <span className="text-slate-500">Expected finite encounter:</span>{" "}
+                                                                                <span className="text-[color:var(--wf-text-dim)]">Expected finite encounter:</span>{" "}
                                                                                 {activeTargetEncounter.timeToKillSeconds === null
                                                                                     ? activeTargetEncounter.simulationAttackLimitReached
                                                                                         ? "simulation attack limit reached after " + fmt(activeTargetEncounter.evaluatedDurationSeconds, 1) + "s / " + fmt(activeTargetEncounter.attacks, 0) + " " + activeAttackEventLabel
@@ -582,18 +582,18 @@ export function ModBuilderSidebarSection({
                                                                         )}
                                                                         {activeTargetEncounter && activeTargetEncounter.blastCollateralEnemyCount > 0 && (
                                                                             <div className="sm:col-span-2">
-                                                                                <span className="text-slate-500">Blast radial collateral:</span>{" "}
+                                                                                <span className="text-[color:var(--wf-text-dim)]">Blast radial collateral:</span>{" "}
                                                                                 {fmt(activeTargetEncounter.blastCollateralDamageByPool.health + activeTargetEncounter.blastCollateralDamageByPool.shields + activeTargetEncounter.blastCollateralDamageByPool.overguard)} aggregate damage across {activeTargetEncounter.blastCollateralEnemyCount} configured nearby target{activeTargetEncounter.blastCollateralEnemyCount === 1 ? "" : "s"}. This is reported separately and does not change the primary target's TTK.
                                                                             </div>
                                                                         )}
                                                                         {activeTargetEncounter && activeTargetEncounter.electricGasCollateralEnemyCount > 0 && (
                                                                             <div className="sm:col-span-2">
-                                                                                <span className="text-slate-500">Electricity/Gas collateral:</span>{" "}
+                                                                                <span className="text-[color:var(--wf-text-dim)]">Electricity/Gas collateral:</span>{" "}
                                                                                 {fmt(activeTargetEncounter.electricGasCollateralDamageByPool.health + activeTargetEncounter.electricGasCollateralDamageByPool.shields + activeTargetEncounter.electricGasCollateralDamageByPool.overguard)} aggregate scheduled tick damage across {activeTargetEncounter.electricGasCollateralEnemyCount} configured nearby target{activeTargetEncounter.electricGasCollateralEnemyCount === 1 ? "" : "s"}. Gas ticks continue after the primary target dies; collateral does not change its TTK.
                                                                             </div>
                                                                         )}
                                                                         {activeTargetEncounter && (
-                                                                            <div className="sm:col-span-2"><span className="text-slate-500">Expected status applications in encounter:</span> {activeEncounterStatusSummary}</div>
+                                                                            <div className="sm:col-span-2"><span className="text-[color:var(--wf-text-dim)]">Expected status applications in encounter:</span> {activeEncounterStatusSummary}</div>
                                                                         )}
                                                                         {activeBuildHasTennokai && tennokaiTimeline && (
                                                                             <div className="sm:col-span-2 rounded-md border border-violet-900/50 bg-violet-950/10 p-2">
@@ -603,7 +603,7 @@ export function ModBuilderSidebarSection({
                                                                                         <p className="mt-1">
                                                                                             {tennokaiRegularHitsBetweenHeavy} Normal Attack hit(s) before each {activeCalcWeapon?.attacks.find((attack) => attack.name === "Heavy Attack") ? "Heavy Attack" : "Heavy Slam"} · {tennokaiBlockedHitsBetweenHeavy} successful block(s) per cycle · {fmt(tennokaiTimeline.expectedTennokaiHeavyAttackShare * 100, 1)}% expected Tennokai rate · {fmt(tennokaiTimeline.expectedDamagePerSecondBeforeTargetDefenses)} pre-defense direct + Bleed DPS · {fmt(tennokaiTimeline.expectedDamagePerSecondAfterTargetDefenses ?? 0)} applied target DPS.
                                                                                         </p>
-                                                                                        <p className="mt-1 text-[10px] leading-relaxed text-slate-300">
+                                                                                        <p className="mt-1 text-[10px] leading-relaxed text-[color:var(--wf-text)]">
                                                                                             {fmt(tennokaiTimeline.expectedSlashApplications, 2)} expected Slash applications · {fmt(tennokaiTimeline.expectedBleedTicks, 2)} expected Bleed ticks · {fmt(tennokaiTimeline.expectedBleedDamageAfterTargetDefenses)} Bleed damage applied
                                                                                             {activeBuildEffects.some((effect) => (effect?.relentlessCombinationSlashComboChance ?? 0) > 0)
                                                                                                 ? ` · ${fmt(tennokaiTimeline.expectedRelentlessComboPoints, 2)} expected Relentless combo points (${fmt(tennokaiTimeline.expectedRelentlessComboPointsFromSlashApplications, 2)} from applications + ${fmt(tennokaiTimeline.expectedRelentlessComboPointsFromBleedTicks, 2)} from Bleed ticks)`
@@ -614,14 +614,14 @@ export function ModBuilderSidebarSection({
                                                                                                 : ""}
                                                                                         </p>
                                                                                         {tennokaiTimeline.notes.length > 0 && (
-                                                                                            <p className="mt-1 text-[10px] leading-relaxed text-slate-400">{tennokaiTimeline.notes.join(" ")}</p>
+                                                                                            <p className="mt-1 text-[10px] leading-relaxed text-[color:var(--wf-text-muted)]">{tennokaiTimeline.notes.join(" ")}</p>
                                                                                         )}
                                                                                     </>
                                                                                 ) : tennokaiTimeline.limitation}
                                                                             </div>
                                                                         )}
-                                                                        <div><span className="text-slate-500">{activeMetrics.modded.attachedAttackDamageSequence ? "Direct attack burst / sustained:" : "Burst / sustained:"}</span> {activeAttackDpsUnavailable ? "Unavailable" : `${fmt(activeMetrics.burstDPS)} / ${activeSustainedDpsUnavailable ? "Unavailable" : fmt(finiteMetrics?.sustainedDPS ?? activeMetrics.sustainedDPS)} DPS before target pools`}</div>
-                                                                        <div><span className="text-slate-500">DoT:</span> {activeSustainedDpsUnavailable
+                                                                        <div><span className="text-[color:var(--wf-text-dim)]">{activeMetrics.modded.attachedAttackDamageSequence ? "Direct attack burst / sustained:" : "Burst / sustained:"}</span> {activeAttackDpsUnavailable ? "Unavailable" : `${fmt(activeMetrics.burstDPS)} / ${activeSustainedDpsUnavailable ? "Unavailable" : fmt(finiteMetrics?.sustainedDPS ?? activeMetrics.sustainedDPS)} DPS before target pools`}</div>
+                                                                        <div><span className="text-[color:var(--wf-text-dim)]">DoT:</span> {activeSustainedDpsUnavailable
                                                                             ? activeOverpressuredRoundsSelected && activeCalcWeapon?.selectedAttackName === "Buckshot"
                                                                                 ? "Unavailable: kill and attack history not modeled"
                                                                                 : activeSentientIncisionUnsupportedTarget
@@ -630,10 +630,10 @@ export function ModBuilderSidebarSection({
                                                                                     ? "Unavailable: adaptive element changes when Overguard breaks"
                                                                                 : "Unavailable for this attack model"
                                                                             : `${fmt(finiteMetrics?.modded.dotDps ?? activeMetrics.modded.dotDps)} DPS steady-state estimate`}</div>
-                                                                        <div className="sm:col-span-2"><span className="text-slate-500">Proc mix after immunity:</span> {activeProcMixLabel}</div>
+                                                                        <div className="sm:col-span-2"><span className="text-[color:var(--wf-text-dim)]">Proc mix after immunity:</span> {activeProcMixLabel}</div>
                                                                         {activeSentientIncisionSelected && (
                                                                             <div className="sm:col-span-2">
-                                                                                <span className="text-slate-500">Sentient Incision:</span>{" "}
+                                                                                <span className="text-[color:var(--wf-text-dim)]">Sentient Incision:</span>{" "}
                                                                                 {activeCalcWeapon?.selectedAttackUsesSlamDamageBonus === true
                                                                                     ? "Slam attacks receive no augment bonus."
                                                                                     : activeSentientIncisionUnsupportedTarget
@@ -645,23 +645,23 @@ export function ModBuilderSidebarSection({
                                                                         )}
                                                                     </>
                                                                 )}
-                                                                <div className="sm:col-span-2"><span className="text-slate-500">Modeled pools:</span> Health {fmt(activeTargetAssumptions.health, 0)} ({fmt(activeTargetAssumptions.healthShare * 100, 1)}%) · Shields {fmt(activeTargetAssumptions.shields, 0)} ({fmt(activeTargetAssumptions.shieldShare * 100, 1)}%) · Overguard {fmt(activeTargetAssumptions.overguard, 0)} ({fmt(activeTargetAssumptions.overguardShare * 100, 1)}%) · Armor {fmt(activeTargetAssumptions.armor, 0)} · Total {fmt(activeTargetAssumptions.effectiveHealth, 0)}</div>
-                                                                <div className="sm:col-span-2"><span className="text-slate-500">Status immunities:</span> {activeTargetAssumptions.statusImmuneTypes.map((type) => `${type[0].toUpperCase()}${type.slice(1)}`).join(", ") || "None"} · Stack caps {Object.entries(activeTargetAssumptions.statusStackCaps).map(([type, cap]) => `${type} ${cap}`).join(", ") || "standard"} · Toxin shield bypass {activeTargetAssumptions.toxinBypassesShields ? "enabled" : "disabled"} · {activeTargetAssumptions.grouped ? "grouped target estimate" : "single target estimate"}{activeTargetAssumptions.crowdControlImmune ? " · CC immune" : ""}</div>
+                                                                <div className="sm:col-span-2"><span className="text-[color:var(--wf-text-dim)]">Modeled pools:</span> Health {fmt(activeTargetAssumptions.health, 0)} ({fmt(activeTargetAssumptions.healthShare * 100, 1)}%) · Shields {fmt(activeTargetAssumptions.shields, 0)} ({fmt(activeTargetAssumptions.shieldShare * 100, 1)}%) · Overguard {fmt(activeTargetAssumptions.overguard, 0)} ({fmt(activeTargetAssumptions.overguardShare * 100, 1)}%) · Armor {fmt(activeTargetAssumptions.armor, 0)} · Total {fmt(activeTargetAssumptions.effectiveHealth, 0)}</div>
+                                                                <div className="sm:col-span-2"><span className="text-[color:var(--wf-text-dim)]">Status immunities:</span> {activeTargetAssumptions.statusImmuneTypes.map((type) => `${type[0].toUpperCase()}${type.slice(1)}`).join(", ") || "None"} · Stack caps {Object.entries(activeTargetAssumptions.statusStackCaps).map(([type, cap]) => `${type} ${cap}`).join(", ") || "standard"} · Toxin shield bypass {activeTargetAssumptions.toxinBypassesShields ? "enabled" : "disabled"} · {activeTargetAssumptions.grouped ? "grouped target estimate" : "single target estimate"}{activeTargetAssumptions.crowdControlImmune ? " · CC immune" : ""}</div>
                                                             </div>
-                                                            <p className="text-[10px] text-slate-500">The selected-state one-hit estimate uses minimum attack-ramp damage when the selected weapon has a ramp. The direct-hit sequence starts cold and advances its ramp per attack; for selected heavy attacks it also applies combo consumption, supported Heavy Attack Efficiency, and 40 points/s Initial Combo recovery. It does not model attack-generated combo, Tennokai, stance sequences, or heavy-attack wind-up. The finite encounter keeps the starting combo tier, starts with no weapon-generated status stacks, and advances supported timed damage stacks such as Overwhelming Attrition as qualifying attack groups occur. It processes expected attacks and scheduled DoT ticks in event order, updating Heat/Corrosive armor strip, Viral/Magnetic/Cold/Puncture/Tau state and proc eligibility as target pools deplete. Condition Overload uses weapon statuses active before each hit plus the user-entered external-status count. Fractional proc applications remain mean-field estimates; the selected 0.1 s enemy Shield Gate applies to direct hits while status ticks ignore it, and shield regeneration, attenuation, projectile travel, neighbor status histories, chain geometry, Gas radius growth, and melee stance hit timing remain unsupported.</p>
+                                                            <p className="text-[10px] text-[color:var(--wf-text-dim)]">The selected-state one-hit estimate uses minimum attack-ramp damage when the selected weapon has a ramp. The direct-hit sequence starts cold and advances its ramp per attack; for selected heavy attacks it also applies combo consumption, supported Heavy Attack Efficiency, and 40 points/s Initial Combo recovery. It does not model attack-generated combo, Tennokai, stance sequences, or heavy-attack wind-up. The finite encounter keeps the starting combo tier, starts with no weapon-generated status stacks, and advances supported timed damage stacks such as Overwhelming Attrition as qualifying attack groups occur. It processes expected attacks and scheduled DoT ticks in event order, updating Heat/Corrosive armor strip, Viral/Magnetic/Cold/Puncture/Tau state and proc eligibility as target pools deplete. Condition Overload uses weapon statuses active before each hit plus the user-entered external-status count. Fractional proc applications remain mean-field estimates; the selected 0.1 s enemy Shield Gate applies to direct hits while status ticks ignore it, and shield regeneration, attenuation, projectile travel, neighbor status histories, chain geometry, Gas radius growth, and melee stance hit timing remain unsupported.</p>
                                                         </div>
                                                         {displayedReasoning ? (
                                                             <>
                                                                 <div className="rounded-lg border border-sky-900/50 bg-sky-950/20 px-3 py-2.5 space-y-1">
                                                                     <div className="text-[10px] uppercase tracking-wide text-sky-300">Why this build won in the selected model</div>
-                                                                    <p className="text-[11px] text-slate-300">{displayedReasoning.summary}</p>
-                                                                    <p className="text-[10px] text-slate-400">{displayedReasoning.winningEdge}</p>
-                                                                    <p className="text-[10px] text-slate-500">{displayedReasoning.comparisonNote}</p>
+                                                                    <p className="text-[11px] text-[color:var(--wf-text)]">{displayedReasoning.summary}</p>
+                                                                    <p className="text-[10px] text-[color:var(--wf-text-muted)]">{displayedReasoning.winningEdge}</p>
+                                                                    <p className="text-[10px] text-[color:var(--wf-text-dim)]">{displayedReasoning.comparisonNote}</p>
                                                                 </div>
                                                                 {displayedReasoning.buildHighlights.length > 0 && (
-                                                                    <div className="rounded-lg border border-slate-800/60 bg-slate-900/30 px-3 py-2.5">
-                                                                        <div className="mb-1 text-[10px] uppercase tracking-wide text-slate-400">Calculated build details</div>
-                                                                        <ul className="space-y-1 text-[10px] text-slate-300">
+                                                                    <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-2.5">
+                                                                        <div className="mb-1 text-[10px] uppercase tracking-wide text-[color:var(--wf-text-muted)]">Calculated build details</div>
+                                                                        <ul className="space-y-1 text-[10px] text-[color:var(--wf-text)]">
                                                                             {displayedReasoning.buildHighlights.map((highlight, index) => (
                                                                                 <li key={index}>{highlight}</li>
                                                                             ))}
@@ -678,14 +678,14 @@ export function ModBuilderSidebarSection({
                                                                                     : `${displayedReasoning.arcaneStep.delta >= 0 ? "+" : ""}${displayedReasoning.arcaneStep.pctGain.toFixed(1)}%`}
                                                                             </span>
                                                                         </div>
-                                                                        <p className="mt-1 text-[10px] text-slate-500">{displayedReasoning.arcaneStep.why} This is a separate leave-one-out score change; it overlaps with mod synergies.</p>
+                                                                        <p className="mt-1 text-[10px] text-[color:var(--wf-text-dim)]">{displayedReasoning.arcaneStep.why} This is a separate leave-one-out score change; it overlaps with mod synergies.</p>
                                                                     </div>
                                                                 )}
                                                                 <div className="space-y-1.5">
                                                                     {displayedReasoning.steps.map((step, i) => (
-                                                                        <div key={i} className="rounded-lg bg-slate-900/50 border border-slate-800/50 px-3 py-2">
+                                                                        <div key={i} className="rounded-lg bg-[color:var(--wf-surface-1)] border border-[color:var(--wf-border-subtle)] px-3 py-2">
                                                                             <div className="flex items-center justify-between gap-2">
-                                                                                <span className="text-xs font-semibold text-slate-200">{step.modName}</span>
+                                                                                <span className="text-xs font-semibold text-[color:var(--wf-text)]">{step.modName}</span>
                                                                                 <span className={`text-[10px] font-mono shrink-0 ${step.delta >= 0 ? "text-green-400" : "text-rose-400"}`}>
                                                                                     {step.requiredForObjective
                                                                                         ? "Required"
@@ -694,7 +694,7 @@ export function ModBuilderSidebarSection({
                                                                                             : `${step.delta >= 0 ? "+" : ""}${step.pctGain.toFixed(1)}%`}
                                                                                 </span>
                                                                             </div>
-                                                                            <p className="mt-1 text-[10px] text-slate-500">{step.why}</p>
+                                                                            <p className="mt-1 text-[10px] text-[color:var(--wf-text-dim)]">{step.why}</p>
                                                                         </div>
                                                                     ))}
                                                                 </div>
@@ -704,7 +704,7 @@ export function ModBuilderSidebarSection({
                                                                 Planner assumptions changed since this build was optimized. Run the optimizer again to refresh its score and explanation.
                                                             </div>
                                                         ) : (
-                                                            <div className="rounded-lg border border-slate-800/60 bg-slate-900/30 px-3 py-3 text-[11px] text-slate-500">
+                                                            <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-3 text-[11px] text-[color:var(--wf-text-dim)]">
                                                                 Run the optimizer to generate or refresh build reasoning for the current settings.
                                                             </div>
                                                         )}
@@ -767,7 +767,7 @@ export function ModBuilderAdvancedAnalysisSection({
 }: ModBuilderAdvancedAnalysisProps) {
     return (
                             <div>
-                                <div className="rounded-2xl border border-slate-800 bg-slate-950/40 p-4">
+                                <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] p-4">
                                     <div className="text-sm font-semibold mb-3">Advanced Analysis</div>
                                     {(() => {
                                 if (!weapon) return null;
@@ -1022,10 +1022,10 @@ export function ModBuilderAdvancedAnalysisSection({
                                     ) => {
                                         if (!items.length) return null;
                                         return (
-                                            <div className="pt-2 border-t border-slate-800/50">
-                                                <div className="text-[10px] text-slate-500 uppercase tracking-wide mb-1.5">
+                                            <div className="pt-2 border-t border-[color:var(--wf-border-subtle)]">
+                                                <div className="text-[10px] text-[color:var(--wf-text-dim)] uppercase tracking-wide mb-1.5">
                                                     {title}
-                                                    {subtitle ? <span className="normal-case font-normal text-slate-600 ml-1">{subtitle}</span> : null}
+                                                    {subtitle ? <span className="normal-case font-normal text-[color:var(--wf-text-disabled)] ml-1">{subtitle}</span> : null}
                                                 </div>
                                                 <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2">
                                                     {items.map((item) => (
@@ -1045,10 +1045,10 @@ export function ModBuilderAdvancedAnalysisSection({
                                     };
 
                                     return (
-                                        <div key={atkIdx} className={weapon.attacks.length > 1 ? "border border-slate-800/60 rounded-xl p-3 space-y-3" : "space-y-3"}>
+                                        <div key={atkIdx} className={weapon.attacks.length > 1 ? "border border-[color:var(--wf-border-subtle)] rounded-xl p-3 space-y-3" : "space-y-3"}>
                                             {label && (
                                                 <div className="flex items-center gap-2">
-                                                    <span className="text-xs font-semibold text-slate-300">{label}</span>
+                                                    <span className="text-xs font-semibold text-[color:var(--wf-text)]">{label}</span>
                                                 {stats.chargeTimeSeconds !== null ? (
                                                     <span className="text-[9px] px-1.5 py-0.5 rounded border border-blue-700/40 bg-blue-950/30 text-blue-400">
                                                         {stats.chargeTimeSeconds.toFixed(2)}s charge
@@ -1069,10 +1069,10 @@ export function ModBuilderAdvancedAnalysisSection({
                                                 if (!rows.length) return null;
                                                 const total = rows.reduce((s, r) => s + r.v, 0);
                                                 return (
-                                                    <div className="pt-2 border-t border-slate-800/50">
-                                                        <div className="text-[10px] text-slate-500 uppercase tracking-wide mb-1.5">
+                                                    <div className="pt-2 border-t border-[color:var(--wf-border-subtle)]">
+                                                        <div className="text-[10px] text-[color:var(--wf-text-dim)] uppercase tracking-wide mb-1.5">
                                                             {attackDpsUnavailable ? "Reference Damage Types" : "Damage Types"}
-                                                            <span className="normal-case font-normal text-slate-600 ml-1">(hover for status effect)</span>
+                                                            <span className="normal-case font-normal text-[color:var(--wf-text-disabled)] ml-1">(hover for status effect)</span>
                                                         </div>
                                                         <div className="flex flex-wrap gap-1.5">
                                                             {rows.map(e => (
@@ -1083,7 +1083,7 @@ export function ModBuilderAdvancedAnalysisSection({
                                                                     icon={DAMAGE_TYPE_ICON[e.k]} />
                                                             ))}
                                                         </div>
-                                                        <div className="text-[9px] text-slate-600 mt-1.5">
+                                                        <div className="text-[9px] text-[color:var(--wf-text-disabled)] mt-1.5">
                                                             Proc distribution uses the modded damage mix. Hover each type to see its status effect.
                                                         </div>
                                                         {attackSentientIncisionOverguardTimelineLimit && (
@@ -1179,9 +1179,9 @@ export function ModBuilderAdvancedAnalysisSection({
                                                         : `${fmt(stats.critChance * 100, 1)}% crit — guaranteed yellow crits (${fmt((stats.critChance - 1) * 100, 0)}% orange per ${damageUnit})`}
                                                 </div>
                                             )}
-                                            <div className="text-[10px] text-slate-600">
-                                                Average crit tier: <span className="font-mono text-slate-300">{stats.averageCritTier.toFixed(2)}x</span>{" "}
-                                                <span className="text-slate-500">expected crit level per {damageUnit}</span>
+                                            <div className="text-[10px] text-[color:var(--wf-text-disabled)]">
+                                                Average crit tier: <span className="font-mono text-[color:var(--wf-text)]">{stats.averageCritTier.toFixed(2)}x</span>{" "}
+                                                <span className="text-[color:var(--wf-text-dim)]">expected crit level per {damageUnit}</span>
                                             </div>
                                         </div>
                                     );
@@ -1208,14 +1208,14 @@ export function ModBuilderAdvancedAnalysisSection({
                                             </div>
                                             {hasMultipleAttacks && (
                                                 <div className="flex items-center gap-1.5 flex-wrap">
-                                                    <span className="text-[10px] text-slate-500 uppercase tracking-wide">Optimize for</span>
+                                                    <span className="text-[10px] text-[color:var(--wf-text-dim)] uppercase tracking-wide">Optimize for</span>
                                                     {weapon.attacks.map((atk, i) => (
                                                         <button key={i}
                                                             onClick={() => setSelectedAttackIdx(i)}
                                                             className={["rounded-full px-2.5 py-0.5 text-xs border transition-colors",
                                                                 selectedAttackIdx === i
-                                                                    ? "bg-slate-100 text-slate-900 border-slate-100"
-                                                                    : "border-slate-700 text-slate-400 hover:border-slate-500"].join(" ")}>
+                                                                    ? "bg-[color:var(--wf-text-strong)] text-[color:var(--wf-bg-app)] border-[color:var(--wf-text-strong)]"
+                                                                    : "border-[color:var(--wf-border-strong)] text-[color:var(--wf-text-muted)] hover:border-[color:var(--wf-border-strong)]"].join(" ")}>
                                                             {atk.name}
                                                         </button>
                                                     ))}
@@ -1301,7 +1301,7 @@ export function ModBuilderIncarnonModal({
                                                                 "group relative overflow-hidden rounded-[1.6rem] border p-5 text-left transition-all duration-200",
                                                                 selected
                                                                     ? "border-cyan-300/70 bg-cyan-400/10 shadow-[0_0_0_1px_rgba(34,211,238,0.12),0_0_36px_rgba(34,211,238,0.18),inset_0_0_24px_rgba(34,211,238,0.14)]"
-                                                                    : "border-slate-800/90 bg-slate-950/55 hover:border-cyan-300/35 hover:bg-slate-900/80",
+                                                                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] hover:border-cyan-300/35 hover:bg-[color:var(--wf-surface-1)]",
                                                             ].join(" ")}
                                                         >
                                                             <div className="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-cyan-200/50 to-transparent opacity-80" />
@@ -1323,7 +1323,7 @@ export function ModBuilderIncarnonModal({
                                                             </div>
                                                             <div className="mt-5 space-y-2">
                                                                 {option.descriptionLines.map((line, lineIndex) => (
-                                                                    <div key={`${option.id}-line-${lineIndex}`} className="text-sm leading-6 text-slate-200/92">
+                                                                    <div key={`${option.id}-line-${lineIndex}`} className="text-sm leading-6 text-[color:var(--wf-text)]/92">
                                                                         {line}
                                                                     </div>
                                                                 ))}
@@ -1349,7 +1349,7 @@ export function ModBuilderIncarnonModal({
                                             </div>
 
                                             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-cyan-400/10 pt-5">
-                                                <div className="text-xs uppercase tracking-[0.22em] text-slate-500">
+                                                <div className="text-xs uppercase tracking-[0.22em] text-[color:var(--wf-text-dim)]">
                                                     {buildCfg.incarnonSelectedOptionsByTier[activeIncarnonTier.tier]
                                                         ? "Current tier is active"
                                                         : "Tier is currently inactive"}
@@ -1421,10 +1421,10 @@ export function ModBuilderMathModal({
                                                     <h3 id="mod-builder-math-title" className="mt-2 text-2xl font-semibold text-[color:var(--wf-text-strong)] sm:text-[2rem]">
                                                         Full calculation trace
                                                     </h3>
-                                                    <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-300/80">
+                                                    <p className="mt-2 max-w-3xl text-sm leading-6 text-[color:var(--wf-text)]/80">
                                                         This window shows the calculator inputs, intermediate values, and final outputs for the current build.
                                                     </p>
-                                                    <p className="mt-2 text-xs text-slate-400">Rules reviewed {DAMAGE_RULESET.lastVerified}; calculation and encounter-model limits are documented.</p>
+                                                    <p className="mt-2 text-xs text-[color:var(--wf-text-muted)]">Rules reviewed {DAMAGE_RULESET.lastVerified}; calculation and encounter-model limits are documented.</p>
                                                 </div>
                                                 <button
                                                     type="button"
@@ -1447,13 +1447,13 @@ export function ModBuilderMathModal({
                                             {displayedMath ? (
                                                 <div className="mt-8 grid gap-4 lg:grid-cols-2">
                                                     {displayedMath.sections.map((section) => (
-                                                        <div key={section.title} className="overflow-hidden rounded-[1.5rem] border border-slate-800/90 bg-slate-950/55">
+                                                        <div key={section.title} className="overflow-hidden rounded-[1.5rem] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)]">
                                                             <div className="border-b border-cyan-400/10 bg-cyan-400/5 px-5 py-4">
                                                                 <div className="text-[10px] uppercase tracking-[0.32em] text-[color:var(--wf-info)]">{section.title}</div>
                                                             </div>
                                                             <div className="space-y-2 px-5 py-4">
                                                                 {section.lines.map((line, idx) => (
-                                                                    <div key={idx} className="rounded-xl border border-slate-800/70 bg-slate-950/50 px-3 py-2 text-[11px] leading-5 text-slate-300 break-words">
+                                                                    <div key={idx} className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-[11px] leading-5 text-[color:var(--wf-text)] break-words">
                                                                         <span className="font-mono">{line}</span>
                                                                     </div>
                                                                 ))}
@@ -1462,7 +1462,7 @@ export function ModBuilderMathModal({
                                                     ))}
                                                 </div>
                                             ) : (
-                                                <div className="mt-8 rounded-[1.5rem] border border-slate-800/90 bg-slate-950/55 px-5 py-5 text-sm text-slate-400">
+                                                <div className="mt-8 rounded-[1.5rem] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-5 py-5 text-sm text-[color:var(--wf-text-muted)]">
                                                     No math snapshot is available yet for this build state.
                                                 </div>
                                             )}

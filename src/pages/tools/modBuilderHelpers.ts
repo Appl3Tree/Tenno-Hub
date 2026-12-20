@@ -87,7 +87,7 @@ for (const [p, url] of Object.entries(_polImgs)) {
 export function PolarityIcon({ polarity, className = "w-4 h-4" }: { polarity: string; className?: string }) {
     const src = POL_IMG[POL_FILE[polarity] ?? ""] ?? null;
     if (!src) {
-        return createElement("span", { className: "text-slate-600 text-[10px]" }, "○");
+        return createElement("span", { className: "text-[color:var(--wf-text-disabled)] text-[10px]" }, "○");
     }
     return createElement("img", {
         src,

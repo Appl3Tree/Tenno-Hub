@@ -12,7 +12,6 @@ import { useEffect, useMemo, useState, useCallback } from "react";
 import type { ReactNode } from "react";
 import type { PlanetId, StarChartNode, StarChartPlanet } from "../domain/models/starChart";
 import { STAR_CHART_DATA } from "../domain/catalog/starChart";
-import { PR } from "../domain/ids/prereqIds";
 import { useTrackerStore } from "../store/store";
 import {
     EMPTY_NODE_COMPLETED,
@@ -30,7 +29,7 @@ import { getPendingStarChartNodeId } from "../store/starChartNav";
 import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
 import { buildDropMetaLookup } from "./starChart/dropMetaLookup";
 import type { DropMetaLookup } from "./starChart/dropMetaLookup";
-import { canAccessDuviriStarChart, canAccessTauStarChart, hasTauProloguePrerequisites } from "./starChart/starChartAccess";
+import { canAccessDuviriStarChart, canAccessTauStarChart } from "./starChart/starChartAccess";
 import StarChartMap from "./starChart/StarChartMap";
 import { StarChartListView } from "./starChart/StarChartListView";
 import { StarChartProximaView } from "./starChart/StarChartProximaView";
@@ -53,11 +52,8 @@ export default function StarChart() {
         () => deriveCompletedMap(baseCompletedPrereqs, [], null, nodeCompleted),
         [baseCompletedPrereqs, nodeCompleted],
     );
-    const tauQuestMarkedComplete = baseCompletedPrereqs[PR.TAU_QUEST] === true;
     const canViewDuviri = canAccessDuviriStarChart(completedPrereqs, spoilerProtection);
     const canViewTau = canAccessTauStarChart(completedPrereqs, spoilerProtection);
-    const tauPrologueComplete = hasTauProloguePrerequisites(completedPrereqs);
-    const setPrereqCompleted = useTrackerStore((s) => s.setPrereqCompleted);
 
     const [selectedPlanetId, setSelectedPlanetId] = useState<PlanetId | null>(null);
     const [selectedGroupKey, setSelectedGroupKey] = useState<string | null>(null);
@@ -247,6 +243,7 @@ export default function StarChart() {
         selectedMissionNode,
         selectedGroupBaseNodeId: selectedGroup?.baseNodeId ?? null,
         steelPathMode,
+        setSteelPathMode,
         setMainMapMode,
         dropMetaLookup,
     };
@@ -363,83 +360,26 @@ export default function StarChart() {
                             </WorkspaceSegmentedButton>
                         </WorkspaceSegmented>
 
-                        {canViewTau && visibleMapMode !== "tau" && (
-                            <WorkspaceAction
-                                className="rounded-lg border-slate-700 bg-slate-950/20 px-3 py-2 text-sm font-semibold text-slate-100 hover:bg-slate-900/40"
-                                title="Open the Tau System star chart"
-                                onClick={() => {
-                                    setMainMapMode("tau");
-                                    setViewMode("map");
-                                }}
-                            >
-                                Open Tau Map
-                            </WorkspaceAction>
+                        {!canViewTau && visibleMapMode === "normal" && (
+                            <span className="max-w-xs text-xs text-[color:var(--wf-text-muted)]">
+                                Tau System is locked until its prologue is complete. <a className="underline underline-offset-2 hover:text-[color:var(--wf-text-strong)]" href="#/prereqs">View Prerequisites</a>
+                            </span>
                         )}
 
-                        <div className="flex max-w-full flex-col gap-1 rounded-xl border border-slate-700 bg-slate-950/30 px-3 py-2 sm:max-w-64">
-                            <label className="flex items-center gap-2 text-sm font-medium text-slate-200">
-                                <input
-                                    type="checkbox"
-                                    aria-label="Tau quest complete"
-                                    checked={tauQuestMarkedComplete}
-                                    disabled={!tauPrologueComplete && !tauQuestMarkedComplete}
-                                    title={tauPrologueComplete
-                                        ? "Mark the Tau quest complete to reveal its star chart."
-                                        : "Complete and mark Lua, Vessel, and Eris Mortem first."}
-                                    onChange={(event) => {
-                                        const complete = event.currentTarget.checked;
-                                        if (complete && !tauPrologueComplete) return;
-                                        setPrereqCompleted(PR.TAU_QUEST, complete);
-                                        if (complete) {
-                                            setMainMapMode("tau");
-                                            setViewMode("map");
-                                        } else {
-                                            setMainMapMode("normal");
-                                        }
-                                    }}
-                                    className="h-4 w-4 accent-teal-500 disabled:cursor-not-allowed"
-                                />
-                                Tau quest complete
-                            </label>
-                            {!canViewTau && (
-                                <span className="text-xs text-slate-400">
-                                    {tauQuestMarkedComplete
-                                        ? "Tau stays hidden until Lua, Vessel, and Eris Mortem are marked complete."
-                                        : tauPrologueComplete
-                                            ? "Mark the Tau quest complete to reveal its chart data."
-                                            : "Complete Lua, Vessel, and Eris Mortem in Prerequisites to enable this control."}
-                                </span>
-                            )}
-                        </div>
-
-                        {/* Steel Path toggle — visible in normal map and list modes */}
-                        {(viewMode === "list" || visibleMapMode === "normal" || visibleMapMode === "tau") && (
-                            <WorkspaceAction
-                                className={[
-                                    "rounded-lg px-3 py-2 text-sm font-semibold transition-colors",
-                                    steelPathMode
-                                        ? "border-amber-500/70 bg-amber-950/60 text-amber-300 hover:bg-amber-900/80"
-                                        : "border-slate-700 bg-slate-950/20 text-slate-400 hover:bg-slate-900/40 hover:text-slate-200"
-                                ].join(" ")}
-                                title={steelPathMode ? "Tracking Steel Path completions — click to switch to Normal" : "Tracking Normal completions — click to switch to Steel Path"}
-                                onClick={() => setSteelPathMode((v) => !v)}
-                            >
-                                {steelPathMode ? "Steel Path" : "Normal"}
-                            </WorkspaceAction>
+                        {/* Map controls live on the canvas, matching Navigation. Keep a compact mode toggle for List view. */}
+                        {viewMode === "list" && (
+                            <WorkspaceSegmented>
+                                <WorkspaceSegmentedButton active={!steelPathMode} onClick={() => setSteelPathMode(false)}>Normal</WorkspaceSegmentedButton>
+                                <WorkspaceSegmentedButton active={steelPathMode} onClick={() => setSteelPathMode(true)}>Steel Path</WorkspaceSegmentedButton>
+                            </WorkspaceSegmented>
                         )}
 
                         {viewMode === "map" && visibleMapMode === "normal" && (
                             <>
-                                <WorkspaceAction
-                                    className="rounded-lg border-slate-700 bg-slate-950/20 px-3 py-2 text-sm font-semibold text-slate-100 hover:bg-slate-900/40"
-                                    onClick={() => setIsOpen(true)}
-                                >
+                                <WorkspaceAction variant="primary" onClick={() => setIsOpen(true)}>
                                     Open Map
                                 </WorkspaceAction>
-                                <WorkspaceAction
-                                    className="rounded-lg border-slate-700 bg-slate-950/20 px-3 py-2 text-sm font-semibold text-slate-100 hover:bg-slate-900/40"
-                                    onClick={resetView}
-                                >
+                                <WorkspaceAction onClick={resetView}>
                                     Reset View
                                 </WorkspaceAction>
                             </>

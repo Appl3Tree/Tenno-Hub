@@ -58,18 +58,18 @@ export function PolarityPicker({ value, onChange }: { value: string; onChange: (
     return (
         <div className="relative" ref={ref}>
             <button onClick={() => setOpen(v => !v)}
-                className="flex items-center justify-center w-6 h-6 rounded border border-slate-700/60 hover:border-slate-500 transition-colors"
+                className="flex items-center justify-center w-6 h-6 rounded border border-[color:var(--wf-border-strong)] hover:border-[color:var(--wf-border-strong)] transition-colors"
                 title="Change slot polarity">
-                {value ? <PolarityIcon polarity={value} className="w-3.5 h-3.5" /> : <span className="text-slate-600 text-xs">○</span>}
+                {value ? <PolarityIcon polarity={value} className="w-3.5 h-3.5" /> : <span className="text-[color:var(--wf-text-disabled)] text-xs">○</span>}
             </button>
             {open && (
-                <div className="absolute z-50 top-full left-0 mt-1 w-32 rounded-lg border border-slate-700 bg-slate-900 shadow-xl">
+                <div className="absolute z-50 top-full left-0 mt-1 w-32 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] shadow-xl">
                     {POLARITY_OPTS.map(o => (
                         <button key={o.key} onClick={() => { onChange(o.key); setOpen(false); }}
                             className={["w-full flex items-center gap-2 px-2.5 py-1.5 text-xs transition-colors",
-                                o.key === value ? "bg-slate-700/60 text-slate-100" : "text-slate-300 hover:bg-slate-800"].join(" ")}>
+                                o.key === value ? "bg-[color:var(--wf-surface-strong)] text-[color:var(--wf-text-strong)]" : "text-[color:var(--wf-text)] hover:bg-[color:var(--wf-surface-strong)]"].join(" ")}>
                             <span className="w-5 flex items-center justify-center">
-                                {o.key ? <PolarityIcon polarity={o.key} className="w-3.5 h-3.5" /> : <span className="text-slate-600">○</span>}
+                                {o.key ? <PolarityIcon polarity={o.key} className="w-3.5 h-3.5" /> : <span className="text-[color:var(--wf-text-disabled)]">○</span>}
                             </span>
                             <span>{o.label}</span>
                         </button>
@@ -88,18 +88,18 @@ export function StatBadge({ label, value, sub, highlight, tooltip, icon }: {
     const [show, setShow] = useState(false);
     return (
         <div className={["rounded-lg border px-3 py-2 relative select-none",
-            highlight ? "border-amber-700/50 bg-amber-950/20" : "border-slate-700/60 bg-slate-900/50",
+            highlight ? "border-amber-700/50 bg-amber-950/20" : "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)]",
             tooltip ? "cursor-help" : ""].join(" ")}
             onMouseEnter={() => tooltip && setShow(true)}
             onMouseLeave={() => setShow(false)}>
-            <div className="text-[10px] uppercase tracking-wide text-slate-500 flex items-center gap-1">
+            <div className="text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)] flex items-center gap-1">
                 {icon && <img src={icon} alt="" className="w-3.5 h-3.5 shrink-0" />}
-                {label}{tooltip && <span className="text-slate-700 text-[8px]">?</span>}
+                {label}{tooltip && <span className="text-[color:var(--wf-text-disabled)] text-[8px]">?</span>}
             </div>
-            <div className={["text-sm font-semibold mt-0.5", highlight ? "text-amber-300" : "text-slate-100"].join(" ")}>{value}</div>
-            {sub && <div className="text-[10px] text-slate-500 mt-0.5">{sub}</div>}
+            <div className={["text-sm font-semibold mt-0.5", highlight ? "text-amber-300" : "text-[color:var(--wf-text-strong)]"].join(" ")}>{value}</div>
+            {sub && <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-0.5">{sub}</div>}
             {show && tooltip && (
-                <div className="absolute bottom-full left-0 mb-1.5 z-50 w-60 rounded-lg border border-slate-600 bg-slate-900 px-3 py-2 text-[11px] text-slate-300 shadow-xl leading-relaxed pointer-events-none whitespace-pre-line">
+                <div className="absolute bottom-full left-0 mb-1.5 z-50 w-60 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-3 py-2 text-[11px] text-[color:var(--wf-text)] shadow-xl leading-relaxed pointer-events-none whitespace-pre-line">
                     {tooltip}
                 </div>
             )}
@@ -121,13 +121,13 @@ export function GoalChip({ label, desc, active, onClick }: {
                 onClick={onClick}
                 className={[
                     "rounded-full px-2.5 py-1 text-[11px] border transition-colors",
-                    active ? "bg-slate-100 text-slate-900 border-slate-100" : "bg-slate-950/40 text-slate-300 border-slate-700 hover:bg-slate-900",
+                    active ? "bg-[color:var(--wf-text-strong)] text-[color:var(--wf-bg-app)] border-[color:var(--wf-text-strong)]" : "bg-[color:var(--wf-surface-input)] text-[color:var(--wf-text)] border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-surface-1)]",
                 ].join(" ")}
             >
                 {label}
             </button>
             {show && (
-                <div className="absolute right-0 top-full z-[80] mt-2 w-64 rounded-lg border border-slate-600 bg-slate-900 px-3 py-2 text-[11px] leading-relaxed text-slate-300 shadow-xl">
+                <div className="absolute right-0 top-full z-[80] mt-2 w-64 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-3 py-2 text-[11px] leading-relaxed text-[color:var(--wf-text)] shadow-xl">
                     {desc}
                 </div>
             )}
@@ -138,7 +138,7 @@ export function GoalChip({ label, desc, active, onClick }: {
 export function CapBar({ used, total, over }: { used: number; total: number; over: boolean }) {
     const pct = total > 0 ? Math.min(100, (used / total) * 100) : 0;
     return (
-        <div className="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+        <div className="h-1.5 w-full rounded-full bg-[color:var(--wf-surface-strong)] overflow-hidden">
             <div className={["h-full rounded-full transition-all",
                 over ? "bg-red-500" : pct > 85 ? "bg-amber-500" : "bg-blue-500"].join(" ")}
                 style={{ width: `${pct}%` }} />
@@ -248,10 +248,10 @@ export function ModSlot({ index, label, headIsWeakPoint, selectedAttackName, sel
             <div className={[(compactEmpty && !mod ? "overflow-hidden " : "") + (compactEmpty ? "" : "h-full ") + "rounded-xl border transition-colors",
                 isDragOver ? "border-sky-400/80 bg-sky-950/20" :
                 mod
-                    ? polMismatch ? "border-amber-700/40 bg-slate-900/60"
-                                  : "border-slate-600 bg-slate-900/60 hover:border-slate-500"
-                    : isExilusSlot ? "border-dashed border-slate-600/50 bg-slate-950/30 hover:border-slate-500"
-                                   : "border-dashed border-slate-700/60 bg-slate-950/20 hover:border-slate-600"].join(" ")}
+                    ? polMismatch ? "border-amber-700/40 bg-[color:var(--wf-surface-1)]"
+                                  : "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] hover:border-[color:var(--wf-border-strong)]"
+                    : isExilusSlot ? "border-dashed border-[color:var(--wf-border-strong)]/50 bg-[color:var(--wf-surface-input)] hover:border-[color:var(--wf-border-strong)]"
+                                   : "border-dashed border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] hover:border-[color:var(--wf-border-strong)]"].join(" ")}
                 draggable={draggable && !!mod && !sliderActive}
                 onDragStart={(e) => {
                     if (!draggable || !mod || sliderActive) {
@@ -285,9 +285,9 @@ export function ModSlot({ index, label, headIsWeakPoint, selectedAttackName, sel
                                 onMouseLeave={() => setShowDetails(false)}
                             >
                                 <div className="flex min-w-0 items-center gap-1">
-                                    {label && <span className="shrink-0 text-[8px] uppercase tracking-wide text-slate-600">{label}</span>}
+                                    {label && <span className="shrink-0 text-[8px] uppercase tracking-wide text-[color:var(--wf-text-disabled)]">{label}</span>}
                                     <span
-                                        className="min-w-0 flex-1 text-xs font-semibold leading-tight text-slate-100"
+                                        className="min-w-0 flex-1 text-xs font-semibold leading-tight text-[color:var(--wf-text-strong)]"
                                         style={{
                                             display: "-webkit-box",
                                             WebkitLineClamp: 2,
@@ -301,7 +301,7 @@ export function ModSlot({ index, label, headIsWeakPoint, selectedAttackName, sel
                                     {mod.effect.targetFaction && <span className="text-[9px] px-1 rounded border border-orange-700/50 bg-orange-950/30 text-orange-400">{mod.effect.targetFaction}</span>}
                                 </div>
                                 <div
-                                    className="mt-1 text-[10px] leading-tight text-slate-400"
+                                    className="mt-1 text-[10px] leading-tight text-[color:var(--wf-text-muted)]"
                                     style={{
                                         display: "-webkit-box",
                                         WebkitLineClamp: 2,
@@ -310,7 +310,7 @@ export function ModSlot({ index, label, headIsWeakPoint, selectedAttackName, sel
                                     }}
                                 >
                                     {currentStatsLabel}
-                                    {rank < mod.fusionLimit && <span className="text-slate-600 ml-1">@{rank}/{mod.fusionLimit}</span>}
+                                    {rank < mod.fusionLimit && <span className="text-[color:var(--wf-text-disabled)] ml-1">@{rank}/{mod.fusionLimit}</span>}
                                 </div>
                                 {currentUnmodeledDamageLines.length > 0 && (
                                     <div className="mt-1 flex flex-wrap items-center gap-x-1 text-[9px] leading-tight text-amber-300"
@@ -328,8 +328,8 @@ export function ModSlot({ index, label, headIsWeakPoint, selectedAttackName, sel
                                 )}
                                 {showDetails && (
                                     <div className="wf-popover pointer-events-none absolute left-0 top-full z-[70] mt-2 w-64 rounded-lg border px-3 py-2">
-                                        <div className="text-xs font-semibold leading-tight text-slate-100">{getBuilderDisplayModName(mod)}</div>
-                                        <div className="mt-1 text-[11px] leading-relaxed text-slate-300">{currentStatsLabel}</div>
+                                        <div className="text-xs font-semibold leading-tight text-[color:var(--wf-text-strong)]">{getBuilderDisplayModName(mod)}</div>
+                                        <div className="mt-1 text-[11px] leading-relaxed text-[color:var(--wf-text)]">{currentStatsLabel}</div>
                                         {currentUnmodeledDamageLines.length > 0 && <div className="mt-1 text-[10px] leading-relaxed text-amber-300">{currentGroupEstimateActive ? "Modeled estimate: " : "Not included: "}{currentUnmodeledDamageLines.join(" · ")}</div>}
                                         {!mod.hasDamageEffect && !mod.isBuiltIn && currentUnmodeledDamageLines.length === 0 && <div className="mt-1 text-[10px] leading-relaxed text-amber-300">No parsed damage effect; automatic optimization excludes this mod.</div>}
                                     </div>
@@ -337,20 +337,20 @@ export function ModSlot({ index, label, headIsWeakPoint, selectedAttackName, sel
                             </div>
                             <div className="flex flex-col items-end gap-1 shrink-0">
                                 {!locked && (
-                                    <button className="text-slate-600 hover:text-slate-300 text-xs"
+                                    <button className="text-[color:var(--wf-text-disabled)] hover:text-[color:var(--wf-text)] text-xs"
                                         onClick={e => { e.stopPropagation(); onChange(index, null); }}>✕</button>
                                 )}
-                                {locked && <span className="text-[9px] uppercase tracking-wide text-slate-600">Fixed</span>}
+                                {locked && <span className="text-[9px] uppercase tracking-wide text-[color:var(--wf-text-disabled)]">Fixed</span>}
                                 <span className={["text-[9px] font-mono font-bold px-1 py-0.5 rounded",
                                     effDrain < 0 ? "text-green-300 bg-green-950/40" :
                                     polMatch    ? "text-green-400 bg-green-950/30" :
-                                    polMismatch ? "text-amber-400 bg-amber-950/30" : "text-slate-400 bg-slate-800/60"].join(" ")}>
+                                    polMismatch ? "text-amber-400 bg-amber-950/30" : "text-[color:var(--wf-text-muted)] bg-[color:var(--wf-surface-soft)]"].join(" ")}>
                                     {effDrain < 0 ? `+${Math.abs(effDrain)}` : effDrain}
                                 </span>
                             </div>
                         </>
                     ) : (
-                        <div className={["flex items-center gap-1.5 text-slate-600 text-xs w-full justify-center text-center",
+                        <div className={["flex items-center gap-1.5 text-[color:var(--wf-text-disabled)] text-xs w-full justify-center text-center",
                             compactEmpty ? "py-2" : label ? "py-6" : "py-3"].join(" ")}>
                             <span>+</span><span>{label ? `Add ${label}` : "Add Mod"}</span>
                         </div>
@@ -363,7 +363,7 @@ export function ModSlot({ index, label, headIsWeakPoint, selectedAttackName, sel
                         className="grid grid-cols-[34px_minmax(0,1fr)_46px] items-center gap-2 px-3 pb-2 pt-1"
                         onClick={e => e.stopPropagation()}
                     >
-                        <span className="text-[9px] text-slate-600">Rank</span>
+                        <span className="text-[9px] text-[color:var(--wf-text-disabled)]">Rank</span>
                         <div className="min-w-0 px-2">
                             <input
                                 type="range"
@@ -378,22 +378,22 @@ export function ModSlot({ index, label, headIsWeakPoint, selectedAttackName, sel
                                 onBlur={() => setSliderActive(false)}
                                 onDragStart={e => e.preventDefault()}
                                 onChange={e => onRankChange(index, +e.target.value)}
-                                className="block w-full min-w-0 h-1.5 cursor-pointer appearance-none rounded-full bg-slate-700 accent-blue-500 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-2.5 [&::-webkit-slider-thumb]:w-2.5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-blue-300 [&::-webkit-slider-thumb]:bg-slate-100 [&::-moz-range-thumb]:h-2.5 [&::-moz-range-thumb]:w-2.5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border [&::-moz-range-thumb]:border-blue-300 [&::-moz-range-thumb]:bg-slate-100"
+                                className="block w-full min-w-0 h-1.5 cursor-pointer appearance-none rounded-full bg-[color:var(--wf-surface-strong)] accent-blue-500 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-2.5 [&::-webkit-slider-thumb]:w-2.5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-blue-300 [&::-webkit-slider-thumb]:bg-[color:var(--wf-text-strong)] [&::-moz-range-thumb]:h-2.5 [&::-moz-range-thumb]:w-2.5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border [&::-moz-range-thumb]:border-blue-300 [&::-moz-range-thumb]:bg-[color:var(--wf-text-strong)]"
                             />
                         </div>
-                        <span className="text-[9px] font-mono text-slate-400 text-right">{rank}/{mod.fusionLimit}</span>
+                        <span className="text-[9px] font-mono text-[color:var(--wf-text-muted)] text-right">{rank}/{mod.fusionLimit}</span>
                     </div>
                 )}
 
                 {/* Slot polarity */}
                 {(!compactEmpty || mod) && (
-                <div className="flex items-center gap-1.5 px-3 pb-2.5 border-t border-slate-800/40 pt-1.5"
+                <div className="flex items-center gap-1.5 px-3 pb-2.5 border-t border-[color:var(--wf-border-subtle)] pt-1.5"
                     onClick={e => e.stopPropagation()}>
-                    <span className="text-[9px] text-slate-600 uppercase tracking-wide">Slot</span>
+                    <span className="text-[9px] text-[color:var(--wf-text-disabled)] uppercase tracking-wide">Slot</span>
                     <PolarityPicker value={slotPolarity} onChange={p => onPolarityChange(index, p)} />
                     {mod?.polarity && (
                         <div className="ml-auto flex items-center gap-1">
-                            <span className="text-[9px] text-slate-600">mod</span>
+                            <span className="text-[9px] text-[color:var(--wf-text-disabled)]">mod</span>
                             <PolarityIcon polarity={mod.polarity} className="w-3 h-3" />
                         </div>
                     )}
@@ -403,20 +403,20 @@ export function ModSlot({ index, label, headIsWeakPoint, selectedAttackName, sel
 
             {/* Mod picker dropdown */}
             {open && !locked && (
-                <div className="absolute z-50 mt-1 w-80 rounded-xl border border-slate-700 bg-slate-900 shadow-xl">
-                    <div className="p-2 border-b border-slate-800">
+                <div className="absolute z-50 mt-1 w-80 rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] shadow-xl">
+                    <div className="p-2 border-b border-[color:var(--wf-border-subtle)]">
                         <input ref={inputRef} type="text" placeholder="Search mods…" value={query}
                             onChange={e => setQuery(e.target.value)}
-                            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm text-slate-100 placeholder:text-slate-600 focus:outline-none focus:border-slate-500" />
+                            className="w-full rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-3 py-1.5 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-disabled)] focus:outline-none focus:border-[color:var(--wf-border-strong)]" />
                     </div>
-                    <div className="max-h-80 overflow-y-auto divide-y divide-slate-800/50">
+                    <div className="max-h-80 overflow-y-auto divide-y divide-[color:var(--wf-border-subtle)]/50">
                         {mod && (
-                            <button className="w-full px-3 py-2 text-left text-xs text-slate-500 hover:bg-slate-800/50"
+                            <button className="w-full px-3 py-2 text-left text-xs text-[color:var(--wf-text-dim)] hover:bg-[color:var(--wf-surface-soft)]"
                                 onClick={() => { onChange(index, null); setOpen(false); setQuery(""); }}>
                                 Clear slot
                             </button>
                         )}
-                        {filtered.length === 0 && <div className="px-3 py-4 text-xs text-slate-500 text-center">No matching mods</div>}
+                        {filtered.length === 0 && <div className="px-3 py-4 text-xs text-[color:var(--wf-text-dim)] text-center">No matching mods</div>}
                         {filtered.map(m => {
                             const eff      = effectiveDrain(m, slotPolarity);
                             const match    = !!(m.polarity && slotPolarity && (slotPolarity === m.polarity || slotPolarity === "omni"));
@@ -425,16 +425,16 @@ export function ModSlot({ index, label, headIsWeakPoint, selectedAttackName, sel
                             const unmodeledDamageLines = getUnmodeledDamageEffectLines(m, m.fusionLimit, scoringEffectContext);
                             return (
                                 <button key={m.uniqueName}
-                                    className={["w-full px-3 py-2 text-left hover:bg-slate-800/50 transition-colors",
-                                        m.uniqueName === mod?.uniqueName ? "bg-slate-800/30" : "",
+                                    className={["w-full px-3 py-2 text-left hover:bg-[color:var(--wf-surface-soft)] transition-colors",
+                                        m.uniqueName === mod?.uniqueName ? "bg-[color:var(--wf-surface-soft)]" : "",
                                         !owned ? "opacity-50" : ""].join(" ")}
                                     onClick={() => { onChange(index, m); setOpen(false); setQuery(""); }}>
                                     <div className="flex items-center gap-1.5">
                                         <span className="shrink-0 w-4">
-                                            {m.polarity ? <PolarityIcon polarity={m.polarity} className="w-3.5 h-3.5" /> : <span className="text-slate-700 text-xs">○</span>}
+                                            {m.polarity ? <PolarityIcon polarity={m.polarity} className="w-3.5 h-3.5" /> : <span className="text-[color:var(--wf-text-disabled)] text-xs">○</span>}
                                         </span>
-                                        <span className="text-xs font-medium text-slate-200 flex-1 truncate">{getBuilderDisplayModName(m)}</span>
-                                        {!owned && <span className="text-[9px] text-slate-600 shrink-0">(unowned)</span>}
+                                        <span className="text-xs font-medium text-[color:var(--wf-text)] flex-1 truncate">{getBuilderDisplayModName(m)}</span>
+                                        {!owned && <span className="text-[9px] text-[color:var(--wf-text-disabled)] shrink-0">(unowned)</span>}
                                         {m.effect.targetFaction && <span className="text-[9px] px-1 rounded border border-orange-700/50 bg-orange-950/30 text-orange-400 shrink-0">{m.effect.targetFaction}</span>}
                                         <span
                                             role="button"
@@ -450,19 +450,19 @@ export function ModSlot({ index, label, headIsWeakPoint, selectedAttackName, sel
                                             className={["text-[9px] px-1.5 py-0.5 rounded border shrink-0 transition-colors",
                                                 excluded.has(m.uniqueName)
                                                     ? "border-red-700/60 bg-red-950/30 text-red-300"
-                                                    : "border-slate-700 text-slate-500 hover:border-red-700/60 hover:text-red-300"].join(" ")}
+                                                    : "border-[color:var(--wf-border-strong)] text-[color:var(--wf-text-dim)] hover:border-red-700/60 hover:text-red-300"].join(" ")}
                                             title={excluded.has(m.uniqueName) ? "Remove from exclusions" : "Exclude from optimizer"}
                                         >
                                             {excluded.has(m.uniqueName) ? "Excluded" : "Exclude"}
                                         </span>
                                         <span className={["text-[9px] font-mono font-bold shrink-0 px-1 rounded",
-                                            match ? "text-green-400 bg-green-950/30" : mismatch ? "text-amber-400 bg-amber-950/30" : "text-slate-500"].join(" ")}>
+                                            match ? "text-green-400 bg-green-950/30" : mismatch ? "text-amber-400 bg-amber-950/30" : "text-[color:var(--wf-text-dim)]"].join(" ")}>
                                             {eff < 0 ? `+${Math.abs(eff)}` : eff}
                                         </span>
                                     </div>
-                                    <div className="text-[10px] text-slate-500 mt-0.5 pl-5">
+                                    <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-0.5 pl-5">
                                         {m.statsLabel || "—"}
-                                        <span className="text-slate-700 ml-1">{m.rarity}</span>
+                                        <span className="text-[color:var(--wf-text-disabled)] ml-1">{m.rarity}</span>
                                         {unmodeledDamageLines.length > 0 && <span className="ml-1 text-amber-400" title={unmodeledDamageLines.join(" · ")}>{getUnmodeledDamageEffectBadgeLabel(m, "picker", scoringEffectContext)}</span>}
                                         {!m.hasDamageEffect && !m.isBuiltIn && unmodeledDamageLines.length === 0 && <span className="ml-1 text-amber-500">Effect not modeled</span>}
                                     </div>
@@ -516,8 +516,8 @@ export function ArcaneSlot({ label, headIsWeakPoint, arcane, rank, onChange, onR
     return (
         <div className="relative" ref={panelRef}>
             <div className={["rounded-xl border transition-colors",
-                arcane ? "border-slate-600 bg-slate-900/60 hover:border-slate-500"
-                       : "border-dashed border-slate-700/60 bg-slate-950/20 hover:border-slate-600"].join(" ")}>
+                arcane ? "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] hover:border-[color:var(--wf-border-strong)]"
+                       : "border-dashed border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] hover:border-[color:var(--wf-border-strong)]"].join(" ")}>
                 <div className="p-3 flex items-start gap-2 min-h-[84px] cursor-pointer select-none"
                     onClick={() => { setOpen(x => !x); setQuery(""); }}>
                     {arcane ? (
@@ -529,11 +529,11 @@ export function ArcaneSlot({ label, headIsWeakPoint, arcane, rank, onChange, onR
                             >
                                 <div className="flex items-center gap-1">
                                     <span className="text-[8px] uppercase tracking-wide text-violet-400/60">{label}</span>
-                                    <span className="text-xs font-semibold text-slate-100 truncate">{arcane.name}</span>
+                                    <span className="text-xs font-semibold text-[color:var(--wf-text-strong)] truncate">{arcane.name}</span>
                                     <span className="text-[9px] px-1 rounded border border-violet-700/50 bg-violet-950/30 text-violet-400 shrink-0">{arcane.rarity}</span>
                                 </div>
                                 <div
-                                    className="mt-0.5 text-[10px] leading-tight text-slate-400"
+                                    className="mt-0.5 text-[10px] leading-tight text-[color:var(--wf-text-muted)]"
                                     style={{
                                         display: "-webkit-box",
                                         WebkitLineClamp: 2,
@@ -542,20 +542,20 @@ export function ArcaneSlot({ label, headIsWeakPoint, arcane, rank, onChange, onR
                                     }}
                                 >
                                     {statAtRank}
-                                    {rank < arcane.maxRank && <span className="text-slate-600 ml-1">@{rank}/{arcane.maxRank}</span>}
+                                    {rank < arcane.maxRank && <span className="text-[color:var(--wf-text-disabled)] ml-1">@{rank}/{arcane.maxRank}</span>}
                                 </div>
                                 {showDetails && (
                                     <div className="wf-popover pointer-events-none absolute left-0 top-full z-[70] mt-2 w-64 rounded-lg border px-3 py-2">
-                                        <div className="text-xs font-semibold leading-tight text-slate-100">{arcane.name}</div>
-                                        <div className="mt-1 text-[11px] leading-relaxed text-slate-300">{statAtRank}</div>
+                                        <div className="text-xs font-semibold leading-tight text-[color:var(--wf-text-strong)]">{arcane.name}</div>
+                                        <div className="mt-1 text-[11px] leading-relaxed text-[color:var(--wf-text)]">{statAtRank}</div>
                                     </div>
                                 )}
                             </div>
-                            <button className="text-slate-600 hover:text-slate-300 text-xs shrink-0"
+                            <button className="text-[color:var(--wf-text-disabled)] hover:text-[color:var(--wf-text)] text-xs shrink-0"
                                 onClick={e => { e.stopPropagation(); onChange(null); }}>✕</button>
                         </>
                     ) : (
-                        <div className="flex items-center gap-1.5 text-slate-600 text-xs w-full">
+                        <div className="flex items-center gap-1.5 text-[color:var(--wf-text-disabled)] text-xs w-full">
                             <span className="text-[8px] uppercase tracking-wide text-violet-400/40 mr-1">{label}</span>
                             <span>+</span><span>Add Arcane</span>
                         </div>
@@ -565,10 +565,10 @@ export function ArcaneSlot({ label, headIsWeakPoint, arcane, rank, onChange, onR
                 {/* Rank slider */}
                 {arcane && (
                     <div
-                        className="grid grid-cols-[34px_minmax(0,1fr)_46px] items-center gap-2 px-3 pb-2 pt-1 border-t border-slate-800/40"
+                        className="grid grid-cols-[34px_minmax(0,1fr)_46px] items-center gap-2 px-3 pb-2 pt-1 border-t border-[color:var(--wf-border-subtle)]"
                         onClick={e => e.stopPropagation()}
                     >
-                        <span className="text-[9px] text-slate-600">Rank</span>
+                        <span className="text-[9px] text-[color:var(--wf-text-disabled)]">Rank</span>
                         <div className="min-w-0 px-2">
                             <input
                                 type="range"
@@ -576,10 +576,10 @@ export function ArcaneSlot({ label, headIsWeakPoint, arcane, rank, onChange, onR
                                 max={arcane.maxRank}
                                 value={rank}
                                 onChange={e => onRankChange(+e.target.value)}
-                                className="block w-full min-w-0 h-1.5 cursor-pointer appearance-none rounded-full bg-slate-700 accent-violet-500 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-2.5 [&::-webkit-slider-thumb]:w-2.5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-violet-300 [&::-webkit-slider-thumb]:bg-slate-100 [&::-moz-range-thumb]:h-2.5 [&::-moz-range-thumb]:w-2.5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border [&::-moz-range-thumb]:border-violet-300 [&::-moz-range-thumb]:bg-slate-100"
+                                className="block w-full min-w-0 h-1.5 cursor-pointer appearance-none rounded-full bg-[color:var(--wf-surface-strong)] accent-violet-500 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-2.5 [&::-webkit-slider-thumb]:w-2.5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-violet-300 [&::-webkit-slider-thumb]:bg-[color:var(--wf-text-strong)] [&::-moz-range-thumb]:h-2.5 [&::-moz-range-thumb]:w-2.5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border [&::-moz-range-thumb]:border-violet-300 [&::-moz-range-thumb]:bg-[color:var(--wf-text-strong)]"
                             />
                         </div>
-                        <span className="text-[9px] font-mono text-slate-400 text-right">{rank}/{arcane.maxRank}</span>
+                        <span className="text-[9px] font-mono text-[color:var(--wf-text-muted)] text-right">{rank}/{arcane.maxRank}</span>
                     </div>
                 )}
             </div>
@@ -591,26 +591,26 @@ export function ArcaneSlot({ label, headIsWeakPoint, arcane, rank, onChange, onR
             )}
 
             {open && (
-                <div className="absolute z-50 mt-1 w-80 rounded-xl border border-slate-700 bg-slate-900 shadow-xl">
-                    <div className="p-2 border-b border-slate-800">
+                <div className="absolute z-50 mt-1 w-80 rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] shadow-xl">
+                    <div className="p-2 border-b border-[color:var(--wf-border-subtle)]">
                         <input ref={inputRef} type="text" placeholder="Search arcanes…" value={query}
                             onChange={e => setQuery(e.target.value)}
-                            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm text-slate-100 placeholder:text-slate-600 focus:outline-none focus:border-slate-500" />
+                            className="w-full rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-3 py-1.5 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-disabled)] focus:outline-none focus:border-[color:var(--wf-border-strong)]" />
                     </div>
-                    <div className="max-h-80 overflow-y-auto divide-y divide-slate-800/50">
-                        {arcane && <button className="w-full px-3 py-2 text-left text-xs text-slate-500 hover:bg-slate-800/50"
+                    <div className="max-h-80 overflow-y-auto divide-y divide-[color:var(--wf-border-subtle)]/50">
+                        {arcane && <button className="w-full px-3 py-2 text-left text-xs text-[color:var(--wf-text-dim)] hover:bg-[color:var(--wf-surface-soft)]"
                             onClick={() => { onChange(null); setOpen(false); }}>Clear slot</button>}
-                        {filtered.length === 0 && <div className="px-3 py-4 text-xs text-slate-500 text-center">No arcanes found</div>}
+                        {filtered.length === 0 && <div className="px-3 py-4 text-xs text-[color:var(--wf-text-dim)] text-center">No arcanes found</div>}
                         {filtered.map(a => (
                             <button key={a.uniqueName}
-                                className={["w-full px-3 py-2 text-left hover:bg-slate-800/50 transition-colors",
-                                    a.name === arcane?.name ? "bg-slate-800/30" : ""].join(" ")}
+                                className={["w-full px-3 py-2 text-left hover:bg-[color:var(--wf-surface-soft)] transition-colors",
+                                    a.name === arcane?.name ? "bg-[color:var(--wf-surface-soft)]" : ""].join(" ")}
                                 onClick={() => { onChange(a); onRankChange(a.maxRank); setOpen(false); setQuery(""); }}>
                                 <div className="flex items-center gap-1.5">
-                                    <span className="text-xs font-medium text-slate-200 flex-1 truncate">{a.name}</span>
+                                    <span className="text-xs font-medium text-[color:var(--wf-text)] flex-1 truncate">{a.name}</span>
                                     <span className="text-[9px] px-1 rounded border border-violet-700/50 bg-violet-950/30 text-violet-400 shrink-0">{a.rarity}</span>
                                 </div>
-                                <div className="text-[10px] text-slate-500 mt-0.5 truncate">{a.statsLabel}</div>
+                                <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-0.5 truncate">{a.statsLabel}</div>
                                 {getUnmodeledScoringEffectLines(a.optimizerEffectByRank[a.maxRank] ?? a.permanentEffectByRank[a.maxRank], { headIsWeakPoint }).length > 0 && (
                                     <div className="text-[9px] text-amber-300 mt-0.5">
                                         Not all effects are included in scoring; Auto Optimize skips this Arcane for unsupported effects.
@@ -696,17 +696,17 @@ export function WeaponSelector({ selected, onSelect }: { selected: WeaponEntry |
             <button ref={triggerRef} aria-haspopup="dialog" aria-expanded={open} aria-controls="wf-weapon-selector-panel" onClick={() => setOpen(x => !x)}
                 className={["w-full rounded-2xl border px-3 py-3 text-left transition-all",
                     selected
-                        ? "border-slate-600 bg-slate-900/70 shadow-[0_18px_50px_rgba(2,6,23,0.28)] hover:border-slate-500"
-                        : "border-dashed border-slate-700 bg-slate-950/30 hover:border-slate-600 hover:bg-slate-950/40",
-                    open ? "border-slate-500 shadow-[0_22px_60px_rgba(15,23,42,0.42)]" : "",
+                        ? "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] shadow-[0_18px_50px_rgba(2,6,23,0.28)] hover:border-[color:var(--wf-border-strong)]"
+                        : "border-dashed border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-surface-input)]",
+                    open ? "border-[color:var(--wf-border-strong)] shadow-[0_22px_60px_rgba(15,23,42,0.42)]" : "",
                 ].join(" ")}>
                 {selected ? (
                     <div className="flex items-center gap-3">
                         <div className="min-w-0 flex-1">
-                            <div className="truncate text-sm font-semibold text-slate-100">{getWeaponDisplayName(selected)}</div>
-                            <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-slate-500">
+                            <div className="truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">{getWeaponDisplayName(selected)}</div>
+                            <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-[color:var(--wf-text-dim)]">
                                 <span>{selected.category}</span>
-                                <span className="text-slate-700">/</span>
+                                <span className="text-[color:var(--wf-text-disabled)]">/</span>
                                 <span>{selected.weaponType}</span>
                                 {selected.canOverLevel && (
                                     <span className="rounded-full border border-[color:var(--wf-warning)] bg-[color:var(--wf-warning-soft)] px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-warning)]">
@@ -715,9 +715,9 @@ export function WeaponSelector({ selected, onSelect }: { selected: WeaponEntry |
                                 )}
                             </div>
                         </div>
-                        <span className="text-xs text-slate-500 transition-transform">{open ? "▴" : "▾"}</span>
+                        <span className="text-xs text-[color:var(--wf-text-dim)] transition-transform">{open ? "▴" : "▾"}</span>
                     </div>
-                ) : <span className="text-sm text-slate-500">Select a weapon…</span>}
+                ) : <span className="text-sm text-[color:var(--wf-text-dim)]">Select a weapon…</span>}
             </button>
             {open && (
                 <div id="wf-weapon-selector-panel" role="dialog" aria-label="Choose a weapon" className="wf-popover absolute z-50 mt-2 w-full overflow-hidden rounded-[22px] border backdrop-blur-xl">
@@ -725,7 +725,7 @@ export function WeaponSelector({ selected, onSelect }: { selected: WeaponEntry |
                         <input ref={inputRef} type="text" placeholder="Search weapons, categories, or weapon types…" value={query}
                             aria-label="Search weapons"
                             onChange={e => setQuery(e.target.value)}
-                            className="w-full rounded-2xl border border-slate-700/90 bg-slate-950/90 px-4 py-3 text-sm font-medium text-slate-100 placeholder:text-slate-600 focus:outline-none focus:border-amber-400/50 focus:ring-2 focus:ring-amber-400/10" />
+                            className="w-full rounded-2xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-4 py-3 text-sm font-medium text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-disabled)] focus:outline-none focus:border-amber-400/50 focus:ring-2 focus:ring-amber-400/10" />
                         <div className="-mx-1 mt-3 overflow-x-auto pb-1">
                             <div role="group" aria-label="Weapon category" className="flex min-w-max gap-2 px-1">
                             {WEAPON_FILTER_OPTIONS.map((option) => (
@@ -733,52 +733,52 @@ export function WeaponSelector({ selected, onSelect }: { selected: WeaponEntry |
                                     className={[
                                         "shrink-0 rounded-2xl border px-4 py-2.5 text-center text-[12px] font-semibold leading-none transition-all",
                                         cat === option.value
-                                            ? "border-slate-100 bg-slate-100 text-slate-950 shadow-[0_10px_24px_rgba(255,255,255,0.08)]"
-                                            : "border-slate-700/80 bg-slate-900/55 text-slate-300 hover:border-slate-500 hover:bg-slate-900",
+                                            ? "border-[color:var(--wf-text-strong)] bg-[color:var(--wf-text-strong)] text-[color:var(--wf-bg-app)] shadow-[0_10px_24px_rgba(255,255,255,0.08)]"
+                                            : "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-surface-1)]",
                                     ].join(" ")}>
                                     <span className="block whitespace-nowrap">{option.label}</span>
                                 </button>
                             ))}
                         </div>
                         </div>
-                        <div className="mt-3 flex items-center justify-between text-[11px] text-slate-500">
+                        <div className="mt-3 flex items-center justify-between text-[11px] text-[color:var(--wf-text-dim)]">
                             <span>{activeFilterLabel}</span>
                             <span>{filtered.length} match{filtered.length === 1 ? "" : "es"}</span>
                         </div>
                     </div>
-                    <div className="max-h-80 overflow-y-auto divide-y divide-slate-800/60">
+                    <div className="max-h-80 overflow-y-auto divide-y divide-[color:var(--wf-border-subtle)]">
                         {filtered.length === 0 && (
                             <div className="px-4 py-8 text-center">
-                                <div className="text-sm font-medium text-slate-300">No weapons matched that search.</div>
-                                <div className="mt-1 text-xs text-slate-500">Try a broader name, change the filter, or search by weapon type.</div>
+                                <div className="text-sm font-medium text-[color:var(--wf-text)]">No weapons matched that search.</div>
+                                <div className="mt-1 text-xs text-[color:var(--wf-text-dim)]">Try a broader name, change the filter, or search by weapon type.</div>
                             </div>
                         )}
                         {filtered.map(w => (
                             <button key={w.uniqueName}
-                                className={["w-full px-4 py-3 text-left transition-colors hover:bg-slate-900/80",
-                                    w.uniqueName === selected?.uniqueName ? "bg-slate-900/70" : ""].join(" ")}
+                                className={["w-full px-4 py-3 text-left transition-colors hover:bg-[color:var(--wf-surface-1)]",
+                                    w.uniqueName === selected?.uniqueName ? "bg-[color:var(--wf-surface-1)]" : ""].join(" ")}
                                 onClick={() => { onSelect(w); setOpen(false); setQuery(""); triggerRef.current?.focus(); }}>
                                 <div className="flex items-start gap-3">
                                     <div className="min-w-0 flex-1">
                                         <div className="flex items-center gap-2">
-                                            <span className="truncate text-sm font-semibold text-slate-100">{getWeaponDisplayName(w)}</span>
+                                            <span className="truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">{getWeaponDisplayName(w)}</span>
                                             {w.attacks.length > 1 && <span className="rounded-full border border-blue-700/40 bg-blue-950/30 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-blue-300">{w.attacks.length} atk</span>}
                                         </div>
-                                        <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-slate-500">
+                                        <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-[color:var(--wf-text-dim)]">
                                             <span>{w.weaponType}</span>
                                             {w.variantLabel && <>
-                                                <span className="text-slate-700">/</span>
+                                                <span className="text-[color:var(--wf-text-disabled)]">/</span>
                                                 <span>{w.variantLabel} profile</span>
                                             </>}
-                                            <span className="text-slate-700">/</span>
+                                            <span className="text-[color:var(--wf-text-disabled)]">/</span>
                                             <span>{fmt(w.damage.total)} dmg</span>
-                                            <span className="text-slate-700">/</span>
+                                            <span className="text-[color:var(--wf-text-disabled)]">/</span>
                                             <span>{fmt(w.critChance * 100, 1)}% cc</span>
-                                            <span className="text-slate-700">/</span>
+                                            <span className="text-[color:var(--wf-text-disabled)]">/</span>
                                             <span>{fmt(w.statusChance * 100, 1)}% sc</span>
                                         </div>
                                     </div>
-                                    <span className="shrink-0 rounded-full border border-slate-700/70 bg-slate-900/80 px-2 py-1 text-[10px] font-medium text-slate-400">
+                                    <span className="shrink-0 rounded-full border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-2 py-1 text-[10px] font-medium text-[color:var(--wf-text-muted)]">
                                         {w.category}
                                     </span>
                                 </div>
@@ -806,14 +806,14 @@ export function ExclusionList({ allMods, excluded, onToggle }: {
         <WorkspacePanel className="space-y-3 p-4">
             <div className="flex items-center justify-between">
                 <div className="text-sm font-semibold">Excluded Mods</div>
-                <span className="text-[10px] text-slate-600">{excluded.size} excluded · Excluded mods are never used by the optimizer</span>
+                <span className="text-[10px] text-[color:var(--wf-text-disabled)]">{excluded.size} excluded · Excluded mods are never used by the optimizer</span>
             </div>
             <input type="text" placeholder="Search to add/remove exclusions…" value={query}
                 onChange={e => setQuery(e.target.value)}
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm text-slate-100 placeholder:text-slate-600 focus:outline-none focus:border-slate-500" />
+                className="w-full rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-3 py-1.5 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-disabled)] focus:outline-none focus:border-[color:var(--wf-border-strong)]" />
             {excluded.size > 0 && (
                 <div>
-                    <div className="text-[10px] text-slate-600 mb-1.5 uppercase tracking-wide">Currently excluded</div>
+                    <div className="text-[10px] text-[color:var(--wf-text-disabled)] mb-1.5 uppercase tracking-wide">Currently excluded</div>
                     <div className="flex flex-wrap gap-1.5">
                         {[...excluded]
                             .map(uniqueName => allMods.find(mod => mod.uniqueName === uniqueName) ?? null)
@@ -829,21 +829,21 @@ export function ExclusionList({ allMods, excluded, onToggle }: {
                 </div>
             )}
             {filteredAll.length > 0 && (
-                <div className="max-h-48 overflow-y-auto rounded-lg border border-slate-800 divide-y divide-slate-800/50">
+                <div className="max-h-48 overflow-y-auto rounded-lg border border-[color:var(--wf-border-subtle)] divide-y divide-[color:var(--wf-border-subtle)]/50">
                     {filteredAll.map(m => (
                         <button key={m.uniqueName} onClick={() => onToggle(m.uniqueName)}
-                            className={["w-full flex items-center gap-2 px-3 py-1.5 text-left text-xs transition-colors hover:bg-slate-800/50",
-                                excluded.has(m.uniqueName) ? "text-red-300 bg-red-950/10" : "text-slate-300"].join(" ")}>
+                            className={["w-full flex items-center gap-2 px-3 py-1.5 text-left text-xs transition-colors hover:bg-[color:var(--wf-surface-soft)]",
+                                excluded.has(m.uniqueName) ? "text-red-300 bg-red-950/10" : "text-[color:var(--wf-text)]"].join(" ")}>
                             <span className="w-4 shrink-0 text-center">{excluded.has(m.uniqueName) ? "✕" : "+"}</span>
                             {m.polarity && <PolarityIcon polarity={m.polarity} className="w-3 h-3 opacity-50 shrink-0" />}
                             <span className="flex-1 truncate">{getBuilderDisplayModName(m)}</span>
-                            <span className="text-slate-600 ml-auto shrink-0 truncate max-w-[120px]">{m.statsLabel.slice(0, 24)}</span>
+                            <span className="text-[color:var(--wf-text-disabled)] ml-auto shrink-0 truncate max-w-[120px]">{m.statsLabel.slice(0, 24)}</span>
                         </button>
                     ))}
                 </div>
             )}
             {!query && excluded.size === 0 && (
-                <div className="text-[11px] text-slate-600 text-center py-1">Search above to exclude mods from the optimizer.</div>
+                <div className="text-[11px] text-[color:var(--wf-text-disabled)] text-center py-1">Search above to exclude mods from the optimizer.</div>
             )}
         </WorkspacePanel>
     );
@@ -1071,7 +1071,7 @@ export function SavedBuildsPanel({ weapon, selectedAttackIdx, scoreUnavailable, 
                 <div className="flex gap-2">
                     <input type="text" placeholder="Build name…" value={saveName} onChange={e => setSaveName(e.target.value)}
                         onKeyDown={e => { if (e.key === "Enter") handleSave(); }}
-                        className="flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm text-slate-100 placeholder:text-slate-600 focus:outline-none focus:border-slate-500" />
+                        className="flex-1 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-3 py-1.5 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-disabled)] focus:outline-none focus:border-[color:var(--wf-border-strong)]" />
                     <button onClick={handleSave} disabled={!saveName.trim()}
                         className="rounded-lg bg-blue-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-600 disabled:opacity-40 transition-colors">Save</button>
                 </div>
@@ -1102,16 +1102,16 @@ export function SavedBuildsPanel({ weapon, selectedAttackIdx, scoreUnavailable, 
                                 })
                                 : stats;
                             return (
-                                <div key={b.id} className="rounded-lg border border-slate-800 bg-slate-950/60 p-3 space-y-2">
-                                    <div className="text-xs font-semibold text-slate-100">{b.name}</div>
+                                <div key={b.id} className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] p-3 space-y-2">
+                                    <div className="text-xs font-semibold text-[color:var(--wf-text-strong)]">{b.name}</div>
                                     {sentientIncisionModelNote(stats, sentientIncisionUnsupportedTarget) && (
                                         <p role="note" className="text-[10px] leading-relaxed text-amber-300">{sentientIncisionModelNote(stats, sentientIncisionUnsupportedTarget)}</p>
                                     )}
                                     <div className="space-y-1">
                                         {comparisonRows(stats, finiteStats, sentientIncisionUnsupportedTarget).map(([lbl, val]) => (
                                             <div key={lbl} className="flex justify-between gap-2 text-[11px]">
-                                                <span className="text-slate-500">{lbl}</span>
-                                                <span className="font-mono text-slate-200 text-right">{val}</span>
+                                                <span className="text-[color:var(--wf-text-dim)]">{lbl}</span>
+                                                <span className="font-mono text-[color:var(--wf-text)] text-right">{val}</span>
                                             </div>
                                         ))}
                                     </div>
@@ -1121,10 +1121,10 @@ export function SavedBuildsPanel({ weapon, selectedAttackIdx, scoreUnavailable, 
                     </div>
                 </div>
             )}
-            {savedBuilds.length === 0 && <div className="text-[11px] text-slate-600 text-center py-2">No saved builds yet.</div>}
+            {savedBuilds.length === 0 && <div className="text-[11px] text-[color:var(--wf-text-disabled)] text-center py-2">No saved builds yet.</div>}
             {thisWeapon.length > 0 && (
                 <div className="space-y-1.5">
-                    <div className="text-[10px] text-slate-500 uppercase tracking-wide">This weapon</div>
+                    <div className="text-[10px] text-[color:var(--wf-text-dim)] uppercase tracking-wide">This weapon</div>
                     {thisWeapon.map(b => {
                         const stats = weapon ? (() => {
                             const buildCfg = buildCfgFromSavedBuild(b);
@@ -1146,11 +1146,11 @@ export function SavedBuildsPanel({ weapon, selectedAttackIdx, scoreUnavailable, 
                         })() : null;
                         return (
                             <div key={b.id} className={["rounded-lg border px-3 py-2",
-                                comparing.has(b.id) ? "border-blue-700/50 bg-blue-950/10" : "border-slate-800 bg-slate-900/40"].join(" ")}>
+                                comparing.has(b.id) ? "border-blue-700/50 bg-blue-950/10" : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)]"].join(" ")}>
                                 <div className="flex items-center justify-between gap-2">
                                     <div className="min-w-0">
-                                        <div className="text-xs font-semibold text-slate-200 truncate">{b.name}</div>
-                                        <div className="text-[10px] text-slate-500">
+                                        <div className="text-xs font-semibold text-[color:var(--wf-text)] truncate">{b.name}</div>
+                                        <div className="text-[10px] text-[color:var(--wf-text-dim)]">
                                             {b.slotModUniqueNames.filter(Boolean).length} mods · Rank {b.weaponRank}
                                             {b.hasCatalyst ? " · ◈" : ""}
                                             {b.hasExilus ? " · Exilus" : ""}
@@ -1165,11 +1165,11 @@ export function SavedBuildsPanel({ weapon, selectedAttackIdx, scoreUnavailable, 
                                         )}
                                         <button onClick={() => toggleCompare(b.id)}
                                             className={["text-[10px] px-2 py-1 rounded border transition-colors",
-                                                comparing.has(b.id) ? "border-blue-600 bg-blue-900/40 text-blue-300" : "border-slate-700 text-slate-400 hover:text-slate-200"].join(" ")}>
+                                                comparing.has(b.id) ? "border-blue-600 bg-blue-900/40 text-blue-300" : "border-[color:var(--wf-border-strong)] text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text)]"].join(" ")}>
                                             {comparing.has(b.id) ? "Selected" : "Compare"}
                                         </button>
-                                        <button onClick={() => onLoad(b)} className="text-[10px] px-2 py-1 rounded border border-slate-700 text-slate-400 hover:text-slate-200 transition-colors">Load</button>
-                                        <button onClick={() => deleteBuild(b.id)} className="text-[10px] text-slate-700 hover:text-red-400 transition-colors px-1">✕</button>
+                                        <button onClick={() => onLoad(b)} className="text-[10px] px-2 py-1 rounded border border-[color:var(--wf-border-strong)] text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text)] transition-colors">Load</button>
+                                        <button onClick={() => deleteBuild(b.id)} className="text-[10px] text-[color:var(--wf-text-disabled)] hover:text-red-400 transition-colors px-1">✕</button>
                                     </div>
                                 </div>
                                 {comparing.has(b.id) && stats && (
@@ -1177,10 +1177,10 @@ export function SavedBuildsPanel({ weapon, selectedAttackIdx, scoreUnavailable, 
                                         {sentientIncisionModelNote(stats.result, stats.sentientIncisionUnsupportedTarget) && (
                                             <p role="note" className="mt-2 text-[10px] leading-relaxed text-amber-300">{sentientIncisionModelNote(stats.result, stats.sentientIncisionUnsupportedTarget)}</p>
                                         )}
-                                        <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 mt-2 pt-2 border-t border-slate-800/60">
+                                        <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 mt-2 pt-2 border-t border-[color:var(--wf-border-subtle)]">
                                             {comparisonRows(stats.result, stats.finiteResult, stats.sentientIncisionUnsupportedTarget).slice(0, 12).map(([lbl, val]) => (
                                                 <div key={lbl} className="flex items-center justify-between gap-2 text-[10px]">
-                                                    <div className="text-slate-600">{lbl}</div>
+                                                    <div className="text-[color:var(--wf-text-disabled)]">{lbl}</div>
                                                     <div className="font-mono text-blue-300 text-right">{val}</div>
                                                 </div>
                                             ))}
@@ -1194,14 +1194,14 @@ export function SavedBuildsPanel({ weapon, selectedAttackIdx, scoreUnavailable, 
             )}
             {others.length > 0 && (
                 <div className="space-y-1.5">
-                    <div className="text-[10px] text-slate-500 uppercase tracking-wide">Other weapons</div>
+                    <div className="text-[10px] text-[color:var(--wf-text-dim)] uppercase tracking-wide">Other weapons</div>
                     {others.map(b => (
-                        <div key={b.id} className="flex items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-900/40 px-3 py-2">
+                        <div key={b.id} className="flex items-center justify-between gap-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-2">
                             <div className="min-w-0">
-                                <div className="text-xs font-semibold text-slate-200 truncate">{b.name}</div>
-                                <div className="text-[10px] text-slate-500">{b.weaponName} · {b.slotModUniqueNames.filter(Boolean).length} mods</div>
+                                <div className="text-xs font-semibold text-[color:var(--wf-text)] truncate">{b.name}</div>
+                                <div className="text-[10px] text-[color:var(--wf-text-dim)]">{b.weaponName} · {b.slotModUniqueNames.filter(Boolean).length} mods</div>
                             </div>
-                            <button onClick={() => deleteBuild(b.id)} className="text-[10px] text-slate-700 hover:text-red-400 transition-colors px-1 shrink-0">✕</button>
+                            <button onClick={() => deleteBuild(b.id)} className="text-[10px] text-[color:var(--wf-text-disabled)] hover:text-red-400 transition-colors px-1 shrink-0">✕</button>
                         </div>
                     ))}
                 </div>
@@ -1228,18 +1228,18 @@ export function OwnedModsPanel({ availableMods }: { availableMods: ModEntry[] })
     }, [allMods, query]);
 
     return (
-        <div className="rounded-2xl border border-slate-800 bg-slate-950/40 p-4 space-y-3">
+        <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] p-4 space-y-3">
             <div className="flex items-center justify-between">
                 <div className="text-sm font-semibold">Owned Mods</div>
                 <div className="flex gap-3 text-[10px]">
-                    <button onClick={() => allMods.forEach(m => setModCount(m.path, 1, m.fusionLimit))} className="text-slate-400 hover:text-slate-200">All</button>
-                    <button onClick={() => allMods.forEach(m => setModCount(m.path, 0))} className="text-slate-400 hover:text-slate-200">None</button>
-                    <span className="text-slate-600">{allMods.filter(m => Number(ownedCountForMod(m.path)) > 0).length}/{allMods.length} owned</span>
+                    <button onClick={() => allMods.forEach(m => setModCount(m.path, 1, m.fusionLimit))} className="text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text)]">All</button>
+                    <button onClick={() => allMods.forEach(m => setModCount(m.path, 0))} className="text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text)]">None</button>
+                    <span className="text-[color:var(--wf-text-disabled)]">{allMods.filter(m => Number(ownedCountForMod(m.path)) > 0).length}/{allMods.length} owned</span>
                 </div>
             </div>
             <input type="text" placeholder="Filter mods…" value={query} onChange={e => setQuery(e.target.value)}
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm text-slate-100 placeholder:text-slate-600 focus:outline-none focus:border-slate-500" />
-            <div className="max-h-64 overflow-y-auto rounded-lg border border-slate-800 divide-y divide-slate-800/50">
+                className="w-full rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-3 py-1.5 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-disabled)] focus:outline-none focus:border-[color:var(--wf-border-strong)]" />
+            <div className="max-h-64 overflow-y-auto rounded-lg border border-[color:var(--wf-border-subtle)] divide-y divide-[color:var(--wf-border-subtle)]/50">
                 {filtered.map(m => {
                     const ownedCount = Number(ownedCountForMod(m.path));
                     const rankInventory = getModRankInventorySnapshot(
@@ -1251,16 +1251,16 @@ export function OwnedModsPanel({ availableMods }: { availableMods: ModEntry[] })
                         inventoryModUnknownRankCounts,
                     );
                     return (
-                        <div key={m.uniqueName} className="flex flex-wrap items-center gap-2.5 px-3 py-1.5 hover:bg-slate-800/40">
+                        <div key={m.uniqueName} className="flex flex-wrap items-center gap-2.5 px-3 py-1.5 hover:bg-[color:var(--wf-surface-soft)]">
                             <input type="checkbox" checked={ownedCount > 0}
                                 onChange={() => setModCount(m.path, ownedCount > 0 ? 0 : 1, m.fusionLimit)}
                                 className="accent-blue-500 shrink-0" aria-label={`Mark ${getBuilderDisplayModName(m)} owned`} />
                             <span className="shrink-0">
-                                {m.polarity ? <PolarityIcon polarity={m.polarity} className="w-3.5 h-3.5 opacity-60" /> : <span className="text-slate-700 text-xs">○</span>}
+                                {m.polarity ? <PolarityIcon polarity={m.polarity} className="w-3.5 h-3.5 opacity-60" /> : <span className="text-[color:var(--wf-text-disabled)] text-xs">○</span>}
                             </span>
                             <div className="min-w-0 flex-1">
-                                <div className="text-xs text-slate-200 truncate">{getBuilderDisplayModName(m)}</div>
-                                {m.statsLabel && <div className="text-[10px] text-slate-500 truncate">{m.statsLabel}</div>}
+                                <div className="text-xs text-[color:var(--wf-text)] truncate">{getBuilderDisplayModName(m)}</div>
+                                {m.statsLabel && <div className="text-[10px] text-[color:var(--wf-text-dim)] truncate">{m.statsLabel}</div>}
                             </div>
                             <ModRankInventoryEditor
                                 maxRank={m.fusionLimit}
@@ -1291,14 +1291,14 @@ export function OwnedArcanesPanel({ weapon }: { weapon: WeaponEntry | null }) {
     }, [allArcanes, query]);
 
     return (
-        <div className="rounded-2xl border border-slate-800 bg-slate-950/40 p-4 space-y-3">
+        <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] p-4 space-y-3">
             <div className="flex items-center justify-between">
                 <div className="text-sm font-semibold">Owned Arcanes</div>
-                <div className="text-[10px] text-slate-500">Shared with Mods &amp; Arcanes inventory</div>
+                <div className="text-[10px] text-[color:var(--wf-text-dim)]">Shared with Mods &amp; Arcanes inventory</div>
             </div>
             <input type="text" placeholder="Filter arcanes…" value={query} onChange={e => setQuery(e.target.value)}
-                className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm text-slate-100 placeholder:text-slate-600 focus:outline-none focus:border-slate-500" />
-            <div className="max-h-[28rem] overflow-y-auto rounded-lg border border-slate-800 divide-y divide-slate-800/50">
+                className="w-full rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-3 py-1.5 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-disabled)] focus:outline-none focus:border-[color:var(--wf-border-strong)]" />
+            <div className="max-h-[28rem] overflow-y-auto rounded-lg border border-[color:var(--wf-border-subtle)] divide-y divide-[color:var(--wf-border-subtle)]/50">
                 {filtered.map(arcane => {
                     const exactRankCounts = inventoryArcaneRankCounts[arcane.uniqueName];
                     const rankCounts = exactRankCounts ?? inventoryArcaneRanks[arcane.uniqueName] ?? {};
@@ -1309,10 +1309,10 @@ export function OwnedArcanesPanel({ weapon }: { weapon: WeaponEntry | null }) {
                         <div key={arcane.uniqueName} className="px-3 py-3 space-y-2">
                             <div className="flex items-start justify-between gap-3">
                                 <div className="min-w-0">
-                                    <div className="text-xs text-slate-200 truncate">{arcane.name}</div>
-                                    <div className="text-[10px] text-slate-500">{highestOwnedRank === null ? "Not owned" : `Highest owned rank: R${highestOwnedRank}`}</div>
+                                    <div className="text-xs text-[color:var(--wf-text)] truncate">{arcane.name}</div>
+                                    <div className="text-[10px] text-[color:var(--wf-text-dim)]">{highestOwnedRank === null ? "Not owned" : `Highest owned rank: R${highestOwnedRank}`}</div>
                                 </div>
-                                <div className="shrink-0 text-[10px] text-slate-500">{arcane.rarity}</div>
+                                <div className="shrink-0 text-[10px] text-[color:var(--wf-text-dim)]">{arcane.rarity}</div>
                             </div>
                             <div className="flex flex-wrap gap-2">
                                 {Array.from({ length: arcane.maxRank + 1 }, (_, rank) => {
@@ -1325,7 +1325,7 @@ export function OwnedArcanesPanel({ weapon }: { weapon: WeaponEntry | null }) {
                                                 "rounded-lg border px-3 py-2 text-xs font-semibold transition-colors",
                                                 isSelected
                                                     ? "border-emerald-700/60 bg-emerald-950/35 text-emerald-200"
-                                                    : "border-slate-800 bg-slate-900/40 text-slate-300 hover:border-slate-700 hover:bg-slate-800/60",
+                                                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-surface-soft)]",
                                             ].join(" ")}
                                             onClick={() => {
                                                 const nextCounts: Record<string, number> = { ...rankCounts };
@@ -1342,7 +1342,7 @@ export function OwnedArcanesPanel({ weapon }: { weapon: WeaponEntry | null }) {
                                     );
                                 })}
                                 <button
-                                    className="rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-2 text-xs font-semibold text-slate-400 hover:border-slate-700 hover:text-slate-200"
+                                    className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-xs font-semibold text-[color:var(--wf-text-muted)] hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text)]"
                                     onClick={() => setArcaneRankInventory(arcane.uniqueName, {}, 0)}
                                 >
                                     Clear
@@ -1372,14 +1372,14 @@ export function InlineStatRow({ label, value, sub, tooltip, labelClassName }: {
         >
             <span className={["flex items-center gap-1", labelClassName ?? "text-sky-200/85"].join(" ")}>
                 {label}
-                {tooltip && <span className="text-slate-700 text-[8px]">?</span>}
+                {tooltip && <span className="text-[color:var(--wf-text-disabled)] text-[8px]">?</span>}
             </span>
             <div className="text-right">
                 <div className="font-mono text-yellow-200">{value}</div>
-                {sub && <div className="text-[10px] text-slate-500">{sub}</div>}
+                {sub && <div className="text-[10px] text-[color:var(--wf-text-dim)]">{sub}</div>}
             </div>
             {show && tooltip && (
-                <div className="absolute bottom-full left-0 mb-1.5 z-50 w-60 rounded-lg border border-slate-600 bg-slate-900 px-3 py-2 text-[11px] text-slate-300 shadow-xl leading-relaxed pointer-events-none whitespace-pre-line">
+                <div className="absolute bottom-full left-0 mb-1.5 z-50 w-60 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-3 py-2 text-[11px] text-[color:var(--wf-text)] shadow-xl leading-relaxed pointer-events-none whitespace-pre-line">
                     {tooltip}
                 </div>
             )}

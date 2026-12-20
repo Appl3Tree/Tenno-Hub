@@ -117,14 +117,14 @@ function formatChance(chance: number): string {
 }
 
 const RARITY_CLASSES: Record<string, string> = {
-    common: "text-slate-300",
-    uncommon: "text-green-400",
-    rare: "text-blue-400",
-    legendary: "text-amber-400",
+    common: "text-[color:var(--wf-text)]",
+    uncommon: "text-[color:var(--wf-success)]",
+    rare: "text-[color:var(--wf-info)]",
+    legendary: "text-[color:var(--wf-warning)]",
 };
 
 function rarityClass(rarity: string): string {
-    return RARITY_CLASSES[rarity.toLowerCase()] ?? "text-slate-400";
+    return RARITY_CLASSES[rarity.toLowerCase()] ?? "text-[color:var(--wf-text-muted)]";
 }
 
 function tauMissionGlyph(missionType: string): ReactNode {
@@ -183,6 +183,8 @@ export default function StarChartMap(props: {
     selectedGroupBaseNodeId: NodeId | null;
     /** Whether we're tracking Steel Path completions instead of normal ones */
     steelPathMode: boolean;
+    /** Toggle completion mode from the in-canvas Navigation rail. */
+    setSteelPathMode?: (mode: boolean) => void;
     /** Navigate to a different system or alternate map view. */
     setMainMapMode: (mode: "normal" | "proxima" | "duviri" | "tau") => void;
     /** Drop metadata lookup for rotation/chance/rarity display */
@@ -215,6 +217,7 @@ export default function StarChartMap(props: {
         selectedMissionNode,
         selectedGroupBaseNodeId,
         steelPathMode,
+        setSteelPathMode,
         setMainMapMode,
         dropMetaLookup = {},
         hideAlternateMaps = false,
@@ -1461,12 +1464,12 @@ export default function StarChartMap(props: {
     return (
         <div className={["relative w-full", isInModal ? "h-full" : "h-[72vh] min-h-[560px]"].join(" ")}>
             {showDropsPanel && (
-                <div className="absolute inset-0 z-40 sm:inset-y-4 sm:left-auto sm:right-4 sm:w-[520px] sm:max-w-[42vw] pointer-events-none">
-                    <div className="pointer-events-auto h-full overflow-hidden rounded-2xl border border-slate-800 bg-slate-950/55 backdrop-blur-sm">
+                <div className="fixed inset-x-0 bottom-0 z-40 max-h-[75dvh] pointer-events-none lg:absolute lg:inset-y-4 lg:bottom-auto lg:left-auto lg:right-4 lg:w-[520px] lg:max-w-[42vw]">
+                    <div className="pointer-events-auto h-full max-h-[75dvh] overflow-hidden rounded-t-3xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-inspector)] shadow-[var(--wf-shadow-overlay)] backdrop-blur-sm lg:max-h-none lg:rounded-2xl">
                         <div className="h-full overflow-auto overscroll-contain p-3">
                             <div className="flex items-start justify-between gap-2">
                                 <div className="min-w-0">
-                                    <div className="text-sm font-semibold text-slate-100">
+                                    <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">
                                         {selectedGroupKey
                                             ? selectedGroupDisplayName
                                                 ? `Node · ${selectedGroupDisplayName}`
@@ -1475,12 +1478,12 @@ export default function StarChartMap(props: {
                                                ? `Drops · ${selectedPlanetName}`
                                                 : "Drops"}
                                     </div>
-                                    <div className="mt-1 text-xs text-slate-400">Click the selected node again to unselect.</div>
+                                    <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">Click the selected node again to unselect.</div>
                                 </div>
 
                                 <div className="flex items-center gap-2 flex-shrink-0">
                                     <button
-                                        className="rounded-lg border border-slate-700 bg-slate-950/40 px-3 py-1.5 text-xs text-slate-200 hover:bg-slate-900"
+                                        className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-3 py-1.5 text-xs text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]"
                                         onClick={() => {
                                             setSelectedGroupKey(null);
                                             setSelectedTab(DEFAULT_NODE_GROUP_TAB);
@@ -1496,7 +1499,7 @@ export default function StarChartMap(props: {
                             {selectedMissionNode && (selectedMissionNode.missionType || selectedMissionNode.faction || selectedMissionNode.targetLabel || selectedMissionNode.minEnemyLevel !== undefined) && (
                                 <div className="mt-2 flex flex-wrap gap-2">
                                     {selectedMissionNode.faction && (
-                                        <span className="text-[11px] px-2 py-0.5 rounded-full border border-slate-700 bg-slate-900/60 text-slate-400">
+                                        <span className="text-[11px] px-2 py-0.5 rounded-full border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] text-[color:var(--wf-text-muted)]">
                                             {selectedMissionNode.faction}
                                         </span>
                                     )}
@@ -1506,7 +1509,7 @@ export default function StarChartMap(props: {
                                         </span>
                                     )}
                                     {selectedMissionNode.minEnemyLevel !== undefined && selectedMissionNode.maxEnemyLevel !== undefined && (
-                                        <span className="text-[11px] px-2 py-0.5 rounded-full border border-slate-700 bg-slate-900/60 text-slate-300">
+                                        <span className="text-[11px] px-2 py-0.5 rounded-full border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] text-[color:var(--wf-text)]">
                                             {selectedMissionNode.minEnemyLevel + (steelPathMode ? 100 : 0)}–{selectedMissionNode.maxEnemyLevel + (steelPathMode ? 100 : 0)}
                                         </span>
                                     )}
@@ -1530,8 +1533,8 @@ export default function StarChartMap(props: {
 
                                     {junctionNode.unlocksPlanetId && (
                                         <div>
-                                            <div className="text-[11px] uppercase tracking-wide text-slate-500 mb-1">Unlocks</div>
-                                            <div className="text-sm text-slate-200 font-semibold">
+                                            <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-muted)] mb-1">Unlocks</div>
+                                            <div className="text-sm text-[color:var(--wf-text-strong)] font-semibold">
                                                 {planetsById.get(junctionNode.unlocksPlanetId)?.name ?? junctionNode.unlocksPlanetId}
                                             </div>
                                         </div>
@@ -1539,19 +1542,19 @@ export default function StarChartMap(props: {
 
                                     {junctionPrereqDef && (
                                         <div>
-                                            <div className="text-[11px] uppercase tracking-wide text-slate-500 mb-1">Requirements</div>
+                                            <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-muted)] mb-1">Requirements</div>
                                             {(junctionPrereqDef.prerequisites.length > 0
                                                 || (junctionPrereqDef.anyPrerequisites?.length ?? 0) > 0
                                                 || (junctionPrereqDef.conditions?.length ?? 0) > 0) && (
                                                 <ul className="space-y-1">
                                                     {junctionPrereqDef.prerequisites.map((pid) => (
-                                                        <li key={pid} className="text-xs text-slate-300 flex items-center gap-1">
+                                                        <li key={pid} className="text-xs text-[color:var(--wf-text)] flex items-center gap-1">
                                                             <span className="text-cyan-500">—</span>
                                                             {prereqLabelIndex[pid] ?? pid}
                                                         </li>
                                                     ))}
                                                     {!!junctionPrereqDef.anyPrerequisites?.length && (
-                                                        <li key="any" className="text-xs text-slate-300 flex items-center gap-1">
+                                                        <li key="any" className="text-xs text-[color:var(--wf-text)] flex items-center gap-1">
                                                             <span className="text-cyan-500">—</span>
                                                             Either {junctionPrereqDef.anyPrerequisites.map((pid) => prereqLabelIndex[pid] ?? pid).join(" or ")}
                                                         </li>
@@ -1561,7 +1564,7 @@ export default function StarChartMap(props: {
                                                             ? `Complete ${STAR_CHART_DATA.nodes.find((node) => node.id === condition.nodeId)?.name ?? condition.nodeId}`
                                                             : describePrereqCondition(condition, (id) => prereqLabelIndex[id] ?? id);
                                                         return (
-                                                            <li key={`condition-${index}`} className="text-xs text-slate-300 flex items-center gap-1">
+                                                            <li key={`condition-${index}`} className="text-xs text-[color:var(--wf-text)] flex items-center gap-1">
                                                                 <span className="text-cyan-500">—</span>
                                                                 {label}
                                                             </li>
@@ -1569,11 +1572,11 @@ export default function StarChartMap(props: {
                                                     })}
                                                 </ul>
                                             )}
-                                            <p className="mt-2 text-xs leading-relaxed text-slate-400">{junctionPrereqDef.description}</p>
+                                            <p className="mt-2 text-xs leading-relaxed text-[color:var(--wf-text-muted)]">{junctionPrereqDef.description}</p>
                                         </div>
                                     )}
 
-                                    <div className="text-[11px] text-slate-500">
+                                    <div className="text-[11px] text-[color:var(--wf-text-muted)]">
                                         Completing this junction unlocks access to the next planet and its mission nodes.
                                     </div>
                                 </div>
@@ -1597,7 +1600,7 @@ export default function StarChartMap(props: {
                                     </div>
                                 ) : (
                                     <div className="mt-3 flex items-center gap-2">
-                                        <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-300 select-none">
+                                        <label className="flex items-center gap-2 cursor-pointer text-xs text-[color:var(--wf-text)] select-none">
                                             <input
                                                 type="checkbox"
                                                 checked={false}
@@ -1623,8 +1626,8 @@ export default function StarChartMap(props: {
                                                         className={[
                                                             "rounded-full px-3 py-1 text-xs border",
                                                             active
-                                                                ? "bg-slate-100 text-slate-900 border-slate-100"
-                                                                : "bg-slate-950/40 text-slate-200 border-slate-700 hover:bg-slate-900"
+                                                                ? "bg-[color:var(--wf-text-strong)] text-[color:var(--wf-bg-app)] border-[color:var(--wf-text-strong)]"
+                                                                : "bg-[color:var(--wf-surface-input)] text-[color:var(--wf-text-strong)] border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)]"
                                                         ].join(" ")}
                                                         onClick={() => setSelectedTab(t.kind)}
                                                     >
@@ -1638,7 +1641,7 @@ export default function StarChartMap(props: {
 
                                     <div className="mt-3 flex flex-wrap items-center gap-2">
                                         <input
-                                            className="w-full rounded-xl border border-slate-800 bg-slate-950/40 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-600"
+                                            className="w-full rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-muted)] focus:outline-none focus:ring-2 focus:ring-[color:var(--wf-accent-border)]"
                                             placeholder="Filter items by name or id…"
                                             value={itemFilter}
                                             onChange={(e) => setItemFilter(e.target.value)}
@@ -1646,7 +1649,7 @@ export default function StarChartMap(props: {
 
                                         {/* Rotation sub-filter — shown when drop table rotation data is available */}
                                         {useRotationView && (
-                                            <div className="flex rounded-lg border border-slate-700 overflow-hidden text-xs font-semibold w-full">
+                                            <div className="flex rounded-lg border border-[color:var(--wf-border-strong)] overflow-hidden text-xs font-semibold w-full">
                                                 {([null, "A", "B", "C"] as const).map((r) => {
                                                     const label = r === null ? "All" : `Rotation ${r}`;
                                                     const count = r === null ? rotationItems.length : rotationItems.filter((it) => it.meta.rotation === r).length;
@@ -1655,8 +1658,8 @@ export default function StarChartMap(props: {
                                                         <button
                                                             key={label}
                                                             className={[
-                                                                "flex-1 px-2 py-1.5 transition-colors border-r border-slate-700 last:border-r-0",
-                                                                active ? "bg-slate-700 text-slate-100" : "bg-slate-950/20 text-slate-400 hover:bg-slate-900/40",
+                                                                "flex-1 px-2 py-1.5 transition-colors border-r border-[color:var(--wf-border-strong)] last:border-r-0",
+                                                                active ? "bg-[color:var(--wf-surface-strong)] text-[color:var(--wf-text-strong)]" : "bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-surface-soft)]",
                                                                 count === 0 ? "opacity-40 cursor-default" : ""
                                                             ].join(" ")}
                                                             onClick={() => setRotationFilter(r)}
@@ -1670,11 +1673,11 @@ export default function StarChartMap(props: {
                                         )}
 
                                         <div className="flex w-full items-center justify-between">
-                                            <button className="text-slate-400 hover:text-slate-200" onClick={() => setShowDebugSources((v) => !v)}>
+                                            <button className="text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]" onClick={() => setShowDebugSources((v) => !v)}>
                                                 {showDebugSources ? "Hide drop tables" : "Show drop tables"}
                                             </button>
                                             {activeTab && (
-                                                <div className="text-xs text-slate-500">
+                                                <div className="text-xs text-[color:var(--wf-text-muted)]">
                                                     {useRotationView
                                                         ? `Showing ${filteredRotationItems.length} of ${rotationItems.length}`
                                                         : `Showing ${filteredActiveItems.length} of ${mergedActiveItems.length}`
@@ -1686,16 +1689,16 @@ export default function StarChartMap(props: {
 
                                     <div className="mt-3 space-y-3">
                                         {showDebugSources && (
-                                            <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
-                                                <div className="mb-2 text-[11px] uppercase tracking-wide text-slate-500">Drop tables for this tab</div>
+                                            <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3">
+                                                <div className="mb-2 text-[11px] uppercase tracking-wide text-[color:var(--wf-text-muted)]">Drop tables for this tab</div>
                                                 {!activeTab || activeTab.dropSourceDetails.length === 0 ? (
-                                                    <div className="text-sm text-slate-400">No sources mapped for this tab.</div>
+                                                    <div className="text-sm text-[color:var(--wf-text-muted)]">No sources mapped for this tab.</div>
                                                 ) : (
                                                     <ul className="space-y-1">
                                                         {activeTab.dropSourceDetails.map((d) => (
-                                                            <li key={d.sid} className="break-words text-xs text-slate-200">
+                                                            <li key={d.sid} className="break-words text-xs text-[color:var(--wf-text-strong)]">
                                                                 <span className="font-mono">{d.sid}</span>
-                                                                <span className="text-slate-500"> — {d.label}</span>
+                                                                <span className="text-[color:var(--wf-text-muted)]"> — {d.label}</span>
                                                             </li>
                                                         ))}
                                                     </ul>
@@ -1705,11 +1708,11 @@ export default function StarChartMap(props: {
 
                                         <div>
                                             <div className="mb-3">
-                                                <div className="mb-2 text-[11px] uppercase tracking-wide text-slate-500">Wanted Here</div>
+                                                <div className="mb-2 text-[11px] uppercase tracking-wide text-[color:var(--wf-text-muted)]">Wanted Here</div>
                                                 {!activeTab ? (
-                                                    <div className="text-sm text-slate-400">No tab selected.</div>
+                                                    <div className="text-sm text-[color:var(--wf-text-muted)]">No tab selected.</div>
                                                 ) : wantedActiveItems.length === 0 ? (
-                                                    <div className="text-sm text-slate-400">No active mod or arcane goals overlap this node.</div>
+                                                    <div className="text-sm text-[color:var(--wf-text-muted)]">No active mod or arcane goals overlap this node.</div>
                                                 ) : (
                                                     <div className="flex flex-wrap gap-1.5">
                                                         {wantedActiveItems.map((goal) => (
@@ -1733,9 +1736,9 @@ export default function StarChartMap(props: {
                                                 <p className="mb-3 text-xs text-amber-400">Currency reward data could not be loaded.</p>
                                             )}
                                             {visibleCurrencyRewards.length > 0 && (
-                                                <section className="mb-3 rounded-xl border border-slate-800 bg-slate-950/30 p-2">
-                                                    <div className="mb-1 text-[11px] uppercase tracking-wide text-slate-500">Published currency rewards</div>
-                                                    <ul className="space-y-1 text-xs text-slate-300">
+                                                <section className="mb-3 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-2">
+                                                    <div className="mb-1 text-[11px] uppercase tracking-wide text-[color:var(--wf-text-muted)]">Published currency rewards</div>
+                                                    <ul className="space-y-1 text-xs text-[color:var(--wf-text)]">
                                                         {visibleCurrencyRewards.map(reward => (
                                                             <li key={reward.id} className="flex flex-wrap gap-x-2">
                                                                 <span className="font-semibold">{reward.bundleCount > 1 ? reward.bundleCount + " × " : ""}{reward.unitsPerBundle.toLocaleString()} {currencyRewardDisplayName(reward)}</span>
@@ -1753,28 +1756,28 @@ export default function StarChartMap(props: {
                                                     </ul>
                                                 </section>
                                             )}
-                                            <div className="mb-2 text-[11px] uppercase tracking-wide text-slate-500">Obtainable here</div>
+                                            <div className="mb-2 text-[11px] uppercase tracking-wide text-[color:var(--wf-text-muted)]">Obtainable here</div>
 
                                             {!activeTab ? (
-                                                <div className="text-sm text-slate-400">No tab selected.</div>
+                                                <div className="text-sm text-[color:var(--wf-text-muted)]">No tab selected.</div>
                                             ) : useRotationView ? (
                                                 /* Rotation-table view: renders directly from missionRewards.json data */
                                                 filteredRotationItems.length === 0 ? (
-                                                    <div className="text-sm text-slate-400">No items for this rotation.</div>
+                                                    <div className="text-sm text-[color:var(--wf-text-muted)]">No items for this rotation.</div>
                                                 ) : (
-                                                    <div className="max-h-[520px] overflow-auto rounded-xl border border-slate-800 bg-slate-950/30 p-2">
-                                                        <ul className="space-y-0.5 text-sm text-slate-200">
+                                                    <div className="max-h-[520px] overflow-auto rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-2">
+                                                        <ul className="space-y-0.5 text-sm text-[color:var(--wf-text-strong)]">
                                                             {filteredRotationItems.map((it) => {
                                                                 const owned = it.catalogId ? Number(inventoryCounts[it.catalogId] ?? 0) > 0 : false;
                                                                 return (
-                                                                    <li key={it.key} className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-0.5 border-b border-slate-800/50 last:border-0">
-                                                                        <span className={owned ? "text-slate-500 line-through" : "font-semibold"}>
+                                                                    <li key={it.key} className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-0.5 border-b border-[color:var(--wf-border-subtle)] last:border-0">
+                                                                        <span className={owned ? "text-[color:var(--wf-text-muted)] line-through" : "font-semibold"}>
                                                                             {it.displayName}
                                                                             {owned && <span className="ml-1.5 text-[10px] text-emerald-500">✓</span>}
                                                                         </span>
                                                                         <span className="flex items-center gap-1 text-[11px]">
-                                                                            <span className="rounded px-1 py-px bg-slate-700 text-slate-300 font-mono font-bold">{it.meta.rotation}</span>
-                                                                            <span className="text-slate-400">{formatChance(it.meta.chance)}</span>
+                                                                            <span className="rounded px-1 py-px bg-[color:var(--wf-surface-strong)] text-[color:var(--wf-text)] font-mono font-bold">{it.meta.rotation}</span>
+                                                                            <span className="text-[color:var(--wf-text-muted)]">{formatChance(it.meta.chance)}</span>
                                                                             <span className={rarityClass(it.meta.rarity)}>{it.meta.rarity}</span>
                                                                         </span>
                                                                         {it.catalogId && (
@@ -1784,7 +1787,7 @@ export default function StarChartMap(props: {
                                                                                     "ml-auto rounded border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide transition-colors",
                                                                                     owned
                                                                                         ? "border-emerald-700/70 bg-emerald-950/30 text-emerald-300 hover:bg-emerald-900/40"
-                                                                                        : "border-slate-700 bg-slate-900/40 text-slate-300 hover:border-slate-500 hover:text-slate-100",
+                                                                                        : "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-input)] hover:text-[color:var(--wf-text-strong)]",
                                                                                 ].join(" ")}
                                                                                 onClick={() => setCount(it.catalogId as CatalogId, owned ? 0 : 1)}
                                                                                 title={owned ? "Mark as unowned" : "Mark as owned in Inventory"}
@@ -1799,24 +1802,24 @@ export default function StarChartMap(props: {
                                                     </div>
                                                 )
                                             ) : filteredActiveItems.length === 0 ? (
-                                                <div className="text-sm text-slate-400">No items resolve for this tab in the current catalog mapping.</div>
+                                                <div className="text-sm text-[color:var(--wf-text-muted)]">No items resolve for this tab in the current catalog mapping.</div>
                                             ) : (
                                                 /* Catalog view: for Drops / base tab */
-                                                <div className="max-h-[520px] overflow-auto rounded-xl border border-slate-800 bg-slate-950/30 p-2">
-                                                    <ul className="space-y-0.5 text-sm text-slate-200">
+                                                <div className="max-h-[520px] overflow-auto rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-2">
+                                                    <ul className="space-y-0.5 text-sm text-[color:var(--wf-text-strong)]">
                                                         {filteredActiveItems.slice(0, 600).map((it) => {
                                                             const owned = Number(inventoryCounts[it.catalogId] ?? 0) > 0;
                                                             const dropMeta = resolveDropMeta(it, activeTab?.dropSources ?? [], dropMetaLookup);
                                                             return (
-                                                                <li key={it.catalogId} className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-0.5 border-b border-slate-800/50 last:border-0">
-                                                                    <span className={owned ? "text-slate-500 line-through" : "font-semibold"}>
+                                                                <li key={it.catalogId} className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-0.5 border-b border-[color:var(--wf-border-subtle)] last:border-0">
+                                                                    <span className={owned ? "text-[color:var(--wf-text-muted)] line-through" : "font-semibold"}>
                                                                         {it.name}
                                                                         {owned && <span className="ml-1.5 text-[10px] text-emerald-500">✓</span>}
                                                                     </span>
                                                                     {dropMeta && (
                                                                         <span className="flex items-center gap-1 text-[11px]">
-                                                                            <span className="rounded px-1 py-px bg-slate-700 text-slate-300 font-mono font-bold">{dropMeta.rotation}</span>
-                                                                            <span className="text-slate-400">{formatChance(dropMeta.chance)}</span>
+                                                                            <span className="rounded px-1 py-px bg-[color:var(--wf-surface-strong)] text-[color:var(--wf-text)] font-mono font-bold">{dropMeta.rotation}</span>
+                                                                            <span className="text-[color:var(--wf-text-muted)]">{formatChance(dropMeta.chance)}</span>
                                                                             <span className={rarityClass(dropMeta.rarity)}>{dropMeta.rarity}</span>
                                                                         </span>
                                                                     )}
@@ -1827,7 +1830,7 @@ export default function StarChartMap(props: {
                                                                                 "ml-auto rounded border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide transition-colors",
                                                                                 owned
                                                                                     ? "border-emerald-700/70 bg-emerald-950/30 text-emerald-300 hover:bg-emerald-900/40"
-                                                                                    : "border-slate-700 bg-slate-900/40 text-slate-300 hover:border-slate-500 hover:text-slate-100",
+                                                                                    : "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-input)] hover:text-[color:var(--wf-text-strong)]",
                                                                             ].join(" ")}
                                                                             onClick={() => setCount(it.catalogId as CatalogId, owned ? 0 : 1)}
                                                                             title={owned ? "Mark as unowned" : "Mark as owned in Inventory"}
@@ -1840,7 +1843,7 @@ export default function StarChartMap(props: {
                                                         })}
                                                     </ul>
                                                     {filteredActiveItems.length > 600 && (
-                                                        <div className="mt-2 text-xs text-slate-500">Rendering capped at 600 items.</div>
+                                                        <div className="mt-2 text-xs text-[color:var(--wf-text-muted)]">Rendering capped at 600 items.</div>
                                                     )}
                                                 </div>
                                             )}
@@ -1853,7 +1856,7 @@ export default function StarChartMap(props: {
                 </div>
             )}
 
-            <div className="absolute inset-0 overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 select-none">
+            <div className="wf-preserve-dark absolute inset-0 overflow-hidden rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-bg-app)] select-none">
                 <svg
                     ref={svgRef}
                     className="absolute inset-0 z-10 h-full w-full cursor-grab active:cursor-grabbing"
@@ -2358,8 +2361,8 @@ export default function StarChartMap(props: {
                     {/* Collapsible legend panel */}
                     <div className="flex flex-col items-end gap-2">
                         {showLegend && (
-                            <div className="rounded-xl border border-slate-700 bg-slate-950/90 px-4 py-3 text-xs text-slate-300 backdrop-blur-sm">
-                                <div className="mb-2 text-[10px] uppercase tracking-widest text-slate-500">Node Types</div>
+                            <div className="rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] px-4 py-3 text-xs text-[color:var(--wf-text)] backdrop-blur-sm">
+                                <div className="mb-2 text-[10px] uppercase tracking-widest text-[color:var(--wf-text-muted)]">Node Types</div>
                                 {([
                                     { label: "Mission",  desc: "Standard mission",           shape: "diamond"  },
                                     { label: "Junction", desc: "Unlocks next planet",        shape: "junction" },
@@ -2390,13 +2393,13 @@ export default function StarChartMap(props: {
                                             })()}
                                         </svg>
                                         <div>
-                                            <span className="font-semibold text-slate-200">{label}</span>
-                                            <span className="ml-1.5 text-slate-500">{desc}</span>
+                                            <span className="font-semibold text-[color:var(--wf-text-strong)]">{label}</span>
+                                            <span className="ml-1.5 text-[color:var(--wf-text-muted)]">{desc}</span>
                                         </div>
                                     </div>
                                 ))}
-                                <div className="mt-2 border-t border-slate-800 pt-2">
-                                    <div className="mb-1.5 text-[10px] uppercase tracking-widest text-slate-500">Completion</div>
+                                <div className="mt-2 border-t border-[color:var(--wf-border-subtle)] pt-2">
+                                    <div className="mb-1.5 text-[10px] uppercase tracking-widest text-[color:var(--wf-text-muted)]">Completion</div>
                                     {([
                                         { label: "Available",  stroke: "rgba(147,197,253,0.85)", fill: "rgba(59,130,246,0.10)"  },
                                         { label: "Completed",  stroke: "rgba(148,163,184,0.70)", fill: "rgba(51,65,85,0.50)"    },
@@ -2404,14 +2407,14 @@ export default function StarChartMap(props: {
                                     ] as const).map(({ label, stroke, fill }) => (
                                         <div key={label} className="flex items-center gap-2.5 py-0.5">
                                             <span className="inline-block h-2.5 w-2.5 shrink-0 rounded-sm border" style={{ borderColor: stroke, background: fill }} />
-                                            <span className="text-slate-300">{label}</span>
+                                            <span className="text-[color:var(--wf-text)]">{label}</span>
                                         </div>
                                     ))}
                                 </div>
                             </div>
                         )}
                         <button
-                            className="rounded-lg border border-slate-700 bg-slate-950/70 px-3 py-1.5 text-xs text-slate-300 backdrop-blur-sm hover:bg-slate-900/80 transition-colors"
+                            className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] px-3 py-1.5 text-xs text-[color:var(--wf-text)] backdrop-blur-sm hover:bg-[color:var(--wf-hover)] transition-colors"
                             onClick={() => setShowLegend((v) => !v)}
                         >
                             {showLegend ? "Hide Legend" : "Legend"}
@@ -2421,7 +2424,7 @@ export default function StarChartMap(props: {
                 </div>
 
                 <div className="absolute left-3 top-3 z-30 flex items-center gap-2">
-                    <div className="rounded-lg border border-slate-800 bg-slate-950/55 px-3 py-1.5 text-xs text-slate-300 backdrop-blur-sm">
+                    <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-inspector)] px-3 py-1.5 text-xs text-[color:var(--wf-text)] backdrop-blur-sm">
                         {Math.round(scale * 100)}%
                     </div>
                     <InfoHint label="Map controls">
@@ -2429,36 +2432,38 @@ export default function StarChartMap(props: {
                     </InfoHint>
 
                     <button
-                        className="rounded-lg border border-slate-700 bg-slate-950/60 px-3 py-1.5 text-xs text-slate-200 hover:bg-slate-900"
+                        className="flex min-h-10 min-w-10 items-center justify-center rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-3 py-1.5 text-sm font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]"
                         onClick={() => {
                             const center = { x: vb.x + vb.w / 2, y: vb.y + vb.h / 2 };
                             setVb((prev) => vbZoomAt(prev, center, 1 / 1.10));
                         }}
                         title="Zoom In"
+                        aria-label="Zoom In"
                     >
                         +
                     </button>
 
                     <button
-                        className="rounded-lg border border-slate-700 bg-slate-950/60 px-3 py-1.5 text-xs text-slate-200 hover:bg-slate-900"
+                        className="flex min-h-10 min-w-10 items-center justify-center rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-3 py-1.5 text-sm font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]"
                         onClick={() => {
                             const center = { x: vb.x + vb.w / 2, y: vb.y + vb.h / 2 };
                             setVb((prev) => vbZoomAt(prev, center, 1.10));
                         }}
                         title="Zoom Out"
+                        aria-label="Zoom Out"
                     >
                         −
                     </button>
 
                     {focusedTitle && (
-                        <div className="ml-2 hidden items-center gap-2 sm:flex">
-                            <div className="text-xs text-slate-400">{focusedTitle}</div>
+                        <div className="ml-2 hidden items-center gap-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-inspector)] px-2.5 py-1 backdrop-blur-sm sm:flex">
+                            <div className="text-xs text-[color:var(--wf-text-muted)]">{focusedTitle}</div>
                             {selectedPlanetId && (() => {
                                 const ids = (groupedByPlanet.get(selectedPlanetId) ?? []).map((g) => g.baseNodeId);
                                 const allDone = ids.every((id) => effectiveNodeCompletedMap[id]);
                                 return (
                                     <button
-                                        className="rounded border border-slate-700 bg-slate-950/60 px-2 py-0.5 text-[11px] text-slate-300 hover:bg-slate-800 hover:text-slate-100 transition-colors"
+                                        className="rounded border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-2 py-0.5 text-[11px] text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] transition-colors"
                                         title="Toggle completion for all nodes on this planet"
                                         onClick={() => activeSetBulkNodesCompleted(ids, !allDone)}
                                     >
@@ -2475,42 +2480,42 @@ export default function StarChartMap(props: {
                     {/* Tau System stays hidden until its quest prerequisite is marked complete. */}
                     {canViewTauMap && <>
                     <button
-                        className="group flex h-14 w-14 flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border border-slate-600 bg-slate-950/80 backdrop-blur-sm hover:border-teal-500/60 hover:bg-slate-900/90 transition-colors"
+                        className="group flex min-h-11 min-w-11 h-14 w-14 flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] backdrop-blur-sm hover:border-teal-500/60 hover:bg-[color:var(--wf-hover)] transition-colors"
                         title="Open the Tau System map"
                         onClick={() => setMainMapMode("tau")}
                     >
-                        <svg width="28" height="22" viewBox="0 0 28 22" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-slate-300 group-hover:text-teal-300 transition-colors">
+                        <svg width="28" height="22" viewBox="0 0 28 22" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-[color:var(--wf-text)] group-hover:text-teal-300 transition-colors">
                             <circle cx="8" cy="11" r="4.2" stroke="currentColor" strokeWidth="1.2" fill="rgba(70,220,190,0.12)" />
                             <circle cx="20" cy="11" r="2.8" stroke="currentColor" strokeWidth="1.1" fill="rgba(70,220,190,0.08)" />
                             <ellipse cx="14" cy="11" rx="12" ry="7.5" stroke="currentColor" strokeWidth="0.8" opacity="0.55" />
                         </svg>
-                        <span className="text-[9px] font-semibold uppercase tracking-widest text-slate-400 group-hover:text-teal-300 transition-colors">Tau</span>
+                        <span className="text-[9px] font-semibold uppercase tracking-widest text-[color:var(--wf-text-muted)] group-hover:text-teal-300 transition-colors">Tau</span>
                     </button>
                     </>}
 
                     {/* Railjack / Proxima */}
                     <button
-                        className="group flex h-14 w-14 flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border border-slate-600 bg-slate-950/80 backdrop-blur-sm hover:border-cyan-500/60 hover:bg-slate-900/90 transition-colors"
+                        className="group flex min-h-11 min-w-11 h-14 w-14 flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] backdrop-blur-sm hover:border-cyan-500/60 hover:bg-[color:var(--wf-hover)] transition-colors"
                         title="Open Railjack / Proxima map"
                         onClick={() => setMainMapMode("proxima")}
                     >
                         {/* Railjack silhouette */}
-                        <svg width="32" height="20" viewBox="0 0 32 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-slate-300 group-hover:text-cyan-300 transition-colors">
+                        <svg width="32" height="20" viewBox="0 0 32 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-[color:var(--wf-text)] group-hover:text-cyan-300 transition-colors">
                             <path d="M16 2 L30 11 L24 12 L22 18 L16 13 L10 18 L8 12 L2 11 Z" stroke="currentColor" strokeWidth="1.2" fill="rgba(100,180,255,0.08)"/>
                             <line x1="16" y1="2" x2="16" y2="13" stroke="currentColor" strokeWidth="0.8" opacity="0.5"/>
                         </svg>
-                        <span className="text-[9px] font-semibold uppercase tracking-widest text-slate-400 group-hover:text-cyan-300 transition-colors">Proxima</span>
+                        <span className="text-[9px] font-semibold uppercase tracking-widest text-[color:var(--wf-text-muted)] group-hover:text-cyan-300 transition-colors">Proxima</span>
                     </button>
 
                     {/* Duviri stays hidden until its quest prerequisite is marked complete. */}
                     {canViewDuviriMap && <>
                     <button
-                        className="group flex h-14 w-14 flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border border-slate-600 bg-slate-950/80 backdrop-blur-sm hover:border-purple-500/60 hover:bg-slate-900/90 transition-colors"
+                        className="group flex min-h-11 min-w-11 h-14 w-14 flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] backdrop-blur-sm hover:border-purple-500/60 hover:bg-[color:var(--wf-hover)] transition-colors"
                         title="Open Duviri map"
                         onClick={() => setMainMapMode("duviri")}
                     >
                         {/* Duviri mask silhouette */}
-                        <svg width="22" height="24" viewBox="0 0 22 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-slate-300 group-hover:text-purple-300 transition-colors">
+                        <svg width="22" height="24" viewBox="0 0 22 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-[color:var(--wf-text)] group-hover:text-purple-300 transition-colors">
                             <path d="M11 2 C6 2 2 6 2 11 C2 16 5 20 9 21 L9 23 L13 23 L13 21 C17 20 20 16 20 11 C20 6 16 2 11 2 Z" stroke="currentColor" strokeWidth="1.2" fill="rgba(180,100,255,0.08)"/>
                             <path d="M7 10 C7 9 8 8.5 9 9" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round"/>
                             <path d="M15 10 C15 9 14 8.5 13 9" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round"/>
@@ -2518,9 +2523,41 @@ export default function StarChartMap(props: {
                             <line x1="4"  y1="8"  x2="2"  y2="6"  stroke="currentColor" strokeWidth="1" strokeLinecap="round"/>
                             <line x1="18" y1="8"  x2="20" y2="6"  stroke="currentColor" strokeWidth="1" strokeLinecap="round"/>
                         </svg>
-                        <span className="text-[9px] font-semibold uppercase tracking-widest text-slate-400 group-hover:text-purple-300 transition-colors">Duviri</span>
+                        <span className="text-[9px] font-semibold uppercase tracking-widest text-[color:var(--wf-text-muted)] group-hover:text-purple-300 transition-colors">Duviri</span>
                     </button>
                     </>}
+
+                    {/* Navigation's Teshin-style mode switch sits directly beneath realm buttons. */}
+                    {setSteelPathMode && (
+                        <div className="flex flex-col gap-1 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] p-1 backdrop-blur-sm" aria-label="Star Chart path mode">
+                            <button
+                                type="button"
+                                className={[
+                                    "min-h-11 min-w-11 rounded-lg px-2 py-1 text-[10px] font-semibold uppercase tracking-wide transition-colors",
+                                    !steelPathMode
+                                        ? "bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                                        : "text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]",
+                                ].join(" ")}
+                                aria-pressed={!steelPathMode}
+                                onClick={() => setSteelPathMode(false)}
+                            >
+                                Normal
+                            </button>
+                            <button
+                                type="button"
+                                className={[
+                                    "min-h-11 min-w-11 rounded-lg px-2 py-1 text-[10px] font-semibold uppercase tracking-wide transition-colors",
+                                    steelPathMode
+                                        ? "bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-warning)]"
+                                        : "text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]",
+                                ].join(" ")}
+                                aria-pressed={steelPathMode}
+                                onClick={() => setSteelPathMode(true)}
+                            >
+                                Steel Path
+                            </button>
+                        </div>
+                    )}
                 </div>}
             </div>
         </div>

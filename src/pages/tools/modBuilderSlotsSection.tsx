@@ -173,9 +173,9 @@ export function ModBuilderSlotsSection({
     };
 
     const arcaneBlock = (
-        <div className="rounded-xl border border-slate-800/80 bg-slate-950/40 p-3 self-start">
+        <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] p-3 self-start">
             <div className="mb-2 flex items-center justify-between">
-                <div className="text-[10px] uppercase tracking-wide text-slate-500">Arcane</div>
+                <div className="text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Arcane</div>
                 {arcane1 && (
                     <button
                         onClick={() => setIncludeArcaneStats(v => !v)}
@@ -183,7 +183,7 @@ export function ModBuilderSlotsSection({
                             "rounded-full border px-2 py-0.5 text-[9px] transition-colors",
                             includeArcaneStats
                                 ? "border-violet-700/60 bg-violet-950/30 text-violet-300"
-                                : "border-slate-700 text-slate-500",
+                                : "border-[color:var(--wf-border-strong)] text-[color:var(--wf-text-dim)]",
                         ].join(" ")}
                     >
                         {includeArcaneStats ? "Stats On" : "Stats Off"}
@@ -195,7 +195,7 @@ export function ModBuilderSlotsSection({
                 availableArcanes={weaponArcanes} />
             {weaponArcanes.some((arcane) => !!arcane.armorScaledWeaponDamage) && (
                 <div className="mt-2 space-y-1.5 rounded-lg border border-violet-900/50 bg-violet-950/15 p-2">
-                    <label htmlFor="warframe-armor-input" className="block text-[10px] font-semibold text-slate-300">Warframe Armor · Primary Bulwark</label>
+                    <label htmlFor="warframe-armor-input" className="block text-[10px] font-semibold text-[color:var(--wf-text)]">Warframe Armor · Primary Bulwark</label>
                     <input
                         id="warframe-armor-input"
                         aria-label="Warframe Armor for Primary Bulwark"
@@ -206,9 +206,9 @@ export function ModBuilderSlotsSection({
                         value={warframeArmorInput}
                         onChange={(event) => setWarframeArmorInput(event.target.value)}
                         placeholder="Enter armor to model Bulwark"
-                        className="w-full rounded-md border border-slate-700 bg-slate-950 px-2 py-1.5 text-xs text-slate-100 placeholder:text-slate-600"
+                        className="w-full rounded-md border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-2 py-1.5 text-xs text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-disabled)]"
                     />
-                    <p className="text-[9px] leading-relaxed text-slate-500">Damage scales from armor above 1,000 and caps at 1,500. The value is saved with this planner build.</p>
+                    <p className="text-[9px] leading-relaxed text-[color:var(--wf-text-dim)]">Damage scales from armor above 1,000 and caps at 1,500. The value is saved with this planner build.</p>
                     {(arcane1?.armorScaledWeaponDamage || optArcane) && warframeArmor === undefined && (
                         <p role="status" className="text-[9px] leading-relaxed text-amber-300">Enter Warframe Armor to enable Primary Bulwark.</p>
                     )}
@@ -222,11 +222,11 @@ export function ModBuilderSlotsSection({
     );
 
     const exilusBlock = (
-        <div className="rounded-xl border border-slate-800/80 bg-slate-950/40 p-2 2xl:col-start-3">
-            <div className="mb-2 flex items-center justify-between text-[10px] uppercase tracking-wide text-slate-500">
+        <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] p-2 2xl:col-start-3">
+            <div className="mb-2 flex items-center justify-between text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">
                 <span>Exilus</span>
                 <button onClick={() => { setHasExilus(v => !v); if (hasExilus) { setExilusMod(null); setExilusRank(0); } }}
-                    className="rounded-full border border-slate-700 px-2 py-0.5 text-[9px] text-slate-300">
+                    className="rounded-full border border-[color:var(--wf-border-strong)] px-2 py-0.5 text-[9px] text-[color:var(--wf-text)]">
                     {hasExilus ? "Installed" : "Unlock"}
                 </button>
             </div>
@@ -249,7 +249,7 @@ export function ModBuilderSlotsSection({
                     onDragOverSlot={() => setDragOverSlot(canSwapSlots(draggedSlot, { kind: "exilus", index: 0 }) ? { kind: "exilus", index: 0 } : null)}
                     onDropSlot={() => handleDropSwap({ kind: "exilus", index: 0 })} />
             ) : (
-                <div className="rounded-lg border border-dashed border-slate-700 px-3 py-6 text-center text-[11px] text-slate-600">
+                <div className="rounded-lg border border-dashed border-[color:var(--wf-border-strong)] px-3 py-6 text-center text-[11px] text-[color:var(--wf-text-disabled)]">
                     Requires an Exilus Adapter.
                 </div>
             )}
@@ -281,14 +281,14 @@ export function ModBuilderSlotsSection({
         <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] p-4">
             <div className="flex items-center justify-between mb-3">
                 <div>
-                    <div className="text-[11px] uppercase tracking-[0.22em] text-slate-500">Mod Configuration</div>
-                    <div className="text-sm text-slate-300">
+                    <div className="text-[11px] uppercase tracking-[0.22em] text-[color:var(--wf-text-dim)]">Mod Configuration</div>
+                    <div className="text-sm text-[color:var(--wf-text)]">
                         {supportsStanceLikeMods(weapon)
                             ? "8 standard slots, plus stance/exilus/arcane support."
                             : "8 standard slots, plus exilus/arcane support where the weapon type allows it."}
                     </div>
                 </div>
-                <div className="text-[10px] text-slate-500">{slots.filter(Boolean).length}/{SLOT_COUNT} slots filled</div>
+                <div className="text-[10px] text-[color:var(--wf-text-dim)]">{slots.filter(Boolean).length}/{SLOT_COUNT} slots filled</div>
             </div>
 
             <div className="space-y-3">
@@ -297,8 +297,8 @@ export function ModBuilderSlotsSection({
                         <div className="space-y-3">
                             <div className="grid grid-cols-2 2xl:grid-cols-4 gap-3">
                                 <div className="hidden 2xl:block" />
-                                <div className="rounded-xl border border-slate-800/80 bg-slate-950/40 p-2 2xl:col-start-2">
-                                    <div className="mb-2 flex items-center justify-between text-[10px] uppercase tracking-wide text-slate-500">
+                                <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] p-2 2xl:col-start-2">
+                                    <div className="mb-2 flex items-center justify-between text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">
                                         <span>Stance</span>
                                         <PolarityPicker value={stancePol} onChange={setStancePol} />
                                     </div>
@@ -315,12 +315,12 @@ export function ModBuilderSlotsSection({
                                             effDrain={stanceMod ? effectiveDrain(stanceMod, stancePol, stanceRank) : 0}
                                             compactEmpty={true} />
                                     ) : (
-                                        <div className="rounded-lg border border-dashed border-slate-700 px-3 py-6 text-center text-[11px] text-slate-600">
+                                        <div className="rounded-lg border border-dashed border-[color:var(--wf-border-strong)] px-3 py-6 text-center text-[11px] text-[color:var(--wf-text-disabled)]">
                                             No stance slot available.
                                         </div>
                                     )}
                                     {fixedStanceMod && (
-                                        <div className="mt-2 text-[10px] text-slate-500">
+                                        <div className="mt-2 text-[10px] text-[color:var(--wf-text-dim)]">
                                             This exalted weapon uses a permanent built-in stance.
                                         </div>
                                     )}
@@ -344,7 +344,7 @@ export function ModBuilderSlotsSection({
                     </div>
                 )}
 
-                <div className="text-[10px] text-slate-500">
+                <div className="text-[10px] text-[color:var(--wf-text-dim)]">
                     Rivens are configured by selecting a Riven from any standard mod slot.
                 </div>
             </div>

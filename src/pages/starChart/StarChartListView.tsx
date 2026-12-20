@@ -138,12 +138,12 @@ function StarChartListView({ steelPathMode, mapMode = "normal" }: SCListProps) {
         <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
                 <input
-                    className="flex-1 min-w-[200px] rounded-xl border border-slate-800 bg-slate-950/40 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-600"
+                    className="flex-1 min-w-[200px] rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-muted)] focus:outline-none focus:ring-2 focus:ring-[color:var(--wf-accent-border)]"
                     placeholder="Filter planets or nodes…"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                 />
-                <label className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-950/40 px-3 py-2 text-xs text-slate-300 cursor-pointer select-none">
+                <label className="inline-flex items-center gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-xs text-[color:var(--wf-text)] cursor-pointer select-none">
                     <input
                         type="checkbox"
                         checked={incompleteOnly}
@@ -169,10 +169,10 @@ function StarChartListView({ steelPathMode, mapMode = "normal" }: SCListProps) {
                 const doneCount = nodes.filter((n) => effectiveMap[n.id]).length;
 
                 return (
-                    <div key={planet.id} className={["rounded-xl border", isUnlocked ? "border-slate-700" : "border-slate-800/60"].join(" ")}>
+                    <div key={planet.id} className={["rounded-xl border", isUnlocked ? "border-[color:var(--wf-border-strong)]" : "border-[color:var(--wf-border-subtle)]"].join(" ")}>
                         {/* Planet header */}
                         <div
-                            className="flex cursor-pointer items-center gap-2 px-3 py-2 select-none"
+                            className="flex flex-wrap cursor-pointer items-center gap-2 px-3 py-2 select-none"
                             onClick={() => setCollapsed((prev) => {
                                 const next = new Set(prev);
                                 if (next.has(planet.id)) next.delete(planet.id);
@@ -180,27 +180,30 @@ function StarChartListView({ steelPathMode, mapMode = "normal" }: SCListProps) {
                                 return next;
                             })}
                         >
-                            <span className="text-xs text-slate-500 w-3">{isCollapsed ? "▶" : "▼"}</span>
-                            <span className={["flex-1 text-sm font-semibold uppercase tracking-widest", isUnlocked ? "text-slate-200" : "text-slate-600"].join(" ")}>
+                            <span className="text-xs text-[color:var(--wf-text-muted)] w-3">{isCollapsed ? "▶" : "▼"}</span>
+                            <span className={["min-w-0 flex-1 text-sm font-semibold uppercase tracking-widest", isUnlocked ? "text-[color:var(--wf-text-strong)]" : "text-[color:var(--wf-text-dim)]"].join(" ")}>
                                 {planet.name}
                             </span>
-                            <span className="text-xs text-slate-500">{doneCount}/{nodes.length}</span>
+                            <span className="text-xs text-[color:var(--wf-text-muted)]">{doneCount}/{nodes.length}</span>
                             {isUnlocked && (
                                 <button
-                                    className="rounded border border-slate-700 bg-slate-950/60 px-2 py-0.5 text-[11px] text-slate-400 hover:bg-slate-800 hover:text-slate-100 transition-colors"
+                                    className="min-h-9 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-2.5 py-1 text-[11px] text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] transition-colors"
                                     onClick={(e) => {
                                         e.stopPropagation();
                                         activeSetBulk(nodes.map((n) => n.id), !allDone);
                                     }}
                                 >
-                                    {allDone ? "Unmark all" : "Mark all"}
+                                    {allDone ? "Unmark planet" : "Mark remaining complete"}
                                 </button>
                             )}
+                        </div>
+                        <div className="mx-3 mb-2 h-1.5 overflow-hidden rounded-full bg-[color:var(--wf-progress-track)]" aria-label={`${doneCount} of ${nodes.length} nodes complete`} role="progressbar" aria-valuemin={0} aria-valuemax={nodes.length} aria-valuenow={doneCount}>
+                            <div className="h-full rounded-full bg-[color:var(--wf-success)] transition-[width]" style={{ width: `${nodes.length ? (doneCount / nodes.length) * 100 : 0}%` }} />
                         </div>
 
                         {/* Node list */}
                         {!isCollapsed && (
-                            <div className="border-t border-slate-800/60 px-3 py-1 space-y-0.5">
+                            <div className="border-t border-[color:var(--wf-border-subtle)] px-3 py-1 space-y-0.5">
                                 {nodes.map((node) => {
                                     const isCompleted = Boolean(effectiveMap[node.id]);
                                     const isLocked    = !isUnlocked;
@@ -209,7 +212,7 @@ function StarChartListView({ steelPathMode, mapMode = "normal" }: SCListProps) {
                                         <label
                                             key={node.id}
                                             className={[
-                                                "flex cursor-pointer items-center gap-2 rounded px-1 py-1.5 text-xs hover:bg-slate-800/40",
+                                                "flex cursor-pointer items-center gap-2 rounded px-1 py-1.5 text-xs hover:bg-[color:var(--wf-hover)]",
                                                 isLocked ? "opacity-40" : ""
                                             ].join(" ")}
                                         >
@@ -220,18 +223,18 @@ function StarChartListView({ steelPathMode, mapMode = "normal" }: SCListProps) {
                                                 onChange={(e) => activeSetOne(node.id, e.target.checked)}
                                                 className="accent-blue-400"
                                             />
-                                            <span className={isCompleted ? "text-slate-500 line-through" : "text-slate-200"}>
+                                            <span className={["min-w-0 truncate", isCompleted ? "text-[color:var(--wf-text-muted)] line-through" : "text-[color:var(--wf-text-strong)]"].join(" ")}>
                                                 {displayNameFromBase(node)}
                                             </span>
                                             <span className="ml-auto flex items-center gap-1.5 shrink-0">
                                                 {node.faction && (
-                                                    <span className="text-[10px] text-slate-500">{node.faction}</span>
+                                                    <span className="text-[10px] text-[color:var(--wf-text-muted)]">{node.faction}</span>
                                                 )}
                                                 {node.missionType && (
-                                                    <span className="text-[10px] rounded px-1 py-0.5 border border-slate-700 bg-slate-900/60 text-slate-400">{node.missionType}</span>
+                                                    <span className="text-[10px] rounded px-1 py-0.5 border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] text-[color:var(--wf-text-muted)]">{node.missionType}</span>
                                                 )}
                                                 {typeLabel && !node.missionType && (
-                                                    <span className="text-[10px] text-slate-600 uppercase tracking-widest">{typeLabel}</span>
+                                                    <span className="text-[10px] text-[color:var(--wf-text-dim)] uppercase tracking-widest">{typeLabel}</span>
                                                 )}
                                             </span>
                                         </label>
