@@ -515,6 +515,13 @@ async function run() {
       { mode: "App & Data", route: "Settings", heading: /Settings/i },
     ];
 
+    const fullRouteHashes = [
+      "#/dashboard", "#/world-state", "#/goals", "#/farming", "#/star-chart",
+      "#/syndicates", "#/prereqs", "#/inventory", "#/mods", "#/arcanes",
+      "#/relic-planner", "#/mastery", "#/build-planner", "#/challenges", "#/account-profile",
+      "#/imports", "#/settings", "#/handbook",
+    ];
+
     for (const item of desktopRoutes) {
       await recordCheck(`desktop.route.${item.route.toLowerCase().replace(/\s+/g, "_")}`, async () => {
         await navigateDesktop(page, item.mode, item.route);
@@ -541,6 +548,53 @@ async function run() {
         return { overflowX: metrics.overflowX, heading: metrics.headings[0], hash };
       });
     }
+
+    // Direct-hash proof: all 18 routes at 1440×900 in both Dark and Light.
+    await recordCheck("desktop.full_18_route_dark_and_light_overflow_and_hygiene", async () => {
+      const baseline = {
+        consoleErrors: consoleErrors.length,
+        pageErrors: pageErrors.length,
+        localHttpErrors: localHttpErrors.length,
+        forbiddenLeanRequests: forbiddenLeanRequests.length,
+      };
+      const overflows = {};
+      for (const theme of ["dark", "light"]) {
+        await page.evaluate((t) => document.documentElement.classList.toggle("theme-light", t === "light"), theme);
+        for (const hash of fullRouteHashes) {
+          await page.evaluate((targetHash) => { window.location.hash = targetHash; }, hash);
+          await page.waitForFunction(
+            (targetHash) => window.location.hash === targetHash
+              && Boolean(document.querySelector("main h1, main h2")),
+            hash,
+            { timeout: DEFAULT_TIMEOUT_MS },
+          );
+          await page.waitForTimeout(120);
+          const metrics = await assertPageHealthy(page);
+          overflows[`${theme}:${hash}`] = metrics.overflowX;
+          if (consoleErrors.length !== baseline.consoleErrors
+            || pageErrors.length !== baseline.pageErrors
+            || localHttpErrors.length !== baseline.localHttpErrors
+            || forbiddenLeanRequests.length !== baseline.forbiddenLeanRequests) {
+            throw new Error(`Desktop ${theme} runtime hygiene failure on ${hash}: ${JSON.stringify({
+              consoleErrors: consoleErrors.slice(baseline.consoleErrors),
+              pageErrors: pageErrors.slice(baseline.pageErrors),
+              localHttpErrors: localHttpErrors.slice(baseline.localHttpErrors),
+              forbiddenLeanRequests: forbiddenLeanRequests.slice(baseline.forbiddenLeanRequests),
+            })}`);
+          }
+        }
+      }
+      await page.evaluate(() => {
+        document.documentElement.classList.remove("theme-light");
+        window.location.hash = "#/dashboard";
+      });
+      await page.locator('aside[aria-label="Workspace controls"]').waitFor({ state: "visible", timeout: 5_000 });
+      return {
+        checked: fullRouteHashes.length * 2,
+        maxOverflow: Math.max(...Object.values(overflows)),
+        runtimeErrors: 0,
+      };
+    });
 
     // ── Native Hash Routing Back/Forward Check ──────────────────────────────
     await recordCheck("routing.hash_back_and_forward", async () => {
@@ -975,30 +1029,43 @@ async function run() {
       });
     }
 
-    // Full 18-route Mobile Dark + Light 0px overflow sweep
-    const allHashes = [
-      "#/dashboard", "#/world-state", "#/goals", "#/farming", "#/star-chart",
-      "#/syndicates", "#/prereqs", "#/inventory", "#/mods", "#/arcanes",
-      "#/relic-planner", "#/mastery", "#/build-planner", "#/challenges", "#/account-profile",
-      "#/imports", "#/settings", "#/handbook",
-    ];
+    // Full 18-route Mobile Dark + Light 0px overflow and hygiene sweep
     await recordCheck("mobile.full_18_route_dark_and_light_overflow", async () => {
+      const baseline = {
+        consoleErrors: consoleErrors.length,
+        pageErrors: pageErrors.length,
+        localHttpErrors: localHttpErrors.length,
+        forbiddenLeanRequests: forbiddenLeanRequests.length,
+      };
       const overflows = {};
       for (const theme of ["dark", "light"]) {
         await mobilePage.evaluate((t) => document.documentElement.classList.toggle("theme-light", t === "light"), theme);
-        for (const hash of allHashes) {
+        for (const hash of fullRouteHashes) {
           await mobilePage.evaluate((targetHash) => { window.location.hash = targetHash; }, hash);
-          await mobilePage.waitForSelector("main h1, main h2", { timeout: DEFAULT_TIMEOUT_MS });
+          await mobilePage.waitForFunction(
+            (targetHash) => window.location.hash === targetHash
+              && Boolean(document.querySelector("main h1, main h2")),
+            hash,
+            { timeout: DEFAULT_TIMEOUT_MS },
+          );
           await mobilePage.waitForTimeout(120);
-          const overflowX = await mobilePage.evaluate(() => Math.max(0, document.documentElement.scrollWidth - window.innerWidth));
-          overflows[`${theme}:${hash}`] = overflowX;
-          if (overflowX > 1) {
-            throw new Error(`Mobile ${theme} overflow on ${hash}: ${overflowX}px`);
+          const metrics = await assertPageHealthy(mobilePage);
+          overflows[`${theme}:${hash}`] = metrics.overflowX;
+          if (consoleErrors.length !== baseline.consoleErrors
+            || pageErrors.length !== baseline.pageErrors
+            || localHttpErrors.length !== baseline.localHttpErrors
+            || forbiddenLeanRequests.length !== baseline.forbiddenLeanRequests) {
+            throw new Error(`Mobile ${theme} runtime hygiene failure on ${hash}: ${JSON.stringify({
+              consoleErrors: consoleErrors.slice(baseline.consoleErrors),
+              pageErrors: pageErrors.slice(baseline.pageErrors),
+              localHttpErrors: localHttpErrors.slice(baseline.localHttpErrors),
+              forbiddenLeanRequests: forbiddenLeanRequests.slice(baseline.forbiddenLeanRequests),
+            })}`);
           }
         }
       }
       await mobilePage.evaluate(() => document.documentElement.classList.remove("theme-light"));
-      return { checked: allHashes.length * 2, maxOverflow: Math.max(...Object.values(overflows)) };
+      return { checked: fullRouteHashes.length * 2, maxOverflow: Math.max(...Object.values(overflows)), runtimeErrors: 0 };
     });
 
     await mobileCtx.close();
