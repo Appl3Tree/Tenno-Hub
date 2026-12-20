@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
-import { ItemAcquisitionMethods } from "../components/acquisition/ItemAcquisitionMethods";
-import { WorkspaceAction, WorkspaceHero, WorkspacePanel, WorkspaceSection, WorkspaceSegmented, WorkspaceSegmentedButton, WorkspaceSplitPane, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
+import { WorkspaceAction, WorkspaceHero, WorkspacePanel, WorkspaceSection, WorkspaceSegmented, WorkspaceSegmentedButton, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
 import { InfoHint } from "../ui/components/InfoHint";
 import { buildSearchDetailHash } from "../domain/search/searchDetailHash";
 import { FULL_CATALOG, type CatalogId } from "../domain/catalog/loadFullCatalog";
@@ -24,7 +23,6 @@ export default function Mastery() {
     const [mrEligibleOnly, setMrEligibleOnly] = useState(false);
     const [hideVaulted, setHideVaulted] = useState(false);
     const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set());
-    const [selectedCatalogId, setSelectedCatalogId] = useState<string | null>(null);
     const summary = useMemo(() => computeMasteryPlannerSummary(state, { category, search, mrEligibleOnly, hideVaulted }), [state, category, search, mrEligibleOnly, hideVaulted]);
     const mastery = summary.mastery;
     const currentLabel = formatMasteryRankLabel(mastery.effectiveMr);
@@ -33,7 +31,6 @@ export default function Mastery() {
     const items = tab === "level" ? summary.levelUpNow : tab === "craft" ? summary.craftRightNow : tab === "almost" ? summary.almostReady : summary.allUnmastered;
     const goals = state.goals ?? [];
     const goalIds = new Set(goals.filter((goal) => goal.type === "item" && goal.isActive !== false).map((goal) => goal.catalogId));
-    const selectedItem = selectedCatalogId ? items.find((item) => item.catalogId === selectedCatalogId) : undefined;
     const visibleSelectedItems = items.filter((item) => selectedIds.has(item.catalogId));
     const selectedCount = visibleSelectedItems.length;
 
@@ -65,38 +62,6 @@ export default function Mastery() {
             return next;
         });
     }
-
-    const inspector = selectedItem ? (
-        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-4">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="min-w-0">
-                    <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-accent-primary)]">Item dossier</div>
-                    <h2 className="mt-1 text-lg font-semibold text-[color:var(--wf-text-strong)]">{selectedItem.name}</h2>
-                    <div className="mt-1 text-sm text-[color:var(--wf-text-muted)]">{selectedItem.category} · {formatXp(selectedItem.xp)} · MR {selectedItem.masteryReq}</div>
-                </div>
-                <button type="button" className="min-h-11 rounded-xl border border-[color:var(--wf-border-subtle)] px-3 text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]" onClick={() => setSelectedCatalogId(null)}>Close</button>
-            </div>
-            {selectedItem.recipe?.missing.length ? (
-                <section className="mt-4 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3">
-                    <h3 className="text-sm font-semibold text-[color:var(--wf-text-strong)]">Missing crafting ingredients</h3>
-                    <ul className="mt-2 space-y-1 text-sm text-[color:var(--wf-text-muted)]">
-                        {selectedItem.recipe.missing.map((part) => <li key={part.itemId}>{part.quantity}× {part.name}</li>)}
-                    </ul>
-                </section>
-            ) : (
-                <div className="mt-4 rounded-xl border border-[color:var(--wf-success)]/30 bg-[color:var(--wf-success-soft)] p-3 text-sm text-[color:var(--wf-success)]">Crafting requirements are recorded as complete or this item is already owned.</div>
-            )}
-            <div className="mt-4 flex flex-wrap gap-2">
-                <WorkspaceAction onClick={() => addGoalCatalog(selectedItem.catalogId, 1, "item")} disabled={goalIds.has(selectedItem.catalogId)}>{goalIds.has(selectedItem.catalogId) ? "Pinned" : "Pin as Goal"}</WorkspaceAction>
-                <WorkspaceAction variant="primary" onClick={() => markItemMastered(selectedItem)}>Mark Mastered</WorkspaceAction>
-                <a href={buildSearchDetailHash({ kind: "item", id: selectedItem.catalogId })} className="inline-flex min-h-11 items-center rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 text-sm font-medium text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]">Open full dossier</a>
-            </div>
-            <section className="mt-5 border-t border-[color:var(--wf-border-subtle)] pt-4">
-                <h3 className="mb-3 text-sm font-semibold text-[color:var(--wf-text-strong)]">Acquisition methods</h3>
-                <ItemAcquisitionMethods catalogId={selectedItem.catalogId} defaultExpanded />
-            </section>
-        </div>
-    ) : null;
 
     return (
         <div className="flex flex-col gap-6 pb-8">
@@ -145,13 +110,7 @@ export default function Mastery() {
                 </div>
             </WorkspaceSection>
 
-            <WorkspaceSplitPane
-                inspectorOpen={Boolean(selectedItem)}
-                inspectorTitle={selectedItem ? `${selectedItem.name} · Dossier` : "Item Dossier"}
-                onCloseInspector={() => setSelectedCatalogId(null)}
-                inspector={inspector}
-                master={
-                    <WorkspaceSection title="Mastery Actions" subtitle="Level owned equipment first, then select items for batch completion or inspect their dossier.">
+            <WorkspaceSection title="Mastery Actions" subtitle="Level owned equipment first, then select items for batch completion or open their full Codex dossier.">
                         <div className="flex flex-wrap items-center gap-3">
                             <WorkspaceSegmented className="max-w-full flex-wrap">
                                 <WorkspaceSegmentedButton className="min-h-11" active={tab === "level"} onClick={() => setTab("level")}>Level Up Now ({summary.levelUpNow.length})</WorkspaceSegmentedButton>
@@ -193,58 +152,56 @@ export default function Mastery() {
                             </div>
                         )}
 
-                        <div className="mt-3 grid gap-2">
-                            {items.length === 0 && <div className="rounded-xl border border-dashed border-[color:var(--wf-border-subtle)] p-6 text-center text-sm text-[color:var(--wf-text-muted)]">No items match this view.</div>}
+                        <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+                            {items.length === 0 && <div className="col-span-full rounded-xl border border-dashed border-[color:var(--wf-border-subtle)] p-6 text-center text-sm text-[color:var(--wf-text-muted)]">No items match this view.</div>}
                             {items.map((item) => {
                                 const locked = item.masteryReq > mastery.effectiveMr;
                                 const pinned = goalIds.has(item.catalogId);
                                 const missing = item.recipe?.missing[0];
                                 const checked = selectedIds.has(item.catalogId);
-                                const active = selectedItem?.catalogId === item.catalogId;
                                 return (
                                     <div
                                         key={item.catalogId}
-                                        className={[
-                                            "flex flex-wrap items-center gap-3 rounded-xl border px-3 py-2.5 transition-colors",
-                                            active
-                                                ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)]"
-                                                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]",
-                                        ].join(" ")}
+                                        className="flex min-w-0 flex-col justify-between gap-3 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 transition-colors hover:border-[color:var(--wf-border-strong)]"
                                     >
-                                        <label className="flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg hover:bg-[color:var(--wf-hover)]">
-                                            <input
-                                                type="checkbox"
-                                                aria-label={`Select ${item.name}`}
-                                                checked={checked}
-                                                onChange={() => toggleSelected(item.catalogId)}
-                                                className="h-4 w-4 accent-[var(--wf-accent-primary)]"
-                                            />
-                                        </label>
-                                        <div className="min-w-0 flex-1">
-                                            <button
-                                                type="button"
-                                                className="min-h-11 w-full text-left font-medium text-[color:var(--wf-text-strong)] hover:text-[color:var(--wf-accent-primary)]"
-                                                onClick={() => setSelectedCatalogId(item.catalogId)}
-                                            >
-                                                {item.name}
-                                            </button>
-                                            <div className="flex flex-wrap gap-2 text-xs tabular-nums text-[color:var(--wf-text-muted)]">
-                                                <span>{item.category}</span>
-                                                <span>+{item.xp.toLocaleString()} XP</span>
-                                                {item.isOverleveled && (
-                                                    <span className="rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-0.5 text-[color:var(--wf-accent-text)]">
-                                                        Rank 40
-                                                    </span>
-                                                )}
-                                                {locked && (
-                                                    <span className="rounded-full border border-[color:var(--wf-border-subtle)] px-2 py-0.5">
-                                                        MR {item.masteryReq} lock
-                                                    </span>
-                                                )}
-                                                {missing && <span>Missing {missing.quantity}× {missing.name}</span>}
+                                        <div className="flex items-start gap-2.5">
+                                            <label className="flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg hover:bg-[color:var(--wf-hover)]">
+                                                <input
+                                                    type="checkbox"
+                                                    aria-label={`Select ${item.name}`}
+                                                    checked={checked}
+                                                    onChange={() => toggleSelected(item.catalogId)}
+                                                    className="h-4 w-4 accent-[var(--wf-accent-primary)]"
+                                                />
+                                            </label>
+                                            <div className="min-w-0 flex-1">
+                                                <button
+                                                    type="button"
+                                                    className="min-h-11 w-full text-left font-medium text-[color:var(--wf-text-strong)] hover:text-[color:var(--wf-accent-primary)]"
+                                                    onClick={() => {
+                                                        window.location.hash = buildSearchDetailHash({ kind: "item", id: item.catalogId });
+                                                    }}
+                                                >
+                                                    {item.name}
+                                                </button>
+                                                <div className="flex flex-wrap gap-1.5 text-xs tabular-nums text-[color:var(--wf-text-muted)]">
+                                                    <span>{item.category}</span>
+                                                    <span>· +{item.xp.toLocaleString()} XP</span>
+                                                    {item.isOverleveled && (
+                                                        <span className="rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-0.5 text-[color:var(--wf-accent-text)]">
+                                                            Rank 40
+                                                        </span>
+                                                    )}
+                                                    {locked && (
+                                                        <span className="rounded-full border border-[color:var(--wf-border-subtle)] px-2 py-0.5">
+                                                            MR {item.masteryReq} lock
+                                                        </span>
+                                                    )}
+                                                    {missing && <span>Missing {missing.quantity}× {missing.name}</span>}
+                                                </div>
                                             </div>
                                         </div>
-                                        <div className="flex flex-wrap items-center gap-2">
+                                        <div className="flex flex-wrap items-center justify-end gap-2 border-t border-[color:var(--wf-border-subtle)] pt-2.5">
                                             <WorkspaceAction className="min-h-11" onClick={() => addGoalCatalog(item.catalogId, 1, "item")} disabled={pinned}>
                                                 {pinned ? "Pinned" : "Pin as Goal"}
                                             </WorkspaceAction>
@@ -257,8 +214,6 @@ export default function Mastery() {
                             })}
                         </div>
                     </WorkspaceSection>
-                }
-            />
         </div>
     );
 }

@@ -98,7 +98,7 @@ function useDevStartupValidation() {
     }
 }
 
-function useSearchDetailState(activePage: PageKey): [SearchDetailRef | null, () => void, (ref: SearchDetailRef, options?: { reset?: boolean }) => void, boolean, () => void] {
+function useSearchDetailState(activePage: PageKey) {
     const [stack, setStack] = useState<SearchDetailRef[]>(() => {
         const initial = parseSearchDetailHash(window.location.hash);
         return initial ? [initial] : [];
@@ -163,17 +163,57 @@ function useSearchDetailState(activePage: PageKey): [SearchDetailRef | null, () 
         setStack((current) => current.slice(0, -1));
     }
 
-    return [detailRef, closeDetail, navigateDetail, stack.length > 1, goBack];
+    function selectBreadcrumb(index: number) {
+        if (index < 0 || index >= stack.length - 1) return;
+        const targetRef = stack[index];
+        if (!targetRef) return;
+        const stepsBack = stack.length - 1 - index;
+        const historyState = window.history.state as { tennoHubSearchDetail?: boolean } | null;
+        if (historyState?.tennoHubSearchDetail && stepsBack > 0) {
+            window.history.go(-stepsBack);
+            setStack((current) => current.slice(0, index + 1));
+            return;
+        }
+        window.history.replaceState(
+            window.history.state,
+            "",
+            `${window.location.pathname}${window.location.search}${buildSearchDetailHash(targetRef)}`,
+        );
+        setStack((current) => current.slice(0, index + 1));
+    }
+
+    return {
+        detailRef,
+        breadcrumbs: stack,
+        closeDetail,
+        navigateDetail,
+        canGoBack: stack.length > 1,
+        goBack,
+        selectBreadcrumb,
+    };
 }
 
-function SearchDetailPanel(props: { detailRef: SearchDetailRef; onClose: () => void; onNavigate: (ref: SearchDetailRef) => void; canGoBack: boolean; onBack: () => void }) {
+function SearchDetailPanel(props: {
+    detailRef: SearchDetailRef;
+    breadcrumbs: SearchDetailRef[];
+    onSelectBreadcrumb: (index: number) => void;
+    onClose: () => void;
+    onNavigate: (ref: SearchDetailRef) => void;
+    canGoBack: boolean;
+    onBack: () => void;
+}) {
     const dialogRef = useRef<HTMLDivElement | null>(null);
     const closeButtonRef = useRef<HTMLButtonElement | null>(null);
     const onCloseRef = useRef(props.onClose);
+    const onBackRef = useRef(props.onBack);
+    const canGoBackRef = useRef(props.canGoBack);
+    const [isFullScreen, setIsFullScreen] = useState(false);
 
     useEffect(() => {
         onCloseRef.current = props.onClose;
-    }, [props.onClose]);
+        onBackRef.current = props.onBack;
+        canGoBackRef.current = props.canGoBack;
+    }, [props.onClose, props.onBack, props.canGoBack]);
 
     useEffect(() => {
         const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -183,6 +223,11 @@ function SearchDetailPanel(props: { detailRef: SearchDetailRef; onClose: () => v
             if (event.key === "Escape") {
                 event.preventDefault();
                 onCloseRef.current();
+                return;
+            }
+            if (event.altKey && event.key === "ArrowLeft" && canGoBackRef.current) {
+                event.preventDefault();
+                onBackRef.current();
                 return;
             }
             if (event.key !== "Tab" || !dialogRef.current) return;
@@ -213,53 +258,77 @@ function SearchDetailPanel(props: { detailRef: SearchDetailRef; onClose: () => v
     }, []);
 
     return (
-        <div className="fixed inset-0 z-[70]">
-            <div className="wf-modal-backdrop absolute inset-0 backdrop-blur-[2px]" aria-hidden="true" />
+        <div className="fixed inset-0 z-[70] flex items-center justify-center p-2 sm:p-4 lg:p-6">
+            <div
+                className="wf-modal-backdrop absolute inset-0 cursor-pointer backdrop-blur-[3px]"
+                aria-hidden="true"
+                onClick={props.onClose}
+            />
             <section
                 ref={dialogRef}
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="search-detail-title"
-                aria-describedby="search-detail-description"
                 tabIndex={-1}
-                className="wf-inspector absolute inset-y-0 right-0 w-full max-w-[920px] overflow-hidden border-l"
+                className={[
+                    "relative z-10 flex w-full flex-col overflow-hidden rounded-2xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] shadow-2xl transition-all duration-150",
+                    isFullScreen
+                        ? "h-[96dvh] max-w-[98vw]"
+                        : "h-[92dvh] max-w-[1140px] sm:h-[88dvh]",
+                ].join(" ")}
             >
-                <div className="flex h-full flex-col">
-                    <div className="flex items-center justify-between border-b border-[color:var(--wf-border-subtle)] px-4 py-3">
-                        <div>
-                            <h2 id="search-detail-title" className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-text-muted)]">Catalog Inspector</h2>
-                            <div id="search-detail-description" className="mt-1 text-sm text-[color:var(--wf-text)]">Inspect an item without leaving your current workspace.</div>
-                        </div>
-                        <div className="flex items-center gap-2">
-                            {props.canGoBack ? (
-                                <button
-                                    type="button"
-                                    onClick={props.onBack}
-                                    aria-label="Go back to previous item"
-                                    className="inline-flex h-9 items-center gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 text-sm font-medium text-[color:var(--wf-text)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)]"
-                                >
-                                    <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                                        <path d="m15 18-6-6 6-6" />
-                                    </svg>
-                                    <span className="hidden sm:inline">Back</span>
-                                </button>
-                            ) : null}
+                <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-2 sm:px-5">
+                    <div className="flex min-w-0 items-center gap-2">
+                        {props.canGoBack ? (
                             <button
                                 type="button"
-                                ref={closeButtonRef}
-                                onClick={props.onClose}
-                                aria-label="Close catalog inspector"
-                                className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-xs font-medium text-[color:var(--wf-text)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)]"
+                                onClick={props.onBack}
+                                aria-label="Go back to previous item"
+                                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 text-xs font-medium text-[color:var(--wf-text)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] sm:min-h-[34px]"
                             >
-                                Close
+                                <svg className="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="m15 18-6-6 6-6" />
+                                </svg>
+                                <span>Back</span>
                             </button>
-                        </div>
+                        ) : null}
+                        <span className="truncate text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-text-muted)]">
+                            Codex Dossier
+                        </span>
                     </div>
-                    <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4 overscroll-contain md:px-5">
-                        <Suspense fallback={<PageLoadingFallback />}>
-                            <SearchDetail detailRef={props.detailRef} onClose={props.onClose} onNavigate={props.onNavigate} canGoBack={props.canGoBack} onBack={props.onBack} mode="panel" />
-                        </Suspense>
+                    <div className="flex shrink-0 items-center gap-2">
+                        <button
+                            type="button"
+                            onClick={() => setIsFullScreen((value) => !value)}
+                            aria-label={isFullScreen ? "Compact modal size" : "Expand modal to full screen"}
+                            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 text-xs font-medium text-[color:var(--wf-text)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] sm:min-h-[34px]"
+                        >
+                            <span>{isFullScreen ? "Compact" : "Expand"}</span>
+                        </button>
+                        <button
+                            type="button"
+                            ref={closeButtonRef}
+                            onClick={props.onClose}
+                            aria-label="Close catalog inspector"
+                            className="inline-flex min-h-[40px] items-center rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3.5 text-xs font-semibold text-[color:var(--wf-text-strong)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] sm:min-h-[34px]"
+                        >
+                            Close
+                        </button>
                     </div>
+                </div>
+                <div className="min-h-0 flex-1 overflow-hidden">
+                    <Suspense fallback={<PageLoadingFallback />}>
+                        <SearchDetail
+                            detailRef={props.detailRef}
+                            breadcrumbs={props.breadcrumbs}
+                            onSelectBreadcrumb={props.onSelectBreadcrumb}
+                            onClose={props.onClose}
+                            onNavigate={props.onNavigate}
+                            canGoBack={props.canGoBack}
+                            onBack={props.onBack}
+                            mode="panel"
+                        />
+                    </Suspense>
                 </div>
             </section>
         </div>
@@ -326,7 +395,15 @@ function AppWorkspace() {
     const activePage = useTrackerStore((s) => s.state.ui.activePage);
     const setActivePage = useTrackerStore((s) => s.setActivePage);
     useRouteHashSync(activePage, setActivePage);
-    const [searchDetailRef, closeSearchDetail, navigateSearchDetail, canGoBackSearchDetail, goBackSearchDetail] = useSearchDetailState(activePage);
+    const {
+        detailRef: searchDetailRef,
+        breadcrumbs: searchDetailBreadcrumbs,
+        closeDetail: closeSearchDetail,
+        navigateDetail: navigateSearchDetail,
+        canGoBack: canGoBackSearchDetail,
+        goBack: goBackSearchDetail,
+        selectBreadcrumb: selectSearchDetailBreadcrumb,
+    } = useSearchDetailState(activePage);
     const ActivePage = PAGE_COMPONENTS[activePage] ?? Dashboard;
 
     return (
@@ -340,7 +417,9 @@ function AppWorkspace() {
             </Shell>
             {searchDetailRef ? (
                 <SearchDetailPanel
-                        detailRef={searchDetailRef}
+                    detailRef={searchDetailRef}
+                    breadcrumbs={searchDetailBreadcrumbs}
+                    onSelectBreadcrumb={selectSearchDetailBreadcrumb}
                     onClose={closeSearchDetail}
                     onNavigate={(ref) => navigateSearchDetail(ref)}
                     canGoBack={canGoBackSearchDetail}

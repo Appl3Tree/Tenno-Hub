@@ -1,6 +1,6 @@
 // ===== FILE: src/pages/Inventory.tsx =====
 // src/pages/Inventory.tsx
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   FULL_CATALOG,
   type CatalogId,
@@ -29,10 +29,8 @@ import {
   getSafeToSellProtectionKeys,
   type SafeToSellProtectionKey,
 } from "../domain/logic/safeToSell";
-import {
-  WorkspaceCommandBar,
-  WorkspaceSplitPane,
-} from "../components/workspace/WorkspaceChrome";
+import { WorkspaceCommandBar } from "../components/workspace/WorkspaceChrome";
+import { buildSearchDetailHash, getSearchDetailRefForCatalogId } from "../domain/search/globalSearch";
 import {
   COLLECTION_LEDGER_SHELL_CLASS,
   CollectionActiveFilterSummary,
@@ -110,7 +108,6 @@ import {
   type SellSafetyInfo,
   type VariantFilter,
 } from "./inventory/inventoryRows";
-import { InventoryDetailPanel } from "./inventory/inventoryDetailPanel";
 import { InventorySearchAndBulkBar, InventoryTableSection } from "./inventory/inventoryTableSection";
 
 
@@ -251,11 +248,15 @@ export default function Inventory() {
   const [tableReleaseFilterMode, setTableReleaseFilterMode] = useState<ReleaseColumnFilterMode>("all");
   const [tableReleaseFilterValue, setTableReleaseFilterValue] = useState("");
 
-  // 5.3: Item detail panel
-  const [selectedDetailId, setSelectedDetailId] = useState<CatalogId | null>(
-    null,
-  );
-  const [selectedComponentKey, setSelectedComponentKey] = useState<string | null>(null);
+  const openItemDossier = useCallback((id: CatalogId | null) => {
+    if (!id) return;
+    const rawId = String(id);
+    const ref = getSearchDetailRefForCatalogId(id) ?? {
+      kind: "item" as const,
+      id: rawId.includes(":") ? rawId.slice(rawId.indexOf(":") + 1) : rawId,
+    };
+    window.location.hash = buildSearchDetailHash(ref);
+  }, []);
 
   const [primaryTab, setPrimaryTab] = useState<PrimaryTab>("all");
 
@@ -286,11 +287,6 @@ export default function Inventory() {
     );
   }, [visibleColumns]);
 
-  useEffect(() => {
-    // Reset detail-local selection when the inspected item changes.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setSelectedComponentKey(null);
-  }, [selectedDetailId]);
 
   function selectPrimaryTab(next: PrimaryTab) {
     setPrimaryTab(next);
@@ -1303,10 +1299,8 @@ export default function Inventory() {
     }
   }
 
-  const selectedDetailRecord = selectedDetailId ? FULL_CATALOG.recordsById[selectedDetailId] : undefined;
-
   return (
-    <section aria-labelledby="inventory-page-title" className="flex h-full min-h-0 flex-col gap-2">
+    <section aria-labelledby="inventory-page-title" className="flex min-h-0 flex-1 flex-col gap-2">
       <WorkspaceCommandBar className="shrink-0 space-y-2 p-2 sm:p-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2 px-1">
           <div className="flex items-baseline gap-2.5">
@@ -1394,12 +1388,7 @@ export default function Inventory() {
         </CollectionModeBand>
       </WorkspaceCommandBar>
 
-      <WorkspaceSplitPane
-        inspectorOpen={Boolean(selectedDetailId && selectedDetailRecord)}
-        inspectorTitle={selectedDetailRecord?.displayName ?? "Item Dossier"}
-        onCloseInspector={() => setSelectedDetailId(null)}
-        master={
-          <div className={COLLECTION_LEDGER_SHELL_CLASS}>
+      <div className={COLLECTION_LEDGER_SHELL_CLASS}>
             <CollectionScrollSurface
               scrollportRef={scrollportRef}
               contentRef={contentRef}
@@ -1760,8 +1749,8 @@ export default function Inventory() {
             goalByCatalogId={goalByCatalogId}
             sellSafetyById={sellSafetyById}
             safeToSellProtections={safeToSellProtections}
-            selectedDetailId={selectedDetailId}
-            setSelectedDetailId={setSelectedDetailId}
+            selectedDetailId={null}
+            setSelectedDetailId={openItemDossier}
             selectedRowIds={selectedRowIds}
             toggleRowSelection={toggleRowSelection}
             mastered={mastered}
@@ -1775,29 +1764,8 @@ export default function Inventory() {
             addGoalItem={addGoalItem}
             setGoalQty={setGoalQty}
           />
-            </CollectionScrollSurface>
-          </div>
-        }
-        inspector={
-          selectedDetailId && selectedDetailRecord ? (
-            <InventoryDetailPanel
-              selectedDetailId={selectedDetailId}
-              selectedComponentKey={selectedComponentKey}
-              setSelectedComponentKey={setSelectedComponentKey}
-              onClose={() => setSelectedDetailId(null)}
-              counts={counts}
-              setCount={setCount}
-              mastered={mastered}
-              overLevelMastered={overLevelMastered}
-              setMastered={setMastered}
-              setOverLevelMastered={setOverLevelMastered}
-              worldState={worldState}
-              sellSafetyById={sellSafetyById}
-              evaluateSourceAccess={evaluateSourceAccess}
-            />
-          ) : null
-        }
-      />
+        </CollectionScrollSurface>
+      </div>
     </section>
   );
 }
