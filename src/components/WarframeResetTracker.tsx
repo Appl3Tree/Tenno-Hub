@@ -34,6 +34,7 @@ import {
 } from "./resetTracker/resetTrackerData";
 import {
     addUtcDays,
+    applyDailyAllowanceAutoChecks,
     buildCalendarTaskEvents,
     calendarRange,
     dynamicTaskInstanceKey,
@@ -42,6 +43,7 @@ import {
     getCalendarTaskState,
     getCompletedTaskCount,
     getCurrentKeys,
+    getDailyAllowanceStatusByTask,
     getEligibleTasks,
     getNextResets,
     getRotationNextReset,
@@ -49,6 +51,7 @@ import {
     loadState,
     saveState,
     syncResets,
+    togglePrimaryDailyTaskWithAllowance,
     urgTier,
 } from "./resetTracker/resetTrackerTime";
 import { buildWorldStateHints } from "./resetTracker/resetTrackerWorldStateHints";
@@ -82,6 +85,7 @@ function bucketMatchesScope(bucket: Bucket, scope: ScopeFilter): boolean {
 export default function WarframeResetTracker() {
     const completedPrereqs = useTrackerStore((s) => s.state.prereqs.completed);
     const syndicates = useTrackerStore((s) => s.state.syndicates);
+    const accountObservations = useTrackerStore((s) => s.state.accountObservations);
     const setNightwaveChallengesDone = useTrackerStore((s) => s.setNightwaveChallengesDone);
     const doneWorldStateActivityInstances = useTrackerStore((s) => s.state.worldState?.doneWorldStateActivityInstances ?? EMPTY_WORLD_STATE_ACTIVITY_INSTANCES);
     const setWorldStateActivityInstanceDone = useTrackerStore((s) => s.setWorldStateActivityInstanceDone);
@@ -183,6 +187,15 @@ export default function WarframeResetTracker() {
 
     const nextResets = useMemo(() => getNextResets(now), [now]);
     const baro = useMemo(() => getBaroStatus(now, wsData), [now, wsData]);
+
+    const dailyAllowanceStatusByTask = useMemo(
+        () => getDailyAllowanceStatusByTask(accountObservations, now),
+        [accountObservations, now],
+    );
+
+    useEffect(() => {
+        queueMicrotask(() => setRc((prev) => applyDailyAllowanceAutoChecks(prev, dailyAllowanceStatusByTask, now)));
+    }, [dailyAllowanceStatusByTask, now]);
 
     const completedIds = useMemo((): Record<Exclude<Bucket, "conclave">, string[]> & { conclave_daily: string[]; conclave_weekly: string[] } => {
         const keys = getCurrentKeys(now);
@@ -358,7 +371,7 @@ export default function WarframeResetTracker() {
         }
 
         if (bucket === "primary_daily") {
-            toggleStandard(id, "completedPrimaryDailyTaskIds");
+            setRc((prev) => togglePrimaryDailyTaskWithAllowance(prev, id, dailyAllowanceStatusByTask, now));
             return;
         }
 
@@ -460,7 +473,7 @@ export default function WarframeResetTracker() {
                 return { ...prev, completedRotationTaskInstanceKeys: next };
             });
         }
-    }, [toggleStandard, wsData, now, completedIds, rotationCompletedIds, setWorldStateActivityInstanceDone, setNightwaveChallengesDone]);
+    }, [toggleStandard, wsData, now, completedIds, rotationCompletedIds, setWorldStateActivityInstanceDone, setNightwaveChallengesDone, dailyAllowanceStatusByTask]);
 
     const clearBucket = useCallback((ck: keyof RCState) => {
         setRc((p) => ({ ...p, [ck]: [] }));
@@ -564,6 +577,19 @@ export default function WarframeResetTracker() {
                 title={b === "secondary_daily" ? "Morning / Sortie Reset" : BUCKET_LABEL[b]}
                 tasks={byBucket(b)}
                 completedIds={b === "rotation" ? rotationCompletedIds : completedIds[b]}
+                inlineHints={b === "primary_daily"
+                    ? {
+                        ...wsInlineHints,
+                        ...Object.fromEntries(Object.entries(dailyAllowanceStatusByTask).map(([taskId, status]) => [
+                            taskId,
+                        <span className={["rounded-md border px-1.5 py-0.5 text-[10px] font-medium tabular-nums", status.remaining === 0
+                            ? "border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
+                            : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)]"].join(" ")}>
+                            {status.label}
+                        </span>,
+                        ])),
+                    }
+                    : wsInlineHints}
                 tier={tierFor(b)}
                 nextReset={b === "rotation" ? rotationNextReset : nextResets[b]}
                 msRemaining={msFor(b)}
@@ -580,7 +606,6 @@ export default function WarframeResetTracker() {
                 now={now}
                 netracellRuns={b === "weekly_monday" ? rc.netracellRuns : undefined}
                 onNetracellChange={b === "weekly_monday" ? (n) => setRc((p) => ({ ...p, netracellRuns: n })) : undefined}
-                inlineHints={wsInlineHints}
                 expandableHints={wsExpandableHints}
                 hideCompleted={hideCompleted}
                 showAllDetails={showAllDetails}

@@ -899,8 +899,12 @@ export default function SyndicatesGrid() {
                                         </div>
                                     ) : (
                                         <div className="rounded-xl border border-white/10 bg-black/15 p-3">
-                                            <div className="text-xs opacity-90 mb-1">Standing</div>
-                                            <div className="text-sm opacity-90">Not applicable for this progression model.</div>
+                                            <div className="text-xs opacity-90 mb-1">{canon.id === SY.KAHLS_GARRISON ? "Currency" : "Standing"}</div>
+                                            <div className="text-sm opacity-90">
+                                                {canon.id === SY.KAHLS_GARRISON
+                                                    ? "Weekly Stock from Break Narmer missions (no daily standing cap)."
+                                                    : "Not applicable for this progression model."}
+                                            </div>
                                         </div>
                                     )}
                                 </div>

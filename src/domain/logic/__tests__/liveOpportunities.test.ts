@@ -246,6 +246,59 @@ describe("live opportunities", () => {
         expect(opportunities[0]?.accessState).toBe("ready");
     });
 
+    it("builds Varzia Prime Resurgence opportunities for goal matches and unowned stock", () => {
+        const opportunities = buildLiveOpportunities(input(data({
+            vaultTrader: {
+                active: true,
+                character: "Varzia",
+                location: "Maroo's Bazaar",
+                activation: ACTIVE_START,
+                expiry: ACTIVE_END,
+                inventory: [
+                    { uniqueName: "/Lotus/Weapons/Tenno/Prime/BratonPrime", item: "Braton Prime", aya: 2, regalAya: 0 },
+                    { uniqueName: "/Lotus/Powersuits/Prime/NyxPrime", item: "Nyx Prime", regalAya: 3, aya: 0 },
+                ],
+            },
+        }), {
+            goals: [{ catalogId: "items:/Lotus/Powersuits/Prime/NyxPrime", name: "Nyx Prime", isActive: true }],
+            inventory: { counts: { "items:/Lotus/Weapons/Tenno/Prime/BratonPrime": 1 } },
+        }));
+
+        const nyxOpp = opportunities.find((o) => o.id === "varzia:/Lotus/Powersuits/Prime/NyxPrime");
+        expect(nyxOpp).toBeDefined();
+        expect(nyxOpp?.matchReasons).toContain("Matches active goal");
+        expect(opportunities.some((o) => o.id === "varzia:/Lotus/Weapons/Tenno/Prime/BratonPrime")).toBe(false);
+    });
+
+    it("locks Void Storm fissures when Railjack is not unlocked", () => {
+        const opportunities = buildLiveOpportunities(input(data({
+            fissures: [{
+                id: "storm-1",
+                node: "Earth Proxima (Sover Strait)",
+                nodeKey: "SolNode901",
+                missionType: "Skirmish",
+                missionTypeKey: "MT_SKIRMISH",
+                enemyKey: "Grineer",
+                tier: "Lith",
+                tierNum: 1,
+                activation: ACTIVE_START,
+                expiry: ACTIVE_END,
+                eta: "",
+                isStorm: true,
+                isHard: false,
+                enemy: "Grineer",
+                expired: false,
+            }],
+        }), {
+            goals: [{ catalogId: "items:/Lotus/Types/Items/Primes/LithGoal", name: "Lith Goal", primeTier: "Lith", isActive: true }],
+            completedPrereqs: {},
+        }));
+
+        expect(opportunities).toHaveLength(1);
+        expect(opportunities[0]?.accessState).toBe("locked");
+        expect(opportunities[0]?.lockReason).toContain("Railjack");
+    });
+
     it("returns no opportunities for a null or empty snapshot", () => {
         expect(buildLiveOpportunities(input(null))).toEqual([]);
         expect(buildLiveOpportunities(input(data()))).toEqual([]);

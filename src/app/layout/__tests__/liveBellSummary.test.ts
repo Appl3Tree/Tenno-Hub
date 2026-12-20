@@ -210,6 +210,55 @@ describe("liveBellSummary", () => {
         ).toBe(0);
     });
 
+    it("surfaces urgent Alerts (Catalyst/Reactor/Forma/Exilus) in urgentRewards without double-counting badge", () => {
+        const catalystAlert = makeAlert({
+            id: "alert-catalyst",
+            node: "Helene (Saturn)",
+            missionType: "Defense",
+            reward: "Orokin Catalyst Blueprint",
+            items: ["Orokin Catalyst Blueprint"],
+        });
+
+        const summary = buildLiveBellSummary({
+            invasions: [],
+            alerts: [catalystAlert],
+            events: [],
+            nightwave: [],
+            now,
+        });
+
+        expect(summary.urgentRewards).toHaveLength(1);
+        expect(summary.urgentRewards[0]).toMatchObject({
+            invasionId: "alert:alert-catalyst",
+            highlightTag: "Catalyst",
+            rewardSummary: "Orokin Catalyst Blueprint",
+        });
+        expect(getBellBadgeCount(summary, { baroActive: false, sentientActive: false })).toBe(1);
+    });
+
+    it("includes Unowned equipment opportunities in goalSignals", () => {
+        const unownedBaro = makeOpportunity({
+            id: "baro:prisma gorgon",
+            category: "baro",
+            title: "Baro Ki'Teer · Prisma Gorgon",
+            subtitle: "600 Ducats · 50,000 Credits",
+            accessState: "ready",
+            matchReasons: ["Unowned · Prisma Gorgon"],
+        });
+
+        const summary = buildLiveBellSummary({
+            invasions: [],
+            alerts: [],
+            events: [],
+            nightwave: [],
+            opportunities: [unownedBaro],
+            now,
+        });
+
+        expect(summary.goalSignals).toHaveLength(1);
+        expect(summary.goalSignals[0].reason).toContain("Unowned ·");
+    });
+
     it("formats countdown durations cleanly", () => {
         expect(formatBellExpiry("2026-12-19T11:00:00.000Z", now)).toBe("Expired");
         expect(formatBellExpiry("2026-12-19T12:05:30.000Z", now)).toBe("5m 30s");

@@ -108,18 +108,16 @@ export function calculateStandingNeeded(args: {
         // For the first step, account for standing already earned toward the threshold
         if (i === 0 && step.minimumStanding !== undefined) {
             const threshold = step.minimumStanding;
-            // If currentStanding is below the threshold, we need to earn the gap
-            // For negative rank thresholds, we may need to recover from a negative standing position
-            const effectiveCurrentStanding = i === 0 ? Math.max(currentStanding, 0) : 0;
-            const standingGap = Math.max(0, threshold - effectiveCurrentStanding);
+            // If currentStanding is below the threshold (including negative standing in ranks -2 / -1),
+            // we need to earn the full gap from currentStanding up to the threshold.
+            const standingGap = Math.max(0, threshold - currentStanding);
             // stepStanding from the cost.kind="standing" is the cost to rank up itself (not the threshold)
             // The threshold represents how much total standing you need in the syndicate
             // Use the larger of: the standing cost OR the gap to threshold
             stepStanding = Math.max(stepStanding, standingGap);
         } else if (i === 0 && step.minimumStanding === undefined) {
             // No threshold defined — use standing cost as-is, subtract current standing
-            const effectiveStanding = Math.max(0, currentStanding);
-            stepStanding = Math.max(0, stepStanding - effectiveStanding);
+            stepStanding = Math.max(0, stepStanding - currentStanding);
         }
 
         totalStanding += stepStanding;

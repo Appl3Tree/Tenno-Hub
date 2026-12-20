@@ -27,7 +27,7 @@ const DAILY_ALLOWANCE_NAMES: Record<string, string> = {
     DailyAffiliationCavia: "Cavia Standing",
     DailyAffiliationHex: "Hex Standing",
     DailyAffiliationPvp: "Conclave Standing",
-    DailyAffiliationKahl: "Kahl Standing",
+    DailyAffiliationKahl: "Kahl Stock Allowance",
     DailyAffiliationLibrary: "Simaris Standing",
 };
 function formatDuration(value: number): string {
@@ -108,6 +108,26 @@ export default function AccountProfile() {
                         {clanClass !== undefined && ` · Class ${clanClass}`}
                         {clanXp !== undefined && ` · XP ${clanXp.toLocaleString()}`}
                     </div>}
+                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm opacity-85">
+                    {snapshot.metadata?.unlockedOperator !== undefined && (
+                        <div>Operator / Drifter · {snapshot.metadata.unlockedOperator ? "Unlocked" : "Locked"}</div>
+                    )}
+                    {(snapshot.metadata?.unlockedAlignment || snapshot.metadata?.alignmentValue !== undefined || snapshot.metadata?.wisdom !== undefined) && (
+                        <div>
+                            Alignment ·{" "}
+                            {snapshot.metadata.alignmentValue !== undefined
+                                ? (Math.abs(snapshot.metadata.alignmentValue) < 0.05 ? "Neutral" : snapshot.metadata.alignmentValue > 0 ? "Sun" : "Moon")
+                                : (snapshot.metadata.unlockedAlignment ? "Unlocked" : "Unknown")}
+                            {snapshot.metadata.wisdom !== undefined && ` (Wisdom ${snapshot.metadata.wisdom.toLocaleString()})`}
+                        </div>
+                    )}
+                    {(snapshot.metadata?.deathMarks || snapshot.metadata?.deathSquadable !== undefined) && (
+                        <div>
+                            Assassin Marks · {snapshot.metadata.deathMarks?.length ? snapshot.metadata.deathMarks.join(", ") : "None"}
+                            {snapshot.metadata.deathSquadable !== undefined && ` · Death Squad ${snapshot.metadata.deathSquadable ? "Eligible" : "Inactive"}`}
+                        </div>
+                    )}
+                </div>
                 <details className="mt-3 rounded-lg border border-[color:var(--wf-border-subtle)] px-3 py-2 text-sm">
                     <summary className="cursor-pointer font-medium">Snapshot Troubleshooting Details</summary>
                     <div className="mt-2 space-y-1 text-xs opacity-75">
@@ -152,7 +172,7 @@ export default function AccountProfile() {
                 {Object.entries(snapshot.intrinsicPools ?? {}).map(([key, value]) =>
                     <div key={key} className="flex justify-between text-sm"><span>{key === "LPP_SPACE" ? "Railjack" : "Drifter"}</span><span>{value.toLocaleString()}</span></div>)}
                 {snapshot.focusSchool && <div className="mt-4 text-sm">
-                    Focus school · {FOCUS_SCHOOLS[snapshot.focusSchool]}
+                    Focus school · {FOCUS_SCHOOLS[snapshot.focusSchool] ?? snapshot.focusSchool}
                 </div>}
                 {snapshot.equipped && <>
                     <h3 className="mt-4 font-semibold">Preset equipment</h3>

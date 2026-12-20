@@ -263,6 +263,7 @@ export default function StarChart() {
             : "Origin System nodes and mission rewards.";
 
     const visibleNodeCatalog = STAR_CHART_DATA.nodes.filter((node) =>
+        !/\s+\((?:caches|extra)\)$/i.test(node.name) &&
         (node.planetId !== "region:duviri" || canViewDuviri) &&
         (!String(node.planetId).startsWith("region:tau_") || canViewTau)
     );
@@ -270,6 +271,13 @@ export default function StarChart() {
     const activeCompletedNodeMap = steelPathMode ? steelPathNodeCompleted : nodeCompleted;
     const completedNodeCount = Object.entries(activeCompletedNodeMap).filter(([id, complete]) => complete && visibleNodeIds.has(id)).length;
     const totalNodeCount = visibleNodeCatalog.length;
+    const nodeMasteryXp = (node: StarChartNode) =>
+        node.nodeType === "junction" ? 1_000 : node.nodeType === "mission" || node.nodeType === "boss" ? 63 : 0;
+    const earnedStarChartXp = visibleNodeCatalog.reduce(
+        (sum, node) => sum + (activeCompletedNodeMap[node.id] ? nodeMasteryXp(node) : 0),
+        0,
+    );
+    const totalStarChartXp = visibleNodeCatalog.reduce((sum, node) => sum + nodeMasteryXp(node), 0);
 
     return (
         <div className="space-y-6">
@@ -302,13 +310,20 @@ export default function StarChart() {
                     </div>
                 </div>
 
-                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                     <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3">
                         <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Completed</div>
                         <div className="mt-1 font-mono text-lg text-[color:var(--wf-text-strong)]">
                             {completedNodeCount.toLocaleString()} <span className="text-sm text-[color:var(--wf-text-dim)]">/ {totalNodeCount.toLocaleString()}</span>
                         </div>
                         <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">{steelPathMode ? "Steel Path" : "Normal"} nodes</div>
+                    </div>
+                    <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3">
+                        <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Mastery XP</div>
+                        <div className="mt-1 font-mono text-lg text-[color:var(--wf-text-strong)]">
+                            {earnedStarChartXp.toLocaleString()} <span className="text-sm text-[color:var(--wf-text-dim)]">/ {totalStarChartXp.toLocaleString()}</span>
+                        </div>
+                        <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">Junctions (1,000) &amp; mission nodes</div>
                     </div>
                     <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3">
                         <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Mode</div>

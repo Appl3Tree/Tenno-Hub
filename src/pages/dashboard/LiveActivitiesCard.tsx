@@ -6,8 +6,14 @@ import {
     isWorldStateEntryActive,
     sortieCompletionKey,
 } from "../../lib/worldStateCache";
+import { useTrackerStore } from "../../store/store";
 import { InfoHint } from "../../ui/components/InfoHint";
 import type { DashboardData } from "./useDashboardData";
+
+const ARCHIMEDEA_LABELS: Record<string, string> = {
+    CT_LAB: "Deep Archimedea",
+    CT_HEX: "Temporal Archimedea",
+};
 
 function fmtRemaining(expiry: string | undefined, now: number): string {
     if (!expiry) return "";
@@ -65,6 +71,7 @@ function getArchonShardBadge(boss: string): { label: string; className: string }
 export default function LiveActivitiesCard({ data }: { data: DashboardData }) {
     const [expanded, setExpanded] = useState<Record<string, boolean>>({});
     const { worldData, now, doneWorldStateActivityInstances } = data;
+    const setWorldStateActivityInstanceDone = useTrackerStore((s) => s.setWorldStateActivityInstanceDone);
 
     function toggleSection(key: string) {
         setExpanded((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -80,6 +87,9 @@ export default function LiveActivitiesCard({ data }: { data: DashboardData }) {
         (!worldData.steelPath.expiry || isWorldStateEntryActive({ expiry: worldData.steelPath.expiry }, now))
             ? worldData.steelPath
             : null;
+    const activeArchimedeas = (worldData?.archimedeas ?? []).filter((a) =>
+        isWorldStateEntryActive({ expiry: a.endDate, expired: a.expired }, now),
+    );
     const hasCircuit = data.circuit.normalChoices.length > 0 || data.circuit.hardChoices.length > 0;
 
     const sortieKey = sortie ? sortieCompletionKey(sortie) : null;
@@ -91,7 +101,7 @@ export default function LiveActivitiesCard({ data }: { data: DashboardData }) {
     const arbDone = Boolean(arbKey && doneWorldStateActivityInstances.includes(arbKey));
 
     const archonShard = archonHunt ? getArchonShardBadge(archonHunt.boss) : null;
-    const hasAnyRow = Boolean(sortie || archonHunt || arbitration || steelPath || hasCircuit);
+    const hasAnyRow = Boolean(sortie || archonHunt || arbitration || activeArchimedeas.length > 0 || steelPath || hasCircuit);
 
     return (
         <WorkspacePanel
@@ -156,7 +166,33 @@ export default function LiveActivitiesCard({ data }: { data: DashboardData }) {
                                     className="flex w-full items-center gap-2.5 px-3 py-2.5 text-left text-xs transition-colors hover:bg-[color:var(--wf-hover)]"
                                 >
                                     <span className="w-24 shrink-0 font-semibold text-[color:var(--wf-text-dim)]">
-                                        Sortie {sortieDone ? <span className="text-[color:var(--wf-success)]" aria-label="Completed">✓</span> : null}
+                                        Sortie{" "}
+                                        {sortieKey ? (
+                                            <span
+                                                role="button"
+                                                tabIndex={0}
+                                                aria-label={sortieDone ? "Mark Sortie incomplete" : "Mark Sortie completed"}
+                                                title={sortieDone ? "Mark incomplete" : "Mark completed"}
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    setWorldStateActivityInstanceDone(sortieKey, !sortieDone);
+                                                }}
+                                                onKeyDown={(e) => {
+                                                    if (e.key === "Enter" || e.key === " ") {
+                                                        e.preventDefault();
+                                                        e.stopPropagation();
+                                                        setWorldStateActivityInstanceDone(sortieKey, !sortieDone);
+                                                    }
+                                                }}
+                                                className={`inline-flex h-4 w-4 items-center justify-center rounded border text-[10px] transition-colors cursor-pointer ${
+                                                    sortieDone
+                                                        ? "border-[color:var(--wf-success)]/60 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
+                                                        : "border-[color:var(--wf-border-subtle)] text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text)]"
+                                                }`}
+                                            >
+                                                ✓
+                                            </span>
+                                        ) : null}
                                     </span>
                                     <span className="min-w-0 flex-1 truncate text-[color:var(--wf-text-strong)]">
                                         <span className="font-semibold">{sortie.boss}</span>
@@ -208,7 +244,33 @@ export default function LiveActivitiesCard({ data }: { data: DashboardData }) {
                                     className="flex w-full items-center gap-2.5 px-3 py-2.5 text-left text-xs transition-colors hover:bg-[color:var(--wf-hover)]"
                                 >
                                     <span className="w-24 shrink-0 font-semibold text-[color:var(--wf-text-dim)]">
-                                        Archon Hunt {archonDone ? <span className="text-[color:var(--wf-success)]" aria-label="Completed">✓</span> : null}
+                                        Archon Hunt{" "}
+                                        {archonKey ? (
+                                            <span
+                                                role="button"
+                                                tabIndex={0}
+                                                aria-label={archonDone ? "Mark Archon Hunt incomplete" : "Mark Archon Hunt completed"}
+                                                title={archonDone ? "Mark incomplete" : "Mark completed"}
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    setWorldStateActivityInstanceDone(archonKey, !archonDone);
+                                                }}
+                                                onKeyDown={(e) => {
+                                                    if (e.key === "Enter" || e.key === " ") {
+                                                        e.preventDefault();
+                                                        e.stopPropagation();
+                                                        setWorldStateActivityInstanceDone(archonKey, !archonDone);
+                                                    }
+                                                }}
+                                                className={`inline-flex h-4 w-4 items-center justify-center rounded border text-[10px] transition-colors cursor-pointer ${
+                                                    archonDone
+                                                        ? "border-[color:var(--wf-success)]/60 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
+                                                        : "border-[color:var(--wf-border-subtle)] text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text)]"
+                                                }`}
+                                            >
+                                                ✓
+                                            </span>
+                                        ) : null}
                                     </span>
                                     <span className="flex min-w-0 flex-1 items-center gap-2">
                                         <span className="truncate font-semibold text-[color:var(--wf-text-strong)]">
@@ -247,7 +309,22 @@ export default function LiveActivitiesCard({ data }: { data: DashboardData }) {
                         {arbitration && (
                             <div className="flex items-center gap-2.5 px-3 py-2.5 text-xs">
                                 <span className="w-24 shrink-0 font-semibold text-[color:var(--wf-text-dim)]">
-                                    Arbitration {arbDone ? <span className="text-[color:var(--wf-success)]" aria-label="Completed">✓</span> : null}
+                                    Arbitration{" "}
+                                    {arbKey ? (
+                                        <button
+                                            type="button"
+                                            aria-label={arbDone ? "Mark Arbitration incomplete" : "Mark Arbitration completed"}
+                                            title={arbDone ? "Mark incomplete" : "Mark completed"}
+                                            onClick={() => setWorldStateActivityInstanceDone(arbKey, !arbDone)}
+                                            className={`inline-flex h-4 w-4 items-center justify-center rounded border text-[10px] transition-colors cursor-pointer ${
+                                                arbDone
+                                                    ? "border-[color:var(--wf-success)]/60 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
+                                                    : "border-[color:var(--wf-border-subtle)] text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text)]"
+                                            }`}
+                                        >
+                                            ✓
+                                        </button>
+                                    ) : null}
                                 </span>
                                 <div className="flex min-w-0 flex-1 items-center gap-1.5">
                                     <span className="truncate font-semibold text-[color:var(--wf-text-strong)]">
@@ -270,6 +347,43 @@ export default function LiveActivitiesCard({ data }: { data: DashboardData }) {
                                 </span>
                             </div>
                         )}
+
+                        {/* Archimedeas */}
+                        {activeArchimedeas.map((arch) => {
+                            const archKey = `archimedea:${arch.tag}:${arch.endDate ?? ""}`;
+                            const archDone = doneWorldStateActivityInstances.includes(archKey);
+                            const archLabel = ARCHIMEDEA_LABELS[arch.tag] ?? arch.tag;
+                            return (
+                                <div key={arch.tag} className="flex items-center justify-between gap-2.5 px-3 py-2.5 text-xs">
+                                    <div className="min-w-0 flex-1">
+                                        <div className="flex items-center gap-1.5 font-semibold text-[color:var(--wf-text-strong)]">
+                                            <span>{archLabel}</span>
+                                            <button
+                                                type="button"
+                                                aria-label={archDone ? `Mark ${archLabel} incomplete` : `Mark ${archLabel} completed`}
+                                                title={archDone ? "Mark incomplete" : "Mark completed"}
+                                                onClick={() => setWorldStateActivityInstanceDone(archKey, !archDone)}
+                                                className={`inline-flex h-4 w-4 items-center justify-center rounded border text-[10px] transition-colors cursor-pointer ${
+                                                    archDone
+                                                        ? "border-[color:var(--wf-success)]/60 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
+                                                        : "border-[color:var(--wf-border-subtle)] text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text)]"
+                                                }`}
+                                            >
+                                                ✓
+                                            </button>
+                                        </div>
+                                        <div className="mt-0.5 text-[11px] text-[color:var(--wf-text-muted)]">
+                                            {arch.variants.length} mission{arch.variants.length === 1 ? "" : "s"}
+                                        </div>
+                                    </div>
+                                    {arch.endDate ? (
+                                        <span className="shrink-0 font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
+                                            {fmtRemaining(arch.endDate, now)}
+                                        </span>
+                                    ) : null}
+                                </div>
+                            );
+                        })}
 
                         {/* Teshin (Steel Path) */}
                         {steelPath?.currentReward && (

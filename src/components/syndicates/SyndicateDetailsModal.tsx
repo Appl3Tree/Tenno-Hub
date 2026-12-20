@@ -433,7 +433,13 @@ function OfferingRow(props: {
 
                 <div className="shrink-0 text-right">
                     <div className="text-xs text-[color:var(--wf-text-muted)]">
-                        Rank <span className="font-mono text-[color:var(--wf-text)]">{props.rankGate.kind === "rank" ? props.rankGate.rank : props.rankGate.kind === "none" ? "none" : "unknown"}</span>
+                        {props.rankGate.kind === "rank" ? (
+                            <>Rank <span className="font-mono text-[color:var(--wf-text)]">{props.rankGate.rank}</span></>
+                        ) : props.rankGate.kind === "none" ? (
+                            <>Rank <span className="font-mono text-[color:var(--wf-text)]">none</span></>
+                        ) : (
+                            <span>Rank unverified</span>
+                        )}
                     </div>
                     {o.vendorRankRequired !== undefined && <div className="text-xs text-[color:var(--wf-text-muted)]">
                         Vendor requires rank {o.vendorRankRequired}

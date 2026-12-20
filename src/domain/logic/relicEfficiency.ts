@@ -100,3 +100,11 @@ export function compareDucatValue(rewards: ReadonlyArray<RelicDucatReward>): { i
     const radiant = expectedDucatsPerRelic(rewards, "Radiant");
     return { intact, radiant, best: radiant > intact ? "Radiant" : "Intact" };
 }
+
+export function getVoidTraceCapacity(masteryRank: number | null | undefined): { capacity: number; isDefaultMr0: boolean } {
+    const hasKnownMr = typeof masteryRank === "number" && Number.isFinite(masteryRank) && masteryRank >= 0;
+    return {
+        capacity: hasKnownMr ? 100 + 50 * Math.floor(masteryRank) : 100,
+        isDefaultMr0: !hasKnownMr,
+    };
+}

@@ -18,7 +18,7 @@ import { WorkspaceSegmented, WorkspaceSegmentedButton } from "../components/work
 import { buildRelicGoalItemIds } from "../domain/logic/relicGoalExpansion";
 import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
 import { getOwnedRelicCount } from "../domain/items/relicInventory";
-import { expectedDucatsPerRelic, recommendRefinement, type RelicRarity } from "../domain/logic/relicEfficiency";
+import { expectedDucatsPerRelic, recommendRefinement, type RefinementTier, type RelicRarity } from "../domain/logic/relicEfficiency";
 import { InfoHint } from "../ui/components/InfoHint";
 
 const VoidTraceCalc = lazy(() => import("./relics/VoidTraceCalc"));
@@ -144,10 +144,13 @@ function RelicCard({
     const showAll = showAllLocalOverride ?? showAllRewardsByDefault;
     const targetRarity = matchedItems[0]?.rarity as RelicRarity | undefined;
     const recommended = targetRarity ? recommendRefinement(targetRarity) : null;
-    const expectedDucats = expectedDucatsPerRelic(relic.rewards.map((reward) => ({
+    const ducatRewards = relic.rewards.map((reward) => ({
         rarity: reward.rarity,
         itemName: reward.itemName,
-    })));
+    }));
+    const refinementTier = refinement as RefinementTier;
+    const expectedDucats = expectedDucatsPerRelic(ducatRewards, refinementTier);
+    const intactDucats = refinementTier === "Intact" ? expectedDucats : expectedDucatsPerRelic(ducatRewards, "Intact");
 
     // Separate matched rewards (from goals) from the rest
     const allRewards = relic.rewards;
@@ -195,7 +198,7 @@ function RelicCard({
                     {matchedItems.length}/{allRewards.length} slots match
                 </span>
                 {recommended && <span className="rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-0.5 text-[10px] font-semibold text-[color:var(--wf-accent-text)]" title={recommended.reason}>Use {recommended.tier}</span>}
-                <span className="font-mono text-[10px] tabular-nums text-[color:var(--wf-accent-gold)]" title="Expected Ducats per intact relic">~{expectedDucats.toFixed(1)} Ducats</span>
+                <span className="font-mono text-[10px] tabular-nums text-[color:var(--wf-accent-gold)]" title={`Expected Ducats per ${refinement} relic`}>~{expectedDucats.toFixed(1)} {refinement} Ducats{refinement !== "Intact" && <span className="ml-1 text-[color:var(--wf-text-dim)]" title="Intact baseline">(Intact ~{intactDucats.toFixed(1)})</span>}</span>
             </div>
 
             <div className="mb-2 flex flex-wrap items-center gap-1.5">

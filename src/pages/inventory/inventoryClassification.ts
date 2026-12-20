@@ -88,7 +88,8 @@ export type PrimaryTab =
   | "safeToSell"
   | "components"
   | "resources"
-  | "railjack";
+  | "railjack"
+  | "special";
 
 export type WarframesVehiclesTab = "all" | "warframes" | "archwings" | "necramechs";
 export type CompanionsTab =
@@ -101,6 +102,7 @@ export type CompanionsTab =
   | "predasite"
   | "vulpaphyla";
 export type WeaponClassTab = "all" | "primary" | "secondary" | "melee" | "companion";
+export type SpecialInventoryTab = "kdrives" | "archonShards" | "amps" | "companionClaws" | "forma";
 
 export function titleCase(s: string): string {
   if (!s) return s;
@@ -270,6 +272,7 @@ export type Classification = {
 
   warframesVehiclesSub: Set<Exclude<WarframesVehiclesTab, "all">>;
   companionsSub: Set<Exclude<CompanionsTab, "all">>;
+  specialSub: Set<SpecialInventoryTab>;
 
   weaponClasses: Set<WeaponClassTab>;
   weaponTypesByClass: Partial<Record<WeaponClassTab, Set<string>>>;
@@ -283,6 +286,7 @@ export function emptyClassification(): Classification {
     groups: new Set<PrimaryTab>(),
     warframesVehiclesSub: new Set(),
     companionsSub: new Set(),
+    specialSub: new Set(),
     weaponClasses: new Set(),
     weaponTypesByClass: {
       primary: new Set(),
@@ -319,6 +323,27 @@ export function classifyFromCategories(categories: string[]): Classification {
   const metas = categories.map(splitCategory).filter((m) => m.main.length > 0);
 
   const mains = new Set<string>(metas.map((m) => m.main));
+
+  // Special inventory families that need dedicated, discoverable filters.
+  for (const rawCategory of categories) {
+    const category = normalize(rawCategory);
+    const compactCategory = category.replace(/[\s_-]+/g, "");
+    const special = category.includes("k drive") || category.includes("kdrive") || compactCategory.includes("kdrive")
+      ? "kdrives"
+      : category.includes("archon shard") || category.includes("archonshard")
+        ? "archonShards"
+        : category === "amp" || category === "amps" || category.includes("amp part")
+          ? "amps"
+          : category.includes("companion claw") || category.includes("companionclaw") || category.includes("claw")
+            ? "companionClaws"
+            : category === "forma" || category.startsWith("forma ") || category.includes("umbra forma") || category.includes("aura forma") || category.includes("stance forma") || category.includes("omni forma")
+              ? "forma"
+              : null;
+    if (special) {
+      cls.groups.add("special");
+      cls.specialSub.add(special);
+    }
+  }
 
   // Warframes & Vehicles
   for (const m of metas) {
@@ -776,6 +801,21 @@ export function classifyFromRecord(catalogId: string, rec: FullCatalogRecord): C
   ) {
     cls.groups.add("components");
     cls.isComponent = true;
+  }
+
+  // Name/path fallbacks for catalog rows with weak category metadata.
+  const specialHeuristic = normalize(`${catalogId} ${rec?.displayName ?? ""}`);
+  const specialByHeuristic: Array<[string, SpecialInventoryTab]> = [
+    ["k drive", "kdrives"], ["kdrive", "kdrives"], ["archon shard", "archonShards"],
+    ["archonshard", "archonShards"], ["companion claw", "companionClaws"], ["companionclaw", "companionClaws"],
+    ["aura forma", "forma"], ["umbra forma", "forma"], ["stance forma", "forma"], ["omni forma", "forma"],
+    ["forma", "forma"], ["/amps/", "amps"], [" amp", "amps"],
+  ];
+  for (const [needle, special] of specialByHeuristic) {
+    if (specialHeuristic.includes(needle)) {
+      cls.groups.add("special");
+      cls.specialSub.add(special);
+    }
   }
 
   // WFCD sometimes encodes materials as type="Misc"

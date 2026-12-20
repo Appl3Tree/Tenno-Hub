@@ -1279,8 +1279,10 @@ export function OwnedModsPanel({ availableMods }: { availableMods: ModEntry[] })
 
 export function OwnedArcanesPanel({ weapon }: { weapon: WeaponEntry | null }) {
     const inventoryArcaneRanks = useTrackerStore(s => s.state.inventory.arcaneRanks ?? EMPTY_ARCANE_RANKS);
+    const inventoryArcaneRankCounts = useTrackerStore(s => s.state.inventory.arcaneRankCounts ?? EMPTY_ARCANE_RANKS);
+    const inventoryArcaneUnknownCounts = useTrackerStore(s => s.state.inventory.arcaneUnknownRankCounts ?? EMPTY_COUNTS);
     const inventoryCounts = useTrackerStore(s => s.state.inventory.counts ?? EMPTY_COUNTS);
-    const setArcaneRankCount = useTrackerStore(s => s.setArcaneRankCount);
+    const setArcaneRankInventory = useTrackerStore(s => s.setArcaneRankInventory);
     const [query, setQuery] = useState("");
     const allArcanes = useMemo(() => weapon ? getArcanesForWeapon(weapon) : [], [weapon]);
     const filtered = useMemo(() => {
@@ -1298,7 +1300,9 @@ export function OwnedArcanesPanel({ weapon }: { weapon: WeaponEntry | null }) {
                 className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-sm text-slate-100 placeholder:text-slate-600 focus:outline-none focus:border-slate-500" />
             <div className="max-h-[28rem] overflow-y-auto rounded-lg border border-slate-800 divide-y divide-slate-800/50">
                 {filtered.map(arcane => {
-                    const rankCounts = inventoryArcaneRanks[arcane.uniqueName] ?? {};
+                    const exactRankCounts = inventoryArcaneRankCounts[arcane.uniqueName];
+                    const rankCounts = exactRankCounts ?? inventoryArcaneRanks[arcane.uniqueName] ?? {};
+                    const unknownCount = Math.max(0, Math.floor(Number(inventoryArcaneUnknownCounts[arcane.uniqueName] ?? 0) || 0));
                     const fallbackCount = Number(inventoryCounts[`mods:${arcane.uniqueName}`] ?? inventoryCounts[arcane.uniqueName] ?? 0);
                     const highestOwnedRank = getHighestOwnedArcaneRankWithFallback(rankCounts, fallbackCount);
                     return (
@@ -1312,7 +1316,8 @@ export function OwnedArcanesPanel({ weapon }: { weapon: WeaponEntry | null }) {
                             </div>
                             <div className="flex flex-wrap gap-2">
                                 {Array.from({ length: arcane.maxRank + 1 }, (_, rank) => {
-                                    const isSelected = highestOwnedRank === rank;
+                                    const countAtRank = Math.max(0, Math.floor(Number(rankCounts[String(rank)] ?? 0) || 0));
+                                    const isSelected = countAtRank > 0 || (highestOwnedRank === rank && Object.keys(rankCounts).length === 0);
                                     return (
                                         <button
                                             key={rank}
@@ -1322,15 +1327,23 @@ export function OwnedArcanesPanel({ weapon }: { weapon: WeaponEntry | null }) {
                                                     ? "border-emerald-700/60 bg-emerald-950/35 text-emerald-200"
                                                     : "border-slate-800 bg-slate-900/40 text-slate-300 hover:border-slate-700 hover:bg-slate-800/60",
                                             ].join(" ")}
-                                            onClick={() => setArcaneRankCount(arcane.uniqueName, rank, isSelected ? 0 : 1)}
+                                            onClick={() => {
+                                                const nextCounts: Record<string, number> = { ...rankCounts };
+                                                if (isSelected) {
+                                                    delete nextCounts[String(rank)];
+                                                } else {
+                                                    nextCounts[String(rank)] = 1;
+                                                }
+                                                setArcaneRankInventory(arcane.uniqueName, nextCounts, unknownCount);
+                                            }}
                                         >
-                                            R{rank}
+                                            R{rank}{countAtRank > 1 ? ` ×${countAtRank}` : ""}
                                         </button>
                                     );
                                 })}
                                 <button
                                     className="rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-2 text-xs font-semibold text-slate-400 hover:border-slate-700 hover:text-slate-200"
-                                    onClick={() => setArcaneRankCount(arcane.uniqueName, 0, 0)}
+                                    onClick={() => setArcaneRankInventory(arcane.uniqueName, {}, 0)}
                                 >
                                     Clear
                                 </button>

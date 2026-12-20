@@ -54,6 +54,12 @@ export default function Mastery() {
                 <div className="mt-4 h-3 overflow-hidden rounded-full bg-[color:var(--wf-surface-strong)]" role="progressbar" aria-valuenow={Math.round(mastery.progressFraction * 100)} aria-valuemin={0} aria-valuemax={100}>
                     <div className="h-full rounded-full bg-[color:var(--wf-accent-primary)] transition-[width]" style={{ width: progressWidth }} />
                 </div>
+                {mastery.breakdown && <div className="mt-4 grid grid-cols-2 gap-2 text-xs text-[color:var(--wf-text-muted)] sm:grid-cols-4">
+                    <div>Equipment <span className="font-mono text-[color:var(--wf-text)]">{mastery.breakdown.equipment.toLocaleString()}</span></div>
+                    <div>Star Chart <span className="font-mono text-[color:var(--wf-text)]">{(mastery.breakdown.starChartNormal + mastery.breakdown.starChartSteelPath).toLocaleString()}</span></div>
+                    <div>Railjack <span className="font-mono text-[color:var(--wf-text)]">{mastery.breakdown.railjackIntrinsics.toLocaleString()}</span></div>
+                    <div>Duviri <span className="font-mono text-[color:var(--wf-text)]">{mastery.breakdown.duviriIntrinsics.toLocaleString()}</span></div>
+                </div>}
                 {mastery.totalXp === 0 && state.player.masteryRank == null && <div className="mt-3 rounded-xl border border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] px-3 py-2 text-sm text-[color:var(--wf-accent-text)]">Import your profile or mark mastered items below to start an exact progression view.</div>}
             </WorkspacePanel>
 

@@ -309,7 +309,7 @@ function isCatalogIdOwned(catalogId: string, inventory: LiveOpportunityInventory
     return false;
 }
 
-function isItemOwned(itemName: string, inventory: LiveOpportunityInventory): boolean {
+export function isItemOwned(itemName: string, inventory: LiveOpportunityInventory): boolean {
     const exact = normalizeExact(itemName);
     const loose = normalizeLabel(itemName);
     if (!exact || CURRENCY_LABELS[exact] || CURRENCY_LABELS[loose]) return false;
@@ -453,9 +453,16 @@ function buildFissureOpportunities(
         }
 
         if (goalItemCount <= 0) return [];
-        const lock = getLockStateForNode(fissure.node, fissure.isHard, input, steelPathUnlocked);
+        const railjackUnlocked = input.completedPrereqs[PR.SYSTEM_RAILJACK_OWNED] === true
+            || input.completedPrereqs[PR.RAILJACK_CONSTRUCTED] === true
+            || input.completedPrereqs[PR.RAILJACK_MARKET_ACQUIRED] === true;
+        const baseLock = getLockStateForNode(fissure.node, fissure.isHard, input, steelPathUnlocked);
+        const lock = fissure.isStorm && !railjackUnlocked
+            ? { accessState: "locked" as const, lockReason: "Requires Railjack (Rising Tide or Market)" }
+            : baseLock;
         const reasons = [`${goalItemCount} goal relic${goalItemCount === 1 ? "" : "s"} · ${ownedRelics} owned`];
         if (isOmnia) reasons.push("Omnia cracks any standard relic");
+        if (fissure.isStorm) reasons.push("Void Storm (Railjack)");
 
         return [{
             id: `fissure:${fissure.id}`,
@@ -541,6 +548,45 @@ function buildBaroOpportunities(
             accessState: "ready",
             score: goalMatched ? 84 : 68,
             targetPage: "world_state",
+            worldStateAnchor: `baro:${normalizeExact(item.item)}`,
+        }];
+    });
+}
+
+function buildVarziaOpportunities(
+    data: WorldStateData,
+    resolution: GoalResolution,
+    input: LiveOpportunityInput,
+): LiveOpportunity[] {
+    if (!data.vaultTrader) return [];
+    const seen = new Set<string>();
+    return data.vaultTrader.inventory.flatMap((item) => {
+        const key = item.uniqueName || item.item;
+        if (!key || seen.has(key)) return [];
+        const matchesGoal = matchesAnyTarget(item.item, resolution.goalNames)
+            || matchesAnyTarget(item.item, resolution.ingredientNames);
+        const owned = isItemOwned(item.item, input.inventory);
+        if (!matchesGoal && owned) return [];
+        seen.add(key);
+
+        const costParts: string[] = [];
+        if (typeof item.ducats === "number" && item.ducats > 0) costParts.push(`${item.ducats.toLocaleString()} Regal Aya`);
+        if (typeof item.credits === "number" && item.credits > 0) costParts.push(`${item.credits.toLocaleString()} Aya`);
+        const costLabel = costParts.length > 0 ? costParts.join(" · ") : "Prime Resurgence";
+
+        const reasons: string[] = [];
+        if (matchesGoal) reasons.push("Matches active goal");
+        if (!owned) reasons.push("Unowned");
+
+        return [{
+            id: `varzia:${key}`,
+            category: "baro" as const,
+            title: `Varzia · ${item.item}`,
+            subtitle: `${costLabel} · ${data.vaultTrader?.location || "Maroo's Bazaar"}`,
+            matchReasons: reasons,
+            accessState: "ready" as const,
+            score: matchesGoal ? 88 : 64,
+            targetPage: "world_state" as const,
             worldStateAnchor: `baro:${normalizeExact(item.item)}`,
         }];
     });
@@ -746,7 +792,9 @@ function generalFallback(data: WorldStateData, steelPathUnlocked: boolean): Live
 export function buildLiveOpportunities(input: LiveOpportunityInput): LiveOpportunity[] {
     const raw = input.snapshot?.data;
     if (!raw) return [];
-    const visible = input.spoilerProtectionEnabled ? filterWorldStateNodeContent(raw, input.completedPrereqs) : raw;
+    const visible = input.spoilerProtectionEnabled
+        ? filterWorldStateNodeContent(raw, input.completedPrereqs, true)
+        : filterWorldStateNodeContent(raw, input.completedPrereqs, false);
     const data = activeSnapshotData(visible ?? EMPTY_DATA, input.now);
     const resolution = buildGoalResolution(input);
     const completedNodes: Record<string, boolean> = {};
@@ -760,6 +808,7 @@ export function buildLiveOpportunities(input: LiveOpportunityInput): LiveOpportu
         ...buildFissureOpportunities(data, resolution, input, steelPathUnlocked),
         ...buildInvasionOpportunities(data, resolution, input),
         ...buildBaroOpportunities(data, resolution, input),
+        ...buildVarziaOpportunities(data, resolution, input),
         ...buildActivityOpportunities(data, resolution, input, steelPathUnlocked),
     ];
     let opportunities = personalized;

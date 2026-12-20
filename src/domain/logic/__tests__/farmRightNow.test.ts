@@ -107,4 +107,59 @@ describe("Farm Right Now matching", () => {
         expect(matches).toHaveLength(3);
         expect(matches.some((match) => match.id.includes("expired"))).toBe(false);
     });
+
+    it("matches Sortie, Alerts, Arbitration, Duviri Circuit, Baro Ki'Teer, and Varzia Prime Resurgence", () => {
+        const matches = buildFarmRightNowMatches({
+            now: Date.now(),
+            maxResults: 10,
+            goalItems: [
+                { name: "Torid" },
+                { name: "Primed Flow" },
+                { name: "Glaive Prime" },
+                { name: "Nitain Extract" },
+                { name: "Galvanized Chamber" },
+            ],
+            snapshot: {
+                fissures: [],
+                invasions: [],
+                syndicateMissions: [],
+                sortie: { boss: "Sargas Ruk", faction: "Grineer", expiry: future, activation: "", variants: [] },
+                alerts: [{ id: "al1", node: "Hydron (Sedna)", missionType: "Defense", faction: "Grineer", reward: "Nitain Extract", expiry: future, activation: "" }],
+                arbitration: { node: "Laomedeia (Neptune)", type: "Disruption", enemy: "Corpus", expiry: future, activation: "" },
+                duviriCycle: {
+                    state: "joy",
+                    expiry: future,
+                    choices: [
+                        { category: "normal", categoryKey: "EXC", choices: ["Excalibur", "Trinity", "Ember"] },
+                        { category: "hard", categoryKey: "INC", choices: ["Torid", "Dual Toxocyst"] },
+                    ],
+                },
+                voidTrader: {
+                    active: true,
+                    location: "Kronia Relay (Saturn)",
+                    expiry: future,
+                    activation: "",
+                    inventory: [{ item: "Primed Flow", ducats: 350, credits: 110000 }],
+                },
+                vaultTrader: {
+                    active: true,
+                    location: "Maroo's Bazaar",
+                    expiry: future,
+                    activation: "",
+                    inventory: [{ item: "Glaive Prime" }],
+                },
+            },
+        });
+
+        const kinds = new Set(matches.map((m) => m.kind));
+        expect(kinds).toContain("sortie");
+        expect(kinds).toContain("alert");
+        expect(kinds).toContain("arbitration");
+        expect(kinds).toContain("circuit");
+        expect(kinds).toContain("baro");
+        expect(kinds).toContain("varzia");
+        expect(matches.find((m) => m.kind === "circuit" && m.isHard)?.why).toContain("Torid");
+        expect(matches.find((m) => m.kind === "baro")?.why).toContain("Primed Flow");
+        expect(matches.find((m) => m.kind === "varzia")?.why).toContain("Glaive Prime");
+    });
 });

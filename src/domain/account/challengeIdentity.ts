@@ -21,7 +21,10 @@ export function isChallengeProgressComplete(
     completed: Record<string, boolean>
 ): boolean {
     if (completed[challenge.uniqueName] === true) return true;
+    if (completed[challenge.uniqueName] === false) return false;
     const value = progress[challenge.uniqueName];
-    return value !== undefined && challenge.requiredCount !== undefined &&
-        challenge.requiredCount > 0 && value >= challenge.requiredCount;
+    if (value === undefined) return false;
+    if (challenge.requiredCount === undefined) return false;
+    if (challenge.requiredCount > 0) return value >= challenge.requiredCount;
+    return value > 0;
 }

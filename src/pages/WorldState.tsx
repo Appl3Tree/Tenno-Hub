@@ -2,7 +2,7 @@
 // World State page — tabbed layout: Overview | Fissures | Missions | Events
 // Live world-state data from the community feed.
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { InfoHint } from "../ui/components/InfoHint";
 import { useTrackerStore } from "../store/store";
 import { WorkspaceAction, WorkspaceHero, WorkspacePillButton, WorkspaceSegmented, WorkspaceSegmentedButton, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
@@ -13,6 +13,7 @@ import {
     arbitrationCompletionKey,
     eventCompletionKey,
     getCurrentNightwaveChallenges,
+    getCurrentOrNextVoidTrader,
     getInvasionCompletionPercent,
     isWorldStateEntryActive,
     sortieCompletionKey,
@@ -30,7 +31,8 @@ import { useWorldStateNow, useWorldStateSnapshot } from "../lib/useWorldStateDat
 import type { WorldStateCategoryKey } from "../domain/models/userState";
 import { useVisibleWorldActivitySummary } from "../lib/useVisibleWorldActivitySummary";
 import { useFarmingPlannerPreferences } from "../lib/farmingPlannerPreferences";
-import { buildLiveOpportunities, buildWorldStateOpportunityIndex, type WorldStateOpportunityIndex } from "../domain/logic/liveOpportunities";
+import { consumePendingWorldStateTarget } from "../lib/worldStateNavigation";
+import { buildLiveOpportunities, buildWorldStateOpportunityIndex, isItemOwned, type WorldStateOpportunityIndex } from "../domain/logic/liveOpportunities";
 
 const EMPTY_COMPLETION_IDS: string[] = [];
 const EMPTY_BOOL_RECORD: Record<string, boolean> = {};
@@ -366,7 +368,7 @@ function groupCalendarByMonth(days: Calendar["days"]): MonthGroup[] {
     return Array.from(groups.values()).sort((a, b) => a.key.localeCompare(b.key));
 }
 
-function CalEventCard({ ev }: { ev: CalendarEvent }) {
+function CalEventCard({ ev, done, onToggle }: { ev: CalendarEvent; done: boolean; onToggle: () => void }) {
     const meta = CAL_META[ev.type];
     if (ev.type === "Birthday") {
         return (
@@ -390,12 +392,31 @@ function CalEventCard({ ev }: { ev: CalendarEvent }) {
                     <span className="text-[10px] text-amber-300 font-medium">{ev.reward}</span>
                 </div>
             )}
+            {ev.standing && (
+                <div className="mt-1 text-[10px] text-cyan-300">Standing: {ev.standing}</div>
+            )}
+            {(ev.type === "To Do" || ev.type === "Big Prize!") && (
+                <button
+                    type="button"
+                    onClick={onToggle}
+                    className={`mt-2 rounded border px-1.5 py-0.5 text-[10px] transition-colors ${done
+                        ? "border-emerald-700/50 bg-emerald-950/20 text-emerald-300"
+                        : "border-[color:var(--wf-border-subtle)] text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text)]"}`}
+                >
+                    {done ? "✓ Done" : "To Do"}
+                </button>
+            )}
         </div>
     );
 }
 
 
-function CalendarModal({ calendar, onClose }: { calendar: Calendar; onClose: () => void }) {
+function CalendarModal({ calendar, onClose, doneActivityInstances, onToggleActivity }: {
+    calendar: Calendar;
+    onClose: () => void;
+    doneActivityInstances: string[];
+    onToggleActivity: (key: string, done: boolean) => void;
+}) {
     const [selectedEntry, setSelectedEntry] = useState<CalEntry | null>(null);
     const months = useMemo(() => groupCalendarByMonth(calendar.days ?? []), [calendar.days]);
     const todayDayIndex = calendar.currentDay !== undefined ? Number(calendar.currentDay) : -1;
@@ -508,9 +529,17 @@ function CalendarModal({ calendar, onClose }: { calendar: Calendar; onClose: () 
                                     {selectedEntry.date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}
                                 </div>
                                 <div className="space-y-2">
-                                    {selectedEntry.events.map((ev, i) => (
-                                        <CalEventCard key={i} ev={ev} />
-                                    ))}
+                                    {selectedEntry.events.map((ev, i) => {
+                                        const key = `calendar:${selectedEntry.dayIndex}:${i}`;
+                                        return (
+                                            <CalEventCard
+                                                key={i}
+                                                ev={ev}
+                                                done={doneActivityInstances.includes(key)}
+                                                onToggle={() => onToggleActivity(key, !doneActivityInstances.includes(key))}
+                                            />
+                                        );
+                                    })}
                                 </div>
                             </div>
                         ) : (
@@ -543,9 +572,11 @@ function OverviewTab({ data }: { data: WorldStateData }) {
         data.earthCycle   && { name: "Earth",             cycle: data.earthCycle,   nextLabel: data.earthCycle.state   === "day"  ? "Night" : "Day"  },
     ].filter(Boolean) as Array<{ name: string; cycle: WsCycle; nextLabel: string }>;
 
-    const baroActive = data.voidTrader ? isWorldStateEntryActive(data.voidTrader, now) : false;
+    const baroWindow = getCurrentOrNextVoidTrader(data.voidTraders, now);
+    const baro = baroWindow?.trader ?? data.voidTrader;
+    const baroActive = baroWindow ? baroWindow.active : (baro ? isWorldStateEntryActive(baro, now) : false);
     const varziaActive = data.vaultTrader ? isWorldStateEntryActive(data.vaultTrader, now) : false;
-    const baroDue    = data.voidTrader && !baroActive && new Date(data.voidTrader.activation).getTime() > now;
+    const baroDue    = baro && !baroActive && new Date(baro.activation).getTime() > now;
 
     const cp = data.constructionProgress;
     const descendia = worldStateRecord(data.descendia);
@@ -560,7 +591,12 @@ function OverviewTab({ data }: { data: WorldStateData }) {
     return (
         <div className="space-y-4">
             {calendarOpen && data.calendar && (
-                <CalendarModal calendar={data.calendar} onClose={() => setCalendarOpen(false)} />
+                <CalendarModal
+                    calendar={data.calendar}
+                    onClose={() => setCalendarOpen(false)}
+                    doneActivityInstances={doneActivityInstances}
+                    onToggleActivity={setWorldStateActivityInstanceDone}
+                />
             )}
 
             {/* Cycles grid */}
@@ -827,7 +863,7 @@ function OverviewTab({ data }: { data: WorldStateData }) {
 
             {/* Sentient Outpost */}
             {data.sentientOutposts && isWorldStateEntryActive(data.sentientOutposts, now) && (
-                <section>
+                <section id="sentient-outpost">
                     <div className="text-xs font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wider mb-2">Sentient Outpost</div>
                     <div className="rounded-xl border border-rose-800/50 bg-rose-950/20 px-3 py-2.5 inline-flex flex-wrap items-center gap-3">
                         <span className="text-xs font-semibold text-rose-300">● Active</span>
@@ -985,7 +1021,7 @@ function OverviewTab({ data }: { data: WorldStateData }) {
 function FissuresTab({ fissures, opportunityIndex, matchesOnly }: { fissures: Fissure[]; opportunityIndex: WorldStateOpportunityIndex; matchesOnly: boolean }) {
     const now = useWorldStateNow();
     const [tierFilter, setTierFilter] = useState<string>("All");
-    const [showSteel,  setShowSteel]  = useState(false);
+    const [showSteel,  setShowSteel]  = useState(true);
     const [showStorm,  setShowStorm]  = useState(true);
 
     const active = fissures.filter((f) => isWorldStateEntryActive(f, now));
@@ -1076,8 +1112,8 @@ function FissuresTab({ fissures, opportunityIndex, matchesOnly }: { fissures: Fi
 // ── Archimedea card ────────────────────────────────────────────────────────────
 
 const ARCHIMEDEA_TAG_LABELS: Record<string, string> = {
-    "C T_ L A B": "Temporal Archimedea",
-    "C T_ H E X": "The Hex",
+    CT_LAB: "Deep Archimedea",
+    CT_HEX: "Temporal Archimedea",
 };
 
 function ArchimedeaCard({ arch, now }: { arch: Archimedea; now: number }) {
@@ -1120,6 +1156,19 @@ function ArchimedeaCard({ arch, now }: { arch: Archimedea; now: number }) {
                                         {v.modifierDescription}
                                     </div>
                                 )}
+                                {v.risks && v.risks.length > 0 && (
+                                    <div className="mt-1.5 flex flex-wrap gap-1 border-t border-[color:var(--wf-border-subtle)]/60 pt-1.5">
+                                        {v.risks.map((risk, ri) => (
+                                            <span
+                                                key={ri}
+                                                title={risk.description}
+                                                className="rounded-full border border-rose-700/40 bg-rose-950/20 px-1.5 py-px text-[10px] text-rose-300 cursor-default"
+                                            >
+                                                {risk.tag}
+                                            </span>
+                                        ))}
+                                    </div>
+                                )}
                             </div>
                         ))}
                     </div>
@@ -1148,9 +1197,130 @@ function ArchimedeaCard({ arch, now }: { arch: Archimedea; now: number }) {
 
 // ── Missions tab ──────────────────────────────────────────────────────────────
 
+function SyndicateBountiesSection({ missions, now }: { missions: WorldStateData["syndicateMissions"]; now: number }) {
+    const [openSyndicates, setOpenSyndicates] = useState<Record<string, boolean>>({});
+    const active = missions.filter((m) => isWorldStateEntryActive(m, now) && (m.jobs.length > 0 || m.nodes.length > 0));
+    if (active.length === 0) return null;
+
+    return (
+        <div>
+            <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-[color:var(--wf-text-dim)]">
+                Open-World &amp; Syndicate Bounties ({active.length})
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {active.map((m) => {
+                    const isOpen = !!openSyndicates[m.id || m.syndicate];
+                    const key = m.id || m.syndicate;
+                    return (
+                        <div
+                            key={key}
+                            className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/30 overflow-hidden"
+                        >
+                            <button
+                                type="button"
+                                onClick={() => setOpenSyndicates((prev) => ({ ...prev, [key]: !prev[key] }))}
+                                className="w-full flex items-center justify-between gap-2 px-4 py-2.5 bg-[color:var(--wf-surface-soft)]/40 hover:bg-[color:var(--wf-surface-soft)]/60 transition-colors text-left cursor-pointer"
+                            >
+                                <div className="min-w-0">
+                                    <div className="text-xs font-semibold text-[color:var(--wf-text)] truncate">{m.syndicate}</div>
+                                    <div className="text-[10px] text-[color:var(--wf-text-dim)]">
+                                        {m.jobs.length > 0 ? `${m.jobs.length} bounties` : `${m.nodes.length} nodes`}
+                                    </div>
+                                </div>
+                                <div className="flex items-center gap-2 shrink-0">
+                                    <Countdown expiry={m.expiry} now={now} className="font-mono text-[10px] text-[color:var(--wf-text-muted)]" />
+                                    <span className="text-[10px] text-[color:var(--wf-text-dim)]">{isOpen ? "▾" : "▸"}</span>
+                                </div>
+                            </button>
+                            {isOpen && (
+                                <div className="p-3 space-y-2 border-t border-[color:var(--wf-border-subtle)]/60">
+                                    {m.jobs.length > 0 ? (
+                                        m.jobs.map((job, ji) => {
+                                            const totalStanding = job.standingStages.reduce((sum, s) => sum + s, 0);
+                                            const levelRange = job.enemyLevels.length >= 2
+                                                ? `Lv ${job.enemyLevels[0]}–${job.enemyLevels[1]}`
+                                                : null;
+                                            return (
+                                                <div
+                                                    key={job.id || ji}
+                                                    className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-2.5 py-2 space-y-1.5"
+                                                >
+                                                    <div className="flex items-center justify-between gap-2">
+                                                        <span className="text-xs font-medium text-[color:var(--wf-text)] truncate">
+                                                            {job.type || `Tier ${ji + 1}`}
+                                                        </span>
+                                                        <div className="flex items-center gap-1.5 shrink-0 text-[10px]">
+                                                            {levelRange && (
+                                                                <span className="rounded bg-[color:var(--wf-surface-soft)] px-1.5 py-px text-[color:var(--wf-text-dim)]">
+                                                                    {levelRange}
+                                                                </span>
+                                                            )}
+                                                            {totalStanding > 0 && (
+                                                                <span className="rounded bg-cyan-950/30 border border-cyan-700/40 px-1.5 py-px text-cyan-300 font-mono">
+                                                                    +{totalStanding.toLocaleString()}
+                                                                </span>
+                                                            )}
+                                                            {job.minMR > 0 && (
+                                                                <span className="rounded bg-[color:var(--wf-surface-soft)] px-1.5 py-px text-[color:var(--wf-text-dim)]">
+                                                                    MR {job.minMR}
+                                                                </span>
+                                                            )}
+                                                        </div>
+                                                    </div>
+                                                    {job.rewardPool.length > 0 && (
+                                                        <div className="flex flex-wrap gap-1">
+                                                            {job.rewardPool.slice(0, 6).map((reward, ri) => {
+                                                                const isAya = /\baya\b/i.test(reward);
+                                                                return (
+                                                                    <span
+                                                                        key={ri}
+                                                                        className={`rounded px-1.5 py-px text-[10px] border ${
+                                                                            isAya
+                                                                                ? "border-amber-600/50 bg-amber-950/30 text-amber-300 font-medium"
+                                                                                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/50 text-[color:var(--wf-text-muted)]"
+                                                                        }`}
+                                                                    >
+                                                                        {reward}
+                                                                    </span>
+                                                                );
+                                                            })}
+                                                            {job.rewardPool.length > 6 && (
+                                                                <span className="text-[10px] text-[color:var(--wf-text-dim)] px-1">
+                                                                    +{job.rewardPool.length - 6} more
+                                                                </span>
+                                                            )}
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            );
+                                        })
+                                    ) : (
+                                        <div className="flex flex-wrap gap-1">
+                                            {m.nodes.map((node, ni) => (
+                                                <span
+                                                    key={ni}
+                                                    className="rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-2 py-0.5 text-[10px] text-[color:var(--wf-text-muted)]"
+                                                >
+                                                    {node}
+                                                </span>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
+                            )}
+                        </div>
+                    );
+                })}
+            </div>
+        </div>
+    );
+}
+
 function MissionsTab({ data }: { data: WorldStateData }) {
     const now = useWorldStateNow();
-    const activeArchs = data.archimedeas.filter((a) => !a.expired);
+    const activeArchs = data.archimedeas.filter((a) =>
+        isWorldStateEntryActive({ expiry: a.endDate, expired: a.expired }, now),
+    );
     const doneActivityInstances = useTrackerStore((s) => s.state.worldState?.doneWorldStateActivityInstances ?? EMPTY_COMPLETION_IDS);
     const setWorldStateActivityInstanceDone = useTrackerStore((s) => s.setWorldStateActivityInstanceDone);
     const sortieKey = data.sortie ? sortieCompletionKey(data.sortie) : null;
@@ -1359,6 +1529,8 @@ function MissionsTab({ data }: { data: WorldStateData }) {
                     </div>
                 </div>
             )}
+
+            <SyndicateBountiesSection missions={data.syndicateMissions} now={now} />
 
         </div>
     );
@@ -1946,14 +2118,26 @@ function TradersTab({ data, opportunityIndex, matchesOnly }: { data: WorldStateD
     const now = useWorldStateNow();
     const [baroSearch, setBaroSearch] = useState("");
     const [varziaSearch, setVarziaSearch] = useState("");
-    const baroActive = data.voidTrader ? isWorldStateEntryActive(data.voidTrader, now) : false;
+    const inventory = useTrackerStore((s) => s.state.inventory);
+    const isTraderItemOwned = (itemName: string, uniqueName?: string) => {
+        if (uniqueName) {
+            const counts = inventory.counts ?? {};
+            if (Number(counts[uniqueName] ?? counts[`items:${uniqueName}`] ?? counts[`mods:${uniqueName}`] ?? 0) > 0) {
+                return true;
+            }
+        }
+        return isItemOwned(itemName, inventory);
+    };
+    const baroWindow = getCurrentOrNextVoidTrader(data.voidTraders, now);
+    const baro = baroWindow?.trader ?? data.voidTrader;
+    const baroActive = baroWindow ? baroWindow.active : (baro ? isWorldStateEntryActive(baro, now) : false);
     const varziaActive = data.vaultTrader ? isWorldStateEntryActive(data.vaultTrader, now) : false;
     const currentFlashSales = data.flashSales.filter((sale) => isWorldStateEntryActive(sale, now));
 
     return (
         <div className="space-y-4">
             {/* Baro Ki'Teer */}
-            <section>
+            <section id="baro">
                 <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/30 overflow-hidden">
                     <div className={[
                         "flex items-center justify-between px-4 py-2.5 border-b border-[color:var(--wf-border-subtle)]/60",
@@ -1963,24 +2147,24 @@ function TradersTab({ data, opportunityIndex, matchesOnly }: { data: WorldStateD
                             <div className={["text-xs font-semibold uppercase tracking-wide", baroActive ? "text-amber-300" : "text-[color:var(--wf-text)]"].join(" ")}>
                                 {baroActive ? "● Baro Ki'Teer — Here Now" : "Baro Ki'Teer"}
                             </div>
-                            {data.voidTrader && (
-                                <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-0.5">{data.voidTrader.location}</div>
+                            {baro && (
+                                <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-0.5">{baro.location}</div>
                             )}
                         </div>
-                        {data.voidTrader && (
+                        {baro && (
                             <div className="text-[10px] text-[color:var(--wf-text-dim)] text-right">
                                 {baroActive
-                                    ? <>Leaves <Countdown expiry={data.voidTrader.expiry} now={now} className="font-mono text-[color:var(--wf-text-muted)]" /></>
-                                    : new Date(data.voidTrader.activation).getTime() > now
-                                        ? <>Arrives <Countdown expiry={data.voidTrader.activation} now={now} className="font-mono text-[color:var(--wf-text-muted)]" /></>
+                                    ? <>Leaves <Countdown expiry={baro.expiry} now={now} className="font-mono text-[color:var(--wf-text-muted)]" /></>
+                                    : new Date(baro.activation).getTime() > now
+                                        ? <>Arrives <Countdown expiry={baro.activation} now={now} className="font-mono text-[color:var(--wf-text-muted)]" /></>
                                         : null
                                 }
                             </div>
                         )}
                     </div>
                     <div className="p-3">
-                        {baroActive && data.voidTrader?.inventory.length ? (() => {
-                            const allItems = data.voidTrader.inventory;
+                        {baroActive && baro?.inventory.length ? (() => {
+                            const allItems = baro.inventory;
                             const q = baroSearch.trim().toLowerCase();
                             const matchingItems = matchesOnly ? allItems.filter((item) => opportunityIndex.byBaroItem[baroBadgeKey(item.item)]) : allItems;
                             const filtered = q ? matchingItems.filter((it) => it.item.toLowerCase().includes(q)) : matchingItems;
@@ -2026,6 +2210,9 @@ function TradersTab({ data, opportunityIndex, matchesOnly }: { data: WorldStateD
                                                     ].join(" ")}>
                                                         <div className="min-w-0 truncate">
                                                             <div className={["text-xs truncate", free ? "text-green-200 font-medium" : "text-[color:var(--wf-text)]"].join(" ")}>{item.item}</div>
+                                                            {isTraderItemOwned(item.item) && (
+                                                                <span className="mt-0.5 inline-block rounded border border-emerald-700/50 bg-emerald-950/20 px-1 py-px text-[9px] font-semibold text-emerald-300">Owned</span>
+                                                            )}
                                                             <OpportunityBadges badge={opportunityIndex.byBaroItem[baroBadgeKey(item.item)]} />
                                                         </div>
                                                         <div className="shrink-0 text-right text-[10px] whitespace-nowrap">
@@ -2044,7 +2231,7 @@ function TradersTab({ data, opportunityIndex, matchesOnly }: { data: WorldStateD
                             );
                         })() : (
                             <div className="text-xs text-[color:var(--wf-text-dim)] py-2 text-center">
-                                {data.voidTrader ? "Baro is away" : "No Varzia stock this rotation"}
+                                {baro ? "Baro is away" : "No Baro stock this rotation"}
                             </div>
                         )}
                     </div>
@@ -2053,7 +2240,7 @@ function TradersTab({ data, opportunityIndex, matchesOnly }: { data: WorldStateD
 
             {/* Varzia (Primed Resurgence) */}
             {data.vaultTrader && (
-                <section>
+                <section id="varzia">
                     <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/30 overflow-hidden">
                         <div className={[
                             "flex items-center justify-between px-4 py-2.5 border-b border-[color:var(--wf-border-subtle)]/60",
@@ -2080,7 +2267,10 @@ function TradersTab({ data, opportunityIndex, matchesOnly }: { data: WorldStateD
                             {varziaActive && data.vaultTrader.inventory.length > 0 ? (() => {
                                 const allItems = data.vaultTrader.inventory;
                                 const q = varziaSearch.trim().toLowerCase();
-                                const filtered = q ? allItems.filter((it) => it.item.toLowerCase().includes(q)) : allItems;
+                                const matchingItems = matchesOnly
+                                    ? allItems.filter((item) => opportunityIndex.byBaroItem[baroBadgeKey(item.item)])
+                                    : allItems;
+                                const filtered = q ? matchingItems.filter((it) => it.item.toLowerCase().includes(q)) : matchingItems;
                                 const discountedItems = allItems.filter((it) => (it.discount ?? 0) > 0).length;
                                 const totalRegalAya = allItems.reduce((s, it) => s + (it.ducats ?? 0), 0);
                                 const totalAya = allItems.reduce((s, it) => s + (it.credits ?? 0), 0);
@@ -2128,7 +2318,13 @@ function TradersTab({ data, opportunityIndex, matchesOnly }: { data: WorldStateD
                                                                         : "border-violet-800/30 bg-violet-950/10",
                                                             ].join(" ")}
                                                         >
-                                                            <div className="text-xs truncate min-w-0 text-[color:var(--wf-text)]">{item.item}</div>
+                                                            <div className="min-w-0 truncate">
+                                                                <div className="text-xs truncate text-[color:var(--wf-text)]">{item.item}</div>
+                                                                {isTraderItemOwned(item.item, item.uniqueName) && (
+                                                                    <span className="mt-0.5 inline-block rounded border border-emerald-700/50 bg-emerald-950/20 px-1 py-px text-[9px] font-semibold text-emerald-300">Owned</span>
+                                                                )}
+                                                                <OpportunityBadges badge={opportunityIndex.byBaroItem[baroBadgeKey(item.item)]} />
+                                                            </div>
                                                             <div className="shrink-0 text-right text-[10px] whitespace-nowrap">
                                                                 {(item.ducats ?? 0) > 0 && (
                                                                     <>
@@ -2163,7 +2359,7 @@ function TradersTab({ data, opportunityIndex, matchesOnly }: { data: WorldStateD
                 </section>
             )}
 
-            {!data.voidTrader && !data.vaultTrader && (
+            {!baro && !data.vaultTrader && (
                 <div className="py-8 text-center text-sm text-[color:var(--wf-text-dim)]">No trader data available.</div>
             )}
 
@@ -2191,8 +2387,15 @@ export default function WorldState() {
     const now = useWorldStateNow();
     const snapshot = useWorldStateSnapshot();
     const { data, fetchedAt, isLoading, isRefreshing, error } = snapshot;
-    const [activeTab, setActiveTab] = useState<Tab>("overview");
+    const [pendingTarget] = useState(consumePendingWorldStateTarget);
+    const [activeTab, setActiveTab] = useState<Tab>(() => pendingTarget?.tab ?? "overview");
     const [matchesOnly, setMatchesOnly] = useState(false);
+    useEffect(() => {
+        if (!pendingTarget?.anchor) return;
+        window.setTimeout(() => {
+            document.getElementById(pendingTarget.anchor!)?.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 0);
+    }, [pendingTarget]);
     const completedPrereqs = useTrackerStore((state) => state.state.prereqs?.completed ?? EMPTY_BOOL_RECORD);
     const starChartCompletedNodes = useTrackerStore((state) => state.state.missions?.nodeCompleted ?? EMPTY_BOOL_RECORD);
     const goals = useTrackerStore((state) => state.state.goals ?? EMPTY_GOAL_LIST);
@@ -2212,8 +2415,12 @@ export default function WorldState() {
     const refresh = () => { void fetchWorldState(true).catch(() => {}); };
 
     const activeFissures = data?.fissures.filter((f) => isWorldStateEntryActive(f, now) && !f.isHard).length ?? 0;
+    const activeSteelFissures = data?.fissures.filter((f) => isWorldStateEntryActive(f, now) && f.isHard).length ?? 0;
     const activeActivities = useVisibleWorldActivitySummary(data, now).total;
-    const traderInventory = data?.voidTrader && isWorldStateEntryActive(data.voidTrader, now) ? data.voidTrader.inventory.length : 0;
+    const baroWindow = data ? getCurrentOrNextVoidTrader(data.voidTraders, now) : null;
+    const baro = baroWindow?.trader ?? data?.voidTrader ?? null;
+    const baroActive = baroWindow ? baroWindow.active : Boolean(baro && isWorldStateEntryActive(baro, now));
+    const traderInventory = baro && baroActive ? baro.inventory.length : 0;
 
     return (
         <div className="flex flex-col gap-4 pb-4">
@@ -2255,8 +2462,8 @@ export default function WorldState() {
                         />
                         <WorkspaceStat
                             label="Active fissures"
-                            value={activeFissures}
-                            hint="Standard fissures currently available for relic cracking."
+                            value={`${activeFissures} Normal · ${activeSteelFissures} SP`}
+                            hint="Normal and Steel Path fissures currently available for relic cracking."
                         />
                         <WorkspaceStat
                             label="Activities"
@@ -2318,7 +2525,7 @@ export default function WorldState() {
                                     {tab.label}
                                     {tab.key === "fissures" && (
                                         <span className="ml-1.5 rounded-full bg-slate-700/60 px-1 text-[10px] text-[color:var(--wf-text)]">
-                                            {data.fissures.filter((f) => isWorldStateEntryActive(f, now) && !f.isHard).length}
+                                            {data.fissures.filter((f) => isWorldStateEntryActive(f, now)).length}
                                         </span>
                                     )}
                                     {tab.key === "activities" && activeActivities > 0 && (
@@ -2326,9 +2533,9 @@ export default function WorldState() {
                                             {activeActivities}
                                         </span>
                                     )}
-                                    {tab.key === "traders" && data.voidTrader && isWorldStateEntryActive(data.voidTrader, now) && (
+                                    {tab.key === "traders" && baro && baroActive && (
                                         <span className="ml-1.5 rounded-full bg-amber-900/60 px-1 text-[10px] text-amber-300">
-                                            {data.voidTrader.inventory.length}
+                                            {baro.inventory.length}
                                         </span>
                                     )}
                                 </WorkspaceSegmentedButton>

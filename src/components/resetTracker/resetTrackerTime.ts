@@ -1,4 +1,6 @@
 import { readProgressExtra, writeProgressExtra } from "../../store/progressExtras";
+import { getCurrentPrimaryDailyResetKey } from "../../store/storeUtils";
+import type { AccountObservations } from "../../domain/account/profileObservations";
 import type { SyndicateId } from "../../domain/ids/syndicateIds";
 import type { SyndicateState } from "../../domain/types";
 import { getCurrentOrNextVoidTrader, type WorldStateData } from "../../lib/worldStateCache";
@@ -13,6 +15,7 @@ import {
     NETRACELLS_TASK_ID,
     RELAY_FACTION_IDS,
     RESET_KEY,
+    TASK_DAILY_ALLOWANCE_KEY,
     TEMPORAL_ARCHIMEDEA_TASK_ID,
     WINDOW_MS,
     type Bucket,
@@ -508,6 +511,8 @@ export function makeDefault(now: Date): RCState {
         completedConclaveDailyTaskIds: [],
         hiddenTaskIds: [],
         netracellRuns: 0,
+        dismissedAutoDailyResetKey: keys.primary_daily,
+        dismissedAutoDailyTaskIds: [],
     };
 }
 
@@ -529,6 +534,8 @@ export function loadState(): RCState {
             if (!parsed.conclaveWeeklyResetKey) parsed.conclaveWeeklyResetKey = conclaveWeeklyKey(new Date());
             if (!parsed.conclaveDailyResetKey) parsed.conclaveDailyResetKey = conclaveDailyKey(new Date());
             if (typeof parsed.netracellRuns !== "number") parsed.netracellRuns = 0;
+            if (!Array.isArray(parsed.dismissedAutoDailyTaskIds)) parsed.dismissedAutoDailyTaskIds = [];
+            if (!parsed.dismissedAutoDailyResetKey) parsed.dismissedAutoDailyResetKey = getCurrentPrimaryDailyResetKey(new Date());
             return parsed;
         }
     } catch {
@@ -555,9 +562,16 @@ export function syncResets(s: RCState, now: Date): RCState {
         const ck = COMPLETED_KEY[b]!;
         if (next[rk] !== keys[b]) {
             next = { ...next, [rk]: keys[b], [ck]: [] };
+            if (b === "primary_daily") {
+                next = { ...next, dismissedAutoDailyResetKey: keys.primary_daily, dismissedAutoDailyTaskIds: [] };
+            }
             if (b === "weekly_monday") next = { ...next, netracellRuns: 0 };
         }
     });
+
+    if (next.dismissedAutoDailyResetKey !== keys.primary_daily) {
+        next = { ...next, dismissedAutoDailyResetKey: keys.primary_daily, dismissedAutoDailyTaskIds: [] };
+    }
 
     // Conclave sub-windows
     if (next.conclaveDailyResetKey !== keys.conclave_daily) next = { ...next, conclaveDailyResetKey: keys.conclave_daily, completedConclaveDailyTaskIds: [] };
@@ -788,4 +802,88 @@ export function calendarRange(anchor: Date, scale: CalendarScale): { start: Date
     const end = new Date(Date.UTC(anchor.getUTCFullYear(), anchor.getUTCMonth() + 1, 1));
     const label = start.toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
     return { start, end, label };
+}
+
+export type DailyAllowanceTaskStatus = {
+    remaining: number;
+    importedAt: string;
+    label: string;
+};
+
+export function getDailyAllowanceStatusByTask(
+    accountObservations: AccountObservations | undefined,
+    now: Date,
+): Record<string, DailyAllowanceTaskStatus> {
+    const allowances = accountObservations?.dailyAllowances;
+    if (!allowances) return {};
+    const currentKey = getCurrentPrimaryDailyResetKey(now);
+    const status: Record<string, DailyAllowanceTaskStatus> = {};
+    for (const [taskId, allowanceKey] of Object.entries(TASK_DAILY_ALLOWANCE_KEY)) {
+        const remaining = allowances[allowanceKey];
+        const importedAt = accountObservations.dailyAllowancesImportedAt?.[allowanceKey] ?? accountObservations.importedAt;
+        const imported = new Date(importedAt);
+        if (!Number.isSafeInteger(remaining) || remaining < 0 || !Number.isFinite(imported.getTime())) continue;
+        if (getCurrentPrimaryDailyResetKey(imported) !== currentKey) continue;
+        status[taskId] = {
+            remaining,
+            importedAt,
+            label: remaining === 0 ? "Cap reached" : `${remaining.toLocaleString()} left`,
+        };
+    }
+    return status;
+}
+
+export function applyDailyAllowanceAutoChecks(
+    rc: RCState,
+    allowanceStatusByTask: Record<string, DailyAllowanceTaskStatus>,
+    now: Date,
+): RCState {
+    const currentKey = getCurrentPrimaryDailyResetKey(now);
+    const dismissed = rc.dismissedAutoDailyResetKey === currentKey ? (rc.dismissedAutoDailyTaskIds ?? []) : [];
+    const autoIds = Object.entries(allowanceStatusByTask)
+        .filter(([taskId, status]) => status.remaining === 0 && !dismissed.includes(taskId))
+        .map(([taskId]) => taskId);
+    if (autoIds.length === 0) return rc;
+    const baseCompleted = rc.primaryDailyResetKey === currentKey ? rc.completedPrimaryDailyTaskIds : [];
+    const existing = new Set(baseCompleted);
+    const nextIds = autoIds.filter((id) => !existing.has(id));
+    if (nextIds.length === 0) return rc;
+    return {
+        ...rc,
+        primaryDailyResetKey: currentKey,
+        completedPrimaryDailyTaskIds: [...existing, ...nextIds],
+    };
+}
+
+export function togglePrimaryDailyTaskWithAllowance(
+    rc: RCState,
+    taskId: string,
+    allowanceStatusByTask: Record<string, DailyAllowanceTaskStatus>,
+    now: Date,
+): RCState {
+    const currentKey = getCurrentPrimaryDailyResetKey(now);
+    const completed = rc.primaryDailyResetKey === currentKey ? rc.completedPrimaryDailyTaskIds : [];
+    const dismissed = rc.dismissedAutoDailyResetKey === currentKey ? (rc.dismissedAutoDailyTaskIds ?? []) : [];
+    const currentlyCompleted = completed.includes(taskId);
+    const allowance = allowanceStatusByTask[taskId];
+
+    if (currentlyCompleted) {
+        return {
+            ...rc,
+            primaryDailyResetKey: currentKey,
+            completedPrimaryDailyTaskIds: completed.filter((id) => id !== taskId),
+            dismissedAutoDailyResetKey: currentKey,
+            dismissedAutoDailyTaskIds: allowance?.remaining === 0
+                ? [...new Set([...dismissed, taskId])]
+                : dismissed,
+        };
+    }
+
+    return {
+        ...rc,
+        primaryDailyResetKey: currentKey,
+        completedPrimaryDailyTaskIds: [...completed, taskId],
+        dismissedAutoDailyResetKey: currentKey,
+        dismissedAutoDailyTaskIds: dismissed.filter((id) => id !== taskId),
+    };
 }

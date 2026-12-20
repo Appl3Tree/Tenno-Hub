@@ -48,9 +48,19 @@ export function formatMasteryRankLabel(rank: number): string {
     return r <= 30 ? `MR ${r}` : `LR ${r - 30}`;
 }
 
+export type MasteryBreakdown = {
+    equipment: number;
+    starChartNormal: number;
+    starChartSteelPath: number;
+    railjackIntrinsics: number;
+    duviriIntrinsics: number;
+};
+
 export type MasteryResult = {
-    /** Total mastery XP earned (sum of xpByItem values). */
+    /** Total mastery XP earned (sum of xpByItem values + star chart + intrinsics). */
     totalXp: number;
+    /** Optional itemized breakdown of mastery points. */
+    breakdown?: MasteryBreakdown;
     /** Computed MR from totalXp (may differ from player's self-reported MR). */
     computedMr: number;
     /** Player's self-reported MR (from store). */
@@ -80,13 +90,19 @@ export type MasteryResult = {
 export function computeMasteryResult(args: {
     xpByItem: Record<string, number>;
     masteryRank: number | null;
+    breakdown?: MasteryBreakdown;
 }): MasteryResult {
-    const { xpByItem, masteryRank } = args;
+    const { xpByItem, masteryRank, breakdown } = args;
 
-    const totalXp = Object.values(xpByItem ?? {}).reduce((sum, v) => {
+    const equipmentXp = Object.values(xpByItem ?? {}).reduce((sum, v) => {
         const n = typeof v === "number" ? v : Number(v);
         return sum + (Number.isFinite(n) ? Math.max(0, Math.floor(n)) : 0);
     }, 0);
+
+    const extraXp = breakdown
+        ? breakdown.starChartNormal + breakdown.starChartSteelPath + breakdown.railjackIntrinsics + breakdown.duviriIntrinsics
+        : 0;
+    const totalXp = equipmentXp + extraXp;
 
     // Determine computed MR from XP
     let computedMr = 0;
@@ -101,16 +117,17 @@ export function computeMasteryResult(args: {
         ? Math.max(0, Math.floor(masteryRank))
         : null;
 
-    // Effective MR: prefer reported if XP data is absent or zero
-    const effectiveMr = totalXp > 0 ? computedMr : (reportedMr ?? 0);
+    // When reportedMr is imported from the player's profile, treat it as authoritative.
+    const effectiveMr = reportedMr !== null ? reportedMr : computedMr;
 
     const isMaxRank = effectiveMr >= MAX_MR;
     const currentRankStartXp = xpForRank(effectiveMr);
     const nextRankXp = isMaxRank ? xpForRank(MAX_MR) : xpForRank(effectiveMr + 1);
 
     const rankBandWidth = Math.max(1, nextRankXp - currentRankStartXp);
-    const xpIntoCurrentRank = totalXp > 0 ? Math.max(0, totalXp - currentRankStartXp) : 0;
-    const xpRemainingToNextRank = isMaxRank ? 0 : Math.max(0, nextRankXp - Math.max(totalXp, currentRankStartXp));
+    const rawIntoRank = totalXp > 0 ? Math.max(0, totalXp - currentRankStartXp) : 0;
+    const xpIntoCurrentRank = isMaxRank ? 0 : Math.min(rankBandWidth, rawIntoRank);
+    const xpRemainingToNextRank = isMaxRank ? 0 : Math.max(0, rankBandWidth - xpIntoCurrentRank);
 
     // If no XP data, show progress based on reported MR (unknown within-rank progress)
     const progressFraction = totalXp > 0 && !isMaxRank
@@ -119,6 +136,7 @@ export function computeMasteryResult(args: {
 
     return {
         totalXp,
+        breakdown,
         computedMr,
         reportedMr,
         effectiveMr,
@@ -127,7 +145,7 @@ export function computeMasteryResult(args: {
         xpIntoCurrentRank,
         xpRemainingToNextRank,
         progressFraction,
-        isMaxRank
+        isMaxRank,
     };
 }
 

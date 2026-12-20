@@ -1424,6 +1424,14 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                     ? { ..._cache.data, alerts: officialAlerts.alerts, alertsApiTimestamp: officialAlerts.timestamp }
                     : _cache.data;
                 _cache = { data: merged, fetchedAt };
+                persistWorldStateCache(_cache);
+                publishSnapshot({
+                    data: merged,
+                    fetchedAt,
+                    isLoading: false,
+                    isRefreshing: false,
+                    error: getWorldStateStaleWarning(merged, fetchedAt),
+                });
                 succeeded = true;
                 nextRefreshDelay = CACHE_TTL;
                 return merged;
@@ -1486,13 +1494,37 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                         faction:     j.sortie.faction     ?? "",
                         factionKey:  j.sortie.factionKey  ?? "",
                         rewardPool:  j.sortie.rewardPool  ?? "",
-                        variants:    Array.isArray(j.sortie.variants) ? j.sortie.variants : [],
+                        variants:    Array.isArray(j.sortie.variants)
+                            ? j.sortie.variants
+                                .filter((v): v is NonNullable<typeof v> => !!v && typeof v === "object")
+                                .map((v) => ({
+                                    missionType:         v.missionType         ?? "",
+                                    modifier:            v.modifier            ?? "",
+                                    modifierDescription: v.modifierDescription ?? "",
+                                    node:                v.node                ?? "",
+                                }))
+                            : [],
                         activation:  j.sortie.activation  ?? "",
                         expiry:      j.sortie.expiry      ?? "",
                         expired:     !!j.sortie.expired,
                     }
                     : null,
-                archonHunt: j.archonHunt ?? null,
+                archonHunt: j.archonHunt
+                    ? {
+                        boss:       j.archonHunt.boss       ?? "",
+                        faction:    j.archonHunt.faction    ?? "",
+                        missions:   Array.isArray(j.archonHunt.missions)
+                            ? j.archonHunt.missions
+                                .filter((m): m is NonNullable<typeof m> => !!m && typeof m === "object")
+                                .map((m) => ({
+                                    node:    m.node    ?? "",
+                                    type:    m.type    ?? "",
+                                }))
+                            : [],
+                        expiry:     j.archonHunt.expiry     ?? "",
+                        active:     Boolean(j.archonHunt.active),
+                    }
+                    : null,
 
                 fissures: Array.isArray(j.fissures)
                     ? j.fissures.filter((f): f is Partial<Fissure> => !!f && typeof f === "object").map((f): Fissure => ({

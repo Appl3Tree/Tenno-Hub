@@ -33,16 +33,6 @@ export function formatRange(min: number, max: number): string {
     return `${min.toLocaleString()} to ${max.toLocaleString()}`;
 }
 
-export function rankStandingRange(rank: number): { min: number; max: number } {
-    if (rank >= 5) return { min: 0, max: 132_000 };
-    if (rank === 4) return { min: 0, max: 99_000 };
-    if (rank === 3) return { min: 0, max: 70_000 };
-    if (rank === 2) return { min: 0, max: 44_000 };
-    if (rank === 1) return { min: 0, max: 22_000 };
-    if (rank === 0) return { min: -5_000, max: 5_000 };
-    if (rank === -1) return { min: -22_000, max: 0 };
-    return { min: -44_000, max: 0 };
-}
 
 export function hasRanksForSyndicate(canon: CanonicalSyndicate): boolean {
     if (canon.id === SY.CEPHALON_SIMARIS) return false;
@@ -222,12 +212,12 @@ export function estimateStandingToMaxRank(rank: number, standing: number, maxRan
     let total = 0;
 
     // Standing remaining within the current rank (to reach its max)
-    const currentRange = rankStandingRange(rank);
+    const currentRange = spendableStandingRange(SY.STEEL_MERIDIAN, rank) ?? { min: 0, max: 0 };
     total += currentRange.max - standing;
 
     // Full bands for each subsequent rank up to (but not including) maxRank
     for (let r = rank + 1; r < maxRank; r++) {
-        const rng = rankStandingRange(r);
+        const rng = spendableStandingRange(SY.STEEL_MERIDIAN, r) ?? { min: 0, max: 0 };
         total += rng.max - rng.min;
     }
 

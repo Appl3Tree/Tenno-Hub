@@ -15,7 +15,26 @@ import { PR } from "../ids/prereqIds";
 import { PERITA_GARNET_PRECEDING_NODES } from "../catalog/starChart/peritaAccess";
 import { SY } from "../ids/syndicateIds";
 import type { SyndicateState } from "../types";
+import type { AccountObservations } from "../account/profileObservations";
+import { STAR_CHART_NODES } from "../catalog/starChart/nodes";
 import { isNightmareUnlockedFromNodeCompletion, isSteelPathUnlockedFromNodeCompletion } from "./starChartProgression";
+
+const PROXIMA_NODE_IDS = new Set(
+    STAR_CHART_NODES
+        .filter((node) => String(node.planetId).endsWith("_proxima"))
+        .map((node) => node.id),
+);
+
+const SANCTUM_ANATOMICA_NODE_IDS: Record<string, true> = {
+    "node:mr/deimos/armatus": true,
+    "node:mr/deimos/cambire": true,
+    "node:mr/deimos/effervo": true,
+    "node:mr/deimos/munio": true,
+    "node:mr/deimos/nex": true,
+    "node:mr/deimos/persto": true,
+    "node:mr/deimos/testudo": true,
+    "node:hub/hollvania/sanctum-anatomica": true,
+};
 
 /**
  * Returns a merged completedMap that includes auto-derived completions
@@ -32,6 +51,10 @@ export function deriveCompletedMap(
     nodeCompletedMap: Record<string, boolean> = {},
     railjackIntrinsics: Record<string, number> = {},
     inventoryCounts: Record<string, number> = {},
+    accountObservations?: AccountObservations,
+    steelPathNodeCompleted: Record<string, boolean> = {},
+    profileIntrinsics: Record<string, number> = {},
+    masteredItems: Record<string, boolean> = {},
 ): Record<string, boolean> {
     // Build a fast rank lookup: syndicateId -> current rank
     const rankBySyndicateId: Record<string, number> = {};
@@ -42,6 +65,72 @@ export function deriveCompletedMap(
     }
 
     const merged: Record<string, boolean> = { ...baseCompletedMap };
+
+    // Profile proofs are deliberately additive: a manual true or false value
+    // is authoritative, while an absent value may be filled from imported data.
+    const markFromProfile = (id: string): void => {
+        if (baseCompletedMap[id] === undefined) merged[id] = true;
+    };
+    const observed = accountObservations?.metadata;
+    if (observed?.unlockedOperator === true) markFromProfile(PR.SECOND_DREAM);
+    if (observed?.unlockedAlignment === true) markFromProfile(PR.WAR_WITHIN);
+    if (Object.keys(steelPathNodeCompleted).some((id) => steelPathNodeCompleted[id] === true)) {
+        markFromProfile(PR.ACTIVITY_STEEL_PATH);
+    }
+
+    const completedProfileNodes = [
+        ...new Set([
+            ...Object.entries(nodeCompletedMap).filter(([, complete]) => complete === true).map(([id]) => id),
+            ...Object.entries(steelPathNodeCompleted).filter(([, complete]) => complete === true).map(([id]) => id),
+        ]),
+    ];
+    const hasNodeIn = (prefixes: string[]): boolean => completedProfileNodes.some((id) => prefixes.some((prefix) => id.startsWith(prefix)));
+    if (hasNodeIn(["node:mr/zariman/", "node:hub/zariman/"])) {
+        markFromProfile(PR.ANGELS_ZARIMAN);
+        markFromProfile(PR.HUB_ZARIMAN);
+    }
+    if (completedProfileNodes.some((id) => SANCTUM_ANATOMICA_NODE_IDS[id])) {
+        markFromProfile(PR.WHISPERS_WALL);
+        markFromProfile(PR.HUB_SANCTUM);
+    }
+    if (hasNodeIn(["node:mr/dark-refractory-deimos/", "node:hub/dark-refractory-deimos/"])) {
+        markFromProfile(PR.THE_OLD_PEACE);
+        markFromProfile(PR.WHISPERS_WALL);
+        markFromProfile(PR.HUB_SANCTUM);
+    }
+    if (hasNodeIn(["node:mr/hollvania/"])) {
+        markFromProfile(PR.THE_HEX);
+        markFromProfile(PR.HUB_HOLLVANIA);
+    }
+    if (hasNodeIn(["node:mr/duviri/", "node:duviri/"])) markFromProfile(PR.DUVIRI_PARADOX);
+    if (completedProfileNodes.some((id) => PROXIMA_NODE_IDS.has(id))) {
+        markFromProfile(PR.ARCHWING);
+        markFromProfile(PR.SYSTEM_PROXIMA_ACCESS);
+        markFromProfile(PR.RAILJACK_INTRINSICS);
+    }
+    if (hasNodeIn(["node:mr/lua/"])) {
+        markFromProfile(PR.SECOND_DREAM);
+        markFromProfile(PR.JUNCTION_EARTH_LUA);
+    }
+    if (hasNodeIn(["node:mr/kuva-fortress/"])) {
+        markFromProfile(PR.WAR_WITHIN);
+        markFromProfile(PR.KUVA_FORTRESS_ACCESS);
+    }
+
+    const profileDuviriIntrinsics = Object.entries(profileIntrinsics)
+        .filter(([key, value]) => /duviri|drift/i.test(key) && Number(value) > 0);
+    if (profileDuviriIntrinsics.length > 0 || Number(accountObservations?.intrinsicPools?.LPP_DRIFTER ?? 0) > 0) {
+        markFromProfile(PR.DUVIRI_PARADOX);
+    }
+
+    const mastered = new Set(Object.entries(masteredItems).filter(([, value]) => value === true).map(([id]) => id.replace(/^items:/, "")));
+    const hasMastered = (paths: string[]): boolean => paths.some((path) => mastered.has(path) || masteredItems[`items:${path}`] === true);
+    if (hasMastered(["/Lotus/Powersuits/Excalibur/ExcaliburUmbra"])) markFromProfile(PR.SACRIFICE);
+    if (hasMastered(["/Lotus/Weapons/Tenno/Bows/Omicrus/OmicrusPlayerWep", "/Lotus/Weapons/Operator/Pistols/DrifterPistol/DrifterPistolPlayerWeapon"])) markFromProfile(PR.NEW_WAR);
+    if (hasMastered(["/Lotus/Weapons/Tenno/Grimoire/TnGrimoire", "/Lotus/Weapons/Tenno/Grimoire/TnDoppelgangerGrimoire"])) markFromProfile(PR.WHISPERS_WALL);
+    if (hasMastered(["/Lotus/Weapons/Corpus/Melee/Glaive/CrpGhostCatcherGlaive/CrpGhostCatcherGlaive"])) markFromProfile(PR.DEADLOCK_PROTOCOL);
+    if (hasMastered(["/Lotus/Weapons/Tenno/Melee/Swords/StalkerTwo/StalkerTwoSmallSword"])) markFromProfile(PR.SECOND_DREAM);
+    if (hasMastered(["/Lotus/Weapons/Orokin/BallasSword/BallasSwordWeapon"])) markFromProfile(PR.CHIMERA_PROLOGUE);
     // Faction rank is maintained on the Syndicates page. Preserve unknown ranks
     // when a profile has no record for a faction.
     for (const faction of FACTION_INITIATIONS) {

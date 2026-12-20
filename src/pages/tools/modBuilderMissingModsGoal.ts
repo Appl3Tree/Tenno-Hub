@@ -48,9 +48,8 @@ export function getMissingModsGoalEntries(input: MissingModsGoalInput): MissingM
         const identity = `mod:${catalogId}`;
         if (seen.has(identity) || activeGoals.has(identity)) return;
         seen.add(identity);
-        const owned = getOwnedCountForGoal({ catalogId }, inventory) > 0 ||
-            Object.prototype.hasOwnProperty.call(inventory.modRanks ?? {}, mod.uniqueName) ||
-            Object.prototype.hasOwnProperty.call(inventory.modRanks ?? {}, catalogId);
+        const modRank = Number(inventory.modRanks?.[mod.uniqueName] ?? inventory.modRanks?.[catalogId] ?? 0);
+        const owned = getOwnedCountForGoal({ catalogId }, inventory) > 0 || modRank > 0;
         if (!owned) result.push({ catalogId, name: mod.name, kind: "mod" });
     };
 

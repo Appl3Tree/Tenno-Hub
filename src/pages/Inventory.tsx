@@ -80,6 +80,7 @@ import {
   type InventoryColumnKey,
   type PrimaryTab,
   type SortKey,
+  type SpecialInventoryTab,
   type WarframesVehiclesTab,
   type WeaponClassTab,
 } from "./inventory/inventoryClassification";
@@ -259,6 +260,7 @@ export default function Inventory() {
 
   const [wfVehTab, setWfVehTab] = useState<WarframesVehiclesTab>("all");
   const [companionsTab, setCompanionsTab] = useState<CompanionsTab>("all");
+  const [specialTab, setSpecialTab] = useState<SpecialInventoryTab | "all">("all");
 
   const [weaponClassTab, setWeaponClassTab] = useState<WeaponClassTab>("all");
   const [weaponTypeFilters, setWeaponTypeFilters] = useState<Partial<Record<string, TagFilterState>>>({});
@@ -350,6 +352,7 @@ export default function Inventory() {
 
     setWfVehTab("all");
     setCompanionsTab("all");
+    setSpecialTab("all");
 
     setWeaponTypeFilters({});
   }
@@ -548,6 +551,7 @@ export default function Inventory() {
       weaponClasses: new Set(),
       weaponTypesByClass: {},
       companionsSub: new Set(),
+      specialSub: new Set(),
       isResource: false,
       isComponent: false,
     };
@@ -891,6 +895,10 @@ export default function Inventory() {
       });
     }
 
+    if (primaryTab === "special") {
+      return rows.filter((r) => specialTab === "all" ? r.cls.groups.has("special") : r.cls.specialSub.has(specialTab));
+    }
+
     if (primaryTab === "resources") {
       // Resources: raw farming materials (Circuits, Plastids, Ferrite, etc.)
       // Some resources also carry the "components" classification in WFCD data;
@@ -941,6 +949,7 @@ export default function Inventory() {
     primaryTab,
     wfVehTab,
     companionsTab,
+    specialTab,
     weaponClassTab,
     weaponTypeFilters,
   ]);
@@ -1421,6 +1430,11 @@ export default function Inventory() {
                 onClick={() => selectPrimaryTab("companions")}
               />
               <TabButton
+                label="Special Items"
+                active={primaryTab === "special"}
+                onClick={() => selectPrimaryTab("special")}
+              />
+              <TabButton
                 label="Blueprints & Parts"
                 active={primaryTab === "components"}
                 onClick={() => selectPrimaryTab("components")}
@@ -1444,6 +1458,13 @@ export default function Inventory() {
           </div>
 
           <CollectionActiveFilterSummary filters={activeFilters} onClear={clearAllFilters} />
+          {primaryTab === "special" && (
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {(["all", "kdrives", "archonShards", "amps", "companionClaws", "forma"] as const).map((tab) => (
+                <PillButton key={tab} label={tab === "all" ? "All special" : tab === "archonShards" ? "Archon Shards" : tab === "companionClaws" ? "Companion Claws" : tab === "kdrives" ? "K-Drives" : tab.charAt(0).toUpperCase() + tab.slice(1)} active={specialTab === tab} onClick={() => setSpecialTab(tab)} />
+              ))}
+            </div>
+          )}
 
           <CollectionFilterDisclosure id="inventory-advanced-filters" expanded={filtersExpanded}>
             <CollectionUtilityPanel className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">

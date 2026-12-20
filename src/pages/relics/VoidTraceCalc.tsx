@@ -1,11 +1,13 @@
 import { useMemo, useState } from "react";
 import { useTrackerStore } from "../../store/store";
+import { getAllRelics } from "../../domain/catalog/relicCatalog";
 import { InfoHint } from "../../ui/components/InfoHint";
 import { WorkspacePanel, WorkspaceSegmented, WorkspaceSegmentedButton } from "../../components/workspace/WorkspaceChrome";
 import {
     REFINEMENT_DEFINITIONS,
     calculateRelicEfficiency,
     compareDucatValue,
+    getVoidTraceCapacity,
     recommendRefinement,
     type RelicRarity,
     type RefinementTier,
@@ -19,23 +21,36 @@ export default function VoidTraceCalc() {
     const [target, setTarget] = useState<RefinementTier>("Radiant");
     const [rarity, setRarity] = useState<RelicRarity>("Rare");
     const [runs, setRuns] = useState(10);
+    const [selectedRelicId, setSelectedRelicId] = useState("");
     const masteryRank = useTrackerStore((state) => state.state.player?.masteryRank);
-    const traceCapacity = typeof masteryRank === "number" && Number.isFinite(masteryRank) && masteryRank >= 0
-        ? 100 + 50 * masteryRank
-        : 1600;
+    const { capacity: traceCapacity, isDefaultMr0 } = getVoidTraceCapacity(masteryRank);
+    const selectedRelic = useMemo(
+        () => (selectedRelicId ? getAllRelics().find((relic) => relic.key === selectedRelicId) ?? null : null),
+        [selectedRelicId],
+    );
     const targetLevel = REFINEMENT_DEFINITIONS.find((entry) => entry.tier === target) ?? REFINEMENT_DEFINITIONS[0];
     const canRefine = targetLevel.traces > 0 ? Math.floor(traces / targetLevel.traces) : Infinity;
     const recommendation = recommendRefinement(rarity);
     const solo = useMemo(() => calculateRelicEfficiency(target, rarity, 1), [target, rarity]);
     const squad = useMemo(() => calculateRelicEfficiency(target, rarity, 4), [target, rarity]);
-    const ducatValue = useMemo(() => compareDucatValue([
-        { rarity: "Common", itemName: "Common slot" },
-        { rarity: "Common", itemName: "Common slot" },
-        { rarity: "Common", itemName: "Forma Blueprint" },
-        { rarity: "Uncommon", itemName: "Uncommon slot" },
-        { rarity: "Uncommon", itemName: "Uncommon slot" },
-        { rarity: "Rare", itemName: "Rare slot" },
-    ]), []);
+    const ducatValue = useMemo(() => {
+        if (selectedRelic) {
+            return compareDucatValue(
+                selectedRelic.rewards.map((reward) => ({
+                    rarity: reward.rarity as RelicRarity,
+                    itemName: reward.itemName,
+                })),
+            );
+        }
+        return compareDucatValue([
+            { rarity: "Common", itemName: "Common slot" },
+            { rarity: "Common", itemName: "Common slot" },
+            { rarity: "Common", itemName: "Forma Blueprint" },
+            { rarity: "Uncommon", itemName: "Uncommon slot" },
+            { rarity: "Uncommon", itemName: "Uncommon slot" },
+            { rarity: "Rare", itemName: "Rare slot" },
+        ]);
+    }, [selectedRelic]);
 
     return (
         <div className="space-y-4">
@@ -46,7 +61,7 @@ export default function VoidTraceCalc() {
                     <div>
                         <label className="mb-1 block text-xs text-[color:var(--wf-text-muted)]">Void traces you have</label>
                         <input type="number" min={0} max={traceCapacity} value={traces} onChange={(event) => setTraces(Math.max(0, Math.min(traceCapacity, Number(event.target.value) || 0)))} className="w-full rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm font-mono tabular-nums text-[color:var(--wf-text-strong)] focus:border-[color:var(--wf-accent-border)] focus:outline-none" />
-                        <div className="mt-1 flex items-center gap-1 text-[10px] text-[color:var(--wf-text-dim)]">Max capacity: {traceCapacity.toLocaleString()} traces <InfoHint label="Void Trace capacity details">Warframe Void Trace capacity is 100 + 50 × Mastery Rank. Unranked profiles use 1,600 as a safe planning fallback.</InfoHint></div>
+                        <div className="mt-1 flex items-center gap-1 text-[10px] text-[color:var(--wf-text-dim)]">Max capacity: {traceCapacity.toLocaleString()} traces{isDefaultMr0 ? " (MR 0 default)" : ""} <InfoHint label="Void Trace capacity details">Warframe Void Trace capacity is 100 + 50 × Mastery Rank. When Mastery Rank is unset, MR 0 (100 traces) is used as the default.</InfoHint></div>
                     </div>
                     <div>
                         <label className="mb-1 block text-xs text-[color:var(--wf-text-muted)]">Target refinement</label>
@@ -81,8 +96,19 @@ export default function VoidTraceCalc() {
             </WorkspacePanel>
 
             <WorkspacePanel className="p-4">
-                <div className="mb-1 text-lg font-semibold text-[color:var(--wf-text-strong)]">Best Ducat Value</div>
-                <p className="mb-3 text-sm text-[color:var(--wf-text-muted)]">Expected Ducat returns by refinement.</p>
+                <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
+                    <div className="text-lg font-semibold text-[color:var(--wf-text-strong)]">Best Ducat Value</div>
+                    <select
+                        aria-label="Select a Relic"
+                        value={selectedRelicId}
+                        onChange={(event) => setSelectedRelicId(event.target.value)}
+                        className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-2.5 py-1.5 text-xs text-[color:var(--wf-text-strong)] focus:border-[color:var(--wf-accent-border)] focus:outline-none"
+                    >
+                        <option value="">Synthetic 6-slot fallback</option>
+                        {getAllRelics().map((relic) => <option key={relic.key} value={relic.key}>{relic.displayName}</option>)}
+                    </select>
+                </div>
+                <p className="mb-3 text-sm text-[color:var(--wf-text-muted)]">{selectedRelic ? `Expected Ducat returns for ${selectedRelic.displayName}'s real six-slot reward table.` : "Expected Ducat returns for the synthetic six-slot fallback."}</p>
                 <div className="grid grid-cols-2 gap-2"><div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"><div className="text-[11px] text-[color:var(--wf-text-muted)]">Intact</div><div className="mt-1 font-mono text-lg tabular-nums text-[color:var(--wf-text-strong)]">{ducatValue.intact.toFixed(1)}</div></div><div className="rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] p-3"><div className="text-[11px] text-[color:var(--wf-accent-text)]">Radiant</div><div className="mt-1 font-mono text-lg tabular-nums text-[color:var(--wf-text-strong)]">{ducatValue.radiant.toFixed(1)}</div></div></div>
             </WorkspacePanel>
 

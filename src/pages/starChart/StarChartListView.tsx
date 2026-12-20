@@ -98,6 +98,7 @@ function StarChartListView({ steelPathMode, mapMode = "normal" }: SCListProps) {
     const groupedByPlanet = useMemo(() => {
         const m = new Map<string, StarChartNode[]>();
         for (const n of STAR_CHART_DATA.nodes) {
+            if (/\s+\((?:caches|extra)\)$/i.test(n.name)) continue;
             const arr = m.get(n.planetId) ?? [];
             arr.push(n);
             m.set(n.planetId, arr);

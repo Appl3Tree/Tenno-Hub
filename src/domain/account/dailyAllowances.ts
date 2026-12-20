@@ -14,6 +14,7 @@ const labels: Record<string, string> = {
     DailyAffiliationZariman: "The Holdfasts",
     DailyAffiliationCavia: "Cavia",
     DailyAffiliationHex: "The Hex",
+    DailyAffiliationKahl: "Kahl's Garrison",
     DailyAffiliationGlaive: "Cleaving Glaive",
     DailyAffiliationTaufornax: "Fornax Alliance",
     DailyFocus: "Focus Lenses"

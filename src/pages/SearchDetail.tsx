@@ -727,7 +727,7 @@ export default function SearchDetail(props: {
     const setCount = useTrackerStore((s) => s.setCount);
     const setModCount = useTrackerStore((s) => s.setModCount);
     const setModRankInventory = useTrackerStore((s) => s.setModRankInventory);
-    const setArcaneRankCount = useTrackerStore((s) => s.setArcaneRankCount);
+    const setArcaneRankInventory = useTrackerStore((s) => s.setArcaneRankInventory);
     const counts = useTrackerStore((s) => s.state.inventory.counts);
     const inventoryCredits = useTrackerStore((s) => s.state.inventory.credits ?? 0);
     const inventoryArcaneRanks = useTrackerStore((s) => s.state.inventory.arcaneRanks ?? EMPTY_ARCANE_RANKS);
@@ -736,6 +736,8 @@ export default function SearchDetail(props: {
     const modRankCounts = useTrackerStore((s) => s.state.inventory.modRankCounts ?? EMPTY_MOD_RANK_COUNTS);
     const modUnknownRankCounts = useTrackerStore((s) => s.state.inventory.modUnknownRankCounts ?? EMPTY_MOD_UNKNOWN_RANK_COUNTS);
     const arcaneRanks = useTrackerStore((s) => s.state.inventory.arcaneRanks ?? EMPTY_ARCANE_RANKS);
+    const arcaneRankCounts = useTrackerStore((s) => s.state.inventory.arcaneRankCounts ?? EMPTY_ARCANE_RANKS);
+    const arcaneUnknownRankCounts = useTrackerStore((s) => s.state.inventory.arcaneUnknownRankCounts ?? EMPTY_MOD_UNKNOWN_RANK_COUNTS);
     const mastered = useTrackerStore((s) => s.state.mastery.mastered ?? EMPTY_MASTERY);
     const baseCompletedPrereqs = useTrackerStore((s) => s.state.prereqs?.completed ?? EMPTY_PREREQS);
     const syndicates = useTrackerStore((s) => s.state.syndicates ?? EMPTY_SYNDICATES);
@@ -908,8 +910,17 @@ export default function SearchDetail(props: {
         : null;
     const ownedRank = detailRef?.kind === "mod" ? (modRankInventory?.highestOwnedRank ?? 0) : null;
     const ownedArcaneRanks = detailRef?.kind === "arcane" ? arcaneRanks[detailRef.id] ?? {} : {};
+    const exactArcaneRankCounts = detailRef?.kind === "arcane" ? arcaneRankCounts[detailRef.id] ?? {} : {};
+    const unknownArcaneCount = detailRef?.kind === "arcane" ? Math.max(0, Math.floor(Number(arcaneUnknownRankCounts[detailRef.id] ?? 0) || 0)) : 0;
+    const displayArcaneRankCounts = Object.keys(exactArcaneRankCounts).length > 0 ? exactArcaneRankCounts : ownedArcaneRanks;
     const fallbackArcaneCount = detailRef?.kind === "arcane" ? Number(counts[`mods:${detailRef.id}`] ?? counts[detailRef.id] ?? 0) : 0;
-    const highestOwnedArcaneRank = detailRef?.kind === "arcane" ? getHighestOwnedArcaneRankWithFallback(ownedArcaneRanks, fallbackArcaneCount) : null;
+    const highestOwnedArcaneRank = detailRef?.kind === "arcane" ? getHighestOwnedArcaneRankWithFallback(displayArcaneRankCounts, fallbackArcaneCount) : null;
+    const exactArcaneSummary = detailRef?.kind === "arcane"
+        ? [
+            ...Object.entries(displayArcaneRankCounts).filter(([, count]) => Number(count) > 0).map(([rank, count]) => `R${rank} ×${count}`),
+            ...(unknownArcaneCount > 0 ? [`Unknown ×${unknownArcaneCount}`] : []),
+        ].join(", ")
+        : "";
     const isMastered = catalogId ? Boolean(mastered[catalogId]) : null;
     const isOwned = detailRef?.kind === "arcane" ? highestOwnedArcaneRank !== null : ownedCount > 0;
 
@@ -1003,11 +1014,9 @@ export default function SearchDetail(props: {
     function toggleOwnedState() {
         if (!detailRef) return;
         if (detailRef.kind === "arcane") {
-            if (!isOwned) {
-                setArcaneRankCount(detailRef.id, 0, 1);
-            } else {
-                setArcaneRankCount(detailRef.id, 0, 0);
-            }
+            // Marking an owned arcane unowned must never erase its exact rank distribution.
+            // Use the explicit Clear action in the rank editor when that is intended.
+            if (!isOwned) setArcaneRankInventory(detailRef.id, { "0": 1 }, 0);
             return;
         }
 
@@ -1051,9 +1060,15 @@ export default function SearchDetail(props: {
                         {mode === "panel" && props.canGoBack ? (
                             <WorkspaceAction onClick={props.onBack}>Back</WorkspaceAction>
                         ) : null}
-                        {!isAppliedEffect && <WorkspaceAction onClick={toggleOwnedState}>
-                            {isOwned ? "Mark Unowned" : "Mark Owned"}
-                        </WorkspaceAction>}
+                        {!isAppliedEffect && (detailRef.kind === "arcane" && isOwned ? (
+                            <WorkspaceAction onClick={() => clearDetailAndGo("arcanes")}>
+                                Manage in Arcanes
+                            </WorkspaceAction>
+                        ) : (
+                            <WorkspaceAction onClick={toggleOwnedState}>
+                                {isOwned ? "Mark Unowned" : "Mark Owned"}
+                            </WorkspaceAction>
+                        ))}
                         <WorkspaceAction onClick={copyDetailLink}>
                             {copiedLink ? "Copied!" : "Copy Link"}
                         </WorkspaceAction>
@@ -1096,14 +1111,19 @@ export default function SearchDetail(props: {
                                 <div className="text-[11px] uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">Ownership</div>
                                 <div className="mt-2 text-lg font-medium text-[color:var(--wf-text-strong)]">{isOwned ? "Owned" : "Not owned"}</div>
                                 <div className="mt-1 text-sm text-[color:var(--wf-text-muted)]">
-                                    {highestOwnedArcaneRank === null ? "No owned rank tracked yet." : `Highest owned rank: R${highestOwnedArcaneRank}`}
+                                    {highestOwnedArcaneRank === null ? "No owned rank tracked yet." : exactArcaneSummary || `Highest owned rank: R${highestOwnedArcaneRank}`}
                                 </div>
                             </div>
-                            <WorkspaceAction onClick={toggleOwnedState}>{isOwned ? "Mark Unowned" : "Mark Owned at Rank 0"}</WorkspaceAction>
+                            {isOwned ? (
+                                <WorkspaceAction onClick={() => clearDetailAndGo("arcanes")}>Open in Arcanes</WorkspaceAction>
+                            ) : (
+                                <WorkspaceAction onClick={toggleOwnedState}>Mark Owned at Rank 0</WorkspaceAction>
+                            )}
                         </div>
                         <div className="flex items-center gap-1.5 overflow-x-auto pr-1">
                             {Array.from({ length: maxRank + 1 }, (_, rank) => {
-                                const isSelected = highestOwnedArcaneRank === rank;
+                                const countAtRank = Math.max(0, Math.floor(Number(displayArcaneRankCounts[String(rank)] ?? 0) || 0));
+                                const isSelected = countAtRank > 0 || (highestOwnedArcaneRank === rank && Object.keys(displayArcaneRankCounts).length === 0);
                                 return (
                                     <button
                                         key={rank}
@@ -1113,17 +1133,22 @@ export default function SearchDetail(props: {
                                                 ? "border-emerald-700/60 bg-emerald-950/35 text-emerald-200"
                                                 : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)]",
                                         ].join(" ")}
-                                        onClick={() => setArcaneRankCount(detailRef.id, rank, isSelected ? 0 : 1)}
+                                        onClick={() => {
+                                            const nextCounts: Record<string, number> = { ...displayArcaneRankCounts };
+                                            if (isSelected) delete nextCounts[String(rank)];
+                                            else nextCounts[String(rank)] = 1;
+                                            setArcaneRankInventory(detailRef.id, nextCounts, unknownArcaneCount);
+                                        }}
                                     >
                                         <span className="block text-[10px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">
-                                            R{rank}
+                                            R{rank}{countAtRank > 1 ? ` ×${countAtRank}` : ""}
                                         </span>
                                     </button>
                                 );
                             })}
                             <button
                                 className="shrink-0 rounded-xl border border-[color:var(--wf-border-subtle)] bg-transparent px-3 py-2 text-[11px] font-semibold text-[color:var(--wf-text-dim)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)]"
-                                onClick={() => setArcaneRankCount(detailRef.id, 0, 0)}
+                                onClick={() => setArcaneRankInventory(detailRef.id, {}, 0)}
                             >
                                 Clear
                             </button>

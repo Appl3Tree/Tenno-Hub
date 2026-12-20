@@ -1,4 +1,6 @@
 import { FULL_CATALOG, type CatalogId, type CatalogRecordBase } from "../catalog/loadFullCatalog";
+import { getEquipmentMasteryScale } from "../catalog/masteryEquipment";
+import { isOverLevelWeapon } from "../catalog/overLevelWeapons";
 import { getPrimeAvailabilityStatus } from "../catalog/primeAvailability";
 import { getWfcdRequirementRecipes } from "./sharedRequirementCatalog";
 import {
@@ -20,6 +22,23 @@ export type MasteryPlannerState = {
     mastery?: { mastered?: Record<string, boolean>; xpByItem?: Record<string, number>; overLevelMastered?: Record<string, boolean> };
     inventory?: { counts?: Record<string, number> };
     goals?: ReadonlyArray<{ catalogId: string; type?: string; isActive?: boolean }>;
+    starChart?: {
+        completedNodes?: Record<string, boolean>;
+        steelPathCompletedNodes?: Record<string, boolean>;
+        junctions?: Record<string, boolean>;
+        steelPathJunctions?: Record<string, boolean>;
+    };
+    missions?: {
+        nodeCompleted?: Record<string, boolean>;
+        steelPathNodeCompleted?: Record<string, boolean>;
+    };
+    intrinsics?: {
+        railjack?: Record<string, number>;
+        duviri?: Record<string, number>;
+    };
+    accountSnapshot?: {
+        intrinsics?: Record<string, number>;
+    };
 };
 
 export type MasteryPlannerFilters = {
@@ -119,7 +138,7 @@ function xpFor(category: MasteryPlannerCategory, overleveled: boolean): number {
     return MASTERY_XP_BY_CATEGORY.weapon;
 }
 function isOverleveled(record: CatalogRecordBase): boolean {
-    return /(?:^|\/)kuva |(?:^|\/)tenet |(?:^|\/)coda |paracesis/i.test(`${record.displayName} ${record.path}`);
+    return isOverLevelWeapon(record.path);
 }
 function masteryKeyPresent(map: Record<string, boolean>, id: string, path: string): boolean { return map[id] === true || map[path] === true; }
 function recordIsMasterable(record: CatalogRecordBase): boolean {
@@ -185,8 +204,65 @@ export function computeMasteryPlannerSummary(state: MasteryPlannerState, filters
         bucket.push(row);
         categoryRows.set(category, bucket);
     }
-    const knownXp = Object.keys(xpByItem).length > 0 ? xpByItem : Object.fromEntries(rows.filter((row) => row.mastered).map((row) => [row.catalogId, row.xp]));
-    const mastery = computeMasteryResult({ xpByItem: knownXp, masteryRank: reportRank });
+    // Compute Equipment Mastery Points:
+    // - Mastered items earn their exact category Mastery Points.
+    // - Unmastered items with partial affinity in xpByItem earn floor(sqrt(xp / base)) * mpPerRank.
+    const equipmentMpByItem: Record<string, number> = {};
+    for (const row of rows) {
+        if (row.mastered) {
+            equipmentMpByItem[row.catalogId] = row.xp;
+            continue;
+        }
+        const path = row.catalogId.startsWith("items:") ? row.catalogId.slice("items:".length) : row.catalogId;
+        const rawAffinity = xpByItem[row.catalogId] ?? xpByItem[path] ?? 0;
+        if (rawAffinity > 0) {
+            const scale = getEquipmentMasteryScale(path);
+            if (!scale) continue;
+            const earnedRank = Math.min(scale.maxRank, Math.floor(Math.sqrt(rawAffinity / scale.affinityBase)));
+            if (earnedRank > 0) {
+                equipmentMpByItem[row.catalogId] = earnedRank * scale.masteryPointsPerRank;
+            }
+        }
+    }
+    const equipmentMp = Object.values(equipmentMpByItem).reduce((sum, v) => sum + v, 0);
+
+    // Star Chart Normal & Steel Path: Junctions (1,000 MP) + mission nodes (~63 MP/node)
+    const normalCompleted = state.starChart?.completedNodes ?? state.missions?.nodeCompleted ?? {};
+    const normalJunctions = Object.entries(state.starChart?.junctions ?? {}).filter(([, complete]) => complete).length +
+        Object.entries(normalCompleted).filter(([id, complete]) => complete && id.includes("junction")).length;
+    const normalNodes = Object.entries(normalCompleted).filter(([id, complete]) => complete && !id.includes("junction")).length;
+    const starChartNormal = normalJunctions * 1_000 + normalNodes * 63;
+
+    const steelPathCompleted = state.starChart?.steelPathCompletedNodes ?? state.missions?.steelPathNodeCompleted ?? {};
+    const spJunctions = Object.entries(state.starChart?.steelPathJunctions ?? {}).filter(([, complete]) => complete).length +
+        Object.entries(steelPathCompleted).filter(([id, complete]) => complete && id.includes("junction")).length;
+    const spNodes = Object.entries(steelPathCompleted).filter(([id, complete]) => complete && !id.includes("junction")).length;
+    const starChartSteelPath = spJunctions * 1_000 + spNodes * 63;
+
+    // Railjack Intrinsics (1,500 MP/rank) & Duviri Intrinsics (1,500 MP/rank)
+    const profileIntrinsics = state.accountSnapshot?.intrinsics ?? {};
+    const railjackIntrinsicsByKey = state.intrinsics?.railjack ?? profileIntrinsics;
+    const duviriIntrinsicsByKey = state.intrinsics?.duviri ?? profileIntrinsics;
+    const railjackSkills = [["LPS_PILOTING", "STYPE_PILOTING", "piloting"], ["LPS_GUNNERY", "STYPE_GUNNERY", "gunnery"], ["LPS_ENGINEERING", "STYPE_ENGINEERING", "engineering"], ["LPS_TACTICAL", "STYPE_TACTICAL", "tactical"], ["LPS_COMMAND", "STYPE_COMMAND", "command"]];
+    const duviriSkills = [["LPS_DRIFT_RIDING", "STYPE_DUVIRI_DRIFT_RIDING", "riding"], ["LPS_DRIFT_COMBAT", "STYPE_DUVIRI_DRIFT_COMBAT", "combat"], ["LPS_DRIFT_OPPORTUNITY", "STYPE_DUVIRI_DRIFT_OPPORTUNITY", "opportunity"], ["LPS_DRIFT_ENDURANCE", "STYPE_DUVIRI_DRIFT_ENDURANCE", "endurance"]];
+    const intrinsicTotal = (values: Record<string, number>, skills: string[][]): number => skills.reduce((sum, aliases) => {
+        const rank = aliases.map(key => values[key]).find(value => typeof value === "number");
+        return sum + (rank === undefined ? 0 : Math.max(0, Math.floor(rank)));
+    }, 0);
+    const railjackIntrinsics = intrinsicTotal(railjackIntrinsicsByKey, railjackSkills) * 1_500;
+    const duviriIntrinsics = intrinsicTotal(duviriIntrinsicsByKey, duviriSkills) * 1_500;
+
+    const mastery = computeMasteryResult({
+        xpByItem: equipmentMpByItem,
+        masteryRank: reportRank,
+        breakdown: {
+            equipment: equipmentMp,
+            starChartNormal,
+            starChartSteelPath,
+            railjackIntrinsics,
+            duviriIntrinsics,
+        },
+    });
     const categorySummaries = MASTERY_PLANNER_CATEGORIES.map((category) => {
         const bucket = categoryRows.get(category) ?? [];
         const masteredRows = bucket.filter((row) => row.mastered);

@@ -12,7 +12,9 @@ import {
 export type BellFactionTone = "grineer" | "corpus" | "infested" | "orokin" | "tenno" | "neutral";
 
 export type BellUrgentReward = {
+    kind: "invasion" | "alert";
     invasionId: string;
+    completionKey?: string;
     node: string;
     displayLabel: string;
     rewardSummary: string;
@@ -126,6 +128,7 @@ export function buildLiveBellSummary(input: {
         const attackerReward = invasion.attackerReward?.asString ?? "";
         const defenderReward = invasion.defenderReward?.asString ?? "";
         urgentRewards.push({
+            kind: "invasion",
             invasionId: invasion.id,
             node: invasion.node,
             displayLabel: invasion.desc ? `${invasion.node} · ${invasion.desc}` : invasion.node,
@@ -140,6 +143,32 @@ export function buildLiveBellSummary(input: {
             defenderTone: resolveFactionTone(invasion.defendingFaction),
             vsInfestation: invasion.vsInfestation,
             isDone: Boolean(input.doneInvasions?.has(invasion.id)),
+        });
+    }
+
+    for (const alert of input.alerts) {
+        if (alert.expiry && new Date(alert.expiry).getTime() <= input.now) continue;
+        const rewardText = [alert.reward, ...alert.items].filter(Boolean).join(" · ");
+        const highlightTag = resolveHighlightTag(rewardText);
+        if (!highlightTag || !["Catalyst", "Reactor", "Forma", "Exilus"].includes(highlightTag)) continue;
+        const completionKey = alertCompletionKey(alert);
+        urgentRewards.push({
+            kind: "alert",
+            invasionId: `alert:${alert.id}`,
+            completionKey: completionKey ?? undefined,
+            node: alert.node,
+            displayLabel: alert.node ? `${alert.node} · ${alert.missionType || "Alert"}` : (alert.description || "Alert"),
+            rewardSummary: alert.reward || alert.items.join(" · "),
+            highlightTag,
+            completion: 100,
+            attacker: alert.faction,
+            defender: "",
+            attackerReward: alert.reward || alert.items.join(" · "),
+            defenderReward: "",
+            attackerTone: resolveFactionTone(alert.faction),
+            defenderTone: "neutral",
+            vsInfestation: false,
+            isDone: Boolean(completionKey && input.doneAlerts?.has(completionKey)),
         });
     }
 
@@ -197,17 +226,23 @@ export function buildLiveBellSummary(input: {
         .filter(
             (opp) =>
                 opp.accessState === "ready" &&
-                opp.matchReasons.some((reason) => /goal|relic match/i.test(reason)),
+                opp.matchReasons.some((reason) => /goal|relic match|unowned/i.test(reason)),
         )
         .slice(0, 3)
-        .map((opp) => ({
-            id: opp.id,
-            title: opp.title,
-            subtitle: opp.subtitle,
-            reason: opp.matchReasons[0] ?? "Matches pinned goal",
-            category: opp.category,
-            targetPage: opp.targetPage,
-        }));
+        .map((opp) => {
+            const hasGoal = opp.matchReasons.some((reason) => /goal|relic match/i.test(reason));
+            const reason = hasGoal
+                ? (opp.matchReasons[0] ?? "Matches pinned goal")
+                : `Unowned · ${opp.matchReasons[0] ?? "Equipment"}`;
+            return {
+                id: opp.id,
+                title: opp.title,
+                subtitle: opp.subtitle,
+                reason,
+                category: opp.category,
+                targetPage: opp.targetPage,
+            };
+        });
 
     return { urgentRewards, activeItems, goalSignals };
 }
@@ -221,8 +256,12 @@ export function getBellBadgeCount(
     flags: { baroActive: boolean; sentientActive: boolean; varziaActive?: boolean },
 ): number {
     const pendingUrgent = summary.urgentRewards.filter((item) => !item.isDone).length;
+    const urgentAlertIds = new Set(summary.urgentRewards
+        .filter((item) => item.invasionId.startsWith("alert:"))
+        .map((item) => item.invasionId.slice("alert:".length)));
     const pendingAlertsAndEvents = summary.activeItems.filter(
-        (item) => !item.isDone && (item.kind === "alert" || item.kind === "event"),
+        (item) => !item.isDone
+            && (item.kind === "event" || (item.kind === "alert" && !urgentAlertIds.has(item.id))),
     ).length;
     const readyGoalSignals = summary.goalSignals.length;
     return (

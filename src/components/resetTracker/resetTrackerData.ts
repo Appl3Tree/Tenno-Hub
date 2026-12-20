@@ -28,6 +28,8 @@ export interface RCState {
     completedConclaveDailyTaskIds: string[];
     hiddenTaskIds: string[];
     netracellRuns: number;    // 0–5, clears with weekly monday reset
+    dismissedAutoDailyResetKey?: string;
+    dismissedAutoDailyTaskIds?: string[];
 }
 
 // ConclaveSubBucket drives the internal split inside the Conclave tab panel
@@ -60,6 +62,29 @@ export const RELAY_FACTION_IDS = new Set<SyndicateId>([
     SY.STEEL_MERIDIAN, SY.ARBITERS_OF_HEXIS, SY.CEPHALON_SUDA,
     SY.THE_PERRIN_SEQUENCE, SY.RED_VEIL, SY.NEW_LOKA,
 ]);
+
+export const TASK_DAILY_ALLOWANCE_KEY: Record<string, string> = {
+    focus_daily_cap: "DailyFocus",
+    standing_steel_meridian: "DailyAffiliation",
+    standing_arbiters: "DailyAffiliation",
+    standing_suda: "DailyAffiliation",
+    standing_perrin: "DailyAffiliation",
+    standing_red_veil: "DailyAffiliation",
+    standing_new_loka: "DailyAffiliation",
+    standing_ostron: "DailyAffiliationCetus",
+    standing_the_quills: "DailyAffiliationQuills",
+    standing_solaris: "DailyAffiliationSolaris",
+    standing_vox_solaris: "DailyAffiliationVox",
+    standing_ventkids: "DailyAffiliationVentkids",
+    standing_entrati: "DailyAffiliationEntrati",
+    standing_cavia: "DailyAffiliationCavia",
+    standing_necraloid: "DailyAffiliationNecraloid",
+    standing_the_holdfasts: "DailyAffiliationZariman",
+    standing_the_hex: "DailyAffiliationHex",
+    standing_fornax_alliance: "DailyAffiliationTaufornax",
+    standing_cleaving_glaive: "DailyAffiliationGlaive",
+    standing_cephalon_simaris: "DailyAffiliationLibrary",
+};
 
 export const NETRACELLS_TASK_ID = "netracells";
 export const TEMPORAL_ARCHIMEDEA_TASK_ID = "temporal_archimedea";

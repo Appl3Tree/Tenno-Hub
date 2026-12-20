@@ -8,7 +8,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { useTrackerStore } from "../../store/store";
 import { CloudAccountControl } from "../../cloud/CloudAccount";
-import { isWorldStateEntryActive } from "../../lib/worldStateCache";
+import { getCurrentOrNextVoidTrader, isWorldStateEntryActive } from "../../lib/worldStateCache";
+import { setPendingWorldStateTarget } from "../../lib/worldStateNavigation";
 import { useWorldStateNow, useWorldStateSnapshot } from "../../lib/useWorldStateData";
 import type { PageKey, WorldStateCategoryKey } from "../../domain/models/userState";
 import { useVisibleWorldActivitySummary } from "../../lib/useVisibleWorldActivitySummary";
@@ -267,10 +268,12 @@ function NotificationBell({ onNavigatePage }: { onNavigatePage: (page: PageKey) 
     const activitySummary = useVisibleWorldActivitySummary(data, now);
     const isHidden = (category: string) =>
         hiddenWorldStateCategories.includes(category as WorldStateCategoryKey);
-    const baroActive = Boolean(data?.voidTrader && isWorldStateEntryActive(data.voidTrader, now));
+    const baroWindow = data ? getCurrentOrNextVoidTrader(data.voidTraders, now) : null;
+    const baro = baroWindow?.trader ?? data?.voidTrader ?? null;
+    const baroActive = baroWindow ? baroWindow.active : Boolean(baro && isWorldStateEntryActive(baro, now));
     const varziaActive = Boolean(data?.vaultTrader && isWorldStateEntryActive(data.vaultTrader, now));
     const sentientActive = Boolean(data?.sentientOutposts && isWorldStateEntryActive(data.sentientOutposts, now));
-    const baroMs = data?.voidTrader ? new Date(data.voidTrader.activation).getTime() - now : 0;
+    const baroMs = baro ? new Date(baro.activation).getTime() - now : 0;
 
     const opportunities = useMemo(() => {
         if (!data) return [];
@@ -350,7 +353,7 @@ function NotificationBell({ onNavigatePage }: { onNavigatePage: (page: PageKey) 
         summary.urgentRewards.length > 0 ||
         summary.goalSignals.length > 0 ||
         summary.activeItems.length > 0 ||
-        (!isHidden("baro") && Boolean(data?.voidTrader)) ||
+        (!isHidden("baro") && Boolean(baro)) ||
         (!isHidden("varzia") && varziaActive) ||
         (!isHidden("sentient") && sentientActive);
 
@@ -471,10 +474,16 @@ function NotificationBell({ onNavigatePage }: { onNavigatePage: (page: PageKey) 
                                                 </span>
                                                 <button
                                                     type="button"
-                                                    onClick={() => toggleInvasionDone(item.invasionId)}
+                                                    onClick={() =>
+                                                        item.kind === "alert" && item.completionKey
+                                                            ? setWorldStateActivityInstanceDone(item.completionKey, !item.isDone)
+                                                            : toggleInvasionDone(item.invasionId)
+                                                    }
                                                     aria-pressed={item.isDone}
                                                     aria-label={`${
-                                                        item.isDone ? "Mark invasion not done" : "Mark invasion done"
+                                                        item.isDone
+                                                            ? `Mark ${item.kind} not done`
+                                                            : `Mark ${item.kind} done`
                                                     }: ${item.node}`}
                                                     className={`shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-medium transition-colors ${
                                                         item.isDone
@@ -491,10 +500,12 @@ function NotificationBell({ onNavigatePage }: { onNavigatePage: (page: PageKey) 
                                                     <span className={BELL_TONE_CLASS[item.attackerTone]}>
                                                         {item.attacker}
                                                     </span>{" "}
-                                                    vs{" "}
-                                                    <span className={BELL_TONE_CLASS[item.defenderTone]}>
-                                                        {item.defender}
-                                                    </span>
+                                                    {item.defender ? <>
+                                                        {" "}vs{" "}
+                                                        <span className={BELL_TONE_CLASS[item.defenderTone]}>
+                                                            {item.defender}
+                                                        </span>
+                                                    </> : null}
                                                 </span>
                                                 <span className="shrink-0 font-mono tabular-nums text-[color:var(--wf-text-dim)]">
                                                     {item.completion.toFixed(0)}%
@@ -617,26 +628,47 @@ function NotificationBell({ onNavigatePage }: { onNavigatePage: (page: PageKey) 
                                             </div>
                                         );
                                     })}
+                                    {summary.activeItems.length > 8 && (
+                                        <div className="pt-1.5 text-[10px] font-medium text-[color:var(--wf-text-dim)]">
+                                            +{summary.activeItems.length - 8} more
+                                        </div>
+                                    )}
                                 </div>
                             </section>
                         )}
 
                         {varziaActive && !isHidden("varzia") && (
-                            <div className="rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 py-2 text-xs font-semibold text-[color:var(--wf-accent-text)]">
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setPendingWorldStateTarget({ tab: "traders", anchor: "varzia" });
+                                    setOpen(false);
+                                    onNavigatePage("world_state");
+                                }}
+                                className="w-full text-left rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 py-2 text-xs font-semibold text-[color:var(--wf-accent-text)] hover:brightness-110 transition-all cursor-pointer"
+                            >
                                 Varzia · Prime Resurgence active
                                 {data?.vaultTrader?.expiry
                                     ? ` · ${formatBellExpiry(data.vaultTrader.expiry, now)}`
                                     : ""}
-                            </div>
+                            </button>
                         )}
 
                         {sentientActive && !isHidden("sentient") && (
-                            <div className="rounded-lg border border-[color:var(--wf-danger)] bg-[color:var(--wf-danger-soft)] px-3 py-2 text-xs font-semibold text-[color:var(--wf-danger)]">
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setPendingWorldStateTarget({ tab: "overview", anchor: "sentient-outpost" });
+                                    setOpen(false);
+                                    onNavigatePage("world_state");
+                                }}
+                                className="w-full text-left rounded-lg border border-[color:var(--wf-danger)] bg-[color:var(--wf-danger-soft)] px-3 py-2 text-xs font-semibold text-[color:var(--wf-danger)] hover:brightness-110 transition-all cursor-pointer"
+                            >
                                 Sentient Outpost active
                                 {data?.sentientOutposts?.expiry
                                     ? ` · ${formatBellExpiry(data.sentientOutposts.expiry, now)}`
                                     : ""}
-                            </div>
+                            </button>
                         )}
 
                         {!hasContent && (
@@ -648,7 +680,7 @@ function NotificationBell({ onNavigatePage }: { onNavigatePage: (page: PageKey) 
 
                     <div className="flex shrink-0 items-center justify-between gap-2 border-t border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2">
                         <div className="min-w-0 text-[10px] text-[color:var(--wf-text-muted)]">
-                            {data?.voidTrader && !isHidden("baro") ? (
+                            {baro && !isHidden("baro") ? (
                                 <span className="block truncate">
                                     <span className="font-semibold text-[color:var(--wf-accent-gold)]">
                                         Baro Ki&apos;Teer
@@ -656,9 +688,9 @@ function NotificationBell({ onNavigatePage }: { onNavigatePage: (page: PageKey) 
                                     ·{" "}
                                     <span className="font-mono tabular-nums">
                                         {baroActive
-                                            ? `Here now · ${formatBellExpiry(data.voidTrader.expiry, now)}`
+                                            ? `Here now · ${formatBellExpiry(baro.expiry, now)}`
                                             : baroMs > 0
-                                              ? `In ${formatBellExpiry(data.voidTrader.activation, now)}`
+                                              ? `In ${formatBellExpiry(baro.activation, now)}`
                                               : "Scheduled"}
                                     </span>
                                 </span>
@@ -670,7 +702,7 @@ function NotificationBell({ onNavigatePage }: { onNavigatePage: (page: PageKey) 
                                     </span>
                                 </span>
                             )}
-                            {data?.voidTrader && !isHidden("baro") && (
+                            {baro && !isHidden("baro") && (
                                 <span className="block text-[9px] text-[color:var(--wf-text-dim)]">
                                     Daily reset{" "}
                                     <span className="font-mono tabular-nums">{dailyResetCountdown}</span>

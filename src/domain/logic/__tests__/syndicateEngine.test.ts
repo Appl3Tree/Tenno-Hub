@@ -152,6 +152,18 @@ describe("calculateStandingNeeded", () => {
         expect(result!.standingNeeded).toBe(1_000);
     });
 
+    it("includes negative standing recovery when advancing from a disfavored rank", () => {
+        const result = calculateStandingNeeded({
+            syndicateId: "syn:steel-meridian",
+            currentRank: -1,
+            currentStanding: -1_000,
+            targetRank: 1,
+        });
+        expect(result).not.toBeNull();
+        expect(result!.standingNeeded).toBe(2_000);
+        expect(result!.requiresNegativeRecovery).toBe(true);
+    });
+
     it("computes standing for multi-rank advance (0 → 2)", () => {
         const result = calculateStandingNeeded({
             syndicateId: "syn:steel-meridian",

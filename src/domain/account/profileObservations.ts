@@ -159,6 +159,15 @@ export function readProfileObservations(root: unknown, stats: unknown, source: A
             unlockedAlignment: typeof r.UnlockedAlignment === "boolean" ? r.UnlockedAlignment : undefined,
             alignmentValue: numeric(alignment.Alignment), wisdom: integer(alignment.Wisdom)
         };
+    } else if (source === "warframestat" && ["created", "allianceId", "unlockedOperator", "unlockedAlignment", "alignment"].some(key => key in r)) {
+        const alignment = object(r.alignment) ? r.alignment : {};
+        snapshot.metadata = {
+            createdAt: readExtendedDate(r.created),
+            allianceId: r.allianceId === null ? null : string(r.allianceId),
+            unlockedOperator: typeof r.unlockedOperator === "boolean" ? r.unlockedOperator : undefined,
+            unlockedAlignment: typeof r.unlockedAlignment === "boolean" ? r.unlockedAlignment : undefined,
+            alignmentValue: numeric(alignment.alignment), wisdom: integer(alignment.wisdom)
+        };
     }
     const raw = source !== "warframestat";
     const strings = (value: unknown): string[] | undefined => Array.isArray(value)
@@ -183,6 +192,46 @@ export function readProfileObservations(root: unknown, stats: unknown, source: A
         const school = object(r.LoadOutPreset) ? r.LoadOutPreset.FocusSchool : undefined;
         if (typeof school === "string" && Object.prototype.hasOwnProperty.call(FOCUS_SCHOOLS, school))
             snapshot.focusSchool = school as FocusSchool;
+    } else if (source === "warframestat") {
+        const school = object(r.preset) ? r.preset.focusSchool : undefined;
+        if (typeof school === "string") {
+            const trimmed = school.trim();
+            if (Object.prototype.hasOwnProperty.call(FOCUS_SCHOOLS, trimmed)) {
+                snapshot.focusSchool = trimmed as FocusSchool;
+            } else {
+                const matched = (Object.entries(FOCUS_SCHOOLS) as Array<[FocusSchool, string]>).find(
+                    ([, label]) => label.toLowerCase() === trimmed.toLowerCase()
+                );
+                if (matched) snapshot.focusSchool = matched[0];
+            }
+        }
+        if (object(r.loadout)) {
+            const loadout = r.loadout;
+            const slotMap = [
+                ["suits", "suit"],
+                ["primary", "primary"],
+                ["secondary", "secondary"],
+                ["melee", "melee"],
+            ] as const;
+            const rows: EquippedObservation[] = [];
+            for (const [key, slot] of slotMap) {
+                const arr = loadout[key];
+                if (!Array.isArray(arr) || arr.length === 0 || !object(arr[0])) continue;
+                const entry = arr[0];
+                const itemType = typeof entry.uniqueName === "string" && /^\/Lotus\/[^\s]+$/.test(entry.uniqueName)
+                    ? entry.uniqueName : undefined;
+                if (!itemType) continue;
+                const xp = integer(entry.xp);
+                const polarized = integer(entry.polarized);
+                rows.push({
+                    slot,
+                    itemType,
+                    ...(xp !== undefined && xp >= 0 ? { xp } : {}),
+                    ...(polarized !== undefined && polarized >= 0 ? { polarized } : {}),
+                });
+            }
+            if (rows.length > 0) snapshot.equipped = rows;
+        }
     }
     const affiliations = readAffiliations(r[raw ? "Affiliations" : "syndicates"], !raw);
     if (affiliations) snapshot.affiliations = affiliations;
@@ -198,7 +247,8 @@ export function readProfileObservations(root: unknown, stats: unknown, source: A
             ostron: "DailyAffiliationCetus", quills: "DailyAffiliationQuills", solaris: "DailyAffiliationSolaris",
             ventKids: "DailyAffiliationVentkids", voxSolaris: "DailyAffiliationVox", entrati: "DailyAffiliationEntrati",
             necraloid: "DailyAffiliationNecraloid", holdfasts: "DailyAffiliationZariman", cavia: "DailyAffiliationCavia",
-            hex: "DailyAffiliationHex", glaive: "DailyAffiliationGlaive", taufornax: "DailyAffiliationTaufornax"
+            hex: "DailyAffiliationHex", glaive: "DailyAffiliationGlaive", taufornax: "DailyAffiliationTaufornax",
+            kahl: "DailyAffiliationKahl"
         };
         for (const [key, value] of Object.entries(object(r.dailyStanding) ? r.dailyStanding : {})) {
             if (integer(value) !== undefined && (value as number) >= 0) daily[normalizedDailyFields[key] ?? key] = value as number;
@@ -214,7 +264,7 @@ export function readProfileObservations(root: unknown, stats: unknown, source: A
     if (Array.isArray(missions)) snapshot.missions = missions.flatMap(m => {
         if (!object(m)) return [];
         const tag = string(m[raw ? "Tag" : "nodeKey"]);
-        return tag ? [{ tag, completes: integer(m.Completes), tier: integer(m.Tier) }] : [];
+        return tag ? [{ tag, completes: integer(raw ? m.Completes : m.completes), tier: integer(raw ? m.Tier : m.tier) }] : [];
     });
     const challenges = r[raw ? "ChallengeProgress" : "challengeProgress"];
     if (Array.isArray(challenges)) snapshot.challenges = challenges.flatMap(c => {
@@ -231,6 +281,13 @@ export function readProfileObservations(root: unknown, stats: unknown, source: A
             const value = integer(r.PlayerSkills[key]);
             if (value !== undefined) pools[key] = value;
         }
+        if (Object.keys(pools).length) snapshot.intrinsicPools = pools;
+    } else if (source === "warframestat" && object(r.intrinsics)) {
+        const pools: Record<string, number> = {};
+        const rj = integer(r.intrinsics.railjack);
+        const dv = integer(r.intrinsics.drifter);
+        if (rj !== undefined && rj >= 0) pools.LPP_SPACE = rj;
+        if (dv !== undefined && dv >= 0) pools.LPP_DRIFTER = dv;
         if (Object.keys(pools).length) snapshot.intrinsicPools = pools;
     }
     if (object(stats)) {

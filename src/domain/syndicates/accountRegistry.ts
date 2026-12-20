@@ -23,7 +23,7 @@ export const PROFILE_SYNDICATES: ProfileSyndicateDefinition[] = [
     standing(SY.THE_PERRIN_SEQUENCE, "PerrinSyndicate", ["The Perrin Sequence", "Perrin Sequence"], "DailyAffiliation", -2),
     standing(SY.RED_VEIL, "RedVeilSyndicate", ["Red Veil"], "DailyAffiliation", -2),
     standing(SY.NEW_LOKA, "NewLokaSyndicate", ["New Loka"], "DailyAffiliation", -2),
-    standing(SY.OSTRON, "CetusSyndicate", ["Ostron"], "DailyAffiliationCetus"),
+    standing(SY.OSTRON, "CetusSyndicate", ["Ostron", "Ostrons"], "DailyAffiliationCetus"),
     standing(SY.THE_QUILLS, "QuillsSyndicate", ["The Quills", "Quills"], "DailyAffiliationQuills"),
     standing(SY.SOLARIS_UNITED, "SolarisSyndicate", ["Solaris United"], "DailyAffiliationSolaris"),
     standing(SY.VOX_SOLARIS, "VoxSyndicate", ["Vox Solaris"], "DailyAffiliationVox"),
@@ -48,6 +48,23 @@ export function resolveProfileSyndicate(name: string): ProfileSyndicateDefinitio
         [d.id, getSyndicateDisplayName(d.id), ...d.tags, ...d.aliases].some(v => v.toLowerCase() === key));
 }
 
+const HISTORICAL_NIGHTWAVE_SEASONS: Record<string, true> = {
+    "the emissary": true,
+    "wolf of saturn six": true,
+    "the glassmaker": true,
+    "glassmaker": true,
+    "intermission": true,
+    "intermission ii": true,
+    "intermission iii": true,
+    "nora's choice": true,
+};
+
 export function isNightwaveSeason(name: string): boolean {
-    return /^RadioLegion(?:\d+|Intermission\d+)Syndicate$/i.test(name);
+    const trimmed = name.trim();
+    const lower = trimmed.toLowerCase();
+    return (
+        /^RadioLegion(?:\d+|Intermission\d+)Syndicate$/i.test(trimmed) ||
+        HISTORICAL_NIGHTWAVE_SEASONS[lower] === true ||
+        /^nora's mix\b/i.test(trimmed)
+    );
 }

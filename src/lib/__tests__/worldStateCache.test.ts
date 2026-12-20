@@ -188,4 +188,41 @@ describe("shared World State service", () => {
         const expired = trader("2026-11-10T13:00:00.000Z", "2026-11-10T15:00:00.000Z", true);
         expect(service.getCurrentOrNextVoidTrader([expired], NOW)).toBeNull();
     });
+
+    it("publishes merged official alerts on stale-timestamp refresh and normalizes sortie/archonHunt arrays", async () => {
+        vi.useFakeTimers();
+        vi.setSystemTime(NOW);
+        const mockFetch = vi.fn()
+            .mockResolvedValueOnce(response({
+                timestamp: new Date(NOW).toISOString(),
+                alerts: [],
+                sortie: { boss: "Vay Hek", faction: "Grineer", variants: [null, { node: "Earth", missionType: "Exterminate" }] },
+                archonHunt: { boss: "Archon Amar", faction: "Narmer", missions: [null, { node: "Mars", type: "Sabotage" }] },
+            }))
+            .mockResolvedValueOnce(response({ timestamp: "2026-11-10T00:00:00.000Z", alerts: [] }))
+            .mockResolvedValueOnce(response({
+                Time: Math.floor(NOW / 1000),
+                Alerts: [{
+                    _id: { $oid: "official-alert-1" },
+                    MissionInfo: { location: "SolNode1", faction: "FC_GRINEER", missionType: "MT_SURVIVAL", minEnemyLevel: 10, maxEnemyLevel: 15 },
+                }],
+            }));
+        vi.stubGlobal("fetch", mockFetch);
+        const service = await freshService();
+
+        const initial = await service.fetchWorldState();
+        expect(initial.sortie?.variants).toHaveLength(1);
+        expect(initial.archonHunt?.missions).toHaveLength(1);
+
+        const listener = vi.fn();
+        const unsub = service.subscribeWorldState(listener);
+        listener.mockClear();
+
+        const refreshed = await service.fetchWorldState(true);
+        unsub();
+
+        expect(refreshed.alerts.some((a) => a.id === "official-alert-1")).toBe(true);
+        expect(listener).toHaveBeenCalled();
+        expect(service.getWorldStateSnapshot().data?.alerts.some((a) => a.id === "official-alert-1")).toBe(true);
+    });
 });

@@ -250,6 +250,12 @@ function applyParsedProfile(state: UserStateV2, parsed: ProfileImportResult): vo
             state.missions.nodeCompleted[id] = true;
         }
     }
+    if (parsed.completedSteelPathNodeIds.length > 0) {
+        if (!state.missions.steelPathNodeCompleted) state.missions.steelPathNodeCompleted = {};
+        for (const id of parsed.completedSteelPathNodeIds) {
+            state.missions.steelPathNodeCompleted[id] = true;
+        }
+    }
 
     if (parsed.challenges) state.challenges = {
         progress: { ...state.challenges?.progress, ...parsed.challenges.progress },

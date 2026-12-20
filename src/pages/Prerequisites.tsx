@@ -61,16 +61,31 @@ export default function Prerequisites() {
     const syndicates         = useTrackerStore((s) => s.state.syndicates ?? EMPTY_SYNDICATES);
     const masteryRank        = useTrackerStore((s) => s.state.player?.masteryRank ?? null);
     const nodeCompletedMap   = useTrackerStore((s) => s.state.missions?.nodeCompleted ?? EMPTY_COMPLETED_MAP);
+    const steelPathNodeCompleted = useTrackerStore((s) => s.state.missions?.steelPathNodeCompleted ?? EMPTY_COMPLETED_MAP);
     const inventoryCounts    = useTrackerStore((s) => s.state.inventory.counts ?? EMPTY_INVENTORY_COUNTS);
     const railjackIntrinsics = useTrackerStore((s) => s.state.intrinsics?.railjack ?? EMPTY_INTRINSICS);
+    const profileIntrinsics  = useTrackerStore((s) => s.state.intrinsics?.duviri ?? EMPTY_INTRINSICS);
+    const masteredItems      = useTrackerStore((s) => s.state.mastery?.mastered ?? EMPTY_COMPLETED_MAP);
+    const accountObservations = useTrackerStore((s) => s.state.accountObservations);
 
     const [search, setSearch]             = useState("");
     const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
     const [collapsed, setCollapsed]       = useState<Record<string, boolean>>({});
 
     const mergedMap = useMemo(
-        () => deriveCompletedMap(completedMap, syndicates, masteryRank, nodeCompletedMap, railjackIntrinsics, inventoryCounts),
-        [completedMap, syndicates, masteryRank, nodeCompletedMap, railjackIntrinsics, inventoryCounts],
+        () => deriveCompletedMap(
+            completedMap,
+            syndicates,
+            masteryRank,
+            nodeCompletedMap,
+            railjackIntrinsics,
+            inventoryCounts,
+            accountObservations,
+            steelPathNodeCompleted,
+            profileIntrinsics,
+            masteredItems,
+        ),
+        [completedMap, syndicates, masteryRank, nodeCompletedMap, steelPathNodeCompleted, railjackIntrinsics, inventoryCounts, accountObservations, profileIntrinsics, masteredItems],
     );
 
     const evalContext = useMemo(
@@ -267,6 +282,7 @@ export default function Prerequisites() {
                                     const st          = statusById[d.id] ?? { completed: false, isUnlocked: false, missingPrereqs: [], missingAnyPrerequisites: [], missingConditions: [] };
                                     const locked      = !st.isUnlocked;
                                     const autoTracked = isAutoTrackedPrereq(d.id);
+                                    const fromProfile = mergedMap[d.id] === true && completedMap[d.id] !== true && !autoTracked;
                                     const missingConditionLabels = st.missingConditions.map((cond) =>
                                         describePrereqCondition(cond, (id) => labelFor(id)),
                                     );
@@ -355,6 +371,9 @@ export default function Prerequisites() {
 
                                                         {autoTracked && !st.completed && (
                                                             <span className="text-[10px] text-sky-500">auto</span>
+                                                        )}
+                                                        {fromProfile && (
+                                                            <span className="text-[10px] text-sky-400">From profile</span>
                                                         )}
 
                                                         {locked && !st.completed && (

@@ -7,6 +7,7 @@ import ALL_RAW from "../../external/warframe-items/raw/Arcanes.json";
 import MOD_LOCATIONS_RAW from "../../external/warframe-drop-data/raw/modLocations.json";
 import { WorkspaceFilterGroup, WorkspacePillButton } from "../components/workspace/WorkspaceChrome";
 import {
+  arcaneCopiesForRank,
   getHighestOwnedArcaneRank,
   getHighestOwnedArcaneRankWithFallback,
   hasOwnedArcane,
@@ -741,8 +742,11 @@ function ArcaneDetail({ entry, onClose }: { entry: ModEntry; onClose: () => void
     ? arcaneRankCounts[entry.path]
     : highestOwnedRank !== null && totalOwned > 0 ? { [String(highestOwnedRank)]: totalOwned } : {};
   const exactOwnedCopies = formatArcaneRankCounts(editableRankCounts, unknownRankCopies);
-  const r0EquivalentOwned = Object.entries(editableRankCounts).reduce((sum, [rank, count]) => sum + (Number(rank) + 1) * Math.max(0, Math.floor(Number(count) || 0)), unknownRankCopies);
-  const r0CopiesToMax = ((maxRank + 1) * (maxRank + 2)) / 2;
+  const r0EquivalentOwned = Object.entries(editableRankCounts).reduce(
+    (sum, [rank, count]) => sum + arcaneCopiesForRank(Number(rank)) * Math.max(0, Math.floor(Number(count) || 0)),
+    unknownRankCopies,
+  );
+  const r0CopiesToMax = arcaneCopiesForRank(maxRank);
   const r0CopiesRemaining = Math.max(0, r0CopiesToMax - r0EquivalentOwned);
   const upgrades = (data?.Upgrades ?? []).concat(data?.ExtraUpgrades ?? []);
   const allEntry = ALL_ARCANES_BY_PATH[entry.path] ?? ALL_ARCANES_BY_NAME[entry.name];

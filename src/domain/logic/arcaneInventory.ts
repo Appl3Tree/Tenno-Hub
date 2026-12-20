@@ -6,6 +6,11 @@ function toSafeInt(value: unknown): number {
     return Math.max(0, Math.floor(numeric));
 }
 
+export function arcaneCopiesForRank(rank: number): number {
+    const r = toSafeInt(rank);
+    return ((r + 1) * (r + 2)) / 2;
+}
+
 export function getHighestOwnedArcaneRank(rankMap: ArcaneRankMap | null | undefined): number | null {
     if (!rankMap || typeof rankMap !== "object") return null;
 

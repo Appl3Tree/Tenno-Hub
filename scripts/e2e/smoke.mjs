@@ -406,8 +406,79 @@ async function run() {
       return { connected: browser.isConnected() };
     });
 
+    const stubWorldStateEndpoint = async (context) => {
+      if (envBaseUrl) return;
+      const nowIso = new Date().toISOString();
+      const expiryIso = new Date(Date.now() + 4 * 3_600_000).toISOString();
+      const mockWorldState = {
+        timestamp: nowIso,
+        cetusCycle: { state: "day", expiry: expiryIso, timeLeft: "4h", isDay: true },
+        vallisCycle: { state: "warm", expiry: expiryIso, timeLeft: "4h", isWarm: true },
+        cambionCycle: { state: "fass", expiry: expiryIso, timeLeft: "4h" },
+        earthCycle: { state: "day", expiry: expiryIso, timeLeft: "4h", isDay: true },
+        sortie: {
+          boss: "General Sargas Ruk",
+          faction: "Grineer",
+          activation: nowIso,
+          expiry: expiryIso,
+          expired: false,
+          variants: [
+            { missionType: "Exterminate", modifier: "Augmented Enemy Armor", modifierDescription: "", node: "E Prime (Earth)" },
+          ],
+        },
+        fissures: [
+          {
+            id: "smoke-fissure-1",
+            node: "Lith (Earth)",
+            nodeKey: "SolNode16",
+            missionType: "Defense",
+            enemy: "Grineer",
+            tier: "Lith",
+            tierNum: 1,
+            activation: nowIso,
+            expiry: expiryIso,
+            isStorm: false,
+            isHard: false,
+            expired: false,
+          },
+        ],
+        syndicateMissions: [
+          {
+            id: "smoke-ostron",
+            syndicate: "Ostrons",
+            activation: nowIso,
+            expiry: expiryIso,
+            nodes: [],
+            jobs: [
+              { id: "job-1", type: "Capture the Grineer Commander", enemyLevels: [5, 15], standingStages: [500, 1000], rewardPool: ["Aya", "Gara Chassis Blueprint"] },
+            ],
+          },
+        ],
+        alerts: [],
+        events: [],
+        invasions: [],
+        archimedeas: [],
+        dailyDeals: [],
+        globalUpgrades: [],
+        news: [],
+        kuva: [],
+        persistentEnemies: [],
+        flashSales: [],
+        conclaveChallenges: [],
+      };
+      await context.route("https://api.warframestat.us/pc*", async (route) => {
+        await route.fulfill({
+          status: 200,
+          contentType: "application/json",
+          headers: { "access-control-allow-origin": "*" },
+          body: JSON.stringify(mockWorldState),
+        });
+      });
+    };
+
     // ── Desktop 1440x900 Walk ───────────────────────────────────────────────
     const desktopCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    await stubWorldStateEndpoint(desktopCtx);
     const page = await desktopCtx.newPage();
     page.setDefaultTimeout(DEFAULT_TIMEOUT_MS);
     attachNetworkAndErrorListeners(page, localOrigin);
@@ -443,6 +514,13 @@ async function run() {
       await recordCheck(`desktop.route.${item.route.toLowerCase().replace(/\s+/g, "_")}`, async () => {
         await navigateDesktop(page, item.mode, item.route);
         const metrics = await assertPageHealthy(page, item.heading);
+        if (item.route === "World State" && !envBaseUrl) {
+          await page.waitForFunction(
+            () => /Sargas Ruk|Plains of Eidolon|Cetus/i.test(document.querySelector("main")?.innerText ?? ""),
+            undefined,
+            { timeout: 5_000 },
+          );
+        }
         if (item.route === "Settings") {
           const spoilerToggle = page.getByLabel(/Spoiler protection/i);
           await spoilerToggle.waitFor({ state: "visible", timeout: 5_000 });
@@ -780,7 +858,7 @@ async function run() {
         }
 
         // Verify Done toggle inside Urgent Rewards section
-        const doneBtn = popover.getByRole("button", { name: /Mark invasion done/i }).first();
+        const doneBtn = popover.getByRole("button", { name: /^Mark (?:invasion|alert) done:/i }).first();
         await doneBtn.click();
         await bellPage.waitForFunction(
           () => document.querySelector('#world-events-popover button[aria-pressed="true"]') !== null,
@@ -811,6 +889,7 @@ async function run() {
 
     // ── Mobile 390x844 Check ────────────────────────────────────────────────
     const mobileCtx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await stubWorldStateEndpoint(mobileCtx);
     const mobilePage = await mobileCtx.newPage();
     mobilePage.setDefaultTimeout(DEFAULT_TIMEOUT_MS);
     attachNetworkAndErrorListeners(mobilePage, localOrigin);

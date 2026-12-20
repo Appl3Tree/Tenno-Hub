@@ -24,13 +24,32 @@ export type FarmRightNowInput = {
     maxResults?: number;
 };
 
-export type FarmRightNowWorldState = Partial<Omit<WorldStateData, "fissures" | "invasions" | "syndicateMissions">> & {
+export type FarmRightNowWorldState = Partial<Omit<
+    WorldStateData,
+    "fissures" | "invasions" | "syndicateMissions" | "alerts" | "sortie" | "arbitration" | "duviriCycle" | "voidTrader" | "vaultTrader"
+>> & {
     fissures?: ReadonlyArray<Partial<Fissure>>;
     invasions?: ReadonlyArray<Partial<Invasion>>;
     syndicateMissions?: ReadonlyArray<Partial<SyndicateMissionBoard>>;
+    alerts?: ReadonlyArray<Partial<WorldStateData["alerts"][number]>>;
+    sortie?: Partial<NonNullable<WorldStateData["sortie"]>> | null;
+    arbitration?: Partial<NonNullable<WorldStateData["arbitration"]>> | null;
+    duviriCycle?: Partial<NonNullable<WorldStateData["duviriCycle"]>> | null;
+    voidTrader?: Partial<NonNullable<WorldStateData["voidTrader"]>> | null;
+    vaultTrader?: Partial<NonNullable<WorldStateData["vaultTrader"]>> | null;
 };
 
-export type FarmRightNowMatchKind = "fissure" | "invasion" | "bounty" | "cycle";
+export type FarmRightNowMatchKind =
+    | "fissure"
+    | "invasion"
+    | "bounty"
+    | "cycle"
+    | "sortie"
+    | "alert"
+    | "arbitration"
+    | "circuit"
+    | "baro"
+    | "varzia";
 
 export type FarmRightNowMatch = {
     id: string;
@@ -253,6 +272,122 @@ export function buildFarmRightNowMatches(input: FarmRightNowInput): FarmRightNow
         const match = boardMatches(board, names, now);
         if (match) matches.push(match);
     }
-    return matches.sort((a, b) => b.score - a.score || (b.timeRemainingMs ?? 0) - (a.timeRemainingMs ?? 0) || a.title.localeCompare(b.title))
+
+    if (data.sortie && active(data.sortie, now)) {
+        const sortie = data.sortie;
+        matches.push({
+            id: `sortie:${sortie.boss ?? "daily"}`,
+            kind: "sortie",
+            title: sortie.boss ? `Sortie: ${sortie.boss}` : "Daily Sortie",
+            badge: ["Sortie", sortie.faction].filter(Boolean).join(" · "),
+            why: "Daily Sortie — Ayatan, Riven, Forma & Endo",
+            timeRemainingMs: remainingMs(sortie.expiry, now),
+            worldStateAnchor: sortie.boss ?? "sortie",
+            score: 62,
+        });
+    }
+
+    for (const alert of data.alerts ?? []) {
+        if (!active(alert, now)) continue;
+        const rewards = rewardStrings(alert.reward);
+        const goalReward = rewards.find((reward) => matchesGoal(reward, names));
+        const universal = rewards.find((reward) => UNIVERSAL_REWARD.test(reward));
+        const reward = goalReward ?? universal ?? rewards[0];
+        if (!reward) continue;
+        const node = alert.node;
+        matches.push({
+            id: `alert:${alert.id ?? node ?? reward}`,
+            kind: "alert",
+            title: node || "Active Alert",
+            badge: ["Alert", alert.missionType].filter(Boolean).join(" · "),
+            why: `Drops ${reward}`,
+            timeRemainingMs: remainingMs(alert.expiry, now),
+            node,
+            missionType: alert.missionType,
+            worldStateAnchor: alert.id ?? node ?? "alert",
+            starChartNodeId: node ? starChartId(node) : undefined,
+            score: goalReward ? 76 : universal ? 64 : 50,
+        });
+    }
+
+    if (data.arbitration && active(data.arbitration, now)) {
+        const arb = data.arbitration;
+        const arbGoal = names.some((n) => n.includes("vitus") || n.includes("galvanized") || n.includes("adaptation") || n.includes("rolling guard"));
+        matches.push({
+            id: `arbitration:${arb.node ?? arb.type ?? "active"}`,
+            kind: "arbitration",
+            title: arb.node || "Arbitration",
+            badge: ["Arbitration", arb.type].filter(Boolean).join(" · "),
+            why: `Vitus Essence & Galvanized Mods${arb.enemy ? ` (${arb.enemy})` : ""}`,
+            timeRemainingMs: remainingMs(arb.expiry, now),
+            node: arb.node,
+            missionType: arb.type,
+            worldStateAnchor: arb.node ?? "arbitration",
+            starChartNodeId: arb.node ? starChartId(arb.node) : undefined,
+            score: arbGoal ? 74 : 60,
+        });
+    }
+
+    if (data.duviriCycle && active(data.duviriCycle, now)) {
+        const duviri = data.duviriCycle;
+        for (const group of duviri.choices ?? []) {
+            const isSteelPath = group.category === "hard";
+            const matchedChoice = (group.choices ?? []).find((choice) => matchesGoal(String(choice), names));
+            if (matchedChoice || (group.choices?.length ?? 0) > 0) {
+                matches.push({
+                    id: `circuit:${group.category ?? "normal"}`,
+                    kind: "circuit",
+                    title: isSteelPath ? "Steel Path Circuit (Incarnon)" : "Normal Circuit (Warframes)",
+                    badge: ["Duviri Circuit", duviri.state].filter(Boolean).join(" · "),
+                        why: matchedChoice
+                            ? `Weekly pool includes ${String(matchedChoice)}`
+                        : `Weekly pool: ${(group.choices ?? []).slice(0, 3).join(", ")}`,
+                    timeRemainingMs: remainingMs(duviri.expiry, now),
+                    isHard: isSteelPath,
+                    worldStateAnchor: `circuit-${group.category ?? "normal"}`,
+                    score: matchedChoice ? 78 : 48,
+                });
+            }
+        }
+    }
+
+    if (data.voidTrader && data.voidTrader.active && active(data.voidTrader, now)) {
+        const baro = data.voidTrader;
+        const matchedItem = (baro.inventory ?? []).find((entry) => matchesGoal(entry.item ?? "", names))?.item;
+        matches.push({
+            id: `baro:${baro.location ?? "active"}`,
+            kind: "baro",
+            title: `Baro Ki'Teer · ${baro.location || "Relay"}`,
+            badge: "Void Trader",
+            why: matchedItem ? `Sells ${matchedItem}` : `Active at ${baro.location || "Relay"} (${baro.inventory?.length ?? 0} items)`,
+            timeRemainingMs: remainingMs(baro.expiry, now),
+            worldStateAnchor: baro.location ?? "baro",
+            score: matchedItem ? 78 : 56,
+        });
+    }
+
+    if (data.vaultTrader && data.vaultTrader.active && active(data.vaultTrader, now)) {
+        const varzia = data.vaultTrader;
+        const matchedItem = (varzia.inventory ?? []).find((entry) => matchesGoal(entry.item ?? "", names))?.item;
+        matches.push({
+            id: `varzia:${varzia.location ?? "active"}`,
+            kind: "varzia",
+            title: "Varzia · Prime Resurgence",
+            badge: "Prime Resurgence",
+            why: matchedItem ? `Offers ${matchedItem}` : "Active Prime Resurgence rotation",
+            timeRemainingMs: remainingMs(varzia.expiry, now),
+            worldStateAnchor: varzia.location ?? "varzia",
+            score: matchedItem ? 78 : 54,
+        });
+    }
+
+    const deduped = new Map<string, FarmRightNowMatch>();
+    for (const match of matches) {
+        const existing = deduped.get(match.id);
+        if (!existing || match.score > existing.score) deduped.set(match.id, match);
+    }
+
+    return [...deduped.values()]
+        .sort((a, b) => b.score - a.score || (b.timeRemainingMs ?? 0) - (a.timeRemainingMs ?? 0) || a.title.localeCompare(b.title))
         .slice(0, Math.max(0, input.maxResults ?? 3));
 }

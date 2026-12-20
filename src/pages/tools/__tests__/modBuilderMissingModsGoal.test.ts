@@ -28,7 +28,7 @@ describe("getMissingModsGoalEntries", () => {
             arcane: primaryMerciless,
             inventory: {
                 counts: { [`mods:${ownedMod.uniqueName}`]: 1 },
-                modRanks: { [rankedOnlyMod.uniqueName]: 0 },
+                modRanks: { [rankedOnlyMod.uniqueName]: 5 },
                 arcaneRanks: {},
             },
             goals: [
@@ -60,5 +60,23 @@ describe("getMissingModsGoalEntries", () => {
         });
 
         expect(result).toEqual([]);
+    });
+
+    it("treats zero-rank mod entries with zero owned copies as missing", () => {
+        const zeroRankMod = mod("/Lotus/Upgrades/Mods/Rifle/HammerShot", "Hammer Shot");
+
+        const result = getMissingModsGoalEntries({
+            slots: [zeroRankMod],
+            inventory: {
+                counts: {},
+                modRanks: { [zeroRankMod.uniqueName]: 0 },
+                arcaneRanks: {},
+            },
+            goals: [],
+        });
+
+        expect(result).toEqual([
+            { catalogId: `mods:${zeroRankMod.uniqueName}`, name: "Hammer Shot", kind: "mod" },
+        ]);
     });
 });

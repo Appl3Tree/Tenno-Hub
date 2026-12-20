@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
+import { getAllRelics } from "../../catalog/relicCatalog";
 import {
     calculateRelicEfficiency,
     compareDucatValue,
     expectedDucatsPerRelic,
+    getVoidTraceCapacity,
     recommendRefinement,
     squadHitProbability,
 } from "../relicEfficiency";
@@ -46,5 +48,21 @@ describe("relic efficiency", () => {
         const intact = 0.2533 * 25 + 0.11 * 45 + 0.02 * 100 + 0.2533 * 15 + 0.2533 * 15;
         expect(expectedDucatsPerRelic(rewards, "Intact")).toBeCloseTo(intact, 10);
         expect(compareDucatValue(rewards).best).toBe("Radiant");
+    });
+
+    it("defaults Void Trace capacity to 100 (MR 0) when MR is unset and scales by 50 per MR", () => {
+        expect(getVoidTraceCapacity(undefined)).toEqual({ capacity: 100, isDefaultMr0: true });
+        expect(getVoidTraceCapacity(null)).toEqual({ capacity: 100, isDefaultMr0: true });
+        expect(getVoidTraceCapacity(0)).toEqual({ capacity: 100, isDefaultMr0: false });
+        expect(getVoidTraceCapacity(30)).toEqual({ capacity: 1600, isDefaultMr0: false });
+    });
+
+    it("computes real relic Ducat efficiency across refinement tiers from catalog tables", () => {
+        const relic = getAllRelics().find((entry) => entry.rewards.length === 6);
+        expect(relic).toBeDefined();
+        const rewards = relic!.rewards.map((r) => ({ rarity: r.rarity, itemName: r.itemName }));
+        const comparison = compareDucatValue(rewards);
+        expect(comparison.intact).toBeGreaterThan(0);
+        expect(comparison.radiant).toBeGreaterThan(comparison.intact);
     });
 });

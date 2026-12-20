@@ -28,13 +28,15 @@ function getMissionType(groupKey: string): string | undefined {
     return _missionTypeByGroupKey.get(groupKey);
 }
 
-const TIER_ORDER = ["Lith", "Meso", "Neo", "Axi"] as const;
+const TIER_ORDER = ["Lith", "Meso", "Neo", "Axi", "Requiem", "Omnia"] as const;
 
 const TIER_COLOR: Record<string, string> = {
-    Lith: "text-blue-300  border-blue-700/50  bg-blue-950/30",
-    Meso: "text-green-300 border-green-700/50 bg-green-950/30",
-    Neo:  "text-purple-300 border-purple-700/50 bg-purple-950/30",
-    Axi:  "text-amber-300 border-amber-700/50 bg-amber-950/30",
+    Lith:    "text-blue-300   border-blue-700/50   bg-blue-950/30",
+    Meso:    "text-green-300  border-green-700/50  bg-green-950/30",
+    Neo:     "text-purple-300 border-purple-700/50 bg-purple-950/30",
+    Axi:     "text-amber-300  border-amber-700/50  bg-amber-950/30",
+    Requiem: "text-rose-300   border-rose-700/50   bg-rose-950/30",
+    Omnia:   "text-cyan-300   border-cyan-700/50   bg-cyan-950/30",
 };
 
 type FarmingMode = "max-drops" | "coverage" | "total-chance";
@@ -224,7 +226,7 @@ function TierLabel({ tier }: { tier: string }) {
     const colorCls = TIER_COLOR[tier]?.split(" ")[0] ?? "text-[color:var(--wf-text-muted)]";
     return (
         <div className={`text-[10px] font-bold uppercase tracking-widest mb-1.5 ${colorCls}`}>
-            {tier}
+            {tier === "Omnia" ? "Omnia (Any-Era Void Fissure)" : tier}
         </div>
     );
 }
@@ -402,7 +404,7 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys }: RelicFar
         return allRelics.filter((r) => {
             const avail = availabilityByKey.get(r.key) ?? "vaulted";
             if (!showVaulted && (avail === "vaulted" || avail === "retired")) return false;
-            if (tierFilter !== "all" && r.tier.toLowerCase() !== tierFilter) return false;
+            if (tierFilter !== "all" && tierFilter !== "omnia" && r.tier.toLowerCase() !== tierFilter) return false;
             if (!q) return true;
             if (r.displayName.toLowerCase().includes(q)) return true;
             return r.rewards.some((rw) => rw.itemName.toLowerCase().includes(q));
@@ -583,10 +585,11 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys }: RelicFar
 
                 {/* Tier filter + vault toggle */}
                 <div className="flex flex-wrap gap-1.5 items-center">
-                    {(["all", "lith", "meso", "neo", "axi"] as const).map((t) => (
+                    {(["all", "lith", "meso", "neo", "axi", "requiem", "omnia"] as const).map((t) => (
                         <button
                             key={t}
                             onClick={() => setTierFilter(t)}
+                            title={t === "omnia" ? "Omnia Void Fissure (any era)" : undefined}
                             className={[
                                 "rounded-full px-2.5 py-0.5 text-[11px] border transition-colors capitalize",
                                 tierFilter === t
@@ -594,7 +597,7 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys }: RelicFar
                                     : "bg-slate-950/40 text-[color:var(--wf-text)] border-slate-700 hover:bg-slate-900",
                             ].join(" ")}
                         >
-                            {t === "all" ? "All" : t.charAt(0).toUpperCase() + t.slice(1)}
+                            {t === "all" ? "All" : t === "omnia" ? "Omnia (Any-Era)" : t.charAt(0).toUpperCase() + t.slice(1)}
                         </button>
                     ))}
                     <button
@@ -609,6 +612,11 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys }: RelicFar
                         {showVaulted ? "Hide vaulted" : "Show vaulted"}
                     </button>
                 </div>
+                {tierFilter === "omnia" && (
+                    <div className="rounded-lg border border-cyan-700/40 bg-cyan-950/25 px-2.5 py-1.5 text-[11px] text-cyan-200">
+                        Omnia Void Fissures accept relics from any era (Lith, Meso, Neo, Axi, Requiem).
+                    </div>
+                )}
 
                 {/* Relic checklist */}
                 <div

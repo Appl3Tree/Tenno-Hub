@@ -32,6 +32,9 @@ export type ProfileImportResult = {
     /** Star chart node IDs derived from completed mission tags (normal mode only). */
     completedNodeIds: string[];
 
+    /** Star chart node IDs derived from completed Steel Path mission tags (tier === 1). */
+    completedSteelPathNodeIds: string[];
+
     challenges?: {
         progress: Record<string, number>;
         completed: Record<string, boolean>;
@@ -476,6 +479,57 @@ const SOL_NODE_TO_NODE_ID: Record<string, string> = {
     "SettlementNode15": "node:mr/phobos/sharpless",
     "SettlementNode19": "node:mr/phobos/zeugma",
     "SettlementNode20": "node:mr/phobos/opik",
+    // Railjack Proxima CrewBattleNode5xx tags
+    "CrewBattleNode501": "node:mr/saturn/mordo-cluster",
+    "CrewBattleNode502": "node:mr/earth/sover-strait",
+    "CrewBattleNode503": "node:mr/venus/bifrost-echo",
+    "CrewBattleNode504": "node:mr/neptune/arva-vector",
+    "CrewBattleNode505": "node:mr/veil/ruse-war-field",
+    "CrewBattleNode509": "node:mr/earth/iota-temple",
+    "CrewBattleNode510": "node:mr/veil/gian-point",
+    "CrewBattleNode511": "node:mr/venus/beacon-shield-ring",
+    "CrewBattleNode512": "node:mr/venus/orvin-haarc",
+    "CrewBattleNode513": "node:mr/venus/vesper-strait",
+    "CrewBattleNode514": "node:mr/venus/falling-glory",
+    "CrewBattleNode515": "node:mr/venus/luckless-expanse",
+    "CrewBattleNode516": "node:mr/neptune/nu-gua-mines",
+    "CrewBattleNode518": "node:mr/earth/ogal-cluster",
+    "CrewBattleNode519": "node:mr/earth/korms-belt",
+    "CrewBattleNode521": "node:mr/neptune/enkidu-ice-drifts",
+    "CrewBattleNode522": "node:mr/earth/bendar-cluster",
+    "CrewBattleNode523": "node:mr/neptune/mammons-prospect",
+    "CrewBattleNode524": "node:mr/neptune/sovereign-grasp",
+    "CrewBattleNode525": "node:mr/neptune/brom-cluster",
+    "CrewBattleNode526": "node:mr/pluto/khufu-envoy",
+    "CrewBattleNode527": "node:mr/pluto/seven-sirens",
+    "CrewBattleNode528": "node:mr/pluto/obol-crossing",
+    "CrewBattleNode529": "node:mr/pluto/profit-margin",
+    "CrewBattleNode530": "node:mr/saturn/kasios-rest",
+    "CrewBattleNode531": "node:mr/pluto/fentons-field",
+    "CrewBattleNode533": "node:mr/saturn/nodo-gap",
+    "CrewBattleNode534": "node:mr/saturn/lupal-pass",
+    "CrewBattleNode535": "node:mr/saturn/vand-cluster",
+    "CrewBattleNode536": "node:mr/pluto/peregrine-axis",
+    "CrewBattleNode538": "node:mr/veil/calabash",
+    "CrewBattleNode539": "node:mr/veil/numina",
+    "CrewBattleNode540": "node:mr/veil/arc-silver",
+    "CrewBattleNode541": "node:mr/veil/erato",
+    "CrewBattleNode542": "node:mr/veil/lu-yan",
+    "CrewBattleNode543": "node:mr/veil/sabmir-cloud",
+    "CrewBattleNode550": "node:mr/veil/nsu-grid",
+    "CrewBattleNode551": "node:mr/veil/galanens-grave",
+    "CrewBattleNode552": "node:mr/veil/rya",
+    "CrewBattleNode553": "node:mr/veil/flexa",
+    "CrewBattleNode554": "node:mr/veil/h-2-cloud",
+    "CrewBattleNode555": "node:mr/veil/r-9-cloud",
+    // Hubs
+    "CetusHub4": "node:hub/earth/cetus",
+    "ZarimanHub": "node:hub/zariman/chrysalith",
+    "SolarisUnitedHub1": "node:hub/venus/fortuna",
+    "DeimosHub": "node:hub/deimos/necralisk",
+    "EntratiLabHub": "node:hub/hollvania/sanctum-anatomica",
+    "1999Hub": "node:hub/hollvania/sanctum-anatomica",
+    "NokkoColony": "node:hub/hollvania/sanctum-anatomica",
 };
 
 export function missionTagToNodeId(tag: string): string | null {
@@ -589,6 +643,7 @@ export function parseProfileViewingData(inputText: string): ProfileImportResult 
     // Missions: root.Missions: [{ Tag, Completes }]
     const completesByTag: Record<string, number> = {};
     const completedNodeIds: string[] = [];
+    const completedSteelPathNodeIds: string[] = [];
     if (Array.isArray(root?.Missions)) {
         for (const m of root.Missions) {
             if (!isObject(m)) continue;
@@ -603,10 +658,15 @@ export function parseProfileViewingData(inputText: string): ProfileImportResult 
             //   /Lotus/Missions/SolarMap/<Planet>/<Node>    → normal mission
             //   /Lotus/Missions/Railjack/<Region>/<Node>   → Railjack Proxima
             // Target node ID format: node:mr/<planet-or-region>/<node>
-            // Explicit tiers have unverified mode semantics. Retain them in observations.
-            if (completes > 0 && m.Tier === undefined) {
+            if (completes > 0) {
                 const nodeId = missionTagToNodeId(tag);
-                if (nodeId) completedNodeIds.push(nodeId);
+                if (nodeId) {
+                    if (m.Tier === 1) {
+                        completedSteelPathNodeIds.push(nodeId);
+                    } else if (m.Tier === undefined || m.Tier === 0) {
+                        completedNodeIds.push(nodeId);
+                    }
+                }
             }
         }
     }
@@ -697,6 +757,7 @@ export function parseProfileViewingData(inputText: string): ProfileImportResult 
             completesByTag
         },
         completedNodeIds,
+        completedSteelPathNodeIds,
         challenges: challengesResult,
         intrinsics: intrinsicsResult,
         modCounts: modCountsResult,
@@ -776,6 +837,15 @@ export function parseWarframeStatApiProfile(json: unknown): ProfileImportResult 
     if (typeof json.guildName === "string" && json.guildName) {
         clan.name = json.guildName;
     }
+    if (typeof json.guildTier === "number" && Number.isFinite(json.guildTier)) {
+        clan.tier = clampInt(json.guildTier, 0);
+    }
+    if (typeof json.guildClass === "number" && Number.isFinite(json.guildClass)) {
+        clan.clanClass = clampInt(json.guildClass, 0);
+    }
+    if (typeof json.guildXp === "number" && Number.isFinite(json.guildXp)) {
+        clan.xp = clampInt(json.guildXp, 0);
+    }
 
     // ── XP / Mastery ────────────────────────────────────────────────────────
     const xpByItem: Record<string, number> = {};
@@ -802,15 +872,25 @@ export function parseWarframeStatApiProfile(json: unknown): ProfileImportResult 
     // ── Missions / Star Chart ───────────────────────────────────────────────
     const completesByTag: Record<string, number> = {};
     const completedNodeIds: string[] = [];
+    const completedSteelPathNodeIds: string[] = [];
     if (Array.isArray(json.missions)) {
         for (const m of json.missions) {
             if (!isObject(m)) continue;
             const nodeKey = typeof m.nodeKey === "string" ? m.nodeKey : "";
             if (!nodeKey) continue;
-            // Each entry in the array represents a completed mission.
-            completesByTag[nodeKey] = 1;
+            const completes = typeof m.completes === "number" && Number.isSafeInteger(m.completes) && m.completes >= 0
+                ? m.completes
+                : 1;
+            completesByTag[nodeKey] = completes;
+            const isCompleted = typeof m.completes === "number" ? m.completes > 0 : true;
+            if (!isCompleted) continue;
             const nodeId = missionTagToNodeId(nodeKey);
-            if (nodeId) completedNodeIds.push(nodeId);
+            if (!nodeId) continue;
+            if (m.tier === 1) {
+                completedSteelPathNodeIds.push(nodeId);
+            } else if (m.tier === undefined || m.tier === 0) {
+                completedNodeIds.push(nodeId);
+            }
         }
     }
 
@@ -868,6 +948,7 @@ export function parseWarframeStatApiProfile(json: unknown): ProfileImportResult 
         mastery,
         missions: { completesByTag },
         completedNodeIds,
+        completedSteelPathNodeIds,
         challenges: challengesResult,
         intrinsics: intrinsicsResult,
         completedResetTaskIds,
