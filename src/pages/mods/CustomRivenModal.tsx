@@ -294,17 +294,33 @@ function CustomRivenModalInner({
   const selectedPolarity = POLARITIES.find((entry) => entry.key === polarity) ?? null;
   const selectedPolarityIcon = selectedPolarity ? polImg(selectedPolarity.ap) : null;
 
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [onClose]);
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative w-full max-w-5xl rounded-2xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] shadow-[var(--wf-shadow-overlay)]">
-        <div className="border-b border-yellow-800/30 bg-yellow-950/10 px-4 py-3">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
+      <div className="wf-modal-backdrop absolute inset-0 backdrop-blur-sm" aria-hidden="true" onClick={onClose} />
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={initial ? "Edit Riven" : "Add Riven"}
+        className="wf-dialog relative max-h-[92dvh] w-full max-w-5xl overflow-y-auto rounded-2xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] shadow-[var(--wf-shadow-overlay)]"
+      >
+        <div className="border-b border-[color:var(--wf-warning)]/30 bg-[color:var(--wf-warning-soft)] px-4 py-3">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <div className="text-[10px] uppercase tracking-[0.22em] text-yellow-400/70">Owned Riven</div>
+              <div className="text-[10px] uppercase tracking-[0.22em] text-[color:var(--wf-warning)]">Owned Riven</div>
               <div className="mt-1 text-lg font-semibold text-[color:var(--wf-text-strong)]">{initial ? "Edit Riven" : "Add Riven"}</div>
             </div>
-            <button onClick={onClose} className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-2 py-1 text-xs text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]">Close</button>
+            <button type="button" onClick={onClose} className="min-h-10 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-xs text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]">Close</button>
           </div>
         </div>
         <div className="space-y-4 px-4 py-4">
@@ -334,8 +350,8 @@ function CustomRivenModalInner({
                           className={[
                             "flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors",
                             weapon.uniqueName === weaponUniqueName
-                              ? "bg-cyan-950/40 text-cyan-200"
-                              : "text-[color:var(--wf-text)] hover:bg-slate-900",
+                              ? "bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                              : "text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]",
                           ].join(" ")}
                         >
                           <span className="truncate">{weapon.name}</span>
@@ -369,7 +385,7 @@ function CustomRivenModalInner({
                   type="button"
                   onClick={() => setCustomName(null)}
                   disabled={!generatedName}
-                  className="shrink-0 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-[11px] text-[color:var(--wf-text)] hover:text-[color:var(--wf-text-strong)] disabled:opacity-40"
+                  className="shrink-0 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-2 text-[11px] text-[color:var(--wf-text)] hover:text-[color:var(--wf-text-strong)] disabled:opacity-40"
                 >
                   Generate
                 </button>
@@ -386,7 +402,7 @@ function CustomRivenModalInner({
               <label className="mb-1 block text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Stats</label>
               <div className="space-y-2">
                 {stats.map((stat, index) => (
-                  <div key={index} className="grid grid-cols-[minmax(0,1.2fr)_minmax(0,190px)_40px] gap-3">
+                  <div key={index} className="grid grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,190px)_40px] sm:gap-3">
                     <div ref={(node) => { statPickerRefs.current[index] = node; }} className="relative">
                       <input
                         type="text"
@@ -397,7 +413,7 @@ function CustomRivenModalInner({
                         }}
                         onFocus={() => setOpenStatPickerIndex(index)}
                         placeholder="Search stat..."
-                        className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)]"
+                        className="w-full rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-2 text-xs text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)]"
                       />
                       {openStatPickerIndex === index && (
                         <div className="wf-popover absolute z-10 mt-2 max-h-60 w-full overflow-y-auto rounded-xl border p-1">
@@ -415,7 +431,7 @@ function CustomRivenModalInner({
                                 }}
                                 className={[
                                   "flex w-full items-center rounded-lg px-3 py-2 text-left text-xs transition-colors",
-                                  stat.stat === definition.key ? "bg-cyan-950/40 text-cyan-200" : "text-[color:var(--wf-text)] hover:bg-slate-900",
+                                  stat.stat === definition.key ? "bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]" : "text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]",
                                 ].join(" ")}
                               >
                                 {definition.label}
@@ -435,13 +451,13 @@ function CustomRivenModalInner({
                       return (
                         <div className="flex gap-2">
                           {showSignToggle && (
-                            <div className="grid grid-cols-2 overflow-hidden rounded-lg border border-slate-700 bg-slate-900">
+                            <div className="grid grid-cols-2 overflow-hidden rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)]">
                               <button
                                 type="button"
                                 onClick={() => updateStatSign(index, 1)}
                                 className={[
                                   "px-2 py-2 text-xs transition-colors",
-                                  !isNegative ? "bg-cyan-950/40 text-cyan-200" : "text-[color:var(--wf-text-muted)] hover:bg-slate-800 hover:text-[color:var(--wf-text-strong)]",
+                                  !isNegative ? "bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]" : "text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]",
                                 ].join(" ")}
                                 aria-label="Positive stat"
                               >
@@ -451,8 +467,8 @@ function CustomRivenModalInner({
                                 type="button"
                                 onClick={() => updateStatSign(index, -1)}
                                 className={[
-                                  "border-l border-slate-700 px-2 py-2 text-xs transition-colors",
-                                  isNegative ? "bg-cyan-950/40 text-cyan-200" : "text-[color:var(--wf-text-muted)] hover:bg-slate-800 hover:text-[color:var(--wf-text-strong)]",
+                                  "border-l border-[color:var(--wf-border-subtle)] px-2 py-2 text-xs transition-colors",
+                                  isNegative ? "bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]" : "text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]",
                                 ].join(" ")}
                                 aria-label="Negative stat"
                               >
@@ -470,15 +486,16 @@ function CustomRivenModalInner({
                                 value: showSignToggle ? numericValue * sign : numericValue,
                               });
                             }}
-                            className="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-right text-[color:var(--wf-text-strong)]"
+                            className="min-w-0 flex-1 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-2 text-xs text-right text-[color:var(--wf-text-strong)]"
                           />
                         </div>
                       );
                     })()}
                     <button
+                      type="button"
                       onClick={() => removeStat(index)}
                       disabled={stats.length <= 1}
-                      className="rounded-lg border border-slate-700 bg-slate-900 text-[color:var(--wf-text-muted)] hover:text-red-300 disabled:opacity-30"
+                      className="min-h-9 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-danger)] disabled:opacity-30"
                     >
                       ✕
                     </button>
@@ -490,7 +507,7 @@ function CustomRivenModalInner({
                 <InfoHint label="Faction multiplier help">For faction stats, enter a multiplier such as 1.55 for ×1.55. Other stats use their displayed value.</InfoHint>
               </div>
               {stats.length < 4 && (
-                <button onClick={addStat} className="mt-2 text-[11px] text-blue-400 hover:text-blue-300">
+                <button type="button" onClick={addStat} className="mt-2 text-[11px] font-medium text-[color:var(--wf-accent-text)] hover:underline">
                   + Add stat
                 </button>
               )}
@@ -503,7 +520,7 @@ function CustomRivenModalInner({
                 max={18}
                 value={drain}
                 onChange={(e) => setDrain(Number(e.target.value) || 0)}
-                className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-[color:var(--wf-text-strong)]"
+                className="w-full rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)]"
               />
               <div className="mt-3">
                 <label className="mb-1 block text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Polarity</label>
@@ -511,7 +528,7 @@ function CustomRivenModalInner({
                   <button
                     type="button"
                     onClick={() => setPolarityPickerOpen((prev) => !prev)}
-                    className="flex w-full items-center justify-between rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-[color:var(--wf-text-strong)]"
+                    className="flex w-full items-center justify-between rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)]"
                   >
                     <span className="flex items-center gap-2">
                       {selectedPolarityIcon ? (
@@ -533,7 +550,7 @@ function CustomRivenModalInner({
                         }}
                         className={[
                           "flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors",
-                          polarity === "" ? "bg-cyan-950/40 text-cyan-200" : "text-[color:var(--wf-text)] hover:bg-slate-900",
+                          polarity === "" ? "bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]" : "text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]",
                         ].join(" ")}
                       >
                         <span className="text-[color:var(--wf-text-dim)]">○</span>
@@ -551,7 +568,7 @@ function CustomRivenModalInner({
                             }}
                             className={[
                               "flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors",
-                              polarity === entry.key ? "bg-cyan-950/40 text-cyan-200" : "text-[color:var(--wf-text)] hover:bg-slate-900",
+                              polarity === entry.key ? "bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]" : "text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]",
                             ].join(" ")}
                           >
                             {icon ? (
@@ -582,11 +599,12 @@ function CustomRivenModalInner({
           </div>
 
           <div className="flex items-center justify-end gap-2 border-t border-[color:var(--wf-border-subtle)] pt-4">
-            <button onClick={onClose} className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-xs text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]">Cancel</button>
+            <button type="button" onClick={onClose} className="min-h-10 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-xs text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]">Cancel</button>
             <button
+              type="button"
               onClick={handleSave}
               disabled={saveDisabled}
-              className="rounded-lg border border-yellow-600/50 bg-yellow-700/40 px-3 py-1.5 text-xs font-semibold text-yellow-300 hover:bg-yellow-700/60 disabled:opacity-40"
+              className="min-h-10 rounded-lg border border-[color:var(--wf-accent-gold)]/50 bg-[color:var(--wf-warning-soft)] px-3 py-1.5 text-xs font-semibold text-[color:var(--wf-warning)] hover:brightness-110 disabled:opacity-40"
             >
               {initial ? "Save Riven" : "Add Riven"}
             </button>

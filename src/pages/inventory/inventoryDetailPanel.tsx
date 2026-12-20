@@ -20,7 +20,7 @@ import { SAFE_TO_SELL_PROTECTION_META } from "../../domain/logic/safeToSell";
 import { getEntityImageUrl } from "../../utils/entityImage";
 import { type createCatalogSourceAccessEvaluator } from "../../domain/logic/sharedRequirementCatalog";
 import { type WorldStateData } from "../../lib/worldStateCache";
-import { useEffect, useState, type ReactNode, type RefObject } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { loadEntityDetail, type EntityDetail } from "../../domain/catalog/entityDetailsLoader";
 import { getAllEntry, type AllItemEntry } from "./inventorySourceHelpers";
 import { formatReleaseDate, isOverLevelWeaponPath, resolveRecordPath } from "./inventoryClassification";
@@ -76,7 +76,7 @@ function renderDesc(text: string, values?: Record<string, string | number>): Rea
         nodes.push(
           <span
             key={i}
-            className="inline-flex items-center rounded px-1 text-[10px] font-mono bg-slate-700/60 text-[color:var(--wf-text-muted)] border border-slate-600/50 mx-0.5"
+            className="mx-0.5 inline-flex items-center rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-1 font-mono text-[10px] text-[color:var(--wf-text-muted)]"
             title="Exact value scales with Warframe stats and mods"
           >
             {label}
@@ -106,7 +106,6 @@ function renderDesc(text: string, values?: Record<string, string | number>): Rea
 
 export interface InventoryDetailPanelProps {
   selectedDetailId: CatalogId | null;
-  detailDialogRef: RefObject<HTMLDivElement | null>;
   selectedComponentKey: string | null;
   setSelectedComponentKey: (key: string | null) => void;
   onClose: () => void;
@@ -114,6 +113,8 @@ export interface InventoryDetailPanelProps {
   setCount: (id: string, count: number) => void;
   mastered: Record<string, boolean>;
   overLevelMastered: Record<string, boolean>;
+  setMastered?: (id: string, marked: boolean) => void;
+  setOverLevelMastered?: (id: string, marked: boolean) => void;
   worldState: WorldStateData | null;
   sellSafetyById: Map<string, SellSafetyInfo>;
   evaluateSourceAccess: ReturnType<typeof createCatalogSourceAccessEvaluator>;
@@ -121,7 +122,6 @@ export interface InventoryDetailPanelProps {
 
 export function InventoryDetailPanel({
   selectedDetailId,
-  detailDialogRef,
   selectedComponentKey,
   setSelectedComponentKey,
   onClose,
@@ -129,6 +129,8 @@ export function InventoryDetailPanel({
   setCount,
   mastered,
   overLevelMastered,
+  setMastered,
+  setOverLevelMastered,
   worldState,
   sellSafetyById,
   evaluateSourceAccess,
@@ -171,7 +173,8 @@ export function InventoryDetailPanel({
   const sourceAccess = evaluateSourceAccess(selectedDetailId);
   const avail = sourceAccess.state;
   const blockingReasons = sourceAccess.missing.map(describeAcquisitionPrerequisite);
-  const isOwned = safeInt(counts[String(selectedDetailId)] ?? 0, 0) > 0;
+  const ownedCount = safeInt(counts[String(selectedDetailId)] ?? 0, 0);
+  const isOwned = ownedCount > 0;
   const recordPath = resolveRecordPath(rec);
   const isOverLevel = isOverLevelWeaponPath(recordPath);
   const isMastered = checkMastered(mastered, overLevelMastered, String(selectedDetailId), recordPath);
@@ -186,132 +189,160 @@ export function InventoryDetailPanel({
   const dmgTypes = allE?.damage ? Object.entries(allE.damage).filter(([k, v]) => v > 0 && !["total", "shieldDrain", "healthDrain", "energyDrain", "cinematic", "true", "void", "tau"].includes(k)).sort(([, a], [, b]) => b - a) : [];
 
   return (
-            <div className="wf-inventory-dialog-frame fixed inset-0 z-50">
-              <div className="wf-modal-backdrop absolute inset-0 backdrop-blur-md" aria-hidden="true" onClick={() => onClose()} />
-              <div
-                ref={detailDialogRef}
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="inventory-detail-title"
-                tabIndex={-1}
-                className="wf-dialog relative mx-auto flex h-full w-full max-w-[1640px] flex-col overflow-hidden rounded-[28px] border"
-              >
-                <div className="overflow-y-auto flex-1 px-4 py-4 sm:px-6 sm:py-6">
-              <div className="space-y-5">
-                <WorkspaceHero
-                  eyebrow={allE?.category ?? allE?.type ?? "Inventory Dossier"}
-                  title={name}
-                  titleId="inventory-detail-title"
-                  description=""
-                  actions={
-                    <>
-                      <WorkspaceAction onClick={() => window.open(wikiUrl(name), "_blank", "noopener,noreferrer")}>Wiki</WorkspaceAction>
-                      <WorkspaceAction onClick={() => onClose()}>Close</WorkspaceAction>
-                    </>
-                  }
-                  stats={
-                    <>
-                      {(allE?.masteryReq ?? 0) > 0 ? <WorkspaceStat label="Mastery" value={`MR ${allE!.masteryReq}`} hint="Required rank" /> : null}
-                      {allE?.type ? <WorkspaceStat label="Type" value={allE.type} hint={allE?.category ?? "Catalog entry"} /> : null}
-                      <WorkspaceStat label="Owned" value={isOwned ? "Yes" : "No"} hint={isMastered ? "Mastered in profile" : "Not mastered yet"} />
-                      <WorkspaceStat label="Access" value={availLabel} hint="Source requirements" />
-                    </>
-                  }
-                  className="overflow-hidden"
-                />
-                {allE?.description ? (
-                  <div className="-mt-2 px-1 text-sm leading-7 text-[color:var(--wf-text)]">
-                    {renderDesc(allE.description, allE.required !== undefined ? { COUNT: allE.required } : undefined)}
-                    {allE?.passiveDescription ? (
-                      <div className="mt-2 text-xs italic text-[color:var(--wf-text-dim)]">
-                        Passive: {renderDesc(allE.passiveDescription)}
-                      </div>
-                    ) : null}
-                  </div>
-                ) : null}
-              <div className="grid grid-cols-1 gap-5 2xl:grid-cols-[minmax(340px,0.72fr)_minmax(0,1.28fr)]">
-                <div className="space-y-5 self-start">
-                <div className="overflow-hidden rounded-[32px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)]">
-                  {imageUrl ? (
-                    <img
-                      src={imageUrl}
-                      alt={name}
-                      className="h-full min-h-[380px] w-full object-contain p-10"
-                      loading="lazy"
-                    />
-                  ) : (
-                    <div className="flex min-h-[380px] items-center justify-center px-6 text-center text-sm text-[color:var(--wf-text-dim)]">
-                      No artwork available for this item.
-                    </div>
-                  )}
-                </div>
-                <div className="rounded-[30px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-5 py-5">
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">Status + Availability</div>
-                  </div>
-                  <div className="mt-4 flex items-center gap-2 flex-wrap">
-                    {isOverLevel && (
-                      <span
-                        className="text-[10px] px-1.5 py-0.5 rounded border border-violet-700/50 bg-violet-950/30 text-violet-300 font-semibold"
-                        title="Max Rank 40 (5 Forma)"
-                      >
-                        R40
-                      </span>
-                    )}
-                    {allE?.isPrime && (
-                      <span className="text-[10px] px-1.5 py-0.5 rounded border border-amber-600/50 bg-amber-950/30 text-amber-300 font-semibold">
-                        PRIME
-                      </span>
-                    )}
-                    {allE && getPrimeAvailabilityStatus(`items:${allE.uniqueName}`, worldState) === "prime_resurgence" && (
-                      <span className="text-[10px] px-1.5 py-0.5 rounded border border-violet-700/50 bg-violet-950/30 text-violet-300 font-semibold">
-                        PRIME RESURGENCE
-                      </span>
-                    )}
-                    {allE && getPrimeAvailabilityStatus(`items:${allE.uniqueName}`, worldState) === "vaulted" && (
-                      <span className="text-[10px] px-1.5 py-0.5 rounded border border-rose-700/50 bg-rose-950/30 text-rose-300 font-semibold">
-                        VAULTED
-                      </span>
-                    )}
-                    {allE?.tradable && (
-                      <span className="text-[10px] px-1.5 py-0.5 rounded border border-slate-600 bg-slate-800 text-[color:var(--wf-text-muted)]">
-                        Tradable
-                      </span>
-                    )}
-                    {isOwned && (
-                      <span className="text-[10px] px-1.5 py-0.5 rounded border border-emerald-700 bg-emerald-950/30 text-emerald-300">
-                        Owned
-                      </span>
-                    )}
-                    {isMastered && (
-                      <span className="text-[10px] px-1.5 py-0.5 rounded border border-cyan-700 bg-cyan-950/30 text-cyan-300">
-                        Mastered
-                      </span>
-                    )}
-                    {weaponRecipeUses.length > 0 && (
-                      <span
-                        className="text-[10px] px-1.5 py-0.5 rounded border border-amber-700 bg-amber-950/30 text-amber-300"
-                        title={`Used in weapon recipes: ${weaponRecipeUses.map((use) => `${use.outputName} ${use.minCount === use.maxCount ? `×${use.maxCount}` : `×${use.minCount}–${use.maxCount}`}`).join(", ")}`}
-                      >
-                        Weapon Ingredient
-                      </span>
-                    )}
-                    {activeGoalNeeds.length > 0 && (
-                      <span className="text-[10px] px-1.5 py-0.5 rounded border border-cyan-700 bg-cyan-950/30 text-cyan-200">
-                        Active Goal Need
-                      </span>
-                    )}
-                    <span
-                      className={["text-xs font-semibold", availColor].join(
-                        " ",
-                      )}
-                    >
-                      {availLabel}
-                    </span>
-                  </div>
-                </div>
-              </div>
-              <div className="grid grid-cols-1 gap-5 2xl:grid-cols-[minmax(0,1.12fr)_380px]">
+    <div className="flex h-full flex-col overflow-y-auto px-4 py-4 space-y-4">
+      <WorkspaceHero
+        eyebrow={allE?.category ?? allE?.type ?? "Inventory Dossier"}
+        title={name}
+        titleId="inventory-detail-title"
+        description=""
+        actions={
+          <>
+            <WorkspaceAction onClick={() => window.open(wikiUrl(name), "_blank", "noopener,noreferrer")}>Wiki</WorkspaceAction>
+            <WorkspaceAction className="hidden lg:inline-flex" onClick={() => onClose()}>Close</WorkspaceAction>
+          </>
+        }
+        stats={
+          <>
+            {(allE?.masteryReq ?? 0) > 0 ? <WorkspaceStat label="Mastery" value={`MR ${allE!.masteryReq}`} hint="Required rank" /> : null}
+            {allE?.type ? <WorkspaceStat label="Type" value={allE.type} hint={allE?.category ?? "Catalog entry"} /> : null}
+            <WorkspaceStat label="Owned" value={isOwned ? `×${ownedCount}` : "No"} hint={isMastered ? "Mastered in profile" : "Not mastered yet"} />
+            <WorkspaceStat label="Access" value={availLabel} hint="Source requirements" />
+          </>
+        }
+        className="shrink-0"
+      />
+
+      {allE?.description ? (
+        <div className="px-1 text-sm leading-6 text-[color:var(--wf-text)]">
+          {renderDesc(allE.description, allE.required !== undefined ? { COUNT: allE.required } : undefined)}
+          {allE?.passiveDescription ? (
+            <div className="mt-2 text-xs italic text-[color:var(--wf-text-dim)]">
+              Passive: {renderDesc(allE.passiveDescription)}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+
+      <div className="overflow-hidden rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)]">
+        {imageUrl ? (
+          <img
+            src={imageUrl}
+            alt={name}
+            className="mx-auto max-h-[200px] w-full object-contain p-4"
+            loading="lazy"
+          />
+        ) : (
+          <div className="flex min-h-[120px] items-center justify-center px-4 text-center text-sm text-[color:var(--wf-text-dim)]">
+            No artwork available for this item.
+          </div>
+        )}
+      </div>
+
+      <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-4 py-4 space-y-3">
+        <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">Status + Controls</div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center overflow-hidden rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)]">
+            <button
+              type="button"
+              className="flex h-10 w-10 items-center justify-center text-base text-[color:var(--wf-text-muted)] transition hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] disabled:opacity-35"
+              onClick={() => setCount(String(selectedDetailId), Math.max(0, ownedCount - 1))}
+              disabled={ownedCount <= 0}
+              aria-label={`Decrease owned ${name}`}
+            >
+              −
+            </button>
+            <div className="min-w-[3rem] px-3 text-center text-sm font-semibold tabular-nums text-[color:var(--wf-text-strong)]">
+              {ownedCount}
+            </div>
+            <button
+              type="button"
+              className="flex h-10 w-10 items-center justify-center text-base text-[color:var(--wf-text-muted)] transition hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]"
+              onClick={() => setCount(String(selectedDetailId), ownedCount + 1)}
+              aria-label={`Increase owned ${name}`}
+            >
+              +
+            </button>
+          </div>
+          {(setMastered || setOverLevelMastered) ? (
+            <button
+              type="button"
+              onClick={() => {
+                if (recordPath === "/Lotus/Types/Game/CrewShip/RailJack/DefaultHarness") {
+                  setOverLevelMastered?.(String(selectedDetailId), !isMastered);
+                } else {
+                  setMastered?.(String(selectedDetailId), !isMastered);
+                }
+              }}
+              className={[
+                "min-h-10 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors",
+                isMastered
+                  ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)]"
+                  : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]",
+              ].join(" ")}
+            >
+              {isMastered ? "✓ Mastered" : "Mark Mastered"}
+            </button>
+          ) : null}
+        </div>
+        <div className="flex items-center gap-2 flex-wrap">
+          {isOverLevel && (
+            <span
+              className="text-[10px] px-1.5 py-0.5 rounded border border-violet-700/50 bg-violet-950/30 text-violet-300 font-semibold"
+              title="Max Rank 40 (5 Forma)"
+            >
+              R40
+            </span>
+          )}
+          {allE?.isPrime && (
+            <span className="text-[10px] px-1.5 py-0.5 rounded border border-amber-600/50 bg-amber-950/30 text-amber-300 font-semibold">
+              PRIME
+            </span>
+          )}
+          {allE && getPrimeAvailabilityStatus(`items:${allE.uniqueName}`, worldState) === "prime_resurgence" && (
+            <span className="text-[10px] px-1.5 py-0.5 rounded border border-violet-700/50 bg-violet-950/30 text-violet-300 font-semibold">
+              PRIME RESURGENCE
+            </span>
+          )}
+          {allE && getPrimeAvailabilityStatus(`items:${allE.uniqueName}`, worldState) === "vaulted" && (
+            <span className="text-[10px] px-1.5 py-0.5 rounded border border-rose-700/50 bg-rose-950/30 text-rose-300 font-semibold">
+              VAULTED
+            </span>
+          )}
+          {allE?.tradable && (
+            <span className="text-[10px] px-1.5 py-0.5 rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)]">
+              Tradable
+            </span>
+          )}
+          {isOwned && (
+            <span className="text-[10px] px-1.5 py-0.5 rounded border border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]">
+              Owned
+            </span>
+          )}
+          {isMastered && (
+            <span className="text-[10px] px-1.5 py-0.5 rounded border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)]">
+              Mastered
+            </span>
+          )}
+          {weaponRecipeUses.length > 0 && (
+            <span
+              className="text-[10px] px-1.5 py-0.5 rounded border border-amber-700 bg-amber-950/30 text-amber-300"
+              title={`Used in weapon recipes: ${weaponRecipeUses.map((use) => `${use.outputName} ${use.minCount === use.maxCount ? `×${use.maxCount}` : `×${use.minCount}–${use.maxCount}`}`).join(", ")}`}
+            >
+              Weapon Ingredient
+            </span>
+          )}
+          {activeGoalNeeds.length > 0 && (
+            <span className="text-[10px] px-1.5 py-0.5 rounded border border-cyan-700 bg-cyan-950/30 text-cyan-200">
+              Active Goal Need
+            </span>
+          )}
+          <span className={["text-xs font-semibold", availColor].join(" ")}>
+            {availLabel}
+          </span>
+        </div>
+      </div>
+
+      <div className="space-y-4">
 
                 <div className="space-y-5">
                   {/* Mastery / release / type */}
@@ -396,7 +427,7 @@ export function InventoryDetailPanel({
                         {allE.abilities.map((ab, i) => (
                           <div
                             key={i}
-                            className="rounded-lg border border-slate-800 bg-slate-900/40 px-3 py-2"
+                            className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2"
                           >
                             <div className="flex items-center gap-2 mb-0.5">
                               <span className="text-[10px] text-[color:var(--wf-text-dim)] font-mono">
@@ -426,13 +457,13 @@ export function InventoryDetailPanel({
                           {allE.polarities.map((p, i) => (
                             <span
                               key={i}
-                              className="text-xs rounded border border-slate-700 bg-slate-800 px-2 py-0.5 text-[color:var(--wf-text)]"
+                              className="text-xs rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[color:var(--wf-text)]"
                             >
                               {POLARITY_LABELS[p] ?? p}
                             </span>
                           ))}
                           {allE.aura && (
-                            <span className="text-xs rounded border border-slate-700 bg-slate-800 px-2 py-0.5 text-[color:var(--wf-text)]">
+                            <span className="text-xs rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[color:var(--wf-text)]">
                               Aura: {POLARITY_LABELS[allE.aura] ?? allE.aura}
                             </span>
                           )}
@@ -562,7 +593,7 @@ export function InventoryDetailPanel({
                         {dmgTypes.map(([type, val]) => (
                           <div
                             key={type}
-                            className="flex items-center justify-between rounded border border-slate-800 bg-slate-900/40 px-2 py-1"
+                            className="flex items-center justify-between rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-1"
                           >
                             <span className="text-[11px] text-[color:var(--wf-text-muted)] capitalize">
                               {type}
@@ -650,9 +681,9 @@ export function InventoryDetailPanel({
                     </div>
                   )}
 
-                  <div className="rounded-[30px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-5 py-5">
+                  <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-4 py-4">
                     <Label>Acquisition methods</Label>
-                    <ItemAcquisitionMethods catalogId={selectedDetailId} />
+                    <ItemAcquisitionMethods catalogId={selectedDetailId} defaultExpanded />
                   </div>
 
                   {/* Build info */}
@@ -695,15 +726,14 @@ export function InventoryDetailPanel({
                   )}
 
                 </div>
-	                </div>
-                <div className="rounded-[30px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-5 py-5 2xl:col-span-2">
+                <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-4 py-4">
                   <div className="flex flex-wrap items-end justify-between gap-3">
                     <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">Components</div>
                   </div>
-                  <div className="mt-5">
+                  <div className="mt-4">
                       {componentModels.length > 0 ? (
-                        <div className="space-y-5">
-                          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5">
+                        <div className="space-y-4">
+                          <div className="grid gap-2.5 sm:grid-cols-2">
                             {componentModels.map((model) => {
                               const comp = model.component;
                               const isActive = activeComponent?.key === model.key;
@@ -724,7 +754,7 @@ export function InventoryDetailPanel({
                                       <div className="flex items-center gap-2">
                                         <span className="truncate text-lg font-semibold text-[color:var(--wf-text-strong)]">{comp.name}</span>
                                         {comp.itemCount && comp.itemCount > 1 ? (
-                                          <span className="rounded-full border border-slate-700/70 bg-slate-950/70 px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--wf-text-muted)]">
+                                          <span className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--wf-text-muted)]">
                                             ×{comp.itemCount}
                                           </span>
                                         ) : null}
@@ -752,7 +782,7 @@ export function InventoryDetailPanel({
 
                                     </div>
                                   </div>
-                                  <div className="mt-4 border-t border-slate-800/60 pt-3">
+                                  <div className="mt-4 border-t border-[color:var(--wf-border-subtle)] pt-3">
                                     {model.catalogId ? (
                                       <div
                                         className="mb-3 flex items-center justify-between gap-3"
@@ -761,10 +791,10 @@ export function InventoryDetailPanel({
                                         <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">
                                           Owned
                                         </div>
-                                        <div className="flex items-center overflow-hidden rounded-xl border border-slate-700 bg-slate-950/80">
+                                        <div className="flex items-center overflow-hidden rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)]">
                                           <button
                                             type="button"
-                                            className="flex h-8 w-8 items-center justify-center text-base text-[color:var(--wf-text-muted)] transition hover:bg-slate-900 hover:text-[color:var(--wf-text-strong)] disabled:opacity-35"
+                                            className="flex h-8 w-8 items-center justify-center text-base text-[color:var(--wf-text-muted)] transition hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] disabled:opacity-35"
                                             onClick={() => setCount(String(model.catalogId), Math.max(0, model.ownedCount - 1))}
                                             disabled={model.ownedCount <= 0}
                                             aria-label={`Decrease owned ${comp.name}`}
@@ -776,7 +806,7 @@ export function InventoryDetailPanel({
                                           </div>
                                           <button
                                             type="button"
-                                            className="flex h-8 w-8 items-center justify-center text-base text-[color:var(--wf-text-muted)] transition hover:bg-slate-900 hover:text-[color:var(--wf-text-strong)]"
+                                            className="flex h-8 w-8 items-center justify-center text-base text-[color:var(--wf-text-muted)] transition hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]"
                                             onClick={() => setCount(String(model.catalogId), model.ownedCount + 1)}
                                             aria-label={`Increase owned ${comp.name}`}
                                           >
@@ -793,12 +823,12 @@ export function InventoryDetailPanel({
                           </div>
 
                           {activeComponent ? (
-                            <div className="rounded-[24px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)]">
-                              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-800/70 px-5 py-4">
+                            <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)]">
+                              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[color:var(--wf-border-subtle)] px-4 py-3">
                                 <div className="flex items-center gap-2">
-                                  <div className="text-lg font-semibold text-[color:var(--wf-text-strong)]">{activeComponent.component.name}</div>
+                                  <div className="text-base font-semibold text-[color:var(--wf-text-strong)]">{activeComponent.component.name}</div>
                                   {activeComponent.component.itemCount && activeComponent.component.itemCount > 1 ? (
-                                    <span className="rounded-full border border-slate-700/70 bg-slate-950/70 px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--wf-text-muted)]">
+                                    <span className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--wf-text-muted)]">
                                       ×{activeComponent.component.itemCount}
                                     </span>
                                   ) : null}
@@ -806,7 +836,7 @@ export function InventoryDetailPanel({
                               </div>
                               <div className="px-4 py-4">
                                 {activeComponent.catalogId ? (
-                                  <ItemAcquisitionMethods catalogId={activeComponent.catalogId} />
+                                  <ItemAcquisitionMethods catalogId={activeComponent.catalogId} defaultExpanded />
                                 ) : (
                                   <a className="text-sm underline" href={wikiUrl(activeComponent.component.name) + "#Acquisition"}
                                     target="_blank" rel="noopener noreferrer">Check the Warframe Wiki</a>
@@ -816,17 +846,13 @@ export function InventoryDetailPanel({
                           ) : null}
                         </div>
                       ) : (
-                        <div className="rounded-[24px] border border-dashed border-slate-800/60 px-4 py-6 text-sm text-[color:var(--wf-text-dim)]">
+                        <div className="rounded-2xl border border-dashed border-[color:var(--wf-border-subtle)] px-4 py-6 text-sm text-[color:var(--wf-text-dim)]">
                           No component data available.
                         </div>
                       )}
                   </div>
                 </div>
-	              </div>
-	
-	              </div>
-	              </div>
-	              </div>
-	            </div>
-	          );
+      </div>
+    </div>
+  );
 }

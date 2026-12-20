@@ -1,4 +1,4 @@
-import { type RefObject } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { type CatalogId } from "../../domain/catalog/loadFullCatalog";
 import { getPrimeAvailabilityStatus } from "../../domain/catalog/vaultedItems";
 import { SAFE_TO_SELL_PROTECTION_META, type SafeToSellProtectionKey } from "../../domain/logic/safeToSell";
@@ -100,7 +100,7 @@ export function InventorySearchAndBulkBar({
               <div className="relative hidden min-h-10 items-center gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-2.5 sm:flex">
                 <input type="checkbox" checked={allDisplayedChecked} onChange={(event) => toggleDisplayedSelection(event.target.checked)} aria-label="Select all displayed items" />
                 <button
-                  className="rounded-lg border border-slate-700 px-2.5 py-1.5 text-xs font-medium text-[color:var(--wf-text)] transition-colors hover:border-slate-500 hover:text-[color:var(--wf-text-strong)] disabled:cursor-not-allowed disabled:opacity-40"
+                  className="rounded-lg border border-[color:var(--wf-border-subtle)] px-2.5 py-1.5 text-xs font-medium text-[color:var(--wf-text)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)] disabled:cursor-not-allowed disabled:opacity-40"
                   disabled={selectedDisplayedCount === 0}
                   onClick={() => setActionsMenuOpen((open) => !open)}
                 >
@@ -109,11 +109,11 @@ export function InventorySearchAndBulkBar({
                 <span className="whitespace-nowrap text-xs text-[color:var(--wf-text-dim)]">{selectedDisplayedCount} checked</span>
                 {actionsMenuOpen && selectedDisplayedCount > 0 && (
                   <div className="wf-popover absolute left-0 top-[calc(100%+0.5rem)] z-40 w-56 rounded-2xl border p-2 backdrop-blur">
-                    <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-[color:var(--wf-text)] hover:bg-slate-900" onClick={applySelectedGoalAdd}>Add to Goals</button>
-                    <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-[color:var(--wf-text)] hover:bg-slate-900" onClick={applySelectedGoalRemove}>Remove from Goals</button>
-                    <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-[color:var(--wf-text)] hover:bg-slate-900" onClick={applySelectedCountUpdate}>Update Count</button>
-                    <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-[color:var(--wf-text)] hover:bg-slate-900" onClick={() => applySelectedMastery(true)}>Mark Mastery</button>
-                    <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-[color:var(--wf-text)] hover:bg-slate-900" onClick={() => applySelectedMastery(false)}>Unmark Mastery</button>
+                    <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]" onClick={applySelectedGoalAdd}>Add to Goals</button>
+                    <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]" onClick={applySelectedGoalRemove}>Remove from Goals</button>
+                    <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]" onClick={applySelectedCountUpdate}>Update Count</button>
+                    <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]" onClick={() => applySelectedMastery(true)}>Mark Mastery</button>
+                    <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]" onClick={() => applySelectedMastery(false)}>Unmark Mastery</button>
                   </div>
                 )}
               </div>
@@ -177,17 +177,17 @@ export function InventorySearchAndBulkBar({
                 </button>
                 {moreMenuOpen && (
                   <div id="inventory-mobile-tools" className="wf-popover absolute right-0 top-[calc(100%+0.5rem)] z-40 max-h-[min(70vh,28rem)] w-64 max-w-[calc(100vw-1.5rem)] overflow-y-auto rounded-2xl border p-3 backdrop-blur">
-                    <label className="flex items-center gap-2 border-b border-slate-800 pb-3 text-sm text-[color:var(--wf-text)]">
+                    <label className="flex items-center gap-2 border-b border-[color:var(--wf-border-subtle)] pb-3 text-sm text-[color:var(--wf-text)]">
                       <input type="checkbox" checked={allDisplayedChecked} onChange={(event) => toggleDisplayedSelection(event.target.checked)} />
                       Select all displayed items
                     </label>
-                    <div className="border-b border-slate-800 py-3">
+                    <div className="border-b border-[color:var(--wf-border-subtle)] py-3">
                       <div className="mb-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">Actions · {selectedDisplayedCount} selected</div>
-                      <button disabled={selectedDisplayedCount === 0} className="flex w-full rounded-lg px-2 py-1.5 text-left text-sm text-[color:var(--wf-text)] hover:bg-slate-900 disabled:opacity-40" onClick={applySelectedGoalAdd}>Add to Goals</button>
-                      <button disabled={selectedDisplayedCount === 0} className="flex w-full rounded-lg px-2 py-1.5 text-left text-sm text-[color:var(--wf-text)] hover:bg-slate-900 disabled:opacity-40" onClick={applySelectedGoalRemove}>Remove from Goals</button>
-                      <button disabled={selectedDisplayedCount === 0} className="flex w-full rounded-lg px-2 py-1.5 text-left text-sm text-[color:var(--wf-text)] hover:bg-slate-900 disabled:opacity-40" onClick={applySelectedCountUpdate}>Update Count</button>
-                      <button disabled={selectedDisplayedCount === 0} className="flex w-full rounded-lg px-2 py-1.5 text-left text-sm text-[color:var(--wf-text)] hover:bg-slate-900 disabled:opacity-40" onClick={() => applySelectedMastery(true)}>Mark Mastery</button>
-                      <button disabled={selectedDisplayedCount === 0} className="flex w-full rounded-lg px-2 py-1.5 text-left text-sm text-[color:var(--wf-text)] hover:bg-slate-900 disabled:opacity-40" onClick={() => applySelectedMastery(false)}>Unmark Mastery</button>
+                      <button disabled={selectedDisplayedCount === 0} className="flex w-full rounded-lg px-2 py-1.5 text-left text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] disabled:opacity-40" onClick={applySelectedGoalAdd}>Add to Goals</button>
+                      <button disabled={selectedDisplayedCount === 0} className="flex w-full rounded-lg px-2 py-1.5 text-left text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] disabled:opacity-40" onClick={applySelectedGoalRemove}>Remove from Goals</button>
+                      <button disabled={selectedDisplayedCount === 0} className="flex w-full rounded-lg px-2 py-1.5 text-left text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] disabled:opacity-40" onClick={applySelectedCountUpdate}>Update Count</button>
+                      <button disabled={selectedDisplayedCount === 0} className="flex w-full rounded-lg px-2 py-1.5 text-left text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] disabled:opacity-40" onClick={() => applySelectedMastery(true)}>Mark Mastery</button>
+                      <button disabled={selectedDisplayedCount === 0} className="flex w-full rounded-lg px-2 py-1.5 text-left text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] disabled:opacity-40" onClick={() => applySelectedMastery(false)}>Unmark Mastery</button>
                     </div>
                     <div className="pt-3">
                       <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">Visible Columns</div>
@@ -245,6 +245,7 @@ export interface InventoryTableSectionProps {
   totalHeight: number;
   translateY: number;
   slice: Row[];
+  allRows: Row[];
   finalFilteredLength: number;
   rowHeight: number;
   goalByCatalogId: Map<string, UserGoalV1>;
@@ -304,6 +305,7 @@ export function InventoryTableSection({
   totalHeight,
   translateY,
   slice,
+  allRows,
   finalFilteredLength,
   rowHeight,
   goalByCatalogId,
@@ -324,20 +326,238 @@ export function InventoryTableSection({
   addGoalItem,
   setGoalQty,
 }: InventoryTableSectionProps) {
+  const [mobilePaging, setMobilePaging] = useState<{ rows: Row[]; limit: number }>({
+    rows: allRows,
+    limit: 60,
+  });
+  const mobileLimit = mobilePaging.rows === allRows ? mobilePaging.limit : 60;
+  const mobileSentinelRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const sentinel = mobileSentinelRef.current;
+    if (!sentinel || mobileLimit >= allRows.length) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setMobilePaging((current) => {
+            const base = current.rows === allRows ? current.limit : 60;
+            return { rows: allRows, limit: Math.min(allRows.length, base + 60) };
+          });
+        }
+      },
+      { rootMargin: "200px" },
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [allRows, mobileLimit]);
+
+  const mobileRows = allRows.slice(0, mobileLimit);
+
   return (
     <>
           {primaryTab === "safeToSell" && (
-            <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-[color:var(--wf-text-muted)]">
+            <div className="mb-3 flex flex-wrap items-center gap-2 px-3 pt-2 text-xs text-[color:var(--wf-text-muted)]">
               <SafeToSellStatusPill tone="safe">Safe now: {safeToSellSafeCount}</SafeToSellStatusPill>
               <SafeToSellStatusPill tone="protected">Protected: {safeToSellProtectedCount}</SafeToSellStatusPill>
               <SafeToSellStatusPill tone="neutral">Search below to check unknown item</SafeToSellStatusPill>
             </div>
           )}
 
-          <div>
+          {/* Mobile-native row cards (< md) */}
+          <div className="space-y-2 p-2.5 md:hidden">
+            {mobileRows.map((r) => {
+              const goal = goalByCatalogId.get(String(r.id));
+              const sellSafety = sellSafetyById.get(String(r.id));
+              const weaponRecipeUses = sellSafety?.weaponRecipeUses ?? [];
+              const activeGoalNeeds = sellSafety?.activeGoalNeeds ?? [];
+              const activeSellProtections = (sellSafety?.protectionKeys ?? []).filter((key) => safeToSellProtections[key]);
+              const isSafeToSell = primaryTab === "safeToSell" ? activeSellProtections.length === 0 : false;
+              const isSelected = selectedDetailId === r.id;
+              const isOwned = r.value > 0;
+              const isMastered =
+                r.isMasterable &&
+                checkMastered(
+                  mastered,
+                  overLevelMastered,
+                  String(r.id),
+                  r.path,
+                );
+              const rowAllE = ALL_BY_UNIQUE[r.path];
+              const sourceAccess = evaluateSourceAccess(r.id);
+              const availabilityMeta = CATALOG_ACCESS_STATE_META[sourceAccess.state];
+              const primeAvailability = getPrimeAvailabilityStatus(String(r.id), worldState);
+              const isVaulted = primeAvailability === "vaulted";
+              const isPrimeResurgence = primeAvailability === "prime_resurgence";
+              const hasVaultedParts =
+                !isVaulted &&
+                (rowAllE?.components?.some(
+                  (comp) =>
+                    comp.uniqueName &&
+                    getPrimeAvailabilityStatus(`items:${comp.uniqueName}`, worldState) === "vaulted",
+                ) ??
+                  false);
+
+              return (
+                <div
+                  key={String(r.id)}
+                  onClick={() => setSelectedDetailId(isSelected ? null : r.id)}
+                  className={[
+                    "w-full min-w-0 cursor-pointer rounded-2xl border p-3 transition-colors",
+                    isSelected
+                      ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)]"
+                      : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] hover:bg-[color:var(--wf-hover)]",
+                  ].join(" ")}
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span
+                          className={[
+                            "shrink-0 h-2 w-2 rounded-full",
+                            isMastered
+                              ? "bg-[color:var(--wf-accent-primary)]"
+                              : isOwned
+                                ? "bg-[color:var(--wf-success)]"
+                                : "bg-[color:var(--wf-border-strong)]",
+                          ].join(" ")}
+                        />
+                        <span className="truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">
+                          {r.label}
+                        </span>
+                      </div>
+                      <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-[color:var(--wf-text-muted)]">
+                        {r.itemType ? <span>{r.itemType}</span> : null}
+                        {r.masteryReq > 0 ? <span>· MR {r.masteryReq}</span> : null}
+                        {goal ? <span className="rounded border border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[color:var(--wf-success)]">GOAL ×{safeInt(goal.qty ?? 1, 1)}</span> : null}
+                        {r.isOverLevel && (
+                          <span className="rounded border border-violet-700/50 bg-violet-950/30 px-1.5 py-0.5 text-[10px] font-semibold text-violet-300">R40</span>
+                        )}
+                        {isPrimeResurgence && (
+                          <span className="rounded border border-violet-700/50 bg-violet-950/40 px-1.5 py-0.5 text-[10px] font-semibold text-violet-300">PRIME RESURGENCE</span>
+                        )}
+                        {isVaulted && (
+                          <span className="rounded border border-rose-700/50 bg-rose-950/40 px-1.5 py-0.5 text-[10px] font-semibold text-rose-400">VAULTED</span>
+                        )}
+                        {hasVaultedParts && (
+                          <span className="rounded border border-orange-700/50 bg-orange-950/40 px-1.5 py-0.5 text-[10px] font-semibold text-orange-400">VAULTED PARTS</span>
+                        )}
+                        {weaponRecipeUses.length > 0 && (
+                          <span className="rounded border border-amber-700/50 bg-amber-950/40 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300">INGREDIENT</span>
+                        )}
+                        {activeGoalNeeds.length > 0 && (
+                          <span className="rounded border border-cyan-700/50 bg-cyan-950/40 px-1.5 py-0.5 text-[10px] font-semibold text-cyan-200">GOAL NEED</span>
+                        )}
+                        {primaryTab === "safeToSell" && (
+                          <span
+                            className={[
+                              "rounded border px-1.5 py-0.5 text-[10px] font-semibold",
+                              isSafeToSell
+                                ? "border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
+                                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)]",
+                            ].join(" ")}
+                          >
+                            {isSafeToSell ? "SAFE" : "PROTECTED"}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    <span className={["shrink-0 inline-flex rounded-full border px-2 py-0.5 text-[11px] font-semibold", availabilityMeta.badgeTone].join(" ")}>
+                      {availabilityMeta.label}
+                    </span>
+                  </div>
+
+                  <div
+                    className="mt-2.5 flex items-center justify-between gap-2 border-t border-[color:var(--wf-border-subtle)] pt-2.5"
+                    onClick={(event) => event.stopPropagation()}
+                  >
+                    <div className="flex min-h-[40px] items-center overflow-hidden rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)]">
+                      <button
+                        type="button"
+                        aria-label={`Decrease ${r.label} count`}
+                        className="flex h-10 w-9 items-center justify-center text-base font-bold text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
+                        onClick={() => setCount(String(r.id), Math.max(0, r.value - 1))}
+                      >
+                        −
+                      </button>
+                      <input
+                        aria-label={`${r.label} count`}
+                        className="w-12 bg-transparent py-1 text-center text-sm font-semibold tabular-nums text-[color:var(--wf-text-strong)]"
+                        type="number"
+                        min={0}
+                        value={r.value}
+                        onChange={(e) => {
+                          const n = Number(e.target.value);
+                          setCount(String(r.id), Number.isFinite(n) ? n : 0);
+                        }}
+                      />
+                      <button
+                        type="button"
+                        aria-label={`Increase ${r.label} count`}
+                        className="flex h-10 w-9 items-center justify-center text-base font-bold text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
+                        onClick={() => setCount(String(r.id), r.value + 1)}
+                      >
+                        +
+                      </button>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      {r.isMasterable && (
+                        <button
+                          type="button"
+                          title={isMastered ? "Marked as mastered — click to unmark" : "Click to mark as mastered"}
+                          aria-label={isMastered ? `Unmark ${r.label} mastered` : `Mark ${r.label} mastered`}
+                          className={[
+                            "flex h-10 w-10 items-center justify-center rounded-full border text-sm font-bold transition-colors",
+                            isMastered
+                              ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)]"
+                              : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-dim)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text)]",
+                          ].join(" ")}
+                          onClick={() => {
+                            if (r.path === "/Lotus/Types/Game/CrewShip/RailJack/DefaultHarness") {
+                              setOverLevelMastered(String(r.id), !isMastered);
+                            } else {
+                              setMastered(String(r.id), !isMastered);
+                            }
+                          }}
+                        >
+                          {isMastered ? "✓" : "M"}
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setSelectedDetailId(r.id)}
+                        className="min-h-[40px] rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 text-xs font-semibold text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
+                      >
+                        Details
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+            {mobileLimit < allRows.length && (
+              <div ref={mobileSentinelRef} className="pt-2 text-center">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setMobilePaging((current) => {
+                      const base = current.rows === allRows ? current.limit : 60;
+                      return { rows: allRows, limit: Math.min(allRows.length, base + 60) };
+                    })
+                  }
+                  className="min-h-[40px] w-full rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-2 text-xs font-semibold text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
+                >
+                  Show more ({(allRows.length - mobileLimit).toLocaleString()} remaining)
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* Desktop virtualized grid table (md+) */}
+          <div className="hidden md:block">
             <div className="min-w-max">
             {/* Header */}
-            <div className="sticky top-36 z-20 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] backdrop-blur sm:top-44 lg:top-28">
+            <div className="sticky top-0 z-20 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] backdrop-blur">
               <div
                 className="grid gap-0 text-sm"
                 style={{ gridTemplateColumns: inventoryGridTemplate }}
@@ -392,7 +612,7 @@ export function InventoryTableSection({
                       key={column}
                       className={[
                         "flex items-center gap-2 px-3 py-2 text-left font-semibold",
-                        sortable ? "text-[color:var(--wf-text)] hover:bg-slate-900/70" : "text-[color:var(--wf-text)]",
+                        sortable ? "text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]" : "text-[color:var(--wf-text)]",
                         column === "mastered" ? "justify-center" : "",
                       ].join(" ")}
                       disabled={!sortable}
@@ -435,7 +655,7 @@ export function InventoryTableSection({
                       <span className="text-xs text-[color:var(--wf-text)]">Select all</span>
                       <div className="relative">
                         <button
-                          className="rounded-lg border border-slate-700 px-2.5 py-1.5 text-xs font-medium text-[color:var(--wf-text)] transition-colors hover:border-slate-500 hover:text-[color:var(--wf-text-strong)] disabled:cursor-not-allowed disabled:opacity-40"
+                          className="rounded-lg border border-[color:var(--wf-border-subtle)] px-2.5 py-1.5 text-xs font-medium text-[color:var(--wf-text)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)] disabled:cursor-not-allowed disabled:opacity-40"
                           disabled={selectedDisplayedCount === 0}
                           onClick={() => setActionsMenuOpen((open) => !open)}
                         >
@@ -443,11 +663,11 @@ export function InventoryTableSection({
                         </button>
                         {actionsMenuOpen && selectedDisplayedCount > 0 && (
                           <div className="wf-popover absolute left-0 top-[calc(100%+0.5rem)] z-20 w-56 rounded-2xl border p-2 backdrop-blur">
-                            <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-[color:var(--wf-text)] hover:bg-slate-900" onClick={applySelectedGoalAdd}>Add to Goals</button>
-                            <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-[color:var(--wf-text)] hover:bg-slate-900" onClick={applySelectedGoalRemove}>Remove from Goals</button>
-                            <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-[color:var(--wf-text)] hover:bg-slate-900" onClick={applySelectedCountUpdate}>Update Count</button>
-                            <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-[color:var(--wf-text)] hover:bg-slate-900" onClick={() => applySelectedMastery(true)}>Mark Mastery</button>
-                            <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-[color:var(--wf-text)] hover:bg-slate-900" onClick={() => applySelectedMastery(false)}>Unmark Mastery</button>
+                            <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]" onClick={applySelectedGoalAdd}>Add to Goals</button>
+                            <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]" onClick={applySelectedGoalRemove}>Remove from Goals</button>
+                            <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]" onClick={applySelectedCountUpdate}>Update Count</button>
+                            <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]" onClick={() => applySelectedMastery(true)}>Mark Mastery</button>
+                            <button className="flex w-full rounded-xl px-3 py-2 text-left text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]" onClick={() => applySelectedMastery(false)}>Unmark Mastery</button>
                           </div>
                         )}
                       </div>
@@ -460,7 +680,7 @@ export function InventoryTableSection({
                     return (
                       <div key={column} className="px-2 py-2">
                         <select
-                          className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-xs text-[color:var(--wf-text)]"
+                          className="w-full rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 py-1.5 text-xs text-[color:var(--wf-text)]"
                           value={tableTypeFilter}
                           onChange={(e) => setTableTypeFilter(e.target.value)}
                         >
@@ -478,7 +698,7 @@ export function InventoryTableSection({
                     return (
                       <div key={column} className="px-2 py-2 space-y-1">
                         <select
-                          className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-xs text-[color:var(--wf-text)]"
+                          className="w-full rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 py-1.5 text-xs text-[color:var(--wf-text)]"
                           value={tableReleaseFilterMode}
                           onChange={(e) => setTableReleaseFilterMode(e.target.value as ReleaseColumnFilterMode)}
                         >
@@ -489,7 +709,7 @@ export function InventoryTableSection({
                         </select>
                         {(tableReleaseFilterMode === "before" || tableReleaseFilterMode === "after") && (
                           <input
-                            className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-xs text-[color:var(--wf-text)]"
+                            className="w-full rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 py-1.5 text-xs text-[color:var(--wf-text)]"
                             type="date"
                             value={tableReleaseFilterValue}
                             onChange={(e) => setTableReleaseFilterValue(e.target.value)}
@@ -523,7 +743,7 @@ export function InventoryTableSection({
                     return (
                       <div key={column} className="px-2 py-2 space-y-1">
                         <select
-                          className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-xs text-[color:var(--wf-text)]"
+                          className="w-full rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 py-1.5 text-xs text-[color:var(--wf-text)]"
                           value={tableMrFilterMode}
                           onChange={(e) => setTableMrFilterMode(e.target.value as MrColumnFilterMode)}
                         >
@@ -537,7 +757,7 @@ export function InventoryTableSection({
                           tableMrFilterMode === "lte" ||
                           tableMrFilterMode === "gte") && (
                           <select
-                            className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-xs text-[color:var(--wf-text)]"
+                            className="w-full rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 py-1.5 text-xs text-[color:var(--wf-text)]"
                             value={tableMrFilterValue}
                             onChange={(e) => setTableMrFilterValue(e.target.value)}
                           >
@@ -556,7 +776,7 @@ export function InventoryTableSection({
                     return (
                       <div key={column} className="px-2 py-2">
                         <select
-                          className="w-full rounded-lg border border-slate-700 bg-slate-900 px-2 py-1.5 text-xs text-[color:var(--wf-text)]"
+                          className="w-full rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 py-1.5 text-xs text-[color:var(--wf-text)]"
                           value={tableMasteredFilter}
                           onChange={(e) => setTableMasteredFilter(e.target.value as MasteredColumnFilter)}
                         >
@@ -620,8 +840,8 @@ export function InventoryTableSection({
                     <div
                       key={String(r.id)}
                       className={[
-                        "grid border-b border-slate-800/70 items-center",
-                        isSelected ? "bg-slate-900/60" : "",
+                        "grid border-b border-[color:var(--wf-border-subtle)] items-center",
+                        isSelected ? "bg-[color:var(--wf-selection)]" : "",
                       ].join(" ")}
                       style={{ gridTemplateColumns: inventoryGridTemplate, height: rowHeight }}
                     >
@@ -640,7 +860,11 @@ export function InventoryTableSection({
                               <span
                                 className={[
                                   "shrink-0 w-2 h-2 rounded-full",
-                                  isMastered ? "bg-cyan-400" : isOwned ? "bg-emerald-500" : "bg-slate-700",
+                                  isMastered
+                                    ? "bg-[color:var(--wf-accent-primary)]"
+                                    : isOwned
+                                      ? "bg-[color:var(--wf-success)]"
+                                      : "bg-[color:var(--wf-border-strong)]",
                                 ].join(" ")}
                                 title={isMastered ? "Mastered" : isOwned ? "Owned" : "Not owned"}
                               />
@@ -700,8 +924,8 @@ export function InventoryTableSection({
                                       className={[
                                         "shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-semibold",
                                         isSafeToSell
-                                          ? "border-emerald-700/50 bg-emerald-950/40 text-emerald-300"
-                                          : "border-slate-700/60 bg-slate-900 text-[color:var(--wf-text)]",
+                                          ? "border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
+                                          : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)]",
                                       ].join(" ")}
                                       title={
                                         isSafeToSell
@@ -771,14 +995,14 @@ export function InventoryTableSection({
                           return (
                             <div key={column} className="px-2 py-2 flex items-center gap-1">
                               <button
-                                className="shrink-0 w-7 h-8 rounded bg-slate-800 hover:bg-slate-700 text-[color:var(--wf-text)] text-base font-bold leading-none flex items-center justify-center"
+                                className="shrink-0 w-7 h-8 rounded bg-[color:var(--wf-surface-soft)] hover:bg-[color:var(--wf-hover)] text-[color:var(--wf-text)] text-base font-bold leading-none flex items-center justify-center"
                                 onClick={() => setCount(String(r.id), Math.max(0, r.value - 1))}
                                 tabIndex={-1}
                               >
                                 −
                               </button>
                               <input
-                                className="w-14 rounded-lg border border-slate-700 bg-slate-900 py-1.5 text-center text-sm text-[color:var(--wf-text-strong)]"
+                                className="w-14 rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] py-1.5 text-center text-sm text-[color:var(--wf-text-strong)]"
                                 type="number"
                                 min={0}
                                 value={r.value}
@@ -788,7 +1012,7 @@ export function InventoryTableSection({
                                 }}
                               />
                               <button
-                                className="shrink-0 w-7 h-8 rounded bg-slate-800 hover:bg-slate-700 text-[color:var(--wf-text)] text-base font-bold leading-none flex items-center justify-center"
+                                className="shrink-0 w-7 h-8 rounded bg-[color:var(--wf-surface-soft)] hover:bg-[color:var(--wf-hover)] text-[color:var(--wf-text)] text-base font-bold leading-none flex items-center justify-center"
                                 onClick={() => setCount(String(r.id), r.value + 1)}
                                 tabIndex={-1}
                               >
@@ -807,8 +1031,8 @@ export function InventoryTableSection({
                                   className={[
                                     "flex h-8 w-8 items-center justify-center rounded-full border text-sm font-bold transition-colors",
                                     isMastered
-                                      ? "border-cyan-700 bg-cyan-900/60 text-cyan-300 hover:bg-cyan-900"
-                                      : "border-slate-700 bg-slate-800 text-[color:var(--wf-text-dim)] hover:bg-slate-700 hover:text-[color:var(--wf-text)]",
+                                      ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-selection)]"
+                                      : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-dim)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text)]",
                                   ].join(" ")}
                                   onClick={() => {
                                     if (r.path === "/Lotus/Types/Game/CrewShip/RailJack/DefaultHarness") {
@@ -831,7 +1055,7 @@ export function InventoryTableSection({
                               <input
                                 className={[
                                   "w-full rounded-lg border px-2 py-1.5 text-sm text-[color:var(--wf-text-strong)]",
-                                  goal ? "border-slate-700 bg-slate-900" : "border-slate-800 bg-slate-950/40 text-[color:var(--wf-text-muted)]",
+                                  goal ? "border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)]" : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)]",
                                 ].join(" ")}
                                 type="number"
                                 min={0}
@@ -862,13 +1086,13 @@ export function InventoryTableSection({
               </div>
             </div>
             </div>
-
-            {finalFilteredLength === 0 && (
-              <div className="px-3 py-3 text-sm text-[color:var(--wf-text-muted)]">
-                No matches.
-              </div>
-            )}
           </div>
+
+          {finalFilteredLength === 0 && (
+            <div className="px-3 py-3 text-sm text-[color:var(--wf-text-muted)]">
+              No matches.
+            </div>
+          )}
     </>
   );
 }

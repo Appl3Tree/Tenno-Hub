@@ -46,7 +46,7 @@ export function CollectionCatalogToolbar({
       <div className="grid grid-cols-[76px_92px_minmax(0,1fr)_48px] items-center gap-1 p-1.5 sm:flex sm:gap-2 sm:p-2">
         <input
           aria-label={searchLabel}
-          className="col-span-full min-h-10 min-w-0 rounded-xl border border-slate-700 bg-slate-950/80 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 sm:flex-1 sm:text-base"
+          className="col-span-full min-h-10 min-w-0 rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] sm:flex-1 sm:text-base"
           value={query}
           onChange={(event) => onQueryChange(event.target.value)}
           placeholder={searchPlaceholder}
@@ -62,13 +62,13 @@ export function CollectionCatalogToolbar({
         <select
           id={sortId}
           aria-label={sortLabel}
-          className="col-start-2 min-h-10 w-full min-w-0 rounded-xl border border-slate-700 bg-slate-950 px-1.5 text-[11px] text-slate-200 sm:col-auto sm:w-auto sm:px-2.5 sm:text-xs"
+          className="col-start-2 min-h-10 w-full min-w-0 rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-1.5 text-[11px] text-[color:var(--wf-text)] sm:col-auto sm:w-auto sm:px-2.5 sm:text-xs"
           value={sortValue}
           onChange={(event) => onSortChange(event.target.value)}
         >
           {sortOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
         </select>
-        <span aria-label={`${rowCount.toLocaleString()} catalog rows`} className="col-start-3 justify-self-center whitespace-nowrap rounded-full border border-slate-800 bg-slate-900/80 px-1.5 py-2 text-[10px] text-slate-300 sm:col-auto sm:px-2.5 sm:text-xs">
+        <span aria-label={`${rowCount.toLocaleString()} catalog rows`} className="col-start-3 justify-self-center whitespace-nowrap rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-1.5 py-2 text-[10px] text-[color:var(--wf-text)] sm:col-auto sm:px-2.5 sm:text-xs">
           <span className="sm:hidden">{rowCount.toLocaleString()}</span>
           <span className="hidden sm:inline">{rowCount.toLocaleString()} rows</span>
         </span>
@@ -85,13 +85,13 @@ export function CollectionCatalogToolbar({
           </button>
           {toolsOpen ? (
             <div id={toolsId} className="wf-popover absolute right-0 top-[calc(100%+0.5rem)] z-40 grid w-52 gap-2 rounded-2xl border p-3 backdrop-blur">
-              <button type="button" onClick={onClearDetail} className="rounded-lg px-2 py-2 text-left text-sm text-slate-200 hover:bg-slate-900">Clear Detail</button>
+              <button type="button" onClick={onClearDetail} className="rounded-lg px-2 py-2 text-left text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]">Clear Detail</button>
               {extraAction}
             </div>
           ) : null}
         </div>
         <div className="hidden items-center gap-2 sm:flex">
-          <button type="button" className="min-h-10 rounded-xl border border-slate-700 px-2.5 py-2 text-xs font-medium text-slate-300 hover:border-slate-500 hover:text-slate-100" onClick={onClearDetail}>Clear Detail</button>
+          <button type="button" className="min-h-10 rounded-xl border border-[color:var(--wf-border-subtle)] px-2.5 py-2 text-xs font-medium text-[color:var(--wf-text-muted)] hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)]" onClick={onClearDetail}>Clear Detail</button>
           {extraAction}
         </div>
       </div>

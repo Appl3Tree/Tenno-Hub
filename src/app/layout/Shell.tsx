@@ -13,7 +13,7 @@ export default function Shell(props: { children: React.ReactNode }) {
     const activeRoute = getRouteByKey(activePage);
     const isHandbookMode = activeRoute.key === "handbook";
     const wideWorkspace = activeRoute.mode === "planning" || activeRoute.mode === "collection" || activeRoute.mode === "mini_games";
-    const singleScrollCatalogRoute = ["inventory", "mods", "arcanes"].includes(activeRoute.key);
+    const singleScrollCatalogRoute = ["inventory", "mods", "arcanes", "relics", "goals", "syndicates"].includes(activeRoute.key);
 
     return (
         <div className="wf-app-shell h-dvh flex flex-col overflow-hidden text-[color:var(--wf-text)]">
@@ -37,10 +37,10 @@ export default function Shell(props: { children: React.ReactNode }) {
                 <main
                     className={[
                         "wf-workspace min-w-0 flex-1",
-                        isHandbookMode
+                        isHandbookMode || mobileNavOpen
                             ? "h-full min-h-0 overflow-hidden"
-                            : singleScrollCatalogRoute || mobileNavOpen
-                                ? "overflow-hidden"
+                            : singleScrollCatalogRoute
+                                ? "overflow-y-auto lg:overflow-hidden"
                                 : "overflow-y-auto",
                     ].join(" ")}
                     style={isHandbookMode ? { paddingBottom: 0 } : undefined}
@@ -50,7 +50,7 @@ export default function Shell(props: { children: React.ReactNode }) {
                             isHandbookMode
                                 ? "h-full min-h-0"
                                 : [
-                                    singleScrollCatalogRoute ? "h-full min-h-0 py-2 lg:py-3" : "min-h-full py-4 lg:h-full",
+                                    singleScrollCatalogRoute ? "min-h-full py-2 lg:h-full lg:min-h-0 lg:py-3" : "min-h-full py-4 lg:h-full",
                                     wideWorkspace
                                         ? "px-3 md:px-5 xl:px-7"
                                         : "mx-auto max-w-[1600px] px-4 md:px-5 xl:px-6",

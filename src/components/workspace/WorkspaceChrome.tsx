@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { useId } from "react";
+import { useEffect, useId, useRef } from "react";
 
 function joinClasses(...parts: Array<string | false | null | undefined>) {
     return parts.filter(Boolean).join(" ");
@@ -230,6 +230,219 @@ export function WorkspaceFilterGroup(props: {
     return (
         <div className={joinClasses("flex flex-wrap items-center gap-2", props.className)}>
             {props.children}
+        </div>
+    );
+}
+
+export function WorkspaceCommandBar(props: {
+    children: ReactNode;
+    className?: string;
+}) {
+    return (
+        <div
+            className={joinClasses(
+                "rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-2 shadow-[var(--wf-shadow-panel)]",
+                props.className
+            )}
+        >
+            {props.children}
+        </div>
+    );
+}
+
+export function WorkspaceEmptyState(props: {
+    title: string;
+    description?: string;
+    actionLabel?: string;
+    onAction?: () => void;
+    className?: string;
+}) {
+    return (
+        <div
+            className={joinClasses(
+                "flex flex-col items-center justify-center rounded-2xl border border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-6 py-10 text-center",
+                props.className
+            )}
+        >
+            <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">{props.title}</div>
+            {props.description ? (
+                <p className="mt-1 max-w-md text-xs leading-5 text-[color:var(--wf-text-muted)]">{props.description}</p>
+            ) : null}
+            {props.actionLabel && props.onAction ? (
+                <WorkspaceAction variant="primary" onClick={props.onAction} className="mt-3 text-xs">
+                    {props.actionLabel}
+                </WorkspaceAction>
+            ) : null}
+        </div>
+    );
+}
+
+export function WorkspaceSplitPane(props: {
+    master: ReactNode;
+    inspector: ReactNode | null;
+    inspectorOpen: boolean;
+    inspectorTitle?: string;
+    onCloseInspector?: () => void;
+    emptyInspector?: ReactNode;
+    className?: string;
+    masterClassName?: string;
+    inspectorClassName?: string;
+}) {
+    const mobileSheetTitleId = useId();
+    const { inspectorOpen, onCloseInspector } = props;
+
+    useEffect(() => {
+        if (!inspectorOpen || !onCloseInspector) return;
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === "Escape") {
+                event.preventDefault();
+                onCloseInspector();
+            }
+        };
+        document.addEventListener("keydown", onKeyDown);
+        return () => document.removeEventListener("keydown", onKeyDown);
+    }, [inspectorOpen, onCloseInspector]);
+
+    return (
+        <div
+            className={joinClasses(
+                "flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_420px] xl:grid-cols-[minmax(0,1fr)_460px] lg:gap-4",
+                props.className
+            )}
+        >
+            <div className={joinClasses("flex min-h-0 min-w-0 flex-1 flex-col", props.masterClassName)}>
+                {props.master}
+            </div>
+
+            <aside
+                aria-label={props.inspectorTitle ?? "Item inspector"}
+                className={joinClasses(
+                    "hidden min-h-0 flex-col overflow-hidden rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-inspector)] shadow-[var(--wf-shadow-panel)] lg:flex",
+                    props.inspectorClassName
+                )}
+            >
+                {props.inspectorOpen && props.inspector ? (
+                    props.inspector
+                ) : (
+                    props.emptyInspector ?? (
+                        <div className="flex flex-1 items-center justify-center p-6">
+                            <WorkspaceEmptyState
+                                title="Select an entry"
+                                description="Choose any row on the left to inspect stats, crafting requirements, and acquisition routes."
+                                className="w-full"
+                            />
+                        </div>
+                    )
+                )}
+            </aside>
+
+            {props.inspectorOpen && props.inspector ? (
+                <div className="fixed inset-0 z-50 flex flex-col lg:hidden">
+                    <div
+                        className="wf-modal-backdrop absolute inset-0 backdrop-blur-sm"
+                        aria-hidden="true"
+                        onClick={() => props.onCloseInspector?.()}
+                    />
+                    <div
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby={mobileSheetTitleId}
+                        className="wf-dialog relative mt-auto flex max-h-[92dvh] min-h-[65dvh] w-full flex-col overflow-hidden rounded-t-3xl border-t border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] shadow-[var(--wf-shadow-overlay)]"
+                    >
+                        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[color:var(--wf-border-subtle)] px-4 py-2.5">
+                            <h2 id={mobileSheetTitleId} className="truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">
+                                {props.inspectorTitle ?? "Details"}
+                            </h2>
+                            {props.onCloseInspector ? (
+                                <button
+                                    type="button"
+                                    onClick={props.onCloseInspector}
+                                    aria-label="Close inspector"
+                                    className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-sm font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-surface-strong)]"
+                                >
+                                    ✕
+                                </button>
+                            ) : null}
+                        </div>
+                        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+                            {props.inspector}
+                        </div>
+                    </div>
+                </div>
+            ) : null}
+        </div>
+    );
+}
+
+export function WorkspaceConfirmModal(props: {
+    open: boolean;
+    title: string;
+    message: string;
+    confirmLabel?: string;
+    cancelLabel?: string;
+    danger?: boolean;
+    onConfirm: () => void;
+    onCancel: () => void;
+}) {
+    const titleId = useId();
+    const descId = useId();
+    const cancelRef = useRef<HTMLButtonElement | null>(null);
+    const { open, onCancel } = props;
+
+    useEffect(() => {
+        if (!open) return;
+        cancelRef.current?.focus();
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === "Escape") {
+                event.preventDefault();
+                onCancel();
+            }
+        };
+        document.addEventListener("keydown", onKeyDown);
+        return () => document.removeEventListener("keydown", onKeyDown);
+    }, [open, onCancel]);
+
+    if (!open) return null;
+
+    return (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            <div className="wf-modal-backdrop absolute inset-0 backdrop-blur-sm" aria-hidden="true" onClick={onCancel} />
+            <div
+                role="alertdialog"
+                aria-modal="true"
+                aria-labelledby={titleId}
+                aria-describedby={descId}
+                className="wf-dialog relative w-full max-w-md rounded-2xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] p-5 shadow-[var(--wf-shadow-overlay)]"
+            >
+                <h2 id={titleId} className="text-base font-semibold text-[color:var(--wf-text-strong)]">
+                    {props.title}
+                </h2>
+                <p id={descId} className="mt-2 text-sm leading-relaxed text-[color:var(--wf-text-muted)]">
+                    {props.message}
+                </p>
+                <div className="mt-5 flex flex-wrap justify-end gap-2">
+                    <button
+                        ref={cancelRef}
+                        type="button"
+                        onClick={onCancel}
+                        className="min-h-11 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-2 text-sm font-medium text-[color:var(--wf-text)] hover:bg-[color:var(--wf-surface-strong)]"
+                    >
+                        {props.cancelLabel ?? "Cancel"}
+                    </button>
+                    <button
+                        type="button"
+                        onClick={props.onConfirm}
+                        className={joinClasses(
+                            "min-h-11 rounded-xl border px-4 py-2 text-sm font-semibold transition-colors",
+                            props.danger
+                                ? "border-[color:var(--wf-danger)]/50 bg-[color:var(--wf-danger-soft)] text-[color:var(--wf-danger)] hover:brightness-110"
+                                : "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-selection)]"
+                        )}
+                    >
+                        {props.confirmLabel ?? "Confirm"}
+                    </button>
+                </div>
+            </div>
         </div>
     );
 }

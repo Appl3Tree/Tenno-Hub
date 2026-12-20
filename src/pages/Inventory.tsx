@@ -1,6 +1,6 @@
 // ===== FILE: src/pages/Inventory.tsx =====
 // src/pages/Inventory.tsx
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   FULL_CATALOG,
   type CatalogId,
@@ -30,7 +30,11 @@ import {
   type SafeToSellProtectionKey,
 } from "../domain/logic/safeToSell";
 import {
-  COLLECTION_SCROLL_CONTENT_CLASS,
+  WorkspaceCommandBar,
+  WorkspaceSplitPane,
+} from "../components/workspace/WorkspaceChrome";
+import {
+  COLLECTION_LEDGER_SHELL_CLASS,
   CollectionActiveFilterSummary,
   CollectionChipRail,
   CollectionFilterDisclosure,
@@ -251,7 +255,6 @@ export default function Inventory() {
   const [selectedDetailId, setSelectedDetailId] = useState<CatalogId | null>(
     null,
   );
-  const detailDialogRef = useRef<HTMLDivElement | null>(null);
   const [selectedComponentKey, setSelectedComponentKey] = useState<string | null>(null);
 
   const [primaryTab, setPrimaryTab] = useState<PrimaryTab>("all");
@@ -287,62 +290,6 @@ export default function Inventory() {
     // Reset detail-local selection when the inspected item changes.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setSelectedComponentKey(null);
-  }, [selectedDetailId]);
-
-  useEffect(() => {
-    if (!selectedDetailId) return;
-
-    const previouslyFocused = document.activeElement instanceof HTMLElement
-      ? document.activeElement
-      : null;
-    const previousOverflow = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = "hidden";
-    detailDialogRef.current?.focus();
-
-    function onKeyDown(event: KeyboardEvent) {
-      const dialog = detailDialogRef.current;
-      if (!dialog) return;
-
-      const activeModal = Array.from(document.querySelectorAll<HTMLElement>('[aria-modal="true"]')).at(-1);
-      if (activeModal !== dialog) return;
-
-      if (event.key === "Escape") {
-        event.preventDefault();
-        event.stopPropagation();
-        setSelectedDetailId(null);
-        return;
-      }
-      if (event.key !== "Tab") return;
-
-      const focusable = Array.from(dialog.querySelectorAll<HTMLElement>(
-        'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-      ));
-      if (focusable.length === 0) {
-        event.preventDefault();
-        dialog.focus();
-        return;
-      }
-
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog)) {
-        event.preventDefault();
-        last?.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first?.focus();
-      } else if (!dialog.contains(document.activeElement)) {
-        event.preventDefault();
-        first?.focus();
-      }
-    }
-
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      document.documentElement.style.overflow = previousOverflow;
-      if (previouslyFocused?.isConnected) previouslyFocused.focus();
-    };
   }, [selectedDetailId]);
 
   function selectPrimaryTab(next: PrimaryTab) {
@@ -1356,101 +1303,110 @@ export default function Inventory() {
     }
   }
 
+  const selectedDetailRecord = selectedDetailId ? FULL_CATALOG.recordsById[selectedDetailId] : undefined;
+
   return (
-    <div className="flex h-full min-h-0 flex-col">
-      <CollectionScrollSurface
-        scrollportRef={scrollportRef}
-        contentRef={contentRef}
-        onScroll={recomputeWindow}
-        ariaLabel="Inventory catalog and results"
-        className="bg-[color:var(--wf-bg-canvas)]"
-      >
-      <section aria-labelledby="inventory-page-title">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-4 py-2.5">
-          <div>
-            <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-accent-primary)]">Inventory &amp; Catalog</div>
-            <h1 id="inventory-page-title" className="text-xl font-semibold tracking-tight text-[color:var(--wf-text-strong)]">Inventory</h1>
+    <section aria-labelledby="inventory-page-title" className="flex h-full min-h-0 flex-col gap-2">
+      <WorkspaceCommandBar className="shrink-0 space-y-2 p-2 sm:p-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+          <div className="flex items-baseline gap-2.5">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-accent-primary)]">Inventory &amp; Catalog</span>
+            <h1 id="inventory-page-title" className="text-lg font-semibold tracking-tight text-[color:var(--wf-text-strong)] sm:text-xl">Inventory</h1>
           </div>
-          <span className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-xs tabular-nums text-[color:var(--wf-text-muted)]">
+          <span className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-0.5 text-xs tabular-nums text-[color:var(--wf-text-muted)]">
             {finalFiltered.length.toLocaleString()} shown
           </span>
         </div>
-        <div className={COLLECTION_SCROLL_CONTENT_CLASS}>
-          <div className="sticky top-0 z-30 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)]/95 shadow-sm backdrop-blur">
-            <InventorySearchAndBulkBar
-              query={query}
-              setQuery={setQuery}
-              activeFilterCount={activeFilters.length}
-              filtersExpanded={filtersExpanded}
-              setFiltersExpanded={setFiltersExpanded}
-              allDisplayedChecked={allDisplayedChecked}
-              toggleDisplayedSelection={toggleDisplayedSelection}
-              selectedDisplayedCount={selectedDisplayedCount}
-              actionsMenuOpen={actionsMenuOpen}
-              setActionsMenuOpen={setActionsMenuOpen}
-              applySelectedGoalAdd={applySelectedGoalAdd}
-              applySelectedGoalRemove={applySelectedGoalRemove}
-              applySelectedCountUpdate={applySelectedCountUpdate}
-              applySelectedMastery={applySelectedMastery}
-              sortKey={sortKey}
-              setSortKey={setSortKey}
-              columnMenuOpen={columnMenuOpen}
-              setColumnMenuOpen={setColumnMenuOpen}
-              visibleTableColumns={visibleTableColumns}
-              toggleColumn={toggleColumn}
-              columnMeta={columnMeta}
-              finalFilteredLength={finalFiltered.length}
-              moreMenuOpen={moreMenuOpen}
-              setMoreMenuOpen={setMoreMenuOpen}
-            />
-          <CollectionModeBand className="overflow-x-auto" segmentedClassName="!w-max !min-w-full !flex-nowrap">
-              <TabButton
-                label="All"
-                active={primaryTab === "all"}
-                onClick={() => selectPrimaryTab("all")}
-              />
-              <TabButton
-                label="Warframes & Vehicles"
-                active={primaryTab === "warframesVehicles"}
-                onClick={() => selectPrimaryTab("warframesVehicles")}
-              />
-              <TabButton
-                label="Weapons"
-                active={primaryTab === "weapons"}
-                onClick={() => selectPrimaryTab("weapons")}
-              />
-              <TabButton
-                label="Companions"
-                active={primaryTab === "companions"}
-                onClick={() => selectPrimaryTab("companions")}
-              />
-              <TabButton
-                label="Special Items"
-                active={primaryTab === "special"}
-                onClick={() => selectPrimaryTab("special")}
-              />
-              <TabButton
-                label="Blueprints & Parts"
-                active={primaryTab === "components"}
-                onClick={() => selectPrimaryTab("components")}
-              />
-              <TabButton
-                label="Resources"
-                active={primaryTab === "resources"}
-                onClick={() => selectPrimaryTab("resources")}
-              />
-              <TabButton
-                label="Railjack"
-                active={primaryTab === "railjack"}
-                onClick={() => selectPrimaryTab("railjack")}
-              />
-              <TabButton
-                label="Safe to Sell"
-                active={primaryTab === "safeToSell"}
-                onClick={() => selectPrimaryTab(primaryTab === "safeToSell" ? "all" : "safeToSell")}
-              />
-            </CollectionModeBand>
-          </div>
+
+        <InventorySearchAndBulkBar
+          query={query}
+          setQuery={setQuery}
+          activeFilterCount={activeFilters.length}
+          filtersExpanded={filtersExpanded}
+          setFiltersExpanded={setFiltersExpanded}
+          allDisplayedChecked={allDisplayedChecked}
+          toggleDisplayedSelection={toggleDisplayedSelection}
+          selectedDisplayedCount={selectedDisplayedCount}
+          actionsMenuOpen={actionsMenuOpen}
+          setActionsMenuOpen={setActionsMenuOpen}
+          applySelectedGoalAdd={applySelectedGoalAdd}
+          applySelectedGoalRemove={applySelectedGoalRemove}
+          applySelectedCountUpdate={applySelectedCountUpdate}
+          applySelectedMastery={applySelectedMastery}
+          sortKey={sortKey}
+          setSortKey={setSortKey}
+          columnMenuOpen={columnMenuOpen}
+          setColumnMenuOpen={setColumnMenuOpen}
+          visibleTableColumns={visibleTableColumns}
+          toggleColumn={toggleColumn}
+          columnMeta={columnMeta}
+          finalFilteredLength={finalFiltered.length}
+          moreMenuOpen={moreMenuOpen}
+          setMoreMenuOpen={setMoreMenuOpen}
+        />
+
+        <CollectionModeBand className="overflow-x-auto border-b-0 bg-transparent px-0 py-0" segmentedClassName="!w-max !min-w-full !flex-nowrap">
+          <TabButton
+            label="All"
+            active={primaryTab === "all"}
+            onClick={() => selectPrimaryTab("all")}
+          />
+          <TabButton
+            label="Warframes & Vehicles"
+            active={primaryTab === "warframesVehicles"}
+            onClick={() => selectPrimaryTab("warframesVehicles")}
+          />
+          <TabButton
+            label="Weapons"
+            active={primaryTab === "weapons"}
+            onClick={() => selectPrimaryTab("weapons")}
+          />
+          <TabButton
+            label="Companions"
+            active={primaryTab === "companions"}
+            onClick={() => selectPrimaryTab("companions")}
+          />
+          <TabButton
+            label="Special Items"
+            active={primaryTab === "special"}
+            onClick={() => selectPrimaryTab("special")}
+          />
+          <TabButton
+            label="Blueprints & Parts"
+            active={primaryTab === "components"}
+            onClick={() => selectPrimaryTab("components")}
+          />
+          <TabButton
+            label="Resources"
+            active={primaryTab === "resources"}
+            onClick={() => selectPrimaryTab("resources")}
+          />
+          <TabButton
+            label="Railjack"
+            active={primaryTab === "railjack"}
+            onClick={() => selectPrimaryTab("railjack")}
+          />
+          <TabButton
+            label="Safe to Sell"
+            active={primaryTab === "safeToSell"}
+            onClick={() => selectPrimaryTab(primaryTab === "safeToSell" ? "all" : "safeToSell")}
+          />
+        </CollectionModeBand>
+      </WorkspaceCommandBar>
+
+      <WorkspaceSplitPane
+        inspectorOpen={Boolean(selectedDetailId && selectedDetailRecord)}
+        inspectorTitle={selectedDetailRecord?.displayName ?? "Item Dossier"}
+        onCloseInspector={() => setSelectedDetailId(null)}
+        master={
+          <div className={COLLECTION_LEDGER_SHELL_CLASS}>
+            <CollectionScrollSurface
+              scrollportRef={scrollportRef}
+              contentRef={contentRef}
+              onScroll={recomputeWindow}
+              ariaLabel="Inventory catalog and results"
+              className="bg-[color:var(--wf-bg-canvas)]"
+            >
 
           <CollectionActiveFilterSummary filters={activeFilters} onClear={clearAllFilters} />
           {primaryTab === "special" && (
@@ -1700,7 +1656,7 @@ export default function Inventory() {
           ) : primaryTab === "safeToSell" ? (
             <CollectionRefineBand title="Sell Rules" className="gap-y-4">
               <div className="grid gap-6 xl:grid-cols-[18.5rem_minmax(0,1fr)] xl:gap-8">
-                <div className="space-y-5 xl:border-r xl:border-slate-800/60 xl:pr-8">
+                <div className="space-y-5 xl:border-r xl:border-[color:var(--wf-border-subtle)] xl:pr-8">
                   <div className="space-y-2">
                     <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">View</div>
                     <div className="space-y-2">
@@ -1722,7 +1678,7 @@ export default function Inventory() {
                     </div>
                   </div>
 
-                  <div className="border-t border-slate-800/60 pt-4">
+                  <div className="border-t border-[color:var(--wf-border-subtle)] pt-4">
                     <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">Scope</div>
                     <PillButton
                       label="Owned only"
@@ -1736,7 +1692,7 @@ export default function Inventory() {
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
                       <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">Protected Sources</div>
-                      <div className="h-px w-10 bg-slate-800/70" />
+                      <div className="h-px w-10 bg-[color:var(--wf-border-subtle)]" />
                     </div>
                     <SafeToSellStatusPill tone="neutral">
                       {activeSafeToSellProtectionCount} active rule{activeSafeToSellProtectionCount === 1 ? "" : "s"}
@@ -1798,6 +1754,7 @@ export default function Inventory() {
             totalHeight={totalHeight}
             translateY={translateY}
             slice={slice}
+            allRows={finalFiltered}
             finalFilteredLength={finalFiltered.length}
             rowHeight={ROW_H}
             goalByCatalogId={goalByCatalogId}
@@ -1818,25 +1775,29 @@ export default function Inventory() {
             addGoalItem={addGoalItem}
             setGoalQty={setGoalQty}
           />
-
-        </div>
-      </section>
-      </CollectionScrollSurface>
-
-      <InventoryDetailPanel
-        selectedDetailId={selectedDetailId}
-        detailDialogRef={detailDialogRef}
-        selectedComponentKey={selectedComponentKey}
-        setSelectedComponentKey={setSelectedComponentKey}
-        onClose={() => setSelectedDetailId(null)}
-        counts={counts}
-        setCount={setCount}
-        mastered={mastered}
-        overLevelMastered={overLevelMastered}
-        worldState={worldState}
-        sellSafetyById={sellSafetyById}
-        evaluateSourceAccess={evaluateSourceAccess}
+            </CollectionScrollSurface>
+          </div>
+        }
+        inspector={
+          selectedDetailId && selectedDetailRecord ? (
+            <InventoryDetailPanel
+              selectedDetailId={selectedDetailId}
+              selectedComponentKey={selectedComponentKey}
+              setSelectedComponentKey={setSelectedComponentKey}
+              onClose={() => setSelectedDetailId(null)}
+              counts={counts}
+              setCount={setCount}
+              mastered={mastered}
+              overLevelMastered={overLevelMastered}
+              setMastered={setMastered}
+              setOverLevelMastered={setOverLevelMastered}
+              worldState={worldState}
+              sellSafetyById={sellSafetyById}
+              evaluateSourceAccess={evaluateSourceAccess}
+            />
+          ) : null
+        }
       />
-    </div>
+    </section>
   );
 }

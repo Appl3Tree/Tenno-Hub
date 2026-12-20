@@ -4,7 +4,16 @@ import ModRankInventoryEditor from "../components/ModRankInventoryEditor";
 import { useTrackerStore } from "../store/store";
 import MODS_RAW from "../data/_generated/mods-lean.auto.json";
 import ALL_RAW from "../../external/warframe-items/raw/Arcanes.json";
-import { WorkspaceFilterGroup, WorkspacePillButton } from "../components/workspace/WorkspaceChrome";
+import {
+  WorkspaceAction,
+  WorkspaceCommandBar,
+  WorkspaceEmptyState,
+  WorkspaceFilterGroup,
+  WorkspaceHero,
+  WorkspacePillButton,
+  WorkspaceSplitPane,
+  WorkspaceStat,
+} from "../components/workspace/WorkspaceChrome";
 import {
   arcaneCopiesForRank,
   getHighestOwnedArcaneRank,
@@ -15,13 +24,13 @@ import {
   CollectionActiveFilterSummary,
   CollectionChipRail,
   CollectionFilterDisclosure,
+  CollectionFiltersToggle,
   CollectionRefineGroup,
   CollectionRefineBand,
   CollectionSortHeader,
   CollectionScrollSurface,
   type CollectionActiveFilter,
 } from "../components/collection/CollectionLedgerShell";
-import { CollectionCatalogToolbar } from "../components/collection/CollectionCatalogToolbar";
 import { useCollectionVirtualWindow } from "../components/collection/useCollectionVirtualWindow";
 import { getEntityImageUrl } from "../utils/entityImage";
 import { ItemAcquisitionMethods } from "../components/acquisition/ItemAcquisitionMethods";
@@ -272,11 +281,11 @@ function rarityColor(rarity: string | undefined) {
     case "COMMON":
       return "text-[color:var(--wf-text-muted)]";
     case "UNCOMMON":
-      return "text-amber-400";
+      return "text-[color:var(--wf-warning)]";
     case "RARE":
-      return "text-orange-400";
+      return "text-[color:var(--wf-accent-gold)]";
     case "LEGENDARY":
-      return "text-cyan-300";
+      return "text-[color:var(--wf-info)]";
     default:
       return "text-[color:var(--wf-text-muted)]";
   }
@@ -285,15 +294,15 @@ function rarityColor(rarity: string | undefined) {
 function rarityBg(rarity: string | undefined) {
   switch (rarity) {
     case "COMMON":
-      return "bg-slate-800/60 border-slate-700";
+      return "bg-[color:var(--wf-surface-2)] border-[color:var(--wf-border-subtle)]";
     case "UNCOMMON":
-      return "bg-amber-950/30 border-amber-800/50";
+      return "bg-[color:var(--wf-warning-soft)] border-[color:var(--wf-warning)]/40";
     case "RARE":
-      return "bg-orange-950/30 border-orange-800/50";
+      return "bg-[color:var(--wf-warning-soft)] border-[color:var(--wf-accent-gold)]/50";
     case "LEGENDARY":
-      return "bg-cyan-950/30 border-cyan-800/50";
+      return "bg-[color:var(--wf-info-soft)] border-[color:var(--wf-info)]/40";
     default:
-      return "bg-slate-800/60 border-slate-700";
+      return "bg-[color:var(--wf-surface-2)] border-[color:var(--wf-border-subtle)]";
   }
 }
 
@@ -355,7 +364,7 @@ function renderStatString(stat: string): React.ReactNode {
       nodes.push(
         <span
           key={index}
-          className="mx-0.5 inline-flex items-center rounded border border-slate-600/50 bg-slate-700/60 px-1 py-0 text-[10px] font-mono text-[color:var(--wf-text-muted)]"
+          className="mx-0.5 inline-flex items-center rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-1 py-0 text-[10px] font-mono text-[color:var(--wf-text-muted)]"
           title="Exact value scales with Warframe stats and mods"
         >
           {label}
@@ -418,12 +427,6 @@ function classifyArcaneCategory(entry: ModEntry): ArcaneFilterCategory | null {
   return null;
 }
 
-function cycleTagFilterState(current?: TagFilterState): TagFilterState | undefined {
-  if (current === "include") return "exclude";
-  if (current === "exclude") return undefined;
-  return "include";
-}
-
 function splitTagFilterState<T extends string>(filters: Partial<Record<T, TagFilterState>>) {
   const included: T[] = [];
   const excluded: T[] = [];
@@ -447,41 +450,16 @@ function matchesOwnershipFilter(totalOwned: number, filter: OwnershipFilter) {
 function SubPill({ label, active, onClick }: { label: ReactNode; active: boolean; onClick: () => void }) {
   return (
     <button
+      type="button"
       className={[
         "whitespace-nowrap rounded-md border px-2.5 py-1 text-xs transition-colors",
         active
-          ? "border-slate-500 bg-slate-700 text-[color:var(--wf-text-strong)]"
-          : "border-slate-700 bg-transparent text-[color:var(--wf-text-muted)] hover:bg-slate-800 hover:text-[color:var(--wf-text)]",
+          ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+          : "border-[color:var(--wf-border-subtle)] bg-transparent text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]",
       ].join(" ")}
       onClick={onClick}
     >
       {label}
-    </button>
-  );
-}
-
-function FilterTagPill({
-  label,
-  state,
-  onClick,
-}: {
-  label: ReactNode;
-  state?: TagFilterState;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      className={[
-        "whitespace-nowrap rounded-md border px-2.5 py-1 text-xs transition-colors",
-        state === "include"
-          ? "border-slate-100 bg-slate-100 text-slate-900"
-          : state === "exclude"
-            ? "border-rose-800/70 bg-rose-950/30 text-rose-200"
-            : "border-slate-700 bg-transparent text-[color:var(--wf-text-muted)] hover:bg-slate-800 hover:text-[color:var(--wf-text)]",
-      ].join(" ")}
-      onClick={onClick}
-    >
-      <span className={state === "exclude" ? "line-through decoration-rose-300/70" : undefined}>{label}</span>
     </button>
   );
 }
@@ -496,6 +474,7 @@ function CatalogControlBand({
   sortValue,
   onSortChange,
   onClearDetail,
+  hasSelection,
   rowCount,
   activeFilterCount,
   filtersExpanded,
@@ -506,27 +485,54 @@ function CatalogControlBand({
   sortValue: string;
   onSortChange: (value: string) => void;
   onClearDetail: () => void;
+  hasSelection: boolean;
   rowCount: number;
   activeFilterCount: number;
   filtersExpanded: boolean;
   onToggleFilters: () => void;
 }) {
-  return <CollectionCatalogToolbar
-    searchLabel="Search arcane catalog"
-    searchPlaceholder="Search arcanes..."
-    query={query}
-    onQueryChange={onQueryChange}
-    sortLabel="Sort arcane catalog"
-    sortValue={sortValue}
-    onSortChange={onSortChange}
-    sortOptions={MOD_SORT_OPTIONS}
-    rowCount={rowCount}
-    activeFilterCount={activeFilterCount}
-    filtersExpanded={filtersExpanded}
-    onToggleFilters={onToggleFilters}
-    filterPanelId="arcanes-advanced-filters"
-    onClearDetail={onClearDetail}
-  />;
+  return (
+    <WorkspaceCommandBar className="rounded-none border-0 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] shadow-none">
+      <div className="flex flex-wrap items-center gap-2">
+        <input
+          type="search"
+          aria-label="Search arcane catalog"
+          className="min-h-10 min-w-[180px] flex-1 rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)]"
+          value={query}
+          onChange={(event) => onQueryChange(event.target.value)}
+          placeholder="Search arcanes..."
+        />
+        <select
+          aria-label="Sort arcane catalog"
+          className="min-h-10 max-w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2.5 py-2 text-xs text-[color:var(--wf-text-strong)]"
+          value={sortValue}
+          onChange={(event) => onSortChange(event.target.value)}
+        >
+          {MOD_SORT_OPTIONS.map((option) => (
+            <option key={option.value} value={option.value}>{option.label}</option>
+          ))}
+        </select>
+        <CollectionFiltersToggle
+          count={activeFilterCount}
+          expanded={filtersExpanded}
+          onClick={onToggleFilters}
+          controlsId="arcanes-advanced-filters"
+          className="text-xs"
+        />
+        <span
+          aria-label={`${rowCount.toLocaleString()} catalog rows`}
+          className="whitespace-nowrap rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-xs tabular-nums text-[color:var(--wf-text-muted)]"
+        >
+          {rowCount.toLocaleString()} shown
+        </span>
+        {hasSelection ? (
+          <WorkspaceAction onClick={onClearDetail} className="min-h-10 px-2.5 py-1.5 text-xs">
+            Clear Detail
+          </WorkspaceAction>
+        ) : null}
+      </div>
+    </WorkspaceCommandBar>
+  );
 }
 
 function ArcaneDetail({ entry, onClose }: { entry: ModEntry; onClose: () => void }) {
@@ -616,56 +622,66 @@ function ArcaneDetail({ entry, onClose }: { entry: ModEntry; onClose: () => void
   const rarity = rarityRaw.toUpperCase();
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-slate-700 bg-slate-950 shadow-2xl">
-        <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-800 px-5 py-4">
-          <div className="flex min-w-0 flex-wrap items-center gap-2">
-            <span className="text-base font-bold text-[color:var(--wf-text-strong)]">{entry.name}</span>
-            <WikiLink name={entry.name} />
+    <div className="flex h-full min-h-0 flex-col overflow-y-auto p-4 space-y-4">
+        <div className={["space-y-3 rounded-2xl border p-3.5", rarityBg(rarity)].join(" ")}>
+          <div className="flex items-start justify-between gap-2">
+            <div className="flex min-w-0 flex-wrap items-center gap-2">
+              <span className="text-base font-bold text-[color:var(--wf-text-strong)]">{entry.name}</span>
+              <WikiLink name={entry.name} />
+            </div>
             <button
-              className="rounded-lg border border-amber-700/50 bg-amber-950/20 px-2.5 py-1 text-[11px] font-semibold text-amber-300 hover:bg-amber-950/35"
-              onClick={() => addGoalCatalog(modKey(entry.path), 1, "arcane")}
+              type="button"
+              className="hidden shrink-0 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 py-1 text-xs text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] lg:inline-flex"
+              onClick={onClose}
             >
-              Add Goal
+              Close
             </button>
-            <button
-              className="rounded-lg border border-cyan-700/50 bg-cyan-950/20 px-2.5 py-1 text-[11px] font-semibold text-cyan-300 hover:bg-cyan-950/35"
-              onClick={() => setArcaneRankInventory(entry.path, { ...editableRankCounts, "0": (editableRankCounts["0"] ?? 0) + 1 }, unknownRankCopies)}
-            >
-              +1 R0
-            </button>
-            <button
-              className="rounded-lg border border-cyan-700/50 bg-cyan-950/20 px-2.5 py-1 text-[11px] font-semibold text-cyan-300 hover:bg-cyan-950/35"
-              onClick={() => setArcaneRankInventory(entry.path, { ...editableRankCounts, [String(maxRank)]: (editableRankCounts[String(maxRank)] ?? 0) + 1 }, unknownRankCopies)}
-            >
-              +1 Max
-            </button>
-            <span className="text-xs text-[color:var(--wf-text-muted)]">Max Rank: {maxRank}</span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
             {rarityRaw ? (
               <span className={["rounded-full border px-2 py-0.5 text-xs font-semibold", rarityColor(rarity), rarityBg(rarity)].join(" ")}>
                 {rarityRaw.charAt(0).toUpperCase() + rarityRaw.slice(1).toLowerCase()}
               </span>
             ) : null}
+            <span className="text-xs text-[color:var(--wf-text-muted)]">Max Rank: {maxRank}</span>
             {allEntry?.type ? (
-              <span className="rounded border border-slate-700 bg-slate-900 px-1.5 py-0.5 text-[10px] text-[color:var(--wf-text-muted)]">
+              <span className="rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-1.5 py-0.5 text-[10px] text-[color:var(--wf-text-muted)]">
                 {allEntry.type}
               </span>
             ) : null}
           </div>
-          <button
-            className="shrink-0 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-[color:var(--wf-text)] hover:bg-slate-800"
-            onClick={onClose}
-          >
-            Close
-          </button>
+
+          <div className="flex flex-wrap items-center gap-2 pt-1" onClick={(event) => event.stopPropagation()}>
+            <button
+              type="button"
+              className="min-h-10 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 py-1.5 text-xs font-semibold text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-selection)]"
+              onClick={() => addGoalCatalog(modKey(entry.path), 1, "arcane")}
+            >
+              Add Goal
+            </button>
+            <button
+              type="button"
+              className="min-h-10 rounded-xl border border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)] px-3 py-1.5 text-xs font-semibold text-[color:var(--wf-info)]"
+              onClick={() => setArcaneRankInventory(entry.path, { ...editableRankCounts, "0": (editableRankCounts["0"] ?? 0) + 1 }, unknownRankCopies)}
+            >
+              +1 R0
+            </button>
+            <button
+              type="button"
+              className="min-h-10 rounded-xl border border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)] px-3 py-1.5 text-xs font-semibold text-[color:var(--wf-info)]"
+              onClick={() => setArcaneRankInventory(entry.path, { ...editableRankCounts, [String(maxRank)]: (editableRankCounts[String(maxRank)] ?? 0) + 1 }, unknownRankCopies)}
+            >
+              +1 Max
+            </button>
+          </div>
         </div>
 
-        <div className="flex-1 space-y-4 overflow-y-auto p-5">
-          <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3">
+        <div className="space-y-4">
+          <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3.5">
             <div className="mb-2 flex items-center justify-between gap-3">
               <span className="text-xs font-semibold uppercase tracking-wide text-[color:var(--wf-text-muted)]">Collection</span>
-              <span className={["text-xs font-semibold", highestOwnedRank !== null || unknownRankCopies > 0 ? "text-emerald-400" : "text-[color:var(--wf-text-muted)]"].join(" ")}>
+              <span className={["text-xs font-semibold", highestOwnedRank !== null || unknownRankCopies > 0 ? "text-[color:var(--wf-success)]" : "text-[color:var(--wf-text-muted)]"].join(" ")}>
                 {unknownRankCopies > 0
                   ? highestOwnedRank !== null ? `R${highestOwnedRank} · ${unknownRankCopies} unknown rank` : `${unknownRankCopies} · unknown rank`
                   : highestOwnedRank !== null ? `Owned up to R${highestOwnedRank}` : "Not owned"}
@@ -686,87 +702,82 @@ function ArcaneDetail({ entry, onClose }: { entry: ModEntry; onClose: () => void
             />
           </div>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-[minmax(260px,0.9fr)_minmax(0,1.1fr)]">
-            <div className="space-y-4">
-              <div className="overflow-hidden rounded-[24px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)]">
-                {imageUrl ? (
-                  <img
-                    src={imageUrl}
-                    alt={entry.name}
-                    className="h-full min-h-[260px] w-full object-contain p-6"
-                    loading="lazy"
-                  />
-                ) : (
-                  <div className="flex min-h-[260px] items-center justify-center px-6 text-center text-sm text-[color:var(--wf-text-dim)]">
-                    No artwork available for this arcane.
-                  </div>
-                )}
+          <div className="overflow-hidden rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)]">
+            {imageUrl ? (
+              <img
+                src={imageUrl}
+                alt={entry.name}
+                className="h-44 w-full object-contain p-4"
+                loading="lazy"
+              />
+            ) : (
+              <div className="flex h-32 items-center justify-center px-6 text-center text-sm text-[color:var(--wf-text-dim)]">
+                No artwork available for this arcane.
               </div>
-            </div>
+            )}
+          </div>
 
-            <div className="space-y-3">
-              {effectRows.length > 0 ? (
-                <div>
-                  <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-[color:var(--wf-text-dim)]">Effects per Rank</div>
-                  {effectRows.map((row, index) => (
-                    <div key={index} className="mb-2 rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-2">
-                      <div className="mb-1.5 text-xs font-medium text-[color:var(--wf-text)]">{row.label}</div>
-                      <div className="flex flex-wrap gap-1.5">
-                        {row.values.map((value, rank) => (
-                          <div key={rank} className="text-center">
-                            <div className="mb-0.5 text-[9px] text-[color:var(--wf-text-dim)]">R{rank}</div>
-                            <div
-                              className={[
-                                "rounded border px-1.5 py-0.5 text-[11px] font-mono",
-                                rank === row.values.length - 1
-                                  ? "border-cyan-800/60 bg-cyan-950/40 text-cyan-300"
-                                  : "border-slate-700 bg-slate-900 text-[color:var(--wf-text)]",
-                              ].join(" ")}
-                            >
-                              {value}
-                            </div>
+          <div className="space-y-3">
+            {effectRows.length > 0 ? (
+              <div>
+                <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-[color:var(--wf-text-dim)]">Effects per Rank</div>
+                {effectRows.map((row, index) => (
+                  <div key={index} className="mb-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-3 py-2">
+                    <div className="mb-1.5 text-xs font-medium text-[color:var(--wf-text)]">{row.label}</div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {row.values.map((value, rank) => (
+                        <div key={rank} className="text-center">
+                          <div className="mb-0.5 text-[9px] text-[color:var(--wf-text-dim)]">R{rank}</div>
+                          <div
+                            className={[
+                              "rounded border px-1.5 py-0.5 text-[11px] font-mono",
+                              rank === row.values.length - 1
+                                ? "border-[color:var(--wf-info)]/50 bg-[color:var(--wf-info-soft)] text-[color:var(--wf-info)]"
+                                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text)]",
+                            ].join(" ")}
+                          >
+                            {value}
                           </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : levelStats.length > 0 ? (
+              <div>
+                <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-[color:var(--wf-text-dim)]">Effects per Rank</div>
+                <div className="space-y-1">
+                  {levelStats.map((level, rank) => (
+                    <div
+                      key={rank}
+                      className={[
+                        "flex items-start gap-2 rounded px-2.5 py-1.5 text-xs",
+                        rank === levelStats.length - 1
+                          ? "border border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)]"
+                          : "bg-[color:var(--wf-surface-2)]",
+                      ].join(" ")}
+                    >
+                      <span className="w-5 shrink-0 font-mono text-[color:var(--wf-text-dim)]">R{rank}</span>
+                      <span className="text-[color:var(--wf-text)]">
+                        {level.stats.map((stat, index) => (
+                          <span key={index}>
+                            {index > 0 ? "  ·  " : null}
+                            {renderStatString(stat)}
+                          </span>
                         ))}
-                      </div>
+                      </span>
                     </div>
                   ))}
                 </div>
-              ) : levelStats.length > 0 ? (
-                <div>
-                  <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-[color:var(--wf-text-dim)]">Effects per Rank</div>
-                  <div className="space-y-1">
-                    {levelStats.map((level, rank) => (
-                      <div
-                        key={rank}
-                        className={[
-                          "flex items-start gap-2 rounded px-2 py-1.5 text-xs",
-                          rank === levelStats.length - 1 ? "border border-cyan-800/40 bg-cyan-950/30" : "bg-slate-800/50",
-                        ].join(" ")}
-                      >
-                        <span className="w-5 shrink-0 font-mono text-[color:var(--wf-text-dim)]">R{rank}</span>
-                        <span className="text-[color:var(--wf-text)]">
-                          {level.stats.map((stat, index) => (
-                            <span key={index}>
-                              {index > 0 ? "  ·  " : null}
-                              {renderStatString(stat)}
-                            </span>
-                          ))}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ) : (
-                <div className="text-xs italic text-[color:var(--wf-text-dim)]">No effect data available.</div>
-              )}
-            </div>
-
-            <div>
-              <ItemAcquisitionMethods catalogId={canonicalCatalogId} defaultExpanded />
-            </div>
+              </div>
+            ) : (
+              <div className="text-xs italic text-[color:var(--wf-text-dim)]">No effect data available.</div>
+            )}
           </div>
+
+          <ItemAcquisitionMethods catalogId={canonicalCatalogId} defaultExpanded />
         </div>
-      </div>
     </div>
   );
 }
@@ -860,8 +871,14 @@ export default function ArcanesPage() {
     recompute,
     resetScroll,
   } = useCollectionVirtualWindow(filteredArcanes.length, LEDGER_ROW_HEIGHT, LEDGER_OVERSCAN);
+  const mobileFilterKey = useMemo(
+    () => `${query}|${sortKey}|${ownershipFilter}|${JSON.stringify(categoryFilters)}`,
+    [categoryFilters, ownershipFilter, query, sortKey],
+  );
+  const [mobilePagination, setMobilePagination] = useState<{ key: string; count: number }>({ key: "", count: 60 });
+  const mobileVisibleCount = mobilePagination.key === mobileFilterKey ? mobilePagination.count : 60;
   const activeFilterCount = countTriStateFilters(categoryFilters) + (ownershipFilter !== "all" ? 1 : 0);
-  const arcaneBrowseGridTemplate = "minmax(260px,1.5fr) 120px 456px 40px";
+  const arcaneBrowseGridClasses = "grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)_84px] xl:grid-cols-[minmax(0,1.8fr)_92px_minmax(0,1fr)_84px]";
   const toggleArcaneSort = (ascending: ModSortKey, descending: ModSortKey, initial: "ascending" | "descending" = "ascending") => {
     setSortKey((current) => {
       if (current === ascending) return descending;
@@ -895,217 +912,328 @@ export default function ArcanesPage() {
     activeFilters.push({ id: "ownership", label: ownershipFilter === "owned" ? "Owned" : "Unowned", onRemove: () => setOwnershipFilter("all") });
   }
 
+  const ownedArcanesCount = useMemo(
+    () =>
+      ARCANE_ENTRIES.reduce((sum, entry) => {
+        const fallbackCount = Number(counts[modKey(entry.path)] ?? counts[entry.path] ?? 0);
+        return sum + (hasOwnedArcane(arcaneRanksMap[entry.path], fallbackCount) ? 1 : 0);
+      }, 0),
+    [arcaneRanksMap, counts],
+  );
+
   return (
-    <div className="flex h-full min-h-0 flex-col">
-      {selectedArcane ? <ArcaneDetail entry={selectedArcane} onClose={() => setSelectedArcane(null)} /> : null}
+    <div className="flex h-full min-h-0 flex-col gap-3">
+      <WorkspaceHero
+        eyebrow="Inventory & Catalog"
+        title="Arcanes"
+        titleId="arcanes-page-title"
+        description="Track owned Arcane rank stacks, R0 copy requirements to max, and verified drop or vendor routes."
+        className="shrink-0"
+        stats={(
+          <>
+            <WorkspaceStat label="Showing" value={filteredArcanes.length.toLocaleString()} />
+            <WorkspaceStat label="Owned Arcanes" value={ownedArcanesCount.toLocaleString()} />
+          </>
+        )}
+      />
 
-      <CollectionScrollSurface
-        scrollportRef={scrollportRef}
-        contentRef={contentRef}
-        onScroll={recompute}
-        ariaLabel="Arcanes catalog and results"
-        className="bg-[color:var(--wf-bg-canvas)]"
-      >
-        <section aria-labelledby="arcanes-page-title">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-4 py-2.5">
-            <div>
-              <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-accent-primary)]">Inventory &amp; Catalog</div>
-              <h1 id="arcanes-page-title" className="text-xl font-semibold tracking-tight text-[color:var(--wf-text-strong)]">Arcanes</h1>
-            </div>
-            <span className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-xs tabular-nums text-[color:var(--wf-text-muted)]">
-              {filteredArcanes.length.toLocaleString()} shown
-            </span>
+      <WorkspaceSplitPane
+        inspectorOpen={Boolean(selectedArcane)}
+        inspectorTitle={selectedArcane?.name ?? "Arcane inspector"}
+        onCloseInspector={() => setSelectedArcane(null)}
+        inspector={selectedArcane ? <ArcaneDetail entry={selectedArcane} onClose={() => setSelectedArcane(null)} /> : null}
+        emptyInspector={(
+          <div className="flex flex-1 items-center justify-center p-6">
+            <WorkspaceEmptyState
+              title="Select an arcane"
+              description="Choose any arcane to inspect rank effects, R0 copies needed to max, owned rank stacks, and verified acquisition routes."
+              className="w-full"
+            />
           </div>
-          <div>
-            <div className="sticky top-0 z-30 bg-[color:var(--wf-surface-1)]/95 shadow-sm backdrop-blur">
-          <CatalogControlBand
-            query={query}
-            onQueryChange={(value) => {
-              setQuery(value);
-              setSelectedArcane(null);
-            }}
-            sortValue={sortKey}
-            onSortChange={(value) => setSortKey(value as ModSortKey)}
-            onClearDetail={() => setSelectedArcane(null)}
-            rowCount={filteredArcanes.length}
-            activeFilterCount={activeFilterCount}
-            filtersExpanded={filtersExpanded}
-            onToggleFilters={() => setFiltersExpanded((open) => !open)}
-          />
-            </div>
+        )}
+        master={
+          <section
+            aria-labelledby="arcanes-page-title"
+            className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] shadow-[var(--wf-shadow-panel)]"
+          >
+            <CatalogControlBand
+              query={query}
+              onQueryChange={(value) => {
+                setQuery(value);
+                setSelectedArcane(null);
+              }}
+              sortValue={sortKey}
+              onSortChange={(value) => setSortKey(value as ModSortKey)}
+              onClearDetail={() => setSelectedArcane(null)}
+              hasSelection={Boolean(selectedArcane)}
+              rowCount={filteredArcanes.length}
+              activeFilterCount={activeFilterCount}
+              filtersExpanded={filtersExpanded}
+              onToggleFilters={() => setFiltersExpanded((open) => !open)}
+            />
 
-          <CollectionActiveFilterSummary filters={activeFilters} onClear={clearFilters} />
-
-          <CollectionRefineBand title="Arcane categories" className="border-b border-[color:var(--wf-border-subtle)]">
-            <CollectionChipRail>
-              <SubPill label="All" active={Object.keys(categoryFilters).length === 0} onClick={() => setCategoryFilters({})} />
-              {ARCANE_CATEGORIES.filter((entry) => entry.key !== "all").map((entry) => (
-                <SubPill
-                  key={entry.key}
-                  label={entry.label}
-                  active={categoryFilters[entry.key as ArcaneFilterCategory] === "include"}
-                  onClick={() => setCategoryFilters((current) => ({ ...current, [entry.key as ArcaneFilterCategory]: current[entry.key as ArcaneFilterCategory] === "include" ? undefined : "include" }))}
-                />
-              ))}
-            </CollectionChipRail>
-          </CollectionRefineBand>
-
-          <CollectionFilterDisclosure id="arcanes-advanced-filters" expanded={filtersExpanded}>
-            <div className="grid gap-4">
-              <CollectionRefineGroup label="Ownership">
-                <WorkspaceFilterGroup className="gap-2">
-                  <OwnershipPill label="All" active={ownershipFilter === "all"} onClick={() => setOwnershipFilter("all")} />
-                  <OwnershipPill label="Owned" active={ownershipFilter === "owned"} onClick={() => setOwnershipFilter("owned")} />
-                  <OwnershipPill label="Unowned" active={ownershipFilter === "unowned"} onClick={() => setOwnershipFilter("unowned")} />
-                </WorkspaceFilterGroup>
-              </CollectionRefineGroup>
-              <CollectionRefineBand title="Scope" className="gap-1.5">
+            <CollectionRefineBand title="Arcane categories" className="shrink-0 border-b border-[color:var(--wf-border-subtle)]">
               <CollectionChipRail>
-                    <SubPill label="All" active={Object.keys(categoryFilters).length === 0} onClick={() => setCategoryFilters({})} />
-                    {ARCANE_CATEGORIES.filter((entry) => entry.key !== "all").map((entry) => (
-                      <FilterTagPill
-                        key={entry.key}
-                        label={entry.label}
-                        state={categoryFilters[entry.key as ArcaneFilterCategory]}
-                        onClick={() => {
-                          const key = entry.key as ArcaneFilterCategory;
-                          setCategoryFilters((current) => {
-                            const nextState = cycleTagFilterState(current[key]);
-                            const next = { ...current };
-                            if (!nextState) delete next[key];
-                            else next[key] = nextState;
-                            return next;
-                          });
-                          setSelectedArcane(null);
-                        }}
-                      />
-                    ))}
+                <SubPill label="All" active={Object.keys(categoryFilters).length === 0} onClick={() => setCategoryFilters({})} />
+                {ARCANE_CATEGORIES.filter((entry) => entry.key !== "all").map((entry) => {
+                  const key = entry.key as ArcaneFilterCategory;
+                  return (
+                    <SubPill
+                      key={entry.key}
+                      label={entry.label}
+                      active={categoryFilters[key] === "include"}
+                      onClick={() =>
+                        setCategoryFilters((current) => {
+                          const next = { ...current };
+                          if (next[key] === "include") delete next[key];
+                          else next[key] = "include";
+                          return next;
+                        })
+                      }
+                    />
+                  );
+                })}
               </CollectionChipRail>
-              </CollectionRefineBand>
-            </div>
-          </CollectionFilterDisclosure>
+            </CollectionRefineBand>
 
-            {filteredArcanes.length === 0 ? (
-              <div className="flex items-center justify-center border-t border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-8 text-sm text-[color:var(--wf-text-muted)]">
-                No arcanes match the current filters.
+            <CollectionActiveFilterSummary filters={activeFilters} onClear={clearFilters} />
+
+            <CollectionFilterDisclosure id="arcanes-advanced-filters" expanded={filtersExpanded}>
+              <div className="grid gap-4">
+                <CollectionRefineGroup label="Ownership">
+                  <WorkspaceFilterGroup className="gap-2">
+                    <OwnershipPill label="All" active={ownershipFilter === "all"} onClick={() => setOwnershipFilter("all")} />
+                    <OwnershipPill label="Owned" active={ownershipFilter === "owned"} onClick={() => setOwnershipFilter("owned")} />
+                    <OwnershipPill label="Unowned" active={ownershipFilter === "unowned"} onClick={() => setOwnershipFilter("unowned")} />
+                  </WorkspaceFilterGroup>
+                </CollectionRefineGroup>
               </div>
-            ) : (
-              <div className="border-t border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-bg-canvas)]">
-                <div role="table" aria-label="Arcanes catalog results" className="min-w-[980px]">
-                  <div
-                    role="row"
-                    className="sticky top-36 z-20 grid gap-2 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)] backdrop-blur sm:top-44 lg:top-28"
-                    style={{ gridTemplateColumns: arcaneBrowseGridTemplate }}
-                  >
-                    <CollectionSortHeader
-                      label="Item"
-                      active={sortKey === "az" || sortKey === "za"}
-                      direction={sortKey === "za" ? "descending" : "ascending"}
-                      ascendingLabel="A to Z"
-                      descendingLabel="Z to A"
-                      onClick={() => toggleArcaneSort("az", "za")}
-                    />
-                    <CollectionSortHeader
-                      label="Release"
-                      active={sortKey === "release-newest" || sortKey === "release-oldest"}
-                      direction={sortKey === "release-oldest" ? "ascending" : "descending"}
-                      initialDirection="descending"
-                      ascendingLabel="Oldest first"
-                      descendingLabel="Newest first"
-                      onClick={() => toggleArcaneSort("release-oldest", "release-newest", "descending")}
-                    />
-                    <CollectionSortHeader
-                      label="Highest Owned Rank"
-                      active={sortKey === "owned-rank-asc" || sortKey === "owned-rank-desc"}
-                      direction={sortKey === "owned-rank-desc" ? "descending" : "ascending"}
-                      initialDirection="descending"
-                      ascendingLabel="Low to High"
-                      descendingLabel="High to Low"
-                      onClick={() => toggleArcaneSort("owned-rank-asc", "owned-rank-desc", "descending")}
-                    />
-                    <div role="columnheader" aria-label="Actions" />
-                  </div>
-                  <div ref={rowsAnchorRef} role="rowgroup" className="relative" style={{ height: filteredArcanes.length * LEDGER_ROW_HEIGHT }}>
-                    <div
-                      role="presentation"
-                      className="absolute left-0 right-0 px-4 py-2"
-                      style={{ transform: `translateY(${windowState.start * LEDGER_ROW_HEIGHT}px)` }}
-                    >
-                      {filteredArcanes.slice(windowState.start, windowState.end).map((entry) => {
-                        const isSelected = selectedArcane?.path === entry.path;
-                        const rankCounts = arcaneRanksMap[entry.path] ?? {};
-                        const exactOwnedCopies = formatArcaneRankCounts(
-                          arcaneRankCountsMap[entry.path],
-                          arcaneUnknownRankCountsMap[entry.path] ?? 0,
-                        );
-                        const fallbackCount = Number(counts[modKey(entry.path)] ?? counts[entry.path] ?? 0);
-                        const unknownRankCopies = arcaneUnknownRankCountsMap[entry.path] ?? 0;
-                        const highestOwnedRank = unknownRankCopies > 0
-                          ? getHighestOwnedArcaneRank(rankCounts)
-                          : getHighestOwnedArcaneRankWithFallback(rankCounts, fallbackCount);
-                        return (
-                          <div key={entry.path} role="row" className="mb-1 grid min-h-[52px] items-center gap-2" style={{ gridTemplateColumns: arcaneBrowseGridTemplate }}>
-                            <div role="cell" className="min-w-0">
-                            <button
-                              className={[
-                                "flex min-w-0 items-center gap-3 rounded-lg border px-3 py-2.5 text-left text-sm transition-colors",
-                                isSelected
-                                  ? "border-slate-500 bg-slate-700 text-[color:var(--wf-text-strong)]"
-                                  : "border-slate-800/50 bg-slate-900/40 text-[color:var(--wf-text)] hover:border-slate-700 hover:bg-slate-800/60 hover:text-[color:var(--wf-text-strong)]",
-                              ].join(" ")}
-                              onClick={() => setSelectedArcane(isSelected ? null : entry)}
-                            >
-                              <span className="truncate font-medium">{entry.name}</span>
-                              {highestOwnedRank !== null || unknownRankCopies > 0 ? (
-                                <span
-                                  title={unknownRankCopies > 0 ? "Some copies have unknown rank; displayed rank is the known minimum." : undefined}
-                                  className="shrink-0 rounded-full border border-emerald-800/60 bg-emerald-950/25 px-2 py-0.5 text-[10px] font-semibold text-emerald-300"
-                                >
-                                  {unknownRankCopies > 0 ? highestOwnedRank !== null ? `≥R${highestOwnedRank}` : "Rank ?" : `R${highestOwnedRank}`}
-                                </span>
-                              ) : null}
-                              {exactOwnedCopies ? (
-                                <span className="max-w-[180px] truncate text-[10px] text-[color:var(--wf-text-muted)]" title={exactOwnedCopies}>
-                                  {exactOwnedCopies}
-                                </span>
-                              ) : null}
-                            </button>
-                            </div>
-                            <div role="cell" className="px-2 text-sm text-[color:var(--wf-text)]">
-                              {formatReleaseDate(ALL_ARCANES_BY_NAME[entry.name]?.releaseDate) ?? "—"}
-                            </div>
-                            <div role="cell" className="flex items-center gap-1.5 overflow-x-auto pr-1" onClick={(event) => event.stopPropagation()}>
+            </CollectionFilterDisclosure>
+
+            <CollectionScrollSurface
+              scrollportRef={scrollportRef}
+              contentRef={contentRef}
+              onScroll={recompute}
+              ariaLabel="Arcanes catalog and results"
+              className="bg-[color:var(--wf-bg-canvas)]"
+            >
+              {filteredArcanes.length === 0 ? (
+                <WorkspaceEmptyState
+                  title="No arcanes match the current filters"
+                  description="Try clearing search text or active category and ownership filters."
+                  actionLabel="Reset filters"
+                  onAction={clearFilters}
+                  className="m-4"
+                />
+              ) : (
+                <div>
+                  <div className="space-y-2 p-3 md:hidden">
+                    {filteredArcanes.slice(0, mobileVisibleCount).map((entry) => {
+                      const isSelected = selectedArcane?.path === entry.path;
+                      const fallbackCount = Number(counts[modKey(entry.path)] ?? counts[entry.path] ?? 0);
+                      const maxRank = getArcaneMaxRank(entry);
+                      const rankCounts = arcaneRanksMap[entry.path] ?? {};
+                      const unknownRankCopies = arcaneUnknownRankCountsMap[entry.path] ?? 0;
+                      const highestRank = unknownRankCopies > 0
+                        ? getHighestOwnedArcaneRank(rankCounts)
+                        : getHighestOwnedArcaneRankWithFallback(rankCounts, fallbackCount);
+                      const rarity = (ALL_ARCANES_BY_NAME[entry.name]?.rarity ?? "").toUpperCase();
+                      const category = classifyArcaneCategory(entry);
+                      return (
+                        <article
+                          key={entry.path}
+                          className={[
+                            "rounded-2xl border p-3 transition-colors",
+                            isSelected
+                              ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)]"
+                              : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)]",
+                          ].join(" ")}
+                        >
+                          <button
+                            type="button"
+                            className="flex w-full min-w-0 items-start justify-between gap-3 text-left"
+                            onClick={() => setSelectedArcane(entry)}
+                          >
+                            <span className="min-w-0 truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">{entry.name}</span>
+                            <WikiLink name={entry.name} />
+                          </button>
+                          <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[10px]">
+                            <span className={["rounded-full border px-2 py-0.5 font-medium", rarityBg(rarity), rarityColor(rarity)].join(" ")}>
+                              {rarity ? rarity.charAt(0) + rarity.slice(1).toLowerCase() : "Arcane"}
+                            </span>
+                            <span className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[color:var(--wf-text-muted)]">
+                              {category ?? "General"}
+                            </span>
+                            <span className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[color:var(--wf-text-muted)]">
+                              Max R{maxRank}
+                            </span>
+                            {highestRank !== null || unknownRankCopies > 0 ? (
+                              <span className="rounded-full border border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] px-2 py-0.5 font-semibold text-[color:var(--wf-success)]">
+                                {unknownRankCopies > 0 ? highestRank !== null ? `≥R${highestRank}` : "Rank ?" : `R${highestRank}`}
+                              </span>
+                            ) : null}
+                          </div>
+                          <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                            <span className="text-xs text-[color:var(--wf-text-muted)]">
+                              Owned rank: {highestRank === null ? "—" : `R${highestRank}`}
+                            </span>
+                            <div className="flex items-center gap-2">
                               <button
-                                className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-[11px] font-semibold text-[color:var(--wf-text)] hover:border-slate-500 hover:text-white"
-                                onClick={() => setSelectedArcane(entry)}
-                              >
-                                Edit rank counts
-                              </button>
-                            </div>
-                            <div role="cell" className="flex justify-center gap-2">
-                              <button
-                                className="rounded-lg border border-amber-700/50 bg-amber-950/20 px-2 py-1 text-[11px] font-semibold text-amber-300 hover:bg-amber-950/35"
-                                onClick={(event) => {
-                                  event.stopPropagation();
-                                  addGoalCatalog(modKey(entry.path), 1, "arcane");
-                                }}
-                                title="Add this arcane to your goals"
+                                type="button"
+                                className="min-h-[40px] rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 text-xs font-semibold text-[color:var(--wf-accent-text)]"
+                                onClick={() => addGoalCatalog(modKey(entry.path), 1, "arcane")}
                               >
                                 Goal
                               </button>
-                              <WikiLink name={entry.name} />
+                              <button
+                                type="button"
+                                className="min-h-[40px] rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 text-xs font-semibold text-[color:var(--wf-text-strong)]"
+                                onClick={() => setSelectedArcane(entry)}
+                              >
+                                Edit rank
+                              </button>
                             </div>
                           </div>
-                        );
-                      })}
+                        </article>
+                      );
+                    })}
+                    {filteredArcanes.length > mobileVisibleCount ? (
+                      <div className="pt-2 text-center">
+                        <WorkspaceAction
+                          onClick={() =>
+                            setMobilePagination((current) => ({
+                              key: mobileFilterKey,
+                              count: (current.key === mobileFilterKey ? current.count : 60) + 60,
+                            }))
+                          }
+                          className="min-h-11 w-full text-xs"
+                        >
+                          Load more ({Math.min(mobileVisibleCount, filteredArcanes.length).toLocaleString()} of {filteredArcanes.length.toLocaleString()})
+                        </WorkspaceAction>
+                      </div>
+                    ) : null}
+                  </div>
+
+                  <div role="table" aria-label="Arcanes catalog results" className="hidden min-w-0 md:block">
+                    <div
+                      role="row"
+                      className={["sticky top-0 z-20 grid gap-2 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)] backdrop-blur", arcaneBrowseGridClasses].join(" ")}
+                    >
+                      <CollectionSortHeader
+                        label="Item"
+                        active={sortKey === "az" || sortKey === "za"}
+                        direction={sortKey === "za" ? "descending" : "ascending"}
+                        ascendingLabel="A to Z"
+                        descendingLabel="Z to A"
+                        onClick={() => toggleArcaneSort("az", "za")}
+                      />
+                      <div className="hidden xl:block">
+                        <CollectionSortHeader
+                          label="Release"
+                          active={sortKey === "release-newest" || sortKey === "release-oldest"}
+                          direction={sortKey === "release-oldest" ? "ascending" : "descending"}
+                          initialDirection="descending"
+                          ascendingLabel="Oldest first"
+                          descendingLabel="Newest first"
+                          onClick={() => toggleArcaneSort("release-oldest", "release-newest", "descending")}
+                        />
+                      </div>
+                      <CollectionSortHeader
+                        label="Highest Owned Rank"
+                        active={sortKey === "owned-rank-asc" || sortKey === "owned-rank-desc"}
+                        direction={sortKey === "owned-rank-desc" ? "descending" : "ascending"}
+                        initialDirection="descending"
+                        ascendingLabel="Low to High"
+                        descendingLabel="High to Low"
+                        onClick={() => toggleArcaneSort("owned-rank-asc", "owned-rank-desc", "descending")}
+                      />
+                      <div role="columnheader" aria-label="Actions" />
+                    </div>
+                    <div ref={rowsAnchorRef} role="rowgroup" className="relative" style={{ height: filteredArcanes.length * LEDGER_ROW_HEIGHT }}>
+                      <div
+                        role="presentation"
+                        className="absolute left-0 right-0 px-4 py-2"
+                        style={{ transform: `translateY(${windowState.start * LEDGER_ROW_HEIGHT}px)` }}
+                      >
+                        {filteredArcanes.slice(windowState.start, windowState.end).map((entry) => {
+                          const isSelected = selectedArcane?.path === entry.path;
+                          const rankCounts = arcaneRanksMap[entry.path] ?? {};
+                          const exactOwnedCopies = formatArcaneRankCounts(
+                            arcaneRankCountsMap[entry.path],
+                            arcaneUnknownRankCountsMap[entry.path] ?? 0,
+                          );
+                          const fallbackCount = Number(counts[modKey(entry.path)] ?? counts[entry.path] ?? 0);
+                          const unknownRankCopies = arcaneUnknownRankCountsMap[entry.path] ?? 0;
+                          const highestOwnedRank = unknownRankCopies > 0
+                            ? getHighestOwnedArcaneRank(rankCounts)
+                            : getHighestOwnedArcaneRankWithFallback(rankCounts, fallbackCount);
+                          return (
+                            <div key={entry.path} role="row" className={["mb-1 grid min-h-[52px] items-center gap-2", arcaneBrowseGridClasses].join(" ")}>
+                              <div role="cell" className="min-w-0">
+                                <button
+                                  type="button"
+                                  className={[
+                                    "flex w-full min-w-0 items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm transition-colors",
+                                    isSelected
+                                      ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                                      : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]",
+                                  ].join(" ")}
+                                  onClick={() => setSelectedArcane(isSelected ? null : entry)}
+                                >
+                                  <span className="truncate font-medium">{entry.name}</span>
+                                  {highestOwnedRank !== null || unknownRankCopies > 0 ? (
+                                    <span
+                                      title={unknownRankCopies > 0 ? "Some copies have unknown rank; displayed rank is the known minimum." : undefined}
+                                      className="shrink-0 rounded-full border border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] px-2 py-0.5 text-[10px] font-semibold text-[color:var(--wf-success)]"
+                                    >
+                                      {unknownRankCopies > 0 ? highestOwnedRank !== null ? `≥R${highestOwnedRank}` : "Rank ?" : `R${highestOwnedRank}`}
+                                    </span>
+                                  ) : null}
+                                  {exactOwnedCopies ? (
+                                    <span className="hidden max-w-[140px] truncate text-[10px] text-[color:var(--wf-text-muted)] 2xl:inline" title={exactOwnedCopies}>
+                                      {exactOwnedCopies}
+                                    </span>
+                                  ) : null}
+                                </button>
+                              </div>
+                              <div role="cell" className="hidden px-2 text-xs text-[color:var(--wf-text-muted)] xl:block">
+                                {formatReleaseDate(ALL_ARCANES_BY_NAME[entry.name]?.releaseDate) ?? "—"}
+                              </div>
+                              <div role="cell" className="min-w-0 px-1" onClick={(event) => event.stopPropagation()}>
+                                <button
+                                  type="button"
+                                  className="min-h-9 max-w-full truncate rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 py-1.5 text-[11px] font-semibold text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)]"
+                                  onClick={() => setSelectedArcane(entry)}
+                                >
+                                  Edit rank counts
+                                </button>
+                              </div>
+                              <div role="cell" className="flex items-center justify-end gap-1.5">
+                                <button
+                                  type="button"
+                                  className="rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-1 text-[11px] font-semibold text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-selection)]"
+                                  onClick={(event) => {
+                                    event.stopPropagation();
+                                    addGoalCatalog(modKey(entry.path), 1, "arcane");
+                                  }}
+                                  title="Add this arcane to your goals"
+                                >
+                                  Goal
+                                </button>
+                                <WikiLink name={entry.name} />
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            )}
-          </div>
-        </section>
-      </CollectionScrollSurface>
+              )}
+            </CollectionScrollSurface>
+          </section>
+        }
+      />
     </div>
   );
 }

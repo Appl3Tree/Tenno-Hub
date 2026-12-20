@@ -4,9 +4,9 @@ import type { RelicEntry, RelicRarity } from "../../domain/catalog/relicCatalog"
 
 const RARITIES: readonly RelicRarity[] = ["Common", "Uncommon", "Rare"];
 const RARITY_COLORS: Record<RelicRarity, string> = {
-    Common: "text-slate-300",
-    Uncommon: "text-sky-300",
-    Rare: "text-amber-300",
+    Common: "text-[color:var(--wf-text-muted)]",
+    Uncommon: "text-[color:var(--wf-info)]",
+    Rare: "text-[color:var(--wf-accent-gold)]",
 };
 
 export function RelicRewardName({ relic, className }: { relic: RelicEntry; className: string }) {
@@ -65,11 +65,11 @@ export function RelicRewardName({ relic, className }: { relic: RelicEntry; class
                     ref={tooltipRef}
                     id={id}
                     role="tooltip"
-                    className="pointer-events-none fixed z-[1000] w-72 max-w-[calc(100vw-16px)] rounded-xl border border-slate-600 bg-slate-950 p-3 text-xs text-slate-200 shadow-xl"
+                    className="pointer-events-none fixed z-[1000] w-72 max-w-[calc(100vw-16px)] rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] p-3 text-xs text-[color:var(--wf-text)] shadow-[var(--wf-shadow-overlay)]"
                     style={{ left: position?.left ?? 0, top: position?.top ?? 0, visibility: position ? "visible" : "hidden" }}
                 >
-                    <div className="font-semibold text-slate-100">{relic.displayName}</div>
-                    <div className="mt-0.5 text-[10px] text-slate-400">Intact drop chances</div>
+                    <div className="font-semibold text-[color:var(--wf-text-strong)]">{relic.displayName}</div>
+                    <div className="mt-0.5 text-[10px] text-[color:var(--wf-text-muted)]">Intact drop chances</div>
                     <div className="mt-2 space-y-2">
                         {RARITIES.map((rarity) => {
                             const rewards = relic.rewards.filter((reward) => reward.rarity === rarity);
@@ -80,7 +80,7 @@ export function RelicRewardName({ relic, className }: { relic: RelicEntry; class
                                     {rewards.map((reward, index) => (
                                         <div key={`${reward.itemName}-${index}`} className="flex justify-between gap-2 pl-2">
                                             <span>{reward.itemName}</span>
-                                            <span className="shrink-0 font-mono text-slate-400">{reward.chance.toFixed(2)}%</span>
+                                            <span className="shrink-0 font-mono text-[color:var(--wf-text-muted)]">{reward.chance.toFixed(2)}%</span>
                                         </div>
                                     ))}
                                 </div>

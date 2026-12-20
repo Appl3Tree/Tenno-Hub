@@ -576,22 +576,23 @@ async function run() {
       await firstItemBtn.click();
       const detailRes = await detailResponsePromise;
 
-      const dialog = page.locator('[role="dialog"][aria-labelledby="inventory-detail-title"]');
-      await dialog.waitFor({ state: "visible", timeout: 5_000 });
+      const inspectorTitle = page.locator("aside #inventory-detail-title");
+      await inspectorTitle.waitFor({ state: "visible", timeout: 5_000 });
       await page.waitForFunction(
         () => {
-          const el = document.querySelector('[role="dialog"][aria-labelledby="inventory-detail-title"]');
-          if (!el) return false;
-          const title = el.querySelector("#inventory-detail-title")?.textContent?.trim() ?? "";
-          const textLen = el.textContent?.trim().length ?? 0;
+          const titleEl = document.querySelector("aside #inventory-detail-title");
+          const aside = titleEl?.closest("aside");
+          if (!titleEl || !aside) return false;
+          const title = titleEl.textContent?.trim() ?? "";
+          const textLen = aside.textContent?.trim().length ?? 0;
           return title.length > 0 && textLen > 80;
         },
         undefined,
         { timeout: 10_000 },
       );
 
-      await dialog.getByRole("button", { name: "Close" }).click();
-      await dialog.waitFor({ state: "detached", timeout: 5_000 });
+      await page.locator("aside").filter({ has: page.locator("#inventory-detail-title") }).getByRole("button", { name: "Close" }).click();
+      await inspectorTitle.waitFor({ state: "detached", timeout: 5_000 });
 
       return { detailUrl: new URL(detailRes.url()).pathname, status: detailRes.status() };
     });

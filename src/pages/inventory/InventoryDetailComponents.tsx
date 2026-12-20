@@ -7,7 +7,7 @@ import { wikiUrl, type TagFilterState } from "./inventoryFormatters";
 export function StatBox({
   label,
   value,
-  color = "text-slate-200",
+  color = "text-[color:var(--wf-text-strong)]",
 }: {
   label: string;
   value: string | number;
@@ -15,7 +15,7 @@ export function StatBox({
 }) {
   return (
     <div className="rounded-[20px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-4 py-3">
-      <div className="mb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+      <div className="mb-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">
         {label}
       </div>
       <div className={["text-base font-semibold leading-tight", color].join(" ")}>{value}</div>
@@ -24,7 +24,7 @@ export function StatBox({
 }
 export function Label({
   children,
-  color = "text-slate-400",
+  color = "text-[color:var(--wf-text-muted)]",
 }: {
   children: ReactNode;
   color?: string;
@@ -50,7 +50,7 @@ export function WikiLink({ name }: { name: string }) {
       rel="noopener noreferrer"
       title={`${name} on Warframe Wiki`}
       onClick={(e) => e.stopPropagation()}
-      className="shrink-0 text-slate-600 hover:text-slate-300 transition-colors"
+      className="shrink-0 text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text)] transition-colors"
       aria-label={`${name} wiki`}
     >
       <svg
@@ -86,7 +86,7 @@ export function SubTabButton(props: {
   active: boolean;
   onClick: () => void;
 }) {
-  return <WorkspaceSegmentedButton active={props.active} onClick={props.onClick} className="rounded-lg border border-slate-700 px-3 py-1.5 text-sm">{props.label}</WorkspaceSegmentedButton>;
+  return <WorkspaceSegmentedButton active={props.active} onClick={props.onClick} className="rounded-lg border border-[color:var(--wf-border-subtle)] px-3 py-1.5 text-sm">{props.label}</WorkspaceSegmentedButton>;
 }
 
 export function PillButton(props: {
@@ -108,8 +108,8 @@ export function SafeToSellModeButton(props: {
       className={[
         "group flex w-full items-center justify-between rounded-xl border px-3 py-2.5 text-left transition-all duration-200",
         props.active
-          ? "border-cyan-700/60 bg-cyan-950/24 text-cyan-100 shadow-[0_0_0_1px_rgba(8,145,178,0.16)]"
-          : "border-slate-800/80 bg-slate-950/18 text-slate-300 hover:border-slate-700 hover:bg-slate-900/55",
+          ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)] shadow-[0_0_0_1px_var(--wf-accent-border)]"
+          : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)]",
       ].join(" ")}
     >
       <span className="text-sm font-semibold">{props.label}</span>
@@ -117,8 +117,8 @@ export function SafeToSellModeButton(props: {
         className={[
           "h-2.5 w-2.5 rounded-full transition-all duration-200",
           props.active
-            ? "bg-cyan-300 shadow-[0_0_10px_rgba(103,232,249,0.45)]"
-            : "bg-slate-700 group-hover:bg-slate-500",
+            ? "bg-[color:var(--wf-accent-primary)] shadow-[0_0_10px_var(--wf-accent-soft)]"
+            : "bg-[color:var(--wf-border-strong)] group-hover:bg-[color:var(--wf-text-dim)]",
         ].join(" ")}
       />
     </button>
@@ -138,20 +138,20 @@ export function SafeToSellRuleChip(props: {
       className={[
         "group flex min-w-0 items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-all duration-200",
         props.active
-          ? "border-amber-700/45 bg-amber-950/18 text-amber-100 shadow-[0_0_0_1px_rgba(180,83,9,0.12)]"
-          : "border-slate-800/80 bg-slate-950/16 text-slate-300 hover:border-slate-700 hover:bg-slate-900/55",
+          ? "border-[color:var(--wf-warning)]/45 bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-text-strong)]"
+          : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)]",
       ].join(" ")}
     >
       <span
         className={[
           "h-2.5 w-2.5 shrink-0 rounded-full transition-colors",
-          props.active ? "bg-amber-300 shadow-[0_0_10px_rgba(252,211,77,0.45)]" : "bg-slate-700 group-hover:bg-slate-500",
+          props.active ? "bg-[color:var(--wf-warning)]" : "bg-[color:var(--wf-border-strong)] group-hover:bg-[color:var(--wf-text-dim)]",
         ].join(" ")}
       />
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-semibold leading-tight">{props.label}</span>
       </span>
-      <span className={["shrink-0 text-[11px] font-medium uppercase tracking-[0.14em]", props.active ? "text-amber-200/80" : "text-slate-500 group-hover:text-slate-400"].join(" ")}>
+      <span className={["shrink-0 text-[11px] font-medium uppercase tracking-[0.14em]", props.active ? "text-[color:var(--wf-warning)]" : "text-[color:var(--wf-text-dim)] group-hover:text-[color:var(--wf-text-muted)]"].join(" ")}>
         {props.active ? "Keep" : "Allow"}
       </span>
     </button>
@@ -164,10 +164,10 @@ export function SafeToSellStatusPill(props: {
 }) {
   const toneClass =
     props.tone === "safe"
-      ? "border-emerald-800/40 bg-emerald-950/20 text-emerald-200"
+      ? "border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
       : props.tone === "protected"
-        ? "border-amber-800/40 bg-amber-950/20 text-amber-200"
-        : "border-slate-800 bg-slate-900/70 text-slate-300";
+        ? "border-[color:var(--wf-warning)]/40 bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-warning)]"
+        : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)]";
   return <span className={["rounded-full border px-3 py-1.5 text-xs", toneClass].join(" ")}>{props.children}</span>;
 }
 
@@ -184,10 +184,10 @@ export function FilterTagButton(props: {
       className={[
         "rounded-full px-3 py-1.5 text-sm border transition-colors",
         state === "include"
-          ? "bg-slate-100 text-slate-900 border-slate-100"
+          ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
           : state === "exclude"
-            ? "bg-rose-950/30 text-rose-200 border-rose-800/70"
-            : "bg-slate-950/40 text-slate-200 border-slate-700 hover:bg-slate-900",
+            ? "border-[color:var(--wf-danger)]/50 bg-[color:var(--wf-danger-soft)] text-[color:var(--wf-danger)]"
+            : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]",
       ].join(" ")}
       onClick={props.onClick}
     >

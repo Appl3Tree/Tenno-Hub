@@ -12,11 +12,21 @@ import { CURRENT_RIVEN_STAT_MULTIPLIER, formatRivenStatValue, getCustomRivenStat
 import { withManualReleaseDateFallback } from "../catalog/items/manualReleaseDates";
 import MODS_RAW from "../data/_generated/mods-lean.auto.json";
 import ALL_RAW from "../data/_generated/wfcd-mods-catalog.auto.json";
-import { WorkspaceAction, WorkspaceFilterGroup, WorkspacePillButton } from "../components/workspace/WorkspaceChrome";
+import {
+  WorkspaceAction,
+  WorkspaceCommandBar,
+  WorkspaceEmptyState,
+  WorkspaceFilterGroup,
+  WorkspaceHero,
+  WorkspacePillButton,
+  WorkspaceSplitPane,
+  WorkspaceStat,
+} from "../components/workspace/WorkspaceChrome";
 import {
   CollectionChipRail,
   CollectionActiveFilterSummary,
   CollectionFilterDisclosure,
+  CollectionFiltersToggle,
   CollectionModeBand,
   CollectionModeButton,
   CollectionRefineBand,
@@ -25,7 +35,6 @@ import {
   CollectionScrollSurface,
   type CollectionActiveFilter,
 } from "../components/collection/CollectionLedgerShell";
-import { CollectionCatalogToolbar } from "../components/collection/CollectionCatalogToolbar";
 import { useCollectionVirtualWindow } from "../components/collection/useCollectionVirtualWindow";
 import { getEntityImageUrl } from "../utils/entityImage";
 import { ItemAcquisitionMethods } from "../components/acquisition/ItemAcquisitionMethods";
@@ -381,7 +390,7 @@ function renderStatString(stat: string): React.ReactNode {
       nodes.push(
         <span
           key={i}
-          className="inline-flex items-center rounded px-1 py-0 text-[10px] font-mono bg-slate-700/60 text-[color:var(--wf-text-muted)] border border-slate-600/50 mx-0.5"
+          className="inline-flex items-center rounded px-1 py-0 text-[10px] font-mono bg-[color:var(--wf-surface-2)] text-[color:var(--wf-text-muted)] border border-[color:var(--wf-border-subtle)] mx-0.5"
           title="Exact value scales with Warframe stats and mods"
         >
           {label}
@@ -747,11 +756,11 @@ function rarityColor(rarity: string | undefined): string {
     case "COMMON":
       return "text-[color:var(--wf-text-muted)]";
     case "UNCOMMON":
-      return "text-amber-400";
+      return "text-[color:var(--wf-warning)]";
     case "RARE":
-      return "text-orange-400";
+      return "text-[color:var(--wf-accent-gold)]";
     case "LEGENDARY":
-      return "text-cyan-300";
+      return "text-[color:var(--wf-info)]";
     default:
       return "text-[color:var(--wf-text-muted)]";
   }
@@ -760,15 +769,15 @@ function rarityColor(rarity: string | undefined): string {
 function rarityBg(rarity: string | undefined): string {
   switch (rarity) {
     case "COMMON":
-      return "bg-slate-800/60 border-slate-700";
+      return "bg-[color:var(--wf-surface-2)] border-[color:var(--wf-border-subtle)]";
     case "UNCOMMON":
-      return "bg-amber-950/30 border-amber-800/50";
+      return "bg-[color:var(--wf-warning-soft)] border-[color:var(--wf-warning)]/40";
     case "RARE":
-      return "bg-orange-950/30 border-orange-800/50";
+      return "bg-[color:var(--wf-warning-soft)] border-[color:var(--wf-accent-gold)]/50";
     case "LEGENDARY":
-      return "bg-cyan-950/30 border-cyan-800/50";
+      return "bg-[color:var(--wf-info-soft)] border-[color:var(--wf-info)]/40";
     default:
-      return "bg-slate-800/60 border-slate-700";
+      return "bg-[color:var(--wf-surface-2)] border-[color:var(--wf-border-subtle)]";
   }
 }
 
@@ -1096,11 +1105,12 @@ function SubPill({
 }) {
   return (
     <button
+      type="button"
       className={[
         "px-2.5 py-1 rounded-md text-xs border transition-colors whitespace-nowrap",
         active
-          ? "bg-slate-700 text-[color:var(--wf-text-strong)] border-slate-500"
-          : "bg-transparent text-[color:var(--wf-text-muted)] border-slate-700 hover:bg-slate-800 hover:text-[color:var(--wf-text)]",
+          ? "bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)] border-[color:var(--wf-selection-border)]"
+          : "bg-transparent text-[color:var(--wf-text-muted)] border-[color:var(--wf-border-subtle)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]",
       ].join(" ")}
       onClick={onClick}
     >
@@ -1138,18 +1148,19 @@ function FilterTagPill({
 }) {
   return (
     <button
+      type="button"
       title={title}
       className={[
         "px-2.5 py-1 rounded-md text-xs border transition-colors whitespace-nowrap",
         state === "include"
-          ? "bg-slate-100 text-slate-900 border-slate-100"
+          ? "bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)] border-[color:var(--wf-selection-border)]"
           : state === "exclude"
-            ? "bg-rose-950/30 text-rose-200 border-rose-800/70"
-            : "bg-transparent text-[color:var(--wf-text-muted)] border-slate-700 hover:bg-slate-800 hover:text-[color:var(--wf-text)]",
+            ? "bg-[color:var(--wf-danger-soft)] text-[color:var(--wf-danger)] border-[color:var(--wf-danger)]/50"
+            : "bg-transparent text-[color:var(--wf-text-muted)] border-[color:var(--wf-border-subtle)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]",
       ].join(" ")}
       onClick={onClick}
     >
-      <span className={state === "exclude" ? "line-through decoration-rose-300/70" : undefined}>
+      <span className={state === "exclude" ? "line-through" : undefined}>
         {label}
       </span>
     </button>
@@ -1182,6 +1193,7 @@ function CatalogControlBand({
   onSortChange,
   sortOptions,
   onClearDetail,
+  hasSelection,
   extraAction,
   rowCount,
   activeFilterCount,
@@ -1196,6 +1208,7 @@ function CatalogControlBand({
   onSortChange: (value: string) => void;
   sortOptions: Array<{ value: string; label: string }>;
   onClearDetail: () => void;
+  hasSelection: boolean;
   extraAction?: ReactNode;
   rowCount: number;
   activeFilterCount: number;
@@ -1203,23 +1216,49 @@ function CatalogControlBand({
   onToggleFilters: () => void;
   filterPanelId: string;
 }) {
-  return <CollectionCatalogToolbar
-    searchLabel="Search mod catalog"
-    searchPlaceholder={queryPlaceholder}
-    query={query}
-    onQueryChange={onQueryChange}
-    sortLabel="Sort mod catalog"
-    sortValue={sortValue}
-    onSortChange={onSortChange}
-    sortOptions={sortOptions}
-    rowCount={rowCount}
-    activeFilterCount={activeFilterCount}
-    filtersExpanded={filtersExpanded}
-    onToggleFilters={onToggleFilters}
-    filterPanelId={filterPanelId}
-    onClearDetail={onClearDetail}
-    extraAction={extraAction}
-  />;
+  return (
+    <WorkspaceCommandBar className="rounded-none border-0 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] shadow-none">
+      <div className="flex flex-wrap items-center gap-2">
+        <input
+          type="search"
+          aria-label="Search mod catalog"
+          className="min-h-10 min-w-[180px] flex-1 rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)]"
+          value={query}
+          onChange={(event) => onQueryChange(event.target.value)}
+          placeholder={queryPlaceholder}
+        />
+        <select
+          aria-label="Sort mod catalog"
+          className="min-h-10 max-w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2.5 py-2 text-xs text-[color:var(--wf-text-strong)]"
+          value={sortValue}
+          onChange={(event) => onSortChange(event.target.value)}
+        >
+          {sortOptions.map((option) => (
+            <option key={option.value} value={option.value}>{option.label}</option>
+          ))}
+        </select>
+        <CollectionFiltersToggle
+          count={activeFilterCount}
+          expanded={filtersExpanded}
+          onClick={onToggleFilters}
+          controlsId={filterPanelId}
+          className="text-xs"
+        />
+        <span
+          aria-label={`${rowCount.toLocaleString()} catalog rows`}
+          className="whitespace-nowrap rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-xs tabular-nums text-[color:var(--wf-text-muted)]"
+        >
+          {rowCount.toLocaleString()} shown
+        </span>
+        {hasSelection ? (
+          <WorkspaceAction onClick={onClearDetail} className="min-h-10 px-2.5 py-1.5 text-xs">
+            Clear Detail
+          </WorkspaceAction>
+        ) : null}
+        {extraAction}
+      </div>
+    </WorkspaceCommandBar>
+  );
 }
 
 
@@ -1255,7 +1294,7 @@ function RankCostCalculator({
   const rankOptions = Array.from({ length: maxRank + 1 }, (_, i) => i);
 
   return (
-    <details className="rounded-xl bg-slate-900/70 border border-slate-700 p-3">
+    <details className="rounded-xl bg-[color:var(--wf-surface-1)] border border-[color:var(--wf-border-subtle)] p-3">
       <summary className="cursor-pointer text-xs font-semibold text-[color:var(--wf-text)]">Fusion Cost (Endo / Credits)</summary>
       <div className="mt-3 space-y-3">
       <div className="flex flex-wrap items-center gap-3 text-xs">
@@ -1268,7 +1307,7 @@ function RankCostCalculator({
               setFromRank(v);
               if (toRank <= v) setToRank(Math.min(v + 1, maxRank));
             }}
-            className="rounded bg-slate-800 border border-slate-600 px-1.5 py-0.5 text-[color:var(--wf-text-strong)]"
+            className="rounded bg-[color:var(--wf-surface-2)] border border-[color:var(--wf-border-subtle)] px-1.5 py-0.5 text-[color:var(--wf-text-strong)]"
           >
             {rankOptions.slice(0, maxRank).map((r) => (
               <option key={r} value={r}>
@@ -1286,7 +1325,7 @@ function RankCostCalculator({
               setToRank(v);
               if (fromRank >= v) setFromRank(Math.max(0, v - 1));
             }}
-            className="rounded bg-slate-800 border border-slate-600 px-1.5 py-0.5 text-[color:var(--wf-text-strong)]"
+            className="rounded bg-[color:var(--wf-surface-2)] border border-[color:var(--wf-border-subtle)] px-1.5 py-0.5 text-[color:var(--wf-text-strong)]"
           >
             {rankOptions.slice(1).map((r) => (
               <option key={r} value={r}>
@@ -1360,7 +1399,7 @@ function WikiLink({ name }: { name: string }) {
 
 // ─── Mod Detail Panel ─────────────────────────────────────────────────────────
 
-function ModModal({
+function ModDetail({
   entry,
   isRiven = false,
   onClose,
@@ -1428,75 +1467,92 @@ function ModModal({
   const isWarframeAugment = allEntry?.isAugment && allEntry?.compatName && !GENERIC_COMPAT.has(allEntry.compatName);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative w-full max-w-3xl max-h-[90vh] flex flex-col rounded-2xl border border-slate-700 bg-slate-950 shadow-2xl overflow-hidden">
+    <div className="flex h-full min-h-0 flex-col overflow-y-auto p-4 space-y-4">
 
         {/* ── Modal header ── */}
-        <div className={["flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-800 shrink-0", rarityBg(rarity)].join(" ")}>
-          <div className="flex items-center gap-2 flex-wrap min-w-0">
-            <span className="text-base font-bold text-[color:var(--wf-text-strong)]">{displayName}</span>
-            <WikiLink name={entry.name} />
+        <div className={["rounded-2xl border p-3.5 space-y-3", rarityBg(rarity)].join(" ")}>
+          <div className="flex items-start justify-between gap-2">
+            <div className="flex items-center gap-2 flex-wrap min-w-0">
+              <span className="text-base font-bold text-[color:var(--wf-text-strong)]">{displayName}</span>
+              <WikiLink name={entry.name} />
+            </div>
+            <button
+              type="button"
+              className="hidden lg:inline-flex shrink-0 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 py-1 text-xs text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]"
+              onClick={onClose}
+            >
+              Close
+            </button>
+          </div>
+
+          <div className="flex items-center gap-1.5 flex-wrap">
             <span className={["text-xs font-semibold px-2 py-0.5 rounded-full border", rarityColor(rarity), rarityBg(rarity)].join(" ")}>
               {rarityLabel}
             </span>
             {polarity && (() => {
               const img = polImg(polarity);
               return img ? (
-                <span className="rounded-full p-1 border border-slate-600 bg-slate-800 flex items-center justify-center w-6 h-6" title={polarityLabel(polarity)}>
+                <span className="rounded-full p-1 border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] flex items-center justify-center w-6 h-6" title={polarityLabel(polarity)}>
                   <img src={img} alt={polarityLabel(polarity)} className="w-4 h-4 object-contain pol-icon" />
                 </span>
               ) : (
-                <span className="text-xs rounded-full px-2 py-0.5 border border-slate-600 bg-slate-800 text-[color:var(--wf-text)]">{polarityLabel(polarity)}</span>
+                <span className="text-xs rounded-full px-2 py-0.5 border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] text-[color:var(--wf-text)]">{polarityLabel(polarity)}</span>
               );
             })()}
             {maxRank > 0 && <span className="text-xs text-[color:var(--wf-text-muted)]">Max Rank {maxRank}</span>}
-            {allEntry?.isExilus    && <span className="text-[10px] px-1.5 py-0.5 rounded border border-sky-700/50    bg-sky-950/30    text-sky-300    font-semibold">EXILUS</span>}
-            {allEntry?.isUtility   && <span className="text-[10px] px-1.5 py-0.5 rounded border border-green-700/50  bg-green-950/30  text-green-300  font-semibold">UTILITY</span>}
-            {allEntry?.isPrime     && <span className="text-[10px] px-1.5 py-0.5 rounded border border-amber-600/50  bg-amber-950/30  text-amber-300  font-semibold">PRIME</span>}
-            {isWarframeAugment     && <span className="text-[10px] px-1.5 py-0.5 rounded border border-purple-700/50 bg-purple-950/30 text-purple-300 font-semibold">AUGMENT</span>}
-            {allEntry?.tradable    && <span className="text-[10px] px-1.5 py-0.5 rounded border border-slate-600    bg-slate-800    text-[color:var(--wf-text-muted)]">Tradable</span>}
-            {allEntry?.transmutable && <span className="text-[10px] px-1.5 py-0.5 rounded border border-slate-600   bg-slate-800    text-[color:var(--wf-text-muted)]">Transmutable</span>}
+            {allEntry?.isExilus    && <span className="text-[10px] px-1.5 py-0.5 rounded border border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)] text-[color:var(--wf-info)] font-semibold">EXILUS</span>}
+            {allEntry?.isUtility   && <span className="text-[10px] px-1.5 py-0.5 rounded border border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)] font-semibold">UTILITY</span>}
+            {allEntry?.isPrime     && <span className="text-[10px] px-1.5 py-0.5 rounded border border-[color:var(--wf-warning)]/40 bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-warning)] font-semibold">PRIME</span>}
+            {isWarframeAugment     && <span className="text-[10px] px-1.5 py-0.5 rounded border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)] font-semibold">AUGMENT</span>}
+            {allEntry?.tradable    && <span className="text-[10px] px-1.5 py-0.5 rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] text-[color:var(--wf-text-muted)]">Tradable</span>}
+            {allEntry?.transmutable && <span className="text-[10px] px-1.5 py-0.5 rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] text-[color:var(--wf-text-muted)]">Transmutable</span>}
           </div>
-          <div className="shrink-0 flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center gap-1.5">
+              <span className="text-xs text-[color:var(--wf-text-muted)] mr-1">Owned</span>
+              <button
+                type="button"
+                className="min-h-10 min-w-10 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] hover:bg-[color:var(--wf-hover)] text-[color:var(--wf-text-strong)] font-bold text-sm flex items-center justify-center disabled:opacity-40"
+                disabled={owned <= 0}
+                onClick={() => isRiven
+                  ? setCount(key, Math.max(0, owned - 1))
+                  : setModCount(entry.path, Math.max(0, owned - 1), ownedRank)}
+                title="Decrease count"
+                aria-label="Decrease owned mod count"
+              >−</button>
+              <span className={["min-w-8 text-center text-sm font-mono font-semibold", owned > 0 ? "text-[color:var(--wf-success)]" : "text-[color:var(--wf-text-dim)]"].join(" ")}>{owned}</span>
+              <button
+                type="button"
+                className="min-h-10 min-w-10 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] hover:bg-[color:var(--wf-hover)] text-[color:var(--wf-text-strong)] font-bold text-sm flex items-center justify-center"
+                onClick={() => {
+                  if (isRiven) setCount(key, owned + 1);
+                  else setModCount(entry.path, owned + 1, maxRank);
+                }}
+                title="Increase count"
+                aria-label="Increase owned mod count"
+              >+</button>
+            </div>
             {!isRiven && (
               <button
-                className="rounded-lg border border-cyan-700/50 bg-cyan-950/20 px-2.5 py-1.5 text-[11px] font-semibold text-cyan-300 hover:bg-cyan-950/35"
+                type="button"
+                className="min-h-10 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 py-1.5 text-xs font-semibold text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-selection)]"
                 onClick={() => addGoalCatalog(key, 1, "mod")}
                 title="Add this mod to your goals"
               >
                 Add Goal
               </button>
             )}
-            <span className="text-[10px] text-[color:var(--wf-text-dim)] mr-1">Owned</span>
-            <button
-              className="w-6 h-6 rounded bg-slate-800 hover:bg-slate-700 text-[color:var(--wf-text)] font-bold text-sm flex items-center justify-center"
-              onClick={() => isRiven
-                ? setCount(key, Math.max(0, owned - 1))
-                : setModCount(entry.path, Math.max(0, owned - 1), ownedRank)} title="Decrease count"
-            >−</button>
-            <span className={["w-7 text-center text-sm font-mono font-semibold", owned > 0 ? "text-emerald-400" : "text-[color:var(--wf-text-dim)]"].join(" ")}>{owned}</span>
-            <button
-              className="w-6 h-6 rounded bg-slate-800 hover:bg-slate-700 text-[color:var(--wf-text)] font-bold text-sm flex items-center justify-center"
-              onClick={() => {
-                if (isRiven) setCount(key, owned + 1);
-                else setModCount(entry.path, owned + 1, maxRank);
-              }} title="Increase count"
-            >+</button>
           </div>
-          <button className="shrink-0 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs text-[color:var(--wf-text)] hover:bg-slate-800" onClick={onClose}>Close</button>
         </div>
 
-        {/* ── Modal body ── */}
-        <div className="overflow-y-auto flex-1 p-5 space-y-4">
-
-          {/* Description */}
+        <div className="space-y-4">
           {allEntry?.description && (
             <p className="text-sm text-[color:var(--wf-text-muted)] leading-relaxed">{renderStatString(allEntry.description)}</p>
           )}
 
           {!isRiven && (
-            <section className="rounded-xl border border-slate-800 bg-slate-900/30 p-4">
+            <section className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3.5">
               <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-[color:var(--wf-text-muted)]">Owned rank inventory</div>
               <ModRankInventoryEditor
                 key={entry.path}
@@ -1514,122 +1570,110 @@ function ModModal({
             </section>
           )}
 
-          {/* Meta tags row */}
           <div className="flex flex-wrap gap-2 text-[11px] text-[color:var(--wf-text-dim)]">
-            {allEntry?.type        && <span className="rounded border border-slate-800 bg-slate-900 px-2 py-0.5">{allEntry.type}</span>}
-            {allEntry?.compatName  && <span className="rounded border border-slate-800 bg-slate-900 px-2 py-0.5">Fits: {allEntry.compatName}</span>}
-            {isWarframeAugment     && allEntry?.compatName && <span className="rounded border border-purple-900/50 bg-purple-950/20 px-2 py-0.5 text-purple-400">Augment for: {allEntry.compatName}</span>}
-            {allEntry?.introduced  && <span className="rounded border border-slate-800 bg-slate-900 px-2 py-0.5">Added: {allEntry.introduced.name}</span>}
-            {allEntry?.releaseDate && <span className="rounded border border-slate-800 bg-slate-900 px-2 py-0.5">{formatReleaseDate(allEntry.releaseDate) ?? allEntry.releaseDate}</span>}
+            {allEntry?.type        && <span className="rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-0.5">{allEntry.type}</span>}
+            {allEntry?.compatName  && <span className="rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-0.5">Fits: {allEntry.compatName}</span>}
+            {isWarframeAugment     && allEntry?.compatName && <span className="rounded border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-0.5 text-[color:var(--wf-accent-text)]">Augment for: {allEntry.compatName}</span>}
+            {allEntry?.introduced  && <span className="rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-0.5">Added: {allEntry.introduced.name}</span>}
+            {allEntry?.releaseDate && <span className="rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-0.5">{formatReleaseDate(allEntry.releaseDate) ?? allEntry.releaseDate}</span>}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-[minmax(260px,0.9fr)_minmax(0,1.1fr)] gap-5">
+          <div className="overflow-hidden rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)]">
+            {imageUrl ? (
+              <img
+                src={imageUrl}
+                alt={displayName}
+                className="h-44 w-full object-contain p-4"
+                loading="lazy"
+              />
+            ) : (
+              <div className="flex h-32 items-center justify-center px-6 text-center text-sm text-[color:var(--wf-text-dim)]">
+                No artwork available for this mod.
+              </div>
+            )}
+          </div>
 
-            <div className="space-y-4">
-              <div className="overflow-hidden rounded-[24px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)]">
-                {imageUrl ? (
-                  <img
-                    src={imageUrl}
-                    alt={displayName}
-                    className="h-full min-h-[260px] w-full object-contain p-6"
-                    loading="lazy"
-                  />
-                ) : (
-                  <div className="flex min-h-[260px] items-center justify-center px-6 text-center text-sm text-[color:var(--wf-text-dim)]">
-                    No artwork available for this mod.
+          {levelStats.length > 0 && (
+            <div>
+              <div className="text-xs font-semibold uppercase tracking-wide text-[color:var(--wf-text-dim)] mb-2">Effects per Rank</div>
+              <div className="space-y-1">
+                {levelStats.map((ls, r) => (
+                  <div
+                    key={r}
+                    className={[
+                      "flex items-start gap-2 rounded px-2.5 py-1.5 text-xs",
+                      r === levelStats.length - 1
+                        ? "bg-[color:var(--wf-info-soft)] border border-[color:var(--wf-info)]/40"
+                        : "bg-[color:var(--wf-surface-2)]",
+                    ].join(" ")}
+                  >
+                    <span className="shrink-0 text-[color:var(--wf-text-dim)] font-mono w-5">R{r}</span>
+                    <span className="text-[color:var(--wf-text)]">
+                      {ls.stats.map((s, si) => (
+                        <span key={si}>{si > 0 && "  ·  "}{renderStatString(s)}</span>
+                      ))}
+                    </span>
                   </div>
-                )}
+                ))}
               </div>
             </div>
+          )}
 
-            {/* ── RIGHT: Effects ── */}
-            <div className="space-y-4">
-
-              {/* Per-rank effects from levelStats */}
-              {levelStats.length > 0 && (
-                <div>
-                  <div className="text-xs font-semibold uppercase tracking-wide text-[color:var(--wf-text-dim)] mb-2">Effects per Rank</div>
-                  <div className="space-y-1">
-                    {levelStats.map((ls, r) => (
-                      <div key={r} className={["flex items-start gap-2 rounded px-2 py-1.5 text-xs",
-                        r === levelStats.length - 1 ? "bg-cyan-950/30 border border-cyan-800/40" : "bg-slate-800/50"
-                      ].join(" ")}>
-                        <span className="shrink-0 text-[color:var(--wf-text-dim)] font-mono w-5">R{r}</span>
-                        <span className="text-[color:var(--wf-text)]">
-                          {ls.stats.map((s, si) => (
-                            <span key={si}>{si > 0 && "  ·  "}{renderStatString(s)}</span>
-                          ))}
+          {levelStats.length === 0 && upgrades.length > 0 && (
+            <div>
+              <div className="text-xs font-semibold uppercase tracking-wide text-[color:var(--wf-text-dim)] mb-2">Effects</div>
+              <div className="space-y-1.5">
+                {upgrades.slice(0, 4).map((u, i) => {
+                  if (!u.UpgradeType || u.Value === undefined) return null;
+                  const label = labelForUpgradeType(u.UpgradeType);
+                  const perRank = u.Value;
+                  const maxVal = perRank * (maxRank > 0 ? maxRank + 1 : 1);
+                  return (
+                    <div key={i} className="rounded-lg bg-[color:var(--wf-surface-2)] border border-[color:var(--wf-border-subtle)] px-3 py-2">
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <span className="text-xs text-[color:var(--wf-text)]">{label}</span>
+                        <span className="text-xs font-mono text-[color:var(--wf-text)]">
+                          {formatValue(perRank, u.DisplayAsPercent)}&nbsp;/&nbsp;rank&nbsp;→&nbsp;
+                          <span className="text-[color:var(--wf-info)] font-semibold">{formatValue(maxVal, u.DisplayAsPercent)}&nbsp;at&nbsp;R{maxRank}</span>
                         </span>
                       </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Fallback: raw upgrade values */}
-              {levelStats.length === 0 && upgrades.length > 0 && (
-                <div>
-                  <div className="text-xs font-semibold uppercase tracking-wide text-[color:var(--wf-text-dim)] mb-2">Effects</div>
-                  <div className="space-y-1.5">
-                    {upgrades.slice(0, 4).map((u, i) => {
-                      if (!u.UpgradeType || u.Value === undefined) return null;
-                      const label = labelForUpgradeType(u.UpgradeType);
-                      const perRank = u.Value;
-                      const maxVal = perRank * (maxRank > 0 ? maxRank + 1 : 1);
-                      return (
-                        <div key={i} className="rounded-lg bg-slate-800/80 border border-slate-700 px-3 py-2">
-                          <div className="flex items-center justify-between gap-2 flex-wrap">
-                            <span className="text-xs text-[color:var(--wf-text)]">{label}</span>
-                            <span className="text-xs font-mono text-[color:var(--wf-text)]">
-                              {formatValue(perRank, u.DisplayAsPercent)}&nbsp;/&nbsp;rank&nbsp;→&nbsp;
-                              <span className="text-cyan-300 font-semibold">{formatValue(maxVal, u.DisplayAsPercent)}&nbsp;at&nbsp;R{maxRank}</span>
-                            </span>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-
-              {/* Capacity cost per rank */}
-              {baseDrain > 0 && maxRank > 0 && (
-                <div>
-                  <div className="text-xs font-semibold uppercase tracking-wide text-[color:var(--wf-text-dim)] mb-2">Mod Capacity Cost</div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {Array.from({ length: maxRank + 1 }, (_, r) => (
-                      <div key={r} className="text-center">
-                        <div className="text-[10px] text-[color:var(--wf-text-dim)] mb-0.5">R{r}</div>
-                        <div className="w-8 text-center rounded bg-slate-800 border border-slate-600 py-1 text-xs text-[color:var(--wf-text)] font-mono">{baseDrain + r}</div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Upgrade cost calculator */}
-              {!isRiven && <RankCostCalculator maxRank={maxRank} rarity={rarity} />}
+                    </div>
+                  );
+                })}
+              </div>
             </div>
+          )}
 
-            {/* ── RIGHT: Acquisition ── */}
+          {baseDrain > 0 && maxRank > 0 && (
             <div>
+              <div className="text-xs font-semibold uppercase tracking-wide text-[color:var(--wf-text-dim)] mb-2">Mod Capacity Cost</div>
+              <div className="flex flex-wrap gap-1.5">
+                {Array.from({ length: maxRank + 1 }, (_, r) => (
+                  <div key={r} className="text-center">
+                    <div className="text-[10px] text-[color:var(--wf-text-dim)] mb-0.5">R{r}</div>
+                    <div className="w-8 text-center rounded bg-[color:var(--wf-surface-2)] border border-[color:var(--wf-border-subtle)] py-1 text-xs text-[color:var(--wf-text)] font-mono">{baseDrain + r}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {!isRiven && <RankCostCalculator maxRank={maxRank} rarity={rarity} />}
+
           <div className="space-y-3">
             {flawedPurchaseNote && (
-              <div className="rounded-lg border border-cyan-800/40 bg-cyan-950/20 px-3 py-2 text-xs leading-relaxed text-cyan-100">
+              <div className="rounded-lg border border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)] px-3 py-2 text-xs leading-relaxed text-[color:var(--wf-text-strong)]">
                 {flawedPurchaseNote}
               </div>
             )}
             {availabilityNote && (
-              <div className="rounded-lg border border-amber-800/40 bg-amber-950/20 px-3 py-2 text-xs leading-relaxed text-amber-200">
+              <div className="rounded-lg border border-[color:var(--wf-warning)]/40 bg-[color:var(--wf-warning-soft)] px-3 py-2 text-xs leading-relaxed text-[color:var(--wf-warning)]">
                 {availabilityNote}
               </div>
             )}
             <ItemAcquisitionMethods catalogId={canonicalCatalogId} defaultExpanded />
           </div>
-            </div>
-          </div>
         </div>
-      </div>
     </div>
   );
 }
@@ -1917,7 +1961,14 @@ function ModsPage() {
     countTriStateFilters(modPolarityFilters) +
     countTriStateFilters(parazonFilters) +
     (ownershipFilter !== "all" ? 1 : 0);
-  const modBrowseGridTemplate = "minmax(260px,1.7fr) 140px 140px 110px 120px 120px 40px";
+  const mobileFilterKey = useMemo(
+    () =>
+      `${modGroup}|${query}|${sortKey}|${ownershipFilter}|${JSON.stringify(modSubtypeFilters)}|${JSON.stringify(modSpecialFlagFilters)}|${JSON.stringify(modPolarityFilters)}|${JSON.stringify(parazonFilters)}`,
+    [modGroup, modPolarityFilters, modSpecialFlagFilters, modSubtypeFilters, ownershipFilter, parazonFilters, query, sortKey],
+  );
+  const [mobilePagination, setMobilePagination] = useState<{ key: string; count: number }>({ key: "", count: 60 });
+  const mobileVisibleCount = mobilePagination.key === mobileFilterKey ? mobilePagination.count : 60;
+  const modBrowseGridClasses = "grid-cols-[minmax(0,1.7fr)_minmax(0,0.85fr)_92px_minmax(0,0.95fr)_68px] xl:grid-cols-[minmax(0,1.7fr)_88px_minmax(0,0.85fr)_84px_92px_minmax(0,0.95fr)_68px]";
   const toggleModSort = (ascending: ModSortKey, descending: ModSortKey, initial: "ascending" | "descending" = "ascending") => {
     setSortKey((current) => {
       if (current === ascending) return descending;
@@ -1993,15 +2044,14 @@ function ModsPage() {
     activeFilters.push({ id: "ownership", label: ownershipFilter === "owned" ? "Owned" : "Unowned", onRemove: () => setOwnershipFilter("all") });
   }
 
+  const shownRowCount = modGroup === "rivens" ? filteredCustomRivens.length + filteredRivenStacks.length : filteredMods.length;
+  const ownedModEntriesCount = useMemo(
+    () => MOD_ENTRIES.reduce((sum, entry) => sum + ((counts[modKey(entry.path)] ?? 0) > 0 ? 1 : 0), 0),
+    [counts],
+  );
+
   return (
-    <div className="flex h-full min-h-0 flex-col">
-      {selectedMod && (
-        <ModModal
-          entry={selectedMod}
-          isRiven={modGroup === "rivens"}
-          onClose={() => setSelectedMod(null)}
-        />
-      )}
+    <div className="flex h-full min-h-0 flex-col gap-3">
       {rivenModalOpen && (
         <Suspense fallback={null}>
           <CustomRivenModal
@@ -2020,56 +2070,73 @@ function ModsPage() {
         </Suspense>
       )}
 
-      <CollectionScrollSurface
-        scrollportRef={scrollportRef}
-        contentRef={contentRef}
-        onScroll={recompute}
-        ariaLabel="Mods catalog and results"
-        className="bg-[color:var(--wf-bg-canvas)]"
-      >
-        <section aria-labelledby="mods-page-title">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-4 py-2.5">
-            <div>
-              <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-accent-primary)]">Inventory &amp; Catalog</div>
-              <h1 id="mods-page-title" className="text-xl font-semibold tracking-tight text-[color:var(--wf-text-strong)]">Mods</h1>
-            </div>
-            <span className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-xs tabular-nums text-[color:var(--wf-text-muted)]">
-              {(modGroup === "rivens" ? filteredCustomRivens.length + filteredRivenStacks.length : filteredMods.length).toLocaleString()} shown
-            </span>
+      <WorkspaceHero
+        eyebrow="Inventory & Catalog"
+        title="Mods"
+        titleId="mods-page-title"
+        description="Track owned mod ranks, Endo fusion costs, custom Rivens, and verified drop or vendor routes."
+        className="shrink-0"
+        stats={(
+          <>
+            <WorkspaceStat label="Showing" value={shownRowCount.toLocaleString()} />
+            <WorkspaceStat label="Owned Mods" value={ownedModEntriesCount.toLocaleString()} />
+            <WorkspaceStat label="Custom Rivens" value={customRivens.length.toLocaleString()} />
+          </>
+        )}
+      />
+
+      <WorkspaceSplitPane
+        inspectorOpen={Boolean(selectedMod)}
+        inspectorTitle={selectedMod ? getDisplayModName(selectedMod) : "Mod inspector"}
+        onCloseInspector={() => setSelectedMod(null)}
+        inspector={selectedMod ? <ModDetail entry={selectedMod} isRiven={modGroup === "rivens"} onClose={() => setSelectedMod(null)} /> : null}
+        emptyInspector={(
+          <div className="flex flex-1 items-center justify-center p-6">
+            <WorkspaceEmptyState
+              title="Select a mod"
+              description="Choose any mod to inspect rank effects, Endo fusion costs, owned rank copies, and verified acquisition routes."
+              className="w-full"
+            />
           </div>
-          <div>
-            <div className="sticky top-0 z-30 bg-[color:var(--wf-surface-1)]/95 shadow-sm backdrop-blur">
-              <CatalogControlBand
-            query={query}
-            onQueryChange={(value) => {
-              setQuery(value);
-              setSelectedMod(null);
-            }}
-            queryPlaceholder="Search mods, sets, or weapon families..."
-            sortValue={sortKey}
-            onSortChange={(value) => setSortKey(value as ModSortKey)}
-            sortOptions={MOD_SORT_OPTIONS}
-            onClearDetail={() => setSelectedMod(null)}
-            rowCount={modGroup === "rivens" ? filteredCustomRivens.length + filteredRivenStacks.length : filteredMods.length}
-            activeFilterCount={activeFilterCount}
-            filtersExpanded={filtersExpanded}
-            onToggleFilters={() => setFiltersExpanded((open) => !open)}
-            filterPanelId="mods-advanced-filters"
-            extraAction={
-              modGroup === "rivens" ? (
-                <WorkspaceAction
-                  onClick={() => {
-                    setEditingRiven(null);
-                    setRivenModalOpen(true);
-                  }}
-                  className="rounded-full border-yellow-700/50 bg-yellow-950/20 px-3 py-1.5 text-xs font-medium text-yellow-300 transition-colors hover:bg-yellow-950/35"
-                >
-                  Add Riven
-                </WorkspaceAction>
-              ) : undefined
-            }
-          />
-              <CollectionModeBand className="overflow-x-auto" segmentedClassName="!w-max !min-w-full !flex-nowrap">
+        )}
+        master={
+          <section
+            aria-labelledby="mods-page-title"
+            className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] shadow-[var(--wf-shadow-panel)]"
+          >
+            <CatalogControlBand
+              query={query}
+              onQueryChange={(value) => {
+                setQuery(value);
+                setSelectedMod(null);
+              }}
+              queryPlaceholder="Search mods, sets, or weapon families..."
+              sortValue={sortKey}
+              onSortChange={(value) => setSortKey(value as ModSortKey)}
+              sortOptions={MOD_SORT_OPTIONS}
+              onClearDetail={() => setSelectedMod(null)}
+              hasSelection={Boolean(selectedMod)}
+              rowCount={shownRowCount}
+              activeFilterCount={activeFilterCount}
+              filtersExpanded={filtersExpanded}
+              onToggleFilters={() => setFiltersExpanded((open) => !open)}
+              filterPanelId="mods-advanced-filters"
+              extraAction={
+                modGroup === "rivens" ? (
+                  <WorkspaceAction
+                    variant="gold"
+                    onClick={() => {
+                      setEditingRiven(null);
+                      setRivenModalOpen(true);
+                    }}
+                    className="min-h-10 px-3 py-1.5 text-xs"
+                  >
+                    Add Riven
+                  </WorkspaceAction>
+                ) : undefined
+              }
+            />
+            <CollectionModeBand className="shrink-0 overflow-x-auto" segmentedClassName="!w-max !min-w-full !flex-nowrap">
               <div className="contents">
                 {MOD_GROUPS.map((group) => (
                   <CollectionModeButton
@@ -2081,8 +2148,7 @@ function ModsPage() {
                   </CollectionModeButton>
                 ))}
               </div>
-              </CollectionModeBand>
-            </div>
+            </CollectionModeBand>
 
             <CollectionActiveFilterSummary filters={activeFilters} onClear={resetFilters} />
             <CollectionFilterDisclosure id="mods-advanced-filters" expanded={filtersExpanded}>
@@ -2225,272 +2291,408 @@ function ModsPage() {
               </div>
             </CollectionFilterDisclosure>
 
-            {modGroup === "rivens" ? (
-              filteredCustomRivens.length === 0 && filteredRivenStacks.length === 0 ? (
-                <div className="flex min-h-0 flex-1 items-center justify-center border-t border-dashed border-slate-800 bg-slate-950/30 p-8 text-sm text-[color:var(--wf-text-muted)]">
-                  No owned rivens match the current filters.
-                </div>
-              ) : (
-                <div className="border-t border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-bg-canvas)] p-3 pr-2">
-                  {filteredCustomRivens.length > 0 ? (
-                    <div className="space-y-2">
-                      {filteredCustomRivens.map((riven) => (
-                        <div key={riven.id} className="flex items-center gap-3 rounded-lg border border-slate-800 bg-slate-900/40 px-3 py-3">
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-center gap-2">
-                              <span className="truncate text-sm font-medium text-[color:var(--wf-text-strong)]">{riven.name}</span>
-                              <span className="shrink-0 text-[11px] font-medium text-amber-300">Riven</span>
-                            </div>
-                            <div className="mt-1 text-[11px] text-[color:var(--wf-text-dim)]">
-                              {riven.sourceWeaponName} · {Math.abs(riven.sourceWeaponDisposition - CURRENT_RIVEN_STAT_MULTIPLIER) > 1e-6
-                                ? <span>Disposition updated <InfoHint label="Riven disposition">This Riven keeps its saved disposition while using the current weapon disposition for calculations.</InfoHint></span>
-                                : <InfoHint label="Riven disposition">Current weapon disposition applied.</InfoHint>} · Drain {riven.drain}
-                            </div>
-                            <div className="mt-1 text-[11px] leading-relaxed text-[color:var(--wf-text)]">
-                              {riven.stats.length > 0
-                                ? formatCustomRivenStatsLabel(riven.stats)
-                                : "Stats incomplete — open Edit to fill missing weapon or rank."}
-                            </div>
-                            {riven.importSource === "alecaframe" ? (
-                              <div className="mt-1 text-[10px] text-[color:var(--wf-text-dim)]">
-                                AlecaFrame · {riven.sourceRank === null || riven.sourceRank === undefined ? "rank not recorded" : "rank " + riven.sourceRank}
-                                {riven.rerolls === null || riven.rerolls === undefined ? "" : " · " + riven.rerolls + " rerolls"}
-                                {riven.importStatus && riven.importStatus !== "ready" ? <InfoHint label="Import details">Import status: {riven.importStatus.replaceAll("-", " ")}</InfoHint> : null}
+            <CollectionScrollSurface
+              scrollportRef={scrollportRef}
+              contentRef={contentRef}
+              onScroll={recompute}
+              ariaLabel="Mods catalog and results"
+              className="bg-[color:var(--wf-bg-canvas)]"
+            >
+              {modGroup === "rivens" ? (
+                filteredCustomRivens.length === 0 && filteredRivenStacks.length === 0 ? (
+                  <WorkspaceEmptyState
+                    title="No owned rivens match the current filters"
+                    description="Adjust search or polarity filters, or add a custom Riven."
+                    actionLabel="Reset filters"
+                    onAction={resetFilters}
+                    className="m-4"
+                  />
+                ) : (
+                  <div className="p-3">
+                    {filteredCustomRivens.length > 0 ? (
+                      <div className="space-y-2">
+                        {filteredCustomRivens.map((riven) => (
+                          <div key={riven.id} className="flex flex-wrap items-center gap-3 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-3">
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-center gap-2">
+                                <span className="truncate text-sm font-medium text-[color:var(--wf-text-strong)]">{riven.name}</span>
+                                <span className="shrink-0 text-[11px] font-medium text-[color:var(--wf-warning)]">Riven</span>
                               </div>
-                            ) : null}
-                          </div>
-                          <button
-                            onClick={() => {
-                              setEditingRiven(riven);
-                              setRivenModalOpen(true);
-                            }}
-                            className="rounded-lg border border-slate-700 px-2 py-1 text-xs text-[color:var(--wf-text)] hover:border-slate-500"
-                          >
-                            Edit
-                          </button>
-                          <button
-                            onClick={() => deleteCustomRiven(riven.id)}
-                            className="rounded-lg border border-slate-700 px-2 py-1 text-xs text-[color:var(--wf-text-muted)] hover:border-red-700/60 hover:text-red-300"
-                          >
-                            Delete
-                          </button>
-                          <WikiLink name={riven.sourceWeaponName} />
-                        </div>
-                      ))}
-                    </div>
-                  ) : null}
-
-                  {filteredRivenStacks.length > 0 ? (
-                    <section aria-label="Unpersonalized Riven stacks" className={filteredCustomRivens.length > 0 ? "mt-5 border-t border-[color:var(--wf-border-subtle)] pt-4" : ""}>
-                      <h2 className="text-sm font-semibold text-[color:var(--wf-text)]">Riven type stacks</h2>
-                      <p className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
-                        Veiled or unrolled Rivens (counts only, no individual rolls recorded).
-                      </p>
-                      <div className="mt-3 space-y-2">
-                        {filteredRivenStacks.map((record) => (
-                          <div key={record.catalogId} className="flex items-center justify-between gap-3 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-2">
-                            <span className="min-w-0 truncate text-sm font-medium text-[color:var(--wf-text)]">{record.name}</span>
-                            <span className="shrink-0 text-xs text-[color:var(--wf-text-muted)]">× {record.quantity.toLocaleString()}</span>
+                              <div className="mt-1 text-[11px] text-[color:var(--wf-text-dim)]">
+                                {riven.sourceWeaponName} · {Math.abs(riven.sourceWeaponDisposition - CURRENT_RIVEN_STAT_MULTIPLIER) > 1e-6
+                                  ? <span>Disposition updated <InfoHint label="Riven disposition">This Riven keeps its saved disposition while using the current weapon disposition for calculations.</InfoHint></span>
+                                  : <InfoHint label="Riven disposition">Current weapon disposition applied.</InfoHint>} · Drain {riven.drain}
+                              </div>
+                              <div className="mt-1 text-[11px] leading-relaxed text-[color:var(--wf-text)]">
+                                {riven.stats.length > 0
+                                  ? formatCustomRivenStatsLabel(riven.stats)
+                                  : "Stats incomplete — open Edit to fill missing weapon or rank."}
+                              </div>
+                              {riven.importSource === "alecaframe" ? (
+                                <div className="mt-1 text-[10px] text-[color:var(--wf-text-dim)]">
+                                  AlecaFrame · {riven.sourceRank === null || riven.sourceRank === undefined ? "rank not recorded" : "rank " + riven.sourceRank}
+                                  {riven.rerolls === null || riven.rerolls === undefined ? "" : " · " + riven.rerolls + " rerolls"}
+                                  {riven.importStatus && riven.importStatus !== "ready" ? <InfoHint label="Import details">Import status: {riven.importStatus.replaceAll("-", " ")}</InfoHint> : null}
+                                </div>
+                              ) : null}
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setEditingRiven(riven);
+                                  setRivenModalOpen(true);
+                                }}
+                                className="min-h-10 rounded-lg border border-[color:var(--wf-border-subtle)] px-3 py-1.5 text-xs text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-strong)]"
+                              >
+                                Edit
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => deleteCustomRiven(riven.id)}
+                                className="min-h-10 rounded-lg border border-[color:var(--wf-border-subtle)] px-3 py-1.5 text-xs text-[color:var(--wf-text-muted)] hover:border-[color:var(--wf-danger)]/60 hover:text-[color:var(--wf-danger)]"
+                              >
+                                Delete
+                              </button>
+                              <WikiLink name={riven.sourceWeaponName} />
+                            </div>
                           </div>
                         ))}
                       </div>
-                    </section>
-                  ) : null}
-                </div>
-              )
-            ) : filteredMods.length === 0 ? (
-              <div className="flex min-h-0 flex-1 items-center justify-center border-t border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-8 text-sm text-[color:var(--wf-text-muted)]">
-                No mods match the current filters.
-              </div>
-            ) : (
-              <div className="border-t border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-bg-canvas)]">
-                <div role="table" aria-label="Mods catalog results" className="min-w-[980px]">
-                  <div
-                    role="row"
-                    className="sticky top-36 z-20 grid gap-2 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)] backdrop-blur sm:top-44 lg:top-28"
-                    style={{ gridTemplateColumns: modBrowseGridTemplate }}
-                  >
-                    <CollectionSortHeader
-                      label="Item"
-                      active={sortKey === "az" || sortKey === "za"}
-                      direction={sortKey === "za" ? "descending" : "ascending"}
-                      ascendingLabel="A to Z"
-                      descendingLabel="Z to A"
-                      onClick={() => toggleModSort("az", "za")}
-                    />
-                    <CollectionSortHeader
-                      label="Release"
-                      active={sortKey === "release-newest" || sortKey === "release-oldest"}
-                      direction={sortKey === "release-oldest" ? "ascending" : "descending"}
-                      initialDirection="descending"
-                      ascendingLabel="Oldest first"
-                      descendingLabel="Newest first"
-                      onClick={() => toggleModSort("release-oldest", "release-newest", "descending")}
-                    />
-                    <CollectionSortHeader
-                      label="Polarity"
-                      active={sortKey === "polarity-asc" || sortKey === "polarity-desc"}
-                      direction={sortKey === "polarity-desc" ? "descending" : "ascending"}
-                      ascendingLabel="A to Z"
-                      descendingLabel="Z to A"
-                      onClick={() => toggleModSort("polarity-asc", "polarity-desc")}
-                    />
-                    <CollectionSortHeader
-                      label="Rarity"
-                      active={sortKey === "rarity-asc" || sortKey === "rarity-desc"}
-                      direction={sortKey === "rarity-desc" ? "descending" : "ascending"}
-                      ascendingLabel="Common to Legendary"
-                      descendingLabel="Legendary to Common"
-                      onClick={() => toggleModSort("rarity-asc", "rarity-desc")}
-                    />
-                    <CollectionSortHeader
-                      label="Count"
-                      active={sortKey === "count-asc" || sortKey === "count-desc"}
-                      direction={sortKey === "count-asc" ? "ascending" : "descending"}
-                      initialDirection="descending"
-                      ascendingLabel="Low to High"
-                      descendingLabel="High to Low"
-                      onClick={() => toggleModSort("count-asc", "count-desc", "descending")}
-                    />
-                    <CollectionSortHeader
-                      label="Rank"
-                      active={sortKey === "owned-rank-asc" || sortKey === "owned-rank-desc"}
-                      direction={sortKey === "owned-rank-desc" ? "descending" : "ascending"}
-                      initialDirection="descending"
-                      ascendingLabel="Low to High"
-                      descendingLabel="High to Low"
-                      onClick={() => toggleModSort("owned-rank-asc", "owned-rank-desc", "descending")}
-                    />
-                    <div role="columnheader" aria-label="Actions" />
+                    ) : null}
+
+                    {filteredRivenStacks.length > 0 ? (
+                      <section aria-label="Unpersonalized Riven stacks" className={filteredCustomRivens.length > 0 ? "mt-5 border-t border-[color:var(--wf-border-subtle)] pt-4" : ""}>
+                        <h2 className="text-sm font-semibold text-[color:var(--wf-text)]">Riven type stacks</h2>
+                        <p className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
+                          Veiled or unrolled Rivens (counts only, no individual rolls recorded).
+                        </p>
+                        <div className="mt-3 space-y-2">
+                          {filteredRivenStacks.map((record) => (
+                            <div key={record.catalogId} className="flex items-center justify-between gap-3 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-2">
+                              <span className="min-w-0 truncate text-sm font-medium text-[color:var(--wf-text)]">{record.name}</span>
+                              <span className="shrink-0 text-xs text-[color:var(--wf-text-muted)]">× {record.quantity.toLocaleString()}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </section>
+                    ) : null}
                   </div>
-                  <div ref={rowsAnchorRef} role="rowgroup" className="relative" style={{ height: filteredMods.length * LEDGER_ROW_HEIGHT }}>
-                    <div
-                      role="presentation"
-                      className="absolute left-0 right-0 px-4 py-2"
-                      style={{ transform: `translateY(${windowState.start * LEDGER_ROW_HEIGHT}px)` }}
-                    >
-                      {filteredMods.slice(windowState.start, windowState.end).map((entry) => {
-                        const isSelected = selectedMod?.path === entry.path;
-                        const allEntry = ALL_MODS_BY_PATH[entry.path] ?? ALL_MODS_BY_NAME[entry.name];
-                        const polarity = entry.data?.ArtifactPolarity ?? toAP(allEntry?.polarity);
-                        const rarityRaw = entry.data?.Rarity ?? ALL_MODS_BY_PATH[entry.path]?.rarity ?? "";
-                        const rarity = rarityRaw.toUpperCase();
-                        const ownedCount = counts[modKey(entry.path)] ?? 0;
-                        const maxRank = modMaxRank(entry);
-                        const rankInventory = getModRankInventorySnapshot(
-                          entry.path,
-                          ownedCount,
-                          maxRank,
-                          modRanksMap[entry.path],
-                          modRankCountsMap,
-                          modUnknownRankCountsMap,
-                        );
-                        const ownedRank = rankInventory.highestOwnedRank ?? 0;
-                        const rankDistribution = formatModRankCounts(rankInventory.rankCounts, rankInventory.unknownCount);
-                        return (
-                          <div key={entry.path} role="row" className="mb-1 grid min-h-[52px] items-center gap-2" style={{ gridTemplateColumns: modBrowseGridTemplate }}>
-                            <div role="cell" className="min-w-0">
-                            <button
-                              className={[
-                                "flex min-w-0 items-center gap-3 rounded-lg border px-3 py-2.5 text-left text-sm transition-colors",
-                                isSelected
-                                  ? "border-slate-500 bg-slate-700 text-[color:var(--wf-text-strong)]"
-                                  : "border-slate-800/50 bg-slate-900/40 text-[color:var(--wf-text)] hover:border-slate-700 hover:bg-slate-800/60 hover:text-[color:var(--wf-text-strong)]",
-                              ].join(" ")}
-                              onClick={() => setSelectedMod(isSelected ? null : entry)}
-                            >
-                              <span className="truncate font-medium">{getDisplayModName(entry)}</span>
-                            </button>
-                            </div>
-                            <div role="cell" className="px-2 text-sm text-[color:var(--wf-text)]">
-                              {formatReleaseDate(allEntry?.releaseDate) ?? "—"}
-                            </div>
-                            <div role="cell" className="px-2 text-sm text-[color:var(--wf-text)]">
-                              <div className="flex items-center gap-2">
-                                {polarity ? (
-                                  <>
-                                    {(() => {
-                                      const icon = polImg(polarity);
-                                      return icon ? (
-                                        <img
-                                          src={icon}
-                                          alt={polarityLabel(polarity)}
-                                          className="h-4 w-4 object-contain pol-icon opacity-70"
-                                        />
-                                      ) : null;
-                                    })()}
-                                    <span>{polarityLabel(polarity)}</span>
-                                  </>
-                                ) : (
-                                  "—"
-                                )}
-                              </div>
-                            </div>
-                            <div role="cell" className={["px-2 text-sm font-medium", rarityColor(rarity)].join(" ")}>
-                              {rarity ? rarity.charAt(0) + rarity.slice(1).toLowerCase() : "—"}
-                            </div>
-                            <div role="cell" className="flex shrink-0 flex-col items-center" onClick={(event) => event.stopPropagation()}>
-                              <div className="flex items-center">
-                                <button
-                                  className="flex h-[38px] w-6 items-center justify-center rounded-l border border-r-0 border-slate-700 bg-slate-900 text-sm leading-none text-[color:var(--wf-text-muted)] hover:bg-slate-800 hover:text-[color:var(--wf-text-strong)] disabled:opacity-30"
-                                  disabled={ownedCount <= 0}
-                                  onClick={() => setModCount(entry.path, Math.max(0, ownedCount - 1), ownedRank)}
-                                >
-                                  −
-                                </button>
-                                <span className={["flex h-[38px] w-8 items-center justify-center border-y border-slate-700 bg-slate-900 text-sm font-mono", ownedCount > 0 ? "text-emerald-400" : "text-[color:var(--wf-text-dim)]"].join(" ")}>
-                                  {ownedCount}
-                                </span>
-                                <button
-                                  className="flex h-[38px] w-6 items-center justify-center rounded-r border border-l-0 border-slate-700 bg-slate-900 text-sm leading-none text-[color:var(--wf-text-muted)] hover:bg-slate-800 hover:text-[color:var(--wf-text-strong)]"
-                                  onClick={() => {
-                                    setModCount(entry.path, ownedCount + 1, maxRank);
-                                  }}
-                                >
-                                  +
-                                </button>
-                              </div>
-                              
-                            </div>
-                            <div role="cell" className="relative min-w-0 px-2 text-[10px] text-[color:var(--wf-text-muted)]" title={rankDistribution || (ownedCount > 0 ? `R${ownedRank} ×${ownedCount}` : "No owned copies")}>
-                              <div className="max-w-[128px] truncate">{rankDistribution || (ownedCount > 0 ? `R${ownedRank} ×${ownedCount}` : "—")}</div>
-                              <ModRankInventoryEditor
-                                key={entry.path}
-                                className="mt-1"
-                                popover
-                                buttonLabel="Copies by rank"
-                                ariaLabel="Edit owned mod copies by rank"
-                                maxRank={maxRank}
-                                rankCounts={rankInventory.rankCounts}
-                                unknownCount={rankInventory.unknownCount}
-                                totalCount={rankInventory.totalCount}
-                                onChange={(nextRanks, nextUnknown) => setModRankInventory(entry.path, nextRanks, nextUnknown)}
-                              />
-                            </div>
-                            <div role="cell" className="flex justify-center gap-2">
+                )
+              ) : filteredMods.length === 0 ? (
+                <WorkspaceEmptyState
+                  title="No mods match the current filters"
+                  description="Try clearing search text or active category, polarity, and ownership filters."
+                  actionLabel="Reset filters"
+                  onAction={resetFilters}
+                  className="m-4"
+                />
+              ) : (
+                <div>
+                  <div className="space-y-2 p-3 md:hidden">
+                    {filteredMods.slice(0, mobileVisibleCount).map((entry) => {
+                      const isSelected = selectedMod?.path === entry.path;
+                      const ownedCount = Number(counts[modKey(entry.path)] ?? 0);
+                      const maxRank = modMaxRank(entry);
+                      const allEntry = ALL_MODS_BY_PATH[entry.path] ?? ALL_MODS_BY_NAME[entry.name];
+                      const polarity = entry.data?.ArtifactPolarity ?? toAP(allEntry?.polarity);
+                      const rarity = (entry.data?.Rarity ?? allEntry?.rarity ?? "").toUpperCase();
+                      const rankInventory = getModRankInventorySnapshot(
+                        entry.path,
+                        ownedCount,
+                        maxRank,
+                        modRanksMap[entry.path],
+                        modRankCountsMap,
+                        modUnknownRankCountsMap,
+                      );
+                      const ownedRank = rankInventory.highestOwnedRank ?? 0;
+                      const polarityIcon = polarity ? polImg(polarity) : null;
+                      return (
+                        <article
+                          key={entry.path}
+                          className={[
+                            "rounded-2xl border p-3 transition-colors",
+                            isSelected
+                              ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)]"
+                              : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)]",
+                          ].join(" ")}
+                        >
+                          <button
+                            type="button"
+                            className="flex w-full min-w-0 items-start justify-between gap-3 text-left"
+                            onClick={() => setSelectedMod(entry)}
+                          >
+                            <span className="min-w-0 truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">{getDisplayModName(entry)}</span>
+                            <WikiLink name={entry.name} />
+                          </button>
+                          <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[10px]">
+                            <span className={["rounded-full border px-2 py-0.5 font-medium", rarityBg(rarity), rarityColor(rarity)].join(" ")}>
+                              {rarity ? rarity.charAt(0) + rarity.slice(1).toLowerCase() : "Mod"}
+                            </span>
+                            <span className="inline-flex items-center gap-1 rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[color:var(--wf-text-muted)]">
+                              {polarityIcon ? <img src={polarityIcon} alt={polarityLabel(polarity)} className="h-3 w-3 object-contain pol-icon" /> : null}
+                              {polarity ? polarityLabel(polarity) : "No polarity"}
+                            </span>
+                            <span className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[color:var(--wf-text-muted)]">Max R{maxRank}</span>
+                            {ownedCount > 0 ? (
+                              <span className="rounded-full border border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] px-2 py-0.5 font-semibold text-[color:var(--wf-success)]">
+                                Owned R{ownedRank}
+                              </span>
+                            ) : null}
+                          </div>
+                          <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex min-h-[40px] items-stretch">
                               <button
-                                className="rounded-lg border border-cyan-700/50 bg-cyan-950/20 px-2 py-1 text-[11px] font-semibold text-cyan-300 hover:bg-cyan-950/35"
-                                onClick={(event) => {
-                                  event.stopPropagation();
-                                  addGoalCatalog(modKey(entry.path), 1, "mod");
-                                }}
-                                title="Add this mod to your goals"
+                                type="button"
+                                aria-label={`Decrease ${getDisplayModName(entry)} count`}
+                                className="min-h-[40px] min-w-10 rounded-l-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-base font-semibold text-[color:var(--wf-text)] disabled:opacity-35"
+                                disabled={ownedCount <= 0}
+                                onClick={() => setModCount(entry.path, Math.max(0, ownedCount - 1), ownedRank)}
+                              >
+                                −
+                              </button>
+                              <span className={["flex min-w-10 items-center justify-center border-y border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] font-mono text-sm", ownedCount > 0 ? "text-[color:var(--wf-success)]" : "text-[color:var(--wf-text-dim)]"].join(" ")}>
+                                {ownedCount}
+                              </span>
+                              <button
+                                type="button"
+                                aria-label={`Increase ${getDisplayModName(entry)} count`}
+                                className="min-h-[40px] min-w-10 rounded-r-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-base font-semibold text-[color:var(--wf-text)]"
+                                onClick={() => setModCount(entry.path, ownedCount + 1, maxRank)}
+                              >
+                                +
+                              </button>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <button
+                                type="button"
+                                className="min-h-[40px] rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 text-xs font-semibold text-[color:var(--wf-accent-text)]"
+                                onClick={() => addGoalCatalog(modKey(entry.path), 1, "mod")}
                               >
                                 Goal
                               </button>
-                              <WikiLink name={entry.name} />
+                              <button
+                                type="button"
+                                className="min-h-[40px] rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 text-xs font-semibold text-[color:var(--wf-text-strong)]"
+                                onClick={() => setSelectedMod(entry)}
+                              >
+                                Inspect
+                              </button>
                             </div>
                           </div>
-                        );
-                      })}
+                        </article>
+                      );
+                    })}
+                    {filteredMods.length > mobileVisibleCount ? (
+                      <div className="pt-2 text-center">
+                        <WorkspaceAction
+                          onClick={() =>
+                            setMobilePagination((current) => ({
+                              key: mobileFilterKey,
+                              count: (current.key === mobileFilterKey ? current.count : 60) + 60,
+                            }))
+                          }
+                          className="min-h-11 w-full text-xs"
+                        >
+                          Load more ({Math.min(mobileVisibleCount, filteredMods.length).toLocaleString()} of {filteredMods.length.toLocaleString()})
+                        </WorkspaceAction>
+                      </div>
+                    ) : null}
+                  </div>
+                  <div role="table" aria-label="Mods catalog results" className="hidden min-w-0 md:block">
+                    <div
+                      role="row"
+                      className={["sticky top-0 z-20 grid gap-2 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)] backdrop-blur", modBrowseGridClasses].join(" ")}
+                    >
+                      <CollectionSortHeader
+                        label="Item"
+                        active={sortKey === "az" || sortKey === "za"}
+                        direction={sortKey === "za" ? "descending" : "ascending"}
+                        ascendingLabel="A to Z"
+                        descendingLabel="Z to A"
+                        onClick={() => toggleModSort("az", "za")}
+                      />
+                      <div className="hidden xl:block">
+                        <CollectionSortHeader
+                          label="Release"
+                          active={sortKey === "release-newest" || sortKey === "release-oldest"}
+                          direction={sortKey === "release-oldest" ? "ascending" : "descending"}
+                          initialDirection="descending"
+                          ascendingLabel="Oldest first"
+                          descendingLabel="Newest first"
+                          onClick={() => toggleModSort("release-oldest", "release-newest", "descending")}
+                        />
+                      </div>
+                      <CollectionSortHeader
+                        label="Polarity"
+                        active={sortKey === "polarity-asc" || sortKey === "polarity-desc"}
+                        direction={sortKey === "polarity-desc" ? "descending" : "ascending"}
+                        ascendingLabel="A to Z"
+                        descendingLabel="Z to A"
+                        onClick={() => toggleModSort("polarity-asc", "polarity-desc")}
+                      />
+                      <div className="hidden xl:block">
+                        <CollectionSortHeader
+                          label="Rarity"
+                          active={sortKey === "rarity-asc" || sortKey === "rarity-desc"}
+                          direction={sortKey === "rarity-desc" ? "descending" : "ascending"}
+                          ascendingLabel="Common to Legendary"
+                          descendingLabel="Legendary to Common"
+                          onClick={() => toggleModSort("rarity-asc", "rarity-desc")}
+                        />
+                      </div>
+                      <CollectionSortHeader
+                        label="Count"
+                        active={sortKey === "count-asc" || sortKey === "count-desc"}
+                        direction={sortKey === "count-asc" ? "ascending" : "descending"}
+                        initialDirection="descending"
+                        ascendingLabel="Low to High"
+                        descendingLabel="High to Low"
+                        onClick={() => toggleModSort("count-asc", "count-desc", "descending")}
+                      />
+                      <CollectionSortHeader
+                        label="Rank"
+                        active={sortKey === "owned-rank-asc" || sortKey === "owned-rank-desc"}
+                        direction={sortKey === "owned-rank-desc" ? "descending" : "ascending"}
+                        initialDirection="descending"
+                        ascendingLabel="Low to High"
+                        descendingLabel="High to Low"
+                        onClick={() => toggleModSort("owned-rank-asc", "owned-rank-desc", "descending")}
+                      />
+                      <div role="columnheader" aria-label="Actions" />
+                    </div>
+                    <div ref={rowsAnchorRef} role="rowgroup" className="relative" style={{ height: filteredMods.length * LEDGER_ROW_HEIGHT }}>
+                      <div
+                        role="presentation"
+                        className="absolute left-0 right-0 px-4 py-2"
+                        style={{ transform: `translateY(${windowState.start * LEDGER_ROW_HEIGHT}px)` }}
+                      >
+                        {filteredMods.slice(windowState.start, windowState.end).map((entry) => {
+                          const isSelected = selectedMod?.path === entry.path;
+                          const allEntry = ALL_MODS_BY_PATH[entry.path] ?? ALL_MODS_BY_NAME[entry.name];
+                          const polarity = entry.data?.ArtifactPolarity ?? toAP(allEntry?.polarity);
+                          const rarityRaw = entry.data?.Rarity ?? ALL_MODS_BY_PATH[entry.path]?.rarity ?? "";
+                          const rarity = rarityRaw.toUpperCase();
+                          const ownedCount = counts[modKey(entry.path)] ?? 0;
+                          const maxRank = modMaxRank(entry);
+                          const rankInventory = getModRankInventorySnapshot(
+                            entry.path,
+                            ownedCount,
+                            maxRank,
+                            modRanksMap[entry.path],
+                            modRankCountsMap,
+                            modUnknownRankCountsMap,
+                          );
+                          const ownedRank = rankInventory.highestOwnedRank ?? 0;
+                          const rankDistribution = formatModRankCounts(rankInventory.rankCounts, rankInventory.unknownCount);
+                          return (
+                            <div key={entry.path} role="row" className={["mb-1 grid min-h-[52px] items-center gap-2", modBrowseGridClasses].join(" ")}>
+                              <div role="cell" className="min-w-0">
+                                <button
+                                  type="button"
+                                  className={[
+                                    "flex w-full min-w-0 items-center gap-2 rounded-lg border px-3 py-2 text-left text-sm transition-colors",
+                                    isSelected
+                                      ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                                      : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]",
+                                  ].join(" ")}
+                                  onClick={() => setSelectedMod(isSelected ? null : entry)}
+                                >
+                                  <span className="truncate font-medium">{getDisplayModName(entry)}</span>
+                                </button>
+                              </div>
+                              <div role="cell" className="hidden px-2 text-xs text-[color:var(--wf-text-muted)] xl:block">
+                                {formatReleaseDate(allEntry?.releaseDate) ?? "—"}
+                              </div>
+                              <div role="cell" className="min-w-0 px-1 text-xs text-[color:var(--wf-text)]">
+                                <div className="flex min-w-0 items-center gap-1.5">
+                                  {polarity ? (
+                                    <>
+                                      {(() => {
+                                        const icon = polImg(polarity);
+                                        return icon ? (
+                                          <img
+                                            src={icon}
+                                            alt={polarityLabel(polarity)}
+                                            className="h-4 w-4 shrink-0 object-contain pol-icon opacity-70"
+                                          />
+                                        ) : null;
+                                      })()}
+                                      <span className="truncate">{polarityLabel(polarity)}</span>
+                                    </>
+                                  ) : (
+                                    "—"
+                                  )}
+                                </div>
+                              </div>
+                              <div role="cell" className={["hidden px-1 text-xs font-medium xl:block", rarityColor(rarity)].join(" ")}>
+                                {rarity ? rarity.charAt(0) + rarity.slice(1).toLowerCase() : "—"}
+                              </div>
+                              <div role="cell" className="flex shrink-0 flex-col items-center" onClick={(event) => event.stopPropagation()}>
+                                <div className="flex items-center">
+                                  <button
+                                    type="button"
+                                    className="flex h-[38px] w-6 items-center justify-center rounded-l border border-r-0 border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-sm leading-none text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] disabled:opacity-30"
+                                    disabled={ownedCount <= 0}
+                                    onClick={() => setModCount(entry.path, Math.max(0, ownedCount - 1), ownedRank)}
+                                  >
+                                    −
+                                  </button>
+                                  <span className={["flex h-[38px] w-8 items-center justify-center border-y border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-sm font-mono", ownedCount > 0 ? "text-[color:var(--wf-success)]" : "text-[color:var(--wf-text-dim)]"].join(" ")}>
+                                    {ownedCount}
+                                  </span>
+                                  <button
+                                    type="button"
+                                    className="flex h-[38px] w-6 items-center justify-center rounded-r border border-l-0 border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-sm leading-none text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]"
+                                    onClick={() => {
+                                      setModCount(entry.path, ownedCount + 1, maxRank);
+                                    }}
+                                  >
+                                    +
+                                  </button>
+                                </div>
+                              </div>
+                              <div role="cell" className="relative min-w-0 px-1 text-[10px] text-[color:var(--wf-text-muted)]" title={rankDistribution || (ownedCount > 0 ? `R${ownedRank} ×${ownedCount}` : "No owned copies")}>
+                                <div className="truncate">{rankDistribution || (ownedCount > 0 ? `R${ownedRank} ×${ownedCount}` : "—")}</div>
+                                <ModRankInventoryEditor
+                                  key={entry.path}
+                                  className="mt-1"
+                                  popover
+                                  buttonLabel="Ranks"
+                                  ariaLabel="Edit owned mod copies by rank"
+                                  maxRank={maxRank}
+                                  rankCounts={rankInventory.rankCounts}
+                                  unknownCount={rankInventory.unknownCount}
+                                  totalCount={rankInventory.totalCount}
+                                  onChange={(nextRanks, nextUnknown) => setModRankInventory(entry.path, nextRanks, nextUnknown)}
+                                />
+                              </div>
+                              <div role="cell" className="flex items-center justify-end gap-1.5">
+                                <button
+                                  type="button"
+                                  className="rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-1 text-[11px] font-semibold text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-selection)]"
+                                  onClick={(event) => {
+                                    event.stopPropagation();
+                                    addGoalCatalog(modKey(entry.path), 1, "mod");
+                                  }}
+                                  title="Add this mod to your goals"
+                                >
+                                  Goal
+                                </button>
+                                <WikiLink name={entry.name} />
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            )}
-          </div>
-        </section>
-      </CollectionScrollSurface>
+              )}
+            </CollectionScrollSurface>
+          </section>
+        }
+      />
     </div>
   );
 }
