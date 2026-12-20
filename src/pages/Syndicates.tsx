@@ -31,15 +31,16 @@ export default function Syndicates() {
                             hint="Primary relay factions currently pledged."
                         />
                         <WorkspaceStat
-                            label="High rank"
+                            label="Maxed"
                             value={maxRankCount.toLocaleString()}
-                            hint="Entries currently at rank 5 or above."
+                            hint="Syndicates at rank 5 or above."
                         />
                         <WorkspaceStat
-                            label="Input mode"
+                            label="Standing"
                             value="Manual + Import"
-                            hint="Relay faction ranks support negatives down to -2."
+                            hint="Relay faction ranks support down to -2."
                         />
+
                     </>
                 }
             />

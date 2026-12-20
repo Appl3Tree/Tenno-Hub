@@ -3,6 +3,7 @@ import { currencyRewardDisplayName } from "../../domain/items/currencyRewardData
 // Extracted from StarChart.tsx as part of Phase 5 file decomposition.
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { InfoHint } from "../../ui/components/InfoHint";
 import { getCurrencyRewardsForSource } from "../../catalog/items/currencyRewards";
 import { currencySourceForStarChartNode, type CurrencyReward } from "../../domain/items/currencyRewardData";
 import type { Dispatch, ReactNode, SetStateAction } from "react";
@@ -1670,7 +1671,7 @@ export default function StarChartMap(props: {
 
                                         <div className="flex w-full items-center justify-between">
                                             <button className="text-slate-400 hover:text-slate-200" onClick={() => setShowDebugSources((v) => !v)}>
-                                                {showDebugSources ? "Hide debug source ids" : "Show debug source ids"}
+                                                {showDebugSources ? "Hide drop tables" : "Show drop tables"}
                                             </button>
                                             {activeTab && (
                                                 <div className="text-xs text-slate-500">
@@ -1686,7 +1687,7 @@ export default function StarChartMap(props: {
                                     <div className="mt-3 space-y-3">
                                         {showDebugSources && (
                                             <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
-                                                <div className="mb-2 text-[11px] uppercase tracking-wide text-slate-500">Debug: SourceIds for this tab</div>
+                                                <div className="mb-2 text-[11px] uppercase tracking-wide text-slate-500">Drop tables for this tab</div>
                                                 {!activeTab || activeTab.dropSourceDetails.length === 0 ? (
                                                     <div className="text-sm text-slate-400">No sources mapped for this tab.</div>
                                                 ) : (
@@ -2417,21 +2418,15 @@ export default function StarChartMap(props: {
                         </button>
                     </div>
 
-                    {/* Help tooltip — replaces the always-visible hint bar */}
-                    <div className="group relative">
-                        <button className="flex h-7 w-7 items-center justify-center rounded-full border border-slate-700 bg-slate-950/70 text-xs text-slate-400 backdrop-blur-sm hover:bg-slate-900/80 transition-colors">
-                            ?
-                        </button>
-                        <div className="wf-popover pointer-events-none absolute bottom-full right-0 mb-2 hidden w-72 rounded-xl border px-3 py-2 text-xs leading-relaxed backdrop-blur-sm group-hover:block">
-                            Drag to pan · Scroll to zoom · Click a planet to zoom in · Zoom in to expand planets and reveal nodes · Click a node to see drops · Click again to deselect
-                        </div>
-                    </div>
                 </div>
 
                 <div className="absolute left-3 top-3 z-30 flex items-center gap-2">
                     <div className="rounded-lg border border-slate-800 bg-slate-950/55 px-3 py-1.5 text-xs text-slate-300 backdrop-blur-sm">
                         {Math.round(scale * 100)}%
                     </div>
+                    <InfoHint label="Map controls">
+                        Drag to pan, scroll to zoom, click a planet to expand it, and click a node to view drops.
+                    </InfoHint>
 
                     <button
                         className="rounded-lg border border-slate-700 bg-slate-950/60 px-3 py-1.5 text-xs text-slate-200 hover:bg-slate-900"

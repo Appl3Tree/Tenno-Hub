@@ -211,7 +211,7 @@ export function ModBuilderWeaponConfigPanel({
                                     <div>
                                         <div className="text-[10px] uppercase tracking-[0.3em] text-[color:var(--wf-accent-text)]">Incarnon Evolution Path</div>
                                         <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
-                                            Choose a path; only modeled effects change stats or optimizer scores. Unmodeled lines are marked in each perk.
+                                            Choose evolutions — unmodeled perks are marked in each tier.
                                         </div>
                                         {incarnonRecord.incarnonAmmoCapacity !== undefined && (
                                             <div className="mt-2 flex items-center gap-1.5 text-xs text-[color:var(--wf-text-muted)]">

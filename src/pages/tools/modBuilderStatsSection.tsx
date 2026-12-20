@@ -37,6 +37,7 @@ import {
     type BuildCfg,
 } from "./modBuilderHelpers";
 import { CapBar, InlineStatRow, StatBadge } from "./modBuilderPanels";
+import { DAMAGE_RULESET } from "../../domain/logic/damageRuleset";
 
 export interface ModBuilderSidebarSectionProps {
     weapon: WeaponEntry;
@@ -1421,8 +1422,9 @@ export function ModBuilderMathModal({
                                                         Full calculation trace
                                                     </h3>
                                                     <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-300/80">
-                                                        This window shows the calculator inputs, intermediate values, and final outputs for the current build. It is intentionally verbose so you can inspect each bracket, quantization step, proc weight, DoT term, and conditional assumption without the inline panel getting bloated.
+                                                        This window shows the calculator inputs, intermediate values, and final outputs for the current build.
                                                     </p>
+                                                    <p className="mt-2 text-xs text-slate-400">Rules reviewed {DAMAGE_RULESET.lastVerified}; calculation and encounter-model limits are documented.</p>
                                                 </div>
                                                 <button
                                                     type="button"

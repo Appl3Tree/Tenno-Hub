@@ -322,9 +322,6 @@ function RankUpTransitionsList(props: {
                                                             <div className="text-xs font-semibold text-inherit break-words">
                                                                 {formatCostLine(c)}
                                                             </div>
-                                                            <div className="mt-0.5 text-[11px] opacity-80">
-                                                                Click to toggle.
-                                                            </div>
                                                         </div>
                                                     </div>
 
@@ -927,7 +924,7 @@ export default function SyndicateDetailsModal(props: {
                                         <div className="rounded-2xl border border-slate-800 bg-slate-950/30 overflow-hidden">
                                             <div className="grid grid-cols-[1fr_auto] gap-2 px-4 py-3 border-b border-slate-800 text-xs text-[color:var(--wf-text-muted)]">
                                                 <div>Item</div>
-                                                <div className="text-right">Rank / Cost</div>
+                                                <div className="text-right">Unlock rank / Price</div>
                                             </div>
 
                                             <div className="divide-y divide-slate-800">
@@ -1038,11 +1035,6 @@ export default function SyndicateDetailsModal(props: {
                                             )}
                                         </div>
 
-                                        {!rankUpIsComplete && (
-                                            <div className="mt-3 text-[11px] text-[color:var(--wf-text-dim)]">
-                                                Costs decrease as you check off items in the list.
-                                            </div>
-                                        )}
 
                                         <div className="mt-3 text-[11px] text-[color:var(--wf-text-dim)]">
                                             Checklist state is stored locally per syndicate.

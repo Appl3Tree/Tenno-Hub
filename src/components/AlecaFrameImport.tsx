@@ -78,7 +78,6 @@ export default function AlecaFrameImport() {
   const [page, setPage] = useState(0);
   const [mode, setMode] = useState<AlecaFrameReconciliationMode>("merge");
   const [keepLocalIds, setKeepLocalIds] = useState<Set<string>>(new Set());
-  const [unresolvedAcknowledged, setUnresolvedAcknowledged] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [accountProgress, setAccountProgress] = useState<ReturnType<typeof readAlecaFrameProgression>>({ sections: [] });
   const [importProgression, setImportProgression] = useState(false);
@@ -109,7 +108,6 @@ export default function AlecaFrameImport() {
     setQuery("");
     setPage(0);
     setKeepLocalIds(new Set());
-    setUnresolvedAcknowledged(false);
     setConfirmOpen(false);
     setDownloadBackupBeforeImport(false);
     setMessage("");
@@ -192,14 +190,12 @@ export default function AlecaFrameImport() {
 
   function openImportConfirmation(): void {
     if (!preview || !(preview.importable || (importProgression && accountProgress.parsed)) || !plannedChanges || preview.issues.length > 0) return;
-    if (preview.unresolvedRecords.length > 0 && !unresolvedAcknowledged) return;
     setConfirmOpen(true);
   }
 
   function applyImport(): void {
     if (!preview || !(preview.importable || (importProgression && accountProgress.parsed)) || !plannedChanges) return;
     if (preview.issues.length > 0) return;
-    if (preview.unresolvedRecords.length > 0 && !unresolvedAcknowledged) return;
     if (!confirmOpen) return;
 
     if (downloadBackupBeforeImport) {
@@ -306,9 +302,9 @@ export default function AlecaFrameImport() {
         <div className="space-y-2">
           <h2 className="text-lg font-semibold text-[color:var(--wf-text-strong)]">AlecaFrame inventory and progress import</h2>
           <p className="text-sm text-[color:var(--wf-text-muted)]">
-            Select <code>%LOCALAPPDATA%\AlecaFrame\lastData.dat</code>. The file is decrypted and analyzed in this browser only.
-            Select a newer file whenever you want to refresh your inventory; Tenno Hub cannot monitor that folder.
+            Select your AlecaFrame snapshot. It is decrypted and analyzed in this browser only.
           </p>
+          <button type="button" className="rounded-lg border border-[color:var(--wf-border-subtle)] px-3 py-2 text-xs text-[color:var(--wf-text-strong)]" onClick={() => void navigator.clipboard?.writeText("%LOCALAPPDATA%\\AlecaFrame\\")}>Copy %LOCALAPPDATA%\\AlecaFrame\\</button>
           <label className="block max-w-xl text-sm text-[color:var(--wf-text-muted)]">
             AlecaFrame snapshot file
             <input
@@ -361,19 +357,12 @@ export default function AlecaFrameImport() {
 
         {preview ? (
           <div className="space-y-4">
-            <section aria-label="Import coverage summary" className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
+            <section aria-label="Import summary" className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
               {[
-                ["Source records analyzed", preview.sourceRecords.toLocaleString(), "Every top-level array entry and normalized singleton source record"],
-                ["Distinct matched catalog IDs", preview.distinctItems.toLocaleString(), "Exact canonical paths represented in the catalog"],
-                ["Total copies", preview.totalCopies.toLocaleString(), "Matched and unresolved stack quantities plus individual instances"],
-                ["Personalized Riven instances", preview.rivenRecords.length.toLocaleString(), "Unique Riven records; incomplete fields remain marked unknown"],
-                ["Unresolved identities", preview.unresolvedRecords.length.toLocaleString(), unresolvedCopies.toLocaleString() + " copies kept in the unresolved report"],
-                ["Validation issues", preview.issues.length.toLocaleString(), "Malformed supported data that blocks import; unclassified sections are warnings"],
-
-                ["New ownership", ((review?.newCount ?? 0) + (review?.newRivenCount ?? 0)).toLocaleString(), "Canonical items and unique Rivens absent locally"],
-                ["Changed records", ((review?.changedCount ?? 0) + (review?.changedRivenCount ?? 0)).toLocaleString(), "Quantity, rank distribution, or same Riven instance differs"],
-                ["Preserved local records", ((review?.localOnlyCount ?? 0) + (review?.localOnlyRivenCount ?? 0)).toLocaleString(), (review?.localOnlyCopies ?? 0).toLocaleString() + " copies and " + (review?.localOnlyRivenCount ?? 0).toLocaleString() + " Rivens absent from this snapshot"],
-                ["Excluded source records", excludedRecordCount.toLocaleString(), "History, in-progress jobs, inbox attachments, and configurations"],
+                ["New Items", ((review?.newCount ?? 0)).toLocaleString(), "New inventory items"],
+                ["Updated Items", ((review?.changedCount ?? 0)).toLocaleString(), "Changed quantities or ranks"],
+                ["Rivens", ((review?.newRivenCount ?? 0) + (review?.changedRivenCount ?? 0)).toLocaleString(), "New or updated Rivens"],
+                ["Skipped", (preview.unresolvedRecords.length + excludedRecordCount).toLocaleString(), "Unrecognized or excluded records"],
               ].map(([label, value, hint]) => (
                 <div key={label} className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3">
                   <div className="text-xs text-[color:var(--wf-text-dim)]">{label}</div>
@@ -403,77 +392,6 @@ export default function AlecaFrameImport() {
                     ? "No weekly progress records were found in this file. Your previously saved weekly progress will be kept."
                     : `${preview.weeklyGuildVaultBonusInfo.length.toLocaleString()} source records found. This tracks your weekly personal rewards earned through Clan Vault bonuses; it will be saved separately from owned inventory counts.`}
                 </p>
-                {preview.weeklyGuildVaultBonusInfo.length > 0 ? (
-                  <details className="mt-2">
-                    <summary className="cursor-pointer text-sm text-[color:var(--wf-text-strong)]">Inspect source values</summary>
-                    <pre className="mt-2 max-h-72 overflow-auto whitespace-pre-wrap break-all rounded bg-[color:var(--wf-surface-2)] p-2 text-xs text-[color:var(--wf-text-muted)]">
-                      {formatSnapshotJson(preview.weeklyGuildVaultBonusInfo)}
-                    </pre>
-                  </details>
-                ) : null}
-              </section>
-            ) : (
-              <p className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3 text-xs text-[color:var(--wf-text-muted)]">
-                This snapshot has no Weekly Personal Rewards section. Any previously imported progress will be kept.
-              </p>
-            )}
-
-            <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3 text-sm text-[color:var(--wf-text-muted)]">
-              {preview.coverageComplete
-                ? "All supported inventory sections are present and their records match the catalog."
-                : missingCoverageSections.length > 0
-                  ? "Supported sections absent from this file: " + missingCoverageSections.join(", ") + ". Missing sections are unknown, never zero ownership."
-                  : invalidCoverageSections.length > 0
-                    ? "Unclassified source sections: " + invalidCoverageSections.join(", ") + ". Their records are left out of owned counts; recognized inventory sections can still be imported. Review the non-blocking warnings below."
-
-                    : "All supported sections are present, but " + partialCoverageSections.length.toLocaleString() + " contain identities, ranks, or records that need review. Their source data is preserved in the report."}
-              {preview.playerLevel !== null
-                ? " Mastery Rank " + preview.playerLevel + " was detected. Supported progression is applied only when selected below."
-                : ""}
-              {" Credits and Platinum are detected separately and are not changed by this inventory import."}
-            </div>
-
-            {preview.unresolvedRecords.length > 0 ? (
-              <section className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3">
-                <h3 className="font-semibold text-[color:var(--wf-text-strong)]">
-                  Unresolved catalog identities ({preview.unresolvedRecords.length})
-                </h3>
-                <p className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
-                  These exact source paths have no verified catalog match. Their quantities and rank data stay in a local report; they are never added to canonical inventory counts.
-                </p>
-                <details className="mt-2">
-                  <summary className="cursor-pointer text-sm text-[color:var(--wf-text-strong)]">
-                    Review {filteredUnresolved.length.toLocaleString()} unresolved identities
-                  </summary>
-                  <ul className="mt-2 max-h-72 space-y-2 overflow-y-auto text-xs text-[color:var(--wf-text-muted)]">
-                    {filteredUnresolved.slice(0, 200).map((record) => (
-                      <li key={record.kind + ":" + record.path} className="break-all rounded border border-[color:var(--wf-border-subtle)] p-2">
-                        <div className="font-medium text-[color:var(--wf-text-strong)]">{record.path}</div>
-                        <div>{record.kind} · {record.quantity.toLocaleString()} copies · {record.sourceSections.join(", ")}</div>
-                        {record.rankCounts
-                          ? <div>Ranks: {sortedRanks(record.rankCounts)}</div>
-                          : record.kind === "upgrade" ? <div>Rank distribution is incomplete in the source.</div> : null}
-                        <div>{record.reason}</div>
-                      </li>
-                    ))}
-                  </ul>
-                  {filteredUnresolved.length > 200 ? (
-                    <p className="mt-2 text-xs text-[color:var(--wf-text-muted)]">
-                      Showing 200 filtered rows. Download the inventory audit for the full unresolved list.
-                    </p>
-                  ) : null}
-                </details>
-                <label className="mt-3 flex items-start gap-2 text-sm text-[color:var(--wf-text-strong)]">
-                  <input
-                    type="checkbox"
-                    className="mt-1"
-                    checked={unresolvedAcknowledged}
-                    onChange={(event) => setUnresolvedAcknowledged(event.currentTarget.checked)}
-                  />
-                  <span>
-                    Keep these {preview.unresolvedRecords.length.toLocaleString()} unresolved identities in the local report and import only exact catalog matches.
-                  </span>
-                </label>
               </section>
             ) : null}
 
@@ -544,9 +462,9 @@ export default function AlecaFrameImport() {
               </p>
               <div className="mt-3 grid gap-2 md:grid-cols-3" role="radiogroup" aria-label="Inventory reconciliation mode">
                 {([
-                  ["merge", "Merge snapshot", "Use the snapshot values for matched IDs and keep unrelated local records."],
-                  ["overwrite", "Overwrite verified values", "Apply every reviewed value present in the file; missing IDs remain local."],
-                  ["keep-local", "Keep local conflicts", "Add new records but retain existing values where they differ."],
+                  ["merge", "Update matching items (Recommended)", "Use snapshot values for matching items and keep unrelated local records."],
+                  ["overwrite", "Overwrite all", "Apply all reviewed values present in the file."],
+                  ["keep-local", "Only add new items", "Add new records and keep local values where they differ."],
                 ] as const).map(([value, label, hint]) => (
                   <label key={value} className="flex cursor-pointer gap-2 rounded-lg border border-[color:var(--wf-border-subtle)] p-3">
                     <input
@@ -588,7 +506,6 @@ export default function AlecaFrameImport() {
                     <div key={row.record.catalogId} className="flex flex-col gap-2 py-3 lg:flex-row lg:items-start lg:justify-between">
                       <div className="min-w-0">
                         <div className="font-medium text-[color:var(--wf-text-strong)]">{displayName(row.record)}</div>
-                        <div className="break-all text-xs text-[color:var(--wf-text-dim)]">{row.record.path}</div>
                         <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">{row.record.sourceSections.join(", ")}</div>
                       </div>
                       <div className="flex shrink-0 flex-wrap gap-x-5 gap-y-1 text-xs text-[color:var(--wf-text-muted)] lg:justify-end">
@@ -638,50 +555,115 @@ export default function AlecaFrameImport() {
 
             <details className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3">
               <summary className="cursor-pointer font-medium text-[color:var(--wf-text-strong)]">
-                Source section accounting ({Object.keys(preview.sections).length} sections)
+                Import Audit &amp; Troubleshooting
               </summary>
-              <div className="mt-3 space-y-2">
-                {Object.entries(preview.sections).sort(([left], [right]) => left.localeCompare(right)).map(([section, summary]) => {
-                  const sectionRecords = categoryGroups.find(([name]) => name === section)?.[1] ?? [];
-                  const reviewById = new Map((review?.rows ?? []).map((row) => [row.record.catalogId, row]));
-                  return (
-                    <details key={section} className="rounded border border-[color:var(--wf-border-subtle)] p-2 text-xs">
-                      <summary className="cursor-pointer font-medium text-[color:var(--wf-text-strong)]">
-                        {section}: {summary.sourceRecords} source · {summary.importedRecords} matched ({summary.importedCopies} copies) · {summary.rankUnknownRecords} rank unknown ({summary.rankUnknownCopies} copies) · {summary.unresolvedRecords} unresolved ({summary.unresolvedCopies} copies) · {summary.skippedRecords} skipped · {summary.failedRecords} failed · {summary.excludedRecords} excluded · {summary.status}
-                      </summary>
-                      {summary.reason
-                        ? <div className="mt-1 text-[color:var(--wf-text-muted)]">{summary.reason}</div>
-                        : null}
-                      {sectionRecords.length > 0 ? (
-                        <ul className="mt-2 divide-y divide-[color:var(--wf-border-subtle)]">
-                          {sectionRecords.slice(0, 50).map((record) => {
-                            const row = reviewById.get(record.catalogId);
-                            return (
-                              <li key={record.catalogId} className="py-2 text-[color:var(--wf-text-muted)]">
-                                <span className="font-medium text-[color:var(--wf-text-strong)]">{displayName(record)}</span>
-                                {" · Local " + (row?.localQuantity ?? 0)}
-                                {" → Snapshot " + record.quantity}
-                        {(record.kind === "mod" || record.kind === "arcane")
-                          ? " · " + (record.rankCountsComplete === false
-                            ? "Known ranks " + sortedRanks(record.rankCounts) + " · unknown rank × " + (record.unknownRankCount ?? 0)
-                            : rankLabel(record))
-                          : ""}
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      ) : null}
-                      {preview.unresolvedRecords.filter((record) => record.sourceSections.includes(section)).slice(0, 50).map((record) => (
-                        <div key={record.kind + ":" + record.path} className="mt-2 break-all text-[color:var(--wf-text-muted)]">
-                          Unresolved {record.kind}: {record.path} · {record.quantity} copies
-                        </div>
+              <div className="mt-3 space-y-3">
+                <section aria-label="Import coverage summary" className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
+                  {[
+                    ["Source records analyzed", preview.sourceRecords.toLocaleString(), "Every top-level array entry and normalized singleton source record"],
+                    ["Distinct matched catalog IDs", preview.distinctItems.toLocaleString(), "Exact canonical paths represented in the catalog"],
+                    ["Total copies", preview.totalCopies.toLocaleString(), "Matched and unresolved stack quantities plus individual instances"],
+                    ["Personalized Riven instances", preview.rivenRecords.length.toLocaleString(), "Unique Riven records; incomplete fields remain marked unknown"],
+                    ["Unresolved identities", preview.unresolvedRecords.length.toLocaleString(), unresolvedCopies.toLocaleString() + " copies kept in the unresolved report"],
+                    ["Validation issues", preview.issues.length.toLocaleString(), "Malformed supported data that blocks import; unclassified sections are warnings"],
+                    ["New ownership", ((review?.newCount ?? 0) + (review?.newRivenCount ?? 0)).toLocaleString(), "Canonical items and unique Rivens absent locally"],
+                    ["Changed records", ((review?.changedCount ?? 0) + (review?.changedRivenCount ?? 0)).toLocaleString(), "Quantity, rank distribution, or same Riven instance differs"],
+                    ["Preserved local records", ((review?.localOnlyCount ?? 0) + (review?.localOnlyRivenCount ?? 0)).toLocaleString(), (review?.localOnlyCopies ?? 0).toLocaleString() + " copies and " + (review?.localOnlyRivenCount ?? 0).toLocaleString() + " Rivens absent from this snapshot"],
+                    ["Excluded source records", excludedRecordCount.toLocaleString(), "History, in-progress jobs, inbox attachments, and configurations"],
+                  ].map(([label, value, hint]) => (
+                    <div key={label} className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] p-3">
+                      <div className="text-xs text-[color:var(--wf-text-dim)]">{label}</div>
+                      <div className="mt-1 text-lg font-semibold text-[color:var(--wf-text-strong)]">{value}</div>
+                      <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">{hint}</div>
+                    </div>
+                  ))}
+                </section>
+                <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] p-3 text-xs text-[color:var(--wf-text-muted)]">
+                  {preview.coverageComplete
+                    ? "All supported inventory sections are present and their records match the catalog."
+                    : missingCoverageSections.length > 0
+                      ? "Supported sections absent from this file: " + missingCoverageSections.join(", ") + "."
+                      : invalidCoverageSections.length > 0
+                        ? "Unclassified source sections: " + invalidCoverageSections.join(", ") + "."
+                        : partialCoverageSections.length.toLocaleString() + " sections need review."}
+                  {preview.playerLevel !== null ? " Mastery Rank " + preview.playerLevel + " detected." : ""}
+                </div>
+                {preview.weeklyGuildVaultBonusInfo && preview.weeklyGuildVaultBonusInfo.length > 0 ? (
+                  <details className="rounded border border-[color:var(--wf-border-subtle)] p-2 text-xs">
+                    <summary className="cursor-pointer font-medium text-[color:var(--wf-text-strong)]">Weekly Personal Rewards JSON</summary>
+                    <pre className="mt-2 max-h-72 overflow-auto whitespace-pre-wrap break-all rounded bg-[color:var(--wf-surface-2)] p-2 text-xs text-[color:var(--wf-text-muted)]">
+                      {formatSnapshotJson(preview.weeklyGuildVaultBonusInfo)}
+                    </pre>
+                  </details>
+                ) : null}
+                {preview.unresolvedRecords.length > 0 ? (
+                  <details className="rounded border border-[color:var(--wf-border-subtle)] p-2 text-xs">
+                    <summary className="cursor-pointer font-medium text-[color:var(--wf-text-strong)]">
+                      Unresolved catalog identities ({filteredUnresolved.length.toLocaleString()})
+                    </summary>
+                    <ul className="mt-2 max-h-72 space-y-2 overflow-y-auto text-xs text-[color:var(--wf-text-muted)]">
+                      {filteredUnresolved.slice(0, 200).map((record) => (
+                        <li key={record.kind + ":" + record.path} className="break-all rounded border border-[color:var(--wf-border-subtle)] p-2">
+                          <div className="font-medium text-[color:var(--wf-text-strong)]">{record.path}</div>
+                          <div>{record.kind} · {record.quantity.toLocaleString()} copies · {record.sourceSections.join(", ")}</div>
+                          <div>{record.reason}</div>
+                        </li>
                       ))}
-                      {sectionRecords.length > 50
-                        ? <div className="mt-2 text-[color:var(--wf-text-muted)]">Showing 50 here; use the searchable review above for every matched record.</div>
-                        : null}
-                    </details>
-                  );
-                })}
+                    </ul>
+                  </details>
+                ) : null}
+                <details className="rounded border border-[color:var(--wf-border-subtle)] p-2 text-xs">
+                  <summary className="cursor-pointer font-medium text-[color:var(--wf-text-strong)]">
+                    Source section accounting ({Object.keys(preview.sections).length} sections)
+                  </summary>
+                  <div className="mt-3 space-y-2">
+                    {Object.entries(preview.sections).sort(([left], [right]) => left.localeCompare(right)).map(([section, summary]) => {
+                      const sectionRecords = categoryGroups.find(([name]) => name === section)?.[1] ?? [];
+                      const reviewById = new Map((review?.rows ?? []).map((row) => [row.record.catalogId, row]));
+                      return (
+                        <details key={section} className="rounded border border-[color:var(--wf-border-subtle)] p-2 text-xs">
+                          <summary className="cursor-pointer font-medium text-[color:var(--wf-text-strong)]">
+                            {section}: {summary.sourceRecords} source · {summary.importedRecords} matched ({summary.importedCopies} copies) · {summary.unresolvedRecords} unresolved · {summary.status}
+                          </summary>
+                          {summary.reason ? <div className="mt-1 text-[color:var(--wf-text-muted)]">{summary.reason}</div> : null}
+                          {sectionRecords.length > 0 ? (
+                            <ul className="mt-2 divide-y divide-[color:var(--wf-border-subtle)]">
+                              {sectionRecords.slice(0, 50).map((record) => {
+                                const row = reviewById.get(record.catalogId);
+                                return (
+                                  <li key={record.catalogId} className="py-2 text-[color:var(--wf-text-muted)]">
+                                    <span className="font-medium text-[color:var(--wf-text-strong)]">{displayName(record)}</span>
+                                    {" · Local " + (row?.localQuantity ?? 0)}
+                                    {" → Snapshot " + record.quantity}
+                                    {(record.kind === "mod" || record.kind === "arcane") ? " · " + rankLabel(record) : ""}
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          ) : null}
+                        </details>
+                      );
+                    })}
+                  </div>
+                </details>
+                {preview.warnings.length > 0 ? (
+                  <details className="rounded border border-[color:var(--wf-border-subtle)] p-2 text-xs">
+                    <summary className="cursor-pointer font-medium text-[color:var(--wf-text-strong)]">
+                      Non-blocking source warnings ({preview.warnings.length})
+                    </summary>
+                    <ul className="mt-2 max-h-64 space-y-1 overflow-y-auto text-xs text-[color:var(--wf-text-muted)]">
+                      {preview.warnings.slice(0, 200).map((warning, index) => (
+                        <li key={sectionKey(warning.section, warning.index, index)} className="break-all">
+                          {warning.section}{warning.index >= 0 ? "[" + warning.index + "]" : ""}{warning.path ? " · " + warning.path : ""}: {warning.reason}
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                ) : null}
+                <button type="button" onClick={downloadAudit}
+                  className="rounded-lg border border-[color:var(--wf-border-subtle)] px-3 py-2 text-xs text-[color:var(--wf-text-strong)]">
+                  Download inventory audit
+                </button>
               </div>
             </details>
 
@@ -714,35 +696,9 @@ export default function AlecaFrameImport() {
               </section>
             ) : null}
 
-            {preview.warnings.length > 0 ? (
-              <details className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3">
-                <summary className="cursor-pointer text-sm font-medium text-[color:var(--wf-text-strong)]">
-                  Non-blocking source warnings ({preview.warnings.length})
-                </summary>
-                <ul className="mt-2 max-h-64 space-y-1 overflow-y-auto text-xs text-[color:var(--wf-text-muted)]">
-                  {preview.warnings.slice(0, 200).map((warning, index) => (
-                    <li key={sectionKey(warning.section, warning.index, index)} className="break-all">
-                      {warning.section}{warning.index >= 0 ? "[" + warning.index + "]" : ""}
-                      {warning.path ? " · " + warning.path : ""}: {warning.reason}
-                    </li>
-                  ))}
-                  {preview.warnings.length > 200 ? (
-                    <li className="pt-1 text-[color:var(--wf-text-dim)]">
-                      Showing the first 200 warnings. Download the audit for the complete list.
-                    </li>
-                  ) : null}
-                </ul>
-              </details>
-            ) : null}
-
             <div className="flex flex-wrap gap-2 border-t border-[color:var(--wf-border-subtle)] pt-3">
-              <button type="button" onClick={downloadAudit}
-                className="rounded-lg border border-[color:var(--wf-border-subtle)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)]">
-                Download inventory audit
-              </button>
               <button type="button" onClick={openImportConfirmation}
-                disabled={!(preview.importable || (importProgression && accountProgress.parsed)) || !!preview.issues.length || !plannedChanges || busy ||
-                  (preview.unresolvedRecords.length > 0 && !unresolvedAcknowledged)}
+                disabled={!(preview.importable || (importProgression && accountProgress.parsed)) || !!preview.issues.length || !plannedChanges || busy}
                 className="rounded-lg bg-[color:var(--wf-accent)] px-4 py-2 text-sm font-semibold text-[color:var(--wf-accent-contrast)] disabled:opacity-40">
                 Review {plannedChanges.toLocaleString()} planned changes
               </button>

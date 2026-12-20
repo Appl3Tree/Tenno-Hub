@@ -1,4 +1,6 @@
 import { useMemo, useState } from "react";
+import { useTrackerStore } from "../../store/store";
+import { InfoHint } from "../../ui/components/InfoHint";
 import { WorkspacePanel, WorkspaceSegmented, WorkspaceSegmentedButton } from "../../components/workspace/WorkspaceChrome";
 import {
     REFINEMENT_DEFINITIONS,
@@ -17,6 +19,10 @@ export default function VoidTraceCalc() {
     const [target, setTarget] = useState<RefinementTier>("Radiant");
     const [rarity, setRarity] = useState<RelicRarity>("Rare");
     const [runs, setRuns] = useState(10);
+    const masteryRank = useTrackerStore((state) => state.state.player?.masteryRank);
+    const traceCapacity = typeof masteryRank === "number" && Number.isFinite(masteryRank) && masteryRank >= 0
+        ? 100 + 50 * masteryRank
+        : 1600;
     const targetLevel = REFINEMENT_DEFINITIONS.find((entry) => entry.tier === target) ?? REFINEMENT_DEFINITIONS[0];
     const canRefine = targetLevel.traces > 0 ? Math.floor(traces / targetLevel.traces) : Infinity;
     const recommendation = recommendRefinement(rarity);
@@ -35,12 +41,12 @@ export default function VoidTraceCalc() {
         <div className="space-y-4">
             <WorkspacePanel className="p-4">
                 <div className="mb-1 text-lg font-semibold text-[color:var(--wf-text-strong)]">Void Trace Budget</div>
-                <p className="mb-4 text-sm text-[color:var(--wf-text-muted)]">Refine only as far as the target rarity justifies, then compare solo and Radshare outcomes.</p>
+                <p className="mb-4 text-sm text-[color:var(--wf-text-muted)]">Plan refinement and compare solo or Radshare odds.</p>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
                         <label className="mb-1 block text-xs text-[color:var(--wf-text-muted)]">Void traces you have</label>
-                        <input type="number" min={0} max={3300} value={traces} onChange={(event) => setTraces(Math.max(0, Math.min(3300, Number(event.target.value) || 0)))} className="w-full rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm font-mono tabular-nums text-[color:var(--wf-text-strong)] focus:border-[color:var(--wf-accent-border)] focus:outline-none" />
-                        <div className="mt-1 text-[10px] text-[color:var(--wf-text-dim)]">Max capacity: 3,300 traces</div>
+                        <input type="number" min={0} max={traceCapacity} value={traces} onChange={(event) => setTraces(Math.max(0, Math.min(traceCapacity, Number(event.target.value) || 0)))} className="w-full rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm font-mono tabular-nums text-[color:var(--wf-text-strong)] focus:border-[color:var(--wf-accent-border)] focus:outline-none" />
+                        <div className="mt-1 flex items-center gap-1 text-[10px] text-[color:var(--wf-text-dim)]">Max capacity: {traceCapacity.toLocaleString()} traces <InfoHint label="Void Trace capacity details">Warframe Void Trace capacity is 100 + 50 × Mastery Rank. Unranked profiles use 1,600 as a safe planning fallback.</InfoHint></div>
                     </div>
                     <div>
                         <label className="mb-1 block text-xs text-[color:var(--wf-text-muted)]">Target refinement</label>
@@ -58,7 +64,7 @@ export default function VoidTraceCalc() {
 
             <WorkspacePanel className="p-4">
                 <div className="mb-1 text-lg font-semibold text-[color:var(--wf-text-strong)]">Target Part / Rarity Optimizer</div>
-                <p className="mb-4 text-sm text-[color:var(--wf-text-muted)]">Choose a slot rarity to see the exact expected runs and trace cost. Common parts should usually stay Intact.</p>
+                <p className="mb-4 text-sm text-[color:var(--wf-text-muted)]">Compare expected runs and trace cost by rarity.</p>
                 <div className="flex flex-wrap items-center gap-2">
                     {RARITIES.map((value) => <button key={value} type="button" onClick={() => setRarity(value)} className={["rounded-full border px-3 py-1 text-xs", rarity === value ? "border-[color:var(--wf-accent-primary)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)]" : "border-[color:var(--wf-border-strong)] text-[color:var(--wf-text-muted)]"].join(" ")}>{value}</button>)}
                     <span className="ml-auto rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2.5 py-1 text-[11px] font-semibold text-[color:var(--wf-accent-text)]">Recommended: {recommendation.tier}</span>
@@ -70,17 +76,17 @@ export default function VoidTraceCalc() {
 
             <WorkspacePanel className="p-4">
                 <div className="mb-1 text-lg font-semibold text-[color:var(--wf-text-strong)]">Drop Rate Comparison</div>
-                <p className="mb-4 text-sm text-[color:var(--wf-text-muted)]">Exact per-slot odds for the standard six-slot relic table.</p>
+                <p className="mb-4 text-sm text-[color:var(--wf-text-muted)]">Per-slot odds for a standard six-slot relic.</p>
                 <div className="overflow-x-auto"><table className="w-full border-collapse text-sm"><thead><tr className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-dim)]"><th className="pb-2 pr-4 text-left">Refinement</th><th className="pb-2 pr-4 text-right">Cost</th>{RARITIES.map((value) => <th key={value} className="pb-2 pr-4 text-right">{value}</th>)}</tr></thead><tbody className="divide-y divide-[color:var(--wf-border-subtle)]">{REFINEMENT_DEFINITIONS.map((definition) => <tr key={definition.tier} className={definition.tier === target ? "bg-[color:var(--wf-selection)]" : ""}><td className="py-2 pr-4 font-medium text-[color:var(--wf-text-strong)]">{definition.tier}</td><td className="py-2 pr-4 text-right font-mono tabular-nums text-[color:var(--wf-text-muted)]">{definition.traces === 0 ? "free" : definition.traces}</td>{RARITIES.map((value) => <td key={value} className="py-2 pr-4 text-right font-mono tabular-nums text-[color:var(--wf-text)]">{(definition.rates[value] * 100).toFixed(2)}%</td>)}</tr>)}</tbody></table></div>
             </WorkspacePanel>
 
             <WorkspacePanel className="p-4">
                 <div className="mb-1 text-lg font-semibold text-[color:var(--wf-text-strong)]">Best Ducat Value</div>
-                <p className="mb-3 text-sm text-[color:var(--wf-text-muted)]">Expected returns use standard Common 15, Uncommon 45, Rare 100 Ducat values. Forma Blueprint is always 0.</p>
+                <p className="mb-3 text-sm text-[color:var(--wf-text-muted)]">Expected Ducat returns by refinement.</p>
                 <div className="grid grid-cols-2 gap-2"><div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"><div className="text-[11px] text-[color:var(--wf-text-muted)]">Intact</div><div className="mt-1 font-mono text-lg tabular-nums text-[color:var(--wf-text-strong)]">{ducatValue.intact.toFixed(1)}</div></div><div className="rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] p-3"><div className="text-[11px] text-[color:var(--wf-accent-text)]">Radiant</div><div className="mt-1 font-mono text-lg tabular-nums text-[color:var(--wf-text-strong)]">{ducatValue.radiant.toFixed(1)}</div></div></div>
             </WorkspacePanel>
 
-            <WorkspacePanel className="p-4"><div className="mb-1 text-lg font-semibold text-[color:var(--wf-text-strong)]">Runs → Traces Earned</div><p className="mb-4 text-sm text-[color:var(--wf-text-muted)]">Estimate traces from planned relic openings. Actual traces vary with the rarity of the reward selected.</p><div className="grid grid-cols-1 gap-4 sm:grid-cols-2"><div><label className="mb-1 block text-xs text-[color:var(--wf-text-muted)]">Planned runs</label><input type="number" min={1} max={1000} value={runs} onChange={(event) => setRuns(Math.max(1, Math.min(1000, Number(event.target.value) || 1)))} className="w-full rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm font-mono tabular-nums text-[color:var(--wf-text-strong)]" /></div><div className="rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] p-3"><div className="text-xs text-[color:var(--wf-text-muted)]">Estimated traces earned</div><div className="mt-0.5 text-xl font-bold tabular-nums text-[color:var(--wf-text-strong)]">{(runs * 6).toLocaleString()}</div><div className="mt-1 text-[10px] text-[color:var(--wf-text-dim)]">~6 traces/run average</div></div></div></WorkspacePanel>
+            <WorkspacePanel className="p-4"><div className="mb-1 text-lg font-semibold text-[color:var(--wf-text-strong)]">Runs → Traces Earned</div><p className="mb-4 text-sm text-[color:var(--wf-text-muted)]">Estimate traces from planned relic openings.</p><div className="grid grid-cols-1 gap-4 sm:grid-cols-2"><div><label className="mb-1 block text-xs text-[color:var(--wf-text-muted)]">Planned runs</label><input type="number" min={1} max={1000} value={runs} onChange={(event) => setRuns(Math.max(1, Math.min(1000, Number(event.target.value) || 1)))} className="w-full rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm font-mono tabular-nums text-[color:var(--wf-text-strong)]" /></div><div className="rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] p-3"><div className="text-xs text-[color:var(--wf-text-muted)]">Estimated traces earned</div><div className="mt-0.5 text-xl font-bold tabular-nums text-[color:var(--wf-text-strong)]">{(runs * 6).toLocaleString()}</div><div className="mt-1 text-[10px] text-[color:var(--wf-text-dim)]">~6 traces/run average</div></div></div></WorkspacePanel>
         </div>
     );
 }

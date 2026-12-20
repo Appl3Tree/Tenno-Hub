@@ -1,5 +1,6 @@
 // src/pages/Challenges.tsx
 import { useMemo, useState } from "react";
+import { InfoHint } from "../ui/components/InfoHint";
 import CHALLENGES_RAW from "../data/_generated/challenges-lean.auto.json";
 import { useTrackerStore } from "../store/store";
 import { isChallengeProgressComplete as isChallengeComplete } from "../domain/account/challengeIdentity";
@@ -96,7 +97,7 @@ export default function Challenges() {
                 eyebrow="Progression Workspace"
                 title="Challenges"
                 titleId="challenges-page-title"
-                description="Search account challenges, track completion, and find your next milestones."
+                description="Track unfinished Warframe account challenges."
                 actions={
                     <WorkspaceAction onClick={() => setActivePage("imports")}>
                         Open Import
@@ -105,31 +106,31 @@ export default function Challenges() {
                 stats={
                     <>
                         <WorkspaceStat
-                            label="Challenge pool"
+                            label="Challenges"
                             value={ALL_CHALLENGES.length.toLocaleString()}
-                            hint="Visible account challenges in the current dataset."
+                            hint="Total trackable account challenges."
                         />
                         <WorkspaceStat
                             label="Completed"
                             value={completedCount.toLocaleString()}
-                            hint="Imported or inferred completions on the current profile."
+                            hint="Challenges completed on your imported profile."
                         />
                         <WorkspaceStat
                             label="Remaining"
                             value={(ALL_CHALLENGES.length - completedCount).toLocaleString()}
-                            hint="Challenges not yet completed on imported data."
+                            hint="Challenges not yet completed."
                         />
                         <WorkspaceStat
                             label="Completion"
                             value={hasImportedData ? `${Math.round((completedCount / ALL_CHALLENGES.length) * 100)}%` : "No import"}
-                            hint="Requires imported challenge data to become meaningful."
+                            hint="Import your profile to track completion."
                         />
                     </>
                 }
             />
 
             <WorkspaceSection
-                title="Registry View"
+                title="Challenge List"
                 subtitle={
                     hasImportedData
                         ? `${ALL_CHALLENGES.length} total — ${completedCount} completed · ${ALL_CHALLENGES.length - completedCount} remaining`
@@ -206,7 +207,7 @@ export default function Challenges() {
                             <div
                                 key={c.uniqueName}
                                 className={[
-                                    "relative flex flex-col rounded-xl border overflow-hidden transition-all",
+                                    "relative flex flex-col rounded-xl border transition-all",
                                     done
                                         ? "border-green-600/50 bg-green-950/20"
                                         : "border-slate-700/60 bg-slate-900/40 hover:bg-slate-900/70"
@@ -223,7 +224,7 @@ export default function Challenges() {
 
                                 {/* Image — full width, square */}
                                 <div className={[
-                                    "w-full aspect-square flex items-center justify-center bg-slate-800/40",
+                                    "w-full aspect-square flex items-center justify-center rounded-t-xl overflow-hidden bg-slate-800/40",
                                     done ? "" : "opacity-60 grayscale"
                                 ].join(" ")}>
                                     {imgUrl ? (
@@ -274,8 +275,13 @@ export default function Challenges() {
                                         </div>
                                     )}
                                     {hasImportedData && !done && (progress === undefined || !hasRequired) && (
-                                        <div className="text-[9px] text-slate-500">Completion unknown</div>
+                                        <div className="mt-0.5 flex items-center">
+                                            <InfoHint label="Numeric progress not provided by profile import">
+                                                Numeric progress not provided by profile import
+                                            </InfoHint>
+                                        </div>
                                     )}
+
                                 </div>
                             </div>
                         );

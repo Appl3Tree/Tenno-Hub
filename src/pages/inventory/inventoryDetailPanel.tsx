@@ -23,7 +23,7 @@ import { type WorldStateData } from "../../lib/worldStateCache";
 import { useEffect, useState, type ReactNode, type RefObject } from "react";
 import { loadEntityDetail, type EntityDetail } from "../../domain/catalog/entityDetailsLoader";
 import { getAllEntry, type AllItemEntry } from "./inventorySourceHelpers";
-import { formatReleaseDate, resolveRecordPath } from "./inventoryClassification";
+import { formatReleaseDate, isOverLevelWeaponPath, resolveRecordPath } from "./inventoryClassification";
 import { checkMastered, type SellSafetyInfo } from "./inventoryRows";
 
 const _statusImgs = import.meta.glob<string>("../../assets/statuses/*.png", { eager: true, import: "default" });
@@ -172,10 +172,12 @@ export function InventoryDetailPanel({
   const avail = sourceAccess.state;
   const blockingReasons = sourceAccess.missing.map(describeAcquisitionPrerequisite);
   const isOwned = safeInt(counts[String(selectedDetailId)] ?? 0, 0) > 0;
-  const isMastered = checkMastered(mastered, overLevelMastered, String(selectedDetailId), resolveRecordPath(rec));
+  const recordPath = resolveRecordPath(rec);
+  const isOverLevel = isOverLevelWeaponPath(recordPath);
+  const isMastered = checkMastered(mastered, overLevelMastered, String(selectedDetailId), recordPath);
   const availColor = avail === "available" ? "text-emerald-400" : avail === "partial" ? "text-amber-400" : avail === "unknown" ? "text-[color:var(--wf-text-muted)]" : "text-rose-400";
-  const availLabel = avail === "available" ? "Available" : avail === "partial" ? "Partial Access" : avail === "unknown" ? "Unverified" : "Blocked";
-  const accessExplanation = avail === "available" ? "The recorded source requirements are satisfied for your current progression." : avail === "partial" ? "At least one source is accessible. Other methods may be gated or unverified." : avail === "unknown" ? "Source access could not be verified from the recorded progression." : "Recorded sources are unavailable or require additional progression.";
+  const availLabel = avail === "available" ? "Available" : avail === "partial" ? "Partial" : avail === "unknown" ? "Unknown" : "Locked";
+  const accessExplanation = avail === "available" ? "All prerequisites met." : avail === "partial" ? "Some routes are available; others are locked or unknown." : avail === "unknown" ? "Requirements unknown." : "Missing prerequisites.";
   const cat = allE?.category ?? "";
   const isWeapon = ["Primary", "Secondary", "Melee", "Arch-Gun", "Arch-Melee"].includes(cat);
   const isFrame = cat === "Warframes" || cat === "Archwing";
@@ -245,9 +247,16 @@ export function InventoryDetailPanel({
                 <div className="rounded-[30px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-5 py-5">
                   <div className="flex items-center justify-between gap-3">
                     <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">Status + Availability</div>
-                    <WikiLink name={name} />
                   </div>
                   <div className="mt-4 flex items-center gap-2 flex-wrap">
+                    {isOverLevel && (
+                      <span
+                        className="text-[10px] px-1.5 py-0.5 rounded border border-violet-700/50 bg-violet-950/30 text-violet-300 font-semibold"
+                        title="Max Rank 40 (5 Forma)"
+                      >
+                        R40
+                      </span>
+                    )}
                     {allE?.isPrime && (
                       <span className="text-[10px] px-1.5 py-0.5 rounded border border-amber-600/50 bg-amber-950/30 text-amber-300 font-semibold">
                         PRIME
@@ -307,7 +316,6 @@ export function InventoryDetailPanel({
                   {/* Mastery / release / type */}
 	                  <WorkspaceSection
 	                    title="Overview"
-	                    subtitle="Core identity, release context, and inventory-facing reference details."
 	                    bodyClassName="grid grid-cols-2 gap-3"
 	                  >
                     {(allE?.masteryReq ?? 0) > 0 && (
@@ -570,8 +578,8 @@ export function InventoryDetailPanel({
                   {/* Access explanation */}
                   {avail !== "available" && (
                     <div className="rounded-[30px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-5 py-5">
-                      <Label color={avail === "partial" ? "text-amber-400" : "text-rose-400"}>
-                        {avail === "partial" ? "Source access varies" : avail === "unknown" ? "Source access unverified" : "Source access blocked"}
+                      <Label color={avail === "partial" ? "text-amber-400" : avail === "unknown" ? "text-[color:var(--wf-text-muted)]" : "text-rose-400"}>
+                        {avail === "partial" ? "Some routes locked" : avail === "unknown" ? "Requirements unknown" : "Missing prerequisites"}
                       </Label>
                       <p className={["mb-2 text-xs leading-relaxed", avail === "partial" ? "text-amber-200" : "text-rose-300"].join(" ")}>
                         {accessExplanation}
@@ -689,10 +697,7 @@ export function InventoryDetailPanel({
 	                </div>
                 <div className="rounded-[30px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-5 py-5 2xl:col-span-2">
                   <div className="flex flex-wrap items-end justify-between gap-3">
-                    <div>
-                      <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">Components</div>
-                      <div className="mt-1 text-sm text-[color:var(--wf-text-muted)]">Scan the crafting pieces up top, then inspect one shared acquisition panel below instead of parsing a mini source browser in every card.</div>
-                    </div>
+                    <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">Components</div>
                   </div>
                   <div className="mt-5">
                       {componentModels.length > 0 ? (
@@ -789,47 +794,14 @@ export function InventoryDetailPanel({
                           {activeComponent ? (
                             <div className="rounded-[24px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)]">
                               <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-800/70 px-5 py-4">
-                                <div>
-                                  <div className="flex items-center gap-2">
-                                    <div className="text-lg font-semibold text-[color:var(--wf-text-strong)]">{activeComponent.component.name}</div>
-                                    {activeComponent.component.itemCount && activeComponent.component.itemCount > 1 ? (
-                                      <span className="rounded-full border border-slate-700/70 bg-slate-950/70 px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--wf-text-muted)]">
-                                        ×{activeComponent.component.itemCount}
-                                      </span>
-                                    ) : null}
-                                  </div>
-
-                                  {activeComponent.catalogId ? (
-                                    <div className="mt-3 flex items-center gap-3">
-                                      <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">
-                                        Owned
-                                      </div>
-                                      <div className="flex items-center overflow-hidden rounded-xl border border-slate-700 bg-slate-950/80">
-                                        <button
-                                          type="button"
-                                          className="flex h-8 w-8 items-center justify-center text-base text-[color:var(--wf-text-muted)] transition hover:bg-slate-900 hover:text-[color:var(--wf-text-strong)] disabled:opacity-35"
-                                          onClick={() => setCount(String(activeComponent.catalogId), Math.max(0, activeComponent.ownedCount - 1))}
-                                          disabled={activeComponent.ownedCount <= 0}
-                                          aria-label={`Decrease owned ${activeComponent.component.name}`}
-                                        >
-                                          -
-                                        </button>
-                                        <div className="min-w-[3rem] px-3 text-center text-sm font-semibold text-[color:var(--wf-text-strong)]">
-                                          {activeComponent.ownedCount}
-                                        </div>
-                                        <button
-                                          type="button"
-                                          className="flex h-8 w-8 items-center justify-center text-base text-[color:var(--wf-text-muted)] transition hover:bg-slate-900 hover:text-[color:var(--wf-text-strong)]"
-                                          onClick={() => setCount(String(activeComponent.catalogId), activeComponent.ownedCount + 1)}
-                                          aria-label={`Increase owned ${activeComponent.component.name}`}
-                                        >
-                                          +
-                                        </button>
-                                      </div>
-                                    </div>
+                                <div className="flex items-center gap-2">
+                                  <div className="text-lg font-semibold text-[color:var(--wf-text-strong)]">{activeComponent.component.name}</div>
+                                  {activeComponent.component.itemCount && activeComponent.component.itemCount > 1 ? (
+                                    <span className="rounded-full border border-slate-700/70 bg-slate-950/70 px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--wf-text-muted)]">
+                                      ×{activeComponent.component.itemCount}
+                                    </span>
                                   ) : null}
                                 </div>
-
                               </div>
                               <div className="px-4 py-4">
                                 {activeComponent.catalogId ? (

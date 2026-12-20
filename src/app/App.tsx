@@ -24,7 +24,6 @@ const Requirements = lazy(() => import("../pages/Requirements"));
 const Handbook = lazy(() => import("../pages/Handbook"));
 const Imports = lazy(() => import("../pages/Imports"));
 const Settings = lazy(() => import("../pages/Settings"));
-const Diagnostics = lazy(() => import("../pages/Diagnostics"));
 const Mods = lazy(() => import("../pages/Mods"));
 const Challenges = lazy(() => import("../pages/Challenges"));
 const Intrinsics = lazy(() => import("../pages/Intrinsics"));
@@ -50,7 +49,7 @@ const PAGE_COMPONENTS: Record<PageKey, React.ComponentType> = {
     handbook: Handbook,
     imports: Imports,
     settings: Settings,
-    diagnostics: Diagnostics,
+    diagnostics: () => <Settings initialTab="troubleshooting" />,
     mods: Mods,
     challenges: Challenges,
     intrinsics: Intrinsics,

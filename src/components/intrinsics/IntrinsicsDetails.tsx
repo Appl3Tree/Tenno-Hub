@@ -163,7 +163,7 @@ function IntrinsicFlipCard({
                         <div className="mt-1 h-4 truncate text-[11px] font-semibold text-[color:var(--wf-text)]">{nextReward ? nextReward.split(" — ")[0] : "All ranks acquired"}</div>
                         <p className="mt-0.5 h-8 line-clamp-2 text-[10px] leading-4 text-[color:var(--wf-text-dim)]">{nextReward && nextReward.includes(" — ") ? nextReward.slice(nextReward.indexOf(" — ") + 3) : nextReward ?? "This discipline is fully ranked."}</p>
                     </div>
-                    <div className="mt-1 text-[9px] text-[color:var(--wf-text-dim)]">{currentCost.toLocaleString()} / {totalCost.toLocaleString()} points invested</div>
+                    <div className="mt-1 text-[9px] text-[color:var(--wf-text-dim)]">{currentCost.toLocaleString()} / {totalCost.toLocaleString()} pts spent</div>
                     <button
                         ref={frontActionRef}
                         type="button"
@@ -199,7 +199,7 @@ function IntrinsicFlipCard({
                     </header>
                     <div className="mt-2 flex items-center justify-between text-[10px] text-[color:var(--wf-text-muted)]">
                         <span>Tracked rank <span className="font-mono text-[color:var(--wf-text-strong)]">{rank}/{MAX_RANK}</span></span>
-                        <span>{currentCost.toLocaleString()} pts invested</span>
+                        <span>{currentCost.toLocaleString()} pts spent</span>
                     </div>
                     <div className="mt-2 min-h-0 flex-1 space-y-1.5 overflow-y-auto pr-1">
                         {skill.ranks.map((description, index) => {
@@ -217,8 +217,8 @@ function IntrinsicFlipCard({
                     </div>
                     <footer className="mt-2 border-t border-slate-800 pt-2">
                         <div className="mb-1.5 flex items-center justify-between text-[9px] font-semibold uppercase tracking-wider text-[color:var(--wf-text-dim)]">
-                            <span>Set tracked rank</span>
-                            <span>Rank cost / total</span>
+                            <span>Set rank</span>
+                            <span>Rank cost / Total spent</span>
                         </div>
                         <div className="grid grid-cols-6 gap-1" role="group" aria-label={`${skill.label} rank selector`}>
                             {Array.from({ length: MAX_RANK + 1 }, (_, value) => (
@@ -278,9 +278,6 @@ export function IntrinsicsDetails(props: { mode: IntrinsicsMode; className?: str
 
     return (
         <div className={["space-y-3", className].filter(Boolean).join(" ")}>
-            <div className="rounded-xl border border-slate-800 bg-slate-950/40 px-4 py-3 text-xs leading-5 text-[color:var(--wf-text-muted)]">
-                Profile import can miss intrinsic ranks for some accounts. You can correct them manually here and the values will be saved locally.
-            </div>
             {skills.map((sk) => {
                 const rank = Math.min(values[sk.key] ?? 0, MAX_RANK);
                 const isExpanded = expanded === sk.key;
@@ -327,7 +324,7 @@ export function IntrinsicsDetails(props: { mode: IntrinsicsMode; className?: str
                                     </div>
                                     <div>
                                         <div className="mb-1 flex items-center justify-between text-[10px] uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">
-                                            <span>Cost Progress</span>
+                                            <span>Points spent</span>
                                             <span>{currentCumulative.toLocaleString()} / {totalCost.toLocaleString()}</span>
                                         </div>
                                         <div className="h-1.5 overflow-hidden rounded-full bg-slate-800">
@@ -382,13 +379,13 @@ export function IntrinsicsDetails(props: { mode: IntrinsicsMode; className?: str
                                         </div>
                                         <div className={r < rank ? "text-[color:var(--wf-text)]" : "text-[color:var(--wf-text-dim)]"}>{desc}</div>
                                         <div className="ml-auto shrink-0 text-right text-[10px] text-[color:var(--wf-text-dim)] font-mono">
-                                            <div>{costPerRank[r].toLocaleString()} pts</div>
-                                            <div>{getCumulativeCost(costPerRank, r + 1).toLocaleString()} total</div>
+                                            <div>Rank cost: {costPerRank[r].toLocaleString()}</div>
+                                            <div>Total spent: {getCumulativeCost(costPerRank, r + 1).toLocaleString()}</div>
                                         </div>
                                     </div>
                                 ))}
                                 <div className="text-[10px] text-[color:var(--wf-text-dim)] pt-1 text-right">
-                                    Invested: {currentCumulative.toLocaleString()} total · Total to max: {costPerRank.reduce((a, b) => a + b, 0).toLocaleString()} total
+                                    Total spent: {currentCumulative.toLocaleString()} · Max: {costPerRank.reduce((a, b) => a + b, 0).toLocaleString()} pts
                                 </div>
                             </div>
                         )}

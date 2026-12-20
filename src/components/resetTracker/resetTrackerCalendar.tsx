@@ -300,7 +300,7 @@ function ScheduleCanvas({
             <div className="grid grid-cols-[220px_minmax(0,1fr)]">
                 <div className="border-r border-slate-800/80 bg-slate-950/45">
                     <div className="flex h-[78px] items-end border-b border-slate-800/80 px-5 pb-4">
-                        <div className="text-[11px] uppercase tracking-[0.24em] text-[color:var(--wf-text-dim)]">Tracked Tasks</div>
+                        <div className="text-[11px] uppercase tracking-[0.24em] text-[color:var(--wf-text-dim)]">Reset Tasks</div>
                     </div>
                     {rows.map((task) => (
                         <div
@@ -498,7 +498,7 @@ export function CalendarAgenda({
         return (
             events.length === 0 ? (
                 <div className="rounded-2xl border border-slate-800 bg-slate-950/30 px-4 py-8 text-center text-sm text-[color:var(--wf-text-dim)]">
-                    No reset windows in this day.
+                    No reset windows today.
                 </div>
             ) : (
                 <DayPlannerBoard

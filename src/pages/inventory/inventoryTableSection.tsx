@@ -506,10 +506,10 @@ export function InventoryTableSection({
                           onChange={(e) => setTableAccessFilter(e.target.value as AccessFilter)}
                         >
                           <option value="all">All access</option>
-                          <option value="available">Accessible</option>
+                          <option value="available">Available</option>
                           <option value="partial">Partial</option>
-                          <option value="blocked">Blocked</option>
-                      <option value="unknown">Unverified</option>
+                          <option value="blocked">Locked</option>
+                          <option value="unknown">Unknown</option>
                         </select>
                       </div>
                     );
@@ -597,8 +597,8 @@ export function InventoryTableSection({
                   const rowAllE = ALL_BY_UNIQUE[r.path];
                   const availability = evaluateSourceAccess(r.id).state;
                   const availabilityLabel =
-                    availability === "available" ? "Accessible" : availability === "partial" ? "Partial"
-                      : availability === "unknown" ? "Unverified" : "Blocked";
+                    availability === "available" ? "Available" : availability === "partial" ? "Partial"
+                      : availability === "unknown" ? "Unknown" : "Locked";
                   const availabilityTone =
                     availability === "available"
                       ? "text-emerald-300 border-emerald-800/50 bg-emerald-950/30"
@@ -658,6 +658,14 @@ export function InventoryTableSection({
                                   >
                                     {r.label}
                                   </button>
+                                  {r.isOverLevel && (
+                                    <span
+                                      className="shrink-0 rounded border border-violet-700/50 bg-violet-950/30 px-1.5 py-0.5 text-[10px] font-semibold text-violet-300"
+                                      title="Max Rank 40 (5 Forma)"
+                                    >
+                                      R40
+                                    </span>
+                                  )}
                                   {isPrimeResurgence && (
                                     <span className="shrink-0 rounded border border-violet-700/50 bg-violet-950/40 px-1.5 py-0.5 text-[10px] font-semibold text-violet-300">
                                       PRIME RESURGENCE

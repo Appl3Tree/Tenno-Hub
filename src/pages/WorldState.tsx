@@ -1,8 +1,9 @@
 // src/pages/WorldState.tsx
 // World State page — tabbed layout: Overview | Fissures | Missions | Events
-// Data from https://api.warframestat.us (community API, no auth required).
+// Live world-state data from the community feed.
 
 import { useMemo, useState } from "react";
+import { InfoHint } from "../ui/components/InfoHint";
 import { useTrackerStore } from "../store/store";
 import { WorkspaceAction, WorkspaceHero, WorkspacePillButton, WorkspaceSegmented, WorkspaceSegmentedButton, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
 import {
@@ -54,6 +55,14 @@ function msToHms(ms: number): string {
 
 function Countdown({ expiry, now, className }: { expiry: string; now: number; className?: string }) {
     return <span className={className}>{msToHms(new Date(expiry).getTime() - now)}</span>;
+}
+
+function formatAge(timestamp: string | number, now: number): string {
+    const ageMs = Math.max(0, now - new Date(timestamp).getTime());
+    const minutes = Math.floor(ageMs / 60_000);
+    if (minutes < 1) return "just now";
+    if (minutes < 60) return `${minutes}m ago`;
+    return `${Math.floor(minutes / 60)}h ago`;
 }
 function OpportunityBadges({ badge }: { badge: WorldStateOpportunityIndex["byFissureId"][string] | undefined }) {
     if (!badge) return null;
@@ -1411,7 +1420,7 @@ function NightwaveSection({ nightwave }: { nightwave: Nightwave }) {
                                     ? "border-amber-700/60 bg-amber-950/30 text-amber-300 hover:bg-amber-950/50"
                                     : "border-slate-700 bg-slate-800/60 text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text)] hover:border-slate-600",
                             ].join(" ")}
-                            title="Show acts sorted by reputation to maximise Nora's Creds"
+                            title="Sort acts by reputation"
                         >
                             {showOptimizer ? "All Acts" : "Optimize"}
                         </button>
@@ -1433,7 +1442,9 @@ function NightwaveSection({ nightwave }: { nightwave: Nightwave }) {
                                 <span className="font-semibold text-amber-300">
                                     ≈ {potentialPrestigeCreds} Nora's Creds (prestige rate)
                                 </span>
-                                <span className="text-[color:var(--wf-text-disabled)] italic">(15 creds/rank for prestige ranks 31+ · ranks 1–30 vary by season)</span>
+                                <InfoHint label="How Nightwave acts are sorted">
+    Sort by reputation to reach the next rank sooner; Cred rewards vary by season.
+</InfoHint>
                             </div>
                             {undoneByRep.length === 0 ? (
                                 <div className="text-xs text-[color:var(--wf-text-dim)] italic">All acts completed.</div>
@@ -2033,7 +2044,7 @@ function TradersTab({ data, opportunityIndex, matchesOnly }: { data: WorldStateD
                             );
                         })() : (
                             <div className="text-xs text-[color:var(--wf-text-dim)] py-2 text-center">
-                                {data.voidTrader ? "Baro is away — check back when he arrives." : "No Void Trader data."}
+                                {data.voidTrader ? "Baro is away" : "No Varzia stock this rotation"}
                             </div>
                         )}
                     </div>
@@ -2209,14 +2220,15 @@ export default function WorldState() {
             <WorkspaceHero
                 eyebrow="Command Workspace"
                 title="World State"
-                description="Scan live cycles, missions, fissures, and events before choosing your next move."
+                description="Active fissures, cycles, traders, and events."
                 actions={
                     <>
                         {fetchedAt && (
-                            <span className="text-[11px] text-[color:var(--wf-text-dim)]">
-                                Fetched {new Date(fetchedAt).toLocaleTimeString()}
-                                {data?.apiTimestamp ? ` · API ${new Date(data.apiTimestamp).toLocaleTimeString()}` : ""}
-                                {data?.alertsApiTimestamp && data.alertsApiTimestamp !== data.apiTimestamp ? ` · Alerts API ${new Date(data.alertsApiTimestamp).toLocaleTimeString()}` : ""}
+                            <span className="inline-flex items-center gap-1.5 text-[11px] text-[color:var(--wf-text-dim)]">
+                                Updated {formatAge(fetchedAt, now)}
+                                <InfoHint label="About this update">
+                                    World state refreshes from the community feed. Timers and event data may come from separate updates.
+                                </InfoHint>
                             </span>
                         )}
                         <WorkspaceAction
@@ -2238,8 +2250,8 @@ export default function WorldState() {
                     <>
                         <WorkspaceStat
                             label="Intel status"
-                            value={error ? "Stale" : loadState === "ok" ? "Live" : loadState === "loading" ? "Syncing" : "Retrying"}
-                            hint={error ? "The latest available snapshot is retained while refreshes retry." : data?.buildLabel ? `Warframe ${data.buildLabel}; shared five-minute refresh.` : "Shared five-minute refresh cadence."}
+                            value={error ? "Live data temporarily unavailable" : loadState === "ok" ? "Live" : loadState === "loading" ? "Syncing" : "Live data temporarily unavailable"}
+                            hint={error ? "Showing last saved update." : data?.buildLabel ? `Warframe ${data.buildLabel}; shared five-minute refresh.` : "Shared five-minute refresh cadence."}
                         />
                         <WorkspaceStat
                             label="Active fissures"
@@ -2275,7 +2287,7 @@ export default function WorldState() {
                 <div className="rounded-xl border border-rose-800/50 bg-rose-950/20 p-4 text-xs text-rose-300 space-y-2">
                     <div className="font-semibold">Failed to load world state</div>
                     <p className="text-rose-400/80">{error}</p>
-                    <p className="text-rose-500">The warframestat.us API may be temporarily unavailable.</p>
+                    <p className="text-rose-500">Live data temporarily unavailable.</p>
                     <button
                         onClick={refresh}
                         className="rounded-lg border border-rose-700/50 px-3 py-1.5 text-[11px] text-rose-300 hover:bg-rose-950/40 transition-colors"
@@ -2287,7 +2299,7 @@ export default function WorldState() {
 
             {error && data && (
                 <div className="rounded-lg border border-amber-800/40 bg-amber-950/15 px-3 py-2 text-xs text-amber-200">
-                    Showing the latest available snapshot fetched {fetchedAt ? new Date(fetchedAt).toLocaleTimeString() : "in an earlier request"}. {error}
+                    Showing last saved update · {fetchedAt ? formatAge(fetchedAt, now) : "time unavailable"}. {error}
                 </div>
             )}
 

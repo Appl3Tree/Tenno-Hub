@@ -210,7 +210,7 @@ export function ModBuilderSlotsSection({
                     />
                     <p className="text-[9px] leading-relaxed text-slate-500">Damage scales from armor above 1,000 and caps at 1,500. The value is saved with this planner build.</p>
                     {(arcane1?.armorScaledWeaponDamage || optArcane) && warframeArmor === undefined && (
-                        <p role="status" className="text-[9px] leading-relaxed text-amber-300">Primary Bulwark is not calculated or considered by Auto Optimize until Warframe Armor is entered.</p>
+                        <p role="status" className="text-[9px] leading-relaxed text-amber-300">Enter Warframe Armor to enable Primary Bulwark.</p>
                     )}
                     {arcane1?.armorScaledWeaponDamage && warframeArmor !== undefined && (
                         <p className="text-[9px] text-violet-300">Selected rank bonus: +{(((getArcaneEffectAtRank(arcane1, arcane1Rank, warframeArmor)?.damageBonus ?? 0) * 100).toFixed(1))}% base weapon damage.</p>

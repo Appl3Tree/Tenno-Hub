@@ -293,7 +293,7 @@ export function ZoomableTreeViewport(props: { children: ReactNode }) {
                     onClick={() => recenterToContent(1)}
                     data-wf-no-pan="true"
                 >
-                    Reset
+                    Reset Zoom
                 </button>
 
                 <div className="ml-2 hidden sm:block text-[11px] text-slate-500">
@@ -626,7 +626,7 @@ export const TreeNode = memo(function TreeNode(props: TreeNodeProps) {
                             <span className="wf-tree-node-stat-value">{fmtI(have)}</span>
                         </div>
                         <div className={`wf-tree-node-stat wf-tree-node-stat-rem ${isComplete ? "is-clear" : ""}`}>
-                            <span className="wf-tree-node-stat-label">Remaining</span>
+                            <span className="wf-tree-node-stat-label">Left</span>
                             <span className="wf-tree-node-stat-value">{fmtI(remaining)}</span>
                         </div>
                     </div>
@@ -683,8 +683,8 @@ export const ChildrenList = memo(function ChildrenList(props: ChildrenListProps)
         // Stable ordering: highest need first, then name
         out.sort((a, b) => {
             if (a.need !== b.need) return b.need - a.need;
-            const an = FULL_CATALOG.recordsById[a.catalogId]?.displayName ?? String(a.catalogId);
-            const bn = FULL_CATALOG.recordsById[b.catalogId]?.displayName ?? String(b.catalogId);
+            const an = FULL_CATALOG.recordsById[a.catalogId]?.displayName ?? "Unknown item";
+            const bn = FULL_CATALOG.recordsById[b.catalogId]?.displayName ?? "Unknown item";
             return an.localeCompare(bn);
         });
 
@@ -698,7 +698,7 @@ export const ChildrenList = memo(function ChildrenList(props: ChildrenListProps)
 
         const only = children[0];
         const rec = FULL_CATALOG.recordsById[only.catalogId];
-        const nm = rec?.displayName ?? String(only.catalogId);
+        const nm = rec?.displayName ?? "Unknown item";
 
         if (!isExplicitBlueprintItem(only.catalogId, nm)) return children;
 
@@ -722,8 +722,8 @@ export const ChildrenList = memo(function ChildrenList(props: ChildrenListProps)
 
         flattened.sort((a, b) => {
             if (a.need !== b.need) return b.need - a.need;
-            const an = FULL_CATALOG.recordsById[a.catalogId]?.displayName ?? String(a.catalogId);
-            const bn = FULL_CATALOG.recordsById[b.catalogId]?.displayName ?? String(b.catalogId);
+            const an = FULL_CATALOG.recordsById[a.catalogId]?.displayName ?? "Unknown item";
+            const bn = FULL_CATALOG.recordsById[b.catalogId]?.displayName ?? "Unknown item";
             return an.localeCompare(bn);
         });
 

@@ -115,7 +115,7 @@ function StarChartProximaView({ onBack }: { onBack: () => void }) {
                 >← Back to Star Chart</button>
                 <div className="flex-1 min-w-0">
                     <div className="text-sm font-semibold text-slate-100">Proxima / Railjack</div>
-                    <div className="text-xs text-slate-500">Drag to pan · Wheel to zoom · Click a region to expand · Click a node to view drops</div>
+
                 </div>
                 <button
                     className="rounded-lg border border-blue-700/60 bg-blue-950/30 px-3 py-1.5 text-xs text-blue-300 hover:bg-blue-950/50 transition-colors"

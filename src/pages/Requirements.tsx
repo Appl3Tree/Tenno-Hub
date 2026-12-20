@@ -16,6 +16,7 @@ import type { CurrencyRequirementLine } from "../domain/logic/requirementEngine"
 import { getPrimeAvailabilityStatus } from "../domain/catalog/vaultedItems";
 import { useWorldStateData } from "../lib/useWorldStateData";
 import { WorkspaceAction, WorkspaceFilterBar, WorkspaceFilterGroup, WorkspaceHero, WorkspacePanel, WorkspacePillButton, WorkspaceSection, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
+import { InfoHint } from "../ui/components/InfoHint";
 import { FULL_CATALOG } from "../domain/catalog/loadFullCatalog";
 import { getAcquisitionByCatalogId, getAcquisitionRoutesByCatalogId } from "../catalog/items/itemAcquisition";
 import { getGoalCatalogKind, getOwnedCountForGoal } from "../domain/goals/catalogGoals";
@@ -144,9 +145,9 @@ function MiniStat(props: { label: string; value: string }) {
 
 const HIDDEN_REASON_LABEL: Record<string, string> = {
     "out-of-scope": "Out of scope",
-    "unknown-acquisition": "Unknown acquisition",
-    "unknown-recipe-acquisition": "Unknown recipe acquisition",
-    "internal-record": "Internal game record",
+    "unknown-acquisition": "Blueprint source missing",
+    "unknown-recipe-acquisition": "Blueprint source missing",
+    "internal-record": "No drop data",
     "missing-prereqs": "Missing prerequisites",
     "unconfirmed-prereqs": "Check progression",
     "no-accessible-sources": "No accessible sources",
@@ -186,16 +187,16 @@ function formatRouteChance(chance: AcquisitionRoute["chance"]): string {
         return `${percent} ${chance.semantics}; ${chance.condition}.${trigger}`;
     }
     if (chance.semantics === "guaranteed") return "Guaranteed reward";
-    if (chance.semantics === "independent-roll") return `${percent} per independent roll`;
+    if (chance.semantics === "independent-roll") return `${percent} per drop`;
     return `${percent} of this reward table`;
 }
 
 function ExpectedRolls({ chance }: { chance: AcquisitionRoute["chance"] }) {
     const rolls = expectedEligibleRolls(chance);
     if (rolls === null || rolls <= 1) return null;
-    return <div className="mt-1 text-[color:var(--wf-text-muted)]">
-        Expected {rolls.toLocaleString(undefined, { maximumFractionDigits: 2 })} eligible rolls for one success,
-        assuming independent repeats of this reward table.
+    return <div className="mt-1 flex items-center gap-1 text-[color:var(--wf-text-muted)]">
+        <span>~{Math.round(rolls)} runs expected</span>
+        <InfoHint label="Expected runs details">Assumes independent repeats of this reward table.</InfoHint>
     </div>;
 }
 
@@ -775,10 +776,11 @@ export default function Requirements() {
 
     const filteredHidden = useMemo(() => {
         if (!showHidden) return [];
+        const playerHidden = farming.hidden.filter((h) => h.reason !== "internal-record");
         const q = normalize(query);
-        if (!q) return farming.hidden;
+        if (!q) return playerHidden;
 
-        return farming.hidden.filter((h) => {
+        return playerHidden.filter((h) => {
             if (normalize(h.name).includes(q)) return true;
             if (normalize(String(h.key)).includes(q)) return true;
             return normalize(h.reason).includes(q);
@@ -793,7 +795,7 @@ export default function Requirements() {
             <WorkspaceHero
                 eyebrow="Planning Workspace"
                 title="Farming Planner"
-                description="Start with shared missions that advance several active goals. Accessible routes rank first; progression locks and source uncertainty stay visible."
+                description="Farm missions that advance multiple goals at once."
                 actions={
                     <>
                         <WorkspaceAction onClick={() => setActivePage("goals")}>Open Goals</WorkspaceAction>
@@ -804,9 +806,6 @@ export default function Requirements() {
                 stats={
                     <>
                         <MiniStat label="Active goals" value={activeGoals.toLocaleString()} />
-                        <MiniStat label="Items needed" value={requirements.stats.actionableItemCount.toLocaleString()} />
-                        <MiniStat label="Targeted sources" value={sourceFilteredTargeted.length.toLocaleString()} />
-                        <MiniStat label="Top route groups" value={sourceFilteredOverlap.length.toLocaleString()} />
                         <MiniStat
                             label="Plat gap"
                             value={platinumLine && (platinumLine.remaining ?? platinumLine.totalNeed) > 0
@@ -843,7 +842,7 @@ export default function Requirements() {
 
             <Section
                 title="Farming"
-                subtitle="Overlap is the default: sources rank by accessible item needs, active goals served, distinct items, then remaining quantity. Targeted separates mission, relic, and vendor or quest routes."
+                subtitle="Farm routes that advance your active goals."
             >
                 {/* Targeting and overlap views use the same shared recursive plan. */}
                 <WorkspaceFilterBar>
@@ -862,12 +861,6 @@ export default function Requirements() {
                     </WorkspaceFilterGroup>
 
                     <WorkspaceFilterGroup>
-                        <WorkspaceAction
-                            className="rounded-lg border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-surface-soft)]"
-                            onClick={() => setActivePage("goals")}
-                        >
-                            Open Goals
-                        </WorkspaceAction>
                         <WorkspaceAction
                             className="rounded-lg border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-surface-soft)]"
                             onClick={() => setActivePage("inventory")}
@@ -956,13 +949,6 @@ export default function Requirements() {
                     </WorkspaceFilterGroup>
                 </WorkspaceFilterBar>
 
-                <div className="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-3">
-                    <MiniStat label="Items needed" value={requirements.stats.actionableItemCount.toLocaleString()} />
-                    <MiniStat label="Targeted sources" value={sourceFilteredTargeted.length.toLocaleString()} />
-                    <MiniStat label="Top route groups" value={sourceFilteredOverlap.length.toLocaleString()} />
-                    <MiniStat label="Hidden items" value={farming.hidden.length.toLocaleString()} />
-                </div>
-
                 {/* Credit costs — always shown when non-zero (not platinum) */}
                 {requirements.currencyLines.some(cl => cl.key === "credits" && cl.totalNeed > 0) && (
                     <div className="mt-4 space-y-2">
@@ -988,7 +974,7 @@ export default function Requirements() {
 
                 <WorkspaceFilterGroup className="mt-3">
                     <PillButton
-                        label={showHidden ? "Hide hidden items" : `Show hidden items (${farming.hidden.length})`}
+                        label={showHidden ? "Hide hidden items" : `Show hidden items (${farming.hidden.filter((item) => item.reason !== "internal-record").length})`}
                         active={showHidden}
                         onClick={() => setShowHidden(v => !v)}
                     />
@@ -1069,7 +1055,7 @@ export default function Requirements() {
 
             {/* Hidden items */}
             {showHidden && (
-                <Section title="Locked, unavailable & unknown" subtitle="These needs have no currently selected route or the source data is incomplete; they are not mission recommendations.">
+                <Section title="Locked, unavailable & unknown" subtitle="Needs with locked or incomplete sources.">
                     {filteredHidden.length === 0 ? (
                         <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-sm text-[color:var(--wf-text-muted)]">
                             No hidden items match the search.
@@ -1111,7 +1097,7 @@ export default function Requirements() {
             )}
 
             {platView === "farming" && farming.craftableNow.length > 0 && (
-                <Section title="Crafting Ready" subtitle="These goal outputs can be assembled from the inventory allocation shown in their Crafting Tree.">
+                <Section title="Crafting Ready" subtitle="Outputs ready to assemble from your inventory.">
                     <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                         {farming.craftableNow.map((task) => (
                             <div key={`${task.goalId}:${String(task.key)}`} className="rounded-xl border border-emerald-800/50 bg-emerald-950/20 px-3 py-2">
@@ -1338,8 +1324,9 @@ export default function Requirements() {
                     title="Overlap & Top Routes"
                     subtitle={`${filteredOverlap.length.toLocaleString()} source groups · ${filteredOverlap.filter((group) => group.itemCount >= 2).length.toLocaleString()} cover 2+ needed items; single-item fallback routes follow them`}
                 >
-                    <div className="mb-3 rounded-lg border border-[color:var(--wf-border-strong)]/70 bg-[color:var(--wf-surface-soft)] px-3 py-2 text-xs text-[color:var(--wf-text-muted)]">
-                        Rank reason: accessible item needs, active goals served, distinct items, then total quantity. Mission times are not estimated; each reward’s chance and roll semantics stay attached to its source evidence.
+                    <div className="mb-3 flex items-center gap-1 text-xs text-[color:var(--wf-text-muted)]">
+                        <span>Ranked routes</span>
+                        <InfoHint label="Route ranking details">Sources rank by accessible item needs, active goals served, distinct items, then total quantity. Mission times are not estimated; each reward’s chance and drop semantics stay attached to its source evidence.</InfoHint>
                     </div>
                     {filteredOverlap.length === 0 ? (
                         <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-sm text-[color:var(--wf-text-muted)]">
@@ -1440,7 +1427,7 @@ export default function Requirements() {
                 </Section>
             )}
             {platView === "farming" && mode === "overlap" && accessibilityMode !== "accessible-only" && unverifiedGroups.length > 0 && (
-                <Section title="Sources to verify" subtitle="These ranked alternatives may help with your goals. Check access and availability before farming.">
+                <Section title="Sources to verify" subtitle="Alternatives to check before farming.">
                     <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-[color:var(--wf-text-muted)]">
                         <span>Record your progress to check access:</span>
                         <WorkspaceAction onClick={() => setActivePage("prereqs")}>Prerequisites</WorkspaceAction>

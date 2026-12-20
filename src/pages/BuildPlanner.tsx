@@ -1,6 +1,5 @@
 import ModBuilder from "./tools/ModBuilder";
 import { WorkspaceHero, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
-import { DAMAGE_RULESET } from "../domain/logic/damageRuleset";
 
 export default function BuildPlanner() {
     return (
@@ -15,7 +14,7 @@ export default function BuildPlanner() {
                         <WorkspaceStat
                             label="Model"
                             value="Damage 3.0"
-                            hint={`Rules reviewed ${DAMAGE_RULESET.lastVerified}; calculation and encounter-model limits are documented.`}
+                            hint="Weapon and mod calculations."
                         />
                         <WorkspaceStat
                             label="Output"

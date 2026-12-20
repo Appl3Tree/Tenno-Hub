@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { WorkspaceAction, WorkspaceHero, WorkspacePanel, WorkspaceSection, WorkspaceSegmented, WorkspaceSegmentedButton, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
+import { InfoHint } from "../ui/components/InfoHint";
 import { buildSearchDetailHash } from "../domain/search/searchDetailHash";
 import { computeMasteryPlannerSummary, type MasteryPlannerCategory } from "../domain/logic/masteryPlanner";
 import { formatMasteryRankLabel } from "../domain/logic/masteryEngine";
@@ -30,10 +31,10 @@ export default function Mastery() {
     return (
         <div className="flex flex-col gap-6 pb-8">
             <WorkspaceHero eyebrow="Progression" title="Mastery Rank Planner" description="Turn owned gear and foundry stock into your next-rank path." stats={<>
-                <WorkspaceStat label="Current Rank" value={summary.masteryRankLabel} hint={`${mastery.totalXp.toLocaleString()} tracked XP`} />
+                <WorkspaceStat label="Current Rank" value={summary.masteryRankLabel} hint={`${mastery.totalXp.toLocaleString()} total XP`} />
                 <WorkspaceStat label="XP to Next Rank" value={mastery.isMaxRank ? "Complete" : mastery.xpRemainingToNextRank.toLocaleString()} />
-                <WorkspaceStat label="Owned Unmastered" value={summary.ownedUnmasteredCount} />
-                <WorkspaceStat label="Craft Right Now" value={summary.craftRightNowCount} />
+                <WorkspaceStat label="Owned, not mastered" value={summary.ownedUnmasteredCount} />
+                <WorkspaceStat label="Ready to craft" value={summary.craftRightNowCount} />
             </>} />
 
             <WorkspacePanel className="p-4 sm:p-5">
@@ -48,7 +49,7 @@ export default function Mastery() {
                             <span className="text-[color:var(--wf-text-muted)]">{nextLabel}</span>
                         </div>
                     </div>
-                    <div className="text-right text-sm tabular-nums text-[color:var(--wf-text-muted)]">{mastery.isMaxRank ? "Legendary progress continues beyond the tracked cap." : `${mastery.xpRemainingToNextRank.toLocaleString()} XP remaining`}</div>
+                    {mastery.isMaxRank ? <div className="text-right text-sm tabular-nums text-[color:var(--wf-text-muted)]">Legendary progress continues beyond MR 30.</div> : null}
                 </div>
                 <div className="mt-4 h-3 overflow-hidden rounded-full bg-[color:var(--wf-surface-strong)]" role="progressbar" aria-valuenow={Math.round(mastery.progressFraction * 100)} aria-valuemin={0} aria-valuemax={100}>
                     <div className="h-full rounded-full bg-[color:var(--wf-accent-primary)] transition-[width]" style={{ width: progressWidth }} />
@@ -72,12 +73,20 @@ export default function Mastery() {
                 <div className="flex flex-wrap items-center gap-3">
                     <WorkspaceSegmented>
                         <WorkspaceSegmentedButton active={tab === "level"} onClick={() => setTab("level")}>Level Up Now ({summary.levelUpNow.length})</WorkspaceSegmentedButton>
-                        <WorkspaceSegmentedButton active={tab === "craft"} onClick={() => setTab("craft")}>Craft Right Now ({summary.craftRightNow.length})</WorkspaceSegmentedButton>
+                        <WorkspaceSegmentedButton active={tab === "craft"} onClick={() => setTab("craft")}>Ready to craft ({summary.craftRightNow.length})</WorkspaceSegmentedButton>
                         <WorkspaceSegmentedButton active={tab === "almost"} onClick={() => setTab("almost")}>Almost Ready ({summary.almostReady.length})</WorkspaceSegmentedButton>
                         <WorkspaceSegmentedButton active={tab === "all"} onClick={() => setTab("all")}>All Unmastered ({summary.allUnmastered.length})</WorkspaceSegmentedButton>
                     </WorkspaceSegmented>
                     <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search equipment" aria-label="Search equipment" className="min-w-[180px] flex-1 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)] outline-none focus:border-[color:var(--wf-accent-primary)]" />
-                    <label className="flex items-center gap-2 text-xs text-[color:var(--wf-text-muted)]"><input type="checkbox" checked={mrEligibleOnly} onChange={(event) => setMrEligibleOnly(event.target.checked)} /> MR eligible</label>
+                    <span className="inline-flex items-center gap-1.5 text-xs text-[color:var(--wf-text-muted)]">
+                        <label className="flex items-center gap-2">
+                            <input type="checkbox" checked={mrEligibleOnly} onChange={(event) => setMrEligibleOnly(event.target.checked)} /> MR eligible
+                        </label>
+                        <InfoHint label="About MR eligible filter">
+                            Only show equipment whose Mastery Rank requirement you already meet.
+                        </InfoHint>
+                    </span>
+
                     <label className="flex items-center gap-2 text-xs text-[color:var(--wf-text-muted)]"><input type="checkbox" checked={hideVaulted} onChange={(event) => setHideVaulted(event.target.checked)} /> Hide vaulted</label>
                 </div>
                 <div className="mt-4 grid gap-2">

@@ -1,16 +1,20 @@
+import DashboardOnboardingCard from "../../components/DashboardOnboardingCard";
 import CommandDeck from "./CommandDeck";
+import LiveActivitiesCard from "./LiveActivitiesCard";
+import LiveOriginStrip from "./LiveOriginStrip";
 import MissionFocus from "./MissionFocus";
-import TelemetryRail from "./TelemetryRail";
 import type { DashboardData } from "./useDashboardData";
 
 export default function DashboardPanels({ data }: { data: DashboardData }) {
     return (
-        <div className="mx-auto grid max-w-[1480px] items-start gap-5 pb-6 xl:grid-cols-[310px_minmax(0,1fr)]">
-            <TelemetryRail data={data} />
-            <div className="min-w-0 space-y-5">
+        <div className="mx-auto max-w-[1440px] space-y-4 pb-6">
+            <LiveOriginStrip data={data} />
+            <div className="grid items-stretch gap-4 xl:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)]">
                 <MissionFocus data={data} />
-                <CommandDeck data={data} />
+                <LiveActivitiesCard data={data} />
             </div>
+            <CommandDeck data={data} />
+            {data.isNewPlayer ? <DashboardOnboardingCard /> : null}
         </div>
     );
 }

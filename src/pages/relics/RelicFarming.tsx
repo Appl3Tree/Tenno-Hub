@@ -7,6 +7,7 @@ import { useWorldStateData } from "../../lib/useWorldStateData";
 import { isWorldStateEntryActive } from "../../lib/worldStateCache";
 import missionRewardsRaw from "../../../external/warframe-drop-data/raw/missionRewards.json";
 import { expectedDucatsPerRelic } from "../../domain/logic/relicEfficiency";
+import { InfoHint } from "../../ui/components/InfoHint";
 
 // Build a static "Planet / Node" → gameMode lookup from the drop data.
 // missionRewardsRaw has a single outer key "missionRewards" before the planet map.
@@ -240,7 +241,7 @@ function TierBadge({ tier }: { tier: string }) {
 function AvailBadge({ avail }: { avail: RelicAvailabilityStatus }) {
     if (avail === "retired") return <span className="text-[9px] text-red-400 font-semibold shrink-0">RETIRED</span>;
     if (avail === "baro") return <span className="text-[9px] text-amber-300 font-semibold shrink-0">BARO</span>;
-    if (avail === "unknown") return <span className="text-[9px] text-[color:var(--wf-text-muted)] shrink-0">UNKNOWN</span>;
+    if (avail === "unknown") return <span className="text-[9px] text-[color:var(--wf-text-muted)] shrink-0">UNCONFIRMED</span>;
     if (avail === "prime_resurgence") {
         return (
             <span className="text-[9px] px-1 py-0.5 rounded border border-violet-700/50 bg-violet-950/30 text-violet-300 font-semibold shrink-0">
@@ -710,7 +711,6 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys }: RelicFar
                                         ].join(" ")}
                                     >
                                         <div className="font-semibold">{m.label}</div>
-                                        <div className="text-[10px] mt-0.5 opacity-70">{m.desc}</div>
                                     </button>
                                 ))}
                             </div>
@@ -807,7 +807,7 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys }: RelicFar
                     <>
                         <div className="text-xs text-[color:var(--wf-text-dim)]">
                             {sortedNodes.length} node{sortedNodes.length === 1 ? "" : "s"} reward at least one of your {selectedCount} selected relic{selectedCount === 1 ? "" : "s"}.
-                            {" "}{modeDescriptions[farmingMode]}
+                            {" "}<InfoHint label="Ranking mode details">{modeDescriptions[farmingMode]}</InfoHint>
                             {vaultedSelectedCount > 0 && (
                                 <span className="ml-1 text-red-500/70">
                                     ({vaultedSelectedCount} vaulted relic{vaultedSelectedCount === 1 ? "" : "s"} excluded from results.)

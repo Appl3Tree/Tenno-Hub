@@ -359,7 +359,7 @@ export default function KomiSolver() {
                         ) : isDrawn ? (
                             <>
                                 <h2>Draw detected</h2>
-                                <p>Neither side has a legal placement, and neither reached 10 captures. The published rules don’t define a separate stalemate result, but this board is locked under the modeled rules. Restart to begin a winnable match.</p>
+                                <p>No legal placements remain and neither side reached 10 captures. Restart to play again.</p>
                                 <button type="button" className="komi-apply-button" onClick={restartMatch}>Restart match</button>
                             </>
                         ) : currentSideBlocked ? (
@@ -380,7 +380,7 @@ export default function KomiSolver() {
                                 <p>{recommendation.reason}</p>
                                 <div className="komi-recommendation-action-slot">
                                     {practiceMode && position.toMove === "house" ? (
-                                        <div className="komi-cpu-note">The local practice CPU chooses a move from legal placements and one-move capture threats. It does not copy Warframe’s hidden opponent policy.</div>
+                                        <div className="komi-cpu-note">CPU picks legal moves and one-move capture threats; it does not mimic the House’s hidden policy.</div>
                                     ) : (
                                         <button type="button" className="komi-apply-button" disabled={position.toMove !== "you" || practiceHouseTurn} onClick={applyRecommendation}>
                                             Play {komiPointLabel(recommendation.point, position.size)}
@@ -424,10 +424,9 @@ export default function KomiSolver() {
                                 </details>
                             </>
                         )}
-                        <p className="komi-analysis-note">Every legal immediate House reply after the recommended move is checked once and weighted equally. Later turns use the local continuation policy; 100% is reserved for an immediate capture win.</p>
                     </section>
 
-                    <details className="komi-rules-card" open>
+                    <details className="komi-rules-card">
                         <summary>Rules modeled</summary>
                         <ul>
                             <li>Only orthogonal neighbors connect or surround stones; diagonals do not count.</li>

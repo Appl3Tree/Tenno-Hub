@@ -253,14 +253,14 @@ export default function StarChart() {
 
     const sectionSubtitle =
         viewMode === "list"
-            ? "Flat list of all star chart nodes. Check off nodes as you complete them."
+            ? "Check off completed nodes."
             : visibleMapMode === "proxima"
             ? "Railjack mission regions."
             : visibleMapMode === "duviri"
             ? "The Duviri Paradox."
             : visibleMapMode === "tau"
             ? "Tau System missions on Fornax and Perita."
-            : "Drag to pan. Wheel to zoom. Click a planet to expand it. Click a node to view obtainable items.";
+            : "Origin System nodes and mission rewards.";
 
     const visibleNodeCatalog = STAR_CHART_DATA.nodes.filter((node) =>
         (node.planetId !== "region:duviri" || canViewDuviri) &&
@@ -270,13 +270,6 @@ export default function StarChart() {
     const activeCompletedNodeMap = steelPathMode ? steelPathNodeCompleted : nodeCompleted;
     const completedNodeCount = Object.entries(activeCompletedNodeMap).filter(([id, complete]) => complete && visibleNodeIds.has(id)).length;
     const totalNodeCount = visibleNodeCatalog.length;
-    const visiblePlanetCount = STAR_CHART_DATA.planets.filter((planet) =>
-        (planet.id !== "region:duviri" || canViewDuviri) &&
-        (!isInTauMap(planet) || canViewTau)
-    ).length;
-    const selectedNodeCount = selectedGroup
-        ? Object.values(selectedGroup.kinds).reduce((sum, ids) => sum + (ids?.length ?? 0), 0)
-        : 0;
 
     return (
         <div className="space-y-6">
@@ -290,7 +283,7 @@ export default function StarChart() {
                         </div>
                         <h1 className="mt-1 text-2xl font-semibold text-[color:var(--wf-text-strong)]">Star Chart</h1>
                         <p className="mt-1 text-sm text-[color:var(--wf-text-muted)]">
-                            Explore mission nodes as a research surface, switch between maps and list mode, and inspect which planets and nodes matter to your current acquisition path.
+                            Track node completion and inspect mission rewards.
                         </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
@@ -309,33 +302,25 @@ export default function StarChart() {
                     </div>
                 </div>
 
-                <div className="mt-4 grid grid-cols-2 gap-3 xl:grid-cols-5">
+                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
                     <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3">
-                        <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Display mode</div>
+                        <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Completed</div>
+                        <div className="mt-1 font-mono text-lg text-[color:var(--wf-text-strong)]">
+                            {completedNodeCount.toLocaleString()} <span className="text-sm text-[color:var(--wf-text-dim)]">/ {totalNodeCount.toLocaleString()}</span>
+                        </div>
+                        <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">{steelPathMode ? "Steel Path" : "Normal"} nodes</div>
+                    </div>
+                    <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3">
+                        <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Mode</div>
                         <div className="mt-1 font-mono text-lg text-[color:var(--wf-text-strong)]">{viewMode === "map" ? "Map" : "List"}</div>
                         <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
-                            {visibleMapMode === "normal" ? "Origin System" : visibleMapMode === "proxima" ? "Proxima regions" : visibleMapMode === "duviri" ? "Duviri map" : "Tau System"}
+                            {visibleMapMode === "normal" ? "Origin System" : visibleMapMode === "proxima" ? "Proxima regions" : visibleMapMode === "duviri" ? "Duviri" : "Tau System"}
                         </div>
                     </div>
                     <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3">
-                        <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Planets</div>
-                        <div className="mt-1 font-mono text-lg text-[color:var(--wf-text-strong)]">{visiblePlanetCount.toLocaleString()}</div>
-                        <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">Mapped planetary regions in the current chart dataset.</div>
-                    </div>
-                    <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3">
-                        <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Tracked nodes</div>
-                        <div className="mt-1 font-mono text-lg text-[color:var(--wf-text-strong)]">{completedNodeCount.toLocaleString()}</div>
-                        <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">{steelPathMode ? "Steel Path" : "Normal"} completion marks currently stored.</div>
-                    </div>
-                    <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3">
-                        <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Node catalog</div>
-                        <div className="mt-1 font-mono text-lg text-[color:var(--wf-text-strong)]">{totalNodeCount.toLocaleString()}</div>
-                        <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">Total nodes in the star chart dataset.</div>
-                    </div>
-                    <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3">
-                        <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Selected cluster</div>
-                        <div className="mt-1 font-mono text-lg text-[color:var(--wf-text-strong)]">{selectedNodeCount.toLocaleString()}</div>
-                        <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">{selectedGroup ? selectedGroup.displayName : "No node group selected."}</div>
+                        <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Selected planet</div>
+                        <div className="mt-1 truncate font-mono text-lg text-[color:var(--wf-text-strong)]">{focusedPlanet?.name ?? "None"}</div>
+                        <div className="mt-1 truncate text-xs text-[color:var(--wf-text-muted)]">{selectedGroup ? selectedGroup.displayName : "Select a planet on the map"}</div>
                     </div>
                 </div>
             </section>
@@ -469,9 +454,10 @@ export default function StarChart() {
             <StarChartModal
                 isOpen={isOpen}
                 title="Star Chart"
-                subtitle="Drag to pan · Wheel to zoom · Click a planet to zoom into it · Click node again to unselect"
+                subtitle={steelPathMode ? "Steel Path · Origin System" : "Origin System"}
                 onClose={() => setIsOpen(false)}
             >
+
                 <StarChartMap isInModal={true} {...sharedMapProps} />
             </StarChartModal>
         </div>

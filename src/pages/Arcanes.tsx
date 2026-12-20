@@ -741,6 +741,9 @@ function ArcaneDetail({ entry, onClose }: { entry: ModEntry; onClose: () => void
     ? arcaneRankCounts[entry.path]
     : highestOwnedRank !== null && totalOwned > 0 ? { [String(highestOwnedRank)]: totalOwned } : {};
   const exactOwnedCopies = formatArcaneRankCounts(editableRankCounts, unknownRankCopies);
+  const r0EquivalentOwned = Object.entries(editableRankCounts).reduce((sum, [rank, count]) => sum + (Number(rank) + 1) * Math.max(0, Math.floor(Number(count) || 0)), unknownRankCopies);
+  const r0CopiesToMax = ((maxRank + 1) * (maxRank + 2)) / 2;
+  const r0CopiesRemaining = Math.max(0, r0CopiesToMax - r0EquivalentOwned);
   const upgrades = (data?.Upgrades ?? []).concat(data?.ExtraUpgrades ?? []);
   const allEntry = ALL_ARCANES_BY_PATH[entry.path] ?? ALL_ARCANES_BY_NAME[entry.name];
   const allDrops = allEntry?.drops ?? [];
@@ -815,6 +818,18 @@ function ArcaneDetail({ entry, onClose }: { entry: ModEntry; onClose: () => void
             >
               Add Goal
             </button>
+            <button
+              className="rounded-lg border border-cyan-700/50 bg-cyan-950/20 px-2.5 py-1 text-[11px] font-semibold text-cyan-300 hover:bg-cyan-950/35"
+              onClick={() => setArcaneRankInventory(entry.path, { ...editableRankCounts, "0": (editableRankCounts["0"] ?? 0) + 1 }, unknownRankCopies)}
+            >
+              +1 R0
+            </button>
+            <button
+              className="rounded-lg border border-cyan-700/50 bg-cyan-950/20 px-2.5 py-1 text-[11px] font-semibold text-cyan-300 hover:bg-cyan-950/35"
+              onClick={() => setArcaneRankInventory(entry.path, { ...editableRankCounts, [String(maxRank)]: (editableRankCounts[String(maxRank)] ?? 0) + 1 }, unknownRankCopies)}
+            >
+              +1 Max
+            </button>
             <span className="text-xs text-[color:var(--wf-text-muted)]">Max Rank: {maxRank}</span>
             {rarityRaw ? (
               <span className={["rounded-full border px-2 py-0.5 text-xs font-semibold", rarityColor(rarity), rarityBg(rarity)].join(" ")}>
@@ -841,15 +856,14 @@ function ArcaneDetail({ entry, onClose }: { entry: ModEntry; onClose: () => void
               <span className="text-xs font-semibold uppercase tracking-wide text-[color:var(--wf-text-muted)]">Collection</span>
               <span className={["text-xs font-semibold", highestOwnedRank !== null || unknownRankCopies > 0 ? "text-emerald-400" : "text-[color:var(--wf-text-muted)]"].join(" ")}>
                 {unknownRankCopies > 0
-                  ? highestOwnedRank !== null ? `Known through R${highestOwnedRank}; ${unknownRankCopies} rank unknown` : `${unknownRankCopies} owned; rank unknown`
+                  ? highestOwnedRank !== null ? `R${highestOwnedRank} · ${unknownRankCopies} unknown rank` : `${unknownRankCopies} · unknown rank`
                   : highestOwnedRank !== null ? `Owned up to R${highestOwnedRank}` : "Not owned"}
               </span>
             </div>
-            {exactOwnedCopies ? (
-              <p className="mb-2 text-xs text-[color:var(--wf-text-muted)]" aria-label={"Owned arcane copies by rank: " + exactOwnedCopies}>
-                Copies by rank: {exactOwnedCopies}
-              </p>
-            ) : null}
+            <p className="mb-2 text-xs text-[color:var(--wf-text-muted)]">
+              {r0EquivalentOwned} R0 equivalents · {r0CopiesRemaining} needed for R{maxRank}
+              {exactOwnedCopies ? <span className="ml-2" aria-label={"Owned arcane copies by rank: " + exactOwnedCopies}>({exactOwnedCopies})</span> : null}
+            </p>
             <ModRankInventoryEditor
               key={entry.path}
               defaultExpanded
@@ -1110,6 +1124,21 @@ export default function ArcanesPage() {
             </div>
 
           <CollectionActiveFilterSummary filters={activeFilters} onClear={clearFilters} />
+
+          <CollectionRefineBand title="Arcane categories" className="border-b border-[color:var(--wf-border-subtle)]">
+            <CollectionChipRail>
+              <SubPill label="All" active={Object.keys(categoryFilters).length === 0} onClick={() => setCategoryFilters({})} />
+              {ARCANE_CATEGORIES.filter((entry) => entry.key !== "all").map((entry) => (
+                <SubPill
+                  key={entry.key}
+                  label={entry.label}
+                  active={categoryFilters[entry.key as ArcaneFilterCategory] === "include"}
+                  onClick={() => setCategoryFilters((current) => ({ ...current, [entry.key as ArcaneFilterCategory]: current[entry.key as ArcaneFilterCategory] === "include" ? undefined : "include" }))}
+                />
+              ))}
+            </CollectionChipRail>
+          </CollectionRefineBand>
+
           <CollectionFilterDisclosure id="arcanes-advanced-filters" expanded={filtersExpanded}>
             <div className="grid gap-4">
               <CollectionRefineGroup label="Ownership">

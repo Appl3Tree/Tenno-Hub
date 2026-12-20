@@ -1,9 +1,9 @@
 import { lazy, Suspense, useState, type KeyboardEvent } from "react";
 import DashboardWeeklyInitiative from "../../components/DashboardWeeklyInitiative";
-import DailyAllowanceSummary from "../../components/account/DailyAllowanceSummary";
 import DailyChecklist from "../../components/DailyChecklist";
 import WarframeResetTracker from "../../components/WarframeResetTracker";
 import { WorkspaceAction } from "../../components/workspace/WorkspaceChrome";
+import { InfoHint } from "../../ui/components/InfoHint";
 import type { DashboardData, DashboardFeaturedItem } from "./useDashboardData";
 
 const DashboardProgressionSection = lazy(() => import("../../components/DashboardProgressionSection"));
@@ -13,10 +13,10 @@ type DeckTabKey = "resets" | "progression" | "mastery" | "checklist";
 type CraftSubFilter = "all" | "Level Up" | "Craft Ready" | "1 Piece Left";
 
 const DECK_TABS: ReadonlyArray<{ key: DeckTabKey; label: string }> = [
-    { key: "resets", label: "Timed Resets & Standing" },
-    { key: "progression", label: "Progression & Unlocks" },
-    { key: "mastery", label: "Craft & Mastery" },
-    { key: "checklist", label: "Today Checklist" },
+    { key: "resets", label: "Resets" },
+    { key: "progression", label: "Progression" },
+    { key: "mastery", label: "Mastery" },
+    { key: "checklist", label: "Today" },
 ];
 
 function ItemThumb({ item }: { item: DashboardFeaturedItem }) {
@@ -81,19 +81,17 @@ function UnlockSpotlight({ data }: { data: DashboardData }) {
                     </div>
 
                     <div className="flex flex-col justify-between rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3.5">
-                        <div>
-                            <div className="flex items-center justify-between text-[11px] text-[color:var(--wf-text-muted)]">
-                                <span>Readiness</span>
-                                <span className="font-mono font-semibold text-[color:var(--wf-text-strong)]">
-                                    {step.blocked ? "Blocked" : "Ready now"}
-                                </span>
-                            </div>
-                            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[color:var(--wf-progress-track)]">
-                                <div
-                                    className="h-full rounded-full bg-[color:var(--wf-accent-primary)] transition-[width]"
-                                    style={{ width: step.blocked ? "35%" : "85%" }}
-                                />
-                            </div>
+                        <div className="flex items-center justify-between gap-2 text-[11px] text-[color:var(--wf-text-muted)]">
+                            <span>Status</span>
+                            <span
+                                className={`rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold ${
+                                    step.blocked
+                                        ? "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)]"
+                                        : "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)]"
+                                }`}
+                            >
+                                {step.blocked ? "Blocked" : "Ready now"}
+                            </span>
                         </div>
                         <div className="mt-3 flex gap-2">
                             {!step.blocked && (
@@ -162,8 +160,11 @@ function CraftAndMasteryPanel({ data }: { data: DashboardData }) {
                     </div>
 
                     {data.isSampleMasteryPreview ? (
-                        <span className="rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[color:var(--wf-accent-text)]">
-                            Sample preview · Import profile for live foundry data
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[color:var(--wf-accent-text)]">
+                            Sample preview
+                            <InfoHint label="About sample preview">
+                                Import your profile to see your own foundry and mastery items.
+                            </InfoHint>
                         </span>
                     ) : (
                         <div className="flex flex-wrap gap-1" role="group" aria-label="Filter mastery items">
@@ -275,17 +276,17 @@ export default function CommandDeck({ data }: { data: DashboardData }) {
 
     return (
         <section
-            aria-label="Command deck"
+            aria-label="Today's plan"
             className="overflow-hidden rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] shadow-[var(--wf-shadow-panel)]"
         >
             <div className="h-[2px] bg-[color:var(--wf-accent-primary)]" />
 
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[color:var(--wf-border-subtle)] px-3 py-2.5 sm:px-4">
                 <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">
-                    Today&apos;s Command Deck
+                    Today&apos;s Plan
                 </h2>
 
-                <div role="tablist" aria-label="Command Deck tabs" className="flex flex-wrap items-center gap-1">
+                <div role="tablist" aria-label="Today's plan tabs" className="flex flex-wrap items-center gap-1">
                     {DECK_TABS.map((item, index) => {
                         const active = tab === item.key;
                         return (
@@ -324,7 +325,6 @@ export default function CommandDeck({ data }: { data: DashboardData }) {
                 {tab === "resets" && (
                     <>
                         <WarframeResetTracker />
-                        <DailyAllowanceSummary />
                         <DashboardWeeklyInitiative onImport={() => data.navigateTo("imports")} />
                     </>
                 )}

@@ -445,11 +445,11 @@ function Recommendation(props: { evaluation: PortauActionEvaluation; evaluations
                             </div>
                         ))}
                     </div>
-                    <p className="mt-2 text-[10px] leading-4 text-slate-300">Based on {props.evaluation.samples} simulated continuations; the House strategy is approximated.</p>
+                    <p className="mt-2 text-[10px] leading-4 text-slate-300">{props.evaluation.samples} simulated continuations; House play is approximated.</p>
                 </details>
             ) : <details className="portau-details sm:col-span-2">
                 <summary>How the estimate works</summary>
-                <p className="mt-2 text-[10px] leading-4 text-slate-300">Based on {props.evaluation.samples} simulated continuations; the House strategy is approximated.</p>
+                <p className="mt-2 text-[10px] leading-4 text-slate-300">{props.evaluation.samples} simulated continuations; House play is approximated.</p>
             </details>}
         </section>
     );
@@ -1088,7 +1088,7 @@ export default function PortauSolver() {
                                 <div>
                                     <div className="text-[9px] font-bold uppercase tracking-[0.2em] text-cyan-200">Find Move</div>
                                     <h2 className="mt-1 text-sm font-semibold leading-tight text-white">{movePanelMessage || (isAnalyzing ? "Finding a move…" : "Recommendation ready")}</h2>
-                                    <p className="mt-1 text-[10px] text-slate-300">The recommendation updates automatically when the position changes on your turn.</p>
+                                    <p className="mt-1 text-[10px] text-slate-300">Updates automatically when your position changes.</p>
                                 </div>
                                 <button type="button" className="portau-hide-move-button" onClick={() => setShowMovePanel(false)}>Hide</button>
                             </div>

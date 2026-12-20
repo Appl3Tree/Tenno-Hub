@@ -15,16 +15,7 @@ const DUVIRI_EXPERIENCES = [
     id: "duviri_isleweaver",
     nodeId: "node:duviri/isleweaver",
     label: "Isleweaver",
-    description: (
-      <>
-        Explore the Undercroft with a randomly chosen Warframe.
-        <br />
-        <br />
-        Challenge Neci Rusalka in the spiral:
-        <br />
-        "The Triumph of Dust."
-      </>
-    ),
+    description: "Explore the Undercroft with a randomized Warframe and face Neci Rusalka.",
     color: {
       base: "#9b4dca",
       border: "rgba(180,100,255,0.45)",
@@ -52,14 +43,7 @@ const DUVIRI_EXPERIENCES = [
     id: "duviri_circuit",
     nodeId: "node:duviri/circuit",
     label: "The Circuit",
-    description: (
-      <>
-        Complete the weekly Circuit for Warframes and Incarnon Genesis adapters.
-        <br />
-        <br />
-        Warframe only. Battle through an endless chain of missions.
-      </>
-    ),
+    description: "Run endless Warframe-only rounds for weekly Warframes and Incarnons.",
     color: {
       base: "#e6a817",
       border: "rgba(230,168,23,0.45)",
@@ -81,16 +65,7 @@ const DUVIRI_EXPERIENCES = [
     id: "duviri_experience",
     nodeId: "node:duviri/experience",
     label: "The Duviri Experience",
-    description: (
-      <>
-        The main story arc — explore the Spiral and complete Decrees.
-        <br />
-        <br />
-        Duviri as it was intended to be played.
-        <br />
-        Story and side objectives together.
-      </>
-    ),
+    description: "Play the full Spiral story with Decrees and open-world side objectives.",
     color: {
       base: "#64748b",
       border: "rgba(148,163,184,0.40)",
@@ -125,16 +100,7 @@ const DUVIRI_EXPERIENCES = [
     id: "duviri_lone_story",
     nodeId: "node:duviri/lone_story",
     label: "The Lone Story",
-    description: (
-      <>
-        A journey through the Spiral.
-        <br />
-        <br />
-        Just the Spiral's story. Duviri devoid of all side objectives.
-        <br />
-        <br />
-      </>
-    ),
+    description: "Run the Spiral story straight through with no side objectives.",
     color: {
       base: "#0ea5e9",
       border: "rgba(56,189,248,0.40)",
@@ -309,9 +275,9 @@ function StarChartDuviriView({ onBack, isUnlocked }: { onBack: () => void; isUnl
             Duviri Paradox
           </div>
           <div className="text-xs text-slate-500">
-            {completedCount}/{DUVIRI_EXPERIENCES.length} experiences complete ·
-            Click a panel to mark as done
+            {completedCount}/{DUVIRI_EXPERIENCES.length} complete
           </div>
+
         </div>
         <button
           className="rounded-lg border border-purple-700/60 bg-purple-950/30 px-3 py-1.5 text-xs text-purple-300 hover:bg-purple-950/50 transition-colors"

@@ -1,5 +1,5 @@
 // src/pages/Settings.tsx
-import { useId, useState } from "react";
+import { lazy, Suspense, useId, useState } from "react";
 import { useTrackerStore } from "../store/store";
 import { useShallow } from "zustand/react/shallow";
 import { WorkspacePanel, WorkspaceSegmented, WorkspaceSegmentedButton } from "../components/workspace/WorkspaceChrome";
@@ -16,6 +16,9 @@ import {
     setFarmingPlannerPreferences,
     useFarmingPlannerPreferences,
 } from "../lib/farmingPlannerPreferences";
+import { InfoHint } from "../ui/components/InfoHint";
+
+const Diagnostics = lazy(() => import("./Diagnostics"));
 
 // Common timezone options
 const TIMEZONE_OPTIONS = [
@@ -79,21 +82,21 @@ function Toggle(props: { checked: boolean; onChange: (v: boolean) => void; label
 function CompactPreview({ compact }: { compact: boolean }) {
     const rows = ["Nano Spores", "Ferrite", "Rubedo"];
     return (
-        <div className="mt-3 rounded-lg border border-slate-700 overflow-hidden">
-            <div className="px-3 py-1.5 bg-slate-800/60 text-[10px] uppercase tracking-wide text-slate-500 font-semibold">
+        <div className="mt-3 rounded-lg border border-[color:var(--wf-border-strong)] overflow-hidden">
+            <div className="px-3 py-1.5 bg-[color:var(--wf-surface-2)] text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)] font-semibold">
                 Preview — {compact ? "Compact" : "Normal"}
             </div>
             {rows.map((name, i) => (
                 <div
                     key={name}
                     className={[
-                        "flex items-center justify-between border-t border-slate-800/60 px-3",
+                        "flex items-center justify-between border-t border-[color:var(--wf-border-subtle)]/60 px-3",
                         compact ? "py-1" : "py-2.5",
-                        i % 2 === 0 ? "bg-slate-950/20" : ""
+                        i % 2 === 0 ? "bg-[color:var(--wf-surface-soft)]" : ""
                     ].join(" ")}
                 >
-                    <span className={compact ? "text-xs text-slate-300" : "text-sm text-slate-200"}>{name}</span>
-                    <span className={compact ? "text-[10px] text-slate-500 font-mono" : "text-xs text-slate-400 font-mono"}>
+                    <span className={compact ? "text-xs text-[color:var(--wf-text)]" : "text-sm text-[color:var(--wf-text)]"}>{name}</span>
+                    <span className={compact ? "text-[10px] text-[color:var(--wf-text-dim)] font-mono" : "text-xs text-[color:var(--wf-text-muted)] font-mono"}>
                         {(i + 1) * 1200} / {(i + 1) * 2000}
                     </span>
                 </div>
@@ -106,7 +109,7 @@ function CompactPreview({ compact }: { compact: boolean }) {
 
 const WORLD_STATE_CATEGORIES: Array<{ key: string; label: string; description: string }> = [
     { key: "baro",      label: "Baro Ki'Teer",     description: "Void Trader visits and inventory" },
-    { key: "varzia",    label: "Varzia",            description: "Primed Resurgence vault trader" },
+    { key: "varzia",    label: "Varzia",            description: "                                Prime Resurgence vault trader" },
     { key: "sentient",  label: "Sentient Outpost",  description: "Roaming sentient outpost alerts" },
     { key: "alerts",    label: "Alert missions",    description: "Limited-time global mission rewards" },
     { key: "invasions", label: "Invasions",         description: "Active invasion missions" },
@@ -114,7 +117,64 @@ const WORLD_STATE_CATEGORIES: Array<{ key: string; label: string; description: s
     { key: "events",    label: "Events",            description: "Timed in-game events" },
 ];
 
-export default function Settings() {
+function TroubleshootingTab() {
+    const state = useTrackerStore((store) => store.state);
+    const [copyStatus, setCopyStatus] = useState("");
+    const buildId = typeof document !== "undefined"
+        ? document.querySelector<HTMLMetaElement>('meta[name="wfpt-build-id"]')?.content ?? "unknown"
+        : "unknown";
+    const inventoryCount = Object.keys(state.inventory.counts ?? {}).length;
+    const goalCount = state.goals.length;
+    const profileSaved = Boolean(state.player.accountId || state.player.displayName);
+
+    async function copyTroubleshootingInfo() {
+        const payload = {
+            build: buildId,
+            profile: profileSaved ? "saved" : "not set",
+            goals: goalCount,
+            inventory: inventoryCount,
+            platform: state.player.platform,
+        };
+        try {
+            await navigator.clipboard.writeText(JSON.stringify(payload, null, 2));
+            setCopyStatus("Copied");
+        } catch {
+            setCopyStatus("Copy unavailable — select and copy manually from your browser.");
+        }
+    }
+
+    return (
+        <div className="space-y-4">
+            <SettingsSection title="App & Save Diagnostics" description="A quick health check you can share when asking for help.">
+                <div className="grid gap-3 sm:grid-cols-4">
+                    <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"><div className="text-xs text-[color:var(--wf-text-muted)]">Build</div><div className="mt-1 font-mono text-sm text-[color:var(--wf-text-strong)]">{buildId}</div></div>
+                    <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"><div className="text-xs text-[color:var(--wf-text-muted)]">Profile</div><div className="mt-1 text-sm font-semibold text-[color:var(--wf-text-strong)]">{profileSaved ? "Saved" : "Not set"}</div></div>
+                    <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"><div className="text-xs text-[color:var(--wf-text-muted)]">Goals</div><div className="mt-1 text-sm font-semibold text-[color:var(--wf-text-strong)]">{goalCount}</div></div>
+                    <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"><div className="text-xs text-[color:var(--wf-text-muted)]">Inventory entries</div><div className="mt-1 text-sm font-semibold text-[color:var(--wf-text-strong)]">{inventoryCount}</div></div>
+                </div>
+                <div className="mt-3 flex flex-wrap items-center gap-3">
+                    <button type="button" onClick={() => void copyTroubleshootingInfo()} className="rounded-lg bg-[color:var(--wf-accent-primary)] px-3 py-2 text-sm font-semibold text-[color:var(--wf-selection-text)] hover:opacity-90">Copy Troubleshooting Info</button>
+                    {copyStatus ? <span role="status" className="text-xs text-[color:var(--wf-text-muted)]">{copyStatus}</span> : null}
+                </div>
+            </SettingsSection>
+
+            <SettingsSection title="Account ID help" description="If support asks for your Warframe Account ID, copy the gid cookie from warframe.com.">
+                <ol className="ml-5 list-decimal space-y-1 text-sm text-[color:var(--wf-text-muted)]">
+                    <li>Sign in at <a className="text-[color:var(--wf-accent-text)] underline" href="https://www.warframe.com/" target="_blank" rel="noreferrer">warframe.com</a>.</li>
+                    <li>Open browser DevTools → Application/Storage → Cookies → warframe.com.</li>
+                    <li>Copy the <code className="font-mono text-[color:var(--wf-text)]">gid</code> value into Account ID in the profile menu.</li>
+                </ol>
+            </SettingsSection>
+
+            <details className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-4">
+                <summary className="cursor-pointer text-sm font-semibold text-[color:var(--wf-text-strong)]">Developer &amp; Catalog Diagnostics</summary>
+                <div className="mt-4"><Suspense fallback={<div className="text-sm text-[color:var(--wf-text-muted)]">Loading diagnostics…</div>}><Diagnostics /></Suspense></div>
+            </details>
+        </div>
+    );
+}
+
+export default function Settings(props: { initialTab?: "preferences" | "troubleshooting" } = {}) {
     const resetToDefaults  = useTrackerStore((s) => s.resetToDefaults);
     const resetAllLocalData = useTrackerStore((s) => s.resetAllLocalData);
     const { toggleWorldStateCategoryHidden, getHiddenWorldStateCategories } = useTrackerStore(
@@ -129,6 +189,7 @@ export default function Settings() {
     const farmingPreferences = useFarmingPlannerPreferences();
     const [compact, setCompact]     = useState(getCompactRows);
     const [timezone, setTimezone]   = useState(getStoredTimezone);
+    const [tab, setTab] = useState<"preferences" | "troubleshooting">(props.initialTab ?? "preferences");
 
     function handleTheme(t: AppTheme) {
         setAppTheme(t);
@@ -152,8 +213,13 @@ export default function Settings() {
                 <div className="text-sm text-[color:var(--wf-text-muted)] mt-1">Customize appearance, list density, world-state alerts, and time display.</div>
             </WorkspacePanel>
 
-            {/* Responsive 2-column grid at lg */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+            <WorkspaceSegmented className="w-full sm:w-fit">
+                <WorkspaceSegmentedButton active={tab === "preferences"} onClick={() => setTab("preferences")} className="flex-1 sm:flex-none">Preferences</WorkspaceSegmentedButton>
+                <WorkspaceSegmentedButton active={tab === "troubleshooting"} onClick={() => setTab("troubleshooting")} className="flex-1 sm:flex-none">Troubleshooting</WorkspaceSegmentedButton>
+            </WorkspaceSegmented>
+
+            {tab === "troubleshooting" ? <TroubleshootingTab /> : null}
+            {tab === "preferences" ? <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
 
                 {/* Left column: Appearance + Data & Reset */}
                 <div className="space-y-4">
@@ -163,7 +229,7 @@ export default function Settings() {
                         <div className="space-y-4">
                             {/* Theme toggle */}
                             <div>
-                                <div className="text-xs text-slate-400 mb-2">Theme</div>
+                                <div className="text-xs text-[color:var(--wf-text-muted)] mb-2">Theme</div>
                                 <WorkspaceSegmented className="gap-2 bg-transparent border-transparent shadow-none p-0">
                                     {(["dark", "light"] as AppTheme[]).map(t => (
                                         <WorkspaceSegmentedButton
@@ -221,15 +287,16 @@ export default function Settings() {
                                     <option value="prioritize-accessible">Prioritize accessible</option>
                                     <option value="ignore-prerequisites">Ignore prerequisites</option>
                                 </select>
-                                <p className="mt-1.5 text-xs text-[color:var(--wf-text-muted)]">
-                                    Accessible only hides locked routes. Prioritize accessible shows them after routes you can use now. Ignore prerequisites includes known locked routes and labels their gates.
-                                </p>
+                                <div className="mt-1.5 flex items-center gap-2 text-xs text-[color:var(--wf-text-muted)]">
+                                    <InfoHint label="About progression access">Accessible only hides locked routes. Prioritize accessible shows them after routes you can use now. Ignore prerequisites includes known locked routes and labels their gates.</InfoHint>
+                                    <span>Choose how locked farming routes appear.</span>
+                                </div>
                             </div>
                             <Toggle
                                 checked={farmingPreferences.spoilerProtection}
                                 onChange={(spoilerProtection) => setFarmingPlannerPreferences({ spoilerProtection })}
                                 label="Spoiler protection"
-                                description="Keep Tau and Duviri charts and route details hidden until their existing quest gates are marked complete. Turning this off never changes progression requirements."
+                                description="Hide spoiler-sensitive routes until their quest gates are complete."
                             />
                         </div>
                     </SettingsSection>
@@ -237,15 +304,12 @@ export default function Settings() {
                     {/* Data & Reset */}
                     <SettingsSection title="Data & Reset" description="Reset options control both what you see now and what remains saved in your browser.">
                         <div className="space-y-3">
-                            <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
-                                <div className="text-sm font-semibold text-slate-100">Reset to Defaults</div>
-                                <div className="mt-1 text-sm text-slate-400">
-                                    Resets all tracked progress to the default starting state.{" "}
-                                    <span className="text-slate-300">Your browser save is kept — refreshing will restore this reset.</span>
-                                </div>
+                            <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] p-3">
+                                <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">Reset to Defaults</div>
+                                <div className="mt-1 text-sm text-[color:var(--wf-text-muted)]">Resets tracked progress; your browser save remains available.</div>
                                 <div className="mt-3">
                                     <button
-                                        className="rounded-lg border border-slate-700 px-4 py-2 text-slate-100 text-sm hover:bg-slate-900"
+                                        className="rounded-lg border border-[color:var(--wf-border-strong)] px-4 py-2 text-[color:var(--wf-text-strong)] text-sm hover:bg-[color:var(--wf-surface-2)]"
                                         onClick={() => { if (confirm("Reset progress to defaults? If signed in, this also syncs to your cloud account.")) { resetToDefaults(); alert("Reset complete."); } }}
                                     >
                                         Reset to Defaults
@@ -254,10 +318,7 @@ export default function Settings() {
                             </div>
                             <div className="rounded-xl border border-rose-900/70 bg-rose-950/10 p-3">
                                 <div className="text-sm font-semibold text-rose-200">Reset All Local Data</div>
-                                <div className="mt-1 text-sm text-slate-400">
-                                    Permanently deletes all saved browser data.{" "}
-                                    <span className="text-slate-300">This cannot be undone.</span>
-                                </div>
+                                <div className="mt-1 text-sm text-[color:var(--wf-text-muted)]">Deletes all saved browser data. This cannot be undone.</div>
                                 <div className="mt-3">
                                     <button
                                         className="rounded-lg border border-rose-700 px-4 py-2 text-rose-200 text-sm hover:bg-rose-950/30"
@@ -279,20 +340,20 @@ export default function Settings() {
                     <SettingsSection title="Time & Timezone" description="Controls how reset times and event times are displayed across the app.">
                         <div className="space-y-3">
                             <div>
-                                <label className="text-xs text-slate-400 block mb-1.5">Display timezone</label>
+                                <label className="text-xs text-[color:var(--wf-text-muted)] block mb-1.5">Display timezone</label>
                                 <select
                                     value={timezone}
                                     onChange={e => handleTimezone(e.target.value)}
-                                    className="rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-slate-100 text-sm w-full focus:outline-none focus:border-slate-500"
+                                    className="rounded-lg bg-[color:var(--wf-surface-2)] border border-[color:var(--wf-border-strong)] px-3 py-2 text-[color:var(--wf-text-strong)] text-sm w-full focus:outline-none focus:border-[color:var(--wf-border-strong)]"
                                 >
                                     {TIMEZONE_OPTIONS.map(opt => (
                                         <option key={opt.value} value={opt.value}>{opt.label}</option>
                                     ))}
                                 </select>
-                                <p className="mt-1.5 text-xs text-slate-500">
-                                    The UTC/Local toggle on the reset tracker controls which format is shown.
-                                    This timezone is used when "Local" is selected.
-                                </p>
+                                <div className="mt-1.5 flex items-center gap-2 text-xs text-[color:var(--wf-text-muted)]">
+                                    <InfoHint label="About display timezone">The UTC/Local toggle controls which format is shown. This timezone is used when Local is selected.</InfoHint>
+                                    <span>Used for Local times across the app.</span>
+                                </div>
                             </div>
                         </div>
                     </SettingsSection>
@@ -305,15 +366,15 @@ export default function Settings() {
                                 return (
                                     <div key={cat.key} className="flex items-center justify-between gap-3">
                                         <div className="min-w-0">
-                                            <div className="text-sm text-slate-200">{cat.label}</div>
-                                            <div className="text-xs text-slate-500">{cat.description}</div>
+                                            <div className="text-sm text-[color:var(--wf-text)]">{cat.label}</div>
+                                            <div className="text-xs text-[color:var(--wf-text-dim)]">{cat.description}</div>
                                         </div>
                                         <button
                                             onClick={() => toggleWorldStateCategoryHidden(cat.key)}
                                             className={[
                                                 "shrink-0 relative inline-flex h-5 w-9 rounded-full border transition-colors focus:outline-none",
                                                 hidden
-                                                    ? "bg-slate-800 border-slate-700"
+                                                    ? "bg-[color:var(--wf-surface-2)] border-[color:var(--wf-border-strong)]"
                                                     : "bg-blue-600 border-blue-500"
                                             ].join(" ")}
                                             aria-pressed={!hidden}
@@ -332,16 +393,16 @@ export default function Settings() {
 
                     {/* About */}
                     <SettingsSection title="About">
-                        <div className="space-y-3 text-sm text-slate-400">
-                            <p>Warframe Tracker is a fan-made progression tool. Not affiliated with Digital Extremes.</p>
+                        <div className="space-y-3 text-sm text-[color:var(--wf-text-muted)]">
+                            <p>Tenno Hub is a fan-made progression tool. Not affiliated with Digital Extremes.</p>
                             <div className="flex flex-wrap gap-3">
                                 <a href="https://ko-fi.com/appl3tree" target="_blank" rel="noopener noreferrer"
                                     className="inline-flex items-center gap-2 rounded-lg border border-amber-700/60 bg-amber-950/20 px-4 py-2 text-sm font-semibold text-amber-300 hover:bg-amber-950/40 transition-colors">
                                     <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23.881 8.948c-.773-4.085-4.859-4.593-4.859-4.593H.723c-.604 0-.679.798-.679.798s-.082 7.324-.022 11.822c.164 2.424 2.586 2.672 2.586 2.672s8.267-.023 11.966-.049c2.438-.426 2.683-2.566 2.658-3.734 4.352.24 7.422-2.831 6.649-6.916zm-11.062 3.511c-1.246 1.453-4.011 3.976-4.011 3.976s-.121.119-.31.023c-.076-.057-.108-.09-.108-.09-.443-.441-3.368-3.049-4.034-3.954-.709-.965-1.041-2.7-.091-3.71.951-1.01 3.005-1.086 4.363.407 0 0 1.565-1.782 3.468-.963 1.904.82 1.832 3.011.723 4.311zm6.173.478c-.928.116-1.682.028-1.682.028V7.284h1.77s1.971.551 1.971 2.638c0 1.913-.985 2.667-2.059 3.015z"/></svg>
                                     Support on Ko-fi
                                 </a>
-                                <a href="https://github.com/Appl3Tree/Warframe-Progression-Tracker" target="_blank" rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-950/40 px-4 py-2 text-sm font-semibold text-slate-300 hover:bg-slate-900 transition-colors">
+                                <a href="https://github.com/Appl3Tree/Tenno-Hub" target="_blank" rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-2 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-4 py-2 text-sm font-semibold text-[color:var(--wf-text)] hover:bg-[color:var(--wf-surface-2)] transition-colors">
                                     <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
                                     View on GitHub
                                 </a>
@@ -350,7 +411,7 @@ export default function Settings() {
                     </SettingsSection>
 
                 </div>
-            </div>
+            </div> : null}
         </div>
     );
 }

@@ -163,11 +163,11 @@ export function ModBuilderTargetPanel({
                 <div className="mb-2 w-full space-y-2 rounded-lg border border-amber-900/60 bg-amber-950/20 p-2.5">
                     <div className="grid grid-cols-[minmax(0,1fr)_5rem] items-end gap-2">
                         <label htmlFor="planner-vulcan-blitz-neighbor-count" className="text-[10px] text-[color:var(--wf-text)]">
-                            Same-profile neighbors reached by Vulcan Blitz
+                            Nearby enemies hit
                         </label>
                         <input
                             id="planner-vulcan-blitz-neighbor-count"
-                            aria-label="Same-profile neighbors reached by Vulcan Blitz"
+                            aria-label="Nearby enemies hit"
                             type="number"
                             min={0}
                             max={20}

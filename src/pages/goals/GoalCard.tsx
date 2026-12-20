@@ -10,7 +10,17 @@ import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatal
 import { CARD_STYLE, safeInt } from "./goalsUtils";
 import { TreeModal } from "./GoalsModal";
 import { getGoalCatalogKind, getOwnedCountForGoal } from "../../domain/goals/catalogGoals";
-import type { RequirementPlanNode } from "../../domain/logic/sharedRequirementEngine";
+import type { RequirementPlanNode, RequirementStatus } from "../../domain/logic/sharedRequirementEngine";
+
+function getGoalStatusBadge(status: RequirementStatus): { label: string; className: string } {
+    if (status === "complete" || status === "craftable-now") {
+        return { label: "Ready", className: "border-emerald-800/60 text-emerald-300" };
+    }
+    if (status === "progression-locked" || status === "unavailable" || status === "cycle" || status === "work-limit") {
+        return { label: "Blocked", className: "border-rose-800/60 text-rose-300" };
+    }
+    return { label: "Needs materials", className: "border-amber-800/60 text-amber-300" };
+}
 
 export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInactiveGoal }: {
     goalId: string;
@@ -58,7 +68,7 @@ export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInacti
 
     const { catalogId, goalKind, qty, note, isActive } = d;
     const have = planRoot?.owned ?? d.have;
-    const name = FULL_CATALOG.recordsById[catalogId]?.displayName ?? catalogId;
+    const name = FULL_CATALOG.recordsById[catalogId]?.displayName ?? "Unknown item";
     const remaining = Math.max(0, qty - have);
     const pct = qty > 0 ? Math.min(100, Math.round((have / qty) * 100)) : 100;
     const done = remaining === 0;
@@ -109,9 +119,17 @@ export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInacti
                 <div className="mt-1 text-[10px] text-amber-400/80 font-medium">{pct}% — almost done</div>
             )}
 
-            {planRoot && <div className="mt-1.5 text-[11px] text-slate-400">
-                Planning status · {planRoot.status.replace(/-/g, " ")}
-            </div>}
+            {planRoot && (() => {
+                const badge = getGoalStatusBadge(planRoot.status);
+                return (
+                    <div className="mt-1.5">
+                        <span className={`rounded-full border px-2 py-0.5 text-[11px] ${badge.className}`}>
+                            {badge.label}
+                        </span>
+                    </div>
+                );
+            })()}
+
 
             {/* Actions row */}
             <div className="mt-2 flex flex-wrap gap-1.5">
@@ -173,7 +191,6 @@ export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInacti
                             >
                                 Open Requirements Tree
                             </button>
-                            <span className="text-[10px] text-slate-500">Ctrl+wheel / pinch to zoom · drag to pan</span>
                         </div>
                     )}
                 </div>

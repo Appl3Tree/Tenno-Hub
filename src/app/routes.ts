@@ -9,6 +9,7 @@ export type NavRoute = {
     desc: string;
     mode: WorkModeKey;
     shortLabel?: string;
+    hiddenInNav?: boolean;
 };
 
 export const NAV_ROUTES: NavRoute[] = [
@@ -22,7 +23,7 @@ export const NAV_ROUTES: NavRoute[] = [
     { key: "intrinsics", label: "Intrinsics", desc: "Railjack and Duviri intrinsic progression.", mode: "progression" },
     { key: "challenges", label: "Challenges", desc: "Track your achievement challenges and progress.", mode: "progression" },
     { key: "account_profile", label: "Account Profile", desc: "Review imported account statistics and progression.", mode: "progression" },
-    { key: "handbook", label: "Tenno's Handbook", shortLabel: "Handbook", desc: "Quest order, game mechanics, and farming guides for new players.", mode: "progression" },
+    { key: "handbook", label: "Tenno's Handbook", shortLabel: "Handbook", desc: "Quest order, mechanics, and system reference.", mode: "progression" },
 
     { key: "inventory", label: "Inventory", desc: "Full catalog by category with filters.", mode: "collection" },
     { key: "mods", label: "Mods", shortLabel: "Mods", desc: "Browse mods, rivens, and drop locations.", mode: "collection" },
@@ -30,15 +31,15 @@ export const NAV_ROUTES: NavRoute[] = [
     { key: "starchart", label: "Star Chart", shortLabel: "Chart", desc: "Click planet → node to see rewards and item sources.", mode: "collection" },
 
     { key: "requirements", label: "Farming", desc: "Targeted vs Overlap across goals + syndicates.", mode: "planning" },
-    { key: "relic_planner", label: "Relic Planner", shortLabel: "Relics", desc: "Find which relics contain your target items and plan fissure runs.", mode: "planning" },
-    { key: "build_planner", label: "Build Planner", shortLabel: "Builds", desc: "Build and optimize weapon loadouts using the damage model.", mode: "planning" },
+    { key: "relic_planner", label: "Relic Planner", shortLabel: "Relics", desc: "Target relics, drop nodes, and trace math.", mode: "planning" },
+    { key: "build_planner", label: "Build Planner", shortLabel: "Builds", desc: "Mod, optimize, and compare weapon loadouts.", mode: "planning" },
     { key: "portau_solver", label: "Portau Solver", shortLabel: "Portau", desc: "Compare visible hands and score likely Portau moves.", mode: "mini_games" },
     { key: "komi_solver", label: "Komi Solver", shortLabel: "Komi", desc: "Track captures, follow the Duviri corner trap, and practice Komi.", mode: "mini_games" },
 
 
-    { key: "imports", label: "Import / Export", shortLabel: "Import", desc: "Progress Pack tools.", mode: "system" },
+    { key: "imports", label: "Import / Export", shortLabel: "Import", desc: "Back up, restore, or import your progress.", mode: "system" },
     { key: "settings", label: "Settings", desc: "App preferences.", mode: "system" },
-    { key: "diagnostics", label: "Diagnostics", shortLabel: "Diag", desc: "Validation and debug output.", mode: "system" },
+    { key: "diagnostics", label: "Diagnostics", shortLabel: "Diag", desc: "Validation and debug output.", mode: "system", hiddenInNav: true },
 ];
 
 export const SEARCH_DETAIL_ROUTE: NavRoute = {
@@ -78,7 +79,7 @@ export const WORK_MODE_META: Record<WorkModeKey, { label: string; shortLabel: st
     system: {
         label: "App & Data",
         shortLabel: "App",
-        desc: "Manage preferences, profile data, and technical diagnostics.",
+        desc: "Manage preferences and profile data.",
     },
 };
 

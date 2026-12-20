@@ -17,7 +17,7 @@ describe("Foundry acquisition presentation", () => {
         const blueprint = parseSearchDetailHash(links[0] ?? "");
         expect(blueprint).toEqual({ kind: "item", id: "/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonBladeBlueprint" });
         expect(getCatalogIdForPath(blueprint!.id)).toBe("items:/Lotus/Types/Recipes/Weapons/WeaponParts/EntFistIncarnonBladeBlueprint");
-        expect(html).toContain("Consumption unverified");
+        expect(html).toContain("Check recipe");
         expect(html).toContain("Ingredient");
     });
     it("does not invent a crafting method for an item without a recipe", () => {

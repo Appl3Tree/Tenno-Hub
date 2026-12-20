@@ -2,6 +2,7 @@
 // Cephalon Simaris synthesis target database — location guide for all synthesis targets.
 
 import { useMemo, useState } from "react";
+import { InfoHint } from "../../ui/components/InfoHint";
 import { SYNTHESIS_TARGETS, SYNTHESIS_TIPS, type SynthesisTarget } from "../../../external/steam-guide/synthesisTargets";
 
 // ─── Types & helpers ──────────────────────────────────────────────────────────
@@ -210,7 +211,7 @@ export default function SimarisSynthesisModal({ open, onClose }: {
                                     : "border-transparent text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text)]"
                             ].join(" ")}
                         >
-                            {tab === "targets" ? `Targets (${SYNTHESIS_TARGETS.length})` : tab === "tips" ? "Warframe Tips" : "How To"}
+                            {tab === "targets" ? `Targets (${SYNTHESIS_TARGETS.length})` : tab === "tips" ? "Warframe Tips" : "Before you queue"}
                         </button>
                     ))}
                 </div>
@@ -279,9 +280,12 @@ export default function SimarisSynthesisModal({ open, onClose }: {
                     {/* ── Warframe Tips tab ── */}
                     {activeTab === "tips" && (
                         <div className="p-4 space-y-4">
-                            <p className="text-sm text-[color:var(--wf-text-muted)]">
-                                These Warframe abilities can help slow or immobilize synthesis targets and make them easier to scan.
-                            </p>
+                            <div className="flex flex-wrap items-center gap-2 text-sm text-[color:var(--wf-text-muted)]">
+                                <span>Abilities that slow or suspend synthesis targets for easier scanning.</span>
+                                <InfoHint label="About Kinetic Siphon Traps">
+                                    Kinetic Siphon Traps can be thrown near a target to suspend it briefly while you scan.
+                                </InfoHint>
+                            </div>
                             <div className="rounded-xl border border-slate-800 overflow-hidden">
                                 <table className="w-full text-sm">
                                     <thead>
@@ -302,45 +306,29 @@ export default function SimarisSynthesisModal({ open, onClose }: {
                                     </tbody>
                                 </table>
                             </div>
-                            <div className="rounded-xl border border-slate-800 bg-slate-900/30 p-4 space-y-2 text-sm text-[color:var(--wf-text-muted)]">
-                                <div className="text-[color:var(--wf-text)] font-semibold text-xs uppercase tracking-wide mb-2">Kinetic Siphon Traps</div>
-                                <p>Can be thrown near a target to suspend it briefly.</p>
-                            </div>
                         </div>
                     )}
 
-                    {/* ── How To tab ── */}
+                    {/* ── Before you queue tab ── */}
                     {activeTab === "howto" && (
                         <div className="p-4 space-y-4 text-sm text-[color:var(--wf-text-muted)]">
                             <div className="space-y-3">
                                 {[
                                     {
-                                        n: "1", title: "Get a daily task",
-                                        body: "Visit Cephalon Simaris in a Relay and ask for a target. Daily tasks reset at 00:00 GMT."
+                                        n: "1", title: "Pick up a task from Simaris",
+                                        body: "Talk to Cephalon Simaris in a Relay for your daily target (resets at 00:00 UTC)."
                                     },
                                     {
-                                        n: "2", title: "Equip Synthesis Scanner",
-                                        body: "Bring at least one Synthesis Scanner in your gear wheel before starting the mission. Codex Scanners do not count for synthesis."
+                                        n: "2", title: "Equip Synthesis Scanners",
+                                        body: "Add Synthesis Scanners to your Gear Wheel before launching — Codex Scanners do not count."
                                     },
                                     {
-                                        n: "3", title: "Use the listed nodes",
-                                        body: "Use the listed nodes as your starting point. Invasions can temporarily change a node's faction and block a listed spawn."
+                                        n: "3", title: "Run a listed node and follow the trail",
+                                        body: "Skip nodes occupied by an invasion. Aim your scanner to follow the glowing trail until Simaris marks the target."
                                     },
                                     {
-                                        n: "4", title: "Find the target",
-                                        body: "When a target is present, Simaris will announce it. Use the Synthesis Scanner, zoom in, and follow the trail until the target is marked."
-                                    },
-                                    {
-                                        n: "5", title: "Scan the target nodes",
-                                        body: "Scan each highlighted node until the target dematerializes. Do not kill it before the scan completes."
-                                    },
-                                    {
-                                        n: "6", title: "Collect standing",
-                                        body: "Successful synthesis awards Simaris standing, and higher-level targets award more."
-                                    },
-                                    {
-                                        n: "7", title: "Claim reward",
-                                        body: "Return to Simaris after finishing the task to claim the daily reward."
+                                        n: "4", title: "Scan all points without killing",
+                                        body: "Trap or slow the target, scan every glowing node until it dematerializes, then return to Simaris for your reward."
                                     },
                                 ].map(s => (
                                     <div key={s.n} className="flex gap-3">
@@ -353,16 +341,6 @@ export default function SimarisSynthesisModal({ open, onClose }: {
                                         </div>
                                     </div>
                                 ))}
-                            </div>
-
-                            <div className="rounded-xl border border-blue-800/30 bg-blue-950/20 p-4 text-xs text-blue-300">
-                                <div className="font-semibold mb-1">Disputed squad behavior omitted</div>
-                                Squad-sharing rules, host-only spawn rules, and exact standing-sharing range are intentionally not hardcoded here because they are easy to misstate and the target dataset in this modal is focused on confirmed node data.
-                            </div>
-
-                            <div className="rounded-xl border border-slate-800 bg-slate-900/30 p-4 text-xs text-[color:var(--wf-text-muted)]">
-                                <div className="font-semibold text-[color:var(--wf-text)] mb-1">Invasion note</div>
-                                Invasions can temporarily change mission factions. If a location is occupied by the wrong faction, the listed target will not spawn there until the mission returns to its regular faction.
                             </div>
                         </div>
                     )}

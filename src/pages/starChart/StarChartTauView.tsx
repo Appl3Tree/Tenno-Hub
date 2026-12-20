@@ -144,7 +144,8 @@ function StarChartTauView({
                 >← Back to Star Chart</button>
                 <div className="flex-1 min-w-0">
                     <div className="text-sm font-semibold text-slate-100">Tau System</div>
-                    <div className="text-xs text-slate-500">Natahgasa · Perita · Fornax · Select a playable region, then a node to inspect its rewards</div>
+                    <div className="text-xs text-slate-500">Natahgasa · Perita · Fornax</div>
+
                 </div>
                 <button
                     className="rounded-lg border border-slate-700 bg-slate-950/20 px-3 py-1.5 text-xs text-slate-300 hover:bg-slate-800"

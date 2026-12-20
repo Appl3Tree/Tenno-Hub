@@ -26,11 +26,10 @@ export default function Imports() {
                 title="Imports & Backups"
                 description="Move profile data in and out, review what will change, and choose whether to download a backup before importing."
                 stats={
-                    <WorkspaceStat
-                        label="Safety"
-                        value="Review first"
-                        hint="Imports should feel transparent, reversible, and easy to validate."
-                    />
+                    <>
+                        <WorkspaceStat label="Storage" value="Local-first" hint="Your progress stays in this browser unless you export it." />
+                        <WorkspaceStat label="Backups" value="Reversible backups" hint="Download a backup before replacing or merging data." />
+                    </>
                 }
             />
             {importedAt ? <div className="-mt-2 text-xs text-[color:var(--wf-text-dim)]"><span className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1 tabular-nums">{formatSyncAge(importedAt)}</span></div> : null}

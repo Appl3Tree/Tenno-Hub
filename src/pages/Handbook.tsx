@@ -179,7 +179,7 @@ function QuestEntry({ quest, index, completed }: { quest: Quest; index: number; 
                         </p>
                     )}
                     {quest.requirements.length === 0 && (
-                        <p className="mt-1.5 text-xs text-[color:var(--wf-text-dim)]">No tracked progression requirement.</p>
+                        <p className="mt-1.5 text-xs text-[color:var(--wf-text-dim)]">Available from the start.</p>
                     )}
                     {quest.partOf && (
                         <p className="mt-1 text-xs text-[color:var(--wf-text-dim)]">
@@ -199,6 +199,7 @@ function QuestEntry({ quest, index, completed }: { quest: Quest; index: number; 
 
 function QuestOrderSection() {
     const [filter, setFilter] = useState<"all" | QuestType>("all");
+    const [hideCompleted, setHideCompleted] = useState(false);
     const prereqs = useTrackerStore(s => s.state.prereqs.completed);
     const syndicates = useTrackerStore(s => s.state.syndicates);
     const masteryRank = useTrackerStore(s => s.state.player.masteryRank);
@@ -221,7 +222,7 @@ function QuestOrderSection() {
             quests: group.entries
                 .filter((entry) => filter === "all" || entry.classification === filter)
                 .map((entry) => QUESTS.find((quest) => quest.prereqId === entry.prereqId)!)
-                .filter(Boolean),
+                .filter((quest): quest is Quest => Boolean(quest) && (!hideCompleted || completed[quest.prereqId] !== true)),
         }))
         .filter((group) => group.quests.length > 0);
 
@@ -247,9 +248,13 @@ function QuestOrderSection() {
                 <button onClick={() => setFilter("warframe")} className={filterBtnCls("warframe")}>Warframe ({counts.warframe})</button>
             </div>
 
-            <p className="text-xs text-[color:var(--wf-text-dim)]">
-                Requirements are the direct access gates recorded for each quest. The Prologue to Tau group lists its three permanent chapters: Lua, Vessel, and Eris Mortem.
+            <div className="flex items-center gap-2">
+                <input id="handbook-hide-completed" type="checkbox" checked={hideCompleted} onChange={(event) => setHideCompleted(event.target.checked)} className="h-4 w-4 accent-[color:var(--wf-accent-primary)]" />
+                <label htmlFor="handbook-hide-completed" className="text-xs text-[color:var(--wf-text-muted)]">Hide completed</label>
+            </div>
 
+            <p className="text-xs text-[color:var(--wf-text-dim)]">
+                Quest order and unlock gates are shown below. The Prologue to Tau group lists its three permanent chapters: Lua, Vessel, and Eris Mortem.
             </p>
 
             {/* Quest identity and requirements come from the shared progression registry. */}
@@ -700,7 +705,7 @@ const SECTIONS: Section[] = [
                         </thead>
                         <tbody>
                             {[
-                                ["Zenurik", "Energy / caster", "Energizing Dash — Void Dash restores Warframe energy over time"],
+                                ["Zenurik", "Energy / caster", "Wellspring — creates an energy zone on Void Sling / ability cast"],
                                 ["Vazarin", "Healing / support", "Protective Sling — Void Sling through allies heals them and grants brief invulnerability"],
                                 ["Naramon", "Combo / melee", "Power Spike — melee combo counter decays slowly instead of resetting"],
                                 ["Unairu", "Armor strip / survival", "Caustic Strike — radial armor strip on Void Blast"],
@@ -1658,13 +1663,6 @@ export default function Handbook() {
                 eyebrow="Reference & Learning"
                 title="Tenno&apos;s Handbook"
                 description="A field manual for progression gates, systems, and the mechanics that matter when Warframe stops explaining itself clearly."
-                actions={
-                    <div className="max-w-sm rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3">
-                        <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Reading focus</div>
-                        <div className="mt-1 text-sm font-medium text-[color:var(--wf-text-strong)]">{activeSection.title}</div>
-                        <div className="mt-1 text-xs leading-5 text-[color:var(--wf-text-muted)]">{activeSection.summary}</div>
-                    </div>
-                }
                 stats={
                     <>
                         <WorkspaceStat label="Topics" value={totalSections} hint="Reference entries for progression and game systems." />

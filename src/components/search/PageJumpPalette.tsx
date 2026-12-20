@@ -52,6 +52,7 @@ function PageJumpPaletteContent(props: {
 
     const results = useMemo(() => {
         return NAV_ROUTES
+            .filter((route) => !route.hiddenInNav)
             .map((route) => ({ route, score: scorePage(route, query, props.activePage) }))
             .filter((entry) => entry.score >= 0)
             .sort((a, b) => {

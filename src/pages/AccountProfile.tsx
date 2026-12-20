@@ -3,7 +3,7 @@ import { useTrackerStore } from "../store/store";
 import type { StatisticRow } from "../domain/account/profileObservations";
 import { FOCUS_SCHOOLS } from "../domain/account/profileObservations";
 import { resolveStatisticIdentity } from "../domain/account/statisticIdentities";
-import { getCodexScanDisposition, getCodexScanProgress, getCodexScanRequirement } from "../domain/account/codexRequirements";
+import { getCodexScanProgress, getCodexScanRequirement } from "../domain/account/codexRequirements";
 import { WorkspaceHero } from "../components/workspace/WorkspaceChrome";
 import { PR } from "../domain/ids/prereqIds";
 import { SY, getSyndicateDisplayName } from "../domain/ids/syndicateIds";
@@ -17,6 +17,28 @@ type Section = "totals" | "equipment" | "enemies" | "scans" | "abilities" | "mis
 const sections: Section[] = ["totals", "equipment", "enemies", "scans", "abilities", "missions", "pvp", "races", "progress"];
 const panel = "rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-4";
 const label = (s: string) => s.replace(/([a-z])([A-Z])/g, "$1 $2");
+const DAILY_ALLOWANCE_NAMES: Record<string, string> = {
+    DailyFocus: "Daily Focus Cap",
+    DailyAffiliation: "Syndicate Standing",
+    DailyAffiliationCetus: "Ostron Standing",
+    DailyAffiliationSolaris: "Solaris United Standing",
+    DailyAffiliationEntrati: "Entrati Standing",
+    DailyAffiliationZariman: "Holdfasts Standing",
+    DailyAffiliationCavia: "Cavia Standing",
+    DailyAffiliationHex: "Hex Standing",
+    DailyAffiliationPvp: "Conclave Standing",
+    DailyAffiliationKahl: "Kahl Standing",
+    DailyAffiliationLibrary: "Simaris Standing",
+};
+function formatDuration(value: number): string {
+    const seconds = Math.max(0, Math.floor(value));
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    return hours > 0 ? `${hours}h ${minutes}m` : `${minutes}m`;
+}
+function formatAllowanceValue(key: string, value: number): string {
+    return /seconds?|duration/i.test(key) ? formatDuration(value) : value.toLocaleString();
+}
 function statisticName(type: string, section: Section): string {
     if (section === "enemies" || section === "scans" || section === "abilities") {
         const name = resolveStatisticIdentity(type, section);
@@ -42,7 +64,7 @@ export default function AccountProfile() {
     const world = useWorldStateData();
     useEffect(() => { void fetchWorldState().catch(() => {}); }, []);
     const nightwave = getNightwaveProgress(snapshot?.affiliations, world?.nightwave);
-    const [section, setSection] = useState<Section>("totals");
+    const [section, setSection] = useState<Section>("progress");
     const [query, setQuery] = useState("");
     const [sort, setSort] = useState("");
     const [limit, setLimit] = useState(50);
@@ -81,34 +103,37 @@ export default function AccountProfile() {
                 {clanName && <div className="text-sm opacity-75">Clan · {clanName}</div>}
                 {(clanTier !== undefined || clanClass !== undefined || clanXp !== undefined) &&
                     <div className="text-sm opacity-75">
-                        Reported clan details
+                        Clan details
                         {clanTier !== undefined && ` · Tier ${clanTier}`}
                         {clanClass !== undefined && ` · Class ${clanClass}`}
                         {clanXp !== undefined && ` · XP ${clanXp.toLocaleString()}`}
                     </div>}
-                {snapshot.metadata?.allianceId !== undefined && <div className="text-sm opacity-75"
-                    title={snapshot.provenance?.["metadata.allianceId"]?.source ?? "Source unknown"}>
-                    Alliance · {snapshot.metadata.allianceId ? "Membership reported" : "No alliance reported"}
-                </div>}
-                {snapshot.metadata?.platformNames && <div className="text-sm opacity-75">Reported platform names · {snapshot.metadata.platformNames.join(", ") || "None"}</div>}
-                {snapshot.metadata?.guildId && !clanName && <div className="text-sm opacity-75">Clan membership reported</div>}
-                {snapshot.metadata?.titleType && <div className="text-sm opacity-75">Reported title type · {snapshot.metadata.titleType}</div>}
-                {snapshot.metadata?.deathMarks && <div className="text-sm opacity-75">Reported encounter marks · {snapshot.metadata.deathMarks.join(", ") || "None"}</div>}
-                {snapshot.metadata?.deathSquadable !== undefined && <div className="text-sm opacity-75">Death squad eligible · {snapshot.metadata.deathSquadable ? "Yes" : "No"}</div>}
-                {snapshot.metadata?.harvestable !== undefined && <div className="text-sm opacity-75">Reported harvestable flag · {snapshot.metadata.harvestable ? "Yes" : "No"}</div>}
-                {snapshot.metadata?.statisticsGuildName && !clanName && <div className="text-sm opacity-75">Reported clan · {snapshot.metadata.statisticsGuildName}</div>}
+                <details className="mt-3 rounded-lg border border-[color:var(--wf-border-subtle)] px-3 py-2 text-sm">
+                    <summary className="cursor-pointer font-medium">Snapshot Troubleshooting Details</summary>
+                    <div className="mt-2 space-y-1 text-xs opacity-75">
+                        {snapshot.metadata?.allianceId !== undefined && <div title={snapshot.provenance?.["metadata.allianceId"]?.source ?? "Source unknown"}>Alliance ID: {snapshot.metadata.allianceId || "none"}</div>}
+                        {snapshot.metadata?.guildId && !clanName && <div>Guild ID present</div>}
+                        {snapshot.metadata?.platformNames && <div>Platform names: {snapshot.metadata.platformNames.join(", ") || "None"}</div>}
+                        {snapshot.metadata?.titleType && <div>Title type: {snapshot.metadata.titleType}</div>}
+                        {snapshot.metadata?.deathMarks && <div>Assassin Marks: {snapshot.metadata.deathMarks.join(", ") || "None"}</div>}
+                        {snapshot.metadata?.deathSquadable !== undefined && <div>Death squad eligible: {snapshot.metadata.deathSquadable ? "Yes" : "No"}</div>}
+                        {snapshot.metadata?.harvestable !== undefined && <div>Harvestable: {snapshot.metadata.harvestable ? "Yes" : "No"}</div>}
+                        {snapshot.metadata?.statisticsGuildName && !clanName && <div>Clan: {snapshot.metadata.statisticsGuildName}</div>}
+                        {snapshot.provenance ? <div>Imported source metadata available for troubleshooting.</div> : null}
+                    </div>
+                </details>
             </div>
             <div className="flex flex-wrap gap-2">{sections.map(s => <button key={s}
                 className={`rounded-lg border px-3 py-2 text-sm ${s === section ? "border-cyan-400" : "border-slate-600"}`}
                 onClick={() => { setSection(s); setSort(""); setQuery(""); setLimit(50); }}>{label(s)}</button>)}</div>
             {section === "progress" ? <div className={panel}>
-                <h2 className="font-semibold">Reported progression</h2>
+                <h2 className="font-semibold">Progression</h2>
                 <p className="text-sm opacity-75">{nightwave.active
                     ? `Active Nightwave · ${nightwave.active.tag} · Rank ${nightwave.active.rank ?? "unknown"}`
                     : "Active Nightwave season is unknown until a matching current World State tag is available."}</p>
                 {nightwave.active?.rank !== undefined && <p className="text-xs opacity-75">
                     {nightwave.active.rank > 30 ? `Prestige rank ${nightwave.active.rank - 30}` : "Standard rank"}
-                    {" · Reported standing coordinate "}{nightwave.active.rawStanding ?? "unknown"}
+                    {" · Standing coordinate "}{nightwave.active.rawStanding ?? "unknown"}
                 </p>}
                 <div className="mt-3 space-y-1">{snapshot.affiliations?.filter(a => tauUnlocked ||
                     (a.syndicateId !== SY.FORNAX_ALLIANCE && a.syndicateId !== SY.CLEAVING_GLAIVE)).map((a, i) =>
@@ -116,23 +141,22 @@ export default function AccountProfile() {
                         <span>{a.syndicateId ? getSyndicateDisplayName(a.syndicateId) : a.tag}</span>
                         <span>{a.kind === "unknown" ? "Unresolved" : a.kind} · {a.rank === undefined ? "Rank unknown" : `Rank ${a.rank}`}</span>
                     </div>)}</div>
-                <h3 className="mt-4 font-semibold">Reported daily allowances</h3>
-                <p className="text-xs opacity-75">Snapshot age and reset period are unverified. These values do not establish current standing.</p>
+                <h3 className="mt-4 font-semibold">Daily caps & standing</h3>
+                <p className="text-xs opacity-75">Values imported from your profile snapshot.</p>
                 {Object.entries(snapshot.dailyAllowances ?? {}).filter(([key]) => tauUnlocked ||
                     !["DailyAffiliationGlaive", "DailyAffiliationTaufornax"].includes(key)).map(([key, value]) =>
-                    <div key={key} className="flex justify-between gap-2 text-sm" title={snapshot.provenance?.[`dailyAllowances.${key}`]?.source ?? "Source unknown"}>
-                        <span>{key}</span><span>{value.toLocaleString()}{key === "DailyFocus" && rank !== null ? ` / ${(250_000 + 5_000 * rank).toLocaleString()} lens cap` : ""}</span>
+                    <div key={key} className="flex justify-between gap-2 text-sm">
+                        <span>{DAILY_ALLOWANCE_NAMES[key] ?? label(key)}</span><span>{formatAllowanceValue(key, value)}{key === "DailyFocus" && rank !== null ? ` / ${(250_000 + 5_000 * rank).toLocaleString()}` : ""}</span>
                     </div>)}
-                <h3 className="mt-4 font-semibold">Reported intrinsic point pools</h3>
+                <h3 className="mt-4 font-semibold">Intrinsic point pools</h3>
                 {Object.entries(snapshot.intrinsicPools ?? {}).map(([key, value]) =>
                     <div key={key} className="flex justify-between text-sm"><span>{key === "LPP_SPACE" ? "Railjack" : "Drifter"}</span><span>{value.toLocaleString()}</span></div>)}
-                {snapshot.focusSchool && <div className="mt-4 text-sm"
-                    title={snapshot.provenance?.focusSchool?.source ?? "Source unknown"}>
-                    Reported Focus school · {FOCUS_SCHOOLS[snapshot.focusSchool]}
+                {snapshot.focusSchool && <div className="mt-4 text-sm">
+                    Focus school · {FOCUS_SCHOOLS[snapshot.focusSchool]}
                 </div>}
                 {snapshot.equipped && <>
-                    <h3 className="mt-4 font-semibold">Reported preset equipment</h3>
-                    <p className="text-xs opacity-75">Matched to the reported preset by item instance. These records do not change owned quantities.</p>
+                    <h3 className="mt-4 font-semibold">Preset equipment</h3>
+                    <p className="text-xs opacity-75">Matched to the imported preset by item instance. These records do not change owned quantities.</p>
                     {snapshot.equipped.map(row => {
                         const name = FULL_CATALOG.recordsById[("items:" + row.itemType) as CatalogId]?.displayName ?? row.itemType;
                         return <div key={row.slot} className="mt-1 text-sm">
@@ -165,10 +189,10 @@ export default function AccountProfile() {
                                 const progress = getCodexScanProgress(row.type, row.values.scans);
                                 return requirement ? <a className="text-xs text-cyan-400 underline"
                                     href={requirement.sourceUrl} target="_blank" rel="noreferrer">
-                                    {requirement.match === "provisional-name" ? "Provisional name match" : "Verified requirement"} · {requirement.scans} scans
-                                    {requirement.match === "verified-alias" ? " · linked avatar" : ""}
+                                    {requirement.scans} scans
+                                    {requirement.match === "verified-alias" ? " · linked avatar" : ""} 
                                     {progress !== "unknown" ? ` · Recorded scans ${progress === "complete" ? "meet requirement" : "below requirement"}` : ""}
-                                </a> : <span className="text-xs opacity-60">Scan requirement {getCodexScanDisposition(row.type) === "ambiguous" ? "ambiguous" : "unknown"}</span>;
+                                </a> : <span className="text-xs opacity-60">Scan requirement unavailable</span>;
                             })()}
                         </div>)}</div>
                     {limit < filtered.length && <button className="mt-3 rounded border border-slate-600 px-3 py-2"

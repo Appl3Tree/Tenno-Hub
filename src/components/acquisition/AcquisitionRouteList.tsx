@@ -3,6 +3,7 @@ import { VoidSurplusRewards } from "./VoidSurplusRewards";
 import { VOID_SURPLUS_SOURCE } from "../../domain/items/voidSurplus";
 import { groupAcquisitionRoutes, groupRewardQuantityRoutes, isRewardQuantityGroup } from "./groupAcquisitionRoutes";
 import { useMemo, useState } from "react";
+import { InfoHint } from "../../ui/components/InfoHint";
 
 import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
 import { acquisitionRouteGroup, describeAcquisitionSource, describeAcquisitionRouteTitle, describeAcquisitionContext, describeAcquisitionChance, describeAcquisitionCurrency, describeAcquisitionPrerequisite } from "./acquisitionPresentation";
@@ -11,12 +12,12 @@ import type { AcquisitionRoute } from "../../domain/items/normalizedFarmingData"
 const methodNames: Record<AcquisitionRoute["sourceKind"], string> = {
     mission: "Missions", enemy: "Enemies and containers", relic: "Relics", vendor: "Vendors", quest: "Quests", clan: "Clan research",
     market: "Market", invasion: "Invasions", alert: "Alerts", circuit: "Circuit", nightwave: "Nightwave",
-    event: "Events", crafting: "Crafting", other: "Other", unknown: "Unverified method",
+    event: "Events", crafting: "Crafting", other: "Other", unknown: "Other method",
 };
 type MethodFilter = "all" | AcquisitionRoute["sourceKind"];
 type RouteSort = "source" | "chance";
 const headings = { current: "Current methods", owned: "Owned relic openings", limited: "Time-limited or rotating methods",
-    unverified: "Availability unverified", historical: "Unavailable methods", platform: "Platform-specific methods" };
+    unverified: "Needs review", historical: "Unavailable methods", platform: "Platform-specific methods" };
 function itemName(id: string | null): string {
     const currency = describeAcquisitionCurrency(id);
     if (currency) return currency;
@@ -93,10 +94,10 @@ export function AcquisitionRouteList({ routes, relicMissionStatus }: {
             if (!rows.length) return null;
             return <section key={group} className="space-y-2">
                 <h4 className="text-sm font-semibold text-[color:var(--wf-text-strong)]">{headings[group]} · {rows.length}</h4>
-                {group === "owned" && <p className="text-xs text-[color:var(--wf-text-muted)]">Opening requires the listed relic and a matching Void Fissure. Its acquisition is tracked separately.</p>}
-                {group === "historical" && <p className="text-xs text-[color:var(--wf-text-muted)]">These sources cannot currently be farmed. Owned vaulted relics can still be opened.</p>}
-                {group === "platform" && <p className="text-xs text-[color:var(--wf-text-muted)]">TennoGen purchases depend on the platform and its license. PC and non-PC purchases have separate access.</p>}
-                {group === "limited" && <p className="text-xs text-[color:var(--wf-text-muted)]">Availability depends on the active event or rotation.</p>}
+                {group === "owned" && <p className="flex items-center gap-2 text-xs text-[color:var(--wf-text-muted)]"><span>Owned relic openings</span><InfoHint label="Relic opening requirements">Equip the listed relic in a matching Void Fissure and collect Reactant.</InfoHint></p>}
+                {group === "historical" && <p className="flex items-center gap-2 text-xs text-[color:var(--wf-text-muted)]"><span>Not currently farmable</span><InfoHint label="Vaulted source details">Owned vaulted relics can still be opened.</InfoHint></p>}
+                {group === "platform" && <p className="flex items-center gap-2 text-xs text-[color:var(--wf-text-muted)]"><span>Platform-specific</span><InfoHint label="Platform details">TennoGen purchases depend on platform and license.</InfoHint></p>}
+                {group === "limited" && <p className="flex items-center gap-2 text-xs text-[color:var(--wf-text-muted)]"><span>Event or rotation</span><InfoHint label="Rotation details">Availability changes with the active event or rotation.</InfoHint></p>}
                 {visible.map(rows => rows.length === 1 ? <RouteCard key={rows[0]!.id} route={rows[0]!} /> :
                     isRewardQuantityGroup(rows) ? <QuantityTable key={rows[0]!.id} routes={rows} /> :
                     <details key={rows[0]!.id} className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface)] p-3 text-xs text-[color:var(--wf-text-muted)]">
@@ -158,28 +159,17 @@ function RouteCard({ route }: { route: AcquisitionRoute }) {
     return <article className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface)] p-3 text-xs text-[color:var(--wf-text-muted)]">
         <div className="font-semibold text-[color:var(--wf-text-strong)]">{label}</div>
         {context && <div className="mt-1">{context}</div>}
-        <div className="mt-1">{describeAcquisitionChance(route.chance)}</div>
+        <div className="mt-1 flex flex-wrap gap-1.5"><span className="rounded-full border border-[color:var(--wf-border-subtle)] px-2 py-0.5">{describeAcquisitionChance(route.chance)}</span></div>
         <SalvageRegionalLocations route={route} />
         {route.quantityMin !== null && <div>Quantity {route.quantityMin}{route.quantityMax !== null && route.quantityMax !== route.quantityMin ? "–" + route.quantityMax : ""}</div>}
         {route.rewardDurationSeconds !== undefined && <div>Applied effect · {route.rewardDurationSeconds % 3600 === 0
             ? (route.rewardDurationSeconds / 3600).toLocaleString() + " hours"
             : route.rewardDurationSeconds.toLocaleString() + " seconds"}</div>}
-        {route.sourceKind === "relic" && route.evidence.some(e => e.dataset === "Warframe Wiki: Void Relics") &&
-            <div>Equip the relic in a matching Void Fissure, collect 10 Reactant and complete the mission.</div>}
-        {route.refinementCostFromIntact != null && <div>Refining from Intact costs {route.refinementCostFromIntact} Void Traces. Already-refined relics can be opened directly.</div>}
+        {route.sourceKind === "relic" && <span className="inline-flex rounded-full border border-[color:var(--wf-border-subtle)] px-2 py-0.5">{route.refinementCostFromIntact != null ? `Radiant · ${route.refinementCostFromIntact.toLocaleString()} Traces` : "Relic opening"}</span>}
         {route.inputs.map((input, index) => <div key={`input-${index}`}>Requires {input.count.toLocaleString()} × {itemName(input.itemId)}</div>)}
-        {["unknown", "partially-known"].includes(route.inputDisposition) && <div>Additional inputs not established</div>}
-        {route.costs.map((cost, index) => <div key={index}>Cost {cost.amount === null ? "not established" : cost.amount.toLocaleString()} · {itemName(cost.currencyId)}</div>)}
-        {route.costsDisposition === "unknown" && <div>Cost not established</div>}
-        {route.costsDisposition === "partially-known" && <div>Cost varies or is partly documented</div>}
+        {route.costs.map((cost, index) => cost.amount !== null ? <div key={index} className="text-right">Cost {cost.amount.toLocaleString()} · {itemName(cost.currencyId)}</div> : null)}
         {route.prerequisites.map((gate, index) => <div key={index}>Requires {gate.id.startsWith("items:") ? itemName(gate.id) : describeAcquisitionPrerequisite(gate.id)}{gate.minimum != null ? " · minimum " + gate.minimum.toLocaleString() : ""}</div>)}
-        {["unknown", "partially-known"].includes(route.prerequisitesDisposition) && <div>Additional requirements may be unverified</div>}
         {route.sourceId === VOID_SURPLUS_SOURCE && <VoidSurplusRewards />}
-        <details className="mt-2">
-            <summary className="cursor-pointer">Evidence</summary>
-            {route.evidence.map((e, index) => <div key={index}>
-                {e.source} · {e.dataset}{e.field ? " · " + e.field : ""} {e.sourceUrl && <a className="underline" href={e.sourceUrl} target="_blank" rel="noreferrer">Open source</a>}
-            </div>)}
-        </details>
+        {route.evidence.find((e) => e.sourceUrl)?.sourceUrl ? <a className="mt-2 inline-block underline" href={route.evidence.find((e) => e.sourceUrl)!.sourceUrl!} target="_blank" rel="noreferrer">Wiki</a> : null}
     </article>;
 }

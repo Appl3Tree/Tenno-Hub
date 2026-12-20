@@ -1,4 +1,3 @@
-import DashboardOnboardingCard from "../../components/DashboardOnboardingCard";
 import { WorkspaceAction, WorkspacePanel } from "../../components/workspace/WorkspaceChrome";
 import type { DashboardData } from "./useDashboardData";
 
@@ -6,7 +5,7 @@ function MasteryRing({ data }: { data: DashboardData }) {
     const radius = 37;
     const circumference = 2 * Math.PI * radius;
     const progress = Math.max(0, Math.min(100, data.progressPercent));
-    const dash = circumference * progress / 100;
+    const dash = (circumference * progress) / 100;
 
     return (
         <div className="relative grid h-24 w-24 shrink-0 place-items-center">
@@ -29,49 +28,184 @@ function MasteryRing({ data }: { data: DashboardData }) {
                 />
             </svg>
             <div className="text-center">
-                <div className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">MR</div>
-                <div className="text-xl font-bold tabular-nums text-[color:var(--wf-text-strong)]">{data.effectiveMr}</div>
+                <div className="text-[9px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">
+                    MR
+                </div>
+                <div className="text-xl font-bold tabular-nums text-[color:var(--wf-text-strong)]">
+                    {data.effectiveMr}
+                </div>
             </div>
         </div>
     );
 }
 
 export default function MissionFocus({ data }: { data: DashboardData }) {
-    const step = data.actionableSteps[0] ?? data.progressionSteps[0];
+    const actionableStep = data.actionableSteps[0];
+    const fallbackStep = actionableStep ?? data.progressionSteps[0];
     const headline = data.isNewPlayer
         ? "Ready the Orbiter for your first unlocks"
-        : step
-          ? `Next unlock: ${step.title}`
+        : fallbackStep
+          ? `Next unlock: ${fallbackStep.title}`
           : `${data.worldActivityCount} live activities in range`;
 
+    const topGoals = data.activeGoals.slice(0, 2);
+    const extraGoalsCount = Math.max(0, data.activeGoalCount - topGoals.length);
+    const showImportHint =
+        !data.hasImportedProfile &&
+        data.masterySummary.ownedUnmasteredCount === 0 &&
+        data.masterySummary.craftRightNowCount === 0;
+
     return (
-        <>
-            <WorkspacePanel className="flex flex-wrap items-center gap-5 p-5 sm:p-6" aria-labelledby="dashboard-page-title">
-                <MasteryRing data={data} />
-                <div className="min-w-0 flex-1">
-                    <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">Mission focus</div>
-                    <h1 id="dashboard-page-title" className="mt-1.5 text-2xl font-bold tracking-tight text-[color:var(--wf-text-strong)] sm:text-3xl">{headline}</h1>
-                    <p className="mt-1 text-sm text-[color:var(--wf-text-muted)]">
-                        {data.activeGoalCount > 0
-                            ? `${data.activeGoalCount} pinned goals · ${data.masterySummary.ownedUnmasteredCount} ready to level · ${data.masterySummary.craftRightNowCount} craftable`
-                            : data.hasImportedProfile
-                              ? `${data.masterySummary.ownedUnmasteredCount} owned unmastered · ${data.masterySummary.craftRightNowCount} craftable in foundry`
-                              : "Import your profile or pin a goal to sharpen your next step."}
-                    </p>
+        <WorkspacePanel
+            className="flex h-full min-w-0 flex-col justify-between gap-4 p-5 sm:p-6"
+            aria-labelledby="dashboard-page-title"
+        >
+                <div className="flex flex-wrap items-center gap-5">
+                    <MasteryRing data={data} />
+                    <div className="min-w-0 flex-1">
+                        <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">
+                            Mission focus
+                        </div>
+                        <h1
+                            id="dashboard-page-title"
+                            className="mt-1.5 text-2xl font-bold tracking-tight text-[color:var(--wf-text-strong)] sm:text-3xl"
+                        >
+                            {headline}
+                        </h1>
+                        <p className="mt-1 text-sm text-[color:var(--wf-text-muted)]">
+                            {data.activeGoalCount > 0
+                                ? `${data.activeGoalCount} pinned ${data.activeGoalCount === 1 ? "goal" : "goals"} · ${data.masterySummary.ownedUnmasteredCount} ready to level · ${data.masterySummary.craftRightNowCount} craftable`
+                                : data.hasImportedProfile
+                                  ? `${data.masterySummary.ownedUnmasteredCount} owned unmastered · ${data.masterySummary.craftRightNowCount} craftable in foundry`
+                                  : "Import your profile or pin a goal to sharpen your next step."}
+                        </p>
+                    </div>
+                    <div className="shrink-0">
+                        <WorkspaceAction
+                            variant="primary"
+                            onClick={() => data.navigateTo(fallbackStep ? "prereqs" : "mastery")}
+                        >
+                            {fallbackStep ? "Open Prerequisites" : "Open Mastery"}
+                        </WorkspaceAction>
+                    </div>
                 </div>
-                <div className="flex flex-wrap gap-2">
-                    <WorkspaceAction onClick={() => data.navigateTo(step ? "prereqs" : "mastery")}>
-                        {step ? "Open Prerequisites" : "Open Mastery"}
-                    </WorkspaceAction>
-                    <WorkspaceAction
-                        className="border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)]"
-                        onClick={() => data.navigateTo(step ? "prereqs" : "goals")}
+
+                <div className="grid gap-2.5 border-t border-[color:var(--wf-border-subtle)] pt-4 sm:grid-cols-3">
+                    {/* Slot 1: Active Goals */}
+                    <button
+                        type="button"
+                        onClick={() => data.navigateTo("goals")}
+                        className="flex min-w-0 flex-col justify-between rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-left transition-colors hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)]"
                     >
-                        {step ? "Review next step" : "Pin a goal"}
-                    </WorkspaceAction>
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">
+                                Active Goals
+                            </span>
+                            <span className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-1.5 py-px font-mono text-[10px] font-semibold tabular-nums text-[color:var(--wf-text-strong)]">
+                                {data.activeGoalCount}
+                            </span>
+                        </div>
+                        <div className="mt-2 space-y-1">
+                            {topGoals.length > 0 ? (
+                                <>
+                                    {topGoals.map((goal) => (
+                                        <div
+                                            key={goal.id}
+                                            className="flex items-center justify-between gap-2 text-xs"
+                                        >
+                                            <span className="truncate font-semibold text-[color:var(--wf-text-strong)]">
+                                                {goal.name}
+                                            </span>
+                                            {goal.targetQty > 1 ? (
+                                                <span className="shrink-0 font-mono text-[10px] tabular-nums text-[color:var(--wf-text-muted)]">
+                                                    {goal.ownedQty}/{goal.targetQty}
+                                                </span>
+                                            ) : null}
+                                        </div>
+                                    ))}
+                                    {extraGoalsCount > 0 ? (
+                                        <div className="text-[11px] font-medium text-[color:var(--wf-accent-text)]">
+                                            +{extraGoalsCount} more in Goals →
+                                        </div>
+                                    ) : null}
+                                </>
+                            ) : (
+                                <div className="text-xs text-[color:var(--wf-text-muted)]">
+                                    No goals pinned yet · <span className="font-semibold text-[color:var(--wf-accent-text)]">Pin one →</span>
+                                </div>
+                            )}
+                        </div>
+                    </button>
+
+                    {/* Slot 2: Next Unlock */}
+                    <div className="flex min-w-0 flex-col justify-between gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3">
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">
+                                Next Unlock
+                            </span>
+                            <button
+                                type="button"
+                                onClick={() => data.navigateTo("prereqs")}
+                                className="shrink-0 whitespace-nowrap text-[11px] font-semibold text-[color:var(--wf-accent-text)] hover:underline"
+                            >
+                                Plan →
+                            </button>
+                        </div>
+                        <div className="flex flex-wrap items-center justify-between gap-1.5">
+                            <div className="min-w-0">
+                                <div className="truncate text-xs font-semibold text-[color:var(--wf-text-strong)]">
+                                    {actionableStep
+                                        ? actionableStep.title
+                                        : fallbackStep
+                                          ? fallbackStep.title
+                                          : "All current unlocks complete"}
+                                </div>
+                                {!actionableStep && fallbackStep ? (
+                                    <div className="mt-0.5 text-[11px] text-[color:var(--wf-text-muted)]">
+                                        Blocked · check prerequisites
+                                    </div>
+                                ) : null}
+                            </div>
+                            {actionableStep ? (
+                                <button
+                                    type="button"
+                                    onClick={() => data.completePrereq(actionableStep.prereqId)}
+                                    className="shrink-0 whitespace-nowrap rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-0.5 text-[11px] font-semibold text-[color:var(--wf-accent-text)] transition-colors hover:bg-[color:var(--wf-selection)]"
+                                >
+                                    Mark Done
+                                </button>
+                            ) : null}
+                        </div>
+                    </div>
+
+                    {/* Slot 3: Mastery Ready */}
+                    <button
+                        type="button"
+                        onClick={() => data.navigateTo("mastery")}
+                        className="flex min-w-0 flex-col justify-between gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-left transition-colors hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)]"
+                    >
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">
+                                Mastery
+                            </span>
+                            <span className="shrink-0 whitespace-nowrap text-[11px] font-semibold text-[color:var(--wf-accent-text)]">
+                                Open →
+                            </span>
+                        </div>
+                        <div className="mt-2">
+                            {showImportHint ? (
+                                <div className="text-xs text-[color:var(--wf-text-muted)]">
+                                    Import profile for live counts
+                                </div>
+                            ) : (
+                                <div className="text-xs font-semibold text-[color:var(--wf-text-strong)]">
+                                    {data.masterySummary.ownedUnmasteredCount} to level ·{" "}
+                                    {data.masterySummary.craftRightNowCount} ready to craft
+                                </div>
+                            )}
+                        </div>
+                    </button>
                 </div>
-            </WorkspacePanel>
-            {data.isNewPlayer ? <DashboardOnboardingCard /> : null}
-        </>
+        </WorkspacePanel>
     );
 }

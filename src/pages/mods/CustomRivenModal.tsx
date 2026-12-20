@@ -14,6 +14,7 @@ import {
 } from "../../domain/rivens";
 import ALL_RAW from "../../data/_generated/weapons-lean.auto.json";
 import { makeRivenId, POLARITIES, polImg } from "./rivenModalHelpers";
+import { InfoHint } from "../../ui/components/InfoHint";
 
 function getSupplementalRivenWeapons() {
   const out = new Map<string, ReturnType<typeof getWeaponCatalog>[number]>();
@@ -348,8 +349,9 @@ function CustomRivenModalInner({
                 )}
               </div>
               {selectedWeapon && (
-                <div className="mt-1 text-[11px] text-[color:var(--wf-text-dim)]">
-                  Applies to weapon variants in the {selectedWeapon.name} family. Current Riven stat rolls use the shared {CURRENT_RIVEN_STAT_MULTIPLIER.toFixed(2)}× factor; older saved Rivens are normalized from their recorded legacy factor.
+                <div className="mt-1 flex items-center gap-2 text-[11px] text-[color:var(--wf-text-dim)]">
+                  Applies to all variants of {selectedWeapon.name}.
+                  <InfoHint label="Riven disposition details">Current Riven stat rolls use the weapon's current disposition. Older saved Rivens are normalized from their saved value.</InfoHint>
                 </div>
               )}
             </div>
@@ -360,7 +362,7 @@ function CustomRivenModalInner({
                   type="text"
                   value={effectiveName}
                   onChange={(e) => setCustomName(e.target.value)}
-                  placeholder={selectedWeapon ? generatedName || `${selectedWeapon.name} Crita-Visiata` : "Weapon Prefix-CoreSuffix"}
+                  placeholder={selectedWeapon ? generatedName || `${selectedWeapon.name} Crita-Visiata` : "Optional Riven name"}
                   className="w-full rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)]"
                 />
                 <button
@@ -372,8 +374,9 @@ function CustomRivenModalInner({
                   Generate
                 </button>
               </div>
-              <div className="mt-1 text-[11px] text-[color:var(--wf-text-dim)]">
-                Generated from the entered riven stats using the weapon prefix/core/suffix naming pattern.
+              <div className="mt-1 flex items-center gap-2 text-[11px] text-[color:var(--wf-text-dim)]">
+                <span>Name is optional.</span>
+                <InfoHint label="Riven name helper">Generate a name from the selected stats when you want one.</InfoHint>
               </div>
             </div>
           </div>
@@ -482,8 +485,9 @@ function CustomRivenModalInner({
                   </div>
                 ))}
               </div>
-              <div className="mt-2 text-[11px] text-[color:var(--wf-text-dim)]">
-                Enter faction stats as multipliers like <span className="font-mono text-[color:var(--wf-text)]">1.55</span> for <span className="font-mono text-[color:var(--wf-text)]">x1.55</span>. Other stats use their shown raw values like <span className="font-mono text-[color:var(--wf-text)]">120</span> for <span className="font-mono text-[color:var(--wf-text)]">+120%</span>.
+              <div className="mt-2 flex items-center gap-2 text-[11px] text-[color:var(--wf-text-dim)]">
+                <span>Enter the values shown in-game.</span>
+                <InfoHint label="Faction multiplier help">For faction stats, enter a multiplier such as 1.55 for ×1.55. Other stats use their displayed value.</InfoHint>
               </div>
               {stats.length < 4 && (
                 <button onClick={addStat} className="mt-2 text-[11px] text-blue-400 hover:text-blue-300">

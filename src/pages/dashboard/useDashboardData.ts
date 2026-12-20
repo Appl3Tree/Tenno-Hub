@@ -3,8 +3,10 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { getDailyAllowanceProgress, type DailyAllowanceProgress } from "../../domain/account/dailyAllowances";
+import { getCanonicalCatalogId } from "../../domain/catalog/catalogIdentity";
 import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
 import { getLoadedInventoryMeta, loadInventoryMeta } from "../../domain/catalog/inventoryMetaLoader";
+import { getOwnedCountForGoal } from "../../domain/goals/catalogGoals";
 import { buildLiveOpportunities, type LiveOpportunity } from "../../domain/logic/liveOpportunities";
 import { formatMasteryRankLabel } from "../../domain/logic/masteryEngine";
 import { computeMasteryPlannerSummary, type MasteryPlannerItem, type MasteryPlannerSummary } from "../../domain/logic/masteryPlanner";
@@ -46,7 +48,17 @@ export interface DashboardCircuitHighlight {
     hardChoices: string[];
 }
 
+export interface DashboardGoalSummary {
+    id: string;
+    catalogId: string;
+    name: string;
+    targetQty: number;
+    ownedQty: number;
+    remainingQty: number;
+}
+
 export interface DashboardData {
+    now: number;
     isNewPlayer: boolean;
     hasImportedProfile: boolean;
     masteryRankLabel: string;
@@ -61,6 +73,7 @@ export interface DashboardData {
     progressionSteps: ProgressionStep[];
     actionableSteps: ProgressionStep[];
     activeGoalCount: number;
+    activeGoals: DashboardGoalSummary[];
     goalIds: Set<string>;
     opportunities: LiveOpportunity[];
     worldActivityCount: number;
@@ -69,6 +82,7 @@ export interface DashboardData {
     worldLoading: boolean;
     worldRefreshing: boolean;
     worldError: string | null;
+    doneWorldStateActivityInstances: ReadonlyArray<string>;
     circuit: DashboardCircuitHighlight;
     baroStatus: BaroStatus;
     resets: {
@@ -107,6 +121,7 @@ const EMPTY_GOALS: never[] = [];
 const EMPTY_TASKS: never[] = [];
 const EMPTY_SYNDICATES: never[] = [];
 const EMPTY_COUNTS: Record<string, number> = {};
+const EMPTY_DONE_INSTANCES: string[] = [];
 
 export type BaroStatus = {
     present: boolean;
@@ -201,6 +216,8 @@ export function useDashboardData(): DashboardData {
             railjackIntrinsics: s.state.intrinsics?.railjack ?? EMPTY_INTRINSICS,
             mastery: s.state.mastery,
             accountObservations: s.state.accountObservations,
+            doneWorldStateActivityInstances:
+                s.state.worldState?.doneWorldStateActivityInstances ?? EMPTY_DONE_INSTANCES,
         })),
     );
 
@@ -248,14 +265,31 @@ export function useDashboardData(): DashboardData {
         [storeSlice.goals, storeSlice.inventory, storeSlice.mastery, storeSlice.masteryRank],
     );
 
+    const activeGoals = useMemo<DashboardGoalSummary[]>(() => {
+        return storeSlice.goals
+            .filter((goal) => goal && goal.isActive !== false && goal.catalogId)
+            .map((goal) => {
+                const canonicalId = getCanonicalCatalogId(goal.catalogId);
+                const record =
+                    FULL_CATALOG.recordsById[goal.catalogId as CatalogId] ??
+                    FULL_CATALOG.recordsById[canonicalId as CatalogId];
+                const fallbackName = goal.catalogId.split("/").pop() || "Unnamed Goal";
+                const targetQty = Math.max(1, Number(goal.qty) || 1);
+                const ownedQty = getOwnedCountForGoal(goal, storeSlice.inventory);
+                return {
+                    id: goal.id,
+                    catalogId: goal.catalogId,
+                    name: record?.displayName ?? fallbackName,
+                    targetQty,
+                    ownedQty,
+                    remainingQty: Math.max(0, targetQty - ownedQty),
+                };
+            });
+    }, [storeSlice.goals, storeSlice.inventory]);
+
     const goalIds = useMemo(
-        () =>
-            new Set(
-                storeSlice.goals
-                    .filter((goal) => goal.isActive !== false)
-                    .map((goal) => goal.catalogId),
-            ),
-        [storeSlice.goals],
+        () => new Set(activeGoals.map((goal) => goal.catalogId)),
+        [activeGoals],
     );
 
     const featuredItems = useMemo(() => {
@@ -394,8 +428,18 @@ export function useDashboardData(): DashboardData {
 
     const circuit = useMemo<DashboardCircuitHighlight>(() => {
         const groups = worldData?.duviriCycle?.choices ?? [];
-        const normal = groups.find((g) => g.categoryKey === "normal" || g.category === "normal")?.choices ?? [];
-        const hard = groups.find((g) => g.categoryKey === "hard" || g.category === "hard")?.choices ?? [];
+        const normal =
+            groups.find(
+                (g) =>
+                    g.category === "normal" ||
+                    g.categoryKey?.toLowerCase().includes("normal"),
+            )?.choices ?? [];
+        const hard =
+            groups.find(
+                (g) =>
+                    g.category === "hard" ||
+                    g.categoryKey?.toLowerCase().includes("hard"),
+            )?.choices ?? [];
         return {
             normalChoices: normal.slice(0, 3),
             hardChoices: hard.slice(0, 5),
@@ -503,6 +547,7 @@ export function useDashboardData(): DashboardData {
             : formatMasteryRankLabel(effectiveMr);
 
     return {
+        now,
         isNewPlayer,
         hasImportedProfile,
         masteryRankLabel,
@@ -516,7 +561,8 @@ export function useDashboardData(): DashboardData {
         isSampleMasteryPreview,
         progressionSteps,
         actionableSteps,
-        activeGoalCount: goalIds.size,
+        activeGoalCount: activeGoals.length,
+        activeGoals,
         goalIds,
         opportunities,
         worldActivityCount: activitySummary.total,
@@ -525,6 +571,7 @@ export function useDashboardData(): DashboardData {
         worldLoading: isLoading,
         worldRefreshing: isRefreshing,
         worldError: error,
+        doneWorldStateActivityInstances: storeSlice.doneWorldStateActivityInstances,
         circuit,
         baroStatus,
         resets,

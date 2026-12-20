@@ -233,7 +233,7 @@ export default function Goals() {
             .filter((g) => canShowFarmingCatalogItem(String(g.catalogId), completedPrereqs, spoilerProtection))
             .map((g) => {
                 const cid = String(g.catalogId) as CatalogId;
-                const name = FULL_CATALOG.recordsById[cid]?.displayName ?? cid;
+                const name = FULL_CATALOG.recordsById[cid]?.displayName ?? "Unknown item";
                 const qty = Math.max(1, safeInt(g.qty ?? 1, 1));
                 const have = getOwnedCountForCatalogId(cid, inventory);
                 const remaining = Math.max(0, qty - have);
@@ -294,7 +294,7 @@ export default function Goals() {
             const qty = Math.max(1, safeInt(g.qty ?? 1, 1));
 
             const rec = FULL_CATALOG.recordsById[cid];
-            const name = rec?.displayName ?? cid;
+            const name = rec?.displayName ?? "Unknown item";
 
             if (!map[cid]) {
                 map[cid] = { catalogId: cid, name, personalNeed: 0, requirementsNeed: 0 };
@@ -382,16 +382,16 @@ export default function Goals() {
                 <WorkspaceFilterBar>
                     <WorkspaceFilterGroup>
                         <PillButton label="Personal Goals" active={tab === "personal"} onClick={() => setTab("personal")} />
-                        <PillButton label="Requirements Goals" active={tab === "requirements"} onClick={() => setTab("requirements")} />
-                        <PillButton label="Total Goals" active={tab === "total"} onClick={() => setTab("total")} />
+                        <PillButton label="Syndicate sacrifices" active={tab === "requirements"} onClick={() => setTab("requirements")} />
+                        <PillButton label="Combined shopping list" active={tab === "total"} onClick={() => setTab("total")} />
                     </WorkspaceFilterGroup>
 
                     <WorkspaceFilterGroup>
                         <WorkspaceAction
                             className="rounded-lg border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)]/20 text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-surface-soft)]/40"
-                            onClick={() => setActivePage("inventory")}
+                            onClick={() => setActivePage("requirements")}
                         >
-                            Open Inventory (manage Personal Goals)
+                            Open Farming
                         </WorkspaceAction>
 
                         <WorkspaceAction
@@ -498,7 +498,7 @@ export default function Goals() {
 
             {tab === "requirements" && (
                 <Section
-                    title="Requirements Goals"
+                    title="Syndicate sacrifices"
                     subtitle={`${requirementsLines.length.toLocaleString()} item${requirementsLines.length !== 1 ? "s" : ""} needed · ${reqScope === "allRemaining" ? "All remaining ranks" : "Next rank only"}`}
                 >
                     {/* Scope toggle */}
@@ -548,7 +548,7 @@ export default function Goals() {
             )}
 
             {tab === "total" && (
-                    <Section title="Total Goals" subtitle="Personal and requirements combined by item.">
+                    <Section                     title="Combined shopping list" subtitle="Personal and requirements combined by item.">
                     {totalLines.length === 0 ? (
                         <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)]/30 p-3 text-sm text-[color:var(--wf-text-muted)]">
                             No goals to compile yet.

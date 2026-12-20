@@ -19,15 +19,11 @@ import { WorkspacePanel, WorkspaceSegmented, WorkspaceSegmentedButton } from "./
 import DailyAllowanceSummary from "./account/DailyAllowanceSummary";
 import {
     BUCKET_LABEL,
-    BUCKET_ORDER,
     COMPLETED_KEY,
     EMPTY_WORLD_STATE_ACTIVITY_INSTANCES,
     NETRACELLS_TASK_ID,
     RELAY_FACTION_IDS,
     TEMPORAL_ARCHIMEDEA_TASK_ID,
-    URG_BAR,
-    URG_BORDER_L,
-    URG_COUNTDOWN,
     type Bucket,
     type CalendarScale,
     type RCState,
@@ -41,7 +37,6 @@ import {
     buildCalendarTaskEvents,
     calendarRange,
     dynamicTaskInstanceKey,
-    fmtAbs,
     fmtMs,
     getBaroStatus,
     getCalendarTaskState,
@@ -50,7 +45,6 @@ import {
     getEligibleTasks,
     getNextResets,
     getRotationNextReset,
-    getTaskRenderState,
     isTemporalArchimedeaAutoBlocked,
     loadState,
     saveState,
@@ -63,6 +57,25 @@ import {
     CalendarAgenda,
     CalendarDetailModal,
 } from "./resetTracker/resetTrackerCalendar";
+
+type ScopeFilter = "all" | "daily" | "weekly" | "rotations";
+
+const LEFT_BOARD_BUCKETS: Bucket[] = ["primary_daily", "secondary_daily", "eight_hour"];
+const RIGHT_BOARD_BUCKETS: Bucket[] = ["weekly_monday", "rotation", "four_day", "conclave"];
+
+const SCOPE_OPTIONS: Array<{ id: ScopeFilter; label: string }> = [
+    { id: "all", label: "All" },
+    { id: "daily", label: "Daily" },
+    { id: "weekly", label: "Weekly" },
+    { id: "rotations", label: "Rotations" },
+];
+
+function bucketMatchesScope(bucket: Bucket, scope: ScopeFilter): boolean {
+    if (scope === "all") return true;
+    if (scope === "daily") return bucket === "primary_daily" || bucket === "secondary_daily" || bucket === "eight_hour";
+    if (scope === "weekly") return bucket === "weekly_monday" || bucket === "four_day" || bucket === "conclave";
+    return bucket === "rotation";
+}
 
 // ─── Main component ─────────────────────────────────────────────────────────────
 
@@ -77,7 +90,9 @@ export default function WarframeResetTracker() {
     const [now, setNow] = useState(() => new Date());
     const [showHelp, setHelp] = useState(false);
     const [showCustomize, setCustomize] = useState(false);
-    const [selected, setSel] = useState<Bucket>("primary_daily");
+    const [scope, setScope] = useState<ScopeFilter>("all");
+    const [hideCompleted, setHideCompleted] = useState(false);
+    const [showAllDetails, setShowAllDetails] = useState(false);
     const [layoutMode, setLayoutMode] = useState<TrackerLayoutMode>("tracker");
     const [calendarScale, setCalendarScale] = useState<CalendarScale>("week");
     const [calendarAnchor, setCalendarAnchor] = useState(() => new Date());
@@ -141,7 +156,7 @@ export default function WarframeResetTracker() {
                 ? prev.completedWeeklyMondayTaskIds.filter((id) => id !== "archon_hunt")
                 : prev.completedWeeklyMondayTaskIds,
             completedRotationTaskInstanceKeys: Object.fromEntries(
-                Object.entries(prev.completedRotationTaskInstanceKeys).filter(                ([id]) => id !== "arbitration" || !migratedIds.has("arbitration"))
+                Object.entries(prev.completedRotationTaskInstanceKeys).filter(([id]) => id !== "arbitration" || !migratedIds.has("arbitration"))
             ),
         })));
     }, [wsData, now, rc, setWorldStateActivityInstanceDone]);
@@ -257,29 +272,52 @@ export default function WarframeResetTracker() {
     const tierFor = useCallback((b: Bucket) => urgTier(msFor(b), b), [msFor]);
 
     const conclaveTotalTasks = conclaveDaily.length + conclaveWeekly.length;
-    const conclaveTotalDone = getCompletedTaskCount(conclaveDaily, completedIds.conclave_daily, 0)
-        + getCompletedTaskCount(conclaveWeekly, completedIds.conclave_weekly, 0);
 
-    const eligibleByBucket = useMemo(() => ({
-        primary_daily: eligibleTasks.filter((t) => t.bucket === "primary_daily"),
-        eight_hour: eligibleTasks.filter((t) => t.bucket === "eight_hour"),
-        secondary_daily: eligibleTasks.filter((t) => t.bucket === "secondary_daily"),
-        weekly_monday: eligibleTasks.filter((t) => t.bucket === "weekly_monday"),
-        four_day: eligibleTasks.filter((t) => t.bucket === "four_day"),
-        rotation: eligibleTasks.filter((t) => t.bucket === "rotation"),
-        conclave: eligibleTasks.filter((t) => t.bucket === "conclave"),
-    }), [eligibleTasks]);
+    const isBucketVisibleInBoard = useCallback((b: Bucket): boolean => {
+        if (b === "conclave") return conclaveTotalTasks > 0;
+        return byBucket(b).length > 0;
+    }, [byBucket, conclaveTotalTasks]);
 
-    const isBucketFullyHidden = useCallback((b: Bucket): boolean => {
-        const eligible = eligibleByBucket[b];
-        if (eligible.length === 0) return false;
-        return eligible.every((t) => rc.hiddenTaskIds.includes(t.id));
-    }, [eligibleByBucket, rc.hiddenTaskIds]);
+    const boardColumns = useMemo(() => {
+        const visibleInScope = [...LEFT_BOARD_BUCKETS, ...RIGHT_BOARD_BUCKETS].filter(
+            (b) => bucketMatchesScope(b, scope) && isBucketVisibleInBoard(b)
+        );
+        if (scope === "all") {
+            return {
+                left: LEFT_BOARD_BUCKETS.filter((b) => isBucketVisibleInBoard(b)),
+                right: RIGHT_BOARD_BUCKETS.filter((b) => isBucketVisibleInBoard(b)),
+            };
+        }
+        if (visibleInScope.length <= 1) {
+            return { left: visibleInScope, right: [] as Bucket[] };
+        }
+        // When filtering to Daily or Weekly, place the main window on the left and companion windows on the right
+        return {
+            left: [visibleInScope[0]],
+            right: visibleInScope.slice(1),
+        };
+    }, [scope, isBucketVisibleInBoard]);
 
-    const visibleBuckets = useMemo(
-        () => BUCKET_ORDER.filter((b) => !isBucketFullyHidden(b)),
-        [isBucketFullyHidden]
-    );
+    const scopedStats = useMemo(() => {
+        let total = 0;
+        let completed = 0;
+        let expandable = 0;
+        for (const task of visibleTasks) {
+            if (!bucketMatchesScope(task.bucket, scope)) continue;
+            total += 1;
+            if (wsExpandableHints[task.id]) expandable += 1;
+            if (task.bucket === "rotation") {
+                if (rotationCompletedIds.includes(task.id)) completed += 1;
+            } else if (task.bucket === "conclave") {
+                const subDone = task.conclaveSub === "conclave_daily" ? completedIds.conclave_daily : completedIds.conclave_weekly;
+                if (subDone.includes(task.id)) completed += 1;
+            } else if (getCompletedTaskCount([task], completedIds[task.bucket], rc.netracellRuns) > 0) {
+                completed += 1;
+            }
+        }
+        return { total, completed, expandable };
+    }, [visibleTasks, scope, wsExpandableHints, rotationCompletedIds, completedIds, rc.netracellRuns]);
+
     const calendarWindow = useMemo(
         () => calendarRange(calendarAnchor, calendarScale),
         [calendarAnchor, calendarScale]
@@ -292,12 +330,6 @@ export default function WarframeResetTracker() {
         () => selectedCalendarEventId ? (calendarEvents.find((event) => event.id === selectedCalendarEventId) ?? null) : null,
         [calendarEvents, selectedCalendarEventId]
     );
-
-    const effectiveSelectedBucket = visibleBuckets.includes(selected)
-        ? selected
-        : (visibleBuckets[0] ?? "primary_daily");
-
-
 
     const toggleStandard = useCallback((id: string, ck: keyof RCState) => {
         setRc((prev) => {
@@ -437,6 +469,7 @@ export default function WarframeResetTracker() {
             if (key) setWorldStateActivityInstanceDone(key, false);
         }
     }, [wsData, now, setWorldStateActivityInstanceDone]);
+
     const clearWeeklyMonday = useCallback(() => {
         setRc((p) => ({
             ...p,
@@ -448,6 +481,7 @@ export default function WarframeResetTracker() {
             if (key) setWorldStateActivityInstanceDone(key, false);
         }
     }, [wsData, now, setWorldStateActivityInstanceDone]);
+
     const clearRotation = useCallback(() => {
         setRc((p) => ({ ...p, completedRotationTaskInstanceKeys: {} }));
         if (wsData?.arbitration && isWorldStateEntryActive(wsData.arbitration, now.getTime())) {
@@ -455,6 +489,14 @@ export default function WarframeResetTracker() {
             if (key) setWorldStateActivityInstanceDone(key, false);
         }
     }, [wsData, now, setWorldStateActivityInstanceDone]);
+
+    const clearConclaveAll = useCallback(() => {
+        setRc((p) => ({
+            ...p,
+            completedConclaveDailyTaskIds: [],
+            completedConclaveWeeklyTaskIds: [],
+        }));
+    }, []);
 
     const setMode = useCallback((m: TimeMode) => setRc((p) => ({ ...p, timeMode: m })), []);
     const toggleHidden = useCallback((id: string) => {
@@ -488,16 +530,75 @@ export default function WarframeResetTracker() {
         toggle(task.id, task.bucket);
     }, [toggle, toggleStandard]);
 
+    const renderBucketCard = (b: Bucket) => {
+        if (b === "conclave") {
+            return (
+                <ConclavePanel
+                    key={b}
+                    dailyTasks={conclaveDaily}
+                    weeklyTasks={conclaveWeekly}
+                    completedDailyIds={completedIds.conclave_daily}
+                    completedWeeklyIds={completedIds.conclave_weekly}
+                    tier={tierFor("conclave")}
+                    nextDailyReset={nextResets.conclave_daily}
+                    nextWeeklyReset={nextResets.conclave_weekly}
+                    msRemaining={msFor("conclave")}
+                    timeMode={rc.timeMode}
+                    onToggleDaily={(id) => toggleStandard(id, "completedConclaveDailyTaskIds")}
+                    onToggleWeekly={(id) => toggleStandard(id, "completedConclaveWeeklyTaskIds")}
+                    onClearDaily={() => clearBucket("completedConclaveDailyTaskIds")}
+                    onClearWeekly={() => clearBucket("completedConclaveWeeklyTaskIds")}
+                    onClearAll={clearConclaveAll}
+                    inlineHints={wsInlineHints}
+                    expandableHints={wsExpandableHints}
+                    hideCompleted={hideCompleted}
+                    showAllDetails={showAllDetails}
+                />
+            );
+        }
+
+        return (
+            <TaskPanel
+                key={b}
+                bucket={b}
+                title={b === "secondary_daily" ? "Morning / Sortie Reset" : BUCKET_LABEL[b]}
+                tasks={byBucket(b)}
+                completedIds={b === "rotation" ? rotationCompletedIds : completedIds[b]}
+                tier={tierFor(b)}
+                nextReset={b === "rotation" ? rotationNextReset : nextResets[b]}
+                msRemaining={msFor(b)}
+                onToggle={(id) => toggle(id, b)}
+                onClear={() =>
+                    b === "weekly_monday"
+                        ? clearWeeklyMonday()
+                        : b === "rotation"
+                            ? clearRotation()
+                            : clearBucket(COMPLETED_KEY[b]!)
+                }
+                timeMode={rc.timeMode}
+                worldState={wsData}
+                now={now}
+                netracellRuns={b === "weekly_monday" ? rc.netracellRuns : undefined}
+                onNetracellChange={b === "weekly_monday" ? (n) => setRc((p) => ({ ...p, netracellRuns: n })) : undefined}
+                inlineHints={wsInlineHints}
+                expandableHints={wsExpandableHints}
+                hideCompleted={hideCompleted}
+                showAllDetails={showAllDetails}
+            />
+        );
+    };
+
+    const hasAnyBoardBuckets = boardColumns.left.length > 0 || boardColumns.right.length > 0;
+
     return (
-        <WorkspacePanel className="flex flex-col gap-4 p-4">
+        <WorkspacePanel className="flex flex-col gap-3.5 p-4">
             <DailyAllowanceSummary />
+
             <div className="flex min-w-0 flex-col gap-3 md:flex-row md:items-start md:justify-between">
                 <div className="min-w-0 flex-1">
-                    <div className="text-lg font-semibold">Reset Tracker</div>
-                    <div className="text-sm text-[color:var(--wf-text-muted)] mt-1">
-                        {layoutMode === "tracker"
-                            ? "Click a timer to view its tasks · completed tasks sink to bottom · auto-clears on rollover"
-                            : "A planning view for daily, weekly, monthly, and live rotations with a persistent now-line for what is ending soon."}
+                    <div className="text-lg font-semibold text-[color:var(--wf-text-strong)]">Reset Tracker</div>
+                    <div className="mt-0.5 text-sm text-[color:var(--wf-text-muted)]">
+                        Track daily, weekly, and live rotation resets across every active window.
                     </div>
                 </div>
                 <div className="flex max-w-full flex-wrap items-center gap-2">
@@ -506,7 +607,14 @@ export default function WarframeResetTracker() {
                         <WorkspaceSegmentedButton active={layoutMode === "calendar"} onClick={() => setLayoutMode("calendar")} className="px-3 py-1.5 font-medium">Calendar</WorkspaceSegmentedButton>
                     </WorkspaceSegmented>
                     <button
-                        className={["shrink-0 whitespace-nowrap text-xs font-medium border rounded px-3 py-1.5 transition-colors", showCustomize ? "bg-slate-700 border-slate-600 text-[color:var(--wf-text-strong)]" : "border-slate-700 text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text)] hover:border-slate-500"].join(" ")}
+                        type="button"
+                        aria-expanded={showCustomize}
+                        className={[
+                            "shrink-0 whitespace-nowrap rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors",
+                            showCustomize
+                                ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)]",
+                        ].join(" ")}
                         onClick={() => {
                             setCustomize((v) => !v);
                             setHelp(false);
@@ -514,19 +622,27 @@ export default function WarframeResetTracker() {
                     >
                         Customize
                         {rc.hiddenTaskIds.length > 0 && (
-                            <span className="ml-1.5 rounded-full bg-slate-600 px-1.5 py-0.5 text-[10px] text-[color:var(--wf-text)]">
+                            <span className="ml-1.5 rounded-full bg-[color:var(--wf-surface-strong)] px-1.5 py-0.5 text-[10px] text-[color:var(--wf-text)] tabular-nums">
                                 {rc.hiddenTaskIds.length} hidden
                             </span>
                         )}
                     </button>
                     <button
-                        className={["h-9 w-9 shrink-0 rounded-full border text-xs flex items-center justify-center transition-colors", showHelp ? "bg-slate-700 border-slate-600 text-[color:var(--wf-text-strong)]" : "border-slate-700 text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text)] hover:border-slate-500"].join(" ")}
+                        type="button"
+                        aria-expanded={showHelp}
+                        aria-label="How timers work"
+                        className={[
+                            "shrink-0 whitespace-nowrap rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors",
+                            showHelp
+                                ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)]",
+                        ].join(" ")}
                         onClick={() => {
                             setHelp((v) => !v);
                             setCustomize(false);
                         }}
                     >
-                        ?
+                        How timers work
                     </button>
                     <WorkspaceSegmented className="max-w-full text-xs">
                         <WorkspaceSegmentedButton active={rc.timeMode === "utc"} onClick={() => setMode("utc")} className="px-3 py-1.5 font-medium">UTC</WorkspaceSegmentedButton>
@@ -536,26 +652,26 @@ export default function WarframeResetTracker() {
             </div>
 
             {baro.present && (
-                <div className="rounded-xl border border-amber-600/60 bg-amber-950/30 px-4 py-3 flex items-center justify-between gap-4">
-                    <div className="flex items-center gap-3 min-w-0">
-                        <span className="relative flex-shrink-0 flex h-3 w-3">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
-                            <span className="relative inline-flex rounded-full h-3 w-3 bg-amber-500" />
+                <div className="flex items-center justify-between gap-4 rounded-xl border border-[color:var(--wf-warning)]/50 bg-[color:var(--wf-warning-soft)] px-4 py-2.5">
+                    <div className="flex min-w-0 items-center gap-3">
+                        <span className="relative flex h-3 w-3 flex-shrink-0">
+                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75" />
+                            <span className="relative inline-flex h-3 w-3 rounded-full bg-amber-500" />
                         </span>
                         <div className="min-w-0">
-                            <div className="text-sm font-semibold text-amber-300">
+                            <div className="text-sm font-semibold text-[color:var(--wf-warning)]">
                                 {baro.source === "api"
                                     ? `Baro Ki'Teer — ${baro.location || "at a Relay"}`
                                     : "Predicted Baro Ki'Teer visit"}
                             </div>
-                            <div className="text-xs text-amber-500/80 mt-0.5">
+                            <div className="mt-0.5 text-xs text-[color:var(--wf-text-muted)]">
                                 {baro.source === "api" ? "Live World State schedule" : baro.detail}
                             </div>
                         </div>
                     </div>
-                    <div className="text-right shrink-0">
-                        <div className="text-xs text-amber-500/70 uppercase tracking-wider font-medium">Leaves in</div>
-                        <div className="text-lg font-semibold tabular-nums text-amber-300 leading-tight">
+                    <div className="shrink-0 text-right">
+                        <div className="text-[10px] font-medium uppercase tracking-wider text-[color:var(--wf-text-muted)]">Leaves in</div>
+                        <div className="text-base font-semibold leading-tight text-[color:var(--wf-warning)] tabular-nums">
                             {baro.timeLeftMs == null ? "Time unavailable" : fmtMs(baro.timeLeftMs)}
                         </div>
                     </div>
@@ -563,23 +679,21 @@ export default function WarframeResetTracker() {
             )}
 
             {!anyPledged && (
-                <div className="rounded-xl border border-slate-700 bg-slate-900/30 px-4 py-2.5 text-xs text-[color:var(--wf-text-muted)]">
-                    <span className="text-[color:var(--wf-text)] font-medium">Tip:</span>{" "}
+                <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-2 text-xs text-[color:var(--wf-text-muted)]">
+                    <span className="font-medium text-[color:var(--wf-text)]">Tip:</span>{" "}
                     All 6 relay faction standing tasks are shown because no pledge is set.
                     Mark your pledged faction(s) on the <span className="text-[color:var(--wf-text)]">Syndicates</span> page to show only those here.
                 </div>
             )}
 
             {showHelp && (
-                <div className="rounded-xl border border-slate-700 bg-slate-900/40 px-4 py-3 text-sm text-[color:var(--wf-text-muted)] leading-relaxed">
-                    Each bucket auto-clears when its window rolls over. Countdown colors shift from{" "}
-                    <span className="text-emerald-400 font-medium">green</span> →{" "}
-                    <span className="text-amber-400 font-medium">amber</span> →{" "}
-                    <span className="text-red-400 font-medium">red</span>{" "}
-                    as the reset approaches (35% and 10% thresholds). The 8-hour bucket rotates at 00:00, 08:00, and 16:00 UTC.
-                    Conclave runs its own daily reset at 16:00 UTC and a weekly reset every Friday. The Rotations bucket follows live world-state expiries for things like Arbitration, Kuva, Baro, and Varzia. Relay faction standing filters to your pledged faction(s).
-                    Use <strong className="text-[color:var(--wf-text)]">Customize</strong> to permanently hide tasks — if you hide
-                    every task in a bucket, that timer card is suppressed entirely.
+                <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3 text-sm leading-relaxed text-[color:var(--wf-text-muted)]">
+                    <ul className="list-disc space-y-1 pl-4">
+                        <li>Each timer clears when its reset window rolls over.</li>
+                        <li>Daily, weekly, eight-hour, and four-day windows use UTC or local time above.</li>
+                        <li>Rotations follow live expiries for Arbitration, Kuva, Baro, and Varzia.</li>
+                        <li>Use <strong className="text-[color:var(--wf-text-strong)]">Customize</strong> to choose which tasks to show.</li>
+                    </ul>
                 </div>
             )}
 
@@ -596,105 +710,120 @@ export default function WarframeResetTracker() {
 
             {layoutMode === "tracker" ? (
                 <>
-                    <div className={`grid gap-3 ${visibleBuckets.length >= 4 ? "grid-cols-2 lg:grid-cols-4" : visibleBuckets.length === 3 ? "grid-cols-2 lg:grid-cols-3" : visibleBuckets.length === 2 ? "grid-cols-2" : "grid-cols-1"}`}>
-                        {visibleBuckets.map((b) => {
-                            const isConclave = b === "conclave";
-                            const isRotation = b === "rotation";
-                            const bucketTasks = isConclave ? [] : byBucket(b as Exclude<Bucket, "conclave">);
-                            const tasks = isConclave ? conclaveTotalTasks : bucketTasks.length;
-                            const done = isConclave
-                                ? conclaveTotalDone
-                                : getCompletedTaskCount(bucketTasks, (isRotation ? rotationCompletedIds : completedIds[b as Exclude<Bucket, "conclave">]) as string[], rc.netracellRuns);
-                            const pct = tasks > 0 ? Math.round((done / tasks) * 100) : 0;
-                            const ms = msFor(b);
-                            const tier = tierFor(b);
-                            const allDone = tasks > 0 && done === tasks;
+                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-2">
+                        <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Reset scope filter">
+                            {SCOPE_OPTIONS.map((opt) => {
+                                const active = scope === opt.id;
+                                return (
+                                    <button
+                                        key={opt.id}
+                                        type="button"
+                                        aria-pressed={active}
+                                        onClick={() => setScope(opt.id)}
+                                        className={[
+                                            "rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors",
+                                            active
+                                                ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                                                : "border-transparent text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]",
+                                        ].join(" ")}
+                                    >
+                                        {opt.label}
+                                    </button>
+                                );
+                            })}
+                        </div>
 
-                            const pendingTasks = isConclave
-                                ? [
-                                    ...conclaveDaily.filter((t) => getTaskRenderState(t, completedIds.conclave_daily, 0) === "pending"),
-                                    ...conclaveWeekly.filter((t) => getTaskRenderState(t, completedIds.conclave_weekly, 0) === "pending"),
-                                ]
-                                : bucketTasks.filter((t) => getTaskRenderState(t, (isRotation ? rotationCompletedIds : completedIds[b as Exclude<Bucket, "conclave">]) as string[], rc.netracellRuns) === "pending");
+                        <div className="flex flex-wrap items-center gap-2">
+                            <button
+                                type="button"
+                                aria-pressed={hideCompleted}
+                                onClick={() => setHideCompleted((v) => !v)}
+                                className={[
+                                    "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors",
+                                    hideCompleted
+                                        ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                                        : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text-muted)] hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)]",
+                                ].join(" ")}
+                            >
+                                <span>Hide completed</span>
+                                {scopedStats.completed > 0 && (
+                                    <span
+                                        className={[
+                                            "rounded-full px-1.5 py-px text-[10px] font-semibold tabular-nums",
+                                            hideCompleted
+                                                ? "bg-[color:var(--wf-surface-strong)] text-[color:var(--wf-selection-text)]"
+                                                : "bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-dim)]",
+                                        ].join(" ")}
+                                    >
+                                        {scopedStats.completed}
+                                    </span>
+                                )}
+                            </button>
 
-                            return (
-                                <button
-                                    key={b}
-                                    onClick={() => setSel(b)}
-                                    className={["rounded-xl border-l-[3px] p-3 text-left transition-all", URG_BORDER_L[tier], effectiveSelectedBucket === b ? "border border-slate-600 bg-slate-900" : "border border-slate-800 bg-slate-950/40 hover:border-slate-700 hover:bg-slate-900/60"].join(" ")}
+                            <button
+                                type="button"
+                                aria-pressed={showAllDetails}
+                                disabled={scopedStats.expandable === 0}
+                                onClick={() => setShowAllDetails((v) => !v)}
+                                title={scopedStats.expandable === 0 ? "No live expandable details in current view" : showAllDetails ? "Collapse all live task details" : "Expand all live task details"}
+                                className={[
+                                    "inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors",
+                                    showAllDetails
+                                        ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                                        : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text-muted)] hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)]",
+                                    scopedStats.expandable === 0 ? "cursor-not-allowed opacity-45" : "",
+                                ].join(" ")}
+                            >
+                                <span>Details</span>
+                                <svg
+                                    className={`h-3 w-3 transition-transform duration-150 ${showAllDetails ? "rotate-180" : ""}`}
+                                    viewBox="0 0 24 24"
+                                    fill="none"
                                 >
-                                    <div className="text-[10px] font-semibold uppercase tracking-widest text-[color:var(--wf-text-dim)]">
-                                        {BUCKET_LABEL[b]}
-                                    </div>
-                                    <div className={`text-xl font-semibold mt-1.5 tabular-nums ${URG_COUNTDOWN[tier]}`}>
-                                        {fmtMs(ms)}
-                                    </div>
-                                    <div className="text-[11px] text-[color:var(--wf-text-dim)] mt-0.5">
-                                        {isConclave ? `Next daily ${fmtAbs(nextResets.conclave_daily, rc.timeMode)}` : isRotation ? fmtAbs(rotationNextReset, rc.timeMode) : fmtAbs(nextResets[b], rc.timeMode)}
-                                    </div>
-                                    <div className="flex items-center gap-2 mt-2">
-                                        <div className="flex-1 h-1 rounded-full bg-slate-800 overflow-hidden">
-                                            <div className={`h-full rounded-full transition-all ${URG_BAR[tier]}`} style={{ width: `${pct}%` }} />
-                                        </div>
-                                        <span className={`text-[11px] tabular-nums ${allDone ? "text-emerald-400" : "text-[color:var(--wf-text-dim)]"}`}>
-                                            {done}/{tasks}
-                                        </span>
-                                    </div>
-                                    {allDone ? (
-                                        <div className="text-[10px] text-emerald-600 mt-1.5 leading-tight">All done</div>
-                                    ) : pendingTasks.length > 0 && (
-                                        <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-1.5 leading-tight truncate">
-                                            {pendingTasks.slice(0, 2).map((t) => t.label).join(" · ")}
-                                            {pendingTasks.length > 2 && <span> +{pendingTasks.length - 2}</span>}
-                                        </div>
-                                    )}
-                                </button>
-                            );
-                        })}
+                                    <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                </svg>
+                            </button>
+                        </div>
                     </div>
 
-                    {effectiveSelectedBucket === "conclave" ? (
-                        <ConclavePanel
-                            dailyTasks={conclaveDaily}
-                            weeklyTasks={conclaveWeekly}
-                            completedDailyIds={completedIds.conclave_daily}
-                            completedWeeklyIds={completedIds.conclave_weekly}
-                            tier={tierFor("conclave")}
-                            nextDailyReset={nextResets.conclave_daily}
-                            nextWeeklyReset={nextResets.conclave_weekly}
-                            timeMode={rc.timeMode}
-                            onToggleDaily={(id) => toggleStandard(id, "completedConclaveDailyTaskIds")}
-                            onToggleWeekly={(id) => toggleStandard(id, "completedConclaveWeeklyTaskIds")}
-                            onClearDaily={() => clearBucket("completedConclaveDailyTaskIds")}
-                            onClearWeekly={() => clearBucket("completedConclaveWeeklyTaskIds")}
-                            inlineHints={wsInlineHints}
-                            expandableHints={wsExpandableHints}
-                        />
+                    {!hasAnyBoardBuckets ? (
+                        <div className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-8 text-center">
+                            <div className="text-sm font-medium text-[color:var(--wf-text)]">No reset tasks visible in this view</div>
+                            <div className="text-xs text-[color:var(--wf-text-muted)]">
+                                Switch scope or show hidden tasks from Customize.
+                            </div>
+                            {rc.hiddenTaskIds.length > 0 && (
+                                <button
+                                    type="button"
+                                    onClick={showAll}
+                                    className="mt-1 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-1.5 text-xs font-medium text-[color:var(--wf-text)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)]"
+                                >
+                                    Show all hidden tasks
+                                </button>
+                            )}
+                        </div>
+                    ) : boardColumns.right.length > 0 ? (
+                        <div className="grid grid-cols-1 items-start gap-3.5 xl:grid-cols-2">
+                            <div className="flex min-w-0 flex-col gap-3.5">
+                                {boardColumns.left.map(renderBucketCard)}
+                            </div>
+                            <div className="flex min-w-0 flex-col gap-3.5">
+                                {boardColumns.right.map(renderBucketCard)}
+                            </div>
+                        </div>
                     ) : (
-                        <TaskPanel
-                            bucket={effectiveSelectedBucket}
-                            tasks={byBucket(effectiveSelectedBucket as Exclude<Bucket, "conclave">)}
-                            completedIds={(effectiveSelectedBucket === "rotation" ? rotationCompletedIds : completedIds[effectiveSelectedBucket as Exclude<Bucket, "conclave">]) as string[]}
-                            tier={tierFor(effectiveSelectedBucket)}
-                            onToggle={(id) => toggle(id, effectiveSelectedBucket)}
-                            onClear={() => effectiveSelectedBucket === "weekly_monday" ? clearWeeklyMonday() : effectiveSelectedBucket === "rotation" ? clearRotation() : clearBucket(COMPLETED_KEY[effectiveSelectedBucket as Exclude<Bucket, "conclave" | "rotation">]!)}
-                            timeMode={rc.timeMode}
-                            worldState={wsData}
-                            now={now}
-                            netracellRuns={rc.netracellRuns}
-                            onNetracellChange={(n) => setRc((p) => ({ ...p, netracellRuns: n }))}
-                            inlineHints={wsInlineHints}
-                            expandableHints={wsExpandableHints}
-                        />
+                        <div className="grid grid-cols-1 items-start gap-3.5">
+                            {boardColumns.left.map(renderBucketCard)}
+                        </div>
                     )}
                 </>
             ) : (
                 <div className="space-y-4">
-                    <div className="rounded-[30px] border border-slate-800 bg-[radial-gradient(circle_at_top_left,rgba(251,191,36,0.09),transparent_34%),linear-gradient(180deg,rgba(2,6,23,0.98),rgba(15,23,42,0.95))] p-4">
-                        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-800/80 pb-4">
+                    <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] p-4">
+                        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[color:var(--wf-border-subtle)] pb-4">
                             <div>
                                 <div className="text-[11px] uppercase tracking-[0.24em] text-[color:var(--wf-text-dim)]">Operations Calendar</div>
-                                <div className="mt-2 text-3xl font-semibold text-[color:var(--wf-text-strong)]">{calendarWindow.label}</div>
+                                <div className="mt-2 text-2xl font-semibold text-[color:var(--wf-text-strong)] sm:text-3xl">{calendarWindow.label}</div>
                                 <div className="mt-1 max-w-2xl text-sm text-[color:var(--wf-text-muted)]">
                                     Plotted availability windows across the selected time range, with the live time marker showing what is active now and what expires next.
                                 </div>
@@ -705,21 +834,24 @@ export default function WarframeResetTracker() {
                                     <WorkspaceSegmentedButton active={calendarScale === "week"} onClick={() => setCalendarScale("week")} className="px-3 py-1.5 font-medium">Week</WorkspaceSegmentedButton>
                                     <WorkspaceSegmentedButton active={calendarScale === "month"} onClick={() => setCalendarScale("month")} className="px-3 py-1.5 font-medium">Month</WorkspaceSegmentedButton>
                                 </WorkspaceSegmented>
-                                <div className="flex items-center gap-1 rounded-full border border-slate-700 bg-slate-950/30 p-1">
+                                <div className="flex items-center gap-1 rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-1">
                                     <button
-                                        className="rounded-full px-3 py-1.5 text-xs text-[color:var(--wf-text)] transition-colors hover:bg-slate-800 hover:text-[color:var(--wf-text-strong)]"
+                                        type="button"
+                                        className="rounded-full px-3 py-1.5 text-xs text-[color:var(--wf-text)] transition-colors hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]"
                                         onClick={() => moveCalendarAnchor(-1)}
                                     >
                                         Prev
                                     </button>
                                     <button
-                                        className="rounded-full bg-amber-400/10 px-3 py-1.5 text-xs font-medium text-amber-300 transition-colors hover:bg-amber-400/20"
+                                        type="button"
+                                        className="rounded-full bg-[color:var(--wf-warning-soft)] px-3 py-1.5 text-xs font-medium text-[color:var(--wf-warning)] transition-colors hover:opacity-90"
                                         onClick={() => setCalendarAnchor(new Date())}
                                     >
                                         Today
                                     </button>
                                     <button
-                                        className="rounded-full px-3 py-1.5 text-xs text-[color:var(--wf-text)] transition-colors hover:bg-slate-800 hover:text-[color:var(--wf-text-strong)]"
+                                        type="button"
+                                        className="rounded-full px-3 py-1.5 text-xs text-[color:var(--wf-text)] transition-colors hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]"
                                         onClick={() => moveCalendarAnchor(1)}
                                     >
                                         Next
@@ -727,7 +859,7 @@ export default function WarframeResetTracker() {
                                 </div>
                             </div>
                         </div>
-                        <div className="mt-4 rounded-[28px] bg-slate-950/20 p-1">
+                        <div className="mt-4 rounded-2xl bg-[color:var(--wf-surface-soft)] p-1">
                             <CalendarAgenda
                                 events={calendarEvents}
                                 scale={calendarScale}

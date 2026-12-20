@@ -53,6 +53,7 @@ import { getHighestOwnedArcaneRankWithFallback, hasOwnedArcane } from "../../dom
 import { getModRankInventorySnapshot } from "../../domain/logic/modInventory";
 import type { SavedBuild, SavedBuildPlannerConfig, SavedBuildTargetConfig } from "../../domain/models/userState";
 import { WorkspaceAction, WorkspaceSegmented, WorkspaceSegmentedButton } from "../../components/workspace/WorkspaceChrome";
+import { InfoHint } from "../../ui/components/InfoHint";
 import { getMissingModsGoalEntries } from "./modBuilderMissingModsGoal";
 import { OptimizerResultCache, OptimizerWorkerPool } from "../../workers/optimizerWorkerPool";
 import {
@@ -515,6 +516,29 @@ export function ModBuilderController() {
     const [shareFeedback, setShareFeedback] = useState<string | null>(null);
     const [missingAddedNotice, setMissingAddedNotice] = useState<number | null>(null);
     const [showImportCode, setShowImportCode] = useState(false);
+    const [showShareMenu, setShowShareMenu] = useState(false);
+    const shareMenuRef = useRef<HTMLDivElement | null>(null);
+    useEffect(() => {
+        if (!showShareMenu) return;
+        const onPointerDown = (event: PointerEvent) => {
+            if (!shareMenuRef.current?.contains(event.target as Node)) {
+                setShowShareMenu(false);
+                setShowImportCode(false);
+            }
+        };
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === "Escape") {
+                setShowShareMenu(false);
+                setShowImportCode(false);
+            }
+        };
+        document.addEventListener("pointerdown", onPointerDown);
+        document.addEventListener("keydown", onKeyDown);
+        return () => {
+            document.removeEventListener("pointerdown", onPointerDown);
+            document.removeEventListener("keydown", onKeyDown);
+        };
+    }, [showShareMenu]);
     const [importCode, setImportCode] = useState("");
     const [sharedBuild, setSharedBuild] = useState<SharedBuildPayloadV1 | null>(null);
     const [pendingSharedBuild, setPendingSharedBuild] = useState<SharedBuildPayloadV1 | null>(null);
@@ -2161,47 +2185,34 @@ export function ModBuilderController() {
                                                 ))}
                                             </div>
                                             {(goal === "timeToKill" || goal === "windowDps") && weapon?.attacks[selectedAttackIdx]?.autoSpoolTimingLimitation && (
-                                                <p role="note" className="basis-full text-right text-[10px] leading-relaxed text-amber-300">
-                                                    Finite timing, Expected TTK, and 5s Avg DPS are unavailable because this attack's full per-shot spool behavior is not modeled. Steady-state stats still use the fully spooled Arsenal rate. {" "}
-                                                    <a
-                                                        href={weapon?.attacks[selectedAttackIdx]?.autoSpoolTimingLimitation?.sourceUrl}
-                                                        target="_blank"
-                                                        rel="noreferrer"
-                                                        className="underline underline-offset-2"
-                                                    >Wiki source</a>
-                                                </p>
+                                                <div className="basis-full flex items-center justify-end gap-1 text-[10px] text-amber-300">
+                                                    <span className="rounded-full border border-amber-700/50 px-2 py-0.5">Auto-spool timing N/A</span>
+                                                    <InfoHint label="Auto-spool timing details">Finite timing, Expected TTK, and 5s Avg DPS are unavailable because this attack's full per-shot spool behavior is not modeled. Steady-state stats still use the fully spooled Arsenal rate. <a href={weapon.attacks[selectedAttackIdx].autoSpoolTimingLimitation?.sourceUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">Wiki source</a></InfoHint>
+                                                </div>
                                             )}
                                             {weapon?.attacks[selectedAttackIdx]?.modelLimitation && (
-                                                <p role="note" className="basis-full text-right text-[10px] leading-relaxed text-amber-300">
-                                                    {activePelletHitEstimateEnabled && activeMetrics?.modded.pelletHitEstimate
+                                                <div className="basis-full flex items-center justify-end gap-1 text-[10px] text-amber-300">
+                                                    <span className="rounded-full border border-amber-700/50 px-2 py-0.5">Limited model</span>
+                                                    <InfoHint label="Limited model details">{activePelletHitEstimateEnabled && activeMetrics?.modded.pelletHitEstimate
                                                         ? `Experimental single-target estimate: ${fmt(activeMetrics.modded.pelletHitEstimate.nominalExpectedHits, 2)} expected pellet hits (${fmt(activeMetrics.modded.pelletHitEstimate.minimumExpectedHits, 2)}–${fmt(activeMetrics.modded.pelletHitEstimate.maximumExpectedHits, 2)} across the entered spread endpoints) from ${fmt(activeMetrics.modded.pelletHitEstimate.pelletsFired, 2)} pellets. ${activeOverpressuredBurstSnapshotApplies ? "The user-entered post-Rifle-kill spread snapshot and this rank's sourced Falloff Distance bonus affect one Buckshot event in manual Burst only; the prior Rifle kill, one-shot buff consumption, and repeat-fire timeline are not simulated, and finite TTK / 5s Avg DPS remain unavailable. " : "The midpoint cone drives manual damage/TTK/DPS estimates. "}Target overlap is not calibrated to gameplay. Area coverage remains unscored and Auto Optimize stays unavailable.`
-                                                    : `${weapon.attacks[selectedAttackIdx].modelLimitation.reason} Component/source-row statistics below are reference values only; ${activeMetrics?.modded.ammoGateSatisfied === false ? "the magazine gate allows no release, so scored target damage and DPS are zero; finite TTK remains unavailable." : "target damage, DPS, and TTK scores are unavailable for this mode."} ${weapon.attacks[selectedAttackIdx].pelletSpreadCone
+                                                        : `${weapon.attacks[selectedAttackIdx].modelLimitation?.reason ?? "This attack has a limited model."} Component/source-row statistics below are reference values only; ${activeMetrics?.modded.ammoGateSatisfied === false ? "the magazine gate allows no release, so scored target damage and DPS are zero; finite TTK remains unavailable." : "target damage, DPS, and TTK scores are unavailable for this mode."} ${weapon.attacks[selectedAttackIdx].pelletSpreadCone
                                                             ? activeAccuracyAffectingEffect
                                                                 ? "An equipped accuracy-affecting effect disables the experimental pellet estimate. "
                                                                 : activeUnsupportedSpreadModifier
                                                                     ? "An equipped spread modifier with unknown numeric behavior disables the experimental pellet estimate. "
                                                                     : "Enter both attack distance and target radius to enable the experimental single-target estimate. "
-                                                            : ""}Auto Optimize is unavailable for this mode.`} {" "}
-                                                    <a
-                                                        href={weapon.attacks[selectedAttackIdx].modelLimitation.sourceUrl}
-                                                        target="_blank"
-                                                        rel="noreferrer"
-                                                        className="underline underline-offset-2"
-                                                    >Wiki source</a>
-                                                </p>
+                                                            : ""}Auto Optimize is unavailable for this mode.`} {" "}<a href={weapon.attacks[selectedAttackIdx].modelLimitation?.sourceUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">Wiki source</a></InfoHint>
+                                                </div>
                                             )}
                                             {weapon?.attacks[selectedAttackIdx]?.ammoGate && activeMetrics && (
-                                                <p role={activeMetrics.modded.ammoGateSatisfied ? "note" : "alert"} className={`basis-full text-right text-[10px] leading-relaxed ${activeMetrics.modded.ammoGateSatisfied ? "text-sky-300" : "text-rose-300"}`}>
-                                                    {activeMetrics.modded.ammoGateSatisfied
-                                                        ? `This attack requires at least ${fmt(weapon.attacks[selectedAttackIdx].ammoGate.minimumMagazineAmmoToFire, 0)} rounds loaded. At ${fmt(activeMetrics.modded.magazineSize, 0)} rounds, it can fire ${fmt(activeMetrics.modded.shotsPerMag, 0)} times before reaching the trigger floor. `
-                                                        : `This attack needs at least ${fmt(weapon.attacks[selectedAttackIdx].ammoGate.minimumMagazineAmmoToFire, 0)} rounds loaded to fire, but the current magazine holds ${fmt(activeMetrics.modded.magazineSize, 0)}. No attack is available at this capacity, so target damage and DPS scoring are zero; per-release damage stats remain theoretical. `}Ammo-efficiency effects reduce modeled ammo spent per release; the Wiki does not say whether they also lower this trigger threshold, so the planner keeps the {fmt(weapon.attacks[selectedAttackIdx].ammoGate.minimumMagazineAmmoToFire, 0)}-round gate fixed. {" "}
-                                                    <a
-                                                        href={weapon.attacks[selectedAttackIdx].ammoGate.sourceUrl}
-                                                        target="_blank"
-                                                        rel="noreferrer"
-                                                        className="underline underline-offset-2"
-                                                    >Wiki source</a>
-                                                </p>
+                                                <div className={`basis-full flex items-center justify-end gap-1 text-[10px] ${activeMetrics.modded.ammoGateSatisfied ? "text-sky-300" : "text-rose-300"}`}>
+                                                    <span className={`rounded-full border px-2 py-0.5 ${activeMetrics.modded.ammoGateSatisfied ? "border-sky-700/50" : "border-amber-700/50 text-amber-300"}`}>
+                                                        {activeMetrics.modded.ammoGateSatisfied ? `Mag gate (${fmt(activeMetrics.modded.shotsPerMag, 0)} shots)` : "Mag gate unmet"}
+                                                    </span>
+                                                    <InfoHint label="Magazine gate details">{activeMetrics.modded.ammoGateSatisfied
+                                                        ? `This attack requires at least ${fmt(weapon.attacks[selectedAttackIdx].ammoGate?.minimumMagazineAmmoToFire ?? 0, 0)} rounds loaded. At ${fmt(activeMetrics.modded.magazineSize, 0)} rounds, it can fire ${fmt(activeMetrics.modded.shotsPerMag, 0)} times before reaching the trigger floor.`
+                                                        : `This attack needs at least ${fmt(weapon.attacks[selectedAttackIdx].ammoGate?.minimumMagazineAmmoToFire ?? 0, 0)} rounds loaded, but the current magazine holds ${fmt(activeMetrics.modded.magazineSize, 0)}. No attack is available at this capacity, so target damage and DPS scoring are zero; per-release damage stats remain theoretical.`} Ammo-efficiency effects reduce modeled ammo spent per release; the Wiki does not say whether they also lower this trigger threshold, so the planner keeps the {fmt(weapon.attacks[selectedAttackIdx].ammoGate?.minimumMagazineAmmoToFire ?? 0, 0)}-round gate fixed. {" "}<a href={weapon.attacks[selectedAttackIdx].ammoGate?.sourceUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">Wiki source</a></InfoHint>
+                                                </div>
                                             )}
                                             {weapon?.attacks[selectedAttackIdx]?.scoreBoundaryNote && (
                                                 <p role="note" className="basis-full text-left text-[10px] leading-relaxed text-sky-300">
@@ -2323,58 +2334,40 @@ export function ModBuilderController() {
                                                     </button>
                                                 </>
                                             )}
-                                            <button
-                                                type="button"
-                                                onClick={() => void handleCopyShareLink()}
-                                                disabled={!weapon}
-                                                className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-[11px] text-[color:var(--wf-text)] transition-colors hover:bg-[color:var(--wf-hover)] disabled:opacity-40"
-                                            >
-                                                {shareFeedback === "Link copied" ? "Link copied" : "Copy Share Link"}
-                                            </button>
-                                            <div className="relative">
+                                            <div ref={shareMenuRef} className="relative">
                                                 <button
                                                     type="button"
-                                                    onClick={() => setShowImportCode((open) => !open)}
+                                                    aria-haspopup="menu"
+                                                    aria-expanded={showShareMenu}
+                                                    onClick={() => setShowShareMenu((open) => !open)}
                                                     className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-[11px] text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
                                                 >
-                                                    Import Code
+                                                    Share / Export {showShareMenu ? "▴" : "▾"}
                                                 </button>
-                                                {showImportCode && (
-                                                    <div className="absolute right-0 top-full z-50 mt-2 w-72 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3 shadow-[var(--wf-shadow-panel)]">
-                                                        <input
-                                                            value={importCode}
-                                                            onChange={(event) => setImportCode(event.target.value)}
-                                                            onKeyDown={(event) => { if (event.key === "Enter") void handleImportCode(); }}
-                                                            placeholder="Paste share link or code"
-                                                            className="w-full rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-2 text-xs text-[color:var(--wf-text)]"
-                                                        />
-                                                        {shareFeedback && shareFeedback !== "Link copied" && (
-                                                            <div className="mt-1.5 text-[11px] text-rose-400">{shareFeedback}</div>
+                                                {showShareMenu && (
+                                                    <div role="menu" className="absolute right-0 top-full z-50 mt-2 w-64 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-2 shadow-[var(--wf-shadow-panel)]">
+                                                        <button type="button" role="menuitem" onClick={() => void handleCopyShareLink()} disabled={!weapon} className="w-full rounded-lg px-3 py-2 text-left text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] disabled:opacity-40">
+                                                            {shareFeedback === "Link copied" ? "Link copied" : "Copy Share Link"}
+                                                        </button>
+                                                        <button type="button" role="menuitem" onClick={() => setShowImportCode((open) => !open)} className="w-full rounded-lg px-3 py-2 text-left text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]">Import Code</button>
+                                                        {showImportCode && (
+                                                            <div className="mt-1 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-2">
+                                                                <input value={importCode} onChange={(event) => setImportCode(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") void handleImportCode(); }} placeholder="Paste share link or code" className="w-full rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-2.5 py-2 text-xs text-[color:var(--wf-text)]" />
+                                                                {shareFeedback && shareFeedback !== "Link copied" && <div className="mt-1.5 text-[11px] text-rose-400">{shareFeedback}</div>}
+                                                                <button type="button" onClick={() => void handleImportCode()} className="mt-2 w-full rounded-lg border border-[color:var(--wf-accent-primary)] px-2.5 py-2 text-xs text-[color:var(--wf-accent-text)]">Load Build</button>
+                                                            </div>
                                                         )}
-                                                        <button
-                                                            type="button"
-                                                            onClick={() => void handleImportCode()}
-                                                            className="mt-2 w-full rounded-lg border border-[color:var(--wf-accent-primary)] px-2.5 py-2 text-xs text-[color:var(--wf-accent-text)]"
-                                                        >
-                                                            Load Build
+                                                        <button type="button" role="menuitem" onClick={handleShareBuildImage} disabled={!currentBuildExport || sharingBuildImage} className="w-full rounded-lg px-3 py-2 text-left text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] disabled:opacity-40">
+                                                            {sharingBuildImage ? "Generating Image…" : sharedBuildImage ? "Shared Build Image" : "Share Build Image"}
+                                                        </button>
+                                                        <div className="my-1 border-t border-[color:var(--wf-border-subtle)]" />
+                                                        <div className="px-3 py-1 text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Advanced</div>
+                                                        <button type="button" role="menuitem" onClick={handleCopyBuildExport} disabled={!currentBuildExport} className="w-full rounded-lg px-3 py-2 text-left text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] disabled:opacity-40">
+                                                            {copiedExport ? "Copied Build JSON" : "Copy Build JSON"}
                                                         </button>
                                                     </div>
                                                 )}
                                             </div>
-                                            <button
-                                                onClick={handleCopyBuildExport}
-                                                disabled={!currentBuildExport}
-                                                className="rounded-full border border-slate-700 bg-slate-950/70 px-3 py-1.5 text-[11px] text-slate-300 transition-colors hover:border-slate-500 hover:text-slate-100 disabled:opacity-50"
-                                            >
-                                                {copiedExport ? "Copied Build JSON" : "Copy Build JSON"}
-                                            </button>
-                                            <button
-                                                onClick={handleShareBuildImage}
-                                                disabled={!currentBuildExport || sharingBuildImage}
-                                                className="rounded-full border border-slate-700 bg-slate-950/70 px-3 py-1.5 text-[11px] text-slate-300 transition-colors hover:border-slate-500 hover:text-slate-100 disabled:opacity-50"
-                                            >
-                                                {sharingBuildImage ? "Generating Image…" : sharedBuildImage ? "Shared Build Image" : "Share Build Image"}
-                                            </button>
                                             <button
                                                 onClick={() => weapon && resetBuildForWeapon(weapon)}
                                                 disabled={!weapon}
@@ -2392,9 +2385,10 @@ export function ModBuilderController() {
                                         </div>
                                     )}
                                     {weapon && (
-                                        <p role="note" className="mt-2 text-right text-[10px] leading-relaxed text-amber-300">
-                                            Vigilante, Gladiator, Sacrificial, Nira's Slam Damage, and supported Strain effects are modeled where triggered. Strain Infection uses the selected active-cyst count for Burst at impact on non-Exalted melee weapons; Strain Fever uses the same snapshot for Helminth Claws. Neither cyst timeline is modeled, and finite or sustained scoring excludes these assumptions. Sacrificial requires both selected melee mods; Nira applies only to melee Slam attacks and adds to Seismic Wave. Other shared set bonuses remain excluded from damage, TTK, and Auto Optimize. Enter distinct Vigilante, Gladiator, or Nira pieces equipped on your Warframe in Optimization options; supported individual stats on selected mods still apply.
-                                        </p>
+                                        <div className="mt-2 flex items-center justify-end gap-1 text-[10px] text-amber-300">
+                                            <span>Set Mods</span>
+                                            <InfoHint label="Set Mods model details">Vigilante, Gladiator, Sacrificial, Nira's Slam Damage, and supported Strain effects are modeled where triggered. Strain Infection uses the selected active-cyst count for Burst at impact on non-Exalted melee weapons; Strain Fever uses the same snapshot for Helminth Claws. Neither cyst timeline is modeled, and finite or sustained scoring excludes these assumptions. Sacrificial requires both selected melee mods; Nira applies only to melee Slam attacks and adds to Seismic Wave. Other shared set bonuses remain excluded from damage, TTK, and Auto Optimize. Enter distinct Vigilante, Gladiator, or Nira pieces equipped on your Warframe in Optimization options; supported individual stats on selected mods still apply.</InfoHint>
+                                        </div>
                                     )}
                                     {showOptimizeOptions && (
                                         <div className="mt-3 rounded-2xl border border-slate-800/80 bg-slate-950/30 p-3">

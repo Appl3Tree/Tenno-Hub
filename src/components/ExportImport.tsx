@@ -15,6 +15,7 @@ import {
     wasConnected,
 } from "../lib/googleDrive";
 import { WorkspacePanel } from "./workspace/WorkspaceChrome";
+import { InfoHint } from "../ui/components/InfoHint";
 
 function downloadText(filename: string, text: string, mimeType = "application/json;charset=utf-8"): void {
     const blob = new Blob([text], { type: mimeType });
@@ -170,14 +171,7 @@ function GoogleDriveSection({ exportJson }: { exportJson: () => string }) {
 
             {/* Not configured — show setup instructions */}
             {!configured && (
-                <div className="rounded-xl border border-amber-800/50 bg-amber-950/20 p-3 text-sm text-amber-300 space-y-2">
-                    <div className="font-semibold text-amber-200">Setup required</div>
-                    <p className="text-amber-400/90">
-                        To enable Google Drive, a <code className="font-mono text-xs bg-amber-950/40 px-1 rounded">VITE_GOOGLE_CLIENT_ID</code> must
-                        be set in the app's environment. See <code className="font-mono text-xs bg-amber-950/40 px-1 rounded">.env.example</code> in
-                        the repository for step-by-step instructions.
-                    </p>
-                </div>
+                <p className="text-xs text-[color:var(--wf-text-dim)]">Google Drive backup is not enabled on this deployment.</p>
             )}
 
             {/* Configured — show connect/action buttons */}
@@ -317,7 +311,7 @@ export default function ExportImport() {
             }
             const validated = ProgressPackSchemaV2.safeParse(parsed);
             if (!validated.success) {
-                setStatus({ msg: "Invalid Progress Pack (schema v2 required).", ok: false });
+                setStatus({ msg: "Incompatible or outdated backup file.", ok: false });
                 return;
             }
             setPendingRestore(raw);
@@ -480,17 +474,19 @@ export default function ExportImport() {
             <GoogleDriveSection exportJson={exportProgressPackJson} />
 
             {/* Help */}
-            <div className="rounded-2xl border border-slate-800 bg-slate-950/40 p-4 text-sm text-[color:var(--wf-text-muted)] space-y-2">
-                <div className="font-semibold text-[color:var(--wf-text)] text-base">How to back up & restore</div>
-                <ol className="list-decimal list-inside space-y-1.5 text-[color:var(--wf-text-muted)]">
-                    <li>Click <span className="text-[color:var(--wf-text)] font-medium">Download Backup</span> to save a JSON file to your computer.</li>
-                    <li>To combine a file with current progress, click <span className="text-[color:var(--wf-text)] font-medium">Merge from File</span>. To restore a backup exactly, click <span className="text-[color:var(--wf-text)] font-medium">Replace from Backup File</span> and confirm the replacement.</li>
-                    <li>Alternatively, use <span className="text-[color:var(--wf-text)] font-medium">Copy to Text Area</span> to get the JSON, paste it elsewhere, then use <span className="text-[color:var(--wf-text)] font-medium">Merge from Text</span> to combine it with current progress.</li>
-                    <li>For seamless cross-device sync, connect <span className="text-[color:var(--wf-text)] font-medium">Google Drive Backup</span> above and click <span className="text-[color:var(--wf-text)] font-medium">Save to Drive</span> after sessions you want to preserve.</li>
-                </ol>
-                <p className="text-xs text-[color:var(--wf-text-dim)] pt-1">
-                    Your progress is stored in your browser's local storage. Clearing browser data will erase it — keep a backup file or use Google Drive Backup.
-                </p>
+            <div className="flex items-center gap-2 text-sm text-[color:var(--wf-text-muted)]">
+                <span>Backup and restore help</span>
+                <InfoHint label="Backup and restore help">
+                    <div className="space-y-2">
+                        <p>Your progress is stored in this browser. Download a backup before replacing or merging data.</p>
+                        <ol className="list-decimal list-inside space-y-1">
+                            <li>Download Backup saves a JSON file.</li>
+                            <li>Merge from File combines it with current progress; Replace from Backup File restores it exactly.</li>
+                            <li>Copy to Text Area lets you move the JSON manually and Merge from Text imports it.</li>
+                            <li>Google Drive Backup can preserve a copy across devices when enabled.</li>
+                        </ol>
+                    </div>
+                </InfoHint>
             </div>
         </div>
     );

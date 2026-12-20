@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { InfoHint } from "../ui/components/InfoHint";
 import { PREREQ_REGISTRY } from "../catalog/prereqs/prereqRegistry";
 import { computePrereqStatuses, buildPrereqIndex } from "../domain/logic/prereqEngine";
 import { describePrereqCondition } from "../catalog/prereqs/prereqRegistry";
@@ -167,7 +168,7 @@ export default function Prerequisites() {
             <WorkspaceHero
                 eyebrow="Progression Workspace"
                 title="Prerequisites"
-                description="See actionable unlocks and the gates blocking your next progression jump."
+                description="Track the next unlocks on your path."
                 actions={
                     <>
                         <WorkspaceAction onClick={() => setActivePage("syndicates")}>Open Syndicates</WorkspaceAction>
@@ -177,18 +178,19 @@ export default function Prerequisites() {
                 stats={
                     <>
                         <WorkspaceStat label="Completed" value={totals.done.toLocaleString()} hint="Requirements currently marked complete." />
-                        <WorkspaceStat label="Actionable" value={actionableCount.toLocaleString()} hint="Unlock steps that can be worked on right now." />
+                        <WorkspaceStat label="Next steps" value={actionableCount.toLocaleString()} hint="Unlock steps you can work on now." />
                         <WorkspaceStat label="Locked" value={lockedCount.toLocaleString()} hint="Requirements still blocked by earlier progression work." />
-                        <WorkspaceStat label="Queued" value={queuedCount.toLocaleString()} hint="Non-blocking tracks introduced after their linked progression step." />
-                        <WorkspaceStat label="Categories" value={Object.keys(categoryTotals).length.toLocaleString()} hint="Grouped progression tracks represented in the registry." />
+                        <InfoHint label="About later progression">
+                            {queuedCount.toLocaleString()} later tracks unlock after their linked progression step.
+                        </InfoHint>
                     </>
                 }
             />
 
             {/* ── Header ─────────────────────────────────────────────────────── */}
             <WorkspaceSection
-                title="Registry View"
-                subtitle="Syndicate rank prerequisites are tracked automatically from the Syndicates page."
+                title="Progression Checklist"
+                subtitle="Syndicate rank prerequisites update automatically."
                 actions={
                     <div className="shrink-0 text-right">
                         <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">{totals.done}/{totals.total}</div>
@@ -364,9 +366,9 @@ export default function Prerequisites() {
                                                     </div>
 
                                                     {d.description && (
-                                                        <div className="text-xs text-slate-500 mt-0.5 leading-snug">
+                                                        <InfoHint label={`About ${d.label}`}>
                                                             {d.description}
-                                                        </div>
+                                                        </InfoHint>
                                                     )}
 
                                                     {/* Missing prereqs — compact inline */}
@@ -378,9 +380,9 @@ export default function Prerequisites() {
 
                                                     {/* Inconsistency warning */}
                                                     {st.completed && locked && (
-                                                        <div className="mt-1 text-[11px] text-red-400/70">
-                                                            Marked complete but prerequisites unmet — may be from an import.
-                                                        </div>
+                                                        <InfoHint label="About this completion">
+                                                            Marked complete, but prerequisites are still unmet; imported progress can occasionally be incomplete.
+                                                        </InfoHint>
                                                     )}
                                                 </div>
                                             </div>

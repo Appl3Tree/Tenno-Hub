@@ -124,6 +124,7 @@ function StarChartListView({ steelPathMode, mapMode = "normal" }: SCListProps) {
     }
 
     const [search, setSearch] = useState("");
+    const [incompleteOnly, setIncompleteOnly] = useState(false);
     const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
 
     const q = search.trim().toLowerCase();
@@ -134,19 +135,29 @@ function StarChartListView({ steelPathMode, mapMode = "normal" }: SCListProps) {
 
     return (
         <div className="space-y-2">
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
                 <input
-                    className="flex-1 rounded-xl border border-slate-800 bg-slate-950/40 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-600"
+                    className="flex-1 min-w-[200px] rounded-xl border border-slate-800 bg-slate-950/40 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-600"
                     placeholder="Filter planets or nodes…"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                 />
+                <label className="inline-flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-950/40 px-3 py-2 text-xs text-slate-300 cursor-pointer select-none">
+                    <input
+                        type="checkbox"
+                        checked={incompleteOnly}
+                        onChange={(e) => setIncompleteOnly(e.target.checked)}
+                        className="accent-blue-400"
+                    />
+                    Incomplete only
+                </label>
             </div>
 
             {planets.map((planet) => {
                 const rawNodes = (groupedByPlanet.get(planet.id) ?? [])
-                    .filter((n) => !q || n.name.toLowerCase().includes(q) || planet.name.toLowerCase().includes(q))
+                    .filter((n) => (!incompleteOnly || !effectiveMap[n.id]) && (!q || n.name.toLowerCase().includes(q) || planet.name.toLowerCase().includes(q)))
                     .sort((a, b) => a.name.localeCompare(b.name));
+
                 const nodes = filterNodes(rawNodes);
 
                 if (nodes.length === 0) return null;

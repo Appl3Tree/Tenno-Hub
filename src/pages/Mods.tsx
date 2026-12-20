@@ -37,6 +37,7 @@ import {
 import { buildCatalogSourceEntries } from "../components/sources/catalogSourceEntries";
 import ModRankInventoryEditor from "../components/ModRankInventoryEditor";
 import { getModRankInventorySnapshot } from "../domain/logic/modInventory";
+import { InfoHint } from "../ui/components/InfoHint";
 
 import MOD_LOCATIONS_RAW from "../../external/warframe-drop-data/raw/modLocations.json";
 
@@ -1291,10 +1292,9 @@ function RankCostCalculator({
   const rankOptions = Array.from({ length: maxRank + 1 }, (_, i) => i);
 
   return (
-    <div className="rounded-xl bg-slate-900/70 border border-slate-700 p-3 space-y-3">
-      <div className="text-xs font-semibold text-[color:var(--wf-text)]">
-        Upgrade Cost Calculator
-      </div>
+    <details className="rounded-xl bg-slate-900/70 border border-slate-700 p-3">
+      <summary className="cursor-pointer text-xs font-semibold text-[color:var(--wf-text)]">Fusion Cost (Endo / Credits)</summary>
+      <div className="mt-3 space-y-3">
       <div className="flex flex-wrap items-center gap-3 text-xs">
         <label className="flex items-center gap-1.5 text-[color:var(--wf-text-muted)]">
           From rank
@@ -1353,7 +1353,8 @@ function RankCostCalculator({
           Select a target rank higher than starting rank.
         </div>
       )}
-    </div>
+      </div>
+    </details>
   );
 }
 
@@ -1583,7 +1584,10 @@ function ModModal({
                 totalCount={rankInventory.totalCount}
                 onChange={(nextRanks, nextUnknown) => setModRankInventory(entry.path, nextRanks, nextUnknown)}
               />
-              <p className="mt-2 text-[11px] leading-4 text-[color:var(--wf-text-dim)]">Record each rank you own. Owned Only optimization will use only these ranks.</p>
+              <p className="mt-2 flex items-center gap-2 text-[11px] leading-4 text-[color:var(--wf-text-dim)]">
+                <span>Record each rank you own.</span>
+                <InfoHint label="Build Planner (owned mods)">Build Planner (owned mods) uses these ranks when choosing a build.</InfoHint>
+              </p>
             </section>
           )}
 
@@ -2315,20 +2319,20 @@ function ModsPage() {
                               <span className="shrink-0 text-[11px] font-medium text-amber-300">Riven</span>
                             </div>
                             <div className="mt-1 text-[11px] text-[color:var(--wf-text-dim)]">
-                              {riven.sourceWeaponName} · {riven.sourceWeaponDisposition > 0 && Math.abs(riven.sourceWeaponDisposition - CURRENT_RIVEN_STAT_MULTIPLIER) > 1e-6
-                                ? `Legacy ${riven.sourceWeaponDisposition.toFixed(2)}× → current ${CURRENT_RIVEN_STAT_MULTIPLIER.toFixed(2)}×`
-                                : `Current shared ${CURRENT_RIVEN_STAT_MULTIPLIER.toFixed(2)}× factor`} · Drain {riven.drain}
+                              {riven.sourceWeaponName} · {Math.abs(riven.sourceWeaponDisposition - CURRENT_RIVEN_STAT_MULTIPLIER) > 1e-6
+                                ? <span>Disposition updated <InfoHint label="Riven disposition">This Riven keeps its saved disposition while using the current weapon disposition for calculations.</InfoHint></span>
+                                : <InfoHint label="Riven disposition">Current weapon disposition applied.</InfoHint>} · Drain {riven.drain}
                             </div>
                             <div className="mt-1 text-[11px] leading-relaxed text-[color:var(--wf-text)]">
                               {riven.stats.length > 0
                                 ? formatCustomRivenStatsLabel(riven.stats)
-                                : "Personalized stats retained, but unavailable for build math until source rank or catalog details are verified."}
+                                : "Stats incomplete — open Edit to fill missing weapon or rank."}
                             </div>
                             {riven.importSource === "alecaframe" ? (
                               <div className="mt-1 text-[10px] text-[color:var(--wf-text-dim)]">
                                 AlecaFrame · {riven.sourceRank === null || riven.sourceRank === undefined ? "rank not recorded" : "rank " + riven.sourceRank}
                                 {riven.rerolls === null || riven.rerolls === undefined ? "" : " · " + riven.rerolls + " rerolls"}
-                                {riven.importStatus && riven.importStatus !== "ready" ? " · " + riven.importStatus.replaceAll("-", " ") : ""}
+                                {riven.importStatus && riven.importStatus !== "ready" ? <InfoHint label="Import details">Import status: {riven.importStatus.replaceAll("-", " ")}</InfoHint> : null}
                               </div>
                             ) : null}
                           </div>
@@ -2357,7 +2361,7 @@ function ModsPage() {
                     <section aria-label="Unpersonalized Riven stacks" className={filteredCustomRivens.length > 0 ? "mt-5 border-t border-[color:var(--wf-border-subtle)] pt-4" : ""}>
                       <h2 className="text-sm font-semibold text-[color:var(--wf-text)]">Riven type stacks</h2>
                       <p className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
-                        The save provides counts for these catalog Riven types without per-copy fingerprints or personalized stats.
+                        Veiled or unrolled Rivens (counts only, no individual rolls recorded).
                       </p>
                       <div className="mt-3 space-y-2">
                         {filteredRivenStacks.map((record) => (
@@ -2523,15 +2527,7 @@ function ModsPage() {
                                   +
                                 </button>
                               </div>
-                              {rankDistribution ? (
-                                <span
-                                  className="max-w-[120px] overflow-hidden text-ellipsis whitespace-nowrap text-[9px] leading-3 text-[color:var(--wf-text-dim)]"
-                                  title={rankDistribution}
-                                  aria-label={"Copies by rank: " + rankDistribution}
-                                >
-                                  {rankDistribution}
-                                </span>
-                              ) : null}
+                              
                             </div>
                             <div role="cell" className="relative min-w-0 px-2 text-[10px] text-[color:var(--wf-text-muted)]" title={rankDistribution || (ownedCount > 0 ? `R${ownedRank} ×${ownedCount}` : "No owned copies")}>
                               <div className="max-w-[128px] truncate">{rankDistribution || (ownedCount > 0 ? `R${ownedRank} ×${ownedCount}` : "—")}</div>

@@ -19,6 +19,7 @@ import { buildRelicGoalItemIds } from "../domain/logic/relicGoalExpansion";
 import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
 import { getOwnedRelicCount } from "../domain/items/relicInventory";
 import { expectedDucatsPerRelic, recommendRefinement, type RelicRarity } from "../domain/logic/relicEfficiency";
+import { InfoHint } from "../ui/components/InfoHint";
 
 const VoidTraceCalc = lazy(() => import("./relics/VoidTraceCalc"));
 const RelicFarming = lazy(() => import("./relics/RelicFarming"));
@@ -231,8 +232,8 @@ function RelicCard({
                     ))}
                 </div>
             ) : (
-                <div className="mb-2 rounded-lg border border-slate-800/80 bg-slate-950/40 px-2.5 py-2 text-[11px] text-slate-500">
-                    No active goal rewards in this relic. Expand the other rewards list to inspect its full drop table.
+                <div className="mb-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-2 text-[11px] text-[color:var(--wf-text-muted)]">
+                    No goal rewards
                 </div>
             )}
 
@@ -458,30 +459,6 @@ export default function RelicPlanner() {
                         </div>
                     ) : (
                         <>
-                            {/* Stats */}
-                            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                                <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
-                                    <div className="text-[11px] uppercase tracking-wide text-slate-400">Items to find</div>
-                                    <div className="mt-0.5 font-mono text-sm text-slate-100">{goalItemIds.size}</div>
-                                </div>
-                                <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
-                                    <div className="text-[11px] uppercase tracking-wide text-slate-400">Relevant relics</div>
-                                    <div className="mt-0.5 font-mono text-sm text-slate-100">{relicPool.length}</div>
-                                </div>
-                                <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
-                                    <div className="text-[11px] uppercase tracking-wide text-slate-400">Active relics</div>
-                                    <div className="mt-0.5 font-mono text-sm text-slate-100">
-                                        {relicStats.active}
-                                    </div>
-                                </div>
-                                <div className="rounded-xl border border-slate-800 bg-slate-950/30 p-3">
-                                    <div className="text-[11px] uppercase tracking-wide text-slate-400">Prime Resurgence</div>
-                                    <div className="mt-0.5 font-mono text-sm text-slate-100">
-                                        {relicStats.resurgence}
-                                    </div>
-                                </div>
-                            </div>
-
                             {/* Filters */}
                             <div className="flex flex-wrap gap-2 items-center">
                                 <button
@@ -493,8 +470,9 @@ export default function RelicPlanner() {
                                             : "bg-slate-950/40 text-slate-300 border-slate-700 hover:bg-slate-900"
                                     ].join(" ")}
                                 >
-                                    {limitToGoalItems ? "Goal relics only" : "All relics"}
+                                    {limitToGoalItems ? "Goal relics" : "All relics"}
                                 </button>
+                                <InfoHint label="Relic filter details">Goal relics shows only relics containing rewards from your active goals. All relics browses the complete table.</InfoHint>
                                 <span className="text-xs text-slate-500">Tier:</span>
                                 {["all", "lith", "meso", "neo", "axi"].map((t) => (
                                     <button
@@ -595,9 +573,8 @@ export default function RelicPlanner() {
                             ) : (
                                 <div className="space-y-2">
                                     <div className="text-xs text-slate-500">
-                                        {hasActiveGoals
-                                            ? "Sorted by relevance — relics containing more of your needed items appear first."
-                                            : "Sorted alphabetically until you add active goals, then matching relics rise to the top."}
+                                        <span>{hasActiveGoals ? "Sorted by relevance" : "Sorted alphabetically"}</span>
+                                        <InfoHint label="Relic sorting details">With active goals, relics containing more needed rewards appear first. Without goals, the list is alphabetical.</InfoHint>
                                         {!showVaulted && relicStats.vaulted > 0 && (
                                             <span className="ml-1">
                                                 <button

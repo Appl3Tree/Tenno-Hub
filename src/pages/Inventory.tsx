@@ -1296,7 +1296,7 @@ export default function Inventory() {
     activeFilters.push({ id: "ownership", label, onRemove: () => setOwnershipFilter("all") });
   }
   if (showAvailableNow) activeFilters.push({ id: "available-now", label: `Within current MR${masteryRank === null ? "" : ` (${masteryRank})`}`, onRemove: () => setShowAvailableNow(false) });
-  if (showAvailableOnly) activeFilters.push({ id: "accessible-sources", label: "Accessible sources", onRemove: () => setShowAvailableOnly(false) });
+  if (showAvailableOnly) activeFilters.push({ id: "accessible-sources", label: "Available sources", onRemove: () => setShowAvailableOnly(false) });
   addTagFilter("variant-prime", "Prime", variantFilters.prime, () => setVariantFilters((current) => { const next = { ...current }; delete next.prime; return next; }));
   addTagFilter("variant-vaulted", "Vaulted", variantFilters.vaulted, () => setVariantFilters((current) => { const next = { ...current }; delete next.vaulted; return next; }));
   if (primaryTab === "weapons" && weaponClassTab !== "all") {
@@ -1315,7 +1315,17 @@ export default function Inventory() {
     }
   }
   if (tableTypeFilter !== "all") activeFilters.push({ id: "table-type", label: `Type: ${tableTypeFilter}`, onRemove: () => setTableTypeFilter("all") });
-  if (tableAccessFilter !== "all") activeFilters.push({ id: "table-access", label: `Access: ${tableAccessFilter === "available" ? "Accessible" : titleCase(tableAccessFilter)}`, onRemove: () => setTableAccessFilter("all") });
+  if (tableAccessFilter !== "all") {
+    const accessLabel =
+      tableAccessFilter === "available"
+        ? "Available"
+        : tableAccessFilter === "blocked"
+          ? "Locked"
+          : tableAccessFilter === "unknown"
+            ? "Unknown"
+            : "Partial";
+    activeFilters.push({ id: "table-access", label: `Access: ${accessLabel}`, onRemove: () => setTableAccessFilter("all") });
+  }
   if (tableMrFilterMode !== "all") {
     const mrLabel = tableMrFilterMode === "exists" ? "Has MR" : tableMrFilterMode === "equals" ? `MR = ${tableMrFilterValue || "unknown"}` : tableMrFilterMode === "lte" ? `MR ≤ ${tableMrFilterValue || "unknown"}` : `MR ≥ ${tableMrFilterValue || "unknown"}`;
     activeFilters.push({ id: "table-mr", label: mrLabel, onRemove: () => { setTableMrFilterMode("all"); setTableMrFilterValue(""); } });
@@ -1330,7 +1340,7 @@ export default function Inventory() {
   }
   if (primaryTab === "safeToSell") {
     if (safeToSellViewMode !== "all") activeFilters.push({ id: "safe-view", label: safeToSellViewMode === "safe" ? "Safe only" : "Protected only", onRemove: () => setSafeToSellViewMode("all") });
-    if (safeToSellOwnedOnly) activeFilters.push({ id: "safe-owned", label: "Owned inventory only", onRemove: () => setSafeToSellOwnedOnly(false) });
+    if (safeToSellOwnedOnly) activeFilters.push({ id: "safe-owned", label: "Owned only", onRemove: () => setSafeToSellOwnedOnly(false) });
     for (const key of Object.keys(SAFE_TO_SELL_PROTECTION_META) as SafeToSellProtectionKey[]) {
       if (safeToSellProtections[key] !== DEFAULT_SAFE_TO_SELL_PROTECTIONS[key]) {
         activeFilters.push({
@@ -1450,13 +1460,11 @@ export default function Inventory() {
                     <div className="flex flex-wrap gap-2">
                       <PillButton label="Mastered" active={ownershipFilter === "mastered"} onClick={() => setOwnershipFilter(ownershipFilter === "mastered" ? "all" : "mastered")} />
                       <PillButton label={masteryRank === null ? "Within current MR" : `Within current MR (${masteryRank})`} active={showAvailableNow} onClick={() => { if (masteryRank !== null) setShowAvailableNow(!showAvailableNow); }} />
-                      <PillButton label="Accessible sources" active={showAvailableOnly} onClick={() => setShowAvailableOnly(!showAvailableOnly)} />
+                      <PillButton label="Available sources" active={showAvailableOnly} onClick={() => setShowAvailableOnly(!showAvailableOnly)} />
                     </div>
                   </CollectionRefineGroup>
                 </div>
-              ) : (
-                <div className="text-sm text-[color:var(--wf-text-muted)]">Catalog review shaped by your sell rules.</div>
-              )}
+              ) : null}
               <CollectionRefineGroup label="Prime & vaulted">
                 <div className="flex flex-wrap gap-2">
                   <FilterTagButton label="Prime" state={variantFilters.prime} title={variantFilters.prime === "include" ? "Showing Prime items only. Click again to exclude them." : variantFilters.prime === "exclude" ? "Prime items are excluded. Click again to clear." : "Click to show Prime items only."} onClick={() => toggleVariantFilter("prime")} />
@@ -1487,10 +1495,10 @@ export default function Inventory() {
                     Access
                     <select className="w-full min-w-0 rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 py-2 text-sm text-[color:var(--wf-text)]" value={tableAccessFilter} onChange={(event) => setTableAccessFilter(event.target.value as AccessFilter)}>
                       <option value="all">All access</option>
-                      <option value="available">Accessible</option>
+                      <option value="available">Available</option>
                       <option value="partial">Partial</option>
-                      <option value="blocked">Blocked</option>
-                      <option value="unknown">Unverified</option>
+                      <option value="blocked">Locked</option>
+                      <option value="unknown">Unknown</option>
                     </select>
                   </label>
                   <label className="grid gap-1 text-xs text-[color:var(--wf-text-muted)]">
@@ -1695,26 +1703,12 @@ export default function Inventory() {
                   </div>
 
                   <div className="border-t border-slate-800/60 pt-4">
-                    <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">Catalog Scope</div>
-                    <button
-                      className={[
-                        "mt-2 flex w-full items-center justify-between rounded-xl border px-3 py-2.5 text-left transition-all duration-200",
-                        safeToSellOwnedOnly
-                          ? "border-cyan-700/60 bg-cyan-950/24 text-cyan-100 shadow-[0_0_0_1px_rgba(8,145,178,0.16)]"
-                          : "border-slate-800/80 bg-slate-950/18 text-[color:var(--wf-text)] hover:border-slate-700 hover:bg-slate-900/55",
-                      ].join(" ")}
+                    <div className="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">Scope</div>
+                    <PillButton
+                      label="Owned only"
+                      active={safeToSellOwnedOnly}
                       onClick={() => setSafeToSellOwnedOnly((value) => !value)}
-                    >
-                      <span>
-                        <span className="block text-sm font-semibold">{safeToSellOwnedOnly ? "Owned inventory only" : "Full catalog"}</span>
-                        <span className="mt-0.5 block text-[11px] text-[color:var(--wf-text-dim)]">
-                          {safeToSellOwnedOnly ? "Only rows you currently own" : "Show owned and unowned slots"}
-                        </span>
-                      </span>
-                      <span className={["text-[11px] font-medium uppercase tracking-[0.14em]", safeToSellOwnedOnly ? "text-cyan-200/80" : "text-[color:var(--wf-text-dim)]"].join(" ")}>
-                        {safeToSellOwnedOnly ? "Owned" : "All"}
-                      </span>
-                    </button>
+                    />
                   </div>
                 </div>
 

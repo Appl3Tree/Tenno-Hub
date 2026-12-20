@@ -2,6 +2,7 @@
 // Extracted from Goals.tsx (Phase 5 decomposition).
 
 import { useEffect, useRef, useState } from "react";
+import { InfoHint } from "../../ui/components/InfoHint";
 import type { RequirementPlanNode } from "../../domain/logic/sharedRequirementEngine";
 import { ZoomableTreeViewport } from "./GoalsTreeView";
 
@@ -16,10 +17,16 @@ export function PlannedTreeNode({ node, depth = 0 }: { node: RequirementPlanNode
                     : <div className="h-7 w-7" />}
                 <div className="wf-tree-node-main">
                     <div className="wf-tree-node-title">{node.name}</div>
-                    <div className="wf-tree-node-subtitle">{node.status.replace(/-/g, " ")}</div>
+                    <div className="wf-tree-node-subtitle">
+                        {node.status === "complete" || node.status === "craftable-now"
+                            ? "Ready"
+                            : node.status === "progression-locked" || node.status === "unavailable" || node.status === "cycle" || node.status === "work-limit"
+                              ? "Blocked"
+                              : "Needs materials"}
+                    </div>
                     <div className="wf-tree-node-metrics">
-                        {[["Need", node.requested], ["Allocated", node.owned], ["Remaining", node.remaining]].map(([label, value]) => (
-                            <div key={label} className={`wf-tree-node-stat ${label === "Remaining" && value === 0 ? "is-clear" : ""}`}>
+                        {[["Need", node.requested], ["Have", node.owned], ["Left", node.remaining]].map(([label, value]) => (
+                            <div key={label} className={`wf-tree-node-stat ${label === "Left" && value === 0 ? "is-clear" : ""}`}>
                                 <span className="wf-tree-node-stat-label">{label}</span>
                                 <span className="wf-tree-node-stat-value">{Number(value).toLocaleString()}</span>
                             </div>
@@ -120,6 +127,9 @@ export function TreeModal(props: {
                     </div>
 
                     <div className="wf-tree-modal-actions">
+                        <InfoHint label="How to navigate the requirements tree">
+                            Drag to pan; use the wheel or pinch gesture to zoom.
+                        </InfoHint>
                         <button
                             ref={closeButtonRef}
                             className="rounded-lg border border-slate-700 bg-slate-950/40 px-3 py-1.5 text-xs text-slate-200 hover:bg-slate-900"

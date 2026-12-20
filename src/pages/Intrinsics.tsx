@@ -54,7 +54,7 @@ function IntrinsicsSection(props: {
                             </div>
                             <div>
                                 <div className="mb-1 flex items-center justify-between text-[10px] uppercase tracking-[0.16em] text-slate-500 lg:justify-end lg:gap-4">
-                                    <span>Cost</span>
+                                    <span>Points spent</span>
                                     <span>{costTotal.toLocaleString()} / {costMax.toLocaleString()}</span>
                                 </div>
                                 <div className="h-2 w-full overflow-hidden rounded-full bg-slate-900">
@@ -63,7 +63,7 @@ function IntrinsicsSection(props: {
                             </div>
                         </div>
                         <div className="mt-2 text-xs text-slate-500">
-                            {rankPct.toFixed(0)}% ranks · {costPct.toFixed(0)}% cost invested
+                            {rankPct.toFixed(0)}% ranks · {costPct.toFixed(0)}% points spent
                         </div>
                     </div>
                 </div>
@@ -120,12 +120,12 @@ export default function Intrinsics() {
                             <div>
                                 <div className="text-2xl font-semibold text-slate-100 font-mono">{railjackTotal}<span className="text-sm text-slate-600">/{railjackMax}</span></div>
                                 <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">Railjack</div>
-                                <div className="text-[11px] text-slate-600">{railjackCostTotal.toLocaleString()} / {railjackCostMax.toLocaleString()} cost</div>
+                                <div className="text-[11px] text-slate-600">{railjackCostTotal.toLocaleString()} / {railjackCostMax.toLocaleString()} pts</div>
                             </div>
                             <div>
                                 <div className="text-2xl font-semibold text-slate-100 font-mono">{duviriTotal}<span className="text-sm text-slate-600">/{duviriMax}</span></div>
                                 <div className="text-[11px] uppercase tracking-[0.18em] text-slate-500">Duviri</div>
-                                <div className="text-[11px] text-slate-600">{duviriCostTotal.toLocaleString()} / {duviriCostMax.toLocaleString()} cost</div>
+                                <div className="text-[11px] text-slate-600">{duviriCostTotal.toLocaleString()} / {duviriCostMax.toLocaleString()} pts</div>
                             </div>
                         </div>
                     )}
@@ -133,10 +133,10 @@ export default function Intrinsics() {
 
                 {!hasData && (
                     <div className="mt-4 rounded-xl border border-slate-700/60 bg-slate-900/60 px-4 py-3 text-sm text-slate-400">
-                        Import your profile on the <span className="text-slate-200 font-medium">Import / Export</span> page to prefill intrinsic ranks, or set them manually below if the importer misses them.
-                        Intrinsics are read from the <span className="font-mono text-slate-300 text-xs">PlayerSkills</span> field in your profile data when available.
+                        Import your profile on the <span className="text-slate-200 font-medium">Import / Export</span> page to fill in your ranks, or update them manually below.
                     </div>
                 )}
+
             </WorkspacePanel>
 
             <IntrinsicsSection

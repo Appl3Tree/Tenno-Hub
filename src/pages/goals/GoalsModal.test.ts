@@ -30,7 +30,7 @@ describe("goal tree allocation", () => {
         const markup = renderToStaticMarkup(createElement(PlannedTreeNode, { node: first }));
         expect(markup).toContain("component");
         expect(markup).toContain("ore");
-        expect(markup).toContain("Allocated");
+        expect(markup).toContain("Have");
         expect(markup).toContain("wf-tree-node-stat-value\">2</span>");
         expect(markup).not.toContain("componentBlueprint");
     });

@@ -408,8 +408,8 @@ function NotificationBell({ onNavigatePage }: { onNavigatePage: (page: PageKey) 
                             </div>
                             <div className="mt-0.5 text-[10px] text-[color:var(--wf-text-dim)]">
                                 {fetchedAt
-                                    ? `Synced ${new Date(fetchedAt).toLocaleTimeString()}`
-                                    : "Awaiting world state sync"}
+                                    ? `Updated ${new Date(fetchedAt).toLocaleTimeString()}`
+                                    : "Connecting..."}
                             </div>
                         </div>
                         {loading && (
@@ -429,7 +429,7 @@ function NotificationBell({ onNavigatePage }: { onNavigatePage: (page: PageKey) 
                     <div className="min-h-0 flex-1 space-y-2 overflow-y-auto p-2.5">
                         {error && (
                             <div className="rounded-lg border border-[color:var(--wf-warning)] bg-[color:var(--wf-warning-soft)] px-2.5 py-2 text-[10px] text-[color:var(--wf-warning)]">
-                                Showing the last successful snapshot. Refresh failed.
+                                Using last saved World State — refresh failed.
                             </div>
                         )}
                         {!data && !loading && (
@@ -623,7 +623,7 @@ function NotificationBell({ onNavigatePage }: { onNavigatePage: (page: PageKey) 
 
                         {varziaActive && !isHidden("varzia") && (
                             <div className="rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 py-2 text-xs font-semibold text-[color:var(--wf-accent-text)]">
-                                Varzia · Primed Resurgence active
+                                Varzia · Prime Resurgence active
                                 {data?.vaultTrader?.expiry
                                     ? ` · ${formatBellExpiry(data.vaultTrader.expiry, now)}`
                                     : ""}
@@ -1025,7 +1025,7 @@ export default function Topbar({ onMenuToggle, mobileNavOpen }: { onMenuToggle: 
                                 className="flex w-full items-center justify-center gap-2 rounded-lg bg-[color:var(--wf-accent-primary)] px-4 py-2.5 text-sm font-semibold text-[#101326] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4" /></svg>
-                                {apiImporting ? "Importing…" : "Import via API"}
+                                {apiImporting ? "Syncing…" : "Sync via WarframeStatus"}
                             </button>
                             <div className="grid grid-cols-2 gap-2">
                                 <button type="button" onClick={() => setShowPastePanel(v => !v)} aria-expanded={showPastePanel}
@@ -1056,7 +1056,7 @@ export default function Topbar({ onMenuToggle, mobileNavOpen }: { onMenuToggle: 
                             />
                             {showPastePanel && (
                                 <div className="space-y-2">
-                                    <label className="block text-sm text-[color:var(--wf-text-muted)]" htmlFor="profile-json">Profile JSON</label>
+                                    <label className="block text-sm text-[color:var(--wf-text-muted)]" htmlFor="profile-json">Official Profile Data (JSON)</label>
                                     <textarea id="profile-json" value={pasteText} onChange={event => setPasteText(event.target.value)}
                                         placeholder='{"Results":[…]}'
                                         className="h-28 w-full resize-y rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-3 py-2 font-mono text-xs text-[color:var(--wf-text-strong)]" />
@@ -1096,8 +1096,8 @@ export default function Topbar({ onMenuToggle, mobileNavOpen }: { onMenuToggle: 
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4 text-[color:var(--wf-text-muted)] transition-transform group-open:rotate-180" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
                             </summary>
                             <div className="space-y-3 pt-3 text-sm leading-relaxed text-[color:var(--wf-text-muted)]">
-                                <p>API imports use the third-party warframestat.us service. For full official data, paste or import the official profile JSON.</p>
-                                <p>To find your Account ID, sign in at <a className="text-[color:var(--wf-accent-text)] underline underline-offset-2" href="https://www.warframe.com/" target="_blank" rel="noreferrer">warframe.com</a>. Open DevTools and find the <code>gid</code> value under Application → Storage → Cookies → warframe.com. In Firefox, use Storage → Cookies. Copy only the <code>gid</code> value.</p>
+                                <p>Sync via WarframeStatus for a quick update, or paste official profile data for the fullest import.</p>
+                                <p className="flex items-center gap-1">Need your Account ID? <button type="button" className="text-[color:var(--wf-accent-text)] underline underline-offset-2" onClick={() => { setActivePage("diagnostics"); setOpen(false); }}>Open Settings → Troubleshooting</button> for the short DevTools cookie guide.</p>
                                 <div className="flex flex-wrap gap-2">
                                     <button type="button" onClick={handleOpenWarframeStatProfilePage} disabled={!getWarframeStatProfileUrl(accountId)}
                                         className="rounded-lg border border-[color:var(--wf-border-strong)] px-3 py-2 text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] disabled:opacity-50">WarframeStatus data ↗</button>

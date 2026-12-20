@@ -1068,13 +1068,13 @@ export default function SearchDetail(props: {
                 stats={isAppliedEffect ? undefined : (
                     <>
                         <WorkspaceStat label="Owned" value={detailRef.kind === "arcane" ? formatBool(isOwned) : ownedCount} hint={cleanCatalogSubtitle(entity.subtitle)} />
-                        <WorkspaceStat label="Mastered" value={formatBool(isMastered)} hint="Progress tracker" />
-                        <WorkspaceStat label="Max Rank" value={formatNumber(maxRank > 0 || detailRef.kind === "arcane" ? maxRank : (typeof entry.fusionLimit === "number" ? entry.fusionLimit : null))} hint={detailRef.kind === "item" ? "Upgradeable entries only" : "Catalog max rank"} />
-                        <WorkspaceStat
+                        {(detailRef.kind !== "item" || maxRank > 0 || weapon) ? <WorkspaceStat label="Mastered" value={formatBool(isMastered)} hint="Progress tracker" /> : null}
+                        {maxRank > 0 ? <WorkspaceStat label="Max Rank" value={formatNumber(maxRank)} hint="Catalog max rank" /> : null}
+                        {(detailRef.kind === "mod" || detailRef.kind === "arcane") ? <WorkspaceStat
                             label="Tracked Rank"
                             value={detailRef.kind === "arcane" ? (highestOwnedArcaneRank === null ? "—" : `R${highestOwnedArcaneRank}`) : formatNumber(ownedRank)}
                             hint="Highest owned rank"
-                        />
+                        /> : null}
                     </>
                 )}
                 className="overflow-hidden"
@@ -1161,7 +1161,7 @@ export default function SearchDetail(props: {
                                         onChange={(nextRanks, nextUnknown) => setModRankInventory(detailRef.id, nextRanks, nextUnknown)}
                                     />
                                 </div>
-                                <div className="mt-2 text-xs leading-5 text-[color:var(--wf-text-muted)]">Owned Only optimization uses only ranks with recorded copies. Unranked copies are excluded until assigned.</div>
+                                <div className="mt-2 text-xs leading-5 text-[color:var(--wf-text-muted)]">Build Planner uses recorded ranks; assign unranked copies before building.</div>
                             </div>
                         ) : (
                             <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-4">
@@ -1179,7 +1179,7 @@ export default function SearchDetail(props: {
             <div className="grid gap-4 xl:grid-cols-[1.35fr_0.65fr]">
                 <WorkspaceSection
                     title="Overview"
-                    subtitle="Clean reference details, tuned for scanning instead of raw catalog debugging."
+                    subtitle="Reference details at a glance."
                 >
                     <div className="grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(280px,0.9fr)]">
                         <div className="overflow-hidden rounded-[28px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)]">
@@ -1232,7 +1232,7 @@ export default function SearchDetail(props: {
 
                 <WorkspaceSection
                     title="Actions"
-                    subtitle="Continue from the inspector without breaking your flow."
+                    subtitle="Jump to related tools."
                 >
                     <div className="grid gap-3">
                         {!isAppliedEffect && <>
@@ -1250,7 +1250,7 @@ export default function SearchDetail(props: {
                             {copiedLink ? "Link Copied!" : "Copy Deep Link"}
                         </WorkspaceAction>
                         <div className="rounded-2xl border border-dashed border-[color:var(--wf-border-subtle)] px-4 py-3 text-sm leading-relaxed text-[color:var(--wf-text-muted)]">
-                            Keep the inspector open while browsing builds, drops, or mods in the background.
+                            Browse related builds, drops, and mods.
                         </div>
                     </div>
                 </WorkspaceSection>
@@ -1375,7 +1375,7 @@ export default function SearchDetail(props: {
                     <ItemAcquisitionMethods key={catalogId} catalogId={catalogId} />
                 </WorkspaceSection>
             ) : sourceEntries.length > 0 ? (
-                <WorkspaceSection title="Source Locations" subtitle="Source information for this entry has no canonical item identity.">
+                <WorkspaceSection title="Drop locations" subtitle="Where to find this item.">
                     <GroupedSourceList entries={sourceEntries} />
                 </WorkspaceSection>
             ) : null}
@@ -1389,7 +1389,7 @@ export default function SearchDetail(props: {
             {activeRequirement ? (
                 <WorkspaceSection
                     title="Active Goal Demand"
-                    subtitle="This exact catalog item appears in the shared inventory plan. Owned quantities are allocated once across active goals."
+                    subtitle="Tracked in your active goals."
                 >
                     <div className="rounded-2xl border border-cyan-800/40 bg-cyan-950/15 px-4 py-3 text-sm text-[color:var(--wf-text-muted)]">
                         <div className="font-medium text-[color:var(--wf-text-strong)]">
@@ -1402,7 +1402,7 @@ export default function SearchDetail(props: {
                             <div className="mt-1">Goals: {activeRequirement.goalNames.join(", ")}</div>
                         ) : null}
                         {!activeRequirement.need.inventoryRecorded ? (
-                            <div className="mt-1 text-amber-200">Inventory for this item is not recorded, so the owned allocation is provisional.</div>
+                            <div className="mt-1 text-amber-200">Owned count not set yet.</div>
                         ) : null}
                     </div>
                 </WorkspaceSection>
@@ -1439,7 +1439,7 @@ export default function SearchDetail(props: {
                         >
                             {craftedWithLoading ? (
                                 <div className="px-4 py-4 text-sm text-[color:var(--wf-text-muted)]">
-                                    Building reverse crafting references for this item...
+                                    Loading recipes...
                                 </div>
                             ) : null}
                             {(showAllCraftedWith ? craftedWithEntries : craftedWithEntries.slice(0, 10)).map((crafted) => {
@@ -1447,7 +1447,7 @@ export default function SearchDetail(props: {
                                 const goalNeed = activeRequirementById.get(crafted.catalogId);
                                 const goalBenefit = goalNeed
                                     ? `Active plan: ${goalNeed.goalNames.join(", ") || "active goal"} (${goalNeed.need.totalDemand} required, ${goalNeed.need.remainingToPlan} still to plan)`
-                                    : "Potential recipe use only; no active goal currently needs this output.";
+                                    : null;
                                 const row = (
                                     <>
                                         <div className="min-w-0">
@@ -1455,7 +1455,7 @@ export default function SearchDetail(props: {
                                             <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
                                                 Needed {crafted.count === crafted.maxCount ? crafted.count : `${crafted.count}–${crafted.maxCount}`} per craft · {crafted.usage.join(", ")}
                                             </div>
-                                            <div className={goalNeed ? "mt-1 text-xs text-cyan-200" : "mt-1 text-xs text-[color:var(--wf-text-dim)]"}>{goalBenefit}</div>
+                                            {goalBenefit ? <div className="mt-1 text-xs text-cyan-200">{goalBenefit}</div> : null}
                                         </div>
                                         <div className="shrink-0 rounded-full border border-[color:var(--wf-border-subtle)] px-2.5 py-1 text-[11px] font-semibold text-[color:var(--wf-text-dim)]">
                                             {crafted.count === crafted.maxCount ? `×${crafted.count}` : `×${crafted.count}–${crafted.maxCount}`}
