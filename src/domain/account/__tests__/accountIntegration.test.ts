@@ -120,13 +120,14 @@ describe("account profile integration", () => {
         expect(ProgressPackSchemaV2.parse(JSON.parse(JSON.stringify(state))).accountObservations?.equipped)
             .toEqual([{ slot: "suit", itemType: "/Lotus/Suits/Test", xp: 123, polarized: 2 }]);
     });
-    it("retains explicit mission tiers without assuming their mode", () => {
+    it("retains explicit mission tiers and counts Tier 1 clears as both Normal and Steel Path", () => {
         const parsed = parseProfileImportText(JSON.stringify({ Missions: [
             { Tag: "TauNode102", Completes: 1, Tier: 1 },
             { Tag: "TauNode104", Completes: 1 }
         ] }));
         expect(parsed.accountObservations?.missions?.[0].tier).toBe(1);
-        expect(parsed.completedNodeIds).toHaveLength(1);
+        expect(parsed.completedNodeIds).toHaveLength(2);
+        expect(parsed.completedSteelPathNodeIds).toEqual(["node:mr/fornax/assassination"]);
     });
     it.each([fixture, { Results: [fixture], Stats: { Weapons: [{ type: "test", kills: 2 }] } }])(
         "parses wrapped and unwrapped profiles", value => {

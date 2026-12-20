@@ -252,52 +252,29 @@ async function assertPageHealthy(page, expectedHeadingRegex) {
   return metrics;
 }
 
-async function navigateDesktop(page, modeLabel, routeLabel) {
-  const sidebar = page.locator('aside[aria-label="Workspace controls"]');
-  const modeButton = sidebar.locator("button[aria-pressed]").filter({ hasText: new RegExp(`^${escapeRegExp(modeLabel)}`) }).first();
-  await modeButton.click();
-  if (routeLabel) {
-    const routeButton = sidebar.locator("button:not([aria-pressed])").filter({ hasText: new RegExp(`^${escapeRegExp(routeLabel)}`) }).first();
-    await routeButton.waitFor({ state: "visible", timeout: 5_000 });
-    await routeButton.click();
-  }
+async function navigateDesktop(page, groupLabel, routeLabel) {
+  const topbar = page.locator(".wf-topbar");
+  const groupButton = topbar.getByRole("button", { name: new RegExp(`^${escapeRegExp(groupLabel)}(?: menu)?$`, "i") }).first();
+  await groupButton.waitFor({ state: "visible", timeout: 5_000 });
+  await groupButton.click();
+  const menu = page.locator('[role="menu"]:visible');
+  await menu.waitFor({ state: "visible", timeout: 5_000 });
+  const routeButton = menu.getByRole("menuitem", { name: new RegExp(`^${escapeRegExp(routeLabel)}(?:\\s|$)`, "i") }).first();
+  await routeButton.waitFor({ state: "visible", timeout: 5_000 });
+  await routeButton.click();
+  await menu.waitFor({ state: "detached", timeout: 5_000 });
 }
 
-async function navigateMobile(page, modeLabel, routeLabel) {
-  const openBtn = page.getByRole("button", { name: "Open navigation" });
-  await openBtn.click();
-  const drawer = page.locator("#mobile-workspace-navigation");
-  await drawer.waitFor({ state: "visible", timeout: 5_000 });
-  await page.waitForFunction(
-    () => document.querySelector("#mobile-workspace-navigation")?.getAttribute("aria-hidden") === "false",
-    undefined,
-    { timeout: 5_000 },
-  );
-
-  const modeButton = drawer.locator("button[aria-pressed]").filter({ hasText: new RegExp(`^${escapeRegExp(modeLabel)}`) }).first();
-  await modeButton.click();
-  await page.waitForFunction(
-    () => document.querySelector("#mobile-workspace-navigation")?.getAttribute("aria-hidden") === "true",
-    undefined,
-    { timeout: 5_000 },
-  ).catch(() => {});
-
-  if (routeLabel) {
-    await openBtn.click();
-    await page.waitForFunction(
-      () => document.querySelector("#mobile-workspace-navigation")?.getAttribute("aria-hidden") === "false",
-      undefined,
-      { timeout: 5_000 },
-    );
-    const routeButton = drawer.locator("button:not([aria-pressed])").filter({ hasText: new RegExp(`^${escapeRegExp(routeLabel)}`) }).first();
-    await routeButton.waitFor({ state: "visible", timeout: 5_000 });
-    await routeButton.click();
-    await page.waitForFunction(
-      () => document.querySelector("#mobile-workspace-navigation")?.getAttribute("aria-hidden") === "true",
-      undefined,
-      { timeout: 5_000 },
-    );
-  }
+async function navigateMobile(page, _groupLabel, routeLabel) {
+  const moreBtn = page.locator('nav[aria-label="Mobile navigation"]').getByRole("button", { name: /^More$/i });
+  await moreBtn.waitFor({ state: "visible", timeout: 5_000 });
+  await moreBtn.click();
+  const sheet = page.locator('[role="dialog"][aria-label="All pages and quick actions"]');
+  await sheet.waitFor({ state: "visible", timeout: 5_000 });
+  const routeButton = sheet.getByRole("button", { name: new RegExp(`^${escapeRegExp(routeLabel)}(?:\\s|$)`, "i") }).first();
+  await routeButton.waitFor({ state: "visible", timeout: 5_000 });
+  await routeButton.click();
+  await sheet.waitFor({ state: "detached", timeout: 5_000 });
 }
 
 function escapeRegExp(str) {
@@ -502,23 +479,23 @@ async function run() {
     });
 
     const desktopRoutes = [
-      { mode: "Today", route: "Dashboard", heading: /Dashboard|Today/i, expectedHash: "#/dashboard" },
-      { mode: "Today", route: "World State", heading: /World State/i, expectedHash: "#/world-state" },
+      { mode: "Live", route: "Dashboard", heading: /Dashboard|Today/i, expectedHash: "#/dashboard" },
+      { mode: "Live", route: "World State", heading: /World State/i, expectedHash: "#/world-state" },
       { mode: "Progression", route: "Goals", heading: /Goals/i, expectedHash: "#/goals" },
       { mode: "Progression", route: "Prerequisites", heading: /Prerequisites/i, expectedHash: "#/prereqs" },
       { mode: "Progression", route: "Mastery", heading: /Mastery/i, expectedHash: "#/mastery" },
       { mode: "Progression", route: "Syndicates", heading: /Syndicates/i, expectedHash: "#/syndicates" },
       { mode: "Progression", route: "Challenges", heading: /Challenges/i },
-      { mode: "Inventory & Catalog", route: "Inventory", heading: /Inventory/i },
-      { mode: "Inventory & Catalog", route: "Mods", heading: /Mods/i },
-      { mode: "Inventory & Catalog", route: "Arcanes", heading: /Arcanes/i },
-      { mode: "Inventory & Catalog", route: "Star Chart", heading: /Star Chart/i },
+      { mode: "Arsenal", route: "Inventory", heading: /Inventory/i },
+      { mode: "Arsenal", route: "Mods", heading: /Mods/i },
+      { mode: "Arsenal", route: "Arcanes", heading: /Arcanes/i },
+      { mode: "Arsenal", route: "Star Chart", heading: /Star Chart/i },
       { mode: "Farm & Plan", route: "Farming", heading: /Farming/i },
       { mode: "Farm & Plan", route: "Relic Planner", heading: /Relic/i },
       { mode: "Farm & Plan", route: "Build Planner", heading: /Build Planner|Mod Builder/i },
       { mode: "Progression", route: "Account Profile", heading: /Account profile/i },
-      { mode: "App & Data", route: "Import / Export", heading: /Imports/i },
-      { mode: "App & Data", route: "Settings", heading: /Settings/i },
+      { mode: "System", route: "Import / Export", heading: /Imports/i },
+      { mode: "System", route: "Settings", heading: /Settings/i },
     ];
 
     const fullRouteMatrix = [
@@ -618,7 +595,7 @@ async function run() {
         undefined,
         { timeout: 5_000 },
       );
-      await page.locator('aside[aria-label="Workspace controls"]').waitFor({ state: "visible", timeout: 5_000 });
+      await page.locator(".wf-topbar").waitFor({ state: "visible", timeout: 5_000 });
       return {
         checked: fullRouteMatrix.length * 2,
         maxOverflow: Math.max(...Object.values(overflows)),
@@ -632,9 +609,7 @@ async function run() {
       await assertPageHealthy(page, /Goals/i);
       await page.waitForFunction(() => window.location.hash === "#/goals", undefined, { timeout: 5_000 });
 
-      // Stay inside Progression mode so clicking Mastery creates a single direct history step
-      const sidebar = page.locator('aside[aria-label="Workspace controls"]');
-      await sidebar.locator("button:not([aria-pressed])").filter({ hasText: /^Mastery/ }).first().click();
+      await navigateDesktop(page, "Progression", "Mastery");
       await assertPageHealthy(page, /Mastery/i);
       await page.waitForFunction(() => window.location.hash === "#/mastery", undefined, { timeout: 5_000 });
 
@@ -649,9 +624,9 @@ async function run() {
       return { backHash: "#/goals", forwardHash: "#/mastery" };
     });
 
-    // ── Lazy Bundle Phase 3 Assertion (Inventory -> entity-details/v1) ──────
+    // ── Lazy Bundle Phase 3 Assertion (Inventory -> Centered Codex Modal -> entity-details/v1) ──
     await recordCheck("lazy_bundle.entity_details", async () => {
-      await navigateDesktop(page, "Inventory & Catalog", "Inventory");
+      await navigateDesktop(page, "Arsenal", "Inventory");
       await assertPageHealthy(page, /Inventory/i);
 
       const firstItemBtn = page.locator('button[title="Click for details"]').first();
@@ -665,25 +640,24 @@ async function run() {
       await firstItemBtn.click();
       const detailRes = await detailResponsePromise;
 
-      const inspectorTitle = page.locator("aside #inventory-detail-title");
-      await inspectorTitle.waitFor({ state: "visible", timeout: 5_000 });
+      const codexDialog = page.locator('[role="dialog"][aria-labelledby="search-detail-title"]');
+      await codexDialog.waitFor({ state: "visible", timeout: 5_000 });
       await page.waitForFunction(
         () => {
-          const titleEl = document.querySelector("aside #inventory-detail-title");
-          const aside = titleEl?.closest("aside");
-          if (!titleEl || !aside) return false;
-          const title = titleEl.textContent?.trim() ?? "";
-          const textLen = aside.textContent?.trim().length ?? 0;
+          const dialog = document.querySelector('[role="dialog"][aria-labelledby="search-detail-title"]');
+          const title = dialog?.querySelector("#search-detail-title")?.textContent?.trim() ?? "";
+          const textLen = dialog?.textContent?.trim().length ?? 0;
           return title.length > 0 && textLen > 80;
         },
         undefined,
         { timeout: 10_000 },
       );
 
-      await page.locator("aside").filter({ has: page.locator("#inventory-detail-title") }).getByRole("button", { name: "Close" }).click();
-      await inspectorTitle.waitFor({ state: "detached", timeout: 5_000 });
+      // Verify clicking outside dimmed backdrop closes the Centered Codex Modal
+      await page.mouse.click(12, 12);
+      await codexDialog.waitFor({ state: "detached", timeout: 5_000 });
 
-      return { detailUrl: new URL(detailRes.url()).pathname, status: detailRes.status() };
+      return { detailUrl: new URL(detailRes.url()).pathname, status: detailRes.status(), backdropClosed: true };
     });
 
     // ── Build Planner Web Worker Optimize + Cancel E2E ──────────────────────
@@ -771,7 +745,7 @@ async function run() {
 
     // ── Light Theme Semantic Token Check ────────────────────────────────────
     await recordCheck("theme.light_mode_routes", async () => {
-      await navigateDesktop(page, "App & Data", "Settings");
+      await navigateDesktop(page, "System", "Settings");
       await assertPageHealthy(page, /Settings/i);
 
       const lightBtn = page.getByRole("button", { name: /^Light$/i }).first();
@@ -789,11 +763,11 @@ async function run() {
         throw new Error(`Expected light body background in .theme-light, got ${lightBg}`);
       }
 
-      await navigateDesktop(page, "Today", "Dashboard");
+      await navigateDesktop(page, "Live", "Dashboard");
       const dashMetrics = await assertPageHealthy(page, /Dashboard|Today/i);
       await navigateDesktop(page, "Progression", "Mastery");
       const masteryMetrics = await assertPageHealthy(page, /Mastery/i);
-      await navigateDesktop(page, "Inventory & Catalog", "Inventory");
+      await navigateDesktop(page, "Arsenal", "Inventory");
       const invMetrics = await assertPageHealthy(page, /Inventory/i);
 
       return {
@@ -811,22 +785,12 @@ async function run() {
       await navigateDesktop(page, "Progression", "Goals");
       await assertPageHealthy(page, /Goals/i);
 
-      // Confirm Handbook is removed from the Progression sidebar to keep nav lean
-      const sidebar = page.locator('aside[aria-label="Workspace controls"]');
-      const sidebarHandbookCount = await sidebar.locator("button").filter({ hasText: /Tenno's Handbook/i }).count();
-      if (sidebarHandbookCount !== 0) {
-        throw new Error(`Expected Handbook hidden from primary sidebar, found ${sidebarHandbookCount}`);
-      }
-
       // Click the dedicated Topbar book button
       const bookBtn = page.locator('button[aria-label="Open Tenno\'s Handbook"]');
       await bookBtn.waitFor({ state: "visible", timeout: 5_000 });
       await bookBtn.click();
 
       await page.waitForFunction(() => window.location.hash === "#/handbook", undefined, { timeout: 5_000 });
-      // Full-screen docs mode hides the primary workspace sidebar
-      await sidebar.waitFor({ state: "detached", timeout: 5_000 });
-
       const metrics = await assertPageHealthy(page, /Quick Start|Tenno's Handbook|Myths/i);
 
       // Search Myths & Obscure Mechanics ("2700" -> Armor 90% DR cap myth)
@@ -843,12 +807,11 @@ async function run() {
         { timeout: 5_000 },
       );
 
-      // Click "Back to App" and verify return to previous page (#/goals) + sidebar restored
+      // Click "Back to App" and verify return to previous page (#/goals)
       const backBtn = page.locator("button").filter({ hasText: /Back to App/i }).first();
       await backBtn.waitFor({ state: "visible", timeout: 5_000 });
       await backBtn.click();
       await page.waitForFunction(() => window.location.hash === "#/goals", undefined, { timeout: 5_000 });
-      await sidebar.waitFor({ state: "visible", timeout: 5_000 });
 
       return { overflowX: metrics.overflowX, returnedTo: "#/goals" };
     });
@@ -981,20 +944,27 @@ async function run() {
           throw new Error("Expected bell button aria-expanded=true while drawer is open");
         }
 
-        const urgentTitle = await popover.locator("#bell-urgent-title").textContent();
-        const eventsTitle = await popover.locator("#bell-events-title").textContent();
-        const popoverText = (await popover.textContent()) ?? "";
-        if (!urgentTitle?.includes("Urgent rewards") || !popoverText.includes("Orokin Catalyst")) {
-          throw new Error(`Missing Urgent rewards & invasions section content: "${popoverText.slice(0, 200)}"`);
-        }
-        if (!eventsTitle?.includes("Active events") || !popoverText.includes("Gift of the Lotus")) {
-          throw new Error(`Missing Active events & alerts section content: "${popoverText.slice(0, 200)}"`);
-        }
-        if (!popoverText.includes("Baro Ki'Teer") || !popoverText.includes("Daily reset")) {
-          throw new Error(`Missing Baro Ki'Teer / Daily reset footer in drawer`);
+        const urgentText = (await popover.textContent()) ?? "";
+        if (!urgentText.includes("Orokin Catalyst") || !urgentText.includes("Baro Ki'Teer") || !urgentText.includes("Daily reset")) {
+          throw new Error(`Missing Urgent / Baro / Daily reset content in tabbed bell popover: "${urgentText.slice(0, 250)}"`);
         }
 
-        // Verify Done toggle inside Urgent Rewards section
+        // Verify Alerts tab renders visible Gift of the Lotus node + reward (not hidden in title tooltip)
+        await popover.getByRole("tab", { name: /Alerts/i }).click();
+        const alertsText = (await popover.textContent()) ?? "";
+        if (!alertsText.includes("Gift of the Lotus") || !alertsText.includes("E Prime (Earth)") || !alertsText.includes("Orokin Reactor Blueprint")) {
+          throw new Error(`Missing visible Alert details in Alerts tab: "${alertsText.slice(0, 250)}"`);
+        }
+
+        // Verify Invasions tab renders visible Attacker vs Defender rewards
+        await popover.getByRole("tab", { name: /Invasions/i }).click();
+        const invText = (await popover.textContent()) ?? "";
+        if (!invText.includes("Seimeni (Ceres)") || !invText.includes("Forma Blueprint")) {
+          throw new Error(`Missing visible Invasion details in Invasions tab: "${invText.slice(0, 250)}"`);
+        }
+
+        // Return to Urgent tab and verify Done toggle
+        await popover.getByRole("tab", { name: /Urgent/i }).click();
         const doneBtn = popover.getByRole("button", { name: /^Mark (?:invasion|alert) done:/i }).first();
         await doneBtn.click();
         await bellPage.waitForFunction(
@@ -1018,7 +988,7 @@ async function run() {
         await bellPage.waitForFunction(() => window.location.hash === "#/world-state", undefined, { timeout: 5_000 });
         await assertPageHealthy(bellPage, /World State/i);
 
-        return { bellLabel, urgentSection: urgentTitle.trim(), eventsSection: eventsTitle.trim(), navigatedToWorldState: true };
+        return { bellLabel, tabbedBellVerified: true, navigatedToWorldState: true };
       } finally {
         await bellCtx.close();
       }
@@ -1035,18 +1005,21 @@ async function run() {
       await mobilePage.goto(baseUrl, { waitUntil: "domcontentloaded" });
       await mobilePage.waitForSelector(".wf-topbar", { timeout: DEFAULT_TIMEOUT_MS });
       await dismissOnboardingModalIfPresent(mobilePage);
-      const openNavBtn = mobilePage.getByRole("button", { name: "Open navigation" });
-      await openNavBtn.waitFor({ state: "visible", timeout: 5_000 });
+      const bottomNav = mobilePage.locator('nav[aria-label="Mobile navigation"]');
+      await bottomNav.waitFor({ state: "visible", timeout: 5_000 });
+      for (const tabLabel of ["Today", "Arsenal", "Farm", "Star Chart", "More"]) {
+        await bottomNav.getByRole("button", { name: new RegExp(`^${escapeRegExp(tabLabel)}$`, "i") }).waitFor({ state: "visible", timeout: 5_000 });
+      }
       const topbarRect = await mobilePage.locator(".wf-topbar").boundingBox();
       if (!topbarRect || topbarRect.height < 32 || topbarRect.width > 391) {
         throw new Error(`Unexpected mobile Topbar dimensions: ${JSON.stringify(topbarRect)}`);
       }
       const metrics = await assertPageHealthy(mobilePage, /Dashboard|Today/i);
-      return { topbarHeight: roundMs(topbarRect.height), overflowX: metrics.overflowX };
+      return { topbarHeight: roundMs(topbarRect.height), bottomBarTabs: 5, overflowX: metrics.overflowX };
     });
 
     const mobileChecks = [
-      { mode: "Inventory & Catalog", route: "Inventory", heading: /Inventory/i },
+      { mode: "Arsenal", route: "Inventory", heading: /Inventory/i },
       { mode: "Progression", route: "Syndicates", heading: /Syndicates/i },
       { mode: "Progression", route: "Challenges", heading: /Challenges/i },
     ];
@@ -1105,15 +1078,15 @@ async function run() {
 
     await mobileCtx.close();
 
-    // ── End-to-End Functional Assertions (Slices 1–5) ───────────────────────
-    const qaCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    // ── End-to-End Functional Assertions at 1920x1080 ───────────────────────
+    const qaCtx = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
     await stubWorldStateEndpoint(qaCtx);
     const qaPage = await qaCtx.newPage();
     qaPage.setDefaultTimeout(DEFAULT_TIMEOUT_MS);
     attachNetworkAndErrorListeners(qaPage, localOrigin);
 
     try {
-      await recordCheck("qa.inventory_access_never_unknown_and_expanded_inspector", async () => {
+      await recordCheck("qa.inventory_access_never_unknown_and_codex_modal", async () => {
         await qaPage.goto(`${baseUrl}#/inventory`, { waitUntil: "domcontentloaded" });
         await assertPageHealthy(qaPage, /Inventory/i);
         const searchInput = qaPage.locator('input[aria-label="Search inventory items"]');
@@ -1132,21 +1105,27 @@ async function run() {
           accessResults[name] = rowText.includes("Available") ? "Available" : rowText.includes("Vaulted") ? "Vaulted" : "Resolved";
           if (name === "Lavos") {
             await rowBtn.click();
+            const codexDialog = qaPage.locator('[role="dialog"][aria-labelledby="search-detail-title"]');
+            await codexDialog.waitFor({ state: "visible", timeout: 5_000 });
+            await codexDialog.getByRole("tab", { name: /How to Get/i }).click();
             await qaPage.waitForFunction(
               () => {
-                const aside = document.querySelector("aside #inventory-detail-title")?.closest("aside");
-                const text = aside?.textContent ?? "";
+                const dialog = document.querySelector('[role="dialog"][aria-labelledby="search-detail-title"]');
+                const text = dialog?.textContent ?? "";
                 return text.includes("Foundry crafting") && text.includes("Crafted in Foundry — Blueprint acquisition:");
               },
               undefined,
               { timeout: 10_000 },
             );
+            // Clicking dimmed backdrop dismisses the centered Codex modal
+            await qaPage.mouse.click(12, 12);
+            await codexDialog.waitFor({ state: "detached", timeout: 5_000 });
           }
         }
         return accessResults;
       });
 
-      await recordCheck("qa.mods_and_arcanes_inline_inspector", async () => {
+      await recordCheck("qa.mods_and_arcanes_centered_codex_modal", async () => {
         await qaPage.goto(`${baseUrl}#/mods`, { waitUntil: "domcontentloaded" });
         await assertPageHealthy(qaPage, /Mods/i);
         const modSearch = qaPage.locator('main input[placeholder*="Search"]').first();
@@ -1154,14 +1133,20 @@ async function run() {
         await modSearch.fill("Serration");
         await qaPage.waitForTimeout(250);
         await qaPage.locator("main [data-collection-scrollport]").getByText("Serration", { exact: true }).locator("visible=true").first().click();
+        const codexDialog = qaPage.locator('[role="dialog"][aria-labelledby="search-detail-title"]');
+        await codexDialog.waitFor({ state: "visible", timeout: 5_000 });
+        await codexDialog.getByRole("tab", { name: /How to Get/i }).click();
         await qaPage.waitForFunction(
           () => {
-            const asides = Array.from(document.querySelectorAll("main aside"));
-            return asides.some((el) => (el.textContent ?? "").includes("Serration") && (el.textContent ?? "").includes("methods"));
+            const dialog = document.querySelector('[role="dialog"][aria-labelledby="search-detail-title"]');
+            const text = dialog?.textContent ?? "";
+            return text.includes("Serration") && text.includes("methods");
           },
           undefined,
           { timeout: 10_000 },
         );
+        await qaPage.mouse.click(12, 12);
+        await codexDialog.waitFor({ state: "detached", timeout: 5_000 });
 
         await qaPage.evaluate(() => { window.location.hash = "#/arcanes"; });
         await assertPageHealthy(qaPage, /Arcanes/i);
@@ -1170,30 +1155,66 @@ async function run() {
         await arcaneSearch.fill("Arcane Energize");
         await qaPage.waitForTimeout(250);
         await qaPage.locator("main [data-collection-scrollport]").getByText("Arcane Energize", { exact: true }).locator("visible=true").first().click();
+        await codexDialog.waitFor({ state: "visible", timeout: 5_000 });
+        await codexDialog.getByRole("tab", { name: /How to Get/i }).click();
         await qaPage.waitForFunction(
           () => {
-            const asides = Array.from(document.querySelectorAll("aside"));
-            return asides.some((el) => (el.textContent ?? "").includes("Arcane Energize") && (el.textContent ?? "").includes("methods"));
+            const dialog = document.querySelector('[role="dialog"][aria-labelledby="search-detail-title"]');
+            const text = dialog?.textContent ?? "";
+            return text.includes("Arcane Energize") && text.includes("methods");
           },
           undefined,
           { timeout: 10_000 },
         );
-        return { modsInline: true, arcanesInline: true };
+        await qaPage.mouse.click(12, 12);
+        await codexDialog.waitFor({ state: "detached", timeout: 5_000 });
+        return { modsModal: true, arcanesModal: true };
       });
 
       await recordCheck("qa.search_detail_blueprint_and_crafting", async () => {
         const lavosHash = `#search-detail?kind=item&id=${encodeURIComponent("/Lotus/Powersuits/Alchemist/Alchemist")}`;
         await qaPage.evaluate((h) => { window.location.hash = h; }, lavosHash);
+        const codexDialog = qaPage.locator('[role="dialog"][aria-labelledby="search-detail-title"]');
+        await codexDialog.waitFor({ state: "visible", timeout: 5_000 });
+        await codexDialog.getByRole("tab", { name: /Crafting Tree/i }).click();
         await qaPage.waitForFunction(
           () => {
-            const text = document.body.textContent ?? "";
-            return text.includes("Lavos") && text.includes("Foundry crafting") && text.includes("Crafted in Foundry — Blueprint acquisition:");
+            const dialog = document.querySelector('[role="dialog"][aria-labelledby="search-detail-title"]');
+            const text = dialog?.textContent ?? "";
+            return text.includes("Still Needed") && text.includes("Orokin Cell") && text.includes("Lavos Blueprint");
           },
           undefined,
           { timeout: 10_000 },
         );
-        await qaPage.keyboard.press("Escape");
-        return { lavosDossierVerified: true };
+        await codexDialog.getByRole("tab", { name: /How to Get/i }).click();
+        await qaPage.waitForFunction(
+          () => {
+            const dialog = document.querySelector('[role="dialog"][aria-labelledby="search-detail-title"]');
+            const text = dialog?.textContent ?? "";
+            return text.includes("Foundry crafting") && text.includes("Crafted in Foundry — Blueprint acquisition:");
+          },
+          undefined,
+          { timeout: 10_000 },
+        );
+        await qaPage.mouse.click(12, 12);
+        await codexDialog.waitFor({ state: "detached", timeout: 5_000 });
+        return { lavosDossierVerified: true, backdropClosed: true };
+      });
+
+      await recordCheck("qa.desktop_1080p_full_18_route_overflow", async () => {
+        const overflows = {};
+        for (const entry of fullRouteMatrix) {
+          await qaPage.evaluate((targetHash) => { window.location.hash = targetHash; }, entry.hash);
+          await qaPage.waitForFunction(
+            ({ targetHash, routeKey }) => window.location.hash === targetHash
+              && document.querySelector("main")?.getAttribute("data-active-route") === routeKey,
+            { targetHash: entry.hash, routeKey: entry.routeKey },
+            { timeout: DEFAULT_TIMEOUT_MS },
+          );
+          const metrics = await assertPageHealthy(qaPage, entry.heading);
+          overflows[entry.hash] = metrics.overflowX;
+        }
+        return { viewport: "1920x1080", checked: fullRouteMatrix.length, maxOverflow: Math.max(...Object.values(overflows)) };
       });
 
       await recordCheck("qa.star_chart_canvas_controls", async () => {
