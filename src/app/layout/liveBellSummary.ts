@@ -30,6 +30,23 @@ export type BellUrgentReward = {
     isDone: boolean;
 };
 
+export type BellInvasionItem = {
+    invasionId: string;
+    node: string;
+    desc: string;
+    attacker: string;
+    defender: string;
+    attackerReward: string;
+    defenderReward: string;
+    attackerTone: BellFactionTone;
+    defenderTone: BellFactionTone;
+    vsInfestation: boolean;
+    completion: number;
+    highlightTag: string | null;
+    isDone: boolean;
+    eta?: string;
+};
+
 export type BellActiveItem = {
     id: string;
     kind: "alert" | "event" | "nightwave";
@@ -39,6 +56,14 @@ export type BellActiveItem = {
     completionKey: string | null;
     isDone: boolean;
     badge: string;
+    node?: string;
+    missionType?: string;
+    faction?: string;
+    levelRange?: string;
+    reward?: string;
+    reputation?: number;
+    description?: string;
+    categoryLabel?: string;
 };
 
 export type BellGoalSignal = {
@@ -52,6 +77,7 @@ export type BellGoalSignal = {
 
 export type LiveBellSummary = {
     urgentRewards: BellUrgentReward[];
+    allInvasions: BellInvasionItem[];
     activeItems: BellActiveItem[];
     goalSignals: BellGoalSignal[];
 };
@@ -92,6 +118,17 @@ function resolveFactionTone(value: string): BellFactionTone {
     return "neutral";
 }
 
+function formatLevelRange(minLevel?: number, maxLevel?: number): string | undefined {
+    const hasMin = typeof minLevel === "number" && Number.isFinite(minLevel) && minLevel > 0;
+    const hasMax = typeof maxLevel === "number" && Number.isFinite(maxLevel) && maxLevel > 0;
+    if (hasMin && hasMax) {
+        return minLevel === maxLevel ? `Lv ${minLevel}` : `Lv ${minLevel}–${maxLevel}`;
+    }
+    if (hasMin) return `Lv ${minLevel}+`;
+    if (hasMax) return `Lv ≤${maxLevel}`;
+    return undefined;
+}
+
 export function formatBellExpiry(expiry: string | undefined, now: number): string {
     if (!expiry) return "Active";
     const remaining = new Date(expiry).getTime() - now;
@@ -120,13 +157,36 @@ export function buildLiveBellSummary(input: {
     doneNightwave?: ReadonlySet<string>;
 }): LiveBellSummary {
     const urgentRewards: BellUrgentReward[] = [];
+    const allInvasions: BellInvasionItem[] = [];
     for (const invasion of input.invasions) {
+        if (invasion.completed) continue;
         const rewardSummary = collectInvasionRewards(invasion);
         const highlightTag = resolveHighlightTag(rewardSummary);
-        if (!highlightTag) continue;
         const completion = Math.max(0, Math.min(100, getInvasionCompletionPercent(invasion)));
         const attackerReward = invasion.attackerReward?.asString ?? "";
         const defenderReward = invasion.defenderReward?.asString ?? "";
+        const attackerTone = resolveFactionTone(invasion.attackingFaction);
+        const defenderTone = resolveFactionTone(invasion.defendingFaction);
+        const isDone = Boolean(input.doneInvasions?.has(invasion.id));
+
+        allInvasions.push({
+            invasionId: invasion.id,
+            node: invasion.node,
+            desc: invasion.desc,
+            attacker: invasion.attackingFaction,
+            defender: invasion.defendingFaction,
+            attackerReward,
+            defenderReward,
+            attackerTone,
+            defenderTone,
+            vsInfestation: invasion.vsInfestation,
+            completion,
+            highlightTag,
+            isDone,
+            eta: invasion.eta || undefined,
+        });
+
+        if (!highlightTag) continue;
         urgentRewards.push({
             kind: "invasion",
             invasionId: invasion.id,
@@ -139,12 +199,20 @@ export function buildLiveBellSummary(input: {
             defender: invasion.defendingFaction,
             attackerReward,
             defenderReward,
-            attackerTone: resolveFactionTone(invasion.attackingFaction),
-            defenderTone: resolveFactionTone(invasion.defendingFaction),
+            attackerTone,
+            defenderTone,
             vsInfestation: invasion.vsInfestation,
-            isDone: Boolean(input.doneInvasions?.has(invasion.id)),
+            isDone,
         });
     }
+
+    allInvasions.sort((left, right) => {
+        if (left.isDone !== right.isDone) return left.isDone ? 1 : -1;
+        if ((left.highlightTag !== null) !== (right.highlightTag !== null)) {
+            return left.highlightTag !== null ? -1 : 1;
+        }
+        return right.completion - left.completion;
+    });
 
     for (const alert of input.alerts) {
         if (alert.expiry && new Date(alert.expiry).getTime() <= input.now) continue;
@@ -180,6 +248,13 @@ export function buildLiveBellSummary(input: {
     const activeItems: BellActiveItem[] = [
         ...input.alerts.map((alert) => {
             const completionKey = alertCompletionKey(alert);
+            const rewardText =
+                alert.reward ||
+                (alert.items.length > 0
+                    ? alert.items.join(" · ")
+                    : alert.credits > 0
+                      ? `${alert.credits.toLocaleString()} Credits`
+                      : undefined);
             return {
                 id: alert.id,
                 kind: "alert" as const,
@@ -189,10 +264,25 @@ export function buildLiveBellSummary(input: {
                 completionKey,
                 isDone: Boolean(completionKey && input.doneAlerts?.has(completionKey)),
                 badge: "ALERT",
+                node: alert.node || undefined,
+                missionType: alert.missionType || undefined,
+                faction: alert.faction || undefined,
+                levelRange: formatLevelRange(alert.minEnemyLevel, alert.maxEnemyLevel),
+                reward: rewardText,
+                description: alert.description || undefined,
+                categoryLabel: "Alert",
             };
         }),
         ...input.events.map((event) => {
             const completionKey = eventCompletionKey(event);
+            const rewardText = event.rewards
+                .map((r) => r.asString || r.items.join(", "))
+                .filter(Boolean)
+                .join(" · ") || undefined;
+            const objectiveText =
+                event.tooltip && event.tooltip !== event.description
+                    ? event.tooltip
+                    : event.description || undefined;
             return {
                 id: event.id,
                 kind: "event" as const,
@@ -202,6 +292,11 @@ export function buildLiveBellSummary(input: {
                 completionKey,
                 isDone: Boolean(completionKey && input.doneEvents?.has(completionKey)),
                 badge: "EVENT",
+                node: (event.node ?? event.victimNode) || undefined,
+                faction: event.affiliatedWith || undefined,
+                reward: rewardText,
+                description: objectiveText,
+                categoryLabel: "Event",
             };
         }),
         ...input.nightwave.map((act) => ({
@@ -213,6 +308,9 @@ export function buildLiveBellSummary(input: {
             completionKey: act.id,
             isDone: Boolean(input.doneNightwave?.has(act.id)),
             badge: act.isElite ? "ELITE" : act.isDaily ? "DAILY" : "WK",
+            reputation: act.reputation,
+            description: act.desc || undefined,
+            categoryLabel: act.isElite ? "Elite Weekly" : act.isDaily ? "Daily" : "Weekly",
         })),
     ]
         .filter((item) => !item.expiry || new Date(item.expiry).getTime() > input.now)
@@ -244,7 +342,7 @@ export function buildLiveBellSummary(input: {
             };
         });
 
-    return { urgentRewards, activeItems, goalSignals };
+    return { urgentRewards, allInvasions, activeItems, goalSignals };
 }
 
 /**

@@ -7,9 +7,9 @@ import type { DashboardData } from "./useDashboardData";
 
 export default function DashboardPanels({ data }: { data: DashboardData }) {
     return (
-        <div className="mx-auto max-w-[1440px] space-y-4 pb-6">
+        <div className="mx-auto max-w-[1720px] space-y-4 pb-6">
             <LiveOriginStrip data={data} />
-            <div className="grid items-stretch gap-4 xl:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)]">
+            <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
                 <MissionFocus data={data} />
                 <LiveActivitiesCard data={data} />
             </div>

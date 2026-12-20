@@ -57,32 +57,35 @@ export default function MissionFocus({ data }: { data: DashboardData }) {
 
     return (
         <WorkspacePanel
-            className="flex h-full min-w-0 flex-col justify-between gap-4 p-5 sm:p-6"
+            className="flex min-w-0 flex-col gap-5 p-4 sm:p-6"
             aria-labelledby="dashboard-page-title"
         >
-                <div className="flex flex-wrap items-center gap-5">
-                    <MasteryRing data={data} />
-                    <div className="min-w-0 flex-1">
-                        <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">
-                            Mission focus
+                <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
+                    <div className="flex min-w-0 flex-1 items-center gap-4 sm:min-w-[260px]">
+                        <MasteryRing data={data} />
+                        <div className="min-w-0 flex-1">
+                            <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">
+                                Mission focus
+                            </div>
+                            <h1
+                                id="dashboard-page-title"
+                                className="mt-1 text-xl font-bold leading-snug tracking-tight text-[color:var(--wf-text-strong)] sm:text-3xl"
+                            >
+                                {headline}
+                            </h1>
+                            <p className="mt-1 text-sm text-[color:var(--wf-text-muted)]">
+                                {data.activeGoalCount > 0
+                                    ? `${data.activeGoalCount} pinned ${data.activeGoalCount === 1 ? "goal" : "goals"} · ${data.masterySummary.ownedUnmasteredCount} ready to level · ${data.masterySummary.craftRightNowCount} craftable`
+                                    : data.hasImportedProfile
+                                      ? `${data.masterySummary.ownedUnmasteredCount} owned unmastered · ${data.masterySummary.craftRightNowCount} craftable in foundry`
+                                      : "Import your profile or pin a goal to sharpen your next step."}
+                            </p>
                         </div>
-                        <h1
-                            id="dashboard-page-title"
-                            className="mt-1.5 text-2xl font-bold tracking-tight text-[color:var(--wf-text-strong)] sm:text-3xl"
-                        >
-                            {headline}
-                        </h1>
-                        <p className="mt-1 text-sm text-[color:var(--wf-text-muted)]">
-                            {data.activeGoalCount > 0
-                                ? `${data.activeGoalCount} pinned ${data.activeGoalCount === 1 ? "goal" : "goals"} · ${data.masterySummary.ownedUnmasteredCount} ready to level · ${data.masterySummary.craftRightNowCount} craftable`
-                                : data.hasImportedProfile
-                                  ? `${data.masterySummary.ownedUnmasteredCount} owned unmastered · ${data.masterySummary.craftRightNowCount} craftable in foundry`
-                                  : "Import your profile or pin a goal to sharpen your next step."}
-                        </p>
                     </div>
                     <div className="shrink-0">
                         <WorkspaceAction
                             variant="primary"
+                            className="w-full sm:w-auto"
                             onClick={() => data.navigateTo(fallbackStep ? "prereqs" : "mastery")}
                         >
                             {fallbackStep ? "Open Prerequisites" : "Open Mastery"}

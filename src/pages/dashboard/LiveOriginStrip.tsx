@@ -104,9 +104,9 @@ export default function LiveOriginStrip({ data }: { data: DashboardData }) {
     return (
         <WorkspacePanel
             aria-label="Live Origin System status"
-            className="flex flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5 sm:px-4"
+            className="flex flex-col gap-2 px-3 py-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-2.5 sm:px-4"
         >
-            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
+            <div className="flex min-w-0 flex-1 flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0 [&>*]:shrink-0">
                 {worldData ? (
                     <>
                         {worldData.cetusCycle && (

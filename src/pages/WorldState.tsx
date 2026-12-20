@@ -12,6 +12,7 @@ import {
     archonHuntCompletionKey,
     arbitrationCompletionKey,
     eventCompletionKey,
+    getArchimedeaMeta,
     getCurrentNightwaveChallenges,
     getCurrentOrNextVoidTrader,
     getInvasionCompletionPercent,
@@ -1108,13 +1109,8 @@ function FissuresTab({ fissures, opportunityIndex, matchesOnly }: { fissures: Fi
 
 // ── Archimedea card ────────────────────────────────────────────────────────────
 
-const ARCHIMEDEA_TAG_LABELS: Record<string, string> = {
-    CT_LAB: "Deep Archimedea",
-    CT_HEX: "Temporal Archimedea",
-};
-
 function ArchimedeaCard({ arch, now }: { arch: Archimedea; now: number }) {
-    const title = ARCHIMEDEA_TAG_LABELS[arch.tag] ?? arch.tag;
+    const meta = getArchimedeaMeta(arch.tag);
     const allModifiers = [
         ...(arch.personalModifiers ?? []),
         ...(arch.deviations ?? []),
@@ -1123,15 +1119,22 @@ function ArchimedeaCard({ arch, now }: { arch: Archimedea; now: number }) {
 
     return (
         <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/30 overflow-hidden">
-            <div className="flex items-center justify-between px-4 py-2.5 border-b border-[color:var(--wf-border-subtle)]/60 bg-[color:var(--wf-surface-soft)]/40">
-                <div className="text-xs font-semibold text-[color:var(--wf-text)] uppercase tracking-wide">{title}</div>
+            <div className="flex items-center justify-between gap-2 px-4 py-2.5 border-b border-[color:var(--wf-border-subtle)]/60 bg-[color:var(--wf-surface-soft)]/40">
+                <div className="min-w-0">
+                    <div className="text-xs font-semibold text-[color:var(--wf-text-strong)] uppercase tracking-wide">{meta.title}</div>
+                    <div className="text-[10px] text-[color:var(--wf-text-dim)]">{meta.hub}</div>
+                </div>
                 {arch.endDate && (
-                    <div className="text-[10px] text-[color:var(--wf-text-dim)]">
+                    <div className="shrink-0 text-[10px] text-[color:var(--wf-text-dim)]">
                         Ends <Countdown expiry={arch.endDate} now={now} className="font-mono text-[color:var(--wf-text-muted)]" />
                     </div>
                 )}
             </div>
             <div className="p-3 space-y-3">
+                <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 py-2 text-[11px] leading-relaxed text-[color:var(--wf-text-muted)]">
+                    <div>{meta.summary}</div>
+                    <div className="mt-1 text-[10px] text-[color:var(--wf-text-dim)]">Start: {meta.unlockHint}</div>
+                </div>
                 {/* Missions */}
                 {arch.variants.length > 0 && (
                     <div className="space-y-1.5">
@@ -1139,11 +1142,13 @@ function ArchimedeaCard({ arch, now }: { arch: Archimedea; now: number }) {
                             <div key={i} className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-2.5 py-2">
                                 <div className="flex items-center justify-between gap-2">
                                     <div>
-                                        <div className="text-xs font-medium text-[color:var(--wf-text)]">{v.type}</div>
-                                        <div className="text-[10px] text-[color:var(--wf-text-dim)]">{v.node}</div>
+                                        <div className="text-xs font-medium text-[color:var(--wf-text-strong)]">{v.type}</div>
+                                        <div className="text-[10px] text-[color:var(--wf-text-dim)]">
+                                            {v.node}{v.faction ? ` · ${v.faction}` : ""}
+                                        </div>
                                     </div>
                                     {v.modifier && (
-                                        <span className="shrink-0 rounded-full border border-orange-700/50 bg-orange-950/20 px-1.5 py-px text-[10px] text-orange-300">
+                                        <span className="shrink-0 rounded-full border border-[color:var(--wf-warning)]/45 bg-[color:var(--wf-warning-soft)] px-1.5 py-px text-[10px] font-medium text-[color:var(--wf-warning)]">
                                             {v.modifier}
                                         </span>
                                     )}
@@ -1154,15 +1159,14 @@ function ArchimedeaCard({ arch, now }: { arch: Archimedea; now: number }) {
                                     </div>
                                 )}
                                 {v.risks && v.risks.length > 0 && (
-                                    <div className="mt-1.5 flex flex-wrap gap-1 border-t border-[color:var(--wf-border-subtle)]/60 pt-1.5">
+                                    <div className="mt-1.5 space-y-1 border-t border-[color:var(--wf-border-subtle)]/60 pt-1.5">
                                         {v.risks.map((risk, ri) => (
-                                            <span
-                                                key={ri}
-                                                title={risk.description}
-                                                className="rounded-full border border-rose-700/40 bg-rose-950/20 px-1.5 py-px text-[10px] text-rose-300 cursor-default"
-                                            >
-                                                {risk.tag}
-                                            </span>
+                                            <div key={ri} className="text-[10px] text-[color:var(--wf-text-muted)]">
+                                                <span className="mr-1.5 inline-block rounded-full border border-[color:var(--wf-danger)]/45 bg-[color:var(--wf-danger-soft)] px-1.5 py-px font-medium text-[color:var(--wf-danger)]">
+                                                    {risk.tag}
+                                                </span>
+                                                {risk.description ? <span>{risk.description}</span> : null}
+                                            </div>
                                         ))}
                                     </div>
                                 )}
@@ -1174,15 +1178,14 @@ function ArchimedeaCard({ arch, now }: { arch: Archimedea; now: number }) {
                 {allModifiers.length > 0 && (
                     <div>
                         <div className="text-[10px] text-[color:var(--wf-text-dim)] mb-1.5">Active Modifiers</div>
-                        <div className="flex flex-wrap gap-1">
+                        <div className="space-y-1">
                             {allModifiers.map((m, i) => (
-                                <span
-                                    key={i}
-                                    title={m.description}
-                                    className="rounded-full border border-cyan-700/40 bg-cyan-950/20 px-2 py-px text-[10px] text-cyan-300 cursor-default"
-                                >
-                                    {m.tag}
-                                </span>
+                                <div key={i} className="text-[10px] text-[color:var(--wf-text-muted)]">
+                                    <span className="mr-1.5 inline-block rounded-full border border-[color:var(--wf-info)]/45 bg-[color:var(--wf-info-soft)] px-2 py-px font-medium text-[color:var(--wf-info)]">
+                                        {m.tag}
+                                    </span>
+                                    {m.description ? <span>{m.description}</span> : null}
+                                </div>
                             ))}
                         </div>
                     </div>

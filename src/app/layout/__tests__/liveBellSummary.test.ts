@@ -259,6 +259,87 @@ describe("liveBellSummary", () => {
         expect(summary.goalSignals[0].reason).toContain("Unowned ·");
     });
 
+    it("exposes structured Alert, Event, Nightwave, and allInvasions details", () => {
+        const alert = makeAlert({
+            minEnemyLevel: 20,
+            maxEnemyLevel: 30,
+        });
+        const event = makeEvent({
+            affiliatedWith: "Solaris United",
+        });
+        const nightwave = makeNightwave({
+            desc: "Kill 150 enemies with Cold damage",
+            reputation: 7000,
+        });
+        const nonUrgentInvasion = makeInvasion({
+            id: "inv-credit",
+            node: "Gabii (Ceres)",
+            vsInfestation: true,
+            attackingFaction: "Infested",
+            defendingFaction: "Grineer",
+            attackerReward: null,
+            defenderReward: { asString: "35,000 Credits" },
+            completion: 75,
+        });
+        const urgentInvasion = makeInvasion({
+            id: "inv-forma",
+            node: "Hydron (Sedna)",
+            attackerReward: { asString: "Forma Blueprint" },
+            defenderReward: { asString: "3x Fieldron" },
+            completion: 40,
+        });
+
+        const summary = buildLiveBellSummary({
+            invasions: [nonUrgentInvasion, urgentInvasion],
+            alerts: [alert],
+            events: [event],
+            nightwave: [nightwave],
+            now,
+        });
+
+        expect(summary.allInvasions).toHaveLength(2);
+        expect(summary.allInvasions[0]).toMatchObject({
+            invasionId: "inv-forma",
+            highlightTag: "Forma",
+            attacker: "Grineer",
+            defender: "Corpus",
+            attackerReward: "Forma Blueprint",
+            defenderReward: "3x Fieldron",
+        });
+        expect(summary.allInvasions[1]).toMatchObject({
+            invasionId: "inv-credit",
+            vsInfestation: true,
+            defenderReward: "35,000 Credits",
+            highlightTag: null,
+        });
+
+        const alertItem = summary.activeItems.find((i) => i.kind === "alert");
+        expect(alertItem).toMatchObject({
+            node: "Cassini (Saturn)",
+            missionType: "Survival",
+            faction: "Grineer",
+            levelRange: "Lv 20–30",
+            reward: "Forma Blueprint",
+            categoryLabel: "Alert",
+        });
+
+        const eventItem = summary.activeItems.find((i) => i.kind === "event");
+        expect(eventItem).toMatchObject({
+            node: "Orb Vallis",
+            faction: "Solaris United",
+            reward: "Opticor Vandal",
+            description: "Seal fractures in Orb Vallis",
+            categoryLabel: "Event",
+        });
+
+        const nwItem = summary.activeItems.find((i) => i.kind === "nightwave");
+        expect(nwItem).toMatchObject({
+            reputation: 7000,
+            description: "Kill 150 enemies with Cold damage",
+            categoryLabel: "Elite Weekly",
+        });
+    });
+
     it("formats countdown durations cleanly", () => {
         expect(formatBellExpiry("2026-12-19T11:00:00.000Z", now)).toBe("Expired");
         expect(formatBellExpiry("2026-12-19T12:05:30.000Z", now)).toBe("5m 30s");

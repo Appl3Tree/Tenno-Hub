@@ -3,7 +3,8 @@
 import type { SyndicateState } from "../domain/types";
 import { getEquipmentMasteryThreshold } from "../domain/catalog/masteryEquipment";
 import { FULL_CATALOG, type CatalogId } from "../domain/catalog/loadFullCatalog";
-import { STAR_CHART_SOURCE_ID_TO_NODE_ID } from "../domain/catalog/starChart/nodes";
+import { STAR_CHART_NODES, STAR_CHART_SOURCE_ID_TO_NODE_ID } from "../domain/catalog/starChart/nodes";
+import solNodesRaw from "../../external/warframestat-api/solNodes.json";
 import { readProfileObservations, syndicatesFromObservations, type AccountObservations } from "../domain/account/profileObservations";
 
 export type ProfileImportResult = {
@@ -159,381 +160,188 @@ function tryExtractJsonFromHtml(raw: string): string | null {
  * The profile API does NOT return full Lotus paths — it returns the short tag
  * strings used in the game's solNodes data.
  */
-const SOL_NODE_TO_NODE_ID: Record<string, string> = {
-    // Junctions — profile uses e.g. "EarthToMarsJunction"
-    "VenusToMercuryJunction": "node:junction_mercury_venus",
-    "EarthToVenusJunction": "node:junction_venus_earth",
-    "EarthToMarsJunction": "node:junction_earth_mars",
-    "MarsToPhobosJunction": "node:junction_mars_phobos",
-    "MarsToCeresJunction": "node:junction_mars_ceres",
-    "MarsToDeimosJunction": "node:junction_mars_deimos",
-    "PhobosToCeresJunction": "node:junction_phobos_ceres",
-    "CeresToJupiterJunction": "node:junction_ceres_jupiter",
-    "JupiterToEuropaJunction": "node:junction_jupiter_europa",
-    "JupiterToSaturnJunction": "node:junction_europa_saturn",
-    "SaturnToUranusJunction": "node:junction_saturn_uranus",
-    "UranusToNeptuneJunction": "node:junction_uranus_neptune",
-    "NeptuneToPlutoJunction": "node:junction_neptune_pluto",
-    "PlutoToErisJunction": "node:junction_pluto_sedna",
-    "ErisToSednaJunction": "node:junction_sedna_eris",
-    "EarthToLuaJunction": "node:junction_earth_lua",
-    // SolNode tags (generated from solNodes.json "value" field)
-    "SolNode1": "node:mr/neptune/galatea",
-    "SolNode2": "node:mr/venus/aphrodite",
-    "SolNode3": "node:mr/uranus/cordelia",
-    "SolNode4": "node:mr/pluto/acheron",
-    "SolNode5": "node:mr/uranus/perdita",
-    "SolNode6": "node:mr/neptune/despina",
-    "SolNode7": "node:mr/saturn/epimetheus",
-    "SolNode8": "node:mr/pluto/nix",
-    "SolNode9": "node:mr/uranus/rosalind",
-    "SolNode10": "node:mr/jupiter/thebe",
-    "SolNode11": "node:mr/saturn/dione",
-    "SolNode12": "node:mr/ceres/gabii",
-    "SolNode13": "node:mr/neptune/proteus",
-    "SolNode14": "node:mr/mars/war",
-    "SolNode15": "node:mr/earth/everest",
-    "SolNode16": "node:mr/earth/lith",
-    "SolNode17": "node:mr/ceres/seimeni",
-    "SolNode18": "node:mr/jupiter/amalthea",
-    "SolNode19": "node:mr/ceres/bode",
-    "SolNode20": "node:mr/mars/wahiba",
-    "SolNode21": "node:mr/pluto/narcissus",
-    "SolNode22": "node:mr/ceres/egeria",
-    "SolNode23": "node:mr/pluto/outer-terminus",
-    "SolNode24": "node:mr/mars/spear",
-    "SolNode25": "node:mr/ceres/draco",
-    "SolNode26": "node:mr/ceres/exta",
-    "SolNode27": "node:mr/ceres/varro",
-    "SolNode28": "node:mr/saturn/cassini",
-    "SolNode29": "node:mr/void/mithra",
-    "SolNode30": "node:mr/mars/olympus",
-    "SolNode31": "node:mr/uranus/ariel",
-    "SolNode32": "node:mr/saturn/helene",
-    "SolNode33": "node:mr/earth/cervantes",
-    "SolNode34": "node:mr/saturn/rhea",
-    "SolNode35": "node:mr/phobos/zeugma",
-    "SolNode36": "node:mr/mars/ara",
-    "SolNode38": "node:mr/earth/earth-junction",
-    "SolNode39": "node:mr/mars/shklovsky",
-    "SolNode40": "node:mr/void/ani",
-    "SolNode41": "node:mr/europa/valefor",
-    "SolNode42": "node:mr/mars/tharsis",
-    "SolNode43": "node:mr/mercury/apollodorus",
-    "SolNode44": "node:mr/mars/kadesh",
-    "SolNode45": "node:mr/mars/augustus",
-    "SolNode46": "node:mr/mars/vallis",
-    "SolNode47": "node:mr/mercury/cinxia",
-    "SolNode48": "node:mr/mercury/elion",
-    "SolNode49": "node:mr/mercury/lares",
-    "SolNode50": "node:mr/mercury/tolstoj",
-    "SolNode51": "node:mr/mercury/caduceus",
-    "SolNode53": "node:mr/mercury/caloris",
-    "SolNode54": "node:mr/mercury/pantheon",
-    "SolNode56": "node:mr/venus/tessera",
-    "SolNode57": "node:mr/venus/romula",
-    "SolNode58": "node:mr/venus/malva",
-    "SolNode59": "node:mr/venus/cytherean",
-    "SolNode60": "node:mr/venus/linea",
-    "SolNode61": "node:mr/venus/vesper",
-    "SolNode62": "node:mr/venus/kiliken",
-    "SolNode63": "node:mr/venus/fossa",
-    "SolNode64": "node:mr/venus/ishtar",
-    "SolNode65": "node:mr/venus/v-prime",
-    "SolNode66": "node:mr/venus/venera",
-    "SolNode67": "node:mr/earth/e-prime",
-    "SolNode68": "node:mr/earth/pacific",
-    "SolNode69": "node:mr/earth/mariana",
-    "SolNode70": "node:mr/earth/gaia",
-    "SolNode71": "node:mr/earth/mantle",
-    "SolNode72": "node:mr/earth/cambria",
-    "SolNode73": "node:mr/earth/eurasia",
-    "SolNode74": "node:mr/earth/tikal",
-    "SolNode75": "node:mr/earth/oro",
-    "SolNode76": "node:mr/phobos/shklovsky",
-    "SolNode78": "node:mr/phobos/skyresh",
-    "SolNode79": "node:mr/phobos/roche",
-    "SolNode80": "node:mr/phobos/grildrig",
-    "SolNode81": "node:mr/phobos/stickney",
-    "SolNode82": "node:mr/phobos/drunlo",
-    "SolNode83": "node:mr/phobos/limtoc",
-    "SolNode84": "node:mr/phobos/iliad",
-    "SolNode85": "node:mr/phobos/gulliver",
-    "SolNode87": "node:mr/phobos/monolith",
-    "SolNode88": "node:mr/phobos/opik",
-    "SolNode89": "node:mr/phobos/wendell",
-    "SolNode91": "node:mr/ceres/hapke",
-    "SolNode93": "node:mr/ceres/cinxia",
-    "SolNode94": "node:mr/ceres/nuovo",
-    "SolNode96": "node:mr/ceres/ludi",
-    "SolNode97": "node:mr/ceres/ker",
-    "SolNode98": "node:mr/ceres/thon",
-    "SolNode99": "node:mr/ceres/Akkad",
-    "SolNode100": "node:mr/jupiter/galilea",
-    "SolNode101": "node:mr/jupiter/io",
-    "SolNode102": "node:mr/jupiter/cameria",
-    "SolNode103": "node:mr/jupiter/sinai",
-    "SolNode104": "node:mr/jupiter/callisto",
-    "SolNode105": "node:mr/jupiter/elara",
-    "SolNode106": "node:mr/jupiter/ananke",
-    "SolNode107": "node:mr/jupiter/corpus-gas-city",
-    "SolNode108": "node:mr/jupiter/adrastea",
-    "SolNode109": "node:mr/jupiter/paimon",
-    "SolNode113": "node:mr/europa/valac",
-    "SolNode114": "node:mr/europa/ose",
-    "SolNode115": "node:mr/europa/valefor",
-    "SolNode118": "node:mr/europa/abaddon",
-    "SolNode119": "node:mr/europa/umbriel",
-    "SolNode121": "node:mr/saturn/titan",
-    "SolNode122": "node:mr/saturn/piscinas",
-    "SolNode123": "node:mr/saturn/numa",
-    "SolNode125": "node:mr/saturn/pandora",
-    "SolNode126": "node:mr/saturn/larissa",
-    "SolNode127": "node:mr/saturn/triton",
-    "SolNode128": "node:mr/saturn/caracol",
-    "SolNode129": "node:mr/saturn/coba",
-    "SolNode130": "node:mr/saturn/tethys",
-    "SolNode131": "node:mr/saturn/puck",
-    "SolNode132": "node:mr/uranus/umbriel",
-    "SolNode135": "node:mr/uranus/desdemona",
-    "SolNode137": "node:mr/uranus/stephano",
-    "SolNode138": "node:mr/uranus/sycorax",
-    "SolNode139": "node:mr/uranus/tessera",
-    "SolNode140": "node:mr/uranus/caliban",
-    "SolNode141": "node:mr/uranus/puck",
-    "SolNode144": "node:mr/neptune/kelashin",
-    "SolNode146": "node:mr/neptune/ceth",
-    "SolNode147": "node:mr/neptune/salacia",
-    "SolNode149": "node:mr/neptune/laomedeia",
-    "SolNode151": "node:mr/neptune/neso",
-    "SolNode153": "node:mr/pluto/cerberus",
-    "SolNode155": "node:mr/pluto/triton",
-    "SolNode156": "node:mr/pluto/hydra",
-    "SolNode162": "node:mr/sedna/hydron",
-    "SolNode164": "node:mr/sedna/kappa",
-    "SolNode165": "node:mr/sedna/adaro",
-    "SolNode166": "node:mr/sedna/sangeru",
-    "SolNode167": "node:mr/sedna/selkie",
-    "SolNode168": "node:mr/sedna/merrow",
-    "SolNode171": "node:mr/eris/akkad",
-    "SolNode172": "node:mr/eris/xini",
-    "SolNode173": "node:mr/eris/nimus",
-    "SolNode175": "node:mr/eris/ixodes",
-    "SolNode177": "node:mr/eris/zabala",
-    "SolNode181": "node:mr/eris/naeglar",
-    "SolNode183": "node:mr/eris/sporid",
-    "SolNode184": "node:mr/eris/isos",
-    "SolNode185": "node:mr/eris/cytherean",
-    "SolNode187": "node:mr/eris/viver",
-    "SolNode188": "node:mr/eris/oestrus",
-    "SolNode189": "node:mr/eris/cyath",
-    "SolNode190": "node:mr/eris/phalan",
-    "SolNode191": "node:mr/eris/ilta",
-    "SolNode193": "node:mr/eris/casta",
-    "SolNode195": "node:mr/void/belenus",
-    "SolNode196": "node:mr/void/taranis",
-    "SolNode199": "node:mr/void/aten",
-    "SolNode203": "node:mr/void/hepit",
-    "SolNode204": "node:mr/void/oxomoco",
-    "SolNode205": "node:mr/void/axi",
-    "SolNode206": "node:mr/void/mot",
-    "SolNode207": "node:mr/void/marduk",
-    "SolNode208": "node:mr/void/stribog",
-    "SolNode209": "node:mr/void/teshub",
-    "SolNode210": "node:mr/void/ukko",
-    "SolNode211": "node:mr/void/tycho",
-    "SolNode212": "node:mr/void/apollo",
-    "SolNode213": "node:mr/lua/tycho",
-    "SolNode214": "node:mr/lua/copernicus",
-    "SolNode215": "node:mr/lua/pavlov",
-    "SolNode216": "node:mr/lua/plato",
-    "SolNode217": "node:mr/lua/stöfler",
-    "SolNode218": "node:mr/lua/zeugma",
-    "SolNode219": "node:mr/lua/yuvarium",
-    "SolNode220": "node:mr/kuva-fortress/taveuni",
-    "SolNode221": "node:mr/kuva-fortress/nabuk",
-    "SolNode222": "node:mr/kuva-fortress/garus",
-    "SolNode223": "node:mr/kuva-fortress/pago",
-    "SolNode224": "node:mr/kuva-fortress/client",
-    "SolNode225": "node:mr/kuva-fortress/koro",
-    "SolNode226": "node:mr/kuva-fortress/lares",
-    "SolNode227": "node:mr/kuva-fortress/rotuma",
-    "SolNode228": "node:mr/deimos/hyf",
-    "SolNode229": "node:mr/deimos/cambion-drift",
-    "SolNode230": "node:mr/deimos/formido",
-    "SolNode231": "node:mr/deimos/horend",
-    "SolNode232": "node:mr/deimos/wighner",
-    "SolNode233": "node:mr/deimos/phlegyas",
-    "SolNode235": "node:mr/deimos/magnacidium",
-    "SolNode236": "node:mr/deimos/arcana",
-    "SolNode238": "node:mr/zariman/tuvul-commons",
-    "SolNode250": "node:mr/zariman/tuvul-commons",
-    "SolNode251": "node:mr/zariman/everview-arc",
-    "SolNode252": "node:mr/zariman/heron-of-gold",
-    "SolNode253": "node:mr/zariman/oro-works",
-    "SolNode255": "node:mr/zariman/albrecht-labs",
-    "SolNode256": "node:mr/zariman/calyx-fragment",
-    "SolNode300": "node:mr/earth-proxima/ose-junction",
-    "SolNode301": "node:mr/earth-proxima/abandoned-research-platform",
-    "SolNode302": "node:mr/earth-proxima/vesper-weave",
-    "SolNode304": "node:mr/venus-proxima/orion-crossing",
-    "SolNode305": "node:mr/venus-proxima/the-trench-run",
-    "SolNode306": "node:mr/venus-proxima/falling-glory",
-    "SolNode307": "node:mr/venus-proxima/stuck-between",
-    "SolNode308": "node:mr/venus-proxima/dead-drift",
-    "SolNode309": "node:mr/venus-proxima/free-flight",
-    "SolNode310": "node:mr/saturn-proxima/golden-instinct",
-    "SolNode400": "node:mr/saturn-proxima/lost-passage",
-    "SolNode401": "node:mr/saturn-proxima/the-veil",
-    "SolNode402": "node:mr/saturn-proxima/last-stand",
-    "SolNode403": "node:mr/saturn-proxima/rings-edge",
-    "SolNode404": "node:mr/neptune-proxima/veil-proxima",
-    "SolNode405": "node:mr/neptune-proxima/salacia-node",
-    "SolNode406": "node:mr/neptune-proxima/cold-front",
-    "SolNode407": "node:mr/neptune-proxima/the-veil",
-    "SolNode408": "node:mr/neptune-proxima/falls-of-cortege",
-    "SolNode409": "node:mr/neptune-proxima/flexa",
-    "SolNode410": "node:mr/pluto-proxima/last-laugh",
-    "SolNode411": "node:mr/pluto-proxima/fear-not",
-    "SolNode412": "node:mr/pluto-proxima/the-veil",
-    "SolNode450": "node:mr/veil-proxima/outer-terminus",
-    "SolNode451": "node:mr/veil-proxima/sover-weave",
-    "SolNode700": "node:mr/zariman/tuvul-commons",
-    "SolNode701": "node:mr/zariman/tuvul-commons",
-    "SolNode705": "node:mr/zariman/everview-arc",
-    "SolNode706": "node:mr/zariman/heron-of-gold",
-    "SolNode707": "node:mr/zariman/oro-works",
-    "SolNode708": "node:mr/zariman/albrecht-labs",
-    "SolNode709": "node:mr/zariman/calyx-fragment",
-    "SolNode710": "node:mr/zariman/calyx-fragment",
-    "SolNode711": "node:mr/zariman/tuvul-commons",
-    "SolNode712": "node:mr/zariman/everview-arc",
-    "SolNode713": "node:mr/zariman/heron-of-gold",
-    "SolNode715": "node:mr/zariman/oro-works",
-    "SolNode716": "node:mr/zariman/albrecht-labs",
-    "SolNode717": "node:mr/zariman/calyx-fragment",
-    "SolNode718": "node:mr/zariman/tuvul-commons",
-    "SolNode719": "node:mr/zariman/everview-arc",
-    "SolNode720": "node:mr/zariman/heron-of-gold",
-    "SolNode721": "node:mr/zariman/oro-works",
-    "SolNode723": "node:mr/zariman/albrecht-labs",
-    "SolNode740": "node:mr/deimos/hyf",
-    "SolNode741": "node:mr/deimos/cambion-drift",
-    "SolNode742": "node:mr/deimos/formido",
-    "SolNode743": "node:mr/deimos/horend",
-    "SolNode744": "node:mr/deimos/wighner",
-    "SolNode745": "node:mr/deimos/phlegyas",
-    "SolNode746": "node:mr/deimos/magnacidium",
-    "SolNode747": "node:mr/deimos/arcana",
-    "SolNode748": "node:mr/deimos/arcana",
-    "SolNode764": "node:mr/zariman/tuvul-commons",
-    "SolNode801": "node:mr/lua/apollo",
-    "SolNode802": "node:mr/lua/stöfler",
-    "SolNode850": "node:mr/zariman/tuvul-commons",
-    "SolNode851": "node:mr/zariman/everview-arc",
-    "SolNode852": "node:mr/zariman/heron-of-gold",
-    "SolNode853": "node:mr/zariman/oro-works",
-    "SolNode854": "node:mr/zariman/albrecht-labs",
-    "SolNode855": "node:mr/zariman/calyx-fragment",
-    "SolNode856": "node:mr/zariman/tuvul-commons",
-    "SolNode857": "node:mr/zariman/everview-arc",
-    "SolNode858": "node:mr/zariman/heron-of-gold",
-    "SolNode901": "node:mr/deimos/hyf",
-    "SolNode902": "node:mr/deimos/cambion-drift",
-    "SolNode903": "node:mr/deimos/formido",
-    "SolNode904": "node:mr/deimos/horend",
-    "SolNode905": "node:mr/eris/akkad",
-    "SolNode906": "node:mr/eris/ixodes",
-    "SolNode907": "node:mr/void/ani",
-    "SolNode908": "node:mr/void/belenus",
-    // TauNode tags (Update 45 Tau System missions)
-    "TauNode102": "node:mr/fornax/assassination",
-    "TauNode104": "node:mr/fornax/void-cascade",
-    "TauNode112": "node:mr/fornax/mayhem",
-    "TauNode120": "node:mr/fornax/racket",
-    "TauNode122": "node:mr/fornax/spy",
-    "TauNode124": "node:mr/fornax/survival",
-    "TauNode151": "node:mr/perita/olivine",
-    "TauNode152": "node:mr/perita/ooid",
-    "TauNode153": "node:mr/perita/garnet",
-    "TauNode154": "node:mr/perita/silica",
-    "TauNode155": "node:mr/perita/coral",
-    "TauNode156": "node:mr/perita/basalt",
-    // Current source Node.json identities override the legacy SolNode lookup
-    // where DE has reassigned node tags to current chart locations.
-    ...STAR_CHART_SOURCE_ID_TO_NODE_ID,
-    // SettlementNode tags (Phobos expansion nodes)
-    "SettlementNode1": "node:mr/phobos/roche",
-    "SettlementNode2": "node:mr/phobos/skyresh",
-    "SettlementNode3": "node:mr/phobos/stickney",
-    "SettlementNode4": "node:mr/phobos/drunlo",
-    "SettlementNode5": "node:mr/phobos/grildrig",
-    "SettlementNode6": "node:mr/phobos/limtoc",
-    "SettlementNode7": "node:mr/phobos/hall",
-    "SettlementNode8": "node:mr/phobos/reldresal",
-    "SettlementNode9": "node:mr/phobos/clustril",
-    "SettlementNode10": "node:mr/phobos/kepler",
-    "SettlementNode11": "node:mr/phobos/gulliver",
-    "SettlementNode12": "node:mr/phobos/monolith",
-    "SettlementNode14": "node:mr/phobos/shklovsky",
-    "SettlementNode15": "node:mr/phobos/sharpless",
-    "SettlementNode19": "node:mr/phobos/zeugma",
-    "SettlementNode20": "node:mr/phobos/opik",
-    // Railjack Proxima CrewBattleNode5xx tags
-    "CrewBattleNode501": "node:mr/saturn/mordo-cluster",
-    "CrewBattleNode502": "node:mr/earth/sover-strait",
-    "CrewBattleNode503": "node:mr/venus/bifrost-echo",
-    "CrewBattleNode504": "node:mr/neptune/arva-vector",
-    "CrewBattleNode505": "node:mr/veil/ruse-war-field",
-    "CrewBattleNode509": "node:mr/earth/iota-temple",
-    "CrewBattleNode510": "node:mr/veil/gian-point",
-    "CrewBattleNode511": "node:mr/venus/beacon-shield-ring",
-    "CrewBattleNode512": "node:mr/venus/orvin-haarc",
-    "CrewBattleNode513": "node:mr/venus/vesper-strait",
-    "CrewBattleNode514": "node:mr/venus/falling-glory",
-    "CrewBattleNode515": "node:mr/venus/luckless-expanse",
-    "CrewBattleNode516": "node:mr/neptune/nu-gua-mines",
-    "CrewBattleNode518": "node:mr/earth/ogal-cluster",
-    "CrewBattleNode519": "node:mr/earth/korms-belt",
-    "CrewBattleNode521": "node:mr/neptune/enkidu-ice-drifts",
-    "CrewBattleNode522": "node:mr/earth/bendar-cluster",
-    "CrewBattleNode523": "node:mr/neptune/mammons-prospect",
-    "CrewBattleNode524": "node:mr/neptune/sovereign-grasp",
-    "CrewBattleNode525": "node:mr/neptune/brom-cluster",
-    "CrewBattleNode526": "node:mr/pluto/khufu-envoy",
-    "CrewBattleNode527": "node:mr/pluto/seven-sirens",
-    "CrewBattleNode528": "node:mr/pluto/obol-crossing",
-    "CrewBattleNode529": "node:mr/pluto/profit-margin",
-    "CrewBattleNode530": "node:mr/saturn/kasios-rest",
-    "CrewBattleNode531": "node:mr/pluto/fentons-field",
-    "CrewBattleNode533": "node:mr/saturn/nodo-gap",
-    "CrewBattleNode534": "node:mr/saturn/lupal-pass",
-    "CrewBattleNode535": "node:mr/saturn/vand-cluster",
-    "CrewBattleNode536": "node:mr/pluto/peregrine-axis",
-    "CrewBattleNode538": "node:mr/veil/calabash",
-    "CrewBattleNode539": "node:mr/veil/numina",
-    "CrewBattleNode540": "node:mr/veil/arc-silver",
-    "CrewBattleNode541": "node:mr/veil/erato",
-    "CrewBattleNode542": "node:mr/veil/lu-yan",
-    "CrewBattleNode543": "node:mr/veil/sabmir-cloud",
-    "CrewBattleNode550": "node:mr/veil/nsu-grid",
-    "CrewBattleNode551": "node:mr/veil/galanens-grave",
-    "CrewBattleNode552": "node:mr/veil/rya",
-    "CrewBattleNode553": "node:mr/veil/flexa",
-    "CrewBattleNode554": "node:mr/veil/h-2-cloud",
-    "CrewBattleNode555": "node:mr/veil/r-9-cloud",
-    // Hubs
-    "CetusHub4": "node:hub/earth/cetus",
-    "ZarimanHub": "node:hub/zariman/chrysalith",
-    "SolarisUnitedHub1": "node:hub/venus/fortuna",
-    "DeimosHub": "node:hub/deimos/necralisk",
-    "EntratiLabHub": "node:hub/hollvania/sanctum-anatomica",
-    "1999Hub": "node:hub/hollvania/sanctum-anatomica",
-    "NokkoColony": "node:hub/hollvania/sanctum-anatomica",
+function normalizeChartLookupToken(value: string): string {
+    return value
+        .normalize("NFKD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+}
+
+const VALID_STAR_CHART_NODE_IDS = new Set<string>(STAR_CHART_NODES.map((node) => node.id));
+
+const SYSTEM_NAME_TO_PLANET_ID: Record<string, string> = {
+    mercury: "planet:mercury",
+    venus: "planet:venus",
+    earth: "planet:earth",
+    mars: "planet:mars",
+    deimos: "planet:deimos",
+    phobos: "planet:phobos",
+    ceres: "planet:ceres",
+    jupiter: "planet:jupiter",
+    europa: "planet:europa",
+    saturn: "planet:saturn",
+    uranus: "planet:uranus",
+    neptune: "planet:neptune",
+    pluto: "planet:pluto",
+    sedna: "planet:sedna",
+    eris: "planet:eris",
+    erismortem: "planet:eris",
+    void: "region:void",
+    lua: "region:lua",
+    kuvafortress: "region:kuva_fortress",
+    zariman: "region:zariman",
+    duviri: "region:duviri",
+    hollvania: "region:hollvania",
+    darkrefractorydeimos: "region:dark_refractory_deimos",
+    fornax: "region:tau_fornax",
+    perita: "region:tau_perita",
+    earthproxima: "region:earth_proxima",
+    venusproxima: "region:venus_proxima",
+    saturnproxima: "region:saturn_proxima",
+    neptuneproxima: "region:neptune_proxima",
+    plutoproxima: "region:pluto_proxima",
+    veil: "region:veil_proxima",
+    veilproxima: "region:veil_proxima",
 };
 
-export function missionTagToNodeId(tag: string): string | null {
-    // Direct lookup in our tag mapping table
+const NODE_ID_BY_SYSTEM_AND_NAME = new Map<string, string>();
+for (const node of STAR_CHART_NODES) {
+    if (node.id.includes("-(caches)") || node.id.includes("-(extra)") || /\(mission rewards\)$/i.test(node.name)) {
+        continue;
+    }
+    const baseName = normalizeChartLookupToken(node.name.replace(/\s*\([^)]+\)\s*$/, ""));
+    const key = `${node.planetId}::${baseName}`;
+    if (!NODE_ID_BY_SYSTEM_AND_NAME.has(key) || node.nodeType === "mission" || node.nodeType === "boss") {
+        NODE_ID_BY_SYSTEM_AND_NAME.set(key, node.id);
+    }
+}
+
+function resolveNodeIdFromDisplayLabel(label: string): string | null {
+    const match = label.trim().match(/^(.+?)\s*\(([^)]+)\)\s*$/);
+    if (!match) return null;
+    const nodeToken = normalizeChartLookupToken(match[1]);
+    const systemToken = normalizeChartLookupToken(match[2]);
+    const planetId = SYSTEM_NAME_TO_PLANET_ID[systemToken];
+    if (!planetId || !nodeToken) return null;
+    return NODE_ID_BY_SYSTEM_AND_NAME.get(`${planetId}::${nodeToken}`) ?? null;
+}
+
+const CURATED_MISSION_TAG_ALIASES: Record<string, string> = {
+    // Junctions — current & historical profile tags mapped to canonical Star Chart IDs
+    VenusToMercuryJunction: "node:junction_mercury_venus",
+    EarthToVenusJunction: "node:junction_venus_earth",
+    EarthToMarsJunction: "node:junction_earth_mars",
+    MarsToPhobosJunction: "node:junction_mars_phobos",
+    MarsToCeresJunction: "node:junction_mars_ceres",
+    CeresToJupiterJunction: "node:junction_ceres_jupiter",
+    DeimosToJupiterJunction: "node:junction_ceres_jupiter",
+    JupiterToEuropaJunction: "node:junction_jupiter_europa",
+    EuropaToSaturnJunction: "node:junction_europa_saturn",
+    JupiterToSaturnJunction: "node:junction_europa_saturn",
+    SaturnToUranusJunction: "node:junction_saturn_uranus",
+    UranusToNeptuneJunction: "node:junction_uranus_neptune",
+    NeptuneToPlutoJunction: "node:junction_neptune_pluto",
+    PlutoToErisJunction: "node:junction_pluto_sedna",
+    PlutoToSednaJunction: "node:junction_sedna_eris",
+    ErisToSednaJunction: "node:junction_sedna_eris",
+    SednaToErisJunction: "node:junction_pluto_sedna",
+    // TauNode tags (Tau System missions)
+    TauNode102: "node:mr/fornax/assassination",
+    TauNode104: "node:mr/fornax/void-cascade",
+    TauNode112: "node:mr/fornax/mayhem",
+    TauNode120: "node:mr/fornax/racket",
+    TauNode122: "node:mr/fornax/spy",
+    TauNode124: "node:mr/fornax/survival",
+    TauNode151: "node:mr/perita/olivine",
+    TauNode152: "node:mr/perita/ooid",
+    TauNode153: "node:mr/perita/garnet",
+    TauNode154: "node:mr/perita/silica",
+    TauNode155: "node:mr/perita/coral",
+    TauNode156: "node:mr/perita/basalt",
+    // Railjack Proxima CrewBattleNode5xx tags
+    CrewBattleNode501: "node:mr/saturn/mordo-cluster",
+    CrewBattleNode502: "node:mr/earth/sover-strait",
+    CrewBattleNode503: "node:mr/venus/bifrost-echo",
+    CrewBattleNode504: "node:mr/neptune/arva-vector",
+    CrewBattleNode505: "node:mr/veil/ruse-war-field",
+    CrewBattleNode509: "node:mr/earth/iota-temple",
+    CrewBattleNode510: "node:mr/veil/gian-point",
+    CrewBattleNode511: "node:mr/venus/beacon-shield-ring",
+    CrewBattleNode512: "node:mr/venus/orvin-haarc",
+    CrewBattleNode513: "node:mr/venus/vesper-strait",
+    CrewBattleNode514: "node:mr/venus/falling-glory",
+    CrewBattleNode515: "node:mr/venus/luckless-expanse",
+    CrewBattleNode516: "node:mr/neptune/nu-gua-mines",
+    CrewBattleNode518: "node:mr/earth/ogal-cluster",
+    CrewBattleNode519: "node:mr/earth/korms-belt",
+    CrewBattleNode521: "node:mr/neptune/enkidu-ice-drifts",
+    CrewBattleNode522: "node:mr/earth/bendar-cluster",
+    CrewBattleNode523: "node:mr/neptune/mammons-prospect",
+    CrewBattleNode524: "node:mr/neptune/sovereign-grasp",
+    CrewBattleNode525: "node:mr/neptune/brom-cluster",
+    CrewBattleNode526: "node:mr/pluto/khufu-envoy",
+    CrewBattleNode527: "node:mr/pluto/seven-sirens",
+    CrewBattleNode528: "node:mr/pluto/obol-crossing",
+    CrewBattleNode529: "node:mr/pluto/profit-margin",
+    CrewBattleNode530: "node:mr/saturn/kasios-rest",
+    CrewBattleNode531: "node:mr/pluto/fentons-field",
+    CrewBattleNode533: "node:mr/saturn/nodo-gap",
+    CrewBattleNode534: "node:mr/saturn/lupal-pass",
+    CrewBattleNode535: "node:mr/saturn/vand-cluster",
+    CrewBattleNode536: "node:mr/pluto/peregrine-axis",
+    CrewBattleNode538: "node:mr/veil/calabash",
+    CrewBattleNode539: "node:mr/veil/numina",
+    CrewBattleNode540: "node:mr/veil/arc-silver",
+    CrewBattleNode541: "node:mr/veil/erato",
+    CrewBattleNode542: "node:mr/veil/lu-yan",
+    CrewBattleNode543: "node:mr/veil/sabmir-cloud",
+    CrewBattleNode550: "node:mr/veil/nsu-grid",
+    CrewBattleNode551: "node:mr/veil/galanens-grave",
+    CrewBattleNode552: "node:mr/veil/rya",
+    CrewBattleNode553: "node:mr/veil/flexa",
+    CrewBattleNode554: "node:mr/veil/h-2-cloud",
+    CrewBattleNode555: "node:mr/veil/r-9-cloud",
+    // Hubs
+    CetusHub4: "node:hub/earth/cetus",
+    ZarimanHub: "node:hub/zariman/chrysalith",
+    SolarisUnitedHub1: "node:hub/venus/fortuna",
+    DeimosHub: "node:hub/deimos/necralisk",
+    EntratiLabHub: "node:hub/hollvania/sanctum-anatomica",
+    "1999Hub": "node:hub/hollvania/sanctum-anatomica",
+    NokkoColony: "node:hub/hollvania/sanctum-anatomica",
+};
+
+const SOL_NODE_TO_NODE_ID: Record<string, string> = (() => {
+    const map: Record<string, string> = {};
+
+    // 1. Authoritative solNodes.json display names ("Node (Planet)") matched strictly to valid STAR_CHART_NODES
+    for (const [tag, info] of Object.entries(solNodesRaw as Record<string, { value?: string }>)) {
+        if (!info || typeof info.value !== "string") continue;
+        const resolved = resolveNodeIdFromDisplayLabel(info.value);
+        if (resolved && VALID_STAR_CHART_NODE_IDS.has(resolved)) {
+            map[tag] = resolved;
+        }
+    }
+
+    // 2. Curated Junction, Tau, Railjack Proxima, and Hub aliases (strictly validated against STAR_CHART_NODES)
+    for (const [tag, nodeId] of Object.entries(CURATED_MISSION_TAG_ALIASES)) {
+        if (VALID_STAR_CHART_NODE_IDS.has(nodeId)) {
+            map[tag] = nodeId;
+        }
+    }
+
+    // 3. Current DE Node.json identities take highest precedence where DE reassigned SolNode tags
+    for (const [tag, nodeId] of Object.entries(STAR_CHART_SOURCE_ID_TO_NODE_ID)) {
+        if (VALID_STAR_CHART_NODE_IDS.has(nodeId)) {
+            map[tag] = nodeId;
+        }
+    }
+
+    return map;
+})();
+
+export function missionTagToNodeId(tag: string, nodeDisplayName?: string): string | null {
     const direct = SOL_NODE_TO_NODE_ID[tag];
     if (direct) return direct;
 
@@ -541,17 +349,21 @@ export function missionTagToNodeId(tag: string): string | null {
     const solarMatch = tag.match(/\/Lotus\/Missions\/SolarMap\/([^/]+)\/([^/]+)/);
     if (solarMatch) {
         const planet = normalizePlanetSegment(solarMatch[1]);
-        const node   = normalizeNodeSegment(solarMatch[2]);
+        const node = normalizeNodeSegment(solarMatch[2]);
         const candidate = `node:mr/${planet}/${node}`;
-        return Object.values(SOL_NODE_TO_NODE_ID).includes(candidate) ? candidate : null;
+        return VALID_STAR_CHART_NODE_IDS.has(candidate) ? candidate : null;
     }
     const proxMatch = tag.match(/\/Lotus\/Missions\/Railjack\/([^/]+)\/([^/]+)/);
     if (proxMatch) {
         const regionRaw = proxMatch[1].replace(/Proxima$/, "");
         const planet = normalizePlanetSegment(regionRaw);
-        const node   = normalizeNodeSegment(proxMatch[2]);
+        const node = normalizeNodeSegment(proxMatch[2]);
         const candidate = `node:mr/${planet}/${node}`;
-        return Object.values(SOL_NODE_TO_NODE_ID).includes(candidate) ? candidate : null;
+        return VALID_STAR_CHART_NODE_IDS.has(candidate) ? candidate : null;
+    }
+
+    if (nodeDisplayName) {
+        return resolveNodeIdFromDisplayLabel(nodeDisplayName);
     }
 
     return null;
@@ -640,10 +452,12 @@ export function parseProfileViewingData(inputText: string): ProfileImportResult 
     const accountObservations = readProfileObservations(root, isObject(payload) ? payload.Stats : undefined, "warframe-profile");
     const syndicates = syndicatesFromObservations(accountObservations.affiliations);
 
-    // Missions: root.Missions: [{ Tag, Completes }]
+    // Missions: root.Missions: [{ Tag, Completes, Tier? }]
+    // Warframe stores ONE record per Tag; Tier === 1 upgrades the record when
+    // Steel Path is also cleared (implying Normal Star Chart completion too).
     const completesByTag: Record<string, number> = {};
-    const completedNodeIds: string[] = [];
-    const completedSteelPathNodeIds: string[] = [];
+    const completedNodeIdSet = new Set<string>();
+    const completedSteelPathNodeIdSet = new Set<string>();
     if (Array.isArray(root?.Missions)) {
         for (const m of root.Missions) {
             if (!isObject(m)) continue;
@@ -653,23 +467,21 @@ export function parseProfileViewingData(inputText: string): ProfileImportResult 
             const completes = m.Completes;
             completesByTag[tag] = completes;
 
-            // Convert mission tag to star chart node ID.
-            // Profile tags are of the form:
-            //   /Lotus/Missions/SolarMap/<Planet>/<Node>    → normal mission
-            //   /Lotus/Missions/Railjack/<Region>/<Node>   → Railjack Proxima
-            // Target node ID format: node:mr/<planet-or-region>/<node>
             if (completes > 0) {
                 const nodeId = missionTagToNodeId(tag);
                 if (nodeId) {
-                    if (m.Tier === 1) {
-                        completedSteelPathNodeIds.push(nodeId);
+                    if (typeof m.Tier === "number" && m.Tier >= 1) {
+                        completedNodeIdSet.add(nodeId);
+                        completedSteelPathNodeIdSet.add(nodeId);
                     } else if (m.Tier === undefined || m.Tier === 0) {
-                        completedNodeIds.push(nodeId);
+                        completedNodeIdSet.add(nodeId);
                     }
                 }
             }
         }
     }
+    const completedNodeIds = Array.from(completedNodeIdSet);
+    const completedSteelPathNodeIds = Array.from(completedSteelPathNodeIdSet);
 
     // Mastery XP: LoadOutInventory.* arrays contain { ItemType, XP }.
     // In the Warframe API the inventory is nested inside Results[0] (= root),
@@ -870,29 +682,41 @@ export function parseWarframeStatApiProfile(json: unknown): ProfileImportResult 
     };
 
     // ── Missions / Star Chart ───────────────────────────────────────────────
+    // Warframe stores one entry per nodeKey; tier === 1 means Steel Path is
+    // cleared in addition to Normal mode (there is no duplicate tier === 0 row).
     const completesByTag: Record<string, number> = {};
-    const completedNodeIds: string[] = [];
-    const completedSteelPathNodeIds: string[] = [];
+    const completedNodeIdSet = new Set<string>();
+    const completedSteelPathNodeIdSet = new Set<string>();
     if (Array.isArray(json.missions)) {
         for (const m of json.missions) {
             if (!isObject(m)) continue;
-            const nodeKey = typeof m.nodeKey === "string" ? m.nodeKey : "";
-            if (!nodeKey) continue;
+            const nodeKey = typeof m.nodeKey === "string"
+                ? m.nodeKey
+                : typeof m.tag === "string"
+                    ? m.tag
+                    : typeof m.type === "string"
+                        ? m.type
+                        : "";
+            const nodeName = typeof m.node === "string" ? m.node : undefined;
+            if (!nodeKey && !nodeName) continue;
             const completes = typeof m.completes === "number" && Number.isSafeInteger(m.completes) && m.completes >= 0
                 ? m.completes
                 : 1;
-            completesByTag[nodeKey] = completes;
+            if (nodeKey) completesByTag[nodeKey] = completes;
             const isCompleted = typeof m.completes === "number" ? m.completes > 0 : true;
             if (!isCompleted) continue;
-            const nodeId = missionTagToNodeId(nodeKey);
+            const nodeId = missionTagToNodeId(nodeKey, nodeName);
             if (!nodeId) continue;
-            if (m.tier === 1) {
-                completedSteelPathNodeIds.push(nodeId);
+            if (typeof m.tier === "number" && m.tier >= 1) {
+                completedNodeIdSet.add(nodeId);
+                completedSteelPathNodeIdSet.add(nodeId);
             } else if (m.tier === undefined || m.tier === 0) {
-                completedNodeIds.push(nodeId);
+                completedNodeIdSet.add(nodeId);
             }
         }
     }
+    const completedNodeIds = Array.from(completedNodeIdSet);
+    const completedSteelPathNodeIds = Array.from(completedSteelPathNodeIdSet);
 
     const accountObservations = readProfileObservations(json, undefined, "warframestat");
     const syndicates = syndicatesFromObservations(accountObservations.affiliations);

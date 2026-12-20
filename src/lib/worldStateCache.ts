@@ -615,7 +615,7 @@ export type ArchimedeaModifier = {
 
 export type Archimedea = {
     id: string;
-    tag: string;         // e.g. "C T_ L A B" (Lab) or "C T_ H E X" (Hex)
+    tag: string;         // normalized e.g. "CT_LAB" or "CT_HEX"
     variants: ArchimedeaMission[];
     personalModifiers: ArchimedeaModifier[];
     deviations?: ArchimedeaModifier[];
@@ -623,6 +623,53 @@ export type Archimedea = {
     endDate: string;
     expired: boolean;
 };
+
+export type ArchimedeaMeta = {
+    key: string;
+    title: string;
+    hub: string;
+    summary: string;
+    unlockHint: string;
+};
+
+export function normalizeArchimedeaTag(raw: string): string {
+    const compact = String(raw ?? "").replace(/\s+/g, "").toUpperCase();
+    if (compact === "CT_HEX" || compact === "TEMPORALARCHIMEDEA") return "CT_HEX";
+    if (compact === "CT_LAB" || compact === "DEEPARCHIMEDEA") return "CT_LAB";
+    return compact || String(raw ?? "").trim();
+}
+
+export function getArchimedeaMeta(tag: string): ArchimedeaMeta {
+    const key = normalizeArchimedeaTag(tag);
+    if (key === "CT_LAB") {
+        return {
+            key: "CT_LAB",
+            title: "Deep Archimedea",
+            hub: "Sanctum Anatomica (Deimos)",
+            summary: "3 consecutive high-level Murmur missions with loadout & mission modifiers for Archon Shards and Melee Arcanes.",
+            unlockHint: "Talk to Necraloid in Sanctum Anatomica (Cavia Rank 5, Whispers in the Walls).",
+        };
+    }
+    if (key === "CT_HEX") {
+        return {
+            key: "CT_HEX",
+            title: "Temporal Archimedea",
+            hub: "Höllvania Central Mall (1999)",
+            summary: "3 consecutive high-level 1999 missions with Peely Pix modifiers & risks for Archon Shards, Arcane adapters, and 1999 rewards.",
+            unlockHint: "Talk to Kaya Velasco in Höllvania Mall (The Hex Rank 5, The Hex quest).",
+        };
+    }
+    const clean = String(tag ?? "").replace(/_/g, " ").trim();
+    return {
+        key: key || "ARCHIMEDEA",
+        title: clean || "Archimedea",
+        hub: "Endgame Hub",
+        summary: "3 consecutive high-level missions with loadout & mission modifiers.",
+        unlockHint: "Check Navigation or syndicate hub for weekly Archimedea access.",
+    };
+}
+
+export const getArchimedeaInfo = getArchimedeaMeta;
 
 // ── 1999 Calendar ─────────────────────────────────────────────────────────────
 
@@ -1219,6 +1266,12 @@ function readPersistedWorldStateCache(): { data: WorldStateData; fetchedAt: numb
         const saved = JSON.parse(raw) as { version?: unknown; data?: unknown; fetchedAt?: unknown };
         if (saved.version !== 1 || !isPersistedWorldStateData(saved.data)
             || typeof saved.fetchedAt !== "number" || !Number.isFinite(saved.fetchedAt)) return null;
+        if (Array.isArray(saved.data.archimedeas)) {
+            saved.data.archimedeas = saved.data.archimedeas.map((arch) => ({
+                ...arch,
+                tag: normalizeArchimedeaTag(arch.tag),
+            }));
+        }
         return { data: saved.data, fetchedAt: saved.fetchedAt };
     } catch {
         // Storage may be disabled, full, or contain an interrupted write. Network refresh can still recover.
@@ -1805,7 +1858,7 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                             ? a.risks.map(mapModifier) : [];
                         return {
                             id:    a.id    ?? "",
-                            tag:   a.tag   ?? a.type ?? "",
+                            tag:   normalizeArchimedeaTag(String(a.tag ?? a.type ?? "")),
                             variants,
                             personalModifiers,
                             deviations,

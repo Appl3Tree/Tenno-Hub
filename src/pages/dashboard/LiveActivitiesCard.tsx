@@ -1,19 +1,19 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { WorkspaceAction, WorkspacePanel } from "../../components/workspace/WorkspaceChrome";
 import {
+    alertCompletionKey,
     arbitrationCompletionKey,
     archonHuntCompletionKey,
+    eventCompletionKey,
+    getArchimedeaMeta,
+    getInvasionCompletionPercent,
     isWorldStateEntryActive,
     sortieCompletionKey,
 } from "../../lib/worldStateCache";
 import { useTrackerStore } from "../../store/store";
-import { InfoHint } from "../../ui/components/InfoHint";
 import type { DashboardData } from "./useDashboardData";
 
-const ARCHIMEDEA_LABELS: Record<string, string> = {
-    CT_LAB: "Deep Archimedea",
-    CT_HEX: "Temporal Archimedea",
-};
+type IntelTabId = "rotations" | "alerts" | "invasions" | "nightwave";
 
 function fmtRemaining(expiry: string | undefined, now: number): string {
     if (!expiry) return "";
@@ -28,21 +28,13 @@ function fmtRemaining(expiry: string | undefined, now: number): string {
     return `${Math.max(1, minutes)}m`;
 }
 
-function ChevronIcon({ open }: { open: boolean }) {
-    return (
-        <svg
-            className={`h-3.5 w-3.5 shrink-0 text-[color:var(--wf-text-dim)] transition-transform ${open ? "rotate-180" : ""}`}
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-        >
-            <path d="m6 9 6 6 6-6" />
-        </svg>
-    );
+function formatAlertLevelRange(minLevel?: number, maxLevel?: number): string | null {
+    const hasMin = typeof minLevel === "number" && Number.isFinite(minLevel) && minLevel > 0;
+    const hasMax = typeof maxLevel === "number" && Number.isFinite(maxLevel) && maxLevel > 0;
+    if (hasMin && hasMax) return minLevel === maxLevel ? `Lv ${minLevel}` : `Lv ${minLevel}–${maxLevel}`;
+    if (hasMin) return `Lv ${minLevel}+`;
+    if (hasMax) return `Lv ≤${maxLevel}`;
+    return null;
 }
 
 function getArchonShardBadge(boss: string): { label: string; className: string } | null {
@@ -69,9 +61,23 @@ function getArchonShardBadge(boss: string): { label: string; className: string }
 }
 
 export default function LiveActivitiesCard({ data }: { data: DashboardData }) {
+    const [activeTab, setActiveTab] = useState<IntelTabId>("rotations");
     const [expanded, setExpanded] = useState<Record<string, boolean>>({});
     const { worldData, now, doneWorldStateActivityInstances } = data;
+
     const setWorldStateActivityInstanceDone = useTrackerStore((s) => s.setWorldStateActivityInstanceDone);
+    const storeToggleInvasionDone = useTrackerStore((s) => s.toggleInvasionDone);
+    const storeToggleNightwaveDone = useTrackerStore((s) => s.toggleNightwaveChallengeDone);
+    const storeToggleEventDone = useTrackerStore((s) => s.toggleEventInstanceDone);
+
+    const toggleInvasionDone = data.toggleInvasionDone ?? storeToggleInvasionDone;
+    const toggleNightwaveDone = data.toggleNightwaveChallengeDone ?? storeToggleNightwaveDone;
+    const toggleEventDone = data.toggleEventInstanceDone ?? storeToggleEventDone;
+
+    const doneInvasions = useMemo(() => new Set(data.doneInvasions ?? []), [data.doneInvasions]);
+    const doneNightwave = useMemo(() => new Set(data.doneNightwaveChallenges ?? []), [data.doneNightwaveChallenges]);
+    const doneEvents = useMemo(() => new Set(data.doneEventInstances ?? []), [data.doneEventInstances]);
+    const doneActivities = useMemo(() => new Set(doneWorldStateActivityInstances ?? []), [doneWorldStateActivityInstances]);
 
     function toggleSection(key: string) {
         setExpanded((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -96,12 +102,36 @@ export default function LiveActivitiesCard({ data }: { data: DashboardData }) {
     const archonKey = archonHunt ? archonHuntCompletionKey(archonHunt) : null;
     const arbKey = arbitration ? arbitrationCompletionKey(arbitration) : null;
 
-    const sortieDone = Boolean(sortieKey && doneWorldStateActivityInstances.includes(sortieKey));
-    const archonDone = Boolean(archonKey && doneWorldStateActivityInstances.includes(archonKey));
-    const arbDone = Boolean(arbKey && doneWorldStateActivityInstances.includes(arbKey));
+    const sortieDone = Boolean(sortieKey && doneActivities.has(sortieKey));
+    const archonDone = Boolean(archonKey && doneActivities.has(archonKey));
+    const arbDone = Boolean(arbKey && doneActivities.has(arbKey));
 
     const archonShard = archonHunt ? getArchonShardBadge(archonHunt.boss) : null;
     const hasAnyRow = Boolean(sortie || archonHunt || arbitration || activeArchimedeas.length > 0 || steelPath || hasCircuit);
+
+    const visibleAlerts = data.visibleAlerts ?? [];
+    const visibleEvents = data.visibleEvents ?? [];
+    const visibleInvasions = data.visibleInvasions ?? [];
+    const visibleNightwave = useMemo(() => {
+        const acts = [...(data.visibleNightwave ?? [])];
+        return acts.sort((a, b) => {
+            const aDone = doneNightwave.has(a.id) ? 1 : 0;
+            const bDone = doneNightwave.has(b.id) ? 1 : 0;
+            if (aDone !== bDone) return aDone - bDone;
+            const rankDiff = (b.isElite ? 3 : b.isDaily ? 1 : 2) - (a.isElite ? 3 : a.isDaily ? 1 : 2);
+            if (rankDiff !== 0) return rankDiff;
+            return b.reputation - a.reputation;
+        });
+    }, [data.visibleNightwave, doneNightwave]);
+
+    const alertsAndEventsCount = visibleAlerts.length + visibleEvents.length;
+
+    const tabs: Array<{ id: IntelTabId; label: string; count?: number }> = [
+        { id: "rotations", label: "Rotations" },
+        { id: "alerts", label: "Alerts & Events", count: alertsAndEventsCount },
+        { id: "invasions", label: "Invasions", count: visibleInvasions.length },
+        { id: "nightwave", label: "Nightwave", count: visibleNightwave.length },
+    ];
 
     return (
         <WorkspacePanel
@@ -109,7 +139,7 @@ export default function LiveActivitiesCard({ data }: { data: DashboardData }) {
             aria-labelledby="live-activities-title"
         >
             <div className="space-y-3">
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
                         <div className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">
                             Live intel
@@ -124,11 +154,44 @@ export default function LiveActivitiesCard({ data }: { data: DashboardData }) {
                     <button
                         type="button"
                         onClick={() => data.navigateTo("world_state")}
-                        className="rounded-lg px-2 py-1 text-xs font-semibold text-[color:var(--wf-accent-text)] transition-colors hover:bg-[color:var(--wf-accent-soft)]"
+                        className="inline-flex min-h-[40px] items-center rounded-lg px-2.5 text-xs font-semibold text-[color:var(--wf-accent-text)] transition-colors hover:bg-[color:var(--wf-accent-soft)]"
                     >
                         World State →
                     </button>
                 </div>
+
+                {worldData ? (
+                    <div
+                        role="tablist"
+                        aria-label="Live intel categories"
+                        className="grid grid-cols-2 gap-1 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-1 sm:grid-cols-4"
+                    >
+                        {tabs.map((tab) => {
+                            const selected = activeTab === tab.id;
+                            return (
+                                <button
+                                    key={tab.id}
+                                    type="button"
+                                    role="tab"
+                                    aria-selected={selected}
+                                    onClick={() => setActiveTab(tab.id)}
+                                    className={`flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-medium transition-colors ${
+                                        selected
+                                            ? "border border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                                            : "border border-transparent text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]"
+                                    }`}
+                                >
+                                    <span className="truncate">{tab.label}</span>
+                                    {typeof tab.count === "number" ? (
+                                        <span className="shrink-0 rounded-full bg-[color:var(--wf-surface-1)] px-1.5 py-px font-mono text-[10px] tabular-nums text-[color:var(--wf-text-dim)]">
+                                            {tab.count}
+                                        </span>
+                                    ) : null}
+                                </button>
+                            );
+                        })}
+                    </div>
+                ) : null}
 
                 {!worldData ? (
                     <div className="rounded-xl border border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-4">
@@ -142,345 +205,801 @@ export default function LiveActivitiesCard({ data }: { data: DashboardData }) {
                                 variant="primary"
                                 onClick={data.refreshWorldState}
                                 disabled={data.worldLoading || data.worldRefreshing}
-                                className="px-3 py-1.5 text-xs"
+                                className="min-h-[40px] px-3 py-1.5 text-xs"
                             >
                                 {data.worldRefreshing ? "Refreshing…" : "Refresh World State"}
                             </WorkspaceAction>
                             <WorkspaceAction
                                 onClick={() => data.navigateTo("world_state")}
-                                className="px-3 py-1.5 text-xs"
+                                className="min-h-[40px] px-3 py-1.5 text-xs"
                             >
                                 Open World State
                             </WorkspaceAction>
                         </div>
                     </div>
-                ) : hasAnyRow ? (
-                    <div className="divide-y divide-[color:var(--wf-border-subtle)] overflow-hidden rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]">
-                        {/* Sortie */}
-                        {sortie && (
-                            <div>
-                                <button
-                                    type="button"
-                                    aria-expanded={Boolean(expanded.sortie)}
-                                    onClick={() => toggleSection("sortie")}
-                                    className="flex w-full items-center gap-2.5 px-3 py-2.5 text-left text-xs transition-colors hover:bg-[color:var(--wf-hover)]"
-                                >
-                                    <span className="w-24 shrink-0 font-semibold text-[color:var(--wf-text-dim)]">
-                                        Sortie{" "}
+                ) : activeTab === "rotations" ? (
+                    hasAnyRow ? (
+                        <div className="divide-y divide-[color:var(--wf-border-subtle)] overflow-hidden rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]">
+                            {/* Sortie */}
+                            {sortie && (
+                                <div>
+                                    <div className="flex items-center gap-1 pr-2">
                                         {sortieKey ? (
-                                            <span
-                                                role="button"
-                                                tabIndex={0}
-                                                aria-label={sortieDone ? "Mark Sortie incomplete" : "Mark Sortie completed"}
-                                                title={sortieDone ? "Mark incomplete" : "Mark completed"}
-                                                onClick={(e) => {
-                                                    e.stopPropagation();
-                                                    setWorldStateActivityInstanceDone(sortieKey, !sortieDone);
-                                                }}
-                                                onKeyDown={(e) => {
-                                                    if (e.key === "Enter" || e.key === " ") {
-                                                        e.preventDefault();
-                                                        e.stopPropagation();
-                                                        setWorldStateActivityInstanceDone(sortieKey, !sortieDone);
-                                                    }
-                                                }}
-                                                className={`inline-flex h-4 w-4 items-center justify-center rounded border text-[10px] transition-colors cursor-pointer ${
-                                                    sortieDone
-                                                        ? "border-[color:var(--wf-success)]/60 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
-                                                        : "border-[color:var(--wf-border-subtle)] text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text)]"
-                                                }`}
-                                            >
-                                                ✓
-                                            </span>
-                                        ) : null}
-                                    </span>
-                                    <span className="min-w-0 flex-1 truncate text-[color:var(--wf-text-strong)]">
-                                        <span className="font-semibold">{sortie.boss}</span>
-                                        {sortie.variants.length > 0 ? (
-                                            <span className="text-[color:var(--wf-text-muted)]">
-                                                {" "}· {sortie.variants.map((v) => v.missionType).join(" · ")}
-                                            </span>
-                                        ) : null}
-                                    </span>
-                                    <span className="shrink-0 font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
-                                        {fmtRemaining(sortie.expiry, now)}
-                                    </span>
-                                    <ChevronIcon open={Boolean(expanded.sortie)} />
-                                </button>
-                                {expanded.sortie && sortie.variants.length > 0 ? (
-                                    <div className="space-y-1.5 border-t border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-2.5">
-                                        {sortie.variants.map((variant, index) => (
-                                            <div
-                                                key={`${variant.node}-${index}`}
-                                                className="flex flex-wrap items-center justify-between gap-2 text-[11px]"
-                                                title={variant.modifierDescription || variant.modifier}
-                                            >
-                                                <div className="min-w-0 truncate">
-                                                    <span className="font-mono text-[color:var(--wf-text-dim)]">{index + 1}.</span>{" "}
-                                                    <span className="font-semibold text-[color:var(--wf-text-strong)]">
-                                                        {variant.missionType}
-                                                    </span>{" "}
-                                                    <span className="text-[color:var(--wf-text-muted)]">· {variant.node}</span>
-                                                </div>
-                                                {variant.modifier ? (
-                                                    <span className="rounded-full border border-[color:var(--wf-warning)]/40 bg-[color:var(--wf-warning-soft)] px-2 py-px text-[10px] font-medium text-[color:var(--wf-warning)]">
-                                                        {variant.modifier}
-                                                    </span>
-                                                ) : null}
-                                            </div>
-                                        ))}
-                                    </div>
-                                ) : null}
-                            </div>
-                        )}
-
-                        {/* Archon Hunt */}
-                        {archonHunt && (
-                            <div>
-                                <button
-                                    type="button"
-                                    aria-expanded={Boolean(expanded.archon)}
-                                    onClick={() => toggleSection("archon")}
-                                    className="flex w-full items-center gap-2.5 px-3 py-2.5 text-left text-xs transition-colors hover:bg-[color:var(--wf-hover)]"
-                                >
-                                    <span className="w-24 shrink-0 font-semibold text-[color:var(--wf-text-dim)]">
-                                        Archon Hunt{" "}
-                                        {archonKey ? (
-                                            <span
-                                                role="button"
-                                                tabIndex={0}
-                                                aria-label={archonDone ? "Mark Archon Hunt incomplete" : "Mark Archon Hunt completed"}
-                                                title={archonDone ? "Mark incomplete" : "Mark completed"}
-                                                onClick={(e) => {
-                                                    e.stopPropagation();
-                                                    setWorldStateActivityInstanceDone(archonKey, !archonDone);
-                                                }}
-                                                onKeyDown={(e) => {
-                                                    if (e.key === "Enter" || e.key === " ") {
-                                                        e.preventDefault();
-                                                        e.stopPropagation();
-                                                        setWorldStateActivityInstanceDone(archonKey, !archonDone);
-                                                    }
-                                                }}
-                                                className={`inline-flex h-4 w-4 items-center justify-center rounded border text-[10px] transition-colors cursor-pointer ${
-                                                    archonDone
-                                                        ? "border-[color:var(--wf-success)]/60 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
-                                                        : "border-[color:var(--wf-border-subtle)] text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text)]"
-                                                }`}
-                                            >
-                                                ✓
-                                            </span>
-                                        ) : null}
-                                    </span>
-                                    <span className="flex min-w-0 flex-1 items-center gap-2">
-                                        <span className="truncate font-semibold text-[color:var(--wf-text-strong)]">
-                                            {archonHunt.boss}
-                                        </span>
-                                        {archonShard ? (
-                                            <span
-                                                className={`shrink-0 rounded-full border px-2 py-px text-[10px] font-semibold ${archonShard.className}`}
-                                            >
-                                                {archonShard.label}
-                                            </span>
-                                        ) : null}
-                                    </span>
-                                    <span className="shrink-0 font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
-                                        {fmtRemaining(archonHunt.expiry, now)}
-                                    </span>
-                                    <ChevronIcon open={Boolean(expanded.archon)} />
-                                </button>
-                                {expanded.archon && archonHunt.missions.length > 0 ? (
-                                    <div className="space-y-1.5 border-t border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-2.5">
-                                        {archonHunt.missions.map((mission, index) => (
-                                            <div key={`${mission.node}-${index}`} className="text-[11px]">
-                                                <span className="font-mono text-[color:var(--wf-text-dim)]">{index + 1}.</span>{" "}
-                                                <span className="font-semibold text-[color:var(--wf-text-strong)]">
-                                                    {mission.type}
-                                                </span>{" "}
-                                                <span className="text-[color:var(--wf-text-muted)]">· {mission.node}</span>
-                                            </div>
-                                        ))}
-                                    </div>
-                                ) : null}
-                            </div>
-                        )}
-
-                        {/* Arbitration */}
-                        {arbitration && (
-                            <div className="flex items-center gap-2.5 px-3 py-2.5 text-xs">
-                                <span className="w-24 shrink-0 font-semibold text-[color:var(--wf-text-dim)]">
-                                    Arbitration{" "}
-                                    {arbKey ? (
-                                        <button
-                                            type="button"
-                                            aria-label={arbDone ? "Mark Arbitration incomplete" : "Mark Arbitration completed"}
-                                            title={arbDone ? "Mark incomplete" : "Mark completed"}
-                                            onClick={() => setWorldStateActivityInstanceDone(arbKey, !arbDone)}
-                                            className={`inline-flex h-4 w-4 items-center justify-center rounded border text-[10px] transition-colors cursor-pointer ${
-                                                arbDone
-                                                    ? "border-[color:var(--wf-success)]/60 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
-                                                    : "border-[color:var(--wf-border-subtle)] text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text)]"
-                                            }`}
-                                        >
-                                            ✓
-                                        </button>
-                                    ) : null}
-                                </span>
-                                <div className="flex min-w-0 flex-1 items-center gap-1.5">
-                                    <span className="truncate font-semibold text-[color:var(--wf-text-strong)]">
-                                        {arbitration.node} · {arbitration.type}
-                                    </span>
-                                    {arbitration.isSteel ? (
-                                        <span className="shrink-0 rounded-full border border-[color:var(--wf-danger)]/45 bg-[color:var(--wf-danger-soft)] px-1.5 py-px text-[10px] font-bold text-[color:var(--wf-danger)]">
-                                            SP
-                                        </span>
-                                    ) : null}
-                                    {arbitration.enemy ? (
-                                        <InfoHint label="Arbitration details">
-                                            Enemy faction: {arbitration.enemy}
-                                            {arbitration.isSteel ? " · Steel Path variant" : ""}
-                                        </InfoHint>
-                                    ) : null}
-                                </div>
-                                <span className="shrink-0 font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
-                                    {fmtRemaining(arbitration.expiry, now)}
-                                </span>
-                            </div>
-                        )}
-
-                        {/* Archimedeas */}
-                        {activeArchimedeas.map((arch) => {
-                            const archKey = `archimedea:${arch.tag}:${arch.endDate ?? ""}`;
-                            const archDone = doneWorldStateActivityInstances.includes(archKey);
-                            const archLabel = ARCHIMEDEA_LABELS[arch.tag] ?? arch.tag;
-                            return (
-                                <div key={arch.tag} className="flex items-center justify-between gap-2.5 px-3 py-2.5 text-xs">
-                                    <div className="min-w-0 flex-1">
-                                        <div className="flex items-center gap-1.5 font-semibold text-[color:var(--wf-text-strong)]">
-                                            <span>{archLabel}</span>
                                             <button
                                                 type="button"
-                                                aria-label={archDone ? `Mark ${archLabel} incomplete` : `Mark ${archLabel} completed`}
-                                                title={archDone ? "Mark incomplete" : "Mark completed"}
-                                                onClick={() => setWorldStateActivityInstanceDone(archKey, !archDone)}
-                                                className={`inline-flex h-4 w-4 items-center justify-center rounded border text-[10px] transition-colors cursor-pointer ${
-                                                    archDone
+                                                aria-pressed={sortieDone}
+                                                aria-label={sortieDone ? "Mark Sortie incomplete" : "Mark Sortie completed"}
+                                                onClick={() => setWorldStateActivityInstanceDone(sortieKey, !sortieDone)}
+                                                className={`ml-2 flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-lg border text-xs transition-colors ${
+                                                    sortieDone
                                                         ? "border-[color:var(--wf-success)]/60 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
-                                                        : "border-[color:var(--wf-border-subtle)] text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text)]"
+                                                        : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text-strong)]"
                                                 }`}
                                             >
                                                 ✓
                                             </button>
+                                        ) : null}
+                                        <button
+                                            type="button"
+                                            aria-expanded={Boolean(expanded.sortie)}
+                                            onClick={() => toggleSection("sortie")}
+                                            className="flex min-h-[44px] min-w-0 flex-1 items-center gap-2.5 px-2.5 py-2 text-left text-xs transition-colors hover:bg-[color:var(--wf-hover)]"
+                                        >
+                                            <span className="w-20 shrink-0 font-semibold text-[color:var(--wf-text-dim)]">
+                                                Sortie
+                                            </span>
+                                            <span className={`min-w-0 flex-1 truncate ${sortieDone ? "text-[color:var(--wf-text-dim)] line-through" : "text-[color:var(--wf-text-strong)]"}`}>
+                                                <span className="font-semibold">{sortie.boss}</span>
+                                                {sortie.variants.length > 0 ? (
+                                                    <span className="text-[color:var(--wf-text-muted)]">
+                                                        {" "}· {sortie.variants.map((v) => v.missionType).join(" · ")}
+                                                    </span>
+                                                ) : null}
+                                            </span>
+                                            <span className="shrink-0 font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
+                                                {fmtRemaining(sortie.expiry, now)}
+                                            </span>
+                                            <svg
+                                                className={`h-3.5 w-3.5 shrink-0 text-[color:var(--wf-text-dim)] transition-transform ${expanded.sortie ? "rotate-180" : ""}`}
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                strokeWidth="2.2"
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round"
+                                                aria-hidden="true"
+                                            >
+                                                <path d="m6 9 6 6 6-6" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    {expanded.sortie ? (
+                                        <div className="space-y-2 border-t border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-2.5">
+                                            <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1.5 text-[11px] text-[color:var(--wf-text-muted)]">
+                                                <strong className="text-[color:var(--wf-text-strong)]">What is this:</strong> Daily 3-mission sequence (Lv 50–100) for Riven Mods, Endo, Ayatan Sculptures &amp; Forma.{" "}
+                                                <span className="text-[color:var(--wf-text-dim)]">Start: Navigation → Sortie tab (requires The War Within).</span>
+                                            </div>
+                                            {sortie.variants.map((variant, index) => (
+                                                <div
+                                                    key={`${variant.node}-${index}`}
+                                                    className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1.5 text-[11px]"
+                                                >
+                                                    <div className="flex flex-wrap items-center justify-between gap-2">
+                                                        <div className="min-w-0">
+                                                            <span className="font-mono text-[color:var(--wf-text-dim)]">{index + 1}.</span>{" "}
+                                                            <span className="font-semibold text-[color:var(--wf-text-strong)]">
+                                                                {variant.missionType}
+                                                            </span>{" "}
+                                                            <span className="text-[color:var(--wf-text-muted)]">· {variant.node}</span>
+                                                        </div>
+                                                        {variant.modifier ? (
+                                                            <span className="rounded-full border border-[color:var(--wf-warning)]/40 bg-[color:var(--wf-warning-soft)] px-2 py-px text-[10px] font-medium text-[color:var(--wf-warning)]">
+                                                                {variant.modifier}
+                                                            </span>
+                                                        ) : null}
+                                                    </div>
+                                                    {variant.modifierDescription ? (
+                                                        <div className="mt-1 text-[10px] text-[color:var(--wf-text-muted)]">
+                                                            {variant.modifierDescription}
+                                                        </div>
+                                                    ) : null}
+                                                </div>
+                                            ))}
                                         </div>
-                                        <div className="mt-0.5 text-[11px] text-[color:var(--wf-text-muted)]">
-                                            {arch.variants.length} mission{arch.variants.length === 1 ? "" : "s"}
+                                    ) : null}
+                                </div>
+                            )}
+
+                            {/* Archon Hunt */}
+                            {archonHunt && (
+                                <div>
+                                    <div className="flex items-center gap-1 pr-2">
+                                        {archonKey ? (
+                                            <button
+                                                type="button"
+                                                aria-pressed={archonDone}
+                                                aria-label={archonDone ? "Mark Archon Hunt incomplete" : "Mark Archon Hunt completed"}
+                                                onClick={() => setWorldStateActivityInstanceDone(archonKey, !archonDone)}
+                                                className={`ml-2 flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-lg border text-xs transition-colors ${
+                                                    archonDone
+                                                        ? "border-[color:var(--wf-success)]/60 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
+                                                        : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text-strong)]"
+                                                }`}
+                                            >
+                                                ✓
+                                            </button>
+                                        ) : null}
+                                        <button
+                                            type="button"
+                                            aria-expanded={Boolean(expanded.archon)}
+                                            onClick={() => toggleSection("archon")}
+                                            className="flex min-h-[44px] min-w-0 flex-1 items-center gap-2.5 px-2.5 py-2 text-left text-xs transition-colors hover:bg-[color:var(--wf-hover)]"
+                                        >
+                                            <span className="w-20 shrink-0 font-semibold text-[color:var(--wf-text-dim)]">
+                                                Archon Hunt
+                                            </span>
+                                            <span className="flex min-w-0 flex-1 items-center gap-2">
+                                                <span className={`truncate font-semibold ${archonDone ? "text-[color:var(--wf-text-dim)] line-through" : "text-[color:var(--wf-text-strong)]"}`}>
+                                                    {archonHunt.boss}
+                                                </span>
+                                                {archonShard ? (
+                                                    <span
+                                                        className={`shrink-0 rounded-full border px-2 py-px text-[10px] font-semibold ${archonShard.className}`}
+                                                    >
+                                                        {archonShard.label}
+                                                    </span>
+                                                ) : null}
+                                            </span>
+                                            <span className="shrink-0 font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
+                                                {fmtRemaining(archonHunt.expiry, now)}
+                                            </span>
+                                            <svg
+                                                className={`h-3.5 w-3.5 shrink-0 text-[color:var(--wf-text-dim)] transition-transform ${expanded.archon ? "rotate-180" : ""}`}
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                strokeWidth="2.2"
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round"
+                                                aria-hidden="true"
+                                            >
+                                                <path d="m6 9 6 6 6-6" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    {expanded.archon ? (
+                                        <div className="space-y-1.5 border-t border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-2.5">
+                                            <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1.5 text-[11px] text-[color:var(--wf-text-muted)]">
+                                                <strong className="text-[color:var(--wf-text-strong)]">What is this:</strong> Weekly 3-mission Narmer hunt ending in an Archon showdown for a guaranteed Archon Shard.{" "}
+                                                <span className="text-[color:var(--wf-text-dim)]">Start: Navigation → Archon Hunt (requires Veilbreaker).</span>
+                                            </div>
+                                            {archonHunt.missions.map((mission, index) => (
+                                                <div key={`${mission.node}-${index}`} className="text-[11px]">
+                                                    <span className="font-mono text-[color:var(--wf-text-dim)]">{index + 1}.</span>{" "}
+                                                    <span className="font-semibold text-[color:var(--wf-text-strong)]">
+                                                        {mission.type}
+                                                    </span>{" "}
+                                                    <span className="text-[color:var(--wf-text-muted)]">· {mission.node}</span>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    ) : null}
+                                </div>
+                            )}
+
+                            {/* Arbitration */}
+                            {arbitration && (
+                                <div>
+                                    <div className="flex items-center gap-1 pr-2">
+                                        {arbKey ? (
+                                            <button
+                                                type="button"
+                                                aria-pressed={arbDone}
+                                                aria-label={arbDone ? "Mark Arbitration incomplete" : "Mark Arbitration completed"}
+                                                onClick={() => setWorldStateActivityInstanceDone(arbKey, !arbDone)}
+                                                className={`ml-2 flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-lg border text-xs transition-colors ${
+                                                    arbDone
+                                                        ? "border-[color:var(--wf-success)]/60 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
+                                                        : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text-strong)]"
+                                                }`}
+                                            >
+                                                ✓
+                                            </button>
+                                        ) : null}
+                                        <button
+                                            type="button"
+                                            aria-expanded={Boolean(expanded.arbitration)}
+                                            onClick={() => toggleSection("arbitration")}
+                                            className="flex min-h-[44px] min-w-0 flex-1 items-center gap-2.5 px-2.5 py-2 text-left text-xs transition-colors hover:bg-[color:var(--wf-hover)]"
+                                        >
+                                            <span className="w-20 shrink-0 font-semibold text-[color:var(--wf-text-dim)]">
+                                                Arbitration
+                                            </span>
+                                            <div className="flex min-w-0 flex-1 items-center gap-1.5">
+                                                <span className={`truncate font-semibold ${arbDone ? "text-[color:var(--wf-text-dim)] line-through" : "text-[color:var(--wf-text-strong)]"}`}>
+                                                    {arbitration.node} · {arbitration.type}
+                                                </span>
+                                                {arbitration.isSteel ? (
+                                                    <span className="shrink-0 rounded-full border border-[color:var(--wf-danger)]/45 bg-[color:var(--wf-danger-soft)] px-1.5 py-px text-[10px] font-bold text-[color:var(--wf-danger)]">
+                                                        SP
+                                                    </span>
+                                                ) : null}
+                                            </div>
+                                            <span className="shrink-0 font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
+                                                {fmtRemaining(arbitration.expiry, now)}
+                                            </span>
+                                            <svg
+                                                className={`h-3.5 w-3.5 shrink-0 text-[color:var(--wf-text-dim)] transition-transform ${expanded.arbitration ? "rotate-180" : ""}`}
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                strokeWidth="2.2"
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round"
+                                                aria-hidden="true"
+                                            >
+                                                <path d="m6 9 6 6 6-6" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    {expanded.arbitration ? (
+                                        <div className="border-t border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-2.5 text-[11px] text-[color:var(--wf-text-muted)]">
+                                            <div>
+                                                <strong className="text-[color:var(--wf-text-strong)]">What is this:</strong> Hourly endless mission with no self-revives &amp; Shield Drones. Farm Vitus Essence for Galvanized Mods &amp; Kuva.
+                                            </div>
+                                            <div className="mt-1 text-[10px] text-[color:var(--wf-text-dim)]">
+                                                Faction: {arbitration.enemy || "Mixed"}{arbitration.isSteel ? " · Steel Path variant" : ""} · Start: Complete all Star Chart nodes, then check Alerts tab.
+                                            </div>
+                                        </div>
+                                    ) : null}
+                                </div>
+                            )}
+
+                            {/* Archimedeas */}
+                            {activeArchimedeas.map((arch) => {
+                                const meta = getArchimedeaMeta(arch.tag);
+                                const archKey = `archimedea:${meta.key}:${arch.endDate ?? ""}`;
+                                const archDone = doneActivities.has(archKey);
+                                const expandKey = `archimedea:${meta.key}:${arch.id || arch.endDate || ""}`;
+                                const isOpen = Boolean(expanded[expandKey]);
+                                const topModifiers = [
+                                    ...(arch.personalModifiers ?? []),
+                                    ...(arch.deviations ?? []),
+                                    ...(arch.risks ?? []),
+                                ];
+                                return (
+                                    <div key={`${meta.key}:${arch.id || arch.endDate}`}>
+                                        <div className="flex items-center gap-1 pr-2">
+                                            <button
+                                                type="button"
+                                                aria-pressed={archDone}
+                                                aria-label={archDone ? `Mark ${meta.title} incomplete` : `Mark ${meta.title} completed`}
+                                                onClick={() => setWorldStateActivityInstanceDone(archKey, !archDone)}
+                                                className={`ml-2 flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center rounded-lg border text-xs transition-colors ${
+                                                    archDone
+                                                        ? "border-[color:var(--wf-success)]/60 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
+                                                        : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text-strong)]"
+                                                }`}
+                                            >
+                                                ✓
+                                            </button>
+                                            <button
+                                                type="button"
+                                                aria-expanded={isOpen}
+                                                onClick={() => toggleSection(expandKey)}
+                                                className="flex min-h-[44px] min-w-0 flex-1 items-center gap-2.5 px-2.5 py-2 text-left text-xs transition-colors hover:bg-[color:var(--wf-hover)]"
+                                            >
+                                                <div className="min-w-0 flex-1">
+                                                    <div className={`font-semibold ${archDone ? "text-[color:var(--wf-text-dim)] line-through" : "text-[color:var(--wf-text-strong)]"}`}>
+                                                        {meta.title}
+                                                    </div>
+                                                    <div className="mt-0.5 truncate text-[11px] text-[color:var(--wf-text-muted)]">
+                                                        {meta.hub} · {arch.variants.length} mission{arch.variants.length === 1 ? "" : "s"}
+                                                    </div>
+                                                </div>
+                                                {arch.endDate ? (
+                                                    <span className="shrink-0 font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
+                                                        {fmtRemaining(arch.endDate, now)}
+                                                    </span>
+                                                ) : null}
+                                                <svg
+                                                    className={`h-3.5 w-3.5 shrink-0 text-[color:var(--wf-text-dim)] transition-transform ${isOpen ? "rotate-180" : ""}`}
+                                                    viewBox="0 0 24 24"
+                                                    fill="none"
+                                                    stroke="currentColor"
+                                                    strokeWidth="2.2"
+                                                    strokeLinecap="round"
+                                                    strokeLinejoin="round"
+                                                    aria-hidden="true"
+                                                >
+                                                    <path d="m6 9 6 6 6-6" />
+                                                </svg>
+                                            </button>
+                                        </div>
+
+                                        {isOpen ? (
+                                            <div className="space-y-2 border-t border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-2.5">
+                                                <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-2 text-[11px] leading-relaxed text-[color:var(--wf-text-muted)]">
+                                                    <div>
+                                                        <strong className="text-[color:var(--wf-text-strong)]">What is this:</strong> {meta.summary}
+                                                    </div>
+                                                    <div className="mt-1 text-[10px] text-[color:var(--wf-text-dim)]">
+                                                        Where to start: {meta.unlockHint}
+                                                    </div>
+                                                </div>
+
+                                                {arch.variants.length > 0 ? (
+                                                    <div className="space-y-1.5">
+                                                        {arch.variants.map((v, idx) => (
+                                                            <div
+                                                                key={`${v.node}-${idx}`}
+                                                                className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-2 text-[11px]"
+                                                            >
+                                                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                                                    <div className="min-w-0">
+                                                                        <span className="font-mono text-[color:var(--wf-text-dim)]">{idx + 1}.</span>{" "}
+                                                                        <span className="font-semibold text-[color:var(--wf-text-strong)]">
+                                                                            {v.type}
+                                                                        </span>
+                                                                        <span className="text-[color:var(--wf-text-muted)]">
+                                                                            {v.node ? ` · ${v.node}` : ""}
+                                                                            {v.faction ? ` · ${v.faction}` : ""}
+                                                                        </span>
+                                                                    </div>
+                                                                    {v.modifier ? (
+                                                                        <span className="rounded-full border border-[color:var(--wf-warning)]/45 bg-[color:var(--wf-warning-soft)] px-2 py-px text-[10px] font-medium text-[color:var(--wf-warning)]">
+                                                                            {v.modifier}
+                                                                        </span>
+                                                                    ) : null}
+                                                                </div>
+                                                                {v.modifierDescription ? (
+                                                                    <div className="mt-1 text-[10px] leading-relaxed text-[color:var(--wf-text-muted)]">
+                                                                        {v.modifierDescription}
+                                                                    </div>
+                                                                ) : null}
+                                                                {v.risks && v.risks.length > 0 ? (
+                                                                    <div className="mt-1.5 space-y-1 border-t border-[color:var(--wf-border-subtle)] pt-1.5">
+                                                                        {v.risks.map((risk, rIdx) => (
+                                                                            <div key={rIdx} className="text-[10px] text-[color:var(--wf-text-muted)]">
+                                                                                <span className="mr-1.5 inline-block rounded-full border border-[color:var(--wf-danger)]/45 bg-[color:var(--wf-danger-soft)] px-1.5 py-px font-medium text-[color:var(--wf-danger)]">
+                                                                                    {risk.tag}
+                                                                                </span>
+                                                                                {risk.description ? <span>{risk.description}</span> : null}
+                                                                            </div>
+                                                                        ))}
+                                                                    </div>
+                                                                ) : null}
+                                                            </div>
+                                                        ))}
+                                                    </div>
+                                                ) : null}
+
+                                                {topModifiers.length > 0 ? (
+                                                    <div className="space-y-1">
+                                                        <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">
+                                                            Weekly Modifiers
+                                                        </div>
+                                                        {topModifiers.map((mod, mIdx) => (
+                                                            <div key={mIdx} className="text-[10px] text-[color:var(--wf-text-muted)]">
+                                                                <span className="mr-1.5 inline-block rounded-full border border-[color:var(--wf-info)]/45 bg-[color:var(--wf-info-soft)] px-1.5 py-px font-medium text-[color:var(--wf-info)]">
+                                                                    {mod.tag}
+                                                                </span>
+                                                                {mod.description ? <span>{mod.description}</span> : null}
+                                                            </div>
+                                                        ))}
+                                                    </div>
+                                                ) : null}
+                                            </div>
+                                        ) : null}
+                                    </div>
+                                );
+                            })}
+
+                            {/* Teshin (Steel Path) */}
+                            {steelPath?.currentReward && (
+                                <div>
+                                    <button
+                                        type="button"
+                                        aria-expanded={Boolean(expanded.steelPath)}
+                                        onClick={() => toggleSection("steelPath")}
+                                        className="flex min-h-[44px] w-full items-center gap-2.5 px-3 py-2 text-left text-xs transition-colors hover:bg-[color:var(--wf-hover)]"
+                                    >
+                                        <span className="w-24 shrink-0 font-semibold text-[color:var(--wf-text-dim)]">
+                                            Teshin (SP)
+                                        </span>
+                                        <span className="min-w-0 flex-1 truncate">
+                                            <span className="font-semibold text-[color:var(--wf-text-strong)]">
+                                                {steelPath.currentReward.name}
+                                            </span>
+                                            {steelPath.currentReward.cost > 0 ? (
+                                                <span className="text-[color:var(--wf-text-muted)]">
+                                                    {" "}· {steelPath.currentReward.cost} Steel Essence
+                                                </span>
+                                            ) : null}
+                                        </span>
+                                        {steelPath.expiry ? (
+                                            <span className="shrink-0 font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
+                                                {fmtRemaining(steelPath.expiry, now)}
+                                            </span>
+                                        ) : null}
+                                        <svg
+                                            className={`h-3.5 w-3.5 shrink-0 text-[color:var(--wf-text-dim)] transition-transform ${expanded.steelPath ? "rotate-180" : ""}`}
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            strokeWidth="2.2"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            aria-hidden="true"
+                                        >
+                                            <path d="m6 9 6 6 6-6" />
+                                        </svg>
+                                    </button>
+                                    {expanded.steelPath ? (
+                                        <div className="border-t border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-2.5 text-[11px] text-[color:var(--wf-text-muted)]">
+                                            <div>
+                                                <strong className="text-[color:var(--wf-text-strong)]">What is this:</strong> Weekly Steel Path Honors offering from Teshin (8-week rotation including Umbra Forma Blueprint &amp; 30k Endo).
+                                            </div>
+                                            <div className="mt-1 text-[10px] text-[color:var(--wf-text-dim)]">
+                                                Start: Visit Teshin in any Relay (Conclave room) after unlocking Steel Path.
+                                            </div>
+                                        </div>
+                                    ) : null}
+                                </div>
+                            )}
+
+                            {/* Duviri Circuit */}
+                            {hasCircuit && (
+                                <div>
+                                    <button
+                                        type="button"
+                                        aria-expanded={Boolean(expanded.circuit)}
+                                        onClick={() => toggleSection("circuit")}
+                                        className="flex min-h-[44px] w-full items-center gap-2.5 px-3 py-2 text-left text-xs transition-colors hover:bg-[color:var(--wf-hover)]"
+                                    >
+                                        <span className="w-24 shrink-0 font-semibold text-[color:var(--wf-text-dim)]">
+                                            Duviri Circuit
+                                        </span>
+                                        <span className="min-w-0 flex-1 truncate text-[color:var(--wf-text-strong)]">
+                                            {data.circuit.normalChoices.length > 0 ? (
+                                                <span>{data.circuit.normalChoices.join(", ")}</span>
+                                            ) : null}
+                                            {data.circuit.normalChoices.length > 0 && data.circuit.hardChoices.length > 0 ? (
+                                                <span className="text-[color:var(--wf-text-muted)]"> · </span>
+                                            ) : null}
+                                            {data.circuit.hardChoices.length > 0 ? (
+                                                <span className="text-[color:var(--wf-text-muted)]">
+                                                    SP: {data.circuit.hardChoices.slice(0, 3).join(", ")}
+                                                    {data.circuit.hardChoices.length > 3 ? "…" : ""}
+                                                </span>
+                                            ) : null}
+                                        </span>
+                                        <svg
+                                            className={`h-3.5 w-3.5 shrink-0 text-[color:var(--wf-text-dim)] transition-transform ${expanded.circuit ? "rotate-180" : ""}`}
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            strokeWidth="2.2"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            aria-hidden="true"
+                                        >
+                                            <path d="m6 9 6 6 6-6" />
+                                        </svg>
+                                    </button>
+                                    {expanded.circuit ? (
+                                        <div className="space-y-2 border-t border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-2.5">
+                                            <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1.5 text-[11px] text-[color:var(--wf-text-muted)]">
+                                                <strong className="text-[color:var(--wf-text-strong)]">What is this:</strong> Weekly endless reward track in Duviri. Pick 1 Warframe path on Normal or 2 Incarnon Genesis Adapters on Steel Path.{" "}
+                                                <span className="text-[color:var(--wf-text-dim)]">Start: Star Chart → Duviri → The Circuit (after The Duviri Paradox).</span>
+                                            </div>
+                                            {data.circuit.normalChoices.length > 0 ? (
+                                                <div>
+                                                    <div className="mb-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">
+                                                        Normal — Warframes
+                                                    </div>
+                                                    <div className="flex flex-wrap gap-1">
+                                                        {data.circuit.normalChoices.map((name) => (
+                                                            <span
+                                                                key={name}
+                                                                className="rounded-full border border-[color:var(--wf-info)]/45 bg-[color:var(--wf-info-soft)] px-2 py-px text-[10px] font-medium text-[color:var(--wf-info)]"
+                                                            >
+                                                                {name}
+                                                            </span>
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                            ) : null}
+                                            {data.circuit.hardChoices.length > 0 ? (
+                                                <div>
+                                                    <div className="mb-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">
+                                                        Steel Path — Incarnons
+                                                    </div>
+                                                    <div className="flex flex-wrap gap-1">
+                                                        {data.circuit.hardChoices.map((name) => (
+                                                            <span
+                                                                key={name}
+                                                                className="rounded-full border border-[color:var(--wf-danger)]/45 bg-[color:var(--wf-danger-soft)] px-2 py-px text-[10px] font-medium text-[color:var(--wf-danger)]"
+                                                            >
+                                                                {name}
+                                                            </span>
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                            ) : null}
+                                        </div>
+                                    ) : null}
+                                </div>
+                            )}
+                        </div>
+                    ) : (
+                        <div className="rounded-xl border border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-4 text-xs text-[color:var(--wf-text-muted)]">
+                            No active rotation intel right now. Open World State for fissures, bounties, and events.
+                        </div>
+                    )
+                ) : activeTab === "alerts" ? (
+                    alertsAndEventsCount === 0 ? (
+                        <div className="rounded-xl border border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-5 text-center text-xs text-[color:var(--wf-text-muted)]">
+                            No active Alerts or World Events right now.
+                        </div>
+                    ) : (
+                        <div className="max-h-[340px] space-y-2 overflow-y-auto pr-0.5">
+                            {visibleAlerts.map((alert) => {
+                                const key = alertCompletionKey(alert);
+                                const done = Boolean(key && doneActivities.has(key));
+                                const levelRange = formatAlertLevelRange(alert.minEnemyLevel, alert.maxEnemyLevel);
+                                const rewardText =
+                                    alert.reward ||
+                                    (alert.items.length > 0
+                                        ? alert.items.join(" · ")
+                                        : alert.credits > 0
+                                          ? `${alert.credits.toLocaleString()} Credits`
+                                          : "");
+                                const metaLine = [alert.node, alert.faction, levelRange].filter(Boolean).join(" · ");
+                                return (
+                                    <div
+                                        key={alert.id}
+                                        className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-xs"
+                                    >
+                                        <div className="flex items-start justify-between gap-2">
+                                            <div className="min-w-0 flex-1 space-y-1">
+                                                <div className="flex flex-wrap items-center gap-1.5">
+                                                    <span className="rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[color:var(--wf-text-dim)]">
+                                                        ALERT
+                                                    </span>
+                                                    <span className={`font-semibold ${done ? "text-[color:var(--wf-text-dim)] line-through" : "text-[color:var(--wf-text-strong)]"}`}>
+                                                        {alert.missionType || alert.description || "Alert"}
+                                                    </span>
+                                                    {rewardText ? (
+                                                        <span className="rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-0.5 text-[10px] font-semibold text-[color:var(--wf-accent-gold)]">
+                                                            {rewardText}
+                                                        </span>
+                                                    ) : null}
+                                                </div>
+                                                {metaLine ? (
+                                                    <div className="text-[11px] text-[color:var(--wf-text-muted)]">
+                                                        {metaLine} · <span className="font-mono tabular-nums">{fmtRemaining(alert.expiry, now)}</span>
+                                                    </div>
+                                                ) : null}
+                                                {alert.description && alert.description !== alert.missionType ? (
+                                                    <div className="text-[11px] text-[color:var(--wf-text)]">
+                                                        {alert.description}
+                                                    </div>
+                                                ) : null}
+                                            </div>
+                                            {key ? (
+                                                <button
+                                                    type="button"
+                                                    aria-pressed={done}
+                                                    aria-label={`${done ? "Mark alert not done" : "Mark alert done"}: ${alert.node || alert.missionType}`}
+                                                    onClick={() => setWorldStateActivityInstanceDone(key, !done)}
+                                                    className={`min-h-[40px] shrink-0 rounded-lg border px-2.5 text-xs font-medium transition-colors ${
+                                                        done
+                                                            ? "border-[color:var(--wf-success)] bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
+                                                            : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]"
+                                                    }`}
+                                                >
+                                                    {done ? "Done ✓" : "Done"}
+                                                </button>
+                                            ) : null}
                                         </div>
                                     </div>
-                                    {arch.endDate ? (
-                                        <span className="shrink-0 font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
-                                            {fmtRemaining(arch.endDate, now)}
-                                        </span>
-                                    ) : null}
+                                );
+                            })}
+
+                            {visibleEvents.map((event) => {
+                                const key = eventCompletionKey(event);
+                                const done = Boolean(key && doneEvents.has(key));
+                                const rewardText = event.rewards
+                                    .map((r) => r.asString || r.items.join(", "))
+                                    .filter(Boolean)
+                                    .join(" · ");
+                                const location = event.node ?? event.victimNode ?? "";
+                                return (
+                                    <div
+                                        key={event.id}
+                                        className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-xs"
+                                    >
+                                        <div className="flex items-start justify-between gap-2">
+                                            <div className="min-w-0 flex-1 space-y-1">
+                                                <div className="flex flex-wrap items-center gap-1.5">
+                                                    <span className="rounded border border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[color:var(--wf-info)]">
+                                                        EVENT
+                                                    </span>
+                                                    <span className={`font-semibold ${done ? "text-[color:var(--wf-text-dim)] line-through" : "text-[color:var(--wf-text-strong)]"}`}>
+                                                        {event.description || event.tooltip || "World Event"}
+                                                    </span>
+                                                    {rewardText ? (
+                                                        <span className="rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-0.5 text-[10px] font-semibold text-[color:var(--wf-accent-gold)]">
+                                                            {rewardText}
+                                                        </span>
+                                                    ) : null}
+                                                </div>
+                                                <div className="text-[11px] text-[color:var(--wf-text-muted)]">
+                                                    {[location, event.affiliatedWith, fmtRemaining(event.expiry, now)]
+                                                        .filter(Boolean)
+                                                        .join(" · ")}
+                                                </div>
+                                                {event.tooltip && event.tooltip !== event.description ? (
+                                                    <div className="text-[11px] text-[color:var(--wf-text)]">
+                                                        {event.tooltip}
+                                                    </div>
+                                                ) : null}
+                                            </div>
+                                            {key ? (
+                                                <button
+                                                    type="button"
+                                                    aria-pressed={done}
+                                                    aria-label={`${done ? "Mark event not done" : "Mark event done"}: ${event.description}`}
+                                                    onClick={() => toggleEventDone(key)}
+                                                    className={`min-h-[40px] shrink-0 rounded-lg border px-2.5 text-xs font-medium transition-colors ${
+                                                        done
+                                                            ? "border-[color:var(--wf-success)] bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
+                                                            : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]"
+                                                    }`}
+                                                >
+                                                    {done ? "Done ✓" : "Done"}
+                                                </button>
+                                            ) : null}
+                                        </div>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    )
+                ) : activeTab === "invasions" ? (
+                    visibleInvasions.length === 0 ? (
+                        <div className="rounded-xl border border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-5 text-center text-xs text-[color:var(--wf-text-muted)]">
+                            No active Invasions right now.
+                        </div>
+                    ) : (
+                        <div className="max-h-[340px] space-y-2 overflow-y-auto pr-0.5">
+                            {visibleInvasions.map((inv) => {
+                                const done = doneInvasions.has(inv.id);
+                                const pct = Math.max(0, Math.min(100, getInvasionCompletionPercent(inv)));
+                                const attackerReward = inv.attackerReward?.asString ?? "";
+                                const defenderReward = inv.defenderReward?.asString ?? "";
+                                return (
+                                    <div
+                                        key={inv.id}
+                                        className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-xs"
+                                    >
+                                        <div className="flex items-start justify-between gap-2">
+                                            <div className="min-w-0 flex-1">
+                                                <div className={`font-semibold ${done ? "text-[color:var(--wf-text-dim)] line-through" : "text-[color:var(--wf-text-strong)]"}`}>
+                                                    {inv.displayLabel || inv.node}
+                                                </div>
+                                                <div className="mt-0.5 text-[11px] text-[color:var(--wf-text-muted)]">
+                                                    {inv.desc ? `${inv.desc} · ` : ""}
+                                                    {inv.attackingFaction} vs {inv.defendingFaction} ·{" "}
+                                                    <span className="font-mono tabular-nums">{pct.toFixed(0)}%</span>
+                                                </div>
+                                            </div>
+                                            <button
+                                                type="button"
+                                                aria-pressed={done}
+                                                aria-label={`${done ? "Mark invasion not done" : "Mark invasion done"}: ${inv.node}`}
+                                                onClick={() => toggleInvasionDone(inv.id)}
+                                                className={`min-h-[40px] shrink-0 rounded-lg border px-2.5 text-xs font-medium transition-colors ${
+                                                    done
+                                                        ? "border-[color:var(--wf-success)] bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
+                                                        : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]"
+                                                }`}
+                                            >
+                                                {done ? "Done ✓" : "Done"}
+                                            </button>
+                                        </div>
+
+                                        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[color:var(--wf-progress-track)]">
+                                            <div
+                                                className="h-full rounded-full bg-[color:var(--wf-accent-gold)]"
+                                                style={{ width: `${pct}%` }}
+                                            />
+                                        </div>
+
+                                        <div className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
+                                            {inv.vsInfestation ? (
+                                                <span className="rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1 text-[color:var(--wf-text)]">
+                                                    Infested Outbreak · Run 3 missions →{" "}
+                                                    <strong className="text-[color:var(--wf-text-strong)]">
+                                                        {defenderReward || "Battle Pay"}
+                                                    </strong>
+                                                </span>
+                                            ) : (
+                                                <>
+                                                    <span className="rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1 text-[color:var(--wf-text)]">
+                                                        Support {inv.attackingFaction} (3 runs) →{" "}
+                                                        <strong className="text-[color:var(--wf-text-strong)]">
+                                                            {attackerReward || "No item reward"}
+                                                        </strong>
+                                                    </span>
+                                                    <span className="rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1 text-[color:var(--wf-text)]">
+                                                        Support {inv.defendingFaction} (3 runs) →{" "}
+                                                        <strong className="text-[color:var(--wf-text-strong)]">
+                                                            {defenderReward || "No item reward"}
+                                                        </strong>
+                                                    </span>
+                                                </>
+                                            )}
+                                        </div>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    )
+                ) : visibleNightwave.length === 0 ? (
+                    <div className="rounded-xl border border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-5 text-center text-xs text-[color:var(--wf-text-muted)]">
+                        No active Nightwave acts right now.
+                    </div>
+                ) : (
+                    <div className="max-h-[340px] space-y-2 overflow-y-auto pr-0.5">
+                        {visibleNightwave.map((act) => {
+                            const done = doneNightwave.has(act.id);
+                            const tierBadge = act.isElite ? "ELITE" : act.isDaily ? "DAILY" : "WEEKLY";
+                            return (
+                                <div
+                                    key={act.id}
+                                    className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-xs"
+                                >
+                                    <div className="flex items-start justify-between gap-2">
+                                        <div className="min-w-0 flex-1 space-y-1">
+                                            <div className="flex flex-wrap items-center gap-1.5">
+                                                <span className="rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[color:var(--wf-accent-teal)]">
+                                                    {tierBadge}
+                                                </span>
+                                                <span className="rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[color:var(--wf-accent-gold)]">
+                                                    +{act.reputation.toLocaleString()} Standing
+                                                </span>
+                                                {act.expiry ? (
+                                                    <span className="font-mono text-[10px] tabular-nums text-[color:var(--wf-text-dim)]">
+                                                        {fmtRemaining(act.expiry, now)}
+                                                    </span>
+                                                ) : null}
+                                            </div>
+                                            <div className={`font-semibold ${done ? "text-[color:var(--wf-text-dim)] line-through" : "text-[color:var(--wf-text-strong)]"}`}>
+                                                {act.title}
+                                            </div>
+                                            <p className="text-[11px] leading-relaxed text-[color:var(--wf-text)]">
+                                                {act.desc}
+                                            </p>
+                                        </div>
+                                        <button
+                                            type="button"
+                                            aria-pressed={done}
+                                            aria-label={`${done ? "Mark Nightwave act not done" : "Mark Nightwave act done"}: ${act.title}`}
+                                            onClick={() => toggleNightwaveDone(act.id)}
+                                            className={`min-h-[40px] shrink-0 rounded-lg border px-2.5 text-xs font-medium transition-colors ${
+                                                done
+                                                    ? "border-[color:var(--wf-success)] bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
+                                                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]"
+                                            }`}
+                                        >
+                                            {done ? "Done ✓" : "Done"}
+                                        </button>
+                                    </div>
                                 </div>
                             );
                         })}
-
-                        {/* Teshin (Steel Path) */}
-                        {steelPath?.currentReward && (
-                            <div className="flex items-center gap-2.5 px-3 py-2.5 text-xs">
-                                <span className="w-24 shrink-0 font-semibold text-[color:var(--wf-text-dim)]">
-                                    Teshin (SP)
-                                </span>
-                                <span className="min-w-0 flex-1 truncate">
-                                    <span className="font-semibold text-[color:var(--wf-text-strong)]">
-                                        {steelPath.currentReward.name}
-                                    </span>
-                                    {steelPath.currentReward.cost > 0 ? (
-                                        <span className="text-[color:var(--wf-text-muted)]">
-                                            {" "}· {steelPath.currentReward.cost} Steel Essence
-                                        </span>
-                                    ) : null}
-                                </span>
-                                {steelPath.expiry ? (
-                                    <span className="shrink-0 font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
-                                        {fmtRemaining(steelPath.expiry, now)}
-                                    </span>
-                                ) : null}
-                            </div>
-                        )}
-
-                        {/* Duviri Circuit */}
-                        {hasCircuit && (
-                            <div>
-                                <button
-                                    type="button"
-                                    aria-expanded={Boolean(expanded.circuit)}
-                                    onClick={() => toggleSection("circuit")}
-                                    className="flex w-full items-center gap-2.5 px-3 py-2.5 text-left text-xs transition-colors hover:bg-[color:var(--wf-hover)]"
-                                >
-                                    <span className="w-24 shrink-0 font-semibold text-[color:var(--wf-text-dim)]">
-                                        Duviri Circuit
-                                    </span>
-                                    <span className="min-w-0 flex-1 truncate text-[color:var(--wf-text-strong)]">
-                                        {data.circuit.normalChoices.length > 0 ? (
-                                            <span>{data.circuit.normalChoices.join(", ")}</span>
-                                        ) : null}
-                                        {data.circuit.normalChoices.length > 0 && data.circuit.hardChoices.length > 0 ? (
-                                            <span className="text-[color:var(--wf-text-muted)]"> · </span>
-                                        ) : null}
-                                        {data.circuit.hardChoices.length > 0 ? (
-                                            <span className="text-[color:var(--wf-text-muted)]">
-                                                SP: {data.circuit.hardChoices.slice(0, 3).join(", ")}
-                                                {data.circuit.hardChoices.length > 3 ? "…" : ""}
-                                            </span>
-                                        ) : null}
-                                    </span>
-                                    <ChevronIcon open={Boolean(expanded.circuit)} />
-                                </button>
-                                {expanded.circuit ? (
-                                    <div className="space-y-2 border-t border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-2.5">
-                                        {data.circuit.normalChoices.length > 0 ? (
-                                            <div>
-                                                <div className="mb-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">
-                                                    Normal — Warframes
-                                                </div>
-                                                <div className="flex flex-wrap gap-1">
-                                                    {data.circuit.normalChoices.map((name) => (
-                                                        <span
-                                                            key={name}
-                                                            className="rounded-full border border-[color:var(--wf-info)]/45 bg-[color:var(--wf-info-soft)] px-2 py-px text-[10px] font-medium text-[color:var(--wf-info)]"
-                                                        >
-                                                            {name}
-                                                        </span>
-                                                    ))}
-                                                </div>
-                                            </div>
-                                        ) : null}
-                                        {data.circuit.hardChoices.length > 0 ? (
-                                            <div>
-                                                <div className="mb-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">
-                                                    Steel Path — Incarnons
-                                                </div>
-                                                <div className="flex flex-wrap gap-1">
-                                                    {data.circuit.hardChoices.map((name) => (
-                                                        <span
-                                                            key={name}
-                                                            className="rounded-full border border-[color:var(--wf-danger)]/45 bg-[color:var(--wf-danger-soft)] px-2 py-px text-[10px] font-medium text-[color:var(--wf-danger)]"
-                                                        >
-                                                            {name}
-                                                        </span>
-                                                    ))}
-                                                </div>
-                                            </div>
-                                        ) : null}
-                                    </div>
-                                ) : null}
-                            </div>
-                        )}
-                    </div>
-                ) : (
-                    <div className="rounded-xl border border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-3 text-xs text-[color:var(--wf-text-muted)]">
-                        No active rotation intel right now. Open World State for fissures, bounties, and events.
                     </div>
                 )}
             </div>
@@ -495,20 +1014,19 @@ export default function LiveActivitiesCard({ data }: { data: DashboardData }) {
                         <button
                             type="button"
                             onClick={() => data.navigateTo("world_state")}
-                            className="shrink-0 text-[11px] font-semibold text-[color:var(--wf-accent-text)] hover:underline"
+                            className="inline-flex min-h-[40px] shrink-0 items-center rounded-lg px-2 text-[11px] font-semibold text-[color:var(--wf-accent-text)] hover:underline"
                         >
                             View all →
                         </button>
                     </div>
-                    <div className="mt-2 space-y-1">
+                    <div className="mt-1.5 space-y-1">
                         {data.opportunities.slice(0, 2).map((opp) => (
                             <button
                                 key={opp.id}
                                 type="button"
                                 disabled={opp.accessState === "locked"}
                                 onClick={() => data.navigateTo(opp.targetPage)}
-                                title={opp.lockReason ?? opp.subtitle}
-                                className="flex w-full items-center justify-between gap-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 py-1.5 text-left text-xs transition-colors hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] disabled:opacity-55"
+                                className="flex min-h-[40px] w-full items-center justify-between gap-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 py-1.5 text-left text-xs transition-colors hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] disabled:opacity-55"
                             >
                                 <span className="min-w-0 flex-1 truncate font-medium text-[color:var(--wf-text-strong)]">
                                     {opp.title}

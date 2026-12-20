@@ -18,7 +18,14 @@ import { toYMD } from "../../domain/ymd";
 import { useFarmingPlannerPreferences } from "../../lib/farmingPlannerPreferences";
 import { useVisibleWorldActivitySummary } from "../../lib/useVisibleWorldActivitySummary";
 import { useWorldStateNow, useWorldStateSnapshot } from "../../lib/useWorldStateData";
-import { fetchWorldState, type WorldStateData } from "../../lib/worldStateCache";
+import {
+    fetchWorldState,
+    type NightwaveAct,
+    type ProcessedInvasion,
+    type WorldStateAlert,
+    type WorldStateData,
+    type WsEvent,
+} from "../../lib/worldStateCache";
 import { useTrackerStore } from "../../store/store";
 import { getEntityImageUrl } from "../../utils/entityImage";
 import {
@@ -82,7 +89,17 @@ export interface DashboardData {
     worldLoading: boolean;
     worldRefreshing: boolean;
     worldError: string | null;
+    visibleAlerts: WorldStateAlert[];
+    visibleEvents: WsEvent[];
+    visibleInvasions: ProcessedInvasion[];
+    visibleNightwave: NightwaveAct[];
     doneWorldStateActivityInstances: ReadonlyArray<string>;
+    doneInvasions: ReadonlyArray<string>;
+    doneNightwaveChallenges: ReadonlyArray<string>;
+    doneEventInstances: ReadonlyArray<string>;
+    toggleInvasionDone: (id: string) => void;
+    toggleNightwaveChallengeDone: (id: string) => void;
+    toggleEventInstanceDone: (key: string) => void;
     circuit: DashboardCircuitHighlight;
     baroStatus: BaroStatus;
     resets: {
@@ -202,6 +219,9 @@ export function useDashboardData(): DashboardData {
     const deleteDailyTask = useTrackerStore((s) => s.deleteDailyTask);
     const setPrereqCompleted = useTrackerStore((s) => s.setPrereqCompleted);
     const addGoalCatalog = useTrackerStore((s) => s.addGoalCatalog);
+    const toggleInvasionDone = useTrackerStore((s) => s.toggleInvasionDone);
+    const toggleNightwaveChallengeDone = useTrackerStore((s) => s.toggleNightwaveChallengeDone);
+    const toggleEventInstanceDone = useTrackerStore((s) => s.toggleEventInstanceDone);
 
     const storeSlice = useTrackerStore(
         useShallow((s) => ({
@@ -218,6 +238,9 @@ export function useDashboardData(): DashboardData {
             accountObservations: s.state.accountObservations,
             doneWorldStateActivityInstances:
                 s.state.worldState?.doneWorldStateActivityInstances ?? EMPTY_DONE_INSTANCES,
+            doneInvasions: s.state.worldState?.doneInvasions ?? EMPTY_DONE_INSTANCES,
+            doneNightwaveChallenges: s.state.worldState?.doneNightwaveChallenges ?? EMPTY_DONE_INSTANCES,
+            doneEventInstances: s.state.worldState?.doneEventInstances ?? EMPTY_DONE_INSTANCES,
         })),
     );
 
@@ -571,7 +594,17 @@ export function useDashboardData(): DashboardData {
         worldLoading: isLoading,
         worldRefreshing: isRefreshing,
         worldError: error,
+        visibleAlerts: activitySummary.alerts,
+        visibleEvents: activitySummary.events,
+        visibleInvasions: activitySummary.invasions,
+        visibleNightwave: activitySummary.nightwave,
         doneWorldStateActivityInstances: storeSlice.doneWorldStateActivityInstances,
+        doneInvasions: storeSlice.doneInvasions,
+        doneNightwaveChallenges: storeSlice.doneNightwaveChallenges,
+        doneEventInstances: storeSlice.doneEventInstances,
+        toggleInvasionDone,
+        toggleNightwaveChallengeDone,
+        toggleEventInstanceDone,
         circuit,
         baroStatus,
         resets,
