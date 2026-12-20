@@ -862,9 +862,9 @@
     },
     "byCostKnowledge": {
       "known": 8246,
-      "none": 40808,
+      "none": 42505,
       "partially-known": 177,
-      "unknown": 3501
+      "unknown": 1804
     },
     "byPrerequisiteKnowledge": {
       "known": 8688,

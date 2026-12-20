@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
   "methodology": "Counts each production route. Uses explicit route availability before unanimous source or relic availability. Prerequisite counts include tracked route and inherited source gates; inherited gates do not establish completeness. Live World State is excluded.",
-  "routesWithInheritedGates": 13653,
+  "routesWithInheritedGates": 8060,
   "routeCount": 52732,
   "byAvailability": {
     "currently-inaccessible": 56,
     "event-limited": 1623,
-    "permanent": 38182,
+    "permanent": 39497,
     "retired": 100,
     "rotational": 618,
-    "unknown": 12153
+    "unknown": 10838
   },
   "byPrerequisites": {
-    "known": 8123,
-    "partially-known": 15370,
-    "unknown": 29239
+    "known": 15850,
+    "partially-known": 8140,
+    "unknown": 28742
   },
   "bySourceKind": {
     "alert": {
@@ -54,10 +54,10 @@
     },
     "mission": {
       "event-limited": 1449,
-      "permanent": 8499,
+      "permanent": 9814,
       "retired": 4,
       "rotational": 81,
-      "unknown": 3095
+      "unknown": 1780
     },
     "nightwave": {
       "permanent": 6,
@@ -96,44 +96,12 @@
       "routes": 141
     },
     {
-      "sourceId": "data:bounty/deimos/level-40-50-arcana-isolation-vault",
-      "routes": 129
-    },
-    {
-      "sourceId": "data:bounty/deimos/level-50-60-arcana-isolation-vault",
-      "routes": 123
-    },
-    {
-      "sourceId": "data:bounty/deimos/level-30-40-arcana-isolation-vault",
-      "routes": 111
-    },
-    {
       "sourceId": "data:bounty/cetus/level-15-25-plague-star",
       "routes": 98
     },
     {
-      "sourceId": "data:bounty/deimos/level-25-30-cambion-drift-bounty",
-      "routes": 93
-    },
-    {
-      "sourceId": "data:bounty/deimos/level-15-25-cambion-drift-bounty",
-      "routes": 78
-    },
-    {
       "sourceId": "data:market/tennogen-steam",
       "routes": 72
-    },
-    {
-      "sourceId": "data:bounty/cetus/level-20-40-cetus-bounty",
-      "routes": 69
-    },
-    {
-      "sourceId": "data:bounty/cetus/level-30-50-cetus-bounty",
-      "routes": 69
-    },
-    {
-      "sourceId": "data:bounty/cetus/level-40-60-cetus-bounty",
-      "routes": 65
     },
     {
       "sourceId": "data:conclave/mistral",
@@ -172,48 +140,8 @@
       "routes": 62
     },
     {
-      "sourceId": "data:bounty/cetus/level-10-30-cetus-bounty",
-      "routes": 60
-    },
-    {
-      "sourceId": "data:bounty/cetus/level-100-100-cetus-bounty",
-      "routes": 60
-    },
-    {
-      "sourceId": "data:bounty/cetus/level-5-15-cetus-bounty",
-      "routes": 60
-    },
-    {
-      "sourceId": "data:bounty/deimos/level-30-40-cambion-drift-bounty",
-      "routes": 52
-    },
-    {
-      "sourceId": "data:bounty/solaris/level-10-30-orb-vallis-bounty",
-      "routes": 51
-    },
-    {
-      "sourceId": "data:bounty/solaris/level-20-40-orb-vallis-bounty",
-      "routes": 51
-    },
-    {
-      "sourceId": "data:bounty/solaris/level-5-15-orb-vallis-bounty",
-      "routes": 51
-    },
-    {
-      "sourceId": "data:bounty/deimos/level-40-50-isolation-vault",
-      "routes": 49
-    },
-    {
-      "sourceId": "data:bounty/deimos/level-50-60-isolation-vault",
-      "routes": 46
-    },
-    {
       "sourceId": "data:clan/tenno-lab",
       "routes": 44
-    },
-    {
-      "sourceId": "data:bounty/deimos/level-30-40-isolation-vault",
-      "routes": 43
     },
     {
       "sourceId": "data:conclave/typhoon",
@@ -224,32 +152,28 @@
       "routes": 43
     },
     {
-      "sourceId": "data:bounty/solaris/level-100-100-orb-vallis-bounty",
-      "routes": 42
-    },
-    {
-      "sourceId": "data:bounty/solaris/level-30-50-orb-vallis-bounty",
-      "routes": 42
-    },
-    {
-      "sourceId": "data:bounty/solaris/level-40-60-orb-vallis-bounty",
-      "routes": 42
-    },
-    {
       "sourceId": "data:baro/void-trader",
       "routes": 39
     },
     {
-      "sourceId": "data:bounty/cetus/level-50-70-cetus-bounty",
-      "routes": 39
-    },
-    {
-      "sourceId": "data:bounty/solaris/level-50-70-orb-vallis-bounty",
-      "routes": 39
+      "sourceId": "data:bounty/cetus/level-40-60-cetus-bounty",
+      "routes": 32
     },
     {
       "sourceId": "data:transient/arbitrations",
       "routes": 28
+    },
+    {
+      "sourceId": "data:bounty/cetus/level-100-100-cetus-bounty",
+      "routes": 27
+    },
+    {
+      "sourceId": "data:bounty/solaris/level-100-100-orb-vallis-bounty",
+      "routes": 27
+    },
+    {
+      "sourceId": "data:bounty/solaris/level-40-60-orb-vallis-bounty",
+      "routes": 27
     },
     {
       "sourceId": "data:conclave/tempest",
@@ -260,7 +184,7 @@
       "routes": 25
     },
     {
-      "sourceId": "data:bounty/deimos/level-5-15-cambion-drift-bounty",
+      "sourceId": "data:bounty/cetus/level-10-30-cetus-bounty",
       "routes": 24
     },
     {
@@ -286,6 +210,82 @@
     {
       "sourceId": "data:transient/faceoff-single-squad",
       "routes": 23
+    },
+    {
+      "sourceId": "data:transient/faceoff-single-squad-steel-path",
+      "routes": 23
+    },
+    {
+      "sourceId": "data:transient/faceoff-squad-vs-squad",
+      "routes": 23
+    },
+    {
+      "sourceId": "data:transient/faceoff-squad-vs-squad-steel-path",
+      "routes": 23
+    },
+    {
+      "sourceId": "data:vendor/deimos/father",
+      "routes": 23
+    },
+    {
+      "sourceId": "data:bounty/cetus/level-15-25-ghoul-bounty",
+      "routes": 22
+    },
+    {
+      "sourceId": "data:bounty/cetus/level-40-50-ghoul-bounty",
+      "routes": 22
+    },
+    {
+      "sourceId": "data:enemymod/scrofa-crewman",
+      "routes": 22
+    },
+    {
+      "sourceId": "data:enemymod/scrofa-heavy-trencher",
+      "routes": 22
+    },
+    {
+      "sourceId": "data:enemymod/scrofa-legionary",
+      "routes": 22
+    },
+    {
+      "sourceId": "data:enemymod/scrofa-light-trencher",
+      "routes": 22
+    },
+    {
+      "sourceId": "data:enemymod/scrofa-plasmor-crewman",
+      "routes": 22
+    },
+    {
+      "sourceId": "data:enemymod/scrofa-provisor",
+      "routes": 22
+    },
+    {
+      "sourceId": "data:enemymod/scrofa-sniper-ranger",
+      "routes": 22
+    },
+    {
+      "sourceId": "data:enemymod/syzygy-light-trencher",
+      "routes": 22
+    },
+    {
+      "sourceId": "data:enemymod/syzygy-prod-crewman",
+      "routes": 22
+    },
+    {
+      "sourceId": "data:enemymod/syzygy-sniper-ranger",
+      "routes": 22
+    },
+    {
+      "sourceId": "data:enemymod/terra-crewman",
+      "routes": 22
+    },
+    {
+      "sourceId": "data:enemymod/terra-manker",
+      "routes": 22
+    },
+    {
+      "sourceId": "data:enemymod/terra-overtaker",
+      "routes": 22
     }
   ]
 }

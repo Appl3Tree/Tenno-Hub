@@ -1,4 +1,6 @@
 import { auditSimarisVendorAliases, readSimarisVendorAliasCrosswalk } from "./lib/reconcileSimarisVendorAliases";
+import { MILESTONE5_REVIEW_SCOPES } from "./lib/milestone5AcquisitionRoutes";
+import { MILESTONE6_REVIEW_SCOPE } from "./lib/reconcileMilestone6";
 import { auditOraxiaBlueprints } from "./lib/oraxiaBlueprints";
 import { auditKoumeiBlueprints } from "./lib/koumeiBlueprints";
 import { auditSiriusOrionBlueprints } from "./lib/siriusOrionBlueprints";
@@ -748,18 +750,22 @@ if (candidate) {
         reviews: buildLandingCraftDropReviews(routes) })) throw new Error("Stale landing craft drop reviews.");
     auditOfficialEnemyModQuantities(routes, official.rows, FULL_CATALOG.recordsById, official.sha256);
     auditOfficialMissionModQuantities(routes, official.rows, FULL_CATALOG.recordsById, official.sha256);
-    const quantityReviews = JSON.parse(await readFile("scripts/data/acquisition-overhaul/research-reviews.v1.json", "utf8")) as { reviews: Array<{ itemId: string }> };
+    const quantityReviews = JSON.parse(await readFile("scripts/data/acquisition-overhaul/research-reviews.v1.json", "utf8")) as { reviews: Array<{ itemId: string; scope?: string }> };
     const quantityCoverage = JSON.parse(await readFile("scripts/data/acquisition-overhaul/item-source-coverage.v1.json", "utf8")) as { items: Array<{ itemId: string }> };
-    auditOfficialItemQuantities(routes, official.rows, FULL_CATALOG.recordsById, official.sha256,
-        protectedQuantityItems(quantityReviews.reviews, quantityCoverage.items));
+    const milestone4BQuantityScopes = new Set(["syndicate-vendor-offering", "clan-lab-research"]);
+    const quantityProtectedItems = protectedQuantityItems(
+        quantityReviews.reviews.filter(r => !milestone4BQuantityScopes.has(r.scope ?? "")
+            && !MILESTONE5_REVIEW_SCOPES[r.scope ?? ""] && r.scope !== MILESTONE6_REVIEW_SCOPE),
+        quantityCoverage.items,
+    );
+    auditOfficialItemQuantities(routes, official.rows, FULL_CATALOG.recordsById, official.sha256, quantityProtectedItems);
     const arcaneProjectionLedger = JSON.parse(gunzipSync(await readFile(
         "scripts/data/acquisition-overhaul/official-arcane-projection-crosswalk.v1.auto.json.gz")).toString("utf8")) as {
             schemaVersion: number; officialSha256: string; entries: ArcaneProjectionCrosswalk[] };
     if (arcaneProjectionLedger.schemaVersion !== 1 || arcaneProjectionLedger.officialSha256 !== official.sha256)
         throw new Error("Stale Arcane projection source.");
     auditOfficialArcaneProjections(routes, official.rows, FULL_CATALOG.recordsById, official.sha256, arcaneProjectionLedger.entries);
-    auditOfficialArcaneQuantities(routes, official.rows, FULL_CATALOG.recordsById, official.sha256,
-        protectedQuantityItems(quantityReviews.reviews, quantityCoverage.items));
+    auditOfficialArcaneQuantities(routes, official.rows, FULL_CATALOG.recordsById, official.sha256, quantityProtectedItems);
     const expectedArcaneQuantityLedger = { schemaVersion: 1, officialSha256: official.sha256,
         evidence: ["https://www.warframe.com/droptables", "https://wiki.warframe.com/w/Arcane_Enhancement"],
         reviews: buildOfficialArcaneQuantityReviews(routes) };

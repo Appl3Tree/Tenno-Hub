@@ -194,6 +194,7 @@ import { buildHighImpactResourceRoutes } from "../lib/highImpactResourceRoutes";
 import { buildMilestone4AcquisitionRoutes, buildMilestone4IngredientRoutes } from "../lib/milestone4AcquisitionRoutes";
 import { reconcileMilestone4B } from "../lib/reconcileMilestone4B";
 import { MILESTONE5_CERT_SCOPE, MILESTONE5_REVIEW_SCOPES, reconcileMilestone5Routes } from "../lib/milestone5AcquisitionRoutes";
+import { MILESTONE6_REVIEW_SCOPE, reconcileMilestone6Routes } from "../lib/reconcileMilestone6";
 import { sha256SourceText } from "../lib/sourceTextHash";
 import { buildPriorityResourceRoutes } from "../lib/priorityResourceRoutes";
 import { buildAdversaryWeaponRoutes } from "../lib/adversaryWeaponRoutes";
@@ -1033,12 +1034,13 @@ async function main(): Promise<void> {
     const coveredItems = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/item-source-coverage.v1.json"), "utf8")) as { items: Array<{ itemId: string }> };
     const milestone4BScopes = new Set(["syndicate-vendor-offering", "clan-lab-research"]);
     const protectedItems = protectedQuantityItems(
-        reviewedItems.reviews.filter(r => !milestone4BScopes.has(r.scope ?? "") && !MILESTONE5_REVIEW_SCOPES[r.scope ?? ""]),
+        reviewedItems.reviews.filter(r => !milestone4BScopes.has(r.scope ?? "") && !MILESTONE5_REVIEW_SCOPES[r.scope ?? ""]
+            && r.scope !== MILESTONE6_REVIEW_SCOPE),
         coveredItems.items,
     );
     const preMilestone5CertifiedItems = new Set(
         existingCertifications.items
-            .filter(item => item.scope !== MILESTONE5_CERT_SCOPE)
+            .filter(item => item.scope !== MILESTONE5_CERT_SCOPE && item.scope !== MILESTONE6_REVIEW_SCOPE)
             .map(item => item.itemId),
     );
     const itemQuantities = fillOfficialItemQuantities(
@@ -1167,7 +1169,9 @@ async function main(): Promise<void> {
         protectedItems,
         certifiedItems: preMilestone5CertifiedItems,
     });
-    const publishableRoutes = [...annotateConflictingTables(reconcileDistinctEnemyModTables(milestone5Routes, officialRows), officialSnapshot.rows, rawFiles["resourceByAvatar.json"]),
+    const bountyCrosswalkStageIds = new Set(bountyCrosswalk.flatMap((entry) => entry.stageRouteIds));
+    const milestone6Routes = reconcileMilestone6Routes(milestone5Routes, officialRows, protectedItems, bountyCrosswalkStageIds);
+    const publishableRoutes = [...annotateConflictingTables(reconcileDistinctEnemyModTables(milestone6Routes, officialRows), officialSnapshot.rows, rawFiles["resourceByAvatar.json"]),
         ...buildWeeklyTrackBoosters(officialRows, effectiveCatalog.recordsById)];
     publishableRoutes.push(...buildJunctionWeaponRewards(effectiveCatalog.recordsById), buildBurstonQuestReward(effectiveCatalog.recordsById));
     publishableRoutes.splice(0, publishableRoutes.length, ...reconcileCircuitBlueprints(publishableRoutes, officialSnapshot.rows, officialSnapshot.sha256));

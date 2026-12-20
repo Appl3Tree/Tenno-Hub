@@ -657,6 +657,12 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe: The Jovian Concord Hotfix 25.0.1" && e.confidence === "verified")
         && route.evidence.some(e => e.source === "wfcd" && e.dataset === "WFCD mission rewards" && e.confidence === "verified"))
         return "permanent";
+    if (route.sourceKind === "mission" && route.availability === "available"
+        && route.evidence.some((e) => e.source === "official" && e.dataset === "Digital Extremes published drop tables"
+            && e.confidence === "verified")
+        && (/^(?:data:bounty\/(?:cetus|solaris)\/level-(?:5-15|10-30|20-40|30-50|40-50|40-60|50-60|50-70|100-100)-(?:cetus-bounty|orb-vallis-bounty)|data:bounty\/deimos\/level-(?:5-15|15-25|25-30|30-40|40-60|100-100)-cambion-drift-bounty|data:bounty\/deimos\/level-(?:30-40|40-50|50-60)-(?:isolation-vault|arcana-isolation-vault)|data:bounty\/entratilab\/level-(?:55-60|65-70|75-80|95-100|115-120)-entrati-lab-bounty|data:bounty\/hex\/level-(?:55-60|65-70|75-80|85-90|95-100|105-110|115-120)-wf1999-bounty|data:bounty\/zariman\/level-(?:50-55|60-65|70-75|90-95|110-115)-zariman-bounty)$/.test(route.sourceId)
+            || ["data:transient/nightmare-mode-rewards", "data:transient/duviri-static-undercroft-portal", "data:transient/duviri-static-undercroft-portal-steel-path"].includes(route.sourceId)))
+        return "permanent";
     if (route.sourceKind === "mission" && route.context.nodeId && route.context.isEvent === false
         && route.evidence.some((e) => e.source === "official" && e.recordKey === "Missions")) return "permanent";
 
