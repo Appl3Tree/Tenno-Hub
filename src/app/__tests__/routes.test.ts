@@ -26,4 +26,11 @@ describe("workspace navigation routes", () => {
         expect(getRouteByKey("relics").key).toBe("relic_planner");
         expect(getRouteByKey("relics").mode).toBe("planning");
     });
+
+    it("hides Tenno's Handbook from the sidebar while keeping it reachable in nav and page jump", () => {
+        const handbook = getRouteByKey("handbook");
+        expect(handbook.key).toBe("handbook");
+        expect(handbook.hiddenInSidebar).toBe(true);
+        expect(handbook.hiddenInNav).toBeFalsy();
+    });
 });

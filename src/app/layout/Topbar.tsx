@@ -25,6 +25,7 @@ import {
 } from "./liveBellSummary";
 import CatalogSearchPalette from "../../components/search/CatalogSearchPalette";
 import PageJumpPalette from "../../components/search/PageJumpPalette";
+import { getHandbookReturnPage, saveHandbookReturnPage } from "../../pages/handbook/handbookTypes";
 
 type PlatformKey = "pc" | "ps" | "xb" | "swi" | "mob" | "and";
 const EMPTY_WORLD_STATE_IDS: string[] = [];
@@ -785,6 +786,22 @@ export default function Topbar({ onMenuToggle, mobileNavOpen }: { onMenuToggle: 
     const fileRef         = useRef<HTMLInputElement | null>(null);
     const panelRef        = useRef<HTMLDivElement | null>(null);
     const profileToggleRef = useRef<HTMLButtonElement | null>(null);
+    const isHandbookActive = activePage === "handbook";
+
+    useEffect(() => {
+        if (activePage !== "handbook") {
+            saveHandbookReturnPage(activePage);
+        }
+    }, [activePage]);
+
+    function handleToggleHandbook() {
+        if (activePage === "handbook") {
+            setActivePage(getHandbookReturnPage("dashboard"));
+        } else {
+            saveHandbookReturnPage(activePage);
+            setActivePage("handbook");
+        }
+    }
 
     // Close panel on outside click; commit any in-progress edit first
     useEffect(() => {
@@ -896,19 +913,21 @@ export default function Topbar({ onMenuToggle, mobileNavOpen }: { onMenuToggle: 
             <div className="wf-topbar border-b backdrop-blur-sm">
                 <div className="flex min-h-12 items-center gap-3 px-3 py-2 md:px-4">
                     <div className="flex min-w-0 flex-1 items-center gap-2 lg:max-w-[280px]">
-                        <button
-                            type="button"
-                            onClick={onMenuToggle}
-                            className="lg:hidden rounded-lg p-2 text-[color:var(--wf-text-muted)] transition-colors hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]"
-                            aria-label={mobileNavOpen ? "Close navigation" : "Open navigation"}
-                            aria-expanded={mobileNavOpen}
-                            aria-controls="mobile-workspace-navigation"
-                            aria-haspopup="dialog"
-                        >
-                            <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                {mobileNavOpen ? <path d="M18 6 6 18M6 6l12 12" /> : <path d="M4 6h16M4 12h16M4 18h16" />}
-                            </svg>
-                        </button>
+                        {!isHandbookActive && (
+                            <button
+                                type="button"
+                                onClick={onMenuToggle}
+                                className="lg:hidden rounded-lg p-2 text-[color:var(--wf-text-muted)] transition-colors hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]"
+                                aria-label={mobileNavOpen ? "Close navigation" : "Open navigation"}
+                                aria-expanded={mobileNavOpen}
+                                aria-controls="mobile-workspace-navigation"
+                                aria-haspopup="dialog"
+                            >
+                                <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    {mobileNavOpen ? <path d="M18 6 6 18M6 6l12 12" /> : <path d="M4 6h16M4 12h16M4 18h16" />}
+                                </svg>
+                            </button>
+                        )}
                         <img src={`${import.meta.env.BASE_URL}favicon-rounded-512x512.png`} alt="Tenno Hub" className="h-6 w-6 shrink-0" />
                         <span className="hidden sm:inline truncate text-sm font-semibold text-[color:var(--wf-text-strong)] tracking-wide">Tenno Hub</span>
                         <div className="hidden lg:block">
@@ -923,6 +942,33 @@ export default function Topbar({ onMenuToggle, mobileNavOpen }: { onMenuToggle: 
                     </div>
 
                     <div className="ml-auto flex shrink-0 items-center justify-end gap-2">
+                        <button
+                            type="button"
+                            onClick={handleToggleHandbook}
+                            aria-label="Open Tenno's Handbook"
+                            aria-pressed={isHandbookActive}
+                            title="Tenno's Handbook — Mechanics, FAQs & Obscure Facts"
+                            className={[
+                                "relative flex h-9 w-9 items-center justify-center rounded-lg border transition-colors",
+                                isHandbookActive
+                                    ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]",
+                            ].join(" ")}
+                        >
+                            <svg
+                                className="h-4 w-4"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="1.8"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                aria-hidden="true"
+                            >
+                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                            </svg>
+                        </button>
                         <NotificationBell onNavigatePage={setActivePage} />
                         <CloudAccountControl />
 

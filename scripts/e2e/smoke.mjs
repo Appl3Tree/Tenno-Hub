@@ -716,6 +716,53 @@ async function run() {
       };
     });
 
+    // ── Topbar Book-Icon Full-Screen Tenno's Handbook Knowledge Base ───────
+    await recordCheck("topbar.handbook_knowledge_base", async () => {
+      await navigateDesktop(page, "Progression", "Goals");
+      await assertPageHealthy(page, /Goals/i);
+
+      // Confirm Handbook is removed from the Progression sidebar to keep nav lean
+      const sidebar = page.locator('aside[aria-label="Workspace controls"]');
+      const sidebarHandbookCount = await sidebar.locator("button").filter({ hasText: /Tenno's Handbook/i }).count();
+      if (sidebarHandbookCount !== 0) {
+        throw new Error(`Expected Handbook hidden from primary sidebar, found ${sidebarHandbookCount}`);
+      }
+
+      // Click the dedicated Topbar book button
+      const bookBtn = page.locator('button[aria-label="Open Tenno\'s Handbook"]');
+      await bookBtn.waitFor({ state: "visible", timeout: 5_000 });
+      await bookBtn.click();
+
+      await page.waitForFunction(() => window.location.hash === "#/handbook", undefined, { timeout: 5_000 });
+      // Full-screen docs mode hides the primary workspace sidebar
+      await sidebar.waitFor({ state: "detached", timeout: 5_000 });
+
+      const metrics = await assertPageHealthy(page, /Quick Start|Tenno's Handbook|Myths/i);
+
+      // Search Myths & Obscure Mechanics ("2700" -> Armor 90% DR cap myth)
+      const searchInput = page.locator('input[aria-label="Search Tenno\'s Handbook"]');
+      await searchInput.waitFor({ state: "visible", timeout: 5_000 });
+      await searchInput.fill("2700");
+      const armorResult = page.locator("button").filter({ hasText: /2,700|armor/i }).first();
+      await armorResult.waitFor({ state: "visible", timeout: 5_000 });
+      await armorResult.click();
+
+      await page.waitForFunction(
+        () => /Myths|Obscure Mechanics|2,700/i.test(document.querySelector("main")?.innerText ?? ""),
+        undefined,
+        { timeout: 5_000 },
+      );
+
+      // Click "Back to App" and verify return to previous page (#/goals) + sidebar restored
+      const backBtn = page.locator("button").filter({ hasText: /Back to App/i }).first();
+      await backBtn.waitFor({ state: "visible", timeout: 5_000 });
+      await backBtn.click();
+      await page.waitForFunction(() => window.location.hash === "#/goals", undefined, { timeout: 5_000 });
+      await sidebar.waitFor({ state: "visible", timeout: 5_000 });
+
+      return { overflowX: metrics.overflowX, returnedTo: "#/goals" };
+    });
+
     await desktopCtx.close();
 
     // ── Topbar Notification Bell Grouped Live Drawer Check ──────────────────

@@ -26,7 +26,7 @@ describe("Wiki-derived quest coverage", () => {
         expect(sorted(registryIds)).toEqual(sorted(expectedIds));
         expect(sorted(guideIds)).toEqual(sorted(expectedIds));
 
-        const rendered = renderToStaticMarkup(createElement(Handbook));
+        const rendered = renderToStaticMarkup(createElement(Handbook, { initialArticleId: "quest-order" }));
         const toVisibleText = (markup: string) => markup
             .replace(/<[^>]+>/g, " ")
             .replace(/&amp;/g, "&")
@@ -67,7 +67,7 @@ describe("Wiki-derived quest coverage", () => {
         expect(computeMilestoneSnapshot({ [PR.JADE_SHADOWS_CONSTELLATIONS]: true }).milestones
             .find((milestone) => milestone.id === "ms_main_jade_constellations_complete")?.completed).toBe(true);
 
-        const rendered = renderToStaticMarkup(createElement(Handbook));
+        const rendered = renderToStaticMarkup(createElement(Handbook, { initialArticleId: "quest-order" }));
         expect(rendered).toContain("Jade Shadows: Constellations");
         expect(rendered).toContain("Jade Shadows</span>");
     });
@@ -105,7 +105,7 @@ describe("Wiki-derived quest coverage", () => {
         expect(incompleteMilestone.completed).toBe(false);
         expect(completeMilestone.completed).toBe(true);
 
-        const rendered = renderToStaticMarkup(createElement(Handbook));
+        const rendered = renderToStaticMarkup(createElement(Handbook, { initialArticleId: "quest-order" }));
         expect(rendered).toContain("Prologue to Tau");
         expect(rendered).toContain("Lua");
         expect(rendered).toContain("Vessel");

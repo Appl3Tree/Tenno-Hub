@@ -11,6 +11,7 @@ export default function Shell(props: { children: React.ReactNode }) {
     const [mobileNavOpen, setMobileNavOpen] = useState(false);
     const activePage = useTrackerStore((s) => s.state.ui.activePage);
     const activeRoute = getRouteByKey(activePage);
+    const isHandbookMode = activeRoute.key === "handbook";
     const wideWorkspace = activeRoute.mode === "planning" || activeRoute.mode === "collection" || activeRoute.mode === "mini_games";
     const singleScrollCatalogRoute = ["inventory", "mods", "arcanes"].includes(activeRoute.key);
 
@@ -21,7 +22,7 @@ export default function Shell(props: { children: React.ReactNode }) {
 
             <div className="flex flex-1 min-h-0 overflow-hidden relative">
 
-                {mobileNavOpen && (
+                {!isHandbookMode && mobileNavOpen && (
                     <div
                         className="wf-modal-backdrop fixed inset-0 z-30 lg:hidden"
                         aria-hidden="true"
@@ -29,20 +30,38 @@ export default function Shell(props: { children: React.ReactNode }) {
                     />
                 )}
 
-                <Sidebar mobileOpen={mobileNavOpen} onClose={() => setMobileNavOpen(false)} />
+                {!isHandbookMode && (
+                    <Sidebar mobileOpen={mobileNavOpen} onClose={() => setMobileNavOpen(false)} />
+                )}
 
-                <main className={["wf-workspace min-w-0 flex-1", singleScrollCatalogRoute || mobileNavOpen ? "overflow-hidden" : "overflow-y-auto"].join(" ")}>
-                    <div className={[
-                        singleScrollCatalogRoute ? "h-full min-h-0 py-2 lg:py-3" : "min-h-full py-4 lg:h-full",
-                        wideWorkspace
-                            ? "px-3 md:px-5 xl:px-7"
-                            : "mx-auto max-w-[1600px] px-4 md:px-5 xl:px-6",
-                    ].join(" ")}>
+                <main
+                    className={[
+                        "wf-workspace min-w-0 flex-1",
+                        isHandbookMode
+                            ? "h-full min-h-0 overflow-hidden"
+                            : singleScrollCatalogRoute || mobileNavOpen
+                                ? "overflow-hidden"
+                                : "overflow-y-auto",
+                    ].join(" ")}
+                    style={isHandbookMode ? { paddingBottom: 0 } : undefined}
+                >
+                    <div
+                        className={
+                            isHandbookMode
+                                ? "h-full min-h-0"
+                                : [
+                                    singleScrollCatalogRoute ? "h-full min-h-0 py-2 lg:py-3" : "min-h-full py-4 lg:h-full",
+                                    wideWorkspace
+                                        ? "px-3 md:px-5 xl:px-7"
+                                        : "mx-auto max-w-[1600px] px-4 md:px-5 xl:px-6",
+                                ].join(" ")
+                        }
+                    >
                         {props.children}
                     </div>
                 </main>
             </div>
 
-         </div>
+        </div>
     );
 }

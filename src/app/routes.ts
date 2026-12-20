@@ -10,6 +10,7 @@ export type NavRoute = {
     mode: WorkModeKey;
     shortLabel?: string;
     hiddenInNav?: boolean;
+    hiddenInSidebar?: boolean;
 };
 
 export const NAV_ROUTES: NavRoute[] = [
@@ -23,7 +24,7 @@ export const NAV_ROUTES: NavRoute[] = [
     { key: "intrinsics", label: "Intrinsics", desc: "Railjack and Duviri intrinsic progression.", mode: "progression" },
     { key: "challenges", label: "Challenges", desc: "Track your achievement challenges and progress.", mode: "progression" },
     { key: "account_profile", label: "Account Profile", desc: "Review imported account statistics and progression.", mode: "progression" },
-    { key: "handbook", label: "Tenno's Handbook", shortLabel: "Handbook", desc: "Quest order, mechanics, and system reference.", mode: "progression" },
+    { key: "handbook", label: "Tenno's Handbook", shortLabel: "Handbook", desc: "Quest order, mechanics, and system reference.", mode: "progression", hiddenInSidebar: true },
 
     { key: "inventory", label: "Inventory", desc: "Full catalog by category with filters.", mode: "collection" },
     { key: "mods", label: "Mods", shortLabel: "Mods", desc: "Browse mods, rivens, and drop locations.", mode: "collection" },

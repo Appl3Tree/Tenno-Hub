@@ -291,7 +291,7 @@ export default function Sidebar({ mobileOpen, onClose }: { mobileOpen: boolean; 
     const theme = useAppTheme();
     const [collapsed, setCollapsed] = useState<boolean>(() => localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === "1");
     const activeMode = getRouteByKey(activePage).mode;
-    const modeRoutes = NAV_ROUTES.filter((route) => route.mode === activeMode && !route.hiddenInNav);
+    const modeRoutes = NAV_ROUTES.filter((route) => route.mode === activeMode && !route.hiddenInNav && !route.hiddenInSidebar);
     const mobileSidebarRef = useRef<HTMLElement | null>(null);
     const mobileCloseButtonRef = useRef<HTMLButtonElement | null>(null);
 
