@@ -640,6 +640,175 @@ async function run() {
 
     await desktopCtx.close();
 
+    // ── Topbar Notification Bell Grouped Live Drawer Check ──────────────────
+    await recordCheck("topbar.notification_bell_drawer", async () => {
+      const bellCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      try {
+        const now = Date.now();
+        const isoNow = new Date(now).toISOString();
+        const isoStart = new Date(now - 30 * 60 * 1000).toISOString();
+        const isoEnd = new Date(now + 4 * 60 * 60 * 1000).toISOString();
+        const seededSnapshot = {
+          version: 1,
+          fetchedAt: now,
+          data: {
+            apiTimestamp: isoNow,
+            alertsApiTimestamp: isoNow,
+            buildLabel: "smoke-e2e",
+            alerts: [
+              {
+                id: "smoke-alert-1",
+                description: "Gift of the Lotus",
+                activation: isoStart,
+                expiry: isoEnd,
+                node: "E Prime (Earth)",
+                missionType: "Exterminate",
+                faction: "Grineer",
+                reward: "Orokin Reactor Blueprint",
+                credits: 0,
+                items: ["Orokin Reactor Blueprint"],
+                minEnemyLevel: 10,
+                maxEnemyLevel: 15,
+              },
+            ],
+            fissures: [],
+            events: [
+              {
+                id: "smoke-event-1",
+                description: "Thermia Fractures",
+                tooltip: "Seal coolant fractures in Orb Vallis.",
+                active: true,
+                activation: isoStart,
+                expiry: isoEnd,
+                node: "Orb Vallis (Venus)",
+                rewards: [],
+                interimSteps: [],
+              },
+            ],
+            invasions: [
+              {
+                id: "smoke-invasion-1",
+                node: "Seimeni (Ceres)",
+                nodeKey: "SolNode146",
+                desc: "Grineer Offensive",
+                completed: false,
+                completion: 62,
+                count: 62,
+                requiredRuns: 100,
+                eta: "4h",
+                isAttackerWinning: true,
+                rewardTypes: ["catalyst", "forma"],
+                attackingFaction: "Grineer",
+                defendingFaction: "Corpus",
+                attackerReward: {
+                  asString: "Orokin Catalyst Blueprint",
+                  items: ["Orokin Catalyst Blueprint"],
+                  countedItems: [],
+                  credits: 0,
+                },
+                defenderReward: {
+                  asString: "Forma Blueprint",
+                  items: ["Forma Blueprint"],
+                  countedItems: [],
+                  credits: 0,
+                },
+                vsInfestation: false,
+              },
+            ],
+            voidTrader: {
+              character: "Baro Ki'Teer",
+              location: "Larunda Relay (Mercury)",
+              activation: isoStart,
+              expiry: isoEnd,
+              active: true,
+              completed: false,
+              inventory: [],
+              schedule: [],
+            },
+            dailyDeals: [],
+            syndicateMissions: [],
+            archimedeas: [],
+            globalUpgrades: [],
+            news: [],
+            kuva: [],
+            persistentEnemies: [],
+            darkSectors: [],
+            flashSales: [],
+            conclaveChallenges: [],
+            voidTraders: [],
+          },
+        };
+
+        await bellCtx.addInitScript((payload) => {
+          window.localStorage.setItem("tenno-hub.world-state-cache.v1", JSON.stringify(payload));
+        }, seededSnapshot);
+
+        const bellPage = await bellCtx.newPage();
+        bellPage.setDefaultTimeout(DEFAULT_TIMEOUT_MS);
+        attachNetworkAndErrorListeners(bellPage, localOrigin);
+
+        await bellPage.goto(baseUrl, { waitUntil: "domcontentloaded" });
+        await bellPage.waitForSelector(".wf-topbar", { timeout: DEFAULT_TIMEOUT_MS });
+        await dismissOnboardingModalIfPresent(bellPage);
+
+        const bellBtn = bellPage.locator('button[aria-controls="world-events-popover"]');
+        await bellBtn.waitFor({ state: "visible", timeout: 5_000 });
+        const bellLabel = (await bellBtn.getAttribute("aria-label")) ?? "";
+        if (!/Live events and urgent alerts \(\d+\)/.test(bellLabel)) {
+          throw new Error(`Expected smart badge count in bell aria-label, got "${bellLabel}"`);
+        }
+
+        // Open grouped live drawer
+        await bellBtn.click();
+        const popover = bellPage.locator("#world-events-popover");
+        await popover.waitFor({ state: "visible", timeout: 5_000 });
+        if ((await bellBtn.getAttribute("aria-expanded")) !== "true") {
+          throw new Error("Expected bell button aria-expanded=true while drawer is open");
+        }
+
+        const urgentTitle = await popover.locator("#bell-urgent-title").textContent();
+        const eventsTitle = await popover.locator("#bell-events-title").textContent();
+        const popoverText = (await popover.textContent()) ?? "";
+        if (!urgentTitle?.includes("Urgent rewards") || !popoverText.includes("Orokin Catalyst")) {
+          throw new Error(`Missing Urgent rewards & invasions section content: "${popoverText.slice(0, 200)}"`);
+        }
+        if (!eventsTitle?.includes("Active events") || !popoverText.includes("Gift of the Lotus")) {
+          throw new Error(`Missing Active events & alerts section content: "${popoverText.slice(0, 200)}"`);
+        }
+        if (!popoverText.includes("Baro Ki'Teer") || !popoverText.includes("Daily reset")) {
+          throw new Error(`Missing Baro Ki'Teer / Daily reset footer in drawer`);
+        }
+
+        // Verify Done toggle inside Urgent Rewards section
+        const doneBtn = popover.getByRole("button", { name: /Mark invasion done/i }).first();
+        await doneBtn.click();
+        await bellPage.waitForFunction(
+          () => document.querySelector('#world-events-popover button[aria-pressed="true"]') !== null,
+          undefined,
+          { timeout: 3_000 },
+        );
+
+        // Verify Escape closes drawer and updates aria-expanded
+        await bellPage.keyboard.press("Escape");
+        await popover.waitFor({ state: "detached", timeout: 5_000 });
+        if ((await bellBtn.getAttribute("aria-expanded")) !== "false") {
+          throw new Error("Expected bell button aria-expanded=false after Escape");
+        }
+
+        // Reopen and verify "Open World State" button navigates cleanly
+        await bellBtn.click();
+        await popover.waitFor({ state: "visible", timeout: 5_000 });
+        await popover.getByRole("button", { name: /Open World State/i }).click();
+        await popover.waitFor({ state: "detached", timeout: 5_000 });
+        await bellPage.waitForFunction(() => window.location.hash === "#/world-state", undefined, { timeout: 5_000 });
+        await assertPageHealthy(bellPage, /World State/i);
+
+        return { bellLabel, urgentSection: urgentTitle.trim(), eventsSection: eventsTitle.trim(), navigatedToWorldState: true };
+      } finally {
+        await bellCtx.close();
+      }
+    });
+
     // ── Mobile 390x844 Check ────────────────────────────────────────────────
     const mobileCtx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const mobilePage = await mobileCtx.newPage();
