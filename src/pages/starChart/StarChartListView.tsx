@@ -91,8 +91,11 @@ function StarChartListView({ steelPathMode, mapMode = "normal" }: SCListProps) {
                 ? all.filter((planet) => isInTauMap(planet) && planet.selectable !== false).sort((a, b) => a.name.localeCompare(b.name))
                 : [];
         }
-        return all.filter(isInMainMap).sort((a, b) => a.name.localeCompare(b.name));
-    }, [mapMode, canViewDuviri, canViewTau]);
+        const canViewHollvania = !spoilerProtection || Boolean(completedPrereqs[PR.THE_HEX]);
+        return all
+            .filter((planet) => isInMainMap(planet) || (canViewHollvania && planet.id === "region:hollvania"))
+            .sort((a, b) => a.name.localeCompare(b.name));
+    }, [mapMode, canViewDuviri, canViewTau, spoilerProtection, completedPrereqs]);
 
     // Nodes grouped by planet — deduplicate variant nodes (Caches/Extra suffixes)
     const groupedByPlanet = useMemo(() => {

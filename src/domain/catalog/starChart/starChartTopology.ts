@@ -1,7 +1,17 @@
 /**
- * Warframe-accurate per-planet node positions (in unit-disk space [-0.86, 0.86])
- * and mission-chain progression edges for all 19 Origin System bodies and
- * all 6 Proxima regions.
+ * Progression-oriented per-planet and Proxima node layouts in unit-disk space
+ * ([-0.86, 0.86]) with mission-chain edges for all 19 Origin System bodies
+ * and all 6 Railjack Proxima regions.
+ *
+ * Provenance & scope:
+ * - DE's Public Export (`Node.json`) and drop tables (`missionRewards.json`)
+ *   do not publish 2D screen-space coordinates or node adjacency lists.
+ * - These coordinates and edges are curated progression-oriented layouts
+ *   (entry → mission chain → boss/junction/Dark Sector/hub branches, including
+ *   the 4 Void branches and Deimos Sanctum Anatomica cluster) rather than
+ *   pixel-exact exports of DE's in-game 3D planet meshes.
+ * - Integrity (valid node IDs, same-planet edges, bounds, coverage) is
+ *   enforced by `starChartTopology.test.ts`.
  */
 
 export type StarChartNodeTopology = {

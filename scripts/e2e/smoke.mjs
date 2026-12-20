@@ -1217,17 +1217,75 @@ async function run() {
         return { viewport: "1920x1080", checked: fullRouteMatrix.length, maxOverflow: Math.max(...Object.values(overflows)) };
       });
 
-      await recordCheck("qa.star_chart_canvas_controls", async () => {
+      await recordCheck("qa.star_chart_canvas_and_realms", async () => {
+        // Reveal spoiler-gated realms (Duviri, Tau, Höllvania) for realm-switching verification
+        await qaPage.evaluate(() => {
+          window.localStorage.setItem(
+            "tnh.farmingPlanner.preferences.v1",
+            JSON.stringify({ spoilerProtection: false, accessibilityMode: "prioritize-accessible" }),
+          );
+        });
         await qaPage.goto(`${baseUrl}#/star-chart`, { waitUntil: "domcontentloaded" });
         await assertPageHealthy(qaPage, /Star Chart/i);
+
         const hasControls = await qaPage.evaluate(() => {
           const text = document.querySelector("main")?.textContent ?? "";
-          return /Proxima/i.test(text) && /Normal/i.test(text) && /Steel Path/i.test(text);
+          return /Proxima/i.test(text) && /Duviri/i.test(text) && /Tau/i.test(text) && /Normal/i.test(text) && /Steel Path/i.test(text);
         });
         if (!hasControls) {
-          throw new Error("Expected Proxima and Normal/Steel Path controls on Star Chart canvas");
+          throw new Error("Expected Tau, Proxima, Duviri, and Normal/Steel Path controls on Star Chart canvas");
         }
-        return { canvasControls: true };
+
+        // 1. Origin System zoomed planet renders connected progression-oriented node edges
+        await qaPage.locator('[aria-label="Select Earth"]').first().click({ force: true });
+        await qaPage.waitForFunction(
+          () => document.querySelectorAll('main svg [aria-label$=" on Earth"]').length >= 10,
+          undefined,
+          { timeout: 10_000 },
+        );
+
+        // 2. Proxima realm renders Railjack Proxima map + Earth Proxima nodes
+        await qaPage.locator('button[title="Open Railjack / Proxima map"]').click();
+        await qaPage.waitForFunction(
+          () => /Earth Proxima/i.test(document.querySelector("main")?.textContent ?? "")
+            && /Veil Proxima/i.test(document.querySelector("main")?.textContent ?? ""),
+          undefined,
+          { timeout: 10_000 },
+        );
+        await qaPage.getByRole("button", { name: /Back to Star Chart/i }).first().click();
+        await qaPage.locator('button[title="Open Duviri map"]').waitFor({ state: "visible", timeout: 5_000 });
+
+        // 3. Duviri realm renders Duviri experiences
+        await qaPage.locator('button[title="Open Duviri map"]').click();
+        await qaPage.waitForFunction(
+          () => /The Circuit/i.test(document.querySelector("main")?.textContent ?? "")
+            && /The Duviri Experience/i.test(document.querySelector("main")?.textContent ?? ""),
+          undefined,
+          { timeout: 10_000 },
+        );
+        await qaPage.getByRole("button", { name: /Back to Star Chart/i }).first().click();
+        await qaPage.locator('button[title="Open the Tau System map"]').waitFor({ state: "visible", timeout: 5_000 });
+
+        // 4. Tau realm renders Fornax & Perita
+        await qaPage.locator('button[title="Open the Tau System map"]').click();
+        await qaPage.waitForFunction(
+          () => /Fornax/i.test(document.querySelector("main")?.textContent ?? "")
+            && /Perita/i.test(document.querySelector("main")?.textContent ?? ""),
+          undefined,
+          { timeout: 10_000 },
+        );
+        await qaPage.getByRole("button", { name: /Back to Star Chart/i }).first().click();
+        await qaPage.getByRole("button", { name: /^List$/i }).first().waitFor({ state: "visible", timeout: 5_000 });
+
+        // 5. List view exposes 1999 Höllvania nodes
+        await qaPage.getByRole("button", { name: /^List$/i }).first().click();
+        await qaPage.waitForFunction(
+          () => /Höllvania/i.test(document.querySelector("main")?.textContent ?? ""),
+          undefined,
+          { timeout: 10_000 },
+        );
+
+        return { originEarth: true, proxima: true, duviri: true, tau: true, hollvaniaList: true };
       });
 
       await recordCheck("qa.settings_confirm_modal_no_native_dialog", async () => {

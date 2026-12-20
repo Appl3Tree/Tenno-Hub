@@ -101,7 +101,9 @@ export function planetImgUrl(planetId: string): string | null {
 }
 
 export const MANUAL_POS: Record<string, ManualPos> = {
-    // Positions matched against the 2560x1440 in-game Warframe Star Chart reference.
+    // Origin System overview positions visually aligned against the 2560x1440
+    // in-game Warframe Star Chart reference (Warframe Wiki Star_Chart.png, Jan 2025).
+    // Proxima and Tau use curated left-to-right arc layouts.
     // Coordinate space: 0–100 before MAP_POS_SCALE is applied, Sun at (50, 50).
 
     // Far left
