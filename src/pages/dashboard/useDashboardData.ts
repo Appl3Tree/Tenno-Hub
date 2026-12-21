@@ -246,7 +246,7 @@ export function useDashboardData(): DashboardData {
 
     const { spoilerProtection } = useFarmingPlannerPreferences();
     const { data: worldData, fetchedAt, isLoading, isRefreshing, error } = useWorldStateSnapshot();
-    const now = useWorldStateNow();
+    const now = useWorldStateNow(60_000);
     const activitySummary = useVisibleWorldActivitySummary(worldData, now);
 
     const [metaLoadedTick, setMetaLoadedTick] = useState(0);

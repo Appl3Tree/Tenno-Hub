@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { BufferedSearchInput } from "../collection/BufferedSearchInput";
 import { CatalogThumb } from "../media/CatalogThumb";
 import { resolveCatalogMedia, useCatalogMediaReady } from "../../domain/catalog/useCatalogItemMedia";
 import { buildSearchDetailHash } from "../../domain/search/searchDetailHash";
@@ -18,7 +17,6 @@ function SearchIcon({ className = "h-4 w-4" }: { className?: string }) {
 
 export default function CatalogSearchPalette() {
     const [query, setQuery] = useState("");
-    const [resetSeq, setResetSeq] = useState(0);
     const [open, setOpen] = useState(false);
     useCatalogMediaReady(open);
     const [highlightedIndex, setHighlightedIndex] = useState(0);
@@ -29,6 +27,10 @@ export default function CatalogSearchPalette() {
     const containerRef = useRef<HTMLDivElement | null>(null);
     const inputRef = useRef<HTMLInputElement | null>(null);
     const searchClient = useRef<ReturnType<typeof createCatalogSearchClient> | null>(null);
+    const queryTimerRef = useRef<number | null>(null);
+    const inFlightRef = useRef(false);
+    const latestWantedQueryRef = useRef("");
+    const mountedRef = useRef(true);
 
     const normalizedQuery = query.trim();
     const results = normalizedQuery && searchResultState.query === normalizedQuery ? searchResultState.results : [];
@@ -40,28 +42,54 @@ export default function CatalogSearchPalette() {
         void client.search("br", 1).catch(() => {});
     }, []);
 
+    const pumpWorkerSearch = useCallback(() => {
+        if (inFlightRef.current || !mountedRef.current) return;
+        if (!latestWantedQueryRef.current) return;
+
+        inFlightRef.current = true;
+        const client = (searchClient.current ??= createCatalogSearchClient());
+
+        void (async () => {
+            try {
+                while (mountedRef.current && latestWantedQueryRef.current) {
+                    const target = latestWantedQueryRef.current;
+                    try {
+                        const nextResults = await client.search(target, 12);
+                        if (mountedRef.current && latestWantedQueryRef.current === target) {
+                            setSearchResultState({ query: target, results: nextResults });
+                        }
+                    } catch {
+                        if (mountedRef.current && latestWantedQueryRef.current === target) {
+                            setSearchResultState({ query: target, results: [] });
+                        }
+                    }
+                    if (latestWantedQueryRef.current === target) {
+                        break;
+                    }
+                }
+            } finally {
+                inFlightRef.current = false;
+            }
+        })();
+    }, []);
 
     useEffect(() => {
+        latestWantedQueryRef.current = normalizedQuery;
         if (!normalizedQuery) return;
+        pumpWorkerSearch();
+    }, [normalizedQuery, pumpWorkerSearch]);
 
-        let cancelled = false;
-        const client = (searchClient.current ??= createCatalogSearchClient());
-        void client.search(normalizedQuery, 12)
-            .then((nextResults) => {
-                if (!cancelled) setSearchResultState({ query: normalizedQuery, results: nextResults });
-            })
-            .catch(() => {
-                if (!cancelled) setSearchResultState({ query: normalizedQuery, results: [] });
-            });
-
+    useEffect(() => {
+        mountedRef.current = true;
         return () => {
-            cancelled = true;
+            mountedRef.current = false;
+            if (queryTimerRef.current !== null) {
+                window.clearTimeout(queryTimerRef.current);
+                queryTimerRef.current = null;
+            }
+            searchClient.current?.dispose();
+            searchClient.current = null;
         };
-    }, [normalizedQuery]);
-
-    useEffect(() => () => {
-        searchClient.current?.dispose();
-        searchClient.current = null;
     }, []);
 
     useEffect(() => {
@@ -106,8 +134,15 @@ export default function CatalogSearchPalette() {
         const nextUrl = `${window.location.pathname}${window.location.search}${buildSearchDetailHash({ kind: result.kind, id: result.id })}`;
         window.history.pushState(nextState, "", nextUrl);
         window.dispatchEvent(new PopStateEvent("popstate", { state: nextState }));
+        if (queryTimerRef.current !== null) {
+            window.clearTimeout(queryTimerRef.current);
+            queryTimerRef.current = null;
+        }
+        latestWantedQueryRef.current = "";
+        if (inputRef.current) {
+            inputRef.current.value = "";
+        }
         setQuery("");
-        setResetSeq((n) => n + 1);
         setOpen(false);
         setHighlightedIndex(0);
     }
@@ -116,12 +151,11 @@ export default function CatalogSearchPalette() {
         <div className="relative w-full" ref={containerRef}>
             <div className="wf-search-trigger group flex h-11 items-center gap-2 rounded-full border px-3 shadow-[var(--wf-shadow-panel)] transition-all">
                 <SearchIcon className="h-4 w-4 shrink-0 text-[color:var(--wf-accent-gold)]" />
-                <BufferedSearchInput
+                <input
                     ref={inputRef}
                     type="search"
                     role="combobox"
-                    value={query}
-                    resetSeq={resetSeq}
+                    defaultValue=""
                     placeholder="Search the codex: items, mods, arcanes…"
                     aria-label="Catalog search"
                     aria-expanded={open}
@@ -137,11 +171,24 @@ export default function CatalogSearchPalette() {
                         setOpen((prev) => (prev ? prev : true));
                         setHighlightedIndex((prev) => (prev === 0 ? prev : 0));
                     }}
-                    onImmediateChange={() => {
-                        setOpen((prev) => (prev ? prev : true));
-                        setHighlightedIndex((prev) => (prev === 0 ? prev : 0));
+                    onChange={(event) => {
+                        const next = event.target.value;
+                        if (!open) setOpen(true);
+                        if (highlightedIndex !== 0) setHighlightedIndex(0);
+                        if (queryTimerRef.current !== null) {
+                            window.clearTimeout(queryTimerRef.current);
+                            queryTimerRef.current = null;
+                        }
+                        if (next === "") {
+                            latestWantedQueryRef.current = "";
+                            setQuery("");
+                            return;
+                        }
+                        queryTimerRef.current = window.setTimeout(() => {
+                            queryTimerRef.current = null;
+                            setQuery(next);
+                        }, 85);
                     }}
-                    onValueChange={setQuery}
                     onBlur={(event) => {
                         if (!containerRef.current?.contains(event.relatedTarget as Node | null)) setOpen(false);
                     }}
@@ -183,7 +230,7 @@ export default function CatalogSearchPalette() {
             </div>
 
             {open && (
-                <div className="wf-popover absolute left-0 right-0 top-full z-40 mt-2 overflow-hidden rounded-[24px] border backdrop-blur-xl">
+                <div className="wf-popover absolute left-0 right-0 top-full z-40 mt-2 overflow-hidden rounded-[24px] border bg-[color:var(--wf-surface-dialog)] shadow-2xl">
                     <div className="flex items-center justify-between border-b border-[color:var(--wf-border-subtle)] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-text-muted)]">
                         <span>Catalog Search</span>
                         <span className="hidden sm:inline">Opens in side panel</span>

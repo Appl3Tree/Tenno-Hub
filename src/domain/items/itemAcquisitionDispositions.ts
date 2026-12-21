@@ -26,10 +26,16 @@ type DispositionsSnapshot = {
 let dispositionsPromise: Promise<Record<string, ItemAcquisitionDisposition>> | null = null;
 let loadedDispositionsById: Record<string, ItemAcquisitionDisposition> | null = null;
 
+export function seedLoadedItemAcquisitionDispositions(
+    byId: Record<string, ItemAcquisitionDisposition>,
+): void {
+    loadedDispositionsById = byId;
+    dispositionsPromise = Promise.resolve(byId);
+}
+
 async function fetchDispositionsJson(): Promise<Record<string, ItemAcquisitionDisposition>> {
-    const baseUrl = import.meta.env.BASE_URL.endsWith("/")
-        ? import.meta.env.BASE_URL
-        : `${import.meta.env.BASE_URL}/`;
+    const rawBaseUrl = import.meta.env?.BASE_URL ?? "/";
+    const baseUrl = rawBaseUrl.endsWith("/") ? rawBaseUrl : `${rawBaseUrl}/`;
     const response = await fetch(`${baseUrl}data/acquisition-dispositions.v1.auto.json.gz`);
     if (!response.ok) throw new Error(`Failed to load acquisition dispositions (${response.status}).`);
     const body = response.body;

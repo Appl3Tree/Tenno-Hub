@@ -4,11 +4,47 @@ type PageLoader = () => Promise<unknown>;
 
 const chunkPromises = new Map<string, Promise<unknown>>();
 
+function hasPersistedDynamicInventoryState(): boolean {
+    if (typeof window === "undefined") return false;
+    try {
+        const raw = window.localStorage.getItem("wf_tracker_state_v3");
+        if (!raw) return false;
+        const parsed = JSON.parse(raw) as {
+            state?: {
+                state?: {
+                    prereqs?: { completed?: Record<string, boolean> };
+                    inventory?: { counts?: Record<string, number> };
+                    goals?: Array<{ isActive?: boolean; type?: string }>;
+                };
+            };
+        };
+        const st =
+            parsed?.state?.state ??
+            (parsed as { state?: { prereqs?: { completed?: Record<string, boolean> }; inventory?: { counts?: Record<string, number> }; goals?: Array<{ isActive?: boolean; type?: string }> } })?.state;
+        if (!st) return false;
+        if (st.prereqs?.completed && Object.keys(st.prereqs.completed).length > 0) return true;
+        if (st.inventory?.counts && Object.values(st.inventory.counts).some((v) => Number(v) > 0)) return true;
+        if (Array.isArray(st.goals) && st.goals.some((g) => Boolean(g) && g.isActive !== false)) return true;
+        return false;
+    } catch {
+        return false;
+    }
+}
+
 export const PAGE_LOADERS = {
     dashboard: () => import("../pages/Dashboard"),
     account_profile: () => import("../pages/AccountProfile"),
     world_state: () => import("../pages/WorldState"),
-    inventory: () => import("../pages/Inventory"),
+    inventory: async () => {
+        const modPromise = import("../pages/Inventory");
+        if (hasPersistedDynamicInventoryState()) {
+            const heavyPromise = import("../pages/inventory/inventoryHeavyModules").then((m) =>
+                m.loadInventoryHeavyCatalogModules(),
+            );
+            await Promise.all([modPromise, heavyPromise]);
+        }
+        return modPromise;
+    },
     arcanes: () => import("../pages/Arcanes"),
     starchart: () => import("../pages/StarChart"),
     prereqs: () => import("../pages/Prerequisites"),
@@ -125,8 +161,20 @@ export function startIdlePagePreloadSequence(env: IdlePreloadEnvironment): void 
         }
     };
 
+    const isUserActivelyTyping = () => {
+        if (typeof document === "undefined") return false;
+        const active = document.activeElement;
+        if (!active) return false;
+        const tag = active.tagName;
+        return tag === "INPUT" || tag === "TEXTAREA" || (active as HTMLElement).isContentEditable;
+    };
+
     const runStep = (index: number) => {
         if (index >= pages.length || isSaveData()) return;
+        if (isUserActivelyTyping()) {
+            env.setTimeout(() => scheduleIdle(() => runStep(index)), 400);
+            return;
+        }
         void env.preloadChunk(pages[index]!).finally(() => {
             if (index + 1 >= pages.length || isSaveData()) return;
             env.setTimeout(() => {

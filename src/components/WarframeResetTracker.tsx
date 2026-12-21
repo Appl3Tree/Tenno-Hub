@@ -206,7 +206,10 @@ export default function WarframeResetTracker() {
             lastResetKeysRef.current = keysStr;
         };
         tick();
-        const id = setInterval(tick, 1000);
+        const id = setInterval(() => {
+            if (typeof document !== "undefined" && document.activeElement?.tagName === "INPUT") return;
+            tick();
+        }, 60_000);
         return () => clearInterval(id);
     }, []);
 

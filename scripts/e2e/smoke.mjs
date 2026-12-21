@@ -1532,6 +1532,30 @@ async function run() {
           throw new Error(`Expected WEAPON INGREDIENT badge on Boltor row in normal Inventory tab, got: "${boltorRowText.slice(0, 200)}"`);
         }
         accessResults.boltorWeaponIngredientBadge = true;
+
+        // Verify vaulted Primes are synchronously Vaulted (never falsely Available)
+        await searchInput.fill("Banshee Prime");
+        await qaPage.waitForTimeout(150);
+        const bansheePrimeRow = qaPage.locator('main [data-collection-scrollport] div.grid.items-center').filter({ has: qaPage.getByRole("button", { name: "Banshee Prime", exact: true }) }).first();
+        await bansheePrimeRow.waitFor({ state: "visible", timeout: 5_000 });
+        const bansheePrimeText = (await bansheePrimeRow.textContent()) ?? "";
+        if (!bansheePrimeText.includes("VAULTED") || /\bAvailable\b/.test(bansheePrimeText)) {
+          throw new Error(`Expected Banshee Prime to show VAULTED and never Available, got: "${bansheePrimeText.slice(0, 200)}"`);
+        }
+        accessResults.bansheePrimeVaulted = true;
+
+        // Verify Safe to Sell protects Boltor synchronously (never falsely SAFE)
+        await qaPage.getByRole("button", { name: /^Safe to Sell$/i }).first().click();
+        await searchInput.fill("Boltor");
+        await qaPage.waitForTimeout(150);
+        const boltorSafeRow = qaPage.locator('main [data-collection-scrollport] div.grid.items-center').filter({ has: qaPage.getByRole("button", { name: "Boltor", exact: true }) }).first();
+        await boltorSafeRow.waitFor({ state: "visible", timeout: 5_000 });
+        const boltorSafeText = (await boltorSafeRow.textContent()) ?? "";
+        if (!boltorSafeText.includes("PROTECTED") || /\bSAFE\b/.test(boltorSafeText)) {
+          throw new Error(`Expected Boltor in Safe to Sell to be PROTECTED and never SAFE, got: "${boltorSafeText.slice(0, 200)}"`);
+        }
+        accessResults.boltorSafeToSellProtected = true;
+
         return accessResults;
       });
 
@@ -1910,7 +1934,11 @@ async function run() {
                   const tick = () => {
                     const main = document.querySelector(`main[data-active-route="${name}"]`);
                     const heading = main?.querySelector("h1, h2");
-                    if (heading && (main?.innerText.trim().length ?? 0) > 40) {
+                    if (
+                      heading &&
+                      !main?.querySelector('[aria-busy="true"]') &&
+                      (main?.innerText.trim().length ?? 0) > 40
+                    ) {
                       resolve();
                       return;
                     }

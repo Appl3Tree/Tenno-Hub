@@ -62,9 +62,14 @@ export function preferInventoryRow(
   a: Row,
   b: Row,
   getAcquisition?: typeof GetAcquisitionByCatalogIdFn,
+  getFastSpecificity?: (id: CatalogId) => number,
 ): Row {
-  const specificityA = inventoryRowSourceSpecificityScore(a, getAcquisition);
-  const specificityB = inventoryRowSourceSpecificityScore(b, getAcquisition);
+  const specificityA = getAcquisition
+    ? inventoryRowSourceSpecificityScore(a, getAcquisition)
+    : (getFastSpecificity?.(a.id) ?? 0);
+  const specificityB = getAcquisition
+    ? inventoryRowSourceSpecificityScore(b, getAcquisition)
+    : (getFastSpecificity?.(b.id) ?? 0);
   if (specificityA !== specificityB) return specificityA > specificityB ? a : b;
 
   const penaltyA = inventoryRowDuplicatePenalty(a);
