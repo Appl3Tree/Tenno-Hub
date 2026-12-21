@@ -26,8 +26,8 @@
   "conflictingOfficialContexts": 16,
   "gapCountsByReason": {
     "reward-label-not-mapped": 4335,
-    "reward-route-missing": 2875,
-    "context-mismatch": 295,
+    "reward-route-missing": 2874,
+    "context-mismatch": 296,
     "source-route-missing": 1168,
     "ambiguous-reward-identity": 2,
     "source-identity-unregistered": 10,

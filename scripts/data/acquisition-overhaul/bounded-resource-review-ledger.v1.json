@@ -9,86 +9,86 @@
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
-      "routeFingerprint": "8c5d17614c5eb1ef4ee4bb4bf956d5c0cafed325e92403a3669f92ab2cd415cf",
-      "completeRouteCount": 84,
+      "routeFingerprint": "5963537f41b87854c8bf3542d71fbe4576e8743f62e97a98ff6f0fa71a3a6f1b",
+      "completeRouteCount": 89,
       "excludedRouteCount": 26
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
-      "routeFingerprint": "3ad5aa7a03f030bae6dcacd6b6e7514f58e9c95a850d2a82d6e9230a511abac6",
-      "completeRouteCount": 150,
-      "excludedRouteCount": 32
+      "routeFingerprint": "5222b4e2071a2ad17f5085b681ee85d7450bff184b5aa834f670cedb4a2933f0",
+      "completeRouteCount": 157,
+      "excludedRouteCount": 34
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
-      "routeFingerprint": "3bdd451ba11c58423a571fbef571cab7de2cea91686e9c30eb48cc1a31387e04",
-      "completeRouteCount": 109,
+      "routeFingerprint": "531c32e739b23df40b1d4514fb5950e2268809b1c891e0ef1e37a36d5a8ebccd",
+      "completeRouteCount": 119,
       "excludedRouteCount": 13
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
-      "routeFingerprint": "ec6724e83c64a86f6b6d90d02ba97d274c25c1a35b5532b84976e017d5521a45",
-      "completeRouteCount": 73,
-      "excludedRouteCount": 23
+      "routeFingerprint": "272650b0b0638660f2750e3b5ef205b60606c01ab274f8669d08b070daffc5ff",
+      "completeRouteCount": 79,
+      "excludedRouteCount": 25
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
-      "routeFingerprint": "53457f0fa7087bd6941f20ae57baad9dca831a90b5fb72b935bb7e9acc05467d",
-      "completeRouteCount": 112,
+      "routeFingerprint": "f02da6220c8a7d3674b33be35e8af21c25a4b0ede4ea4a3f2a31693f23ed2e95",
+      "completeRouteCount": 115,
       "excludedRouteCount": 97
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
-      "routeFingerprint": "ebd571e2e546f2fb5dfe708218b091651918db0744cdee8b603cb0d0cdf21f04",
-      "completeRouteCount": 175,
+      "routeFingerprint": "f2be7d98b36a3eec7992895e08a78f5e038e84c64ad682f54e21fa48389ea388",
+      "completeRouteCount": 186,
       "excludedRouteCount": 33
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Plastids",
-      "routeFingerprint": "c0087d86d8b06e737111c93861c4c5ba037bb95056a428df4a4f595477d34fcb",
-      "completeRouteCount": 149,
+      "routeFingerprint": "5947c0ed49ad0b5896ea63f683e4092a9cbfb6102402d9addabee03f144b0448",
+      "completeRouteCount": 158,
       "excludedRouteCount": 39
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Circuits",
-      "routeFingerprint": "3d30aaa2a5f2f59b28c00fafff23df6e59fecc70fe95215f7805a9d6cf16d55c",
-      "completeRouteCount": 69,
-      "excludedRouteCount": 34
+      "routeFingerprint": "eefef04dcddb3f7f0994b6d4b423b4356779c2cd84b328e5538d2619a00bd09c",
+      "completeRouteCount": 71,
+      "excludedRouteCount": 36
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Morphic",
-      "routeFingerprint": "952ee476f0a677e20e425f6bd1dc75d8688b2f1e158ae1087a7bb407e051bfc3",
-      "completeRouteCount": 127,
+      "routeFingerprint": "02edfecdc3d1fc09d9371c8f1acbe3aecec21df143d7e765716cc3ef9542961d",
+      "completeRouteCount": 136,
       "excludedRouteCount": 22
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/NeuralSensor",
-      "routeFingerprint": "ca6b1d5ef78e188847a336e045184c02ba1151669449c2cf4c59f385d524f65f",
-      "completeRouteCount": 60,
+      "routeFingerprint": "c872efcc500d24d71e5eb8731bd1cb3c502c441bc9ce0e8f457aec64e8281ce7",
+      "completeRouteCount": 63,
       "excludedRouteCount": 15
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-      "routeFingerprint": "4e12b3dc2c94b36396e89604d866c04d6d618cec5545ad53bb1f28f2c7a70fae",
-      "completeRouteCount": 100,
+      "routeFingerprint": "5389ddae9c5f4ec268aa02e4262ce68d9171a206d924eebbb1ece1c1869dc0da",
+      "completeRouteCount": 106,
       "excludedRouteCount": 66
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/ControlModule",
-      "routeFingerprint": "51e722170e11a0e9606612f3888a1c93fa4eb0a6b63d00f417a3374daed4a6b0",
-      "completeRouteCount": 66,
+      "routeFingerprint": "dcb901264fb1b85d0b51808d44b556771e55b748800f61eeb324572a34c99a5b",
+      "completeRouteCount": 72,
       "excludedRouteCount": 13
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Gallium",
-      "routeFingerprint": "ea5103a017c93bd9eef3ecb256190db433fffcd72f69c57959b6f59d4376b357",
-      "completeRouteCount": 91,
+      "routeFingerprint": "4d3bff4caf8b1a4e93167fd0399f14e99e3d83cf692caaa2a9482d53af141a57",
+      "completeRouteCount": 98,
       "excludedRouteCount": 26
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/ArgonCrystal",
-      "routeFingerprint": "121039d9aca1866a044e9f5a9726426719e87540ed83c689291cee0bbaa7a02a",
-      "completeRouteCount": 34,
+      "routeFingerprint": "7dfbb029e540326840c461930b2d91c17134970dc4b322da6437c1181f91fce2",
+      "completeRouteCount": 37,
       "excludedRouteCount": 13
     },
     {
@@ -111,26 +111,26 @@
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/ConcentratedGas",
-      "routeFingerprint": "c4c24cfb373362edb92690dde942b77b2935def79d5f353357bc389bd7755108",
-      "completeRouteCount": 32,
+      "routeFingerprint": "f6ed02340719cb35d6465817867308e4b780782075cf7880943891b7f6948bd4",
+      "completeRouteCount": 34,
       "excludedRouteCount": 24
     },
     {
       "itemId": "items:/Lotus/Types/Items/Research/BioFragment",
-      "routeFingerprint": "3429e2a8c0ef55950a70cf395daa35406bcd84a79923cb3804e4d95185812f35",
-      "completeRouteCount": 26,
+      "routeFingerprint": "3d996a0fd4edad9e42d95da02ce31070702b942e4156739afd6b05e7a4fe09eb",
+      "completeRouteCount": 29,
       "excludedRouteCount": 18
     },
     {
       "itemId": "items:/Lotus/Types/Items/Research/EnergyFragment",
-      "routeFingerprint": "996e98ce5d7bc14e30c8399fab951b286b50d5376a109a4438b9eda4b68c2e36",
-      "completeRouteCount": 102,
-      "excludedRouteCount": 24
+      "routeFingerprint": "c7924f161e9a1dd40a462ff8d11ded426b6cd1f6ed5f7abcd67abca947070c95",
+      "completeRouteCount": 110,
+      "excludedRouteCount": 26
     },
     {
       "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
-      "routeFingerprint": "d89a0a07e59444bd2f075991c7d6b02b4d5a0fbabcd7cd61176dda9e2f2dd83c",
-      "completeRouteCount": 228,
+      "routeFingerprint": "75669a892e42dbd921e94de8324d83b55be36a607921db27a972d867686576fd",
+      "completeRouteCount": 241,
       "excludedRouteCount": 18
     },
     {
