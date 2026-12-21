@@ -1,12 +1,13 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
     mergeProgressPackIntoState,
     makeDefaultState,
     ProgressPackSchemaV2,
     replaceProgressPackState,
 } from "../progressPack";
-import { migrateToUserStateV2 } from "../migrations";
+import { migrateStarChartNodeCompletionAliases, migrateToUserStateV2 } from "../migrations";
 import { PR } from "../../domain/ids/prereqIds";
+import { useTrackerStore } from "../store";
 
 describe("progress pack inventory serialization", () => {
     it("preserves separate item and blueprint inventory IDs through migration and backup round-trip", () => {
@@ -382,5 +383,185 @@ describe("progress pack inventory serialization", () => {
         };
         const parsed = ProgressPackSchemaV2.parse(JSON.parse(JSON.stringify(source)));
         expect(replaceProgressPackState(parsed).inventory).toEqual(source.inventory);
+    });
+
+    it("migrates legacy Duviri node completion aliases on store migration and ProgressPack restore while staying rollback-compatible", () => {
+        const legacyPack = makeDefaultState();
+        legacyPack.missions = {
+            completesByTag: { SolNode238: 4 },
+            nodeCompleted: {
+                "node:duviri/circuit": true,
+                "node:mr/duviri/the-duviri-experience": true,
+                "node:mr/duviri/the-lone-story": true,
+                "node:mr/earth/e-prime": true,
+            },
+            steelPathNodeCompleted: {
+                "node:duviri/circuit": true,
+            },
+        };
+        legacyPack.worldState = {
+            doneInvasions: [],
+            doneNightwaveChallenges: [],
+            doneEvents: [],
+            doneEventInstances: [],
+            doneWorldStateActivityInstances: [
+                "descendia:w41@2026-12-28T00:00:00.000Z:normal:full",
+                "calendar:Winter:2:4:0",
+            ],
+        };
+
+        const migrated = migrateToUserStateV2(JSON.parse(JSON.stringify(legacyPack)) as unknown)!;
+        expect(migrated.missions?.nodeCompleted).toEqual({
+            "node:mr/duviri/the-circuit": true,
+            "node:duviri/experience": true,
+            "node:duviri/lone_story": true,
+            "node:mr/earth/e-prime": true,
+        });
+        expect(migrated.missions?.steelPathNodeCompleted).toEqual({
+            "node:mr/duviri/the-circuit": true,
+        });
+
+        const parsed = ProgressPackSchemaV2.parse(JSON.parse(JSON.stringify(legacyPack)));
+        const restored = replaceProgressPackState(parsed);
+        expect(restored.missions?.nodeCompleted?.["node:mr/duviri/the-circuit"]).toBe(true);
+        expect(restored.missions?.nodeCompleted?.["node:duviri/circuit"]).toBeUndefined();
+
+        // Rollback rehearsal: exported post-overhaul state still validates under ProgressPackSchemaV2 without unknown required fields
+        const rollbackParsed = ProgressPackSchemaV2.parse(JSON.parse(JSON.stringify(restored)));
+        expect(rollbackParsed.meta.schemaVersion).toBe(2);
+        expect(rollbackParsed.worldState?.doneWorldStateActivityInstances).toContain("descendia:w41@2026-12-28T00:00:00.000Z:normal:full");
+        expect(migrateStarChartNodeCompletionAliases(undefined)).toEqual({});
+    });
+
+    it("reorders goal priorities and restores removed goals through Zustand store actions", () => {
+        const values = new Map<string, string>();
+        vi.stubGlobal("localStorage", {
+            getItem: (key: string) => values.get(key) ?? null,
+            setItem: (key: string, value: string) => {
+                values.set(key, value);
+            },
+            removeItem: (key: string) => {
+                values.delete(key);
+            },
+        });
+        const before = structuredClone(useTrackerStore.getState().state);
+        try {
+            const base = makeDefaultState();
+            const g1 = {
+                id: "goal-a",
+                type: "item" as const,
+                catalogId: "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+                qty: 3,
+                isActive: true,
+                priority: 2,
+                createdAtIso: "2026-12-20T00:00:00.000Z",
+                updatedAtIso: "2026-12-20T00:00:00.000Z",
+            };
+            const g2 = {
+                id: "goal-b",
+                type: "item" as const,
+                catalogId: "items:/Lotus/Types/Items/MiscItems/Neurode",
+                qty: 2,
+                isActive: true,
+                priority: 1,
+                createdAtIso: "2026-12-20T00:00:00.000Z",
+                updatedAtIso: "2026-12-20T00:00:00.000Z",
+            };
+            base.goals = [g1, g2];
+            useTrackerStore.getState().restoreProgressPackJson(JSON.stringify(base));
+
+            useTrackerStore.getState().reorderGoalPriority("goal-b", "goal-a");
+            const reordered = useTrackerStore.getState().state.goals;
+            expect(reordered.map((g) => g.id)).toEqual(["goal-b", "goal-a"]);
+            expect(reordered[0]?.priority).toBeGreaterThan(reordered[1]?.priority ?? 0);
+
+            useTrackerStore.getState().removeGoal("goal-b");
+            expect(useTrackerStore.getState().state.goals.map((g) => g.id)).toEqual(["goal-a"]);
+
+            useTrackerStore.getState().restoreRemovedGoal(g2, 0);
+            expect(useTrackerStore.getState().state.goals.map((g) => g.id)).toEqual(["goal-b", "goal-a"]);
+        } finally {
+            useTrackerStore.getState().restoreProgressPackJson(JSON.stringify(before));
+            vi.unstubAllGlobals();
+        }
+    });
+
+    it("rejects null/primitive structural fields and strips unexpected nested keys without crashing selectors", () => {
+        const values = new Map<string, string>();
+        vi.stubGlobal("localStorage", {
+            getItem: (key: string) => values.get(key) ?? null,
+            setItem: (key: string, value: string) => {
+                values.set(key, value);
+            },
+            removeItem: (key: string) => {
+                values.delete(key);
+            },
+        });
+        const before = structuredClone(useTrackerStore.getState().state);
+        try {
+            const meta = {
+                schemaVersion: 2,
+                createdAtIso: "2026-12-20T00:00:00.000Z",
+                updatedAtIso: "2026-12-20T00:00:00.000Z",
+            };
+            const malformedPacks: unknown[] = [
+                { meta, mastery: null },
+                { meta, dailyTasks: "invalid" },
+                { meta, goals: [null] },
+                {
+                    meta,
+                    inventory: {
+                        credits: 0,
+                        platinum: 0,
+                        counts: {},
+                        customRivens: [null],
+                    },
+                },
+            ];
+
+            for (const malformed of malformedPacks) {
+                expect(ProgressPackSchemaV2.safeParse(malformed).success).toBe(false);
+                const raw = JSON.stringify(malformed);
+                expect(useTrackerStore.getState().importProgressPackJson(raw).ok).toBe(false);
+                expect(useTrackerStore.getState().restoreProgressPackJson(raw).ok).toBe(false);
+            }
+
+            // Downstream store state remains intact and non-null
+            const current = useTrackerStore.getState().state;
+            expect(current.mastery).toBeDefined();
+            expect(current.mastery.mastered).toBeTypeOf("object");
+            expect(Array.isArray(current.dailyTasks)).toBe(true);
+            expect(Array.isArray(current.goals)).toBe(true);
+            expect(() => useTrackerStore.getState().getTodayTasks()).not.toThrow();
+
+            // Unexpected keys on player, prereqs, and worldState are stripped cleanly
+            const withExtraKeys = {
+                ...makeDefaultState(),
+                player: {
+                    platform: "PC",
+                    accountId: "",
+                    displayName: "Tenno",
+                    masteryRank: 12,
+                    unexpectedPlayerFlag: "strip-me",
+                },
+                prereqs: {
+                    completed: { [PR.VORS_PRIZE]: true },
+                    unexpectedPrereqField: 123,
+                },
+                worldState: {
+                    doneInvasions: ["inv-1"],
+                    unexpectedWorldField: { nested: true },
+                },
+            };
+            expect(useTrackerStore.getState().restoreProgressPackJson(JSON.stringify(withExtraKeys)).ok).toBe(true);
+            const sanitized = useTrackerStore.getState().state;
+            expect(sanitized.player).not.toHaveProperty("unexpectedPlayerFlag");
+            expect(sanitized.prereqs).not.toHaveProperty("unexpectedPrereqField");
+            expect(sanitized.worldState).not.toHaveProperty("unexpectedWorldField");
+            expect(sanitized.prereqs.completed[PR.AWAKENING]).toBe(true);
+        } finally {
+            useTrackerStore.getState().restoreProgressPackJson(JSON.stringify(before));
+            vi.unstubAllGlobals();
+        }
     });
 });

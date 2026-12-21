@@ -11,6 +11,13 @@ import type { SourceId } from "../../domain/ids/sourceIds";
 import { formatSourceDisplayLabel } from "../../utils/sourceLabels";
 import type { ItemRow } from "./starChartUtils";
 import { safeNormalizeSourceId, itemNameKey, dedupeItemsByName } from "./starChartUtils";
+import {
+    RETIRED_MAP_NODE_IDS,
+    collapseIndexEnduranceNodes,
+    isIndexEnduranceRiskVariant,
+    isRetiredOrClutterMapNode,
+    isStarChartDisplayNode,
+} from "../../domain/logic/starChartProgression";
 
 // Re-export domain types that consumers need, so they only need one import.
 export type { NodeId, PlanetId, StarChartNode, StarChartPlanet };
@@ -368,114 +375,13 @@ function parseNodeVariant(n: StarChartNode): { baseKey: string; kind: Exclude<No
     return { baseKey: baseKeyFromNode(n), kind: "base" };
 }
 
-export const RETIRED_MAP_NODE_IDS: Record<string, true> = {
-    "node:hub/venus/vesper-relay": true,
-    "node:mr/venus/vesper-relay-(extra)": true,
-    "node:mr/deimos/testudo": true,
-    "node:mr/uranus/trinculo": true,
-    "node:mr/sedna/phithale-(caches)": true,
-    "node:mr/sedna/tikoloshe": true,
-    "node:mr/eris/sporid": true,
-    "node:hub/europa/leonov-relay": true,
-    "node:hub/eris/kuiper-relay": true,
-    "node:mr/veil/gian-point": true,
-    "node:mr/veil/rya": true,
-    "node:mr/veil/galanens-grave": true,
-    "node:mr/veil/ruse-war-field": true,
-    "node:hub/zariman/yuvan-peak": true,
-    "node:hub/hollvania/sanctum-anatomica": true,
-    "node:mr/hollvania/antivirus-bounty": true,
-    "node:mr/hollvania/antivirus-bounty-(caches)": true,
-    "node:mr/duviri/endless-repeated-rewards": true,
-    "node:mr/duviri/endless-repeated-rewards-hard": true,
-    "node:mr/duviri/endless-tier-1": true,
-    "node:mr/duviri/endless-tier-1-hard": true,
-    "node:mr/duviri/endless-tier-2": true,
-    "node:mr/duviri/endless-tier-3": true,
-    "node:mr/duviri/endless-tier-3-hard": true,
-    "node:mr/duviri/endless-tier-4": true,
-    "node:mr/duviri/endless-tier-4-hard": true,
-    "node:mr/duviri/endless-tier-6": true,
-    "node:mr/duviri/endless-tier-6-hard": true,
-    "node:mr/duviri/endless-tier-7": true,
-    "node:mr/duviri/endless-tier-8": true,
-    "node:mr/duviri/endless-tier-9": true,
-    "node:mr/duviri/endless-tier-9-hard": true,
-    "node:mr/europa/cryotic-front": true,
-    "node:mr/europa/eligor": true,
-    "node:mr/europa/shax": true,
-    "node:mr/pluto/corb": true,
-    "node:mr/mercury/caduceus": true,
-    "node:mr/uranus/miranda": true,
-    "node:mr/eris/ixodes": true,
-    "node:mr/saturn/annihilation": true,
-    "node:mr/saturn/cephalon-capture": true,
-    "node:mr/saturn/team-annihilation": true,
-    "node:mr/saturn/lunaro-arena": true,
-    "node:mr/saturn/variant-annihilation": true,
-    "node:mr/saturn/variant-cephalon-capture": true,
-    "node:mr/saturn/variant-team-annihilation": true,
-    "node:mr/saturn/annihilation-(extra)": true,
-    "node:mr/saturn/cephalon-capture-(extra)": true,
-    "node:mr/saturn/lunaro-arena-(extra)": true,
-    "node:mr/saturn/team-annihilation-(extra)": true,
-    "node:mr/saturn/variant-annihilation-(extra)": true,
-    "node:mr/saturn/variant-cephalon-capture-(extra)": true,
-    "node:mr/saturn/variant-team-annihilation-(extra)": true,
-    "node:mr/neptune/cephalon-capture": true,
-    "node:mr/neptune/the-index-endurance-high-risk": true,
-    "node:mr/neptune/the-index-endurance-low-risk": true,
-    "node:mr/neptune/the-index-endurance-medium-risk": true,
+export {
+    RETIRED_MAP_NODE_IDS,
+    collapseIndexEnduranceNodes,
+    isIndexEnduranceRiskVariant,
+    isRetiredOrClutterMapNode,
+    isStarChartDisplayNode,
 };
-
-export function isRetiredOrClutterMapNode(n: StarChartNode): boolean {
-    if (n.missionType === "Ancient Retribution") return true;
-    if (n.isHiddenNode === true) return true;
-    const id = String(n.id);
-    if (RETIRED_MAP_NODE_IDS[id]) return true;
-    // Legacy curated placeholders with no authoritative DE tag are not map nodes.
-    if (n.nodeType === "mission" && n.planetId.startsWith("planet:") && !n.sourceUniqueName && !n.missionType
-        && n.id !== "node:mr/neptune/the-index-endurance") return true;
-    return false;
-}
-
-/**
- * Index Endurance exposes three risk variants in upstream data, but they are
- * one logical navigation node. Keep the canonical node and hide the variants
- * from map/list views (their reward data remains available through the source
- * aliases used by the drop panel).
- */
-export function isIndexEnduranceRiskVariant(n: Pick<StarChartNode, "id" | "name">): boolean {
-    const id = String(n.id).toLowerCase();
-    const name = String(n.name ?? "").toLowerCase();
-    return id === "node:mr/neptune/the-index-endurance-high-risk"
-        || id === "node:mr/neptune/the-index-endurance-low-risk"
-        || id === "node:mr/neptune/the-index-endurance-medium-risk"
-        || /^the index: endurance \((?:high|low|medium) risk\)$/.test(name);
-}
-
-/**
- * Collapse duplicate Index Endurance risk variants into one logical node while
- * preserving order. If the canonical base node is absent, retain one fallback.
- */
-export function collapseIndexEnduranceNodes<T extends Pick<StarChartNode, "id" | "name">>(nodes: readonly T[]): T[] {
-    const hasCanonical = nodes.some((n) => n.id === "node:mr/neptune/the-index-endurance");
-    let keptFallback = false;
-    const out: T[] = [];
-    for (const node of nodes) {
-        if (isIndexEnduranceRiskVariant(node)) {
-            if (hasCanonical || keptFallback) continue;
-            keptFallback = true;
-        }
-        out.push(node);
-    }
-    return out;
-}
-
-/** Shared predicate for every visible map/list/count projection. */
-export function isStarChartDisplayNode(n: StarChartNode): boolean {
-    return !isRetiredOrClutterMapNode(n) && !isIndexEnduranceRiskVariant(n);
-}
 
 export function groupPlanetNodesForDisplay(nodes: StarChartNode[]): NodeGroup[] {
     const byKey = new Map<string, NodeGroup>();

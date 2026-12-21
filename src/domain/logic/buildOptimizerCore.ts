@@ -45,4 +45,5 @@ export type {
 } from "./optimizerExplain";
 export {
     explainBuild,
+    explainBuildAsync,
 } from "./optimizerExplain";

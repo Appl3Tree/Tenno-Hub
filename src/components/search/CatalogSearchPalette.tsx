@@ -1,4 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { BufferedSearchInput } from "../collection/BufferedSearchInput";
+import { CatalogThumb } from "../media/CatalogThumb";
+import { resolveCatalogMedia, useCatalogMediaReady } from "../../domain/catalog/useCatalogItemMedia";
 import { buildSearchDetailHash } from "../../domain/search/searchDetailHash";
 import { createCatalogSearchClient } from "../../domain/search/catalogSearchClient";
 import type { SearchEntityResult } from "../../domain/search/globalSearch";
@@ -15,7 +18,9 @@ function SearchIcon({ className = "h-4 w-4" }: { className?: string }) {
 
 export default function CatalogSearchPalette() {
     const [query, setQuery] = useState("");
+    const [resetSeq, setResetSeq] = useState(0);
     const [open, setOpen] = useState(false);
+    useCatalogMediaReady(open);
     const [highlightedIndex, setHighlightedIndex] = useState(0);
     const [searchResultState, setSearchResultState] = useState<{ query: string; results: SearchEntityResult[] }>({
         query: "",
@@ -30,24 +35,27 @@ export default function CatalogSearchPalette() {
     const isSearching = Boolean(normalizedQuery) && searchResultState.query !== normalizedQuery;
     const selectedResult = results[highlightedIndex] ?? results[0] ?? null;
 
+    const warmSearchWorker = useCallback(() => {
+        const client = (searchClient.current ??= createCatalogSearchClient());
+        void client.search("br", 1).catch(() => {});
+    }, []);
+
+
     useEffect(() => {
         if (!normalizedQuery) return;
 
         let cancelled = false;
-        const timer = window.setTimeout(() => {
-            const client = searchClient.current ??= createCatalogSearchClient();
-            void client.search(normalizedQuery, 12)
-                .then((nextResults) => {
-                    if (!cancelled) setSearchResultState({ query: normalizedQuery, results: nextResults });
-                })
-                .catch(() => {
-                    if (!cancelled) setSearchResultState({ query: normalizedQuery, results: [] });
-                });
-        }, 20);
+        const client = (searchClient.current ??= createCatalogSearchClient());
+        void client.search(normalizedQuery, 12)
+            .then((nextResults) => {
+                if (!cancelled) setSearchResultState({ query: normalizedQuery, results: nextResults });
+            })
+            .catch(() => {
+                if (!cancelled) setSearchResultState({ query: normalizedQuery, results: [] });
+            });
 
         return () => {
             cancelled = true;
-            window.clearTimeout(timer);
         };
     }, [normalizedQuery]);
 
@@ -99,6 +107,7 @@ export default function CatalogSearchPalette() {
         window.history.pushState(nextState, "", nextUrl);
         window.dispatchEvent(new PopStateEvent("popstate", { state: nextState }));
         setQuery("");
+        setResetSeq((n) => n + 1);
         setOpen(false);
         setHighlightedIndex(0);
     }
@@ -107,11 +116,12 @@ export default function CatalogSearchPalette() {
         <div className="relative w-full" ref={containerRef}>
             <div className="wf-search-trigger group flex h-11 items-center gap-2 rounded-full border px-3 shadow-[var(--wf-shadow-panel)] transition-all">
                 <SearchIcon className="h-4 w-4 shrink-0 text-[color:var(--wf-accent-gold)]" />
-                <input
+                <BufferedSearchInput
                     ref={inputRef}
                     type="search"
                     role="combobox"
                     value={query}
+                    resetSeq={resetSeq}
                     placeholder="Search the codex: items, mods, arcanes…"
                     aria-label="Catalog search"
                     aria-expanded={open}
@@ -120,15 +130,18 @@ export default function CatalogSearchPalette() {
                     aria-busy={isSearching}
                     autoComplete="off"
                     className="w-full bg-transparent text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus:outline-none"
+                    onPointerEnter={warmSearchWorker}
+                    onTouchStart={warmSearchWorker}
                     onFocus={() => {
-                        setOpen(true);
-                        setHighlightedIndex(0);
+                        warmSearchWorker();
+                        setOpen((prev) => (prev ? prev : true));
+                        setHighlightedIndex((prev) => (prev === 0 ? prev : 0));
                     }}
-                    onChange={(event) => {
-                        setQuery(event.target.value);
-                        setOpen(true);
-                        setHighlightedIndex(0);
+                    onImmediateChange={() => {
+                        setOpen((prev) => (prev ? prev : true));
+                        setHighlightedIndex((prev) => (prev === 0 ? prev : 0));
                     }}
+                    onValueChange={setQuery}
                     onBlur={(event) => {
                         if (!containerRef.current?.contains(event.relatedTarget as Node | null)) setOpen(false);
                     }}
@@ -140,9 +153,18 @@ export default function CatalogSearchPalette() {
                         } else if (event.key === "ArrowUp") {
                             event.preventDefault();
                             setHighlightedIndex((current) => Math.max(current - 1, 0));
-                        } else if (event.key === "Enter" && selectedResult) {
-                            event.preventDefault();
-                            choose(selectedResult);
+                        } else if (event.key === "Enter") {
+                            const rawDraft = inputRef.current?.value.trim() ?? "";
+                            if (rawDraft && rawDraft !== normalizedQuery) {
+                                event.preventDefault();
+                                setQuery(rawDraft);
+                                setOpen(true);
+                                return;
+                            }
+                            if (selectedResult) {
+                                event.preventDefault();
+                                choose(selectedResult);
+                            }
                         } else if (event.key === "Escape") {
                             setOpen(false);
                         }
@@ -182,6 +204,8 @@ export default function CatalogSearchPalette() {
                         ) : (
                             results.map((result, index) => {
                                 const isHighlighted = index === highlightedIndex;
+                                const prefixedId = result.kind === "mod" ? `mods:${result.id}` : `items:${result.id}`;
+                                const media = resolveCatalogMedia(prefixedId, result.name);
                                 return (
                                     <button
                                         key={`${result.kind}:${result.id}`}
@@ -200,9 +224,18 @@ export default function CatalogSearchPalette() {
                                         onMouseDown={(event) => event.preventDefault()}
                                         onClick={() => choose(result)}
                                     >
-                                        <span className="min-w-0">
-                                            <span className="block truncate text-sm font-medium">{result.name}</span>
-                                            <span className="mt-1 block truncate text-xs text-[color:var(--wf-text-muted)]">{result.summary}</span>
+                                        <span className="flex min-w-0 flex-1 items-start gap-2.5">
+                                            <CatalogThumb
+                                                name={result.name}
+                                                imageName={media.imageName}
+                                                wikiaThumbnail={media.wikiaThumbnail}
+                                                size="xs"
+                                                className="mt-0.5 shrink-0"
+                                            />
+                                            <span className="min-w-0 flex-1">
+                                                <span className="block truncate text-sm font-medium">{result.name}</span>
+                                                <span className="mt-1 block truncate text-xs text-[color:var(--wf-text-muted)]">{result.summary}</span>
+                                            </span>
                                         </span>
                                         <span className="shrink-0 text-right">
                                             <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-muted)]">

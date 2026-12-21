@@ -2,7 +2,12 @@ import { type BuildMathSection, type BuildMathBreakdown, type BuildExportPayload
 import { getWeaponDisplayName, usesMeleeDamageModel, type WeaponEntry } from "../../domain/catalog/weaponCatalog";
 import { getTargetProfileAssumptions, type OptimizeGoal, type TargetProfileOverride } from "../../domain/logic/buildOptimizer";
 import { calculateBuild, calculateBuildForExpectedEncounter, calculateMeleeAverageDps, DEFAULT_CONDITIONAL_STATE, estimateConditionalStackFactor, estimateConditionalUptime, estimateNonCriticalNoStatusHitGroupProbability, withoutBurstOnlyConditionalAssumptions, type ConditionalState } from "../../domain/logic/damageCalc";
-import { simulateExpectedWeaponEncounter } from "../../domain/logic/targetDamage";
+import {
+    simulateExpectedWeaponEncounter,
+    type ExpectedWeaponEncounterInput,
+    type ExpectedWeaponEncounterResult,
+} from "../../domain/logic/targetDamage";
+import type { OptimizeResponse, SimulateEncounterRequest } from "../../workers/optimizerProtocol";
 import { type ModEntry, type ModEffect, emptyEffect } from "../../domain/catalog/modCatalog";
 import { type ArcaneEntry } from "../../domain/catalog/arcaneCatalog";
 import { getArcaneEffectAtRank } from "../../domain/logic/arcaneEffects";
@@ -22,6 +27,88 @@ import {
     type BuildCfg,
 } from "./modBuilderHelpers";
 import { WIKI_MELEE_STANCE_SOURCE_URL, WIKI_MELEE_STANCE_VERIFIED_AT } from "../../domain/catalog/meleeStanceCombos";
+
+let encounterSimWorker: Worker | null = null;
+let encounterSimSeq = 0;
+const ENCOUNTER_SIM_TIMEOUT_MS = 15_000;
+const encounterSimPending = new Map<
+    number,
+    {
+        resolve: (res: ExpectedWeaponEncounterResult) => void;
+        reject: (err: unknown) => void;
+        timer: ReturnType<typeof setTimeout>;
+    }
+>();
+
+export function disposeEncounterSimWorker(): void {
+    if (encounterSimWorker) {
+        encounterSimWorker.terminate();
+        encounterSimWorker = null;
+    }
+    for (const [, pending] of encounterSimPending) {
+        clearTimeout(pending.timer);
+        pending.reject(new Error("Encounter simulation worker disposed."));
+    }
+    encounterSimPending.clear();
+}
+
+export function simulateExpectedWeaponEncounterAsync(
+    input: ExpectedWeaponEncounterInput,
+): Promise<ExpectedWeaponEncounterResult> {
+    if (typeof Worker === "undefined") {
+        return Promise.resolve(simulateExpectedWeaponEncounter(input));
+    }
+    try {
+        if (!encounterSimWorker) {
+            const w = new Worker(
+                new URL("../../workers/buildOptimizer.worker.ts", import.meta.url),
+                { type: "module" },
+            );
+            w.onmessage = (event: MessageEvent<OptimizeResponse>) => {
+                const entry = encounterSimPending.get(event.data.id);
+                if (!entry) return;
+                clearTimeout(entry.timer);
+                encounterSimPending.delete(event.data.id);
+                if (event.data.error) {
+                    entry.reject(new Error(event.data.error));
+                } else if (event.data.encounterResult) {
+                    entry.resolve(event.data.encounterResult);
+                } else {
+                    entry.reject(new Error("Missing encounterResult from worker"));
+                }
+            };
+            w.onerror = (err) => {
+                for (const [, pending] of encounterSimPending) {
+                    clearTimeout(pending.timer);
+                    pending.reject(err);
+                }
+                encounterSimPending.clear();
+                encounterSimWorker = null;
+            };
+            encounterSimWorker = w;
+        }
+        const id = ++encounterSimSeq;
+        const cloneableInput: ExpectedWeaponEncounterInput = {
+            ...input,
+            statusImmuneTypes: input.statusImmuneTypes ? [...input.statusImmuneTypes] : undefined,
+        };
+        return new Promise<ExpectedWeaponEncounterResult>((resolve, reject) => {
+            const timer = setTimeout(() => {
+                encounterSimPending.delete(id);
+                reject(new Error("Encounter simulation worker timed out."));
+            }, ENCOUNTER_SIM_TIMEOUT_MS);
+            encounterSimPending.set(id, { resolve, reject, timer });
+            const msg: SimulateEncounterRequest = {
+                id,
+                kind: "simulateEncounter",
+                encounterInput: cloneableInput,
+            };
+            encounterSimWorker!.postMessage(msg);
+        }).catch(() => simulateExpectedWeaponEncounter(input));
+    } catch {
+        return Promise.resolve(simulateExpectedWeaponEncounter(input));
+    }
+}
 export type BuilderTargetEncounterOptions = {
     targetAssumptions: ReturnType<typeof getTargetProfileAssumptions>;
     targetFaction: string;
@@ -32,11 +119,11 @@ export type BuilderTargetEncounterOptions = {
     conditionalState: ConditionalState;
 };
 
-export function simulateBuilderTargetEncounter(
+function buildBuilderTargetEncounterInput(
     weapon: WeaponEntry,
     stats: ReturnType<typeof calculateBuild>["modded"],
     options: BuilderTargetEncounterOptions,
-): ReturnType<typeof simulateExpectedWeaponEncounter> {
+): ExpectedWeaponEncounterInput {
     const {
         targetAssumptions,
         targetFaction,
@@ -46,7 +133,7 @@ export function simulateBuilderTargetEncounter(
         externalStatusTypes,
         conditionalState,
     } = options;
-    return simulateExpectedWeaponEncounter({
+    return {
         damageByType: stats.damageBreakdownBeforePerStatus,
         rawDamageByType: stats.rawDamageBreakdownBeforePerStatus,
         baseDamageTotal: stats.baseDamageTotal,
@@ -143,7 +230,23 @@ export function simulateBuilderTargetEncounter(
         intrinsicDamagePerStatusMode: stats.intrinsicDamagePerStatusMode,
         totalDamageBonus: stats.totalDamageBonus,
         timedConditionalDamageStacks: stats.timedConditionalDamageStacks,
-    });
+    };
+}
+
+export function simulateBuilderTargetEncounter(
+    weapon: WeaponEntry,
+    stats: ReturnType<typeof calculateBuild>["modded"],
+    options: BuilderTargetEncounterOptions,
+): ReturnType<typeof simulateExpectedWeaponEncounter> {
+    return simulateExpectedWeaponEncounter(buildBuilderTargetEncounterInput(weapon, stats, options));
+}
+
+export function simulateBuilderTargetEncounterAsync(
+    weapon: WeaponEntry,
+    stats: ReturnType<typeof calculateBuild>["modded"],
+    options: BuilderTargetEncounterOptions,
+): Promise<ExpectedWeaponEncounterResult> {
+    return simulateExpectedWeaponEncounterAsync(buildBuilderTargetEncounterInput(weapon, stats, options));
 }
 
 export function estimateGalvanizedPerStatusKillRate(
@@ -203,6 +306,85 @@ export function estimateGalvanizedPerStatusKillRate(
         : 0;
     for (let iteration = 0; iteration < 3 && expectedKillRatePerSecond > 0; iteration++) {
         const encounter = simulateAtKillRate(expectedKillRatePerSecond);
+        const nextKillRatePerSecond = encounter.timeToKillSeconds && encounter.timeToKillSeconds > 0
+            ? 1 / encounter.timeToKillSeconds
+            : 0;
+        if (nextKillRatePerSecond <= expectedKillRatePerSecond * (1 + 1e-6)) break;
+        expectedKillRatePerSecond = nextKillRatePerSecond;
+    }
+    return expectedKillRatePerSecond;
+}
+
+export async function estimateGalvanizedPerStatusKillRateAsync(
+    weapon: WeaponEntry,
+    effects: (ModEffect | null)[],
+    targetFaction: string,
+    targetProfileOverride: TargetProfileOverride | undefined,
+    conditionalState: ConditionalState,
+    externalStatusTypeCount: number,
+    externalStatusTypes: readonly ExternalStatusType[],
+    statusImmuneTypes?: Iterable<StatusDamageType>,
+    isCancelled?: () => boolean,
+): Promise<number | undefined> {
+    const hasGalvanizedPerStatusKillEffect = effects.some((effect) =>
+        effect?.conditionalEffects?.some((conditional) =>
+            conditional.trigger === "onKill" && (conditional.stats.directDamagePerStatusBonus ?? 0) > 0,
+        ) === true,
+    );
+    if (
+        !hasGalvanizedPerStatusKillEffect ||
+        weapon.selectedAttackIsAreaDamage === true ||
+        conditionalState.mode !== "realistic"
+    ) return undefined;
+    if (weapon.selectedAttackAutoSpoolTimingLimitation) return 0;
+
+    const targetAssumptions = getTargetProfileAssumptions(targetFaction, targetProfileOverride);
+    if (
+        targetAssumptions.overguard > 0 &&
+        effects.some((effect) => (effect?.sentientIncisionDamageBonus ?? 0) > 0)
+    ) return 0;
+    const effectiveStatusImmunities = statusImmuneTypes ?? targetAssumptions.statusImmuneTypes;
+    const finiteConditionalState = withoutBurstOnlyConditionalAssumptions(conditionalState) ?? conditionalState;
+    const yieldFrame = () =>
+        new Promise<void>((resolve) => {
+            if (typeof requestAnimationFrame === "function") {
+                requestAnimationFrame(() => setTimeout(resolve, 0));
+            } else {
+                setTimeout(resolve, 0);
+            }
+        });
+    const simulateAtKillRateAsync = (killRate: number) => {
+        const metrics = calculateBuildForExpectedEncounter(weapon, effects, targetFaction, {
+            conditionalState: finiteConditionalState,
+            targetHasOverguard: targetAssumptions.overguard > 0,
+            statusImmuneTypes: effectiveStatusImmunities,
+            statusStackCaps: targetProfileOverride?.statusStackCaps ?? targetAssumptions.statusStackCaps,
+            hitLocation: getTargetHitLocationProfile(targetFaction, targetProfileOverride),
+            targetStatusState: "initial",
+            expectedKillRatePerSecond: killRate,
+        });
+        return simulateBuilderTargetEncounterAsync(weapon, metrics.modded, {
+            targetAssumptions,
+            targetFaction,
+            targetProfileOverride,
+            statusImmuneTypes: effectiveStatusImmunities,
+            externalStatusTypeCount,
+            externalStatusTypes,
+            conditionalState: finiteConditionalState,
+        });
+    };
+
+    await yieldFrame();
+    if (isCancelled?.()) return undefined;
+    const noGalvanizedStacksEncounter = await simulateAtKillRateAsync(0);
+    if (isCancelled?.()) return undefined;
+    let expectedKillRatePerSecond = noGalvanizedStacksEncounter.timeToKillSeconds &&
+        noGalvanizedStacksEncounter.timeToKillSeconds > 0
+        ? 1 / noGalvanizedStacksEncounter.timeToKillSeconds
+        : 0;
+    for (let iteration = 0; iteration < 3 && expectedKillRatePerSecond > 0; iteration++) {
+        const encounter = await simulateAtKillRateAsync(expectedKillRatePerSecond);
+        if (isCancelled?.()) return undefined;
         const nextKillRatePerSecond = encounter.timeToKillSeconds && encounter.timeToKillSeconds > 0
             ? 1 / encounter.timeToKillSeconds
             : 0;
@@ -1167,6 +1349,7 @@ export function buildExportPayload(args: {
     ownedArcaneUniqueNames: Set<string>;
     ownedArcaneMaxRankByUniqueName: Record<string, number>;
     excluded: Set<string>;
+    precomputedExpectedKillRatePerSecond?: number | null;
 }): BuildExportPayload | null {
     const {
         weapon, selectedAttackIdx, goal, conditionalState, targetFaction, targetProfileOverride, targetStatusImmunities, meleeDpsInputs, buildCfg, includeArcaneStats,
@@ -1175,6 +1358,7 @@ export function buildExportPayload(args: {
         optimizeMode, respectCap, allowNonMax, onlyOwned, factionOn, allowCatalyst, allowForma, maxFormaAllowed, optExilus, optArcane,
         compatMods, weaponArcanes, ownedSet, ownedModMaxRankByUniqueName, ownedModRankCountsByUniqueName,
         ownedModUnknownRankCountsByUniqueName, ownedArcaneUniqueNames, ownedArcaneMaxRankByUniqueName, excluded,
+        precomputedExpectedKillRatePerSecond,
     } = args;
     if (!weapon) return null;
 
@@ -1204,16 +1388,21 @@ export function buildExportPayload(args: {
         });
     }
 
-    const expectedKillRatePerSecond = estimateGalvanizedPerStatusKillRate(
-        calcWeapon,
-        effects,
-        targetFaction ?? "",
-        targetProfileOverride,
-        conditionalState,
-        conditionalState.externalStatusTypeCount ?? 0,
-        conditionalState.externalStatusTypes ?? [],
-        targetStatusImmunities,
-    );
+    const expectedKillRatePerSecond =
+        precomputedExpectedKillRatePerSecond === null
+            ? undefined
+            : precomputedExpectedKillRatePerSecond !== undefined
+              ? precomputedExpectedKillRatePerSecond
+              : estimateGalvanizedPerStatusKillRate(
+                    calcWeapon,
+                    effects,
+                    targetFaction ?? "",
+                    targetProfileOverride,
+                    conditionalState,
+                    conditionalState.externalStatusTypeCount ?? 0,
+                    conditionalState.externalStatusTypes ?? [],
+                    targetStatusImmunities,
+                );
 
     const calculated = calculateBuild(calcWeapon, effects, targetFaction ?? "", {
         conditionalState,

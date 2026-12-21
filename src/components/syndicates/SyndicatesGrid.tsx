@@ -1,23 +1,21 @@
 import { useEffect, useMemo, useState } from "react";
-import { useTrackerStore } from "../../store/store";
+import { spendableStandingRange } from "../../domain/account/standingReconciliation";
+import { getSyndicateVendorEntry } from "../../domain/catalog/syndicates/syndicateVendorCatalog";
+import { PR } from "../../domain/ids/prereqIds";
 import { SY } from "../../domain/ids/syndicateIds";
-import type { Inventory, SyndicateState } from "../../domain/types";
-import { getSyndicateVendorEntry, type SyndicateCostLine, type SyndicateOffering, type SyndicateVendorEntry } from "../../domain/catalog/syndicates/syndicateVendorCatalog";
-import { getOfferingOwnership } from "../../domain/syndicates/offeringOwnership";
-import { getOfferingRankGate } from "../../domain/syndicates/offeringRankGate";
-import { getGoalCatalogKindForCatalogId } from "../../domain/goals/catalogGoals";
-import { getCatalogIdentityIds } from "../../domain/catalog/catalogIdentity";
-import { FULL_CATALOG } from "../../domain/catalog/loadFullCatalog";
-import { buildSearchDetailHash } from "../../domain/search/searchDetailHash";
-import { WorkspaceAction, WorkspaceCommandBar, WorkspaceEmptyState, WorkspacePillButton, WorkspaceSection } from "../workspace/WorkspaceChrome";
+import { deriveCompletedMap } from "../../domain/logic/syndicatePrereqs";
+import { canShowTauSyndicate } from "../../domain/syndicates/visibility";
+import type { SyndicateState } from "../../domain/types";
+import { useFarmingPlannerPreferences } from "../../lib/farmingPlannerPreferences";
+import { useTrackerStore } from "../../store/store";
+import { WorkspaceCommandBar, WorkspaceEmptyState, WorkspacePillButton } from "../workspace/WorkspaceChrome";
+import SyndicateDetailsModal, { type ModalTab } from "./SyndicateDetailsModal";
 import { CANONICAL_SYNDICATES, syndicateIconUrl, type CanonicalSyndicate } from "./syndicateData";
-import { SynthesisTargetsPanel } from "./SimarisSynthesisModal";
 import {
     clamp,
-    computeNetRatesForPrimary,
-    formatNet,
-    formatRange,
+    computeDailyStandingCap,
     findCanonNameById,
+    formatRange,
     hasRanksForSyndicate,
     nightcapRankFromMushrooms,
     parseIntSafeSigned,
@@ -25,38 +23,24 @@ import {
 } from "./syndicateGridHelpers";
 
 const EMPTY_SYNDICATES: SyndicateState[] = [];
-type InspectorTab = "offerings" | "sacrifices" | "conflict" | "simaris";
-type OfferingFilter = "all" | "owned" | "unowned" | "goal";
-type OfferingWithVendor = SyndicateOffering & { vendorId: string; vendorName: string; vendorRankRequired?: number };
+const EMPTY_BOOL_MAP: Record<string, boolean> = {};
+const EMPTY_NUM_MAP: Record<string, number> = {};
 
-function tokenButton(active = false): string {
-    return active
-        ? "min-h-10 rounded-xl border border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] px-3 py-2 text-xs font-semibold text-[color:var(--wf-selection-text)]"
-        : "min-h-10 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-xs font-semibold text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]";
-}
+type GroupFilter = "All" | "Relay Factions" | "Open World" | "Hubs & Vendors" | "Tau Syndicates" | "Misc";
 
-function fieldClass(): string {
-    return "min-h-10 w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] outline-none focus:border-[color:var(--wf-accent-border)]";
-}
+const SECTION_ORDER: readonly Exclude<GroupFilter, "All">[] = [
+    "Relay Factions",
+    "Open World",
+    "Hubs & Vendors",
+    "Tau Syndicates",
+    "Misc",
+];
 
-function costText(cost: SyndicateCostLine): string {
-    if (cost.kind === "credits") return `${cost.amount.toLocaleString()} Credits`;
-    if (cost.kind === "standing") return `${cost.amount.toLocaleString()} Standing`;
-    if (cost.kind === "item") return `${cost.qty.toLocaleString()}× ${cost.name}`;
-    if (cost.kind === "currency") return `${cost.amount.toLocaleString()} ${cost.name}`;
-    return cost.amount === undefined ? cost.label : `${cost.amount.toLocaleString()} ${cost.label}`;
-}
-
-function allOfferings(entry: SyndicateVendorEntry | null): OfferingWithVendor[] {
-    if (!entry) return [];
-    if (entry.vendors?.length) return entry.vendors.flatMap((vendor) => vendor.offerings.map((offering) => ({ ...offering, vendorId: vendor.id, vendorName: vendor.name, vendorRankRequired: vendor.rankRequired })));
-    return (entry.offerings ?? []).map((offering) => ({ ...offering, vendorId: "main", vendorName: entry.name }));
-}
-
-function groupLabel(canon: CanonicalSyndicate): string {
-    if (canon.tab === "primary") return "Relay 6-Faction";
-    if (["cetus", "fortuna", "necralisk"].includes(canon.tab)) return "Open World";
-    if (["chrysalith", "1999"].includes(canon.tab)) return "Hub & Story";
+function groupLabel(canon: CanonicalSyndicate): Exclude<GroupFilter, "All"> {
+    if (canon.tab === "primary") return "Relay Factions";
+    if (canon.tab === "cetus" || canon.tab === "fortuna" || canon.tab === "necralisk") return "Open World";
+    if (canon.tab === "chrysalith" || canon.tab === "1999") return "Hubs & Vendors";
+    if (canon.tab === "tau") return "Tau Syndicates";
     return "Misc";
 }
 
@@ -66,323 +50,186 @@ function progressPercent(canon: CanonicalSyndicate, rank: number, standing: numb
     return Math.round(clamp(((standing - range.min) / (range.max - range.min)) * 100, 0, 100));
 }
 
-function SyndicateModal(props: {
+function standingNeededBetweenRanks(
+    syndicateId: string,
+    fromRank: number,
+    currentStanding: number | undefined,
+    toRank: number,
+): number {
+    if (fromRank >= toRank) return 0;
+    let total = 0;
+    const currentRange = spendableStandingRange(syndicateId, fromRank);
+    const effectiveStanding =
+        typeof currentStanding === "number"
+            ? currentStanding
+            : fromRank < 0
+              ? (currentRange?.min ?? 0)
+              : 0;
+    if (currentRange) {
+        total += Math.max(0, currentRange.max - effectiveStanding);
+    }
+    for (let r = fromRank + 1; r < toRank; r++) {
+        const rng = spendableStandingRange(syndicateId, r);
+        if (!rng) continue;
+        const start = r === 0 ? 0 : rng.min;
+        total += Math.max(0, rng.max - start);
+    }
+    return Math.max(0, total);
+}
+
+function RelationshipSummaryPills(props: { canon: CanonicalSyndicate }) {
+    const rel = props.canon.relationship;
+    if (!rel) return null;
+
+    const groups: Array<{ label: string; ids: string[]; cls: string }> = [
+        {
+            label: "Allied (+50%)",
+            ids: rel.allied ?? [],
+            cls: "border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]",
+        },
+        {
+            label: "Opposed (-50%)",
+            ids: rel.opposed ?? [],
+            cls: "border-[color:var(--wf-warning)]/40 bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-warning)]",
+        },
+        {
+            label: "Enemy (-100%)",
+            ids: rel.enemy ?? [],
+            cls: "border-[color:var(--wf-danger)]/40 bg-[color:var(--wf-danger-soft)] text-[color:var(--wf-danger)]",
+        },
+    ].filter((g) => g.ids.length > 0);
+
+    if (groups.length === 0) return null;
+
+    return (
+        <div className="mt-3 flex flex-wrap gap-1.5" aria-label={`${props.canon.name} faction relationships`}>
+            {groups.map((g) =>
+                g.ids.map((id) => (
+                    <span
+                        key={`${g.label}-${id}`}
+                        className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium ${g.cls}`}
+                    >
+                        <span className="opacity-85">{g.label}:</span>
+                        <span className="font-semibold">{findCanonNameById(id)}</span>
+                    </span>
+                )),
+            )}
+        </div>
+    );
+}
+
+function SyndicateCard(props: {
     canon: CanonicalSyndicate;
     state: SyndicateState | undefined;
-    entry: SyndicateVendorEntry | null;
-    inventory: Inventory;
-    evidence: Record<string, boolean>;
-    selectedTab: InspectorTab;
-    setSelectedTab: (tab: InspectorTab) => void;
-    pledgedIds: string[];
-    setPledged: (id: string, value: boolean) => void;
-    onClose: () => void;
+    selected: boolean;
+    dailyCap: number;
+    onOpenTab: (tab: ModalTab) => void;
+    onPledge: (value: boolean) => void;
+    onUpdate: (patch: Partial<SyndicateState>) => void;
 }) {
-    const { canon, state, entry, inventory, evidence, selectedTab, setSelectedTab, pledgedIds, setPledged, onClose } = props;
-    const goals = useTrackerStore((store) => store.state.goals ?? []);
-    const setVendorEvidence = useTrackerStore((store) => store.setVendorEvidence);
-    const addGoalCatalog = useTrackerStore((store) => store.addGoalCatalog);
-    const [query, setQuery] = useState("");
-    const [filter, setFilter] = useState<OfferingFilter>("all");
-    const offerings = useMemo(() => allOfferings(entry), [entry]);
-    const goalIds = useMemo(() => new Set(goals.filter((goal) => goal.isActive).map((goal) => goal.catalogId)), [goals]);
-    const visibleOfferings = useMemo(() => offerings.filter((offering) => {
-        const ownership = getOfferingOwnership(offering, offering.vendorId, canon.id, inventory, evidence);
-        const isGoal = offering.catalogId ? goalIds.has(offering.catalogId) : false;
-        if (filter === "owned" && ownership.status !== "owned") return false;
-        if (filter === "unowned" && ownership.status === "owned") return false;
-        if (filter === "goal" && !isGoal) return false;
-        return !query.trim() || `${offering.name} ${offering.notes ?? ""}`.toLowerCase().includes(query.trim().toLowerCase());
-    }), [canon.id, evidence, filter, goalIds, inventory, offerings, query]);
-
-    useEffect(() => {
-        const onKeyDown = (event: KeyboardEvent) => {
-            if (event.key === "Escape") onClose();
-        };
-        window.addEventListener("keydown", onKeyDown);
-        return () => window.removeEventListener("keydown", onKeyDown);
-    }, [onClose]);
-
-    const rank = state?.rank ?? 0;
-    const tabs: Array<{ id: InspectorTab; label: string }> = [
-        { id: "offerings", label: `Offerings (${offerings.length})` },
-        { id: "sacrifices", label: "Rank-Up Sacrifices" },
-        ...(canon.isFaction ? [{ id: "conflict" as const, label: "Pledge Simulator" }] : []),
-        ...(canon.id === SY.CEPHALON_SIMARIS ? [{ id: "simaris" as const, label: "Synthesis Targets" }] : []),
-    ];
-
-    return (
-        <div
-            className="fixed inset-0 z-[65] flex items-center justify-center bg-black/70 p-2 backdrop-blur-sm sm:p-4 lg:p-6"
-            role="dialog"
-            aria-modal="true"
-            aria-label={`${canon.name} details`}
-            onClick={onClose}
-        >
-            <div
-                className="flex max-h-[88dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] shadow-2xl"
-                onClick={(event) => event.stopPropagation()}
-            >
-                <div className="shrink-0 border-b border-[color:var(--wf-border-subtle)] p-4 sm:p-5">
-                    <div className="flex items-start justify-between gap-3">
-                        <div className="flex min-w-0 items-center gap-3">
-                            {syndicateIconUrl(canon.iconFile) ? <img src={syndicateIconUrl(canon.iconFile)!} alt="" className="h-11 w-11 shrink-0 object-contain" /> : null}
-                            <div className="min-w-0">
-                                <h2 className="truncate text-lg font-semibold text-[color:var(--wf-text-strong)] sm:text-xl">{canon.name}</h2>
-                                <p className="text-xs text-[color:var(--wf-text-muted)] sm:text-sm">{canon.detail}</p>
-                            </div>
-                        </div>
-                        <button
-                            type="button"
-                            className="min-h-10 shrink-0 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3.5 text-sm font-medium text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
-                            onClick={onClose}
-                        >
-                            Close
-                        </button>
-                    </div>
-                    <div className="mt-4 flex max-w-full flex-wrap gap-1.5 overflow-x-auto">
-                        {tabs.map((tab) => (
-                            <button key={tab.id} type="button" className={tokenButton(selectedTab === tab.id)} onClick={() => setSelectedTab(tab.id)}>
-                                {tab.label}
-                            </button>
-                        ))}
-                    </div>
-                </div>
-
-                <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-5">
-                    {selectedTab === "offerings" ? (
-                        <>
-                            <WorkspaceCommandBar className="mb-4">
-                                <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-                                    <input
-                                        className={fieldClass()}
-                                        value={query}
-                                        onChange={(event) => setQuery(event.target.value)}
-                                        placeholder="Search offerings…"
-                                        aria-label="Search offerings"
-                                    />
-                                    <div className="flex shrink-0 flex-wrap gap-1.5">
-                                        {(["all", "owned", "unowned", "goal"] as const).map((value) => (
-                                            <WorkspacePillButton
-                                                key={value}
-                                                label={value === "all" ? "All" : value === "owned" ? "Owned" : value === "unowned" ? "Unowned" : "Goals"}
-                                                active={filter === value}
-                                                onClick={() => setFilter(value)}
-                                            />
-                                        ))}
-                                    </div>
-                                </div>
-                            </WorkspaceCommandBar>
-                            {visibleOfferings.length === 0 ? (
-                                <WorkspaceEmptyState title="No offerings match" description="Adjust the search or filter to view this vendor's catalog." />
-                            ) : (
-                                <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-                                    {visibleOfferings.map((offering) => {
-                                        const ownership = getOfferingOwnership(offering, offering.vendorId, canon.id, inventory, evidence);
-                                        const isGoal = offering.catalogId ? goalIds.has(offering.catalogId) : false;
-                                        const rankGate = getOfferingRankGate(offering, offering.vendorId, canon.id, offering.vendorRankRequired);
-                                        const rankRequired = rankGate.kind === "rank" ? rankGate.rank : offering.rankRequired;
-                                        return (
-                                            <div key={`${offering.vendorId}-${offering.name}`} className="flex min-w-0 flex-col justify-between gap-3 rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3.5">
-                                                <div className="flex min-w-0 flex-wrap items-start justify-between gap-2">
-                                                    <div className="min-w-0 flex-1">
-                                                        {offering.catalogId ? (
-                                                            <button
-                                                                type="button"
-                                                                className="min-h-10 text-left font-semibold text-[color:var(--wf-text-strong)] hover:text-[color:var(--wf-accent-primary)]"
-                                                                onClick={() => {
-                                                                    window.location.hash = buildSearchDetailHash({ kind: "item", id: offering.catalogId! });
-                                                                }}
-                                                            >
-                                                                {offering.name}
-                                                            </button>
-                                                        ) : (
-                                                            <div className="font-semibold text-[color:var(--wf-text-strong)]">{offering.name}</div>
-                                                        )}
-                                                        <div className="mt-1 flex flex-wrap gap-1.5 text-[11px] text-[color:var(--wf-text-muted)]">
-                                                            <span>{offering.vendorName}</span>
-                                                            {rankRequired !== undefined ? <span>· Rank {rankRequired}</span> : null}
-                                                            {ownership.status === "owned" ? <span className="font-medium text-[color:var(--wf-success)]">· Owned ×{ownership.quantity ?? 1}</span> : null}
-                                                            {isGoal ? <span className="font-medium text-[color:var(--wf-accent-text)]">· Goal</span> : null}
-                                                        </div>
-                                                    </div>
-                                                    <div className="flex shrink-0 flex-wrap justify-end gap-1.5">
-                                                        {offering.catalogId ? (
-                                                            <WorkspaceAction
-                                                                className="min-h-10 px-2.5 text-xs"
-                                                                disabled={isGoal}
-                                                                onClick={() => addGoalCatalog(offering.catalogId!, 1, getGoalCatalogKindForCatalogId(offering.catalogId!))}
-                                                            >
-                                                                {isGoal ? "Goal added" : "Pin Goal"}
-                                                            </WorkspaceAction>
-                                                        ) : null}
-                                                        <button
-                                                            type="button"
-                                                            className={tokenButton(ownership.status === "owned")}
-                                                            onClick={() => {
-                                                                if (!ownership.catalogId && !ownership.wallet) {
-                                                                    setVendorEvidence(`manual::${canon.id}::${offering.vendorId}::${offering.name}`, !ownership.manual);
-                                                                }
-                                                            }}
-                                                        >
-                                                            {ownership.status === "owned" ? "Owned" : "Track"}
-                                                        </button>
-                                                    </div>
-                                                </div>
-                                                <div className="flex flex-wrap gap-1.5">
-                                                    {offering.costs.length ? offering.costs.map((cost, index) => (
-                                                        <span key={index} className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 py-0.5 text-[11px] text-[color:var(--wf-text-muted)]">
-                                                            {costText(cost)}
-                                                        </span>
-                                                    )) : <span className="text-xs text-[color:var(--wf-text-dim)]">Price not listed</span>}
-                                                </div>
-                                            </div>
-                                        );
-                                    })}
-                                </div>
-                            )}
-                        </>
-                    ) : selectedTab === "sacrifices" ? (
-                        <RankSacrifices entry={entry} rank={rank} inventory={inventory} />
-                    ) : selectedTab === "conflict" ? (
-                        <ConflictSimulator canon={canon} pledgedIds={pledgedIds} setPledged={setPledged} />
-                    ) : (
-                        <SynthesisTargetsPanel />
-                    )}
-                </div>
-            </div>
-        </div>
-    );
-}
-
-function RankSacrifices({ entry, rank, inventory }: { entry: SyndicateVendorEntry | null; rank: number; inventory: Inventory }) {
-    if (!entry?.rankUps?.length) return <WorkspaceEmptyState title="No rank-up sacrifices recorded" description="This syndicate has no published sacrifice list in the current catalog." />;
-    const upcoming = entry.rankUps.filter((requirement) => requirement.rank > rank);
-    if (upcoming.length === 0) return <WorkspaceEmptyState title="All ranks unlocked" description="You have reached the highest rank-up sacrifice tier for this syndicate." />;
-    return (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {upcoming.map((requirement) => (
-                <WorkspaceSection key={requirement.rank} title={`Rank ${requirement.rank}`} subtitle="Required sacrifices and owned counts.">
-                    <div className="space-y-2">
-                        {requirement.costs.map((cost, index) => {
-                            const ids = cost.kind === "item" ? [...getCatalogIdentityIds(cost.name), ...(FULL_CATALOG.nameIndex[cost.name.toLowerCase()] ?? [])] : [];
-                            const owned = cost.kind === "item" ? Math.max(...ids.map((id) => inventory.counts[id] ?? 0), 0) : undefined;
-                            return (
-                                <div key={index} className="flex items-center justify-between gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2.5 text-xs">
-                                    <span className="text-[color:var(--wf-text)]">{costText(cost)}</span>
-                                    {cost.kind === "item" && owned !== undefined ? (
-                                        <span className={owned >= cost.qty ? "font-semibold text-[color:var(--wf-success)]" : "font-semibold text-[color:var(--wf-warning)]"}>
-                                            Owned {owned}/{cost.qty}
-                                        </span>
-                                    ) : null}
-                                </div>
-                            );
-                        })}
-                    </div>
-                </WorkspaceSection>
-            ))}
-        </div>
-    );
-}
-
-function ConflictSimulator({ canon, pledgedIds, setPledged }: { canon: CanonicalSyndicate; pledgedIds: string[]; setPledged: (id: string, value: boolean) => void }) {
-    const primary = useMemo(() => CANONICAL_SYNDICATES.filter((item) => item.tab === "primary"), []);
-    const currentNet = useMemo(() => computeNetRatesForPrimary(primary, pledgedIds), [pledgedIds, primary]);
-    return (
-        <div className="space-y-4">
-            <WorkspaceSection title="Pledge Conflict Simulator" subtitle={`Exact ally, opposed, and enemy relationship matrix for ${canon.name}.`}>
-                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                    {primary.map((item) => (
-                        <label key={item.id} className="flex min-h-10 cursor-pointer items-center gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 text-xs font-medium text-[color:var(--wf-text)]">
-                            <input
-                                type="radio"
-                                name="active-relay-pledge"
-                                className="h-4 w-4 accent-[var(--wf-accent-primary)]"
-                                checked={pledgedIds.includes(item.id)}
-                                onChange={() => setPledged(item.id, true)}
-                            />
-                        {item.name}
-                    </label>
-                ))}
-                </div>
-                <div className="mt-3 flex flex-wrap items-center gap-2">
-                    <span className="text-xs text-[color:var(--wf-text-muted)]">Only one Relay pledge can be active; selecting another switches the pledge.</span>
-                    {pledgedIds.length > 0 ? <button type="button" className={tokenButton(false)} onClick={() => setPledged(pledgedIds[0], false)}>Clear active pledge</button> : null}
-                </div>
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                    {currentNet.map((row) => (
-                        <span key={row.id} className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-xs text-[color:var(--wf-text-muted)]">
-                            {row.name}: {formatNet(row.net)}
-                        </span>
-                    ))}
-                </div>
-            </WorkspaceSection>
-            <WorkspaceSection title="Single-pledge planning" subtitle="The relationship preview is based on the one active Relay pledge selected above.">
-                <p className="text-xs leading-relaxed text-[color:var(--wf-text-muted)]">Use the balance guide on the Syndicates page for the zero-balancing trios or the opt-in 2:1 four-syndicate rotations. This simulator intentionally never applies a multi-pledge combination.</p>
-            </WorkspaceSection>
-        </div>
-    );
-}
-
-function SyndicateCard({ canon, state, selected, pledgedCount, onSelect, onPledge, onUpdate }: { canon: CanonicalSyndicate; state: SyndicateState | undefined; selected: boolean; pledgedCount: number; onSelect: () => void; onPledge: (value: boolean) => void; onUpdate: (patch: Partial<SyndicateState>) => void }) {
-    const rank = canon.isFaction ? clamp(state?.rank ?? 0, -2, 5) : clamp(state?.rank ?? 0, 0, canon.maxRank ?? 5);
-    const standing = state?.standing ?? 0;
+    const { canon, state, selected, dailyCap, onOpenTab, onPledge, onUpdate } = props;
+    const maxRank = canon.maxRank ?? 5;
+    const rank = canon.isFaction
+        ? clamp(state?.rank ?? 0, -2, 5)
+        : clamp(state?.rank ?? 0, 0, maxRank);
+    const standingKnown = state === undefined || state.standingKnown !== false;
+    const standingValue = typeof state?.standing === "number" ? state.standing : 0;
     const range = standingRangeForSyndicate(canon, rank);
-    const percent = progressPercent(canon, rank, standing);
+    const percent = progressPercent(canon, rank, standingValue);
     const pledged = Boolean(state?.pledged);
     const icon = syndicateIconUrl(canon.iconFile);
+
+    const standingForEstimate = standingKnown && typeof state?.standing === "number" ? state.standing : undefined;
+    const standingToMax =
+        canon.model === "standing" && hasRanksForSyndicate(canon) && rank < maxRank
+            ? standingNeededBetweenRanks(canon.id, rank, standingForEstimate, maxRank)
+            : 0;
+    const daysToMax = dailyCap > 0 && standingToMax > 0 ? Math.ceil(standingToMax / dailyCap) : 0;
+    const standingToNeutral =
+        canon.isFaction && rank < 0
+            ? standingNeededBetweenRanks(canon.id, rank, standingForEstimate, 0)
+            : 0;
+    const daysToNeutral = dailyCap > 0 && standingToNeutral > 0 ? Math.ceil(standingToNeutral / dailyCap) : 0;
+
     return (
-        <div
-            role="button"
-            tabIndex={0}
-            onClick={onSelect}
-            onKeyDown={(event) => {
-                if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    onSelect();
-                }
-            }}
-            className={`flex w-full min-w-0 flex-col justify-between gap-3 rounded-2xl border p-4 text-left transition-colors ${selected ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)]" : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)]"}`}
+        <article
+            aria-label={canon.name}
+            className={`flex w-full min-w-0 flex-col justify-between gap-3 rounded-2xl border p-4 text-left transition-colors ${
+                selected
+                    ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)]"
+                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] hover:border-[color:var(--wf-border-strong)]"
+            }`}
         >
             <div>
-                <div className="flex min-w-0 items-start gap-3">
-                    {icon ? <img src={icon} alt="" className="h-11 w-11 shrink-0 object-contain" /> : <span className="h-11 w-11 shrink-0 rounded-xl bg-[color:var(--wf-surface-soft)]" />}
-                    <div className="min-w-0 flex-1">
-                        <div className="truncate font-semibold text-[color:var(--wf-text-strong)]">{canon.name}</div>
-                        <div className="mt-0.5 line-clamp-2 text-xs text-[color:var(--wf-text-muted)]">{canon.detail}</div>
-                    </div>
+                <div className="flex min-w-0 items-start justify-between gap-2">
+                    <button
+                        type="button"
+                        onClick={() => onOpenTab("offerings")}
+                        className="group flex min-h-11 min-w-0 flex-1 items-start gap-3 rounded-xl text-left focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                    >
+                        {icon ? (
+                            <img src={icon} alt="" className="h-11 w-11 shrink-0 object-contain" />
+                        ) : (
+                            <span
+                                aria-hidden="true"
+                                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-xs font-bold text-[color:var(--wf-text-muted)]"
+                            >
+                                {canon.name.slice(0, 2).toUpperCase()}
+                            </span>
+                        )}
+                        <span className="min-w-0 flex-1">
+                            <span className="block truncate font-semibold text-[color:var(--wf-text-strong)] group-hover:text-[color:var(--wf-accent-text)]">
+                                {canon.name}
+                            </span>
+                            <span className="mt-0.5 line-clamp-2 block text-xs text-[color:var(--wf-text-muted)]">
+                                {canon.detail}
+                            </span>
+                        </span>
+                    </button>
+
                     {canon.isFaction ? (
-                        <span className="shrink-0 rounded-full border border-[color:var(--wf-border-subtle)] px-2 py-0.5 text-[10px] text-[color:var(--wf-text-muted)]">
+                        <span
+                            className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
+                                pledged
+                                    ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)]"
+                            }`}
+                        >
                             {pledged ? "Pledged" : "Unpledged"}
                         </span>
                     ) : null}
                 </div>
 
+                <RelationshipSummaryPills canon={canon} />
+
                 {hasRanksForSyndicate(canon) ? (
                     <div className="mt-3 flex items-center justify-between gap-2">
                         <span className="text-xs text-[color:var(--wf-text-muted)]">
-                            Rank {rank}{range ? ` · ${formatRange(range.min, range.max)}` : ""}
+                            Rank <span className="font-mono font-semibold text-[color:var(--wf-text-strong)]">{rank}</span>
+                            {range ? ` · ${formatRange(range.min, range.max)}` : ""}
                         </span>
                         <span className="flex items-center gap-1.5">
                             <button
                                 type="button"
                                 aria-label={`Decrease ${canon.name} rank`}
-                                className="min-h-10 min-w-10 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-sm font-semibold text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
-                                onClick={(event) => {
-                                    event.stopPropagation();
-                                    onUpdate({ rank: canon.isFaction ? clamp(rank - 1, -2, 5) : clamp(rank - 1, 0, canon.maxRank ?? 5) });
-                                }}
+                                className="min-h-11 min-w-11 sm:min-h-10 sm:min-w-10 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-sm font-semibold text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                onClick={() =>
+                                    onUpdate({
+                                        rank: canon.isFaction ? clamp(rank - 1, -2, 5) : clamp(rank - 1, 0, maxRank),
+                                    })
+                                }
                             >
                                 −
                             </button>
                             <button
                                 type="button"
                                 aria-label={`Increase ${canon.name} rank`}
-                                className="min-h-10 min-w-10 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-sm font-semibold text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
-                                onClick={(event) => {
-                                    event.stopPropagation();
-                                    onUpdate({ rank: canon.isFaction ? clamp(rank + 1, -2, 5) : clamp(rank + 1, 0, canon.maxRank ?? 5) });
-                                }}
+                                className="min-h-11 min-w-11 sm:min-h-10 sm:min-w-10 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-sm font-semibold text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                onClick={() =>
+                                    onUpdate({
+                                        rank: canon.isFaction ? clamp(rank + 1, -2, 5) : clamp(rank + 1, 0, maxRank),
+                                    })
+                                }
                             >
                                 +
                             </button>
@@ -392,72 +239,218 @@ function SyndicateCard({ canon, state, selected, pledgedCount, onSelect, onPledg
 
                 {canon.model === "standing" || canon.model === "event-standing" || canon.id === SY.NIGHTCAP ? (
                     <div className="mt-3">
-                        <div className="mb-1 flex justify-between text-[11px] text-[color:var(--wf-text-muted)]">
-                            <span>{canon.id === SY.NIGHTCAP ? "Progress" : "Standing"}</span>
-                            <span>{range ? `${standing.toLocaleString()} / ${range.max.toLocaleString()} (${percent}%)` : `${percent}%`}</span>
+                        <div className="mb-1 flex flex-wrap justify-between gap-1 text-[11px] text-[color:var(--wf-text-muted)]">
+                            <span>{canon.id === SY.NIGHTCAP ? "Mushrooms analyzed" : "Standing"}</span>
+                            <span>
+                                {!standingKnown
+                                    ? `Unset for Rank ${rank}${range ? ` (max ${range.max.toLocaleString()})` : ""}`
+                                    : range
+                                      ? `${standingValue.toLocaleString()} / ${range.max.toLocaleString()} (${percent}%)`
+                                      : `${percent}%`}
+                            </span>
                         </div>
                         <div className="h-2 overflow-hidden rounded-full bg-[color:var(--wf-progress-track)]">
-                            <div className="h-full rounded-full bg-[color:var(--wf-progress-fill)]" style={{ width: `${percent}%` }} />
+                            <div
+                                className="h-full rounded-full bg-[color:var(--wf-progress-fill)]"
+                                style={{ width: `${standingKnown ? percent : 0}%` }}
+                            />
                         </div>
                         <input
                             aria-label={`${canon.name} standing`}
-                            className="mt-2 min-h-10 w-full rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2.5 text-xs text-[color:var(--wf-text-strong)]"
+                            className="mt-2 min-h-10 w-full rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2.5 text-xs text-[color:var(--wf-text-strong)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                             type="number"
-                            value={standing}
-                            onClick={(event) => event.stopPropagation()}
-                            onChange={(event) => onUpdate({ standing: parseIntSafeSigned(event.target.value), standingKnown: true, standingSource: "manual" })}
+                            min={range?.min}
+                            max={range?.max}
+                            value={standingKnown ? standingValue : ""}
+                            placeholder={!standingKnown ? `Enter Rank ${rank} standing…` : undefined}
+                            onChange={(event) => {
+                                const raw = event.target.value.trim();
+                                if (raw === "") {
+                                    onUpdate({ standing: undefined, standingKnown: false });
+                                    return;
+                                }
+                                const parsed = parseIntSafeSigned(raw);
+                                const bounded = range ? clamp(parsed, range.min, range.max) : parsed;
+                                onUpdate({
+                                    standing: bounded,
+                                    standingKnown: true,
+                                    standingSource: "manual",
+                                });
+                            }}
                         />
                     </div>
                 ) : null}
+
+                <div className="mt-2.5 text-[11px] leading-relaxed text-[color:var(--wf-text-muted)]">
+                    {canon.isFaction && rank < 0 ? (
+                        <span className="font-medium text-[color:var(--wf-warning)]">
+                            Negative rank: {standingToNeutral.toLocaleString()} standing (~{daysToNeutral}d at cap) +
+                            sacrifice to Neutral · {standingToMax.toLocaleString()} (~{daysToMax}d) to Rank {maxRank}
+                        </span>
+                    ) : canon.model === "standing" && hasRanksForSyndicate(canon) ? (
+                        rank < maxRank ? (
+                            <span>
+                                To Rank {maxRank}:{" "}
+                                <span className="font-mono text-[color:var(--wf-text)]">
+                                    {standingToMax.toLocaleString()}
+                                </span>{" "}
+                                standing (~{daysToMax} {daysToMax === 1 ? "day" : "days"} at{" "}
+                                {dailyCap.toLocaleString()}/d)
+                            </span>
+                        ) : (
+                            <span className="font-medium text-[color:var(--wf-success)]">
+                                Max Rank ({maxRank}) reached
+                                {range && standingKnown
+                                    ? ` · ${(range.max - standingValue).toLocaleString()} room in cap`
+                                    : ""}
+                            </span>
+                        )
+                    ) : canon.id === SY.CEPHALON_SIMARIS ? (
+                        <span>
+                            Rankless · 125,000 standing capacity · {dailyCap.toLocaleString()}/day cap
+                        </span>
+                    ) : canon.id === SY.NIGHTCAP ? (
+                        <span>Rank up via Deepmines mushrooms (16 total for Rank 5 · no daily cap)</span>
+                    ) : canon.id === SY.KAHLS_GARRISON ? (
+                        <span>Advances via weekly Break Narmer missions · uses Stock (no daily cap)</span>
+                    ) : canon.id === SY.NIGHTWAVE ? (
+                        <span>10,000 Act standing per rank · Nora’s Cred offerings</span>
+                    ) : (
+                        <span>Event-active standing progression</span>
+                    )}
+                </div>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[color:var(--wf-border-subtle)] pt-3">
-                {canon.isFaction ? (
-                    <button
-                        type="button"
-                        role="switch"
-                        aria-checked={pledged}
-                        className={tokenButton(pledged)}
-                        onClick={(event) => {
-                            event.stopPropagation();
-                            if (pledged || pledgedCount < 3) onPledge(!pledged);
-                        }}
-                    >
-                        {pledged ? "Pledge active" : "Switch pledge"}
-                    </button>
-                ) : <span />}
+                <div className="flex flex-wrap items-center gap-1.5">
+                    {canon.isFaction ? (
+                        <button
+                            type="button"
+                            role="switch"
+                            aria-checked={pledged}
+                            className={[
+                                "min-h-10 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
+                                pledged
+                                    ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]",
+                            ].join(" ")}
+                            onClick={() => onPledge(!pledged)}
+                        >
+                            {pledged ? "Pledge active" : "Switch pledge"}
+                        </button>
+                    ) : hasRanksForSyndicate(canon) ? (
+                        <button
+                            type="button"
+                            className="min-h-10 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-xs font-semibold text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                            onClick={() => onOpenTab("ranks")}
+                        >
+                            Sacrifices
+                        </button>
+                    ) : canon.id === SY.CEPHALON_SIMARIS ? (
+                        <button
+                            type="button"
+                            className="min-h-10 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-xs font-semibold text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                            onClick={() => onOpenTab("simaris")}
+                        >
+                            Synthesis Targets
+                        </button>
+                    ) : null}
+                </div>
+
                 <button
                     type="button"
-                    className="min-h-10 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-xs font-semibold text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-hover)]"
-                    onClick={(event) => {
-                        event.stopPropagation();
-                        onSelect();
-                    }}
+                    className="min-h-10 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-xs font-semibold text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-hover)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                    onClick={() => onOpenTab("offerings")}
                 >
                     Offerings & Details →
                 </button>
             </div>
-        </div>
+        </article>
     );
 }
 
-const EMPTY_EVIDENCE: Record<string, boolean> = {};
-
 export default function SyndicatesGrid() {
     const playerSyndicates = useTrackerStore((store) => store.state.syndicates) ?? EMPTY_SYNDICATES;
-    const inventory = useTrackerStore((store) => store.state.inventory);
-    const evidence = useTrackerStore((store) => store.state.vendorAcquisitionEvidence) ?? EMPTY_EVIDENCE;
+    const masteryRank = useTrackerStore((store) => store.state.player?.masteryRank ?? null);
+    const baseCompleted = useTrackerStore((store) => store.state.prereqs?.completed ?? EMPTY_BOOL_MAP);
+    const nodeCompleted = useTrackerStore((store) => store.state.missions?.nodeCompleted ?? EMPTY_BOOL_MAP);
+    const steelPathCompleted = useTrackerStore((store) => store.state.missions?.steelPathNodeCompleted ?? EMPTY_BOOL_MAP);
+    const inventoryCounts = useTrackerStore((store) => store.state.inventory?.counts ?? EMPTY_NUM_MAP);
+    const railjackIntrinsics = useTrackerStore((store) => store.state.intrinsics?.railjack ?? EMPTY_NUM_MAP);
+    const duviriIntrinsics = useTrackerStore((store) => store.state.intrinsics?.duviri ?? EMPTY_NUM_MAP);
+    const masteredItems = useTrackerStore((store) => store.state.mastery?.mastered ?? EMPTY_BOOL_MAP);
+    const accountObservations = useTrackerStore((store) => store.state.accountObservations);
+    const affiliations = accountObservations?.affiliations;
     const upsertSyndicate = useTrackerStore((store) => store.upsertSyndicate);
+    const { spoilerProtection } = useFarmingPlannerPreferences();
+
+    const mergedPrereqs = useMemo(
+        () =>
+            deriveCompletedMap(
+                baseCompleted,
+                playerSyndicates,
+                masteryRank,
+                nodeCompleted,
+                railjackIntrinsics,
+                inventoryCounts,
+                accountObservations,
+                steelPathCompleted,
+                duviriIntrinsics,
+                masteredItems,
+            ),
+        [
+            accountObservations,
+            baseCompleted,
+            duviriIntrinsics,
+            inventoryCounts,
+            masteredItems,
+            masteryRank,
+            nodeCompleted,
+            playerSyndicates,
+            railjackIntrinsics,
+            steelPathCompleted,
+        ],
+    );
+
+    const visible = useMemo(() => {
+        return CANONICAL_SYNDICATES.filter((canon) => {
+            if (canon.tab !== "tau" || !spoilerProtection) return true;
+            return canShowTauSyndicate(canon.id, Boolean(mergedPrereqs[PR.TAU_QUEST]), affiliations);
+        });
+    }, [affiliations, mergedPrereqs, spoilerProtection]);
+
     const overlay = useMemo(() => new Map(playerSyndicates.map((item) => [item.id, item])), [playerSyndicates]);
-    const visible = CANONICAL_SYNDICATES;
+    const dailyCapInfo = useMemo(() => computeDailyStandingCap(masteryRank), [masteryRank]);
+
+    const [searchQuery, setSearchQuery] = useState("");
+    const [activeGroupFilter, setActiveGroupFilter] = useState<GroupFilter>("All");
     const [selectedId, setSelectedId] = useState<string | null>(null);
-    const [inspectorTab, setInspectorTab] = useState<InspectorTab>("offerings");
+    const [initialModalTab, setInitialModalTab] = useState<ModalTab>("offerings");
+
+    const hasTauVisible = useMemo(() => visible.some((item) => item.tab === "tau"), [visible]);
+    const effectiveGroupFilter: GroupFilter =
+        activeGroupFilter === "Tau Syndicates" && !hasTauVisible ? "All" : activeGroupFilter;
+
+    const filterPills = useMemo<GroupFilter[]>(
+        () => [
+            "All",
+            "Relay Factions",
+            "Open World",
+            "Hubs & Vendors",
+            ...(hasTauVisible ? (["Tau Syndicates"] as const) : []),
+            "Misc",
+        ],
+        [hasTauVisible],
+    );
+
     const selectedCanon = visible.find((item) => item.id === selectedId) ?? null;
-    const pledgedIds = useMemo(() => visible.filter((item) => item.isFaction && overlay.get(item.id)?.pledged).map((item) => item.id), [overlay, visible]);
+    const pledgedIds = useMemo(
+        () => visible.filter((item) => item.isFaction && overlay.get(item.id)?.pledged).map((item) => item.id),
+        [overlay, visible],
+    );
     const activePledgeId = pledgedIds[0] ?? null;
+
     useEffect(() => {
-        // Older imports and the former UI could persist several relay pledges.
-        // Keep the first one and repair the persisted state before rendering it.
         if (pledgedIds.length <= 1) return;
         const keep = pledgedIds[0];
         for (const id of pledgedIds.slice(1)) {
@@ -465,6 +458,7 @@ export default function SyndicatesGrid() {
         }
         upsertSyndicate({ id: keep, name: visible.find((item) => item.id === keep)?.name ?? keep, pledged: true });
     }, [pledgedIds, upsertSyndicate, visible]);
+
     const setPledged = (id: string, value: boolean) => {
         if (!visible.some((item) => item.id === id && item.isFaction)) return;
         if (value) {
@@ -476,71 +470,146 @@ export default function SyndicatesGrid() {
         }
         upsertSyndicate({ id, name: visible.find((item) => item.id === id)?.name ?? id, pledged: value });
     };
+
     const effectiveState = (id: string): SyndicateState | undefined => {
         const state = overlay.get(id);
         if (!state || !state.pledged || id === activePledgeId) return state;
         return { ...state, pledged: false };
     };
+
+    const filteredSyndicates = useMemo(() => {
+        const q = searchQuery.trim().toLowerCase();
+        return visible.filter((canon) => {
+            const label = groupLabel(canon);
+            if (effectiveGroupFilter !== "All" && label !== effectiveGroupFilter) return false;
+            if (!q) return true;
+            const entry = getSyndicateVendorEntry(canon.id);
+            const vendorNames = (entry?.vendors ?? []).map((v) => v.name).join(" ");
+            const relNames = [
+                ...(canon.relationship?.allied ?? []),
+                ...(canon.relationship?.opposed ?? []),
+                ...(canon.relationship?.enemy ?? []),
+            ]
+                .map(findCanonNameById)
+                .join(" ");
+            const haystack = `${canon.name} ${canon.detail} ${label} ${vendorNames} ${relNames}`.toLowerCase();
+            return haystack.includes(q);
+        });
+    }, [effectiveGroupFilter, searchQuery, visible]);
+
     const groups = useMemo(
-        () => ["Relay 6-Faction", "Open World", "Hub & Story", "Misc"].map((label) => ({ label, items: visible.filter((item) => groupLabel(item) === label) })).filter((group) => group.items.length),
-        [visible]
+        () =>
+            SECTION_ORDER.map((label) => ({
+                label,
+                items: filteredSyndicates.filter((item) => groupLabel(item) === label),
+            })).filter((group) => group.items.length > 0),
+        [filteredSyndicates],
     );
+
+    const selectedState = selectedCanon ? effectiveState(selectedCanon.id) : undefined;
 
     return (
         <div className="min-w-0">
-            <WorkspaceCommandBar className="mb-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                        <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">Syndicate network</div>
-                        <div className="text-xs text-[color:var(--wf-text-muted)]">Select any syndicate to open its offerings, sacrifices, and pledge simulator.</div>
+            <WorkspaceCommandBar className="mb-4 p-3">
+                <div className="flex flex-col gap-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">
+                                Syndicate network
+                            </div>
+                            <div className="text-xs text-[color:var(--wf-text-muted)]">
+                                Open any syndicate for sorted vendor offerings, rank-up checklists, and pledge impact.
+                            </div>
+                        </div>
+                        <span className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-1 text-xs font-medium text-[color:var(--wf-text-muted)]">
+                            {activePledgeId
+                                ? `Active pledge: ${findCanonNameById(activePledgeId)}`
+                                : "No active Relay pledge"}
+                        </span>
                     </div>
-                    <span className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-1 text-xs font-medium text-[color:var(--wf-text-muted)]">
-                        {activePledgeId ? `Active: ${findCanonNameById(activePledgeId)}` : "No active Relay pledge"}
-                    </span>
+
+                    <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
+                        <input
+                            type="search"
+                            aria-label="Search syndicates"
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            placeholder="Search syndicates, hubs, or vendors…"
+                            className="min-h-11 w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)] lg:max-w-sm"
+                        />
+
+                        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter syndicates by category">
+                            {filterPills.map((pill) => (
+                                <WorkspacePillButton
+                                    key={pill}
+                                    label={pill}
+                                    active={effectiveGroupFilter === pill}
+                                    onClick={() => setActiveGroupFilter(pill)}
+                                    className="min-h-10 text-xs font-medium focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                />
+                            ))}
+                        </div>
+                    </div>
                 </div>
             </WorkspaceCommandBar>
 
-            {groups.map((group) => (
-                <section key={group.label} className="mb-6">
-                    <h2 className="mb-3 px-1 text-xs font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">{group.label}</h2>
-                    <div className="grid min-w-0 grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
-                        {group.items.map((canon) => (
-                            <SyndicateCard
-                                key={canon.id}
-                                canon={canon}
-                                state={effectiveState(canon.id)}
-                                selected={selectedId === canon.id}
-                                pledgedCount={activePledgeId ? 1 : 0}
-                                onSelect={() => {
-                                    setSelectedId(canon.id);
-                                    setInspectorTab("offerings");
-                                }}
-                                onPledge={(value) => setPledged(canon.id, value)}
-                                onUpdate={(patch) => {
-                                    const next = { ...patch };
-                                    if (canon.id === SY.NIGHTCAP && typeof patch.standing === "number") next.rank = nightcapRankFromMushrooms(patch.standing);
-                                    upsertSyndicate({ id: canon.id, name: canon.name, ...next });
-                                }}
-                            />
-                        ))}
-                    </div>
-                </section>
-            ))}
-
-            {selectedCanon ? (
-                <SyndicateModal
-                    canon={selectedCanon}
-                    state={effectiveState(selectedCanon.id)}
-                    entry={getSyndicateVendorEntry(selectedCanon.id)}
-                    inventory={inventory}
-                    evidence={evidence}
-                    selectedTab={inspectorTab}
-                    setSelectedTab={setInspectorTab}
-                    pledgedIds={pledgedIds}
-                    setPledged={setPledged}
-                    onClose={() => setSelectedId(null)}
+            {groups.length === 0 ? (
+                <WorkspaceEmptyState
+                    title="No syndicates match your filter"
+                    description="Clear your search query or switch back to All syndicates."
+                    actionLabel="Reset syndicate filter"
+                    onAction={() => {
+                        setSearchQuery("");
+                        setActiveGroupFilter("All");
+                    }}
                 />
-            ) : null}
+            ) : (
+                groups.map((group) => (
+                    <section key={group.label} className="mb-6">
+                        <h2 className="mb-3 px-1 text-xs font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">
+                            {group.label}
+                        </h2>
+                        <div className="grid min-w-0 grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
+                            {group.items.map((canon) => (
+                                <SyndicateCard
+                                    key={canon.id}
+                                    canon={canon}
+                                    state={effectiveState(canon.id)}
+                                    selected={selectedId === canon.id}
+                                    dailyCap={dailyCapInfo.cap}
+                                    onOpenTab={(tab) => {
+                                        setInitialModalTab(tab);
+                                        setSelectedId(canon.id);
+                                    }}
+                                    onPledge={(value) => setPledged(canon.id, value)}
+                                    onUpdate={(patch) => {
+                                        const next = { ...patch };
+                                        if (canon.id === SY.NIGHTCAP && typeof patch.standing === "number") {
+                                            next.rank = nightcapRankFromMushrooms(patch.standing);
+                                        }
+                                        upsertSyndicate({ id: canon.id, name: canon.name, ...next });
+                                    }}
+                                />
+                            ))}
+                        </div>
+                    </section>
+                ))
+            )}
+
+            <SyndicateDetailsModal
+                open={selectedCanon !== null}
+                onClose={() => setSelectedId(null)}
+                title={selectedCanon?.name ?? "Syndicate"}
+                entry={selectedCanon ? getSyndicateVendorEntry(selectedCanon.id) : null}
+                canon={selectedCanon}
+                initialTab={initialModalTab}
+                playerRank={selectedState?.rank ?? 0}
+                playerStanding={selectedState?.standing}
+                standingKnown={selectedState ? selectedState.standingKnown !== false : true}
+                masteryRank={masteryRank}
+                pledgedIds={pledgedIds}
+                onSetPledged={setPledged}
+            />
         </div>
     );
 }

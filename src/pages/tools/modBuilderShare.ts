@@ -23,6 +23,10 @@ export interface SharedBuildPayloadV1 {
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 
+const MAX_ENCODED_LENGTH = 8_192;
+const MAX_DECOMPRESSED_BYTES = 16_384;
+const MAX_STRING_LENGTH = 256;
+
 type CompressionConstructor = new (format: "deflate-raw") => CompressionStream;
 type DecompressionConstructor = new (format: "deflate-raw") => DecompressionStream;
 
@@ -46,7 +50,11 @@ function fromBase64Url(value: string): Uint8Array | null {
     }
 }
 
-async function transformBytes(bytes: Uint8Array, stream: CompressionStream | DecompressionStream): Promise<Uint8Array> {
+async function transformBytes(
+    bytes: Uint8Array,
+    stream: CompressionStream | DecompressionStream,
+    maxOutputBytes?: number,
+): Promise<Uint8Array> {
     const bufferCopy = new Uint8Array(bytes.byteLength);
     bufferCopy.set(bytes);
     const readable = new Blob([bufferCopy]).stream().pipeThrough(stream);
@@ -57,6 +65,10 @@ async function transformBytes(bytes: Uint8Array, stream: CompressionStream | Dec
         const result = await reader.read();
         if (result.done) break;
         const chunk = result.value instanceof Uint8Array ? result.value : new Uint8Array(result.value);
+        if (maxOutputBytes !== undefined && size + chunk.byteLength > maxOutputBytes) {
+            await reader.cancel();
+            throw new Error("Shared build payload exceeds maximum decompressed size");
+        }
         chunks.push(chunk);
         size += chunk.byteLength;
     }
@@ -74,23 +86,37 @@ function compressionAvailable(): boolean {
 }
 
 function isPayload(value: unknown): value is SharedBuildPayloadV1 {
-    if (!value || typeof value !== "object") return false;
+    if (!value || typeof value !== "object" || Array.isArray(value)) return false;
     const candidate = value as Partial<SharedBuildPayloadV1>;
+    const validShortString = (str: unknown): str is string => typeof str === "string" && str.length <= MAX_STRING_LENGTH;
     const validSlot = (slot: unknown): slot is [string, number] | null => slot === null ||
-        (Array.isArray(slot) && slot.length === 2 && typeof slot[0] === "string" && Number.isInteger(slot[1]) && slot[1] >= 0);
-    if (candidate.v !== 1 || typeof candidate.w !== "string" || candidate.w.length === 0 || typeof candidate.a !== "number" || !Number.isInteger(candidate.a) || candidate.a < 0 ||
-        typeof candidate.c !== "boolean" || typeof candidate.e !== "boolean" || !Array.isArray(candidate.ms) || !candidate.ms.every(validSlot)) return false;
-    if (candidate.ve !== undefined && typeof candidate.ve !== "string") return false;
-    if (candidate.vb !== undefined && (typeof candidate.vb !== "number" || !Number.isFinite(candidate.vb))) return false;
-    if (candidate.inc !== undefined && (typeof candidate.inc !== "object" || candidate.inc === null || Object.values(candidate.inc).some((option) => typeof option !== "string"))) return false;
-    if (candidate.sp !== undefined && (!Array.isArray(candidate.sp) || candidate.sp.some((polarity) => typeof polarity !== "string"))) return false;
+        (Array.isArray(slot) && slot.length === 2 && validShortString(slot[0]) &&
+            typeof slot[1] === "number" && Number.isInteger(slot[1]) && slot[1] >= 0 && slot[1] <= 20);
+    if (
+        candidate.v !== 1 ||
+        !validShortString(candidate.w) || candidate.w.length === 0 ||
+        typeof candidate.a !== "number" || !Number.isInteger(candidate.a) || candidate.a < 0 || candidate.a > 16 ||
+        typeof candidate.c !== "boolean" ||
+        typeof candidate.e !== "boolean" ||
+        !Array.isArray(candidate.ms) || candidate.ms.length > 8 || !candidate.ms.every(validSlot)
+    ) {
+        return false;
+    }
+    if (candidate.ve !== undefined && !validShortString(candidate.ve)) return false;
+    if (candidate.vb !== undefined && (typeof candidate.vb !== "number" || !Number.isFinite(candidate.vb) || candidate.vb < 0 || candidate.vb > 1)) return false;
+    if (candidate.inc !== undefined) {
+        if (typeof candidate.inc !== "object" || candidate.inc === null || Array.isArray(candidate.inc)) return false;
+        const incEntries = Object.entries(candidate.inc);
+        if (incEntries.length > 8 || incEntries.some(([k, v]) => k.length > MAX_STRING_LENGTH || !validShortString(v))) return false;
+    }
+    if (candidate.sp !== undefined && (!Array.isArray(candidate.sp) || candidate.sp.length > 8 || candidate.sp.some((polarity) => !validShortString(polarity)))) return false;
     if (candidate.ex !== undefined && !validSlot(candidate.ex)) return false;
     if (candidate.ar !== undefined && !validSlot(candidate.ar)) return false;
-    if (candidate.f !== undefined && typeof candidate.f !== "string") return false;
-    if (candidate.el !== undefined && (typeof candidate.el !== "number" || !Number.isInteger(candidate.el) || candidate.el < 0)) return false;
+    if (candidate.f !== undefined && !validShortString(candidate.f)) return false;
+    if (candidate.el !== undefined && (typeof candidate.el !== "number" || !Number.isInteger(candidate.el) || candidate.el < 1 || candidate.el > 9999)) return false;
     if (candidate.spMode !== undefined && typeof candidate.spMode !== "boolean") return false;
-    if (candidate.hl !== undefined && typeof candidate.hl !== "string") return false;
-    if (candidate.obj !== undefined && typeof candidate.obj !== "string") return false;
+    if (candidate.hl !== undefined && !validShortString(candidate.hl)) return false;
+    if (candidate.obj !== undefined && !validShortString(candidate.obj)) return false;
     return true;
 }
 
@@ -110,6 +136,7 @@ export async function encodeSharedBuild(payload: SharedBuildPayloadV1): Promise<
 
 export async function decodeSharedBuild(encoded: string): Promise<SharedBuildPayloadV1 | null> {
     try {
+        if (typeof encoded !== "string" || encoded.length === 0 || encoded.length > MAX_ENCODED_LENGTH) return null;
         const separator = encoded.indexOf(".");
         if (separator <= 0) return null;
         const prefix = encoded.slice(0, separator);
@@ -118,8 +145,14 @@ export async function decodeSharedBuild(encoded: string): Promise<SharedBuildPay
         let decodedBytes = bytes;
         if (prefix === "z1") {
             if (!compressionAvailable()) return null;
-            decodedBytes = await transformBytes(bytes, new (DecompressionStream as DecompressionConstructor)("deflate-raw"));
-        } else if (prefix !== "u1") {
+            decodedBytes = await transformBytes(
+                bytes,
+                new (DecompressionStream as DecompressionConstructor)("deflate-raw"),
+                MAX_DECOMPRESSED_BYTES,
+            );
+        } else if (prefix === "u1") {
+            if (bytes.byteLength > MAX_DECOMPRESSED_BYTES) return null;
+        } else {
             return null;
         }
         const parsed: unknown = JSON.parse(decoder.decode(decodedBytes));

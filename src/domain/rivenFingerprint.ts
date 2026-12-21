@@ -119,12 +119,12 @@ function normalizeAttributes(
 }
 
 function normalizePolarity(value: unknown): string {
-  if (typeof value !== "string") return "";
-  return POLARITY_MAP[value] ?? (
-    ["madurai", "vazarin", "naramon", "zenurik", "universal"].includes(value.toLowerCase())
-      ? value.toLowerCase()
-      : ""
-  );
+  if (typeof value !== "string" || value.length > 64) return "";
+  if (Object.hasOwn(POLARITY_MAP, value)) return POLARITY_MAP[value]!;
+  const lower = value.toLowerCase();
+  return ["madurai", "vazarin", "naramon", "zenurik", "universal"].includes(lower)
+    ? lower
+    : "";
 }
 
 function calculateMaxRankStats(
@@ -132,7 +132,7 @@ function calculateMaxRankStats(
   attributes: SourceRivenAttribute[],
   currentRank: number,
 ): { stats: CustomRivenStatValue[]; unsupported: string[] } {
-  const weights = RIVEN_BASE_WEIGHTS[rivenType];
+  const weights = Object.hasOwn(RIVEN_BASE_WEIGHTS, rivenType) ? RIVEN_BASE_WEIGHTS[rivenType] : undefined;
   if (!weights) return { stats: [], unsupported: attributes.map((a) => a.tag) };
 
   const positives = attributes.filter((attribute) => attribute.polarity === "positive");
@@ -144,9 +144,9 @@ function calculateMaxRankStats(
   const unsupported: string[] = [];
 
   for (const attribute of attributes) {
-    const stat = RIVEN_TAG_TO_STAT[attribute.tag];
+    const stat = Object.hasOwn(RIVEN_TAG_TO_STAT, attribute.tag) ? RIVEN_TAG_TO_STAT[attribute.tag] : undefined;
     const definition = stat ? getCustomRivenStatDef(stat) : null;
-    const baseWeight = weights[attribute.tag];
+    const baseWeight = Object.hasOwn(weights, attribute.tag) ? weights[attribute.tag] : undefined;
     if (!stat || !definition || typeof baseWeight !== "number") {
       unsupported.push(attribute.tag);
       continue;

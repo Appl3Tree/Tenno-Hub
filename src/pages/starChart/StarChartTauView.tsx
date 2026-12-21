@@ -16,6 +16,7 @@ import {
 } from "./starChartMapData";
 import type { ViewBox, NodeGroupKind, NodeGroup, TabSpec } from "./starChartMapData";
 import { buildSourceToItemsIndex } from "./starChartUtils";
+import { buildDropMetaLookup, type DropMetaLookup } from "./dropMetaLookup";
 import StarChartMap from "./StarChartMap";
 
 const TAU_INITIAL_VB: ViewBox = { x: -91, y: 63, w: 264, h: 130 };
@@ -27,6 +28,7 @@ function StarChartTauView({
     pendingNodeId,
     onPendingNodeHandled,
     isInModal = false,
+    dropMetaLookup,
 }: {
     onBack: () => void;
     steelPathMode: boolean;
@@ -34,12 +36,17 @@ function StarChartTauView({
     pendingNodeId: string | null;
     onPendingNodeHandled: () => void;
     isInModal?: boolean;
+    dropMetaLookup?: DropMetaLookup;
 }) {
     const [selectedPlanetId, setSelectedPlanetId] = useState<PlanetId | null>(null);
     const [selectedGroupKey, setSelectedGroupKey] = useState<string | null>(null);
     const [selectedTab, setSelectedTab] = useState<NodeGroupKind>(DEFAULT_NODE_GROUP_TAB);
     const [vb, setVb] = useState<ViewBox>(TAU_INITIAL_VB);
     const sourceToItemsIndex = useMemo(() => buildSourceToItemsIndex(), []);
+    const resolvedDropMetaLookup = useMemo<DropMetaLookup>(
+        () => dropMetaLookup ?? buildDropMetaLookup(),
+        [dropMetaLookup],
+    );
 
     const planetsById = useMemo(() => {
         const m = new Map<string, StarChartPlanet>();
@@ -176,6 +183,7 @@ function StarChartTauView({
                     selectedGroupBaseNodeId={selectedGroup?.baseNodeId ?? null}
                     steelPathMode={steelPathMode}
                     setMainMapMode={() => {}}
+                    dropMetaLookup={resolvedDropMetaLookup}
                     hideAlternateMaps={true}
                     tauVisuals={true}
                     planetFilter={isInTauMap}

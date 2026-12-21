@@ -1,6 +1,8 @@
 // ===== FILE: src/pages/Requirements.tsx =====
 import { useEffect, useMemo, useState } from "react";
+import { CatalogThumb } from "../components/media/CatalogThumb";
 import { ItemAcquisitionMethods } from "../components/acquisition/ItemAcquisitionMethods";
+import { resolveCatalogMedia, useCatalogMediaReady } from "../domain/catalog/useCatalogItemMedia";
 import type { ReactNode } from "react";
 import { useTrackerStore } from "../store/store";
 import { useShallow } from "zustand/react/shallow";
@@ -461,6 +463,7 @@ function OverlapRouteDetails(props: {
     const [loading, setLoading] = useState(false);
     const [routes, setRoutes] = useState<Array<{ itemName: string; route: AcquisitionRoute }> | null>(null);
     const [error, setError] = useState<string | null>(null);
+    const [showAllRoutes, setShowAllRoutes] = useState(false);
 
     async function toggle() {
         const nextExpanded = !expanded;
@@ -499,7 +502,7 @@ function OverlapRouteDetails(props: {
                     {loading && <div className="text-xs text-[color:var(--wf-text-muted)]">Loading route evidence…</div>}
                     {error && <div className="text-xs text-[color:var(--wf-danger)]">{error}</div>}
                     {routes?.length === 0 && !loading && <div className="text-xs text-[color:var(--wf-text-muted)]">No detailed route records are available for this source.</div>}
-                    {routes?.slice(0, 12).map(({ itemName, route }) => {
+                    {(showAllRoutes ? routes : routes?.slice(0, 12))?.map(({ itemName, route }) => {
                         const context = formatRouteContext(route);
                         const evidence = route.evidence.slice(0, 3);
                         return (
@@ -510,7 +513,7 @@ function OverlapRouteDetails(props: {
                                 {context.length > 0 && <div className="mt-1 text-[color:var(--wf-text-muted)]">{context.join(" · ")}</div>}
                                 <div className="mt-1 text-[color:var(--wf-text-dim)]">Availability: {route.availability.replaceAll("-", " ")}</div>
                                 {evidence.length > 0 && (
-                                    <div className="mt-1 text-[10px] text-[color:var(--wf-text-dim)]">
+                                    <div className="mt-1 text-[11px] text-[color:var(--wf-text-dim)]">
                                         {evidence.map((entry, index) => (
                                             <span key={`${entry.source}:${entry.dataset}:${index}`} className="mr-2 inline-block">
                                                 {entry.source} · {entry.dataset} · {entry.confidence}
@@ -522,7 +525,18 @@ function OverlapRouteDetails(props: {
                             </div>
                         );
                     })}
-                    {routes && routes.length > 12 && <div className="text-[10px] text-[color:var(--wf-text-dim)]">Showing 12 of {routes.length} route records.</div>}
+                    {routes && routes.length > 12 && (
+                        <div className="flex items-center justify-between gap-2 text-[11px] text-[color:var(--wf-text-dim)]">
+                            <span>Showing {showAllRoutes ? routes.length : 12} of {routes.length} route records.</span>
+                            <button
+                                type="button"
+                                onClick={() => setShowAllRoutes((v) => !v)}
+                                className="font-medium text-[color:var(--wf-accent-text)] underline hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)] rounded px-1"
+                            >
+                                {showAllRoutes ? "Show fewer" : `Show all ${routes.length} routes`}
+                            </button>
+                        </div>
+                    )}
                 </div>
             )}
         </div>
@@ -554,7 +568,8 @@ function InlineCountEditor(props: {
                     autoFocus
                     type="number"
                     min={0}
-                    className="w-20 rounded border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-2 py-0.5 text-xs font-mono text-[color:var(--wf-text-strong)] focus:outline-none focus:border-[color:var(--wf-border-strong)]"
+                    aria-label="Owned item count"
+                    className="min-h-9 w-20 rounded border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-2 py-0.5 text-xs font-mono text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                     value={draft}
                     onChange={e => setDraft(e.target.value)}
                     onKeyDown={e => {
@@ -759,12 +774,22 @@ function PlannerSummaryRail(props: PlannerSummaryRailProps) {
                 ) : props.craftableNow.map((task) => {
                     const catalogId = String(task.key);
                     const owned = props.counts[catalogId] ?? 0;
+                    const media = resolveCatalogMedia(catalogId, task.name);
                     return (
                         <div key={`${task.goalId}:${catalogId}`} className="rounded-xl border border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] px-3 py-2">
                             <div className="flex min-w-0 items-start justify-between gap-2">
-                                <div className="min-w-0">
-                                    <div className="truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">{task.name}</div>
-                                    <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">{task.quantity.toLocaleString()} ready · {owned.toLocaleString()} owned</div>
+                                <div className="flex min-w-0 items-start gap-2.5">
+                                    <CatalogThumb
+                                        name={task.name}
+                                        imageName={media.imageName}
+                                        wikiaThumbnail={media.wikiaThumbnail}
+                                        size="sm"
+                                        className="mt-0.5 shrink-0"
+                                    />
+                                    <div className="min-w-0">
+                                        <div className="truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">{task.name}</div>
+                                        <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">{task.quantity.toLocaleString()} ready · {owned.toLocaleString()} owned</div>
+                                    </div>
                                 </div>
                                 <span className="shrink-0 rounded-full border border-[color:var(--wf-success)]/40 bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[10px] font-mono text-[color:var(--wf-success)]">READY</span>
                             </div>
@@ -795,12 +820,27 @@ function PlannerSummaryRail(props: PlannerSummaryRailProps) {
             >
                 {props.pending.length === 0 ? (
                     <WorkspaceEmptyState title="Foundry queue is clear" description="Pending crafts will show here when reported by your profile." className="px-4 py-6" />
-                ) : props.pending.map((task) => (
-                    <div key={`${task.goalId}:${String(task.key)}`} className="rounded-xl border border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)] px-3 py-2">
-                        <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">{task.name}</div>
-                        <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">{task.quantity.toLocaleString()} pending · not counted as owned</div>
-                    </div>
-                ))}
+                ) : props.pending.map((task) => {
+                    const catalogId = String(task.key);
+                    const media = resolveCatalogMedia(catalogId, task.name);
+                    return (
+                        <div key={`${task.goalId}:${catalogId}`} className="rounded-xl border border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)] px-3 py-2">
+                            <div className="flex min-w-0 items-start gap-2.5">
+                                <CatalogThumb
+                                    name={task.name}
+                                    imageName={media.imageName}
+                                    wikiaThumbnail={media.wikiaThumbnail}
+                                    size="sm"
+                                    className="mt-0.5 shrink-0"
+                                />
+                                <div className="min-w-0">
+                                    <div className="truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">{task.name}</div>
+                                    <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">{task.quantity.toLocaleString()} pending · not counted as owned</div>
+                                </div>
+                            </div>
+                        </div>
+                    );
+                })}
             </WorkspaceSection>
 
             <WorkspaceSection
@@ -857,6 +897,7 @@ function PlannerSummaryRail(props: PlannerSummaryRailProps) {
 }
 
 export default function Requirements() {
+    useCatalogMediaReady();
     const setActivePage = useTrackerStore((s) => s.setActivePage);
     const { accessibilityMode, spoilerProtection } = useFarmingPlannerPreferences();
 
@@ -1371,7 +1412,7 @@ export default function Requirements() {
                 <div className="mt-4">
                     <input
                         aria-label="Search items or farming sources"
-                        className="min-h-10 w-full rounded-lg bg-[color:var(--wf-surface-1)] border border-[color:var(--wf-border-strong)] px-3 py-2 text-[color:var(--wf-text-strong)] text-sm placeholder:text-[color:var(--wf-text-dim)] focus:outline-none focus:border-[color:var(--wf-border-strong)]"
+                        className="min-h-11 w-full rounded-lg bg-[color:var(--wf-surface-1)] border border-[color:var(--wf-border-strong)] px-3 py-2 text-[color:var(--wf-text-strong)] text-sm placeholder:text-[color:var(--wf-text-dim)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                         value={query}
                         onChange={e => setQuery(e.target.value)}
                         placeholder="Search items or sources…"
@@ -1536,6 +1577,7 @@ export default function Requirements() {
                                 const totalNeed = detail?.totalNeed ?? l.remaining;
                                 const pct = totalNeed > 0 ? Math.min(100, Math.round((have / totalNeed) * 100)) : 0;
                                 const catalogId = String(l.key);
+                                const media = resolveCatalogMedia(catalogId, l.name);
                                 const primeAvailability = getPrimeAvailabilityStatus(catalogId, worldState);
                                 const beneficiaryGoalNames = (l.goalIds ?? [])
                                     .map((goalId) => visibleGoalLabelsById.get(goalId))
@@ -1545,7 +1587,14 @@ export default function Requirements() {
                                     <div key={String(l.key)} className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3">
                                         <div className="flex flex-wrap items-start justify-between gap-2">
                                             <div className="min-w-0 flex-1">
-                                                <div className="flex flex-wrap items-center gap-1.5">
+                                                <div className="flex flex-wrap items-center gap-2">
+                                                    <CatalogThumb
+                                                        name={l.name}
+                                                        imageName={media.imageName}
+                                                        wikiaThumbnail={media.wikiaThumbnail}
+                                                        size="sm"
+                                                        className="shrink-0"
+                                                    />
                                                     <span className="text-sm font-semibold break-words">{l.name}</span>
                                                     {primeAvailability === "vaulted" && (
                                                         <span
@@ -1754,15 +1803,24 @@ export default function Requirements() {
                                             const detail = reqLineByKey.get(String(it.key));
                                             const have = detail?.have ?? 0;
                                             const totalNeed = detail?.totalNeed ?? it.remaining;
+                                            const itemCatalogId = String(it.key);
+                                            const itemMedia = resolveCatalogMedia(itemCatalogId, it.name);
                                             const beneficiaryGoalNames = (it.goalIds ?? [])
                                                 .map((goalId) => visibleGoalLabelsById.get(goalId))
                                                 .filter((name): name is string => Boolean(name));
 
                                             return (
                                                 <div
-                                                    key={String(it.key)}
+                                                    key={itemCatalogId}
                                                     className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1.5 flex items-center justify-between gap-2"
                                                 >
+                                                    <CatalogThumb
+                                                        name={it.name}
+                                                        imageName={itemMedia.imageName}
+                                                        wikiaThumbnail={itemMedia.wikiaThumbnail}
+                                                        size="xs"
+                                                        className="shrink-0"
+                                                    />
                                                     <div className="min-w-0 flex-1">
                                                         <div className="truncate text-xs text-[color:var(--wf-text)]">
                                                             {it.name}

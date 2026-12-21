@@ -56,6 +56,7 @@ import {
   isStarChartCollectionSource,
 } from "./inventory/inventorySourceHelpers";
 import { isInternalFarmingRecord, isMissionLaunchDescriptor } from "../domain/items/internalFarmingRecord";
+import { loadItemAcquisitionDispositions } from "../domain/items/itemAcquisitionDispositions";
 import { getLoadedInventoryMeta } from "../domain/catalog/inventoryMetaLoader";
 import {
   DEFAULT_INVENTORY_COLUMNS,
@@ -197,10 +198,63 @@ const PLEXUS_CLS: Classification = {
 
 let cachedBaseRowsNoMeta: Row[] | null = null;
 let cachedBaseRowsWithMeta: Row[] | null = null;
+const cachedSearchBlobById = new Map<string, string>();
+
+function getInventoryRowSearchBlob(r: Row): string {
+  const key = String(r.id);
+  const existing = cachedSearchBlobById.get(key);
+  if (existing !== undefined) return existing;
+  if (r.id === PLEXUS_ID) {
+    const plexusBlob = "plexus | railjack";
+    cachedSearchBlobById.set(key, plexusBlob);
+    return plexusBlob;
+  }
+  const parts: string[] = [
+    normalize(r.label),
+    normalize(key),
+    ...inventorySearchAliases(r).map(normalize),
+    ...(Array.isArray(r.categories) ? r.categories.map(normalize) : []),
+  ];
+  const rec = FULL_CATALOG.recordsById[r.id];
+  if (isRelicProjectionItem(r.id, rec)) {
+    parts.push("relic");
+    const tier = relicTierFromName(r.label);
+    if (tier) parts.push(tier);
+  }
+  const blob = parts.filter(Boolean).join(" | ");
+  cachedSearchBlobById.set(key, blob);
+  return blob;
+}
 
 function getBaseInventoryRows(hasMeta: boolean): Row[] {
   if (hasMeta && cachedBaseRowsWithMeta) return cachedBaseRowsWithMeta;
   if (!hasMeta && cachedBaseRowsNoMeta) return cachedBaseRowsNoMeta;
+
+  if (hasMeta && cachedBaseRowsNoMeta) {
+    const upgraded = cachedBaseRowsNoMeta.map((row) => {
+      if (row.id === PLEXUS_ID) return row;
+      const allEntry = getAllEntry(row.path, row.label);
+      if (!allEntry) return row;
+      const isPrime = Boolean(allEntry.isPrime === true || row.isPrime);
+      const itemType = allEntry.type
+        ? getInventoryItemTypeLabel({
+            rawType: String(allEntry.type),
+            cls: row.cls,
+            label: row.label,
+            path: row.path,
+          })
+        : row.itemType;
+      return {
+        ...row,
+        isPrime,
+        itemType,
+        releaseDate: allEntry.releaseDate ?? row.releaseDate,
+        masteryReq: Number(allEntry.masteryReq ?? row.masteryReq ?? 0),
+      };
+    });
+    cachedBaseRowsWithMeta = upgraded;
+    return upgraded;
+  }
 
   const catalogIds = getInventoryCatalogIds();
   const base: Row[] = [];
@@ -353,9 +407,6 @@ export default function Inventory() {
     [completedPrereqs, masteryRank, nodeCompletedMap, railjackIntrinsics, syndicates, counts],
   );
 
-  const evaluateSourceAccess = useMemo(() => createCatalogSourceAccessEvaluator({
-    completedPrereqs: effectiveCompletedPrereqs, counts, vaultTrader: worldState?.vaultTrader,
-  }), [effectiveCompletedPrereqs, counts, worldState?.vaultTrader]);
 
   const goals = useTrackerStore((s) => s.state.goals ?? EMPTY_ARRAY);
   const inventoryCredits = useTrackerStore((s) => s.state.inventory.credits ?? 0);
@@ -452,6 +503,30 @@ export default function Inventory() {
   const [tableReleaseFilterMode, setTableReleaseFilterMode] = useState<ReleaseColumnFilterMode>("all");
   const [tableReleaseFilterValue, setTableReleaseFilterValue] = useState("");
 
+  const [dispositionsLoadedTick, setDispositionsLoadedTick] = useState(0);
+  const needsFullDispositions = tableAccessFilter !== "all" || showAvailableNow || showAvailableOnly;
+  useEffect(() => {
+    if (!needsFullDispositions) return;
+    let cancelled = false;
+    void loadItemAcquisitionDispositions()
+      .then(() => {
+        if (!cancelled) setDispositionsLoadedTick((n) => n + 1);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [needsFullDispositions]);
+
+  const evaluateSourceAccess = useMemo(() => {
+    void dispositionsLoadedTick;
+    return createCatalogSourceAccessEvaluator({
+      completedPrereqs: effectiveCompletedPrereqs,
+      counts,
+      vaultTrader: worldState?.vaultTrader,
+    });
+  }, [dispositionsLoadedTick, effectiveCompletedPrereqs, counts, worldState?.vaultTrader]);
+
   const openItemDossier = useCallback((id: CatalogId | null) => {
     if (!id) return;
     const rawId = String(id);
@@ -508,14 +583,14 @@ export default function Inventory() {
   }
 
   const columnMeta = useMemo<Record<InventoryColumnKey, { label: string; width: string }>>(() => ({
-    item: { label: "Item", width: "minmax(320px,1.8fr)" },
-    type: { label: "Type", width: "210px" },
-    release: { label: "Release", width: "170px" },
-    mr: { label: "MR", width: "140px" },
-    available: { label: "Access", width: "140px" },
-    count: { label: "Count", width: "160px" },
-    mastered: { label: "Mastered", width: "140px" },
-    goal: { label: "Goal Target", width: "170px" },
+    item: { label: "Item", width: "minmax(230px,1.8fr)" },
+    type: { label: "Type", width: "minmax(108px,0.75fr)" },
+    release: { label: "Release", width: "minmax(94px,0.55fr)" },
+    mr: { label: "MR", width: "68px" },
+    available: { label: "Access", width: "minmax(106px,0.6fr)" },
+    count: { label: "Count", width: "146px" },
+    mastered: { label: "Mastered", width: "88px" },
+    goal: { label: "Goal Target", width: "126px" },
   }), []);
 
   function toggleColumn(column: InventoryColumnKey) {
@@ -556,26 +631,7 @@ export default function Inventory() {
           if (r.id === PLEXUS_ID) {
             return "plexus".includes(q) || "railjack".includes(q);
           }
-          const label = normalize(r.label);
-          const id = normalize(String(r.id));
-          if (label.includes(q) || id.includes(q)) return true;
-
-          const aliases = inventorySearchAliases(r).map(normalize).join(" | ");
-          if (aliases.includes(q)) return true;
-
-          const cats = Array.isArray(r.categories)
-            ? r.categories.map(normalize).join(" | ")
-            : "";
-          if (cats.includes(q)) return true;
-
-          const rec = FULL_CATALOG.recordsById[r.id];
-          if (isRelicProjectionItem(r.id, rec)) {
-            if ("relic".includes(q) || q.includes("relic")) return true;
-            const tier = relicTierFromName(r.label);
-            if (tier && tier.includes(q)) return true;
-          }
-
-          return false;
+          return getInventoryRowSearchBlob(r).includes(q);
         });
 
     if (sortKey === "az") return list;
@@ -815,7 +871,6 @@ export default function Inventory() {
 
   useEffect(() => {
     if (companionsTab !== "all" && !availableCompanionTabs.has(companionsTab)) {
-      // Keep a stale tab from surviving a category change.
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setCompanionsTab("all");
     }
@@ -1061,7 +1116,7 @@ export default function Inventory() {
   }, [visibleColumns]);
 
   const inventoryGridTemplate = useMemo(
-    () => ["48px", ...visibleTableColumns.map((column) => columnMeta[column].width)].join(" "),
+    () => ["40px", ...visibleTableColumns.map((column) => columnMeta[column].width)].join(" "),
     [columnMeta, visibleTableColumns],
   );
 
@@ -1140,7 +1195,6 @@ export default function Inventory() {
     finalFiltered.length > 0 && finalFiltered.every((row) => selectedRowIds.has(String(row.id)));
 
   useEffect(() => {
-    // Prune selected rows after the displayed inventory set changes.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setSelectedRowIds((current) => {
       const next = new Set<string>();

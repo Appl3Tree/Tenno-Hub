@@ -4,11 +4,64 @@ import net from "node:net";
 import os from "node:os";
 import path from "node:path";
 import process from "node:process";
-import { chromium } from "playwright";
+
+process.env.PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS = "1";
+const { chromium } = await import("playwright");
 
 const ROOT_DIR = process.cwd();
 const DIST_INDEX = path.join(ROOT_DIR, "dist", "index.html");
+const DESCENDIA_FIXTURE_PATH = path.join(
+  ROOT_DIR,
+  "src",
+  "lib",
+  "__tests__",
+  "fixtures",
+  "world-state-descendia-synthetic-4mod.json",
+);
 const DEFAULT_TIMEOUT_MS = 20_000;
+
+const TINY_PNG_BYTES = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+  "base64",
+);
+
+const FULL_ROUTE_MATRIX = [
+  { hash: "#/dashboard", routeKey: "dashboard", heading: /Dashboard|Orbiter|Today/i },
+  { hash: "#/world-state", routeKey: "world_state", heading: /World State/i },
+  { hash: "#/goals", routeKey: "goals", heading: /^Goals$/i },
+  { hash: "#/mastery", routeKey: "mastery", heading: /Mastery Rank Planner|Mastery/i },
+  { hash: "#/prereqs", routeKey: "prereqs", heading: /Prerequisites/i },
+  { hash: "#/syndicates", routeKey: "syndicates", heading: /^Syndicates$/i },
+  { hash: "#/intrinsics", routeKey: "intrinsics", heading: /^Intrinsics$/i },
+  { hash: "#/challenges", routeKey: "challenges", heading: /^Challenges$/i },
+  { hash: "#/account-profile", routeKey: "account_profile", heading: /Account profile/i },
+  { hash: "#/handbook", routeKey: "handbook", heading: /Quick Start|Tenno's Handbook|Myths/i },
+  { hash: "#/inventory", routeKey: "inventory", heading: /^Inventory$/i },
+  { hash: "#/mods", routeKey: "mods", heading: /^Mods$/i },
+  { hash: "#/arcanes", routeKey: "arcanes", heading: /^Arcanes$/i },
+  { hash: "#/star-chart", routeKey: "starchart", heading: /Star Chart/i },
+  { hash: "#/farming", routeKey: "requirements", heading: /Farming Planner/i },
+  { hash: "#/relic-planner", routeKey: "relic_planner", heading: /Relic Planner/i },
+  { hash: "#/build-planner", routeKey: "build_planner", heading: /Build Planner|Mod Builder/i },
+  { hash: "#/portau-solver", routeKey: "portau_solver", heading: /Portau Solver/i },
+  { hash: "#/komi-solver", routeKey: "komi_solver", heading: /Komi Solver/i },
+  { hash: "#/imports", routeKey: "imports", heading: /Imports & Backups/i },
+  { hash: "#/settings", routeKey: "settings", heading: /^Settings$/i },
+  { hash: "#/diagnostics", routeKey: "diagnostics", heading: /^Settings$|Diagnostics/i },
+];
+
+const NON_CANONICAL_HASH_ALIASES = [
+  { aliasHash: "#/world_state", routeKey: "world_state", heading: /World State/i },
+  { aliasHash: "#/prerequisites", routeKey: "prereqs", heading: /Prerequisites/i },
+  { aliasHash: "#/account_profile", routeKey: "account_profile", heading: /Account profile/i },
+  { aliasHash: "#/starchart", routeKey: "starchart", heading: /Star Chart/i },
+  { aliasHash: "#/requirements", routeKey: "requirements", heading: /Farming Planner/i },
+  { aliasHash: "#/relic_planner", routeKey: "relic_planner", heading: /Relic Planner/i },
+  { aliasHash: "#/relics", routeKey: "relic_planner", heading: /Relic Planner/i },
+  { aliasHash: "#/build_planner", routeKey: "build_planner", heading: /Build Planner|Mod Builder/i },
+  { aliasHash: "#/portau_solver", routeKey: "portau_solver", heading: /Portau Solver/i },
+  { aliasHash: "#/komi_solver", routeKey: "komi_solver", heading: /Komi Solver/i },
+];
 
 function nowMs() {
   return performance.now();
@@ -16,6 +69,18 @@ function nowMs() {
 
 function roundMs(ms) {
   return Math.round(ms);
+}
+
+function toBase64Url(value) {
+  return Buffer.from(value, "utf8")
+    .toString("base64")
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/g, "");
+}
+
+function buildUncompressedSharedBuildCode(payload) {
+  return `u1.${toBase64Url(JSON.stringify(payload))}`;
 }
 
 async function getFreePort() {
@@ -193,6 +258,180 @@ function isLocalUrl(urlString, localOrigin) {
   }
 }
 
+function buildDefaultWorldStateFixture(overrides = {}) {
+  const nowMsVal = Date.now();
+  const nowIso = new Date(nowMsVal).toISOString();
+  const expiryIso = new Date(nowMsVal + 4 * 3_600_000).toISOString();
+  return {
+    timestamp: nowIso,
+    buildLabel: "smoke-deterministic",
+    cetusCycle: { state: "day", expiry: expiryIso, timeLeft: "4h", isDay: true },
+    vallisCycle: { state: "warm", expiry: expiryIso, timeLeft: "4h", isWarm: true },
+    cambionCycle: { state: "fass", expiry: expiryIso, timeLeft: "4h" },
+    earthCycle: { state: "day", expiry: expiryIso, timeLeft: "4h", isDay: true },
+    sortie: {
+      boss: "General Sargas Ruk",
+      faction: "Grineer",
+      activation: nowIso,
+      expiry: expiryIso,
+      expired: false,
+      variants: [
+        { missionType: "Exterminate", modifier: "Augmented Enemy Armor", modifierDescription: "", node: "E Prime (Earth)" },
+      ],
+    },
+    fissures: [
+      {
+        id: "smoke-fissure-1",
+        node: "Lith (Earth)",
+        nodeKey: "SolNode16",
+        missionType: "Defense",
+        enemy: "Grineer",
+        tier: "Lith",
+        tierNum: 1,
+        activation: nowIso,
+        expiry: expiryIso,
+        isStorm: false,
+        isHard: false,
+        expired: false,
+      },
+    ],
+    syndicateMissions: [
+      {
+        id: "smoke-ostron",
+        syndicate: "Ostrons",
+        activation: nowIso,
+        expiry: expiryIso,
+        nodes: [],
+        jobs: [
+          {
+            id: "job-1",
+            type: "Capture the Grineer Commander",
+            enemyLevels: [5, 15],
+            standingStages: [500, 1000],
+            rewardPool: ["Aya", "Gara Chassis Blueprint"],
+          },
+        ],
+      },
+    ],
+    alerts: [],
+    events: [],
+    invasions: [],
+    archimedeas: [],
+    dailyDeals: [],
+    globalUpgrades: [],
+    news: [],
+    kuva: [],
+    persistentEnemies: [],
+    flashSales: [],
+    conclaveChallenges: [],
+    ...overrides,
+  };
+}
+
+function loadFreshDescendia4ModPayload() {
+  const raw = JSON.parse(fs.readFileSync(DESCENDIA_FIXTURE_PATH, "utf8"));
+  const nowVal = Date.now();
+  const activationIso = new Date(nowVal - 2 * 3_600_000).toISOString();
+  const expiryIso = new Date(nowVal + 4 * 86_400_000).toISOString();
+  const descendia = {
+    ...raw.descendia,
+    activation: activationIso,
+    expiry: expiryIso,
+  };
+  return buildDefaultWorldStateFixture({
+    timestamp: new Date(nowVal).toISOString(),
+    buildLabel: raw.buildLabel ?? "smoke-descendia-4mod",
+    descendia,
+  });
+}
+
+async function installExternalNetworkInterceptors(context, options = {}) {
+  const worldStatePayload = options.worldStatePayload ?? buildDefaultWorldStateFixture();
+  const localOrigin = options.localOrigin ?? null;
+
+  await context.route("**/*", async (route) => {
+    const req = route.request();
+    const url = req.url();
+    if (
+      url.startsWith("data:")
+      || url.startsWith("blob:")
+      || url.startsWith("about:")
+      || (localOrigin && isLocalUrl(url, localOrigin))
+    ) {
+      await route.continue();
+      return;
+    }
+
+    if (/^https?:\/\/api\.warframestat\.us\//i.test(url)) {
+      if (/\/profile\//i.test(url)) {
+        await route.fulfill({
+          status: 200,
+          contentType: "application/json",
+          headers: { "access-control-allow-origin": "*" },
+          body: JSON.stringify({
+            displayName: "SmokeTenno",
+            masteryRank: 16,
+            missions: [],
+            syndicates: [],
+          }),
+        });
+        return;
+      }
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        headers: { "access-control-allow-origin": "*" },
+        body: JSON.stringify(worldStatePayload),
+      });
+      return;
+    }
+
+    if (/^https?:\/\/api(?:-[a-z0-9]+)?\.warframe\.com\//i.test(url)) {
+      const isWorldState = /worldState\.php/i.test(url);
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        headers: { "access-control-allow-origin": "*" },
+        body: JSON.stringify(
+          isWorldState
+            ? {
+                Time: Math.floor(Date.now() / 1000),
+                Alerts: [],
+                Goals: [],
+                Invasions: [],
+                ActiveMissions: [],
+                VoidTraders: [],
+                SyndicateMissions: [],
+              }
+            : { Results: [] },
+        ),
+      });
+      return;
+    }
+
+    if (
+      req.resourceType() === "image"
+      || /\.(png|jpe?g|webp|gif|avif|svg)(\?|$)/i.test(url)
+      || /^https?:\/\/(?:cdn\.warframestat\.us|raw\.githubusercontent.com|[^/]*\.wikia\.nocookie\.net)\//i.test(url)
+    ) {
+      await route.fulfill({
+        status: 200,
+        contentType: "image/png",
+        headers: { "access-control-allow-origin": "*" },
+        body: TINY_PNG_BYTES,
+      });
+      return;
+    }
+
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      headers: { "access-control-allow-origin": "*" },
+      body: "{}",
+    });
+  });
+}
+
 async function dismissOnboardingModalIfPresent(page) {
   const modal = page.locator('[role="dialog"][aria-labelledby="new-player-title"]');
   const visible = await modal.isVisible().catch(() => false);
@@ -268,12 +507,12 @@ async function navigateDesktop(page, groupLabel, routeLabel) {
 async function navigateMobile(page, _groupLabel, routeLabel) {
   const moreBtn = page.locator('nav[aria-label="Mobile navigation"]').getByRole("button", { name: /^More$/i });
   await moreBtn.waitFor({ state: "visible", timeout: 5_000 });
-  await moreBtn.click();
-  const sheet = page.locator('[role="dialog"][aria-label="All pages and quick actions"]');
+  await moreBtn.tap();
+  const sheet = page.locator('[role="dialog"][aria-labelledby="mobile-more-sheet-title"]');
   await sheet.waitFor({ state: "visible", timeout: 5_000 });
   const routeButton = sheet.getByRole("button", { name: new RegExp(`^${escapeRegExp(routeLabel)}(?:\\s|$)`, "i") }).first();
   await routeButton.waitFor({ state: "visible", timeout: 5_000 });
-  await routeButton.click();
+  await routeButton.tap();
   await sheet.waitFor({ state: "detached", timeout: 5_000 });
 }
 
@@ -389,79 +628,13 @@ async function run() {
       return { connected: browser.isConnected() };
     });
 
-    const stubWorldStateEndpoint = async (context) => {
+    const stubExternalEndpoints = async (context, worldStatePayload) => {
       if (envBaseUrl) return;
-      const nowIso = new Date().toISOString();
-      const expiryIso = new Date(Date.now() + 4 * 3_600_000).toISOString();
-      const mockWorldState = {
-        timestamp: nowIso,
-        cetusCycle: { state: "day", expiry: expiryIso, timeLeft: "4h", isDay: true },
-        vallisCycle: { state: "warm", expiry: expiryIso, timeLeft: "4h", isWarm: true },
-        cambionCycle: { state: "fass", expiry: expiryIso, timeLeft: "4h" },
-        earthCycle: { state: "day", expiry: expiryIso, timeLeft: "4h", isDay: true },
-        sortie: {
-          boss: "General Sargas Ruk",
-          faction: "Grineer",
-          activation: nowIso,
-          expiry: expiryIso,
-          expired: false,
-          variants: [
-            { missionType: "Exterminate", modifier: "Augmented Enemy Armor", modifierDescription: "", node: "E Prime (Earth)" },
-          ],
-        },
-        fissures: [
-          {
-            id: "smoke-fissure-1",
-            node: "Lith (Earth)",
-            nodeKey: "SolNode16",
-            missionType: "Defense",
-            enemy: "Grineer",
-            tier: "Lith",
-            tierNum: 1,
-            activation: nowIso,
-            expiry: expiryIso,
-            isStorm: false,
-            isHard: false,
-            expired: false,
-          },
-        ],
-        syndicateMissions: [
-          {
-            id: "smoke-ostron",
-            syndicate: "Ostrons",
-            activation: nowIso,
-            expiry: expiryIso,
-            nodes: [],
-            jobs: [
-              { id: "job-1", type: "Capture the Grineer Commander", enemyLevels: [5, 15], standingStages: [500, 1000], rewardPool: ["Aya", "Gara Chassis Blueprint"] },
-            ],
-          },
-        ],
-        alerts: [],
-        events: [],
-        invasions: [],
-        archimedeas: [],
-        dailyDeals: [],
-        globalUpgrades: [],
-        news: [],
-        kuva: [],
-        persistentEnemies: [],
-        flashSales: [],
-        conclaveChallenges: [],
-      };
-      await context.route("https://api.warframestat.us/pc*", async (route) => {
-        await route.fulfill({
-          status: 200,
-          contentType: "application/json",
-          headers: { "access-control-allow-origin": "*" },
-          body: JSON.stringify(mockWorldState),
-        });
-      });
+      await installExternalNetworkInterceptors(context, { localOrigin, worldStatePayload });
     };
 
-    // ── Desktop 1440x900 Walk ───────────────────────────────────────────────
     const desktopCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-    await stubWorldStateEndpoint(desktopCtx);
+    await stubExternalEndpoints(desktopCtx);
     const page = await desktopCtx.newPage();
     page.setDefaultTimeout(DEFAULT_TIMEOUT_MS);
     attachNetworkAndErrorListeners(page, localOrigin);
@@ -485,42 +658,24 @@ async function run() {
       { mode: "Progression", route: "Prerequisites", heading: /Prerequisites/i, expectedHash: "#/prereqs" },
       { mode: "Progression", route: "Mastery", heading: /Mastery/i, expectedHash: "#/mastery" },
       { mode: "Progression", route: "Syndicates", heading: /Syndicates/i, expectedHash: "#/syndicates" },
-      { mode: "Progression", route: "Challenges", heading: /Challenges/i },
-      { mode: "Arsenal", route: "Inventory", heading: /Inventory/i },
-      { mode: "Arsenal", route: "Mods", heading: /Mods/i },
-      { mode: "Arsenal", route: "Arcanes", heading: /Arcanes/i },
-      { mode: "Arsenal", route: "Star Chart", heading: /Star Chart/i },
-      { mode: "Farm & Plan", route: "Farming", heading: /Farming/i },
-      { mode: "Farm & Plan", route: "Relic Planner", heading: /Relic/i },
-      { mode: "Farm & Plan", route: "Build Planner", heading: /Build Planner|Mod Builder/i },
-      { mode: "Progression", route: "Account Profile", heading: /Account profile/i },
-      { mode: "System", route: "Import / Export", heading: /Imports/i },
-      { mode: "System", route: "Settings", heading: /Settings/i },
-    ];
-
-    const fullRouteMatrix = [
-      { hash: "#/dashboard", routeKey: "dashboard", heading: /Dashboard|Orbiter|Today/i },
-      { hash: "#/world-state", routeKey: "world_state", heading: /World State/i },
-      { hash: "#/goals", routeKey: "goals", heading: /^Goals$/i },
-      { hash: "#/farming", routeKey: "requirements", heading: /Farming Planner/i },
-      { hash: "#/star-chart", routeKey: "starchart", heading: /Star Chart/i },
-      { hash: "#/syndicates", routeKey: "syndicates", heading: /^Syndicates$/i },
-      { hash: "#/prereqs", routeKey: "prereqs", heading: /Prerequisites/i },
-      { hash: "#/inventory", routeKey: "inventory", heading: /^Inventory$/i },
-      { hash: "#/mods", routeKey: "mods", heading: /^Mods$/i },
-      { hash: "#/arcanes", routeKey: "arcanes", heading: /^Arcanes$/i },
-      { hash: "#/relic-planner", routeKey: "relic_planner", heading: /Relic Planner/i },
-      { hash: "#/mastery", routeKey: "mastery", heading: /Mastery Rank Planner/i },
-      { hash: "#/build-planner", routeKey: "build_planner", heading: /Build Planner|Mod Builder/i },
-      { hash: "#/challenges", routeKey: "challenges", heading: /^Challenges$/i },
-      { hash: "#/account-profile", routeKey: "account_profile", heading: /Account profile/i },
-      { hash: "#/imports", routeKey: "imports", heading: /Imports & Backups/i },
-      { hash: "#/settings", routeKey: "settings", heading: /^Settings$/i },
-      { hash: "#/handbook", routeKey: "handbook", heading: /Quick Start|Tenno's Handbook|Myths/i },
+      { mode: "Progression", route: "Intrinsics", heading: /^Intrinsics$/i, expectedHash: "#/intrinsics" },
+      { mode: "Progression", route: "Challenges", heading: /Challenges/i, expectedHash: "#/challenges" },
+      { mode: "Progression", route: "Account Profile", heading: /Account profile/i, expectedHash: "#/account-profile" },
+      { mode: "Arsenal", route: "Inventory", heading: /Inventory/i, expectedHash: "#/inventory" },
+      { mode: "Arsenal", route: "Mods", heading: /Mods/i, expectedHash: "#/mods" },
+      { mode: "Arsenal", route: "Arcanes", heading: /Arcanes/i, expectedHash: "#/arcanes" },
+      { mode: "Arsenal", route: "Star Chart", heading: /Star Chart/i, expectedHash: "#/star-chart" },
+      { mode: "Farm & Plan", route: "Farming", heading: /Farming/i, expectedHash: "#/farming" },
+      { mode: "Farm & Plan", route: "Relic Planner", heading: /Relic/i, expectedHash: "#/relic-planner" },
+      { mode: "Farm & Plan", route: "Build Planner", heading: /Build Planner|Mod Builder/i, expectedHash: "#/build-planner" },
+      { mode: "Tools", route: "Portau Solver", heading: /Portau Solver/i, expectedHash: "#/portau-solver" },
+      { mode: "Tools", route: "Komi Solver", heading: /Komi Solver/i, expectedHash: "#/komi-solver" },
+      { mode: "System", route: "Import / Export", heading: /Imports/i, expectedHash: "#/imports" },
+      { mode: "System", route: "Settings", heading: /Settings/i, expectedHash: "#/settings" },
     ];
 
     for (const item of desktopRoutes) {
-      await recordCheck(`desktop.route.${item.route.toLowerCase().replace(/\s+/g, "_")}`, async () => {
+      await recordCheck(`desktop.route.${item.route.toLowerCase().replace(/[^a-z0-9]+/g, "_")}`, async () => {
         await navigateDesktop(page, item.mode, item.route);
         const metrics = await assertPageHealthy(page, item.heading);
         if (item.route === "World State" && !envBaseUrl) {
@@ -546,8 +701,7 @@ async function run() {
       });
     }
 
-    // Direct-hash proof: all 18 routes at 1440×900 in both Dark and Light.
-    await recordCheck("desktop.full_18_route_dark_and_light_overflow_and_hygiene", async () => {
+    await recordCheck("desktop.full_22_route_dark_and_light_overflow_and_hygiene", async () => {
       const baseline = {
         consoleErrors: consoleErrors.length,
         pageErrors: pageErrors.length,
@@ -557,7 +711,7 @@ async function run() {
       const overflows = {};
       for (const theme of ["dark", "light"]) {
         await page.evaluate((t) => document.documentElement.classList.toggle("theme-light", t === "light"), theme);
-        for (const entry of fullRouteMatrix) {
+        for (const entry of FULL_ROUTE_MATRIX) {
           await page.evaluate((targetHash) => { window.location.hash = targetHash; }, entry.hash);
           await page.waitForFunction(
             ({ targetHash, routeKey }) => window.location.hash === targetHash
@@ -596,14 +750,78 @@ async function run() {
         { timeout: 5_000 },
       );
       await page.locator(".wf-topbar").waitFor({ state: "visible", timeout: 5_000 });
+      const checkedCount = FULL_ROUTE_MATRIX.length * 2;
+      if (checkedCount !== 44) {
+        throw new Error(`Expected 44 Desktop route-theme cells (22 routes x 2 themes), got ${checkedCount}`);
+      }
       return {
-        checked: fullRouteMatrix.length * 2,
+        routes: FULL_ROUTE_MATRIX.length,
+        checked: checkedCount,
         maxOverflow: Math.max(...Object.values(overflows)),
         runtimeErrors: 0,
       };
     });
 
-    // ── Native Hash Routing Back/Forward Check ──────────────────────────────
+    await recordCheck("routing.non_canonical_aliases_and_shared_build_hydration", async () => {
+      const verifiedAliases = [];
+      for (const item of NON_CANONICAL_HASH_ALIASES) {
+        await page.evaluate((targetHash) => { window.location.hash = targetHash; }, item.aliasHash);
+        await page.waitForFunction(
+          (routeKey) => document.querySelector("main")?.getAttribute("data-active-route") === routeKey,
+          item.routeKey,
+          { timeout: DEFAULT_TIMEOUT_MS },
+        );
+        const metrics = await assertPageHealthy(page, item.heading);
+        verifiedAliases.push({ alias: item.aliasHash, routeKey: item.routeKey, overflowX: metrics.overflowX });
+      }
+
+      const sharedPayload = {
+        v: 1,
+        w: "/Lotus/Weapons/Tenno/Rifle/BratonPrime",
+        a: 0,
+        c: true,
+        e: false,
+        sp: ["madurai", "madurai", "", "", "", "", "", ""],
+        ms: [
+          ["/Lotus/Upgrades/Mods/Rifle/WeaponDamageAmountMod", 10],
+          ["/Lotus/Upgrades/Mods/Rifle/WeaponFireIterationsMod", 5],
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+        ],
+        f: "Grineer",
+        el: 140,
+        spMode: true,
+        obj: "burst",
+      };
+      const shareCode = buildUncompressedSharedBuildCode(sharedPayload);
+      const sharedUrl = `${baseUrl}#/build-planner?b=${encodeURIComponent(shareCode)}`;
+      await page.goto(sharedUrl, { waitUntil: "domcontentloaded" });
+      await page.waitForFunction(
+        () => document.querySelector("main")?.getAttribute("data-active-route") === "build_planner",
+        undefined,
+        { timeout: DEFAULT_TIMEOUT_MS },
+      );
+      await assertPageHealthy(page, /Build Planner|Mod Builder/i);
+      await page.waitForFunction(
+        () => {
+          const text = document.querySelector("main")?.textContent ?? "";
+          return /Braton Prime/i.test(text) && /Serration/i.test(text) && /Split Chamber/i.test(text);
+        },
+        undefined,
+        { timeout: DEFAULT_TIMEOUT_MS },
+      );
+
+      return {
+        aliasesVerified: verifiedAliases.length,
+        sharedBuildHydrated: true,
+        shareCodePrefix: shareCode.slice(0, 3),
+      };
+    });
+
     await recordCheck("routing.hash_back_and_forward", async () => {
       await navigateDesktop(page, "Progression", "Goals");
       await assertPageHealthy(page, /Goals/i);
@@ -624,7 +842,6 @@ async function run() {
       return { backHash: "#/goals", forwardHash: "#/mastery" };
     });
 
-    // ── Lazy Bundle Phase 3 Assertion (Inventory -> Centered Codex Modal -> entity-details/v1) ──
     await recordCheck("lazy_bundle.entity_details", async () => {
       await navigateDesktop(page, "Arsenal", "Inventory");
       await assertPageHealthy(page, /Inventory/i);
@@ -653,14 +870,12 @@ async function run() {
         { timeout: 10_000 },
       );
 
-      // Verify clicking outside dimmed backdrop closes the Centered Codex Modal
       await page.mouse.click(12, 12);
       await codexDialog.waitFor({ state: "detached", timeout: 5_000 });
 
       return { detailUrl: new URL(detailRes.url()).pathname, status: detailRes.status(), backdropClosed: true };
     });
 
-    // ── Build Planner Web Worker Optimize + Cancel E2E ──────────────────────
     await recordCheck("build_planner.worker_optimize_and_cancel", async () => {
       await navigateDesktop(page, "Farm & Plan", "Build Planner");
       await assertPageHealthy(page, /Build Planner|Mod Builder/i);
@@ -691,7 +906,6 @@ async function run() {
       const emptyBefore = await page.locator("main").getByText(/Add Mod|Add Exilus/i).count();
 
       await optimizeBtn.click();
-      // Wait for optimization to finish (button returns to enabled "Optimize Build")
       await page.waitForFunction(
         () => {
           const cancelBtn = Array.from(document.querySelectorAll("button")).find((b) => b.textContent?.trim() === "Cancel Optimization");
@@ -708,7 +922,6 @@ async function run() {
         throw new Error(`Expected mod slots to be populated after Optimize Build (emptyBefore=${emptyBefore}, emptyAfter=${emptyAfter})`);
       }
 
-      // Change objective to Expected TTK, click Optimize Build, and cancel if still running
       const ttkBtn = page.getByRole("button", { name: "Expected TTK" });
       await ttkBtn.waitFor({ state: "visible", timeout: 5_000 });
       await ttkBtn.click();
@@ -720,7 +933,6 @@ async function run() {
         await cancelBtn.click().catch(() => {});
       }
 
-      // Verify clean idle state with Optimize Build re-enabled
       await page.waitForFunction(
         () => {
           const optBtn = Array.from(document.querySelectorAll("button")).find((b) => b.textContent?.trim() === "Optimize Build");
@@ -730,7 +942,6 @@ async function run() {
         { timeout: DEFAULT_TIMEOUT_MS },
       );
 
-      // Verify inline A/B Compare drawer opens cleanly after optimization
       const compareBtn = page.getByRole("button", { name: /Compare (vs Previous Build|A\/B)/i }).first();
       await compareBtn.waitFor({ state: "visible", timeout: 5_000 });
       await compareBtn.click();
@@ -743,7 +954,6 @@ async function run() {
       return { emptyBefore, emptyAfter, populatedSlots: emptyBefore - emptyAfter, sawCancel, compareOpened: true };
     });
 
-    // ── Light Theme Semantic Token Check ────────────────────────────────────
     await recordCheck("theme.light_mode_routes", async () => {
       await navigateDesktop(page, "System", "Settings");
       await assertPageHealthy(page, /Settings/i);
@@ -780,12 +990,10 @@ async function run() {
       };
     });
 
-    // ── Topbar Book-Icon Full-Screen Tenno's Handbook Knowledge Base ───────
     await recordCheck("topbar.handbook_knowledge_base", async () => {
       await navigateDesktop(page, "Progression", "Goals");
       await assertPageHealthy(page, /Goals/i);
 
-      // Click the dedicated Topbar book button
       const bookBtn = page.locator('button[aria-label="Open Tenno\'s Handbook"]');
       await bookBtn.waitFor({ state: "visible", timeout: 5_000 });
       await bookBtn.click();
@@ -793,7 +1001,6 @@ async function run() {
       await page.waitForFunction(() => window.location.hash === "#/handbook", undefined, { timeout: 5_000 });
       const metrics = await assertPageHealthy(page, /Quick Start|Tenno's Handbook|Myths/i);
 
-      // Search Myths & Obscure Mechanics ("2700" -> Armor 90% DR cap myth)
       const searchInput = page.locator('input[aria-label="Search Tenno\'s Handbook"]');
       await searchInput.waitFor({ state: "visible", timeout: 5_000 });
       await searchInput.fill("2700");
@@ -807,7 +1014,6 @@ async function run() {
         { timeout: 5_000 },
       );
 
-      // Click "Back to App" and verify return to previous page (#/goals)
       const backBtn = page.locator("button").filter({ hasText: /Back to App/i }).first();
       await backBtn.waitFor({ state: "visible", timeout: 5_000 });
       await backBtn.click();
@@ -818,9 +1024,9 @@ async function run() {
 
     await desktopCtx.close();
 
-    // ── Topbar Notification Bell Grouped Live Drawer Check ──────────────────
     await recordCheck("topbar.notification_bell_drawer", async () => {
       const bellCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      await stubExternalEndpoints(bellCtx);
       try {
         const now = Date.now();
         const isoNow = new Date(now).toISOString();
@@ -936,7 +1142,6 @@ async function run() {
           throw new Error(`Expected smart badge count in bell aria-label, got "${bellLabel}"`);
         }
 
-        // Open grouped live drawer
         await bellBtn.click();
         const popover = bellPage.locator("#world-events-popover");
         await popover.waitFor({ state: "visible", timeout: 5_000 });
@@ -949,7 +1154,6 @@ async function run() {
           throw new Error(`Missing Urgent / Baro / Daily reset content in tabbed bell popover: "${urgentText.slice(0, 250)}"`);
         }
 
-        // Verify no redundant per-item "Open in World State" buttons appear across any tab
         const assertSingleWorldStateLink = async (tabLabel) => {
           const perCardLinks = await popover.getByRole("button", { name: /^Open in World State$/i }).count();
           if (perCardLinks !== 0) {
@@ -962,7 +1166,6 @@ async function run() {
         };
         await assertSingleWorldStateLink("Urgent");
 
-        // Verify Alerts tab renders visible Gift of the Lotus node + reward (not hidden in title tooltip)
         await popover.getByRole("tab", { name: /Alerts/i }).click();
         await assertSingleWorldStateLink("Alerts");
         const alertsText = (await popover.textContent()) ?? "";
@@ -970,7 +1173,6 @@ async function run() {
           throw new Error(`Missing visible Alert details in Alerts tab: "${alertsText.slice(0, 250)}"`);
         }
 
-        // Verify Invasions tab renders visible Attacker vs Defender rewards
         await popover.getByRole("tab", { name: /Invasions/i }).click();
         await assertSingleWorldStateLink("Invasions");
         const invText = (await popover.textContent()) ?? "";
@@ -978,11 +1180,9 @@ async function run() {
           throw new Error(`Missing visible Invasion details in Invasions tab: "${invText.slice(0, 250)}"`);
         }
 
-        // Verify Nightwave tab also has no redundant per-act World State buttons
         await popover.getByRole("tab", { name: /Nightwave/i }).click();
         await assertSingleWorldStateLink("Nightwave");
 
-        // Return to Urgent tab and verify Done toggle
         await popover.getByRole("tab", { name: /Urgent/i }).click();
         const doneBtn = popover.getByRole("button", { name: /^Mark (?:invasion|alert) done:/i }).first();
         await doneBtn.click();
@@ -992,14 +1192,12 @@ async function run() {
           { timeout: 3_000 },
         );
 
-        // Verify Escape closes drawer and updates aria-expanded
         await bellPage.keyboard.press("Escape");
         await popover.waitFor({ state: "detached", timeout: 5_000 });
         if ((await bellBtn.getAttribute("aria-expanded")) !== "false") {
           throw new Error("Expected bell button aria-expanded=false after Escape");
         }
 
-        // Reopen and verify "Open World State" button navigates cleanly
         await bellBtn.click();
         await popover.waitFor({ state: "visible", timeout: 5_000 });
         await popover.getByRole("button", { name: /Open World State/i }).click();
@@ -1013,28 +1211,54 @@ async function run() {
       }
     });
 
-    // ── Mobile 390x844 Check ────────────────────────────────────────────────
-    const mobileCtx = await browser.newContext({ viewport: { width: 390, height: 844 } });
-    await stubWorldStateEndpoint(mobileCtx);
+    const mobileCtx = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      hasTouch: true,
+      isMobile: true,
+    });
+    await stubExternalEndpoints(mobileCtx);
     const mobilePage = await mobileCtx.newPage();
     mobilePage.setDefaultTimeout(DEFAULT_TIMEOUT_MS);
     attachNetworkAndErrorListeners(mobilePage, localOrigin);
 
-    await recordCheck("mobile.load_and_topbar", async () => {
+    await recordCheck("mobile.load_and_touch_bottom_tabs", async () => {
       await mobilePage.goto(baseUrl, { waitUntil: "domcontentloaded" });
       await mobilePage.waitForSelector(".wf-topbar", { timeout: DEFAULT_TIMEOUT_MS });
       await dismissOnboardingModalIfPresent(mobilePage);
       const bottomNav = mobilePage.locator('nav[aria-label="Mobile navigation"]');
       await bottomNav.waitFor({ state: "visible", timeout: 5_000 });
-      for (const tabLabel of ["Today", "Arsenal", "Farm", "Star Chart", "More"]) {
-        await bottomNav.getByRole("button", { name: new RegExp(`^${escapeRegExp(tabLabel)}$`, "i") }).waitFor({ state: "visible", timeout: 5_000 });
+
+      const tabTargets = [
+        { label: "Arsenal", routeKey: "inventory", heading: /^Inventory$/i },
+        { label: "Farm", routeKey: "requirements", heading: /Farming Planner/i },
+        { label: "Star Chart", routeKey: "starchart", heading: /Star Chart/i },
+        { label: "Today", routeKey: "dashboard", heading: /Dashboard|Orbiter|Today/i },
+      ];
+      for (const tab of tabTargets) {
+        const btn = bottomNav.getByRole("button", { name: new RegExp(`^${escapeRegExp(tab.label)}$`, "i") });
+        await btn.waitFor({ state: "visible", timeout: 5_000 });
+        await btn.tap();
+        await mobilePage.waitForFunction(
+          (routeKey) => document.querySelector("main")?.getAttribute("data-active-route") === routeKey,
+          tab.routeKey,
+          { timeout: DEFAULT_TIMEOUT_MS },
+        );
+        await assertPageHealthy(mobilePage, tab.heading);
       }
+
+      const moreBtn = bottomNav.getByRole("button", { name: /^More$/i });
+      await moreBtn.tap();
+      const moreSheet = mobilePage.locator('[role="dialog"][aria-labelledby="mobile-more-sheet-title"]');
+      await moreSheet.waitFor({ state: "visible", timeout: 5_000 });
+      await moreSheet.getByRole("button", { name: /Close navigation menu/i }).tap();
+      await moreSheet.waitFor({ state: "detached", timeout: 5_000 });
+
       const topbarRect = await mobilePage.locator(".wf-topbar").boundingBox();
       if (!topbarRect || topbarRect.height < 32 || topbarRect.width > 391) {
         throw new Error(`Unexpected mobile Topbar dimensions: ${JSON.stringify(topbarRect)}`);
       }
       const metrics = await assertPageHealthy(mobilePage, /Dashboard|Today/i);
-      return { topbarHeight: roundMs(topbarRect.height), bottomBarTabs: 5, overflowX: metrics.overflowX };
+      return { topbarHeight: roundMs(topbarRect.height), bottomBarTabsTapped: 5, overflowX: metrics.overflowX };
     });
 
     const mobileChecks = [
@@ -1051,8 +1275,7 @@ async function run() {
       });
     }
 
-    // Full 18-route Mobile Dark + Light 0px overflow and hygiene sweep
-    await recordCheck("mobile.full_18_route_dark_and_light_overflow", async () => {
+    await recordCheck("mobile.full_22_route_dark_and_light_overflow", async () => {
       const baseline = {
         consoleErrors: consoleErrors.length,
         pageErrors: pageErrors.length,
@@ -1062,7 +1285,7 @@ async function run() {
       const overflows = {};
       for (const theme of ["dark", "light"]) {
         await mobilePage.evaluate((t) => document.documentElement.classList.toggle("theme-light", t === "light"), theme);
-        for (const entry of fullRouteMatrix) {
+        for (const entry of FULL_ROUTE_MATRIX) {
           await mobilePage.evaluate((targetHash) => { window.location.hash = targetHash; }, entry.hash);
           await mobilePage.waitForFunction(
             ({ targetHash, routeKey }) => window.location.hash === targetHash
@@ -1092,14 +1315,174 @@ async function run() {
         }
       }
       await mobilePage.evaluate(() => document.documentElement.classList.remove("theme-light"));
-      return { checked: fullRouteMatrix.length * 2, maxOverflow: Math.max(...Object.values(overflows)), runtimeErrors: 0 };
+      const checkedCount = FULL_ROUTE_MATRIX.length * 2;
+      if (checkedCount !== 44) {
+        throw new Error(`Expected 44 Mobile route-theme cells (22 routes x 2 themes), got ${checkedCount}`);
+      }
+      return {
+        routes: FULL_ROUTE_MATRIX.length,
+        checked: checkedCount,
+        maxOverflow: Math.max(...Object.values(overflows)),
+        runtimeErrors: 0,
+      };
     });
 
     await mobileCtx.close();
 
-    // ── End-to-End Functional Assertions at 1920x1080 ───────────────────────
+    await recordCheck("qa.descendia_ws_desc_detail_4mod", async () => {
+      const descCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const freshDescendiaPayload = loadFreshDescendia4ModPayload();
+      await installExternalNetworkInterceptors(descCtx, {
+        localOrigin,
+        worldStatePayload: freshDescendiaPayload,
+      });
+      try {
+        const descPage = await descCtx.newPage();
+        descPage.setDefaultTimeout(DEFAULT_TIMEOUT_MS);
+        attachNetworkAndErrorListeners(descPage, localOrigin);
+
+        await descPage.goto(`${baseUrl}#/world-state?tab=descendia&floor=10`, { waitUntil: "domcontentloaded" });
+        await assertPageHealthy(descPage, /World State/i);
+
+        const revealBtn = descPage.getByRole("button", { name: /Reveal Descendia rotation/i });
+        await revealBtn.waitFor({ state: "visible", timeout: 10_000 });
+        await revealBtn.click();
+
+        await descPage.waitForFunction(
+          () => document.querySelectorAll("[data-descendia-floor]").length === 21,
+          undefined,
+          { timeout: DEFAULT_TIMEOUT_MS },
+        );
+
+        const floorCheck = await descPage.evaluate(() => {
+          const rows = Array.from(document.querySelectorAll("[data-descendia-floor]"));
+          const indices = rows.map((el) => Number(el.getAttribute("data-descendia-floor")));
+          const text7 = document.querySelector('[data-descendia-floor="7"]')?.textContent ?? "";
+          const text14 = document.querySelector('[data-descendia-floor="14"]')?.textContent ?? "";
+          const text21 = document.querySelector('[data-descendia-floor="21"]')?.textContent ?? "";
+          return { indices, text7, text14, text21 };
+        });
+
+        const expectedOrder = Array.from({ length: 21 }, (_, idx) => idx + 1);
+        if (JSON.stringify(floorCheck.indices) !== JSON.stringify(expectedOrder)) {
+          throw new Error(`Expected 21 ordered Infernum rows 1..21, got [${floorCheck.indices.join(",")}]`);
+        }
+        if (!/Marie Leroux/i.test(floorCheck.text7) || /\bWisp\b/.test(floorCheck.text7)) {
+          throw new Error(`Infernum 7 must display Marie Leroux without raw "Wisp", got: ${floorCheck.text7.slice(0, 180)}`);
+        }
+        if (!/Lyon Allard/i.test(floorCheck.text14) || /\bHarrow\b/.test(floorCheck.text14)) {
+          throw new Error(`Infernum 14 must display Lyon Allard without raw "Harrow", got: ${floorCheck.text14.slice(0, 180)}`);
+        }
+        if (!/Roathe/i.test(floorCheck.text21) || /\bDevil\b/.test(floorCheck.text21)) {
+          throw new Error(`Infernum 21 must display Roathe without raw "Devil", got: ${floorCheck.text21.slice(0, 180)}`);
+        }
+
+        const floor10Row = descPage.locator('[data-descendia-floor="10"]');
+        const floor10ExpandBtn = floor10Row.locator("button[aria-expanded]");
+        if ((await floor10ExpandBtn.getAttribute("aria-expanded")) !== "true") {
+          await floor10ExpandBtn.click();
+        }
+        await descPage.waitForFunction(
+          () => document.querySelectorAll('[data-descendia-floor="10"] [data-descendia-modifier-id]').length === 4,
+          undefined,
+          { timeout: 10_000 },
+        );
+
+        const modCheck = await descPage.evaluate(() => {
+          const items = Array.from(document.querySelectorAll('[data-descendia-floor="10"] [data-descendia-modifier-id]'));
+          return items.map((el) => ({
+            id: el.getAttribute("data-descendia-modifier-id") ?? "",
+            description: el.querySelector("p")?.textContent?.trim() ?? "",
+          }));
+        });
+        const uniqueModIds = new Set(modCheck.map((m) => m.id).filter(Boolean));
+        if (uniqueModIds.size !== 4) {
+          throw new Error(`Expected 4 distinct modifier IDs on Infernum 10, got ${JSON.stringify(modCheck)}`);
+        }
+        if (modCheck.some((m) => m.description.length < 15)) {
+          throw new Error(`Expected non-empty modifier effect descriptions on Infernum 10, got ${JSON.stringify(modCheck)}`);
+        }
+
+        const rewardLink = floor10Row.locator('a[href^="#search-detail"]').first();
+        await rewardLink.waitFor({ state: "visible", timeout: 10_000 });
+        await rewardLink.click();
+
+        const codexDialog = descPage.locator('[role="dialog"][aria-labelledby="search-detail-title"]');
+        await codexDialog.waitFor({ state: "visible", timeout: 10_000 });
+        await descPage.getByRole("button", { name: /Close catalog inspector/i }).click();
+        await codexDialog.waitFor({ state: "detached", timeout: 5_000 });
+
+        await descPage.waitForFunction(
+          () => document.querySelector('[data-descendia-floor="10"] button[aria-expanded]')?.getAttribute("aria-expanded") === "true"
+            && document.querySelectorAll('[data-descendia-floor="10"] [data-descendia-modifier-id]').length === 4,
+          undefined,
+          { timeout: 5_000 },
+        );
+
+        const spBtn = descPage.getByRole("button", { name: /Steel Path \(Lv 165–186\)/i });
+        await spBtn.click();
+        await descPage.waitForFunction(
+          () => document.querySelector('[data-descendia-difficulty="sp"]') !== null,
+          undefined,
+          { timeout: 5_000 },
+        );
+
+        const marieCheckpoint = descPage.getByRole("checkbox", { name: /Marie's Sanctuary · Floor 7/i });
+        await marieCheckpoint.click();
+        await descPage.waitForFunction(
+          () => {
+            const boxes = Array.from(document.querySelectorAll('[role="checkbox"]'));
+            const box = boxes.find((el) => /Marie's Sanctuary · Floor 7/i.test(el.textContent ?? ""));
+            return box?.getAttribute("aria-checked") === "true";
+          },
+          undefined,
+          { timeout: 5_000 },
+        );
+
+        const normalBtn = descPage.getByRole("button", { name: /Normal \(Lv 65–86\)/i });
+        await normalBtn.click();
+        await descPage.waitForFunction(
+          () => document.querySelector('[data-descendia-difficulty="normal"]') !== null,
+          undefined,
+          { timeout: 5_000 },
+        );
+        await spBtn.click();
+        await descPage.waitForFunction(
+          () => document.querySelector('[data-descendia-difficulty="sp"]') !== null,
+          undefined,
+          { timeout: 5_000 },
+        );
+
+        await descPage.reload({ waitUntil: "domcontentloaded" });
+        await descPage.waitForFunction(
+          () => document.querySelectorAll("[data-descendia-floor]").length === 21,
+          undefined,
+          { timeout: DEFAULT_TIMEOUT_MS },
+        );
+        await descPage.waitForFunction(
+          () => {
+            const root = document.querySelector('[data-descendia-difficulty="sp"]');
+            const boxes = Array.from(document.querySelectorAll('[role="checkbox"]'));
+            const box = boxes.find((el) => /Marie's Sanctuary · Floor 7/i.test(el.textContent ?? ""));
+            return Boolean(root) && box?.getAttribute("aria-checked") === "true";
+          },
+          undefined,
+          { timeout: 10_000 },
+        );
+
+        return {
+          floorsRendered: 21,
+          floor10ModifierIds: Array.from(uniqueModIds),
+          rewardRoundTripPreservedFloor10: true,
+          steelPathCheckpointPersistedAfterReload: true,
+        };
+      } finally {
+        await descCtx.close();
+      }
+    });
+
     const qaCtx = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
-    await stubWorldStateEndpoint(qaCtx);
+    await stubExternalEndpoints(qaCtx);
     const qaPage = await qaCtx.newPage();
     qaPage.setDefaultTimeout(DEFAULT_TIMEOUT_MS);
     attachNetworkAndErrorListeners(qaPage, localOrigin);
@@ -1136,12 +1519,10 @@ async function run() {
               undefined,
               { timeout: 10_000 },
             );
-            // Clicking dimmed backdrop dismisses the centered Codex modal
             await qaPage.mouse.click(12, 12);
             await codexDialog.waitFor({ state: "detached", timeout: 5_000 });
           }
         }
-        // Verify WEAPON INGREDIENT badge still renders on normal Inventory tab (not gated to Safe to Sell)
         await searchInput.fill("Boltor");
         await qaPage.waitForTimeout(250);
         const boltorRow = qaPage.locator('main [data-collection-scrollport] div.grid.items-center').filter({ has: qaPage.getByRole("button", { name: "Boltor", exact: true }) }).first();
@@ -1230,9 +1611,9 @@ async function run() {
         return { lavosDossierVerified: true, backdropClosed: true };
       });
 
-      await recordCheck("qa.desktop_1080p_full_18_route_overflow", async () => {
+      await recordCheck("qa.desktop_1080p_full_22_route_overflow", async () => {
         const overflows = {};
-        for (const entry of fullRouteMatrix) {
+        for (const entry of FULL_ROUTE_MATRIX) {
           await qaPage.evaluate((targetHash) => { window.location.hash = targetHash; }, entry.hash);
           await qaPage.waitForFunction(
             ({ targetHash, routeKey }) => window.location.hash === targetHash
@@ -1243,11 +1624,13 @@ async function run() {
           const metrics = await assertPageHealthy(qaPage, entry.heading);
           overflows[entry.hash] = metrics.overflowX;
         }
-        return { viewport: "1920x1080", checked: fullRouteMatrix.length, maxOverflow: Math.max(...Object.values(overflows)) };
+        if (FULL_ROUTE_MATRIX.length !== 22) {
+          throw new Error(`Expected 22 canonical routes at 1920x1080, got ${FULL_ROUTE_MATRIX.length}`);
+        }
+        return { viewport: "1920x1080", checked: FULL_ROUTE_MATRIX.length, maxOverflow: Math.max(...Object.values(overflows)) };
       });
 
       await recordCheck("qa.star_chart_canvas_and_realms", async () => {
-        // Reveal spoiler-gated realms (Duviri, Tau, Höllvania) for realm-switching verification
         await qaPage.evaluate(() => {
           window.localStorage.setItem(
             "tnh.farmingPlanner.preferences.v1",
@@ -1265,8 +1648,6 @@ async function run() {
           throw new Error("Expected Tau, Proxima, Duviri, and Normal/Steel Path controls on Star Chart canvas");
         }
 
-        // 1. Zoom into 8 key Origin System bodies and prove zero clipped titles, zero overlapping labels,
-        //    and live DE Junction tasks/rewards on Saturn Junction (Jupiter)
         const inspectedPlanets = {};
         for (const planetName of ["Earth", "Venus", "Mars", "Deimos", "Jupiter", "Saturn", "Void", "Pluto"]) {
           await qaPage.locator(`main svg [aria-label="Select ${planetName}"]`).first().dispatchEvent("click");
@@ -1336,7 +1717,6 @@ async function run() {
           await qaPage.waitForTimeout(350);
         }
 
-        // 2. Proxima realm renders Railjack Proxima map + Earth Proxima nodes
         await qaPage.locator('button[title="Open Railjack / Proxima map"]').click();
         await qaPage.waitForFunction(
           () => /Earth Proxima/i.test(document.querySelector("main")?.textContent ?? "")
@@ -1347,7 +1727,6 @@ async function run() {
         await qaPage.getByRole("button", { name: /Back to Star Chart/i }).first().click();
         await qaPage.locator('button[title="Open Duviri map"]').waitFor({ state: "visible", timeout: 5_000 });
 
-        // 3. Duviri realm renders Duviri experiences
         await qaPage.locator('button[title="Open Duviri map"]').click();
         await qaPage.waitForFunction(
           () => /The Circuit/i.test(document.querySelector("main")?.textContent ?? "")
@@ -1358,7 +1737,6 @@ async function run() {
         await qaPage.getByRole("button", { name: /Back to Star Chart/i }).first().click();
         await qaPage.locator('button[title="Open the Tau System map"]').waitFor({ state: "visible", timeout: 5_000 });
 
-        // 4. Tau realm renders Fornax & Perita
         await qaPage.locator('button[title="Open the Tau System map"]').click();
         await qaPage.waitForFunction(
           () => /Fornax/i.test(document.querySelector("main")?.textContent ?? "")
@@ -1369,7 +1747,6 @@ async function run() {
         await qaPage.getByRole("button", { name: /Back to Star Chart/i }).first().click();
         await qaPage.getByRole("button", { name: /^List$/i }).first().waitFor({ state: "visible", timeout: 5_000 });
 
-        // 5. List view exposes 1999 Höllvania nodes, zero (Caches)/(Extra) duplicates, and supports mission-type search ("Spy")
         await qaPage.getByRole("button", { name: /^List$/i }).first().click();
         await qaPage.waitForFunction(
           () => /Höllvania/i.test(document.querySelector("main")?.textContent ?? ""),
@@ -1405,10 +1782,102 @@ async function run() {
         return { inspectedPlanets, saturnJunctionOnJupiter: true, proxima: true, duviri: true, tau: true, hollvaniaList: true, spyCount: spyCheck.spyCount };
       });
 
+      await recordCheck("qa.star_chart_fornax_inspector_and_labels", async () => {
+        await qaPage.evaluate(() => {
+          window.localStorage.setItem(
+            "tnh.farmingPlanner.preferences.v1",
+            JSON.stringify({ spoilerProtection: false, accessibilityMode: "prioritize-accessible" }),
+          );
+        });
+        await qaPage.goto(`${baseUrl}#/star-chart`, { waitUntil: "domcontentloaded" });
+        await assertPageHealthy(qaPage, /Star Chart/i);
+
+        const tauBtn = qaPage.locator('button[title="Open the Tau System map"]');
+        await tauBtn.waitFor({ state: "visible", timeout: 10_000 });
+        await tauBtn.click();
+
+        const fornaxPlanet = qaPage.locator('main svg [aria-label="Select Fornax"]').first();
+        await fornaxPlanet.waitFor({ state: "visible", timeout: 10_000 });
+        await fornaxPlanet.dispatchEvent("click");
+
+        await qaPage.waitForFunction(
+          () => document.querySelectorAll('.wf-starchart-label[data-label-kind="node"][data-planet-id="region:tau_fornax"]').length >= 4,
+          undefined,
+          { timeout: 10_000 },
+        );
+        await qaPage.waitForTimeout(450);
+
+        const survivalNode = qaPage.locator('main svg [aria-label*="Survival on Fornax"]').first();
+        await survivalNode.waitFor({ state: "visible", timeout: 10_000 });
+        await survivalNode.dispatchEvent("click");
+
+        await qaPage.waitForFunction(
+          () => {
+            const buttons = Array.from(document.querySelectorAll("main button"));
+            return buttons.some((b) => /^All\s*\(\d+\)$/.test((b.textContent ?? "").trim()));
+          },
+          undefined,
+          { timeout: 10_000 },
+        );
+
+        const fornaxMetrics = await qaPage.evaluate(() => {
+          const mapRoot = document.querySelector("main svg")?.parentElement?.parentElement;
+          const mapBox = mapRoot?.getBoundingClientRect() ?? null;
+
+          const labels = Array.from(
+            document.querySelectorAll('.wf-starchart-label[data-label-kind="node"][data-planet-id="region:tau_fornax"]'),
+          )
+            .filter((el) => parseFloat(getComputedStyle(el).opacity || "0") > 0.3)
+            .map((el) => el.textContent?.trim() ?? "")
+            .filter(Boolean);
+
+          const allBtn = Array.from(document.querySelectorAll("main button")).find((b) =>
+            /^All\s*\(\d+\)$/.test((b.textContent ?? "").trim()),
+          );
+          const countMatch = (allBtn?.textContent ?? "").trim().match(/\((\d+)\)/);
+          const allTabCount = countMatch ? Number(countMatch[1]) : 0;
+
+          const inspectorCard = allBtn?.closest("div.pointer-events-auto") ?? null;
+          const inspectorBox = inspectorCard?.getBoundingClientRect() ?? null;
+
+          return {
+            labelCount: labels.length,
+            labels,
+            allTabCount,
+            mapBox: mapBox ? { y: mapBox.y, height: mapBox.height } : null,
+            inspectorBox: inspectorBox ? { y: inspectorBox.y, height: inspectorBox.height } : null,
+          };
+        });
+
+        if (fornaxMetrics.labelCount === 0) {
+          throw new Error("Expected Fornax .wf-starchart-label node labels to render on canvas");
+        }
+        if (fornaxMetrics.allTabCount <= 0) {
+          throw new Error(`Expected Fornax inspector All tab count > 0, got ${fornaxMetrics.allTabCount}`);
+        }
+        if (!fornaxMetrics.mapBox || !fornaxMetrics.inspectorBox) {
+          throw new Error(`Could not measure Star Chart map/inspector bounding boxes: ${JSON.stringify(fornaxMetrics)}`);
+        }
+        const inspectorBottom = fornaxMetrics.inspectorBox.y + fornaxMetrics.inspectorBox.height;
+        const mapBottom = fornaxMetrics.mapBox.y + fornaxMetrics.mapBox.height;
+        if (inspectorBottom > mapBottom + 4) {
+          throw new Error(
+            `Fornax inspector card overflows Star Chart map container: inspectorBottom=${Math.round(inspectorBottom)}px > mapBottom+4=${Math.round(mapBottom + 4)}px`,
+          );
+        }
+
+        return {
+          fornaxLabelCount: fornaxMetrics.labelCount,
+          allTabCount: fornaxMetrics.allTabCount,
+          inspectorFitsMapContainer: true,
+        };
+      });
+
       await recordCheck("qa.arsenal_route_switch_latency", async () => {
         const results = {};
         for (const route of ["inventory", "mods", "arcanes"]) {
           const perfCtx = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
+          await stubExternalEndpoints(perfCtx);
           const perfPage = await perfCtx.newPage();
           try {
             await perfPage.addInitScript(() => {
@@ -1509,7 +1978,6 @@ async function run() {
       await qaCtx.close();
     }
 
-    // ── Runtime Hygiene Assertions ──────────────────────────────────────────
     await recordCheck("hygiene.no_lean_bundle_and_no_errors", async () => {
       if (forbiddenLeanRequests.length > 0) {
         throw new Error(`Forbidden warframe-items-all-lean request(s): ${forbiddenLeanRequests.join(", ")}`);

@@ -76,12 +76,12 @@ function parsePercentStatSegment(segment: string, scale = 1): Partial<ModEffect>
     const value = (parseFloat(m[1]) / 100) * scale;
     const rest = m[2].toLowerCase().trim();
     if (rest.includes("reload speed")) return { reloadSpeedBonus: value };
-    if (rest.includes("critical chance")) return { critChanceBonus: value };
-    if (rest.includes("critical damage") || rest.includes("critical multiplier")) return { critMultBonus: value };
-    if (rest.includes("weak point damage")) return { weakPointDamageBonus: value };
     if (rest.includes("weak point critical chance")) return { weakPointCritChanceBonus: value };
+    if (rest.includes("weak point damage")) return { weakPointDamageBonus: value };
+    if (/critical (?:hit )?chance/.test(rest)) return { critChanceBonus: value };
+    if (/critical (?:hit )?(?:damage|multiplier)/.test(rest)) return { critMultBonus: value };
     if (rest.includes("headshot multiplier")) return { headshotMultiplierBonus: value };
-    if (rest.includes("damage") && !rest.includes("headshot")) return { damageBonus: value };
+    if (rest.includes("damage") && !rest.includes("headshot") && !rest.includes("critical") && !rest.includes("weak point")) return { damageBonus: value };
     if (rest.includes("status chance")) return { statusChanceBonus: value };
     if (rest.includes("multishot")) return { multishotBonus: value };
     if (rest.includes("fire rate")) return { fireRateBonus: value };
@@ -157,12 +157,23 @@ function escapeRegExp(value: string): string {
     return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+function isConditionalArcaneStatLine(clean: string): boolean {
+    if (/^(On |While |Gain |If |Enemies|Kill|When|Deals|Consume |(Non-)?Weak Point hits\b)/i.test(clean)) {
+        return true;
+    }
+    const colonIdx = clean.indexOf(":");
+    if (colonIdx > 0 && !/[+-]\d/.test(clean.slice(0, colonIdx))) {
+        return true;
+    }
+    return false;
+}
+
 function buildArcaneDisplayParts(rawStats: string[]) {
     const cleaned = dedupeDisplaySegments(rawStats.map(s => stripColorTags(s).replace(/\\n/g, " ").trim()));
     const baseLines: string[] = [];
     const procLines: string[] = [];
     for (const line of cleaned) {
-        if (/^(On |While |Gain |If |Enemies|Kill|When|Deals)/i.test(line)) procLines.push(line);
+        if (isConditionalArcaneStatLine(line)) procLines.push(line);
         else baseLines.push(line);
     }
     const normalizedProcLines = dedupeDisplaySegments(
@@ -303,7 +314,7 @@ function parseArcaneStats(levelStats: Array<{ stats: string[] }>): {
         const effect: Partial<ModEffect> = {};
         for (const s of (ls.stats ?? [])) {
             const clean = stripColorTags(s).replace(/\\n/g, " ").trim();
-            if (/^(On |While |Gain |If |Enemies|Kill|When|Deals)/i.test(clean)) continue;
+            if (isConditionalArcaneStatLine(clean)) continue;
             const parsed = parsePermanentEffect(s);
             for (const [k, v] of Object.entries(parsed) as [keyof ModEffect, number][]) {
                 (effect[k] as number) = ((effect[k] as number) ?? 0) + v;
@@ -317,13 +328,13 @@ function parseArcaneStats(levelStats: Array<{ stats: string[] }>): {
         const permanent: Partial<ModEffect> = {};
         for (const s of (ls.stats ?? [])) {
             const clean = stripColorTags(s).replace(/\\n/g, " ").trim();
-            if (/^(On |While |Gain |If |Enemies|Kill|When|Deals)/i.test(clean)) continue;
+            if (isConditionalArcaneStatLine(clean)) continue;
             addEffect(permanent, parsePermanentEffect(s));
         }
         for (const s of (ls.stats ?? [])) {
             for (const line of explodeArcaneLines(s)) {
                 const clean = stripColorTags(line).replace(/\\n/g, " ").trim();
-                if (/^(On |While |Gain |If |Enemies|Kill|When|Deals)/i.test(clean)) {
+                if (isConditionalArcaneStatLine(clean)) {
                     addEffect(effect, sanitizeConditionalEffect(parseArcaneConditionalEffect(line), permanent));
                 } else {
                     addEffect(effect, parsePermanentEffect(line));
@@ -410,12 +421,12 @@ function getArcaneEligibility(item: Record<string, unknown>): {
     const name = String(item.name ?? "");
     const type = String(item.type ?? "");
 
+    if (type === "Shotgun Arcane" || name.startsWith("Shotgun ")) return { weaponType: "Primary", compatibleModCompats: ["Shotgun"] };
+    if (type === "Bow Arcane" || name.startsWith("Longbow ")) return { weaponType: "Primary", compatibleModCompats: ["Bow"] };
+    if (type === "Kitgun Arcane") return { weaponType: "Secondary", requiresKitgun: true };
     if (type === "Primary Arcane") return { weaponType: "Primary" };
     if (type === "Secondary Arcane") return { weaponType: "Secondary" };
     if (type === "Melee Arcane") return { weaponType: "Melee" };
-    if (type === "Bow Arcane") return { weaponType: "Primary", compatibleModCompats: ["Bow"] };
-    if (type === "Shotgun Arcane") return { weaponType: "Primary", compatibleModCompats: ["Shotgun"] };
-    if (type === "Kitgun Arcane") return { weaponType: "Secondary", requiresKitgun: true };
 
     if (name.startsWith("Primary ")) return { weaponType: "Primary" };
     if (name.startsWith("Secondary ")) return { weaponType: "Secondary" };

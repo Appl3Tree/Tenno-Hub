@@ -1,0 +1,555 @@
+[
+  {
+    "id": "API-WS-DESCENDIA",
+    "sourceName": "warframestat_worldstate",
+    "path": "$.descendia.{id,activation,expiry,seed,challenges[]}",
+    "typeVariants": "object | null",
+    "nullable": true,
+    "meaning": "Weekly 21-Infernum Descendia rotation in Dark Refractory including floor index, mission typeKey, challengeKey, arena level, specs, auras, and Protoframe/boss VIP tokens.",
+    "authority": "Digital Extremes worldState.php Descents[0] via WFCD Descendia parser",
+    "disposition": "integrated",
+    "consumers": [
+      "src/domain/worldState/descendiaData.ts",
+      "src/pages/worldState/WorldStateDescendiaSection.tsx",
+      "src/pages/WorldState.tsx"
+    ],
+    "privacyScope": "public_game_data",
+    "verification": "independently_verified",
+    "plannedUpgrade": "Normalize into typed DescendiaRotation with curated Penance/Blessing/VIP localization, full un-sliced modifier list, checkpoints 7/14/21, reward links, and Normal/Steel Path progress across World State, Dashboard, and Reset Tracker.",
+    "testId": "WS-DESC-DETAIL-10TH-INFERNUM-4MOD"
+  },
+  {
+    "id": "API-WS-CONCLAVE",
+    "sourceName": "warframestat_worldstate",
+    "path": "$.conclaveChallenges[].{id,title,description,mode,category,expiry,standing}",
+    "typeVariants": "array<object>",
+    "nullable": false,
+    "meaning": "Active daily and weekly Conclave PvP challenges with mode, standing reward, and expiry.",
+    "authority": "Digital Extremes worldState.php PVPChallengeInstances",
+    "disposition": "integrated",
+    "consumers": [
+      "src/lib/worldStateCache.ts",
+      "src/pages/WorldState.tsx"
+    ],
+    "privacyScope": "public_game_data",
+    "verification": "independently_verified",
+    "plannedUpgrade": "Remove silent .slice(0, 4) cap in WorldState.tsx:1230 so advertised count matches reachable challenges with Daily/Weekly grouping and mode/expiry chips.",
+    "testId": "QA-WORLD-STATE-FEEDS"
+  },
+  {
+    "id": "API-WS-FLASH-SALES",
+    "sourceName": "warframestat_worldstate",
+    "path": "$.flashSales[].{id,item,uniqueName,discount,premiumOverride,regularOverride,isFeatured,isPopular,expiry}",
+    "typeVariants": "array<object>",
+    "nullable": false,
+    "meaning": "Active in-game Market featured and discounted offers with Platinum/Credit overrides and item Lotus paths.",
+    "authority": "Digital Extremes worldState.php FlashSales",
+    "disposition": "integrated",
+    "consumers": [
+      "src/lib/worldStateCache.ts",
+      "src/pages/WorldState.tsx"
+    ],
+    "privacyScope": "public_game_data",
+    "verification": "independently_verified",
+    "plannedUpgrade": "Provide expandable full list beyond .slice(0, 6), display premiumOverride/regularOverride/discount accurately, and link uniqueName to owned status and Codex Dossier.",
+    "testId": "QA-WORLD-STATE-FEEDS"
+  },
+  {
+    "id": "API-WS-DAILY-DEALS",
+    "sourceName": "warframestat_worldstate",
+    "path": "$.dailyDeals[].{id,item,uniqueName,originalPrice,salePrice,total,sold,discount,expiry}",
+    "typeVariants": "array<object>",
+    "nullable": false,
+    "meaning": "Darvo's daily discounted Platinum deals with remaining stock and original vs sale price.",
+    "authority": "Digital Extremes worldState.php DailyDeals",
+    "disposition": "integrated",
+    "consumers": [
+      "src/lib/worldStateCache.ts",
+      "src/pages/WorldState.tsx"
+    ],
+    "privacyScope": "public_game_data",
+    "verification": "independently_verified",
+    "plannedUpgrade": "Render all simultaneous currentDeals entries instead of currentDeals[0] only, show strikethrough originalPrice, and surface Owned/Mastered/Goal badges via uniqueName.",
+    "testId": "QA-WORLD-STATE-FEEDS"
+  },
+  {
+    "id": "API-WS-STEEL-PATH",
+    "sourceName": "warframestat_worldstate",
+    "path": "$.steelPath.{currentReward,activation,expiry,remaining,rotation[],evergreens[]}",
+    "typeVariants": "object | null",
+    "nullable": true,
+    "meaning": "Weekly Teshin Steel Path Honors rotating special item (8-week cycle including Umbra Forma Blueprint) and evergreen stock.",
+    "authority": "WFCD WorldState steelPath rotation model + Warframe Wiki Steel Path Honors",
+    "disposition": "integrated",
+    "consumers": [
+      "src/lib/worldStateCache.ts",
+      "src/pages/WorldState.tsx",
+      "src/pages/dashboard/LiveActivitiesCard.tsx"
+    ],
+    "privacyScope": "public_game_data",
+    "verification": "independently_verified",
+    "plannedUpgrade": "Surface steelPath.rotation (8-week forecast with exact return dates) and steelPath.evergreens alongside currentReward in World State.",
+    "testId": "QA-ADD-SP-CALENDAR"
+  },
+  {
+    "id": "API-WS-VOID-TRADERS",
+    "sourceName": "warframestat_worldstate",
+    "path": "$.voidTraders[] & $.voidTrader.schedule[]",
+    "typeVariants": "array<object>",
+    "nullable": false,
+    "meaning": "Baro Ki'Teer active/upcoming relay visits (including simultaneous TennoCon Relay) and future schedule.",
+    "authority": "Digital Extremes worldState.php VoidTraders",
+    "disposition": "integrated",
+    "consumers": [
+      "src/lib/worldStateCache.ts",
+      "src/pages/WorldState.tsx",
+      "src/app/layout/liveBellSummary.ts"
+    ],
+    "privacyScope": "public_game_data",
+    "verification": "independently_verified",
+    "plannedUpgrade": "Render all simultaneous voidTraders entries (e.g., TennoCon + biweekly relay) and allow expanding voidTrader.schedule past .slice(0, 3).",
+    "testId": "QA-WORLD-STATE-FEEDS"
+  },
+  {
+    "id": "API-WS-CALENDAR",
+    "sourceName": "warframestat_worldstate",
+    "path": "$.calendar.{season,yearIteration,activation,expiry,days[].events[]}",
+    "typeVariants": "object | null",
+    "nullable": true,
+    "meaning": "1999 Hollvania seasonal calendar tasks, overrides, rewards, birthdays, and year iteration counter.",
+    "authority": "Digital Extremes worldState.php KnownCalendarSeasons",
+    "disposition": "integrated",
+    "consumers": [
+      "src/lib/worldStateCache.ts",
+      "src/pages/WorldState.tsx"
+    ],
+    "privacyScope": "public_game_data",
+    "verification": "independently_verified",
+    "plannedUpgrade": "Display yearIteration and event extras in CalendarModal and scope local completion keys by season + yearIteration + date to prevent cross-reset collisions.",
+    "testId": "QA-WORLD-STATE-FEEDS"
+  },
+  {
+    "id": "API-WS-ARCHIMEDEAS",
+    "sourceName": "warframestat_worldstate",
+    "path": "$.archimedeas[].{id,tag,type,expiry,personalModifiers[],variants[].{missionType,node,deviation,risks[]}}",
+    "typeVariants": "array<object>",
+    "nullable": false,
+    "meaning": "Weekly Deep Archimedea and Temporal Archimedea 3-mission gauntlets with deviations, risk variables, and personal modifiers.",
+    "authority": "Digital Extremes worldState.php ConquestMissions",
+    "disposition": "integrated",
+    "consumers": [
+      "src/lib/worldStateCache.ts",
+      "src/pages/WorldState.tsx",
+      "src/components/resetTracker/resetTrackerWorldStateHints.tsx"
+    ],
+    "privacyScope": "public_game_data",
+    "verification": "independently_verified",
+    "plannedUpgrade": "Include per-mission variants[].risks in WorldState.tsx modifier count and wire occurrence-scoped weekly completion toggles synced with Reset Tracker.",
+    "testId": "QA-WORLD-STATE-FEEDS"
+  },
+  {
+    "id": "API-WS-QTCC",
+    "sourceName": "warframestat_worldstate",
+    "path": "$.questToConquerCancer.{count,goal}",
+    "typeVariants": "object | undefined",
+    "nullable": true,
+    "meaning": "Seasonal October Quest to Conquer Cancer charity milestone progress counter.",
+    "authority": "WFCD WorldState questToConquerCancer property",
+    "disposition": "integrated",
+    "consumers": [
+      "src/lib/worldStateCache.ts",
+      "src/pages/WorldState.tsx"
+    ],
+    "privacyScope": "public_game_data",
+    "verification": "independently_verified",
+    "plannedUpgrade": "Normalize optional questToConquerCancer in worldStateCache.ts and display a compact charity progress card when active while suppressing cleanly when absent.",
+    "testId": "QA-WORLD-STATE-FEEDS"
+  },
+  {
+    "id": "API-WS-DARK-SECTORS",
+    "sourceName": "warframestat_worldstate",
+    "path": "$.darkSectors[]",
+    "typeVariants": "array<object>",
+    "nullable": false,
+    "meaning": "Legacy Solar Rail Dark Sector alliance conflict records (armistice/retired in modern Warframe).",
+    "authority": "Digital Extremes worldState.php BadlandNodes",
+    "disposition": "intentionally_excluded",
+    "consumers": [
+      "src/lib/worldStateCache.ts"
+    ],
+    "privacyScope": "public_game_data",
+    "verification": "independently_verified",
+    "plannedUpgrade": null,
+    "testId": "QA-WORLD-STATE-FEEDS"
+  },
+  {
+    "id": "API-WS-NIGHTWAVE-POOL",
+    "sourceName": "warframestat_worldstate",
+    "path": "$.nightwave.possibleChallenges[]",
+    "typeVariants": "array<object>",
+    "nullable": false,
+    "meaning": "Season pool of possible Nightwave Acts distinct from currently active weekly/daily challenges.",
+    "authority": "Digital Extremes worldState.php SeasonInfo",
+    "disposition": "integrated",
+    "consumers": [
+      "src/lib/worldStateCache.ts",
+      "src/pages/WorldState.tsx",
+      "src/pages/worldState/NightwaveChallengeOptimizer.tsx"
+    ],
+    "privacyScope": "public_game_data",
+    "verification": "independently_verified",
+    "plannedUpgrade": "Expose as an optional collapsed Season Act Pool reference inside Nightwave and Nightwave Planner clearly separated from activeChallenges.",
+    "testId": "QA-ADD-NIGHTWAVE-PLANNER"
+  },
+  {
+    "id": "API-WS-FISSURES",
+    "sourceName": "warframestat_worldstate",
+    "path": "$.fissures[].{id,node,missionType,enemy,tier,tierNum,isStorm,isHard,expiry}",
+    "typeVariants": "array<object>",
+    "nullable": false,
+    "meaning": "Active Normal, Steel Path, Void Storm, and Omnia Void Fissure missions.",
+    "authority": "Digital Extremes worldState.php ActiveMissions & VoidStorms",
+    "disposition": "integrated",
+    "consumers": [
+      "src/lib/worldStateCache.ts",
+      "src/pages/WorldState.tsx",
+      "src/pages/Relics.tsx",
+      "src/pages/relics/RelicFarming.tsx",
+      "src/domain/logic/liveOpportunities.ts"
+    ],
+    "privacyScope": "public_game_data",
+    "verification": "independently_verified",
+    "plannedUpgrade": "Fix Omnia era eligibility in Relics.tsx and RelicFarming.tsx so Requiem relics are never matched to Omnia fissures.",
+    "testId": "QA-RELIC-PLANNER-OMNIA"
+  },
+  {
+    "id": "API-ACC-MISSIONS-TIER",
+    "sourceName": "warframe_account_profile",
+    "path": "$.Results[].Missions[].Tier",
+    "typeVariants": "number | undefined",
+    "nullable": true,
+    "meaning": "Per-node mission tier flag where Tier >= 1 indicates Steel Path completion (implying Normal completion).",
+    "authority": "Digital Extremes getProfileViewingData.php Missions[].Tier",
+    "disposition": "integrated",
+    "consumers": [
+      "src/utils/profileImport.ts",
+      "src/domain/account/profileObservations.ts",
+      "src/pages/AccountProfile.tsx"
+    ],
+    "privacyScope": "local_player_state",
+    "verification": "independently_verified",
+    "plannedUpgrade": "Reconcile docs/account-api-functional-coverage.md (which wrongly labels Missions[].Tier as Metadata only) with profileImport.ts:473,663.",
+    "testId": "QA-IMPORTS-ROUNDTRIP"
+  },
+  {
+    "id": "API-ACC-LONGGUNS-POLARITY",
+    "sourceName": "warframe_account_profile",
+    "path": "$.Results[].LoadOutInventory.LongGuns[].Polarity[].{Slot,Value}",
+    "typeVariants": "array<{Slot:number,Value:string}> | undefined",
+    "nullable": true,
+    "meaning": "Per-slot custom polarity symbols on equipped weapons/suits in the public profile snapshot.",
+    "authority": "Digital Extremes getProfileViewingData.php LoadOutInventory",
+    "disposition": "integrated",
+    "consumers": [
+      "src/domain/account/equippedObservations.ts",
+      "src/pages/AccountProfile.tsx",
+      "src/pages/tools/modBuilderEncounterSection.tsx"
+    ],
+    "privacyScope": "local_player_state",
+    "verification": "independently_verified",
+    "plannedUpgrade": "Wire EquippedObservation.slotPolarities into AccountProfile Preset Equipment chips and ModBuilder 'Apply Imported Polarities' action.",
+    "testId": "QA-BUILD-PLANNER-OPTIMIZE"
+  },
+  {
+    "id": "API-ACC-DAILY-KAHL",
+    "sourceName": "warframe_account_profile",
+    "path": "$.Results[].DailyAffiliationKahl",
+    "typeVariants": "number | undefined",
+    "nullable": true,
+    "meaning": "Account field for Kahl's Garrison (which uses weekly Break Narmer Stock rather than an MR-scaled daily standing cap).",
+    "authority": "Digital Extremes getProfileViewingData.php + Warframe Wiki Syndicate",
+    "disposition": "integrated",
+    "consumers": [
+      "src/domain/account/profileObservations.ts",
+      "src/domain/account/dailyAllowances.ts",
+      "src/pages/AccountProfile.tsx"
+    ],
+    "privacyScope": "local_player_state",
+    "verification": "independently_verified",
+    "plannedUpgrade": "Remove erroneous 16,000 + 500 * MR cap in dailyAllowances.ts:15,43 and label Kahl's Garrison accurately as weekly Stock progression.",
+    "testId": "QA-ACCOUNT-PROFILE-TABS"
+  },
+  {
+    "id": "API-ACC-DAILY-LIBRARY",
+    "sourceName": "warframe_account_profile",
+    "path": "$.Results[].DailyAffiliationLibrary",
+    "typeVariants": "number | undefined",
+    "nullable": true,
+    "meaning": "Remaining Cephalon Simaris daily synthesis/scan standing allowance (cap 16,000 + 500 x MR).",
+    "authority": "Digital Extremes getProfileViewingData.php + Warframe Wiki Cephalon Simaris",
+    "disposition": "integrated",
+    "consumers": [
+      "src/domain/account/profileObservations.ts",
+      "src/domain/account/dailyAllowances.ts",
+      "src/pages/AccountProfile.tsx"
+    ],
+    "privacyScope": "local_player_state",
+    "verification": "independently_verified",
+    "plannedUpgrade": "Add DailyAffiliationLibrary to dailyAllowances.ts with verified 16,000 + 500 * MR cap for AccountProfile and DailyAllowanceSummary.",
+    "testId": "QA-ACCOUNT-PROFILE-TABS"
+  },
+  {
+    "id": "API-ACC-DAILY-PVP",
+    "sourceName": "warframe_account_profile",
+    "path": "$.Results[].DailyAffiliationPvp",
+    "typeVariants": "number | undefined",
+    "nullable": true,
+    "meaning": "Remaining Conclave daily standing allowance (cap 16,000 + 500 x MR).",
+    "authority": "Digital Extremes getProfileViewingData.php + Warframe Wiki Conclave",
+    "disposition": "integrated",
+    "consumers": [
+      "src/domain/account/profileObservations.ts",
+      "src/domain/account/dailyAllowances.ts",
+      "src/pages/AccountProfile.tsx"
+    ],
+    "privacyScope": "local_player_state",
+    "verification": "independently_verified",
+    "plannedUpgrade": "Add DailyAffiliationPvp to dailyAllowances.ts with verified 16,000 + 500 * MR cap.",
+    "testId": "QA-ACCOUNT-PROFILE-TABS"
+  },
+  {
+    "id": "API-ACC-DAILY-NECRALOID",
+    "sourceName": "warframe_account_profile",
+    "path": "$.Results[].DailyAffiliationNecraloid",
+    "typeVariants": "number | undefined",
+    "nullable": true,
+    "meaning": "Remaining Necraloid syndicate daily standing allowance (cap 16,000 + 500 x MR).",
+    "authority": "Digital Extremes getProfileViewingData.php",
+    "disposition": "integrated",
+    "consumers": [
+      "src/domain/account/profileObservations.ts",
+      "src/domain/account/dailyAllowances.ts",
+      "src/pages/AccountProfile.tsx"
+    ],
+    "privacyScope": "local_player_state",
+    "verification": "independently_verified",
+    "plannedUpgrade": "Update reportAccountFunctionalCoverage.mjs so docs match code integration in dailyAllowances.ts:11.",
+    "testId": "QA-ACCOUNT-PROFILE-TABS"
+  },
+  {
+    "id": "API-ACC-FOCUS-LENS",
+    "sourceName": "warframe_account_profile",
+    "path": "$.Results[].LoadOutInventory.{LongGuns,Pistols,Melee,Suits}[].FocusLens",
+    "typeVariants": "string | undefined",
+    "nullable": true,
+    "meaning": "Installed Focus Lens Lotus path indicating Focus School and conversion tier (Basic/Greater/Eidolon/Lua).",
+    "authority": "Digital Extremes getProfileViewingData.php + Public Export Upgrades",
+    "disposition": "integrated",
+    "consumers": [
+      "src/domain/account/equippedObservations.ts",
+      "src/pages/AccountProfile.tsx"
+    ],
+    "privacyScope": "local_player_state",
+    "verification": "independently_verified",
+    "plannedUpgrade": "Resolve FocusLens Lotus paths to friendly School + Tier + affinity conversion % on AccountProfile Preset Equipment cards.",
+    "testId": "QA-ACCOUNT-PROFILE-TABS"
+  },
+  {
+    "id": "API-ACC-POLARIZED",
+    "sourceName": "warframe_account_profile",
+    "path": "$.Results[].LoadOutInventory.{LongGuns,Pistols,Melee,Suits}[].Polarized",
+    "typeVariants": "number | undefined",
+    "nullable": true,
+    "meaning": "Installed Forma polarization count on the equipped item (determines Rank-40 cap 30 + 2*min(5, Polarized) on Kuva/Tenet/Coda/Paracesis/Necramech items).",
+    "authority": "Digital Extremes getProfileViewingData.php",
+    "disposition": "integrated",
+    "consumers": [
+      "src/domain/account/equippedObservations.ts",
+      "src/pages/AccountProfile.tsx",
+      "src/pages/tools/modBuilderEncounterSection.tsx"
+    ],
+    "privacyScope": "local_player_state",
+    "verification": "independently_verified",
+    "plannedUpgrade": "Feed Polarized count into Rank-40 max-rank capacity prefill when opening equipped weapons in Build Planner.",
+    "testId": "QA-MASTERY-RANK40"
+  },
+  {
+    "id": "API-ACC-FEATURES-BITMASK",
+    "sourceName": "warframe_account_profile",
+    "path": "$.Results[].LoadOutInventory.{LongGuns,Pistols,Melee,Suits}[].Features",
+    "typeVariants": "number | undefined",
+    "nullable": true,
+    "meaning": "Installed equipment upgrade bitmask (Orokin Catalyst/Reactor bit 1, Exilus Adapter bit 2, Arcane Adapter bit 32).",
+    "authority": "Digital Extremes getProfileViewingData.php",
+    "disposition": "integrated",
+    "consumers": [
+      "src/domain/account/equippedObservations.ts",
+      "src/pages/AccountProfile.tsx",
+      "src/pages/tools/modBuilderEncounterSection.tsx"
+    ],
+    "privacyScope": "local_player_state",
+    "verification": "independently_verified",
+    "plannedUpgrade": "Decode verified Features bits in equippedObservations.ts to show Catalyst/Reactor/Exilus badges on AccountProfile and prefill ModBuilder capacity.",
+    "testId": "QA-BUILD-PLANNER-OPTIMIZE"
+  },
+  {
+    "id": "API-ACC-INFESTATION-DATE",
+    "sourceName": "warframe_account_profile",
+    "path": "$.Results[].LoadOutInventory.Suits[].InfestationDate.$date.$numberLong",
+    "typeVariants": "string | number | undefined",
+    "nullable": true,
+    "meaning": "UTC epoch ms when the equipped Warframe contracted a Helminth Cyst (matures after 7 days for Helminth Charger incubation).",
+    "authority": "Digital Extremes getProfileViewingData.php + Warframe Wiki Helminth Charger",
+    "disposition": "integrated",
+    "consumers": [
+      "src/domain/account/equippedObservations.ts",
+      "src/pages/AccountProfile.tsx"
+    ],
+    "privacyScope": "local_player_state",
+    "verification": "independently_verified",
+    "plannedUpgrade": "Parse InfestationDate in equippedObservations.ts and render Helminth Cyst maturity status on AccountProfile Preset Warframe card.",
+    "testId": "QA-ACCOUNT-PROFILE-TABS"
+  },
+  {
+    "id": "API-ACC-PRESET-HEAVY",
+    "sourceName": "warframe_account_profile",
+    "path": "$.Results[].LoadOutPreset.h.{ItemId.$oid,mod}",
+    "typeVariants": "object | undefined",
+    "nullable": true,
+    "meaning": "Equipped Heavy Weapon (Archgun Deployer) instance reference and active mod configuration index (0-2).",
+    "authority": "Digital Extremes getProfileViewingData.php LoadOutPreset",
+    "disposition": "integrated",
+    "consumers": [
+      "src/domain/account/equippedObservations.ts",
+      "src/pages/AccountProfile.tsx"
+    ],
+    "privacyScope": "local_player_state",
+    "verification": "independently_verified",
+    "plannedUpgrade": "Join LoadOutPreset.h against LoadOutInventory.SpaceGuns in equippedObservations.ts (discarding raw $oid after join) to display Heavy Weapon on AccountProfile.",
+    "testId": "QA-ACCOUNT-PROFILE-TABS"
+  },
+  {
+    "id": "API-ACC-PRESET-NAME",
+    "sourceName": "warframe_account_profile",
+    "path": "$.Results[].LoadOutPreset.n",
+    "typeVariants": "string | undefined",
+    "nullable": true,
+    "meaning": "Player-authored name of the active Loadout Preset.",
+    "authority": "Digital Extremes getProfileViewingData.php LoadOutPreset",
+    "disposition": "integrated",
+    "consumers": [
+      "src/domain/account/profileObservations.ts",
+      "src/pages/AccountProfile.tsx"
+    ],
+    "privacyScope": "local_player_state",
+    "verification": "independently_verified",
+    "plannedUpgrade": "Sanitize and display LoadOutPreset.n as the Preset Equipment card subtitle on AccountProfile.",
+    "testId": "QA-ACCOUNT-PROFILE-TABS"
+  },
+  {
+    "id": "API-ACC-TITLE-TYPE",
+    "sourceName": "warframe_account_profile",
+    "path": "$.Results[].TitleType",
+    "typeVariants": "string | undefined",
+    "nullable": true,
+    "meaning": "Equipped Honoria profile title Lotus path.",
+    "authority": "Digital Extremes getProfileViewingData.php + ExportFlavour.json",
+    "disposition": "integrated",
+    "consumers": [
+      "src/domain/account/profileObservations.ts",
+      "src/pages/AccountProfile.tsx"
+    ],
+    "privacyScope": "local_player_state",
+    "verification": "independently_verified",
+    "plannedUpgrade": "Promote formatted Honoria title from collapsed Troubleshooting details into the AccountProfile player header.",
+    "testId": "QA-ACCOUNT-PROFILE-TABS"
+  },
+  {
+    "id": "API-ACC-ALIGNMENT",
+    "sourceName": "warframe_account_profile",
+    "path": "$.Results[].Alignment.{Alignment,Wisdom} & $.Results[].UnlockedAlignment",
+    "typeVariants": "{Alignment:number,Wisdom:number} & boolean",
+    "nullable": true,
+    "meaning": "Cinematic quest Sun/Neutral/Moon alignment balance, choice count, and War Within completion proof.",
+    "authority": "Digital Extremes getProfileViewingData.php",
+    "disposition": "integrated",
+    "consumers": [
+      "src/domain/account/profileObservations.ts",
+      "src/domain/logic/syndicatePrereqs.ts",
+      "src/pages/AccountProfile.tsx"
+    ],
+    "privacyScope": "local_player_state",
+    "verification": "independently_verified",
+    "plannedUpgrade": "Reclassify UnlockedAlignment as Integrated in docs/account-api-functional-coverage.md and surface provenance in Prerequisites.",
+    "testId": "QA-PREREQS-SPOILER-SCOPE"
+  },
+  {
+    "id": "API-ACC-UNLOCKED-OPERATOR",
+    "sourceName": "warframe_account_profile",
+    "path": "$.Results[].UnlockedOperator",
+    "typeVariants": "boolean | undefined",
+    "nullable": true,
+    "meaning": "Boolean proof that the player completed The Second Dream and unlocked Transference/Operator.",
+    "authority": "Digital Extremes getProfileViewingData.php",
+    "disposition": "integrated",
+    "consumers": [
+      "src/domain/account/profileObservations.ts",
+      "src/domain/logic/syndicatePrereqs.ts",
+      "src/pages/AccountProfile.tsx"
+    ],
+    "privacyScope": "local_player_state",
+    "verification": "independently_verified",
+    "plannedUpgrade": "Reclassify UnlockedOperator as Integrated in docs/account-api-functional-coverage.md and show proof tooltip on PR.SECOND_DREAM.",
+    "testId": "QA-PREREQS-SPOILER-SCOPE"
+  },
+  {
+    "id": "API-ACC-SKILL-TREE",
+    "sourceName": "alecaframe_export",
+    "path": "$.Results[].LoadOutInventory.{LongGuns,Pistols,Melee}[].{SkillTree,EvolutionProgress}",
+    "typeVariants": "string | array<object> | undefined",
+    "nullable": true,
+    "meaning": "Selected Incarnon Genesis / innate Incarnon evolution perks and unlocked evolution tiers 1-5.",
+    "authority": "Digital Extremes Inventory / Approved AlecaFrame Schema",
+    "disposition": "integrated",
+    "consumers": [
+      "src/domain/account/equippedObservations.ts",
+      "src/pages/AccountProfile.tsx"
+    ],
+    "privacyScope": "local_player_state",
+    "verification": "independently_verified",
+    "plannedUpgrade": "Parse equipped SkillTree string in equippedObservations.ts and surface Incarnon Active indicator on AccountProfile Preset Equipment without speculative compact-perk-index guessing.",
+    "testId": "QA-BUILD-PLANNER-OPTIMIZE"
+  },
+  {
+    "id": "API-ACC-ITEMID-OID",
+    "sourceName": "warframe_account_profile",
+    "path": "$.Results[].LoadOutInventory.{LongGuns,Pistols,Melee,Suits}[].ItemId.$oid",
+    "typeVariants": "string",
+    "nullable": false,
+    "meaning": "Server-side MongoDB ObjectId joining LoadOutPreset slots to LoadOutInventory item instances during parse.",
+    "authority": "Digital Extremes getProfileViewingData.php",
+    "disposition": "structural",
+    "consumers": [
+      "src/domain/account/equippedObservations.ts"
+    ],
+    "privacyScope": "non_retained_join_key",
+    "verification": "independently_verified",
+    "plannedUpgrade": null,
+    "testId": "QA-IMPORTS-ROUNDTRIP"
+  },
+  {
+    "id": "API-ACC-CONFIGS-COSMETIC-COLORS",
+    "sourceName": "warframe_account_profile",
+    "path": "$.Results[].LoadOutInventory.{LongGuns,Pistols,Melee,Suits}[].Configs[].{pricol,attcol,syancol}",
+    "typeVariants": "Record<string, number> | undefined",
+    "nullable": true,
+    "meaning": "90 ARGB color swatch channels for primary, attachment, and syandana fashion configs carrying zero progression or combat effect.",
+    "authority": "Digital Extremes getProfileViewingData.php",
+    "disposition": "intentionally_excluded",
+    "consumers": [],
+    "privacyScope": "excluded_cosmetic",
+    "verification": "independently_verified",
+    "plannedUpgrade": null,
+    "testId": "QA-IMPORTS-ROUNDTRIP"
+  }
+]

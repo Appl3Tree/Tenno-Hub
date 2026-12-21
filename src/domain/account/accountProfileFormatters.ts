@@ -1,4 +1,6 @@
 import { FULL_CATALOG, type CatalogId } from "../catalog/loadFullCatalog";
+import { STAR_CHART_DATA } from "../catalog/starChart";
+import { EXPORT_REGIONS } from "../catalog/starChart/exportRegions";
 import { resolveStatisticIdentity } from "./statisticIdentities";
 import worldStateNodeNames from "../../data/_generated/world-state-node-names.auto.json";
 
@@ -48,6 +50,9 @@ const NIGHTWAVE_SEASON_NAMES: Record<string, string> = {
     RadioLegionIntermission11Syndicate: "Nightwave: Nora's Mix Vol. 7",
     RadioLegionIntermission12Syndicate: "Nightwave: Nora's Mix Vol. 8",
     RadioLegionIntermission13Syndicate: "Nightwave: Nora's Mix Vol. 9",
+    RadioLegionIntermission14Syndicate: "Nightwave: Nora's Mix Vol. 10",
+    RadioLegionIntermission15Syndicate: "Nightwave: Nora's Mix Vol. 11",
+    RadioLegionIntermission16Syndicate: "Nightwave: Nora's Mix Vol. 12",
 };
 
 const ORB_VALLIS_RACE_NAMES: Record<string, string> = {
@@ -157,7 +162,7 @@ const TOTAL_STAT_LABELS: Record<string, string> = {
     TimePlayedSec: "Time Played",
     PickupCount: "Pickups Collected",
     PlayerLevel: "Mastery Rank",
-    Rank: "Profile Rank",
+    Rank: "Equipped Warframe Rank (Not Mastery)",
     ReviveCount: "Allies Revived",
     PvpGamesPendingMask: "Conclave Pending Games",
     PvpPveGamesPendingMask: "Faceoff Pending Games",
@@ -274,8 +279,8 @@ function humanizeLotusPath(rawPath: string): string {
     // Enemy / Scan Avatars: strip Avatar / Deco / Mover / Leader -> Eximus
     const isLeader = /(?:AvatarLeader|LeaderAvatar|Leader)$/i.test(last);
     const baseLeaf = last
-        .replace(/(?:AvatarLeader|LeaderAvatar|Avatar|PowerSuit|Suit|Weapon|Wep|Deco|Mover|Container|Trigger|Projectile|Action|Item)$/gi, "")
-        .replace(/(?:Leader|New|Remaster|Remastered|Easy|Normal|HardMode)$/gi, "");
+        .replace(/(?:AvatarLeader|LeaderAvatar|Avatar|PowerSuit|Suit|Weapon|Wep|Deco|Mover|StoreItem|Trigger|Projectile|Action)$/gi, "")
+        .replace(/(?:Leader|Remaster|Remastered|HardMode)$/gi, "");
 
     let readable = splitCamelAndReplace(baseLeaf || parent || last);
     if (readable.length <= 2 && parent) {
@@ -300,14 +305,17 @@ export function formatDeathMarkLabel(mark: string): string {
 export function formatNightwaveSeasonName(tag: string, activeSeasonNumber?: number | null): string {
     const trimmed = tag.trim();
     if (!trimmed) return "Nightwave";
-    if (trimmed in NIGHTWAVE_SEASON_NAMES) return NIGHTWAVE_SEASON_NAMES[trimmed]!;
     const intermissionMatch = /^RadioLegionIntermission(\d+)Syndicate$/i.exec(trimmed);
+    if (intermissionMatch && activeSeasonNumber && Number.isFinite(activeSeasonNumber) && activeSeasonNumber > 0) {
+        return `Nightwave · Season ${activeSeasonNumber}`;
+    }
+    if (trimmed in NIGHTWAVE_SEASON_NAMES) return NIGHTWAVE_SEASON_NAMES[trimmed]!;
     if (intermissionMatch) {
         const num = Number(intermissionMatch[1]);
-        if (activeSeasonNumber && Number.isFinite(activeSeasonNumber) && activeSeasonNumber > 0) {
-            return `Nightwave · Season ${activeSeasonNumber}`;
+        if (num >= 5) {
+            return `Nightwave: Nora's Mix Vol. ${num - 4}`;
         }
-        return `Nightwave · Nora's Mix (Intermission ${num})`;
+        return `Nightwave: Intermission ${num}`;
     }
     const seriesMatch = /^RadioLegion(\d+)Syndicate$/i.exec(trimmed);
     if (seriesMatch) {
@@ -331,23 +339,67 @@ export function formatPlatformName(name: string): string {
     return cleaned || name;
 }
 
+let starChartMissionLabelsByTag: Map<string, string> | null = null;
+
+function ensureStarChartMissionLabels(): Map<string, string> {
+    if (starChartMissionLabelsByTag) return starChartMissionLabelsByTag;
+    const map = new Map<string, string>();
+    const planetNameById = new Map<string, string>();
+    for (const planet of STAR_CHART_DATA.planets) {
+        planetNameById.set(planet.id, planet.name);
+    }
+    for (const [tag, rec] of Object.entries(EXPORT_REGIONS)) {
+        if (!rec?.name) continue;
+        const clean = rec.name.trim();
+        const label = rec.systemName && !clean.toLowerCase().includes(rec.systemName.toLowerCase())
+            ? `${clean} (${rec.systemName})`
+            : clean;
+        map.set(tag, label);
+    }
+    for (const node of STAR_CHART_DATA.nodes) {
+        const cleanName = node.name.replace(/\s*\((?:Caches|Extra)\)$/i, "").trim();
+        if (!cleanName) continue;
+        const systemName = planetNameById.get(node.planetId) ?? node.sourceSystemName ?? "";
+        const label = systemName && !cleanName.toLowerCase().includes(systemName.toLowerCase())
+            ? `${cleanName} (${systemName})`
+            : cleanName;
+        const isSubVariant = node.id.endsWith("-(caches)") || node.id.endsWith("-(extra)");
+        if (node.sourceUniqueName && (!map.has(node.sourceUniqueName) || !isSubVariant)) {
+            map.set(node.sourceUniqueName, label);
+        }
+        if (node.junctionTag) {
+            map.set(node.junctionTag, label);
+        }
+    }
+    starChartMissionLabelsByTag = map;
+    return map;
+}
+
 /** Format Mission tags like `SolNode100`, `SolNode101_HM`, `TauNode155`, `ClanNode22`, or `/Lotus/Types/Keys/...`. */
 export function formatMissionStatisticName(rawType: string): string {
     const trimmed = rawType.trim();
     const isSteelPath = /_HM$/i.test(trimmed);
     const baseTag = isSteelPath ? trimmed.replace(/_HM$/i, "") : trimmed;
-    const mapped = NODE_NAMES[baseTag];
-    if (mapped) return isSteelPath ? `${mapped} (Steel Path)` : mapped;
+    const starChartLabels = ensureStarChartMissionLabels();
+    const resolved = starChartLabels.get(baseTag) ?? NODE_NAMES[baseTag];
+    if (resolved) {
+        return isSteelPath ? `${resolved} (Steel Path)` : resolved;
+    }
 
-    // TauNode fallback if not yet in world-state-node-names
     if (/^TauNode\d+$/i.test(baseTag)) {
         return isSteelPath ? `Tau Sector ${baseTag.slice(7)} (Steel Path)` : `Tau Sector ${baseTag.slice(7)}`;
     }
     if (/^EventNode\d+$/i.test(baseTag)) {
-        return `Event Sector ${baseTag.slice(9)}`;
+        return isSteelPath ? `Event Sector ${baseTag.slice(9)} (Steel Path)` : `Event Sector ${baseTag.slice(9)}`;
     }
     if (/^SettlementNode\d+$/i.test(baseTag)) {
-        return `Mars Sector ${baseTag.slice(14)}`;
+        return isSteelPath ? `Phobos Sector ${baseTag.slice(14)} (Steel Path)` : `Phobos Sector ${baseTag.slice(14)}`;
+    }
+    if (/^CrewBattleNode\d+$/i.test(baseTag)) {
+        return isSteelPath ? `Proxima Sector ${baseTag.slice(14)} (Steel Path)` : `Proxima Sector ${baseTag.slice(14)}`;
+    }
+    if (/^ClanNode\d+$/i.test(baseTag)) {
+        return isSteelPath ? `Dark Sector ${baseTag.slice(8)} (Steel Path)` : `Dark Sector ${baseTag.slice(8)}`;
     }
     if (trimmed.startsWith("/Lotus/Types/Keys/")) {
         const keyParts = trimmed.replace(/^\/Lotus\/Types\/Keys\//, "").split("/");
@@ -421,4 +473,60 @@ export function formatAccountStatisticName(type: string, section: AccountStatist
 /** Resolve Preset Equipment / Focus Lens item paths cleanly. */
 export function formatEquipmentPathName(itemType: string): string {
     return lookupCatalogName(itemType) ?? humanizeLotusPath(itemType);
+}
+
+export type FocusLensDetails = {
+    label: string;
+    school: string | null;
+    conversionPct: number | null;
+};
+
+export function formatFocusLensDetails(lensPath: string): FocusLensDetails {
+    const trimmed = lensPath.trim();
+    if (!trimmed) return { label: "Unknown Lens", school: null, conversionPct: null };
+    const leaf = trimmed.split("/").pop() ?? trimmed;
+
+    let school: string | null = null;
+    if (/(?:Attack|Madurai)/i.test(leaf)) school = "Madurai";
+    else if (/(?:Defense|Vazarin)/i.test(leaf)) school = "Vazarin";
+    else if (/(?:Power|Zenurik)/i.test(leaf)) school = "Zenurik";
+    else if (/(?:Tactic|Naramon)/i.test(leaf)) school = "Naramon";
+    else if (/(?:Ward|Unairu)/i.test(leaf)) school = "Unairu";
+
+    if (!/Lens/i.test(trimmed)) {
+        return { label: formatEquipmentPathName(trimmed), school, conversionPct: null };
+    }
+
+    if (/Lua/i.test(leaf)) {
+        return { label: school ? `Lua ${school} Lens` : "Lua Lens", school, conversionPct: 3.25 };
+    }
+    if (/(?:Ostron|Eidolon)/i.test(leaf)) {
+        return { label: school ? `Eidolon ${school} Lens` : "Eidolon Lens", school, conversionPct: 2.25 };
+    }
+    if (/Greater/i.test(leaf)) {
+        return { label: school ? `Greater ${school} Lens` : "Greater Focus Lens", school, conversionPct: 1.75 };
+    }
+    return { label: school ? `${school} Lens` : "Focus Lens", school, conversionPct: 1.25 };
+}
+
+export function isInternalWeaponTriggerPath(rawType: string): boolean {
+    const trimmed = rawType.trim();
+    if (!trimmed) return false;
+    if (/^\/EE\/Types\//i.test(trimmed) || /^\/Lotus\/Objects\//i.test(trimmed)) {
+        return true;
+    }
+    if (/(?:ExplodingBarrel|DamageTrigger|ScriptTrigger|HackFinisher|Destructible)/i.test(trimmed)) {
+        return true;
+    }
+    const leaf = trimmed.split("/").pop() ?? trimmed;
+    if (/Trigger$/i.test(leaf)) {
+        return true;
+    }
+    if (/(?:Projectile|Element)$/i.test(leaf)) {
+        if (FULL_CATALOG.recordsById[("items:" + trimmed) as CatalogId]) {
+            return false;
+        }
+        return true;
+    }
+    return false;
 }

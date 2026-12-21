@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type DragEvent, type PointerEvent } from "react";
+import { useCallback, useEffect, useMemo, useState, type CSSProperties, type DragEvent } from "react";
 import {
     analyzePortauMoves,
     getPortauDeckAvailability,
@@ -22,6 +22,41 @@ import {
 type SlotChoice = "open" | "opening-rank" | "you-rank" | "house-rank" | "opening-joker" | "you-joker" | "house-joker";
 type HandSelection = PortauCard | "";
 type PortauDifficulty = "easy" | "balanced" | "expert";
+
+interface PortauSnapshot {
+    board: Array<PortauBoardCell | null>;
+    youHand: HandSelection[];
+    houseHand: HandSelection[];
+    youFreshCards: boolean[];
+    houseFreshCards: boolean[];
+    youScore: string;
+    houseScore: string;
+    tradesUsed: Record<PortauSide, string>;
+    turnOwner: PortauSide;
+    practiceMode: boolean;
+    lastHouseAction: string;
+    matchComplete: boolean;
+}
+
+const MAX_UNDO_STACK = 40;
+
+const PORTAU_SURFACE_TOKENS = {
+    "--wf-text-strong": "#f3f7fb",
+    "--wf-text": "#d7e7f2",
+    "--wf-text-muted": "#a6c0d1",
+    "--wf-text-dim": "#96b3c6",
+    "--wf-accent-text": "#8beaff",
+    "--wf-accent-soft": "rgba(33, 179, 235, 0.18)",
+    "--wf-accent-border": "rgba(105, 224, 255, 0.52)",
+    "--wf-warning": "#fde68a",
+    "--wf-warning-soft": "rgba(245, 158, 11, 0.18)",
+    "--wf-danger": "#fecdd3",
+    "--wf-danger-soft": "rgba(244, 63, 94, 0.24)",
+    "--wf-surface-soft": "rgba(255, 255, 255, 0.06)",
+    "--wf-border-subtle": "rgba(167, 208, 229, 0.22)",
+    "--wf-border-strong": "rgba(126, 219, 255, 0.42)",
+    "--wf-focus-ring": "#8de9ff",
+} as CSSProperties;
 
 function shiftHandLeft(
     hand: HandSelection[],
@@ -144,6 +179,21 @@ function clearActionLabel(value: string): string {
     return value === PORTAU_JOKER ? "Joker · wild" : value;
 }
 
+function legalMovesForCard(
+    board: Array<PortauBoardCell | null>,
+    card: PortauCard | null,
+): Array<{ slot: number; rank: (typeof PORTAU_RANKS)[number]; move: Extract<PortauAction, { type: "play" | "steal" }> }> {
+    if (!card) return [];
+    const results: Array<{ slot: number; rank: (typeof PORTAU_RANKS)[number]; move: Extract<PortauAction, { type: "play" | "steal" }> }> = [];
+    for (let slot = 0; slot < PORTAU_RANKS.length; slot += 1) {
+        const move = moveFromHand(board, card, slot);
+        if (move && (move.type === "play" || move.type === "steal")) {
+            results.push({ slot, rank: PORTAU_RANKS[slot], move });
+        }
+    }
+    return results;
+}
+
 function CardPicker(props: {
     side: "you" | "house";
     index: number;
@@ -164,23 +214,33 @@ function CardPicker(props: {
     const accent = props.side === "you" ? "portau-card-you" : "portau-card-house";
     return (
         <div
-            className={props.selected ? "portau-hand-card is-selected" : "portau-hand-card"}
+            className={(props.selected ? "portau-hand-card is-selected" : "portau-hand-card") + " focus-within:ring-2 focus-within:ring-inset focus-within:ring-[color:var(--wf-focus-ring)]"}
             draggable={Boolean(props.value) && props.canDrag}
             onDragStart={props.onDragStart}
             onDragEnd={props.onDragEnd}
         >
             {props.value ? (
                 <>
-                    <span className="absolute left-1.5 top-1.5 text-sm font-black leading-none text-[color:var(--wf-selection-text)]">{props.value}</span>
+                    <span className="absolute left-1.5 top-1.5 text-sm font-black leading-none text-[#0f2433]">{props.value}</span>
                     <span className={"portau-card-glyph " + accent} aria-hidden="true">✦</span>
-                    <span className="absolute bottom-1.5 right-1.5 rotate-180 text-sm font-black leading-none text-[color:var(--wf-selection-text)]">{props.value}</span>
-                    {props.canSelect ? <button type="button" className="portau-card-play-button" aria-label={"Select " + sideName + " card " + (props.index + 1) + " to play or discard"} title="Double-click to play on its matching rank. Jokers must be placed manually." aria-pressed={props.selected} onClick={props.onSelect} onDoubleClick={(event) => { event.preventDefault(); event.stopPropagation(); props.onPlayCard(); }} /> : null}
+                    <span className="absolute bottom-1.5 right-1.5 rotate-180 text-sm font-black leading-none text-[#0f2433]">{props.value}</span>
+                    {props.canSelect ? (
+                        <button
+                            type="button"
+                            className="portau-card-play-button focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                            aria-label={"Select " + sideName + " card " + (props.index + 1) + " (" + props.value + ") to play or trade"}
+                            title="Select card to choose a legal board slot or trade"
+                            aria-pressed={props.selected}
+                            onClick={props.onSelect}
+                            onDoubleClick={(event) => { event.preventDefault(); event.stopPropagation(); props.onPlayCard(); }}
+                        />
+                    ) : null}
                     <span className="portau-card-edit-icon" aria-hidden="true">⌄</span>
                 </>
             ) : (
-                <span className="flex h-full flex-col items-center justify-center gap-0.5 text-[color:var(--wf-text-muted)]" aria-hidden="true">
+                <span className="flex h-full flex-col items-center justify-center gap-0.5 text-[#355063]" aria-hidden="true">
                     <span className="text-xl leading-none">＋</span>
-                    <span className="text-[7px] font-semibold uppercase tracking-[0.12em]">Add</span>
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.08em]">Add</span>
                 </span>
             )}
             <select
@@ -199,7 +259,7 @@ function CardPicker(props: {
             {props.onFreshChange && (props.value || props.fresh) ? (
                 <button
                     type="button"
-                    className={props.fresh ? "portau-fresh-badge is-active" : "portau-fresh-badge"}
+                    className={(props.fresh ? "portau-fresh-badge is-active" : "portau-fresh-badge") + " focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"}
                     aria-label={props.fresh ? "Remove fresh draw mark from " + sideName + " card " + (props.index + 1) : "Mark " + sideName + " card " + (props.index + 1) + " as a fresh draw"}
                     aria-pressed={props.fresh ?? false}
                     title="Toggle fresh draw"
@@ -224,18 +284,18 @@ function ScoreControl(props: {
                 {isYou ? "P" : "H"}
             </div>
             <div className="min-w-0">
-                <div className="text-[9px] font-bold uppercase tracking-[0.18em] text-[color:var(--wf-text)]">{isYou ? "You" : "House"}</div>
+                <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[color:var(--wf-text-strong)]">{isYou ? "You" : "House"}</div>
                 <label className="mt-0.5 flex items-center gap-1.5">
                     <span className="sr-only">{isYou ? "Your" : "House"} score</span>
                     <input
-                        className="portau-score-input"
+                        className="portau-score-input focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                         type="number"
                         step="1"
                         value={props.score}
                         aria-label={isYou ? "Your score" : "House score"}
                         onChange={(event) => props.onChange(event.target.value)}
                     />
-                    <span className="text-[9px] uppercase tracking-wider text-[color:var(--wf-text-muted)]">pts</span>
+                    <span className="text-[11px] uppercase tracking-wider text-[color:var(--wf-text-muted)]">pts</span>
                 </label>
             </div>
         </div>
@@ -291,29 +351,34 @@ function BoardTrack(props: {
     board: Array<PortauBoardCell | null>;
     onSlotChange: (slot: number, value: SlotChoice) => void;
     selectedCard: PortauCard | null;
+    selectedIsFresh: boolean;
+    canDiscardSelected: boolean;
     canInteract: boolean;
     onSelectedPlay: (slot: number) => void;
+    onDiscardSelected: () => void;
+    onCancelSelection: () => void;
     onDropCard: (handIndex: number, slot: number) => void;
     canChooseSlotChoice: (slot: number, choice: SlotChoice) => boolean;
     availability: PortauDeckAvailability;
 }) {
     const occupiedCount = props.board.filter(Boolean).length;
+    const legalMoves = props.canInteract ? legalMovesForCard(props.board, props.selectedCard) : [];
     return (
         <section className="portau-table-surface" aria-labelledby="portau-table-title">
-            <div className="mb-2 flex items-center justify-between gap-3 px-1">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-3 px-1">
                 <div>
-                    <h2 id="portau-table-title" className="text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-100">Table</h2>
-                    <p className="mt-0.5 text-[9px] text-[color:var(--wf-text-muted)]">Select a card, tap a rank · S start · Y you · H House</p>
+                    <h2 id="portau-table-title" className="text-xs font-bold uppercase tracking-[0.18em] text-[color:var(--wf-accent-text)]">Table</h2>
+                    <p className="mt-0.5 text-[11px] text-[color:var(--wf-text-muted)]">Select a card, then activate a legal rank button · S start · Y you · H House</p>
                 </div>
                 <div className="portau-table-status">
-                    <span className="shrink-0 rounded-full border border-cyan-200/20 bg-cyan-300/10 px-2.5 py-1 text-[10px] font-semibold text-cyan-100">
+                    <span className="shrink-0 rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2.5 py-1 text-[11px] font-semibold text-[color:var(--wf-accent-text)]">
                         {occupiedCount} / {PORTAU_RANKS.length}
                     </span>
-                    <details className="portau-unseen-details">
-                        <summary>{props.availability.totalAvailable} unseen</summary>
+                    <details className="portau-unseen-details" style={{ fontSize: "11px" }}>
+                        <summary style={{ fontSize: "11px" }}>{props.availability.totalAvailable} unseen</summary>
                         <div className="portau-unseen-list">
                             {PORTAU_CARDS.filter((card) => availableCountForCard(card, props.availability.availableCounts) > 0).map((card) => (
-                                <span key={card}>{card === PORTAU_JOKER ? "Joker" : card} ×{availableCountForCard(card, props.availability.availableCounts)}</span>
+                                <span key={card} style={{ fontSize: "11px" }}>{card === PORTAU_JOKER ? "Joker" : card} ×{availableCountForCard(card, props.availability.availableCounts)}</span>
                             ))}
                         </div>
                     </details>
@@ -321,59 +386,137 @@ function BoardTrack(props: {
             </div>
             <div className="portau-board-rail" role="group" aria-label="All 13 Portau rank slots">
                 {PORTAU_RANKS.map((rank, slot) => {
-                        const cell = props.board[slot];
-                        const label = cell ? (cell.kind === "joker" ? "Joker at " : "Card at ") + rank + ", " + ownerLabel(cell) : "Open " + rank + " slot";
-                        const content = cell?.kind === "joker" ? "★" : rank;
-                        const legalTarget = props.canInteract && props.selectedCard ? moveFromHand(props.board, props.selectedCard, slot) !== null : false;
-                        const score = cell ? 0 : scorePortauSlot(props.board, slot);
-                        const scoreClass = score === 7 ? "portau-score-7" : score === 4 ? "portau-score-4" : "portau-score-2";
-                        return (
-                            <div
-                                className={"portau-board-cell " + scoreClass + (legalTarget ? " is-legal" : "")}
-                                key={rank}
-                                onPointerDown={(event: PointerEvent<HTMLDivElement>) => {
-                                    if (!props.canInteract || !props.selectedCard) return;
-                                    event.preventDefault();
-                                    if (moveFromHand(props.board, props.selectedCard, slot)) props.onSelectedPlay(slot);
-                                }}
-                                onDragOver={(event: DragEvent<HTMLDivElement>) => {
-                                    if (props.canInteract && event.dataTransfer.types.includes("text/plain")) event.preventDefault();
-                                }}
-                                onDrop={(event: DragEvent<HTMLDivElement>) => {
-                                    if (!props.canInteract) return;
-                                    event.preventDefault();
-                                    const rawIndex = event.dataTransfer.getData("text/plain");
-                                    if (!/^\d+$/.test(rawIndex)) return;
-                                    props.onDropCard(Number(rawIndex), slot);
-                                }}
-                            >
-                                <div className="portau-slot-frame" aria-hidden="true">
-                                    <div className="portau-slot-inner"><span>{rank}</span></div>
+                    const cell = props.board[slot];
+                    const label = cell ? (cell.kind === "joker" ? "Joker at " : "Card at ") + rank + ", " + ownerLabel(cell) : "Open " + rank + " slot";
+                    const content = cell?.kind === "joker" ? "★" : rank;
+                    const legalMove = props.canInteract && props.selectedCard ? moveFromHand(props.board, props.selectedCard, slot) : null;
+                    const legalTarget = legalMove !== null;
+                    const score = cell ? 0 : scorePortauSlot(props.board, slot);
+                    const scoreClass = score === 7 ? "portau-score-7" : score === 4 ? "portau-score-4" : "portau-score-2";
+                    const playAriaLabel = legalMove
+                        ? legalMove.type === "steal"
+                            ? "Capture Joker at " + rank + " with " + props.selectedCard
+                            : "Play " + props.selectedCard + " on " + rank + " for +" + legalMove.points + " points"
+                        : "";
+                    return (
+                        <div
+                            className={"portau-board-cell focus-within:rounded-md focus-within:ring-2 focus-within:ring-[color:var(--wf-focus-ring)] " + scoreClass + (legalTarget ? " is-legal" : "")}
+                            key={rank}
+                            onDragOver={(event: DragEvent<HTMLDivElement>) => {
+                                if (props.canInteract && event.dataTransfer.types.includes("text/plain")) event.preventDefault();
+                            }}
+                            onDrop={(event: DragEvent<HTMLDivElement>) => {
+                                if (!props.canInteract) return;
+                                event.preventDefault();
+                                const rawIndex = event.dataTransfer.getData("text/plain");
+                                if (!/^\d+$/.test(rawIndex)) return;
+                                props.onDropCard(Number(rawIndex), slot);
+                            }}
+                        >
+                            <div className="portau-slot-frame" aria-hidden="true">
+                                <div className="portau-slot-inner"><span>{rank}</span></div>
+                            </div>
+                            {cell ? (
+                                <div className={"portau-board-card " + (cell.owner === "you" ? "portau-board-card-you" : cell.owner === "house" ? "portau-board-card-house" : "portau-board-card-opening")} aria-hidden="true">
+                                    <span className="portau-board-card-corner">{content}</span>
+                                    <span className="portau-board-card-mark">{cell.kind === "joker" ? "★" : "✦"}</span>
+                                    <span className="portau-board-card-corner portau-board-card-corner-bottom">{content}</span>
                                 </div>
-                                {cell ? (
-                                    <div className={"portau-board-card " + (cell.owner === "you" ? "portau-board-card-you" : cell.owner === "house" ? "portau-board-card-house" : "portau-board-card-opening")} aria-hidden="true">
-                                        <span className="portau-board-card-corner">{content}</span>
-                                        <span className="portau-board-card-mark">{cell.kind === "joker" ? "★" : "✦"}</span>
-                                        <span className="portau-board-card-corner portau-board-card-corner-bottom">{content}</span>
-                                    </div>
-                                ) : (
-                                    <span className="portau-open-mark" aria-hidden="true">＋</span>
-                                )}
-                                <span className={"portau-board-owner " + (cell ? "portau-owner-" + cell.owner : "")} aria-hidden="true">{ownerMark(cell)}</span>
+                            ) : (
+                                <span className="portau-open-mark" aria-hidden="true">＋</span>
+                            )}
+                            <span className={"portau-board-owner " + (cell ? "portau-owner-" + cell.owner : "")} style={{ fontSize: "11px" }} aria-hidden="true">{ownerMark(cell)}</span>
+                            {legalTarget ? (
+                                <button
+                                    type="button"
+                                    className="absolute inset-0 z-20 cursor-pointer rounded-md border-2 border-[color:var(--wf-accent-border)] bg-transparent focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                    aria-label={playAriaLabel}
+                                    title={playAriaLabel}
+                                    onClick={() => props.onSelectedPlay(slot)}
+                                />
+                            ) : (
                                 <select
                                     className="portau-slot-picker"
                                     value={slotChoice(cell)}
-                                    aria-label={label + "; tap to change"}
+                                    aria-label={label + "; change board setup"}
                                     onChange={(event) => props.onSlotChange(slot, event.target.value as SlotChoice)}
                                 >
                                     {BOARD_CHOICES.filter(({ value }) => value === slotChoice(cell) || props.canChooseSlotChoice(slot, value)).map(({ value, label: choiceLabel }) => (
                                         <option key={value} value={value}>{choiceLabel}</option>
                                     ))}
                                 </select>
-                            </div>
-                        );
+                            )}
+                        </div>
+                    );
                 })}
             </div>
+
+            {props.canInteract && props.selectedCard ? (
+                <div
+                    role="region"
+                    aria-label={"Legal actions for selected " + props.selectedCard}
+                    className="mt-2.5 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] p-2.5"
+                >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="text-xs font-semibold text-[color:var(--wf-text-strong)]">
+                            Selected: {props.selectedCard === PORTAU_JOKER ? "Joker (wild)" : props.selectedCard}
+                        </span>
+                        <button
+                            type="button"
+                            onClick={props.onCancelSelection}
+                            className="min-h-11 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-xs font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-accent-soft)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                        >
+                            Cancel
+                        </button>
+                    </div>
+                    {legalMoves.length > 0 ? (
+                        <div className="mt-2 flex flex-wrap gap-1.5">
+                            {legalMoves.map(({ slot, rank, move }) => (
+                                <button
+                                    key={rank}
+                                    type="button"
+                                    onClick={() => props.onSelectedPlay(slot)}
+                                    aria-label={
+                                        move.type === "steal"
+                                            ? "Capture Joker at " + rank + " with " + props.selectedCard
+                                            : "Play " + props.selectedCard + " on " + rank + " for +" + move.points + " points"
+                                    }
+                                    className="min-h-11 rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-xs font-semibold text-[color:var(--wf-text-strong)] transition-colors hover:bg-[color:var(--wf-accent-soft)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                >
+                                    {move.type === "steal"
+                                        ? "Capture Joker on " + rank
+                                        : "Play on " + rank + " (+" + move.points + ")"}
+                                </button>
+                            ))}
+                            {props.canDiscardSelected ? (
+                                <button
+                                    type="button"
+                                    onClick={props.onDiscardSelected}
+                                    className="min-h-11 rounded-lg border border-[color:var(--wf-danger)]/50 bg-[color:var(--wf-danger-soft)] px-3 py-1.5 text-xs font-semibold text-[color:var(--wf-danger)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                >
+                                    Trade {props.selectedCard} (−1 pt)
+                                </button>
+                            ) : null}
+                        </div>
+                    ) : (
+                        <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-[color:var(--wf-text)]">
+                            <span>
+                                No open legal rank for {props.selectedCard}.{" "}
+                                {props.selectedIsFresh ? "Fresh draws cannot be traded this turn." : "Trade it or choose another card."}
+                            </span>
+                            {props.canDiscardSelected ? (
+                                <button
+                                    type="button"
+                                    onClick={props.onDiscardSelected}
+                                    className="min-h-11 rounded-lg border border-[color:var(--wf-danger)]/50 bg-[color:var(--wf-danger-soft)] px-3 py-1.5 text-xs font-semibold text-[color:var(--wf-danger)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                >
+                                    Trade {props.selectedCard} (−1 pt)
+                                </button>
+                            ) : null}
+                        </div>
+                    )}
+                </div>
+            ) : null}
         </section>
     );
 }
@@ -393,9 +536,9 @@ function DiscardTarget(props: {
     return (
         <button
             type="button"
-            className="portau-discard-slot"
+            className="portau-discard-slot min-h-11 focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
             disabled={!props.hasDiscardableCard}
-            aria-label={blockedByScore ? "At zero points, one-card trades are unavailable" : canDiscardSelected ? "Discard " + props.selectedCard + " for a replacement card, costing one point" : props.selectedIsFresh ? "This card was drawn this turn and cannot be discarded" : props.tradesUsed >= PORTAU_TRADES_PER_TURN ? "All four trades this turn have been used" : "Drop a tradable card here to discard it for one point"}
+            aria-label={blockedByScore ? "At zero points, one-card trades are unavailable" : canDiscardSelected ? "Discard " + props.selectedCard + " for a replacement card, costing one point" : props.selectedIsFresh ? "This card was drawn this turn and cannot be discarded" : props.tradesUsed >= PORTAU_TRADES_PER_TURN ? "All four trades this turn have been used" : "Select or drop a tradable card here to discard it for one point"}
             onClick={() => { if (canDiscardSelected) props.onDiscardSelected(); }}
             onDragOver={(event: DragEvent<HTMLButtonElement>) => {
                 if (props.hasDiscardableCard && event.dataTransfer.types.includes("text/plain")) event.preventDefault();
@@ -409,48 +552,85 @@ function DiscardTarget(props: {
             }}
         >
             <span className="portau-discard-icon" aria-hidden="true">⇩</span>
-            <span className="portau-discard-main">{blockedByScore ? (props.hasPlayableCard ? "0 points · play" : "0 points · trade all") : canDiscardSelected ? "Trade " + props.selectedCard : props.selectedIsFresh ? "Fresh · locked" : props.tradesUsed >= PORTAU_TRADES_PER_TURN ? "Trade limit" : "Discard"}</span>
-            <span className="portau-discard-cost">−1 · {props.tradesUsed}/{PORTAU_TRADES_PER_TURN}</span>
+            <span className="portau-discard-main" style={{ fontSize: "11px" }}>{blockedByScore ? (props.hasPlayableCard ? "0 points · play" : "0 points · trade all") : canDiscardSelected ? "Trade " + props.selectedCard : props.selectedIsFresh ? "Fresh · locked" : props.tradesUsed >= PORTAU_TRADES_PER_TURN ? "Trade limit" : "Discard"}</span>
+            <span className="portau-discard-cost" style={{ fontSize: "11px" }}>−1 · {props.tradesUsed}/{PORTAU_TRADES_PER_TURN}</span>
         </button>
     );
 }
 
-function Recommendation(props: { evaluation: PortauActionEvaluation; evaluations: PortauActionEvaluation[]; onApply: () => void; onHide: () => void }) {
+function Recommendation(props: {
+    evaluation: PortauActionEvaluation;
+    evaluations: PortauActionEvaluation[];
+    onApply: (action: PortauAction) => void;
+    onHide: () => void;
+}) {
     const percent = Math.round(props.evaluation.winProbability * 100);
     return (
         <section className="portau-recommendation" aria-labelledby="portau-recommendation-title" aria-live="polite">
             <div className="min-w-0">
                 <div className="flex items-center justify-between gap-2">
-                <div className="text-[9px] font-bold uppercase tracking-[0.2em] text-cyan-200">Recommended move</div>
-                    <button type="button" className="portau-hide-move-button" onClick={props.onHide}>Hide</button>
+                    <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-[color:var(--wf-accent-text)]">Recommended move</div>
+                    <button
+                        type="button"
+                        className="portau-hide-move-button min-h-11 px-3 focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                        style={{ fontSize: "11px" }}
+                        onClick={props.onHide}
+                    >
+                        Hide
+                    </button>
                 </div>
-                <h2 id="portau-recommendation-title" className="mt-1 text-xl font-bold leading-tight text-white sm:text-2xl">{actionTitle(props.evaluation.action)}</h2>
-                <p className="mt-1 text-xs text-[color:var(--wf-text)]">{actionDetail(props.evaluation.action)}</p>
+                <h2 id="portau-recommendation-title" className="mt-1 text-xl font-bold leading-tight text-[color:var(--wf-text-strong)] sm:text-2xl">{actionTitle(props.evaluation.action)}</h2>
+                <p className="mt-1 text-xs text-[color:var(--wf-text)]" style={{ fontSize: "12px" }}>{actionDetail(props.evaluation.action)}</p>
             </div>
-            <div className="portau-win-chance" role="img" aria-label={"Estimated win chance " + percent + " percent"}>
-                <span className="text-2xl font-bold tabular-nums text-white">{percent}%</span>
-                <span className="text-[8px] font-bold uppercase tracking-[0.14em] text-cyan-100">win chance</span>
+            <div
+                className="portau-win-chance"
+                style={{ width: "5.1rem", height: "5.1rem" }}
+                role="status"
+                aria-label={"Estimated win chance " + percent + " percent"}
+            >
+                <span className="text-xl font-bold tabular-nums text-[color:var(--wf-text-strong)]" style={{ fontSize: "1.25rem" }}>{percent}%</span>
+                <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-[color:var(--wf-accent-text)]" style={{ fontSize: "11px", lineHeight: 1.1 }}>win</span>
             </div>
-            <button type="button" className="portau-apply-button sm:col-span-2" onClick={props.onApply}>
-                {props.evaluation.action.type === "trade" ? "Apply discard · −1 point" : props.evaluation.action.type === "tradeAll" ? "Trade all four · end turn" : "Apply this move"}
+            <button
+                type="button"
+                className="portau-apply-button min-h-11 sm:col-span-2 focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                style={{ fontSize: "12px" }}
+                onClick={() => props.onApply(props.evaluation.action)}
+            >
+                {props.evaluation.action.type === "trade"
+                    ? "Play recommended move · trade " + props.evaluation.action.card + " (−1 pt)"
+                    : props.evaluation.action.type === "tradeAll"
+                        ? "Play recommended move · trade all four"
+                        : "Play recommended move · " + actionTitle(props.evaluation.action)}
             </button>
             {props.evaluations.length > 1 ? (
-                <details className="portau-details sm:col-span-2">
-                    <summary>More options and estimate details</summary>
-                    <div className="mt-2 divide-y divide-white/10">
+                <details className="portau-details sm:col-span-2" style={{ fontSize: "12px" }}>
+                    <summary style={{ fontSize: "12px" }}>More options and estimate details</summary>
+                    <div className="mt-2 divide-y divide-[color:var(--wf-border-subtle)]">
                         {props.evaluations.slice(1, 5).map((evaluation) => (
-                            <div key={actionKey(evaluation.action)} className="flex items-center justify-between gap-3 py-1.5 text-xs">
-                                <span className="min-w-0 text-[color:var(--wf-text-strong)]">{actionTitle(evaluation.action)} <span className="text-[color:var(--wf-text-muted)]">· {actionDetail(evaluation.action)}</span></span>
-                                <span className="shrink-0 font-semibold tabular-nums text-white">{Math.round(evaluation.winProbability * 100)}%</span>
+                            <div key={actionKey(evaluation.action)} className="flex flex-wrap items-center justify-between gap-2 py-1.5 text-xs">
+                                <span className="min-w-0 flex-1 text-[color:var(--wf-text-strong)]">{actionTitle(evaluation.action)} <span className="text-[color:var(--wf-text-muted)]">· {actionDetail(evaluation.action)}</span></span>
+                                <div className="flex shrink-0 items-center gap-2">
+                                    <span className="font-semibold tabular-nums text-[color:var(--wf-text-strong)]">{Math.round(evaluation.winProbability * 100)}%</span>
+                                    <button
+                                        type="button"
+                                        onClick={() => props.onApply(evaluation.action)}
+                                        className="min-h-9 rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-[11px] font-semibold text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-accent-soft)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                    >
+                                        Play
+                                    </button>
+                                </div>
                             </div>
                         ))}
                     </div>
-                    <p className="mt-2 text-[10px] leading-4 text-[color:var(--wf-text)]">{props.evaluation.samples} simulated continuations; House play is approximated.</p>
+                    <p className="mt-2 text-[11px] leading-4 text-[color:var(--wf-text)]" style={{ fontSize: "11px" }}>{props.evaluation.samples} simulated continuations; House play is approximated.</p>
                 </details>
-            ) : <details className="portau-details sm:col-span-2">
-                <summary>How the estimate works</summary>
-                <p className="mt-2 text-[10px] leading-4 text-[color:var(--wf-text)]">{props.evaluation.samples} simulated continuations; House play is approximated.</p>
-            </details>}
+            ) : (
+                <details className="portau-details sm:col-span-2" style={{ fontSize: "12px" }}>
+                    <summary style={{ fontSize: "12px" }}>How the estimate works</summary>
+                    <p className="mt-2 text-[11px] leading-4 text-[color:var(--wf-text)]" style={{ fontSize: "11px" }}>{props.evaluation.samples} simulated continuations; House play is approximated.</p>
+                </details>
+            )}
         </section>
     );
 }
@@ -476,6 +656,7 @@ export default function PortauSolver() {
     const [lastHouseAction, setLastHouseAction] = useState("");
     const [matchComplete, setMatchComplete] = useState(false);
     const [analyzeError, setAnalyzeError] = useState("");
+    const [undoStack, setUndoStack] = useState<PortauSnapshot[]>([]);
 
     const isYourTurn = turnOwner === "you";
     const activeHand = turnOwner === "you" ? youHand : houseHand;
@@ -529,7 +710,55 @@ export default function PortauSolver() {
         setMovePanelMessage(message);
     }, []);
 
+    const captureSnapshot = useCallback((): PortauSnapshot => ({
+        board: board.map((cell) => (cell ? { ...cell } : null)),
+        youHand: [...youHand],
+        houseHand: [...houseHand],
+        youFreshCards: [...youFreshCards],
+        houseFreshCards: [...houseFreshCards],
+        youScore,
+        houseScore,
+        tradesUsed: { ...tradesUsed },
+        turnOwner,
+        practiceMode,
+        lastHouseAction,
+        matchComplete,
+    }), [
+        board, houseFreshCards, houseHand, houseScore, lastHouseAction, matchComplete,
+        practiceMode, tradesUsed, turnOwner, youFreshCards, youHand, youScore,
+    ]);
+
+    const pushUndoSnapshot = useCallback(() => {
+        const snapshot = captureSnapshot();
+        setUndoStack((previous) => {
+            const next = [...previous, snapshot];
+            return next.length > MAX_UNDO_STACK ? next.slice(next.length - MAX_UNDO_STACK) : next;
+        });
+    }, [captureSnapshot]);
+
+    function handleUndo() {
+        const snapshot = undoStack[undoStack.length - 1];
+        if (!snapshot) return;
+        setBoard(snapshot.board);
+        setYouHand(snapshot.youHand);
+        setHouseHand(snapshot.houseHand);
+        setYouFreshCards(snapshot.youFreshCards);
+        setHouseFreshCards(snapshot.houseFreshCards);
+        setYouScore(snapshot.youScore);
+        setHouseScore(snapshot.houseScore);
+        setTradesUsed(snapshot.tradesUsed);
+        setTurnOwner(snapshot.turnOwner);
+        setPracticeMode(snapshot.practiceMode);
+        setLastHouseAction(snapshot.lastHouseAction);
+        setMatchComplete(snapshot.matchComplete);
+        setSelectedCardIndex(null);
+        setIsHouseThinking(false);
+        setUndoStack((previous) => previous.slice(0, -1));
+        clearAnalysis("Last action undone.");
+    }
+
     function updateHandCard(side: PortauSide, index: number, card: HandSelection) {
+        pushUndoSnapshot();
         setPracticeMode(false);
         const current = side === "you" ? youHand : houseHand;
         const setter = side === "you" ? setYouHand : setHouseHand;
@@ -543,6 +772,7 @@ export default function PortauSolver() {
     }
 
     function updateBoardSlot(slot: number, choice: SlotChoice) {
+        pushUndoSnapshot();
         setPracticeMode(false);
         setBoard((previous) => previous.map((cell, index) => index === slot ? choiceCell(choice) : cell));
         clearAnalysis();
@@ -597,10 +827,12 @@ export default function PortauSolver() {
         const handIndex = preferredHandIndex ?? hand.findIndex((card, index) =>
             card === ("card" in action ? action.card : "") && (action.type !== "trade" || !fresh[index])
         );
+        const shouldRecordUndo = !practiceMode || side === "you";
 
         if (action.type === "trade") {
             if (handIndex < 0 || hand[handIndex] !== action.card || fresh[handIndex] || Number(side === "you" ? youScore : houseScore) <= 0 ||
                 Number(tradesUsed[side]) >= PORTAU_TRADES_PER_TURN) return;
+            if (shouldRecordUndo) pushUndoSnapshot();
             shiftHandLeft(hand, fresh, handIndex, "", true);
             const sideHand = side === "you" ? nextYou : nextHouse;
             sideHand.splice(0, sideHand.length, ...hand);
@@ -627,6 +859,7 @@ export default function PortauSolver() {
 
         if (action.type === "tradeAll") {
             if (!hand.every(Boolean) || hasPlayableCard(board, hand) || !board.some((cell) => !cell)) return;
+            if (shouldRecordUndo) pushUndoSnapshot();
             hand.fill("");
             fresh.fill(false);
             if (side === "you") nextYou.splice(0, nextYou.length, ...hand);
@@ -660,6 +893,7 @@ export default function PortauSolver() {
         if (!card) return;
         const legalMove = moveFromHand(board, card, action.slot);
         if (!legalMove || legalMove.type !== action.type) return;
+        if (shouldRecordUndo) pushUndoSnapshot();
 
         nextBoard[action.slot] = {
             kind: action.type === "steal" ? "rank" : card === PORTAU_JOKER ? "joker" : "rank",
@@ -697,7 +931,7 @@ export default function PortauSolver() {
         clearAnalysis(side === "you" ? "Move applied. Find your next move when ready." : "House move recorded. Find your next move when ready.");
     }, [
         board, clearAnalysis, houseFreshCards, houseHand, houseScore, matchComplete,
-        practiceMode, setFresh, setHand, setScore, tradesUsed, youFreshCards, youHand, youScore,
+        practiceMode, pushUndoSnapshot, setFresh, setHand, setScore, tradesUsed, youFreshCards, youHand, youScore,
     ]);
 
     function playHandCardAt(index: number, slot: number) {
@@ -739,6 +973,7 @@ export default function PortauSolver() {
 
     function toggleTurn() {
         if (matchComplete) return;
+        pushUndoSnapshot();
         const nextOwner: PortauSide = isYourTurn ? "house" : "you";
         setPracticeMode(false);
         setTurnOwner(nextOwner);
@@ -793,6 +1028,7 @@ export default function PortauSolver() {
         setMatchComplete(false);
         setSelectedCardIndex(null);
         setIsHouseThinking(firstSide === "house");
+        setUndoStack([]);
         clearAnalysis("");
     }
 
@@ -811,6 +1047,7 @@ export default function PortauSolver() {
         setLastHouseAction("");
         setMatchComplete(false);
         setIsHouseThinking(false);
+        setUndoStack([]);
         clearAnalysis("");
     }
 
@@ -924,36 +1161,76 @@ export default function PortauSolver() {
         };
     }, [showMovePanel, matchComplete, isYourTurn, practiceMode, analysisInput, validationErrors]);
 
+    const turnStatusText = lastHouseAction || (matchComplete
+        ? "Match complete"
+        : practiceMode
+            ? (isHouseThinking ? "House is taking its turn…" : "Random practice · your turn")
+            : isYourTurn
+                ? "Your turn · find your best move"
+                : "House turn · record the House move");
+    const canDiscardSelectedCard = canInteract && activeScore > 0 && Boolean(selectedCard) && !selectedIsFresh && tradeCount < PORTAU_TRADES_PER_TURN;
+
     return (
-        <div className="portau-page space-y-2 pb-2">
-            <header className="portau-hero">
+        <div className="portau-page wf-preserve-dark space-y-2 pb-2" style={PORTAU_SURFACE_TOKENS}>
+            <header className="portau-hero" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "0.6rem", padding: "0.65rem 0.85rem" }}>
                 <button
                     type="button"
-                    className={isYourTurn ? "portau-turn-toggle" : "portau-turn-toggle is-house"}
+                    className={(isYourTurn ? "portau-turn-toggle" : "portau-turn-toggle is-house") + " min-h-11 focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"}
+                    style={{ fontSize: "11px", padding: "0.45rem 0.75rem" }}
                     aria-pressed={!isYourTurn}
-                    title={isYourTurn ? "Tap to switch to the House turn" : "Tap to switch to your turn"}
+                    title={isYourTurn ? "Switch to the House turn" : "Switch to your turn"}
                     disabled={matchComplete || practiceMode}
                     onClick={toggleTurn}
                 >
                     {matchComplete ? "MATCH DONE" : isYourTurn ? "YOUR TURN" : isHouseThinking ? "HOUSE…" : "HOUSE TURN"}
                 </button>
-                <div className="text-center">
-                    <div className="text-[10px] font-semibold tracking-[0.34em] text-cyan-300">✦ &nbsp; PORTAU &nbsp; ✦</div>
-                    <h1 className="mt-1 text-[10px] font-medium text-[color:var(--wf-text)]">
-                        {lastHouseAction || (practiceMode ? "Random practice" : isYourTurn ? "Find your best move" : "Record the House move")}
-                    </h1>
-                    <label className="portau-difficulty-control">
+                <div className="order-first w-full basis-full text-center sm:order-none sm:w-auto sm:min-w-[12rem] sm:basis-auto sm:flex-1">
+                    <div className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[color:var(--wf-accent-text)]">✦ &nbsp; Mini Games &nbsp; ✦</div>
+                    <h1 className="mt-0.5 text-xl font-bold leading-tight text-[color:var(--wf-text-strong)]">Portau Solver</h1>
+                    <p role="status" aria-live="polite" className="mt-0.5 text-xs font-medium text-[color:var(--wf-text)]">
+                        {turnStatusText}
+                    </p>
+                    <label className="portau-difficulty-control mt-1" style={{ fontSize: "11px" }}>
                         <span>CPU</span>
-                        <select className="portau-difficulty-select" aria-label="House difficulty" value={difficulty} onChange={(event) => setDifficulty(event.target.value as PortauDifficulty)}>
+                        <select
+                            className="portau-difficulty-select focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                            style={{ fontSize: "12px", minHeight: "36px", maxWidth: "7rem", padding: "0.2rem 0.6rem" }}
+                            aria-label="House difficulty"
+                            value={difficulty}
+                            onChange={(event) => setDifficulty(event.target.value as PortauDifficulty)}
+                        >
                             <option value="easy">Easy</option>
                             <option value="balanced">Balanced</option>
                             <option value="expert">Expert</option>
                         </select>
                     </label>
                 </div>
-                <div className="portau-hero-actions">
-                    <button type="button" className="portau-random-button" onClick={randomPracticeStart}>Random</button>
-                    <button type="button" className="portau-reset" onClick={handleClear}>Reset</button>
+                <div className="portau-hero-actions ml-auto flex-wrap sm:ml-0" style={{ gap: "0.4rem" }}>
+                    <button
+                        type="button"
+                        className="portau-random-button min-h-11 focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                        style={{ fontSize: "12px", padding: "0.45rem 0.75rem" }}
+                        onClick={randomPracticeStart}
+                    >
+                        Random
+                    </button>
+                    <button
+                        type="button"
+                        className="portau-reset min-h-11 disabled:cursor-not-allowed disabled:opacity-45 focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                        style={{ fontSize: "12px", padding: "0.45rem 0.75rem" }}
+                        disabled={undoStack.length === 0}
+                        onClick={handleUndo}
+                    >
+                        Undo
+                    </button>
+                    <button
+                        type="button"
+                        className="portau-reset min-h-11 focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                        style={{ fontSize: "12px", padding: "0.45rem 0.75rem" }}
+                        onClick={handleClear}
+                    >
+                        Reset
+                    </button>
                 </div>
             </header>
 
@@ -961,7 +1238,7 @@ export default function PortauSolver() {
                 <SeatRow
                     side="house"
                     score={houseScore}
-                    onScoreChange={(value) => { setPracticeMode(false); setHouseScore(value); clearAnalysis(); }}
+                    onScoreChange={(value) => { pushUndoSnapshot(); setPracticeMode(false); setHouseScore(value); clearAnalysis(); }}
                     cards={houseHand}
                     availableCountsBySlot={houseHand.map((_, index) => handEditCounts("house", index))}
                     freshCards={houseFreshCards}
@@ -976,6 +1253,7 @@ export default function PortauSolver() {
                     onDragCard={handleCardDragStart}
                     onDragEnd={() => setSelectedCardIndex(null)}
                     onFreshChange={(index, fresh) => {
+                        pushUndoSnapshot();
                         setPracticeMode(false);
                         setHouseFreshCards((previous) => previous.map((value, cardIndex) => cardIndex === index ? fresh : value));
                         clearAnalysis();
@@ -986,17 +1264,21 @@ export default function PortauSolver() {
                     board={board}
                     onSlotChange={updateBoardSlot}
                     selectedCard={canInteract ? selectedCard : null}
+                    selectedIsFresh={selectedIsFresh}
+                    canDiscardSelected={canDiscardSelectedCard}
                     canInteract={canInteract}
                     canChooseSlotChoice={canChooseSlotChoice}
                     availability={deckAvailability}
                     onSelectedPlay={(slot) => { if (selectedCardIndex !== null) playHandCardAt(selectedCardIndex, slot); }}
+                    onDiscardSelected={() => { if (selectedCardIndex !== null) discardHandCard(selectedCardIndex); }}
+                    onCancelSelection={() => setSelectedCardIndex(null)}
                     onDropCard={playHandCardAt}
                 />
 
                 <SeatRow
                     side="you"
                     score={youScore}
-                    onScoreChange={(value) => { setPracticeMode(false); setYouScore(value); clearAnalysis(); }}
+                    onScoreChange={(value) => { pushUndoSnapshot(); setPracticeMode(false); setYouScore(value); clearAnalysis(); }}
                     cards={youHand}
                     availableCountsBySlot={youHand.map((_, index) => handEditCounts("you", index))}
                     freshCards={youFreshCards}
@@ -1011,6 +1293,7 @@ export default function PortauSolver() {
                     onDragCard={handleCardDragStart}
                     onDragEnd={() => setSelectedCardIndex(null)}
                     onFreshChange={(index, fresh) => {
+                        pushUndoSnapshot();
                         setPracticeMode(false);
                         setYouFreshCards((previous) => previous.map((value, cardIndex) => cardIndex === index ? fresh : value));
                         clearAnalysis();
@@ -1028,11 +1311,12 @@ export default function PortauSolver() {
                         onDiscardSelected={() => { if (selectedCardIndex !== null) discardHandCard(selectedCardIndex); }}
                         onDropCard={discardHandCard}
                     />
-                    <label className="portau-trades-control">
+                    <label className="portau-trades-control" style={{ fontSize: "11px" }}>
                         <span>Trades</span>
-                        <span className="flex items-center gap-1">
+                        <span className="flex items-center gap-1" style={{ fontSize: "12px" }}>
                             <input
-                                className="portau-trades-input"
+                                className="portau-trades-input focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                style={{ fontSize: "12px", width: "2rem" }}
                                 type="number"
                                 min="0"
                                 max={PORTAU_TRADES_PER_TURN}
@@ -1040,7 +1324,11 @@ export default function PortauSolver() {
                                 value={tradesUsed[turnOwner]}
                                 aria-label="One-card trades already used this turn"
                                 disabled={practiceMode || matchComplete}
-                                onChange={(event) => { setTradesUsed((previous) => ({ ...previous, [turnOwner]: event.target.value })); clearAnalysis(); }}
+                                onChange={(event) => {
+                                    pushUndoSnapshot();
+                                    setTradesUsed((previous) => ({ ...previous, [turnOwner]: event.target.value }));
+                                    clearAnalysis();
+                                }}
                             />
                             <span>/4</span>
                         </span>
@@ -1050,13 +1338,15 @@ export default function PortauSolver() {
                             type="button"
                             onClick={() => void handleAnalyze()}
                             disabled={!isReady || isAnalyzing || !canInteract}
-                            className="portau-find-button"
+                            className="portau-find-button min-h-11 focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                            style={{ fontSize: "12px" }}
                         >
                             {isHouseThinking ? "House thinking…" : isAnalyzing ? "Finding…" : practiceMode && !isYourTurn ? "House plays" : topEvaluation ? "Refresh move" : "Find move"}
                         </button>
                         <button
                             type="button"
-                            className="portau-panel-toggle"
+                            className="portau-panel-toggle min-h-11 px-2.5 focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                            style={{ fontSize: "11px" }}
                             aria-label={showMovePanel ? "Hide Find Move panel" : "Show Find Move panel"}
                             title={showMovePanel ? "Hide Find Move panel" : "Show Find Move panel"}
                             onClick={() => setShowMovePanel((visible) => !visible)}
@@ -1065,32 +1355,44 @@ export default function PortauSolver() {
                         </button>
                     </div>
                     {canTradeAll ? (
-                        <button type="button" className="portau-full-trade-button" onClick={tradeAll}>
+                        <button
+                            type="button"
+                            className="portau-full-trade-button min-h-11 focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                            style={{ fontSize: "12px" }}
+                            onClick={tradeAll}
+                        >
                             Trade all four · free · end turn
                         </button>
                     ) : null}
                 </div>
 
                 {deckAvailability.overages.length > 0 ? (
-                    <p className="portau-deck-warning">
+                    <p className="portau-deck-warning" style={{ fontSize: "11px" }}>
                         Visible cards exceed the deck: {deckAvailability.overages.map(({ card, copies }) => card + " +" + copies).join(", ")}. Extra copies are ignored in unseen draws.
                     </p>
                 ) : null}
-                {validationErrors.length > 0 && !matchComplete ? <p className="px-1 text-[11px] text-amber-200">{validationErrors[0]}</p> : null}
-                {analyzeError ? <p className="rounded-lg border border-rose-300/20 bg-rose-950/50 px-3 py-2 text-xs text-rose-100">{analyzeError}</p> : null}
+                {validationErrors.length > 0 && !matchComplete ? <p className="px-1 text-xs text-[color:var(--wf-warning)]">{validationErrors[0]}</p> : null}
+                {analyzeError ? <p className="rounded-lg border border-[color:var(--wf-danger)]/35 bg-[color:var(--wf-danger-soft)] px-3 py-2 text-xs text-[color:var(--wf-danger)]">{analyzeError}</p> : null}
 
                 {showMovePanel ? (
                     topEvaluation ? (
-                        <Recommendation evaluation={topEvaluation} evaluations={evaluations ?? []} onApply={() => applyActionForSide(topEvaluation.action, turnOwner)} onHide={() => setShowMovePanel(false)} />
+                        <Recommendation evaluation={topEvaluation} evaluations={evaluations ?? []} onApply={(action) => applyActionForSide(action, turnOwner)} onHide={() => setShowMovePanel(false)} />
                     ) : (
                         <section className="portau-recommendation portau-recommendation-empty" aria-live="polite">
                             <div className="flex items-start justify-between gap-3">
                                 <div>
-                                    <div className="text-[9px] font-bold uppercase tracking-[0.2em] text-cyan-200">Find Move</div>
-                                    <h2 className="mt-1 text-sm font-semibold leading-tight text-white">{movePanelMessage || (isAnalyzing ? "Finding a move…" : "Recommendation ready")}</h2>
-                                    <p className="mt-1 text-[10px] text-[color:var(--wf-text)]">Updates automatically when your position changes.</p>
+                                    <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-[color:var(--wf-accent-text)]">Find Move</div>
+                                    <h2 className="mt-1 text-sm font-semibold leading-tight text-[color:var(--wf-text-strong)]">{movePanelMessage || (isAnalyzing ? "Finding a move…" : "Recommendation ready")}</h2>
+                                    <p className="mt-1 text-xs text-[color:var(--wf-text)]" style={{ fontSize: "12px" }}>Updates automatically when your position changes.</p>
                                 </div>
-                                <button type="button" className="portau-hide-move-button" onClick={() => setShowMovePanel(false)}>Hide</button>
+                                <button
+                                    type="button"
+                                    className="portau-hide-move-button min-h-11 px-3 focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                    style={{ fontSize: "11px" }}
+                                    onClick={() => setShowMovePanel(false)}
+                                >
+                                    Hide
+                                </button>
                             </div>
                         </section>
                     )

@@ -2,6 +2,8 @@ import { isTimedBoosterEffectId } from "../domain/items/timedBoosterEffects";
 import { startTransition, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { ItemAcquisitionMethods } from "../components/acquisition/ItemAcquisitionMethods";
+import { CatalogThumb, type CatalogThumbSize } from "../components/media/CatalogThumb";
+import { resolveCatalogMedia, useCatalogMediaReady } from "../domain/catalog/useCatalogItemMedia";
 import blueprintTemplateUrl from "../assets/templates/Blueprint.webp";
 import blueprintChassisUrl from "../assets/templates/240px-Chassis.png";
 import blueprintNeuropticsUrl from "../assets/templates/240px-Neuroptics.png";
@@ -391,18 +393,84 @@ function findVariantSiblings(
 
     if (candidates.size <= 1) return [];
 
-    const sorted = [...candidates.values()].sort((a, b) => {
+    return [...candidates.values()].sort((a, b) => {
         const aIsBase = a.name.toLowerCase() === baseKey;
         const bIsBase = b.name.toLowerCase() === baseKey;
         if (aIsBase !== bIsBase) return aIsBase ? -1 : 1;
         return a.name.localeCompare(b.name);
     });
+}
 
-    if (sorted.length <= 6) return sorted;
-    const topSix = sorted.slice(0, 6);
-    if (topSix.some((item) => item.isCurrent)) return topSix;
-    const currentItem = sorted.find((item) => item.isCurrent);
-    return currentItem ? [...topSix.slice(0, 5), currentItem] : topSix;
+const FOCUS_RING = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]";
+const INITIAL_VARIANT_CAP = 6;
+const INITIAL_DROP_CAP = 12;
+
+function DossierCatalogThumb(props: {
+    catalogId: string;
+    name: string;
+    size: CatalogThumbSize;
+    className?: string;
+}) {
+    useCatalogMediaReady();
+    const media = resolveCatalogMedia(props.catalogId, props.name);
+    const isBp = isBlueprintName(props.name) || props.catalogId.toLowerCase().endsWith("blueprint");
+    if (isBp) {
+        const fallbackOverlay = !media.imageName && !media.wikiaThumbnail
+            ? getBlueprintOverlayImage(props.name, null)
+            : null;
+        const frameSizeClass = props.size === "xs"
+            ? "h-6 w-6 rounded-md"
+            : props.size === "sm"
+                ? "h-7 w-7 rounded-lg"
+                : props.size === "md"
+                    ? "h-9 w-9 rounded-lg"
+                    : "h-12 w-12 rounded-xl";
+        return (
+            <span
+                className={[
+                    "relative inline-flex shrink-0 items-center justify-center overflow-hidden border border-[color:var(--wf-info)]/45 bg-[color:var(--wf-info-soft)]",
+                    frameSizeClass,
+                    props.className,
+                ].filter(Boolean).join(" ")}
+                title={`${props.name} (Blueprint)`}
+            >
+                <img
+                    src={blueprintTemplateUrl}
+                    alt=""
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-85"
+                    loading="lazy"
+                />
+                {fallbackOverlay ? (
+                    <img
+                        src={fallbackOverlay}
+                        alt=""
+                        aria-hidden="true"
+                        className="relative z-[1] h-full w-full object-contain p-0.5"
+                        loading="lazy"
+                    />
+                ) : (
+                    <CatalogThumb
+                        name={props.name}
+                        imageName={media.imageName}
+                        wikiaThumbnail={media.wikiaThumbnail}
+                        size={props.size}
+                        className="relative z-[1] !border-0 !bg-transparent"
+                    />
+                )}
+            </span>
+        );
+    }
+
+    return (
+        <CatalogThumb
+            name={props.name}
+            imageName={media.imageName}
+            wikiaThumbnail={media.wikiaThumbnail}
+            size={props.size}
+            className={props.className}
+        />
+    );
 }
 
 function renderCodexText(text: string): ReactNode {
@@ -482,7 +550,7 @@ function asDrops(value: unknown): DropEntry[] {
         })
         .filter((entry): entry is DropEntry => entry !== null);
 
-    return parsed.sort((a, b) => b.chance - a.chance).slice(0, 12);
+    return parsed.sort((a, b) => b.chance - a.chance);
 }
 
 type RankEffectRow = {
@@ -814,11 +882,17 @@ function CraftingTreeNode(props: {
             <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0 flex-1 space-y-2">
                     <div className="flex flex-wrap items-center gap-2">
+                        <DossierCatalogThumb
+                            catalogId={props.node.catalogId}
+                            name={props.node.name}
+                            size={props.depth === 0 ? "sm" : "xs"}
+                            className="shrink-0"
+                        />
                         {canOpenDetail && props.onOpenDetail ? (
                             <button
                                 type="button"
                                 onClick={() => props.onOpenDetail?.(props.node.catalogId)}
-                                className="text-left text-sm font-semibold text-[color:var(--wf-accent-text)] underline decoration-transparent underline-offset-4 transition hover:decoration-current"
+                                className={`inline-flex min-h-11 items-center rounded-md px-1 text-left text-sm font-semibold text-[color:var(--wf-accent-text)] underline decoration-transparent underline-offset-4 transition hover:decoration-current sm:min-h-0 sm:px-0 ${FOCUS_RING}`}
                             >
                                 {props.node.name}
                             </button>
@@ -828,7 +902,7 @@ function CraftingTreeNode(props: {
                         {(() => {
                             const statusInfo = resolveCraftingNodeStatus(props.node);
                             return (
-                                <span className={["rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em]", statusInfo.tone].join(" ")}>
+                                <span className={["rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.12em]", statusInfo.tone].join(" ")}>
                                     {statusInfo.label}
                                 </span>
                             );
@@ -837,7 +911,7 @@ function CraftingTreeNode(props: {
                             <button
                                 type="button"
                                 onClick={() => setOverride({ version: props.expandCommand.version, expanded: !expanded })}
-                                className="inline-flex min-h-[32px] items-center rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[color:var(--wf-text-muted)] transition hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)]"
+                                className={`inline-flex min-h-11 items-center rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-[color:var(--wf-text-muted)] transition hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)] sm:min-h-[32px] ${FOCUS_RING}`}
                                 aria-expanded={expanded}
                             >
                                 {expanded ? "Hide parts" : `Show parts (${props.node.children.length})`}
@@ -877,7 +951,7 @@ function CraftingTreeNode(props: {
                         >
                             <button
                                 type="button"
-                                className="flex h-10 w-10 items-center justify-center text-base text-[color:var(--wf-text-dim)] transition hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] disabled:cursor-not-allowed disabled:opacity-35 sm:h-8 sm:w-8"
+                                className={`flex h-11 w-11 items-center justify-center text-base text-[color:var(--wf-text-dim)] transition hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] disabled:cursor-not-allowed disabled:opacity-35 sm:h-8 sm:w-8 ${FOCUS_RING}`}
                                 onClick={() => setCount(props.node.catalogId, Math.max(0, props.node.inventoryQuantity - 1))}
                                 disabled={props.node.inventoryQuantity <= 0}
                                 aria-label={`Decrease owned ${props.node.name}`}
@@ -889,7 +963,7 @@ function CraftingTreeNode(props: {
                             </div>
                             <button
                                 type="button"
-                                className="flex h-10 w-10 items-center justify-center text-base text-[color:var(--wf-text-dim)] transition hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] sm:h-8 sm:w-8"
+                                className={`flex h-11 w-11 items-center justify-center text-base text-[color:var(--wf-text-dim)] transition hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] sm:h-8 sm:w-8 ${FOCUS_RING}`}
                                 onClick={() => setCount(props.node.catalogId, props.node.inventoryQuantity + 1)}
                                 aria-label={`Increase owned ${props.node.name}`}
                             >
@@ -964,7 +1038,7 @@ function StepperControl(props: StepperControlProps) {
                 <div className="flex items-center overflow-hidden rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)]">
                     <button
                         type="button"
-                        className="flex h-10 w-10 items-center justify-center text-lg text-[color:var(--wf-text-dim)] transition hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] disabled:cursor-not-allowed disabled:opacity-35"
+                        className={`flex h-11 w-11 items-center justify-center text-lg text-[color:var(--wf-text-dim)] transition hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] disabled:cursor-not-allowed disabled:opacity-35 sm:h-10 sm:w-10 ${FOCUS_RING}`}
                         onClick={props.onDecrease}
                         disabled={props.decreaseDisabled}
                         aria-label={`Decrease ${props.label}`}
@@ -976,7 +1050,7 @@ function StepperControl(props: StepperControlProps) {
                     </div>
                     <button
                         type="button"
-                        className="flex h-10 w-10 items-center justify-center text-lg text-[color:var(--wf-text-dim)] transition hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] disabled:cursor-not-allowed disabled:opacity-35"
+                        className={`flex h-11 w-11 items-center justify-center text-lg text-[color:var(--wf-text-dim)] transition hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] disabled:cursor-not-allowed disabled:opacity-35 sm:h-10 sm:w-10 ${FOCUS_RING}`}
                         onClick={props.onIncrease}
                         disabled={props.increaseDisabled}
                         aria-label={`Increase ${props.label}`}
@@ -1009,6 +1083,7 @@ type SearchDetailProps = {
 };
 
 export default function SearchDetail(props: SearchDetailProps) {
+    useCatalogMediaReady();
     const itemKey = props.detailRef ? `${props.detailRef.kind}:${props.detailRef.id}` : "none";
     return <SearchDetailContent key={itemKey} {...props} />;
 }
@@ -1195,6 +1270,8 @@ function SearchDetailContent(props: SearchDetailProps) {
     const activeRequirement = catalogId ? activeRequirementById.get(String(catalogId)) : undefined;
     const [asyncCraftedWith, setAsyncCraftedWith] = useState<{ catalogId: CatalogId; entries: CraftedWithEntry[] } | null>(null);
     const [expandedCraftedWithCatalogId, setExpandedCraftedWithCatalogId] = useState<CatalogId | null>(null);
+    const [showAllVariants, setShowAllVariants] = useState(false);
+    const [showAllDrops, setShowAllDrops] = useState(false);
     const [copiedLink, setCopiedLink] = useState(false);
     const copyTimerRef = useRef<number | null>(null);
 
@@ -1300,6 +1377,13 @@ function SearchDetailContent(props: SearchDetailProps) {
         () => findVariantSiblings(detailRef, catalogId, entity?.name ?? null),
         [detailRef, catalogId, entity?.name],
     );
+    const visibleVariantSiblings = useMemo(() => {
+        if (showAllVariants || variantSiblings.length <= INITIAL_VARIANT_CAP) return variantSiblings;
+        const firstBatch = variantSiblings.slice(0, INITIAL_VARIANT_CAP);
+        if (firstBatch.some((item) => item.isCurrent)) return firstBatch;
+        const currentItem = variantSiblings.find((item) => item.isCurrent);
+        return currentItem ? [...firstBatch.slice(0, INITIAL_VARIANT_CAP - 1), currentItem] : firstBatch;
+    }, [showAllVariants, variantSiblings]);
 
     const breadcrumbItems = useMemo(() => {
         const list = props.breadcrumbs ?? (detailRef ? [detailRef] : []);
@@ -1479,7 +1563,7 @@ function SearchDetailContent(props: SearchDetailProps) {
                                         <button
                                             type="button"
                                             onClick={() => props.onSelectBreadcrumb?.(index)}
-                                            className="rounded-md px-1.5 py-0.5 text-left font-medium text-[color:var(--wf-accent-text)] transition hover:bg-[color:var(--wf-hover)] hover:underline"
+                                            className={`inline-flex min-h-11 items-center rounded-md px-2 py-1 text-left font-medium text-[color:var(--wf-accent-text)] transition hover:bg-[color:var(--wf-hover)] hover:underline sm:min-h-[28px] sm:px-1.5 sm:py-0.5 ${FOCUS_RING}`}
                                         >
                                             {crumb.label}
                                         </button>
@@ -1604,7 +1688,7 @@ function SearchDetailContent(props: SearchDetailProps) {
                                         href={marketUrl}
                                         target="_blank"
                                         rel="noreferrer"
-                                        className="inline-flex items-center gap-1 rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 font-semibold text-[color:var(--wf-accent-text)] transition hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)]"
+                                        className={`inline-flex min-h-11 items-center gap-1 rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-0.5 font-semibold text-[color:var(--wf-accent-text)] transition hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] sm:min-h-[26px] ${FOCUS_RING}`}
                                     >
                                         warframe.market ↗
                                     </a>
@@ -1621,7 +1705,8 @@ function SearchDetailContent(props: SearchDetailProps) {
                                     type="button"
                                     onClick={toggleOwnedState}
                                     className={[
-                                        "inline-flex min-h-[40px] items-center rounded-xl border px-3 text-xs font-semibold transition sm:min-h-[34px]",
+                                        "inline-flex min-h-11 items-center rounded-xl border px-3 text-xs font-semibold transition sm:min-h-[34px]",
+                                        FOCUS_RING,
                                         isOwned
                                             ? "border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
                                             : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)]",
@@ -1640,7 +1725,7 @@ function SearchDetailContent(props: SearchDetailProps) {
                                         }}
                                         disabled={ownedCount <= 0}
                                         aria-label="Decrease owned count"
-                                        className="flex h-10 w-10 items-center justify-center text-sm font-semibold text-[color:var(--wf-text-dim)] transition hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] disabled:cursor-not-allowed disabled:opacity-35 sm:h-[34px] sm:w-8"
+                                        className={`flex h-11 w-11 items-center justify-center text-sm font-semibold text-[color:var(--wf-text-dim)] transition hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] disabled:cursor-not-allowed disabled:opacity-35 sm:h-[34px] sm:w-8 ${FOCUS_RING}`}
                                     >
                                         −
                                     </button>
@@ -1655,7 +1740,7 @@ function SearchDetailContent(props: SearchDetailProps) {
                                             else setCount(countKey, ownedCount + 1);
                                         }}
                                         aria-label="Increase owned count"
-                                        className="flex h-10 w-10 items-center justify-center text-sm font-semibold text-[color:var(--wf-text-dim)] transition hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] sm:h-[34px] sm:w-8"
+                                        className={`flex h-11 w-11 items-center justify-center text-sm font-semibold text-[color:var(--wf-text-dim)] transition hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] sm:h-[34px] sm:w-8 ${FOCUS_RING}`}
                                     >
                                         +
                                     </button>
@@ -1669,7 +1754,8 @@ function SearchDetailContent(props: SearchDetailProps) {
                                 onClick={toggleMasteredState}
                                 aria-pressed={isMastered}
                                 className={[
-                                    "inline-flex min-h-[40px] items-center rounded-xl border px-3 text-xs font-semibold transition sm:min-h-[34px]",
+                                    "inline-flex min-h-11 items-center rounded-xl border px-3 text-xs font-semibold transition sm:min-h-[34px]",
+                                    FOCUS_RING,
                                     isMastered
                                         ? "border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
                                         : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)]",
@@ -1685,7 +1771,8 @@ function SearchDetailContent(props: SearchDetailProps) {
                                 onClick={toggleGoalPin}
                                 aria-pressed={Boolean(existingGoal)}
                                 className={[
-                                    "inline-flex min-h-[40px] items-center rounded-xl border px-3 text-xs font-semibold transition sm:min-h-[34px]",
+                                    "inline-flex min-h-11 items-center rounded-xl border px-3 text-xs font-semibold transition sm:min-h-[34px]",
+                                    FOCUS_RING,
                                     existingGoal
                                         ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)]"
                                         : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)]",
@@ -1699,7 +1786,7 @@ function SearchDetailContent(props: SearchDetailProps) {
                             <button
                                 type="button"
                                 onClick={() => clearDetailAndGo("build_planner")}
-                                className="inline-flex min-h-[40px] items-center rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 text-xs font-medium text-[color:var(--wf-text)] transition hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] sm:min-h-[34px]"
+                                className={`inline-flex min-h-11 items-center rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 text-xs font-medium text-[color:var(--wf-text)] transition hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] sm:min-h-[34px] ${FOCUS_RING}`}
                             >
                                 Build Planner
                             </button>
@@ -1710,7 +1797,7 @@ function SearchDetailContent(props: SearchDetailProps) {
                                 href={wikiUrl}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex min-h-[40px] items-center gap-1 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 text-xs font-medium text-[color:var(--wf-text)] transition hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] sm:min-h-[34px]"
+                                className={`inline-flex min-h-11 items-center gap-1 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 text-xs font-medium text-[color:var(--wf-text)] transition hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] sm:min-h-[34px] ${FOCUS_RING}`}
                             >
                                 <span>Wiki</span>
                                 <svg className="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -1724,7 +1811,7 @@ function SearchDetailContent(props: SearchDetailProps) {
                         <button
                             type="button"
                             onClick={copyDetailLink}
-                            className="inline-flex min-h-[40px] items-center rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 text-xs font-medium text-[color:var(--wf-text)] transition hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] sm:min-h-[34px]"
+                            className={`inline-flex min-h-11 items-center rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 text-xs font-medium text-[color:var(--wf-text)] transition hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] sm:min-h-[34px] ${FOCUS_RING}`}
                         >
                             {copiedLink ? "Copied!" : "Copy Link"}
                         </button>
@@ -1737,14 +1824,15 @@ function SearchDetailContent(props: SearchDetailProps) {
                         <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[color:var(--wf-text-dim)]">
                             Variants
                         </span>
-                        {variantSiblings.map((variant) => (
+                        {visibleVariantSiblings.map((variant) => (
                             <button
                                 key={variant.catalogId}
                                 type="button"
                                 disabled={variant.isCurrent}
                                 onClick={() => openCatalogDetail(variant.catalogId)}
                                 className={[
-                                    "inline-flex min-h-[34px] items-center rounded-full border px-2.5 text-xs font-medium transition sm:min-h-[28px]",
+                                    "inline-flex min-h-11 items-center rounded-full border px-2.5 text-xs font-medium transition sm:min-h-[28px]",
+                                    FOCUS_RING,
                                     variant.isCurrent
                                         ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)]"
                                         : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)]",
@@ -1753,6 +1841,16 @@ function SearchDetailContent(props: SearchDetailProps) {
                                 {variant.name}
                             </button>
                         ))}
+                        {variantSiblings.length > INITIAL_VARIANT_CAP ? (
+                            <button
+                                type="button"
+                                aria-expanded={showAllVariants}
+                                onClick={() => setShowAllVariants((prev) => !prev)}
+                                className={`inline-flex min-h-11 items-center rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 text-xs font-semibold text-[color:var(--wf-accent-text)] transition hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] sm:min-h-[28px] ${FOCUS_RING}`}
+                            >
+                                {showAllVariants ? "Show fewer" : `Show all ${variantSiblings.length}`}
+                            </button>
+                        ) : null}
                     </div>
                 ) : null}
             </header>
@@ -1773,7 +1871,7 @@ function SearchDetailContent(props: SearchDetailProps) {
                             aria-selected={selected}
                             onClick={() => setActiveTab(tab.id)}
                             className={[
-                                "inline-flex min-h-[44px] shrink-0 items-center gap-2 border-b-2 px-3.5 text-xs font-semibold transition-colors sm:text-sm",
+                                "inline-flex min-h-11 shrink-0 items-center gap-2 border-b-2 px-3.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[color:var(--wf-focus-ring)] sm:text-sm",
                                 selected
                                     ? "border-[color:var(--wf-accent-primary)] text-[color:var(--wf-accent-text)]"
                                     : "border-transparent text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]",
@@ -1849,7 +1947,7 @@ function SearchDetailContent(props: SearchDetailProps) {
                                 <div className="grid grid-cols-2 gap-2.5">
                                     {overviewStats.map((item) => (
                                         <div key={item.label} className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2.5">
-                                            <div className="text-[10px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">{item.label}</div>
+                                            <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">{item.label}</div>
                                             <div className="mt-1 text-sm font-medium leading-tight text-[color:var(--wf-text-strong)]">{item.value}</div>
                                         </div>
                                     ))}
@@ -1881,7 +1979,7 @@ function SearchDetailContent(props: SearchDetailProps) {
                                         <button
                                             type="button"
                                             onClick={() => setActiveTab("how_to_get")}
-                                            className="inline-flex min-h-[38px] items-center gap-2 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 text-xs font-semibold text-[color:var(--wf-accent-text)] transition hover:brightness-105"
+                                            className={`inline-flex min-h-11 items-center gap-2 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 text-xs font-semibold text-[color:var(--wf-accent-text)] transition hover:brightness-105 sm:min-h-[38px] ${FOCUS_RING}`}
                                         >
                                             <span>How to Get{howToGetCount > 0 ? ` (${howToGetCount})` : ""} →</span>
                                         </button>
@@ -1891,7 +1989,8 @@ function SearchDetailContent(props: SearchDetailProps) {
                                             type="button"
                                             onClick={() => setActiveTab("crafting_tree")}
                                             className={[
-                                                "inline-flex min-h-[38px] items-center gap-2 rounded-xl border px-3 text-xs font-semibold transition",
+                                                "inline-flex min-h-11 items-center gap-2 rounded-xl border px-3 text-xs font-semibold transition sm:min-h-[38px]",
+                                                FOCUS_RING,
                                                 stillNeededList.length === 0
                                                     ? "border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
                                                     : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text-strong)] hover:border-[color:var(--wf-border-strong)]",
@@ -1968,12 +2067,12 @@ function SearchDetailContent(props: SearchDetailProps) {
                                                             <td className="px-3 py-2 align-top font-mono text-xs font-semibold text-[color:var(--wf-text-strong)] whitespace-nowrap">
                                                                 <span>R{row.rank}</span>
                                                                 {isMax && rankEffects.length > 1 ? (
-                                                                    <span className="ml-1.5 rounded border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-1 py-0.5 text-[9px] font-bold uppercase text-[color:var(--wf-accent-text)]">
+                                                                    <span className="ml-1.5 rounded border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-1.5 py-0.5 text-[11px] font-bold uppercase text-[color:var(--wf-accent-text)]">
                                                                         Max
                                                                     </span>
                                                                 ) : null}
                                                                 {isOwnedRank ? (
-                                                                    <span className="ml-1 rounded border border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] px-1 py-0.5 text-[9px] font-bold uppercase text-[color:var(--wf-success)]">
+                                                                    <span className="ml-1 rounded border border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] px-1.5 py-0.5 text-[11px] font-bold uppercase text-[color:var(--wf-success)]">
                                                                         Yours
                                                                     </span>
                                                                 ) : null}
@@ -2014,16 +2113,16 @@ function SearchDetailContent(props: SearchDetailProps) {
                                         <div className="space-y-3">
                                             <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3.5 py-3">
                                                 <div>
-                                                    <div className="text-[10px] uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">Ownership</div>
+                                                    <div className="text-[11px] uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">Ownership</div>
                                                     <div className="mt-1 text-base font-medium text-[color:var(--wf-text-strong)]">{isOwned ? "Owned" : "Not owned"}</div>
                                                     <div className="mt-0.5 text-xs text-[color:var(--wf-text-muted)]">
                                                         {highestOwnedArcaneRank === null ? "No owned rank tracked yet." : exactArcaneSummary || `Highest owned rank: R${highestOwnedArcaneRank}`}
                                                     </div>
                                                 </div>
                                                 {isOwned ? (
-                                                    <WorkspaceAction onClick={() => clearDetailAndGo("arcanes")}>Manage</WorkspaceAction>
+                                                    <WorkspaceAction className={`min-h-11 sm:min-h-0 ${FOCUS_RING}`} onClick={() => clearDetailAndGo("arcanes")}>Manage</WorkspaceAction>
                                                 ) : (
-                                                    <WorkspaceAction onClick={toggleOwnedState}>Mark R0</WorkspaceAction>
+                                                    <WorkspaceAction className={`min-h-11 sm:min-h-0 ${FOCUS_RING}`} onClick={toggleOwnedState}>Mark R0</WorkspaceAction>
                                                 )}
                                             </div>
                                             <div className="flex flex-wrap items-center gap-1.5">
@@ -2035,7 +2134,8 @@ function SearchDetailContent(props: SearchDetailProps) {
                                                             key={rank}
                                                             type="button"
                                                             className={[
-                                                                "min-h-[40px] min-w-[54px] rounded-xl border px-2 py-1.5 text-[11px] font-semibold transition-colors sm:min-h-[34px]",
+                                                                "min-h-11 min-w-[54px] rounded-xl border px-2 py-1.5 text-[11px] font-semibold transition-colors sm:min-h-[34px]",
+                                                                FOCUS_RING,
                                                                 isSelected
                                                                     ? "border-[color:var(--wf-success)]/50 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
                                                                     : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)]",
@@ -2053,7 +2153,7 @@ function SearchDetailContent(props: SearchDetailProps) {
                                                 })}
                                                 <button
                                                     type="button"
-                                                    className="min-h-[40px] rounded-xl border border-[color:var(--wf-border-subtle)] bg-transparent px-3 py-1.5 text-[11px] font-semibold text-[color:var(--wf-text-dim)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)] sm:min-h-[34px]"
+                                                    className={`min-h-11 rounded-xl border border-[color:var(--wf-border-subtle)] bg-transparent px-3 py-1.5 text-[11px] font-semibold text-[color:var(--wf-text-dim)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)] sm:min-h-[34px] ${FOCUS_RING}`}
                                                     onClick={() => setArcaneRankInventory(detailRef.id, {}, 0)}
                                                 >
                                                     Clear
@@ -2159,7 +2259,7 @@ function SearchDetailContent(props: SearchDetailProps) {
                                                             <div className="mt-3 grid grid-cols-2 gap-2">
                                                                 {getAttackStatRows(attack).map((item) => (
                                                                     <div key={`${attack.name}-${item.label}`} className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-2">
-                                                                        <div className="text-[10px] uppercase tracking-[0.12em] text-[color:var(--wf-text-dim)]">{item.label}</div>
+                                                                        <div className="text-[11px] uppercase tracking-[0.12em] text-[color:var(--wf-text-dim)]">{item.label}</div>
                                                                         <div className="mt-0.5 text-sm font-medium text-[color:var(--wf-text-strong)]">{item.value}</div>
                                                                     </div>
                                                                 ))}
@@ -2206,7 +2306,7 @@ function SearchDetailContent(props: SearchDetailProps) {
                                         <button
                                             type="button"
                                             onClick={() => openCatalogDetail(adversaryWrapper.parentWeaponId)}
-                                            className="shrink-0 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-3 py-1.5 font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]"
+                                            className={`inline-flex min-h-11 shrink-0 items-center rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-3 py-1.5 font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)] sm:min-h-[34px] ${FOCUS_RING}`}
                                         >
                                             View {adversaryWrapper.weaponName} →
                                         </button>
@@ -2226,8 +2326,23 @@ function SearchDetailContent(props: SearchDetailProps) {
                                 />
                             </WorkspaceSection>
                         ) : sourceEntries.length > 0 ? (
-                            <WorkspaceSection title="Drop locations" subtitle="Where to find this item.">
-                                <GroupedSourceList entries={sourceEntries} />
+                            <WorkspaceSection
+                                title="Drop locations"
+                                subtitle="Where to find this item."
+                                actions={
+                                    sourceEntries.length > INITIAL_DROP_CAP ? (
+                                        <button
+                                            type="button"
+                                            aria-expanded={showAllDrops}
+                                            onClick={() => setShowAllDrops((prev) => !prev)}
+                                            className={`inline-flex min-h-11 items-center rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 text-xs font-semibold text-[color:var(--wf-accent-text)] transition hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] sm:min-h-[32px] ${FOCUS_RING}`}
+                                        >
+                                            {showAllDrops ? `Show top ${INITIAL_DROP_CAP}` : `Show all ${sourceEntries.length}`}
+                                        </button>
+                                    ) : undefined
+                                }
+                            >
+                                <GroupedSourceList entries={showAllDrops ? sourceEntries : sourceEntries.slice(0, INITIAL_DROP_CAP)} />
                             </WorkspaceSection>
                         ) : null}
                     </div>
@@ -2272,31 +2387,39 @@ function SearchDetailContent(props: SearchDetailProps) {
                                         return (
                                             <div
                                                 key={need.catalogId}
-                                                className="flex items-center justify-between gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2.5"
+                                                className="flex items-center justify-between gap-2.5 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2.5"
                                             >
-                                                <div className="min-w-0 flex-1">
-                                                    {canOpenDetail ? (
-                                                        <button
-                                                            type="button"
-                                                            onClick={() => openCatalogDetail(need.catalogId)}
-                                                            className="truncate text-left text-xs font-semibold text-[color:var(--wf-accent-text)] hover:underline"
-                                                        >
-                                                            {need.name}
-                                                        </button>
-                                                    ) : (
-                                                        <div className="truncate text-xs font-semibold text-[color:var(--wf-text-strong)]">{need.name}</div>
-                                                    )}
-                                                    <div className="mt-0.5 text-[11px] text-[color:var(--wf-text-muted)]">
-                                                        Owned {need.owned.toLocaleString()} / {need.required.toLocaleString()} ·{" "}
-                                                        <span className="font-semibold text-[color:var(--wf-warning)]">
-                                                            Need {need.missing.toLocaleString()}
-                                                        </span>
-                                                    </div>
-                                                    {need.sourceHint ? (
-                                                        <div className="mt-0.5 truncate text-[10px] text-[color:var(--wf-text-dim)]">
-                                                            {need.sourceHint}
+                                                <div className="flex min-w-0 flex-1 items-center gap-2.5">
+                                                    <DossierCatalogThumb
+                                                        catalogId={need.catalogId}
+                                                        name={need.name}
+                                                        size="sm"
+                                                        className="shrink-0"
+                                                    />
+                                                    <div className="min-w-0 flex-1">
+                                                        {canOpenDetail ? (
+                                                            <button
+                                                                type="button"
+                                                                onClick={() => openCatalogDetail(need.catalogId)}
+                                                                className={`inline-flex min-h-11 max-w-full items-center truncate rounded-md text-left text-xs font-semibold text-[color:var(--wf-accent-text)] hover:underline sm:min-h-0 ${FOCUS_RING}`}
+                                                            >
+                                                                <span className="truncate">{need.name}</span>
+                                                            </button>
+                                                        ) : (
+                                                            <div className="truncate text-xs font-semibold text-[color:var(--wf-text-strong)]">{need.name}</div>
+                                                        )}
+                                                        <div className="mt-0.5 text-[11px] text-[color:var(--wf-text-muted)]">
+                                                            Owned {need.owned.toLocaleString()} / {need.required.toLocaleString()} ·{" "}
+                                                            <span className="font-semibold text-[color:var(--wf-warning)]">
+                                                                Need {need.missing.toLocaleString()}
+                                                            </span>
                                                         </div>
-                                                    ) : null}
+                                                        {need.sourceHint ? (
+                                                            <div className="mt-0.5 truncate text-[11px] text-[color:var(--wf-text-dim)]">
+                                                                {need.sourceHint}
+                                                            </div>
+                                                        ) : null}
+                                                    </div>
                                                 </div>
                                                 <div className="flex shrink-0 items-center overflow-hidden rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)]">
                                                     <button
@@ -2304,7 +2427,7 @@ function SearchDetailContent(props: SearchDetailProps) {
                                                         onClick={() => setCount(need.catalogId, Math.max(0, need.owned - 1))}
                                                         disabled={need.owned <= 0}
                                                         aria-label={`Decrease owned ${need.name}`}
-                                                        className="flex h-9 w-8 items-center justify-center text-sm text-[color:var(--wf-text-dim)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] disabled:opacity-35 sm:h-7 sm:w-7"
+                                                        className={`flex h-11 w-11 items-center justify-center text-sm text-[color:var(--wf-text-dim)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] disabled:opacity-35 sm:h-8 sm:w-8 ${FOCUS_RING}`}
                                                     >
                                                         −
                                                     </button>
@@ -2312,7 +2435,7 @@ function SearchDetailContent(props: SearchDetailProps) {
                                                         type="button"
                                                         onClick={() => setCount(need.catalogId, need.owned + 1)}
                                                         aria-label={`Increase owned ${need.name}`}
-                                                        className="flex h-9 w-8 items-center justify-center border-l border-[color:var(--wf-border-subtle)] text-sm text-[color:var(--wf-text-dim)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] sm:h-7 sm:w-7"
+                                                        className={`flex h-11 w-11 items-center justify-center border-l border-[color:var(--wf-border-subtle)] text-sm text-[color:var(--wf-text-dim)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] sm:h-8 sm:w-8 ${FOCUS_RING}`}
                                                     >
                                                         +
                                                     </button>
@@ -2332,14 +2455,14 @@ function SearchDetailContent(props: SearchDetailProps) {
                                     <button
                                         type="button"
                                         onClick={() => setTreeExpandCommand((prev) => ({ mode: "all", version: prev.version + 1 }))}
-                                        className="inline-flex min-h-[38px] items-center rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 text-xs font-medium text-[color:var(--wf-text)] transition hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] sm:min-h-[32px]"
+                                        className={`inline-flex min-h-11 items-center rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 text-xs font-medium text-[color:var(--wf-text)] transition hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] sm:min-h-[32px] ${FOCUS_RING}`}
                                     >
                                         Expand All
                                     </button>
                                     <button
                                         type="button"
                                         onClick={() => setTreeExpandCommand((prev) => ({ mode: "none", version: prev.version + 1 }))}
-                                        className="inline-flex min-h-[38px] items-center rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 text-xs font-medium text-[color:var(--wf-text)] transition hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] sm:min-h-[32px]"
+                                        className={`inline-flex min-h-11 items-center rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 text-xs font-medium text-[color:var(--wf-text)] transition hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] sm:min-h-[32px] ${FOCUS_RING}`}
                                     >
                                         Collapse All
                                     </button>
@@ -2365,10 +2488,11 @@ function SearchDetailContent(props: SearchDetailProps) {
                                 craftedWithEntries.length > 24 ? (
                                     <button
                                         type="button"
+                                        aria-expanded={showAllCraftedWith}
                                         onClick={() => setExpandedCraftedWithCatalogId((current: CatalogId | null) => (current === catalogId ? null : catalogId ?? null))}
-                                        className="inline-flex min-h-[38px] items-center rounded-full border border-[color:var(--wf-border-subtle)] px-3 text-xs font-semibold text-[color:var(--wf-text-dim)] transition hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)] sm:min-h-[32px]"
+                                        className={`inline-flex min-h-11 items-center rounded-full border border-[color:var(--wf-border-subtle)] px-3 text-xs font-semibold text-[color:var(--wf-text-dim)] transition hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)] sm:min-h-[32px] ${FOCUS_RING}`}
                                     >
-                                        {showAllCraftedWith ? "Show Top 24" : `Show All (${craftedWithEntries.length})`}
+                                        {showAllCraftedWith ? "Show top 24" : `Show all ${craftedWithEntries.length}`}
                                     </button>
                                 ) : undefined
                             }
@@ -2387,12 +2511,20 @@ function SearchDetailContent(props: SearchDetailProps) {
                                             : null;
                                         const body = (
                                             <>
-                                                <div className="min-w-0">
-                                                    <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">{crafted.name}</div>
-                                                    <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
-                                                        Needed {crafted.count === crafted.maxCount ? crafted.count : `${crafted.count}–${crafted.maxCount}`} per craft · {crafted.usage.join(", ")}
+                                                <div className="flex min-w-0 flex-1 items-start gap-3">
+                                                    <DossierCatalogThumb
+                                                        catalogId={crafted.catalogId}
+                                                        name={crafted.name}
+                                                        size="sm"
+                                                        className="mt-0.5 shrink-0"
+                                                    />
+                                                    <div className="min-w-0 flex-1">
+                                                        <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">{crafted.name}</div>
+                                                        <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
+                                                            Needed {crafted.count === crafted.maxCount ? crafted.count : `${crafted.count}–${crafted.maxCount}`} per craft · {crafted.usage.join(", ")}
+                                                        </div>
+                                                        {goalBenefit ? <div className="mt-1 text-xs text-[color:var(--wf-info)]">{goalBenefit}</div> : null}
                                                     </div>
-                                                    {goalBenefit ? <div className="mt-1 text-xs text-[color:var(--wf-info)]">{goalBenefit}</div> : null}
                                                 </div>
                                                 <div className="shrink-0 rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 py-1 text-xs font-semibold text-[color:var(--wf-text-strong)]">
                                                     {crafted.count === crafted.maxCount ? `×${crafted.count}` : `×${crafted.count}–${crafted.maxCount}`}
@@ -2406,7 +2538,7 @@ function SearchDetailContent(props: SearchDetailProps) {
                                                     key={`${crafted.catalogId}-${crafted.count}`}
                                                     type="button"
                                                     onClick={() => openCatalogDetail(crafted.catalogId)}
-                                                    className="flex min-h-[56px] w-full items-center justify-between gap-3 rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3 text-left transition hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)]"
+                                                    className={`flex min-h-[56px] w-full items-center justify-between gap-3 rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3 text-left transition hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] ${FOCUS_RING}`}
                                                 >
                                                     {body}
                                                 </button>

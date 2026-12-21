@@ -1,7 +1,10 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { buildFarmingSnapshot, buildRequirementsSnapshot, type RequirementsResult } from "../requirementEngine";
+import { buildCatalogSharedRequirementPlan } from "../sharedRequirementCatalog";
 import { buildSharedRequirementPlan } from "../sharedRequirementEngine";
 import { SY } from "../../ids/syndicateIds";
+import { useTrackerStore } from "../../../store/store";
+import { makeDefaultState } from "../../../store/progressPack";
 
 describe("shared Farming Planner integration", () => {
     it("keeps spoiler-protected goals out of farming deficits when prerequisite access is ignored", () => {
@@ -121,5 +124,100 @@ describe("shared Farming Planner integration", () => {
             spoilerProtection: false,
         });
         expect(ignored.targeted[0]?.sources).toContainEqual(expect.objectContaining({ progressionLocked: true }));
+    });
+
+    it("propagates reordered goal priorities identically across buildCatalogSharedRequirementPlan and buildRequirementsSnapshot including after adding a third goal", () => {
+        const storage = new Map<string, string>();
+        vi.stubGlobal("localStorage", {
+            getItem: (key: string) => storage.get(key) ?? null,
+            setItem: (key: string, value: string) => {
+                storage.set(key, value);
+            },
+            removeItem: (key: string) => {
+                storage.delete(key);
+            },
+        });
+
+        const OROKIN_CELL = "items:/Lotus/Types/Items/MiscItems/OrokinCell";
+        const LAVOS = "items:/Lotus/Powersuits/Alchemist/Alchemist"; // requires 3 Orokin Cells
+        const LAVOS_PRIME = "items:/Lotus/Powersuits/Alchemist/LavosPrime"; // requires 5 Orokin Cells
+        const NOVA = "items:/Lotus/Powersuits/AntiMatter/Anti"; // requires 1 Orokin Cell
+
+        const before = structuredClone(useTrackerStore.getState().state);
+        try {
+            const seed = makeDefaultState();
+            seed.inventory.counts = { [OROKIN_CELL]: 3 };
+            useTrackerStore.getState().restoreProgressPackJson(JSON.stringify(seed));
+
+            const store = useTrackerStore.getState();
+            store.addGoalCatalog(LAVOS, 1, "item");
+            store.addGoalCatalog(LAVOS_PRIME, 1, "item");
+
+            const initialGoals = useTrackerStore.getState().state.goals;
+            const lavosGoalId = initialGoals[0]!.id;
+            const lavosPrimeGoalId = initialGoals[1]!.id;
+
+            // Reorder Lavos Prime ahead of Lavos so Lavos Prime receives the 3 owned Orokin Cells first
+            store.reorderGoalPriority(lavosPrimeGoalId, lavosGoalId);
+            const reorderedGoals = useTrackerStore.getState().state.goals;
+            expect(reorderedGoals.map((g) => g.id)).toEqual([lavosPrimeGoalId, lavosGoalId]);
+            expect(reorderedGoals.map((g) => g.priority)).toEqual([2, 1]);
+
+            // Even when passed in reversed array order, explicit priority keeps allocationOrder identical
+            const reversedTwo = [...reorderedGoals].reverse();
+            const catalogPlanTwo = buildCatalogSharedRequirementPlan({
+                goals: reversedTwo,
+                inventory: { counts: { [OROKIN_CELL]: 3 }, credits: 0 },
+                completedPrereqs: {},
+                spoilerProtection: false,
+            });
+            const reqSnapshotTwo = buildRequirementsSnapshot({
+                syndicates: [],
+                goals: reversedTwo,
+                completedPrereqs: {},
+                inventory: { counts: { [OROKIN_CELL]: 3 }, credits: 0 },
+                spoilerProtection: false,
+            });
+
+            expect(catalogPlanTwo.allocationOrder).toEqual([lavosPrimeGoalId, lavosGoalId]);
+            expect(reqSnapshotTwo.sharedPlan?.allocationOrder).toEqual(catalogPlanTwo.allocationOrder);
+
+            const primeCellAlloc = reqSnapshotTwo.sharedPlan?.allocationTrace.find(
+                (row) => row.goalId === lavosPrimeGoalId && row.itemId === OROKIN_CELL,
+            );
+            const lavosCellAlloc = reqSnapshotTwo.sharedPlan?.allocationTrace.find(
+                (row) => row.goalId === lavosGoalId && row.itemId === OROKIN_CELL,
+            );
+            expect(primeCellAlloc?.owned).toBe(3);
+            expect(lavosCellAlloc?.owned).toBe(0);
+
+            // Adding a third goal normalizes sequential priorities 3..1 without diverging from array order
+            store.addGoalCatalog(NOVA, 1, "item");
+            const threeGoals = useTrackerStore.getState().state.goals;
+            const novaGoalId = threeGoals[2]!.id;
+            expect(threeGoals.map((g) => g.id)).toEqual([lavosPrimeGoalId, lavosGoalId, novaGoalId]);
+            expect(threeGoals.map((g) => g.priority)).toEqual([3, 2, 1]);
+
+            const reversedThree = [...threeGoals].reverse();
+            const catalogPlanThree = buildCatalogSharedRequirementPlan({
+                goals: reversedThree,
+                inventory: { counts: { [OROKIN_CELL]: 3 }, credits: 0 },
+                completedPrereqs: {},
+                spoilerProtection: false,
+            });
+            const reqSnapshotThree = buildRequirementsSnapshot({
+                syndicates: [],
+                goals: reversedThree,
+                completedPrereqs: {},
+                inventory: { counts: { [OROKIN_CELL]: 3 }, credits: 0 },
+                spoilerProtection: false,
+            });
+
+            expect(catalogPlanThree.allocationOrder).toEqual([lavosPrimeGoalId, lavosGoalId, novaGoalId]);
+            expect(reqSnapshotThree.sharedPlan?.allocationOrder).toEqual(catalogPlanThree.allocationOrder);
+        } finally {
+            useTrackerStore.getState().restoreProgressPackJson(JSON.stringify(before));
+            vi.unstubAllGlobals();
+        }
     });
 });

@@ -1,0 +1,283 @@
+[
+  {
+    "id": "RES-DE-U41-PATCH",
+    "topic": "Warframe Update 41: The Old Peace — New Gamemode: The Descendia & Resources",
+    "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/41-0-0",
+    "sourceAuthority": "digital_extremes",
+    "sectionOrRow": "NEW GAMEMODE: DESCENDIA; Descendia Resources (Ignia, Maphica)",
+    "patchVersion": "41.0.0",
+    "scope": "21 sequential Infernums, Monday 00:00 UTC reset, Marie (7), Lyon (14), Roathe (21) checkpoints, Normal vs Steel Path tracks",
+    "platform": "PC / Cross-Platform",
+    "effectiveDate": "2026-11-01",
+    "retrievalDate": "2026-12-20",
+    "inputFingerprint": "warframe-pc-patch-notes-41.0.0-descendia",
+    "coveredEntityIds": [
+      "FEAT-WS-DESCENDIA",
+      "WS-DESC-DETAIL",
+      "API-WS-DESCENDIA"
+    ],
+    "summary": "Establishes 21 sequential Infernum floors in The Precipice (Orokin, Lv 65-85 Normal / 165-185 Steel Path), Monday 00:00 UTC weekly reset, sanctuary checkpoints at Infernums 7 (Marie Leroux) and 14 (Lyon Allard), final boss Roathe at Infernum 21, and Ignia/Maphica exchange currencies."
+  },
+  {
+    "id": "RES-DE-HOTFIX-42-0-4",
+    "topic": "Warframe Hotfix 42.0.4 — Dark Refractory Steel Path Completion Rule",
+    "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/42-0-4",
+    "sourceAuthority": "digital_extremes",
+    "sectionOrRow": "Dark Refractory Changes & Fixes — Descendia Steel Path Trophy",
+    "patchVersion": "42.0.4",
+    "scope": "Dark Refractory Steel Path completion requirement for Descendia checkpoints",
+    "platform": "PC / Cross-Platform",
+    "effectiveDate": "2026-11-25",
+    "retrievalDate": "2026-12-20",
+    "inputFingerprint": "warframe-pc-patch-notes-42.0.4-dark-refractory",
+    "coveredEntityIds": [
+      "FEAT-WS-DESCENDIA",
+      "FEAT-STAR-CHART"
+    ],
+    "summary": "Clarifies that completing Descendia from the initial Descend entry (SolNode253) plus one Roathe encounter on Steel Path satisfies Dark Refractory Steel Path completion without separately launching every intermediate checkpoint node."
+  },
+  {
+    "id": "RES-WIKI-DESCENDIA",
+    "topic": "The Descendia Mechanics, Penances, Blessings, Checkpoints & Reward Cadence",
+    "sourceUrl": "https://wiki.warframe.com/w/The_Descendia",
+    "sourceAuthority": "warframe_wiki",
+    "sectionOrRow": "Mechanics, Infernum Checkpoints, Penances, Blessings & Rewards",
+    "patchVersion": "42.0.4",
+    "scope": "Floor-level Penances, Marie/Lyon Blessings, Normal vs Steel Path Arcane reward cadence (floors 6, 13, 20), and checkpoint resume rules",
+    "platform": "All Platforms",
+    "effectiveDate": "2026-11-25",
+    "retrievalDate": "2026-12-20",
+    "inputFingerprint": "wiki-the-descendia-u42",
+    "coveredEntityIds": [
+      "FEAT-WS-DESCENDIA",
+      "WS-DESC-DETAIL",
+      "WS-DESC-DETAIL-10TH-INFERNUM-4MOD"
+    ],
+    "summary": "Documents Penance floor hazards (e.g., Narmer Phobia, Laser Limbo, Gigantism, Hidden Threats), Marie/Lyon Sanctuary Blessings at Infernums 7 and 14, and separate weekly Normal and Steel Path reward tracks."
+  },
+  {
+    "id": "RES-WIKI-DARK-REFRACTORY",
+    "topic": "Dark Refractory Navigation Console Access & Prerequisites",
+    "sourceUrl": "https://wiki.warframe.com/w/Dark_Refractory",
+    "sourceAuthority": "warframe_wiki",
+    "sectionOrRow": "Unlock Requirements & Mission Preview Access",
+    "patchVersion": "41.0.0",
+    "scope": "The Old Peace quest prerequisite (PR.THE_OLD_PEACE) and Mission Preview early access after The Teacher",
+    "platform": "All Platforms",
+    "effectiveDate": "2026-11-01",
+    "retrievalDate": "2026-12-20",
+    "inputFingerprint": "wiki-dark-refractory-u41",
+    "coveredEntityIds": [
+      "FEAT-WS-DESCENDIA",
+      "FEAT-PREREQS",
+      "FEAT-STAR-CHART"
+    ],
+    "summary": "Confirms Dark Refractory unlocks via completing The Old Peace quest (TauPrequelQuestKeyChain) with optional Mission Preview access after The Teacher, and houses The Descendia on Deimos."
+  },
+  {
+    "id": "RES-WIKI-ROATHE",
+    "topic": "Roathe Boss Encounter (Infernum 21) & La Cathedrale Maphica Vendor",
+    "sourceUrl": "https://wiki.warframe.com/w/Roathe_(Boss)",
+    "sourceAuthority": "warframe_wiki",
+    "sectionOrRow": "Drop Table & Vendor Offerings",
+    "patchVersion": "41.0.0",
+    "scope": "Infernum 21 Roathe's Oblivion repeatable boss drops (Uriel & Vinquibus blueprints) and Maphica/Ignia pity shop",
+    "platform": "All Platforms",
+    "effectiveDate": "2026-11-01",
+    "retrievalDate": "2026-12-20",
+    "inputFingerprint": "wiki-roathe-boss-u41",
+    "coveredEntityIds": [
+      "FEAT-WS-DESCENDIA",
+      "FEAT-FARMING"
+    ],
+    "summary": "Verifies Roathe (internal VIP token Devil) drops Uriel Chassis/Neuroptics/Systems blueprints and Vinquibus main/component blueprints at 12.5% each on Infernum 21 and sells pity copies for Maphica in La Cathedrale."
+  },
+  {
+    "id": "RES-DE-DROPTABLES",
+    "topic": "Official Digital Extremes Drop Tables — Descendia Transient Reward Pools",
+    "sourceUrl": "https://www.warframe.com/droptables",
+    "sourceAuthority": "digital_extremes",
+    "sectionOrRow": "Transient Rewards: The Descendia Common, Uncommon, Rare, Steel Essence, Infernum 6/13/20 Arcanes, Roathe",
+    "patchVersion": "42.0.4",
+    "scope": "All 8 official Descendia reward pools and exact per-item drop probabilities",
+    "platform": "All Platforms",
+    "effectiveDate": "2026-11-25",
+    "retrievalDate": "2026-12-20",
+    "inputFingerprint": "external/warframe-drop-data/raw/transientRewards.json:descendia-8-pools",
+    "coveredEntityIds": [
+      "FEAT-WS-DESCENDIA",
+      "FEAT-FARMING",
+      "FEAT-ARCANES"
+    ],
+    "summary": "Provides exact probabilities for Common (75 Ignia 50%, 15 Maphica 50%), Uncommon (14 items @ 7.14%), Rare SP (Catalyst/Reactor/Omni Forma/Eidolon Lens BPs @ 19.36%, Archon Shards @ 7.52%), 9 Old Peace Arcanes @ 11.11%, and Roathe (8 items @ 12.5%)."
+  },
+  {
+    "id": "RES-WFCD-DESCENDIA-MODEL",
+    "topic": "WFCD Worldstate Parser — Descendia & Challenge Schema",
+    "sourceUrl": "https://wfcd.github.io/warframe-worldstate-parser/classes/lib_models_Descendia.Descendia.html",
+    "sourceAuthority": "wfcd",
+    "sectionOrRow": "Class Descendia: id, activation, expiry, seed, challenges[]",
+    "patchVersion": "7ad78525",
+    "scope": "Runtime JSON contract emitted by api.warframestat.us/pc for worldState.descendia",
+    "platform": "PC / Cross-Platform WorldState",
+    "effectiveDate": "2026-11-09",
+    "retrievalDate": "2026-12-20",
+    "inputFingerprint": "src/lib/__tests__/fixtures/world-state-2026-11-11.json:descendia",
+    "coveredEntityIds": [
+      "FEAT-WS-DESCENDIA",
+      "API-WS-DESCENDIA",
+      "WS-DESC-DETAIL"
+    ],
+    "summary": "Documents worldState.descendia fields (id, activation, expiry, seed, challenges[].{index, type, typeKey, challenge, challengeKey, level, specs, auras, vip}) and explains why type is space-mangled while typeKey/challengeKey are canonical."
+  },
+  {
+    "id": "RES-WFCD-WORLDSTATE-CLASS",
+    "topic": "WFCD Worldstate Parser — Complete 40-Property WorldState Surface",
+    "sourceUrl": "https://wfcd.github.io/warframe-worldstate-parser/classes/lib_WorldState.WorldState.html",
+    "sourceAuthority": "wfcd",
+    "sectionOrRow": "Properties (40 top-level keys)",
+    "patchVersion": "7ad78525",
+    "scope": "All 40 top-level WorldState feeds including descendia, conclaveChallenges, flashSales, dailyDeals, steelPath, voidTraders, calendar, archimedeas, questToConquerCancer, darkSectors",
+    "platform": "PC / Cross-Platform WorldState",
+    "effectiveDate": "2026-11-11",
+    "retrievalDate": "2026-12-20",
+    "inputFingerprint": "wfcd-worldstate-parser-7ad78525-40-props",
+    "coveredEntityIds": [
+      "FEAT-WORLD-STATE",
+      "API-WS-CONCLAVE",
+      "API-WS-FLASH-SALES",
+      "API-WS-DAILY-DEALS",
+      "API-WS-STEEL-PATH",
+      "API-WS-VOID-TRADERS",
+      "API-WS-CALENDAR",
+      "API-WS-ARCHIMEDEAS",
+      "API-WS-QTCC",
+      "API-WS-DARK-SECTORS",
+      "API-WS-NIGHTWAVE-POOL"
+    ],
+    "summary": "Establishes the 40-property WorldState denominator used to audit worldStateCache.ts and WorldState.tsx for dropped properties, zero-consumer fields, and truncated lists."
+  },
+  {
+    "id": "RES-PUBLIC-EXPORT-REGIONS",
+    "topic": "Digital Extremes Public Export — ExportRegions.json Node Graph & Descendia Nodes",
+    "sourceUrl": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/770729f942d238a431d9e75df816730dfaf30c1c/ExportRegions.json",
+    "sourceAuthority": "public_export",
+    "sectionOrRow": "SolNode253-SolNode256 (MT_DESCENT) and Origin/Proxima Star Chart regions",
+    "patchVersion": "770729f9",
+    "scope": "Authoritative node names, masteryExp, missionType, enemy levels, questReq, and nextNodes graph",
+    "platform": "All Platforms",
+    "effectiveDate": "2026-11-25",
+    "retrievalDate": "2026-12-20",
+    "inputFingerprint": "external/warframe-public-export-plus/raw/ExportRegions.json@770729f9",
+    "coveredEntityIds": [
+      "FEAT-STAR-CHART",
+      "FEAT-WS-DESCENDIA",
+      "FEAT-MASTERY"
+    ],
+    "summary": "Provides authoritative DE mission node metadata including SolNode253-256 base levels (65, 72, 79, 86), ProtoframeRoomWisp/Harrow/BossArenaUriel level overrides, and exact 27,569 Star Chart Mastery XP."
+  },
+  {
+    "id": "RES-WIKI-VOID-TRACES",
+    "topic": "Void Traces Per-Fissure Drop Range (6-30, Average 18) & Omnia Fissure Era Rules",
+    "sourceUrl": "https://wiki.warframe.com/w/Void_Traces",
+    "sourceAuthority": "warframe_wiki",
+    "sectionOrRow": "Acquisition — Void Fissures & Omnia Fissures",
+    "patchVersion": "42.0.0",
+    "scope": "Void Trace uniform drop distribution (6-30, mean 18; 12-60, mean 36 with Resource Booster) and Omnia era eligibility (Lith/Meso/Neo/Axi only, excluding Requiem)",
+    "platform": "All Platforms",
+    "effectiveDate": "2026-11-01",
+    "retrievalDate": "2026-12-20",
+    "inputFingerprint": "wiki-void-traces-omnia-rules",
+    "coveredEntityIds": [
+      "FEAT-RELIC-PLANNER",
+      "REL-OMNIA-REQUIEM",
+      "REL-VOID-TRACE-AVG"
+    ],
+    "summary": "Proves VoidTraceCalc.tsx:163 under-estimates trace income by 3x (using minimum 6 instead of mean 18) and confirms Omnia Fissures never crack Requiem relics."
+  },
+  {
+    "id": "RES-WIKI-SIMARIS",
+    "topic": "Cephalon Simaris Daily Standing Cap Formula",
+    "sourceUrl": "https://wiki.warframe.com/w/Cephalon_Simaris",
+    "sourceAuthority": "warframe_wiki",
+    "sectionOrRow": "Standing — Daily Standing Limit",
+    "patchVersion": "42.0.0",
+    "scope": "DailyAffiliationLibrary daily standing cap (16,000 + 500 x Mastery Rank)",
+    "platform": "All Platforms",
+    "effectiveDate": "2026-11-01",
+    "retrievalDate": "2026-12-20",
+    "inputFingerprint": "wiki-cephalon-simaris-daily-cap",
+    "coveredEntityIds": [
+      "FEAT-ACCOUNT-PROFILE",
+      "ACC-KAHL-CAP-BUG",
+      "API-ACC-DAILY-LIBRARY"
+    ],
+    "summary": "Confirms Cephalon Simaris uses the standard 16,000 + 500 x Mastery Rank daily standing cap reported in DailyAffiliationLibrary."
+  },
+  {
+    "id": "RES-WIKI-CONCLAVE",
+    "topic": "Conclave Daily Standing Cap & Daily/Weekly Challenge Rotations",
+    "sourceUrl": "https://wiki.warframe.com/w/Conclave",
+    "sourceAuthority": "warframe_wiki",
+    "sectionOrRow": "Standing & Challenges",
+    "patchVersion": "42.0.0",
+    "scope": "DailyAffiliationPvp daily cap (16,000 + 500 x Mastery Rank) and Conclave challenge pool",
+    "platform": "All Platforms",
+    "effectiveDate": "2026-11-01",
+    "retrievalDate": "2026-12-20",
+    "inputFingerprint": "wiki-conclave-standing-challenges",
+    "coveredEntityIds": [
+      "FEAT-ACCOUNT-PROFILE",
+      "FEAT-WORLD-STATE",
+      "ACC-KAHL-CAP-BUG",
+      "WS-TRUNC-CONCLAVE",
+      "API-ACC-DAILY-PVP"
+    ],
+    "summary": "Confirms Conclave uses the 16,000 + 500 x Mastery Rank daily standing cap and issues simultaneous daily and weekly challenges across modes."
+  },
+  {
+    "id": "RES-WIKI-SYNDICATES",
+    "topic": "Syndicate Faction Ally/Enemy Multipliers & Kahl's Garrison Stock Currency",
+    "sourceUrl": "https://wiki.warframe.com/w/Syndicate",
+    "sourceAuthority": "warframe_wiki",
+    "sectionOrRow": "Faction Syndicates — Relationships & Kahl's Garrison",
+    "patchVersion": "42.0.0",
+    "scope": "Easy-3 pledge ally math (Steel Meridian <-> Red Veil cross-trio link) and Kahl's Garrison Stock vs MR-scaled standing",
+    "platform": "All Platforms",
+    "effectiveDate": "2026-11-01",
+    "retrievalDate": "2026-12-20",
+    "inputFingerprint": "wiki-syndicate-relationships-kahl-stock",
+    "coveredEntityIds": [
+      "FEAT-SYNDICATES",
+      "FEAT-ACCOUNT-PROFILE",
+      "SYN-EASY3-MATH-COPY",
+      "ACC-KAHL-CAP-BUG",
+      "API-ACC-DAILY-KAHL"
+    ],
+    "summary": "Confirms Steel Meridian's +50% ally is Red Veil (outside Left Trio SM/AoH/CS) and Kahl's Garrison progresses via weekly Break Narmer Stock challenges rather than an MR-scaled daily standing cap."
+  },
+  {
+    "id": "RES-WCAG-22",
+    "topic": "W3C Web Content Accessibility Guidelines (WCAG) 2.2 Level AA",
+    "sourceUrl": "https://www.w3.org/TR/WCAG22/",
+    "sourceAuthority": "public_export",
+    "sectionOrRow": "SC 1.3.1, 1.4.3, 1.4.4, 2.1.1, 2.1.2, 2.4.3, 2.4.7, 2.5.7, 2.5.8, 4.1.2",
+    "patchVersion": "WCAG-2.2-REC",
+    "scope": "Keyboard operability without dragging, dialog focus traps & restoration, visible focus indicators, single main landmark, non-nested interactive roles, and target size",
+    "platform": "Web (Desktop & Mobile Browsers)",
+    "effectiveDate": "2023-10-05",
+    "retrievalDate": "2026-12-20",
+    "inputFingerprint": "w3c-wcag-2.2-level-aa",
+    "coveredEntityIds": [
+      "FEAT-SHELL-NAV",
+      "FEAT-PORTAU-SOLVER",
+      "FEAT-KOMI-SOLVER",
+      "PORTAU-KEYBOARD-TRAP",
+      "KOMI-DUPLICATE-MAIN",
+      "A11Y-DIALOG-FOCUS-TRAPS",
+      "SYN-NESTED-BUTTONS-AND-NOOP-TRACK",
+      "SET-TOGGLES-AND-LABELS-A11Y"
+    ],
+    "summary": "Defines normative Level AA criteria requiring keyboard-operable alternatives to pointer dragging (Portau/Komi), focus containment in modal dialogs, visible focus rings, valid ARIA roles, and touch-friendly target sizing."
+  }
+]

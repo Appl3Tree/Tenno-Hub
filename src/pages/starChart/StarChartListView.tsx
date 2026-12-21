@@ -139,7 +139,9 @@ function StarChartListView({ steelPathMode, mapMode = "normal" }: SCListProps) {
         <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
                 <input
-                    className="flex-1 min-w-[200px] rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-muted)] focus:outline-none focus:ring-2 focus:ring-[color:var(--wf-accent-border)]"
+                    type="search"
+                    aria-label="Search planets, nodes, mission types, or factions"
+                    className="flex-1 min-w-[200px] rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                     placeholder="Search planets, nodes, mission types, or factions…"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
@@ -183,28 +185,29 @@ function StarChartListView({ steelPathMode, mapMode = "normal" }: SCListProps) {
 
                 return (
                     <div key={planet.id} className={["rounded-xl border", isUnlocked ? "border-[color:var(--wf-border-strong)]" : "border-[color:var(--wf-border-subtle)]"].join(" ")}>
-                        {/* Planet header */}
-                        <div
-                            className="flex flex-wrap cursor-pointer items-center gap-2 px-3 py-2 select-none"
-                            onClick={() => setCollapsed((prev) => {
-                                const next = new Set(prev);
-                                if (next.has(planet.id)) next.delete(planet.id);
-                                else next.add(planet.id);
-                                return next;
-                            })}
-                        >
-                            <span className="text-xs text-[color:var(--wf-text-muted)] w-3">{isCollapsed ? "▶" : "▼"}</span>
-                            <span className={["min-w-0 flex-1 text-sm font-semibold uppercase tracking-widest", isUnlocked ? "text-[color:var(--wf-text-strong)]" : "text-[color:var(--wf-text-dim)]"].join(" ")}>
-                                {planet.name}
-                            </span>
-                            <span className="text-xs text-[color:var(--wf-text-muted)]">{doneCount}/{nodes.length}</span>
+                        <div className="flex flex-wrap items-center gap-2 px-2 py-1.5">
+                            <button
+                                type="button"
+                                aria-expanded={!isCollapsed}
+                                className="flex min-h-10 min-w-0 flex-1 items-center gap-2 rounded-lg px-1.5 py-1 text-left select-none hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                onClick={() => setCollapsed((prev) => {
+                                    const next = new Set(prev);
+                                    if (next.has(planet.id)) next.delete(planet.id);
+                                    else next.add(planet.id);
+                                    return next;
+                                })}
+                            >
+                                <span aria-hidden="true" className="w-3 shrink-0 text-xs text-[color:var(--wf-text-muted)]">{isCollapsed ? "▶" : "▼"}</span>
+                                <span className={["min-w-0 flex-1 truncate text-sm font-semibold uppercase tracking-widest", isUnlocked ? "text-[color:var(--wf-text-strong)]" : "text-[color:var(--wf-text-dim)]"].join(" ")}>
+                                    {planet.name}
+                                </span>
+                                <span className="shrink-0 text-xs text-[color:var(--wf-text-muted)]">{doneCount}/{nodes.length}</span>
+                            </button>
                             {isUnlocked && (
                                 <button
-                                    className="min-h-9 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-2.5 py-1 text-[11px] text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] transition-colors"
-                                    onClick={(e) => {
-                                        e.stopPropagation();
-                                        activeSetBulk(nodes.map((n) => n.id), !allDone);
-                                    }}
+                                    type="button"
+                                    className="min-h-10 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-2.5 py-1 text-[11px] text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                    onClick={() => activeSetBulk(nodes.map((n) => n.id), !allDone)}
                                 >
                                     {allDone ? "Unmark planet" : "Mark remaining complete"}
                                 </button>
@@ -242,13 +245,13 @@ function StarChartListView({ steelPathMode, mapMode = "normal" }: SCListProps) {
                                             <span className="ml-auto flex items-center gap-1.5 shrink-0">
                                                 {isLocked && <span aria-label="Locked" title="Locked by node progression">🔒</span>}
                                                 {node.faction && (
-                                                    <span className="rounded border border-[color:var(--wf-border-subtle)] px-1 text-[10px] text-[color:var(--wf-text-muted)]">{node.faction}</span>
+                                                    <span className="rounded border border-[color:var(--wf-border-subtle)] px-1 text-[11px] text-[color:var(--wf-text-muted)]">{node.faction}</span>
                                                 )}
                                                 {node.missionType && (
-                                                    <span className="text-[10px] rounded px-1 py-0.5 border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] text-[color:var(--wf-text-muted)]">{node.missionType}</span>
+                                                    <span className="text-[11px] rounded px-1 py-0.5 border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] text-[color:var(--wf-text-muted)]">{node.missionType}</span>
                                                 )}
                                                 {typeLabel && !node.missionType && (
-                                                    <span className="text-[10px] text-[color:var(--wf-text-dim)] uppercase tracking-widest">{typeLabel}</span>
+                                                    <span className="text-[11px] text-[color:var(--wf-text-dim)] uppercase tracking-widest">{typeLabel}</span>
                                                 )}
                                             </span>
                                         </label>

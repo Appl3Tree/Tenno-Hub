@@ -1,4 +1,4 @@
-import type { WorldStateData } from "../../lib/worldStateCache";
+import type { KuvaMission, SyndicateMissionJob, WorldStateData } from "../../lib/worldStateCache";
 import { getSyndicateMissionBoard } from "./resetTrackerTime";
 import { CalendarHint, WsChip } from "./resetTrackerCalendarModal";
 
@@ -163,6 +163,51 @@ export function buildWorldStateHints(data: WorldStateData | null): HintMaps {
         inline["calendar_1999"] = <CalendarHint calendar={data.calendar} />;
     }
 
+    if (data.descendiaRotation) {
+        const desc = data.descendiaRotation;
+        const floorCountLabel = desc.isComplete21FloorSet
+            ? "21 Infernums"
+            : `${desc.observedFloorCount} of ${desc.expectedFloorCount} Infernums loaded`;
+        const marieHost = desc.floors.find((f) => f.index === 7)?.checkpoint?.hostName ?? "Marie Leroux";
+        const lyonHost = desc.floors.find((f) => f.index === 14)?.checkpoint?.hostName ?? "Lyon Allard";
+        const roatheHost = desc.floors.find((f) => f.index === 21)?.checkpoint?.hostName ?? "Roathe";
+
+        const renderDescendiaHint = (mode: "normal" | "sp") => (
+            <div className="mt-1.5 space-y-1.5 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 py-2">
+                <div className="flex flex-wrap items-center justify-between gap-1.5">
+                    <span className="text-[11px] font-semibold text-[color:var(--wf-text-strong)]">
+                        {mode === "sp" ? "Steel Path (Lv 165–186)" : "Normal (Lv 65–86)"} · {floorCountLabel}
+                    </span>
+                    <a
+                        href="#/world-state?tab=descendia"
+                        className="text-[11px] font-medium text-[color:var(--wf-accent-text)] underline underline-offset-2 hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                    >
+                        Inspect all floors →
+                    </a>
+                </div>
+                <div className="text-[11px] leading-relaxed text-[color:var(--wf-text-muted)]">
+                    Checkpoints: <span className="text-[color:var(--wf-text)]">{marieHost} (Fl. 7)</span> ·{" "}
+                    <span className="text-[color:var(--wf-text)]">{lyonHost} (Fl. 14)</span> ·{" "}
+                    <span className="text-[color:var(--wf-text)]">{roatheHost} (Fl. 21)</span>
+                </div>
+                <div className="text-[11px] leading-relaxed text-[color:var(--wf-text-muted)]">
+                    {mode === "sp"
+                        ? "SP highlights: Ignia/Maphica caches, Forma/Riven/Adapter pool, Old Peace Arcanes (Fl. 6/13/20 triple), Omni Forma/Archon Shards (Fl. 18), 25× Steel Essence, and repeatable Roathe Uriel/Vinquibus blueprints."
+                        : "Normal highlights: 2-Infernum weekly resource caches, classic Arcane rewards (Fl. 6/13 + Fl. 20 triple pool), and repeatable Roathe Uriel/Vinquibus blueprints."}
+                </div>
+                {!desc.isComplete21FloorSet ? (
+                    <div className="rounded border border-[color:var(--wf-warning)]/45 bg-[color:var(--wf-warning-soft)] px-2 py-1 text-[11px] text-[color:var(--wf-warning)]">
+                        Partial upstream feed: missing floor{desc.missingFloorIndices.length === 1 ? "" : "s"}{" "}
+                        {desc.missingFloorIndices.join(", ")}.
+                    </div>
+                ) : null}
+            </div>
+        );
+
+        hints["the_descendia_normal"] = renderDescendiaHint("normal");
+        hints["the_descendia_sp"] = renderDescendiaHint("sp");
+    }
+
     // ── Steel Path Honor ─────────────────────────────────────────────────────────
     if (data.steelPath?.currentReward) {
         const sp = data.steelPath.currentReward;
@@ -265,26 +310,51 @@ export function buildWorldStateHints(data: WorldStateData | null): HintMaps {
         cavia_bounties: "Cavia",
         hex_bounties: "The Hex",
     };
+    const renderBountyJobCard = (job: SyndicateMissionJob) => (
+        <div key={job.id} className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1.5">
+            <div className="flex items-center justify-between gap-1.5">
+                <span className="text-[11px] font-medium text-[color:var(--wf-text)]">{job.type}</span>
+                {job.enemyLevels.length >= 2 && (
+                    <WsChip color="text-[color:var(--wf-text-muted)]">{job.enemyLevels[0]}-{job.enemyLevels[job.enemyLevels.length - 1]}</WsChip>
+                )}
+            </div>
+            {job.rewardPool.length === 0 ? (
+                <div className="mt-0.5 text-[11px] text-[color:var(--wf-text-dim)]">Reward data unavailable</div>
+            ) : job.rewardPool.length <= 3 ? (
+                <div className="mt-0.5 text-[11px] leading-snug text-[color:var(--wf-text-muted)]">
+                    {job.rewardPool.join(" · ")}
+                </div>
+            ) : (
+                <div className="mt-0.5 text-[11px] leading-snug text-[color:var(--wf-text-muted)]">
+                    <div>{job.rewardPool.slice(0, 3).join(" · ")}</div>
+                    <details className="mt-1">
+                        <summary className="cursor-pointer font-medium text-[color:var(--wf-accent-text)] hover:underline">
+                            Show all {job.rewardPool.length} rewards
+                        </summary>
+                        <div className="mt-1 text-[11px] leading-relaxed text-[color:var(--wf-text-muted)]">
+                            {job.rewardPool.join(" · ")}
+                        </div>
+                    </details>
+                </div>
+            )}
+        </div>
+    );
+
     for (const [taskId, syndicateKey] of Object.entries(bountyHintMap)) {
         const board = getSyndicateMissionBoard(data, syndicateKey);
         if (!board || board.jobs.length === 0) continue;
         hints[taskId] = (
             <div className="mt-1.5 space-y-1">
-                {board.jobs.slice(0, 4).map((job) => (
-                    <div key={job.id} className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1">
-                        <div className="flex items-center justify-between gap-1.5">
-                            <span className="text-[10px] font-medium text-[color:var(--wf-text)]">{job.type}</span>
-                            {job.enemyLevels.length >= 2 && (
-                                <WsChip color="text-[color:var(--wf-text-muted)]">{job.enemyLevels[0]}-{job.enemyLevels[job.enemyLevels.length - 1]}</WsChip>
-                            )}
-                        </div>
-                        <div className="text-[9px] text-[color:var(--wf-text-dim)] mt-0.5">
-                            {job.rewardPool.slice(0, 2).join(" · ") || "Reward data unavailable"}
-                        </div>
-                    </div>
-                ))}
+                {board.jobs.slice(0, 4).map(renderBountyJobCard)}
                 {board.jobs.length > 4 && (
-                    <div className="text-[9px] text-[color:var(--wf-text-dim)]">+{board.jobs.length - 4} more bounty tiers</div>
+                    <details className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-1">
+                        <summary className="cursor-pointer text-[11px] font-medium text-[color:var(--wf-accent-text)] hover:underline">
+                            Show {board.jobs.length - 4} more bounty tier{board.jobs.length - 4 === 1 ? "" : "s"} ({board.jobs.length} total)
+                        </summary>
+                        <div className="mt-1.5 space-y-1">
+                            {board.jobs.slice(4).map(renderBountyJobCard)}
+                        </div>
+                    </details>
                 )}
             </div>
         );
@@ -312,16 +382,24 @@ export function buildWorldStateHints(data: WorldStateData | null): HintMaps {
 
     const kuvaSiphons = data.kuva.filter((k) => !k.isFlood);
     if (kuvaSiphons.length > 0) {
+        const renderKuvaSiphon = (mission: KuvaMission, key: string) => (
+            <div key={key} className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1">
+                <div className="text-[11px] font-medium text-[color:var(--wf-text)]">{mission.type}</div>
+                <div className="text-[11px] text-[color:var(--wf-text-dim)]">{mission.node}</div>
+            </div>
+        );
         hints["kuva_siphons"] = (
             <div className="mt-1.5 space-y-1">
-                {kuvaSiphons.slice(0, 4).map((mission, i) => (
-                    <div key={i} className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1">
-                        <div className="text-[10px] font-medium text-[color:var(--wf-text)]">{mission.type}</div>
-                        <div className="text-[9px] text-[color:var(--wf-text-dim)]">{mission.node}</div>
-                    </div>
-                ))}
+                {kuvaSiphons.slice(0, 4).map((mission, i) => renderKuvaSiphon(mission, `kuva-${i}`))}
                 {kuvaSiphons.length > 4 && (
-                    <div className="text-[9px] text-[color:var(--wf-text-dim)]">+{kuvaSiphons.length - 4} more siphons</div>
+                    <details className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-1">
+                        <summary className="cursor-pointer text-[11px] font-medium text-[color:var(--wf-accent-text)] hover:underline">
+                            Show {kuvaSiphons.length - 4} more siphon{kuvaSiphons.length - 4 === 1 ? "" : "s"} ({kuvaSiphons.length} total)
+                        </summary>
+                        <div className="mt-1.5 space-y-1">
+                            {kuvaSiphons.slice(4).map((mission, i) => renderKuvaSiphon(mission, `kuva-more-${i}`))}
+                        </div>
+                    </details>
                 )}
             </div>
         );

@@ -10,5 +10,5 @@ assert.equal(new Set(paths).size, paths.length);
 assert.equal(rows.length, paths.length);
 assert.deepEqual(new Set(rows.map(m => m[1])), new Set(paths));
 const counts = Object.fromEntries([...new Set(rows.map(m => m[2]))].map(status => [status, rows.filter(m => m[2] === status).length]));
-assert.deepEqual(counts, { Integrated: 114, "Metadata only": 30, "Intentionally excluded": 119, Structural: 105 });
+assert.deepEqual(counts, { Integrated: 138, "Metadata only": 2, "Intentionally excluded": 114, Structural: 114 });
 console.log("Account dispositions", counts);

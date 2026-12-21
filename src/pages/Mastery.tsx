@@ -4,6 +4,7 @@ import { CatalogThumb } from "../components/media/CatalogThumb";
 import { InfoHint } from "../ui/components/InfoHint";
 import { buildSearchDetailHash } from "../domain/search/searchDetailHash";
 import { FULL_CATALOG, type CatalogId } from "../domain/catalog/loadFullCatalog";
+import { resolveCatalogMedia, useCatalogMediaReady } from "../domain/catalog/useCatalogItemMedia";
 import { isOverLevelWeaponPath } from "./inventory/inventoryClassification";
 import { computeMasteryPlannerSummary, type MasteryPlannerCategory } from "../domain/logic/masteryPlanner";
 import { formatMasteryRankLabel } from "../domain/logic/masteryEngine";
@@ -14,6 +15,7 @@ type PlannerTab = "level" | "craft" | "almost" | "all";
 function formatXp(value: number): string { return `${value.toLocaleString()} XP`; }
 
 export default function Mastery() {
+    useCatalogMediaReady();
     const state = useTrackerStore((store) => store.state);
     const addGoalCatalog = useTrackerStore((store) => store.addGoalCatalog);
     const setMastered = useTrackerStore((store) => store.setMastered);
@@ -160,8 +162,7 @@ export default function Mastery() {
                                 const pinned = goalIds.has(item.catalogId);
                                 const missing = item.recipe?.missing[0];
                                 const checked = selectedIds.has(item.catalogId);
-                                const record = FULL_CATALOG.recordsById[item.catalogId as CatalogId];
-                                const raw = record?.raw as { imageName?: string; wikiaThumbnail?: string } | undefined;
+                                const media = resolveCatalogMedia(item.catalogId, item.name);
                                 return (
                                     <div
                                         key={item.catalogId}
@@ -179,8 +180,8 @@ export default function Mastery() {
                                             </label>
                                             <CatalogThumb
                                                 name={item.name}
-                                                imageName={raw?.imageName}
-                                                wikiaThumbnail={raw?.wikiaThumbnail}
+                                                imageName={media.imageName}
+                                                wikiaThumbnail={media.wikiaThumbnail}
                                                 size="md"
                                                 className="mt-1 shrink-0"
                                             />

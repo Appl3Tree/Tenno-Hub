@@ -342,6 +342,121 @@ function summarizeConditionalEffect(
     return `${trigger}${qualifiers.length > 0 ? ` (${qualifiers.join(", ")})` : ""}: ${details}`;
 }
 
+interface PrecomputedExplainStepScores {
+    fullScore: number;
+    baseScore: number;
+    withoutScores: number[];
+    withoutArcaneScore?: number;
+}
+
+export async function explainBuildAsync(
+    weapon: WeaponEntry,
+    chosenMods: ModEntry[],
+    chosenRanks: number[],
+    goal: OptimizeGoal,
+    targetFaction = "",
+    buildForAttack?: WeaponAttack | null,
+    conditionalState?: ConditionalState,
+    targetProfileOverride?: TargetProfileOverride,
+    explanationOptions: BuildExplanationOptions = {},
+    isCancelled?: () => boolean,
+): Promise<BuildReasoning | null> {
+    const scoringWeapon = makeWeaponForAttack(weapon, buildForAttack);
+    const slotCount = chosenMods.length;
+    const fullSlots: (ModEntry | null)[] = [...chosenMods];
+    const fullRanks: (number | undefined)[] = chosenMods.map((mod, index) => chosenRanks[index] ?? mod.fusionLimit);
+    const yieldFrame = () =>
+        new Promise<void>((resolve) => {
+            if (typeof requestAnimationFrame === "function") {
+                requestAnimationFrame(() => setTimeout(resolve, 0));
+            } else {
+                setTimeout(resolve, 0);
+            }
+        });
+    const scoreSlotsForExplanation = (
+        mods: (ModEntry | null)[],
+        ranks: (number | undefined)[],
+        arcaneEffect: Partial<ModEffect> | null | undefined = explanationOptions.arcaneEffect,
+    ) => {
+        if (goal === "windowDps") {
+            const effects: (ModEffect | null)[] = [
+                ...(explanationOptions.baseEffects ?? []),
+                ...mods.map((mod, index) =>
+                    mod ? (mod.effectsByRank[ranks[index] ?? mod.fusionLimit] ?? mod.effect) : null,
+                ),
+                ...(arcaneEffect ? [normalizeArcaneEffect(arcaneEffect)] : []),
+            ];
+            return expectedEncounterScoreForEffects(
+                scoringWeapon,
+                effects,
+                targetFaction,
+                targetProfileOverride,
+                conditionalState,
+                FIXED_WINDOW_DPS_SECONDS,
+            ).score;
+        }
+        return scoreSlots(
+            scoringWeapon,
+            mods,
+            ranks,
+            goal,
+            targetFaction,
+            arcaneEffect,
+            explanationOptions.baseEffects ?? [],
+            conditionalState,
+            targetProfileOverride,
+            undefined,
+            explanationOptions.meleeStanceCombo,
+        );
+    };
+
+    await yieldFrame();
+    if (isCancelled?.()) return null;
+    const fullScore = scoreSlotsForExplanation(fullSlots, fullRanks);
+
+    await yieldFrame();
+    if (isCancelled?.()) return null;
+    const baseScore = scoreSlotsForExplanation(
+        Array(slotCount).fill(null),
+        Array(slotCount).fill(undefined),
+    );
+
+    const withoutScores: number[] = [];
+    for (let index = 0; index < chosenMods.length; index += 1) {
+        if (index % 2 === 0) {
+            await yieldFrame();
+            if (isCancelled?.()) return null;
+        }
+        const withoutSlots = [...fullSlots];
+        const withoutRanks = [...fullRanks];
+        withoutSlots[index] = null;
+        withoutRanks[index] = undefined;
+        withoutScores.push(scoreSlotsForExplanation(withoutSlots, withoutRanks));
+    }
+
+    let withoutArcaneScore: number | undefined;
+    if (explanationOptions.arcaneEffect) {
+        await yieldFrame();
+        if (isCancelled?.()) return null;
+        withoutArcaneScore = scoreSlotsForExplanation(fullSlots, fullRanks, null);
+    }
+
+    await yieldFrame();
+    if (isCancelled?.()) return null;
+    return explainBuild(
+        weapon,
+        chosenMods,
+        chosenRanks,
+        goal,
+        targetFaction,
+        buildForAttack,
+        conditionalState,
+        targetProfileOverride,
+        explanationOptions,
+        { fullScore, baseScore, withoutScores, withoutArcaneScore },
+    );
+}
+
 export function explainBuild(
     weapon: WeaponEntry,
     chosenMods: ModEntry[],
@@ -352,6 +467,7 @@ export function explainBuild(
     conditionalState?: ConditionalState,
     targetProfileOverride?: TargetProfileOverride,
     explanationOptions: BuildExplanationOptions = {},
+    precomputedStepScores?: PrecomputedExplainStepScores,
 ): BuildReasoning {
     const scoringWeapon = makeWeaponForAttack(weapon, buildForAttack);
     const slotCount = chosenMods.length;
@@ -393,11 +509,15 @@ export function explainBuild(
             explanationOptions.meleeStanceCombo,
         );
     };
-    const fullScore = scoreSlotsForExplanation(fullSlots, fullRanks);
-    const baseScore = scoreSlotsForExplanation(
-        Array(slotCount).fill(null),
-        Array(slotCount).fill(undefined),
-    );
+    const fullScore = precomputedStepScores
+        ? precomputedStepScores.fullScore
+        : scoreSlotsForExplanation(fullSlots, fullRanks);
+    const baseScore = precomputedStepScores
+        ? precomputedStepScores.baseScore
+        : scoreSlotsForExplanation(
+              Array(slotCount).fill(null),
+              Array(slotCount).fill(undefined),
+          );
     const targetAssumptions = getTargetProfileAssumptions(targetFaction, targetProfileOverride);
     const statsConditionalState = goal === "meleeDps"
         ? { mode: "initial" as const }
@@ -723,7 +843,10 @@ export function explainBuild(
         const withoutRanks = [...fullRanks];
         withoutSlots[index] = null;
         withoutRanks[index] = undefined;
-        const scoreWithout = scoreSlotsForExplanation(withoutSlots, withoutRanks);
+        const scoreWithout =
+            precomputedStepScores && index < precomputedStepScores.withoutScores.length
+                ? precomputedStepScores.withoutScores[index]!
+                : scoreSlotsForExplanation(withoutSlots, withoutRanks);
         const delta = fullScore - scoreWithout;
         const pctGain = scoreWithout > 0 ? (delta / scoreWithout) * 100 : null;
         const requiredForObjective = goal === "vileDischargeDps" &&
@@ -800,7 +923,10 @@ export function explainBuild(
 
     const arcaneStep = explanationOptions.arcaneEffect
         ? (() => {
-            const scoreWithoutArcane = scoreSlotsForExplanation(fullSlots, fullRanks, null);
+            const scoreWithoutArcane =
+                precomputedStepScores?.withoutArcaneScore !== undefined
+                    ? precomputedStepScores.withoutArcaneScore
+                    : scoreSlotsForExplanation(fullSlots, fullRanks, null);
             const delta = fullScore - scoreWithoutArcane;
             const pctGain = scoreWithoutArcane > 0 ? (delta / scoreWithoutArcane) * 100 : null;
             const contribution = pctGain === null

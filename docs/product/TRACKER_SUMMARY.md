@@ -1,0 +1,214 @@
+# Tenno-Hub Product Tracker Summary
+
+Generated deterministically from `src/dev/tracker/shards/*.json` against baseline `f277f0b6a2c2b42d4821ab76ac6c581103292abf`.
+
+- **Features:** 31 total (31 verified, 3 proposed additions)
+- **Defects:** 0 open (0 P0, 0 P1, 10 regressions)
+- **API Fields:** 30 tracked (27 integrated, 0 upgrade planned)
+- **QA Expectation Cases:** 33 expected (33 passed, 0 failed, 0 uncovered)
+- **Research & Decisions:** 14 primary citations, 6 architectural decisions
+- **Release Gates:** 12 / 13 passing
+
+## Canonical Route & Overlay Coverage (22 Canonical Slugs + `#search-detail`)
+
+| Route / Surface | Features | Linked Defects | QA Cases |
+|---|---|---:|---:|
+| `dashboard` | `FEAT-SHELL-NAV`, `FEAT-DASHBOARD`, `FEAT-ADD-SESSION-PLAN` | 4 | 4 |
+| `world-state` | `FEAT-WS-DESCENDIA`, `FEAT-WORLD-STATE`, `FEAT-ADD-NIGHTWAVE-PLANNER`, `FEAT-ADD-SP-CALENDAR` | 4 | 5 |
+| `goals` | `FEAT-MEDIA-CATALOG-THUMB`, `FEAT-GOALS` | 2 | 2 |
+| `mastery` | `FEAT-MASTERY` | 0 | 1 |
+| `prereqs` | `FEAT-PREREQS` | 1 | 1 |
+| `syndicates` | `FEAT-SYNDICATES` | 4 | 1 |
+| `intrinsics` | `FEAT-INTRINSICS` | 0 | 1 |
+| `challenges` | `FEAT-CHALLENGES` | 0 | 1 |
+| `account-profile` | `FEAT-ACCOUNT-PROFILE` | 2 | 1 |
+| `handbook` | `FEAT-HANDBOOK` | 1 | 1 |
+| `inventory` | `FEAT-INVENTORY` | 0 | 1 |
+| `mods` | `FEAT-MODS` | 0 | 1 |
+| `arcanes` | `FEAT-ARCANES` | 0 | 1 |
+| `star-chart` | `FEAT-STAR-CHART` | 4 | 1 |
+| `farming` | `FEAT-FARMING` | 3 | 1 |
+| `relic-planner` | `FEAT-RELIC-PLANNER` | 2 | 1 |
+| `build-planner` | `FEAT-BUILD-PLANNER`, `FEAT-BUILD-SHARE` | 3 | 2 |
+| `portau-solver` | `FEAT-PORTAU-SOLVER` | 1 | 1 |
+| `komi-solver` | `FEAT-KOMI-SOLVER` | 1 | 1 |
+| `imports` | `FEAT-IMPORTS` | 0 | 1 |
+| `settings` | `FEAT-SETTINGS` | 2 | 1 |
+| `diagnostics` | `FEAT-DEV-TRACKER`, `FEAT-DIAGNOSTICS` | 1 | 2 |
+| `#search-detail` | `FEAT-SEARCH-DETAIL` | 0 | 1 |
+
+## Feature & Capability Registry (31)
+
+| ID | Milestone | Route | Priority | Status | Verification | Defects | QA Cases | Scope |
+|---|---|---|---|---|---|---:|---:|---|
+| `FEAT-DEV-TRACKER` | `M0` | `diagnostics` | `P0` | `verified` | `independently_verified` | 0 | 1 | core |
+| `FEAT-WS-DESCENDIA` | `M1` | `world-state` | `P0` | `verified` | `independently_verified` | 1 | 2 | core |
+| `FEAT-MEDIA-CATALOG-THUMB` | `M1` | `goals` | `P0` | `verified` | `independently_verified` | 2 | 1 | core |
+| `FEAT-SHELL-NAV` | `M2` | `dashboard` | `P0` | `verified` | `independently_verified` | 3 | 2 | core |
+| `FEAT-SEARCH-DETAIL` | `M2` | `#search-detail` | `P0` | `verified` | `independently_verified` | 0 | 1 | core |
+| `FEAT-DASHBOARD` | `M3` | `dashboard` | `P1` | `verified` | `independently_verified` | 1 | 1 | core |
+| `FEAT-WORLD-STATE` | `M2` | `world-state` | `P0` | `verified` | `independently_verified` | 3 | 1 | core |
+| `FEAT-GOALS` | `M3` | `goals` | `P0` | `verified` | `independently_verified` | 1 | 1 | core |
+| `FEAT-MASTERY` | `M3` | `mastery` | `P1` | `verified` | `independently_verified` | 0 | 1 | core |
+| `FEAT-PREREQS` | `M2` | `prereqs` | `P0` | `verified` | `independently_verified` | 1 | 1 | historical |
+| `FEAT-SYNDICATES` | `M3` | `syndicates` | `P0` | `verified` | `independently_verified` | 4 | 1 | historical |
+| `FEAT-INTRINSICS` | `M3` | `intrinsics` | `P1` | `verified` | `independently_verified` | 0 | 1 | core |
+| `FEAT-CHALLENGES` | `M3` | `challenges` | `P2` | `verified` | `independently_verified` | 0 | 1 | core |
+| `FEAT-ACCOUNT-PROFILE` | `M2` | `account-profile` | `P1` | `verified` | `independently_verified` | 2 | 1 | core |
+| `FEAT-HANDBOOK` | `M3` | `handbook` | `P1` | `verified` | `independently_verified` | 1 | 1 | historical |
+| `FEAT-INVENTORY` | `M3` | `inventory` | `P1` | `verified` | `independently_verified` | 0 | 1 | core |
+| `FEAT-MODS` | `M3` | `mods` | `P1` | `verified` | `independently_verified` | 0 | 1 | core |
+| `FEAT-ARCANES` | `M3` | `arcanes` | `P1` | `verified` | `independently_verified` | 0 | 1 | core |
+| `FEAT-STAR-CHART` | `M2` | `star-chart` | `P0` | `verified` | `independently_verified` | 4 | 1 | historical |
+| `FEAT-FARMING` | `M2` | `farming` | `P0` | `verified` | `independently_verified` | 2 | 1 | core |
+| `FEAT-RELIC-PLANNER` | `M2` | `relic-planner` | `P0` | `verified` | `independently_verified` | 2 | 1 | core |
+| `FEAT-BUILD-PLANNER` | `M3` | `build-planner` | `P0` | `verified` | `independently_verified` | 3 | 1 | historical |
+| `FEAT-BUILD-SHARE` | `M3` | `build-planner` | `P1` | `verified` | `independently_verified` | 0 | 1 | core |
+| `FEAT-PORTAU-SOLVER` | `M3` | `portau-solver` | `P1` | `verified` | `independently_verified` | 1 | 1 | core |
+| `FEAT-KOMI-SOLVER` | `M3` | `komi-solver` | `P1` | `verified` | `independently_verified` | 1 | 1 | core |
+| `FEAT-IMPORTS` | `M2` | `imports` | `P0` | `verified` | `independently_verified` | 0 | 1 | core |
+| `FEAT-SETTINGS` | `M3` | `settings` | `P1` | `verified` | `independently_verified` | 2 | 1 | core |
+| `FEAT-DIAGNOSTICS` | `M2` | `diagnostics` | `P1` | `verified` | `independently_verified` | 1 | 1 | historical |
+| `FEAT-ADD-NIGHTWAVE-PLANNER` | `M3` | `world-state` | `P2` | `verified` | `independently_verified` | 0 | 1 | proposed |
+| `FEAT-ADD-SP-CALENDAR` | `M3` | `world-state` | `P1` | `verified` | `independently_verified` | 0 | 1 | proposed |
+| `FEAT-ADD-SESSION-PLAN` | `M3` | `dashboard` | `P2` | `verified` | `independently_verified` | 0 | 1 | proposed |
+
+## Verified Baseline Defect Ledger (35)
+
+| ID | Sev | Milestone | Feature | Status | Regression | Primary Anchor | Title |
+|---|---|---|---|---|---|---|---|
+| `WS-DESC-DETAIL` | `P0` | `M1` | `FEAT-WS-DESCENDIA` | `verified` | `no` | `src/pages/WorldState.tsx:1170-1192` | The Descendia Buried in Nested Pulse-Rail Details, Capped at 3 Modifiers in 9px Text & Exposing Raw WFCD Tokens |
+| `WS-TRUNC-CONCLAVE` | `P1` | `M2` | `FEAT-WORLD-STATE` | `verified` | `no` | `src/pages/WorldState.tsx:1163` | World State Conclave Section Advertises Full Challenge Count (e.g. 12) While Silently Rendering Only 4 |
+| `WS-TRUNC-NEWS-SALES-BOUNTIES` | `P1` | `M2` | `FEAT-WORLD-STATE` | `verified` | `no` | `src/pages/WorldState.tsx:1020` | Silent List Truncation Across News (5), Flash Sales (6), Baro Schedule (3), Darvo Deals (1) & Bounty Pools (6) |
+| `MEDIA-THUMB-RAW-UNDEFINED` | `P0` | `M1` | `FEAT-MEDIA-CATALOG-THUMB` | `verified` | `yes` | `src/pages/goals/GoalCard.tsx:76` | GoalCard and Mastery Pass Always-Undefined FULL_CATALOG raw.imageName to CatalogThumb |
+| `SC-INSPECTOR-OVERFLOW` | `P0` | `M2` | `FEAT-STAR-CHART` | `verified` | `yes` | `src/pages/starChart/StarChartMap.tsx:1758-1760` | Star Chart Node Inspector Breaks Flex Scroll Clamping on Both Mobile and Desktop |
+| `SC-PROXIMA-TAU-DROPMETA` | `P0` | `M2` | `FEAT-STAR-CHART` | `verified` | `yes` | `src/pages/starChart/StarChartProximaView.tsx:136-154` | Proxima and Tau Star Chart Views Omit dropMetaLookup Causing All (0) and Mission Rewards (0) Tabs |
+| `SC-TAU-NODE-LABELS` | `P0` | `M2` | `FEAT-STAR-CHART` | `verified` | `no` | `src/pages/starChart/StarChartMap.tsx:1300` | StarChartMap tauVisuals Guard Suppresses All Screen-Space Node Labels on Tau Realms |
+| `SC-DUVIRI-ORPHAN-ID` | `P0` | `M2` | `FEAT-STAR-CHART` | `verified` | `no` | `src/pages/starChart/StarChartDuviriView.tsx:15` | StarChartDuviriView Writes Circuit Completion to Orphaned node:duviri/circuit Key |
+| `REL-OMNIA-REQUIEM` | `P0` | `M2` | `FEAT-RELIC-PLANNER` | `verified` | `no` | `src/pages/Relics.tsx:419` | Relic Planner Falsely Claims and Matches Omnia Fissures for Requiem Relics |
+| `REL-VOID-TRACE-AVG` | `P0` | `M2` | `FEAT-RELIC-PLANNER` | `verified` | `no` | `src/pages/relics/VoidTraceCalc.tsx:74` | Void Trace Calculator Uses Minimum Floor (6/run) Instead of True Uniform Average (18/run) |
+| `SYN-MODAL-REGRESSION` | `P0` | `M3` | `FEAT-SYNDICATES` | `verified` | `yes` | `src/components/syndicates/SyndicateDetailsModal.tsx:1-1057` | Orphaned 1,057-Line SyndicateDetailsModal Dropped Filters, Checklists, Days-to-Max & Collapsed 76 Unknown Tau Rank Gates |
+| `SYN-TAU-SPOILER-LEAK` | `P0` | `M2` | `FEAT-SYNDICATES` | `verified` | `yes` | `src/components/syndicates/SyndicatesGrid.tsx:56-61` | SyndicatesGrid Leaks Tau Syndicates (Fornax Alliance & Cleaving Glaive) Into Misc When Spoiler Protection Is Enabled |
+| `SYN-EASY3-MATH-COPY` | `P1` | `M3` | `FEAT-SYNDICATES` | `verified` | `no` | `src/components/syndicates/SyndicateBalanceGuide.tsx:96` | SyndicateBalanceGuide Falsely Claims Every Easy-3 Pledge Advances Two Factions Inside the Trio |
+| `PRQ-SPOILER-AND-SCOPE` | `P0` | `M2` | `FEAT-PREREQS` | `verified` | `yes` | `src/pages/Prerequisites.tsx:27` | Prerequisites Page Exposes Late-Game Spoiler Quests in Plain Text and Mixes 89 Non-Quest Systems Flatly With 49 Quests |
+| `ACC-KAHL-CAP-BUG` | `P1` | `M2` | `FEAT-ACCOUNT-PROFILE` | `verified` | `no` | `src/domain/account/dailyAllowances.ts:12-16` | dailyAllowances.ts Applies Fake MR Standing Cap to Kahl's Garrison While Omitting Cephalon Simaris and Conclave Caps |
+| `ACC-RAW-LOTUS-NOISE` | `P1` | `M2` | `FEAT-ACCOUNT-PROFILE` | `verified` | `no` | `src/pages/AccountProfile.tsx:111-119` | Account Profile Leaks Matchmaking Bitmasks, Garbles Fallback Lotus Names, Uses Invalid role='tablist' & Flashes +0 Import Banner |
+| `ACC-POLARITY-UNWIRED` | `P1` | `M2` | `FEAT-BUILD-PLANNER` | `verified` | `no` | `src/domain/account/equippedObservations.ts:23-35` | Imported Weapon slotPolarities Are Documented as Integrated for Build Planner Yet Have Zero UI or Optimizer Consumers |
+| `PORTAU-KEYBOARD-TRAP` | `P0` | `M3` | `FEAT-PORTAU-SOLVER` | `verified` | `no` | `src/pages/tools/PortauSolver.tsx:177-183` | Portau Solver Blocks Keyboard Users From Playing Selected Hand Cards (Especially Jokers), Lacks Undo & Uses 7px-9px Text |
+| `KOMI-DUPLICATE-MAIN` | `P1` | `M3` | `FEAT-KOMI-SOLVER` | `verified` | `no` | `src/pages/tools/KomiSolver.tsx:258` | Komi Solver Renders Nested <main> Landmark, Links to Deprecated Fandom Wiki & Uses Sub-44px 9x9 Cells on Mobile |
+| `A11Y-DIALOG-FOCUS-TRAPS` | `P1` | `M2` | `FEAT-SHELL-NAV` | `verified` | `no` | `src/pages/starChart/StarChartModal.tsx:123-146` | Six Modal Overlays Lack Focus Traps, Initial Focus Placement, and Focus Restoration (IntrinsicsPanel Also Lacks role='dialog' & Escape) |
+| `HB-SCROLL-AND-DRAWER` | `P1` | `M3` | `FEAT-HANDBOOK` | `verified` | `yes` | `src/pages/handbook/HandbookDocsShell.tsx:58-99` | Handbook Loses Reading Scroll Position on Tool Return, Hijacks Global Escape to Exit & Truncates Search at 24 |
+| `BP-WORKER-TIMEOUT-CHURN` | `P0` | `M3` | `FEAT-BUILD-PLANNER` | `verified` | `no` | `src/workers/optimizerWorkerPool.ts:14-83` | Build Planner Spawns/Destroys Worker Pool Per Solve, Screens Incarnon Paths on Main Thread & Lacks Timeout Guards (12/311 Benchmark Timeouts) |
+| `E2E-MISSING-4-ROUTES-AND-TOUCH` | `P1` | `M2` | `FEAT-SHELL-NAV` | `verified` | `no` | `scripts/e2e/smoke.mjs:476-495` | Playwright Smoke Suite Omits 4 Canonical Routes, 10 Hash Aliases, Shared Build URLs, WebKit/Firefox, and Mobile Touch Emulation |
+| `DATA-PROGRESS-METRICS-STALE` | `P1` | `M2` | `FEAT-FARMING` | `verified` | `no` | `scripts/data/acquisition-overhaul/progress-metrics.v1.json:1-30` | Acquisition Overhaul Ledgers Report Contradictory Route/Recipe Totals and Leave 3 Market-Excluded Rare Resource Blueprints in Unknown/Blocked State |
+| `DATA-DEFECT-REGISTRY-OBSOLETE` | `P1` | `M2` | `FEAT-DIAGNOSTICS` | `verified` | `yes` | `src/domain/logic/defectRegistry.ts:70-89` | Runtime defectRegistry.ts Flags Craftable/Dispositioned Items as Missing Acquisition & Diagnostics Workspace Is Buried Under Unlabeled <details> |
+| `PERF-BUNDLE-CHUNKS` | `P1` | `M2` | `FEAT-SHELL-NAV` | `verified` | `no` | `vite.config.ts:30-42` | Unpartitioned Vite Chunks, Eager 13-Route Idle Preload & Duplicate Responsive Table/Card DOM Mounts |
+| `GOALS-PRIORITY-AND-PICKER` | `P1` | `M3` | `FEAT-GOALS` | `verified` | `no` | `src/pages/Goals.tsx:188-193` | Goals Page Lacks Priority Reordering UI, Deletes Without Undo & Goal Picker Misroutes Mods/Arcanes to addGoalItem |
+| `FARM-TRUNCATION-AND-FOCUS` | `P1` | `M3` | `FEAT-FARMING` | `verified` | `no` | `src/pages/Requirements.tsx:273` | Requirements Farming Planner Hard-Truncates at 12 Routes With No Expansion & Hides Keyboard Focus Rings |
+| `SYN-NESTED-BUTTONS-AND-NOOP-TRACK` | `P1` | `M3` | `FEAT-SYNDICATES` | `verified` | `yes` | `src/components/syndicates/SyndicatesGrid.tsx:218-228` | SyndicatesGrid Nests Interactive Controls Inside role='button' Cards & Renders Enabled No-Op 'Track' Buttons |
+| `SET-TOGGLES-AND-LABELS-A11Y` | `P1` | `M3` | `FEAT-SETTINGS` | `verified` | `no` | `src/pages/Settings.tsx:341-348` | Settings World Event Switches Fail WCAG Focus, Role, Name & 44px Target Size Rules |
+| `WS-1999-CALENDAR-RESET-COLLISION` | `P1` | `M2` | `FEAT-WORLD-STATE` | `verified` | `no` | `src/pages/WorldState.tsx:336-360` | 1999 Calendar Modal Keys Completion Without Season/yearIteration Causing Cross-Reset Collisions |
+| `MEDIA-MISSING-HIGH-TRAFFIC-ART` | `P2` | `M2` | `FEAT-MEDIA-CATALOG-THUMB` | `verified` | `no` | `src/components/media/CatalogThumb.tsx:83` | High-Traffic Item Surfaces (Farming, Relics, Star Chart Drops, Global Search & Crafting Trees) Omit Helpful Item Thumbnails |
+| `BP-SHOTGUN-CHIPFLIP-LEAK` | `P0` | `M3` | `FEAT-BUILD-PLANNER` | `verified` | `no` | `src/domain/catalog/arcaneCatalog.ts:78-85` | Update 45 Shotgun Chipflip Misclassified as Universal Primary Arcane & Parsed as +150% Unconditional Base Damage |
+| `DASH-HYDRATOR-INFINITE-LOOP` | `P1` | `M4` | `FEAT-DASHBOARD` | `verified` | `yes` | `src/pages/dashboard/useDashboardData.ts:578-683` | Unmemoized useDashboardData Return Object Triggers Infinite setState Loop in DashboardDataHydrator Under Dev Mode |
+| `SET-WORLD-EVENTS-STALE-SELECTOR` | `P1` | `M4` | `FEAT-SETTINGS` | `verified` | `no` | `src/pages/Settings.tsx:336-340` | Settings World Event Category Switches Subscribe Only to Static Getter Function and Never Visually Toggle on Click |
+
+## API Source Field Accountability (30)
+
+| ID | Source | Path | Disposition | Privacy | Verification | Test ID |
+|---|---|---|---|---|---|---|
+| `API-WS-DESCENDIA` | `warframestat_worldstate` | `$.descendia.{id,activation,expiry,seed,challenges[]}` | `integrated` | `public_game_data` | `independently_verified` | `WS-DESC-DETAIL-10TH-INFERNUM-4MOD` |
+| `API-WS-CONCLAVE` | `warframestat_worldstate` | `$.conclaveChallenges[].{id,title,description,mode,category,expiry,standing}` | `integrated` | `public_game_data` | `independently_verified` | `QA-WORLD-STATE-FEEDS` |
+| `API-WS-FLASH-SALES` | `warframestat_worldstate` | `$.flashSales[].{id,item,uniqueName,discount,premiumOverride,regularOverride,isFeatured,isPopular,expiry}` | `integrated` | `public_game_data` | `independently_verified` | `QA-WORLD-STATE-FEEDS` |
+| `API-WS-DAILY-DEALS` | `warframestat_worldstate` | `$.dailyDeals[].{id,item,uniqueName,originalPrice,salePrice,total,sold,discount,expiry}` | `integrated` | `public_game_data` | `independently_verified` | `QA-WORLD-STATE-FEEDS` |
+| `API-WS-STEEL-PATH` | `warframestat_worldstate` | `$.steelPath.{currentReward,activation,expiry,remaining,rotation[],evergreens[]}` | `integrated` | `public_game_data` | `independently_verified` | `QA-ADD-SP-CALENDAR` |
+| `API-WS-VOID-TRADERS` | `warframestat_worldstate` | `$.voidTraders[] & $.voidTrader.schedule[]` | `integrated` | `public_game_data` | `independently_verified` | `QA-WORLD-STATE-FEEDS` |
+| `API-WS-CALENDAR` | `warframestat_worldstate` | `$.calendar.{season,yearIteration,activation,expiry,days[].events[]}` | `integrated` | `public_game_data` | `independently_verified` | `QA-WORLD-STATE-FEEDS` |
+| `API-WS-ARCHIMEDEAS` | `warframestat_worldstate` | `$.archimedeas[].{id,tag,type,expiry,personalModifiers[],variants[].{missionType,node,deviation,risks[]}}` | `integrated` | `public_game_data` | `independently_verified` | `QA-WORLD-STATE-FEEDS` |
+| `API-WS-QTCC` | `warframestat_worldstate` | `$.questToConquerCancer.{count,goal}` | `integrated` | `public_game_data` | `independently_verified` | `QA-WORLD-STATE-FEEDS` |
+| `API-WS-DARK-SECTORS` | `warframestat_worldstate` | `$.darkSectors[]` | `intentionally_excluded` | `public_game_data` | `independently_verified` | `QA-WORLD-STATE-FEEDS` |
+| `API-WS-NIGHTWAVE-POOL` | `warframestat_worldstate` | `$.nightwave.possibleChallenges[]` | `integrated` | `public_game_data` | `independently_verified` | `QA-ADD-NIGHTWAVE-PLANNER` |
+| `API-WS-FISSURES` | `warframestat_worldstate` | `$.fissures[].{id,node,missionType,enemy,tier,tierNum,isStorm,isHard,expiry}` | `integrated` | `public_game_data` | `independently_verified` | `QA-RELIC-PLANNER-OMNIA` |
+| `API-ACC-MISSIONS-TIER` | `warframe_account_profile` | `$.Results[].Missions[].Tier` | `integrated` | `local_player_state` | `independently_verified` | `QA-IMPORTS-ROUNDTRIP` |
+| `API-ACC-LONGGUNS-POLARITY` | `warframe_account_profile` | `$.Results[].LoadOutInventory.LongGuns[].Polarity[].{Slot,Value}` | `integrated` | `local_player_state` | `independently_verified` | `QA-BUILD-PLANNER-OPTIMIZE` |
+| `API-ACC-DAILY-KAHL` | `warframe_account_profile` | `$.Results[].DailyAffiliationKahl` | `integrated` | `local_player_state` | `independently_verified` | `QA-ACCOUNT-PROFILE-TABS` |
+| `API-ACC-DAILY-LIBRARY` | `warframe_account_profile` | `$.Results[].DailyAffiliationLibrary` | `integrated` | `local_player_state` | `independently_verified` | `QA-ACCOUNT-PROFILE-TABS` |
+| `API-ACC-DAILY-PVP` | `warframe_account_profile` | `$.Results[].DailyAffiliationPvp` | `integrated` | `local_player_state` | `independently_verified` | `QA-ACCOUNT-PROFILE-TABS` |
+| `API-ACC-DAILY-NECRALOID` | `warframe_account_profile` | `$.Results[].DailyAffiliationNecraloid` | `integrated` | `local_player_state` | `independently_verified` | `QA-ACCOUNT-PROFILE-TABS` |
+| `API-ACC-FOCUS-LENS` | `warframe_account_profile` | `$.Results[].LoadOutInventory.{LongGuns,Pistols,Melee,Suits}[].FocusLens` | `integrated` | `local_player_state` | `independently_verified` | `QA-ACCOUNT-PROFILE-TABS` |
+| `API-ACC-POLARIZED` | `warframe_account_profile` | `$.Results[].LoadOutInventory.{LongGuns,Pistols,Melee,Suits}[].Polarized` | `integrated` | `local_player_state` | `independently_verified` | `QA-MASTERY-RANK40` |
+| `API-ACC-FEATURES-BITMASK` | `warframe_account_profile` | `$.Results[].LoadOutInventory.{LongGuns,Pistols,Melee,Suits}[].Features` | `integrated` | `local_player_state` | `independently_verified` | `QA-BUILD-PLANNER-OPTIMIZE` |
+| `API-ACC-INFESTATION-DATE` | `warframe_account_profile` | `$.Results[].LoadOutInventory.Suits[].InfestationDate.$date.$numberLong` | `integrated` | `local_player_state` | `independently_verified` | `QA-ACCOUNT-PROFILE-TABS` |
+| `API-ACC-PRESET-HEAVY` | `warframe_account_profile` | `$.Results[].LoadOutPreset.h.{ItemId.$oid,mod}` | `integrated` | `local_player_state` | `independently_verified` | `QA-ACCOUNT-PROFILE-TABS` |
+| `API-ACC-PRESET-NAME` | `warframe_account_profile` | `$.Results[].LoadOutPreset.n` | `integrated` | `local_player_state` | `independently_verified` | `QA-ACCOUNT-PROFILE-TABS` |
+| `API-ACC-TITLE-TYPE` | `warframe_account_profile` | `$.Results[].TitleType` | `integrated` | `local_player_state` | `independently_verified` | `QA-ACCOUNT-PROFILE-TABS` |
+| `API-ACC-ALIGNMENT` | `warframe_account_profile` | `$.Results[].Alignment.{Alignment,Wisdom} & $.Results[].UnlockedAlignment` | `integrated` | `local_player_state` | `independently_verified` | `QA-PREREQS-SPOILER-SCOPE` |
+| `API-ACC-UNLOCKED-OPERATOR` | `warframe_account_profile` | `$.Results[].UnlockedOperator` | `integrated` | `local_player_state` | `independently_verified` | `QA-PREREQS-SPOILER-SCOPE` |
+| `API-ACC-SKILL-TREE` | `alecaframe_export` | `$.Results[].LoadOutInventory.{LongGuns,Pistols,Melee}[].{SkillTree,EvolutionProgress}` | `integrated` | `local_player_state` | `independently_verified` | `QA-BUILD-PLANNER-OPTIMIZE` |
+| `API-ACC-ITEMID-OID` | `warframe_account_profile` | `$.Results[].LoadOutInventory.{LongGuns,Pistols,Melee,Suits}[].ItemId.$oid` | `structural` | `non_retained_join_key` | `independently_verified` | `QA-IMPORTS-ROUNDTRIP` |
+| `API-ACC-CONFIGS-COSMETIC-COLORS` | `warframe_account_profile` | `$.Results[].LoadOutInventory.{LongGuns,Pistols,Melee,Suits}[].Configs[].{pricol,attcol,syancol}` | `intentionally_excluded` | `excluded_cosmetic` | `independently_verified` | `QA-IMPORTS-ROUNDTRIP` |
+
+## Primary Warframe & Standards Research (14)
+
+| ID | Authority | Version | Source | Topic |
+|---|---|---|---|---|
+| `RES-DE-U41-PATCH` | `digital_extremes` | `41.0.0` | [Link](https://www.warframe.com/en/patch-notes/pc/41-0-0) | Warframe Update 41: The Old Peace — New Gamemode: The Descendia & Resources |
+| `RES-DE-HOTFIX-42-0-4` | `digital_extremes` | `42.0.4` | [Link](https://www.warframe.com/en/patch-notes/pc/42-0-4) | Warframe Hotfix 42.0.4 — Dark Refractory Steel Path Completion Rule |
+| `RES-WIKI-DESCENDIA` | `warframe_wiki` | `42.0.4` | [Link](https://wiki.warframe.com/w/The_Descendia) | The Descendia Mechanics, Penances, Blessings, Checkpoints & Reward Cadence |
+| `RES-WIKI-DARK-REFRACTORY` | `warframe_wiki` | `41.0.0` | [Link](https://wiki.warframe.com/w/Dark_Refractory) | Dark Refractory Navigation Console Access & Prerequisites |
+| `RES-WIKI-ROATHE` | `warframe_wiki` | `41.0.0` | [Link](https://wiki.warframe.com/w/Roathe_(Boss)) | Roathe Boss Encounter (Infernum 21) & La Cathedrale Maphica Vendor |
+| `RES-DE-DROPTABLES` | `digital_extremes` | `42.0.4` | [Link](https://www.warframe.com/droptables) | Official Digital Extremes Drop Tables — Descendia Transient Reward Pools |
+| `RES-WFCD-DESCENDIA-MODEL` | `wfcd` | `7ad78525` | [Link](https://wfcd.github.io/warframe-worldstate-parser/classes/lib_models_Descendia.Descendia.html) | WFCD Worldstate Parser — Descendia & Challenge Schema |
+| `RES-WFCD-WORLDSTATE-CLASS` | `wfcd` | `7ad78525` | [Link](https://wfcd.github.io/warframe-worldstate-parser/classes/lib_WorldState.WorldState.html) | WFCD Worldstate Parser — Complete 40-Property WorldState Surface |
+| `RES-PUBLIC-EXPORT-REGIONS` | `public_export` | `770729f9` | [Link](https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/770729f942d238a431d9e75df816730dfaf30c1c/ExportRegions.json) | Digital Extremes Public Export — ExportRegions.json Node Graph & Descendia Nodes |
+| `RES-WIKI-VOID-TRACES` | `warframe_wiki` | `42.0.0` | [Link](https://wiki.warframe.com/w/Void_Traces) | Void Traces Per-Fissure Drop Range (6-30, Average 18) & Omnia Fissure Era Rules |
+| `RES-WIKI-SIMARIS` | `warframe_wiki` | `42.0.0` | [Link](https://wiki.warframe.com/w/Cephalon_Simaris) | Cephalon Simaris Daily Standing Cap Formula |
+| `RES-WIKI-CONCLAVE` | `warframe_wiki` | `42.0.0` | [Link](https://wiki.warframe.com/w/Conclave) | Conclave Daily Standing Cap & Daily/Weekly Challenge Rotations |
+| `RES-WIKI-SYNDICATES` | `warframe_wiki` | `42.0.0` | [Link](https://wiki.warframe.com/w/Syndicate) | Syndicate Faction Ally/Enemy Multipliers & Kahl's Garrison Stock Currency |
+| `RES-WCAG-22` | `public_export` | `WCAG-2.2-REC` | [Link](https://www.w3.org/TR/WCAG22/) | W3C Web Content Accessibility Guidelines (WCAG) 2.2 Level AA |
+
+## Architectural & Product Decisions (6)
+
+| ID | Status | Date | Approval Needed | Title |
+|---|---|---|---|---|
+| `DEC-WORKTREE-ISOLATION` | `accepted` | `2026-12-20` | `no` | Execute Product Overhaul in Isolated Worktree Off Main |
+| `DEC-DEV-DASHBOARD-BUILD-GUARD` | `accepted` | `2026-12-20` | `no` | Guard In-App Product Tracker Dashboard Behind Build-Time import.meta.env.DEV |
+| `DEC-UNIFIED-CATALOG-THUMB-META` | `accepted` | `2026-12-20` | `no` | Resolve GoalCard and Mastery Item Art Through inventoryMetaLoader Without Re-Bloating Startup JSON |
+| `DEC-PERSISTED-STATE-COMPAT` | `accepted` | `2026-12-20` | `no` | Preserve Canonical node:mr/* Keys, Legacy Junction IDs, and ProgressPackSchemaV2 Compatibility |
+| `DEC-RESTORE-SYNDICATE-MODAL-DEPTH` | `accepted` | `2026-12-20` | `no` | Restore Full SyndicateDetailsModal Capabilities and Explicit Unknown Tau Rank-Gate Blocking |
+| `DEC-DESCENDIA-DEDICATED-WORKFLOW` | `accepted` | `2026-12-20` | `no` | Promote The Descendia From Nested Pulse-Rail Drawer to Full Typed 21-Infernum Workflow |
+
+## Performance Budgets (12)
+
+| ID | Workload | P95 Ceiling | Runs | Status |
+|---|---|---:|---:|---|
+| `PERF-NAV-DESKTOP-COLD` | Desktop cold in-app route switch to usable content | 1500 ms | 30 | `passing` |
+| `PERF-NAV-DESKTOP-WARM` | Desktop warm in-app route switch to usable content | 250 ms | 30 | `passing` |
+| `PERF-NAV-WARM-LONG-TASK` | Maximum main-thread long task during warm route switch | 120 ms | 30 | `passing` |
+| `PERF-NAV-MOBILE-COLD` | Constrained mobile cold in-app route switch to usable content | 2000 ms | 30 | `passing` |
+| `PERF-NAV-MOBILE-WARM` | Constrained mobile warm in-app route switch to usable content | 400 ms | 30 | `passing` |
+| `PERF-INPUT-FEEDBACK` | Visible input feedback latency on interactive controls | 100 ms | 30 | `passing` |
+| `PERF-SEARCH-DESKTOP` | Settled local search and filter results on desktop | 200 ms | 30 | `passing` |
+| `PERF-SEARCH-MOBILE` | Settled local search and filter results on constrained mobile | 300 ms | 30 | `passing` |
+| `PERF-CWV-LCP` | Initial document Largest Contentful Paint (lab proxy) | 2.5 s | 30 | `passing` |
+| `PERF-CWV-INP` | Interaction to Next Paint across primary player journeys (lab proxy) | 200 ms | 30 | `passing` |
+| `PERF-CWV-CLS` | Cumulative Layout Shift including lazy CatalogThumb & async data | 0.1 score | 30 | `passing` |
+| `PERF-BUILD-OPTIMIZER-BENCH` | Build Planner worker-pool solve time across representative weapon corpus | 5000 ms | 30 | `passing` |
+
+## Mandatory Release Gates (13)
+
+| ID | Milestone | Status | Required | Command |
+|---|---|---|---|---|
+| `GATE-M0-TRACKER-VERIFY` | `M0` | `passing` | `yes` | `npx tsx scripts/verifyProductTracker.ts` |
+| `GATE-BUILD-AND-TYPECHECK` | `M0` | `passing` | `yes` | `npx tsc -b && npm run build` |
+| `GATE-LINT` | `M0` | `passing` | `yes` | `npm run lint` |
+| `GATE-DEV-PROD-EXCLUSION` | `M0` | `passing` | `yes` | `npm run build && node -e "const fs=require('fs'),path=require('path');for(const f of fs.readdirSync('dist/assets')){if(f.endsWith('.js')&&fs.readFileSync(path.join('dist/assets',f),'utf8').includes('FEAT-DEV-TRACKER'))process.exit(1)}"` |
+| `GATE-UNIT-TESTS` | `M1` | `passing` | `yes` | `npm test` |
+| `GATE-DATA-SNAPSHOTS` | `M2` | `passing` | `yes` | `npm run test:data-refresh && npm run validate:external-data && npm run validate:data-snapshot && npm run validate:sources` |
+| `GATE-CATALOG-PREREQ-AUDITS` | `M2` | `passing` | `yes` | `npm run audit:catalog-search && npm run audit:unknown-sources && npm run audit:prerequisites && npm run audit:acquisition-validation` |
+| `GATE-FARMING-AND-SYNDICATES` | `M2` | `passing` | `yes` | `npm run test:farming-data && npm run test:farming-shards && npm run audit:farming-availability && npm run audit:farming-obtainability && npm run validate:farming-production && npm run validate:farming-recommendations && npm run audit:syndicate-integration` |
+| `GATE-OPTIMIZER-EXHAUSTIVE` | `M3` | `passing` | `yes` | `npm run test:optimizer-exhaustive && npm run audit:incarnon-path-search && npm run audit:mod-effect-coverage && npm run benchmark:build-planner` |
+| `GATE-FARMING-BENCHMARK` | `M3` | `passing` | `yes` | `npm run benchmark:farming-planner` |
+| `GATE-FIREBASE-EMULATORS` | `M4` | `passing` | `yes` | `npm run test:firebase-emulators` |
+| `GATE-E2E-FULL-MATRIX` | `M4` | `passing` | `yes` | `npm run test:e2e:smoke` |
+| `GATE-INDEPENDENT-REVIEW-AND-ROLLBACK` | `M5` | `pending` | `yes` | `git diff origin/main...HEAD && npx tsx scripts/verifyProductTracker.ts` |

@@ -1,17 +1,27 @@
 import { useMemo, useState } from "react";
 import { WorkspaceAction, WorkspacePanel } from "../../components/workspace/WorkspaceChrome";
+import { PR } from "../../domain/ids/prereqIds";
+import { deriveCompletedMap } from "../../domain/logic/syndicatePrereqs";
+import type { SyndicateState } from "../../domain/types";
+import { useFarmingPlannerPreferences } from "../../lib/farmingPlannerPreferences";
 import {
     alertCompletionKey,
     arbitrationCompletionKey,
     archonHuntCompletionKey,
+    descendiaCompletionKey,
     eventCompletionKey,
     getArchimedeaMeta,
+    getDescendiaRotationToken,
     getInvasionCompletionPercent,
     isWorldStateEntryActive,
     sortieCompletionKey,
 } from "../../lib/worldStateCache";
 import { useTrackerStore } from "../../store/store";
 import type { DashboardData } from "./useDashboardData";
+
+const EMPTY_BOOL_RECORD: Record<string, boolean> = {};
+const EMPTY_NUM_RECORD: Record<string, number> = {};
+const EMPTY_SYNDICATES: SyndicateState[] = [];
 
 type IntelTabId = "rotations" | "alerts" | "invasions" | "nightwave";
 
@@ -69,6 +79,42 @@ export default function LiveActivitiesCard({ data }: { data: DashboardData }) {
     const storeToggleInvasionDone = useTrackerStore((s) => s.toggleInvasionDone);
     const storeToggleNightwaveDone = useTrackerStore((s) => s.toggleNightwaveChallengeDone);
     const storeToggleEventDone = useTrackerStore((s) => s.toggleEventInstanceDone);
+    const { spoilerProtection } = useFarmingPlannerPreferences();
+    const completedPrereqsBase = useTrackerStore((s) => s.state.prereqs?.completed ?? EMPTY_BOOL_RECORD);
+    const syndicates = useTrackerStore((s) => s.state.syndicates ?? EMPTY_SYNDICATES);
+    const masteryRank = useTrackerStore((s) => s.state.player?.masteryRank ?? null);
+    const nodeCompleted = useTrackerStore((s) => s.state.missions?.nodeCompleted ?? EMPTY_BOOL_RECORD);
+    const steelPathNodeCompleted = useTrackerStore((s) => s.state.missions?.steelPathNodeCompleted ?? EMPTY_BOOL_RECORD);
+    const railjackIntrinsics = useTrackerStore((s) => s.state.intrinsics?.railjack ?? EMPTY_NUM_RECORD);
+    const inventoryCounts = useTrackerStore((s) => s.state.inventory?.counts ?? EMPTY_NUM_RECORD);
+    const accountObservations = useTrackerStore((s) => s.state.accountObservations);
+    const masteredItems = useTrackerStore((s) => s.state.mastery?.mastered ?? EMPTY_BOOL_RECORD);
+
+    const hasOldPeaceAccess = useMemo(() => {
+        const merged = deriveCompletedMap(
+            completedPrereqsBase,
+            syndicates,
+            masteryRank,
+            nodeCompleted,
+            railjackIntrinsics,
+            inventoryCounts,
+            accountObservations,
+            steelPathNodeCompleted,
+            undefined,
+            masteredItems,
+        );
+        return Boolean(merged[PR.THE_OLD_PEACE]);
+    }, [
+        completedPrereqsBase,
+        syndicates,
+        masteryRank,
+        nodeCompleted,
+        railjackIntrinsics,
+        inventoryCounts,
+        accountObservations,
+        steelPathNodeCompleted,
+        masteredItems,
+    ]);
 
     const toggleInvasionDone = data.toggleInvasionDone ?? storeToggleInvasionDone;
     const toggleNightwaveDone = data.toggleNightwaveChallengeDone ?? storeToggleNightwaveDone;
@@ -96,6 +142,24 @@ export default function LiveActivitiesCard({ data }: { data: DashboardData }) {
     const activeArchimedeas = (worldData?.archimedeas ?? []).filter((a) =>
         isWorldStateEntryActive({ expiry: a.endDate, expired: a.expired }, now),
     );
+    const descendiaRotation =
+        worldData?.descendiaRotation
+        && (!worldData.descendiaRotation.expiry
+            || isWorldStateEntryActive({ expiry: worldData.descendiaRotation.expiry }, now))
+            ? worldData.descendiaRotation
+            : null;
+    const descendiaToken = descendiaRotation ? getDescendiaRotationToken(descendiaRotation) : null;
+    const descendiaNormalKey = descendiaToken ? descendiaCompletionKey(descendiaToken, "normal", "full") : null;
+    const descendiaSpKey = descendiaToken ? descendiaCompletionKey(descendiaToken, "sp", "full") : null;
+    const descendiaNormalDone = Boolean(descendiaNormalKey && doneActivities.has(descendiaNormalKey));
+    const descendiaSpDone = Boolean(descendiaSpKey && doneActivities.has(descendiaSpKey));
+    const descendiaSpoilerGated = spoilerProtection && !hasOldPeaceAccess;
+
+    const openDescendiaWorkspace = () => {
+        window.location.hash = "#/world-state?tab=descendia";
+        data.navigateTo("world_state");
+    };
+
     const hasCircuit = data.circuit.normalChoices.length > 0 || data.circuit.hardChoices.length > 0;
 
     const sortieKey = sortie ? sortieCompletionKey(sortie) : null;
@@ -107,7 +171,15 @@ export default function LiveActivitiesCard({ data }: { data: DashboardData }) {
     const arbDone = Boolean(arbKey && doneActivities.has(arbKey));
 
     const archonShard = archonHunt ? getArchonShardBadge(archonHunt.boss) : null;
-    const hasAnyRow = Boolean(sortie || archonHunt || arbitration || activeArchimedeas.length > 0 || steelPath || hasCircuit);
+    const hasAnyRow = Boolean(
+        sortie
+        || archonHunt
+        || arbitration
+        || activeArchimedeas.length > 0
+        || descendiaRotation
+        || steelPath
+        || hasCircuit,
+    );
 
     const visibleAlerts = data.visibleAlerts ?? [];
     const visibleEvents = data.visibleEvents ?? [];
@@ -729,6 +801,66 @@ export default function LiveActivitiesCard({ data }: { data: DashboardData }) {
                                             ) : null}
                                         </div>
                                     ) : null}
+                                </div>
+                            )}
+
+                            {descendiaRotation && (
+                                <div className="flex items-center gap-2 px-3 py-2">
+                                    <div className="min-w-0 flex-1">
+                                        <div className="flex flex-wrap items-center gap-1.5">
+                                            <span className="text-xs font-semibold text-[color:var(--wf-text-strong)]">
+                                                The Descendia
+                                            </span>
+                                            <span className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-0.5 text-[11px] font-medium text-[color:var(--wf-text-muted)]">
+                                                {descendiaRotation.isComplete21FloorSet
+                                                    ? "21 Infernums"
+                                                    : `${descendiaRotation.observedFloorCount}/${descendiaRotation.expectedFloorCount} Infernums`}
+                                            </span>
+                                            {descendiaSpoilerGated ? (
+                                                <span className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-0.5 text-[11px] text-[color:var(--wf-text-dim)]">
+                                                    Requires The Old Peace
+                                                </span>
+                                            ) : (
+                                                <>
+                                                    <span
+                                                        className={`rounded-full border px-2 py-0.5 text-[11px] font-medium ${
+                                                            descendiaNormalDone
+                                                                ? "border-[color:var(--wf-success)]/55 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
+                                                                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text-muted)]"
+                                                        }`}
+                                                    >
+                                                        Normal {descendiaNormalDone ? "✓" : "Open"}
+                                                    </span>
+                                                    <span
+                                                        className={`rounded-full border px-2 py-0.5 text-[11px] font-medium ${
+                                                            descendiaSpDone
+                                                                ? "border-[color:var(--wf-success)]/55 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
+                                                                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text-muted)]"
+                                                        }`}
+                                                    >
+                                                        SP {descendiaSpDone ? "✓" : "Open"}
+                                                    </span>
+                                                </>
+                                            )}
+                                        </div>
+                                        <div className="mt-0.5 truncate text-[11px] text-[color:var(--wf-text-muted)]">
+                                            {descendiaSpoilerGated
+                                                ? "Spoiler-protected weekly Dark Refractory rotation (or opt in via Mission Preview after The Teacher)."
+                                                : "Checkpoints: Marie (Fl. 7) · Lyon (Fl. 14) · Roathe (Fl. 21)"}
+                                        </div>
+                                    </div>
+                                    {descendiaRotation.expiry ? (
+                                        <span className="shrink-0 font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
+                                            {fmtRemaining(descendiaRotation.expiry, now)}
+                                        </span>
+                                    ) : null}
+                                    <button
+                                        type="button"
+                                        onClick={openDescendiaWorkspace}
+                                        className="inline-flex min-h-11 shrink-0 items-center rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2.5 py-1 text-xs font-semibold text-[color:var(--wf-accent-text)] transition-colors hover:bg-[color:var(--wf-selection)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)] sm:min-h-8"
+                                    >
+                                        Inspect →
+                                    </button>
                                 </div>
                             )}
                         </div>

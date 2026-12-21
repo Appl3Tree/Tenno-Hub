@@ -1,10 +1,38 @@
 import type { OptimizeResult } from "../domain/logic/buildOptimizerCore";
-import type { OptimizeRequest, OptimizeResponse, OptimizerTask } from "./optimizerProtocol";
+import {
+    DEFAULT_OPTIMIZER_TIMEOUT_MS,
+    type OptimizeRequest,
+    type OptimizeResponse,
+    type OptimizerRunOptions,
+    type OptimizerTask,
+} from "./optimizerProtocol";
+
+export class OptimizerTimeoutError extends Error {
+    readonly timeoutMs: number;
+
+    constructor(timeoutMs: number) {
+        const seconds = timeoutMs >= 1000
+            ? `${Number((timeoutMs / 1000).toFixed(timeoutMs % 1000 === 0 ? 0 : 1))}s`
+            : `${timeoutMs}ms`;
+        super(`Optimization timed out after ${seconds}. Your current build was preserved.`);
+        this.name = "OptimizerTimeoutError";
+        this.timeoutMs = timeoutMs;
+    }
+}
+
+type TimerHandle = ReturnType<typeof globalThis.setTimeout>;
 
 type Job = {
     request: OptimizeRequest;
+    timeoutMs: number;
+    timer?: TimerHandle;
     resolve: (result: OptimizeResult) => void;
     reject: (reason: Error) => void;
+};
+
+type WorkerSlot = {
+    worker: Worker;
+    job?: Job;
 };
 
 /** Bound concurrency to avoid multiplying the optimizer's memory footprint. */
@@ -12,8 +40,29 @@ export function getOptimizerWorkerCount(hardwareConcurrency?: number): number {
     return Math.max(1, Math.min(3, Math.floor(hardwareConcurrency || 2) - 1));
 }
 
+function normalizeTimeoutMs(options?: OptimizerRunOptions | number): number {
+    const raw = typeof options === "number" ? options : options?.timeoutMs;
+    if (raw === undefined) return DEFAULT_OPTIMIZER_TIMEOUT_MS;
+    if (!Number.isFinite(raw) || raw <= 0) return 1;
+    return Math.floor(raw);
+}
+
+function clearJobTimer(job: Job | undefined): void {
+    if (job?.timer !== undefined) {
+        clearTimeout(job.timer);
+        job.timer = undefined;
+    }
+}
+
+function detachAndTerminateWorker(worker: Worker): void {
+    worker.onmessage = null;
+    worker.onerror = null;
+    worker.onmessageerror = null;
+    worker.terminate();
+}
+
 export class OptimizerWorkerPool {
-    private readonly workers: Array<{ worker: Worker; job?: Job }> = [];
+    private readonly workers: WorkerSlot[] = [];
     private readonly queue: Job[] = [];
     private nextId = 0;
     private closed: Error | null = null;
@@ -25,12 +74,55 @@ export class OptimizerWorkerPool {
         this.limit = limit;
     }
 
-    run(task: OptimizerTask): Promise<OptimizeResult> {
+    isDisposed(): boolean {
+        return this.closed !== null;
+    }
+
+    run(task: OptimizerTask, options?: OptimizerRunOptions | number): Promise<OptimizeResult> {
         if (this.closed) return Promise.reject(this.closed);
+        const timeoutMs = normalizeTimeoutMs(options);
         return new Promise((resolve, reject) => {
-            this.queue.push({ request: { ...task, id: ++this.nextId }, resolve, reject });
+            this.queue.push({ request: { ...task, id: ++this.nextId }, timeoutMs, resolve, reject });
             this.dispatch();
         });
+    }
+
+    private spawnSlot(): WorkerSlot | null {
+        let worker: Worker;
+        try {
+            worker = this.createWorker();
+        } catch (error) {
+            this.dispose(error instanceof Error ? error : new Error(String(error)));
+            return null;
+        }
+        const slot: WorkerSlot = { worker };
+        this.workers.push(slot);
+        worker.onmessage = (event: MessageEvent<OptimizeResponse>) => {
+            const job = slot.job;
+            if (!job || event.data.id !== job.request.id) return;
+            clearJobTimer(job);
+            slot.job = undefined;
+            if (event.data.error) job.reject(new Error(event.data.error));
+            else if (event.data.result) job.resolve(event.data.result);
+            else job.reject(new Error("The optimizer worker returned no result."));
+            this.dispatch();
+        };
+        worker.onerror = (event) => this.dispose(new Error(
+            event.message || `The optimizer worker failed to start${event.filename ? ` (${event.filename}:${event.lineno})` : ""}.`,
+        ));
+        worker.onmessageerror = () => this.dispose(new Error("The optimizer worker returned an unreadable message."));
+        return slot;
+    }
+
+    private handleSlotTimeout(slot: WorkerSlot, job: Job): void {
+        if (this.closed || slot.job !== job) return;
+        clearJobTimer(job);
+        slot.job = undefined;
+        const index = this.workers.indexOf(slot);
+        if (index >= 0) this.workers.splice(index, 1);
+        detachAndTerminateWorker(slot.worker);
+        job.reject(new OptimizerTimeoutError(job.timeoutMs));
+        this.dispatch();
     }
 
     private dispatch(): void {
@@ -38,51 +130,63 @@ export class OptimizerWorkerPool {
         while (this.queue.length) {
             let slot = this.workers.find((entry) => !entry.job);
             if (!slot && this.workers.length < Math.max(1, this.limit)) {
-                let worker: Worker;
-                try {
-                    worker = this.createWorker();
-                } catch (error) {
-                    this.dispose(error instanceof Error ? error : new Error(String(error)));
-                    return;
-                }
-                slot = { worker };
-                this.workers.push(slot);
-                const current = slot;
-                worker.onmessage = (event: MessageEvent<OptimizeResponse>) => {
-                    const job = current.job;
-                    if (!job || event.data.id !== job.request.id) return;
-                    current.job = undefined;
-                    if (event.data.error) job.reject(new Error(event.data.error));
-                    else if (event.data.result) job.resolve(event.data.result);
-                    else job.reject(new Error("The optimizer worker returned no result."));
-                    this.dispatch();
-                };
-                worker.onerror = (event) => this.dispose(new Error(
-                    event.message || `The optimizer worker failed to start${event.filename ? ` (${event.filename}:${event.lineno})` : ""}.`,
-                ));
-                worker.onmessageerror = () => this.dispose(new Error("The optimizer worker returned an unreadable message."));
+                slot = this.spawnSlot() ?? undefined;
+                if (!slot) return;
             }
             if (!slot) return;
-            slot.job = this.queue.shift()!;
+            const job = this.queue.shift()!;
+            slot.job = job;
+            job.timer = setTimeout(() => this.handleSlotTimeout(slot, job), job.timeoutMs);
             try {
-                slot.worker.postMessage(slot.job.request);
+                slot.worker.postMessage(job.request);
             } catch (error) {
+                clearJobTimer(job);
                 this.dispose(error instanceof Error ? error : new Error(String(error)));
                 return;
             }
         }
     }
 
+    cancel(reason = new Error("Optimization cancelled.")): void {
+        if (this.closed) return;
+        const queued = this.queue.splice(0, this.queue.length);
+        const busyJobs: Job[] = [];
+        for (let index = this.workers.length - 1; index >= 0; index -= 1) {
+            const slot = this.workers[index];
+            if (!slot.job) continue;
+            const job = slot.job;
+            clearJobTimer(job);
+            slot.job = undefined;
+            this.workers.splice(index, 1);
+            detachAndTerminateWorker(slot.worker);
+            busyJobs.push(job);
+        }
+        for (const job of busyJobs) job.reject(reason);
+        for (const job of queued) {
+            clearJobTimer(job);
+            job.reject(reason);
+        }
+    }
+
+    /** Alias for `cancel()` so callers can recycle busy workers without closing the warm pool. */
+    resetOnCancel(reason = new Error("Optimization cancelled.")): void {
+        this.cancel(reason);
+    }
+
     dispose(reason = new Error("Optimization cancelled.")): void {
         if (this.closed) return;
         this.closed = reason;
-        for (const slot of this.workers) {
-            slot.worker.terminate();
+        const slots = this.workers.splice(0, this.workers.length);
+        const queued = this.queue.splice(0, this.queue.length);
+        for (const slot of slots) {
+            clearJobTimer(slot.job);
+            detachAndTerminateWorker(slot.worker);
             slot.job?.reject(reason);
         }
-        for (const job of this.queue) job.reject(reason);
-        this.workers.length = 0;
-        this.queue.length = 0;
+        for (const job of queued) {
+            clearJobTimer(job);
+            job.reject(reason);
+        }
     }
 }
 

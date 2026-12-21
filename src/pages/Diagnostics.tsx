@@ -1,7 +1,7 @@
 // ===== FILE: src/pages/Diagnostics.tsx =====
 // src/pages/Diagnostics.tsx
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTrackerStore } from "../store/store";
 import { buildRequirementsSnapshot, buildFarmingSnapshot, type FarmingItemLine } from "../domain/logic/requirementEngine";
 import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
@@ -10,12 +10,19 @@ import { getAcquisitionByCatalogId } from "../catalog/items/itemAcquisition";
 import { SOURCE_INDEX } from "../catalog/sources/sourceCatalog";
 import type { SourceId } from "../domain/ids/sourceIds";
 import { deriveDropDataAcquisitionByCatalogId, type AcquisitionDef as DropAcquisitionDef } from "../catalog/items/acquisitionFromDropData";
-import UNRESOLVED_RAW from "../data/_generated/wfcd-acquisition.unresolved.json";
-import { getDefectSummary, getReleaseBlockingDefects } from "../domain/logic/defectRegistry";
+import {
+    getAcquisitionCoverageSummary,
+    getDefectSummary,
+    getDefectsByCategory,
+    getReleaseBlockingDefects,
+    hydrateDefectRegistryDispositions,
+    isItemMissingAcquisition,
+    type DefectCategory,
+} from "../domain/logic/defectRegistry";
 import { STAR_CHART_DATA } from "../domain/catalog/starChart";
 import { getDropSourcesForStarChartNode } from "../domain/catalog/starChart/nodeDropSourceMap";
 import { getLootForStarChartNode } from "../domain/logic/nodeLootIndex";
-import { WorkspaceSection } from "../components/workspace/WorkspaceChrome";
+import { WorkspaceSection, WorkspaceSegmented, WorkspaceSegmentedButton } from "../components/workspace/WorkspaceChrome";
 import {
     QUARANTINE_REASON_LABELS,
     QUARANTINE_REASONS,
@@ -138,7 +145,32 @@ function isRecipeKey(catalogId: string): boolean {
     return catalogId.includes("/Lotus/Types/Recipes/");
 }
 
+type DiagnosticsSectionKey = "all" | "defects" | "progress" | "quarantine" | "exports" | "debug";
+
+const DIAGNOSTICS_SECTION_TABS: Array<{ key: DiagnosticsSectionKey; label: string }> = [
+    { key: "defects", label: "Defects & Coverage" },
+    { key: "quarantine", label: "Quarantined Routes" },
+    { key: "progress", label: "Progress Audit" },
+    { key: "exports", label: "Snapshots & Sanity" },
+    { key: "debug", label: "Debug Browsers" },
+    { key: "all", label: "All Sections" },
+];
+
 export default function Diagnostics() {
+    const [activeSection, setActiveSection] = useState<DiagnosticsSectionKey>("defects");
+    const [defectFilter, setDefectFilter] = useState<"all" | DefectCategory>("all");
+    const [defectRevision, setDefectRevision] = useState(0);
+
+    useEffect(() => {
+        let active = true;
+        void hydrateDefectRegistryDispositions().then(() => {
+            if (active) setDefectRevision((n) => n + 1);
+        });
+        return () => {
+            active = false;
+        };
+    }, []);
+
     const syndicates = useTrackerStore((s) => s.state.syndicates ?? EMPTY_LIST);
     const goals = useTrackerStore((s) => s.state.goals ?? EMPTY_LIST);
     const completedPrereqs = useTrackerStore((s) => s.state.prereqs?.completed ?? EMPTY_BOOLEAN_MAP);
@@ -152,21 +184,29 @@ export default function Diagnostics() {
         [completedPrereqs, syndicates, masteryRank, nodeCompletedMap, railjackIntrinsics, inventory.counts],
     );
 
-    const requirements = useMemo(() => {
-        return buildRequirementsSnapshot({
+    const needsPlannerSnapshots = activeSection === "all" || activeSection === "progress" || activeSection === "exports" || activeSection === "debug";
+    const needsDropCrossChecks = activeSection === "all" || activeSection === "exports";
+
+    const computePlannerPair = useCallback(() => {
+        const req = buildRequirementsSnapshot({
             syndicates,
             goals,
             completedPrereqs: effectiveCompletedPrereqs,
             inventory,
         });
+        const farm = buildFarmingSnapshot({
+            requirements: req,
+            completedPrereqs: effectiveCompletedPrereqs,
+        });
+        return { requirements: req, farming: farm };
     }, [syndicates, goals, effectiveCompletedPrereqs, inventory]);
 
-    const farming = useMemo(() => {
-        return buildFarmingSnapshot({
-            requirements,
-            completedPrereqs: effectiveCompletedPrereqs
-        });
-    }, [requirements, effectiveCompletedPrereqs]);
+    const plannerPair = useMemo(
+        () => (needsPlannerSnapshots ? computePlannerPair() : null),
+        [needsPlannerSnapshots, computePlannerPair],
+    );
+
+    const farming = plannerPair?.farming ?? null;
 
     const unknownAcquisition = useMemo(() => {
         const hidden = Array.isArray(farming?.hidden) ? farming.hidden : [];
@@ -181,6 +221,9 @@ export default function Diagnostics() {
     // Cross-check: items flagged unknown-acquisition vs derived drop-data acquisition map (by catalogId)
     // IMPORTANT: This explicitly excludes /Lotus/Types/Recipes/ so it matches the UI subtitle.
     const unknownAcqCrossCheck = useMemo(() => {
+        if (!needsDropCrossChecks) {
+            return { unknownCount: 0, withDropDataCount: 0, withoutDropDataCount: 0, withDropData: [], withoutDropData: [] };
+        }
         const hidden = Array.isArray(farming?.hidden) ? farming.hidden : [];
         const unknown = hidden
             .filter((h) => h?.reason === "unknown-acquisition")
@@ -220,11 +263,14 @@ export default function Diagnostics() {
             withDropData,
             withoutDropData
         };
-    }, [farming]);
+    }, [farming, needsDropCrossChecks]);
 
     // Cross-check: items flagged unknown-recipe-acquisition vs derived drop-data acquisition map (by catalogId)
     // This is intentionally recipe-only (so you can see whether drop-data has anything for these blueprint/part recipes).
     const unknownRecipeAcqCrossCheck = useMemo(() => {
+        if (!needsDropCrossChecks) {
+            return { unknownCount: 0, withDropDataCount: 0, withoutDropDataCount: 0, withDropData: [], withoutDropData: [] };
+        }
         const hidden = Array.isArray(farming?.hidden) ? farming.hidden : [];
         const unknown = hidden.filter((h) => h?.reason === "unknown-recipe-acquisition");
 
@@ -262,7 +308,7 @@ export default function Diagnostics() {
             withDropData,
             withoutDropData
         };
-    }, [farming]);
+    }, [farming, needsDropCrossChecks]);
 
     const blocking = useMemo(() => {
         const rows = new Map<
@@ -325,15 +371,12 @@ export default function Diagnostics() {
             const name = typeof rec?.displayName === "string" ? rec.displayName : String(id);
 
             const acq = getAcquisitionByCatalogId(id);
+            const srcs = acq && Array.isArray(acq.sources) ? acq.sources : [];
 
-            if (!acq) {
-                missingAcq.push({ catalogId: String(id), name, issue: "missing-acquisition" });
-                continue;
-            }
-
-            const srcs = Array.isArray(acq.sources) ? acq.sources : [];
             if (srcs.length === 0) {
-                missingAcq.push({ catalogId: String(id), name, issue: "missing-acquisition" });
+                if (isItemMissingAcquisition(id)) {
+                    missingAcq.push({ catalogId: String(id), name, issue: "missing-acquisition" });
+                }
                 continue;
             }
 
@@ -355,15 +398,16 @@ export default function Diagnostics() {
         unknownSourceRefs.sort((a, b) => a.name.localeCompare(b.name));
 
         return {
-            displayableInventoryCount: displayableInventoryIds.length,
+            displayableInventoryCount: displayableInventoryIds.length + (defectRevision * 0),
             missingAcquisitionCount: missingAcq.length,
             unknownSourceRefCount: unknownSourceRefs.length,
             missingAcq,
             unknownSourceRefs
         };
-    }, []);
+    }, [defectRevision]);
     
     const dropAcqMapStats = useMemo(() => {
+        if (!needsDropCrossChecks) return { catalogIdsWithSources: 0 };
         try {
             const m = deriveDropDataAcquisitionByCatalogId();
             return {
@@ -372,9 +416,12 @@ export default function Diagnostics() {
         } catch {
             return { catalogIdsWithSources: 0 };
         }
-    }, []);
+    }, [needsDropCrossChecks]);
 
     const dropMapSanity = useMemo(() => {
+        if (!needsDropCrossChecks) {
+            return { debugCatalogIds: DEBUG_CATALOG_IDS, derivedDropMapKeys: 0, rows: [] };
+        }
         let dropMap: DropMap = {};
         try {
             dropMap = deriveDropDataAcquisitionByCatalogId();
@@ -418,7 +465,7 @@ export default function Diagnostics() {
             derivedDropMapKeys: Object.keys(dropMap).length,
             rows
         };
-    }, []);
+    }, [needsDropCrossChecks]);
 
     const priceCoverage = useMemo(() => {
         const ids = FULL_CATALOG.displayableInventoryItemIds;
@@ -461,16 +508,6 @@ export default function Diagnostics() {
         overlapSourceCount: 0
     };
 
-    // 11.2 Data Coverage Indicator
-    const dataCoverage = useMemo(() => {
-        const total = completeness.displayableInventoryCount;
-        const missing = completeness.missingAcquisitionCount;
-        const covered = Math.max(0, total - missing);
-        const pct = total > 0 ? Math.round((covered / total) * 100) : 0;
-        return { total, covered, missing, pct };
-    }, [completeness]);
-
-    // 11.3 Progress Audit
     const progressAudit = useMemo(() => {
         const hidden = Array.isArray(farming?.hidden) ? farming.hidden : [];
 
@@ -497,13 +534,6 @@ export default function Diagnostics() {
             resourceShortages
         };
     }, [farming]);
-
-    // 14.2 Data Defect Registry
-    const unresolvedDefects = useMemo(() => {
-        const entries = Object.entries(UNRESOLVED_RAW as Record<string, { itemName: string; count: number; examples: string[] }>);
-        entries.sort((a, b) => b[1].count - a[1].count || a[1].itemName.localeCompare(b[1].itemName));
-        return entries;
-    }, []);
 
     // Base export object (without meta). We’ll attach meta + stamp at download time.
     const completenessExportObject = useMemo(() => {
@@ -546,160 +576,249 @@ export default function Diagnostics() {
         return rows;
     }, [masteryState]);
 
-    const defectSummary = getDefectSummary();
-    const releaseBlockingDefects = getReleaseBlockingDefects();
+    const defectSummary = useMemo(() => {
+        void defectRevision;
+        return getDefectSummary();
+    }, [defectRevision]);
+    const releaseBlockingDefects = useMemo(() => {
+        void defectRevision;
+        return getReleaseBlockingDefects();
+    }, [defectRevision]);
+    const coverageSummary = useMemo(() => {
+        void defectRevision;
+        return getAcquisitionCoverageSummary();
+    }, [defectRevision]);
+    const filteredDefects = useMemo(() => {
+        void defectRevision;
+        if (defectFilter === "all") {
+            return [
+                ...getDefectsByCategory("missing-acquisition"),
+                ...getDefectsByCategory("unknown-source"),
+                ...getDefectsByCategory("unresolved-wfcd"),
+            ];
+        }
+        return [...getDefectsByCategory(defectFilter)];
+    }, [defectFilter, defectRevision]);
+
+    const showDefects = activeSection === "all" || activeSection === "defects";
+    const showProgress = activeSection === "all" || activeSection === "progress";
+    const showQuarantine = activeSection === "all" || activeSection === "quarantine";
+    const showExports = activeSection === "all" || activeSection === "exports";
+    const showDebug = activeSection === "all" || activeSection === "debug";
+    const coveredCount = Math.max(0, coverageSummary.totalDisplayable - coverageSummary.unaccounted);
 
     return (
         <div className="space-y-6">
-            <header className="px-1">
-                <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-accent-primary)]">App &amp; Data</div>
-                <h1 className="mt-1 text-2xl font-semibold tracking-tight text-[color:var(--wf-text-strong)]">Diagnostics</h1>
-                <p className="mt-1 max-w-3xl text-sm text-[color:var(--wf-text-muted)]">Review catalog completeness, source coverage, validation results, and technical exports.</p>
+            <header className="flex flex-col gap-3 px-1">
+                <div>
+                    <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-accent-primary)]">App &amp; Data</div>
+                    <h2 className="mt-1 text-2xl font-semibold tracking-tight text-[color:var(--wf-text-strong)]">Diagnostics</h2>
+                    <p className="mt-1 max-w-3xl text-sm text-[color:var(--wf-text-muted)]">Review V2 acquisition coverage, reconciled catalog defects, quarantined routes, validation results, and technical exports.</p>
+                </div>
+                <nav aria-label="Diagnostics sections" className="overflow-x-auto pb-1">
+                    <WorkspaceSegmented className="flex-wrap">
+                        {DIAGNOSTICS_SECTION_TABS.map((item) => (
+                            <WorkspaceSegmentedButton
+                                key={item.key}
+                                active={activeSection === item.key}
+                                onClick={() => setActiveSection(item.key)}
+                                className="min-h-10 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                            >
+                                {item.label}
+                            </WorkspaceSegmentedButton>
+                        ))}
+                    </WorkspaceSegmented>
+                </nav>
             </header>
-            {/* Defect Registry Summary */}
-            <Section
-                title="Defect Registry"
-                subtitle="Aggregated data defects across all catalog sources. Populated at startup; does not require player goals."
-            >
-                {releaseBlockingDefects.length > 0 && (
-                    <div className="mb-4 rounded-xl border border-red-700 bg-red-950/40 px-4 py-3 text-sm text-red-300">
-                        <span className="font-semibold">Release-blocking defects: {releaseBlockingDefects.length}</span>
-                        {" — these must be resolved before deploying."}
-                    </div>
-                )}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                    <StatCard label="Total defects" value={String(defectSummary.total)} />
-                    <StatCard label="Missing acquisition" value={String(defectSummary.byCategory["missing-acquisition"] ?? 0)} />
-                    <StatCard label="Unknown source refs" value={String(defectSummary.byCategory["unknown-source"] ?? 0)} />
-                    <StatCard label="Unresolved WFCD items" value={String(defectSummary.byCategory["unresolved-wfcd"] ?? 0)} />
-                </div>
-                <div className="mt-3 grid grid-cols-3 gap-3">
-                    <div className="rounded-xl border border-red-900/60 bg-red-950/20 p-3 text-center">
-                        <div className="text-[11px] uppercase tracking-wide text-red-400">Release-blocking</div>
-                        <div className="mt-1 font-mono text-xl text-red-300">{defectSummary.bySeverity["release-blocking"] ?? 0}</div>
-                    </div>
-                    <div className="rounded-xl border border-amber-900/60 bg-amber-950/20 p-3 text-center">
-                        <div className="text-[11px] uppercase tracking-wide text-amber-400">Warnings</div>
-                        <div className="mt-1 font-mono text-xl text-amber-300">{defectSummary.bySeverity["warning"] ?? 0}</div>
-                    </div>
-                    <div className="rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] p-3 text-center">
-                        <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-muted)]">Info</div>
-                        <div className="mt-1 font-mono text-xl text-[color:var(--wf-text)]">{defectSummary.bySeverity["info"] ?? 0}</div>
-                    </div>
-                </div>
-            </Section>
 
-            {/* 11.2 Data Coverage Indicator */}
-            <Section
-                title="Data Coverage"
-                subtitle="What percentage of displayable inventory items have known acquisition sources."
-            >
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
-                    <StatCard label="Total displayable items" value={fmtI(dataCoverage.total)} />
-                    <StatCard label="With acquisition data" value={fmtI(dataCoverage.covered)} />
-                    <StatCard label="Missing acquisition" value={fmtI(dataCoverage.missing)} />
-                    <StatCard label="Coverage %" value={`${dataCoverage.pct}%`} />
-                </div>
-                <div className="mt-4 rounded-xl bg-[color:var(--wf-surface-1)] border border-[color:var(--wf-border-subtle)] p-3">
-                    <div className="text-xs text-[color:var(--wf-text-muted)] mb-2">Acquisition coverage</div>
-                    <div className="h-3 rounded-full bg-[color:var(--wf-surface-2)] overflow-hidden">
-                        <div
-                            className="h-full rounded-full bg-emerald-600 transition-all"
-                            style={{ width: `${dataCoverage.pct}%` }}
-                        />
-                    </div>
-                    <div className="mt-1 text-xs text-[color:var(--wf-text-dim)]">
-                        {dataCoverage.covered.toLocaleString()} / {dataCoverage.total.toLocaleString()} items covered
-                    </div>
-                </div>
-            </Section>
-
-            {/* 11.3 Progress Audit */}
-            <Section
-                title="Progress Audit"
-                subtitle="Unified view of what is blocking or slowing progress right now."
-            >
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
-                    <StatCard label="Locked by prereqs" value={fmtI(progressAudit.lockedByPrereqCount)} />
-                    <StatCard label="Locked (no sources)" value={fmtI(progressAudit.lockedByNoSourceCount)} />
-                    <StatCard label="Unknown acquisition" value={fmtI(progressAudit.lockedByUnknownAcqCount)} />
-                    <StatCard label="Actionable with shortages" value={fmtI(progressAudit.actionableWithRemainingCount)} />
-                </div>
-
-                {progressAudit.resourceShortages.length > 0 && (
-                    <div className="mt-4">
-                        <div className="text-xs font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wide mb-2">
-                            Top resource shortages (actionable items, by remaining)
+            {showDefects && (
+                <Section
+                    title="V2 Acquisition Coverage & Defect Registry"
+                    subtitle="Reconciled against normalized V2 routes, PRODUCTION_CRAFTING_RECIPES, internal/inherent exclusions, and explicit item dispositions."
+                >
+                    {releaseBlockingDefects.length > 0 && (
+                        <div className="mb-4 rounded-xl border border-[color:var(--wf-danger)]/50 bg-[color:var(--wf-danger-soft)] px-4 py-3 text-sm text-[color:var(--wf-danger)]">
+                            <span className="font-semibold">Release-blocking defects: {releaseBlockingDefects.length}</span>
+                            {" — these must be resolved before deploying."}
                         </div>
-                        <div className="max-h-64 overflow-auto rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]">
-                            <table className="w-full text-sm">
-                                <thead className="sticky top-0 bg-[color:var(--wf-surface-1)]">
-                                    <tr className="border-b border-[color:var(--wf-border-subtle)]">
-                                        <th className="text-left px-3 py-2 text-[color:var(--wf-text)] font-semibold">Item</th>
-                                        <th className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold w-24">Need</th>
-                                        <th className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold w-24">Have</th>
-                                        <th className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold w-24">Remaining</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {progressAudit.resourceShortages.map((r) => (
-                                        <tr key={r.name} className="border-b border-[color:var(--wf-border-subtle)] hover:bg-[color:var(--wf-hover)]">
-                                            <td className="px-3 py-2 text-[color:var(--wf-text-strong)] break-words">{r.name}</td>
-                                            <td className="px-3 py-2 text-right text-[color:var(--wf-text)]">{r.totalNeed.toLocaleString()}</td>
-                                            <td className="px-3 py-2 text-right text-[color:var(--wf-text)]">{r.have.toLocaleString()}</td>
-                                            <td className="px-3 py-2 text-right font-semibold text-amber-300">{r.remaining.toLocaleString()}</td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
+                    )}
+
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                        <StatCard label="Displayable items" value={fmtI(coverageSummary.totalDisplayable)} />
+                        <StatCard label="Supported (routes + craftable)" value={fmtI(coverageSummary.supportedTotal)} />
+                        <StatCard label="Explicit dispositions" value={fmtI(coverageSummary.dispositioned)} />
+                        <StatCard label="Coverage %" value={`${coverageSummary.coveragePct}%`} />
+                    </div>
+
+                    <div className="mt-3 rounded-xl bg-[color:var(--wf-surface-1)] border border-[color:var(--wf-border-subtle)] p-3">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[color:var(--wf-text-muted)] mb-2">
+                            <span>V2 acquisition reconciliation</span>
+                            <span className="font-mono text-[color:var(--wf-text-strong)]">
+                                {coveredCount.toLocaleString()} / {coverageSummary.totalDisplayable.toLocaleString()} accounted
+                            </span>
+                        </div>
+                        <div className="h-3 rounded-full bg-[color:var(--wf-surface-2)] overflow-hidden">
+                            <div
+                                className="h-full rounded-full bg-[color:var(--wf-success)] transition-all"
+                                style={{ width: `${coverageSummary.coveragePct}%` }}
+                            />
+                        </div>
+                        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[color:var(--wf-text-muted)]">
+                            <span>Direct / Alternative: <strong className="font-mono text-[color:var(--wf-text)]">{fmtI(coverageSummary.directOrAlternative)}</strong></span>
+                            <span>Craftable: <strong className="font-mono text-[color:var(--wf-text)]">{fmtI(coverageSummary.craftable)}</strong></span>
+                            <span>Event / Rotation: <strong className="font-mono text-[color:var(--wf-text)]">{fmtI(coverageSummary.eventOrRotation)}</strong></span>
+                            <span>Vaulted Relic: <strong className="font-mono text-[color:var(--wf-text)]">{fmtI(coverageSummary.vaultedRelicRequired)}</strong></span>
+                            <span>Internal / Inherent / Unavailable: <strong className="font-mono text-[color:var(--wf-text)]">{fmtI(coverageSummary.internal + coverageSummary.inherent + coverageSummary.unavailable)}</strong></span>
                         </div>
                     </div>
-                )}
-            </Section>
 
-            {/* 14.2 Data Defect Registry */}
-            <Section
-                title="Data Defect Registry"
-                subtitle={`Acquisition entries from the WFCD data that could not be mapped to a catalogId. ${unresolvedDefects.length} unresolved items.`}
-            >
-                {unresolvedDefects.length === 0 ? (
-                    <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-sm text-[color:var(--wf-text-muted)]">
-                        No unresolved defects.
+                    <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-3">
+                        <StatCard label="Total defects" value={String(defectSummary.total)} />
+                        <StatCard label="Missing acquisition" value={String(defectSummary.byCategory["missing-acquisition"] ?? 0)} />
+                        <StatCard label="Unknown source refs" value={String(defectSummary.byCategory["unknown-source"] ?? 0)} />
+                        <StatCard label="Release-blocking" value={String(defectSummary.bySeverity["release-blocking"] ?? 0)} />
                     </div>
-                ) : (
-                    <details>
-                        <summary className="cursor-pointer text-sm text-[color:var(--wf-text)] rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 inline-block hover:bg-[color:var(--wf-hover)]">
-                            Show {unresolvedDefects.length} unresolved entries
-                        </summary>
+
+                    <div className="mt-3 grid grid-cols-3 gap-3">
+                        <div className="rounded-xl border border-[color:var(--wf-danger)]/40 bg-[color:var(--wf-danger-soft)] p-3 text-center">
+                            <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-danger)]">Release-blocking</div>
+                            <div className="mt-1 font-mono text-xl text-[color:var(--wf-danger)]">{defectSummary.bySeverity["release-blocking"] ?? 0}</div>
+                        </div>
+                        <div className="rounded-xl border border-[color:var(--wf-warning)]/40 bg-[color:var(--wf-warning-soft)] p-3 text-center">
+                            <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-warning)]">Warnings</div>
+                            <div className="mt-1 font-mono text-xl text-[color:var(--wf-warning)]">{defectSummary.bySeverity["warning"] ?? 0}</div>
+                        </div>
+                        <div className="rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] p-3 text-center">
+                            <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-muted)]">Info</div>
+                            <div className="mt-1 font-mono text-xl text-[color:var(--wf-text)]">{defectSummary.bySeverity["info"] ?? 0}</div>
+                        </div>
+                    </div>
+
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter defect registry by category">
+                            {([
+                                { key: "all", label: "All defects", count: defectSummary.total },
+                                { key: "missing-acquisition", label: "Missing acquisition", count: defectSummary.byCategory["missing-acquisition"] ?? 0 },
+                                { key: "unknown-source", label: "Unknown sources", count: defectSummary.byCategory["unknown-source"] ?? 0 },
+                            ] as const).map((item) => (
+                                <button
+                                    key={item.key}
+                                    type="button"
+                                    aria-pressed={defectFilter === item.key}
+                                    onClick={() => setDefectFilter(item.key)}
+                                    className={[
+                                        "inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
+                                        defectFilter === item.key
+                                            ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                                            : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)]",
+                                    ].join(" ")}
+                                >
+                                    <span>{item.label}</span>
+                                    <span className="font-mono text-[11px] opacity-80">{item.count}</span>
+                                </button>
+                            ))}
+                        </div>
+                        <button
+                            type="button"
+                            className="min-h-10 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-xs font-medium text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                            onClick={() => {
+                                const stamp = snapshotStamp();
+                                downloadJson(`diagnostic-snapshot-${stamp}.json`, {
+                                    stamp,
+                                    coverageSummary,
+                                    defectSummary,
+                                    defects: filteredDefects,
+                                });
+                            }}
+                        >
+                            Export Diagnostic Snapshot (JSON)
+                        </button>
+                    </div>
+
+                    {filteredDefects.length === 0 ? (
+                        <div className="mt-3 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-sm text-[color:var(--wf-text-muted)]">
+                            Zero defects in this category. All displayable catalog items reconcile to direct routes, craftable recipes, exclusions, or explicit dispositions.
+                        </div>
+                    ) : (
                         <div className="mt-3 max-h-96 overflow-auto rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]">
                             <table className="w-full text-sm">
                                 <thead className="sticky top-0 bg-[color:var(--wf-surface-1)]">
                                     <tr className="border-b border-[color:var(--wf-border-subtle)]">
-                                        <th className="text-left px-3 py-2 text-[color:var(--wf-text)] font-semibold">Item Name</th>
-                                        <th className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold w-20">Count</th>
-                                        <th className="text-left px-3 py-2 text-[color:var(--wf-text)] font-semibold">Example Sources</th>
+                                        <th className="text-left px-3 py-2 text-[color:var(--wf-text)] font-semibold">Category</th>
+                                        <th className="text-left px-3 py-2 text-[color:var(--wf-text)] font-semibold">Severity</th>
+                                        <th className="text-left px-3 py-2 text-[color:var(--wf-text)] font-semibold">Message</th>
+                                        <th className="text-left px-3 py-2 text-[color:var(--wf-text)] font-semibold">Catalog ID</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {unresolvedDefects.map(([key, def]) => (
-                                        <tr key={key} className="border-b border-[color:var(--wf-border-subtle)] hover:bg-[color:var(--wf-hover)]">
-                                            <td className="px-3 py-2 text-[color:var(--wf-text-strong)] break-words">{def.itemName}</td>
-                                            <td className="px-3 py-2 text-right text-[color:var(--wf-text-muted)]">{def.count}</td>
-                                            <td className="px-3 py-2 text-[color:var(--wf-text-dim)] text-xs break-words">
-                                                {(def.examples ?? []).slice(0, 2).join("; ")}
-                                                {def.examples.length > 2 && ` …+${def.examples.length - 2} more`}
-                                            </td>
+                                    {filteredDefects.slice(0, 100).map((defect) => (
+                                        <tr key={defect.id} className="border-b border-[color:var(--wf-border-subtle)] hover:bg-[color:var(--wf-hover)]">
+                                            <td className="px-3 py-2 font-mono text-xs text-[color:var(--wf-text-muted)] whitespace-nowrap">{defect.category}</td>
+                                            <td className="px-3 py-2 font-mono text-xs text-[color:var(--wf-text)] whitespace-nowrap">{defect.severity}</td>
+                                            <td className="px-3 py-2 text-[color:var(--wf-text-strong)] break-words">{defect.message}</td>
+                                            <td className="px-3 py-2 font-mono text-xs text-[color:var(--wf-text-dim)] break-all">{defect.context?.catalogId ?? defect.id}</td>
                                         </tr>
                                     ))}
                                 </tbody>
                             </table>
+                            {filteredDefects.length > 100 && (
+                                <div className="px-3 py-2 text-xs text-[color:var(--wf-text-dim)]">
+                                    Showing 100 of {filteredDefects.length.toLocaleString()} defects.
+                                </div>
+                            )}
                         </div>
-                    </details>
-                )}
-            </Section>
+                    )}
+                </Section>
+            )}
 
-            <QuarantinedRoutesReviewSection />
+            {showProgress && (
+                <Section
+                    title="Progress Audit"
+                    subtitle="Unified view of what is blocking or slowing progress right now."
+                >
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <StatCard label="Locked by prereqs" value={fmtI(progressAudit.lockedByPrereqCount)} />
+                        <StatCard label="Locked (no sources)" value={fmtI(progressAudit.lockedByNoSourceCount)} />
+                        <StatCard label="Unknown acquisition" value={fmtI(progressAudit.lockedByUnknownAcqCount)} />
+                        <StatCard label="Actionable with shortages" value={fmtI(progressAudit.actionableWithRemainingCount)} />
+                    </div>
 
+                    {progressAudit.resourceShortages.length > 0 && (
+                        <div className="mt-4">
+                            <div className="text-xs font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wide mb-2">
+                                Top resource shortages (actionable items, by remaining)
+                            </div>
+                            <div className="max-h-64 overflow-auto rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]">
+                                <table className="w-full text-sm">
+                                    <thead className="sticky top-0 bg-[color:var(--wf-surface-1)]">
+                                        <tr className="border-b border-[color:var(--wf-border-subtle)]">
+                                            <th className="text-left px-3 py-2 text-[color:var(--wf-text)] font-semibold">Item</th>
+                                            <th className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold w-24">Need</th>
+                                            <th className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold w-24">Have</th>
+                                            <th className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold w-24">Remaining</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {progressAudit.resourceShortages.map((r) => (
+                                            <tr key={r.name} className="border-b border-[color:var(--wf-border-subtle)] hover:bg-[color:var(--wf-hover)]">
+                                                <td className="px-3 py-2 text-[color:var(--wf-text-strong)] break-words">{r.name}</td>
+                                                <td className="px-3 py-2 text-right text-[color:var(--wf-text)]">{r.totalNeed.toLocaleString()}</td>
+                                                <td className="px-3 py-2 text-right text-[color:var(--wf-text)]">{r.have.toLocaleString()}</td>
+                                                <td className="px-3 py-2 text-right font-semibold text-[color:var(--wf-warning)]">{r.remaining.toLocaleString()}</td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    )}
+                </Section>
+            )}
+
+            {showQuarantine && <QuarantinedRoutesReviewSection />}
+
+            {showExports && (
+            <>
             <Section
                 title="Snapshot Export"
                 subtitle="Downloads the exact JSON used by the planner so you can run jq tests locally (no placeholders)."
@@ -709,7 +828,8 @@ export default function Diagnostics() {
                         className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
                         onClick={() => {
                             const stamp = snapshotStamp();
-                            downloadJson(`requirements-snapshot-${stamp}.json`, requirements);
+                            const pair = plannerPair ?? computePlannerPair();
+                            downloadJson(`requirements-snapshot-${stamp}.json`, pair.requirements);
                         }}
                     >
                         Download requirements snapshot
@@ -719,7 +839,8 @@ export default function Diagnostics() {
                         className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
                         onClick={() => {
                             const stamp = snapshotStamp();
-                            downloadJson(`farming-snapshot-${stamp}.json`, farming);
+                            const pair = plannerPair ?? computePlannerPair();
+                            downloadJson(`farming-snapshot-${stamp}.json`, pair.farming);
                         }}
                     >
                         Download farming snapshot
@@ -729,10 +850,8 @@ export default function Diagnostics() {
                         className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
                         onClick={() => {
                             const stamp = snapshotStamp();
-                            downloadJson(`planner-snapshots-${stamp}.json`, {
-                                requirements,
-                                farming
-                            });
+                            const pair = plannerPair ?? computePlannerPair();
+                            downloadJson(`planner-snapshots-${stamp}.json`, pair);
                         }}
                     >
                         Download combined (requirements + farming)
@@ -781,7 +900,11 @@ export default function Diagnostics() {
                     <span className="font-mono">{fmtI(dropAcqMapStats.catalogIdsWithSources)}</span>
                 </div>
             </Section>
+            </>
+            )}
 
+            {showDefects && (
+            <>
             <Section
                 title="Catalog Completeness"
                 subtitle="Strict checks for Phase 1.2 data coverage. This does not guess."
@@ -902,7 +1025,11 @@ export default function Diagnostics() {
                     <StatCard label="With marketCost" value={fmtI(priceCoverage.withMarketCost)} />
                 </div>
             </Section>
+            </>
+            )}
 
+            {showExports && (
+            <>
             <Section
                 title="Unknown-acquisition cross-check (Drop-data)"
                 subtitle="Compares the planner's unknown-acquisition list against the derived drop-data acquisition map, by catalogId. (Excludes /Lotus/Types/Recipes/*.)"
@@ -950,9 +1077,13 @@ export default function Diagnostics() {
                     </button>
                 </div>
             </Section>
+            </>
+            )}
 
+            {showProgress && (
+            <>
             <Section
-                title="Diagnostics"
+                title="Planner Status Summary"
                 subtitle="Fail-closed analysis of what is blocking progress. This page does not guess."
             >
                 <div className="grid grid-cols-1 md:grid-cols-6 gap-3">
@@ -1006,7 +1137,11 @@ export default function Diagnostics() {
                     </div>
                 )}
             </Section>
+            </>
+            )}
 
+            {showDebug && (
+            <>
             <Section
                 title="Unknown Acquisition (Debug)"
                 subtitle="Non-blueprint items required by goals or syndicates that have no acquisition mapping at all."
@@ -1104,6 +1239,8 @@ export default function Diagnostics() {
 
             <StarChartBrowser />
             <CatalogEntryBrowser />
+            </>
+            )}
         </div>
     );
 }
@@ -1146,9 +1283,10 @@ function StarChartBrowser() {
         >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div>
-                    <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-dim)] mb-1">Planet</div>
+                    <label htmlFor="diagnostics-planet-select" className="block text-[11px] uppercase tracking-wide text-[color:var(--wf-text-dim)] mb-1">Planet</label>
                     <select
-                        className="w-full rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)]"
+                        id="diagnostics-planet-select"
+                        className="min-h-10 w-full rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                         value={planetId}
                         onChange={(e) => setPlanetId(e.target.value)}
                     >
@@ -1158,9 +1296,10 @@ function StarChartBrowser() {
                     </select>
                 </div>
                 <div>
-                    <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-dim)] mb-1">Node</div>
+                    <label htmlFor="diagnostics-node-select" className="block text-[11px] uppercase tracking-wide text-[color:var(--wf-text-dim)] mb-1">Node</label>
                     <select
-                        className="w-full rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)]"
+                        id="diagnostics-node-select"
+                        className="min-h-10 w-full rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                         value={validNodeId}
                         onChange={(e) => setNodeId(e.target.value)}
                         disabled={nodesForPlanet.length === 0}
@@ -1509,7 +1648,7 @@ function CatalogEntryBrowser() {
             <div className="flex gap-2">
                 <input
                     aria-label="Search catalog entries by name or ID"
-                    className="flex-1 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)] placeholder-slate-500"
+                    className="min-h-10 flex-1 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)] placeholder:text-[color:var(--wf-text-dim)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                     placeholder="Search by name or catalog ID..."
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}

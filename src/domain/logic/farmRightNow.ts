@@ -148,14 +148,17 @@ function fissureMatches(
     const tier = tierFor(fissure.tier ?? "");
     const tierKey = tier.toLowerCase();
     const isOmnia = tierKey === "omnia";
-    const totalNeeded = [...tierCounts.values()].reduce((sum, count) => sum + count, 0);
-    const matchCount = isOmnia ? totalNeeded : (tierCounts.get(tierKey) ?? 0);
+    let standardTierNeeded = 0;
+    for (const [key, count] of tierCounts.entries()) {
+        if (key !== "requiem") standardTierNeeded += count;
+    }
+    const matchCount = isOmnia ? standardTierNeeded : (tierCounts.get(tierKey) ?? 0);
     if (matchCount <= 0) return null;
     const missionType = fissure.missionType ?? "Mission";
     const labels = [tier, missionType, fissure.isStorm ? "Void Storm" : "Void Fissure", fissure.isHard ? "Steel Path" : ""].filter(Boolean);
     const fastBonus = FAST_OR_ENDLESS.test(missionType) ? 8 : 0;
     const why = isOmnia
-        ? `Opens ${matchCount} Relic goal${matchCount === 1 ? "" : "s"} (any tier)`
+        ? `Opens ${matchCount} Relic goal${matchCount === 1 ? "" : "s"} (Lith–Axi)`
         : `Matches ${matchCount} ${tier} Relic goal${matchCount === 1 ? "" : "s"}`;
     return {
         id: `fissure:${fissure.id ?? fissure.node ?? tier}`,

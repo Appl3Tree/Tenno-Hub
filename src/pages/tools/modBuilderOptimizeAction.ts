@@ -11,7 +11,7 @@ import { type ModEffect, type ModEntry, emptyEffect } from "../../domain/catalog
 import { supportsStanceLikeMods, type WeaponEntry } from "../../domain/catalog/weaponCatalog";
 import { getArcaneEffectAtRank } from "../../domain/logic/arcaneEffects";
 import {
-    explainBuild,
+    explainBuildAsync,
     FIXED_WINDOW_DPS_SECONDS,
     isFiniteObjectiveBetter,
     optimizeBuild,
@@ -20,7 +20,8 @@ import {
     type OptimizeGoal,
     type TargetProfileOverride,
 } from "../../domain/logic/buildOptimizer";
-import { effectiveDrain, type CapacityConfig } from "../../domain/logic/capacityCalc";
+import { decodeEquipmentFeatures } from "../../domain/account/equippedObservations";
+import { effectiveDrain, maxWeaponRank, type CapacityConfig } from "../../domain/logic/capacityCalc";
 import {
     normalizeBattacorAltFireChargeCount,
     type ConditionalState,
@@ -29,7 +30,13 @@ import {
 import type { StatusDamageType } from "../../domain/logic/damageRuleset";
 import { findSupportedTennokaiAttackPair } from "../../domain/logic/tennokaiTimeline";
 import type { ExternalStatusType } from "../../domain/logic/uniqueStatusRules";
-import { getOptimizerWorkerCount, OptimizerResultCache, OptimizerWorkerPool } from "../../workers/optimizerWorkerPool";
+import { DEFAULT_OPTIMIZER_TIMEOUT_MS } from "../../workers/optimizerProtocol";
+import {
+    getOptimizerWorkerCount,
+    OptimizerResultCache,
+    OptimizerTimeoutError,
+    OptimizerWorkerPool,
+} from "../../workers/optimizerWorkerPool";
 import type { BuildMathBreakdown, MeleeDpsInputState, OptimizeMode } from "./modBuilderExport";
 import { GOAL_OPTIONS } from "./modBuilderExport";
 import {
@@ -43,7 +50,128 @@ import {
     type BuildCfg,
     type ValenceElement,
 } from "./modBuilderHelpers";
-import { buildMathBreakdown, estimateGalvanizedPerStatusKillRate } from "./modBuilderMath";
+import { buildMathBreakdown, estimateGalvanizedPerStatusKillRateAsync } from "./modBuilderMath";
+
+export interface ImportedEquipmentFeaturesLike {
+    hasCatalyst?: boolean;
+    hasCatalystOrReactor?: boolean;
+    hasExilusAdapter?: boolean;
+}
+
+export function resolveImportedWeaponUpgradeState(params: {
+    canOverLevel: boolean;
+    currentWeaponRank: number;
+    currentHasCatalyst: boolean;
+    currentHasExilus: boolean;
+    polarizedCount?: number;
+    features?: number | ImportedEquipmentFeaturesLike;
+}): {
+    weaponRank: number;
+    hasCatalyst: boolean;
+    hasExilus: boolean;
+} {
+    const {
+        canOverLevel,
+        currentWeaponRank,
+        currentHasCatalyst,
+        currentHasExilus,
+        polarizedCount,
+        features,
+    } = params;
+
+    const weaponMaxRank = maxWeaponRank(canOverLevel);
+    const nextWeaponRank =
+        weaponMaxRank === 40 &&
+        typeof polarizedCount === "number" &&
+        Number.isFinite(polarizedCount) &&
+        polarizedCount > 0
+            ? Math.min(40, 30 + 2 * Math.min(5, Math.floor(polarizedCount)))
+            : currentWeaponRank;
+
+    let importedHasCatalyst = false;
+    let importedHasExilus = false;
+    if (typeof features === "number") {
+        const decoded = decodeEquipmentFeatures(features);
+        importedHasCatalyst = decoded.hasCatalystOrReactor;
+        importedHasExilus = decoded.hasExilusAdapter;
+    } else if (features && typeof features === "object") {
+        importedHasCatalyst = features.hasCatalyst === true || features.hasCatalystOrReactor === true;
+        importedHasExilus = features.hasExilusAdapter === true;
+    }
+
+    return {
+        weaponRank: nextWeaponRank,
+        hasCatalyst: currentHasCatalyst || importedHasCatalyst,
+        hasExilus: currentHasExilus || importedHasExilus,
+    };
+}
+
+let sharedOptimizerPool: OptimizerWorkerPool | null = null;
+let optimizeRunGeneration = 0;
+
+export function computePostApplyOptimizerSignature(
+    baseSignature: string,
+    applied: {
+        buildCfg: BuildCfg;
+        slots: readonly (ModEntry | null)[];
+        ranks: readonly number[];
+        slotPols: readonly string[];
+        stanceMod: ModEntry | null;
+        stanceRank: number;
+        stancePol: string;
+        hasExilus: boolean;
+        exilusMod: ModEntry | null;
+        exilusRank: number;
+        exilusPol: string;
+        arcane1: ArcaneEntry | null;
+        arcane1Rank: number;
+        includeArcaneStats: boolean;
+    },
+): string {
+    try {
+        const parsed: unknown = JSON.parse(baseSignature);
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+            return baseSignature;
+        }
+        return JSON.stringify({
+            ...parsed,
+            buildCfg: applied.buildCfg,
+            slots: applied.slots.map((mod) => mod?.uniqueName ?? null),
+            ranks: [...applied.ranks],
+            slotPols: [...applied.slotPols],
+            stance: [applied.stanceMod?.uniqueName, applied.stanceRank, applied.stancePol],
+            exilus: [applied.hasExilus, applied.exilusMod?.uniqueName, applied.exilusRank, applied.exilusPol],
+            arcane: [applied.arcane1?.uniqueName, applied.arcane1Rank, applied.includeArcaneStats],
+        });
+    } catch {
+        return baseSignature;
+    }
+}
+
+function getOrCreateSharedOptimizerPool(): OptimizerWorkerPool {
+    if (!sharedOptimizerPool || sharedOptimizerPool.isDisposed()) {
+        sharedOptimizerPool = new OptimizerWorkerPool(
+            () => new Worker(new URL("../../workers/buildOptimizer.worker.ts", import.meta.url), { type: "module" }),
+            getOptimizerWorkerCount(typeof navigator !== "undefined" ? navigator.hardwareConcurrency : undefined),
+        );
+    }
+    return sharedOptimizerPool;
+}
+
+export function cancelSharedOptimizerPool(reason = new Error("Optimization cancelled.")): void {
+    optimizeRunGeneration += 1;
+    if (sharedOptimizerPool && !sharedOptimizerPool.isDisposed()) {
+        sharedOptimizerPool.resetOnCancel(reason);
+    }
+}
+
+export function disposeSharedOptimizerPool(reason = new Error("Build optimizer was closed.")): void {
+    optimizeRunGeneration += 1;
+    if (sharedOptimizerPool) {
+        sharedOptimizerPool.dispose(reason);
+        sharedOptimizerPool = null;
+    }
+}
 
 export interface RunBuildOptimizationParams {
     weapon: WeaponEntry;
@@ -128,6 +256,7 @@ export interface RunBuildOptimizationParams {
     setReasoningMath: (math: BuildMathBreakdown | null) => void;
     /** Captures the active configuration before optimizer state is applied. */
     captureBeforeApply?: () => void;
+    timeoutMs?: number;
 }
 
 export async function runBuildOptimization(params: RunBuildOptimizationParams): Promise<void> {
@@ -213,6 +342,7 @@ export async function runBuildOptimization(params: RunBuildOptimizationParams): 
         setReasoningContextAtOptimization,
         setReasoningMath,
         captureBeforeApply,
+        timeoutMs = DEFAULT_OPTIMIZER_TIMEOUT_MS,
     } = params;
 
     if (weapon.name === "Battacor" && weapon.attacks[selectedAttackIdx]?.name === "Secondary Fire") {
@@ -273,20 +403,33 @@ export async function runBuildOptimization(params: RunBuildOptimizationParams): 
         setOptimizerNotice("Enter a positive Health, Shields, or Overguard value for the custom target.");
         return;
     }
+    const runGeneration = ++optimizeRunGeneration;
+    const startedAt = Date.now();
+    let activePhaseLabel = "Preparing optimizer…";
+    const isRunStale = () => optimizerCancelledRef.current || optimizeRunGeneration !== runGeneration;
+    const updateProgress = (phaseLabel?: string) => {
+        if (isRunStale()) return;
+        if (phaseLabel !== undefined) activePhaseLabel = phaseLabel;
+        const elapsedSeconds = (Date.now() - startedAt) / 1000;
+        setOptimizerProgress(
+            elapsedSeconds >= 1
+                ? `${activePhaseLabel} (${elapsedSeconds.toFixed(1)}s)`
+                : activePhaseLabel,
+        );
+    };
+
     optimizerCancelledRef.current = false;
     optimizerApplyingRef.current = false;
     optimizerInputSignatureRef.current = optimizerInputSignature;
     setOptimizerNotice(null);
-    setOptimizerProgress("Preparing optimizer…");
+    setOptimizerProgress(activePhaseLabel);
     setOptimizing(true);
-    await new Promise(r => setTimeout(r, 10));
+    const progressTimer = setInterval(() => updateProgress(), 500);
     let activePool: OptimizerWorkerPool | null = null;
     try {
-        if (optimizerCancelledRef.current) return;
-        const pool = new OptimizerWorkerPool(
-            () => new Worker(new URL("../../workers/buildOptimizer.worker.ts", import.meta.url), { type: "module" }),
-            getOptimizerWorkerCount(navigator.hardwareConcurrency),
-        );
+        await new Promise((resolve) => setTimeout(resolve, 0));
+        if (isRunStale()) return;
+        const pool = getOrCreateSharedOptimizerPool();
         activePool = pool;
         optimizerPoolRef.current = pool;
         const optimizeInWorker = (
@@ -303,7 +446,7 @@ export async function runBuildOptimization(params: RunBuildOptimizationParams): 
                 slotCount,
                 options,
             };
-            return optimizerResultCacheRef.current!.run(task, () => pool.run(task));
+            return optimizerResultCacheRef.current!.run(task, () => pool.run(task, { timeoutMs }));
         };
         const fillMode = optimizeMode === "fill";
         const optimizeArcaneForRun = optArcane && (!fillMode || !arcane1);
@@ -385,6 +528,22 @@ export async function runBuildOptimization(params: RunBuildOptimizationParams): 
             return;
         }
 
+        let postWorkerScoreQueue: Promise<void> = Promise.resolve();
+        const yieldBetweenScores = (): Promise<void> => {
+            const next = postWorkerScoreQueue.then(
+                () =>
+                    new Promise<void>((resolve) => {
+                        if (typeof requestAnimationFrame === "function") {
+                            requestAnimationFrame(() => setTimeout(resolve, 0));
+                        } else {
+                            setTimeout(resolve, 0);
+                        }
+                    }),
+            );
+            postWorkerScoreQueue = next.catch(() => {});
+            return next;
+        };
+
         const scoreOptimizerResult = (
             candidateWeapon: WeaponEntry,
             candidateAttackIdx: number,
@@ -434,9 +593,6 @@ export async function runBuildOptimization(params: RunBuildOptimizationParams): 
                     ? weaponForOpt.attacks[attackIdxForObjective]
                     : null;
 
-            // If allowCatalyst, override capacityCfg to hasCatalyst:true
-            const capForOpt = capacityCfg;
-
             const result = await optimizeInWorker(weaponForOpt, compatMods, goal, SLOT_COUNT, {
                 ownedModUniqueNames:    onlyOwned ? ownedSet : undefined,
                 ownedModMaxRankByUniqueName: onlyOwned ? ownedModMaxRankByUniqueName : undefined,
@@ -447,7 +603,7 @@ export async function runBuildOptimization(params: RunBuildOptimizationParams): 
                 allowNonMaxRank:  allowNonMax,
                 targetFaction:    factionOn ? faction : "",
                 targetProfileOverride,
-                capacityConfig:   capForOpt,
+                capacityConfig:   capacityCfg,
                 slotPolarities:   slotPols,
                 defaultSlotPolarities: slotPols,
                 allowCatalyst,
@@ -480,16 +636,23 @@ export async function runBuildOptimization(params: RunBuildOptimizationParams): 
                 ? [{ mod: optimizerStanceMod, rank: optimizerStanceRank, polarity: stancePol }]
                 : undefined;
 
+            await yieldBetweenScores();
+            const computedScore = scoreOptimizerResult(
+                weaponForOpt,
+                attackIdxForObjective,
+                appliedResult,
+                [...weaponState.activeIncarnonEffects, ...lockedExternalEffects],
+                true,
+                optimizerMeleeStanceCombo,
+            );
+
             return {
                 weaponForOpt,
                 atk,
                 appliedResult,
                 appliedCatalyst,
                 baseExtraCapacitySlots,
-                score: scoreOptimizerResult(weaponForOpt, attackIdxForObjective, appliedResult, [
-                    ...weaponState.activeIncarnonEffects,
-                    ...lockedExternalEffects,
-                ], true, optimizerMeleeStanceCombo),
+                score: computedScore,
                 valenceElement,
                 incarnonSelectedOptionsByTier: incarnonCandidate.selectedOptionsByTier,
             };
@@ -513,14 +676,14 @@ export async function runBuildOptimization(params: RunBuildOptimizationParams): 
                 .map(([tier, option]) => `${tier}:${option}`)
                 .join("|")}`;
         let evaluatedConfigs = 0;
-        setOptimizerProgress(`Evaluating ${valenceElementsToTry.length} baseline configuration(s)…`);
+        updateProgress(`Evaluating ${valenceElementsToTry.length} baseline configuration(s)…`);
         const baselineRuns = await Promise.all(valenceElementsToTry.map(async (candidateElement) => {
             const run = await runOptimizeForConfig(candidateElement, currentIncarnonCandidate);
             evaluatedConfigs += 1;
-            setOptimizerProgress(`Evaluated ${evaluatedConfigs} of ${valenceElementsToTry.length} baseline configuration(s)…`);
+            updateProgress(`Evaluated ${evaluatedConfigs} of ${valenceElementsToTry.length} baseline configuration(s)…`);
             return run;
         }));
-        if (optimizerCancelledRef.current || optimizerPoolRef.current !== pool) return;
+        if (isRunStale() || optimizerPoolRef.current !== pool) return;
 
         const isBetterRun = (
             run: Awaited<ReturnType<typeof runOptimizeForConfig>>,
@@ -541,7 +704,8 @@ export async function runBuildOptimization(params: RunBuildOptimizationParams): 
         }
 
         if (buildCfg.optimizeIncarnonSelections && incarnonCandidates.length > 0) {
-            setOptimizerProgress(`Screening ${incarnonCandidates.length * baselineRuns.length} Incarnon paths against the baseline builds…`);
+            const totalIncarnonCandidates = incarnonCandidates.length * baselineRuns.length;
+            updateProgress(`Screening ${totalIncarnonCandidates} Incarnon paths against the baseline builds…`);
             await new Promise((resolve) => setTimeout(resolve, 0));
             const screenedCandidates: Array<{
                 signature: string;
@@ -551,9 +715,17 @@ export async function runBuildOptimization(params: RunBuildOptimizationParams): 
                 path?: IncarnonCandidateConfig["selectedOptionsByTier"];
             }> = [];
 
+            let screenedCount = 0;
+            const SCREEN_YIELD_INTERVAL = 1;
             for (const baselineRun of baselineRuns) {
                 for (const incarnonCandidate of incarnonCandidates) {
-                    if (optimizerCancelledRef.current) return;
+                    if (isRunStale()) return;
+                    screenedCount += 1;
+                    if (screenedCount % SCREEN_YIELD_INTERVAL === 0) {
+                        updateProgress(`Screening Incarnon paths (${screenedCount} of ${totalIncarnonCandidates})…`);
+                        await new Promise((resolve) => setTimeout(resolve, 0));
+                        if (isRunStale()) return;
+                    }
                     if (configSignature(baselineRun.valenceElement, incarnonCandidate) === configSignature(
                         baselineRun.valenceElement,
                         { unlockedTier: getHighestSelectedIncarnonTier(baselineRun.incarnonSelectedOptionsByTier), selectedOptionsByTier: baselineRun.incarnonSelectedOptionsByTier },
@@ -581,6 +753,7 @@ export async function runBuildOptimization(params: RunBuildOptimizationParams): 
                     });
                 }
             }
+            if (isRunStale()) return;
 
             const baselineSignatures = baselineRuns.map((run) => configSignature(
                 run.valenceElement,
@@ -595,24 +768,27 @@ export async function runBuildOptimization(params: RunBuildOptimizationParams): 
                 INCARNON_PATH_REFINEMENT_LIMIT,
             );
 
-            setOptimizerProgress(`Refining ${selectedForRefinement.length} evolution path(s)…`);
+            updateProgress(`Refining ${selectedForRefinement.length} evolution path(s)…`);
             const refinedRuns = await Promise.all(selectedForRefinement.map(async (candidate) => {
                 const run = await runOptimizeForConfig(candidate.valenceElement, candidate.incarnonCandidate);
                 evaluatedConfigs += 1;
-                setOptimizerProgress(`Evaluated ${evaluatedConfigs} of ${baselineRuns.length + selectedForRefinement.length} configuration(s)…`);
+                updateProgress(`Evaluated ${evaluatedConfigs} of ${baselineRuns.length + selectedForRefinement.length} configuration(s)…`);
                 return run;
             }));
-            if (optimizerCancelledRef.current || optimizerPoolRef.current !== pool) return;
+            if (isRunStale() || optimizerPoolRef.current !== pool) return;
             for (const run of refinedRuns) {
                 if (isBetterRun(run, bestRun)) bestRun = run;
             }
         }
-        if (optimizerCancelledRef.current) return;
+        if (isRunStale()) return;
         if (!bestRun || !bestRun.appliedResult.capacityValid) {
             setOptimizerNotice("No legal build fits the current capacity and locked-slot settings.");
             setOptimizerProgress(null);
             return;
         }
+        await new Promise<void>((resolve) => setTimeout(resolve, 0));
+        if (isRunStale()) return;
+
         captureBeforeApply?.();
         optimizerApplyingRef.current = true;
         const { weaponForOpt, atk, appliedResult, appliedCatalyst, baseExtraCapacitySlots, valenceElement, incarnonSelectedOptionsByTier } = bestRun;
@@ -681,6 +857,57 @@ export async function runBuildOptimization(params: RunBuildOptimizationParams): 
             setArcane1Rank(appliedResult.arcaneRank);
         }
 
+        const shouldEnableCatalyst = Boolean(
+            appliedCatalyst ||
+            appliedResult.needsCatalyst ||
+            (allowCatalyst && shouldAutoInstallCatalyst(capacityCfg, finalPolsForCap, finalSlotsForCap, finalRanksForCap, baseExtraCapacitySlots ?? [])),
+        );
+        const appliedBuildCfg: BuildCfg = {
+            ...buildCfg,
+            ...(weapon.isProgenitorWeapon && valenceElement !== buildCfg.valenceElement ? { valenceElement } : {}),
+            ...(incarnonRecord ? { incarnonSelectedOptionsByTier } : {}),
+            ...(shouldEnableCatalyst ? { hasCatalyst: true } : {}),
+        };
+        const clearedExilus = !optExilus && (!fillMode || !exilusMod);
+        const appliedHasExilus = optExilus ? true : clearedExilus ? false : hasExilus;
+        const appliedExilusMod = optExilus ? appliedResult.exilusMod : clearedExilus ? null : exilusMod;
+        const appliedExilusRank = optExilus
+            ? (appliedResult.exilusMod ? appliedResult.exilusRank : 0)
+            : clearedExilus
+                ? 0
+                : exilusRank;
+        const appliedExilusPol = allowForma
+            ? exilusPolToApply
+            : clearedExilus
+                ? ""
+                : exilusPol;
+
+        const expectedAppliedSignature = computePostApplyOptimizerSignature(optimizerInputSignature, {
+            buildCfg: appliedBuildCfg,
+            slots: nextSlots,
+            ranks: nextRanks,
+            slotPols: allowForma ? slotPolsToApply : slotPols,
+            stanceMod: baseExtraCapacitySlots?.[0] ? baseExtraCapacitySlots[0].mod : stanceMod,
+            stanceRank: baseExtraCapacitySlots?.[0] ? baseExtraCapacitySlots[0].rank : stanceRank,
+            stancePol: allowForma ? stancePolToApply : stancePol,
+            hasExilus: appliedHasExilus,
+            exilusMod: appliedExilusMod,
+            exilusRank: appliedExilusRank,
+            exilusPol: appliedExilusPol,
+            arcane1: optimizeArcaneForRun && appliedResult.arcane ? appliedResult.arcane : arcane1,
+            arcane1Rank: optimizeArcaneForRun && appliedResult.arcane ? appliedResult.arcaneRank : arcane1Rank,
+            includeArcaneStats,
+        });
+        optimizerInputSignatureRef.current = expectedAppliedSignature;
+
+        await new Promise<void>((resolve) => setTimeout(resolve, 0));
+        const settledPostApplySignature = optimizerInputSignatureRef.current;
+        optimizerApplyingRef.current = false;
+        const isPostApplyStale = () =>
+            isRunStale() || optimizerInputSignatureRef.current !== settledPostApplySignature;
+        if (isPostApplyStale()) return;
+
+        updateProgress("Computing build analysis…");
         const optimizedWeaponState = applyWeaponConfig(weapon, selectedAttackIdx, {
             ...buildCfg,
             valenceElement,
@@ -717,7 +944,7 @@ export async function runBuildOptimization(params: RunBuildOptimizationParams): 
         const explanationArcane = explanationArcaneEntry
             ? getArcaneEffectAtRank(explanationArcaneEntry, explanationArcaneRank, warframeArmor, true, arcaneEnergyContext)
             : null;
-        setReasoning(explainBuild(
+        const computedReasoning = await explainBuildAsync(
             weaponForOpt,
             appliedResult.mods,
             appliedResult.ranks,
@@ -751,10 +978,16 @@ export async function runBuildOptimization(params: RunBuildOptimizationParams): 
                     }
                     : undefined,
             },
-        ));
+            isPostApplyStale,
+        );
+        if (isPostApplyStale() || !computedReasoning) return;
+        setReasoning(computedReasoning);
         setReasoningContextAtOptimization(currentReasoningContextKey);
+        await new Promise<void>((resolve) => setTimeout(resolve, 0));
+        if (isPostApplyStale()) return;
+
         const mathWeapon = makeSelectedAttackWeapon(weaponForOpt, selectedAttackIdx);
-        const reasoningKillRate = estimateGalvanizedPerStatusKillRate(
+        const reasoningKillRate = await estimateGalvanizedPerStatusKillRateAsync(
             mathWeapon,
             mathEffects,
             factionOn ? faction : "",
@@ -763,7 +996,11 @@ export async function runBuildOptimization(params: RunBuildOptimizationParams): 
             externalStatusTypeCount,
             externalStatusTypes,
             targetStatusImmunities,
+            isPostApplyStale,
         );
+        if (isPostApplyStale()) return;
+        await new Promise<void>((resolve) => setTimeout(resolve, 0));
+        if (isPostApplyStale()) return;
         setReasoningMath(buildMathBreakdown(
             mathWeapon,
             mathEffects,
@@ -775,15 +1012,20 @@ export async function runBuildOptimization(params: RunBuildOptimizationParams): 
         ));
         setOptimizerProgress(null);
     } catch (error) {
-        if (!optimizerCancelledRef.current) {
+        if (!isRunStale()) {
+            if (error instanceof OptimizerTimeoutError) {
+                activePool?.resetOnCancel(error);
+            }
             setOptimizerNotice(error instanceof Error ? error.message : String(error));
             setOptimizerProgress(null);
         }
     } finally {
-        activePool?.dispose();
-        if (optimizerPoolRef.current === activePool || !optimizerPoolRef.current) {
-            optimizerApplyingRef.current = false;
-            optimizerPoolRef.current = null;
+        clearInterval(progressTimer);
+        optimizerApplyingRef.current = false;
+        if (optimizeRunGeneration === runGeneration) {
+            if (optimizerPoolRef.current === activePool) {
+                optimizerPoolRef.current = null;
+            }
             setOptimizing(false);
         }
     }

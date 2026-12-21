@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { useEffect, useId, useRef } from "react";
+import { hasOpenAccessibleDialogs, useAccessibleDialog } from "../../ui/hooks/useAccessibleDialog";
 
 function joinClasses(...parts: Array<string | false | null | undefined>) {
     return parts.filter(Boolean).join(" ");
@@ -294,6 +295,7 @@ export function WorkspaceSplitPane(props: {
     useEffect(() => {
         if (!inspectorOpen || !onCloseInspector) return;
         const onKeyDown = (event: KeyboardEvent) => {
+            if (event.defaultPrevented || hasOpenAccessibleDialogs()) return;
             if (event.key === "Escape") {
                 event.preventDefault();
                 onCloseInspector();
@@ -386,21 +388,16 @@ export function WorkspaceConfirmModal(props: {
 }) {
     const titleId = useId();
     const descId = useId();
+    const dialogRef = useRef<HTMLDivElement | null>(null);
     const cancelRef = useRef<HTMLButtonElement | null>(null);
     const { open, onCancel } = props;
 
-    useEffect(() => {
-        if (!open) return;
-        cancelRef.current?.focus();
-        const onKeyDown = (event: KeyboardEvent) => {
-            if (event.key === "Escape") {
-                event.preventDefault();
-                onCancel();
-            }
-        };
-        document.addEventListener("keydown", onKeyDown);
-        return () => document.removeEventListener("keydown", onKeyDown);
-    }, [open, onCancel]);
+    useAccessibleDialog({
+        isOpen: open,
+        onClose: onCancel,
+        dialogRef,
+        initialFocusRef: cancelRef,
+    });
 
     if (!open) return null;
 
@@ -408,11 +405,13 @@ export function WorkspaceConfirmModal(props: {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
             <div className="wf-modal-backdrop absolute inset-0 backdrop-blur-sm" aria-hidden="true" onClick={onCancel} />
             <div
+                ref={dialogRef}
                 role="alertdialog"
                 aria-modal="true"
                 aria-labelledby={titleId}
                 aria-describedby={descId}
-                className="wf-dialog relative w-full max-w-md rounded-2xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] p-5 shadow-[var(--wf-shadow-overlay)]"
+                tabIndex={-1}
+                className="wf-dialog relative w-full max-w-md rounded-2xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] p-5 shadow-[var(--wf-shadow-overlay)] focus:outline-none"
             >
                 <h2 id={titleId} className="text-base font-semibold text-[color:var(--wf-text-strong)]">
                     {props.title}

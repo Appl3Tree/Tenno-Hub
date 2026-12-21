@@ -5,7 +5,7 @@
     "contextGroups": 39,
     "differentQuantityGroups": 39,
     "unresolvedContextGroups": 0,
-    "vendorAliasGroups": 0
+    "vendorAliasGroups": 7
   },
   "collisions": [
     {
@@ -2619,5 +2619,315 @@
       ]
     }
   ],
-  "aliasGroups": []
+  "aliasGroups": [
+    {
+      "itemId": "items:/Lotus/Types/Recipes/DeimosRecipes/Mechs/NecromechBlueprint",
+      "routes": [
+        {
+          "id": "route:3bad3ab9a294a1fa84ec2b08",
+          "sourceId": "data:vendor/deimos/necraloid",
+          "quantity": [
+            null,
+            null
+          ],
+          "chance": {
+            "kind": "unknown",
+            "reason": "The maintainer source mapping does not include a source-specific probability."
+          },
+          "costs": [],
+          "context": {
+            "vendorId": "data:vendor/deimos/necraloid"
+          }
+        },
+        {
+          "id": "route:milestone5/export-syndicate/9b8cd0219c2f80e5b647908b",
+          "sourceId": "data:vendor/syndicate/necraloid",
+          "quantity": [
+            1,
+            1
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "costs": [
+            {
+              "currencyId": "currency:standing/necraloid",
+              "amount": 5000
+            }
+          ],
+          "context": {
+            "tableId": "syndicates/NecraloidSyndicate//Lotus/StoreItems/Types/Recipes/DeimosRecipes/Mechs/NecromechBlueprint",
+            "vendorId": "data:vendor/syndicate/necraloid",
+            "variant": "Syndicate rank 2"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/EidolonRecipes/SentientCoreConversionABlueprint",
+      "routes": [
+        {
+          "id": "route:5e3712ee36fee71fc409586d",
+          "sourceId": "data:vendor/cetus/quills",
+          "quantity": [
+            null,
+            null
+          ],
+          "chance": {
+            "kind": "unknown",
+            "reason": "The maintainer source mapping does not include a source-specific probability."
+          },
+          "costs": [],
+          "context": {
+            "vendorId": "data:vendor/cetus/quills"
+          }
+        },
+        {
+          "id": "route:milestone5/export-syndicate/ce1d3207def230d2fdc34dff",
+          "sourceId": "data:vendor/syndicate/the-quills",
+          "quantity": [
+            1,
+            1
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "costs": [
+            {
+              "currencyId": "currency:standing/the-quills",
+              "amount": 500
+            }
+          ],
+          "context": {
+            "tableId": "syndicates/QuillsSyndicate//Lotus/StoreItems/Types/Recipes/EidolonRecipes/SentientCoreConversionABlueprint",
+            "vendorId": "data:vendor/syndicate/the-quills"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DaxDuviriHammerBlueprint",
+      "routes": [
+        {
+          "id": "route:c0de1199504cda7651fe3ac4",
+          "sourceId": "data:vendor/simaris",
+          "quantity": [
+            null,
+            null
+          ],
+          "chance": {
+            "kind": "unknown",
+            "reason": "The maintainer source mapping does not include a source-specific probability."
+          },
+          "costs": [],
+          "context": {
+            "vendorId": "data:vendor/simaris"
+          }
+        },
+        {
+          "id": "route:milestone5/export-syndicate/6e7e80b88216585b83a0887f",
+          "sourceId": "data:vendor/syndicate/cephalon-simaris",
+          "quantity": [
+            1,
+            1
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "costs": [
+            {
+              "currencyId": "currency:standing/cephalon-simaris",
+              "amount": 100000
+            }
+          ],
+          "context": {
+            "tableId": "syndicates/LibrarySyndicate//Lotus/StoreItems/Types/Recipes/Weapons/DaxDuviriHammerBlueprint",
+            "vendorId": "data:vendor/syndicate/cephalon-simaris"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DaxDuviriKatanaBlueprint",
+      "routes": [
+        {
+          "id": "route:f0612c9e05d56463f4d40a5a",
+          "sourceId": "data:vendor/simaris",
+          "quantity": [
+            null,
+            null
+          ],
+          "chance": {
+            "kind": "unknown",
+            "reason": "The maintainer source mapping does not include a source-specific probability."
+          },
+          "costs": [],
+          "context": {
+            "vendorId": "data:vendor/simaris"
+          }
+        },
+        {
+          "id": "route:milestone5/export-syndicate/532e9103caf7907b8b0fce69",
+          "sourceId": "data:vendor/syndicate/cephalon-simaris",
+          "quantity": [
+            1,
+            1
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "costs": [
+            {
+              "currencyId": "currency:standing/cephalon-simaris",
+              "amount": 100000
+            }
+          ],
+          "context": {
+            "tableId": "syndicates/LibrarySyndicate//Lotus/StoreItems/Types/Recipes/Weapons/DaxDuviriKatanaBlueprint",
+            "vendorId": "data:vendor/syndicate/cephalon-simaris"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DaxDuviriPolearmBlueprint",
+      "routes": [
+        {
+          "id": "route:a72fcc231d0553ec7a9bfac0",
+          "sourceId": "data:vendor/simaris",
+          "quantity": [
+            null,
+            null
+          ],
+          "chance": {
+            "kind": "unknown",
+            "reason": "The maintainer source mapping does not include a source-specific probability."
+          },
+          "costs": [],
+          "context": {
+            "vendorId": "data:vendor/simaris"
+          }
+        },
+        {
+          "id": "route:milestone5/export-syndicate/80cb320f3b07bf6fa57e946e",
+          "sourceId": "data:vendor/syndicate/cephalon-simaris",
+          "quantity": [
+            1,
+            1
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "costs": [
+            {
+              "currencyId": "currency:standing/cephalon-simaris",
+              "amount": 100000
+            }
+          ],
+          "context": {
+            "tableId": "syndicates/LibrarySyndicate//Lotus/StoreItems/Types/Recipes/Weapons/DaxDuviriPolearmBlueprint",
+            "vendorId": "data:vendor/syndicate/cephalon-simaris"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DaxDuviriTwoHandedKatanaBlueprint",
+      "routes": [
+        {
+          "id": "route:b5ee2b0e0d07e13b1b9166e3",
+          "sourceId": "data:vendor/simaris",
+          "quantity": [
+            null,
+            null
+          ],
+          "chance": {
+            "kind": "unknown",
+            "reason": "The maintainer source mapping does not include a source-specific probability."
+          },
+          "costs": [],
+          "context": {
+            "vendorId": "data:vendor/simaris"
+          }
+        },
+        {
+          "id": "route:milestone5/export-syndicate/0996ac5cfaeb34bd5aa52c84",
+          "sourceId": "data:vendor/syndicate/cephalon-simaris",
+          "quantity": [
+            1,
+            1
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "costs": [
+            {
+              "currencyId": "currency:standing/cephalon-simaris",
+              "amount": 100000
+            }
+          ],
+          "context": {
+            "tableId": "syndicates/LibrarySyndicate//Lotus/StoreItems/Types/Recipes/Weapons/DaxDuviriTwoHandedKatanaBlueprint",
+            "vendorId": "data:vendor/syndicate/cephalon-simaris"
+          }
+        }
+      ]
+    },
+    {
+      "itemId": "items:/Lotus/Types/Recipes/Weapons/DuviriDualSwordsBlueprint",
+      "routes": [
+        {
+          "id": "route:195baf3bd05236462c695e21",
+          "sourceId": "data:vendor/simaris",
+          "quantity": [
+            null,
+            null
+          ],
+          "chance": {
+            "kind": "unknown",
+            "reason": "The maintainer source mapping does not include a source-specific probability."
+          },
+          "costs": [],
+          "context": {
+            "vendorId": "data:vendor/simaris"
+          }
+        },
+        {
+          "id": "route:milestone5/export-syndicate/99fdd560e7836380637eb1a2",
+          "sourceId": "data:vendor/syndicate/cephalon-simaris",
+          "quantity": [
+            1,
+            1
+          ],
+          "chance": {
+            "kind": "known",
+            "value": 1,
+            "semantics": "guaranteed"
+          },
+          "costs": [
+            {
+              "currencyId": "currency:standing/cephalon-simaris",
+              "amount": 100000
+            }
+          ],
+          "context": {
+            "tableId": "syndicates/LibrarySyndicate//Lotus/StoreItems/Types/Recipes/Weapons/DuviriDualSwordsBlueprint",
+            "vendorId": "data:vendor/syndicate/cephalon-simaris"
+          }
+        }
+      ]
+    }
+  ]
 }

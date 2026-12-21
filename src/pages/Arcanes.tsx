@@ -29,6 +29,7 @@ import {
   CollectionScrollSurface,
   type CollectionActiveFilter,
 } from "../components/collection/CollectionLedgerShell";
+import { BufferedSearchInput } from "../components/collection/BufferedSearchInput";
 import { useCollectionVirtualWindow } from "../components/collection/useCollectionVirtualWindow";
 import { useIsMobileViewport } from "../lib/useIsMobileViewport";
 import { CatalogThumb } from "../components/media/CatalogThumb";
@@ -337,12 +338,12 @@ function CatalogControlBand({
   return (
     <WorkspaceCommandBar className="rounded-none border-0 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] shadow-none">
       <div className="flex flex-wrap items-center gap-2">
-        <input
+        <BufferedSearchInput
           type="search"
           aria-label="Search arcane catalog"
           className="min-h-10 min-w-[180px] flex-1 rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)]"
           value={query}
-          onChange={(event) => onQueryChange(event.target.value)}
+          onValueChange={onQueryChange}
           placeholder="Search arcanes..."
         />
         <select

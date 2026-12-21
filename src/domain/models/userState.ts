@@ -107,6 +107,8 @@ export interface UserGoalV1 {
      */
     isActive: boolean;
 
+    priority?: number;
+
     /**
      * Per-component completion tracking.
      * Keys are step identifiers (e.g. "blueprint", "resources", "crafted").

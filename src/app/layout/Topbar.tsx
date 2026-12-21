@@ -1,16 +1,12 @@
-// ===== FILE: src/app/layout/Topbar.tsx =====
-//
-// Slim top bar: shows MR · name · platform icon · expand chevron.
-// Clicking the profile area drops down the full edit panel (replaces old always-visible card).
-// The bar itself is always exactly h-12 (48px). The dropdown is absolutely positioned.
-
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTrackerStore } from "../../store/store";
 import { CloudAccountControl } from "../../cloud/CloudAccount";
 import { getWarframeStatProfileUrl } from "../../lib/warframeStatProfile";
 import CatalogSearchPalette from "../../components/search/CatalogSearchPalette";
+import { useBelowXlViewport } from "../../lib/useIsMobileViewport";
 import { getHandbookReturnPage, saveHandbookReturnPage } from "../../pages/handbook/handbookTypes";
 import { setAppTheme, useAppTheme } from "../../lib/settingsPreferences";
+import { hasOpenAccessibleDialogs } from "../../ui/hooks/useAccessibleDialog";
 import NotificationBell from "./NotificationBell";
 import TopNavMenus from "./TopNavMenus";
 
@@ -114,8 +110,6 @@ function PlatformIcon(props: { platform: PlatformKey; className?: string }) {
     }
 }
 
-// ── Inline-editable stat cell ────────────────────────────────────────────────
-
 type ActiveField = "mr" | "credits" | "platinum" | "accountId" | null;
 
 function InlineStat({
@@ -173,13 +167,13 @@ function InlineStat({
                     type={inputType}
                     min={inputType === "number" ? 0 : undefined}
                     aria-label={label}
-                    className="mt-0.5 w-full bg-transparent font-mono text-sm text-[color:var(--wf-text-strong)] focus:outline-none"
+                    className="mt-0.5 w-full rounded-sm bg-transparent font-mono text-sm text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                     value={draft}
                     placeholder={placeholder}
                     onChange={(e) => onChange(e.target.value)}
                     onKeyDown={(e) => {
                         if (e.key === "Enter")  { e.preventDefault(); onCommit(); }
-                        if (e.key === "Escape") { e.preventDefault(); onCancel(); }
+                        if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); onCancel(); }
                     }}
                     onBlur={onCommit}
                 />
@@ -189,7 +183,7 @@ function InlineStat({
                     onClick={onActivate}
                     aria-label={`Edit ${label}`}
                     title={`Edit ${label}`}
-                    className={["mt-1 block w-full text-left font-mono text-[color:var(--wf-text-strong)] focus-visible:rounded-sm", inputType === "text" ? "break-all text-sm" : "break-words text-base font-semibold"].join(" ")}
+                    className={["mt-1 block w-full rounded-sm text-left font-mono text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]", inputType === "text" ? "break-all text-sm" : "break-words text-base font-semibold"].join(" ")}
                 >
                     {display}
                 </button>
@@ -198,11 +192,10 @@ function InlineStat({
     );
 }
 
-// ── Topbar ────────────────────────────────────────────────────────────────────
-
 export default function Topbar() {
     const theme = useAppTheme();
     const isDark = theme === "dark";
+    const isBelowXl = useBelowXlViewport();
     const activePage    = useTrackerStore((s) => s.state.ui.activePage);
     const masteryRank   = useTrackerStore((s) => s.state.player.masteryRank);
     const displayName   = useTrackerStore((s) => s.state.player.displayName);
@@ -248,7 +241,10 @@ export default function Topbar() {
 
     const fileRef         = useRef<HTMLInputElement | null>(null);
     const panelRef        = useRef<HTMLDivElement | null>(null);
+    const popoverRef      = useRef<HTMLDivElement | null>(null);
+    const popoverCloseRef = useRef<HTMLButtonElement | null>(null);
     const profileToggleRef = useRef<HTMLButtonElement | null>(null);
+    const previousFocusRef = useRef<HTMLElement | null>(null);
     const isHandbookActive = activePage === "handbook";
 
     useEffect(() => {
@@ -266,22 +262,37 @@ export default function Topbar() {
         }
     }
 
-    // Close panel on outside click; commit any in-progress edit first
+    function restoreProfilePopoverFocus() {
+        const previous = previousFocusRef.current;
+        if (previous && previous.isConnected) {
+            previous.focus();
+            return;
+        }
+        profileToggleRef.current?.focus();
+    }
+
     useEffect(() => {
         if (!open) return;
+        previousFocusRef.current =
+            document.activeElement instanceof HTMLElement ? document.activeElement : profileToggleRef.current;
+        popoverCloseRef.current?.focus();
+
         function onMouseDown(e: MouseEvent) {
-            if (panelRef.current && !panelRef.current.contains(e.target as Node)) {
-                // Don't discard — just close; the field's onBlur will have already committed
-                setOpen(false);
-                setActiveField(null);
+            const target = e.target instanceof Node ? e.target : null;
+            if (!target) return;
+            if (popoverRef.current?.contains(target) || profileToggleRef.current?.contains(target)) {
+                return;
             }
-        }
-        function onKeyDown(e: KeyboardEvent) {
-            if (e.key !== "Escape") return;
-            e.preventDefault();
             setOpen(false);
             setActiveField(null);
-            profileToggleRef.current?.focus();
+        }
+        function onKeyDown(e: KeyboardEvent) {
+            if (e.key !== "Escape" || e.defaultPrevented || hasOpenAccessibleDialogs()) return;
+            e.preventDefault();
+            e.stopPropagation();
+            setOpen(false);
+            setActiveField(null);
+            restoreProfilePopoverFocus();
         }
         document.addEventListener("mousedown", onMouseDown);
         document.addEventListener("keydown", onKeyDown);
@@ -290,8 +301,6 @@ export default function Topbar() {
             document.removeEventListener("keydown", onKeyDown);
         };
     }, [open]);
-
-    // ── Per-field activate / commit / cancel ──
 
     function activate(field: ActiveField) {
         switch (field) {
@@ -371,15 +380,13 @@ export default function Topbar() {
 
     return (
         <div className="relative z-50" ref={panelRef}>
-
-            {/* ── Slim bar ── */}
             <div className="wf-topbar border-b backdrop-blur-sm">
                 <div className="flex min-h-12 items-center gap-2 lg:gap-3 px-3 py-1.5 md:px-4">
                     <div className="flex shrink-0 items-center gap-2.5">
                         <button
                             type="button"
                             onClick={() => setActivePage("dashboard")}
-                            className="flex items-center gap-2 rounded-lg py-1 pr-1.5 text-left transition-opacity hover:opacity-90"
+                            className="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg px-1.5 py-1 text-left transition-opacity hover:opacity-90 sm:min-h-9 sm:min-w-0 sm:justify-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                             title="Go to Dashboard"
                         >
                             <img src={`${import.meta.env.BASE_URL}favicon-rounded-512x512.png`} alt="Tenno Hub" className="h-6 w-6 shrink-0" />
@@ -388,11 +395,13 @@ export default function Topbar() {
                         <TopNavMenus activePage={activePage} onSelectPage={setActivePage} />
                     </div>
 
-                    <div className="hidden min-w-0 flex-1 justify-center lg:flex">
-                        <div className="w-full max-w-[320px] xl:max-w-[440px]">
-                            <CatalogSearchPalette />
+                    {!isBelowXl && (
+                        <div className="flex min-w-[220px] flex-1 justify-center px-2">
+                            <div className="w-full max-w-[420px]">
+                                <CatalogSearchPalette />
+                            </div>
                         </div>
-                    </div>
+                    )}
 
                     <div className="ml-auto flex shrink-0 items-center justify-end gap-1.5 sm:gap-2">
                         <button
@@ -400,7 +409,7 @@ export default function Topbar() {
                             onClick={() => setAppTheme(isDark ? "light" : "dark")}
                             aria-label={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
                             title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
-                            className="hidden sm:flex h-9 w-9 items-center justify-center rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]"
+                            className="hidden sm:flex sm:h-9 sm:w-9 sm:min-h-9 sm:min-w-9 items-center justify-center rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                         >
                             {isDark ? (
                                 <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -420,7 +429,7 @@ export default function Topbar() {
                             aria-pressed={isHandbookActive}
                             title="Tenno's Handbook — Mechanics, FAQs & Obscure Facts"
                             className={[
-                                "relative flex h-9 w-9 items-center justify-center rounded-lg border transition-colors",
+                                "relative flex min-h-11 min-w-11 sm:h-9 sm:w-9 sm:min-h-9 sm:min-w-9 items-center justify-center rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
                                 isHandbookActive
                                     ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
                                     : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]",
@@ -448,7 +457,7 @@ export default function Topbar() {
                             type="button"
                             onClick={() => { setOpen((v) => !v); if (open) setActiveField(null); }}
                             className={[
-                                "flex shrink-0 items-center gap-2.5 rounded-lg border px-3 py-1.5 transition-colors",
+                                "flex min-h-11 sm:min-h-9 shrink-0 items-center gap-2.5 rounded-lg border px-3 py-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
                                 open
                                     ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-text-strong)]"
                                     : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)]",
@@ -461,20 +470,20 @@ export default function Topbar() {
                             <span className="text-xs font-mono">
                                 MR <span className="text-[color:var(--wf-text-strong)] font-semibold">{masteryRank ?? "—"}</span>
                             </span>
-                            <span className="hidden sm:inline text-[color:var(--wf-text-dim)]">·</span>
-                            <span className="hidden sm:inline text-xs font-mono">
+                            <span className="hidden 2xl:inline text-[color:var(--wf-text-dim)]">·</span>
+                            <span className="hidden 2xl:inline text-xs font-mono">
                                 <span className="text-yellow-400">₢</span>{" "}
                                 <span className="text-[color:var(--wf-text)]">{Number(credits ?? 0).toLocaleString()}</span>
                             </span>
-                            <span className="hidden md:inline text-[color:var(--wf-text-dim)]">·</span>
-                            <span className="hidden md:inline text-xs font-mono">
+                            <span className="hidden 2xl:inline text-[color:var(--wf-text-dim)]">·</span>
+                            <span className="hidden 2xl:inline text-xs font-mono">
                                 <span className="text-cyan-400">◈</span>{" "}
                                 <span className="text-[color:var(--wf-text)]">{Number(platinum ?? 0).toLocaleString()}</span>
                             </span>
                             {displayName && (
                                 <>
-                                    <span className="hidden lg:inline text-[color:var(--wf-text-dim)]">·</span>
-                                    <span className="hidden xl:inline max-w-[140px] truncate text-xs text-[color:var(--wf-text)]">{displayName}</span>
+                                    <span className="hidden xl:inline text-[color:var(--wf-text-dim)]">·</span>
+                                    <span className="hidden xl:inline max-w-[120px] truncate text-xs text-[color:var(--wf-text)]">{displayName}</span>
                                 </>
                             )}
                             <svg
@@ -487,14 +496,16 @@ export default function Topbar() {
                     </div>
                 </div>
 
-                <div className="border-t border-[color:var(--wf-border-subtle)] px-3 py-2 lg:hidden md:px-4">
-                    <CatalogSearchPalette />
-                </div>
+                {isBelowXl && (
+                    <div className="border-t border-[color:var(--wf-border-subtle)] px-3 py-2 md:px-4">
+                        <CatalogSearchPalette />
+                    </div>
+                )}
             </div>
 
-            {/* Profile settings */}
             {open && (
                 <div
+                    ref={popoverRef}
                     id="profile-popover"
                     role="region"
                     aria-label="Profile settings"
@@ -513,10 +524,11 @@ export default function Topbar() {
                             {clanName && <div className="mt-0.5 truncate text-xs text-[color:var(--wf-text-muted)]" title={clanName}>{clanName}</div>}
                         </div>
                         <button
+                            ref={popoverCloseRef}
                             type="button"
                             aria-label="Close profile settings"
-                            onClick={() => { setOpen(false); setActiveField(null); profileToggleRef.current?.focus(); }}
-                            className="self-start rounded-lg p-2 text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]"
+                            onClick={() => { setOpen(false); setActiveField(null); restoreProfilePopoverFocus(); }}
+                            className="flex min-h-11 min-w-11 sm:min-h-9 sm:min-w-9 items-center justify-center self-start rounded-lg p-2 text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                         >
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="h-4 w-4" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
                         </button>
@@ -548,7 +560,7 @@ export default function Topbar() {
                                             aria-label="Warframe platform"
                                             value={platform}
                                             onChange={event => choosePlatform(normalizePlatformKey(event.target.value))}
-                                            className="rounded bg-[color:var(--wf-surface-dialog)] px-1 py-1 text-sm text-[color:var(--wf-text-strong)]"
+                                            className="rounded bg-[color:var(--wf-surface-dialog)] px-1 py-1 text-sm text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                                         >
                                             {PLATFORM_OPTIONS.map(option => <option key={option.key} value={option.key}>{option.label}</option>)}
                                         </select>
@@ -566,18 +578,18 @@ export default function Topbar() {
                                 type="button"
                                 onClick={handleApiImport}
                                 disabled={!String(accountId ?? "").trim() || apiImporting}
-                                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[color:var(--wf-accent-primary)] px-4 py-2.5 text-sm font-semibold text-[#101326] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                                className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[color:var(--wf-accent-primary)] px-4 py-2.5 text-sm font-semibold text-[#101326] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                             >
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4" /></svg>
                                 {apiImporting ? "Syncing…" : "Sync via WarframeStatus"}
                             </button>
                             <div className="grid grid-cols-2 gap-2">
                                 <button type="button" onClick={() => setShowPastePanel(v => !v)} aria-expanded={showPastePanel}
-                                    className="rounded-lg border border-[color:var(--wf-border-strong)] px-3 py-2 text-sm font-medium text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]">
+                                    className="min-h-11 rounded-lg border border-[color:var(--wf-border-strong)] px-3 py-2 text-sm font-medium text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">
                                     {showPastePanel ? "Hide paste" : "Paste JSON"}
                                 </button>
                                 <button type="button" onClick={() => fileRef.current?.click()}
-                                    className="rounded-lg border border-[color:var(--wf-border-strong)] px-3 py-2 text-sm font-medium text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]">
+                                    className="min-h-11 rounded-lg border border-[color:var(--wf-border-strong)] px-3 py-2 text-sm font-medium text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">
                                     Import file
                                 </button>
                             </div>
@@ -603,15 +615,15 @@ export default function Topbar() {
                                     <label className="block text-sm text-[color:var(--wf-text-muted)]" htmlFor="profile-json">Official Profile Data (JSON)</label>
                                     <textarea id="profile-json" value={pasteText} onChange={event => setPasteText(event.target.value)}
                                         placeholder='{"Results":[…]}'
-                                        className="h-28 w-full resize-y rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-3 py-2 font-mono text-xs text-[color:var(--wf-text-strong)]" />
+                                        className="h-28 w-full resize-y rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-3 py-2 font-mono text-xs text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]" />
                                     <div className="flex gap-2">
                                         <button type="button" disabled={!pasteText.trim()}
                                             onClick={() => setPendingImport({ label: "Pasted JSON", execute: () => handleImportResult(importProfileViewingDataJson(pasteText)) })}
-                                            className="rounded-lg bg-[color:var(--wf-accent-soft)] px-3 py-2 text-sm font-medium text-[color:var(--wf-accent-text)] disabled:opacity-50">
+                                            className="min-h-11 sm:min-h-9 rounded-lg bg-[color:var(--wf-accent-soft)] px-3 py-2 text-sm font-medium text-[color:var(--wf-accent-text)] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">
                                             Import JSON
                                         </button>
                                         <button type="button" onClick={() => { setPasteText(""); setShowPastePanel(false); }}
-                                            className="rounded-lg px-3 py-2 text-sm text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)]">Cancel</button>
+                                            className="min-h-11 sm:min-h-9 rounded-lg px-3 py-2 text-sm text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">Cancel</button>
                                     </div>
                                 </div>
                             )}
@@ -621,9 +633,9 @@ export default function Topbar() {
                                     <p className="break-words text-sm text-[color:var(--wf-text)]">{pendingImport.label} will overwrite matching items in your current profile.</p>
                                     <div className="flex gap-2">
                                         <button type="button" onClick={async () => { await pendingImport.execute(); setPendingImport(null); }}
-                                            className="rounded-lg bg-amber-600 px-3 py-2 text-sm font-semibold text-white hover:bg-amber-700">Confirm import</button>
+                                            className="min-h-11 sm:min-h-9 rounded-lg bg-amber-600 px-3 py-2 text-sm font-semibold text-white hover:bg-amber-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">Confirm import</button>
                                         <button type="button" onClick={() => setPendingImport(null)}
-                                            className="rounded-lg px-3 py-2 text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]">Cancel</button>
+                                            className="min-h-11 sm:min-h-9 rounded-lg px-3 py-2 text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">Cancel</button>
                                     </div>
                                 </div>
                             )}
@@ -635,18 +647,18 @@ export default function Topbar() {
                         </section>
 
                         <details className="group border-t border-[color:var(--wf-border-subtle)] pt-3">
-                            <summary className="flex cursor-pointer list-none items-center justify-between gap-2 rounded-lg py-1 text-sm font-medium text-[color:var(--wf-text)] [&::-webkit-details-marker]:hidden">
+                            <summary className="flex cursor-pointer list-none items-center justify-between gap-2 rounded-lg py-1 text-sm font-medium text-[color:var(--wf-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)] [&::-webkit-details-marker]:hidden">
                                 <span>Import help and Account ID</span>
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4 text-[color:var(--wf-text-muted)] transition-transform group-open:rotate-180" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
                             </summary>
                             <div className="space-y-3 pt-3 text-sm leading-relaxed text-[color:var(--wf-text-muted)]">
                                 <p>Sync via WarframeStatus for a quick update, or paste official profile data for the fullest import.</p>
-                                <p className="flex items-center gap-1">Need your Account ID? <button type="button" className="text-[color:var(--wf-accent-text)] underline underline-offset-2" onClick={() => { setActivePage("diagnostics"); setOpen(false); }}>Open Settings → Troubleshooting</button> for the short DevTools cookie guide.</p>
+                                <p className="flex flex-wrap items-center gap-1">Need your Account ID? <button type="button" className="rounded-sm text-[color:var(--wf-accent-text)] underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]" onClick={() => { setActivePage("diagnostics"); setOpen(false); }}>Open Settings → Troubleshooting</button> for the short DevTools cookie guide.</p>
                                 <div className="flex flex-wrap gap-2">
                                     <button type="button" onClick={handleOpenWarframeStatProfilePage} disabled={!getWarframeStatProfileUrl(accountId)}
-                                        className="rounded-lg border border-[color:var(--wf-border-strong)] px-3 py-2 text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] disabled:opacity-50">WarframeStatus data ↗</button>
+                                        className="min-h-11 sm:min-h-9 rounded-lg border border-[color:var(--wf-border-strong)] px-3 py-2 text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">WarframeStatus data ↗</button>
                                     <button type="button" onClick={() => profileViewingDataUrl && window.open(profileViewingDataUrl, "_blank", "noopener,noreferrer")} disabled={!profileViewingDataUrl}
-                                        className="rounded-lg border border-[color:var(--wf-border-strong)] px-3 py-2 text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] disabled:opacity-50">Official profile JSON ↗</button>
+                                        className="min-h-11 sm:min-h-9 rounded-lg border border-[color:var(--wf-border-strong)] px-3 py-2 text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">Official profile JSON ↗</button>
                                 </div>
                             </div>
                         </details>

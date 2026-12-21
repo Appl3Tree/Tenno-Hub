@@ -3,6 +3,8 @@ import { useShallow } from "zustand/react/shallow";
 import IconCommon from "../assets/rarity/IconCommon.png";
 import IconRare from "../assets/rarity/IconRare.png";
 import IconUncommon from "../assets/rarity/IconUncommon.png";
+import { CatalogThumb } from "../components/media/CatalogThumb";
+import { resolveCatalogMedia, useCatalogMediaReady } from "../domain/catalog/useCatalogItemMedia";
 import { useTrackerStore } from "../store/store";
 import { getAllRelics, scoreRelicsForItems, type RelicEntry, type RelicReward } from "../domain/catalog/relicCatalog";
 import type { RelicAvailabilityStatus } from "../domain/catalog/relicAvailability";
@@ -116,6 +118,7 @@ function RewardRow({
     search: string;
 }) {
     const rate = getRefinementDefinition(refinement).rates[reward.rarity] * 100;
+    const rewardMedia = resolveCatalogMedia(reward.catalogId, reward.itemName);
     return (
         <div
             className={`flex min-w-0 items-center gap-2 rounded-xl border px-2.5 py-1 text-xs ${
@@ -125,6 +128,12 @@ function RewardRow({
             }`}
         >
             <img src={RARITY_ICONS[reward.rarity]} alt={`${reward.rarity} rarity`} className="h-4 w-4 shrink-0" />
+            <CatalogThumb
+                name={reward.itemName}
+                imageName={rewardMedia.imageName}
+                wikiaThumbnail={rewardMedia.wikiaThumbnail}
+                size="xs"
+            />
             <div className="min-w-0 flex-1">
                 <RelicRewardLink
                     reward={reward}
@@ -186,6 +195,7 @@ function RelicCard({
     const [refinement, setRefinement] = useState<RefinementTier>("Intact");
     const refinementIds = getRefinementInventoryIds(relic.key);
     const activeId = refinementIds.find((entry) => entry.tier === refinement)?.id ?? refinementIds.find((entry) => entry.id)?.id;
+    const relicMedia = resolveCatalogMedia(activeId ?? relic.key, relic.displayName);
     const decrementTarget = (() => {
         if (activeId && Math.max(0, Math.floor(Number(inventoryCounts[activeId] ?? 0))) > 0) return activeId;
         return refinementIds.find((entry) => entry.id && Math.max(0, Math.floor(Number(inventoryCounts[entry.id] ?? 0))) > 0)?.id;
@@ -232,6 +242,12 @@ function RelicCard({
             }`}
         >
             <header className="flex min-w-0 flex-wrap items-center gap-2">
+                <CatalogThumb
+                    name={relic.displayName}
+                    imageName={relicMedia.imageName}
+                    wikiaThumbnail={relicMedia.wikiaThumbnail}
+                    size="sm"
+                />
                 <span className={`shrink-0 rounded-md border px-2 py-1 text-[10px] font-bold uppercase ${tierClass(relic.tier)}`}>
                     {relic.tier}
                 </span>
@@ -401,7 +417,7 @@ function MatchingFissuresBanner({
                         Live Matching Void Fissures ({filtered.length})
                     </h2>
                     <p className="mt-0.5 text-xs text-[color:var(--wf-text-muted)]">
-                        Active fissures matching your visible/goal relic eras (Omnia fissures accept every era).
+                        Active fissures matching your visible/goal relic eras (Omnia fissures accept Lith, Meso, Neo, and Axi — never Requiem).
                     </p>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
@@ -452,6 +468,7 @@ function MatchingFissuresBanner({
 }
 
 export default function RelicPlanner() {
+    useCatalogMediaReady();
     const vaultTrader = useVaultTraderData();
     const worldState = useWorldStateData();
     const [now, setNow] = useState(() => Date.now());
@@ -549,16 +566,25 @@ export default function RelicPlanner() {
     }, [filteredRelics, goalItemIds]);
 
     const matchingFissures = useMemo(() => {
-        const tiers = new Set(
-            filteredRelics.length > 0
-                ? filteredRelics.map((relic) => relic.tier)
-                : [...goalKeys].map((key) => allRelics.find((relic) => relic.key === key)?.tier).filter((tier): tier is string => Boolean(tier)),
-        );
+        const explicitEraTier = era === "all" ? null : `${era[0]!.toUpperCase()}${era.slice(1)}`;
+        const tiers = explicitEraTier
+            ? new Set([explicitEraTier])
+            : new Set(
+                  filteredRelics.length > 0
+                      ? filteredRelics.map((relic) => relic.tier)
+                      : [...goalKeys]
+                            .map((key) => allRelics.find((relic) => relic.key === key)?.tier)
+                            .filter((tier): tier is string => Boolean(tier)),
+              );
+        const hasOmniaCompatibleTier =
+            explicitEraTier === "Requiem"
+                ? false
+                : tiers.size === 0 || [...tiers].some((tier) => tier !== "Requiem");
         return (worldState?.fissures ?? [])
             .filter((entry) => isWorldStateEntryActive(entry, now))
-            .filter((entry) => entry.tier === "Omnia" || tiers.size === 0 || tiers.has(entry.tier))
+            .filter((entry) => (entry.tier === "Omnia" && hasOmniaCompatibleTier) || tiers.size === 0 || tiers.has(entry.tier))
             .sort((a, b) => a.tierNum - b.tierNum || Date.parse(a.expiry) - Date.parse(b.expiry));
-    }, [allRelics, filteredRelics, goalKeys, now, worldState]);
+    }, [allRelics, era, filteredRelics, goalKeys, now, worldState]);
 
     const activeGoalsCount = goals.filter((goal) => goal.isActive !== false).length;
     const ownedTotal = [...ownedByKey.values()].reduce((sum, value) => sum + value, 0);

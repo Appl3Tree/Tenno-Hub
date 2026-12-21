@@ -47,6 +47,7 @@ function data(overrides: Partial<WorldStateData> = {}): WorldStateData {
         flashSales: [],
         conclaveChallenges: [],
         descendia: null,
+        descendiaRotation: null,
         clanWeeklyInitiative: null,
         faceoffBonus: null,
         kinepage: null,
@@ -113,14 +114,15 @@ describe("live opportunities", () => {
         expect(unlocked[0]?.lockReason).toBeUndefined();
     });
 
-    it("matches Omnia fissures when active goals need standard or Requiem relics", () => {
+    it("matches Omnia fissures when active goals need standard relics and excludes Requiem-only goals", () => {
         const relicIds = getRelicInventoryIds("data:relic/axi/a1");
+        const omniaFissure = {
+            id: "fissure-omnia", node: "Yuvarium (Lua)", nodeKey: "", missionType: "Conjunction Survival", missionTypeKey: "Survival",
+            enemyKey: "Corrupted", tier: "Omnia", tierNum: 6, activation: ACTIVE_START, expiry: ACTIVE_END,
+            eta: "", isStorm: false, isHard: false, enemy: "Corrupted", expired: false,
+        };
         const opportunities = buildLiveOpportunities(input(data({
-            fissures: [{
-                id: "fissure-omnia", node: "Yuvarium (Lua)", nodeKey: "", missionType: "Conjunction Survival", missionTypeKey: "Survival",
-                enemyKey: "Corrupted", tier: "Omnia", tierNum: 6, activation: ACTIVE_START, expiry: ACTIVE_END,
-                eta: "", isStorm: false, isHard: false, enemy: "Corrupted", expired: false,
-            }],
+            fissures: [omniaFissure],
         }), {
             goals: [{ catalogId: primePart, isActive: true }],
             inventory: { counts: { [relicIds[0]!]: 4 } },
@@ -128,6 +130,14 @@ describe("live opportunities", () => {
         expect(opportunities).toHaveLength(1);
         expect(opportunities[0]?.matchReasons).toContain("1 goal relic · 4 owned");
         expect(opportunities[0]?.matchReasons).toContain("Omnia cracks any standard relic");
+
+        const requiemOnly = buildLiveOpportunities(input(data({
+            fissures: [omniaFissure],
+        }), {
+            goals: [{ catalogId: "items:/Lotus/Upgrades/Mods/Immortal/ImmortalOneMod", isActive: true }],
+        }));
+        const omniaMatch = requiemOnly.find((opp) => opp.id === "fissure:fissure-omnia");
+        expect(omniaMatch?.matchReasons.some((r) => r.includes("goal relic"))).toBeFalsy();
     });
 
     it("matches invasion rewards to goal ingredients, unowned weapon parts, and Forma", () => {

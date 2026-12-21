@@ -5,46 +5,46 @@
   "officialSnapshot": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
   "identities": {
     "total": 24555,
-    "certifiedAcquisition": 544,
+    "certifiedAcquisition": 2430,
     "verifiedNonItem": 921,
-    "fullyVerifiedIncludingNonItems": 1465,
-    "remainingUnverified": 23090,
+    "fullyVerifiedIncludingNonItems": 3351,
+    "remainingUnverified": 21204,
     "statuses": {
-      "pending": 18693,
-      "in progress": 4394,
-      "verified": 1465,
+      "pending": 17012,
+      "in progress": 4189,
+      "verified": 3351,
       "blocked": 3
     },
-    "noDirectRouteOrRecipe": 13857,
-    "unprovenStructuralPath": 21644,
-    "unknownAcquisitionDisposition": 23090,
-    "noRecordedMethodExcludingNonItems": 12936,
+    "noDirectRouteOrRecipe": 12999,
+    "unprovenStructuralPath": 17171,
+    "unknownAcquisitionDisposition": 21204,
+    "noRecordedMethodExcludingNonItems": 12078,
     "blockedAcquisition": 3
   },
   "acquisition": {
-    "routes": 52959,
-    "recipes": 1889,
-    "unknownChanceRoutes": 3513,
-    "explicitlyUnpublishedChanceRoutes": 185,
+    "routes": 52900,
+    "recipes": 1881,
+    "unknownChanceRoutes": 1882,
+    "explicitlyUnpublishedChanceRoutes": 199,
     "missingDocumentedProbabilityLeads": 1,
     "conflictingProbabilityLeads": 1,
     "semanticContextReview": {
       "contextGroups": 39,
       "differentQuantityGroups": 39,
       "unresolvedContextGroups": 0,
-      "vendorAliasGroups": 0
+      "vendorAliasGroups": 7
     },
     "simarisVendorAliasesRemoved": 28,
     "semanticDuplicateGroups": 0,
     "excessSemanticRoutes": 0,
-    "unknownAvailabilityRoutes": 22085,
-    "unrecordedQuantityRoutes": 12685
+    "unknownAvailabilityRoutes": 18333,
+    "unrecordedQuantityRoutes": 8717
   },
   "correctionsAgainstBaseline": {
-    "addedRouteIds": 14683,
-    "removedRouteIds": 8312,
-    "changedExistingRouteIds": 30611,
-    "implementedRouteChangesIncludingMigrations": 53606,
+    "addedRouteIds": 15788,
+    "removedRouteIds": 9476,
+    "changedExistingRouteIds": 34492,
+    "implementedRouteChangesIncludingMigrations": 59756,
     "dailyTributeWarframeBlueprintsAdded": 25,
     "normalCircuitWarframeBlueprintsAdded": 33,
     "oraxiaBlueprintsReviewed": 4,
@@ -146,10 +146,10 @@
   "research": {
     "itemQueue": 24555,
     "itemStatuses": {
-      "in progress": 4394,
-      "verified": 1465,
+      "verified": 3351,
       "blocked": 3,
-      "pending": 18693
+      "in progress": 4189,
+      "pending": 17012
     },
     "creditWeaponBlueprintInventory": {
       "total": 136,
@@ -161,9 +161,9 @@
       "certified": 66,
       "remaining": 0
     },
-    "itemCompletionPercent": 5.966,
-    "scopedFieldReviews": 13170,
-    "reviewedRoutes": 15582,
+    "itemCompletionPercent": 13.647,
+    "scopedFieldReviews": 15290,
+    "reviewedRoutes": 34899,
     "sourceQueue": 841,
     "sourceStatuses": {
       "blocked": 16,
@@ -176,33 +176,33 @@
   "acceptanceMeasurements": {
     "universe": {
       "identities": 24555,
-      "verified": 1465,
-      "unverified": 23090,
+      "verified": 3351,
+      "unverified": 21204,
       "targetUnverified": 0
     },
     "acquisitionCompleteness": {
-      "noRecordedMethod": 12936,
+      "noRecordedMethod": 12078,
       "exactKeyDuplicateGroups": 0,
       "crossSourceSemanticClearance": "open",
-      "sourceCatalogEntries": 17028,
-      "sourcesUsedByRoutes": 3359,
+      "sourceCatalogEntries": 17069,
+      "sourcesUsedByRoutes": 3379,
       "sourceReviewQueue": 841,
       "verifiedSourceReviews": 14
     },
     "fields": {
-      "unknownChanceRoutes": 3513,
-      "unpublishedChanceRoutes": 185,
+      "unknownChanceRoutes": 1882,
+      "unpublishedChanceRoutes": 199,
       "documentedProbabilityLeads": 1,
       "conflictingProbabilityLeads": 1,
-      "unrecordedQuantityRoutes": 12685
+      "unrecordedQuantityRoutes": 8717
     },
     "consistency": {
-      "unknownAvailabilityRoutes": 22085,
+      "unknownAvailabilityRoutes": 18333,
       "fullConsumerReview": "open"
     },
     "durability": {
-      "scopedFieldReviews": 13170,
-      "reviewedRoutes": 15582,
+      "scopedFieldReviews": 15290,
+      "reviewedRoutes": 34899,
       "deterministicCheck": "required"
     },
     "practicalQuality": {
@@ -221,9 +221,9 @@
   "categoryProgress": {
     "Skins": {
       "identities": 6879,
-      "verified": 22,
-      "unverified": 6857,
-      "noRecordedMethod": 6034
+      "verified": 253,
+      "unverified": 6626,
+      "noRecordedMethod": 5947
     },
     "Warframes": {
       "identities": 125,
@@ -239,15 +239,15 @@
     },
     "Uncategorized": {
       "identities": 817,
-      "verified": 54,
-      "unverified": 763,
-      "noRecordedMethod": 389
+      "verified": 316,
+      "unverified": 501,
+      "noRecordedMethod": 362
     },
     "Mods": {
       "identities": 2384,
-      "verified": 6,
-      "unverified": 2378,
-      "noRecordedMethod": 1072
+      "verified": 9,
+      "unverified": 2375,
+      "noRecordedMethod": 1050
     },
     "Archwing": {
       "identities": 5,
@@ -263,21 +263,21 @@
     },
     "Misc": {
       "identities": 1320,
-      "verified": 7,
-      "unverified": 1313,
-      "noRecordedMethod": 787
+      "verified": 182,
+      "unverified": 1138,
+      "noRecordedMethod": 515
     },
     "melee": {
       "identities": 285,
-      "verified": 0,
-      "unverified": 285,
-      "noRecordedMethod": 49
+      "verified": 8,
+      "unverified": 277,
+      "noRecordedMethod": 41
     },
     "weapon": {
       "identities": 680,
-      "verified": 0,
-      "unverified": 680,
-      "noRecordedMethod": 85
+      "verified": 40,
+      "unverified": 640,
+      "noRecordedMethod": 53
     },
     "Enemy": {
       "identities": 638,
@@ -289,13 +289,13 @@
       "identities": 67,
       "verified": 0,
       "unverified": 67,
-      "noRecordedMethod": 1
+      "noRecordedMethod": 0
     },
     "secondary": {
       "identities": 163,
-      "verified": 0,
-      "unverified": 163,
-      "noRecordedMethod": 14
+      "verified": 13,
+      "unverified": 150,
+      "noRecordedMethod": 8
     },
     "mech": {
       "identities": 2,
@@ -305,15 +305,15 @@
     },
     "primary": {
       "identities": 195,
-      "verified": 0,
-      "unverified": 195,
-      "noRecordedMethod": 11
+      "verified": 8,
+      "unverified": 187,
+      "noRecordedMethod": 4
     },
     "primary-sniper": {
       "identities": 15,
       "verified": 0,
       "unverified": 15,
-      "noRecordedMethod": 2
+      "noRecordedMethod": 1
     },
     "melee-claw": {
       "identities": 6,
@@ -341,21 +341,21 @@
     },
     "primary-bow": {
       "identities": 24,
-      "verified": 0,
-      "unverified": 24,
+      "verified": 1,
+      "unverified": 23,
       "noRecordedMethod": 2
     },
     "primary-rifle": {
       "identities": 119,
-      "verified": 0,
-      "unverified": 119,
-      "noRecordedMethod": 7
+      "verified": 5,
+      "unverified": 114,
+      "noRecordedMethod": 1
     },
     "unique": {
       "identities": 23,
-      "verified": 0,
-      "unverified": 23,
-      "noRecordedMethod": 2
+      "verified": 2,
+      "unverified": 21,
+      "noRecordedMethod": 1
     },
     "Timed effects": {
       "identities": 5,
@@ -371,15 +371,15 @@
     },
     "Recipes": {
       "identities": 213,
-      "verified": 12,
-      "unverified": 201,
-      "noRecordedMethod": 164
+      "verified": 14,
+      "unverified": 199,
+      "noRecordedMethod": 95
     },
     "blueprint": {
       "identities": 925,
-      "verified": 29,
-      "unverified": 896,
-      "noRecordedMethod": 506
+      "verified": 220,
+      "unverified": 705,
+      "noRecordedMethod": 294
     },
     "pet-kubrow": {
       "identities": 9,
@@ -389,15 +389,15 @@
     },
     "Primary": {
       "identities": 223,
-      "verified": 0,
-      "unverified": 223,
-      "noRecordedMethod": 23
+      "verified": 24,
+      "unverified": 199,
+      "noRecordedMethod": 0
     },
     "sentinel-weapon": {
       "identities": 16,
-      "verified": 0,
-      "unverified": 16,
-      "noRecordedMethod": 11
+      "verified": 11,
+      "unverified": 5,
+      "noRecordedMethod": 0
     },
     "pet-moa": {
       "identities": 4,
@@ -419,45 +419,45 @@
     },
     "Melee": {
       "identities": 274,
-      "verified": 0,
-      "unverified": 274,
-      "noRecordedMethod": 8
+      "verified": 6,
+      "unverified": 268,
+      "noRecordedMethod": 6
     },
     "component": {
       "identities": 1462,
-      "verified": 1,
-      "unverified": 1461,
-      "noRecordedMethod": 119
+      "verified": 428,
+      "unverified": 1034,
+      "noRecordedMethod": 49
     },
     "resource": {
       "identities": 323,
-      "verified": 1,
-      "unverified": 322,
-      "noRecordedMethod": 60
+      "verified": 60,
+      "unverified": 263,
+      "noRecordedMethod": 13
     },
     "Gear": {
       "identities": 184,
-      "verified": 1,
-      "unverified": 183,
-      "noRecordedMethod": 36
+      "verified": 34,
+      "unverified": 150,
+      "noRecordedMethod": 22
     },
     "Components": {
       "identities": 2258,
-      "verified": 218,
-      "unverified": 2040,
-      "noRecordedMethod": 339
+      "verified": 1098,
+      "unverified": 1160,
+      "noRecordedMethod": 164
     },
     "Resources": {
       "identities": 257,
-      "verified": 1,
-      "unverified": 256,
-      "noRecordedMethod": 47
+      "verified": 21,
+      "unverified": 236,
+      "noRecordedMethod": 19
     },
     "Relics": {
       "identities": 3368,
       "verified": 0,
       "unverified": 3368,
-      "noRecordedMethod": 798
+      "noRecordedMethod": 793
     },
     "FlavourItems": {
       "identities": 7,
@@ -467,21 +467,21 @@
     },
     "LevelKeys": {
       "identities": 513,
-      "verified": 0,
-      "unverified": 513,
-      "noRecordedMethod": 509
+      "verified": 1,
+      "unverified": 512,
+      "noRecordedMethod": 502
     },
     "Fish": {
       "identities": 126,
       "verified": 0,
       "unverified": 126,
-      "noRecordedMethod": 71
+      "noRecordedMethod": 70
     },
     "Honoria": {
       "identities": 244,
-      "verified": 0,
-      "unverified": 244,
-      "noRecordedMethod": 244
+      "verified": 6,
+      "unverified": 238,
+      "noRecordedMethod": 238
     },
     "Quests": {
       "identities": 50,
@@ -493,7 +493,7 @@
       "identities": 2,
       "verified": 0,
       "unverified": 2,
-      "noRecordedMethod": 2
+      "noRecordedMethod": 1
     },
     "Sentinels": {
       "identities": 17,
@@ -509,9 +509,9 @@
     },
     "Glyphs": {
       "identities": 1741,
-      "verified": 0,
-      "unverified": 1741,
-      "noRecordedMethod": 1724
+      "verified": 23,
+      "unverified": 1718,
+      "noRecordedMethod": 1706
     },
     "Arcanes": {
       "identities": 213,
@@ -527,15 +527,15 @@
     },
     "Sigils": {
       "identities": 343,
-      "verified": 6,
-      "unverified": 337,
-      "noRecordedMethod": 211
+      "verified": 102,
+      "unverified": 241,
+      "noRecordedMethod": 196
     },
     "Peely Pix": {
       "identities": 25,
       "verified": 0,
       "unverified": 25,
-      "noRecordedMethod": 25
+      "noRecordedMethod": 0
     },
     "melee-dualdagger": {
       "identities": 6,
@@ -545,38 +545,38 @@
     },
     "melee-polearm": {
       "identities": 15,
-      "verified": 0,
-      "unverified": 15,
+      "verified": 1,
+      "unverified": 14,
       "noRecordedMethod": 0
     },
     "melee-whip": {
       "identities": 7,
-      "verified": 0,
-      "unverified": 7,
+      "verified": 1,
+      "unverified": 6,
       "noRecordedMethod": 0
     },
     "melee-hammer": {
       "identities": 16,
-      "verified": 0,
-      "unverified": 16,
+      "verified": 2,
+      "unverified": 14,
       "noRecordedMethod": 0
     },
     "Secondary": {
       "identities": 149,
-      "verified": 0,
-      "unverified": 149,
-      "noRecordedMethod": 4
+      "verified": 11,
+      "unverified": 138,
+      "noRecordedMethod": 0
     },
     "melee-machete": {
       "identities": 10,
       "verified": 0,
       "unverified": 10,
-      "noRecordedMethod": 2
+      "noRecordedMethod": 0
     },
     "primary-shotgun": {
       "identities": 37,
-      "verified": 0,
-      "unverified": 37,
+      "verified": 2,
+      "unverified": 35,
       "noRecordedMethod": 0
     },
     "speargun": {
@@ -599,15 +599,15 @@
     },
     "melee-tonfa": {
       "identities": 8,
-      "verified": 0,
-      "unverified": 8,
+      "verified": 1,
+      "unverified": 7,
       "noRecordedMethod": 0
     },
     "melee-glaive": {
       "identities": 12,
       "verified": 0,
       "unverified": 12,
-      "noRecordedMethod": 1
+      "noRecordedMethod": 0
     },
     "melee-gunblade": {
       "identities": 5,
@@ -631,13 +631,13 @@
       "identities": 143,
       "verified": 0,
       "unverified": 143,
-      "noRecordedMethod": 35
+      "noRecordedMethod": 0
     },
     "CrewShipWeapons": {
       "identities": 12,
       "verified": 0,
       "unverified": 12,
-      "noRecordedMethod": 12
+      "noRecordedMethod": 0
     },
     "Arch-Gun": {
       "identities": 20,
@@ -647,21 +647,21 @@
     },
     "melee-dagger": {
       "identities": 9,
-      "verified": 0,
-      "unverified": 9,
+      "verified": 1,
+      "unverified": 8,
       "noRecordedMethod": 0
     },
     "melee-dualsword": {
       "identities": 20,
       "verified": 0,
       "unverified": 20,
-      "noRecordedMethod": 1
+      "noRecordedMethod": 0
     },
     "melee-sword": {
       "identities": 16,
       "verified": 0,
       "unverified": 16,
-      "noRecordedMethod": 1
+      "noRecordedMethod": 0
     },
     "melee-bladewhip": {
       "identities": 5,
@@ -677,8 +677,8 @@
     },
     "thrown": {
       "identities": 15,
-      "verified": 0,
-      "unverified": 15,
+      "verified": 1,
+      "unverified": 14,
       "noRecordedMethod": 0
     },
     "melee-warfan": {
@@ -733,7 +733,7 @@
       "identities": 6,
       "verified": 0,
       "unverified": 6,
-      "noRecordedMethod": 1
+      "noRecordedMethod": 0
     },
     "melee-rapier": {
       "identities": 3,
@@ -749,14 +749,14 @@
     },
     "mod": {
       "identities": 1377,
-      "verified": 212,
-      "unverified": 1165,
-      "noRecordedMethod": 236
+      "verified": 290,
+      "unverified": 1087,
+      "noRecordedMethod": 227
     },
     "arcane": {
       "identities": 140,
-      "verified": 0,
-      "unverified": 140,
+      "verified": 23,
+      "unverified": 117,
       "noRecordedMethod": 0
     }
   },

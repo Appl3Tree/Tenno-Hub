@@ -41,7 +41,11 @@
 
                 if (currentVersion !== BUILD_ID) {
                     url.searchParams.set("version", BUILD_ID);
-                    window.location.replace(url.toString());
+                    if (currentVersion === null && window.history && typeof window.history.replaceState === "function") {
+                        window.history.replaceState(window.history.state, "", url.toString());
+                    } else {
+                        window.location.replace(url.toString());
+                    }
                 }
             })();
         </script>
