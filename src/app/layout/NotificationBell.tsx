@@ -437,20 +437,11 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                                             {item.isDone ? "Done ✓" : "Done"}
                                                         </button>
                                                     </div>
-                                                    <div className="mt-2 flex items-center gap-2">
-                                                        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[color:var(--wf-progress-track)]">
-                                                            <div
-                                                                className="h-full rounded-full bg-[color:var(--wf-accent-gold)]"
-                                                                style={{ width: `${item.completion}%` }}
-                                                            />
-                                                        </div>
-                                                        <button
-                                                            type="button"
-                                                            onClick={() => openWorldState("activities")}
-                                                            className="min-h-[40px] shrink-0 rounded-lg px-2 text-[11px] font-semibold text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-hover)]"
-                                                        >
-                                                            Open in World State
-                                                        </button>
+                                                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[color:var(--wf-progress-track)]">
+                                                        <div
+                                                            className="h-full rounded-full bg-[color:var(--wf-accent-gold)]"
+                                                            style={{ width: `${item.completion}%` }}
+                                                        />
                                                     </div>
                                                 </div>
                                             ))}
@@ -610,11 +601,12 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                                             )}
                                                         </div>
 
-                                                        {metaLine && (
-                                                            <div className="text-[11px] text-[color:var(--wf-text-muted)]">
-                                                                {metaLine}
-                                                            </div>
-                                                        )}
+                                                        <div className="text-[11px] text-[color:var(--wf-text-muted)]">
+                                                            {metaLine ? `${metaLine} · ` : ""}
+                                                            <span className="font-mono tabular-nums text-[color:var(--wf-text-dim)]">
+                                                                Ends in {formatBellExpiry(item.expiry, now)}
+                                                            </span>
+                                                        </div>
 
                                                         {item.description &&
                                                             item.description !== item.missionType && (
@@ -644,19 +636,6 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                                         }`}
                                                     >
                                                         {done ? "Done ✓" : "Done"}
-                                                    </button>
-                                                </div>
-
-                                                <div className="mt-2 flex items-center justify-between gap-2 border-t border-[color:var(--wf-border-subtle)] pt-1.5">
-                                                    <span className="font-mono text-[11px] tabular-nums text-[color:var(--wf-text-dim)]">
-                                                        Ends in {formatBellExpiry(item.expiry, now)}
-                                                    </span>
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => openWorldState("activities")}
-                                                        className="min-h-[40px] rounded-lg px-2 text-[11px] font-semibold text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-hover)]"
-                                                    >
-                                                        Open in World State
                                                     </button>
                                                 </div>
                                             </article>
@@ -764,15 +743,6 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                                 )}
                                             </div>
 
-                                            <div className="mt-2 flex items-center justify-end border-t border-[color:var(--wf-border-subtle)] pt-1.5">
-                                                <button
-                                                    type="button"
-                                                    onClick={() => openWorldState("activities")}
-                                                    className="min-h-[40px] rounded-lg px-2 text-[11px] font-semibold text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-hover)]"
-                                                >
-                                                    Open in World State
-                                                </button>
-                                            </div>
                                         </article>
                                     ))
                                 )}
@@ -839,15 +809,6 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                                     </button>
                                                 </div>
 
-                                                <div className="mt-2 flex items-center justify-end border-t border-[color:var(--wf-border-subtle)] pt-1.5">
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => openWorldState("activities")}
-                                                        className="min-h-[40px] rounded-lg px-2 text-[11px] font-semibold text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-hover)]"
-                                                    >
-                                                        Open in World State
-                                                    </button>
-                                                </div>
                                             </article>
                                         );
                                     })

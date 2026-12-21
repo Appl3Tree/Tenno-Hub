@@ -949,8 +949,22 @@ async function run() {
           throw new Error(`Missing Urgent / Baro / Daily reset content in tabbed bell popover: "${urgentText.slice(0, 250)}"`);
         }
 
+        // Verify no redundant per-item "Open in World State" buttons appear across any tab
+        const assertSingleWorldStateLink = async (tabLabel) => {
+          const perCardLinks = await popover.getByRole("button", { name: /^Open in World State$/i }).count();
+          if (perCardLinks !== 0) {
+            throw new Error(`Expected 0 per-item "Open in World State" buttons on ${tabLabel} tab, found ${perCardLinks}`);
+          }
+          const footerLinks = await popover.getByRole("button", { name: /^Open World State$/i }).count();
+          if (footerLinks !== 1) {
+            throw new Error(`Expected 1 footer "Open World State" button on ${tabLabel} tab, found ${footerLinks}`);
+          }
+        };
+        await assertSingleWorldStateLink("Urgent");
+
         // Verify Alerts tab renders visible Gift of the Lotus node + reward (not hidden in title tooltip)
         await popover.getByRole("tab", { name: /Alerts/i }).click();
+        await assertSingleWorldStateLink("Alerts");
         const alertsText = (await popover.textContent()) ?? "";
         if (!alertsText.includes("Gift of the Lotus") || !alertsText.includes("E Prime (Earth)") || !alertsText.includes("Orokin Reactor Blueprint")) {
           throw new Error(`Missing visible Alert details in Alerts tab: "${alertsText.slice(0, 250)}"`);
@@ -958,10 +972,15 @@ async function run() {
 
         // Verify Invasions tab renders visible Attacker vs Defender rewards
         await popover.getByRole("tab", { name: /Invasions/i }).click();
+        await assertSingleWorldStateLink("Invasions");
         const invText = (await popover.textContent()) ?? "";
         if (!invText.includes("Seimeni (Ceres)") || !invText.includes("Forma Blueprint")) {
           throw new Error(`Missing visible Invasion details in Invasions tab: "${invText.slice(0, 250)}"`);
         }
+
+        // Verify Nightwave tab also has no redundant per-act World State buttons
+        await popover.getByRole("tab", { name: /Nightwave/i }).click();
+        await assertSingleWorldStateLink("Nightwave");
 
         // Return to Urgent tab and verify Done toggle
         await popover.getByRole("tab", { name: /Urgent/i }).click();
@@ -1122,6 +1141,16 @@ async function run() {
             await codexDialog.waitFor({ state: "detached", timeout: 5_000 });
           }
         }
+        // Verify WEAPON INGREDIENT badge still renders on normal Inventory tab (not gated to Safe to Sell)
+        await searchInput.fill("Boltor");
+        await qaPage.waitForTimeout(250);
+        const boltorRow = qaPage.locator('main [data-collection-scrollport] div.grid.items-center').filter({ has: qaPage.getByRole("button", { name: "Boltor", exact: true }) }).first();
+        await boltorRow.waitFor({ state: "visible", timeout: 5_000 });
+        const boltorRowText = (await boltorRow.textContent()) ?? "";
+        if (!boltorRowText.includes("WEAPON INGREDIENT")) {
+          throw new Error(`Expected WEAPON INGREDIENT badge on Boltor row in normal Inventory tab, got: "${boltorRowText.slice(0, 200)}"`);
+        }
+        accessResults.boltorWeaponIngredientBadge = true;
         return accessResults;
       });
 

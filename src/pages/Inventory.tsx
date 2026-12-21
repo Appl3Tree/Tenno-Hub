@@ -655,15 +655,24 @@ export default function Inventory() {
 
   const sellSafetyById = useMemo(() => {
     const map = new Map<string, SellSafetyInfo>();
+    const index = getInventoryWeaponIngredientIndex();
     if (primaryTab !== "safeToSell") {
+      for (const [key, weaponRecipeUses] of index.entries()) {
+        if (weaponRecipeUses.length > 0) {
+          map.set(key, {
+            protectionKeys: [],
+            weaponRecipeUses,
+            activeGoalNeeds: activeGoalNeedsByCatalogId.get(key) ?? [],
+          });
+        }
+      }
       for (const [key, activeGoalNeeds] of activeGoalNeedsByCatalogId.entries()) {
-        if (activeGoalNeeds.length > 0) {
+        if (activeGoalNeeds.length > 0 && !map.has(key)) {
           map.set(key, { protectionKeys: [], weaponRecipeUses: [], activeGoalNeeds });
         }
       }
       return map;
     }
-    const index = getInventoryWeaponIngredientIndex();
     const protectionMemo = new Map<string, SafeToSellProtectionKey[]>();
     const NON_INHERITABLE_SAFE_TO_SELL_KEYS = new Set<SafeToSellProtectionKey>(["weaponIngredients"]);
 
