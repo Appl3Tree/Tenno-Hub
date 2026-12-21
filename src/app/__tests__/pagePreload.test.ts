@@ -12,9 +12,9 @@ import {
 } from "../pagePreload";
 
 describe("pagePreload & BufferedSearchInput performance invariants", () => {
-    it("prioritizes high-traffic workspace routes and starts staggered idle preload at 1,200 ms", async () => {
-        expect(IDLE_PRELOAD_INITIAL_DELAY_MS).toBe(1200);
-        expect(IDLE_PRELOAD_STEP_GAP_MS).toBe(120);
+    it("prioritizes high-traffic workspace routes and starts staggered idle preload on first idle callback", async () => {
+        expect(IDLE_PRELOAD_INITIAL_DELAY_MS).toBe(0);
+        expect(IDLE_PRELOAD_STEP_GAP_MS).toBe(80);
         expect(IDLE_PRELOAD_ORDER.slice(0, 6)).toEqual([
             "inventory",
             "mods",
@@ -41,21 +41,16 @@ describe("pagePreload & BufferedSearchInput performance invariants", () => {
                 },
             });
 
-            // Nothing preloaded before 1,200 ms (LCP window stays clean)
-            vi.advanceTimersByTime(1199);
-            expect(idleCallbacks).toHaveLength(0);
-            expect(loaded).toEqual([]);
-
-            // At 1,200 ms, first idle callback is queued -> loads "inventory"
-            vi.advanceTimersByTime(1);
+            // Queues first idle callback immediately without blocking initial paint
             expect(idleCallbacks).toHaveLength(1);
+            expect(loaded).toEqual([]);
             idleCallbacks.shift()!();
             await Promise.resolve();
             await Promise.resolve();
             expect(loaded).toEqual(["inventory"]);
 
-            // Next chunk waits 120 ms gap before queueing idle callback
-            vi.advanceTimersByTime(119);
+            // Next chunk waits 80 ms gap before queueing idle callback
+            vi.advanceTimersByTime(79);
             expect(idleCallbacks).toHaveLength(0);
             vi.advanceTimersByTime(1);
             expect(idleCallbacks).toHaveLength(1);

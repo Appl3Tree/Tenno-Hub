@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useMemo, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { WorkspacePanel } from "../components/workspace/WorkspaceChrome";
 import { fmtMs, getBaroStatus, getNextResets } from "../components/resetTracker/resetTrackerTime";
@@ -25,7 +25,15 @@ const NOOP = () => {};
 /** Orbital Command dashboard: paints LiveOriginStrip + MissionFocus immediately for sub-second LCP while hydrating heavy catalog recommendations asynchronously. */
 export default function Dashboard() {
     const [hydratedData, setHydratedData] = useState<DashboardData | null>(null);
+    const [shouldHydrateLower, setShouldHydrateLower] = useState(false);
     const snapshot = useWorldStateSnapshot();
+
+    useEffect(() => {
+        const timerId = window.setTimeout(() => {
+            setShouldHydrateLower(true);
+        }, 350);
+        return () => window.clearTimeout(timerId);
+    }, []);
     const now = useWorldStateNow();
 
     const { masteryRank, accountId, importedAt, completedPrereqs, goals, activePageSet } = useTrackerStore(
@@ -146,9 +154,11 @@ export default function Dashboard() {
 
     return (
         <div className="mx-auto max-w-[1720px] space-y-4 pb-6">
-            <Suspense fallback={null}>
-                <LazyDashboardDataHydrator onData={setHydratedData} />
-            </Suspense>
+            {shouldHydrateLower ? (
+                <Suspense fallback={null}>
+                    <LazyDashboardDataHydrator onData={setHydratedData} />
+                </Suspense>
+            ) : null}
             <LiveOriginStrip data={activeData} />
             <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
                 <MissionFocus data={activeData} />
