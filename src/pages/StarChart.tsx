@@ -136,11 +136,8 @@ export default function StarChart() {
         // Hide empty non-All tabs (after exclusivity), but keep All even if empty (debug).
         const finalTabs = exclusive.filter((t) => t.kind === "all" || t.items.length > 0 || t.dropSources.length > 0);
 
-        // UI-only rule:
-        // - Mission Rewards: collapse relic quality variants and drop generic era rows ("Lith", "Lith Relic", etc.)
-        // - All: apply the SAME display normalization so you don't see "Lith" there either.
         return finalTabs.map((t) => (
-            t.kind === "mission_rewards"
+            t.kind === "mission_rewards" || t.kind === "all"
                 ? { ...t, items: normalizeMissionRewardItemsForDisplay(t.items) }
                 : t
         ));
@@ -334,7 +331,7 @@ export default function StarChart() {
                 {viewMode === "list" ? (
                     <StarChartListView steelPathMode={steelPathMode} mapMode={visibleMapMode} />
                 ) : visibleMapMode === "proxima" ? (
-                    <StarChartProximaView onBack={() => setMainMapMode("normal")} />
+                    <StarChartProximaView onBack={() => setMainMapMode("normal")} dropMetaLookup={dropMetaLookup} />
                 ) : visibleMapMode === "duviri" && canViewDuviri ? (
                     <StarChartDuviriView onBack={() => setMainMapMode("normal")} isUnlocked={canViewDuviri} />
                 ) : visibleMapMode === "tau" && canViewTau ? (
@@ -344,6 +341,7 @@ export default function StarChart() {
                         isUnlocked={canViewTau}
                         pendingNodeId={pendingTauNodeId}
                         onPendingNodeHandled={() => setPendingTauNodeId(null)}
+                        dropMetaLookup={dropMetaLookup}
                     />
                 ) : (
                     <StarChartMap isInModal={false} {...sharedMapProps} />
@@ -375,7 +373,13 @@ export default function StarChart() {
                                     disabled={gated}
                                     aria-pressed={modalMapMode === mode}
                                     title={gated ? `${label} is locked` : `Show ${label} map`}
-                                    className={["min-h-8 rounded-md px-2 text-[11px] font-semibold", modalMapMode === mode ? "bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]" : "text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)]", gated ? "cursor-not-allowed opacity-40" : ""].join(" ")}
+                                    className={[
+                                        "min-h-10 rounded-md px-2.5 text-[11px] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
+                                        modalMapMode === mode
+                                            ? "bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                                            : "text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)]",
+                                        gated ? "cursor-not-allowed opacity-40" : "",
+                                    ].join(" ")}
                                     onClick={() => setModalMapMode(mode)}
                                 >
                                     {label}
@@ -386,11 +390,11 @@ export default function StarChart() {
                 )}
             >
                 {modalMapMode === "proxima" ? (
-                    <StarChartProximaView isInModal onBack={() => setModalMapMode("normal")} />
+                    <StarChartProximaView isInModal onBack={() => setModalMapMode("normal")} dropMetaLookup={dropMetaLookup} />
                 ) : modalMapMode === "duviri" && canViewDuviri ? (
                     <StarChartDuviriView isInModal isUnlocked={canViewDuviri} onBack={() => setModalMapMode("normal")} />
                 ) : modalMapMode === "tau" && canViewTau ? (
-                    <StarChartTauView isInModal onBack={() => setModalMapMode("normal")} steelPathMode={steelPathMode} isUnlocked={canViewTau} pendingNodeId={null} onPendingNodeHandled={() => {}} />
+                    <StarChartTauView isInModal onBack={() => setModalMapMode("normal")} steelPathMode={steelPathMode} isUnlocked={canViewTau} pendingNodeId={null} onPendingNodeHandled={() => {}} dropMetaLookup={dropMetaLookup} />
                 ) : (
                     <StarChartMap isInModal {...sharedMapProps} setMainMapMode={setModalMapMode} />
                 )}

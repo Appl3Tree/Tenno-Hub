@@ -133,6 +133,7 @@ type GoalLike = {
     catalogId: string;
     qty: number;
     isActive: boolean;
+    priority?: number;
 };
 
 function safeInt(v: unknown, fallback: number): number {
@@ -186,6 +187,7 @@ export function buildRequirementsSnapshot(args: {
                 catalogId: String(goal.catalogId),
                 qty: goal.qty,
                 isActive: goal.isActive,
+                ...(typeof goal.priority === "number" ? { priority: goal.priority } : {}),
             })),
         inventory,
         syndicates: Object.fromEntries((args.syndicates ?? []).map(s => [s.id, s])),

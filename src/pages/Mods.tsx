@@ -35,6 +35,7 @@ import {
   CollectionScrollSurface,
   type CollectionActiveFilter,
 } from "../components/collection/CollectionLedgerShell";
+import { BufferedSearchInput } from "../components/collection/BufferedSearchInput";
 import { useCollectionVirtualWindow } from "../components/collection/useCollectionVirtualWindow";
 import { CatalogThumb } from "../components/media/CatalogThumb";
 import ModRankInventoryEditor from "../components/ModRankInventoryEditor";
@@ -873,6 +874,14 @@ const ALL_MODS_SUPPLEMENT: ModEntry[] = (ALL_RAW as RawSupplementEntry[])
   }));
 
 const MOD_ENTRIES: ModEntry[] = [...MOD_ENTRIES_BASE, ...ALL_MODS_SUPPLEMENT];
+const MOD_SEARCH_BLOB_BY_PATH = new Map<string, string>();
+function getModSearchBlob(entry: ModEntry): string {
+  const cached = MOD_SEARCH_BLOB_BY_PATH.get(entry.path);
+  if (cached !== undefined) return cached;
+  const blob = `${normalize(entry.name)} | ${normalize(getDisplayModName(entry))}`;
+  MOD_SEARCH_BLOB_BY_PATH.set(entry.path, blob);
+  return blob;
+}
 
 const MOD_NAME_COLLATOR = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
 
@@ -1039,12 +1048,12 @@ function CatalogControlBand({
   return (
     <WorkspaceCommandBar className="rounded-none border-0 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] shadow-none">
       <div className="flex flex-wrap items-center gap-2">
-        <input
+        <BufferedSearchInput
           type="search"
           aria-label="Search mod catalog"
           className="min-h-10 min-w-[180px] flex-1 rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--wf-focus-ring)]"
           value={query}
-          onChange={(event) => onQueryChange(event.target.value)}
+          onValueChange={onQueryChange}
           placeholder={queryPlaceholder}
         />
         <select
@@ -1202,20 +1211,19 @@ function ModsPage() {
     const q = normalize(query.trim());
     if (modGroup === "rivens") return [];
 
-    const isDefaultUnfilteredAll =
+    const hasNoTaxonomyFilters =
       modGroup === "all" &&
-      !q &&
-      ownershipFilter === "all" &&
       includedModSubtypes.length === 0 &&
       excludedModSubtypes.length === 0 &&
       includedModFlags.length === 0 &&
       excludedModFlags.length === 0;
+    const isDefaultUnfilteredAll = hasNoTaxonomyFilters && !q && ownershipFilter === "all";
 
     if (isDefaultUnfilteredAll && sortKey === "az") {
       return getDefaultSortedMods();
     }
 
-    let list = isDefaultUnfilteredAll
+    let list = hasNoTaxonomyFilters
       ? [...getDefaultSortedMods()]
       : MOD_ENTRIES.filter((entry) => {
       const taxonomy = getModTaxonomy(entry);
@@ -1267,22 +1275,21 @@ function ModsPage() {
 
     if (!isDefaultUnfilteredAll) {
       if (q) {
-        list = list.filter((entry) => {
-          const displayName = getDisplayModName(entry);
-          return normalize(entry.name).includes(q) || normalize(displayName).includes(q);
-        });
+        list = list.filter((entry) => getModSearchBlob(entry).includes(q));
       }
 
       if (ownershipFilter !== "all") {
         list = list.filter((entry) => matchesOwnershipFilter(counts[modKey(entry.path)] ?? 0, ownershipFilter));
       }
-      list = dedupeBrowseMods(list);
+      if (!hasNoTaxonomyFilters) {
+        list = dedupeBrowseMods(list);
 
-      const deduped = new Map<string, ModEntry>();
-      for (const entry of list) {
-        if (!deduped.has(entry.path)) deduped.set(entry.path, entry);
+        const deduped = new Map<string, ModEntry>();
+        for (const entry of list) {
+          if (!deduped.has(entry.path)) deduped.set(entry.path, entry);
+        }
+        list = [...deduped.values()];
       }
-      list = [...deduped.values()];
     }
 
     const compareNames = compareModNames;
@@ -1382,8 +1389,8 @@ function ModsPage() {
       `${modGroup}|${query}|${sortKey}|${ownershipFilter}|${JSON.stringify(modSubtypeFilters)}|${JSON.stringify(modSpecialFlagFilters)}|${JSON.stringify(modPolarityFilters)}|${JSON.stringify(parazonFilters)}`,
     [modGroup, modPolarityFilters, modSpecialFlagFilters, modSubtypeFilters, ownershipFilter, parazonFilters, query, sortKey],
   );
-  const [mobilePagination, setMobilePagination] = useState<{ key: string; count: number }>({ key: "", count: 60 });
-  const mobileVisibleCount = mobilePagination.key === mobileFilterKey ? mobilePagination.count : 60;
+  const [mobilePagination, setMobilePagination] = useState<{ key: string; count: number }>({ key: "", count: 20 });
+  const mobileVisibleCount = mobilePagination.key === mobileFilterKey ? mobilePagination.count : 20;
   const modBrowseGridClasses = "grid-cols-[minmax(0,1.7fr)_minmax(0,0.85fr)_92px_minmax(0,0.95fr)_68px] xl:grid-cols-[minmax(0,1.7fr)_88px_minmax(0,0.85fr)_84px_92px_minmax(0,0.95fr)_68px]";
   const toggleModSort = (ascending: ModSortKey, descending: ModSortKey, initial: "ascending" | "descending" = "ascending") => {
     setSortKey((current) => {
@@ -1889,7 +1896,7 @@ function ModsPage() {
                           onClick={() =>
                             setMobilePagination((current) => ({
                               key: mobileFilterKey,
-                              count: (current.key === mobileFilterKey ? current.count : 60) + 60,
+                              count: (current.key === mobileFilterKey ? current.count : 20) + 40,
                             }))
                           }
                           className="min-h-11 w-full text-xs"

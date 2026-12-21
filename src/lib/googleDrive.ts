@@ -172,6 +172,22 @@ function getStoredFileId(): string | null {
     return localStorage.getItem(FILE_ID_KEY);
 }
 
+export function sanitizeGoogleDriveLink(raw: string | null | undefined): string | null {
+    if (typeof raw !== "string" || !raw.trim()) return null;
+    try {
+        const parsed = new URL(raw);
+        if (
+            parsed.protocol !== "https:" ||
+            (parsed.hostname !== "drive.google.com" && parsed.hostname !== "docs.google.com")
+        ) {
+            return null;
+        }
+        return parsed.toString();
+    } catch {
+        return null;
+    }
+}
+
 async function findFile(token: string): Promise<string | null> {
     const q = encodeURIComponent(`name='${GDRIVE_FILE_NAME}' and not trashed`);
     const r = await fetch(`${DRIVE_API}/files?q=${q}&spaces=drive&fields=files(id)`, {
@@ -207,15 +223,17 @@ export async function saveToGoogleDrive(json: string): Promise<SaveResult> {
     if (fileId) {
         // Try to update existing file
         const r = await fetch(
-            `${DRIVE_UPLOAD_API}/files/${fileId}?uploadType=multipart&fields=id,modifiedTime,webViewLink`,
+            `${DRIVE_UPLOAD_API}/files/${encodeURIComponent(fileId)}?uploadType=multipart&fields=id,modifiedTime,webViewLink`,
             { method: "PATCH", headers: { Authorization: `Bearer ${token}` }, body: makeMultipart(json) },
         );
         if (r.ok) {
             const d = await r.json() as DriveFileResult;
             localStorage.setItem(FILE_ID_KEY, d.id);
             localStorage.setItem(LAST_SYNC_KEY, d.modifiedTime);
-            if (d.webViewLink) localStorage.setItem(LAST_LINK_KEY, d.webViewLink);
-            return d;
+            const safeLink = sanitizeGoogleDriveLink(d.webViewLink);
+            if (safeLink) localStorage.setItem(LAST_LINK_KEY, safeLink);
+            else localStorage.removeItem(LAST_LINK_KEY);
+            return { ...d, webViewLink: safeLink ?? undefined };
         }
         // File was deleted on Drive — fall through to create
         localStorage.removeItem(FILE_ID_KEY);
@@ -234,8 +252,10 @@ export async function saveToGoogleDrive(json: string): Promise<SaveResult> {
     const d = await r.json() as DriveFileResult;
     localStorage.setItem(FILE_ID_KEY, d.id);
     localStorage.setItem(LAST_SYNC_KEY, d.modifiedTime);
-    if (d.webViewLink) localStorage.setItem(LAST_LINK_KEY, d.webViewLink);
-    return d;
+    const safeLink = sanitizeGoogleDriveLink(d.webViewLink);
+    if (safeLink) localStorage.setItem(LAST_LINK_KEY, safeLink);
+    else localStorage.removeItem(LAST_LINK_KEY);
+    return { ...d, webViewLink: safeLink ?? undefined };
 }
 
 /** Download the progress pack JSON from Google Drive. */
@@ -245,7 +265,7 @@ export async function restoreFromGoogleDrive(): Promise<string> {
     if (!fileId) throw new Error("No backup file found in your Google Drive.");
     localStorage.setItem(FILE_ID_KEY, fileId);
 
-    const r = await fetch(`${DRIVE_API}/files/${fileId}?alt=media`, {
+    const r = await fetch(`${DRIVE_API}/files/${encodeURIComponent(fileId)}?alt=media`, {
         headers: { Authorization: `Bearer ${token}` },
     });
     if (!r.ok) {
@@ -261,7 +281,7 @@ export function getLastSyncTime(): string | null {
 }
 
 export function getLastSyncLink(): string | null {
-    return localStorage.getItem(LAST_LINK_KEY);
+    return sanitizeGoogleDriveLink(localStorage.getItem(LAST_LINK_KEY));
 }
 
 export function getDriveBackupFileName(): string {

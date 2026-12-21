@@ -1,14 +1,21 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useTrackerStore } from "../store/store";
 import type { StatisticRow } from "../domain/account/profileObservations";
-import { FOCUS_SCHOOLS } from "../domain/account/profileObservations";
+import { FOCUS_SCHOOLS, normalizeProfileStanding } from "../domain/account/profileObservations";
+import {
+    decodeEquipmentFeatures,
+    type EquippedHeavyObservation,
+    type EquippedObservation,
+} from "../domain/account/equippedObservations";
 import {
     formatAccountStatisticName,
     formatDeathMarkLabel,
     formatEquipmentPathName,
+    formatFocusLensDetails,
     formatNightwaveSeasonName,
     formatPlatformName,
     formatTitleTypeLabel,
+    isInternalWeaponTriggerPath,
 } from "../domain/account/accountProfileFormatters";
 import { getCodexScanProgress, getCodexScanRequirement } from "../domain/account/codexRequirements";
 import {
@@ -17,19 +24,19 @@ import {
     WorkspaceEmptyState,
     WorkspaceHero,
     WorkspacePanel,
-    WorkspacePillButton,
     WorkspaceSection,
     WorkspaceStat,
 } from "../components/workspace/WorkspaceChrome";
-import DailyAllowanceSummary from "../components/account/DailyAllowanceSummary";
 import { getDailyAllowanceProgress } from "../domain/account/dailyAllowances";
-import { normalizeProfileStanding } from "../domain/account/profileObservations";
 import { spendableStandingRange } from "../domain/account/standingReconciliation";
+import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
 import { PR } from "../domain/ids/prereqIds";
 import { SY, getSyndicateDisplayName } from "../domain/ids/syndicateIds";
 import { getNightwaveProgress } from "../domain/account/nightwaveProgress";
 import { fetchWorldState } from "../lib/worldStateCache";
 import { useWorldStateData } from "../lib/useWorldStateData";
+import { useFarmingPlannerPreferences } from "../lib/farmingPlannerPreferences";
+import { useIsMobileViewport } from "../lib/useIsMobileViewport";
 import { computeProfileImportDiff, formatSyncAge, type ProfileImportDiff } from "../utils/profileImportDiff";
 
 type Section = "progress" | "totals" | "equipment" | "enemies" | "scans" | "abilities" | "missions" | "pvp" | "races";
@@ -89,9 +96,56 @@ function formatStatCellValue(field: string, value: number, rowType?: string): st
         : value.toLocaleString(undefined, { maximumFractionDigits: 2 });
 }
 
+const IMPORTED_WEAPON_HANDOFF_STORAGE_KEY = "tenno_imported_weapon_handoff_v1";
+const HIDDEN_PRIMARY_TOTAL_KEYS: Record<string, true> = {
+    PvpGamesPendingMask: true,
+    PvpPveGamesPendingMask: true,
+};
+const HELMINTH_CYST_MATURE_MS = 7 * 24 * 60 * 60 * 1000;
+
 function statisticName(type: string, section: Section): string {
     return formatAccountStatisticName(type, section);
 }
+
+function hasNonZeroImportDiff(diff: ProfileImportDiff): boolean {
+    const mrChanged =
+        diff.masteryRankBefore !== null &&
+        diff.masteryRankAfter !== null &&
+        diff.masteryRankAfter !== diff.masteryRankBefore;
+    return (
+        mrChanged ||
+        diff.newlyMasteredCount > 0 ||
+        diff.newModsCount > 0 ||
+        diff.newOwnedItemsCount > 0 ||
+        diff.newArcanesCount > 0 ||
+        diff.creditsDelta !== 0 ||
+        diff.platinumDelta !== 0
+    );
+}
+
+function formatAccountAge(createdAtIso: string, now = new Date()): string {
+    const createdMs = Date.parse(createdAtIso);
+    if (!Number.isFinite(createdMs)) return "Unknown";
+    const diffDays = Math.max(0, Math.floor((now.getTime() - createdMs) / 86_400_000));
+    const years = Math.floor(diffDays / 365);
+    const months = Math.floor((diffDays % 365) / 30);
+    if (years > 0) return months > 0 ? `${years}y ${months}m` : `${years}y`;
+    if (months > 0) return `${months}m`;
+    return `${diffDays}d`;
+}
+
+function formatHelminthCystStatus(infestationDateIso: string, now = new Date()): { label: string; mature: boolean } | null {
+    const infectedMs = Date.parse(infestationDateIso);
+    if (!Number.isFinite(infectedMs)) return null;
+    const elapsed = Math.max(0, now.getTime() - infectedMs);
+    if (elapsed >= HELMINTH_CYST_MATURE_MS) {
+        return { label: "Helminth Cyst · Mature", mature: true };
+    }
+    const daysLeft = Math.max(1, Math.ceil((HELMINTH_CYST_MATURE_MS - elapsed) / 86_400_000));
+    return { label: `Helminth Cyst · Maturing (${daysLeft}d left)`, mature: false };
+}
+
+type PresetCardRow = EquippedObservation | EquippedHeavyObservation;
 
 export default function AccountProfile() {
     const setActivePage = useTrackerStore(s => s.setActivePage);
@@ -103,7 +157,8 @@ export default function AccountProfile() {
     const clanTier = useTrackerStore(s => s.state.player.clanTier);
     const clanClass = useTrackerStore(s => s.state.player.clanClass);
     const clanXp = useTrackerStore(s => s.state.player.clanXp);
-    const tauUnlocked = useTrackerStore(s => s.state.prereqs.completed[PR.TAU_QUEST] === true);
+    const { spoilerProtection } = useFarmingPlannerPreferences();
+    const isMobileViewport = useIsMobileViewport();
     const world = useWorldStateData();
     useEffect(() => { void fetchWorldState().catch(() => {}); }, []);
     const nightwave = getNightwaveProgress(snapshot?.affiliations, world?.nightwave);
@@ -111,23 +166,84 @@ export default function AccountProfile() {
     const [query, setQuery] = useState("");
     const [sort, setSort] = useState("");
     const [limit, setLimit] = useState(50);
-    const previousStateRef = useRef(accountState);
+    const [showInternalTriggers, setShowInternalTriggers] = useState(false);
     const [importDiff, setImportDiff] = useState<ProfileImportDiff | null>(null);
+    const tabRefs = useRef<Partial<Record<Section, HTMLButtonElement | null>>>({});
 
     useEffect(() => {
-        const previous = previousStateRef.current;
-        if (previous !== accountState && previous.meta.updatedAtIso !== accountState.meta.updatedAtIso) {
-            setImportDiff(computeProfileImportDiff(previous, accountState));
-        }
-        previousStateRef.current = accountState;
-    }, [accountState]);
+        return useTrackerStore.subscribe((next, prev) => {
+            const nextImportedAt = next.state.accountObservations?.importedAt;
+            const prevImportedAt = prev.state.accountObservations?.importedAt;
+            if (nextImportedAt && nextImportedAt !== prevImportedAt) {
+                const diff = computeProfileImportDiff(prev.state, next.state);
+                setImportDiff(hasNonZeroImportDiff(diff) ? diff : null);
+            }
+        });
+    }, []);
+
+    const derivedCompleted = useMemo(
+        () =>
+            deriveCompletedMap(
+                accountState.prereqs.completed,
+                accountState.syndicates,
+                accountState.player.masteryRank,
+                accountState.missions.nodeCompleted ?? {},
+                accountState.intrinsics?.railjack ?? {},
+                accountState.inventory.counts,
+                snapshot,
+                accountState.missions.steelPathNodeCompleted ?? {},
+                accountState.intrinsics?.duviri ?? {},
+                accountState.mastery.mastered,
+            ),
+        [
+            accountState.prereqs.completed,
+            accountState.syndicates,
+            accountState.player.masteryRank,
+            accountState.missions.nodeCompleted,
+            accountState.intrinsics?.railjack,
+            accountState.inventory.counts,
+            snapshot,
+            accountState.missions.steelPathNodeCompleted,
+            accountState.intrinsics?.duviri,
+            accountState.mastery.mastered,
+        ],
+    );
+
+    const hasTauAffiliationInSnapshot = useMemo(
+        () =>
+            (snapshot?.affiliations ?? []).some(
+                a =>
+                    a.syndicateId === SY.FORNAX_ALLIANCE ||
+                    a.syndicateId === SY.CLEAVING_GLAIVE ||
+                    a.tag === "TauFornaxSyndicate" ||
+                    a.tag === "HighMoonSyndicate",
+            ),
+        [snapshot],
+    );
+
+    const tauVisible =
+        !spoilerProtection ||
+        derivedCompleted[PR.TAU_QUEST] === true ||
+        hasTauAffiliationInSnapshot;
+
+    const internalTriggerCount = useMemo(() => {
+        const equipmentRows = snapshot?.statistics?.equipment;
+        if (!equipmentRows) return 0;
+        return equipmentRows.filter(r => isInternalWeaponTriggerPath(r.type)).length;
+    }, [snapshot]);
 
     const rows = useMemo((): StatisticRow[] => {
         if (!snapshot?.statistics || section === "progress") return [];
-        if (section === "totals") return Object.entries(snapshot.statistics.totals)
-            .map(([type, value]) => ({ type, values: { value } }));
+        if (section === "totals") {
+            return Object.entries(snapshot.statistics.totals)
+                .filter(([type]) => HIDDEN_PRIMARY_TOTAL_KEYS[type] !== true)
+                .map(([type, value]) => ({ type, values: { value } }));
+        }
+        if (section === "equipment" && !showInternalTriggers) {
+            return snapshot.statistics.equipment.filter(r => !isInternalWeaponTriggerPath(r.type));
+        }
         return snapshot.statistics[section];
-    }, [snapshot, section]);
+    }, [snapshot, section, showInternalTriggers]);
 
     const fields = useMemo(() => [...new Set(rows.flatMap(r => Object.keys(r.values)))].sort(), [rows]);
 
@@ -138,14 +254,14 @@ export default function AccountProfile() {
     [rows, query, sort, section]);
 
     const visibleAffiliations = useMemo(() =>
-        (snapshot?.affiliations ?? []).filter(a => tauUnlocked ||
+        (snapshot?.affiliations ?? []).filter(a => tauVisible ||
             (a.syndicateId !== SY.FORNAX_ALLIANCE && a.syndicateId !== SY.CLEAVING_GLAIVE)),
-    [snapshot?.affiliations, tauUnlocked]);
+    [snapshot, tauVisible]);
 
     const dailyAllowanceRows = useMemo(
         () => getDailyAllowanceProgress(snapshot, rank).filter(row =>
-            tauUnlocked || !["DailyAffiliationGlaive", "DailyAffiliationTaufornax"].includes(row.key)),
-        [snapshot, rank, tauUnlocked]
+            tauVisible || !["DailyAffiliationGlaive", "DailyAffiliationTaufornax"].includes(row.key)),
+        [snapshot, rank, tauVisible]
     );
     const mappedAllowanceKeys = useMemo(
         () => new Set(dailyAllowanceRows.map(r => r.key)),
@@ -154,9 +270,15 @@ export default function AccountProfile() {
     const unmappedAllowances = useMemo(
         () => Object.entries(snapshot?.dailyAllowances ?? {}).filter(([key]) =>
             !mappedAllowanceKeys.has(key) &&
-            (tauUnlocked || !["DailyAffiliationGlaive", "DailyAffiliationTaufornax"].includes(key))),
-        [snapshot?.dailyAllowances, mappedAllowanceKeys, tauUnlocked]
+            (tauVisible || !["DailyAffiliationGlaive", "DailyAffiliationTaufornax"].includes(key))),
+        [snapshot, mappedAllowanceKeys, tauVisible]
     );
+
+    const presetEquipmentRows = useMemo((): PresetCardRow[] => {
+        const equippedList = snapshot?.equipped ?? [];
+        const heavyItem = snapshot?.heavyEquipped;
+        return heavyItem ? [...equippedList, heavyItem] : [...equippedList];
+    }, [snapshot]);
 
     const activeFocusLabel = snapshot?.focusSchool
         ? (FOCUS_SCHOOLS[snapshot.focusSchool] ?? snapshot.focusSchool)
@@ -168,11 +290,68 @@ export default function AccountProfile() {
     if (clanXp !== undefined) clanHintParts.push(`${clanXp.toLocaleString()} XP`);
     const clanHint = clanHintParts.length > 0 ? clanHintParts.join(" · ") : (resolvedClanName ? "Imported clan" : "No clan recorded");
 
+    const honoriaTitle = snapshot?.metadata?.titleType
+        ? formatTitleTypeLabel(snapshot.metadata.titleType)
+        : null;
+    const accountAgeText = snapshot?.metadata?.createdAt
+        ? formatAccountAge(snapshot.metadata.createdAt)
+        : null;
+
     const alignmentLabel = snapshot?.metadata && (snapshot.metadata.unlockedAlignment || snapshot.metadata.alignmentValue !== undefined || snapshot.metadata.wisdom !== undefined)
         ? (snapshot.metadata.alignmentValue !== undefined
             ? (Math.abs(snapshot.metadata.alignmentValue) < 0.05 ? "Neutral" : snapshot.metadata.alignmentValue > 0 ? "Sun" : "Moon")
             : (snapshot.metadata.unlockedAlignment ? "Unlocked" : "Unknown"))
         : null;
+
+    const alignmentDialPct = useMemo(() => {
+        const val = snapshot?.metadata?.alignmentValue;
+        if (val === undefined) return 50;
+        const wisdom = snapshot?.metadata?.wisdom;
+        const ratio = wisdom && wisdom > 0
+            ? Math.max(-1, Math.min(1, val / wisdom))
+            : Math.max(-1, Math.min(1, val));
+        return Math.round((ratio + 1) * 50);
+    }, [snapshot]);
+
+    function selectSection(next: Section) {
+        setSection(next);
+        setSort("");
+        setQuery("");
+        setLimit(50);
+    }
+
+    function handleTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+        let nextIndex: number | null = null;
+        if (event.key === "ArrowRight") nextIndex = (index + 1) % sections.length;
+        else if (event.key === "ArrowLeft") nextIndex = (index - 1 + sections.length) % sections.length;
+        else if (event.key === "Home") nextIndex = 0;
+        else if (event.key === "End") nextIndex = sections.length - 1;
+        if (nextIndex === null) return;
+        event.preventDefault();
+        const target = sections[nextIndex]!;
+        selectSection(target);
+        tabRefs.current[target]?.focus();
+    }
+
+    function handleOpenInBuildPlanner(row: PresetCardRow) {
+        if (row.slot !== "primary" && row.slot !== "secondary" && row.slot !== "melee") return;
+        try {
+            if (typeof sessionStorage !== "undefined") {
+                sessionStorage.setItem(
+                    IMPORTED_WEAPON_HANDOFF_STORAGE_KEY,
+                    JSON.stringify({
+                        weaponPath: row.itemType,
+                        slotPolarities: row.slotPolarities ?? [],
+                        polarized: row.polarized ?? 0,
+                        features: row.features,
+                    }),
+                );
+            }
+        } catch {
+            // Storage may be unavailable in restricted contexts; continue navigation.
+        }
+        setActivePage("build_planner");
+    }
 
     return (
         <div className="flex flex-col gap-4">
@@ -190,7 +369,7 @@ export default function AccountProfile() {
                         <WorkspaceStat
                             label="Mastery Rank"
                             value={rank !== null ? `MR ${rank}` : "—"}
-                            hint={displayName || "Imported Tenno"}
+                            hint={[displayName || "Imported Tenno", honoriaTitle ? `Honoria: ${honoriaTitle}` : ""].filter(Boolean).join(" · ")}
                         />
                         <WorkspaceStat
                             label="Active Focus School"
@@ -203,6 +382,13 @@ export default function AccountProfile() {
                             label="Clan"
                             value={resolvedClanName || "No clan"}
                             hint={clanHint}
+                        />
+                        <WorkspaceStat
+                            label="Account Age"
+                            value={accountAgeText ?? "—"}
+                            hint={snapshot?.metadata?.createdAt
+                                ? `Created ${new Date(snapshot.metadata.createdAt).toLocaleDateString()}`
+                                : "Creation date not recorded"}
                         />
                         <WorkspaceStat
                             label="Last Sync"
@@ -222,7 +408,11 @@ export default function AccountProfile() {
                         +{importDiff.newlyMasteredCount} mastered · +{importDiff.newModsCount} mods · +{importDiff.newOwnedItemsCount} items
                         {importDiff.newArcanesCount ? ` · +${importDiff.newArcanesCount} arcanes` : ""}
                     </span>
-                    <button type="button" className="text-xs underline underline-offset-2" onClick={() => setImportDiff(null)}>
+                    <button
+                        type="button"
+                        className="min-h-11 rounded-lg px-2 text-xs underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)] sm:min-h-8"
+                        onClick={() => setImportDiff(null)}
+                    >
                         Dismiss
                     </button>
                 </div>
@@ -239,10 +429,15 @@ export default function AccountProfile() {
                 </WorkspacePanel>
             ) : (
                 <>
-                    {/* Operator / Alignment / Death Marks & Snapshot metadata */}
+                    {/* Profile Overview: Honoria, Operator, Alignment Dial, Account Age & Death Marks */}
                     <WorkspacePanel className="p-4">
                         <div className="flex flex-wrap items-center justify-between gap-3">
                             <div className="flex flex-wrap items-center gap-2">
+                                {honoriaTitle && (
+                                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[color:var(--wf-accent-gold)]/50 bg-[color:var(--wf-warning-soft)] px-3 py-1 text-xs font-semibold text-[color:var(--wf-text-strong)]">
+                                        Honoria · {honoriaTitle}
+                                    </span>
+                                )}
                                 {snapshot.metadata?.unlockedOperator !== undefined && (
                                     <span
                                         className={[
@@ -253,12 +448,6 @@ export default function AccountProfile() {
                                         ].join(" ")}
                                     >
                                         Operator / Drifter · {snapshot.metadata.unlockedOperator ? "Unlocked" : "Locked"}
-                                    </span>
-                                )}
-                                {alignmentLabel !== null && (
-                                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 py-1 text-xs font-medium text-[color:var(--wf-accent-text)]">
-                                        Alignment · {alignmentLabel}
-                                        {snapshot.metadata?.wisdom !== undefined && ` · Wisdom ${snapshot.metadata.wisdom.toLocaleString()}`}
                                     </span>
                                 )}
                                 {(snapshot.metadata?.deathMarks || snapshot.metadata?.deathSquadable !== undefined) && (
@@ -295,6 +484,7 @@ export default function AccountProfile() {
                                 {snapshot.metadata?.createdAt && (
                                     <span className="inline-flex items-center rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-1 text-xs text-[color:var(--wf-text-muted)]">
                                         Created {new Date(snapshot.metadata.createdAt).toLocaleDateString()}
+                                        {accountAgeText ? ` · ${accountAgeText} old` : ""}
                                     </span>
                                 )}
                             </div>
@@ -303,8 +493,42 @@ export default function AccountProfile() {
                             </span>
                         </div>
 
+                        {alignmentLabel !== null && (
+                            <div
+                                className="mt-3 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3.5 py-2.5"
+                                role="group"
+                                aria-label={`Alignment dial: ${alignmentLabel}${snapshot.metadata?.wisdom !== undefined ? `, ${snapshot.metadata.wisdom} Wisdom choices` : ""}`}
+                            >
+                                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                                    <span className="font-semibold text-[color:var(--wf-text-strong)]">
+                                        Alignment · {alignmentLabel}
+                                    </span>
+                                    <span className="text-[color:var(--wf-text-muted)] tabular-nums">
+                                        {snapshot.metadata?.wisdom !== undefined
+                                            ? `${snapshot.metadata.wisdom.toLocaleString()} Wisdom choices`
+                                            : "Quest alignment unlocked"}
+                                    </span>
+                                </div>
+                                <div className="mt-2 flex items-center gap-2.5 text-[11px] font-medium text-[color:var(--wf-text-dim)]">
+                                    <span>Moon</span>
+                                    <div className="relative h-2.5 flex-1 rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-strong)]">
+                                        <div
+                                            aria-hidden="true"
+                                            className="absolute top-0 bottom-0 left-1/2 w-px bg-[color:var(--wf-border-accent)]"
+                                        />
+                                        <div
+                                            aria-hidden="true"
+                                            className="absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[color:var(--wf-surface-1)] bg-[color:var(--wf-accent-primary)]"
+                                            style={{ left: `${alignmentDialPct}%` }}
+                                        />
+                                    </div>
+                                    <span>Sun</span>
+                                </div>
+                            </div>
+                        )}
+
                         <details className="mt-3 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm">
-                            <summary className="cursor-pointer font-medium text-[color:var(--wf-text-strong)]">
+                            <summary className="cursor-pointer rounded-lg font-medium text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">
                                 Snapshot Troubleshooting Details
                             </summary>
                             <div className="mt-2 space-y-1 text-xs text-[color:var(--wf-text-muted)]">
@@ -317,7 +541,11 @@ export default function AccountProfile() {
                                 {snapshot.metadata?.platformNames && (
                                     <div>Platform names: {[...new Set(snapshot.metadata.platformNames.map(formatPlatformName))].join(", ") || "None"}</div>
                                 )}
-                                {snapshot.metadata?.titleType && <div>Equipped title: {formatTitleTypeLabel(snapshot.metadata.titleType)}</div>}
+                                {honoriaTitle && <div>Equipped Honoria title: {honoriaTitle}</div>}
+                                {snapshot.metadata?.presetName && <div>Active preset name: {snapshot.metadata.presetName}</div>}
+                                {snapshot.metadata?.xpCacheExpiryDate && (
+                                    <div>XP cache expiry: {new Date(snapshot.metadata.xpCacheExpiryDate).toLocaleString()}</div>
+                                )}
                                 {snapshot.metadata?.deathMarks && (
                                     <div>Assassin Marks: {snapshot.metadata.deathMarks.map(formatDeathMarkLabel).join(", ") || "None"}</div>
                                 )}
@@ -330,6 +558,16 @@ export default function AccountProfile() {
                                 {snapshot.metadata?.statisticsGuildName && !clanName && (
                                     <div>Clan: {snapshot.metadata.statisticsGuildName}</div>
                                 )}
+                                {snapshot.statistics?.totals.PvpGamesPendingMask !== undefined && (
+                                    <div className="tabular-nums">
+                                        Conclave pending mask: {snapshot.statistics.totals.PvpGamesPendingMask}
+                                    </div>
+                                )}
+                                {snapshot.statistics?.totals.PvpPveGamesPendingMask !== undefined && (
+                                    <div className="tabular-nums">
+                                        Faceoff pending mask: {snapshot.statistics.totals.PvpPveGamesPendingMask}
+                                    </div>
+                                )}
                                 {snapshot.provenance ? <div>Imported source metadata available for troubleshooting.</div> : null}
                             </div>
                         </details>
@@ -338,17 +576,41 @@ export default function AccountProfile() {
                     {/* Section selector */}
                     <WorkspaceCommandBar>
                         <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Account profile sections">
-                            {sections.map(s => (
-                                <WorkspacePillButton
-                                    key={s}
-                                    label={SECTION_LABELS[s]}
-                                    active={s === section}
-                                    onClick={() => { setSection(s); setSort(""); setQuery(""); setLimit(50); }}
-                                />
-                            ))}
+                            {sections.map((s, idx) => {
+                                const isActive = s === section;
+                                return (
+                                    <button
+                                        key={s}
+                                        ref={el => { tabRefs.current[s] = el; }}
+                                        id={`account-tab-${s}`}
+                                        type="button"
+                                        role="tab"
+                                        aria-selected={isActive}
+                                        aria-controls="account-profile-tabpanel"
+                                        tabIndex={isActive ? 0 : -1}
+                                        onClick={() => selectSection(s)}
+                                        onKeyDown={e => handleTabKeyDown(e, idx)}
+                                        className={[
+                                            "min-h-11 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)] sm:min-h-9",
+                                            isActive
+                                                ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                                                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:bg-[color:var(--wf-surface-strong)]",
+                                        ].join(" ")}
+                                    >
+                                        {SECTION_LABELS[s]}
+                                    </button>
+                                );
+                            })}
                         </div>
                     </WorkspaceCommandBar>
 
+                    <div
+                        id="account-profile-tabpanel"
+                        role="tabpanel"
+                        aria-labelledby={`account-tab-${section}`}
+                        tabIndex={0}
+                        className="rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                    >
                     {section === "progress" ? (
                         <div className="space-y-4">
                             {/* Syndicate Standing progress-bar grid */}
@@ -452,7 +714,93 @@ export default function AccountProfile() {
                                     title="Daily Caps & Allowances"
                                     subtitle="Remaining daily standing and Focus allowances from your imported profile snapshot."
                                 >
-                                    {dailyAllowanceRows.length > 0 && <DailyAllowanceSummary embedded />}
+                                    {dailyAllowanceRows.length > 0 && (
+                                        <div>
+                                            <p className="text-xs text-[color:var(--wf-text-muted)]">
+                                                Imported {new Date(snapshot.importedAt).toLocaleString()}. Capture time is unverified. Estimates use reported values as remaining allowance.
+                                            </p>
+                                            <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                                                {dailyAllowanceRows.map(row => {
+                                                    const pct = row.cap !== null && row.earned !== null && row.cap > 0
+                                                        ? Math.min(100, Math.max(0, Math.round((row.earned / row.cap) * 100)))
+                                                        : null;
+                                                    return (
+                                                        <div
+                                                            key={row.key}
+                                                            className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-xs"
+                                                        >
+                                                            <div className="flex items-start justify-between gap-2">
+                                                                <div className="font-semibold text-[color:var(--wf-text-strong)]">{row.label}</div>
+                                                                <span
+                                                                    className={[
+                                                                        "shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-medium",
+                                                                        row.stale
+                                                                            ? "border-[color:var(--wf-warning)]/40 bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-warning)]"
+                                                                            : "border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)] text-[color:var(--wf-info)]",
+                                                                    ].join(" ")}
+                                                                >
+                                                                    {row.stale ? "Previous reset" : "Estimated reset"}
+                                                                </span>
+                                                            </div>
+
+                                                            {row.cap !== null && row.earned !== null && pct !== null ? (
+                                                                <div className="mt-2 space-y-1.5">
+                                                                    <div className="flex items-baseline justify-between gap-2 tabular-nums">
+                                                                        <span className="font-mono font-medium text-[color:var(--wf-text-strong)]">
+                                                                            {row.earned.toLocaleString()} / {row.cap.toLocaleString()}
+                                                                        </span>
+                                                                        <span className="text-[11px] text-[color:var(--wf-text-muted)]">
+                                                                            {row.remaining.toLocaleString()} left
+                                                                        </span>
+                                                                    </div>
+                                                                    <div
+                                                                        role="progressbar"
+                                                                        aria-label={`${row.label} daily cap`}
+                                                                        aria-valuenow={row.earned}
+                                                                        aria-valuemin={0}
+                                                                        aria-valuemax={row.cap}
+                                                                        className="h-2 w-full overflow-hidden rounded-full bg-[color:var(--wf-surface-strong)]"
+                                                                    >
+                                                                        <div
+                                                                            className={[
+                                                                                "h-full rounded-full transition-all",
+                                                                                row.stale
+                                                                                    ? "bg-[color:var(--wf-warning)]"
+                                                                                    : "bg-[color:var(--wf-accent-primary)]",
+                                                                            ].join(" ")}
+                                                                            style={{ width: `${pct}%` }}
+                                                                        />
+                                                                    </div>
+                                                                    <div className="text-[11px] text-[color:var(--wf-text-muted)]">
+                                                                        {pct}% of daily cap earned
+                                                                    </div>
+                                                                </div>
+                                                            ) : (
+                                                                <div className="mt-2 text-[color:var(--wf-text-muted)]">
+                                                                    {row.key === "DailyAffiliationKahl" ? (
+                                                                        <>
+                                                                            Reported value <span className="font-mono text-[color:var(--wf-text-strong)]">{row.remaining.toLocaleString()}</span> · weekly Stock (no daily MR cap)
+                                                                        </>
+                                                                    ) : (
+                                                                        <>
+                                                                            Reported value <span className="font-mono text-[color:var(--wf-text-strong)]">{row.remaining.toLocaleString()}</span> · cap unverified
+                                                                        </>
+                                                                    )}
+                                                                </div>
+                                                            )}
+
+                                                            <div className="mt-2 space-y-0.5 border-t border-[color:var(--wf-border-subtle)] pt-2 text-[11px] text-[color:var(--wf-text-dim)]">
+                                                                <div>Resets {new Date(row.resetsAt).toLocaleString()}</div>
+                                                                <div>
+                                                                    Imported {new Date(row.importedAt).toLocaleString()} · {snapshot.provenance?.[`dailyAllowances.${row.key}`]?.source ?? "source unknown"}
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    );
+                                                })}
+                                            </div>
+                                        </div>
+                                    )}
                                     {unmappedAllowances.length > 0 && (
                                         <div className={[dailyAllowanceRows.length > 0 ? "mt-3" : "", "grid gap-3 sm:grid-cols-2 lg:grid-cols-3"].filter(Boolean).join(" ")}>
                                             {unmappedAllowances.map(([key, value]) => {
@@ -533,41 +881,126 @@ export default function AccountProfile() {
                             </WorkspaceSection>
 
                             {/* Preset Equipment */}
-                            {snapshot.equipped && snapshot.equipped.length > 0 && (
+                            {presetEquipmentRows.length > 0 && (
                                 <WorkspaceSection
                                     title="Preset Equipment"
-                                    subtitle="Matched to the imported preset by item instance. These records do not change owned quantities."
+                                    subtitle={snapshot.metadata?.presetName
+                                        ? `Active Preset "${snapshot.metadata.presetName}" · Matched by item instance without altering owned quantities.`
+                                        : "Matched to the imported preset by item instance. These records do not change owned quantities."}
                                 >
                                     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                                        {snapshot.equipped.map(row => {
+                                        {presetEquipmentRows.map(row => {
                                             const name = formatEquipmentPathName(row.itemType);
+                                            const lens = row.focusLens ? formatFocusLensDetails(row.focusLens) : null;
+                                            const featureFlags = decodeEquipmentFeatures(row.features);
+                                            const cystStatus = row.slot === "suit" && row.infestationDate
+                                                ? formatHelminthCystStatus(row.infestationDate)
+                                                : null;
+                                            const isPlannerWeapon =
+                                                row.slot === "primary" || row.slot === "secondary" || row.slot === "melee";
+                                            const sortedPolarities = row.slotPolarities
+                                                ? [...row.slotPolarities].sort((a, b) => a.slot - b.slot)
+                                                : [];
                                             return (
                                                 <div
                                                     key={row.slot}
-                                                    className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"
+                                                    className="flex flex-col justify-between rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"
                                                 >
-                                                    <div className="flex items-center justify-between gap-2">
-                                                        <span className="text-[11px] font-semibold uppercase tracking-wider text-[color:var(--wf-accent-text)]">
-                                                            {row.slot}
-                                                        </span>
-                                                        {row.configurationIndex !== undefined && (
-                                                            <span className="rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-1.5 py-0.5 text-[10px] font-mono text-[color:var(--wf-text-muted)]">
-                                                                Config {["A", "B", "C"][row.configurationIndex]}
+                                                    <div>
+                                                        <div className="flex items-center justify-between gap-2">
+                                                            <span className="text-[11px] font-semibold uppercase tracking-wider text-[color:var(--wf-accent-text)]">
+                                                                {row.slot === "heavy" ? "Heavy Weapon" : row.slot}
                                                             </span>
+                                                            {row.configurationIndex !== undefined && (
+                                                                <span className="rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-1.5 py-0.5 font-mono text-[11px] text-[color:var(--wf-text-muted)]">
+                                                                    Config {["A", "B", "C"][row.configurationIndex]}
+                                                                </span>
+                                                            )}
+                                                        </div>
+                                                        <div className="mt-1 font-medium text-sm text-[color:var(--wf-text-strong)] break-words">
+                                                            {name}
+                                                        </div>
+                                                        <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-[color:var(--wf-text-muted)] tabular-nums">
+                                                            {row.xp !== undefined && <span>XP {row.xp.toLocaleString()}</span>}
+                                                            {row.polarized !== undefined && <span>Polarizations {row.polarized}</span>}
+                                                            {lens && (
+                                                                <span>
+                                                                    {lens.label}
+                                                                    {lens.conversionPct !== null ? ` (${lens.conversionPct}% Focus)` : ""}
+                                                                </span>
+                                                            )}
+                                                        </div>
+
+                                                        {(featureFlags.hasCatalystOrReactor ||
+                                                            featureFlags.hasExilusAdapter ||
+                                                            featureFlags.hasArcaneAdapter ||
+                                                            row.skillTree ||
+                                                            cystStatus) && (
+                                                            <div className="mt-2 flex flex-wrap gap-1.5">
+                                                                {featureFlags.hasCatalystOrReactor && (
+                                                                    <span className="rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-0.5 text-[11px] font-medium text-[color:var(--wf-accent-text)]">
+                                                                        {row.slot === "suit" ? "Orokin Reactor" : "Orokin Catalyst"}
+                                                                    </span>
+                                                                )}
+                                                                {featureFlags.hasExilusAdapter && (
+                                                                    <span className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-0.5 text-[11px] font-medium text-[color:var(--wf-text)]">
+                                                                        Exilus Adapter
+                                                                    </span>
+                                                                )}
+                                                                {featureFlags.hasArcaneAdapter && (
+                                                                    <span className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-0.5 text-[11px] font-medium text-[color:var(--wf-text)]">
+                                                                        Arcane Adapter
+                                                                    </span>
+                                                                )}
+                                                                {row.skillTree && (
+                                                                    <span className="rounded-full border border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)] px-2 py-0.5 text-[11px] font-medium text-[color:var(--wf-info)]">
+                                                                        Incarnon Active
+                                                                    </span>
+                                                                )}
+                                                                {cystStatus && (
+                                                                    <span
+                                                                        className={[
+                                                                            "rounded-full border px-2 py-0.5 text-[11px] font-medium",
+                                                                            cystStatus.mature
+                                                                                ? "border-[color:var(--wf-warning)]/40 bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-warning)]"
+                                                                                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text-muted)]",
+                                                                        ].join(" ")}
+                                                                    >
+                                                                        {cystStatus.label}
+                                                                    </span>
+                                                                )}
+                                                            </div>
+                                                        )}
+
+                                                        {sortedPolarities.length > 0 && (
+                                                            <div className="mt-2 flex flex-wrap gap-1" aria-label={`${name} slot polarities`}>
+                                                                {sortedPolarities.map(pol => {
+                                                                    const polarityLabel = pol.polarity.charAt(0).toUpperCase() + pol.polarity.slice(1);
+                                                                    return (
+                                                                        <span
+                                                                            key={pol.slot}
+                                                                            title={`Slot ${pol.slot + 1}: ${polarityLabel} polarity`}
+                                                                            className="rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-1.5 py-0.5 font-mono text-[11px] text-[color:var(--wf-text)] tabular-nums"
+                                                                        >
+                                                                            S{pol.slot + 1} {polarityLabel}
+                                                                        </span>
+                                                                    );
+                                                                })}
+                                                            </div>
                                                         )}
                                                     </div>
-                                                    <div className="mt-1 font-medium text-sm text-[color:var(--wf-text-strong)] break-words">
-                                                        {name}
-                                                    </div>
-                                                    <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-[color:var(--wf-text-muted)] tabular-nums">
-                                                        {row.xp !== undefined && <span>XP {row.xp.toLocaleString()}</span>}
-                                                        {row.polarized !== undefined && <span>Polarizations {row.polarized}</span>}
-                                                        {row.focusLens && (
-                                                            <span>
-                                                                Lens {formatEquipmentPathName(row.focusLens)}
-                                                            </span>
-                                                        )}
-                                                    </div>
+
+                                                    {isPlannerWeapon && (
+                                                        <div className="mt-3 pt-2 border-t border-[color:var(--wf-border-subtle)]">
+                                                            <button
+                                                                type="button"
+                                                                onClick={() => handleOpenInBuildPlanner(row)}
+                                                                className="min-h-11 w-full rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 py-1.5 text-xs font-semibold text-[color:var(--wf-accent-text)] transition-colors hover:bg-[color:var(--wf-selection)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)] sm:min-h-9"
+                                                            >
+                                                                Open in Build Planner
+                                                            </button>
+                                                        </div>
+                                                    )}
                                                 </div>
                                             );
                                         })}
@@ -590,17 +1023,34 @@ export default function AccountProfile() {
                                             placeholder="Search records…"
                                             value={query}
                                             onChange={e => { setQuery(e.target.value); setLimit(50); }}
-                                            className="w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus:border-[color:var(--wf-accent-border)] focus:outline-none sm:w-64"
+                                            className="min-h-11 w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus:border-[color:var(--wf-accent-border)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)] sm:min-h-10 sm:w-64"
                                         />
                                         <select
                                             aria-label="Sort statistics"
                                             value={sort}
                                             onChange={e => setSort(e.target.value)}
-                                            className="w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] focus:border-[color:var(--wf-accent-border)] focus:outline-none sm:w-auto"
+                                            className="min-h-11 w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] focus:border-[color:var(--wf-accent-border)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)] sm:min-h-10 sm:w-auto"
                                         >
                                             <option value="">Sort: Name</option>
                                             {fields.map(f => <option key={f} value={f}>{label(f)}</option>)}
                                         </select>
+                                        {section === "equipment" && internalTriggerCount > 0 && (
+                                            <button
+                                                type="button"
+                                                aria-pressed={showInternalTriggers}
+                                                onClick={() => { setShowInternalTriggers(v => !v); setLimit(50); }}
+                                                className={[
+                                                    "min-h-11 rounded-xl border px-3 py-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)] sm:min-h-10",
+                                                    showInternalTriggers
+                                                        ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                                                        : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:bg-[color:var(--wf-surface-strong)]",
+                                                ].join(" ")}
+                                            >
+                                                {showInternalTriggers
+                                                    ? `Hide internal triggers & environment kills (${internalTriggerCount})`
+                                                    : `Show internal triggers & environment kills (${internalTriggerCount})`}
+                                            </button>
+                                        )}
                                     </div>
 
                                     {filtered.length === 0 ? (
@@ -610,107 +1060,105 @@ export default function AccountProfile() {
                                             actionLabel={query ? "Clear search" : undefined}
                                             onAction={query ? () => setQuery("") : undefined}
                                         />
-                                    ) : (
-                                        <>
-                                            {/* Desktop responsive table */}
-                                            <div className="hidden overflow-x-auto rounded-xl border border-[color:var(--wf-border-subtle)] md:block">
-                                                <table className="w-full border-collapse text-left text-sm">
-                                                    <thead className="border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-xs uppercase tracking-wider text-[color:var(--wf-text-dim)]">
-                                                        <tr>
-                                                            <th className="px-3 py-2.5 font-semibold">Record</th>
-                                                            {fields.map(f => (
-                                                                <th key={f} className="px-3 py-2.5 text-right font-semibold whitespace-nowrap">
-                                                                    {label(f)}
-                                                                </th>
-                                                            ))}
-                                                            {section === "scans" && (
-                                                                <th className="px-3 py-2.5 font-semibold">Codex Requirement</th>
-                                                            )}
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody className="divide-y divide-[color:var(--wf-border-subtle)]">
-                                                        {filtered.slice(0, limit).map((row, i) => (
-                                                            <tr key={row.type + i} className="hover:bg-[color:var(--wf-hover)]">
-                                                                <td className="px-3 py-2.5 font-medium text-[color:var(--wf-text-strong)] break-words">
-                                                                    {statisticName(row.type, section)}
-                                                                </td>
-                                                                {fields.map(f => (
-                                                                    <td key={f} className="px-3 py-2.5 text-right font-mono text-xs text-[color:var(--wf-text)] tabular-nums whitespace-nowrap">
-                                                                        {row.values[f] !== undefined ? formatStatCellValue(f, row.values[f], section === "totals" ? row.type : undefined) : "—"}
-                                                                    </td>
-                                                                ))}
-                                                                {section === "scans" && (() => {
-                                                                    const requirement = getCodexScanRequirement(row.type);
-                                                                    const progress = getCodexScanProgress(row.type, row.values.scans);
-                                                                    return (
-                                                                        <td className="px-3 py-2.5 text-xs">
-                                                                            {requirement ? (
-                                                                                <a
-                                                                                    className="text-[color:var(--wf-accent-text)] underline underline-offset-2"
-                                                                                    href={requirement.sourceUrl}
-                                                                                    target="_blank"
-                                                                                    rel="noreferrer"
-                                                                                >
-                                                                                    {requirement.scans} scans
-                                                                                    {requirement.match === "verified-alias" ? " · linked avatar" : ""}
-                                                                                    {progress !== "unknown" ? ` · ${progress === "complete" ? "Complete" : "Below"}` : ""}
-                                                                                </a>
-                                                                            ) : (
-                                                                                <span className="text-[color:var(--wf-text-dim)]">Unavailable</span>
-                                                                            )}
-                                                                        </td>
-                                                                    );
-                                                                })()}
-                                                            </tr>
-                                                        ))}
-                                                    </tbody>
-                                                </table>
-                                            </div>
-
-                                            {/* Mobile card fallback (< md) */}
-                                            <div className="space-y-2 md:hidden">
-                                                {filtered.slice(0, limit).map((row, i) => (
-                                                    <div
-                                                        key={row.type + i}
-                                                        className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-sm"
-                                                    >
-                                                        <div className="break-words font-semibold text-[color:var(--wf-text-strong)]">
-                                                            {statisticName(row.type, section)}
-                                                        </div>
-                                                        <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
-                                                            {Object.entries(row.values).map(([k, v]) => (
-                                                                <div key={k} className="flex justify-between gap-2 tabular-nums">
-                                                                    <span className="text-[color:var(--wf-text-muted)]">{label(k)}</span>
-                                                                    <span className="font-mono font-medium text-[color:var(--wf-text-strong)]">{formatStatCellValue(k, v, section === "totals" ? row.type : undefined)}</span>
-                                                                </div>
-                                                            ))}
-                                                        </div>
-                                                        {section === "scans" && (() => {
-                                                            const requirement = getCodexScanRequirement(row.type);
-                                                            const progress = getCodexScanProgress(row.type, row.values.scans);
-                                                            return (
-                                                                <div className="mt-2 border-t border-[color:var(--wf-border-subtle)] pt-1.5 text-xs">
-                                                                    {requirement ? (
-                                                                        <a
-                                                                            className="text-[color:var(--wf-accent-text)] underline underline-offset-2"
-                                                                            href={requirement.sourceUrl}
-                                                                            target="_blank"
-                                                                            rel="noreferrer"
-                                                                        >
-                                                                            {requirement.scans} scans
-                                                                            {requirement.match === "verified-alias" ? " · linked avatar" : ""}
-                                                                            {progress !== "unknown" ? ` · Recorded scans ${progress === "complete" ? "meet requirement" : "below requirement"}` : ""}
-                                                                        </a>
-                                                                    ) : (
-                                                                        <span className="text-[color:var(--wf-text-dim)]">Scan requirement unavailable</span>
-                                                                    )}
-                                                                </div>
-                                                            );
-                                                        })()}
+                                    ) : isMobileViewport ? (
+                                        <div className="space-y-2">
+                                            {filtered.slice(0, limit).map((row, i) => (
+                                                <div
+                                                    key={row.type + i}
+                                                    className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-sm"
+                                                >
+                                                    <div className="break-words font-semibold text-[color:var(--wf-text-strong)]">
+                                                        {statisticName(row.type, section)}
                                                     </div>
-                                                ))}
-                                            </div>
-                                        </>
+                                                    <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
+                                                        {Object.entries(row.values).map(([k, v]) => (
+                                                            <div key={k} className="flex justify-between gap-2 tabular-nums">
+                                                                <span className="text-[color:var(--wf-text-muted)]">{label(k)}</span>
+                                                                <span className="font-mono font-medium text-[color:var(--wf-text-strong)]">
+                                                                    {formatStatCellValue(k, v, section === "totals" ? row.type : undefined)}
+                                                                </span>
+                                                            </div>
+                                                        ))}
+                                                    </div>
+                                                    {section === "scans" && (() => {
+                                                        const requirement = getCodexScanRequirement(row.type);
+                                                        const progress = getCodexScanProgress(row.type, row.values.scans);
+                                                        return (
+                                                            <div className="mt-2 border-t border-[color:var(--wf-border-subtle)] pt-1.5 text-xs">
+                                                                {requirement ? (
+                                                                    <a
+                                                                        className="rounded text-[color:var(--wf-accent-text)] underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                                                        href={requirement.sourceUrl}
+                                                                        target="_blank"
+                                                                        rel="noreferrer"
+                                                                    >
+                                                                        {requirement.scans} scans
+                                                                        {requirement.match === "verified-alias" ? " · linked avatar" : ""}
+                                                                        {progress !== "unknown" ? ` · Recorded scans ${progress === "complete" ? "meet requirement" : "below requirement"}` : ""}
+                                                                    </a>
+                                                                ) : (
+                                                                    <span className="text-[color:var(--wf-text-dim)]">Scan requirement unavailable</span>
+                                                                )}
+                                                            </div>
+                                                        );
+                                                    })()}
+                                                </div>
+                                            ))}
+                                        </div>
+                                    ) : (
+                                        <div className="overflow-x-auto rounded-xl border border-[color:var(--wf-border-subtle)]">
+                                            <table className="w-full border-collapse text-left text-sm">
+                                                <thead className="border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-xs uppercase tracking-wider text-[color:var(--wf-text-dim)]">
+                                                    <tr>
+                                                        <th className="px-3 py-2.5 font-semibold">Record</th>
+                                                        {fields.map(f => (
+                                                            <th key={f} className="px-3 py-2.5 text-right font-semibold whitespace-nowrap">
+                                                                {label(f)}
+                                                            </th>
+                                                        ))}
+                                                        {section === "scans" && (
+                                                            <th className="px-3 py-2.5 font-semibold">Codex Requirement</th>
+                                                        )}
+                                                    </tr>
+                                                </thead>
+                                                <tbody className="divide-y divide-[color:var(--wf-border-subtle)]">
+                                                    {filtered.slice(0, limit).map((row, i) => (
+                                                        <tr key={row.type + i} className="hover:bg-[color:var(--wf-hover)]">
+                                                            <td className="px-3 py-2.5 font-medium text-[color:var(--wf-text-strong)] break-words">
+                                                                {statisticName(row.type, section)}
+                                                            </td>
+                                                            {fields.map(f => (
+                                                                <td key={f} className="px-3 py-2.5 text-right font-mono text-xs text-[color:var(--wf-text)] tabular-nums whitespace-nowrap">
+                                                                    {row.values[f] !== undefined ? formatStatCellValue(f, row.values[f], section === "totals" ? row.type : undefined) : "—"}
+                                                                </td>
+                                                            ))}
+                                                            {section === "scans" && (() => {
+                                                                const requirement = getCodexScanRequirement(row.type);
+                                                                const progress = getCodexScanProgress(row.type, row.values.scans);
+                                                                return (
+                                                                    <td className="px-3 py-2.5 text-xs">
+                                                                        {requirement ? (
+                                                                            <a
+                                                                                className="rounded text-[color:var(--wf-accent-text)] underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                                                                href={requirement.sourceUrl}
+                                                                                target="_blank"
+                                                                                rel="noreferrer"
+                                                                            >
+                                                                                {requirement.scans} scans
+                                                                                {requirement.match === "verified-alias" ? " · linked avatar" : ""}
+                                                                                {progress !== "unknown" ? ` · ${progress === "complete" ? "Complete" : "Below"}` : ""}
+                                                                            </a>
+                                                                        ) : (
+                                                                            <span className="text-[color:var(--wf-text-dim)]">Unavailable</span>
+                                                                        )}
+                                                                    </td>
+                                                                );
+                                                            })()}
+                                                        </tr>
+                                                    ))}
+                                                </tbody>
+                                            </table>
+                                        </div>
                                     )}
 
                                     {limit < filtered.length && (
@@ -724,6 +1172,7 @@ export default function AccountProfile() {
                             )}
                         </WorkspaceSection>
                     )}
+                    </div>
                 </>
             )}
         </div>

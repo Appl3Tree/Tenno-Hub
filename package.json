@@ -69,7 +69,10 @@
     "generate:syndicate-identities": "node scripts/generate/generateSyndicateExportItems.mjs && tsx scripts/generate/generateSyndicateOfferingIdentities.ts && tsx scripts/generate/generateSyndicateExportEvidence.ts",
     "generate:codex-scan-identities": "tsx scripts/generate/generateCodexScanIdentities.ts",
     "generate:account-statistic-identities": "node scripts/generate/generateAccountStatisticIdentities.mjs",
-    "audit:syndicate-integration": "tsx scripts/auditSyndicateIntegration.ts"
+    "audit:syndicate-integration": "tsx scripts/auditSyndicateIntegration.ts",
+    "verify:tracker": "tsx scripts/verifyProductTracker.ts",
+    "verify:tracker:docs": "tsx scripts/verifyProductTracker.ts --write-docs",
+    "verify:prod-no-dev-leak": "node scripts/verifyProdNoDevLeak.mjs"
   },
   "x-script-docs": {
     "_note": "See DATA_WORKFLOW.md for the full raw-data, generated-data, and wiki-blueprint workflow.",

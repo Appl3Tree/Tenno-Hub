@@ -2,7 +2,7 @@ import type { PageKey } from "../domain/models/userState";
 
 type PageLoader = () => Promise<unknown>;
 
-const loadedChunks = new Set<string>();
+const chunkPromises = new Map<string, Promise<unknown>>();
 
 export const PAGE_LOADERS = {
     dashboard: () => import("../pages/Dashboard"),
@@ -56,24 +56,32 @@ const PAGE_KEY_TO_LOADER: Record<PageKey, keyof typeof PAGE_LOADERS> = {
     relics: "relic_planner",
 };
 
-/** Fire-and-forget chunk preload on hover/focus/idle so page swaps feel instant. */
-export function preloadPage(page: PageKey): void {
+function preloadPageChunk(page: PageKey): Promise<unknown> {
     const loaderKey = PAGE_KEY_TO_LOADER[page];
-    if (!loaderKey || loadedChunks.has(loaderKey)) return;
-    loadedChunks.add(loaderKey);
-    void PAGE_LOADERS[loaderKey]().catch(() => {
-        loadedChunks.delete(loaderKey);
+    if (!loaderKey) return Promise.resolve();
+    const existing = chunkPromises.get(loaderKey);
+    if (existing) return existing;
+    const promise = PAGE_LOADERS[loaderKey]().catch(() => {
+        chunkPromises.delete(loaderKey);
     });
+    chunkPromises.set(loaderKey, promise);
+    return promise;
 }
 
-const IDLE_PRELOAD_ORDER: PageKey[] = [
+/** Fire-and-forget chunk preload on hover/focus/idle so page swaps feel instant. */
+export function preloadPage(page: PageKey): void {
+    void preloadPageChunk(page);
+}
+
+export const IDLE_PRELOAD_ORDER: readonly PageKey[] = [
     "inventory",
     "mods",
     "arcanes",
     "starchart",
+    "requirements",
+    "build_planner",
     "world_state",
     "goals",
-    "requirements",
     "relic_planner",
     "mastery",
     "syndicates",
@@ -82,28 +90,69 @@ const IDLE_PRELOAD_ORDER: PageKey[] = [
     "search_detail",
 ];
 
-let idleScheduled = false;
+export const IDLE_PRELOAD_INITIAL_DELAY_MS = 1200;
+export const IDLE_PRELOAD_STEP_GAP_MS = 120;
 
-/** Warm primary workspace chunks during browser idle time after initial paint. */
-export function scheduleIdlePagePreload(): void {
-    if (idleScheduled || typeof window === "undefined") return;
-    idleScheduled = true;
+export function isSaveDataConnection(nav: unknown = typeof navigator !== "undefined" ? navigator : undefined): boolean {
+    if (!nav || typeof nav !== "object" || !("connection" in nav)) return false;
+    const connection = nav.connection;
+    return Boolean(
+        connection &&
+        typeof connection === "object" &&
+        "saveData" in connection &&
+        connection.saveData === true,
+    );
+}
 
-    const runStep = (index: number) => {
-        if (index >= IDLE_PRELOAD_ORDER.length) return;
-        preloadPage(IDLE_PRELOAD_ORDER[index]!);
-        const scheduleNext = () => runStep(index + 1);
-        if (typeof window.requestIdleCallback === "function") {
-            window.requestIdleCallback(scheduleNext, { timeout: 900 });
+export interface IdlePreloadEnvironment {
+    setTimeout: (cb: () => void, ms: number) => unknown;
+    requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => unknown;
+    isSaveData?: () => boolean;
+    preloadChunk: (page: PageKey) => Promise<unknown>;
+    pages?: readonly PageKey[];
+}
+
+export function startIdlePagePreloadSequence(env: IdlePreloadEnvironment): void {
+    const pages = env.pages ?? IDLE_PRELOAD_ORDER;
+    const isSaveData = env.isSaveData ?? (() => false);
+    if (pages.length === 0 || isSaveData()) return;
+
+    const scheduleIdle = (cb: () => void) => {
+        if (typeof env.requestIdleCallback === "function") {
+            env.requestIdleCallback(cb, { timeout: 1500 });
         } else {
-            window.setTimeout(scheduleNext, 120);
+            cb();
         }
     };
 
-    const kickoff = () => runStep(0);
-    if (typeof window.requestIdleCallback === "function") {
-        window.requestIdleCallback(kickoff, { timeout: 250 });
-    } else {
-        window.setTimeout(kickoff, 100);
-    }
+    const runStep = (index: number) => {
+        if (index >= pages.length || isSaveData()) return;
+        void env.preloadChunk(pages[index]!).finally(() => {
+            if (index + 1 >= pages.length || isSaveData()) return;
+            env.setTimeout(() => {
+                scheduleIdle(() => runStep(index + 1));
+            }, IDLE_PRELOAD_STEP_GAP_MS);
+        });
+    };
+
+    env.setTimeout(() => {
+        scheduleIdle(() => runStep(0));
+    }, IDLE_PRELOAD_INITIAL_DELAY_MS);
+}
+
+let idleScheduled = false;
+
+/** Warm primary workspace chunks during browser idle time after initial LCP paint (~0.9s). */
+export function scheduleIdlePagePreload(): void {
+    if (idleScheduled || typeof window === "undefined" || isSaveDataConnection()) return;
+    idleScheduled = true;
+
+    startIdlePagePreloadSequence({
+        setTimeout: (cb, ms) => window.setTimeout(cb, ms),
+        requestIdleCallback: typeof window.requestIdleCallback === "function"
+            ? (cb, opts) => window.requestIdleCallback(cb, opts)
+            : undefined,
+        isSaveData: () => isSaveDataConnection(),
+        preloadChunk: preloadPageChunk,
+    });
 }

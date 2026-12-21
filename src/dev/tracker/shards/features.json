@@ -1,0 +1,2055 @@
+[
+  {
+    "id": "FEAT-DEV-TRACKER",
+    "title": "Schema-Validated Product Tracker, Omission-Failing Verifier & Dev-Only In-App Dashboard",
+    "area": "Engineering & QA Infrastructure",
+    "routeSlug": "diagnostics",
+    "pageKey": "diagnostics",
+    "milestone": "M0",
+    "owner": "Integrator",
+    "priority": "P0",
+    "risk": "medium",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Give maintainers a single schema-validated repository source of truth for features, defects, primary Warframe research, API field dispositions, QA cases, performance budgets, and release gates without adding a single byte to player production bundles.",
+    "priorBehavior": "Status claims were scattered across CLAUDE.md, archived markdown files, docs/account-api-functional-coverage.md, progress-metrics.v1.json, and defectRegistry.ts with contradicting denominators and manual checkboxes.",
+    "currentEvidence": "Implemented Zod v4 schemas in src/dev/tracker/trackerTypes.ts, 7 diffable JSON shards, deterministic count computation in loadProductTracker.ts, fail-closed scripts/verifyProductTracker.ts, and omission unit tests.",
+    "entryPaths": [
+      "npx tsx scripts/verifyProductTracker.ts",
+      "#/diagnostics (import.meta.env.DEV only)"
+    ],
+    "panels": [
+      "Summary Metric Cards",
+      "Features & Capabilities Table",
+      "Defects & Regressions Ledger",
+      "API Field Accountability Matrix",
+      "QA Expectation & Performance Gate View",
+      "Record Detail Drawer"
+    ],
+    "controls": [
+      "Tracker Dimension Tabs",
+      "Tracker Search & Milestone/Status Filter",
+      "Metric Card Drill-Down Button",
+      "Record Inspector Drawer"
+    ],
+    "states": [
+      "DEV interactive mode",
+      "Filtered zero-match state",
+      "Record drill-down open",
+      "Production tree-shaken absent state"
+    ],
+    "dataDependencies": [
+      "src/dev/tracker/shards/*.json"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-DIAGNOSTICS",
+      "FEAT-SHELL-NAV"
+    ],
+    "dependencies": [],
+    "designDecision": "DEC-DEV-DASHBOARD-BUILD-GUARD",
+    "acceptanceCriteria": [
+      "verifyTrackerBundles fails closed when omitting any expected route, feature, control, API field, or shard, or when marking a feature verified with non-passing QA cases",
+      "Every dashboard summary metric drills down to its exact underlying record IDs",
+      "Production dist/ build contains zero product tracker strings or shard payloads"
+    ],
+    "testIds": [
+      "QA-DEV-TRACKER-VERIFIER"
+    ],
+    "defectIds": [],
+    "evidenceRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json",
+      "docs/product/STATUS.md"
+    ],
+    "commitSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
+    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+  },
+  {
+    "id": "FEAT-WS-DESCENDIA",
+    "title": "The Descendia Weekly 21-Infernum Progression, Modifiers & Checkpoint Workflow",
+    "area": "World State & Dark Refractory",
+    "routeSlug": "world-state",
+    "pageKey": "world_state",
+    "milestone": "M1",
+    "owner": "DescendiaWorkflow",
+    "priority": "P0",
+    "risk": "high",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Inspect this week's 21 Descendia Infernums, understand every floor's mission objective and Penance/Spec modifiers, plan checkpoints at Infernums 7 (Marie), 14 (Lyon), and 21 (Roathe), follow Ignia/Maphica/Uriel/Arcane reward links, and track Normal and Steel Path progress.",
+    "priorBehavior": "Buried inside two nested <details> in the 380px Pulse Rail, sliced combined auras/specs at 3 in 9px text, exposed raw tokens (D T_ R A C E, Co H *, Wisp/Harrow/Devil), and had zero Dashboard or Reset Tracker integration.",
+    "currentEvidence": "Audited against Update 41.0.0, Hotfix 42.0.4, ExportRegions.json SolNode253-256, transientRewards.json 8 Descendia pools, and WFCD Descendia parser.",
+    "entryPaths": [
+      "#/world-state",
+      "#/dashboard (Live Activities & Reset Tracker)"
+    ],
+    "panels": [
+      "The Descendia Weekly Progression Panel",
+      "The Descendia Checkpoints & Partial-Data Banner",
+      "Infernum Expandable Modifier & Reward Detail"
+    ],
+    "controls": [
+      "Infernum Row Expand Button",
+      "Difficulty Track Toggle (Normal / Steel Path)",
+      "Checkpoint Jump Filter",
+      "Reward Item Codex Link",
+      "Floor Completion Checkbox"
+    ],
+    "states": [
+      "Complete 21-Infernum active week",
+      "4+ modifier expanded Infernum",
+      "Partial or missing floor upstream warning",
+      "Spoiler-veiled pre-Old-Peace state",
+      "Stale/expired Monday 00:00 UTC rollover"
+    ],
+    "dataDependencies": [
+      "api.warframestat.us/pc $.descendia",
+      "external/warframe-public-export-plus/raw/ExportRegions.json",
+      "external/warframe-drop-data/raw/transientRewards.json"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-WORLD-STATE",
+      "FEAT-DASHBOARD",
+      "FEAT-SEARCH-DETAIL"
+    ],
+    "dependencies": [
+      "FEAT-DEV-TRACKER"
+    ],
+    "designDecision": "DEC-DESCENDIA-DEDICATED-WORKFLOW",
+    "acceptanceCriteria": [
+      "All 21 Infernums render in strict ascending order with localized mission types, Marie/Lyon/Roathe checkpoints, and 100% of floor modifiers and effects (never capped at 3)",
+      "Partial or missing upstream floors surface an explicit data-completeness warning without fabricating values from another week",
+      "Normal and Steel Path progress persist locally per weekly rotation window and sync with Weekly Reset Tracker",
+      "Following a reward link to #search-detail and returning preserves expanded Infernum and scroll position"
+    ],
+    "testIds": [
+      "WS-DESC-DETAIL-10TH-INFERNUM-4MOD",
+      "QA-WS-DESCENDIA-CHECKPOINTS-RESET"
+    ],
+    "defectIds": [
+      "WS-DESC-DETAIL"
+    ],
+    "evidenceRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json",
+      "docs/product/STATUS.md"
+    ],
+    "commitSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
+    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+  },
+  {
+    "id": "FEAT-MEDIA-CATALOG-THUMB",
+    "title": "Unified CatalogThumb Cache-Backed Media Resolution & Blueprint Overlays",
+    "area": "Shared Media & Visual Recognition",
+    "routeSlug": "goals",
+    "pageKey": "goals",
+    "milestone": "M1",
+    "owner": "MediaCatalogThumb",
+    "priority": "P0",
+    "risk": "medium",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Visually recognize Warframes, weapons, prime parts, resources, mods, arcanes, and blueprints across Goals, Mastery, Arsenal, Planners, and Codex Dossiers without layout shift or broken icons.",
+    "priorBehavior": "5 files imported CatalogThumb directly, 2 of which (GoalCard.tsx:76, Mastery.tsx:164) read undefined from stripped FULL_CATALOG.recordsById[id].raw, while Farming, Relics, and Search palette rendered text-only rows.",
+    "currentEvidence": "Traced imageName and wikiaThumbnail through inventoryMetaLoader.ts, wfcd-mods-catalog.auto.json, Arcanes.json, and SearchDetail blueprint templates.",
+    "entryPaths": [
+      "#/goals",
+      "#/mastery",
+      "#/inventory",
+      "#/mods",
+      "#/arcanes",
+      "#search-detail"
+    ],
+    "panels": [
+      "GoalCard & Mastery Item Grid",
+      "Arsenal Virtualized Thumbnails",
+      "Codex Dossier Art & Blueprint Overlay"
+    ],
+    "controls": [
+      "CatalogThumb Lazy Image Container",
+      "Dossier Blueprint Overlay Preview"
+    ],
+    "states": [
+      "Lazy IntersectionObserver pending",
+      "Decoded cached blob image",
+      "Blueprint/component template composite",
+      "Offline/404 crisp monogram fallback"
+    ],
+    "dataDependencies": [
+      "public/data/inventory-item-meta.v1.auto.json.gz",
+      "src/data/_generated/wfcd-mods-catalog.auto.json",
+      "external/warframe-items/raw/Arcanes.json"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-GOALS",
+      "FEAT-MASTERY",
+      "FEAT-INVENTORY",
+      "FEAT-SEARCH-DETAIL"
+    ],
+    "dependencies": [
+      "FEAT-DEV-TRACKER"
+    ],
+    "designDecision": "DEC-UNIFIED-CATALOG-THUMB-META",
+    "acceptanceCriteria": [
+      "GoalCard and Mastery resolve real item, mod, and arcane thumbnails via shared metadata lookup with naturalWidth > 0",
+      "Zero Cumulative Layout Shift during lazy decode or recycled virtualized row updates",
+      "Failed CDN or offline state falls back cleanly to accessible monogram without broken-image icons"
+    ],
+    "testIds": [
+      "QA-MEDIA-GOAL-MASTERY-THUMBS"
+    ],
+    "defectIds": [
+      "MEDIA-THUMB-RAW-UNDEFINED",
+      "MEDIA-MISSING-HIGH-TRAFFIC-ART"
+    ],
+    "evidenceRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json",
+      "docs/product/STATUS.md"
+    ],
+    "commitSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
+    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+  },
+  {
+    "id": "FEAT-SHELL-NAV",
+    "title": "Global Shell, 22-Route Navigation, Accessible Dialogs & Responsive Layout",
+    "area": "Global Shell & Navigation",
+    "routeSlug": "dashboard",
+    "pageKey": "dashboard",
+    "milestone": "M2",
+    "owner": "DesignAndA11y",
+    "priority": "P0",
+    "risk": "high",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Move effortlessly across all 22 workspaces, overlays, notifications, themes, and breakpoints by pointer, touch, or keyboard without losing focus, scroll, or history.",
+    "priorBehavior": "24 PageKeys mapped to 22 canonical slugs, 6 modals lacked focus traps/restoration, Topbar input lacked focus-visible ring, and smoke.mjs skipped 4 canonical routes and mobile touch.",
+    "currentEvidence": "Reconciled routes.ts, routeHash.ts, pagePreload.ts, App.tsx, TopNavMenus.tsx, MobileBottomNav.tsx, and smoke.mjs.",
+    "entryPaths": [
+      "#/dashboard",
+      "Topbar & TopNavMenus",
+      "MobileBottomNav"
+    ],
+    "panels": [
+      "Topbar & 6 Desktop Navigation Groups",
+      "MobileBottomNav & More Sheet Dialog",
+      "NotificationBell Popover",
+      "Profile Popover"
+    ],
+    "controls": [
+      "Desktop Group Nav Trigger",
+      "Mobile Bottom Tab Bar",
+      "Mobile More Sheet Dialog",
+      "Theme Toggle Button",
+      "Handbook Quick Toggle",
+      "Notification Bell Trigger"
+    ],
+    "states": [
+      "Desktop >=1024px grouped nav",
+      "Mobile <1024px bottom bar + More sheet",
+      "Handbook full-bleed mode",
+      "Dark and Light themes"
+    ],
+    "dataDependencies": [
+      "src/app/routes.ts",
+      "src/app/routeHash.ts",
+      "src/app/pagePreload.ts"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-SEARCH-DETAIL",
+      "FEAT-DIAGNOSTICS"
+    ],
+    "dependencies": [
+      "FEAT-DEV-TRACKER"
+    ],
+    "designDecision": "DEC-WORKTREE-ISOLATION",
+    "acceptanceCriteria": [
+      "Shared useAccessibleDialog enforces focus trap, Escape dismissal, and trigger focus restoration across all modal overlays",
+      "All 22 canonical routes and 10 hash aliases pass Chromium, WebKit, and Firefox checks at 1440x900 and 390x844 touch",
+      "Single <main> landmark and visible WCAG 2.4.7 focus rings across shell chrome"
+    ],
+    "testIds": [
+      "QA-SHELL-NAV-MATRIX",
+      "QA-SHELL-MOBILE-TOUCH"
+    ],
+    "defectIds": [
+      "A11Y-DIALOG-FOCUS-TRAPS",
+      "E2E-MISSING-4-ROUTES-AND-TOUCH",
+      "PERF-BUNDLE-CHUNKS"
+    ],
+    "evidenceRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json",
+      "docs/product/STATUS.md"
+    ],
+    "commitSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
+    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+  },
+  {
+    "id": "FEAT-SEARCH-DETAIL",
+    "title": "Global Search Palette & #search-detail Codex Dossier Overlay",
+    "area": "Global Search & Codex",
+    "routeSlug": "#search-detail",
+    "pageKey": "search_detail",
+    "milestone": "M2",
+    "owner": "SearchAndCodex",
+    "priority": "P0",
+    "risk": "medium",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Search any Warframe item, mod, or arcane with instant keyboard/touch navigation, inspect stats, rank effects, How to Get routes, and crafting trees, and return cleanly to the underlying workspace.",
+    "priorBehavior": "SearchDetailPanel supported breadcrumb stack and focus trap, but mobile Back/Close buttons were <44px and Crafting Tree / Search palette rows lacked item thumbnails.",
+    "currentEvidence": "Audited CatalogSearchPalette.tsx, searchDetailHash.ts, searchDetailNavigation.ts, App.tsx:218-336, and SearchDetail.tsx.",
+    "entryPaths": [
+      "Topbar Global Search (Ctrl/Cmd+K or click)",
+      "#search-detail?kind=<item|mod|arcane>&id=<catalogId>"
+    ],
+    "panels": [
+      "CatalogSearchPalette Dropdown",
+      "SearchDetailPanel Codex Dossier Modal",
+      "Overview, Stats, How to Get & Crafting Tree Tabs"
+    ],
+    "controls": [
+      "Global Search Input & Result Item",
+      "Dossier Tab Bar",
+      "Breadcrumb Back Button",
+      "Compact/Fullscreen Toggle",
+      "Close Dossier Button"
+    ],
+    "states": [
+      "Palette query results vs empty query",
+      "Single dossier vs multi-depth breadcrumb stack",
+      "Compact modal vs expanded fullscreen"
+    ],
+    "dataDependencies": [
+      "src/data/_generated/catalog-search-index.auto.json",
+      "public/data/acquisition-routes.v2.auto.json.gz",
+      "public/data/inventory-item-meta.v1.auto.json.gz"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-SHELL-NAV",
+      "FEAT-MEDIA-CATALOG-THUMB",
+      "FEAT-FARMING"
+    ],
+    "dependencies": [
+      "FEAT-MEDIA-CATALOG-THUMB"
+    ],
+    "designDecision": "DEC-UNIFIED-CATALOG-THUMB-META",
+    "acceptanceCriteria": [
+      "Nested #search-detail navigation preserves breadcrumb stack, Alt+ArrowLeft back, Escape close, and underlying route scroll/state",
+      "Touch controls meet >=44x44px target size on mobile",
+      "How to Get and Crafting Tree reconcile identically with Farming and Goals planners"
+    ],
+    "testIds": [
+      "QA-SEARCH-DETAIL-STACK"
+    ],
+    "defectIds": [],
+    "evidenceRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json",
+      "docs/product/STATUS.md"
+    ],
+    "commitSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
+    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+  },
+  {
+    "id": "FEAT-DASHBOARD",
+    "title": "Command Dashboard, Live Opportunities, Mastery Strip & Reset Checklist",
+    "area": "Command & Today",
+    "routeSlug": "dashboard",
+    "pageKey": "dashboard",
+    "milestone": "M3",
+    "owner": "DashboardTeam",
+    "priority": "P1",
+    "risk": "medium",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "See immediately on launch what resets soon, which live missions advance active goals, what can be crafted or leveled right now, and check off daily/weekly Warframe tasks with undo.",
+    "priorBehavior": "LiveActivitiesCard and resetTrackerWorldStateHints omitted The Descendia despite resetTrackerData defining the_descendia_normal and the_descendia_sp, and several preview lists truncated without inline counts.",
+    "currentEvidence": "Audited Dashboard.tsx, useDashboardData.ts, LiveActivitiesCard.tsx, CommandDeck.tsx, and resetTrackerWorldStateHints.tsx.",
+    "entryPaths": [
+      "#/",
+      "#/dashboard",
+      "Mobile Today tab"
+    ],
+    "panels": [
+      "Reset Checklist, Live Activities & Command Deck",
+      "Mission Focus Active Goals",
+      "Mastery Featured Strip"
+    ],
+    "controls": [
+      "Reset Checklist Task Checkbox",
+      "Live Opportunity Action Link",
+      "Mastery Featured Item Action",
+      "Active Goal Quick Link"
+    ],
+    "states": [
+      "First-launch onboarding empty state",
+      "Midgame active goals + live world state",
+      "Veteran Steel Path + weekly reset rollover",
+      "Offline cached world state"
+    ],
+    "dataDependencies": [
+      "src/lib/worldStateCache.ts",
+      "src/components/resetTracker/resetTrackerData.ts",
+      "src/domain/logic/liveOpportunities.ts"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-WS-DESCENDIA",
+      "FEAT-WORLD-STATE",
+      "FEAT-GOALS"
+    ],
+    "dependencies": [
+      "FEAT-WS-DESCENDIA"
+    ],
+    "designDecision": "DEC-DESCENDIA-DEDICATED-WORKFLOW",
+    "acceptanceCriteria": [
+      "Reset Tracker surfaces live Descendia floor/checkpoint hints alongside Sortie, Archon, Circuit, and Archimedeas",
+      "Every checklist completion supports undo and persists cleanly across reloads and weekly resets",
+      "Every live opportunity explains why it matches an active player goal"
+    ],
+    "testIds": [
+      "QA-DASHBOARD-PRIORITIES"
+    ],
+    "defectIds": [
+      "DASH-HYDRATOR-INFINITE-LOOP"
+    ],
+    "evidenceRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json",
+      "docs/product/STATUS.md"
+    ],
+    "commitSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
+    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+  },
+  {
+    "id": "FEAT-WORLD-STATE",
+    "title": "World State Live Cycles, Fissures, Events, Traders, Bounties & 1999 Calendar",
+    "area": "Command & Live Intel",
+    "routeSlug": "world-state",
+    "pageKey": "world_state",
+    "milestone": "M2",
+    "owner": "WorldStateFeeds",
+    "priority": "P0",
+    "risk": "high",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Check real-time regional cycles, Void Fissures/Storms/Omnia, Invasions, Sortie, Archon Hunt, Archimedeas, Circuit, Nightwave, 1999 Calendar, Baro/Varzia/Darvo/Market offers, Bounties, Conclave, and News with zero silent truncation.",
+    "priorBehavior": "Conclave advertised 12 challenges and rendered 4; News (5), Flash Sales (6), Baro schedule (3), Darvo ([0]), and Bounty rewards (6) truncated without expansion; 1999 Calendar modal lacked focus trap and collided across seasons.",
+    "currentEvidence": "Audited all 40 WFCD WorldState properties across worldStateCache.ts and WorldState.tsx.",
+    "entryPaths": [
+      "#/world-state",
+      "NotificationBell -> World State"
+    ],
+    "panels": [
+      "Pulse Rail, Activities, Traders & 1999 Calendar Modal",
+      "Fissures & Void Storms Panel",
+      "Events, Invasions & Nightwave Panel",
+      "Traders, Bounties & Store Offers Panel"
+    ],
+    "controls": [
+      "Primary Feed Tab Switcher",
+      "Feed Show All Disclosure",
+      "1999 Calendar Modal Trigger",
+      "Calendar Event Completion Toggle",
+      "Fissure Tier Filter"
+    ],
+    "states": [
+      "Fresh live feed",
+      "Stale/fallback cached feed",
+      "Filtered empty view vs unavailable upstream",
+      "Expanded full feed lists"
+    ],
+    "dataDependencies": [
+      "api.warframestat.us/pc?language=en",
+      "api.warframe.com/cdn/worldState.php"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-WS-DESCENDIA",
+      "FEAT-RELIC-PLANNER",
+      "FEAT-ADD-SP-CALENDAR",
+      "FEAT-ADD-NIGHTWAVE-PLANNER"
+    ],
+    "dependencies": [
+      "FEAT-SHELL-NAV"
+    ],
+    "designDecision": "DEC-DESCENDIA-DEDICATED-WORKFLOW",
+    "acceptanceCriteria": [
+      "Every summary count reconciles with reachable items via accessible Show All / Show Fewer disclosures",
+      "1999 Calendar modal traps/restores focus, displays yearIteration/extras, and scopes completion keys by season + yearIteration + date",
+      "Typography >=11px and semantic theme tokens pass WCAG AA in dark and light modes"
+    ],
+    "testIds": [
+      "QA-WORLD-STATE-FEEDS"
+    ],
+    "defectIds": [
+      "WS-TRUNC-CONCLAVE",
+      "WS-TRUNC-NEWS-SALES-BOUNTIES",
+      "WS-1999-CALENDAR-RESET-COLLISION"
+    ],
+    "evidenceRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json",
+      "docs/product/STATUS.md"
+    ],
+    "commitSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
+    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+  },
+  {
+    "id": "FEAT-GOALS",
+    "title": "Personal & Shared-Dependency Goal Portfolio",
+    "area": "Progression & Planning",
+    "routeSlug": "goals",
+    "pageKey": "goals",
+    "milestone": "M3",
+    "owner": "GoalsAndFarming",
+    "priority": "P0",
+    "risk": "medium",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Create, prioritize, adjust, inspect crafting trees for, and complete Item, Mod, and Arcane goals while accurately allocating shared components across competing goals.",
+    "priorBehavior": "GoalCard lacked priority reordering controls, deleted without Undo, read undefined thumbnail metadata, mounted duplicate mobile/desktop Combined tables, and routed picker Mods/Arcanes to addGoalItem.",
+    "currentEvidence": "Audited Goals.tsx, GoalCard.tsx, GoalsModal.tsx, GoalsTreeView.tsx, and sharedRequirementEngine.ts.",
+    "entryPaths": [
+      "#/goals",
+      "Codex / Arsenal / Mastery Pin Goal actions"
+    ],
+    "panels": [
+      "Personal Goals & Shared Requirements Allocation",
+      "Goal Picker Popover",
+      "Crafting Tree Modal",
+      "Combined Requirements Rollup"
+    ],
+    "controls": [
+      "Add Goal Popover Trigger",
+      "Goal Priority Move Up/Down",
+      "Goal Quantity Stepper",
+      "Inspect Crafting Tree Button",
+      "Remove Goal With Undo"
+    ],
+    "states": [
+      "Empty portfolio",
+      "Competing goals sharing scarce components",
+      "90%+ nearly complete highlight",
+      "Undo toast active after removal"
+    ],
+    "dataDependencies": [
+      "src/domain/logic/sharedRequirementCatalog.ts",
+      "src/domain/items/productionFarmingRecipes.ts"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-FARMING",
+      "FEAT-MEDIA-CATALOG-THUMB",
+      "FEAT-INVENTORY"
+    ],
+    "dependencies": [
+      "FEAT-MEDIA-CATALOG-THUMB"
+    ],
+    "designDecision": "DEC-PERSISTED-STATE-COMPAT",
+    "acceptanceCriteria": [
+      "Synthetic shared-component check (goals needing 3 + 2 with 4 owned -> total unmet = 1; reprioritize shifts shortage without changing total; 5th copy clears all; undo & reload)",
+      "Goal Picker routes items, mods, and arcanes via addGoalCatalog with accessible Escape/outside-click dismissal",
+      "Removing a goal presents an accessible Undo action"
+    ],
+    "testIds": [
+      "QA-GOALS-SHARED-ALLOCATION"
+    ],
+    "defectIds": [
+      "GOALS-PRIORITY-AND-PICKER"
+    ],
+    "evidenceRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json",
+      "docs/product/STATUS.md"
+    ],
+    "commitSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
+    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+  },
+  {
+    "id": "FEAT-MASTERY",
+    "title": "Mastery Rank Planner, Partial Ranks, Rank-40 Exceptions & Ready-to-Craft Queue",
+    "area": "Progression",
+    "routeSlug": "mastery",
+    "pageKey": "mastery",
+    "milestone": "M3",
+    "owner": "ProgressionCore",
+    "priority": "P1",
+    "risk": "medium",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Understand exact Mastery XP across equipment, Star Chart (27,569 Normal + 27,569 Steel Path), and Intrinsics, see what is ready to craft or level next, and batch-update mastered items.",
+    "priorBehavior": "Mastery cards showed 2-letter monograms due to stripped raw.imageName; Rank-40 weapons did not consume imported Polarized Forma counts.",
+    "currentEvidence": "Audited Mastery.tsx, masteryPlanner.ts, ExportRegions.json XP sums, and equippedObservations.ts.",
+    "entryPaths": [
+      "#/mastery",
+      "Dashboard Mastery Strip"
+    ],
+    "panels": [
+      "Mastery Breakdown & Ready-to-Craft Queue",
+      "Batch Selection Toolbar"
+    ],
+    "controls": [
+      "Mastery Bucket Filter Tabs",
+      "Partial Rank / Rank-40 Selector",
+      "Item Selection Checkbox",
+      "Mark Selected Mastered Action"
+    ],
+    "states": [
+      "MR0-30 & Legendary 1+ progression",
+      "Ready to Craft / Almost Ready / Level Up Now buckets",
+      "Multi-select batch update"
+    ],
+    "dataDependencies": [
+      "src/domain/logic/masteryPlanner.ts",
+      "src/domain/catalog/starChart/nodes.ts",
+      "public/data/inventory-item-meta.v1.auto.json.gz"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-MEDIA-CATALOG-THUMB",
+      "FEAT-STAR-CHART",
+      "FEAT-INTRINSICS"
+    ],
+    "dependencies": [
+      "FEAT-MEDIA-CATALOG-THUMB"
+    ],
+    "designDecision": "DEC-UNIFIED-CATALOG-THUMB-META",
+    "acceptanceCriteria": [
+      "Mastery thumbnails resolve real item art via shared metadata loader",
+      "Equipment, Rank-40 5-Forma caps, Star Chart 27,569 XP, and Intrinsics 1,500 XP/rank reconcile after imports and manual edits"
+    ],
+    "testIds": [
+      "QA-MASTERY-RANK40"
+    ],
+    "defectIds": [],
+    "evidenceRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json",
+      "docs/product/STATUS.md"
+    ],
+    "commitSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
+    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+  },
+  {
+    "id": "FEAT-PREREQS",
+    "title": "Quest & System Unlock Prerequisites Graph",
+    "historicalCapability": true,
+    "area": "Progression",
+    "routeSlug": "prereqs",
+    "pageKey": "prereqs",
+    "milestone": "M2",
+    "owner": "ProgressionCore",
+    "priority": "P0",
+    "risk": "high",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Follow Warframe's main story and system unlocks in order without spoilers, see whether each requirement is manual or auto-derived from imports/Star Chart/MR, and jump directly to whatever blocks the next unlock.",
+    "priorBehavior": "Rendered 138 entries flatly (49 quests + 89 systems/hubs/segments) with zero spoiler veil even when spoilerProtection was enabled, omitted aria-expanded on category accordions, and hid auto-tracked provenance in hover-only titles.",
+    "currentEvidence": "Audited Prerequisites.tsx, prereqRegistry.ts (177 entries), prereqEngine.ts, and syndicatePrereqs.ts.",
+    "entryPaths": [
+      "#/prereqs",
+      "Farming / Star Chart / Handbook blocker links"
+    ],
+    "panels": [
+      "Prerequisite Checklist & Scope Bar",
+      "Category Accordions & Blocker Provenance"
+    ],
+    "controls": [
+      "Prerequisite Scope Filter",
+      "Spoiler Reveal Veil Toggle",
+      "Category Accordion Button",
+      "Manual Completion Checkbox",
+      "Blocker Deep-Link Action"
+    ],
+    "states": [
+      "Quests (49) focused view",
+      "Systems & Unlocks (89) view",
+      "Spoiler-veiled early-game state",
+      "Locked with actionable blocker link vs manual override"
+    ],
+    "dataDependencies": [
+      "src/catalog/prereqs/prereqRegistry.ts",
+      "src/domain/logic/prereqEngine.ts",
+      "src/domain/logic/syndicatePrereqs.ts"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-STAR-CHART",
+      "FEAT-SYNDICATES",
+      "FEAT-HANDBOOK"
+    ],
+    "dependencies": [
+      "FEAT-SHELL-NAV"
+    ],
+    "designDecision": "DEC-PERSISTED-STATE-COMPAT",
+    "acceptanceCriteria": [
+      "Spoiler-tagged quests/unlocks veil automatically when spoilerProtection is enabled and unreached",
+      "Scope filter separates Quests (49), Systems & Unlocks (89), and Actionable Now",
+      "Auto-tracked provenance and blocker links are keyboard and screen-reader accessible with >=44px mobile targets"
+    ],
+    "testIds": [
+      "QA-PREREQS-SPOILER-SCOPE"
+    ],
+    "defectIds": [
+      "PRQ-SPOILER-AND-SCOPE"
+    ],
+    "evidenceRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json",
+      "docs/product/STATUS.md"
+    ],
+    "commitSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
+    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+  },
+  {
+    "id": "FEAT-SYNDICATES",
+    "title": "Syndicates Standing, Pledge Simulation, Rank-Up Checklists & Vendor Offerings",
+    "historicalCapability": true,
+    "area": "Progression & Vendors",
+    "routeSlug": "syndicates",
+    "pageKey": "syndicates",
+    "milestone": "M3",
+    "owner": "SyndicatesTeam",
+    "priority": "P0",
+    "risk": "high",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Manage standing, daily MR caps, days-to-max, negative-rank recovery, 3-vs-4 faction pledges, rank-up sacrifices, and vendor offerings with accurate rank gates and inventory ownership.",
+    "priorBehavior": "Orphaned 1,057-line SyndicateDetailsModal lost 6 sorts, 4 access filters, checklists, and days-to-max; leaked Tau syndicates under spoilerProtection; hid 76 unknown Tau rank gates; nested buttons inside role='button'; and misstated Easy-3 Steel Meridian/Red Veil ally math.",
+    "currentEvidence": "Audited Syndicates.tsx, SyndicatesGrid.tsx, SyndicateDetailsModal.tsx, SyndicateBalanceGuide.tsx, syndicateGridHelpers.tsx, and vendorEntries/tau.ts.",
+    "entryPaths": [
+      "#/syndicates",
+      "Farming / Codex vendor links"
+    ],
+    "panels": [
+      "Syndicates Grid, Balance Guide & Offerings Dialog",
+      "Rank-Up Sacrifice Checklist & Cost Rollup",
+      "Pledge Conflict & Days-to-Max Summary"
+    ],
+    "controls": [
+      "Syndicate Offerings & Details Trigger",
+      "Offerings Sort & Access Filter",
+      "Rank-Up Sacrifice Checklist Toggle",
+      "Pledge Simulation Toggle",
+      "Standing Balance Guide Disclosure"
+    ],
+    "states": [
+      "Spoiler-safe Origin/Open-World factions vs unlocked Tau group",
+      "Negative standing recovery state",
+      "Offerings filtered by rank/vendor/category including explicit unknown rank gates"
+    ],
+    "dataDependencies": [
+      "src/domain/catalog/syndicates/vendorEntries/tau.ts",
+      "src/data/_generated/syndicate-export-items.auto.json"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-PREREQS",
+      "FEAT-FARMING",
+      "FEAT-ACCOUNT-PROFILE"
+    ],
+    "dependencies": [
+      "FEAT-SHELL-NAV",
+      "FEAT-PREREQS"
+    ],
+    "designDecision": "DEC-RESTORE-SYNDICATE-MODAL-DEPTH",
+    "acceptanceCriteria": [
+      "Restores full offering sorts, access/category/vendor filters, persisted rank-up checklists, daily cap, and days-to-max in an accessible focus-trapped dialog while deleting orphaned duplicate modal code",
+      "Gates Tau syndicates behind spoilerProtection unless unlocked or present in imported affiliations, and displays explicit 'Rank gate unknown' on all 76 unverified Helamek/Catulast offerings",
+      "Removes nested interactive controls on cards, replaces dead Track branches, and corrects Easy-3 Steel Meridian/Red Veil guide copy"
+    ],
+    "testIds": [
+      "QA-SYNDICATES-MODAL-AND-GATES"
+    ],
+    "defectIds": [
+      "SYN-MODAL-REGRESSION",
+      "SYN-TAU-SPOILER-LEAK",
+      "SYN-EASY3-MATH-COPY",
+      "SYN-NESTED-BUTTONS-AND-NOOP-TRACK"
+    ],
+    "evidenceRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json",
+      "docs/product/STATUS.md"
+    ],
+    "commitSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
+    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+  },
+  {
+    "id": "FEAT-INTRINSICS",
+    "title": "Railjack & Duviri Intrinsics Progression & Unspent Pool Reconciliation",
+    "area": "Progression",
+    "routeSlug": "intrinsics",
+    "pageKey": "intrinsics",
+    "milestone": "M3",
+    "owner": "ProgressionCore",
+    "priority": "P1",
+    "risk": "low",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Track all 5 Railjack and 4 Duviri Intrinsic disciplines (Ranks 0-10), inspect rank perks, cumulative/remaining Intrinsic costs, imported LPP_SPACE/LPP_DRIFTER pools, and 1,500 XP/rank Mastery impact.",
+    "priorBehavior": "Intrinsics route was omitted from E2E smoke.mjs, IntrinsicsPanel lacked role='dialog'/Escape/focus trap, and imported LPP_DRIFTER/LPP_SPACE pools were shown only on AccountProfile.",
+    "currentEvidence": "Audited Intrinsics.tsx, IntrinsicsDetails.tsx:399-435, and profileObservations.ts.",
+    "entryPaths": [
+      "#/intrinsics",
+      "Star Chart Proxima & Duviri Intrinsics button"
+    ],
+    "panels": [
+      "Railjack & Duviri Intrinsics Ranks & Details Overlay"
+    ],
+    "controls": [
+      "Railjack/Duviri Track Tabs",
+      "Intrinsic Rank Stepper",
+      "Intrinsics Details Dialog Close"
+    ],
+    "states": [
+      "Manual rank tracking",
+      "Imported pool comparison",
+      "Maxed 10/10 discipline state"
+    ],
+    "dataDependencies": [
+      "src/domain/models/userState.ts",
+      "src/domain/account/profileObservations.ts"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-MASTERY",
+      "FEAT-STAR-CHART",
+      "FEAT-ACCOUNT-PROFILE"
+    ],
+    "dependencies": [
+      "FEAT-SHELL-NAV"
+    ],
+    "designDecision": "DEC-PERSISTED-STATE-COMPAT",
+    "acceptanceCriteria": [
+      "IntrinsicsPanel uses shared accessible dialog semantics (role='dialog', aria-modal, Escape, focus trap & restoration)",
+      "Displays imported LPP_SPACE / LPP_DRIFTER observations alongside rank cost totals and is covered in E2E route matrix"
+    ],
+    "testIds": [
+      "QA-INTRINSICS-PROGRESSION"
+    ],
+    "defectIds": [],
+    "evidenceRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json",
+      "docs/product/STATUS.md"
+    ],
+    "commitSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
+    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+  },
+  {
+    "id": "FEAT-CHALLENGES",
+    "title": "Achievement & Seasonal Challenge Tracker",
+    "area": "Progression",
+    "routeSlug": "challenges",
+    "pageKey": "challenges",
+    "milestone": "M3",
+    "owner": "ProgressionCore",
+    "priority": "P2",
+    "risk": "low",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Search and filter Warframe challenges with badge art, inspect counter thresholds from imported account observations, and distinguish unearned progress from missing data.",
+    "priorBehavior": "Search and filter controls used focus:outline-none with weak focus contrast.",
+    "currentEvidence": "Audited Challenges.tsx:86-99,257,281,347 and challenges-lean.auto.json.",
+    "entryPaths": [
+      "#/challenges"
+    ],
+    "panels": [
+      "Challenges Grid & Filter Bar"
+    ],
+    "controls": [
+      "Challenge Search Input",
+      "Challenge Category Filter",
+      "Challenge Completion Toggle"
+    ],
+    "states": [
+      "Manual vs imported counter progress",
+      "Filtered empty match state"
+    ],
+    "dataDependencies": [
+      "src/data/_generated/challenges-lean.auto.json",
+      "src/assets/challenges/*.png"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-ACCOUNT-PROFILE"
+    ],
+    "dependencies": [
+      "FEAT-SHELL-NAV"
+    ],
+    "designDecision": "DEC-PERSISTED-STATE-COMPAT",
+    "acceptanceCriteria": [
+      "Inputs and selects display WCAG 2.4.7 focus-visible rings in dark and light themes",
+      "Challenge badge images decode cleanly with accessible fallback and accurate progress counters"
+    ],
+    "testIds": [
+      "QA-CHALLENGES-FILTERS"
+    ],
+    "defectIds": [],
+    "evidenceRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json",
+      "docs/product/STATUS.md"
+    ],
+    "commitSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
+    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+  },
+  {
+    "id": "FEAT-ACCOUNT-PROFILE",
+    "title": "Imported Account Snapshot & 9-Section Observation Ledger",
+    "area": "Progression & Account",
+    "routeSlug": "account-profile",
+    "pageKey": "account_profile",
+    "milestone": "M2",
+    "owner": "AccountAndImports",
+    "priority": "P1",
+    "risk": "medium",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Inspect imported Progression, Totals, Preset Equipment, Enemies, Codex Scans, Abilities, Missions, Conclave, and Races with clean localized names, accurate daily standing caps, and direct handoffs to Build Planner.",
+    "priorBehavior": "Applied fake 16k+500*MR cap to Kahl while omitting Simaris/Conclave caps, leaked PvpGamesPendingMask bitmasks, flashed +0 import banners on unrelated edits, put non-tabs inside role='tablist', and mounted duplicate mobile+desktop scan tables.",
+    "currentEvidence": "Audited AccountProfile.tsx, accountProfileFormatters.ts, profileObservations.ts, equippedObservations.ts, and dailyAllowances.ts.",
+    "entryPaths": [
+      "#/account-profile",
+      "Topbar Profile Popover -> Account Profile"
+    ],
+    "panels": [
+      "9-Section Imported Account Ledger",
+      "Daily Standing Allowances Summary",
+      "Preset Equipment Cards"
+    ],
+    "controls": [
+      "Account Section Navigation",
+      "Observation Search Input",
+      "Observation Sort Select",
+      "Preset Equipment Open in Build Planner"
+    ],
+    "states": [
+      "No snapshot imported empty state",
+      "Full 9-section imported snapshot",
+      "Spoiler-gated Tau affiliation state"
+    ],
+    "dataDependencies": [
+      "src/domain/account/profileObservations.ts",
+      "src/domain/account/equippedObservations.ts",
+      "src/domain/account/dailyAllowances.ts"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-IMPORTS",
+      "FEAT-BUILD-PLANNER",
+      "FEAT-SYNDICATES"
+    ],
+    "dependencies": [
+      "FEAT-SHELL-NAV"
+    ],
+    "designDecision": "DEC-PERSISTED-STATE-COMPAT",
+    "acceptanceCriteria": [
+      "Simaris and Conclave show verified 16,000 + 500 * MR caps while Kahl's Garrison shows Stock without a fake standing cap",
+      "Preset Equipment surfaces Honoria title, preset name, Heavy Weapon, Focus Lens tier, Helminth Cyst status, slot polarities, and 'Open in Build Planner'",
+      "Single responsive layout mounted at a time, valid ARIA navigation semantics, and zero spurious +0 import diff banners"
+    ],
+    "testIds": [
+      "QA-ACCOUNT-PROFILE-TABS"
+    ],
+    "defectIds": [
+      "ACC-KAHL-CAP-BUG",
+      "ACC-RAW-LOTUS-NOISE"
+    ],
+    "evidenceRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json",
+      "docs/product/STATUS.md"
+    ],
+    "commitSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
+    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+  },
+  {
+    "id": "FEAT-HANDBOOK",
+    "title": "Tenno's Handbook Guide, Progression Tracks & Spoiler-Safe Reference",
+    "historicalCapability": true,
+    "area": "Progression & Reference",
+    "routeSlug": "handbook",
+    "pageKey": "handbook",
+    "milestone": "M3",
+    "owner": "HandbookTeam",
+    "priority": "P1",
+    "risk": "medium",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Read curated quest order, Warframe mechanics, tips, myths, and progression advice without spoilers, jump out to Tenno-Hub planners, and return to the exact reading position.",
+    "priorBehavior": "Mobile chapter drawer lacked dialog role/focus trap, bare Escape exited Handbook globally, search sliced at 24 without Show All, and returning from linked tools reset to quick-start-faq at scrollTop 0.",
+    "currentEvidence": "Audited Handbook.tsx, HandbookDocsShell.tsx:58-295, and handbookTypes.ts.",
+    "entryPaths": [
+      "#/handbook",
+      "Topbar Handbook quick button"
+    ],
+    "panels": [
+      "HandbookDocsShell Chapter Drawer & Article Reader",
+      "Handbook Search Results"
+    ],
+    "controls": [
+      "Handbook Search Input",
+      "Mobile Chapters Drawer Trigger",
+      "Spoiler Veil Reveal Button",
+      "Return to App Button"
+    ],
+    "states": [
+      "Desktop 3-column reader",
+      "Mobile chapter drawer open",
+      "Spoiler-veiled vs revealed section",
+      "Restored scroll position after tool round-trip"
+    ],
+    "dataDependencies": [
+      "src/pages/handbook/handbookTypes.ts"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-PREREQS",
+      "FEAT-SYNDICATES",
+      "FEAT-RELIC-PLANNER"
+    ],
+    "dependencies": [
+      "FEAT-SHELL-NAV"
+    ],
+    "designDecision": "DEC-PERSISTED-STATE-COMPAT",
+    "acceptanceCriteria": [
+      "Persists and restores { articleId, scrollTop } across Handbook <-> tool round-trips",
+      "Mobile chapter drawer traps/restores focus with >=44px controls, and Escape closes drawer/search without unexpectedly exiting Handbook",
+      "Handbook tips and mechanics match live Relic/Syndicate/Farming rules with zero contradictions"
+    ],
+    "testIds": [
+      "QA-HANDBOOK-SCROLL-RESTORE"
+    ],
+    "defectIds": [
+      "HB-SCROLL-AND-DRAWER"
+    ],
+    "evidenceRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json",
+      "docs/product/STATUS.md"
+    ],
+    "commitSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
+    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+  },
+  {
+    "id": "FEAT-INVENTORY",
+    "title": "Arsenal Full Catalog Inventory & Virtualized Quantity Tracking",
+    "area": "Arsenal & Collection",
+    "routeSlug": "inventory",
+    "pageKey": "inventory",
+    "milestone": "M3",
+    "owner": "ArsenalTeam",
+    "priority": "P1",
+    "risk": "medium",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Browse, search, filter, and update owned quantities across Warframes, weapons, companions, resources, and prime components with fast virtualized scrolling and instant planner sync.",
+    "priorBehavior": "Virtualized table and detail panel worked well with inventoryMetaLoader thumbnails; requires exhaustive boundary, filter, and mobile touch verification.",
+    "currentEvidence": "Audited Inventory.tsx, inventoryTableSection.tsx, inventoryDetailPanel.tsx, and Arsenal smoke ceilings (1500ms cold / 250ms warm).",
+    "entryPaths": [
+      "#/inventory",
+      "Mobile Arsenal tab"
+    ],
+    "panels": [
+      "Virtualized Inventory Table & Mobile Cards",
+      "Inventory Item Detail Panel"
+    ],
+    "controls": [
+      "Inventory Category Tabs",
+      "Inventory Search Input",
+      "Owned Quantity Stepper",
+      "Open Codex Dossier Button"
+    ],
+    "states": [
+      "Cold lazy metadata hydration",
+      "Filtered category/ownership view",
+      "Virtualized high-row-count scroll"
+    ],
+    "dataDependencies": [
+      "src/domain/catalog/loadFullCatalog.ts",
+      "public/data/inventory-item-meta.v1.auto.json.gz"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-GOALS",
+      "FEAT-FARMING",
+      "FEAT-MEDIA-CATALOG-THUMB"
+    ],
+    "dependencies": [
+      "FEAT-MEDIA-CATALOG-THUMB"
+    ],
+    "designDecision": "DEC-UNIFIED-CATALOG-THUMB-META",
+    "acceptanceCriteria": [
+      "Preserves <=1500ms cold / <=250ms warm switch and <=120ms max warm long task budgets",
+      "Quantity edits propagate identically across desktop table, mobile cards, Goals, Mastery, and Farming"
+    ],
+    "testIds": [
+      "QA-INVENTORY-VIRTUAL-SYNC"
+    ],
+    "defectIds": [],
+    "evidenceRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json",
+      "docs/product/STATUS.md"
+    ],
+    "commitSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
+    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+  },
+  {
+    "id": "FEAT-MODS",
+    "title": "Mod Collection, Per-Rank Copy Distributions & Custom Rivens",
+    "area": "Arsenal & Collection",
+    "routeSlug": "mods",
+    "pageKey": "mods",
+    "milestone": "M3",
+    "owner": "ArsenalTeam",
+    "priority": "P1",
+    "risk": "medium",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Track owned mods, maximum owned ranks, polarity/set filters, drop locations, and custom Riven rolls feeding directly into Build Planner.",
+    "priorBehavior": "Virtualized Mods list and rank tracking worked, but CustomRivenModal lacked focus trap/restoration and left its Weapon <label> unlinked from <input>.",
+    "currentEvidence": "Audited Mods.tsx and CustomRivenModal.tsx:312-335.",
+    "entryPaths": [
+      "#/mods"
+    ],
+    "panels": [
+      "Virtualized Mods List & CustomRivenModal"
+    ],
+    "controls": [
+      "Mod Search & Compatibility Filter",
+      "Mod Rank Copy Stepper",
+      "Custom Riven Modal Trigger"
+    ],
+    "states": [
+      "Owned vs Missing filter",
+      "Multi-rank copy distribution",
+      "Custom Riven creation/edit modal"
+    ],
+    "dataDependencies": [
+      "src/data/_generated/mods-lean.auto.json",
+      "src/data/_generated/wfcd-mods-catalog.auto.json"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-BUILD-PLANNER",
+      "FEAT-SEARCH-DETAIL"
+    ],
+    "dependencies": [
+      "FEAT-SHELL-NAV"
+    ],
+    "designDecision": "DEC-PERSISTED-STATE-COMPAT",
+    "acceptanceCriteria": [
+      "CustomRivenModal traps/restores focus and binds every <label htmlFor> to its input",
+      "Owned mod rank caps and custom Rivens constrain ModBuilder owned-only optimization accurately"
+    ],
+    "testIds": [
+      "QA-MODS-RIVEN-MODAL"
+    ],
+    "defectIds": [],
+    "evidenceRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json",
+      "docs/product/STATUS.md"
+    ],
+    "commitSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
+    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+  },
+  {
+    "id": "FEAT-ARCANES",
+    "title": "Arcane Ownership, Rank Progression & Vendor/Drop Sources",
+    "area": "Arsenal & Collection",
+    "routeSlug": "arcanes",
+    "pageKey": "arcanes",
+    "milestone": "M3",
+    "owner": "ArsenalTeam",
+    "priority": "P1",
+    "risk": "low",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Track Arcane ranks (0-5) and unranked copy counts, compute remaining copies needed for Rank 5, and jump to Descendia/Syndicate/Eidolon acquisition routes.",
+    "priorBehavior": "Virtualized Arcanes view rendered thumbnails from Arcanes.json; requires full rank-math, Descendia Arcane cross-link, and touch verification.",
+    "currentEvidence": "Audited Arcanes.tsx and Descendia Old Peace Arcane drop pools.",
+    "entryPaths": [
+      "#/arcanes"
+    ],
+    "panels": [
+      "Arcanes Virtualized Grid"
+    ],
+    "controls": [
+      "Arcane Search & Category Filter",
+      "Arcane Rank/Copy Stepper",
+      "Arcane Codex Link"
+    ],
+    "states": [
+      "Unowned / Partial Rank / Max Rank 5",
+      "Owned-only Build Planner propagation"
+    ],
+    "dataDependencies": [
+      "external/warframe-items/raw/Arcanes.json",
+      "public/data/acquisition-routes.v2.auto.json.gz"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-BUILD-PLANNER",
+      "FEAT-WS-DESCENDIA",
+      "FEAT-SYNDICATES"
+    ],
+    "dependencies": [
+      "FEAT-MEDIA-CATALOG-THUMB"
+    ],
+    "designDecision": "DEC-PERSISTED-STATE-COMPAT",
+    "acceptanceCriteria": [
+      "Rank + copy steppers compute exact missing copies to Rank 5 without negative/overflow states",
+      "Old Peace Descendia Arcanes link cleanly between #/arcanes, #search-detail, and #/world-state Descendia"
+    ],
+    "testIds": [
+      "QA-ARCANES-RANK-STEPPER"
+    ],
+    "defectIds": [],
+    "evidenceRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json",
+      "docs/product/STATUS.md"
+    ],
+    "commitSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
+    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+  },
+  {
+    "id": "FEAT-STAR-CHART",
+    "title": "Authoritative Star Chart Map, Realms (Origin, Proxima, Duviri, Tau), List View & Drop Inspector",
+    "historicalCapability": true,
+    "area": "Arsenal & Exploration",
+    "routeSlug": "star-chart",
+    "pageKey": "starchart",
+    "milestone": "M2",
+    "owner": "StarChartTeam",
+    "priority": "P0",
+    "risk": "high",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Explore every Origin, Proxima, Duviri, and Tau planet and mission node, inspect verified drop tables/rotations and Junction tasks/rewards, and track Normal and Steel Path node completion.",
+    "priorBehavior": "Inspector overflowed/broke scroll on mobile & desktop (:1758), Proxima & Tau omitted dropMetaLookup showing All (0), tauVisuals suppressed all Tau node labels (:1300), Duviri wrote to orphaned node:duviri/circuit (:41), and StarChartModal/ListView had dialog and header button a11y gaps.",
+    "currentEvidence": "Audited StarChart.tsx, StarChartMap.tsx, StarChartListView.tsx, StarChartProximaView.tsx, StarChartTauView.tsx, StarChartDuviriView.tsx, and StarChartModal.tsx.",
+    "entryPaths": [
+      "#/star-chart",
+      "Mobile Star Chart tab",
+      "Farming / Relic node deep links"
+    ],
+    "panels": [
+      "Origin, Proxima, Duviri & Tau Maps + Node Inspector + List View",
+      "Full-Screen StarChartModal"
+    ],
+    "controls": [
+      "Realm Switcher (Origin / Proxima / Duviri / Tau)",
+      "Map/List View Toggle",
+      "Normal / Steel Path Mode Toggle",
+      "Planet & Node SVG Target",
+      "Node Drop Tab Selector",
+      "Node Completion Checkbox"
+    ],
+    "states": [
+      "System overview vs zoomed planet focus",
+      "Normal vs Steel Path mode",
+      "Locked vs unlocked node & Junction inspector",
+      "Map vs deduplicated List view"
+    ],
+    "dataDependencies": [
+      "external/warframe-public-export-plus/raw/ExportRegions.json",
+      "src/domain/catalog/starChart/nodes.ts",
+      "src/domain/catalog/starChart/starChartTopology.ts"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-MASTERY",
+      "FEAT-PREREQS",
+      "FEAT-FARMING"
+    ],
+    "dependencies": [
+      "FEAT-SHELL-NAV"
+    ],
+    "designDecision": "DEC-PERSISTED-STATE-COMPAT",
+    "acceptanceCriteria": [
+      "Node inspector scrolls cleanly inside viewport bounds on both mobile and desktop",
+      "Proxima and Tau pass shared dropMetaLookup with accurate non-zero tab counts and visible collision-free Tau node labels",
+      "Duviri Circuit uses canonical node:mr/duviri/the-circuit with state migration for any saved node:duviri/circuit key",
+      "List view uses accessible <button aria-expanded> headers and labeled search input"
+    ],
+    "testIds": [
+      "QA-STAR-CHART-REALMS-DROPS"
+    ],
+    "defectIds": [
+      "SC-INSPECTOR-OVERFLOW",
+      "SC-PROXIMA-TAU-DROPMETA",
+      "SC-TAU-NODE-LABELS",
+      "SC-DUVIRI-ORPHAN-ID"
+    ],
+    "evidenceRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json",
+      "docs/product/STATUS.md"
+    ],
+    "commitSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
+    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+  },
+  {
+    "id": "FEAT-FARMING",
+    "title": "Targeted & Overlap Farming Planner & Verified Acquisition Engine",
+    "area": "Farm & Plan",
+    "routeSlug": "farming",
+    "pageKey": "requirements",
+    "milestone": "M2",
+    "owner": "GoalsAndFarming",
+    "priority": "P0",
+    "risk": "high",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Turn active goals and syndicate sacrifices into ranked Targeted and Overlap mission farms with exact probabilities, expected runs, live fissure/bounty matches, and clear explanations of locked or vaulted alternatives.",
+    "priorBehavior": "Hard-truncated routes at 12 without expansion (:525), hid focus rings on search/count inputs (:557, 1374), rendered ~20px route pills, and had unreconciled progress-metrics vs candidate-summary ledgers.",
+    "currentEvidence": "Audited Requirements.tsx, auditFullAcquisitionValidation.ts, progress-metrics.v1.json, candidate-summary.v1.json, and remaining-item-dispositions.v1.json.",
+    "entryPaths": [
+      "#/farming",
+      "#/requirements",
+      "Mobile Farm tab"
+    ],
+    "panels": [
+      "Targeted vs Overlap Farming Planner",
+      "Live World State Match Strip",
+      "Craftable Now / Still Needed / Platinum Summary"
+    ],
+    "controls": [
+      "Targeted / Overlap Mode Switch",
+      "Requirement Search Input",
+      "Show All Routes Toggle",
+      "Inline Owned Count Input",
+      "Target Route Pill Action"
+    ],
+    "states": [
+      "Targeted per-item best farms",
+      "Overlap multi-goal session farms",
+      "Expanded >12 route inspection",
+      "Spoiler/prerequisite gated vs ignore-prerequisites preview"
+    ],
+    "dataDependencies": [
+      "public/data/acquisition-routes.v2.auto.json.gz",
+      "public/data/acquisition-dispositions.v1.auto.json.gz",
+      "src/domain/items/productionFarmingRecipes.ts"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-GOALS",
+      "FEAT-STAR-CHART",
+      "FEAT-RELIC-PLANNER"
+    ],
+    "dependencies": [
+      "FEAT-MEDIA-CATALOG-THUMB"
+    ],
+    "designDecision": "DEC-PERSISTED-STATE-COMPAT",
+    "acceptanceCriteria": [
+      "Reconciles acquisition ledger snapshots and reclassifies the 3 excludeFromMarket rare resource blueprints cleanly",
+      "Provides stateful 'Show all N routes' expansion past 12 routes, visible focus rings, >=40px mobile route pills, and semantic light/dark tokens"
+    ],
+    "testIds": [
+      "QA-FARMING-OVERLAP-EXPAND"
+    ],
+    "defectIds": [
+      "DATA-PROGRESS-METRICS-STALE",
+      "FARM-TRUNCATION-AND-FOCUS"
+    ],
+    "evidenceRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json",
+      "docs/product/STATUS.md"
+    ],
+    "commitSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
+    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+  },
+  {
+    "id": "FEAT-RELIC-PLANNER",
+    "title": "Relic Goal Tracker, Fissure Matcher & Void Trace Calculator",
+    "area": "Farm & Plan",
+    "routeSlug": "relic-planner",
+    "pageKey": "relic_planner",
+    "milestone": "M2",
+    "owner": "RelicPlannerTeam",
+    "priority": "P0",
+    "risk": "medium",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Distinguish farming unowned relics from cracking owned (including vaulted) relics, match active fissures with exact Omnia rules, and calculate refinement Void Trace runs accurately.",
+    "priorBehavior": "Falsely matched Omnia Fissures to Requiem relics, calculated Void Trace runs using minimum 6/run instead of average 18/run, sliced active fissures at 9 without expansion, and left VoidTraceCalc labels unassociated.",
+    "currentEvidence": "Audited Relics.tsx, RelicFarming.tsx, VoidTraceCalc.tsx, and Wiki Void_Traces rules.",
+    "entryPaths": [
+      "#/relic-planner",
+      "#/relics"
+    ],
+    "panels": [
+      "Goal Tracker, Relic Farming & Void Trace Calculator"
+    ],
+    "controls": [
+      "Relic Planner Subtab Switcher",
+      "Relic Era & Omnia Filter",
+      "Refinement Tier Selector",
+      "Owned Relic Stepper",
+      "Void Trace Calculator Inputs"
+    ],
+    "states": [
+      "Active Prime/Requiem relic goals",
+      "Vaulted owned vs unvaulted farmable relics",
+      "Live Fissure & Omnia match",
+      "Resource Booster on/off trace calculation"
+    ],
+    "dataDependencies": [
+      "src/data/_generated/relic-missionRewards-index.auto.json",
+      "src/data/_generated/prime-availability-index.auto.json",
+      "src/lib/worldStateCache.ts"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-WORLD-STATE",
+      "FEAT-FARMING",
+      "FEAT-GOALS"
+    ],
+    "dependencies": [
+      "FEAT-WORLD-STATE"
+    ],
+    "designDecision": "DEC-PERSISTED-STATE-COMPAT",
+    "acceptanceCriteria": [
+      "Omnia fissures match Lith/Meso/Neo/Axi only and never match Requiem relics",
+      "Void Trace Calculator uses verified 18 traces/run mean (6-30 range, 36 mean with Resource Booster toggle) and links all <label htmlFor> attributes",
+      "Active fissures >9 provide an accessible Show All toggle and refinement buttons expose aria-pressed"
+    ],
+    "testIds": [
+      "QA-RELIC-PLANNER-OMNIA"
+    ],
+    "defectIds": [
+      "REL-OMNIA-REQUIEM",
+      "REL-VOID-TRACE-AVG"
+    ],
+    "evidenceRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json",
+      "docs/product/STATUS.md"
+    ],
+    "commitSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
+    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+  },
+  {
+    "id": "FEAT-BUILD-PLANNER",
+    "title": "Weapon Build Studio, Wiki-Aligned Damage Model & Bounded Worker Optimizer",
+    "historicalCapability": true,
+    "area": "Farm & Plan",
+    "routeSlug": "build-planner",
+    "pageKey": "build_planner",
+    "milestone": "M3",
+    "owner": "BuildPlannerTeam",
+    "priority": "P0",
+    "risk": "high",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Configure, compare, explain, and auto-optimize Warframe weapon builds across Burst, Scaling, Crit, and Status goals respecting owned mod ranks, Rivens, Arcanes, Incarnon evolutions, Valence bonuses, and imported polarities without freezing the browser.",
+    "priorBehavior": "Spawned/disposed worker pool on every click, ran Incarnon screening on main thread, lacked worker timeout/progress guards (12/311 exhaustive timeouts), and never wired imported slotPolarities.",
+    "currentEvidence": "Audited BuildPlanner.tsx, modBuilderEncounterSection.tsx, modBuilderOptimizeAction.ts, optimizerWorkerPool.ts, and docs/account-optimizer-diagnostics.md.",
+    "entryPaths": [
+      "#/build-planner",
+      "AccountProfile Preset Equipment -> Open in Build Planner"
+    ],
+    "panels": [
+      "ModBuilder Studio & OptimizerWorkerPool",
+      "Damage, DoT, Status & TTK Breakdown",
+      "Saved Builds & Comparison Drawer"
+    ],
+    "controls": [
+      "Weapon & Attack Mode Picker",
+      "Mod Slot & Polarity Editor",
+      "Auto Optimize Trigger & Cancel",
+      "Apply Imported Polarities Action",
+      "Encounter Target & Goal Selector"
+    ],
+    "states": [
+      "Manual build editing",
+      "Warm worker optimization with live progress & cancel",
+      "Owned-only vs full-catalog solve",
+      "Saved build comparison"
+    ],
+    "dataDependencies": [
+      "src/data/_generated/wfcd-mods-catalog.auto.json",
+      "src/workers/buildOptimizer.worker.ts",
+      "src/domain/account/equippedObservations.ts"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-BUILD-SHARE",
+      "FEAT-MODS",
+      "FEAT-ARCANES",
+      "FEAT-ACCOUNT-PROFILE"
+    ],
+    "dependencies": [
+      "FEAT-ACCOUNT-PROFILE"
+    ],
+    "designDecision": "DEC-PERSISTED-STATE-COMPAT",
+    "acceptanceCriteria": [
+      "Keeps a warm OptimizerWorkerPool across solves, moves Incarnon screening off the main thread, and enforces progress/timeout/cancel guards",
+      "Eliminates the 12/311 exhaustive solver timeouts without degrading build legality or search quality",
+      "Wires imported slotPolarities, Polarized Forma count, and Features capacity flags from AccountObservations"
+    ],
+    "testIds": [
+      "QA-BUILD-PLANNER-OPTIMIZE"
+    ],
+    "defectIds": [
+      "ACC-POLARITY-UNWIRED",
+      "BP-WORKER-TIMEOUT-CHURN",
+      "BP-SHOTGUN-CHIPFLIP-LEAK"
+    ],
+    "evidenceRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json",
+      "docs/product/STATUS.md"
+    ],
+    "commitSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
+    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+  },
+  {
+    "id": "FEAT-BUILD-SHARE",
+    "title": "Deflate/Base64url Shared Build Deep Links (#/build-planner?b=)",
+    "area": "Farm & Plan",
+    "routeSlug": "build-planner",
+    "pageKey": "build_planner",
+    "milestone": "M3",
+    "owner": "BuildPlannerTeam",
+    "priority": "P1",
+    "risk": "low",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Copy a compact shareable URL or code for any weapon build and open shared links directly into ModBuilder with full mod, rank, polarity, arcane, valence, Incarnon, and target fidelity.",
+    "priorBehavior": "Unit-tested in modBuilderShare.test.ts (z1. deflate-raw and u1. uncompressed codecs) but had zero browser E2E coverage in smoke.mjs.",
+    "currentEvidence": "Audited modBuilderShare.ts:1-141 and modBuilderEncounterSection.tsx:1239-1305.",
+    "entryPaths": [
+      "#/build-planner?b=<z1|u1>.<payload>",
+      "Build Planner Copy Share Link / Import Code"
+    ],
+    "panels": [
+      "Build Share & Import Bar"
+    ],
+    "controls": [
+      "Copy Share Link Button",
+      "Import Build Code Input",
+      "Shared Hash Auto-Hydrator"
+    ],
+    "states": [
+      "Valid z1. compressed URL hydration",
+      "Valid u1. fallback code import",
+      "Malformed ?b= graceful error recovery"
+    ],
+    "dataDependencies": [
+      "src/pages/tools/modBuilderShare.ts"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-BUILD-PLANNER"
+    ],
+    "dependencies": [
+      "FEAT-BUILD-PLANNER"
+    ],
+    "designDecision": "DEC-PERSISTED-STATE-COMPAT",
+    "acceptanceCriteria": [
+      "Browser E2E round-trips #/build-planner?b=z1... across fresh sessions preserving all 16 SharedBuildPayloadV1 fields",
+      "Malformed or truncated ?b= parameters clear cleanly with an accessible status message and never crash BuildPlanner"
+    ],
+    "testIds": [
+      "QA-BUILD-SHARE-ROUNDTRIP"
+    ],
+    "defectIds": [],
+    "evidenceRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json",
+      "docs/product/STATUS.md"
+    ],
+    "commitSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
+    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+  },
+  {
+    "id": "FEAT-PORTAU-SOLVER",
+    "title": "Portau Card Game Hand & Move Evaluator",
+    "area": "Tools & Mini-Games",
+    "routeSlug": "portau-solver",
+    "pageKey": "portau_solver",
+    "milestone": "M3",
+    "owner": "SolversTeam",
+    "priority": "P1",
+    "risk": "medium",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Set up or play through Warframe's Portau card game by pointer, touch, or keyboard alone, inspect ranked move probabilities and Joker/trade suggestions, and undo or reset turns cleanly.",
+    "priorBehavior": "Completely omitted from smoke.mjs, blocked keyboard users from playing selected cards/Jokers onto board cells (onPointerDown div), lacked Undo, used 7px-9px text, and placed transient status inside <h1>.",
+    "currentEvidence": "Audited PortauSolver.tsx:1-1101.",
+    "entryPaths": [
+      "#/portau-solver"
+    ],
+    "panels": [
+      "Portau Hand & Board Solver",
+      "Recommended Move & Probability Breakdown"
+    ],
+    "controls": [
+      "Hand Card Picker Button",
+      "Keyboard-Focusable Board Slot Button",
+      "Undo Move Button",
+      "Reset & Random Deal Actions"
+    ],
+    "states": [
+      "Player turn with legal rank targets",
+      "Joker wild placement",
+      "Undo history available",
+      "Match complete summary"
+    ],
+    "dataDependencies": [
+      "src/pages/tools/PortauSolver.tsx"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-KOMI-SOLVER"
+    ],
+    "dependencies": [
+      "FEAT-SHELL-NAV"
+    ],
+    "designDecision": "DEC-PERSISTED-STATE-COMPAT",
+    "acceptanceCriteria": [
+      "All legal card and Joker plays work via keyboard Tab/Enter/Space without pointer events or dragging",
+      "Undo stack restores prior board, hands, fresh flags, trades, and scores",
+      "Proper <h1> heading, >=11px typography, semantic light/dark tokens, and E2E coverage"
+    ],
+    "testIds": [
+      "QA-PORTAU-KEYBOARD-UNDO"
+    ],
+    "defectIds": [
+      "PORTAU-KEYBOARD-TRAP"
+    ],
+    "evidenceRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json",
+      "docs/product/STATUS.md"
+    ],
+    "commitSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
+    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+  },
+  {
+    "id": "FEAT-KOMI-SOLVER",
+    "title": "Duviri Komi 9x9 & 5x5 Board & Capture Solver",
+    "area": "Tools & Mini-Games",
+    "routeSlug": "komi-solver",
+    "pageKey": "komi_solver",
+    "milestone": "M3",
+    "owner": "SolversTeam",
+    "priority": "P1",
+    "risk": "low",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Practice Duviri Komi or mirror a live match on 9x9 or 5x5 boards without dragging, follow tactical capture suggestions, and undo moves cleanly on desktop and mobile.",
+    "priorBehavior": "Omitted from smoke.mjs, rendered nested <main> inside Shell <main>, linked to warframe.fandom.com, put role='img' on live win-chance text, and squeezed 9x9 cells on narrow screens.",
+    "currentEvidence": "Audited KomiSolver.tsx:1-463.",
+    "entryPaths": [
+      "#/komi-solver"
+    ],
+    "panels": [
+      "Komi 9x9 & 5x5 Board",
+      "Capture Counters & Move Guidance"
+    ],
+    "controls": [
+      "Board Size Selector (9x9 / 5x5)",
+      "Intersection Play Button",
+      "Undo & Reset Controls",
+      "Suggestion Overlay Toggle"
+    ],
+    "states": [
+      "Opening / corner-trap guidance",
+      "Midgame capture evaluation",
+      "Endgame score state"
+    ],
+    "dataDependencies": [
+      "src/pages/tools/KomiSolver.tsx"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-PORTAU-SOLVER",
+      "FEAT-STAR-CHART"
+    ],
+    "dependencies": [
+      "FEAT-SHELL-NAV"
+    ],
+    "designDecision": "DEC-PERSISTED-STATE-COMPAT",
+    "acceptanceCriteria": [
+      "Removes nested <main>, updates link to https://wiki.warframe.com/w/Komi, and replaces role='img' with role='status'",
+      "Supports comfortable mobile touch and keyboard arrow/tab placement on 9x9 and 5x5 boards"
+    ],
+    "testIds": [
+      "QA-KOMI-BOARD-NO-DRAG"
+    ],
+    "defectIds": [
+      "KOMI-DUPLICATE-MAIN"
+    ],
+    "evidenceRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json",
+      "docs/product/STATUS.md"
+    ],
+    "commitSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
+    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+  },
+  {
+    "id": "FEAT-IMPORTS",
+    "title": "Profile Import, AlecaFrame Snapshot, Progress Pack Backup & Cloud Sync",
+    "area": "System & Persistence",
+    "routeSlug": "imports",
+    "pageKey": "imports",
+    "milestone": "M2",
+    "owner": "AccountAndImports",
+    "priority": "P0",
+    "risk": "high",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Import Warframe account progress via account ID, official profile JSON, or AlecaFrame, preview changes before merging, export/restore full Progress Pack v2 backups, and sync safely across devices.",
+    "priorBehavior": "Supported confirmation preview, ModBuilder saved-build restore, and Firestore rules, while AlecaFrame skipped EvolutionProgress, focus rings were weak on form inputs, and rollback compatibility needed explicit M4 rehearsal.",
+    "currentEvidence": "Audited Imports.tsx, profileImport.ts, alecaFrameImport.ts, progressPack.ts, migrations.ts, and CloudAccount.tsx.",
+    "entryPaths": [
+      "#/imports",
+      "Topbar Profile Popover -> Import / Sync"
+    ],
+    "panels": [
+      "Profile Import, AlecaFrame & Progress Pack Backup",
+      "Import Diff Preview & Confirmation",
+      "Cloud Sync & Google Drive Controls"
+    ],
+    "controls": [
+      "Account ID / Profile Fetch Form",
+      "Raw Profile JSON File/Paste Input",
+      "Import Preview Confirm Merge/Replace",
+      "Progress Pack Export/Restore Controls",
+      "Cloud Sync Connect/Disconnect"
+    ],
+    "states": [
+      "Local-only signed-out profile",
+      "Pending import diff preview",
+      "Malformed/oversized/future-version error recovery",
+      "Cloud-synced multi-chunk profile"
+    ],
+    "dataDependencies": [
+      "src/utils/profileImport.ts",
+      "src/utils/alecaFrameImport.ts",
+      "src/store/progressPack.ts",
+      "src/store/migrations.ts"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-ACCOUNT-PROFILE",
+      "FEAT-SETTINGS",
+      "FEAT-BUILD-PLANNER"
+    ],
+    "dependencies": [
+      "FEAT-SHELL-NAV"
+    ],
+    "designDecision": "DEC-PERSISTED-STATE-COMPAT",
+    "acceptanceCriteria": [
+      "Zero silent progress loss across malformed, partial, duplicate, legacy, or rolled-back payloads",
+      "Parses equipped SkillTree Incarnon state and Equipment Features without retaining raw ItemId.$oid or cosmetic swatch channels",
+      "Passes Firebase Auth/Firestore emulator isolation checks and focus-visible a11y checks"
+    ],
+    "testIds": [
+      "QA-IMPORTS-ROUNDTRIP"
+    ],
+    "defectIds": [],
+    "evidenceRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json",
+      "docs/product/STATUS.md"
+    ],
+    "commitSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
+    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+  },
+  {
+    "id": "FEAT-SETTINGS",
+    "title": "Preferences, Theme, Timezone, Event Visibility & Safe Reset",
+    "area": "System",
+    "routeSlug": "settings",
+    "pageKey": "settings",
+    "milestone": "M3",
+    "owner": "DesignAndA11y",
+    "priority": "P1",
+    "risk": "medium",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Configure dark/light theme, display timezone, spoiler protection, World State event filters, and safely reset or troubleshoot local/cloud state with clear backup guarantees.",
+    "priorBehavior": "World Event switches were 20x36px unlabeled buttons without focus rings, timezone <label> lacked htmlFor, and Reset to Defaults copy gave conflicting local-vs-cloud preservation messages.",
+    "currentEvidence": "Audited Settings.tsx:1-469.",
+    "entryPaths": [
+      "#/settings"
+    ],
+    "panels": [
+      "Preferences, World Event Visibility & Reset Confirmation",
+      "Troubleshooting Tab"
+    ],
+    "controls": [
+      "Settings Section Tabs",
+      "Theme Selector",
+      "Display Timezone Select",
+      "Spoiler Protection Switch",
+      "World Event Visibility Switches",
+      "Reset to Defaults Confirmation"
+    ],
+    "states": [
+      "Dark vs Light theme",
+      "Spoiler protection enabled vs disabled",
+      "Reset confirmation dialog open"
+    ],
+    "dataDependencies": [
+      "src/store/store.ts"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-DIAGNOSTICS",
+      "FEAT-WORLD-STATE",
+      "FEAT-PREREQS"
+    ],
+    "dependencies": [
+      "FEAT-SHELL-NAV"
+    ],
+    "designDecision": "DEC-PERSISTED-STATE-COMPAT",
+    "acceptanceCriteria": [
+      "All switches use accessible role='switch' with >=44px hit area and visible focus ring, and timezone <label> binds htmlFor/id",
+      "Reset to Defaults creates an automatic pre-reset backup and explains local vs signed-in cloud behavior unambiguously"
+    ],
+    "testIds": [
+      "QA-SETTINGS-PREFS-RESET"
+    ],
+    "defectIds": [
+      "SET-TOGGLES-AND-LABELS-A11Y",
+      "SET-WORLD-EVENTS-STALE-SELECTOR"
+    ],
+    "evidenceRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json",
+      "docs/product/STATUS.md"
+    ],
+    "commitSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
+    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+  },
+  {
+    "id": "FEAT-DIAGNOSTICS",
+    "title": "Catalog Completeness, Acquisition Audit & Troubleshooting Workspace",
+    "historicalCapability": true,
+    "area": "System & Diagnostics",
+    "routeSlug": "diagnostics",
+    "pageKey": "diagnostics",
+    "milestone": "M2",
+    "owner": "AcquisitionPipeline",
+    "priority": "P1",
+    "risk": "medium",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Inspect catalog completeness, acquisition dispositions, quarantined routes, mastery debug totals, and sanitized troubleshooting exports without false-positive legacy warnings.",
+    "priorBehavior": "Hidden from nav, omitted from smoke.mjs, buried inside an unlabeled collapsed <details> in Settings.tsx:178-181, duplicated Defect Registry sections, and ran obsolete defectRegistry.ts checks.",
+    "currentEvidence": "Audited routes.ts:44, App.tsx:53, Settings.tsx:178-181, Diagnostics.tsx:1-1598, and defectRegistry.ts.",
+    "entryPaths": [
+      "#/diagnostics",
+      "#/settings -> Troubleshooting"
+    ],
+    "panels": [
+      "Diagnostics & Catalog Audit Workspace",
+      "Dev-Only Product Tracker Dashboard (DEV only)"
+    ],
+    "controls": [
+      "Diagnostics Section Navigator",
+      "Defect Audit Filter",
+      "Snapshot Diagnostic Export Button"
+    ],
+    "states": [
+      "Production troubleshooting & catalog audit view",
+      "Development mode with Product Tracker tab"
+    ],
+    "dataDependencies": [
+      "src/domain/logic/defectRegistry.ts",
+      "public/data/acquisition-dispositions.v1.auto.json.gz"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-DEV-TRACKER",
+      "FEAT-SETTINGS",
+      "FEAT-FARMING"
+    ],
+    "dependencies": [
+      "FEAT-DEV-TRACKER"
+    ],
+    "designDecision": "DEC-DEV-DASHBOARD-BUILD-GUARD",
+    "acceptanceCriteria": [
+      "#/diagnostics opens a clean section-navigated workspace without unlabeled <details> nesting or duplicate defect tables",
+      "defectRegistry.ts reconciles with PRODUCTION_CRAFTING_RECIPES and V2 acquisition dispositions with lazy per-section computation"
+    ],
+    "testIds": [
+      "QA-DIAGNOSTICS-AUDIT-SECTIONS"
+    ],
+    "defectIds": [
+      "DATA-DEFECT-REGISTRY-OBSOLETE"
+    ],
+    "evidenceRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json",
+      "docs/product/STATUS.md"
+    ],
+    "commitSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
+    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+  },
+  {
+    "id": "FEAT-ADD-NIGHTWAVE-PLANNER",
+    "title": "Nightwave Weekly Standing & Cred Efficiency Planner",
+    "area": "World State & Planning",
+    "routeSlug": "world-state",
+    "pageKey": "world_state",
+    "milestone": "M3",
+    "owner": "WorldStateFeeds",
+    "priority": "P2",
+    "risk": "low",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Identify which active Nightwave daily, weekly, and elite weekly Acts yield target ranks/Creds fastest and overlap into the fewest mission runs.",
+    "priorBehavior": "Nightwave listed active Acts flatly without standing-efficiency ranking, overlap grouping, or optional season pool preview.",
+    "currentEvidence": "worldStateCache.ts normalizes nightwave.activeChallenges and unused nightwave.possibleChallenges; roadmap item in CLAUDE.md and MASTER_PROMPT.md §7.",
+    "entryPaths": [
+      "#/world-state -> Nightwave"
+    ],
+    "panels": [
+      "Nightwave Standing & Cred Efficiency Planner"
+    ],
+    "controls": [
+      "Nightwave Cred Target Input",
+      "Act Overlap Sort Selector"
+    ],
+    "states": [
+      "Active Nightwave season",
+      "Intermission / inactive season graceful state"
+    ],
+    "dataDependencies": [
+      "api.warframestat.us/pc $.nightwave"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-WORLD-STATE",
+      "FEAT-DASHBOARD"
+    ],
+    "dependencies": [
+      "FEAT-WORLD-STATE"
+    ],
+    "designDecision": "DEC-PERSISTED-STATE-COMPAT",
+    "acceptanceCriteria": [
+      "Ranks activeChallenges by standing per mission and multi-Act overlap (e.g., Exterminate + Elemental kills + Fissure) without inventing future weekly schedules"
+    ],
+    "testIds": [
+      "QA-ADD-NIGHTWAVE-PLANNER"
+    ],
+    "defectIds": [],
+    "evidenceRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json",
+      "docs/product/STATUS.md"
+    ],
+    "commitSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
+    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification.",
+    "isProposedAddition": true
+  },
+  {
+    "id": "FEAT-ADD-SP-CALENDAR",
+    "title": "Steel Path 8-Week Teshin Honors Rotation Calendar",
+    "area": "World State & Planning",
+    "routeSlug": "world-state",
+    "pageKey": "world_state",
+    "milestone": "M3",
+    "owner": "WorldStateFeeds",
+    "priority": "P1",
+    "risk": "low",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "See exact upcoming UTC return windows and Steel Essence costs for Umbra Forma Blueprint, 50,000 Kuva, Shotgun/Rifle/Zaw/Kitgun Rivens, and evergreen Teshin Honors.",
+    "priorBehavior": "worldStateCache.ts:1645-1653 normalized steelPath.rotation and evergreens, but WorldState.tsx:1025-1035 rendered only currentReward.",
+    "currentEvidence": "Verified deterministic 8-item rotation array and weekly expiry already present in worldStateCache.ts.",
+    "entryPaths": [
+      "#/world-state -> Steel Path Honors"
+    ],
+    "panels": [
+      "Steel Path 8-Week Honors Rotation Calendar"
+    ],
+    "controls": [
+      "8-Week Rotation Reward Filter",
+      "Evergreen Honors Toggle"
+    ],
+    "states": [
+      "Current week highlighted + next 7 weeks projected from deterministic cycle",
+      "Evergreen stock reference"
+    ],
+    "dataDependencies": [
+      "api.warframestat.us/pc $.steelPath.{currentReward,expiry,rotation,evergreens}"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-WORLD-STATE",
+      "FEAT-STAR-CHART"
+    ],
+    "dependencies": [
+      "FEAT-WORLD-STATE"
+    ],
+    "designDecision": "DEC-PERSISTED-STATE-COMPAT",
+    "acceptanceCriteria": [
+      "Computes exact 8-week dates strictly from steelPath.rotation + currentReward index + expiry and displays evergreen Steel Essence costs"
+    ],
+    "testIds": [
+      "QA-ADD-SP-CALENDAR"
+    ],
+    "defectIds": [],
+    "evidenceRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json",
+      "docs/product/STATUS.md"
+    ],
+    "commitSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
+    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification.",
+    "isProposedAddition": true
+  },
+  {
+    "id": "FEAT-ADD-SESSION-PLAN",
+    "title": "Time-Budgeted Explainable Session Planner (15 / 30 / 60 Minutes)",
+    "area": "Command & Today",
+    "routeSlug": "dashboard",
+    "pageKey": "dashboard",
+    "milestone": "M3",
+    "owner": "DashboardTeam",
+    "priority": "P2",
+    "risk": "medium",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Pick an available play window (15, 30, or 60 minutes) and get an explainable sequence of accessible activities combining expiring fissures/bounties, daily/weekly resets, and highest-leverage goal farms.",
+    "priorBehavior": "Dashboard showed separate reset checklists, live opportunities, and goal cards without synthesizing a time-bounded play plan.",
+    "currentEvidence": "Evaluated against liveOpportunities.ts, resetTrackerData.ts, and Farming Planner expected-run durations per MASTER_PROMPT.md §7.",
+    "entryPaths": [
+      "#/dashboard"
+    ],
+    "panels": [
+      "Time-Budgeted Explainable Session Planner"
+    ],
+    "controls": [
+      "Session Duration Selector (15 / 30 / 60m)",
+      "Recommended Step Launch Link",
+      "Session Duration Selector"
+    ],
+    "states": [
+      "15m / 30m / 60m time budget",
+      "Offline / no live world state fallback to static goal/unlock steps"
+    ],
+    "dataDependencies": [
+      "src/domain/logic/liveOpportunities.ts",
+      "src/domain/logic/sharedRequirementCatalog.ts",
+      "src/components/resetTracker/resetTrackerData.ts"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-DASHBOARD",
+      "FEAT-FARMING",
+      "FEAT-WS-DESCENDIA"
+    ],
+    "dependencies": [
+      "FEAT-DASHBOARD",
+      "FEAT-FARMING"
+    ],
+    "designDecision": "DEC-PERSISTED-STATE-COMPAT",
+    "acceptanceCriteria": [
+      "Recommends only unlocked/accessible routes, cites exact expiry/goal reasons and estimated duration assumptions, and degrades cleanly when offline"
+    ],
+    "testIds": [
+      "QA-ADD-SESSION-PLAN"
+    ],
+    "defectIds": [],
+    "evidenceRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json",
+      "docs/product/STATUS.md"
+    ],
+    "commitSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
+    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification.",
+    "isProposedAddition": true
+  }
+]

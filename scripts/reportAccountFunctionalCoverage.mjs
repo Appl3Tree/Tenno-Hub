@@ -15,9 +15,9 @@ const flows = {
     Statistics: ["Integrated", "profileObservations → merged statistics → AccountProfile statistics and verified Codex scan progress", "accountIntegration.test.ts; wikiResearch.test.ts"],
     Totals: ["Integrated", "profileObservations → merged totals → AccountProfile statistics", "accountIntegration.test.ts"],
     Races: ["Integrated", "profileObservations → merged races → AccountProfile statistics", "accountIntegration.test.ts"],
-    Metadata: ["Metadata only", "profileObservations → merged metadata → Progress Pack", "accountIntegration.test.ts"],
-    Pools: ["Metadata only", "profileObservations → merged intrinsicPools → reported values in AccountProfile", "accountIntegration.test.ts"],
-    Equipped: ["Metadata only", "equippedObservations → merged equipped → reported preset details in AccountProfile", "accountIntegration.test.ts"],
+    Metadata: ["Integrated", "profileObservations → syndicatePrereqs quest derivation, Prerequisites provenance and AccountProfile", "accountFieldUpgrades.test.ts; accountIntegration.test.ts"],
+    Pools: ["Integrated", "profileObservations → Intrinsics unspent LPP_SPACE/LPP_DRIFTER pool reconciliation and AccountProfile", "accountFieldUpgrades.test.ts; accountIntegration.test.ts"],
+    Equipped: ["Integrated", "equippedObservations → AccountProfile Preset Equipment and Build Planner capacity/polarity handoff", "accountFieldUpgrades.test.ts; accountIntegration.test.ts"],
     FocusSelection: ["Integrated", "profileObservations → merged focusSchool → AccountProfile reported school", "accountIntegration.test.ts"],
     Loadout: ["Intentionally excluded", "Cosmetic and configuration fields have no verified progression or build mapping", "None"],
     Internal: ["Intentionally excluded", "Server and cache fields have no progression consumer", "None"],
@@ -28,13 +28,17 @@ const flows = {
 
 function classify(path, type, group) {
     if (type === "dict" || type === "list") return "Structural";
+    if (/\.ItemId\.\$oid$/.test(path)) return "Structural";
     if (/\.(GuildId\.\$oid|PlatformNames\[\]|DeathMarks\[\]|DeathSquadable|Harvestable|TitleType|Stats\.GuildName)$/.test(path)) return "Integrated";
     if (/\.Polarity\[\]\.(Slot|Value)$/.test(path)) return "Integrated";
+    if (/\.(Features|FocusLens|Polarized)$/.test(path) || path.endsWith(".InfestationDate.$date.$numberLong")) return "Integrated";
+    if (/\.LoadOutPreset\.(n|h\.mod|[lmps]\.mod)$/.test(path)) return "Integrated";
     if (path.endsWith(".WeaponSkins[].ItemType")) return "Intentionally excluded";
-    if (path.endsWith(".Missions[].Tier")) return "Metadata only";
+    if (path.endsWith(".Missions[].Tier")) return "Integrated";
     if (path.endsWith(".Affiliations[].Standing")) return "Integrated";
-    if (/\.DailyAffiliation(Kahl|Pvp|Library|Necraloid)$/.test(path)) return "Metadata only";
-    if (/\.Stats\.(PvpGamesPendingMask|PvpPveGamesPendingMask|PlayerLevel|Rank)$/.test(path)) return "Metadata only";
+    if (/\.DailyAffiliation(Kahl|Pvp|Library|Necraloid)$/.test(path)) return "Integrated";
+    if (/\.Stats\.(PvpGamesPendingMask|PvpPveGamesPendingMask)$/.test(path)) return "Intentionally excluded";
+    if (/\.Stats\.(PlayerLevel|Rank)$/.test(path)) return "Metadata only";
     if (group === "Metadata" && path.endsWith(".$numberLong")) return "Integrated";
     if (group === "Metadata" && path.endsWith(".Created")) return "Integrated";
     if (group === "Metadata" && path.includes(".Created.")) return "Integrated";
@@ -63,18 +67,29 @@ const lines = [
     "| --- | --- | --- | --- |",
     ...rows.map(({ path, group, status, flow }) => {
         const detail = path.endsWith(".WeaponSkins[].ItemType") ? "Cosmetic identity has no mastery or ownership consumer" :
-            path.endsWith(".Missions[].Tier") ? "Reported tier retained in observations without applying an unverified mode" :
-            /\.DailyAffiliation(Kahl|Pvp|Library|Necraloid)$/.test(path) ? "Reported value retained without a verified allowance cap" :
+            /\.ItemId\.\$oid$/.test(path) ? "Transient join key pairing LoadOutPreset slots to LoadOutInventory instances during parse; never retained in persisted state" :
+            path.endsWith(".Missions[].Tier") ? "Tier >= 1 marks Steel Path node completion (implying Normal) in Star Chart, Mastery and AccountProfile" :
+            path.endsWith(".DailyAffiliationKahl") ? "Weekly Break Narmer Stock allowance surfaced on AccountProfile without an erroneous MR daily standing cap" :
+            /\.DailyAffiliation(Pvp|Library|Necraloid)$/.test(path) ? "Verified 16,000 + 500 × MR daily standing cap in dailyAllowances → Dashboard, Daily Reset and AccountProfile" :
+            /\.(Features)$/.test(path) ? "Decoded upgrade bitmask (Catalyst/Reactor bit 1, Exilus bit 2, Arcane Adapter bit 32) → AccountProfile and Build Planner capacity" :
+            path.endsWith(".InfestationDate.$date.$numberLong") ? "7-day Helminth Cyst maturity calculation → AccountProfile Preset Warframe card" :
+            /\.(FocusLens)$/.test(path) ? "Resolved Focus School, lens tier and affinity conversion % → AccountProfile Preset Equipment" :
+            /\.(Polarized)$/.test(path) ? "Installed Forma count → AccountProfile Preset Equipment and Build Planner Rank-40/Forma baseline" :
+            path.endsWith(".LoadOutPreset.n") ? "Sanitized active Loadout Preset name → AccountProfile Preset Equipment subtitle" :
+            /\.LoadOutPreset\.(h|[lmps])\.mod$/.test(path) ? "Active mod configuration index (Config A/B/C) → AccountProfile Preset Equipment" :
+            /\.Stats\.(PvpGamesPendingMask|PvpPveGamesPendingMask)$/.test(path) ? "Internal matchmaking queue bitmask suppressed from player-facing AccountProfile Totals" :
             path.endsWith(".Affiliations[].Standing") ? "Raw standing retained with provenance; validated rank coordinates feed standing selectors, inconsistent values remain unknown" :
-            /\.(GuildId\.\$oid|PlatformNames\[\]|DeathMarks\[\]|DeathSquadable|Harvestable|TitleType|Stats\.GuildName)$/.test(path) ? "Reported account metadata → AccountProfile and Progress Pack, without inferred mechanics" :
-            /\.Polarity\[\]\.(Slot|Value)$/.test(path) ? "Unique equipped instance → validated slot polarities → Progress Pack → optional Build Planner application" :
+            /\.(GuildId\.\$oid|PlatformNames\[\]|DeathMarks\[\]|DeathSquadable|Harvestable|TitleType|Stats\.GuildName)$/.test(path) ? "Reported account metadata → AccountProfile header/summary and Progress Pack, without inferred mechanics" :
+            /\.Polarity\[\]\.(Slot|Value)$/.test(path) ? "Unique equipped instance → validated slot polarities → AccountProfile badges and Build Planner handoff" :
             status === "Intentionally excluded" && /(?:attcol|pricol|syancol|eyecol|facial|cloth|sigcol|Skins|PresetIcon|Favorite|\.cus|\.hide)/.test(path) ? "Cosmetic appearance or preset presentation has no progression consumer" :
-            status === "Intentionally excluded" && /(?:Features|UpgradeVer|XpCacheExpiryDate|MigratedToConsole|InfestationDate)/.test(path) ? "Internal flags, cache or lifecycle metadata lack a verified progression interpretation" :
-            status === "Metadata only" && group === "Totals" ? "Reported counter retained and displayed without inferred semantics" :
+            status === "Intentionally excluded" && /(?:UpgradeVer|XpCacheExpiryDate|MigratedToConsole)/.test(path) ? "Internal flags, cache or lifecycle metadata lack a verified progression interpretation" :
+            status === "Metadata only" && group === "Totals" ? "Auxiliary Stats echo retained without superseding Results[].PlayerLevel mastery rank" :
             status === "Structural" ? "Container or wrapper for the paths below" : flow[1];
         const pipeline = status === "Integrated" || status === "Metadata only"
             ? `Profile validation → normalization → reconciliation → persisted store → ${detail}` : detail;
-        const test = /\.Polarity\[\]\.(Slot|Value)$/.test(path) ? "standingBoundaries.test.ts" :
+        const test = /\.Polarity\[\]\.(Slot|Value)$/.test(path) ? "standingBoundaries.test.ts; accountFieldUpgrades.test.ts" :
+            /\.(Features|FocusLens|Polarized)$/.test(path) || path.endsWith(".InfestationDate.$date.$numberLong") || /\.LoadOutPreset\.(n|h\.mod|[lmps]\.mod)$/.test(path) || /\.DailyAffiliation(Kahl|Pvp|Library|Necraloid)$/.test(path) ? "accountFieldUpgrades.test.ts" :
+            /\.ItemId\.\$oid$/.test(path) ? "accountFieldUpgrades.test.ts" :
             status === "Integrated" && flow[0] === "Intentionally excluded" ? "standingBoundaries.test.ts" :
                 status === "Structural" ? "See child paths" : status === "Intentionally excluded" ? "None" : flow[2];
         return `| \`${path}\` | ${status} | ${pipeline} | ${test} |`;

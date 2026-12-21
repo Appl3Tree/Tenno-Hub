@@ -25,8 +25,12 @@ jobs:
           node-version: "24.24.0"
           cache: npm
       - run: npm ci
-      - name: Build production application
-        run: npm run build
+      - name: Verify product tracker schema and cross-references
+        run: npm run verify:tracker
+      - name: Build production application and verify zero dev bundle leakage
+        run: |
+          npm run build
+          npm run verify:prod-no-dev-leak
         env:
           NODE_OPTIONS: --max-old-space-size=6144
       - name: Install Playwright Chromium

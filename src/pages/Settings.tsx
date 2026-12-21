@@ -1,8 +1,7 @@
 // src/pages/Settings.tsx
-import { lazy, Suspense, useId, useState } from "react";
+import { lazy, Suspense, useId, useRef, useState, type RefObject } from "react";
 import { useTrackerStore } from "../store/store";
-import { useShallow } from "zustand/react/shallow";
-import { WorkspaceConfirmModal, WorkspacePanel, WorkspaceSegmented, WorkspaceSegmentedButton } from "../components/workspace/WorkspaceChrome";
+import { WorkspacePanel, WorkspaceSegmented, WorkspaceSegmentedButton } from "../components/workspace/WorkspaceChrome";
 import {
     getCompactRows,
     getStoredTimezone,
@@ -17,8 +16,10 @@ import {
     useFarmingPlannerPreferences,
 } from "../lib/farmingPlannerPreferences";
 import { InfoHint } from "../ui/components/InfoHint";
+import { useAccessibleDialog } from "../ui/hooks/useAccessibleDialog";
 
 const Diagnostics = lazy(() => import("./Diagnostics"));
+const EMPTY_HIDDEN_CATEGORIES: readonly string[] = [];
 
 // Common timezone options
 const TIMEZONE_OPTIONS = [
@@ -59,22 +60,54 @@ function SettingsSection(props: { title: string; description?: string; children:
 }
 
 function Toggle(props: { checked: boolean; onChange: (v: boolean) => void; label: string; description?: string }) {
+    const descId = useId();
     return (
-        <label className="flex items-start gap-3 cursor-pointer group">
-            <div className="relative mt-0.5 shrink-0">
-                <input type="checkbox" className="peer sr-only" checked={props.checked} onChange={e => props.onChange(e.target.checked)} />
-                <div className={[
-                    "w-9 h-5 rounded-full border transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-[color:var(--wf-focus-ring)] peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-[color:var(--wf-surface-1)]",
-                    props.checked ? "border-transparent bg-[color:var(--wf-accent-primary)]" : "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-2)]",
-                ].join(" ")} />
-                <div className={["absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white shadow transition-transform", props.checked ? "translate-x-4" : "translate-x-0"].join(" ")} />
+        <div className="flex items-center justify-between gap-3">
+            <div
+                onClick={() => props.onChange(!props.checked)}
+                className="min-w-0 flex-1 cursor-pointer select-none"
+            >
+                <div className="text-sm text-[color:var(--wf-text)] hover:text-[color:var(--wf-text-strong)] transition-colors">{props.label}</div>
+                {props.description ? <div id={descId} className="mt-0.5 text-xs text-[color:var(--wf-text-muted)]">{props.description}</div> : null}
             </div>
-            <div>
-                <div className="text-sm text-[color:var(--wf-text)] group-hover:text-[color:var(--wf-text-strong)] transition-colors">{props.label}</div>
-                {props.description && <div className="text-xs text-[color:var(--wf-text-muted)] mt-0.5">{props.description}</div>}
-            </div>
-        </label>
+            <button
+                type="button"
+                role="switch"
+                aria-checked={props.checked}
+                aria-label={props.label}
+                aria-describedby={props.description ? descId : undefined}
+                onClick={() => props.onChange(!props.checked)}
+                className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--wf-surface-1)]"
+            >
+                <span
+                    aria-hidden="true"
+                    className={[
+                        "relative inline-flex h-6 w-11 items-center rounded-full border transition-colors",
+                        props.checked ? "border-transparent bg-[color:var(--wf-accent-primary)]" : "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-2)]",
+                    ].join(" ")}
+                >
+                    <span
+                        className={[
+                            "inline-block h-4 w-4 rounded-full bg-white shadow transition-transform",
+                            props.checked ? "translate-x-6" : "translate-x-1",
+                        ].join(" ")}
+                    />
+                </span>
+            </button>
+        </div>
     );
+}
+
+function downloadProgressBackupJson(json: string, prefix: string): void {
+    const blob = new Blob([json], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${prefix}-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
 }
 
 // ── Compact row preview ───────────────────────────────────────────────────────
@@ -117,8 +150,9 @@ const WORLD_STATE_CATEGORIES: Array<{ key: string; label: string; description: s
     { key: "events",    label: "Events",            description: "Timed in-game events" },
 ];
 
-function TroubleshootingTab() {
+function TroubleshootingTab(props: { initialView?: "support" | "diagnostics" }) {
     const state = useTrackerStore((store) => store.state);
+    const [view, setView] = useState<"support" | "diagnostics">(props.initialView ?? "support");
     const [copyStatus, setCopyStatus] = useState("");
     const buildId = typeof document !== "undefined"
         ? document.querySelector<HTMLMetaElement>('meta[name="wfpt-build-id"]')?.content ?? "unknown"
@@ -145,31 +179,152 @@ function TroubleshootingTab() {
 
     return (
         <div className="space-y-4">
-            <SettingsSection title="App & Save Diagnostics" description="A quick health check you can share when asking for help.">
-                <div className="grid gap-3 sm:grid-cols-4">
-                    <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"><div className="text-xs text-[color:var(--wf-text-muted)]">Build</div><div className="mt-1 font-mono text-sm text-[color:var(--wf-text-strong)]">{buildId}</div></div>
-                    <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"><div className="text-xs text-[color:var(--wf-text-muted)]">Profile</div><div className="mt-1 text-sm font-semibold text-[color:var(--wf-text-strong)]">{profileSaved ? "Saved" : "Not set"}</div></div>
-                    <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"><div className="text-xs text-[color:var(--wf-text-muted)]">Goals</div><div className="mt-1 text-sm font-semibold text-[color:var(--wf-text-strong)]">{goalCount}</div></div>
-                    <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"><div className="text-xs text-[color:var(--wf-text-muted)]">Inventory entries</div><div className="mt-1 text-sm font-semibold text-[color:var(--wf-text-strong)]">{inventoryCount}</div></div>
-                </div>
-                <div className="mt-3 flex flex-wrap items-center gap-3">
-                    <button type="button" onClick={() => void copyTroubleshootingInfo()} className="rounded-lg bg-[color:var(--wf-accent-primary)] px-3 py-2 text-sm font-semibold text-[color:var(--wf-selection-text)] hover:opacity-90">Copy Troubleshooting Info</button>
-                    {copyStatus ? <span role="status" className="text-xs text-[color:var(--wf-text-muted)]">{copyStatus}</span> : null}
-                </div>
-            </SettingsSection>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+                <WorkspaceSegmented className="w-full sm:w-fit">
+                    <WorkspaceSegmentedButton
+                        active={view === "support"}
+                        onClick={() => setView("support")}
+                        className="min-h-11 flex-1 sm:flex-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                    >
+                        Support &amp; Save Health
+                    </WorkspaceSegmentedButton>
+                    <WorkspaceSegmentedButton
+                        active={view === "diagnostics"}
+                        onClick={() => setView("diagnostics")}
+                        className="min-h-11 flex-1 sm:flex-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                    >
+                        Catalog &amp; Data Diagnostics
+                    </WorkspaceSegmentedButton>
+                </WorkspaceSegmented>
+            </div>
 
-            <SettingsSection title="Account ID help" description="If support asks for your Warframe Account ID, copy the gid cookie from warframe.com.">
-                <ol className="ml-5 list-decimal space-y-1 text-sm text-[color:var(--wf-text-muted)]">
-                    <li>Sign in at <a className="text-[color:var(--wf-accent-text)] underline" href="https://www.warframe.com/" target="_blank" rel="noreferrer">warframe.com</a>.</li>
-                    <li>Open browser DevTools → Application/Storage → Cookies → warframe.com.</li>
-                    <li>Copy the <code className="font-mono text-[color:var(--wf-text)]">gid</code> value into Account ID in the profile menu.</li>
-                </ol>
-            </SettingsSection>
+            {view === "support" ? (
+                <>
+                    <SettingsSection title="App & Save Diagnostics" description="A quick health check you can share when asking for help.">
+                        <div className="grid gap-3 sm:grid-cols-4">
+                            <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"><div className="text-xs text-[color:var(--wf-text-muted)]">Build</div><div className="mt-1 font-mono text-sm text-[color:var(--wf-text-strong)]">{buildId}</div></div>
+                            <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"><div className="text-xs text-[color:var(--wf-text-muted)]">Profile</div><div className="mt-1 text-sm font-semibold text-[color:var(--wf-text-strong)]">{profileSaved ? "Saved" : "Not set"}</div></div>
+                            <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"><div className="text-xs text-[color:var(--wf-text-muted)]">Goals</div><div className="mt-1 text-sm font-semibold text-[color:var(--wf-text-strong)]">{goalCount}</div></div>
+                            <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"><div className="text-xs text-[color:var(--wf-text-muted)]">Inventory entries</div><div className="mt-1 text-sm font-semibold text-[color:var(--wf-text-strong)]">{inventoryCount}</div></div>
+                        </div>
+                        <div className="mt-3 flex flex-wrap items-center gap-3">
+                            <button type="button" onClick={() => void copyTroubleshootingInfo()} className="min-h-11 rounded-lg bg-[color:var(--wf-accent-primary)] px-3 py-2 text-sm font-semibold text-[color:var(--wf-selection-text)] hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">Copy Troubleshooting Info</button>
+                            <button type="button" onClick={() => setView("diagnostics")} className="min-h-11 rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 py-2 text-sm font-semibold text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-selection)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">Open Catalog &amp; Data Diagnostics</button>
+                            {copyStatus ? <span role="status" className="text-xs text-[color:var(--wf-text-muted)]">{copyStatus}</span> : null}
+                        </div>
+                    </SettingsSection>
 
-            <details className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-4">
-                <summary className="cursor-pointer text-sm font-semibold text-[color:var(--wf-text-strong)]">Developer &amp; Catalog Diagnostics</summary>
-                <div className="mt-4"><Suspense fallback={<div className="text-sm text-[color:var(--wf-text-muted)]">Loading diagnostics…</div>}><Diagnostics /></Suspense></div>
-            </details>
+                    <SettingsSection title="Account ID help" description="If support asks for your Warframe Account ID, copy the gid cookie from warframe.com.">
+                        <ol className="ml-5 list-decimal space-y-1 text-sm text-[color:var(--wf-text-muted)]">
+                            <li>Sign in at <a className="text-[color:var(--wf-accent-text)] underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]" href="https://www.warframe.com/" target="_blank" rel="noreferrer">warframe.com</a>.</li>
+                            <li>Open browser DevTools → Application/Storage → Cookies → warframe.com.</li>
+                            <li>Copy the <code className="font-mono text-[color:var(--wf-text)]">gid</code> value into Account ID in the profile menu.</li>
+                        </ol>
+                    </SettingsSection>
+                </>
+            ) : (
+                <section aria-label="Catalog and Data Diagnostics" className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-4">
+                    <Suspense fallback={<div role="status" className="text-sm text-[color:var(--wf-text-muted)]">Loading diagnostics…</div>}>
+                        <Diagnostics />
+                    </Suspense>
+                </section>
+            )}
+        </div>
+    );
+}
+
+function ResetConfirmModal(props: {
+    mode: "defaults" | "all" | null;
+    returnFocusRef?: RefObject<HTMLElement | null>;
+    onDownloadBackup: () => void;
+    onCancel: () => void;
+    onConfirm: () => void;
+}) {
+    const titleId = useId();
+    const descId = useId();
+    const dialogRef = useRef<HTMLDivElement | null>(null);
+    const cancelRef = useRef<HTMLButtonElement | null>(null);
+    const [backupDownloaded, setBackupDownloaded] = useState(false);
+    const { mode, onCancel } = props;
+
+    useAccessibleDialog({
+        isOpen: Boolean(mode),
+        onClose: onCancel,
+        dialogRef,
+        initialFocusRef: cancelRef,
+        returnFocusRef: props.returnFocusRef,
+    });
+
+    if (!mode) return null;
+
+    const isAll = mode === "all";
+
+    return (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            <div className="wf-modal-backdrop absolute inset-0 backdrop-blur-sm" aria-hidden="true" onClick={onCancel} />
+            <div
+                ref={dialogRef}
+                role="alertdialog"
+                aria-modal="true"
+                aria-labelledby={titleId}
+                aria-describedby={descId}
+                tabIndex={-1}
+                className="wf-dialog relative w-full max-w-lg rounded-2xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] p-5 shadow-[var(--wf-shadow-overlay)] focus:outline-none"
+            >
+                <h2 id={titleId} className="text-base font-semibold text-[color:var(--wf-text-strong)]">
+                    {isAll ? "Reset All Local Data?" : "Reset Progress to Defaults?"}
+                </h2>
+                <div id={descId} className="mt-2 space-y-2 text-sm leading-relaxed text-[color:var(--wf-text-muted)]">
+                    <p>
+                        {isAll
+                            ? "This deletes your saved progress and resets planner preferences in this browser back to factory defaults. This action cannot be undone without a backup."
+                            : "This replaces your tracked inventory, goals, mastery, and syndicate progress in this browser with starter defaults while keeping your theme, timezone, and display preferences. An automatic pre-reset snapshot is saved locally before resetting."}
+                    </p>
+                    <p className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-xs text-[color:var(--wf-text)]">
+                        <strong className="font-semibold text-[color:var(--wf-text-strong)]">Local vs. Cloud Sync:</strong>{" "}
+                        If you are signed out, only this browser is affected. If you are signed in to Cloud Sync, the reset state will also sync to and overwrite your cloud profile.
+                    </p>
+                </div>
+                {backupDownloaded ? (
+                    <div role="status" className="mt-3 rounded-lg border border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] px-3 py-2 text-xs text-[color:var(--wf-success)]">
+                        Progress Pack JSON backup downloaded.
+                    </div>
+                ) : null}
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
+                    <button
+                        type="button"
+                        onClick={() => {
+                            props.onDownloadBackup();
+                            setBackupDownloaded(true);
+                        }}
+                        className="min-h-11 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3.5 py-2 text-xs font-semibold text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-selection)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                    >
+                        Download Backup First
+                    </button>
+                    <div className="flex flex-wrap justify-end gap-2">
+                        <button
+                            ref={cancelRef}
+                            type="button"
+                            onClick={onCancel}
+                            className="min-h-11 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-2 text-sm font-medium text-[color:var(--wf-text)] hover:bg-[color:var(--wf-surface-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                        >
+                            Cancel
+                        </button>
+                        <button
+                            type="button"
+                            onClick={props.onConfirm}
+                            className={[
+                                "min-h-11 rounded-xl border px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
+                                isAll
+                                    ? "border-[color:var(--wf-danger)]/50 bg-[color:var(--wf-danger-soft)] text-[color:var(--wf-danger)] hover:brightness-110"
+                                    : "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-selection)]",
+                            ].join(" ")}
+                        >
+                            {isAll ? "Reset All Local Data" : "Reset to Defaults"}
+                        </button>
+                    </div>
+                </div>
+            </div>
         </div>
     );
 }
@@ -177,13 +332,11 @@ function TroubleshootingTab() {
 export default function Settings(props: { initialTab?: "preferences" | "troubleshooting" } = {}) {
     const resetToDefaults  = useTrackerStore((s) => s.resetToDefaults);
     const resetAllLocalData = useTrackerStore((s) => s.resetAllLocalData);
-    const { toggleWorldStateCategoryHidden, getHiddenWorldStateCategories } = useTrackerStore(
-        useShallow((s) => ({
-            toggleWorldStateCategoryHidden: s.toggleWorldStateCategoryHidden,
-            getHiddenWorldStateCategories: s.getHiddenWorldStateCategories,
-        }))
+    const exportProgressPackJson = useTrackerStore((s) => s.exportProgressPackJson);
+    const toggleWorldStateCategoryHidden = useTrackerStore((s) => s.toggleWorldStateCategoryHidden);
+    const hiddenCategories = useTrackerStore(
+        (s) => s.state.ui.hiddenWorldStateCategories ?? EMPTY_HIDDEN_CATEGORIES,
     );
-    const hiddenCategories = getHiddenWorldStateCategories();
 
     const theme = useAppTheme();
     const farmingPreferences = useFarmingPlannerPreferences();
@@ -192,6 +345,9 @@ export default function Settings(props: { initialTab?: "preferences" | "troubles
     const [tab, setTab] = useState<"preferences" | "troubleshooting">(props.initialTab ?? "preferences");
     const [confirmResetMode, setConfirmResetMode] = useState<"defaults" | "all" | null>(null);
     const [statusMessage, setStatusMessage] = useState<string | null>(null);
+    const resetDefaultsButtonRef = useRef<HTMLButtonElement | null>(null);
+    const resetAllButtonRef = useRef<HTMLButtonElement | null>(null);
+    const lastResetTriggerRef = useRef<HTMLElement | null>(null);
 
     function handleTheme(t: AppTheme) {
         setAppTheme(t);
@@ -216,8 +372,8 @@ export default function Settings(props: { initialTab?: "preferences" | "troubles
             </WorkspacePanel>
 
             <WorkspaceSegmented className="w-full sm:w-fit">
-                <WorkspaceSegmentedButton active={tab === "preferences"} onClick={() => setTab("preferences")} className="flex-1 sm:flex-none">Preferences</WorkspaceSegmentedButton>
-                <WorkspaceSegmentedButton active={tab === "troubleshooting"} onClick={() => setTab("troubleshooting")} className="flex-1 sm:flex-none">Troubleshooting</WorkspaceSegmentedButton>
+                <WorkspaceSegmentedButton active={tab === "preferences"} onClick={() => setTab("preferences")} className="min-h-11 flex-1 sm:flex-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">Preferences</WorkspaceSegmentedButton>
+                <WorkspaceSegmentedButton active={tab === "troubleshooting"} onClick={() => setTab("troubleshooting")} className="min-h-11 flex-1 sm:flex-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">Troubleshooting</WorkspaceSegmentedButton>
             </WorkspaceSegmented>
 
             {statusMessage ? (
@@ -236,7 +392,9 @@ export default function Settings(props: { initialTab?: "preferences" | "troubles
                 </div>
             ) : null}
 
-            {tab === "troubleshooting" ? <TroubleshootingTab /> : null}
+            {tab === "troubleshooting" ? (
+                <TroubleshootingTab initialView={props.initialTab === "troubleshooting" ? "diagnostics" : "support"} />
+            ) : null}
             {tab === "preferences" ? <div className="space-y-4">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
 
@@ -300,7 +458,7 @@ export default function Settings(props: { initialTab?: "preferences" | "troubles
                                     id="farming-accessibility-mode"
                                     value={farmingPreferences.accessibilityMode}
                                     onChange={(event) => setFarmingPlannerPreferences({ accessibilityMode: event.target.value as typeof farmingPreferences.accessibilityMode })}
-                                    className="mt-1.5 w-full rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                    className="mt-1.5 min-h-11 w-full rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                                 >
                                     <option value="accessible-only">Accessible only</option>
                                     <option value="prioritize-accessible">Prioritize accessible</option>
@@ -329,11 +487,12 @@ export default function Settings(props: { initialTab?: "preferences" | "troubles
                     <SettingsSection title="Time & Timezone" description="Controls how reset times and event times are displayed across the app.">
                         <div className="space-y-3">
                             <div>
-                                <label className="text-xs text-[color:var(--wf-text-muted)] block mb-1.5">Display timezone</label>
+                                <label htmlFor="settings-timezone" className="text-xs text-[color:var(--wf-text-muted)] block mb-1.5">Display timezone</label>
                                 <select
+                                    id="settings-timezone"
                                     value={timezone}
                                     onChange={e => handleTimezone(e.target.value)}
-                                    className="rounded-lg bg-[color:var(--wf-surface-2)] border border-[color:var(--wf-border-strong)] px-3 py-2 text-[color:var(--wf-text-strong)] text-sm w-full focus:outline-none focus:border-[color:var(--wf-border-strong)]"
+                                    className="min-h-11 w-full rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-2)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                                 >
                                     {TIMEZONE_OPTIONS.map(opt => (
                                         <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -354,25 +513,37 @@ export default function Settings(props: { initialTab?: "preferences" | "troubles
                                 const hidden = hiddenCategories.includes(cat.key);
                                 return (
                                     <div key={cat.key} className="flex items-center justify-between gap-3">
-                                        <div className="min-w-0">
+                                        <div
+                                            onClick={() => toggleWorldStateCategoryHidden(cat.key)}
+                                            className="min-w-0 flex-1 cursor-pointer select-none"
+                                        >
                                             <div className="text-sm text-[color:var(--wf-text)]">{cat.label}</div>
                                             <div className="text-xs text-[color:var(--wf-text-dim)]">{cat.description}</div>
                                         </div>
                                         <button
+                                            type="button"
+                                            role="switch"
+                                            aria-checked={!hidden}
+                                            aria-label={`Show ${cat.label} in World Events`}
                                             onClick={() => toggleWorldStateCategoryHidden(cat.key)}
-                                            className={[
-                                                "shrink-0 relative inline-flex h-5 w-9 rounded-full border transition-colors focus:outline-none",
-                                                hidden
-                                                    ? "bg-[color:var(--wf-surface-2)] border-[color:var(--wf-border-strong)]"
-                                                    : "bg-[color:var(--wf-accent-primary)] border-transparent"
-                                            ].join(" ")}
-                                            aria-pressed={!hidden}
-                                            title={hidden ? `Show ${cat.label}` : `Hide ${cat.label}`}
+                                            className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--wf-surface-1)]"
                                         >
-                                            <span className={[
-                                                "absolute top-0.5 left-0.5 w-4 h-4 rounded-full bg-white shadow transition-transform",
-                                                hidden ? "translate-x-0" : "translate-x-4"
-                                            ].join(" ")} />
+                                            <span
+                                                aria-hidden="true"
+                                                className={[
+                                                    "relative inline-flex h-6 w-11 items-center rounded-full border transition-colors",
+                                                    hidden
+                                                        ? "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-2)]"
+                                                        : "border-transparent bg-[color:var(--wf-accent-primary)]",
+                                                ].join(" ")}
+                                            >
+                                                <span
+                                                    className={[
+                                                        "inline-block h-4 w-4 rounded-full bg-white shadow transition-transform",
+                                                        hidden ? "translate-x-1" : "translate-x-6",
+                                                    ].join(" ")}
+                                                />
+                                            </span>
                                         </button>
                                     </div>
                                 );
@@ -408,17 +579,21 @@ export default function Settings(props: { initialTab?: "preferences" | "troubles
             >
                 <h2 id="settings-danger-zone-title" className="text-sm font-semibold text-[color:var(--wf-danger)]">Danger Zone</h2>
                 <p className="mt-1 text-sm text-[color:var(--wf-text-muted)]">
-                    Reset options control both what you see now and what remains saved in your browser.
+                    Reset actions overwrite your active progress in this browser and, when signed in to Cloud Sync, also overwrite your synced cloud profile. Download a backup JSON before resetting if you want a recovery copy.
                 </p>
                 <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-2">
                     <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3">
                         <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">Reset to Defaults</div>
-                        <div className="mt-1 text-sm text-[color:var(--wf-text-muted)]">Resets tracked progress; your browser save remains available.</div>
+                        <div className="mt-1 text-sm text-[color:var(--wf-text-muted)]">Replaces tracked inventory, goals, mastery, and syndicate progress with starter defaults while keeping theme, timezone, and display preferences. If signed in, this also syncs to Cloud Sync.</div>
                         <div className="mt-3">
                             <button
+                                ref={resetDefaultsButtonRef}
                                 type="button"
-                                className="min-h-10 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-4 py-2 text-sm font-medium text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]"
-                                onClick={() => setConfirmResetMode("defaults")}
+                                className="min-h-11 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-4 py-2 text-sm font-medium text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                onClick={() => {
+                                    lastResetTriggerRef.current = resetDefaultsButtonRef.current;
+                                    setConfirmResetMode("defaults");
+                                }}
                             >
                                 Reset to Defaults
                             </button>
@@ -426,12 +601,16 @@ export default function Settings(props: { initialTab?: "preferences" | "troubles
                     </div>
                     <div className="rounded-xl border border-[color:var(--wf-danger)]/40 bg-[color:var(--wf-surface-1)] p-3">
                         <div className="text-sm font-semibold text-[color:var(--wf-danger)]">Reset All Local Data</div>
-                        <div className="mt-1 text-sm text-[color:var(--wf-text-muted)]">Deletes all saved browser data. This cannot be undone.</div>
+                        <div className="mt-1 text-sm text-[color:var(--wf-text-muted)]">Clears saved browser progress and resets planner preferences back to factory defaults. If signed in, this also overwrites your Cloud Sync profile.</div>
                         <div className="mt-3">
                             <button
+                                ref={resetAllButtonRef}
                                 type="button"
-                                className="min-h-10 rounded-lg border border-[color:var(--wf-danger)]/50 bg-[color:var(--wf-danger-soft)] px-4 py-2 text-sm font-semibold text-[color:var(--wf-danger)] hover:brightness-110"
-                                onClick={() => setConfirmResetMode("all")}
+                                className="min-h-11 rounded-lg border border-[color:var(--wf-danger)]/50 bg-[color:var(--wf-danger-soft)] px-4 py-2 text-sm font-semibold text-[color:var(--wf-danger)] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                onClick={() => {
+                                    lastResetTriggerRef.current = resetAllButtonRef.current;
+                                    setConfirmResetMode("all");
+                                }}
                             >
                                 Reset All Local Data
                             </button>
@@ -441,16 +620,13 @@ export default function Settings(props: { initialTab?: "preferences" | "troubles
             </section>
             </div> : null}
 
-            <WorkspaceConfirmModal
-                open={confirmResetMode !== null}
-                title={confirmResetMode === "all" ? "Reset All Local Data?" : "Reset Progress to Defaults?"}
-                message={
-                    confirmResetMode === "all"
-                        ? "Reset all progress? This deletes all saved browser data and cannot be undone. If signed in, this also replaces your cloud progress."
-                        : "Reset progress to defaults? Your browser save remains available, and if signed in, this also syncs to your cloud account."
-                }
-                confirmLabel={confirmResetMode === "all" ? "Reset All Local Data" : "Reset to Defaults"}
-                danger={confirmResetMode === "all"}
+            <ResetConfirmModal
+                key={confirmResetMode ?? "closed"}
+                mode={confirmResetMode}
+                returnFocusRef={lastResetTriggerRef}
+                onDownloadBackup={() => {
+                    downloadProgressBackupJson(exportProgressPackJson(), "tenno-hub-pre-reset-backup");
+                }}
                 onCancel={() => setConfirmResetMode(null)}
                 onConfirm={() => {
                     const mode = confirmResetMode;
@@ -459,8 +635,19 @@ export default function Settings(props: { initialTab?: "preferences" | "troubles
                         resetAllLocalData();
                         setStatusMessage("All local data has been reset.");
                     } else if (mode === "defaults") {
+                        try {
+                            localStorage.setItem(
+                                "wfpt_pre_reset_backup_v2",
+                                JSON.stringify({
+                                    backedUpAtIso: new Date().toISOString(),
+                                    progressPackJson: exportProgressPackJson(),
+                                }),
+                            );
+                        } catch {
+                            /* storage quota or private browsing */
+                        }
                         resetToDefaults();
-                        setStatusMessage("Progress reset to defaults.");
+                        setStatusMessage("Progress reset to defaults. Theme and display preferences were kept.");
                     }
                 }}
             />

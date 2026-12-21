@@ -28,6 +28,13 @@ const missionTypesByNode = new Map<string, string>();
 
 const TIER_ORDER = ["Lith", "Meso", "Neo", "Axi", "Requiem"] as const;
 const TIER_FILTERS = ["all", "lith", "meso", "neo", "axi", "requiem"] as const;
+const OMNIA_COMPATIBLE_TIERS: Record<string, true> = {
+    Lith: true,
+    Meso: true,
+    Neo: true,
+    Axi: true,
+};
+const DEFAULT_VISIBLE_FISSURES = 9;
 
 type FarmingMode = "max-drops" | "coverage" | "total-chance";
 type RotationLimit = null | "A" | "B";
@@ -120,15 +127,15 @@ function computeScores(rotations: RotationEntry[]): Pick<ScoredNode, "totalDropC
 function AvailBadge({ avail }: { avail: RelicAvailabilityStatus }) {
     if (avail === "available") return null;
     if (avail === "prime_resurgence") {
-        return <span className="shrink-0 rounded border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-1.5 py-0.5 text-[9px] font-semibold text-[color:var(--wf-accent-text)]">PR</span>;
+        return <span className="shrink-0 rounded border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--wf-accent-text)]">PR</span>;
     }
     if (avail === "baro") {
-        return <span className="shrink-0 rounded border border-[color:var(--wf-accent-gold)]/40 bg-[color:var(--wf-warning-soft)] px-1.5 py-0.5 text-[9px] font-semibold text-[color:var(--wf-accent-gold)]">BARO</span>;
+        return <span className="shrink-0 rounded border border-[color:var(--wf-accent-gold)]/40 bg-[color:var(--wf-warning-soft)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--wf-accent-gold)]">BARO</span>;
     }
     if (avail === "vaulted" || avail === "retired") {
-        return <span className="shrink-0 rounded border border-[color:var(--wf-danger)]/40 bg-[color:var(--wf-danger-soft)] px-1.5 py-0.5 text-[9px] font-semibold text-[color:var(--wf-danger)]">{avail === "retired" ? "RET" : "V"}</span>;
+        return <span className="shrink-0 rounded border border-[color:var(--wf-danger)]/40 bg-[color:var(--wf-danger-soft)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--wf-danger)]">{avail === "retired" ? "RET" : "V"}</span>;
     }
-    return <span className="shrink-0 text-[9px] text-[color:var(--wf-text-dim)]">UNCONFIRMED</span>;
+    return <span className="shrink-0 text-[11px] text-[color:var(--wf-text-dim)]">UNCONFIRMED</span>;
 }
 
 function NodeCard({
@@ -166,7 +173,7 @@ function NodeCard({
                         </span>
                     ) : null}
                     <span
-                        className={`rounded-full border px-2 py-0.5 text-[10px] font-bold tabular-nums ${
+                        className={`rounded-full border px-2 py-0.5 text-[11px] font-bold tabular-nums ${
                             badgeHighlight
                                 ? "border-[color:var(--wf-accent-gold)]/50 bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-accent-gold)]"
                                 : "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)]"
@@ -184,7 +191,7 @@ function NodeCard({
                         <div key={rot.rotation || "__"}>
                             {multiRotation ? (
                                 <div
-                                    className={`mb-1 w-fit text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)] ${tip ? "cursor-help underline decoration-dotted" : ""}`}
+                                    className={`mb-1 w-fit text-[11px] uppercase tracking-wide text-[color:var(--wf-text-dim)] ${tip ? "cursor-help underline decoration-dotted" : ""}`}
                                     title={tip}
                                 >
                                     {rot.rotation ? `Rotation ${rot.rotation}` : "Drop"}
@@ -195,7 +202,7 @@ function NodeCard({
                                     const avail = availabilityByKey.get(relic.key) ?? "vaulted";
                                     return (
                                         <div key={relic.key} className="flex min-w-0 items-center gap-2 text-xs">
-                                            <span className={`shrink-0 rounded-md border px-1.5 py-0.5 text-[9px] font-bold uppercase ${tierClass(relic.tier)}`}>
+                                            <span className={`shrink-0 rounded-md border px-1.5 py-0.5 text-[11px] font-bold uppercase ${tierClass(relic.tier)}`}>
                                                 {relic.tier}
                                             </span>
                                             <RelicRewardName
@@ -243,6 +250,7 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }
     const [farmingMode, setFarmingMode] = useState<FarmingMode>("max-drops");
     const [rotationLimit, setRotationLimit] = useState<RotationLimit>(null);
     const [excludedMissionTypes, setExcludedMissionTypes] = useState<Set<string>>(new Set());
+    const [showAllFissures, setShowAllFissures] = useState(false);
 
     const activeGoalRelicKeys = useMemo(() => {
         if (!goalKeys || goalKeys.size === 0) return [];
@@ -344,13 +352,26 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }
         return tiers;
     }, [selectedKeys]);
 
+    const hasOmniaCompatibleSelection = useMemo(
+        () => Array.from(selectedTiers).some((tier) => Boolean(OMNIA_COMPATIBLE_TIERS[tier])),
+        [selectedTiers],
+    );
+
     const activeFissures = useMemo(
         () => (worldState?.fissures ?? [])
             .filter((fissure) => isWorldStateEntryActive(fissure, now))
-            .filter((fissure) => selectedTiers.size === 0 || fissure.tier === "Omnia" || selectedTiers.has(fissure.tier))
+            .filter((fissure) => {
+                if (selectedTiers.size === 0) return true;
+                if (fissure.tier === "Omnia") return hasOmniaCompatibleSelection;
+                return selectedTiers.has(fissure.tier);
+            })
             .sort((a, b) => a.tierNum - b.tierNum || Date.parse(a.expiry) - Date.parse(b.expiry)),
-        [now, selectedTiers, worldState],
+        [hasOmniaCompatibleSelection, now, selectedTiers, worldState],
     );
+
+    const visibleFissures = showAllFissures
+        ? activeFissures
+        : activeFissures.slice(0, DEFAULT_VISIBLE_FISSURES);
 
     const vaultedSelectedCount = Array.from(selectedKeys).filter(
         (key) => (availabilityByKey.get(key) ?? "vaulted") === "vaulted",
@@ -427,7 +448,7 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }
                         if (!relics.length) return null;
                         return (
                             <div key={tier}>
-                                <div className={`mb-1.5 text-[10px] font-bold uppercase tracking-widest ${tierLabelClass(tier)}`}>
+                                <div className={`mb-1.5 text-[11px] font-bold uppercase tracking-widest ${tierLabelClass(tier)}`}>
                                     {tier}
                                 </div>
                                 <div className="space-y-1">
@@ -437,7 +458,7 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }
                                         return (
                                             <label
                                                 key={relic.key}
-                                                className={`flex min-h-10 cursor-pointer select-none items-center gap-2 rounded-xl border px-2.5 py-1.5 text-xs transition-colors ${
+                                                className={`flex min-h-11 cursor-pointer select-none items-center gap-2 rounded-xl border px-2.5 py-1.5 text-xs transition-colors ${
                                                     checked
                                                         ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-text-strong)]"
                                                         : "border-transparent text-[color:var(--wf-text-muted)] hover:border-[color:var(--wf-border-subtle)] hover:bg-[color:var(--wf-hover)]"
@@ -452,10 +473,10 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }
                                                         else next.add(relic.key);
                                                         return next;
                                                     })}
-                                                    className="h-4 w-4 shrink-0 rounded border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] accent-[color:var(--wf-accent-primary)]"
+                                                    className="h-4 w-4 shrink-0 rounded border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] accent-[color:var(--wf-accent-primary)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                                                 />
                                                 <RelicRewardName relic={relic} className="min-w-0 flex-1 truncate cursor-help" />
-                                                <span className="shrink-0 font-mono text-[10px] tabular-nums text-[color:var(--wf-accent-gold)]" title="Expected Ducats per intact relic">
+                                                <span className="shrink-0 font-mono text-[11px] tabular-nums text-[color:var(--wf-accent-gold)]" title="Expected Ducats per intact relic">
                                                     ~{expectedDucatsPerRelic(relic.rewards.map((reward) => ({ rarity: reward.rarity, itemName: reward.itemName }))).toFixed(0)}D
                                                 </span>
                                                 <AvailBadge avail={avail} />
@@ -476,17 +497,17 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }
                 {activeFissures.length > 0 ? (
                     <WorkspaceSection
                         title="Live matching fissures"
-                        subtitle="Active World State fissures to crack your farmed relics."
+                        subtitle="Active World State fissures to crack your farmed relics. Omnia fissures accept Lith, Meso, Neo, and Axi relics only (never Requiem)."
                         bodyClassName="mt-3"
                     >
                         <div className="grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
-                            {activeFissures.slice(0, 9).map((fissure) => {
+                            {visibleFissures.map((fissure) => {
                                 const isOmnia = fissure.tier === "Omnia";
                                 const minutes = Math.max(0, Math.floor((Date.parse(fissure.expiry) - now) / 60_000));
                                 return (
                                     <div
                                         key={fissure.id}
-                                        title={isOmnia ? "Omnia · Cracks any era (Lith/Meso/Neo/Axi/Requiem)" : undefined}
+                                        title={isOmnia ? "Omnia · Cracks Lith, Meso, Neo, or Axi relics (excludes Requiem)" : undefined}
                                         className={`min-w-0 rounded-xl border p-2.5 text-xs ${
                                             isOmnia
                                                 ? "border-[color:var(--wf-accent-teal)]/50 bg-[color:var(--wf-accent-soft)]"
@@ -500,32 +521,46 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }
                                                 </span>
                                                 {isOmnia ? (
                                                     <span
-                                                        title="Omnia · Cracks any era (Lith/Meso/Neo/Axi/Requiem)"
-                                                        className="shrink-0 rounded-full border border-[color:var(--wf-accent-teal)]/40 bg-[color:var(--wf-info-soft)] px-1.5 py-0.5 text-[9px] font-semibold text-[color:var(--wf-accent-teal)]"
+                                                        title="Omnia · Cracks Lith, Meso, Neo, or Axi relics (excludes Requiem)"
+                                                        className="shrink-0 rounded-full border border-[color:var(--wf-accent-teal)]/40 bg-[color:var(--wf-info-soft)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--wf-accent-teal)]"
                                                     >
-                                                        Any Era
+                                                        Lith–Axi
                                                     </span>
                                                 ) : null}
                                             </div>
                                             <div className="flex items-center gap-1.5">
-                                                <span className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold ${fissure.isHard ? "bg-[color:var(--wf-danger-soft)] text-[color:var(--wf-danger)]" : "bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"}`}>
+                                                <span className={`rounded-full px-1.5 py-0.5 text-[11px] font-semibold ${fissure.isHard ? "bg-[color:var(--wf-danger-soft)] text-[color:var(--wf-danger)]" : "bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"}`}>
                                                     {fissure.isHard ? "Steel Path" : "Normal"}
                                                 </span>
-                                                <span className="font-mono text-[10px] tabular-nums text-[color:var(--wf-text-muted)]">{minutes}m</span>
+                                                <span className="font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">{minutes}m</span>
                                             </div>
                                         </div>
                                         <div className="mt-1 truncate text-[11px] text-[color:var(--wf-text-muted)]">
                                             {fissure.missionType} · {fissure.node}
                                         </div>
                                         {isOmnia ? (
-                                            <div className="mt-0.5 text-[10px] font-medium text-[color:var(--wf-accent-teal)]">
-                                                Omnia · Cracks any era (Lith/Meso/Neo/Axi/Requiem)
+                                            <div className="mt-0.5 text-[11px] font-medium text-[color:var(--wf-accent-teal)]">
+                                                Omnia · Lith, Meso, Neo, or Axi only (no Requiem)
                                             </div>
                                         ) : null}
                                     </div>
                                 );
                             })}
                         </div>
+                        {activeFissures.length > DEFAULT_VISIBLE_FISSURES ? (
+                            <div className="mt-3 flex justify-end">
+                                <button
+                                    type="button"
+                                    onClick={() => setShowAllFissures((prev) => !prev)}
+                                    aria-expanded={showAllFissures}
+                                    className="min-h-11 rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3.5 py-2 text-xs font-semibold text-[color:var(--wf-text-strong)] transition-colors hover:bg-[color:var(--wf-hover)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                >
+                                    {showAllFissures
+                                        ? "Show fewer"
+                                        : `Show all ${activeFissures.length} active fissures`}
+                                </button>
+                            </div>
+                        ) : null}
                     </WorkspaceSection>
                 ) : null}
 
@@ -533,8 +568,8 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }
                     <WorkspacePanel className="space-y-3 p-3.5">
                         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                             <div className="space-y-1.5">
-                                <div className="text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Ranking mode</div>
-                                <div className="grid grid-cols-3 gap-1.5">
+                                <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Ranking mode</div>
+                                <div className="grid grid-cols-3 gap-1.5" role="group" aria-label="Ranking mode">
                                     {([
                                         { key: "max-drops" as FarmingMode, label: "Max Drops", desc: "Every relic × rotation counts" },
                                         { key: "coverage" as FarmingMode, label: "Coverage", desc: "Count each unique relic once per node" },
@@ -544,8 +579,9 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }
                                             key={entry.key}
                                             type="button"
                                             title={entry.desc}
+                                            aria-pressed={farmingMode === entry.key}
                                             onClick={() => setFarmingMode(entry.key)}
-                                            className={`min-h-10 rounded-xl border px-2.5 py-2 text-xs font-semibold transition-colors ${
+                                            className={`min-h-11 rounded-xl border px-2.5 py-2 text-xs font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)] ${
                                                 farmingMode === entry.key
                                                     ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
                                                     : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]"
@@ -558,7 +594,7 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }
                             </div>
 
                             <div className="space-y-1.5">
-                                <div className="text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Rotation limit</div>
+                                <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Rotation limit</div>
                                 <div className="flex flex-wrap items-center gap-1.5">
                                     {([
                                         { key: null as RotationLimit, label: "All rotations" },
@@ -580,7 +616,7 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }
                         {allMissionTypes.length > 1 ? (
                             <div className="space-y-1.5 border-t border-[color:var(--wf-border-subtle)] pt-3">
                                 <div className="flex items-center gap-2">
-                                    <span className="text-[10px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Mission type</span>
+                                    <span className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Mission type</span>
                                     {excludedMissionTypes.size > 0 ? (
                                         <button
                                             type="button"

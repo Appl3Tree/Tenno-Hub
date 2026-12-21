@@ -1,11 +1,8 @@
-// src/pages/WorldState.tsx
-// World State page — tabbed layout: Overview | Fissures | Missions | Events
-// Live world-state data from the community feed.
-
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { InfoHint } from "../ui/components/InfoHint";
+import { useAccessibleDialog } from "../ui/hooks/useAccessibleDialog";
 import { useTrackerStore } from "../store/store";
-import { WorkspaceAction, WorkspaceHero, WorkspacePillButton, WorkspaceSegmented, WorkspaceSegmentedButton, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
+import { WorkspaceAction, WorkspaceHero, WorkspacePanel, WorkspacePillButton, WorkspaceSegmented, WorkspaceSegmentedButton, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
 import {
     fetchWorldState,
     alertCompletionKey,
@@ -26,28 +23,182 @@ import {
     type Calendar,
     type CalendarEvent,
     type Nightwave,
+    type VoidTrader,
     type WorldStateRecord,
 } from "../lib/worldStateCache";
+import { useBelowLgViewport } from "../lib/useIsMobileViewport";
 import { useWorldStateNow, useWorldStateSnapshot } from "../lib/useWorldStateData";
-import type { WorldStateCategoryKey } from "../domain/models/userState";
+import type { UserGoalV1, WorldStateCategoryKey } from "../domain/models/userState";
 import { useVisibleWorldActivitySummary } from "../lib/useVisibleWorldActivitySummary";
 import { useFarmingPlannerPreferences } from "../lib/farmingPlannerPreferences";
 import { consumePendingWorldStateTarget } from "../lib/worldStateNavigation";
-import { buildLiveOpportunities, buildWorldStateOpportunityIndex, isItemOwned, type WorldStateOpportunityIndex } from "../domain/logic/liveOpportunities";
+import { buildLiveOpportunities, buildWorldStateOpportunityIndex, isItemOwned, type LiveOpportunityInventory, type WorldStateOpportunityIndex } from "../domain/logic/liveOpportunities";
+import { buildRouteHash, parseRouteHash } from "../app/routeHash";
+import { FULL_CATALOG, type CatalogId } from "../domain/catalog/loadFullCatalog";
+import { getRelicsContainingItem, scoreRelicsForItems } from "../domain/catalog/relicCatalog";
+import { buildCatalogSharedRequirementPlan } from "../domain/logic/sharedRequirementCatalog";
+import { buildSearchDetailHash, getCatalogIdForPath, getSearchDetailRefForCatalogId, parseSearchDetailHash, type SearchDetailRef } from "../domain/search/globalSearch";
+import { normalizeDescendia, type NormalizedDescendiaRotation } from "../domain/worldState/descendiaData";
 import { WorldStatePulseRail } from "./worldState/WorldStatePulseRail";
 import { WorldStateFissuresPanel } from "./worldState/WorldStateFissuresPanel";
 import { WorldStateActivitiesPanel } from "./worldState/WorldStateActivitiesPanel";
 import { WorldStateTradersPanel } from "./worldState/WorldStateTradersPanel";
+import { DescendiaPulseSummaryCard, WorldStateDescendiaSection } from "./worldState/WorldStateDescendiaSection";
+import { NightwaveChallengeOptimizer } from "./worldState/NightwaveChallengeOptimizer";
 
 const EMPTY_COMPLETION_IDS: string[] = [];
 const EMPTY_BOOL_RECORD: Record<string, boolean> = {};
-const EMPTY_GOAL_LIST: never[] = [];
+const EMPTY_GOAL_LIST: UserGoalV1[] = [];
+
+function countArchimedeaModifiers(
+    arch: Pick<Archimedea, "variants" | "personalModifiers" | "deviations" | "risks">,
+): number {
+    const topDeviations = arch.deviations?.length ?? 0;
+    const variantDeviations = topDeviations > 0
+        ? 0
+        : arch.variants.reduce((sum, variant) => sum + (variant.modifier ? 1 : 0), 0);
+    const variantRisks = arch.variants.reduce((sum, variant) => sum + (variant.risks?.length ?? 0), 0);
+    return (
+        (arch.personalModifiers?.length ?? 0) +
+        topDeviations +
+        variantDeviations +
+        (arch.risks?.length ?? 0) +
+        variantRisks
+    );
+}
+
+export function QuestToConquerCancerCard({
+    campaign,
+}: {
+    campaign: { count: number; goal: number };
+}) {
+    const qtccCount = Math.max(0, campaign.count);
+    const qtccGoal = Math.max(0, campaign.goal);
+    const qtccRawPct = qtccGoal > 0 ? (qtccCount / qtccGoal) * 100 : (qtccCount > 0 ? 100 : 0);
+    const qtccBarPct = Math.max(0, Math.min(100, qtccRawPct));
+    return (
+        <section aria-label="Quest to Conquer Cancer" className="space-y-1.5">
+            <h2 className="text-[11px] font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wider">
+                Charity Campaign
+            </h2>
+            <div className="rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-surface-soft)]/50 px-3 py-2.5 space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-[color:var(--wf-text-strong)]">
+                        Quest to Conquer Cancer
+                    </span>
+                    <span className="shrink-0 rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-px font-mono text-[11px] font-semibold text-[color:var(--wf-accent-text)]">
+                        {qtccRawPct.toFixed(1)}%
+                    </span>
+                </div>
+                <div className="flex items-baseline justify-between gap-2 text-[11px]">
+                    <span className="text-[color:var(--wf-text-muted)]">Community Progress</span>
+                    <span className="font-mono font-semibold tabular-nums text-[color:var(--wf-text-strong)]">
+                        ${qtccCount.toLocaleString()} / ${qtccGoal.toLocaleString()}
+                    </span>
+                </div>
+                <div
+                    role="progressbar"
+                    aria-label="Quest to Conquer Cancer fundraising progress"
+                    aria-valuenow={Math.round(qtccBarPct)}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    className="h-1.5 overflow-hidden rounded-full bg-[color:var(--wf-progress-track)]"
+                >
+                    <div
+                        className="h-full rounded-full bg-[color:var(--wf-accent-primary)] transition-all"
+                        style={{ width: `${qtccBarPct}%` }}
+                    />
+                </div>
+                <p className="text-[11px] leading-snug text-[color:var(--wf-text-dim)]">
+                    Supporting The Princess Margaret Cancer Foundation — fundraising milestones unlock global Tenno rewards.
+                </p>
+            </div>
+        </section>
+    );
+}
+const GENERIC_BOUNTY_CURRENCIES: Record<string, true> = {
+    credits: true,
+    endo: true,
+    kuva: true,
+    aya: true,
+    standing: true,
+    "void traces": true,
+    platinum: true,
+};
 
 function baroBadgeKey(itemName: string): string {
     return itemName.normalize("NFKC").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
 }
 
-// ── Utilities ─────────────────────────────────────────────────────────────────
+function normalizeRewardMatchKey(raw: string): string {
+    return raw
+        .normalize("NFKC")
+        .toLowerCase()
+        .replace(/^\d[\d,]*\s*[×x]\s*/i, "")
+        .replace(/\s*[×x]\s*\d[\d,]*$/i, "")
+        .replace(/\s*\([^)]*%\)\s*$/i, "")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+function resolveCatalogEntry(itemName: string, uniqueName?: string): { catalogId: CatalogId; ref: SearchDetailRef } | null {
+    const cleanPath = typeof uniqueName === "string" ? uniqueName.trim() : "";
+    if (cleanPath) {
+        const pathCandidates = [cleanPath];
+        if (cleanPath.startsWith("/Lotus/StoreItems/")) {
+            pathCandidates.push(`/Lotus/${cleanPath.slice("/Lotus/StoreItems/".length)}`);
+        }
+        for (const candidate of pathCandidates) {
+            const directId = getCatalogIdForPath(candidate);
+            if (directId) {
+                const ref = getSearchDetailRefForCatalogId(directId);
+                if (ref) return { catalogId: directId, ref };
+            }
+        }
+    }
+    const cleanName = itemName.trim();
+    if (!cleanName) return null;
+    const lower = cleanName.toLowerCase();
+    const stripped = normalizeRewardMatchKey(cleanName);
+    const noBp = stripped.replace(/\s+blueprint$/i, "").trim();
+    const nameCandidates = [...new Set([lower, stripped, noBp].filter(Boolean))];
+    for (const candidate of nameCandidates) {
+        const ids = FULL_CATALOG.nameIndex[candidate];
+        if (!ids || ids.length === 0) continue;
+        const preferred = ids.find((id) => FULL_CATALOG.recordsById[id]?.isDisplayable) ?? ids[0];
+        const ref = getSearchDetailRefForCatalogId(preferred);
+        if (ref) return { catalogId: preferred, ref };
+    }
+    return null;
+}
+
+function isOfferOwned(itemName: string, inventory: LiveOpportunityInventory, uniqueName?: string, catalogId?: CatalogId): boolean {
+    const counts = inventory.counts ?? {};
+    const checkPath = (path: string): boolean => {
+        if (!path) return false;
+        if (Number(counts[path] ?? counts[`items:${path}`] ?? counts[`mods:${path}`] ?? 0) > 0) return true;
+        if ((inventory.modRanks?.[path] ?? -1) >= 0) return true;
+        if ((inventory.modUnknownRankCounts?.[path] ?? 0) > 0) return true;
+        if (Object.values(inventory.modRankCounts?.[path] ?? {}).some((c) => c > 0)) return true;
+        if ((inventory.arcaneUnknownRankCounts?.[path] ?? 0) > 0) return true;
+        if (Object.values(inventory.arcaneRanks?.[path] ?? {}).some((c) => c > 0)) return true;
+        if (Object.values(inventory.arcaneRankCounts?.[path] ?? {}).some((c) => c > 0)) return true;
+        return false;
+    };
+    if (catalogId) {
+        if (Number(counts[catalogId] ?? 0) > 0) return true;
+        const colon = catalogId.indexOf(":");
+        if (colon >= 0 && checkPath(catalogId.slice(colon + 1))) return true;
+    }
+    if (uniqueName) {
+        const trimmed = uniqueName.trim();
+        if (checkPath(trimmed)) return true;
+        if (trimmed.startsWith("/Lotus/StoreItems/")) {
+            if (checkPath(`/Lotus/${trimmed.slice("/Lotus/StoreItems/".length)}`)) return true;
+        }
+    }
+    return isItemOwned(itemName, inventory);
+}
 
 function msToHms(ms: number): string {
     if (ms <= 0) return "Expired";
@@ -158,19 +309,6 @@ function sourceDisplayName(value: unknown): string {
         .trim();
 }
 
-function recordText(record: WorldStateRecord | null, key: string): string {
-    if (!record) return "";
-    const value = record[key];
-    if (typeof value === "string" || typeof value === "number") return String(value);
-    const nested = worldStateRecord(value);
-    if (!nested) return "";
-    for (const candidate of ["name", "title", "description", "uniqueName"]) {
-        const text = nested[candidate];
-        if (typeof text === "string" && text) return sourceDisplayName(text);
-    }
-    return "";
-}
-
 function recordList(value: unknown): WorldStateRecord[] {
     return Array.isArray(value) ? value.map(worldStateRecord).filter((record): record is WorldStateRecord => !!record) : [];
 }
@@ -221,7 +359,56 @@ const TIER_ORDER = ["Lith", "Meso", "Neo", "Axi", "Requiem", "Omnia"];
 
 // ── Tab types ─────────────────────────────────────────────────────────────────
 
-type Tab = "overview" | "fissures" | "missions" | "activities" | "traders";
+type Tab = "overview" | "fissures" | "missions" | "activities" | "traders" | "descendia";
+
+const VALID_WORLD_STATE_TABS: Record<Tab, true> = {
+    overview: true,
+    fissures: true,
+    missions: true,
+    activities: true,
+    traders: true,
+    descendia: true,
+};
+
+function parseWorldStateHashParams(hash: string): { tab: Tab | null; floor: number | null } {
+    const parsed = parseRouteHash(hash);
+    if (!parsed || parsed.page !== "world_state") return { tab: null, floor: null };
+    const rawTab = parsed.params.get("tab")?.trim().toLowerCase() ?? "";
+    const tab = Object.prototype.hasOwnProperty.call(VALID_WORLD_STATE_TABS, rawTab) ? (rawTab as Tab) : null;
+    const rawFloor = parsed.params.get("floor");
+    const parsedFloor = rawFloor != null && rawFloor.trim() !== "" ? Number(rawFloor) : NaN;
+    const floor = Number.isInteger(parsedFloor) && parsedFloor >= 1 && parsedFloor <= 21 ? parsedFloor : null;
+    return { tab: tab ?? (floor !== null ? "descendia" : null), floor };
+}
+
+function resolveDescendiaRotation(data: WorldStateData, now: number): NormalizedDescendiaRotation | null {
+    const candidate = data.descendiaRotation !== undefined
+        ? data.descendiaRotation
+        : data.descendia
+          ? normalizeDescendia(data.descendia, { nowMs: now, includeExpired: true })
+          : null;
+    if (!candidate) return null;
+    if (candidate.expiry && !isWorldStateEntryActive({ expiry: candidate.expiry }, now)) {
+        return null;
+    }
+    return candidate;
+}
+
+function classifyConclaveCategory(challenge: WorldStateRecord): {
+    group: "daily" | "weekly" | "other";
+    label: string;
+    isRoot: boolean;
+} {
+    const isRoot = challenge.rootChallenge === true || String(challenge.categoryKey ?? challenge.category ?? "").toLowerCase().includes("root");
+    const categoryRaw = String(challenge.categoryKey ?? challenge.category ?? "").toLowerCase();
+    if (challenge.daily === true || categoryRaw.includes("day") || categoryRaw.includes("daily")) {
+        return { group: "daily", label: "Daily", isRoot };
+    }
+    if (categoryRaw.includes("week") || isRoot) {
+        return { group: "weekly", label: isRoot ? "Weekly Root" : "Weekly", isRoot };
+    }
+    return { group: "other", label: categoryRaw ? sourceDisplayName(categoryRaw) : "Conclave", isRoot };
+}
 
 // ── Overview tab ──────────────────────────────────────────────────────────────
 
@@ -369,45 +556,58 @@ function CalendarModal({ calendar, onClose, doneActivityInstances, onToggleActiv
     const [selectedEntry, setSelectedEntry] = useState<CalEntry | null>(null);
     const months = useMemo(() => groupCalendarByMonth(calendar.days ?? []), [calendar.days]);
     const todayDayIndex = calendar.currentDay !== undefined ? Number(calendar.currentDay) : -1;
+    const dialogRef = useRef<HTMLDivElement | null>(null);
+    const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+    const seasonKey = calendar.season || "unknown";
+    const yearIterationKey = calendar.yearIteration ?? 0;
 
-    useEffect(() => {
-        const onKeyDown = (event: KeyboardEvent) => {
-            if (event.key === "Escape") {
-                event.preventDefault();
-                onClose();
-            }
-        };
-        document.addEventListener("keydown", onKeyDown);
-        return () => document.removeEventListener("keydown", onKeyDown);
-    }, [onClose]);
+    useAccessibleDialog({
+        isOpen: true,
+        onClose,
+        dialogRef,
+        initialFocusRef: closeButtonRef,
+    });
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4" onClick={onClose}>
-            <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
+            <div className="absolute inset-0 bg-[color:var(--wf-backdrop)] backdrop-blur-sm" aria-hidden="true" />
             <div
+                ref={dialogRef}
                 role="dialog"
                 aria-modal="true"
                 aria-label="1999 Calendar"
-                className="relative z-10 rounded-2xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] shadow-2xl max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden"
+                tabIndex={-1}
+                className="relative z-10 rounded-2xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] shadow-[var(--wf-shadow-overlay)] max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden focus:outline-none"
                 onClick={(e) => e.stopPropagation()}
             >
-                {/* Header */}
-                <div className="flex items-center justify-between px-4 py-3 sm:px-5 sm:py-4 border-b border-[color:var(--wf-border-subtle)] sticky top-0 bg-[color:var(--wf-surface-input)] z-10">
+                <div className="flex items-center justify-between px-4 py-3 sm:px-5 sm:py-4 border-b border-[color:var(--wf-border-subtle)] sticky top-0 bg-[color:var(--wf-surface-dialog)] z-10">
                     <div>
                         <div className="text-base font-semibold text-[color:var(--wf-text-strong)]">1999 Calendar</div>
-                        {calendar.season && (
-                            <div className="text-xs text-[color:var(--wf-text-dim)] mt-0.5">{calendar.season}</div>
+                        {(calendar.season || typeof calendar.yearIteration === "number") && (
+                            <div className="text-xs text-[color:var(--wf-text-muted)] mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                                {calendar.season && <span>{calendar.season}</span>}
+                                {typeof calendar.yearIteration === "number" && (
+                                    <span className="text-[11px] text-[color:var(--wf-text-dim)]">
+                                        {calendar.season ? "· " : ""}Year Iteration {calendar.yearIteration}
+                                    </span>
+                                )}
+                            </div>
                         )}
                     </div>
-                    <button type="button" onClick={onClose} aria-label="Close 1999 Calendar" className="min-h-10 min-w-10 flex items-center justify-center text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text)] p-1 rounded-lg hover:bg-[color:var(--wf-hover)] transition-colors">
+                    <button
+                        ref={closeButtonRef}
+                        type="button"
+                        onClick={onClose}
+                        aria-label="Close 1999 Calendar"
+                        className="min-h-11 min-w-11 flex items-center justify-center text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text)] p-1 rounded-lg hover:bg-[color:var(--wf-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                    >
                         <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none">
                             <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                         </svg>
                     </button>
                 </div>
 
-                {/* Legend */}
-                <div className="flex flex-wrap items-center gap-3 sm:gap-5 px-4 sm:px-5 py-2.5 border-b border-[color:var(--wf-border-subtle)]/50 bg-[color:var(--wf-surface-input)]/80">
+                <div className="flex flex-wrap items-center gap-3 sm:gap-5 px-4 sm:px-5 py-2.5 border-b border-[color:var(--wf-border-subtle)]/50 bg-[color:var(--wf-surface-1)]/80">
                     {Object.entries(CAL_META).filter(([key]) => key !== "Birthday").map(([key, meta]) => (
                         <div key={key} className="flex items-center gap-1.5">
                             <div className={`w-2 h-2 rounded-full ${meta.dot}`} />
@@ -418,12 +618,10 @@ function CalendarModal({ calendar, onClose, doneActivityInstances, onToggleActiv
                         <span className="text-[11px] leading-none">🎂</span>
                         <span className="text-[11px] text-pink-300">Birthday</span>
                     </div>
-                    <span className="ml-auto text-[11px] text-[color:var(--wf-text-disabled)]">Click a day for details</span>
+                    <span className="ml-auto text-[11px] text-[color:var(--wf-text-dim)]">Click a day for details</span>
                 </div>
 
-                {/* Content: month grids + side detail panel */}
                 <div className="flex flex-col md:flex-row flex-1 min-h-0 overflow-hidden">
-                    {/* Month grids — scrollable */}
                     <div className="flex-1 p-5 overflow-y-auto">
                         {calendar.days.length === 0 ? (
                             <div className="text-xs text-[color:var(--wf-text-dim)] text-center py-8">No calendar data available.</div>
@@ -434,7 +632,7 @@ function CalendarModal({ calendar, onClose, doneActivityInstances, onToggleActiv
                                         <div className="text-sm font-semibold text-[color:var(--wf-text)] mb-3">{month.label}</div>
                                         <div className="grid grid-cols-7 mb-1">
                                             {DOW_LABELS.map((l) => (
-                                                <div key={l} className="text-center text-[10px] text-[color:var(--wf-text-disabled)] font-medium py-1">{l}</div>
+                                                <div key={l} className="text-center text-[11px] text-[color:var(--wf-text-dim)] font-medium py-1">{l}</div>
                                             ))}
                                         </div>
                                         <div className="grid grid-cols-7 gap-0.5">
@@ -450,10 +648,11 @@ function CalendarModal({ calendar, onClose, doneActivityInstances, onToggleActiv
                                                 return (
                                                     <button
                                                         key={dayNum}
+                                                        type="button"
                                                         onClick={() => entry && setSelectedEntry(isSelected ? null : entry)}
                                                         disabled={!entry}
                                                         className={[
-                                                            "relative flex flex-col items-center rounded-lg py-1 px-0.5 min-h-[40px] transition-colors",
+                                                            "relative flex flex-col items-center rounded-lg py-1 px-0.5 min-h-[40px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
                                                             entry ? "hover:bg-[color:var(--wf-hover)] cursor-pointer" : "cursor-default",
                                                             isToday ? "ring-1 ring-[color:var(--wf-accent-primary)]/60 bg-[color:var(--wf-surface-strong)]" : "",
                                                             isSelected ? "bg-[color:var(--wf-selection)] ring-1 ring-[color:var(--wf-border-strong)]" : "",
@@ -466,7 +665,7 @@ function CalendarModal({ calendar, onClose, doneActivityInstances, onToggleActiv
                                                             <div className="flex gap-0.5 mt-0.5 flex-wrap justify-center">
                                                                 {eventKeys.map((k, ki) =>
                                                                     k === "Birthday"
-                                                                        ? <span key={ki} className="text-[9px] leading-none">🎂</span>
+                                                                        ? <span key={ki} className="text-[11px] leading-none">🎂</span>
                                                                         : <div key={ki} className={`w-1.5 h-1.5 rounded-full ${CAL_META[k]?.dot ?? "bg-[color:var(--wf-text-disabled)]"}`} />
                                                                 )}
                                                             </div>
@@ -481,7 +680,6 @@ function CalendarModal({ calendar, onClose, doneActivityInstances, onToggleActiv
                         )}
                     </div>
 
-                    {/* Day detail side panel */}
                     <div className={[
                         "md:w-72 shrink-0 overflow-y-auto border-[color:var(--wf-border-subtle)]",
                         selectedEntry ? "block border-t md:border-t-0 md:border-l" : "hidden md:flex md:border-l",
@@ -493,20 +691,21 @@ function CalendarModal({ calendar, onClose, doneActivityInstances, onToggleActiv
                                 </div>
                                 <div className="space-y-2">
                                     {selectedEntry.events.map((ev, i) => {
-                                        const key = `calendar:${selectedEntry.dayIndex}:${i}`;
+                                        const scopedKey = `calendar:${seasonKey}:${yearIterationKey}:${selectedEntry.dayIndex}:${i}`;
+                                        const isDone = doneActivityInstances.includes(scopedKey);
                                         return (
                                             <CalEventCard
                                                 key={i}
                                                 ev={ev}
-                                                done={doneActivityInstances.includes(key)}
-                                                onToggle={() => onToggleActivity(key, !doneActivityInstances.includes(key))}
+                                                done={isDone}
+                                                onToggle={() => onToggleActivity(scopedKey, !isDone)}
                                             />
                                         );
                                     })}
                                 </div>
                             </div>
                         ) : (
-                            <div className="flex-1 flex items-center justify-center text-xs text-[color:var(--wf-text-disabled)] p-6 text-center">
+                            <div className="flex-1 flex items-center justify-center text-xs text-[color:var(--wf-text-dim)] p-6 text-center">
                                 Click a day to see event details
                             </div>
                         )}
@@ -517,16 +716,31 @@ function CalendarModal({ calendar, onClose, doneActivityInstances, onToggleActiv
     );
 }
 
-function PulseRailContent({ data }: { data: WorldStateData }) {
+function PulseRailContent({
+    data,
+    descendiaRotation,
+    onOpenFullDescendia,
+}: {
+    data: WorldStateData;
+    descendiaRotation: NormalizedDescendiaRotation | null;
+    onOpenFullDescendia: (floorIndex?: number) => void;
+}) {
     const now = useWorldStateNow();
     const [calendarOpen, setCalendarOpen] = useState(false);
     const [circuitOpen, setCircuitOpen] = useState(false);
     const [baroScheduleOpen, setBaroScheduleOpen] = useState(false);
+    const [showAllBaroStops, setShowAllBaroStops] = useState(false);
+    const [steelPathCalendarOpen, setSteelPathCalendarOpen] = useState(false);
+    const [steelPathRewardFilter, setSteelPathRewardFilter] = useState("");
+    const [steelPathShowEvergreens, setSteelPathShowEvergreens] = useState(true);
+    const [showAllConclave, setShowAllConclave] = useState(false);
+    const [showAllNews, setShowAllNews] = useState(false);
     const [sortieExpanded, setSortieExpanded] = useState(false);
     const [archonExpanded, setArchonExpanded] = useState(false);
     const [expandedArchs, setExpandedArchs] = useState<Record<string, boolean>>({});
     const doneActivityInstances = useTrackerStore((s) => s.state.worldState?.doneWorldStateActivityInstances ?? EMPTY_COMPLETION_IDS);
     const setWorldStateActivityInstanceDone = useTrackerStore((s) => s.setWorldStateActivityInstanceDone);
+    const inventory = useTrackerStore((s) => s.state.inventory);
     const sortieKey = data.sortie ? sortieCompletionKey(data.sortie) : null;
     const archonHuntKey = data.archonHunt ? archonHuntCompletionKey(data.archonHunt) : null;
     const arbitrationKey = data.arbitration ? arbitrationCompletionKey(data.arbitration) : null;
@@ -555,12 +769,17 @@ function PulseRailContent({ data }: { data: WorldStateData }) {
     const activeKuva = data.kuva.filter((mission) => isWorldStateEntryActive(mission, now));
     const kuvaFloodCount = activeKuva.filter((mission) => mission.isFlood).length;
     const activeSyndicates = data.syndicateMissions.filter((m) => isWorldStateEntryActive(m, now) && (m.jobs.length > 0 || m.nodes.length > 0));
-    const descendia = worldStateRecord(data.descendia);
-    const descendiaChallenges = recordList(descendia?.challenges);
     const initiative = worldStateRecord(data.clanWeeklyInitiative);
     const initiativeRewards = recordList(initiative?.rewwards ?? initiative?.rewards);
     const faceoff = worldStateRecord(data.faceoffBonus);
     const conclave = data.conclaveChallenges.filter((challenge) => isWorldStateEntryActive(challenge, now));
+    const sortedConclave = useMemo(() => {
+        const rank = (entry: WorldStateRecord) => {
+            const cls = classifyConclaveCategory(entry);
+            return cls.group === "daily" ? 0 : cls.isRoot ? 1 : cls.group === "weekly" ? 2 : 3;
+        };
+        return conclave.slice().sort((a, b) => rank(a) - rank(b));
+    }, [conclave]);
     const currentDeals = data.dailyDeals.filter((deal) => isWorldStateEntryActive(deal, now));
     const currentGlobalUpgrades = data.globalUpgrades.filter((upgrade) => isWorldStateEntryActive(upgrade, now));
     const sentientActive = !!(data.sentientOutposts && isWorldStateEntryActive(data.sentientOutposts, now));
@@ -571,7 +790,7 @@ function PulseRailContent({ data }: { data: WorldStateData }) {
         || (data.arbitration && isWorldStateEntryActive(data.arbitration, now))
         || activeArchs.length > 0,
     );
-    const hasSpecialRotations = Boolean(descendia || initiative || faceoff || conclave.length > 0);
+    const hasSpecialRotations = Boolean(initiative || faceoff || conclave.length > 0);
     const hasNews = Boolean(data.news.length > 0 || (data.kinepage && typeof data.kinepage.message === "string"));
     const hasSecondary = activeKuva.length > 0 || activeSyndicates.length > 0 || hasSpecialRotations || hasNews;
 
@@ -902,86 +1121,71 @@ function PulseRailContent({ data }: { data: WorldStateData }) {
                         )}
 
                         {/* Archimedeas — concise summaries with inline detail expand */}
-                        {activeArchs.map((arch) => {
-                            const meta = getArchimedeaMeta(arch.tag);
-                            const isOpen = !!expandedArchs[arch.id];
-                            const modCount = (arch.personalModifiers?.length ?? 0) + (arch.deviations?.length ?? 0) + (arch.risks?.length ?? 0);
-                            return (
-                                <div key={arch.id} className="px-3 py-2">
-                                    <div className="flex items-center justify-between gap-2">
-                                        <div className="min-w-0 flex items-center gap-1.5">
-                                            <span className="truncate text-xs font-semibold text-[color:var(--wf-text-strong)]">{meta.title}</span>
-                                            <span className="shrink-0 text-[10px] text-[color:var(--wf-text-dim)]">{meta.hub}</span>
-                                        </div>
-                                        {arch.endDate && (
-                                            <Countdown expiry={arch.endDate} now={now} className="shrink-0 font-mono text-[10px] text-[color:var(--wf-text-muted)]" />
-                                        )}
-                                    </div>
-                                    <div className="mt-1 flex items-center justify-between gap-2">
-                                        <span className="min-w-0 truncate text-[10px] text-[color:var(--wf-text-dim)]">
-                                            {arch.variants.map((v) => v.type).join(" · ")}
-                                            {modCount > 0 ? ` (${modCount} mods)` : ""}
-                                        </span>
-                                        <button
-                                            type="button"
-                                            onClick={() => setExpandedArchs((prev) => ({ ...prev, [arch.id]: !prev[arch.id] }))}
-                                            aria-expanded={isOpen}
-                                            className="shrink-0 text-[10px] font-medium text-[color:var(--wf-accent-text)] hover:underline"
-                                        >
-                                            {isOpen ? "Hide ▾" : "Details ▸"}
-                                        </button>
-                                    </div>
-                                    {isOpen && (
-                                        <div className="mt-2 border-t border-[color:var(--wf-border-subtle)]/50 pt-2">
-                                            <ArchimedeaDetails arch={arch} />
-                                        </div>
-                                    )}
-                                </div>
-                            );
-                        })}
+                        {activeArchs.map((arch) => (
+                            <ArchimedeaSummaryRow
+                                key={arch.id}
+                                arch={arch}
+                                now={now}
+                                isOpen={!!expandedArchs[arch.id]}
+                                onToggleOpen={() => setExpandedArchs((prev) => ({ ...prev, [arch.id]: !prev[arch.id] }))}
+                            />
+                        ))}
                     </div>
                 </section>
             )}
 
-            {/* Traders & Status — dense 2-col grid */}
+            {descendiaRotation && (
+                <section className="space-y-1.5">
+                    <h2 className="text-[11px] font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wider">The Descendia</h2>
+                    <DescendiaPulseSummaryCard
+                        rotation={descendiaRotation}
+                        now={now}
+                        onOpenFullDescendia={onOpenFullDescendia}
+                    />
+                </section>
+            )}
+
             <section className="space-y-1.5">
                 <h2 className="text-[11px] font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wider">Traders & Status</h2>
                 <div className="grid grid-cols-2 gap-1.5">
-                    {data.voidTrader && (
+                    {baro && (
                         <div className={[
                             "min-w-0 rounded-lg border px-2.5 py-1.5",
                             baroActive
-                                ? "border-amber-700/60 bg-amber-950/20"
+                                ? "border-[color:var(--wf-warning)]/60 bg-[color:var(--wf-warning-soft)]"
                                 : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/35",
                         ].join(" ")}>
                             <div className="flex items-center justify-between gap-1">
-                                <span className="truncate text-[10px] text-[color:var(--wf-text-dim)]">Baro Ki'Teer</span>
-                                <span className={["shrink-0 text-[10px] font-semibold", baroActive ? "text-amber-300" : "text-[color:var(--wf-text-muted)]"].join(" ")}>
+                                <span className="truncate text-[11px] text-[color:var(--wf-text-dim)]">
+                                    {baro.character || "Baro Ki'Teer"}
+                                    {data.voidTraders.length > 1 ? ` (${data.voidTraders.length})` : ""}
+                                </span>
+                                <span className={["shrink-0 text-[11px] font-semibold", baroActive ? "text-[color:var(--wf-warning)]" : "text-[color:var(--wf-text-muted)]"].join(" ")}>
                                     {baroActive ? "● Here" : "○ Away"}
                                 </span>
                             </div>
-                            <div className="mt-0.5 truncate text-[11px] text-[color:var(--wf-text)]">
-                                {data.voidTrader.location || "Relay"}
+                            <div className="mt-0.5 truncate text-xs text-[color:var(--wf-text)]">
+                                {baro.location || "Relay"}
                             </div>
-                            <div className="mt-0.5 flex items-center justify-between gap-1 text-[10px] text-[color:var(--wf-text-dim)]">
+                            <div className="mt-0.5 flex items-center justify-between gap-1 text-[11px] text-[color:var(--wf-text-dim)]">
                                 <span className="truncate">
                                     {baroActive
-                                        ? <>Leaves <Countdown expiry={data.voidTrader.expiry} now={now} className="font-mono text-[color:var(--wf-text)]" /></>
+                                        ? <>Leaves <Countdown expiry={baro.expiry} now={now} className="font-mono text-[color:var(--wf-text)]" /></>
                                         : baroDue
-                                            ? <>In <Countdown expiry={data.voidTrader.activation} now={now} className="font-mono text-[color:var(--wf-text)]" /></>
+                                            ? <>In <Countdown expiry={baro.activation} now={now} className="font-mono text-[color:var(--wf-text)]" /></>
                                             : "Scheduled"}
                                 </span>
-                                {baroActive && data.voidTrader.inventory.length > 0 && (
-                                    <span className="shrink-0 text-amber-300 font-medium">{data.voidTrader.inventory.length}</span>
+                                {baroActive && baro.inventory.length > 0 && (
+                                    <span className="shrink-0 text-[color:var(--wf-warning)] font-medium">{baro.inventory.length}</span>
                                 )}
-                                {!baroActive && data.voidTrader.schedule.length > 0 && (
+                                {baro.schedule.length > 0 && (
                                     <button
                                         type="button"
                                         onClick={() => setBaroScheduleOpen((v) => !v)}
                                         aria-expanded={baroScheduleOpen}
-                                        className="shrink-0 text-[10px] text-amber-300/90 hover:underline"
+                                        className="shrink-0 rounded px-1 text-[11px] font-medium text-[color:var(--wf-warning)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                                     >
-                                        {baroScheduleOpen ? "▾" : "▸"}
+                                        {baroScheduleOpen ? "Stops ▾" : `Stops (${baro.schedule.length}) ▸`}
                                     </button>
                                 )}
                             </div>
@@ -992,19 +1196,19 @@ function PulseRailContent({ data }: { data: WorldStateData }) {
                         <div className={[
                             "min-w-0 rounded-lg border px-2.5 py-1.5",
                             varziaActive
-                                ? "border-violet-700/60 bg-violet-950/20"
+                                ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)]"
                                 : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/35",
                         ].join(" ")}>
                             <div className="flex items-center justify-between gap-1">
-                                <span className="truncate text-[10px] text-[color:var(--wf-text-dim)]">Varzia</span>
-                                <span className={["shrink-0 text-[10px] font-semibold", varziaActive ? "text-violet-300" : "text-[color:var(--wf-text-muted)]"].join(" ")}>
+                                <span className="truncate text-[11px] text-[color:var(--wf-text-dim)]">Varzia</span>
+                                <span className={["shrink-0 text-[11px] font-semibold", varziaActive ? "text-[color:var(--wf-accent-text)]" : "text-[color:var(--wf-text-muted)]"].join(" ")}>
                                     {varziaActive ? "● Active" : "○ Off"}
                                 </span>
                             </div>
-                            <div className="mt-0.5 truncate text-[11px] text-[color:var(--wf-text)]">
+                            <div className="mt-0.5 truncate text-xs text-[color:var(--wf-text)]">
                                 {data.vaultTrader.location || "Prime Resurgence"}
                             </div>
-                            <div className="mt-0.5 truncate text-[10px] text-[color:var(--wf-text-dim)]">
+                            <div className="mt-0.5 truncate text-[11px] text-[color:var(--wf-text-dim)]">
                                 {varziaActive && data.vaultTrader.expiry
                                     ? <>Ends <Countdown expiry={data.vaultTrader.expiry} now={now} className="font-mono text-[color:var(--wf-text)]" /></>
                                     : data.vaultTrader.activation && new Date(data.vaultTrader.activation).getTime() > now
@@ -1014,59 +1218,248 @@ function PulseRailContent({ data }: { data: WorldStateData }) {
                         </div>
                     )}
 
-                    {baroScheduleOpen && !baroActive && data.voidTrader && data.voidTrader.schedule.length > 0 && (
-                        <div className="col-span-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/45 px-2.5 py-1.5 space-y-0.5">
-                            <div className="text-[10px] font-medium text-[color:var(--wf-text-muted)]">Upcoming Baro Stops</div>
-                            {data.voidTrader.schedule.slice(0, 3).map((s, i) => (
-                                <div key={i} className="flex items-center justify-between gap-2 text-[10px] text-[color:var(--wf-text-dim)]">
-                                    <span className="truncate text-[color:var(--wf-text-muted)]">{s.item || "Scheduled visit"}</span>
-                                    <Countdown expiry={s.expiry} now={now} className="shrink-0 font-mono" />
+                    {baroScheduleOpen && baro && baro.schedule.length > 0 && (() => {
+                        const visibleStops = showAllBaroStops ? baro.schedule : baro.schedule.slice(0, 3);
+                        return (
+                            <div className="col-span-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/45 px-2.5 py-2 space-y-1">
+                                <div className="flex items-center justify-between gap-2">
+                                    <div className="text-[11px] font-semibold text-[color:var(--wf-text-strong)]">
+                                        Upcoming Baro Stops ({baro.schedule.length})
+                                    </div>
                                 </div>
-                            ))}
-                        </div>
-                    )}
+                                {visibleStops.map((s, i) => (
+                                    <div key={`${s.expiry}:${s.item}:${i}`} className="flex items-center justify-between gap-2 text-[11px] text-[color:var(--wf-text-dim)]">
+                                        <span className="truncate text-[color:var(--wf-text)]">{s.item || "Scheduled visit"}</span>
+                                        <Countdown expiry={s.expiry} now={now} className="shrink-0 font-mono text-[color:var(--wf-text-muted)]" />
+                                    </div>
+                                ))}
+                                {baro.schedule.length > 3 && (
+                                    <button
+                                        type="button"
+                                        aria-expanded={showAllBaroStops}
+                                        onClick={() => setShowAllBaroStops((v) => !v)}
+                                        className="mt-1 inline-flex min-h-11 items-center rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 py-1 text-[11px] font-medium text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)] sm:min-h-7"
+                                    >
+                                        {showAllBaroStops ? "Show fewer" : `Show all ${baro.schedule.length} stops`}
+                                    </button>
+                                )}
+                            </div>
+                        );
+                    })()}
 
-                    {data.steelPath?.currentReward && (!data.steelPath.expiry || isWorldStateEntryActive({ expiry: data.steelPath.expiry }, now)) && (
-                        <div className="min-w-0 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/35 px-2.5 py-1.5">
-                            <div className="text-[10px] text-[color:var(--wf-text-dim)]">Steel Path Honor</div>
-                            <div className="mt-0.5 truncate text-[11px] font-semibold text-[color:var(--wf-text)]">
-                                {data.steelPath.currentReward.name}
+                    {data.steelPath && (data.steelPath.currentReward || data.steelPath.rotation.length > 0 || data.steelPath.evergreens.length > 0) && (!data.steelPath.expiry || isWorldStateEntryActive({ expiry: data.steelPath.expiry }, now)) && (() => {
+                        const sp = data.steelPath;
+                        const hasCalendarDetails = sp.rotation.length > 0 || sp.evergreens.length > 0;
+                        return (
+                            <div className="min-w-0 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/35 px-2.5 py-1.5">
+                                <div className="text-[11px] text-[color:var(--wf-text-dim)]">Steel Path Honor</div>
+                                <div className="mt-0.5 truncate text-xs font-semibold text-[color:var(--wf-text-strong)]">
+                                    {sp.currentReward?.name ?? "Weekly Rotation"}
+                                </div>
+                                <div className="mt-0.5 flex items-center justify-between gap-1 text-[11px] text-[color:var(--wf-text-dim)]">
+                                    {sp.currentReward ? <span className="shrink-0">{sp.currentReward.cost} SE</span> : <span />}
+                                    {sp.expiry && <Countdown expiry={sp.expiry} now={now} className="shrink-0 font-mono text-[color:var(--wf-text)]" />}
+                                </div>
+                                {hasCalendarDetails && (
+                                    <button
+                                        type="button"
+                                        aria-expanded={steelPathCalendarOpen}
+                                        onClick={() => setSteelPathCalendarOpen((v) => !v)}
+                                        className="mt-1 inline-flex min-h-8 items-center text-left text-[11px] font-medium text-[color:var(--wf-accent-text)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)] sm:min-h-6"
+                                    >
+                                        {steelPathCalendarOpen ? "Hide 8-week rotation ▾" : "8-week rotation & evergreens ▸"}
+                                    </button>
+                                )}
                             </div>
-                            <div className="mt-0.5 flex items-center justify-between gap-1 text-[10px] text-[color:var(--wf-text-dim)]">
-                                <span className="shrink-0">{data.steelPath.currentReward.cost} SE</span>
-                                {data.steelPath.expiry && <Countdown expiry={data.steelPath.expiry} now={now} className="shrink-0 font-mono text-[color:var(--wf-text)]" />}
-                            </div>
-                        </div>
-                    )}
+                        );
+                    })()}
 
                     {data.nightwave && (
                         <div className="min-w-0 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/35 px-2.5 py-1.5">
-                            <div className="text-[10px] text-[color:var(--wf-text-dim)]">Nightwave</div>
-                            <div className="mt-0.5 truncate text-[11px] font-semibold text-blue-300">
+                            <div className="text-[11px] text-[color:var(--wf-text-dim)]">Nightwave</div>
+                            <div className="mt-0.5 truncate text-xs font-semibold text-[color:var(--wf-info)]">
                                 Season {data.nightwave.season}
                             </div>
-                            <div className="mt-0.5 flex items-center justify-between gap-1 text-[10px] text-[color:var(--wf-text-dim)]">
+                            <div className="mt-0.5 flex items-center justify-between gap-1 text-[11px] text-[color:var(--wf-text-dim)]">
                                 <span className="shrink-0">{getCurrentNightwaveChallenges(data.nightwave, now).length} acts</span>
                                 <Countdown expiry={data.nightwave.expiry} now={now} className="shrink-0 font-mono text-[color:var(--wf-text)]" />
                             </div>
                         </div>
                     )}
 
-                    {currentDeals.length > 0 && (
-                        <div className="col-span-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/35 px-2.5 py-1.5">
-                            <div className="flex items-center justify-between gap-2">
-                                <div className="min-w-0 flex items-center gap-1.5">
-                                    <span className="shrink-0 text-[10px] text-[color:var(--wf-text-dim)]">Darvo:</span>
-                                    <span className="truncate text-[11px] font-semibold text-[color:var(--wf-text)]">{currentDeals[0].item}</span>
+                    {steelPathCalendarOpen && data.steelPath && (data.steelPath.rotation.length > 0 || data.steelPath.evergreens.length > 0) && (() => {
+                        const sp = data.steelPath;
+                        const rotation = sp.rotation;
+                        const currentName = sp.currentReward?.name.trim().toLowerCase() ?? "";
+                        const currentIndex = currentName
+                            ? rotation.findIndex((item) => item.name.trim().toLowerCase() === currentName)
+                            : -1;
+                        const orderedRotation = currentIndex >= 0
+                            ? rotation.map((_, offset) => ({
+                                entry: rotation[(currentIndex + offset) % rotation.length]!,
+                                offset,
+                            }))
+                            : rotation.map((entry, offset) => ({ entry, offset }));
+                        const normalizedSpQuery = steelPathRewardFilter.trim().toLowerCase();
+                        const visibleRotation = normalizedSpQuery
+                            ? orderedRotation.filter(({ entry }) => entry.name.toLowerCase().includes(normalizedSpQuery))
+                            : orderedRotation;
+                        const visibleEvergreens = normalizedSpQuery
+                            ? sp.evergreens.filter((item) => item.name.toLowerCase().includes(normalizedSpQuery))
+                            : sp.evergreens;
+                        const currentExpiryMs = sp.expiry ? Date.parse(sp.expiry) : NaN;
+                        const weekMs = 7 * 24 * 60 * 60 * 1000;
+                        return (
+                            <div className="col-span-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/45 px-2.5 py-2 space-y-2">
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                    <input
+                                        type="search"
+                                        aria-label="8-Week Rotation Reward Filter"
+                                        placeholder="Filter Teshin Honors (e.g. Umbra)…"
+                                        value={steelPathRewardFilter}
+                                        onChange={(e) => setSteelPathRewardFilter(e.target.value)}
+                                        className="min-w-0 flex-1 rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1 text-[11px] text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                    />
+                                    {sp.evergreens.length > 0 && (
+                                        <button
+                                            type="button"
+                                            aria-pressed={steelPathShowEvergreens}
+                                            onClick={() => setSteelPathShowEvergreens((v) => !v)}
+                                            className="shrink-0 rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1 text-[11px] font-medium text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                        >
+                                            {steelPathShowEvergreens ? "Hide Evergreens" : `Evergreens (${sp.evergreens.length})`}
+                                        </button>
+                                    )}
                                 </div>
-                                <div className="shrink-0 flex items-center gap-1.5 text-[10px]">
-                                    <span className="text-green-400 font-semibold">{currentDeals[0].discount}% off</span>
-                                    <span className="text-yellow-300">{currentDeals[0].salePrice.toLocaleString()} ◈</span>
-                                </div>
+                                {orderedRotation.length > 0 && (
+                                    <div>
+                                        <div className="text-[11px] font-semibold text-[color:var(--wf-text-strong)] mb-1">
+                                            Steel Path {orderedRotation.length}-Week Rotation
+                                        </div>
+                                        {visibleRotation.length > 0 ? (
+                                            <ol className="space-y-1">
+                                                {visibleRotation.map(({ entry, offset }, idx) => {
+                                                    const isCurrent = currentIndex >= 0 && offset === 0;
+                                                    const startsMs = currentIndex >= 0 && offset > 0 && Number.isFinite(currentExpiryMs)
+                                                        ? currentExpiryMs + (offset - 1) * weekMs
+                                                        : NaN;
+                                                    const dateLabel = Number.isFinite(startsMs)
+                                                        ? new Date(startsMs).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })
+                                                        : null;
+                                                    return (
+                                                        <li
+                                                            key={`${entry.name}:${offset}:${idx}`}
+                                                            className={[
+                                                                "flex items-center justify-between gap-2 rounded-md border px-2 py-1 text-[11px]",
+                                                                isCurrent
+                                                                    ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)] font-semibold"
+                                                                    : "border-[color:var(--wf-border-subtle)]/70 bg-[color:var(--wf-surface-1)]/60 text-[color:var(--wf-text)]",
+                                                            ].join(" ")}
+                                                        >
+                                                            <span className="min-w-0 truncate">
+                                                                {isCurrent
+                                                                    ? "Now · "
+                                                                    : currentIndex >= 0
+                                                                        ? `+${offset}w${dateLabel ? ` (${dateLabel})` : ""} · `
+                                                                        : `W${idx + 1} · `}
+                                                                {entry.name}
+                                                            </span>
+                                                            <span className="shrink-0 font-mono text-[11px] text-[color:var(--wf-text-muted)]">
+                                                                {entry.cost} SE
+                                                            </span>
+                                                        </li>
+                                                    );
+                                                })}
+                                            </ol>
+                                        ) : (
+                                            <div className="rounded border border-dashed border-[color:var(--wf-border-subtle)] px-2 py-1.5 text-[11px] text-[color:var(--wf-text-dim)]">
+                                                No rotation rewards match &ldquo;{steelPathRewardFilter}&rdquo;.
+                                            </div>
+                                        )}
+                                    </div>
+                                )}
+                                {steelPathShowEvergreens && sp.evergreens.length > 0 && (
+                                    <div className="border-t border-[color:var(--wf-border-subtle)]/60 pt-2">
+                                        <div className="text-[11px] font-semibold text-[color:var(--wf-text-strong)] mb-1">
+                                            Evergreen Offerings ({visibleEvergreens.length}/{sp.evergreens.length})
+                                        </div>
+                                        {visibleEvergreens.length > 0 ? (
+                                            <div className="grid grid-cols-1 gap-1">
+                                                {visibleEvergreens.map((item, idx) => (
+                                                    <div
+                                                        key={`${item.name}:${idx}`}
+                                                        className="flex items-center justify-between gap-2 rounded border border-[color:var(--wf-border-subtle)]/60 bg-[color:var(--wf-surface-1)]/40 px-2 py-1 text-[11px]"
+                                                    >
+                                                        <span className="truncate text-[color:var(--wf-text)]">{item.name}</span>
+                                                        <span className="shrink-0 font-mono text-[color:var(--wf-text-muted)]">{item.cost} SE</span>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        ) : (
+                                            <div className="rounded border border-dashed border-[color:var(--wf-border-subtle)] px-2 py-1.5 text-[11px] text-[color:var(--wf-text-dim)]">
+                                                No evergreen offerings match &ldquo;{steelPathRewardFilter}&rdquo;.
+                                            </div>
+                                        )}
+                                    </div>
+                                )}
                             </div>
-                            <div className="mt-0.5 flex items-center justify-between gap-2 text-[10px] text-[color:var(--wf-text-dim)]">
-                                <span>{currentDeals[0].sold}/{currentDeals[0].total} sold</span>
-                                <Countdown expiry={currentDeals[0].expiry} now={now} className="font-mono text-[color:var(--wf-text)]" />
+                        );
+                    })()}
+
+                    {currentDeals.length > 0 && (
+                        <div className="col-span-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/35 px-2.5 py-2 space-y-1.5">
+                            <div className="text-[11px] font-semibold text-[color:var(--wf-text-muted)]">
+                                Darvo Daily {currentDeals.length === 1 ? "Deal" : `Deals (${currentDeals.length})`}
+                            </div>
+                            <div className="space-y-1.5">
+                                {currentDeals.map((deal, idx) => {
+                                    const resolved = resolveCatalogEntry(deal.item, deal.uniqueName);
+                                    const owned = isOfferOwned(deal.item, inventory, deal.uniqueName, resolved?.catalogId);
+                                    const showOriginal = deal.originalPrice > 0 && deal.originalPrice > deal.salePrice;
+                                    return (
+                                        <div
+                                            key={`${deal.uniqueName || deal.item}:${deal.expiry}:${idx}`}
+                                            className={idx > 0 ? "border-t border-[color:var(--wf-border-subtle)]/60 pt-1.5" : undefined}
+                                        >
+                                            <div className="flex items-center justify-between gap-2">
+                                                <div className="min-w-0 flex flex-wrap items-center gap-1.5">
+                                                    {resolved ? (
+                                                        <a
+                                                            href={buildSearchDetailHash(resolved.ref)}
+                                                            className="truncate text-xs font-semibold text-[color:var(--wf-accent-text)] underline underline-offset-2 hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                                        >
+                                                            {deal.item}
+                                                        </a>
+                                                    ) : (
+                                                        <span className="truncate text-xs font-semibold text-[color:var(--wf-text-strong)]">{deal.item}</span>
+                                                    )}
+                                                    {owned && (
+                                                        <span className="rounded border border-[color:var(--wf-success)]/50 bg-[color:var(--wf-success-soft)] px-1.5 py-px text-[11px] font-semibold text-[color:var(--wf-success)]">
+                                                            Owned
+                                                        </span>
+                                                    )}
+                                                </div>
+                                                <div className="shrink-0 flex items-center gap-1.5 text-[11px]">
+                                                    {deal.discount > 0 && (
+                                                        <span className="text-[color:var(--wf-success)] font-semibold">{deal.discount}% off</span>
+                                                    )}
+                                                    {showOriginal && (
+                                                        <span className="font-mono text-[color:var(--wf-text-dim)] line-through">
+                                                            {deal.originalPrice.toLocaleString()}
+                                                        </span>
+                                                    )}
+                                                    <span className="font-mono font-semibold text-[color:var(--wf-warning)]">
+                                                        {deal.salePrice.toLocaleString()} ◈
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div className="mt-0.5 flex items-center justify-between gap-2 text-[11px] text-[color:var(--wf-text-dim)]">
+                                                <span>{deal.sold}/{deal.total} sold</span>
+                                                <Countdown expiry={deal.expiry} now={now} className="font-mono text-[color:var(--wf-text)]" />
+                                            </div>
+                                        </div>
+                                    );
+                                })}
                             </div>
                         </div>
                     )}
@@ -1096,6 +1489,10 @@ function PulseRailContent({ data }: { data: WorldStateData }) {
                     )}
                 </div>
             </section>
+
+            {data.questToConquerCancer && (
+                <QuestToConquerCancerCard campaign={data.questToConquerCancer} />
+            )}
 
             {/* Secondary Details — collapsible drawers so 1080p stays clutter-free while keeping every feed accessible */}
             {hasSecondary && (
@@ -1152,60 +1549,32 @@ function PulseRailContent({ data }: { data: WorldStateData }) {
 
                         {hasSpecialRotations && (
                             <details className="group">
-                                <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 text-xs font-medium text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]/40 transition-colors">
+                                <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 text-xs font-medium text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">
                                     <span className="flex items-center gap-1.5 min-w-0 truncate">
                                         <span>Weekly & Special Rotations</span>
-                                        <span className="truncate text-[10px] font-normal text-[color:var(--wf-text-dim)]">
+                                        <span className="truncate text-[11px] font-normal text-[color:var(--wf-text-dim)]">
                                             {[
-                                                descendia && "Descendia",
                                                 initiative && "Clan",
                                                 faceoff && "Faceoff",
                                                 conclave.length > 0 && `Conclave (${conclave.length})`,
                                             ].filter(Boolean).join(" · ")}
                                         </span>
                                     </span>
-                                    <span className="text-[10px] text-[color:var(--wf-text-dim)] group-open:rotate-90 transition-transform">▸</span>
+                                    <span className="text-[11px] text-[color:var(--wf-text-dim)] group-open:rotate-90 transition-transform">▸</span>
                                 </summary>
                                 <div className="px-2.5 pb-2.5 pt-2 space-y-2 border-t border-[color:var(--wf-border-subtle)]/40">
-                                    {descendia && (
-                                        <div className="rounded-lg border border-cyan-900/40 bg-cyan-950/10 px-2.5 py-2">
-                                            <div className="flex items-start justify-between gap-2">
-                                                <div>
-                                                    <div className="text-xs font-semibold text-cyan-200">Descendia</div>
-                                                    <div className="text-[10px] text-[color:var(--wf-text-muted)]">{descendiaChallenges.length} floor challenges</div>
-                                                </div>
-                                                {typeof descendia.expiry === "string" && <Countdown expiry={descendia.expiry} now={now} className="font-mono text-[10px] text-[color:var(--wf-text-muted)]" />}
-                                            </div>
-                                            <details className="mt-1.5">
-                                                <summary className="cursor-pointer text-[10px] text-cyan-300/80">View floor challenges</summary>
-                                                <ol className="mt-1.5 space-y-1">
-                                                    {descendiaChallenges.map((floor, index) => {
-                                                        const auras = recordList(floor.auras).map((aura) => recordText(aura, "name")).filter(Boolean);
-                                                        const specs = recordList(floor.specs).map((spec) => recordText(spec, "name")).filter(Boolean);
-                                                        return (
-                                                            <li key={`${String(floor.index ?? index)}:${String(floor.challengeKey ?? floor.challenge ?? index)}`} className="rounded border border-cyan-900/30 bg-[color:var(--wf-surface-input)]/20 px-2 py-1">
-                                                                <div className="text-[10px] font-medium text-[color:var(--wf-text)]">{String(floor.index ?? index + 1)}. {String(floor.challenge ?? "Challenge")}</div>
-                                                                {(auras.length > 0 || specs.length > 0) && <div className="mt-0.5 text-[9px] leading-snug text-[color:var(--wf-text-dim)]">{[...auras, ...specs].slice(0, 3).join(" · ")}</div>}
-                                                            </li>
-                                                        );
-                                                    })}
-                                                </ol>
-                                            </details>
-                                        </div>
-                                    )}
-
                                     {initiative && (
-                                        <div className="rounded-lg border border-indigo-900/40 bg-indigo-950/10 px-2.5 py-2">
+                                        <div className="rounded-lg border border-[color:var(--wf-accent-border)]/50 bg-[color:var(--wf-accent-soft)]/50 px-2.5 py-2">
                                             <div className="flex items-start justify-between gap-2">
                                                 <div>
-                                                    <div className="text-xs font-semibold text-indigo-200">Clan Weekly Initiative</div>
-                                                    <div className="text-[10px] text-[color:var(--wf-text-muted)]">Week {String(initiative.week ?? "")} · {String(initiative.bonusRegion ?? "Bonus region")}</div>
+                                                    <div className="text-xs font-semibold text-[color:var(--wf-text-strong)]">Clan Weekly Initiative</div>
+                                                    <div className="text-[11px] text-[color:var(--wf-text-muted)]">Week {String(initiative.week ?? "")} · {String(initiative.bonusRegion ?? "Bonus region")}</div>
                                                 </div>
-                                                {typeof initiative.expiry === "string" && <Countdown expiry={initiative.expiry} now={now} className="font-mono text-[10px] text-[color:var(--wf-text-muted)]" />}
+                                                {typeof initiative.expiry === "string" && <Countdown expiry={initiative.expiry} now={now} className="font-mono text-[11px] text-[color:var(--wf-text-muted)]" />}
                                             </div>
                                             <ul className="mt-1.5 space-y-0.5">
                                                 {initiativeRewards.map((reward, index) => (
-                                                    <li key={`${String(reward.PointThreshold ?? index)}:${String(reward.Reward ?? index)}`} className="flex items-center justify-between gap-2 text-[10px]">
+                                                    <li key={`${String(reward.PointThreshold ?? index)}:${String(reward.Reward ?? index)}`} className="flex items-center justify-between gap-2 text-[11px]">
                                                         <span className="text-[color:var(--wf-text-muted)]">{Number(reward.PointThreshold || 0).toLocaleString()} pts</span>
                                                         <span className="truncate text-right text-[color:var(--wf-text)]">{Number(reward.ItemCount || 1)}× {sourceDisplayName(String(reward.Reward ?? "Reward"))}</span>
                                                     </li>
@@ -1215,80 +1584,175 @@ function PulseRailContent({ data }: { data: WorldStateData }) {
                                     )}
 
                                     {faceoff && (
-                                        <div className="rounded-lg border border-amber-900/40 bg-amber-950/10 px-2.5 py-2">
-                                            <div className="text-xs font-semibold text-amber-200">Faceoff Bonus</div>
+                                        <div className="rounded-lg border border-[color:var(--wf-warning)]/45 bg-[color:var(--wf-warning-soft)]/60 px-2.5 py-2">
+                                            <div className="text-xs font-semibold text-[color:var(--wf-warning)]">Faceoff Bonus</div>
                                             {isWorldStateEntryActive(faceoff, now) && typeof faceoff.expiry === "string"
-                                                ? <div className="mt-0.5 text-[10px] text-[color:var(--wf-text-muted)]">Active · ends <Countdown expiry={faceoff.expiry} now={now} className="font-mono text-[color:var(--wf-text)]" /></div>
-                                                : typeof faceoff.next === "string" && <div className="mt-0.5 text-[10px] text-[color:var(--wf-text-muted)]">Next <Countdown expiry={faceoff.next} now={now} className="font-mono text-[color:var(--wf-text)]" /></div>}
+                                                ? <div className="mt-0.5 text-[11px] text-[color:var(--wf-text-muted)]">Active · ends <Countdown expiry={faceoff.expiry} now={now} className="font-mono text-[color:var(--wf-text)]" /></div>
+                                                : typeof faceoff.next === "string" && <div className="mt-0.5 text-[11px] text-[color:var(--wf-text-muted)]">Next <Countdown expiry={faceoff.next} now={now} className="font-mono text-[color:var(--wf-text)]" /></div>}
                                         </div>
                                     )}
 
-                                    {conclave.length > 0 && (
-                                        <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/30 px-2.5 py-2">
-                                            <div className="text-xs font-semibold text-[color:var(--wf-text)]">Conclave Challenges <span className="font-normal text-[color:var(--wf-text-dim)]">({conclave.length})</span></div>
-                                            <ul className="mt-1.5 space-y-1">
-                                                {conclave.slice(0, 4).map((challenge, index) => (
-                                                    <li key={String(challenge.id ?? index)}>
-                                                        <div className="text-[10px] font-medium text-[color:var(--wf-text)]">{String(challenge.title ?? "Challenge")}{typeof challenge.amount === "number" ? ` · ${challenge.amount}` : ""}</div>
-                                                        {typeof challenge.description === "string" && <div className="text-[9px] leading-snug text-[color:var(--wf-text-dim)]">{challenge.description}</div>}
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </div>
-                                    )}
-                                </div>
-                            </details>
-                        )}
-
-                        {hasNews && (
-                            <details className="group">
-                                <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 text-xs font-medium text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]/40 transition-colors">
-                                    <span className="flex items-center gap-1.5 min-w-0">
-                                        <span className="shrink-0">News & Kinepage</span>
-                                        {data.news.length > 0 && (
-                                            <span className="shrink-0 rounded-full border border-[color:var(--wf-border-subtle)] px-1.5 py-px text-[10px] text-[color:var(--wf-text-muted)]">{data.news.length}</span>
-                                        )}
-                                        {data.news[0]?.message && (
-                                            <span className="truncate text-[10px] font-normal text-[color:var(--wf-text-dim)]">· {data.news[0].message}</span>
-                                        )}
-                                    </span>
-                                    <span className="shrink-0 text-[10px] text-[color:var(--wf-text-dim)] group-open:rotate-90 transition-transform">▸</span>
-                                </summary>
-                                <div className="px-2.5 pb-2.5 pt-2 space-y-1.5 border-t border-[color:var(--wf-border-subtle)]/40">
-                                    {data.kinepage && typeof data.kinepage.message === "string" && (
-                                        <div className="rounded-lg border border-violet-900/40 bg-violet-950/10 px-2.5 py-2">
-                                            <div className="text-[10px] font-semibold uppercase tracking-wider text-violet-300">Kinepage</div>
-                                            <div className="mt-0.5 text-[11px] text-[color:var(--wf-text)]">{data.kinepage.message}</div>
-                                            {typeof data.kinepage.timestamp === "string" && <div className="mt-0.5 text-[9px] text-[color:var(--wf-text-dim)]">{new Date(data.kinepage.timestamp).toLocaleString()}</div>}
-                                        </div>
-                                    )}
-                                    {data.news.slice(0, 5).map((n, i) => (
-                                        <a
-                                            key={i}
-                                            href={n.link || undefined}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="flex items-center gap-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/35 px-2.5 py-1.5 hover:bg-[color:var(--wf-hover)] transition-colors group/link"
-                                        >
-                                            <div className="min-w-0 flex-1">
-                                                <div className="flex flex-wrap items-center gap-1">
-                                                    {n.update && <span className="rounded border border-blue-700/50 bg-blue-950/30 px-1 py-px text-[9px] font-bold text-blue-300">UPDATE</span>}
-                                                    {n.primeAccess && <span className="rounded border border-amber-700/50 bg-amber-950/30 px-1 py-px text-[9px] font-bold text-amber-300">PRIME</span>}
-                                                    {n.stream && <span className="rounded border border-violet-700/50 bg-violet-950/30 px-1 py-px text-[9px] font-bold text-violet-300">STREAM</span>}
-                                                    <span className="text-[11px] text-[color:var(--wf-text)] group-hover/link:text-[color:var(--wf-text-strong)] truncate">{n.message}</span>
+                                    {sortedConclave.length > 0 && (() => {
+                                        const visibleConclave = showAllConclave ? sortedConclave : sortedConclave.slice(0, 4);
+                                        const dailyCount = sortedConclave.filter((c) => classifyConclaveCategory(c).group === "daily").length;
+                                        const weeklyCount = sortedConclave.filter((c) => classifyConclaveCategory(c).group === "weekly").length;
+                                        return (
+                                            <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/30 px-2.5 py-2">
+                                                <div className="flex flex-wrap items-center justify-between gap-1">
+                                                    <div className="text-xs font-semibold text-[color:var(--wf-text-strong)]">
+                                                        Conclave Challenges <span className="font-normal text-[color:var(--wf-text-dim)]">({sortedConclave.length})</span>
+                                                    </div>
+                                                    {(dailyCount > 0 || weeklyCount > 0) && (
+                                                        <span className="text-[11px] text-[color:var(--wf-text-dim)]">
+                                                            {[dailyCount > 0 && `${dailyCount} Daily`, weeklyCount > 0 && `${weeklyCount} Weekly`].filter(Boolean).join(" · ")}
+                                                        </span>
+                                                    )}
                                                 </div>
-                                                {n.date && <div className="text-[9px] text-[color:var(--wf-text-dim)]">{new Date(n.date).toLocaleDateString()}</div>}
+                                                <ul className="mt-2 space-y-2">
+                                                    {visibleConclave.map((challenge, index) => {
+                                                        const cls = classifyConclaveCategory(challenge);
+                                                        const mode = typeof challenge.mode === "string" && challenge.mode.trim() && challenge.mode !== "None"
+                                                            ? challenge.mode.trim()
+                                                            : null;
+                                                        const standing = typeof challenge.standing === "number" && challenge.standing > 0 ? challenge.standing : null;
+                                                        return (
+                                                            <li
+                                                                key={String(challenge.id ?? index)}
+                                                                className="rounded-md border border-[color:var(--wf-border-subtle)]/70 bg-[color:var(--wf-surface-1)]/50 px-2 py-1.5"
+                                                            >
+                                                                <div className="flex flex-wrap items-center justify-between gap-1.5">
+                                                                    <div className="flex flex-wrap items-center gap-1">
+                                                                        <span className={[
+                                                                            "rounded border px-1.5 py-px text-[11px] font-semibold",
+                                                                            cls.group === "daily"
+                                                                                ? "border-[color:var(--wf-info)]/50 bg-[color:var(--wf-info-soft)] text-[color:var(--wf-info)]"
+                                                                                : cls.group === "weekly"
+                                                                                    ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)]"
+                                                                                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-strong)] text-[color:var(--wf-text-muted)]",
+                                                                        ].join(" ")}>
+                                                                            {cls.label}
+                                                                        </span>
+                                                                        {mode && (
+                                                                            <span className="rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-1.5 py-px text-[11px] text-[color:var(--wf-text-muted)]">
+                                                                                {mode}
+                                                                            </span>
+                                                                        )}
+                                                                    </div>
+                                                                    {typeof challenge.expiry === "string" && challenge.expiry && (
+                                                                        <Countdown expiry={challenge.expiry} now={now} className="shrink-0 font-mono text-[11px] text-[color:var(--wf-text-muted)]" />
+                                                                    )}
+                                                                </div>
+                                                                <div className="mt-1 flex items-baseline justify-between gap-2">
+                                                                    <div className="text-xs font-medium text-[color:var(--wf-text)]">
+                                                                        {String(challenge.title ?? "Challenge")}
+                                                                        {typeof challenge.amount === "number" && challenge.amount > 0 ? ` · ${challenge.amount}` : ""}
+                                                                    </div>
+                                                                    {standing !== null && (
+                                                                        <span className="shrink-0 font-mono text-[11px] text-[color:var(--wf-info)]">
+                                                                            +{standing.toLocaleString()}
+                                                                        </span>
+                                                                    )}
+                                                                </div>
+                                                                {typeof challenge.description === "string" && challenge.description && (
+                                                                    <div className="mt-0.5 text-[11px] leading-snug text-[color:var(--wf-text-dim)]">{challenge.description}</div>
+                                                                )}
+                                                            </li>
+                                                        );
+                                                    })}
+                                                </ul>
+                                                {sortedConclave.length > 4 && (
+                                                    <button
+                                                        type="button"
+                                                        aria-expanded={showAllConclave}
+                                                        onClick={() => setShowAllConclave((v) => !v)}
+                                                        className="mt-2 inline-flex min-h-11 items-center rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 py-1 text-[11px] font-medium text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)] sm:min-h-7"
+                                                    >
+                                                        {showAllConclave ? "Show fewer" : `Show all ${sortedConclave.length} challenges`}
+                                                    </button>
+                                                )}
                                             </div>
-                                            {n.link && (
-                                                <svg className="w-3 h-3 shrink-0 text-[color:var(--wf-text-disabled)] group-hover/link:text-[color:var(--wf-text-muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
-                                                </svg>
-                                            )}
-                                        </a>
-                                    ))}
+                                        );
+                                    })()}
                                 </div>
                             </details>
                         )}
+
+                        {hasNews && (() => {
+                            const visibleNews = showAllNews ? data.news : data.news.slice(0, 5);
+                            return (
+                                <details className="group">
+                                    <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 text-xs font-medium text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">
+                                        <span className="flex items-center gap-1.5 min-w-0">
+                                            <span className="shrink-0">News & Kinepage</span>
+                                            {data.news.length > 0 && (
+                                                <span className="shrink-0 rounded-full border border-[color:var(--wf-border-subtle)] px-1.5 py-px text-[11px] text-[color:var(--wf-text-muted)]">{data.news.length}</span>
+                                            )}
+                                            {data.news[0]?.message && (
+                                                <span className="truncate text-[11px] font-normal text-[color:var(--wf-text-dim)]">· {data.news[0].message}</span>
+                                            )}
+                                        </span>
+                                        <span className="shrink-0 text-[11px] text-[color:var(--wf-text-dim)] group-open:rotate-90 transition-transform">▸</span>
+                                    </summary>
+                                    <div className="px-2.5 pb-2.5 pt-2 space-y-1.5 border-t border-[color:var(--wf-border-subtle)]/40">
+                                        {data.kinepage && typeof data.kinepage.message === "string" && (
+                                            <div className="rounded-lg border border-[color:var(--wf-accent-border)]/50 bg-[color:var(--wf-accent-soft)]/50 px-2.5 py-2">
+                                                <div className="text-[11px] font-semibold uppercase tracking-wider text-[color:var(--wf-accent-text)]">Kinepage</div>
+                                                <div className="mt-0.5 text-xs text-[color:var(--wf-text)]">{data.kinepage.message}</div>
+                                                {typeof data.kinepage.timestamp === "string" && <div className="mt-0.5 text-[11px] text-[color:var(--wf-text-dim)]">{new Date(data.kinepage.timestamp).toLocaleString()}</div>}
+                                            </div>
+                                        )}
+                                        {visibleNews.map((n, i) => {
+                                            const inner = (
+                                                <>
+                                                    <div className="min-w-0 flex-1">
+                                                        <div className="flex flex-wrap items-center gap-1">
+                                                            {n.update && <span className="rounded border border-[color:var(--wf-info)]/50 bg-[color:var(--wf-info-soft)] px-1.5 py-px text-[11px] font-bold text-[color:var(--wf-info)]">UPDATE</span>}
+                                                            {n.primeAccess && <span className="rounded border border-[color:var(--wf-warning)]/50 bg-[color:var(--wf-warning-soft)] px-1.5 py-px text-[11px] font-bold text-[color:var(--wf-warning)]">PRIME</span>}
+                                                            {n.stream && <span className="rounded border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-1.5 py-px text-[11px] font-bold text-[color:var(--wf-accent-text)]">STREAM</span>}
+                                                            <span className="text-xs text-[color:var(--wf-text)] group-hover/link:text-[color:var(--wf-text-strong)] truncate">{n.message}</span>
+                                                        </div>
+                                                        {n.date && <div className="mt-0.5 text-[11px] text-[color:var(--wf-text-dim)]">{new Date(n.date).toLocaleDateString()}</div>}
+                                                    </div>
+                                                    {n.link && (
+                                                        <svg className="w-3.5 h-3.5 shrink-0 text-[color:var(--wf-text-disabled)] group-hover/link:text-[color:var(--wf-text-muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+                                                        </svg>
+                                                    )}
+                                                </>
+                                            );
+                                            return n.link ? (
+                                                <a
+                                                    key={n.id || i}
+                                                    href={n.link}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="flex items-center gap-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/35 px-2.5 py-1.5 hover:bg-[color:var(--wf-hover)] transition-colors group/link focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                                >
+                                                    {inner}
+                                                </a>
+                                            ) : (
+                                                <div
+                                                    key={n.id || i}
+                                                    className="flex items-center gap-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/35 px-2.5 py-1.5"
+                                                >
+                                                    {inner}
+                                                </div>
+                                            );
+                                        })}
+                                        {data.news.length > 5 && (
+                                            <button
+                                                type="button"
+                                                aria-expanded={showAllNews}
+                                                onClick={() => setShowAllNews((v) => !v)}
+                                                className="inline-flex min-h-11 items-center rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 py-1 text-[11px] font-medium text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)] sm:min-h-7"
+                                            >
+                                                {showAllNews ? "Show fewer" : `Show all ${data.news.length} news items`}
+                                            </button>
+                                        )}
+                                    </div>
+                                </details>
+                            );
+                        })()}
                     </div>
                 </section>
             )}
@@ -1391,6 +1855,53 @@ function FissuresTab({ fissures, opportunityIndex, matchesOnly }: { fissures: Fi
 
 // ── Archimedea card ────────────────────────────────────────────────────────────
 
+export function ArchimedeaSummaryRow({
+    arch,
+    now,
+    isOpen,
+    onToggleOpen,
+}: {
+    arch: Archimedea;
+    now: number;
+    isOpen: boolean;
+    onToggleOpen: () => void;
+}) {
+    const meta = getArchimedeaMeta(arch.tag);
+    const modCount = countArchimedeaModifiers(arch);
+    return (
+        <div className="px-3 py-2">
+            <div className="flex items-center justify-between gap-2">
+                <div className="min-w-0 flex items-center gap-1.5">
+                    <span className="truncate text-xs font-semibold text-[color:var(--wf-text-strong)]">{meta.title}</span>
+                    <span className="shrink-0 text-[10px] text-[color:var(--wf-text-dim)]">{meta.hub}</span>
+                </div>
+                {arch.endDate && (
+                    <Countdown expiry={arch.endDate} now={now} className="shrink-0 font-mono text-[10px] text-[color:var(--wf-text-muted)]" />
+                )}
+            </div>
+            <div className="mt-1 flex items-center justify-between gap-2">
+                <span className="min-w-0 truncate text-[10px] text-[color:var(--wf-text-dim)]">
+                    {arch.variants.map((v) => v.type).join(" · ")}
+                    {modCount > 0 ? ` (${modCount} mods)` : ""}
+                </span>
+                <button
+                    type="button"
+                    onClick={onToggleOpen}
+                    aria-expanded={isOpen}
+                    className="shrink-0 text-[10px] font-medium text-[color:var(--wf-accent-text)] hover:underline"
+                >
+                    {isOpen ? "Hide ▾" : "Details ▸"}
+                </button>
+            </div>
+            {isOpen && (
+                <div className="mt-2 border-t border-[color:var(--wf-border-subtle)]/50 pt-2">
+                    <ArchimedeaDetails arch={arch} />
+                </div>
+            )}
+        </div>
+    );
+}
+
 function ArchimedeaDetails({ arch }: { arch: Archimedea }) {
     const meta = getArchimedeaMeta(arch.tag);
     const allModifiers = [
@@ -1474,6 +1985,88 @@ function SyndicateBountiesSection({
     showHeading?: boolean;
 }) {
     const [openSyndicates, setOpenSyndicates] = useState<Record<string, boolean>>({});
+    const [expandedRewardPools, setExpandedRewardPools] = useState<Record<string, boolean>>({});
+    const goals = useTrackerStore((s) => s.state.goals ?? EMPTY_GOAL_LIST);
+    const inventoryCounts = useTrackerStore((s) => s.state.inventory.counts);
+    const completedPrereqs = useTrackerStore((s) => s.state.prereqs?.completed ?? EMPTY_BOOL_RECORD);
+    const { spoilerProtection } = useFarmingPlannerPreferences();
+
+    const goalRewardMatchSet = useMemo(() => {
+        const names = new Set<string>();
+        const activeGoals = goals.filter((goal) => goal && goal.isActive !== false && goal.catalogId);
+        if (activeGoals.length === 0) return names;
+
+        const addName = (raw: string | undefined) => {
+            if (!raw) return;
+            const norm = normalizeRewardMatchKey(raw);
+            if (!norm || GENERIC_BOUNTY_CURRENCIES[norm]) return;
+            names.add(norm);
+            const noBp = norm.replace(/\s+blueprint$/i, "").trim();
+            if (noBp && noBp.length > 2 && !GENERIC_BOUNTY_CURRENCIES[noBp]) names.add(noBp);
+        };
+
+        const addRelic = (displayName: string | undefined) => {
+            if (!displayName) return;
+            const norm = normalizeRewardMatchKey(displayName);
+            if (!norm) return;
+            names.add(norm);
+            names.add(`${norm} relic`);
+        };
+
+        const needIds = new Set<string>();
+        try {
+            const plan = buildCatalogSharedRequirementPlan({
+                goals: activeGoals.map((goal) => ({
+                    id: goal.id,
+                    type: goal.type,
+                    catalogId: goal.catalogId,
+                    qty: Math.max(1, goal.qty || 1),
+                    isActive: true,
+                })),
+                inventory: { counts: inventoryCounts ?? {} },
+                completedPrereqs,
+                explicitCompletedPrereqs: completedPrereqs,
+                spoilerProtection,
+            });
+            for (const need of plan.itemNeeds) {
+                if (need.remainingToPlan <= 0) continue;
+                needIds.add(need.itemId);
+                addName(need.name);
+                addName(FULL_CATALOG.recordsById[need.itemId as CatalogId]?.displayName);
+            }
+            for (const scored of scoreRelicsForItems(needIds)) {
+                addRelic(scored.relic.displayName);
+            }
+        } catch {
+            // Fall through to direct goal names if catalog plan is unavailable.
+        }
+
+        for (const goal of activeGoals) {
+            const record = FULL_CATALOG.recordsById[goal.catalogId as CatalogId];
+            addName(record?.displayName);
+            for (const relic of getRelicsContainingItem(goal.catalogId)) {
+                addRelic(relic.displayName);
+            }
+            if (record?.displayName) {
+                for (const relic of getRelicsContainingItem(record.displayName)) {
+                    addRelic(relic.displayName);
+                }
+            }
+        }
+        return names;
+    }, [completedPrereqs, goals, inventoryCounts, spoilerProtection]);
+
+    const matchesActiveGoal = (reward: string): boolean => {
+        if (goalRewardMatchSet.size === 0) return false;
+        const norm = normalizeRewardMatchKey(reward);
+        if (!norm || GENERIC_BOUNTY_CURRENCIES[norm]) return false;
+        if (goalRewardMatchSet.has(norm)) return true;
+        const noBp = norm.replace(/\s+blueprint$/i, "").trim();
+        if (noBp && goalRewardMatchSet.has(noBp)) return true;
+        const withoutRelicSuffix = norm.replace(/\s+relic$/i, "").trim();
+        return withoutRelicSuffix !== norm && goalRewardMatchSet.has(withoutRelicSuffix);
+    };
+
     const active = missions.filter((m) => isWorldStateEntryActive(m, now) && (m.jobs.length > 0 || m.nodes.length > 0));
     if (active.length === 0) return null;
 
@@ -1486,8 +2079,11 @@ function SyndicateBountiesSection({
             )}
             <div className={columns === 1 ? "grid grid-cols-1 gap-2" : "grid grid-cols-1 md:grid-cols-2 gap-3"}>
                 {active.map((m) => {
-                    const isOpen = !!openSyndicates[m.id || m.syndicate];
                     const key = m.id || m.syndicate;
+                    const isOpen = !!openSyndicates[key];
+                    const matchingJobsCount = goalRewardMatchSet.size > 0
+                        ? m.jobs.filter((job) => job.rewardPool.some(matchesActiveGoal)).length
+                        : 0;
                     return (
                         <div
                             key={key}
@@ -1495,18 +2091,26 @@ function SyndicateBountiesSection({
                         >
                             <button
                                 type="button"
+                                aria-expanded={isOpen}
                                 onClick={() => setOpenSyndicates((prev) => ({ ...prev, [key]: !prev[key] }))}
-                                className="w-full flex items-center justify-between gap-2 px-4 py-2.5 bg-[color:var(--wf-surface-soft)]/40 hover:bg-[color:var(--wf-surface-soft)]/60 transition-colors text-left cursor-pointer"
+                                className="w-full min-h-11 flex items-center justify-between gap-2 px-4 py-2.5 bg-[color:var(--wf-surface-soft)]/40 hover:bg-[color:var(--wf-surface-soft)]/60 transition-colors text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                             >
                                 <div className="min-w-0">
-                                    <div className="text-xs font-semibold text-[color:var(--wf-text)] truncate">{m.syndicate}</div>
-                                    <div className="text-[10px] text-[color:var(--wf-text-dim)]">
+                                    <div className="flex flex-wrap items-center gap-1.5">
+                                        <span className="text-xs font-semibold text-[color:var(--wf-text)] truncate">{m.syndicate}</span>
+                                        {matchingJobsCount > 0 && (
+                                            <span className="rounded-full border border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] px-1.5 py-px text-[11px] font-semibold text-[color:var(--wf-accent-text)]">
+                                                Goal match ({matchingJobsCount})
+                                            </span>
+                                        )}
+                                    </div>
+                                    <div className="text-[11px] text-[color:var(--wf-text-dim)]">
                                         {m.jobs.length > 0 ? `${m.jobs.length} bounties` : `${m.nodes.length} nodes`}
                                     </div>
                                 </div>
                                 <div className="flex items-center gap-2 shrink-0">
-                                    <Countdown expiry={m.expiry} now={now} className="font-mono text-[10px] text-[color:var(--wf-text-muted)]" />
-                                    <span className="text-[10px] text-[color:var(--wf-text-dim)]">{isOpen ? "▾" : "▸"}</span>
+                                    <Countdown expiry={m.expiry} now={now} className="font-mono text-[11px] text-[color:var(--wf-text-muted)]" />
+                                    <span className="text-[11px] text-[color:var(--wf-text-dim)]">{isOpen ? "▾" : "▸"}</span>
                                 </div>
                             </button>
                             {isOpen && (
@@ -1517,6 +2121,10 @@ function SyndicateBountiesSection({
                                             const levelRange = job.enemyLevels.length >= 2
                                                 ? `Lv ${job.enemyLevels[0]}–${job.enemyLevels[1]}`
                                                 : null;
+                                            const jobKey = `${key}:${job.id || ji}`;
+                                            const isPoolExpanded = !!expandedRewardPools[jobKey];
+                                            const shownRewards = isPoolExpanded ? job.rewardPool : job.rewardPool.slice(0, 6);
+                                            const hiddenCount = job.rewardPool.length - 6;
                                             return (
                                                 <div
                                                     key={job.id || ji}
@@ -1526,14 +2134,14 @@ function SyndicateBountiesSection({
                                                         <span className="text-xs font-medium text-[color:var(--wf-text)] truncate">
                                                             {job.type || `Tier ${ji + 1}`}
                                                         </span>
-                                                        <div className="flex items-center gap-1.5 shrink-0 text-[10px]">
+                                                        <div className="flex items-center gap-1.5 shrink-0 text-[11px]">
                                                             {levelRange && (
                                                                 <span className="rounded bg-[color:var(--wf-surface-soft)] px-1.5 py-px text-[color:var(--wf-text-dim)]">
                                                                     {levelRange}
                                                                 </span>
                                                             )}
                                                             {totalStanding > 0 && (
-                                                                <span className="rounded bg-cyan-950/30 border border-cyan-700/40 px-1.5 py-px text-cyan-300 font-mono">
+                                                                <span className="rounded bg-[color:var(--wf-info-soft)] border border-[color:var(--wf-info)]/40 px-1.5 py-px text-[color:var(--wf-info)] font-mono">
                                                                     +{totalStanding.toLocaleString()}
                                                                 </span>
                                                             )}
@@ -1545,26 +2153,34 @@ function SyndicateBountiesSection({
                                                         </div>
                                                     </div>
                                                     {job.rewardPool.length > 0 && (
-                                                        <div className="flex flex-wrap gap-1">
-                                                            {job.rewardPool.slice(0, 6).map((reward, ri) => {
+                                                        <div className="flex flex-wrap items-center gap-1">
+                                                            {shownRewards.map((reward, ri) => {
+                                                                const isGoal = matchesActiveGoal(reward);
                                                                 const isAya = /\baya\b/i.test(reward);
                                                                 return (
                                                                     <span
                                                                         key={ri}
-                                                                        className={`rounded px-1.5 py-px text-[10px] border ${
-                                                                            isAya
-                                                                                ? "border-amber-600/50 bg-amber-950/30 text-amber-300 font-medium"
-                                                                                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/50 text-[color:var(--wf-text-muted)]"
+                                                                        className={`rounded px-1.5 py-0.5 text-[11px] border ${
+                                                                            isGoal
+                                                                                ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)] font-semibold"
+                                                                                : isAya
+                                                                                    ? "border-[color:var(--wf-warning)]/50 bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-warning)] font-medium"
+                                                                                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/50 text-[color:var(--wf-text-muted)]"
                                                                         }`}
                                                                     >
-                                                                        {reward}
+                                                                        {isGoal ? `★ ${reward}` : reward}
                                                                     </span>
                                                                 );
                                                             })}
-                                                            {job.rewardPool.length > 6 && (
-                                                                <span className="text-[10px] text-[color:var(--wf-text-dim)] px-1">
-                                                                    +{job.rewardPool.length - 6} more
-                                                                </span>
+                                                            {hiddenCount > 0 && (
+                                                                <button
+                                                                    type="button"
+                                                                    aria-expanded={isPoolExpanded}
+                                                                    onClick={() => setExpandedRewardPools((prev) => ({ ...prev, [jobKey]: !prev[jobKey] }))}
+                                                                    className="inline-flex min-h-8 items-center rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-0.5 text-[11px] font-medium text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)] sm:min-h-6"
+                                                                >
+                                                                    {isPoolExpanded ? "Show fewer" : `+${hiddenCount} more (${job.rewardPool.length} total)`}
+                                                                </button>
                                                             )}
                                                         </div>
                                                     )}
@@ -1576,7 +2192,7 @@ function SyndicateBountiesSection({
                                             {m.nodes.map((node, ni) => (
                                                 <span
                                                     key={ni}
-                                                    className="rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-2 py-0.5 text-[10px] text-[color:var(--wf-text-muted)]"
+                                                    className="rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-2 py-0.5 text-[11px] text-[color:var(--wf-text-muted)]"
                                                 >
                                                     {node}
                                                 </span>
@@ -1595,9 +2211,6 @@ function SyndicateBountiesSection({
 
 
 // ── Nightwave section (with optimizer) ────────────────────────────────────────
-
-const NIGHTWAVE_RANK_COST = 10_000;         // standing per rank
-const NORA_CREDS_PER_PRESTIGE_RANK = 15;   // creds per prestige rank (ranks 31+); ranks 1–30 vary by season
 
 function NightwaveSection({ nightwave }: { nightwave: Nightwave }) {
     const now = useWorldStateNow();
@@ -1621,12 +2234,7 @@ function NightwaveSection({ nightwave }: { nightwave: Nightwave }) {
     const totalRep  = sorted.reduce((sum, act) => sum + act.reputation, 0);
     const earnedRep = sorted.filter((act) => isNightwaveChallengeDone(act.id)).reduce((sum, act) => sum + act.reputation, 0);
 
-    // Optimizer: undone acts sorted by rep descending (highest value first)
-    const undoneByRep = sorted
-        .filter((a) => !isNightwaveChallengeDone(a.id))
-        .sort((a, b) => b.reputation - a.reputation);
-    const potentialRep   = undoneByRep.reduce((s, a) => s + a.reputation, 0);
-    const potentialPrestigeCreds = Math.floor(potentialRep / NIGHTWAVE_RANK_COST) * NORA_CREDS_PER_PRESTIGE_RANK;
+    const possiblePool = nightwave.possibleChallenges ?? [];
 
     return (
         <section>
@@ -1664,73 +2272,11 @@ function NightwaveSection({ nightwave }: { nightwave: Nightwave }) {
 
                 <div className="p-3">
                     {showOptimizer ? (
-                        /* ── Optimizer view ── */
-                        <div>
-                            {/* Summary row */}
-                            <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px]">
-                                <span className="text-[color:var(--wf-text-dim)]">{undoneByRep.length} acts remaining · {potentialRep.toLocaleString()} rep available</span>
-                                <span className="font-semibold text-amber-300">
-                                    ≈ {potentialPrestigeCreds} Nora's Creds (prestige rate)
-                                </span>
-                                <InfoHint label="How Nightwave acts are sorted">
-    Sort by reputation to reach the next rank sooner; Cred rewards vary by season.
-</InfoHint>
-                            </div>
-                            {undoneByRep.length === 0 ? (
-                                <div className="text-xs text-[color:var(--wf-text-dim)] italic">All acts completed.</div>
-                            ) : (
-                                <div className="space-y-0">
-                                    {(() => {
-                                        let cumulative = 0;
-                                        const rows: React.ReactNode[] = [];
-                                        undoneByRep.forEach((act, idx) => {
-                                            const prevCumulative = cumulative;
-                                            cumulative += act.reputation;
-                                            // Insert rank-up marker whenever we cross a 10k boundary
-                                            const ranksBefore = Math.floor(prevCumulative / NIGHTWAVE_RANK_COST);
-                                            const ranksAfter  = Math.floor(cumulative / NIGHTWAVE_RANK_COST);
-                                            if (ranksAfter > ranksBefore) {
-                                                for (let r = ranksBefore + 1; r <= ranksAfter; r++) {
-                                                    rows.push(
-                                                        <div key={`rank-${r}`} className="flex items-center gap-2 py-1 my-0.5">
-                                                            <div className="flex-1 h-px bg-amber-800/40" />
-                                                            <span className="shrink-0 text-[9px] font-bold uppercase tracking-wide text-amber-400 px-1.5 py-0.5 rounded border border-amber-700/40 bg-amber-950/30">
-                                                                Rank up → +{NORA_CREDS_PER_PRESTIGE_RANK} Nora's Creds (prestige)
-                                                            </span>
-                                                            <div className="flex-1 h-px bg-amber-800/40" />
-                                                        </div>
-                                                    );
-                                                }
-                                            }
-                                            rows.push(
-                                                <div key={act.id} className="flex items-center gap-2 rounded px-2 py-1.5 hover:bg-[color:var(--wf-hover)] transition-colors">
-                                                    <span className="text-[10px] font-mono text-[color:var(--wf-text-disabled)] w-4 shrink-0">{idx + 1}.</span>
-                                                    <div className="flex-1 min-w-0">
-                                                        <div className="flex flex-wrap items-center gap-1">
-                                                            {act.isElite && <span className="rounded border border-amber-700/50 bg-amber-950/30 px-1 py-px text-[9px] font-bold text-amber-300">ELITE</span>}
-                                                            {act.isDaily && !act.isPermanent && <span className="rounded border border-sky-700/50 bg-sky-950/30 px-1 py-px text-[9px] font-bold text-sky-300">DAILY</span>}
-                                                            {!act.isDaily && !act.isElite && !act.isPermanent && <span className="rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-strong)] px-1 py-px text-[9px] font-bold text-[color:var(--wf-text-muted)]">WEEKLY</span>}
-                                                            <span className="text-xs font-medium text-[color:var(--wf-text)]">{act.title}</span>
-                                                        </div>
-                                                        <div className="text-[10px] text-[color:var(--wf-text-dim)] truncate">{act.desc}</div>
-                                                    </div>
-                                                    <div className="shrink-0 text-right flex flex-col items-end gap-0.5">
-                                                        <span className="text-xs font-bold text-blue-300">{act.reputation.toLocaleString()}</span>
-                                                        <span className="text-[9px] text-[color:var(--wf-text-disabled)] font-mono">{cumulative.toLocaleString()} total</span>
-                                                    </div>
-                                                    <button
-                                                        onClick={() => toggleNightwaveChallengeDone(act.id)}
-                                                        className="shrink-0 text-[9px] text-[color:var(--wf-text-disabled)] hover:text-green-400 transition-colors px-0.5"
-                                                        title="Mark as done"
-                                                    >✓</button>
-                                                </div>
-                                            );
-                                        });
-                                        return rows;
-                                    })()}
-                                </div>
-                            )}
-                        </div>
+                        <NightwaveChallengeOptimizer
+                            challenges={activeChallenges}
+                            doneIds={doneNightwaveChallenges}
+                            onToggleDone={toggleNightwaveChallengeDone}
+                        />
                     ) : (
                         /* ── Normal view ── */
                         <div>
@@ -1802,6 +2348,25 @@ function NightwaveSection({ nightwave }: { nightwave: Nightwave }) {
                                 })}
                             </div>
                         </div>
+                    )}
+
+                    {possiblePool.length > 0 && (
+                        <details className="mt-3 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/35 px-3 py-2">
+                            <summary className="cursor-pointer text-xs font-medium text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]">
+                                Season Act Pool Reference ({possiblePool.length} possible acts — not currently active)
+                            </summary>
+                            <div className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                                {possiblePool.map((act) => (
+                                    <div key={act.id} className="rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)]/60 px-2.5 py-1.5 text-xs">
+                                        <div className="flex items-center justify-between gap-2">
+                                            <span className="font-medium text-[color:var(--wf-text)]">{act.title}</span>
+                                            <span className="shrink-0 font-mono text-[11px] text-[color:var(--wf-text-muted)]">{act.reputation.toLocaleString()} rep</span>
+                                        </div>
+                                        {act.desc && <div className="mt-0.5 text-[11px] text-[color:var(--wf-text-dim)]">{act.desc}</div>}
+                                    </div>
+                                ))}
+                            </div>
+                        </details>
                     )}
                 </div>
             </div>
@@ -2174,127 +2739,159 @@ function ActivitiesTab({ data, opportunityIndex, matchesOnly }: { data: WorldSta
 
 function TradersTab({ data, opportunityIndex, matchesOnly }: { data: WorldStateData; opportunityIndex: WorldStateOpportunityIndex; matchesOnly: boolean }) {
     const now = useWorldStateNow();
-    const [baroSearch, setBaroSearch] = useState("");
+    const [baroSearchByKey, setBaroSearchByKey] = useState<Record<string, string>>({});
+    const [expandedSchedules, setExpandedSchedules] = useState<Record<string, boolean>>({});
     const [varziaSearch, setVarziaSearch] = useState("");
+    const [showAllFlashSales, setShowAllFlashSales] = useState(false);
     const inventory = useTrackerStore((s) => s.state.inventory);
-    const isTraderItemOwned = (itemName: string, uniqueName?: string) => {
-        if (uniqueName) {
-            const counts = inventory.counts ?? {};
-            if (Number(counts[uniqueName] ?? counts[`items:${uniqueName}`] ?? counts[`mods:${uniqueName}`] ?? 0) > 0) {
-                return true;
-            }
-        }
-        return isItemOwned(itemName, inventory);
-    };
-    const baroWindow = getCurrentOrNextVoidTrader(data.voidTraders, now);
-    const baro = baroWindow?.trader ?? data.voidTrader;
-    const baroActive = baroWindow ? baroWindow.active : (baro ? isWorldStateEntryActive(baro, now) : false);
+    const voidTradersList: VoidTrader[] = useMemo(() => {
+        if (data.voidTraders.length > 0) return data.voidTraders;
+        return data.voidTrader ? [data.voidTrader] : [];
+    }, [data.voidTrader, data.voidTraders]);
     const varziaActive = data.vaultTrader ? isWorldStateEntryActive(data.vaultTrader, now) : false;
     const currentFlashSales = data.flashSales.filter((sale) => isWorldStateEntryActive(sale, now));
+    const visibleFlashSales = showAllFlashSales ? currentFlashSales : currentFlashSales.slice(0, 6);
 
     return (
         <div className="space-y-4">
-            {/* Baro Ki'Teer */}
-            <section id="baro">
-                <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/30 overflow-hidden">
-                    <div className={[
-                        "flex items-center justify-between px-4 py-2.5 border-b border-[color:var(--wf-border-subtle)]/60",
-                        baroActive ? "bg-amber-950/20" : "bg-[color:var(--wf-surface-soft)]/40",
-                    ].join(" ")}>
-                        <div>
-                            <div className={["text-xs font-semibold uppercase tracking-wide", baroActive ? "text-amber-300" : "text-[color:var(--wf-text)]"].join(" ")}>
-                                {baroActive ? "● Baro Ki'Teer — Here Now" : "Baro Ki'Teer"}
-                            </div>
-                            {baro && (
-                                <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-0.5">{baro.location}</div>
-                            )}
-                        </div>
-                        {baro && (
-                            <div className="text-[10px] text-[color:var(--wf-text-dim)] text-right">
-                                {baroActive
-                                    ? <>Leaves <Countdown expiry={baro.expiry} now={now} className="font-mono text-[color:var(--wf-text-muted)]" /></>
-                                    : new Date(baro.activation).getTime() > now
-                                        ? <>Arrives <Countdown expiry={baro.activation} now={now} className="font-mono text-[color:var(--wf-text-muted)]" /></>
-                                        : null
-                                }
-                            </div>
-                        )}
-                    </div>
-                    <div className="p-3">
-                        {baroActive && baro?.inventory.length ? (() => {
-                            const allItems = baro.inventory;
-                            const q = baroSearch.trim().toLowerCase();
-                            const matchingItems = matchesOnly ? allItems.filter((item) => opportunityIndex.byBaroItem[baroBadgeKey(item.item)]) : allItems;
-                            const filtered = q ? matchingItems.filter((it) => it.item.toLowerCase().includes(q)) : matchingItems;
-                            const freeItems    = allItems.filter((it) => it.ducats === 0).length;
-                            const totalDucats  = allItems.reduce((s, it) => s + it.ducats, 0);
-                            const totalCredits = allItems.reduce((s, it) => s + it.credits, 0);
-                            return (
-                                <>
-                                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                                        <div className="text-[10px] text-[color:var(--wf-text-dim)] flex items-center gap-2">
-                                            <span>{allItems.length} items</span>
-                                            {freeItems > 0 && (
-                                                <span className="rounded border border-green-600/60 bg-green-900/30 px-1.5 py-px text-[9px] font-bold text-green-300">
-                                                    {freeItems} FREE
-                                                </span>
-                                            )}
-                                        </div>
-                                        <div className="text-[10px] text-[color:var(--wf-text-dim)]">
-                                            <span className="text-amber-400">{totalDucats.toLocaleString()} duc</span>
-                                            <span className="text-[color:var(--wf-text-disabled)] mx-1">+</span>
-                                            <span className="text-yellow-300">{totalCredits.toLocaleString()} cr</span>
-                                            <span className="text-[color:var(--wf-text-disabled)] ml-1">total</span>
-                                        </div>
+            {voidTradersList.length > 0 ? voidTradersList.map((trader, traderIndex) => {
+                const traderKey = `${trader.character || "baro"}:${trader.location}:${trader.activation}:${traderIndex}`;
+                const traderActive = isWorldStateEntryActive(trader, now);
+                const traderSearch = baroSearchByKey[traderKey] ?? "";
+                const scheduleExpanded = !!expandedSchedules[traderKey];
+                const visibleStops = scheduleExpanded ? trader.schedule : trader.schedule.slice(0, 3);
+                const traderName = trader.character || "Baro Ki'Teer";
+                return (
+                    <section key={traderKey} id={traderIndex === 0 ? "baro" : `baro-${traderIndex}`}>
+                        <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/30 overflow-hidden">
+                            <div className={[
+                                "flex items-center justify-between px-4 py-2.5 border-b border-[color:var(--wf-border-subtle)]/60",
+                                traderActive ? "bg-[color:var(--wf-warning-soft)]" : "bg-[color:var(--wf-surface-soft)]/40",
+                            ].join(" ")}>
+                                <div>
+                                    <div className={["text-xs font-semibold uppercase tracking-wide", traderActive ? "text-[color:var(--wf-warning)]" : "text-[color:var(--wf-text)]"].join(" ")}>
+                                        {traderActive ? `● ${traderName} — Here Now` : traderName}
                                     </div>
-                                    <input
-                                        className="mb-2 w-full rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-xs text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus:outline-none focus:border-amber-700/60"
-                                        placeholder="Filter Baro's inventory…"
-                                        value={baroSearch}
-                                        onChange={(e) => setBaroSearch(e.target.value)}
-                                    />
-                                    {filtered.length === 0 ? (
-                                        <div className="text-xs text-[color:var(--wf-text-dim)] py-2">No items match "{baroSearch}".</div>
-                                    ) : (
-                                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5">
-                                            {filtered.map((item, i) => {
-                                                const free = item.ducats === 0;
-                                                return (
-                                                    <div key={i} className={[
-                                                        "rounded-xl border px-3 py-2 flex items-center justify-between gap-2",
-                                                        free
-                                                            ? "border-green-700/50 bg-green-950/20"
-                                                            : "border-amber-800/30 bg-amber-950/10",
-                                                    ].join(" ")}>
-                                                        <div className="min-w-0 truncate">
-                                                            <div className={["text-xs truncate", free ? "text-green-200 font-medium" : "text-[color:var(--wf-text)]"].join(" ")}>{item.item}</div>
-                                                            {isTraderItemOwned(item.item) && (
-                                                                <span className="mt-0.5 inline-block rounded border border-emerald-700/50 bg-emerald-950/20 px-1 py-px text-[9px] font-semibold text-emerald-300">Owned</span>
-                                                            )}
-                                                            <OpportunityBadges badge={opportunityIndex.byBaroItem[baroBadgeKey(item.item)]} />
-                                                        </div>
-                                                        <div className="shrink-0 text-right text-[10px] whitespace-nowrap">
-                                                            {free
-                                                                ? <span className="rounded border border-green-600/60 bg-green-900/40 px-1 py-px text-[9px] font-bold text-green-300 mr-1">FREE</span>
-                                                                : <><span className="text-amber-300">{item.ducats.toLocaleString()} duc</span><span className="text-[color:var(--wf-text-disabled)] mx-0.5">+</span></>
-                                                            }
-                                                            <span className="text-yellow-200">{item.credits.toLocaleString()} cr</span>
-                                                        </div>
-                                                    </div>
-                                                );
-                                            })}
-                                        </div>
+                                    {trader.location && (
+                                        <div className="text-[11px] text-[color:var(--wf-text-dim)] mt-0.5">{trader.location}</div>
                                     )}
-                                </>
-                            );
-                        })() : (
-                            <div className="text-xs text-[color:var(--wf-text-dim)] py-2 text-center">
-                                {baro ? "Baro is away" : "No Baro stock this rotation"}
+                                </div>
+                                <div className="text-[11px] text-[color:var(--wf-text-dim)] text-right">
+                                    {traderActive
+                                        ? <>Leaves <Countdown expiry={trader.expiry} now={now} className="font-mono text-[color:var(--wf-text-muted)]" /></>
+                                        : new Date(trader.activation).getTime() > now
+                                            ? <>Arrives <Countdown expiry={trader.activation} now={now} className="font-mono text-[color:var(--wf-text-muted)]" /></>
+                                            : null
+                                    }
+                                </div>
                             </div>
-                        )}
+                            <div className="p-3 space-y-3">
+                                {traderActive && trader.inventory.length > 0 ? (() => {
+                                    const allItems = trader.inventory;
+                                    const q = traderSearch.trim().toLowerCase();
+                                    const matchingItems = matchesOnly ? allItems.filter((item) => opportunityIndex.byBaroItem[baroBadgeKey(item.item)]) : allItems;
+                                    const filtered = q ? matchingItems.filter((it) => it.item.toLowerCase().includes(q)) : matchingItems;
+                                    const freeItems    = allItems.filter((it) => it.ducats === 0).length;
+                                    const totalDucats  = allItems.reduce((s, it) => s + it.ducats, 0);
+                                    const totalCredits = allItems.reduce((s, it) => s + it.credits, 0);
+                                    return (
+                                        <>
+                                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                                <div className="text-[11px] text-[color:var(--wf-text-dim)] flex items-center gap-2">
+                                                    <span>{allItems.length} items</span>
+                                                    {freeItems > 0 && (
+                                                        <span className="rounded border border-[color:var(--wf-success)]/50 bg-[color:var(--wf-success-soft)] px-1.5 py-px text-[11px] font-bold text-[color:var(--wf-success)]">
+                                                            {freeItems} FREE
+                                                        </span>
+                                                    )}
+                                                </div>
+                                                <div className="text-[11px] text-[color:var(--wf-text-dim)]">
+                                                    <span className="text-[color:var(--wf-warning)]">{totalDucats.toLocaleString()} duc</span>
+                                                    <span className="text-[color:var(--wf-text-disabled)] mx-1">+</span>
+                                                    <span className="text-[color:var(--wf-accent-gold)]">{totalCredits.toLocaleString()} cr</span>
+                                                    <span className="text-[color:var(--wf-text-disabled)] ml-1">total</span>
+                                                </div>
+                                            </div>
+                                            <input
+                                                className="w-full rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-xs text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                                placeholder={`Filter ${traderName}'s inventory…`}
+                                                value={traderSearch}
+                                                onChange={(e) => setBaroSearchByKey((prev) => ({ ...prev, [traderKey]: e.target.value }))}
+                                            />
+                                            {filtered.length === 0 ? (
+                                                <div className="text-xs text-[color:var(--wf-text-dim)] py-2">No items match "{traderSearch}".</div>
+                                            ) : (
+                                                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5">
+                                                    {filtered.map((item, i) => {
+                                                        const free = item.ducats === 0;
+                                                        return (
+                                                            <div key={i} className={[
+                                                                "rounded-xl border px-3 py-2 flex items-center justify-between gap-2",
+                                                                free
+                                                                    ? "border-[color:var(--wf-success)]/50 bg-[color:var(--wf-success-soft)]"
+                                                                    : "border-[color:var(--wf-warning)]/30 bg-[color:var(--wf-warning-soft)]/40",
+                                                            ].join(" ")}>
+                                                                <div className="min-w-0 truncate">
+                                                                    <div className={["text-xs truncate", free ? "text-[color:var(--wf-success)] font-medium" : "text-[color:var(--wf-text)]"].join(" ")}>{item.item}</div>
+                                                                    {isOfferOwned(item.item, inventory) && (
+                                                                        <span className="mt-0.5 inline-block rounded border border-[color:var(--wf-success)]/50 bg-[color:var(--wf-success-soft)] px-1 py-px text-[11px] font-semibold text-[color:var(--wf-success)]">Owned</span>
+                                                                    )}
+                                                                    <OpportunityBadges badge={opportunityIndex.byBaroItem[baroBadgeKey(item.item)]} />
+                                                                </div>
+                                                                <div className="shrink-0 text-right text-[11px] whitespace-nowrap">
+                                                                    {free
+                                                                        ? <span className="rounded border border-[color:var(--wf-success)]/60 bg-[color:var(--wf-success-soft)] px-1 py-px text-[11px] font-bold text-[color:var(--wf-success)] mr-1">FREE</span>
+                                                                        : <><span className="text-[color:var(--wf-warning)]">{item.ducats.toLocaleString()} duc</span><span className="text-[color:var(--wf-text-disabled)] mx-0.5">+</span></>
+                                                                    }
+                                                                    <span className="text-[color:var(--wf-accent-gold)]">{item.credits.toLocaleString()} cr</span>
+                                                                </div>
+                                                            </div>
+                                                        );
+                                                    })}
+                                                </div>
+                                            )}
+                                        </>
+                                    );
+                                })() : (
+                                    <div className="text-xs text-[color:var(--wf-text-dim)] py-2 text-center">
+                                        {traderActive ? "No inventory listed for this visit." : `${traderName} is away`}
+                                    </div>
+                                )}
+
+                                {trader.schedule.length > 0 && (
+                                    <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-3 py-2 space-y-1">
+                                        <div className="text-[11px] font-semibold text-[color:var(--wf-text-strong)]">
+                                            Upcoming Schedule ({trader.schedule.length} {trader.schedule.length === 1 ? "stop" : "stops"})
+                                        </div>
+                                        {visibleStops.map((stop, stopIndex) => (
+                                            <div key={`${stop.expiry}:${stop.item}:${stopIndex}`} className="flex items-center justify-between gap-2 text-[11px] text-[color:var(--wf-text-dim)]">
+                                                <span className="truncate text-[color:var(--wf-text)]">{stop.item || "Scheduled visit"}</span>
+                                                <Countdown expiry={stop.expiry} now={now} className="shrink-0 font-mono text-[color:var(--wf-text-muted)]" />
+                                            </div>
+                                        ))}
+                                        {trader.schedule.length > 3 && (
+                                            <button
+                                                type="button"
+                                                aria-expanded={scheduleExpanded}
+                                                onClick={() => setExpandedSchedules((prev) => ({ ...prev, [traderKey]: !prev[traderKey] }))}
+                                                className="mt-1 inline-flex min-h-11 items-center rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 py-1 text-[11px] font-medium text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)] sm:min-h-7"
+                                            >
+                                                {scheduleExpanded ? "Show fewer" : `Show all ${trader.schedule.length} stops`}
+                                            </button>
+                                        )}
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    </section>
+                );
+            }) : (
+                <section id="baro">
+                    <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/30 px-4 py-3 text-xs text-[color:var(--wf-text-dim)] text-center">
+                        No Baro stock this rotation
                     </div>
-                </div>
-            </section>
+                </section>
+            )}
 
             {/* Varzia (Primed Resurgence) */}
             {data.vaultTrader && (
@@ -2378,7 +2975,7 @@ function TradersTab({ data, opportunityIndex, matchesOnly }: { data: WorldStateD
                                                         >
                                                             <div className="min-w-0 truncate">
                                                                 <div className="text-xs truncate text-[color:var(--wf-text)]">{item.item}</div>
-                                                                {isTraderItemOwned(item.item, item.uniqueName) && (
+                                                                {isOfferOwned(item.item, inventory, item.uniqueName) && (
                                                                     <span className="mt-0.5 inline-block rounded border border-emerald-700/50 bg-emerald-950/20 px-1 py-px text-[9px] font-semibold text-emerald-300">Owned</span>
                                                                 )}
                                                                 <OpportunityBadges badge={opportunityIndex.byBaroItem[baroBadgeKey(item.item)]} />
@@ -2417,7 +3014,7 @@ function TradersTab({ data, opportunityIndex, matchesOnly }: { data: WorldStateD
                 </section>
             )}
 
-            {!baro && !data.vaultTrader && (
+            {voidTradersList.length === 0 && !data.vaultTrader && (
                 <div className="py-4 text-center text-sm text-[color:var(--wf-text-dim)]">No trader data available.</div>
             )}
 
@@ -2425,37 +3022,190 @@ function TradersTab({ data, opportunityIndex, matchesOnly }: { data: WorldStateD
 
             {currentFlashSales.length > 0 && (
                 <section>
-                    <div className="text-xs font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wider mb-2">Current Store Offers ({currentFlashSales.length})</div>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-                        {currentFlashSales.slice(0, 6).map((sale, index) => (
-                            <div key={String(sale.id ?? index)} className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-3 py-2">
-                                <div className="text-xs font-medium text-[color:var(--wf-text)]">{String(sale.item ?? "Store offer")}</div>
-                                <div className="mt-1 text-[10px] text-[color:var(--wf-text-dim)]">Limited availability · platform pricing may vary</div>
-                                {typeof sale.expiry === "string" && <div className="mt-1 text-[10px] text-[color:var(--wf-text-dim)]">Ends in <Countdown expiry={sale.expiry} now={now} className="font-mono text-[color:var(--wf-text-muted)]" /></div>}
-                            </div>
-                        ))}
+                    <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                        <div className="text-xs font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wider">
+                            Current Store Offers ({currentFlashSales.length})
+                        </div>
+                        {currentFlashSales.length > 6 && (
+                            <button
+                                type="button"
+                                aria-expanded={showAllFlashSales}
+                                onClick={() => setShowAllFlashSales((v) => !v)}
+                                className="inline-flex min-h-11 items-center rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 py-1 text-[11px] font-medium text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)] sm:min-h-7"
+                            >
+                                {showAllFlashSales ? "Show fewer" : `Show all ${currentFlashSales.length} offers`}
+                            </button>
+                        )}
                     </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                        {visibleFlashSales.map((sale, index) => {
+                            const itemLabel = String(sale.item ?? "Store offer");
+                            const uniqueName = typeof sale.uniqueName === "string" ? sale.uniqueName : undefined;
+                            const premiumOverride = typeof sale.premiumOverride === "number" && sale.premiumOverride > 0 ? sale.premiumOverride : null;
+                            const regularOverride = typeof sale.regularOverride === "number" && sale.regularOverride > 0 ? sale.regularOverride : null;
+                            const discount = typeof sale.discount === "number" && sale.discount > 0 ? sale.discount : null;
+                            const isFeatured = sale.isFeatured === true;
+                            const isPopular = sale.isPopular === true;
+                            const resolved = resolveCatalogEntry(itemLabel, uniqueName);
+                            const owned = resolved ? isOfferOwned(itemLabel, inventory, uniqueName, resolved.catalogId) : false;
+                            return (
+                                <div key={String(sale.id ?? index)} className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-3 py-2.5 flex flex-col justify-between gap-1.5">
+                                    <div>
+                                        <div className="flex flex-wrap items-center gap-1.5">
+                                            {resolved ? (
+                                                <a
+                                                    href={buildSearchDetailHash(resolved.ref)}
+                                                    className="text-xs font-medium text-[color:var(--wf-accent-text)] underline underline-offset-2 hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                                >
+                                                    {itemLabel}
+                                                </a>
+                                            ) : (
+                                                <div className="text-xs font-medium text-[color:var(--wf-text)]">{itemLabel}</div>
+                                            )}
+                                            {owned && (
+                                                <span className="rounded border border-[color:var(--wf-success)]/50 bg-[color:var(--wf-success-soft)] px-1.5 py-px text-[11px] font-semibold text-[color:var(--wf-success)]">
+                                                    Owned
+                                                </span>
+                                            )}
+                                            {discount !== null && (
+                                                <span className="rounded border border-[color:var(--wf-success)]/50 bg-[color:var(--wf-success-soft)] px-1.5 py-px text-[11px] font-semibold text-[color:var(--wf-success)]">
+                                                    -{discount}%
+                                                </span>
+                                            )}
+                                            {isFeatured && (
+                                                <span className="rounded border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-1.5 py-px text-[11px] font-medium text-[color:var(--wf-accent-text)]">
+                                                    Featured
+                                                </span>
+                                            )}
+                                            {isPopular && (
+                                                <span className="rounded border border-[color:var(--wf-warning)]/50 bg-[color:var(--wf-warning-soft)] px-1.5 py-px text-[11px] font-medium text-[color:var(--wf-warning)]">
+                                                    Popular
+                                                </span>
+                                            )}
+                                        </div>
+                                        <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px]">
+                                            {premiumOverride !== null && (
+                                                <span className="font-mono font-semibold text-[color:var(--wf-warning)]">
+                                                    {premiumOverride.toLocaleString()} Platinum
+                                                </span>
+                                            )}
+                                            {regularOverride !== null && (
+                                                <span className="font-mono text-[color:var(--wf-text)]">
+                                                    {regularOverride.toLocaleString()} Credits
+                                                </span>
+                                            )}
+                                            {premiumOverride === null && regularOverride === null && (
+                                                <span className="text-[color:var(--wf-text-dim)]">
+                                                    Limited availability · platform pricing may vary
+                                                </span>
+                                            )}
+                                        </div>
+                                    </div>
+                                    {typeof sale.expiry === "string" && sale.expiry && (
+                                        <div className="text-[11px] text-[color:var(--wf-text-dim)]">
+                                            Ends in <Countdown expiry={sale.expiry} now={now} className="font-mono text-[color:var(--wf-text-muted)]" />
+                                        </div>
+                                    )}
+                                </div>
+                            );
+                        })}
+                    </div>
+                    {currentFlashSales.length > 6 && (
+                        <div className="mt-2">
+                            <button
+                                type="button"
+                                aria-expanded={showAllFlashSales}
+                                onClick={() => setShowAllFlashSales((v) => !v)}
+                                className="inline-flex min-h-11 items-center rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-1.5 text-xs font-medium text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)] sm:min-h-8"
+                            >
+                                {showAllFlashSales ? "Show fewer" : `Show all ${currentFlashSales.length} offers`}
+                            </button>
+                        </div>
+                    )}
                 </section>
             )}
         </div>
     );
 }
 
-// ── Main page ─────────────────────────────────────────────────────────────────
+function DescendiaUnavailablePanel({ onRefresh, isRefreshing }: { onRefresh: () => void; isRefreshing: boolean }) {
+    return (
+        <WorkspacePanel className="p-5 space-y-3">
+            <div className="text-base font-semibold text-[color:var(--wf-text-strong)]">The Descendia</div>
+            <p className="text-xs leading-relaxed text-[color:var(--wf-text-muted)]">
+                No active Descendia rotation is currently available in this World State snapshot. Rotations reset every Monday at 00:00 UTC or may be hidden when upstream feed data is temporarily unavailable.
+            </p>
+            <div>
+                <WorkspaceAction onClick={onRefresh} disabled={isRefreshing} className="min-h-11 text-xs sm:min-h-9">
+                    {isRefreshing ? "Refreshing…" : "Refresh World State"}
+                </WorkspaceAction>
+            </div>
+        </WorkspacePanel>
+    );
+}
 
 export default function WorldState() {
     const now = useWorldStateNow();
     const snapshot = useWorldStateSnapshot();
     const { data, fetchedAt, isLoading, isRefreshing, error } = snapshot;
     const [pendingTarget] = useState(consumePendingWorldStateTarget);
-    const [activeTab, setActiveTab] = useState<Tab>(() => pendingTarget?.tab ?? "overview");
+    const [initialHashParams] = useState(() => parseWorldStateHashParams(window.location.hash));
+    const [activeTab, setActiveTab] = useState<Tab>(() => initialHashParams.tab ?? pendingTarget?.tab ?? "overview");
+    const [descendiaInitialFloor, setDescendiaInitialFloor] = useState<number | null>(() => initialHashParams.floor);
     const [matchesOnly, setMatchesOnly] = useState(false);
+
+    useEffect(() => {
+        const syncFromHash = () => {
+            if (parseSearchDetailHash(window.location.hash)) return;
+            const parsed = parseWorldStateHashParams(window.location.hash);
+            if (parsed.tab) setActiveTab(parsed.tab);
+            if (parsed.floor !== null) setDescendiaInitialFloor(parsed.floor);
+        };
+        window.addEventListener("hashchange", syncFromHash);
+        window.addEventListener("popstate", syncFromHash);
+        return () => {
+            window.removeEventListener("hashchange", syncFromHash);
+            window.removeEventListener("popstate", syncFromHash);
+        };
+    }, []);
+
     useEffect(() => {
         if (!pendingTarget?.anchor) return;
         window.setTimeout(() => {
             document.getElementById(pendingTarget.anchor!)?.scrollIntoView({ behavior: "smooth", block: "center" });
         }, 0);
     }, [pendingTarget]);
+
+    const selectTab = useCallback((nextTab: Tab, floor?: number | null) => {
+        setActiveTab(nextTab);
+        const nextFloor = nextTab === "descendia" && typeof floor === "number" && Number.isInteger(floor) && floor >= 1 && floor <= 21
+            ? floor
+            : null;
+        if (nextTab === "descendia") {
+            setDescendiaInitialFloor(nextFloor);
+        }
+        const nextHash = nextTab === "descendia"
+            ? buildRouteHash("world_state", { tab: "descendia", floor: nextFloor != null ? String(nextFloor) : null })
+            : nextTab === "overview"
+                ? buildRouteHash("world_state")
+                : buildRouteHash("world_state", { tab: nextTab });
+        if (window.location.hash !== nextHash) {
+            window.history.replaceState(
+                window.history.state,
+                "",
+                `${window.location.pathname}${window.location.search}${nextHash}`,
+            );
+        }
+    }, []);
+
+    const handleOpenFullDescendia = useCallback((floorIndex?: number) => {
+        if (typeof floorIndex === "number" && Number.isInteger(floorIndex) && floorIndex >= 1 && floorIndex <= 21) {
+            selectTab("descendia", floorIndex);
+            return;
+        }
+        selectTab("descendia", null);
+    }, [selectTab]);
+
     const completedPrereqs = useTrackerStore((state) => state.state.prereqs?.completed ?? EMPTY_BOOL_RECORD);
     const starChartCompletedNodes = useTrackerStore((state) => state.state.missions?.nodeCompleted ?? EMPTY_BOOL_RECORD);
     const goals = useTrackerStore((state) => state.state.goals ?? EMPTY_GOAL_LIST);
@@ -2474,13 +3224,15 @@ export default function WorldState() {
     const loadState = !data ? (isLoading ? "loading" : "error") : "ok";
     const refresh = () => { void fetchWorldState(true).catch(() => {}); };
 
+    const isBelowLg = useBelowLgViewport();
     const activeFissures = data?.fissures.filter((f) => isWorldStateEntryActive(f, now) && !f.isHard).length ?? 0;
     const activeSteelFissures = data?.fissures.filter((f) => isWorldStateEntryActive(f, now) && f.isHard).length ?? 0;
     const activeActivities = useVisibleWorldActivitySummary(data, now).total;
-    const baroWindow = data ? getCurrentOrNextVoidTrader(data.voidTraders, now) : null;
-    const baro = baroWindow?.trader ?? data?.voidTrader ?? null;
-    const baroActive = baroWindow ? baroWindow.active : Boolean(baro && isWorldStateEntryActive(baro, now));
-    const traderInventory = baro && baroActive ? baro.inventory.length : 0;
+    const activeTraders = data
+        ? (data.voidTraders.length > 0 ? data.voidTraders : (data.voidTrader ? [data.voidTrader] : [])).filter((trader) => isWorldStateEntryActive(trader, now))
+        : [];
+    const traderInventory = activeTraders.reduce((sum, trader) => sum + trader.inventory.length, 0);
+    const descendiaRotation = useMemo(() => (data ? resolveDescendiaRotation(data, now) : null), [data, now]);
 
     return (
         <div className="mx-auto flex w-full max-w-[1760px] min-w-0 flex-col gap-4 pb-4">
@@ -2575,80 +3327,127 @@ export default function WorldState() {
 
             {/* Content */}
             {data && (
-                <>
-                    {/* Mobile cycle strip: the pulse stays reachable without a wide layout. */}
-                    <div className="lg:hidden min-w-0">
-                        <WorldStatePulseRail compact>
-                            <div className="flex min-w-max gap-2">
-                                {[
-                                    data.cetusCycle && { name: "Cetus", cycle: data.cetusCycle, nextLabel: data.cetusCycle.state === "day" ? "Night" : "Day" },
-                                    data.vallisCycle && { name: "Vallis", cycle: data.vallisCycle, nextLabel: data.vallisCycle.state === "warm" ? "Cold" : "Warm" },
-                                    data.cambionCycle && { name: "Drift", cycle: data.cambionCycle, nextLabel: data.cambionCycle.state === "fass" ? "Vome" : "Fass" },
-                                    data.zarimanCycle && { name: "Zariman", cycle: data.zarimanCycle, nextLabel: "Next" },
-                                    data.duviriCycle && { name: "Duviri", cycle: { state: data.duviriCycle.state, expiry: data.duviriCycle.expiry, timeLeft: "" }, nextLabel: "Next" },
-                                    data.earthCycle && { name: "Earth", cycle: data.earthCycle, nextLabel: data.earthCycle.state === "day" ? "Night" : "Day" },
-                                ].filter(Boolean).map((cycle) => {
-                                    const item = cycle as { name: string; cycle: WsCycle; nextLabel: string };
-                                    return <CycleCard key={item.name} {...item} now={now} />;
-                                })}
-                            </div>
+                isBelowLg ? (
+                    <>
+                        {/* Mobile cycle strip: the pulse stays reachable without a wide layout. */}
+                        <div className="min-w-0">
+                            <WorldStatePulseRail compact>
+                                <div className="flex min-w-max gap-2">
+                                    {[
+                                        data.cetusCycle && { name: "Cetus", cycle: data.cetusCycle, nextLabel: data.cetusCycle.state === "day" ? "Night" : "Day" },
+                                        data.vallisCycle && { name: "Vallis", cycle: data.vallisCycle, nextLabel: data.vallisCycle.state === "warm" ? "Cold" : "Warm" },
+                                        data.cambionCycle && { name: "Drift", cycle: data.cambionCycle, nextLabel: data.cambionCycle.state === "fass" ? "Vome" : "Fass" },
+                                        data.zarimanCycle && { name: "Zariman", cycle: data.zarimanCycle, nextLabel: "Next" },
+                                        data.duviriCycle && { name: "Duviri", cycle: { state: data.duviriCycle.state, expiry: data.duviriCycle.expiry, timeLeft: "" }, nextLabel: "Next" },
+                                        data.earthCycle && { name: "Earth", cycle: data.earthCycle, nextLabel: data.earthCycle.state === "day" ? "Night" : "Day" },
+                                    ].filter(Boolean).map((cycle) => {
+                                        const item = cycle as { name: string; cycle: WsCycle; nextLabel: string };
+                                        return <CycleCard key={item.name} {...item} now={now} />;
+                                    })}
+                                </div>
+                            </WorldStatePulseRail>
+                        </div>
+
+                        <div className="min-w-0 space-y-3">
+                            <WorkspaceSegmented className="flex w-full flex-wrap gap-1">
+                                {([
+                                    ["overview", "Pulse"],
+                                    ["fissures", "Fissures"],
+                                    ["activities", "Activities"],
+                                    ["traders", "Traders"],
+                                    ["descendia", "Descendia"],
+                                ] as Array<[Tab, string]>).map(([key, label]) => (
+                                    <WorkspaceSegmentedButton
+                                        key={key}
+                                        className="min-h-11 flex-1 basis-[calc(33.333%-4px)] sm:basis-0 px-2 text-center text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                        active={(activeTab === key) || (key === "overview" && activeTab === "missions")}
+                                        onClick={() => selectTab(key)}
+                                    >
+                                        {label}
+                                    </WorkspaceSegmentedButton>
+                                ))}
+                            </WorkspaceSegmented>
+                            {matchCount > 0 && activeTab !== "descendia" && activeTab !== "overview" && activeTab !== "missions" && (
+                                <div className="flex justify-end">
+                                    <WorkspacePillButton className="min-h-11" label={`Matches my goals (${matchCount})`} active={matchesOnly} onClick={() => setMatchesOnly((value) => !value)} />
+                                </div>
+                            )}
+                            {activeTab === "overview" || activeTab === "missions" ? (
+                                <WorldStatePulseRail>
+                                    <PulseRailContent
+                                        data={data}
+                                        descendiaRotation={descendiaRotation}
+                                        onOpenFullDescendia={handleOpenFullDescendia}
+                                    />
+                                </WorldStatePulseRail>
+                            ) : null}
+                            {activeTab === "fissures" && <WorldStateFissuresPanel><FissuresTab fissures={data.fissures} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} /></WorldStateFissuresPanel>}
+                            {activeTab === "activities" && <WorldStateActivitiesPanel><ActivitiesTab data={data} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} /></WorldStateActivitiesPanel>}
+                            {activeTab === "traders" && <WorldStateTradersPanel><TradersTab data={data} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} /></WorldStateTradersPanel>}
+                            {activeTab === "descendia" && (
+                                descendiaRotation ? (
+                                    <WorldStateDescendiaSection
+                                        rotation={descendiaRotation}
+                                        now={now}
+                                        fetchedAt={fetchedAt}
+                                        initialFloor={descendiaInitialFloor}
+                                    />
+                                ) : (
+                                    <DescendiaUnavailablePanel onRefresh={refresh} isRefreshing={isLoading || isRefreshing} />
+                                )
+                            )}
+                        </div>
+                    </>
+                ) : (
+                    <div className="grid lg:grid-cols-[380px_minmax(0,1fr)] xl:grid-cols-[400px_minmax(0,1fr)] items-start gap-4">
+                        <WorldStatePulseRail>
+                            <PulseRailContent
+                                data={data}
+                                descendiaRotation={descendiaRotation}
+                                onOpenFullDescendia={handleOpenFullDescendia}
+                            />
                         </WorldStatePulseRail>
-                    </div>
-
-                    {/* Mobile: Pulse / Fissures / Activities / Traders */}
-                    <div className="lg:hidden min-w-0 space-y-3">
-                        <WorkspaceSegmented className="grid w-full grid-cols-4 gap-1">
-                            {([
-                                ["overview", "Pulse"],
-                                ["fissures", "Fissures"],
-                                ["activities", "Activities"],
-                                ["traders", "Traders"],
-                            ] as Array<[Tab, string]>).map(([key, label]) => (
-                                <WorkspaceSegmentedButton
-                                    key={key}
-                                    className="min-h-10 px-1 text-center text-xs"
-                                    active={(activeTab === key) || (key === "overview" && activeTab === "missions")}
-                                    onClick={() => setActiveTab(key)}
-                                >
-                                    {label}
-                                </WorkspaceSegmentedButton>
-                            ))}
-                        </WorkspaceSegmented>
-                        {matchCount > 0 && (
-                            <div className="flex justify-end">
-                                <WorkspacePillButton className="min-h-10" label={`Matches my goals (${matchCount})`} active={matchesOnly} onClick={() => setMatchesOnly((value) => !value)} />
-                            </div>
-                        )}
-                        {activeTab === "overview" || activeTab === "missions" ? <WorldStatePulseRail><PulseRailContent data={data} /></WorldStatePulseRail> : null}
-                        {activeTab === "fissures" && <WorldStateFissuresPanel><FissuresTab fissures={data.fissures} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} /></WorldStateFissuresPanel>}
-                        {activeTab === "activities" && <WorldStateActivitiesPanel><ActivitiesTab data={data} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} /></WorldStateActivitiesPanel>}
-                        {activeTab === "traders" && <WorldStateTradersPanel><TradersTab data={data} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} /></WorldStateTradersPanel>}
-                    </div>
-
-                    {/* Desktop: sticky pulse rail + active operations pane. */}
-                    <div className="hidden lg:grid lg:grid-cols-[380px_minmax(0,1fr)] xl:grid-cols-[400px_minmax(0,1fr)] lg:items-start lg:gap-4">
-                        <WorldStatePulseRail><PulseRailContent data={data} /></WorldStatePulseRail>
-                        <main className="min-w-0 space-y-3" aria-label="Active operations">
+                        <section className="min-w-0 space-y-3" aria-label="Active operations">
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                                <WorkspaceSegmented>
+                                <WorkspaceSegmented className="flex-wrap">
                                     {([
                                         ["fissures", "Fissures & Storms"],
                                         ["activities", "Events, Invasions & Nightwave"],
                                         ["traders", "Traders & Bounties"],
+                                        ["descendia", "Descendia"],
                                     ] as Array<[Tab, string]>).map(([key, label]) => (
-                                        <WorkspaceSegmentedButton key={key} active={(activeTab === key) || ((activeTab === "overview" || activeTab === "missions") && key === "fissures")} onClick={() => setActiveTab(key)}>
+                                        <WorkspaceSegmentedButton
+                                            key={key}
+                                            className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                            active={(activeTab === key) || ((activeTab === "overview" || activeTab === "missions") && key === "fissures")}
+                                            onClick={() => selectTab(key)}
+                                        >
                                             {label}
                                         </WorkspaceSegmentedButton>
                                     ))}
                                 </WorkspaceSegmented>
-                                {matchCount > 0 && <WorkspacePillButton label={`Matches my goals (${matchCount})`} active={matchesOnly} onClick={() => setMatchesOnly((value) => !value)} />}
+                                {matchCount > 0 && activeTab !== "descendia" && (
+                                    <WorkspacePillButton label={`Matches my goals (${matchCount})`} active={matchesOnly} onClick={() => setMatchesOnly((value) => !value)} />
+                                )}
                             </div>
                             {activeTab === "activities" && <WorldStateActivitiesPanel><ActivitiesTab data={data} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} /></WorldStateActivitiesPanel>}
                             {activeTab === "traders" && <WorldStateTradersPanel><TradersTab data={data} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} /></WorldStateTradersPanel>}
+                            {activeTab === "descendia" && (
+                                descendiaRotation ? (
+                                    <WorldStateDescendiaSection
+                                        rotation={descendiaRotation}
+                                        now={now}
+                                        fetchedAt={fetchedAt}
+                                        initialFloor={descendiaInitialFloor}
+                                    />
+                                ) : (
+                                    <DescendiaUnavailablePanel onRefresh={refresh} isRefreshing={isLoading || isRefreshing} />
+                                )
+                            )}
                             {(activeTab === "fissures" || activeTab === "overview" || activeTab === "missions") && <WorldStateFissuresPanel><FissuresTab fissures={data.fissures} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} /></WorldStateFissuresPanel>}
-                        </main>
+                        </section>
                     </div>
-                </>
+                )
             )}
         </div>
     );

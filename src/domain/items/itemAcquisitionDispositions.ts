@@ -24,6 +24,7 @@ type DispositionsSnapshot = {
 };
 
 let dispositionsPromise: Promise<Record<string, ItemAcquisitionDisposition>> | null = null;
+let loadedDispositionsById: Record<string, ItemAcquisitionDisposition> | null = null;
 
 async function fetchDispositionsJson(): Promise<Record<string, ItemAcquisitionDisposition>> {
     const baseUrl = import.meta.env.BASE_URL.endsWith("/")
@@ -57,12 +58,29 @@ async function fetchDispositionsJson(): Promise<Record<string, ItemAcquisitionDi
 
 export function loadItemAcquisitionDispositions(): Promise<Record<string, ItemAcquisitionDisposition>> {
     if (!dispositionsPromise) {
-        dispositionsPromise = fetchDispositionsJson().catch((error: unknown) => {
-            dispositionsPromise = null;
-            throw error;
-        });
+        dispositionsPromise = fetchDispositionsJson()
+            .then((byId) => {
+                loadedDispositionsById = byId;
+                return byId;
+            })
+            .catch((error: unknown) => {
+                dispositionsPromise = null;
+                throw error;
+            });
     }
     return dispositionsPromise;
+}
+
+export function getLoadedItemAcquisitionDisposition(catalogId: string): ItemAcquisitionDisposition | null {
+    if (!loadedDispositionsById) return null;
+    const canonical = getCanonicalCatalogId(catalogId);
+    const alt = alternatePrefixCatalogId(canonical);
+    const altRequested = alternatePrefixCatalogId(catalogId);
+    return loadedDispositionsById[canonical]
+        ?? loadedDispositionsById[catalogId]
+        ?? (alt ? loadedDispositionsById[alt] : undefined)
+        ?? (altRequested ? loadedDispositionsById[altRequested] : undefined)
+        ?? null;
 }
 
 export async function getItemAcquisitionDisposition(catalogId: string): Promise<ItemAcquisitionDisposition | null> {

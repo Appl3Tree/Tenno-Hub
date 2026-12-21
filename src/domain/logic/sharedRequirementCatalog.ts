@@ -18,6 +18,7 @@ import { FULL_CATALOG, type CatalogId } from "../catalog/loadFullCatalog";
 import { getPrimeAvailabilityStatus } from "../catalog/vaultedItems";
 import { PRODUCTION_CRAFTING_RECIPES } from "../items/productionFarmingRecipes";
 import { isInternalFarmingRecord, isInherentFarmingRecord, isMissionLaunchDescriptor, isRetiredTowerKey } from "../items/internalFarmingRecord";
+import { getLoadedItemAcquisitionDisposition } from "../items/itemAcquisitionDispositions";
 import { evaluateFarmingRouteAccess, isClaimedOneTimeQuestReward } from "./sourcePrerequisiteAccess";
 import { canShowFarmingCatalogItem, canShowFarmingSource } from "./farmingPlannerAccess";
 import type { FarmingAccessibilityMode } from "../../lib/farmingPlannerPreferences";
@@ -523,6 +524,34 @@ export function createCatalogSourceAccessEvaluator(args: {
                         summary = { state: "vaulted", missing: [], reason: "Vaulted Prime item." };
                     } else if (primeStatus === "prime_resurgence") {
                         summary = { state: "limited", missing: [], reason: "Available during Prime Resurgence rotation." };
+                    } else {
+                        const loadedDisp = getLoadedItemAcquisitionDisposition(canonical);
+                        if (loadedDisp) {
+                            const stateMap: Record<string, CatalogSourceAccessState> = {
+                                vaulted: "vaulted",
+                                retired: "retired",
+                                "event-or-promo": "limited",
+                                "market-cosmetic": "market",
+                                "achievement-title": "blocked",
+                                "recent-update": "available",
+                            };
+                            const mappedState = stateMap[loadedDisp.status];
+                            if (mappedState) {
+                                summary = { state: mappedState, missing: [], reason: loadedDisp.reason };
+                            }
+                        } else if (/Anniversary|Login\s*Music|Dex\s|Conquera|TennoCon|Twitch|Prime\s*Gaming/i.test(`${record.displayName} ${canonical}`)) {
+                            summary = {
+                                state: "limited",
+                                missing: [],
+                                reason: "Anniversary, promotional, or limited-time event reward.",
+                            };
+                        } else if (/\/Types\/Items\/Titles\//i.test(canonical)) {
+                            summary = {
+                                state: "blocked",
+                                missing: [],
+                                reason: "Unlocked by completing its associated account challenge or milestone.",
+                            };
+                        }
                     }
                 }
             }
@@ -625,8 +654,100 @@ function buildSharedRequirementInput(args: SharedCatalogPlanArgs): SharedRequire
     };
 }
 
+const SHARED_PLAN_LRU_MAX = 8;
+const sharedPlanCache = new Map<string, SharedRequirementPlan>();
+
+function stableRecordSignature(
+    record: Record<string, unknown> | undefined,
+    skipZero = false,
+): string {
+    if (!record) return "";
+    const keys = Object.keys(record);
+    if (keys.length === 0) return "";
+    keys.sort();
+    let out = "";
+    for (let i = 0; i < keys.length; i += 1) {
+        const k = keys[i]!;
+        const v = record[k];
+        if (v === undefined || (skipZero && v === 0)) continue;
+        out += `${k}:${typeof v === "object" ? JSON.stringify(v) : String(v)};`;
+    }
+    return out;
+}
+
+function computeSharedPlanCacheKey(args: SharedCatalogPlanArgs): string {
+    const goalsKey = args.goals
+        .map((g) => `${g.id}|${g.type}|${g.catalogId}|${g.qty}|${g.isActive ? 1 : 0}|${g.priority ?? ""}`)
+        .join(",");
+    const countsKey = stableRecordSignature(args.inventory.counts, true);
+    const creditsKey = String(args.inventory.credits ?? 0);
+    const arcaneKey = stableRecordSignature(args.inventory.arcaneRanks);
+    const prereqKey = stableRecordSignature(args.completedPrereqs);
+    const explicitPrereqKey =
+        args.explicitCompletedPrereqs && args.explicitCompletedPrereqs !== args.completedPrereqs
+            ? stableRecordSignature(args.explicitCompletedPrereqs)
+            : "=";
+    const craftsKey = args.pendingCrafts?.length ? JSON.stringify(args.pendingCrafts) : "";
+    const prefsKey = stableRecordSignature(args.planPreferenceByItem);
+    const vaultKey = args.vaultTrader
+        ? `${args.vaultTrader.activation ?? ""}|${args.vaultTrader.expiry ?? ""}|${args.vaultTrader.inventory?.length ?? 0}`
+        : "";
+    const synKey = args.syndicates ? stableRecordSignature(args.syndicates as Record<string, unknown>) : "";
+    return [
+        goalsKey,
+        countsKey,
+        creditsKey,
+        arcaneKey,
+        prereqKey,
+        explicitPrereqKey,
+        craftsKey,
+        prefsKey,
+        args.accessibilityMode ?? "",
+        args.spoilerProtection !== false ? "1" : "0",
+        String(args.maxDepth ?? ""),
+        String(args.maxWork ?? ""),
+        vaultKey,
+        synKey,
+    ].join("#");
+}
+
 export function buildCatalogSharedRequirementPlan(args: SharedCatalogPlanArgs): SharedRequirementPlan {
-    return buildSharedRequirementPlan(buildSharedRequirementInput(args));
+    const hasActiveGoal = args.goals.some((g) => g.isActive);
+    if (!hasActiveGoal && (!args.pendingCrafts || args.pendingCrafts.length === 0)) {
+        const cacheKey = `empty#${args.goals.map((g) => `${g.id}:${g.catalogId}:${g.qty}`).join(",")}`;
+        const hit = sharedPlanCache.get(cacheKey);
+        if (hit) return hit;
+        const emptyPlan = buildSharedRequirementPlan({
+            goals: args.goals.map((goal) => ({
+                id: goal.id,
+                itemId: getCanonicalCatalogId(goal.catalogId),
+                quantity: goal.qty,
+                isActive: false,
+                ...(typeof goal.priority === "number" ? { priority: goal.priority } : {}),
+            })),
+            items: {},
+            recipesByOutput: {},
+            inventory: { counts: {}, credits: args.inventory.credits },
+        });
+        sharedPlanCache.set(cacheKey, emptyPlan);
+        return emptyPlan;
+    }
+
+    const key = computeSharedPlanCacheKey(args);
+    const cached = sharedPlanCache.get(key);
+    if (cached) {
+        sharedPlanCache.delete(key);
+        sharedPlanCache.set(key, cached);
+        return cached;
+    }
+
+    const computed = buildSharedRequirementPlan(buildSharedRequirementInput(args));
+    if (sharedPlanCache.size >= SHARED_PLAN_LRU_MAX) {
+        const oldestKey = sharedPlanCache.keys().next().value;
+        if (oldestKey !== undefined) sharedPlanCache.delete(oldestKey);
+    }
+    sharedPlanCache.set(key, computed);
+    return computed;
 }
 
 export function getWfcdRequirementRecipes(): Readonly<Record<string, readonly RequirementRecipe[]>> {

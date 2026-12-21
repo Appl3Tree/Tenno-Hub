@@ -1,28 +1,82 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 const IMAGE_CACHE_NAME = "tenno-hub-catalog-img-v1";
+const MAX_OBJECT_URL_CACHE_ENTRIES = 600;
 const resolvedObjectUrls = new Map<string, string>();
 const failedUrls = new Set<string>();
 const inflightFetches = new Map<string, Promise<string | null>>();
 
+function getCachedObjectUrl(url: string): string | undefined {
+    const cached = resolvedObjectUrls.get(url);
+    if (cached === undefined) return undefined;
+    resolvedObjectUrls.delete(url);
+    resolvedObjectUrls.set(url, cached);
+    return cached;
+}
+
+function setCachedObjectUrl(url: string, objectUrl: string): void {
+    const existing = resolvedObjectUrls.get(url);
+    if (existing !== undefined) {
+        resolvedObjectUrls.delete(url);
+        if (existing !== objectUrl && existing.startsWith("blob:")) {
+            URL.revokeObjectURL(existing);
+        }
+    }
+    resolvedObjectUrls.set(url, objectUrl);
+    while (resolvedObjectUrls.size > MAX_OBJECT_URL_CACHE_ENTRIES) {
+        const oldestKey = resolvedObjectUrls.keys().next().value;
+        if (oldestKey === undefined) break;
+        const evictedUrl = resolvedObjectUrls.get(oldestKey);
+        resolvedObjectUrls.delete(oldestKey);
+        if (evictedUrl && evictedUrl.startsWith("blob:")) {
+            URL.revokeObjectURL(evictedUrl);
+        }
+    }
+}
+
+function normalizeHttpsCandidateUrl(raw: string): string | null {
+    const upgraded = raw.trim().replace(/^http:\/\//i, "https://");
+    if (!upgraded) return null;
+    try {
+        const parsed = new URL(upgraded);
+        if (parsed.protocol !== "https:" || parsed.username || parsed.password) return null;
+        return parsed.toString();
+    } catch {
+        return null;
+    }
+}
+
 function buildCatalogImageCandidates(imageName?: string | null, wikiaThumbnail?: string | null): string[] {
     const out: string[] = [];
+    const seen = new Set<string>();
+    const pushUnique = (candidate: string | null) => {
+        if (!candidate || seen.has(candidate)) return;
+        seen.add(candidate);
+        out.push(candidate);
+    };
+
     const trimmedName = typeof imageName === "string" ? imageName.trim() : "";
     if (trimmedName) {
-        const encoded = encodeURIComponent(trimmedName);
-        out.push(`https://raw.githubusercontent.com/WFCD/warframe-items/master/data/img/${encoded}`);
-        out.push(`https://cdn.warframestat.us/img/${encoded}`);
+        if (/^https?:\/\//i.test(trimmedName)) {
+            pushUnique(normalizeHttpsCandidateUrl(trimmedName));
+        } else if (!trimmedName.startsWith("/") && !trimmedName.includes("..") && !trimmedName.includes("://")) {
+            const encoded = encodeURIComponent(trimmedName);
+            pushUnique(`https://cdn.warframestat.us/img/${encoded}`);
+            pushUnique(`https://raw.githubusercontent.com/WFCD/warframe-items/master/data/img/${encoded}`);
+        }
     }
+
     const trimmedWikia = typeof wikiaThumbnail === "string" ? wikiaThumbnail.trim() : "";
     if (trimmedWikia) {
-        out.push(trimmedWikia);
+        pushUnique(normalizeHttpsCandidateUrl(trimmedWikia));
     }
+
     return out;
 }
 
 async function resolveCachedImageUrl(url: string): Promise<string | null> {
     if (failedUrls.has(url)) return null;
-    const cached = resolvedObjectUrls.get(url);
+    const cached = getCachedObjectUrl(url);
     if (cached) return cached;
 
     const existing = inflightFetches.get(url);
@@ -47,7 +101,7 @@ async function resolveCachedImageUrl(url: string): Promise<string | null> {
                     const blob = await response.blob();
                     if (blob.size > 0) {
                         const objectUrl = URL.createObjectURL(blob);
-                        resolvedObjectUrls.set(url, objectUrl);
+                        setCachedObjectUrl(url, objectUrl);
                         return objectUrl;
                     }
                 }
@@ -73,15 +127,16 @@ const SIZE_CLASSES: Record<CatalogThumbSize, string> = {
     lg: "h-12 w-12 rounded-xl",
 };
 
-/**
- * Ultra-lightweight catalog thumbnail:
- * - Lazy-activates via IntersectionObserver so offscreen rows make 0 network requests
- * - Prefers fast Cloudflare CDN (cdn.warframestat.us/img/) over slow Fandom/Wikia hotlinks
- * - Persists fetched thumbnails in the Browser Cache API + in-memory map for <1ms repeat loads
- * - Zero layout shift with subtle monogram fallback if no image is available
- */
+const SIZE_PX: Record<CatalogThumbSize, number> = {
+    xs: 24,
+    sm: 28,
+    md: 36,
+    lg: 48,
+};
+
 export function CatalogThumb({
     name,
+    alt,
     imageName,
     wikiaThumbnail,
     size = "sm",
@@ -89,6 +144,7 @@ export function CatalogThumb({
     className = "",
 }: {
     name: string;
+    alt?: string;
     imageName?: string | null;
     wikiaThumbnail?: string | null;
     size?: CatalogThumbSize;
@@ -141,7 +197,11 @@ export function CatalogThumb({
     }, [inView, candidates.length]);
 
     useEffect(() => {
-        if (!inView || !activeUrl || memCachedSrc) return;
+        if (!inView || !activeUrl) return;
+        if (memCachedSrc) {
+            getCachedObjectUrl(activeUrl);
+            return;
+        }
         let cancelled = false;
         void resolveCachedImageUrl(activeUrl).then((src) => {
             if (cancelled) return;
@@ -159,13 +219,18 @@ export function CatalogThumb({
     }, [inView, activeUrl, memCachedSrc, candidateKey, effectiveIndex, candidates.length]);
 
     const initials = name.trim().slice(0, 2).toUpperCase() || "•";
+    const normalizedAlt = typeof alt === "string" ? alt.trim() : "";
+    const isDecorative = normalizedAlt.length === 0;
+    const dimensionPx = SIZE_PX[size];
 
     return (
         <span
             ref={holderRef}
-            aria-hidden="true"
+            aria-hidden={isDecorative ? "true" : undefined}
+            role={!isDecorative && !resolvedSrc ? "img" : undefined}
+            aria-label={!isDecorative && !resolvedSrc ? normalizedAlt : undefined}
             className={[
-                "relative inline-flex shrink-0 items-center justify-center overflow-hidden border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] select-none",
+                "relative inline-flex aspect-square shrink-0 items-center justify-center overflow-hidden border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] select-none",
                 SIZE_CLASSES[size],
                 className,
             ].join(" ")}
@@ -173,7 +238,9 @@ export function CatalogThumb({
             {resolvedSrc ? (
                 <img
                     src={resolvedSrc}
-                    alt=""
+                    alt={isDecorative ? "" : normalizedAlt}
+                    width={dimensionPx}
+                    height={dimensionPx}
                     loading="lazy"
                     decoding="async"
                     fetchPriority="low"
@@ -184,7 +251,16 @@ export function CatalogThumb({
                         loaded: true,
                     }))}
                     onError={() => {
-                        if (activeUrl) failedUrls.add(activeUrl);
+                        if (activeUrl) {
+                            const currentCached = resolvedObjectUrls.get(activeUrl);
+                            if (resolvedSrc === activeUrl || currentCached === resolvedSrc) {
+                                if (currentCached && currentCached.startsWith("blob:")) {
+                                    URL.revokeObjectURL(currentCached);
+                                }
+                                resolvedObjectUrls.delete(activeUrl);
+                                failedUrls.add(activeUrl);
+                            }
+                        }
                         if (effectiveIndex + 1 < candidates.length) {
                             setState({ key: candidateKey, index: effectiveIndex + 1, asyncSrc: null, loaded: false });
                         } else {
@@ -199,7 +275,10 @@ export function CatalogThumb({
                 />
             ) : null}
             {!effectiveLoaded ? (
-                <span className="pointer-events-none absolute inset-0 flex items-center justify-center text-[9px] font-semibold tracking-tight text-[color:var(--wf-text-dim)]">
+                <span
+                    aria-hidden={!isDecorative ? "true" : undefined}
+                    className="pointer-events-none absolute inset-0 flex items-center justify-center text-[11px] leading-none font-semibold tracking-tight text-[color:var(--wf-text-dim)]"
+                >
                     {initials}
                 </span>
             ) : null}

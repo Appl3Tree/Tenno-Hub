@@ -41,8 +41,26 @@ function formatRelativeTime(iso: string): string {
     return `${d} day${d === 1 ? "" : "s"} ago`;
 }
 
+const MAX_IMPORT_FILE_BYTES = 25 * 1024 * 1024;
+
 function errorMessage(error: unknown, fallback: string): string {
     return error instanceof Error ? error.message : fallback;
+}
+
+function validateGoogleDriveUrl(raw: string | null | undefined): string | null {
+    if (typeof raw !== "string" || !raw.trim()) return null;
+    try {
+        const parsed = new URL(raw);
+        if (
+            parsed.protocol !== "https:" ||
+            (parsed.hostname !== "drive.google.com" && parsed.hostname !== "docs.google.com")
+        ) {
+            return null;
+        }
+        return parsed.toString();
+    } catch {
+        return null;
+    }
 }
 // ── Google Drive section ──────────────────────────────────────────────────────
 
@@ -54,7 +72,7 @@ function GoogleDriveSection({ exportJson }: { exportJson: () => string }) {
     const [driveStatus, setDriveStatus] = useState<{ msg: string; ok: boolean } | null>(null);
     const [busy, setBusy]               = useState(false);
     const [lastSync, setLastSync]       = useState<string | null>(getLastSyncTime);
-    const [lastSyncLink, setLastSyncLink] = useState<string | null>(getLastSyncLink);
+    const [lastSyncLink, setLastSyncLink] = useState<string | null>(() => validateGoogleDriveUrl(getLastSyncLink()));
     const [driveConfirm, setDriveConfirm] = useState<"restore" | "disconnect" | null>(null);
     // True when the user previously connected but the in-memory token has expired
     // (happens on every page reload — GIS token model is ephemeral by design).
@@ -88,7 +106,7 @@ function GoogleDriveSection({ exportJson }: { exportJson: () => string }) {
             const json = exportJson();
             const result = await saveToGoogleDrive(json);
             setLastSync(result.modifiedTime);
-            setLastSyncLink(result.webViewLink ?? null);
+            setLastSyncLink(validateGoogleDriveUrl(result.webViewLink));
             setDriveStatus({ msg: `Saved to Google Drive as ${getDriveBackupFileName()}.`, ok: true });
         } catch (error: unknown) {
             setDriveStatus({ msg: errorMessage(error, "Save failed."), ok: false });
@@ -242,16 +260,19 @@ function GoogleDriveSection({ exportJson }: { exportJson: () => string }) {
                                         <span className="ml-1 text-[color:var(--wf-text-dim)]">({new Date(lastSync).toLocaleString()})</span>
                                     </span>
                                 )}
-                                {lastSyncLink && (
-                                    <a
-                                        href={lastSyncLink}
-                                        target="_blank"
-                                        rel="noreferrer"
-                                        className="text-[color:var(--wf-accent-text)] underline underline-offset-2 hover:opacity-80"
-                                    >
-                                        Open in Drive
-                                    </a>
-                                )}
+                                {(() => {
+                                    const safeSyncLink = validateGoogleDriveUrl(lastSyncLink);
+                                    return safeSyncLink ? (
+                                        <a
+                                            href={safeSyncLink}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="text-[color:var(--wf-accent-text)] underline underline-offset-2 hover:opacity-80"
+                                        >
+                                            Open in Drive
+                                        </a>
+                                    ) : null;
+                                })()}
                                 <button
                                     type="button"
                                     className="text-[color:var(--wf-text-dim)] transition-colors hover:text-[color:var(--wf-danger)]"
@@ -408,6 +429,11 @@ export default function ExportImport() {
                             if (!file) return;
                             const mode = fileModeRef.current;
                             fileModeRef.current = "merge";
+                            if (file.size > MAX_IMPORT_FILE_BYTES) {
+                                setStatus({ msg: "Backup file exceeds the 25 MiB size limit.", ok: false });
+                                e.target.value = "";
+                                return;
+                            }
                             handleImportFile(await file.text(), mode);
                             e.target.value = "";
                         }}

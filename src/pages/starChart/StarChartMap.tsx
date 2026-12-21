@@ -19,6 +19,8 @@ import { deriveStarChartNodeLockState } from "../../domain/catalog/starChart/sta
 import { getExportRegionJunctionMeta, PLANET_ENTRY_NODE_IDS } from "../../domain/catalog/starChart/exportRegions";
 import { deriveCompletedMap } from "../../domain/logic/syndicatePrereqs";
 import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
+import { resolveCatalogMedia, useCatalogMediaReady } from "../../domain/catalog/useCatalogItemMedia";
+import { CatalogThumb } from "../../components/media/CatalogThumb";
 import { useTrackerStore } from "../../store/store";
 import { getDropSourcesForStarChartNode } from "../../domain/catalog/starChart/nodeDropSourceMap";
 import { getAcquisitionByCatalogId } from "../../catalog/items/itemAcquisition";
@@ -55,7 +57,7 @@ import {
 } from "./starChartMapData";
 import type { ItemRow } from "./starChartUtils";
 import { dedupeItemsByName, itemNameKey } from "./starChartUtils";
-import type { DropMeta, DropMetaLookup } from "./dropMetaLookup";
+import { buildDropMetaLookup, type DropMeta, type DropMetaLookup } from "./dropMetaLookup";
 import type {
     ViewBox,
     NodeGroupKind,
@@ -82,6 +84,134 @@ type RotationItem = {
 
 function normItemKey(s: string): string {
     return String(s ?? "").toLowerCase().replace(/\s+/g, " ").trim();
+}
+
+const BARE_COMPONENT_DISPLAY_NAME_RE =
+    /^(?:(?:left|right|upper|lower|main)\s+)?(?:blueprint|barrel|blade|handle|hilt|receiver|stock|gauntlet|chassis|neuroptics|systems|limb|string|grip|link|pouch|stars|disc|ornament|head|motor|heatsink|carapace|cerebrum|harness|wings|fuselage|engines|engine|avionics|cortex|pod|weapon\s+pod|buckle|band|collar|boot|guard|rivet|casing|core|shell|frame|tube|chamber|trigger|slide|bolt|plate|fin|claw|chain|blade\s+guard)(?:\s+blueprint)?$/i;
+
+function resolveObtainableItemDisplayName(catalogId: string | null | undefined, fallbackName: string): string {
+    const trimmedFallback = String(fallbackName ?? "").trim();
+    if (!catalogId || catalogId.startsWith("region_resource:")) return trimmedFallback;
+
+    const record = FULL_CATALOG.recordsById[catalogId as CatalogId];
+    const catalogDisplay = record?.displayName?.trim() ?? "";
+
+    const isBare = (value: string) => BARE_COMPONENT_DISPLAY_NAME_RE.test(value.trim());
+
+    if (catalogDisplay && !isBare(catalogDisplay)) {
+        if (!trimmedFallback || isBare(trimmedFallback)) {
+            return catalogDisplay;
+        }
+        const strippedFallback = stripQtyPrefix(trimmedFallback);
+        if (
+            strippedFallback === trimmedFallback
+            && catalogDisplay.length > trimmedFallback.length
+            && catalogDisplay.toLowerCase().endsWith(trimmedFallback.toLowerCase())
+            && !/^(?:lith|meso|neo|axi|requiem)\s+[a-z0-9]+$/i.test(trimmedFallback)
+        ) {
+            return catalogDisplay;
+        }
+    }
+
+    const candidate = catalogDisplay || trimmedFallback;
+    if (isBare(candidate) && catalogId.endsWith("Blueprint")) {
+        const resultCatalogId = catalogId.slice(0, -"Blueprint".length) as CatalogId;
+        const resultDisplay = FULL_CATALOG.recordsById[resultCatalogId]?.displayName?.trim() ?? "";
+        if (resultDisplay && !isBare(resultDisplay)) {
+            return /\bblueprint$/i.test(resultDisplay) ? resultDisplay : `${resultDisplay} Blueprint`;
+        }
+    }
+
+    return trimmedFallback || catalogDisplay;
+}
+
+function disambiguateItemRows(items: readonly ItemRow[]): ItemRow[] {
+    return items.map((it) => {
+        const resolved = resolveObtainableItemDisplayName(it.catalogId, it.name);
+        return resolved === it.name ? it : { ...it, name: resolved };
+    });
+}
+
+type DisplayCurrencyReward = {
+    key: string;
+    reward: CurrencyReward;
+    slotCount: number;
+    combinedChanceValue: number | null;
+};
+
+const ROTATION_SORT_ORDER: Record<string, number> = { A: 0, B: 1, C: 2 };
+const INDEX_RISK_SORT_ORDER: Record<string, number> = { Low: 0, Medium: 1, High: 2 };
+
+function combineAndSortCurrencyRewards(rewards: readonly CurrencyReward[]): DisplayCurrencyReward[] {
+    const groups = new Map<string, DisplayCurrencyReward>();
+
+    for (const reward of rewards) {
+        const totalUnits = reward.bundleCount * reward.unitsPerBundle;
+        const displayCurrency = currencyRewardDisplayName(reward);
+        const rotation = reward.indexWager ? "" : (reward.context.rotation ?? "");
+        const canCombineSlots =
+            !reward.indexWager
+            && reward.chance.kind !== "unknown"
+            && reward.chance.semantics === "table-slot";
+        const triggerKey = reward.chance.kind === "conditional"
+            ? (reward.chance.trigger.kind === "known"
+                ? `known:${reward.chance.trigger.value}:${reward.chance.trigger.semantics}`
+                : `unknown:${reward.chance.trigger.reason}`)
+            : "";
+
+        const groupKey = canCombineSlots
+            ? [
+                reward.sourceId,
+                reward.context.tableId ?? "",
+                reward.context.gameMode ?? "",
+                reward.context.stageLabel ?? "",
+                rotation,
+                reward.context.isEvent ? "1" : "0",
+                reward.currencyId,
+                displayCurrency,
+                String(totalUnits),
+                reward.chance.kind,
+                triggerKey,
+            ].join("|")
+            : reward.id;
+
+        const chanceVal = reward.chance.kind === "unknown" ? null : reward.chance.value;
+        const existing = groups.get(groupKey);
+        if (!existing) {
+            groups.set(groupKey, {
+                key: groupKey,
+                reward,
+                slotCount: 1,
+                combinedChanceValue: chanceVal,
+            });
+        } else {
+            existing.slotCount += 1;
+            if (existing.combinedChanceValue !== null && chanceVal !== null) {
+                existing.combinedChanceValue = Math.min(1, existing.combinedChanceValue + chanceVal);
+            }
+        }
+    }
+
+    return Array.from(groups.values()).sort((a, b) => {
+        const riskA = a.reward.indexWager ? (INDEX_RISK_SORT_ORDER[a.reward.indexWager.risk] ?? 3) : -1;
+        const riskB = b.reward.indexWager ? (INDEX_RISK_SORT_ORDER[b.reward.indexWager.risk] ?? 3) : -1;
+        if (riskA !== riskB) return riskA - riskB;
+
+        const rotA = a.reward.context.rotation ? (ROTATION_SORT_ORDER[a.reward.context.rotation.toUpperCase()] ?? 3) : 4;
+        const rotB = b.reward.context.rotation ? (ROTATION_SORT_ORDER[b.reward.context.rotation.toUpperCase()] ?? 3) : 4;
+        if (rotA !== rotB) return rotA - rotB;
+
+        const chanceA = a.combinedChanceValue ?? -1;
+        const chanceB = b.combinedChanceValue ?? -1;
+        if (Math.abs(chanceB - chanceA) > 1e-9) return chanceB - chanceA;
+
+        const unitsA = a.reward.bundleCount * a.reward.unitsPerBundle;
+        const unitsB = b.reward.bundleCount * b.reward.unitsPerBundle;
+        if (unitsB !== unitsA) return unitsB - unitsA;
+
+        return currencyRewardDisplayName(a.reward).localeCompare(currencyRewardDisplayName(b.reward))
+            || a.key.localeCompare(b.key);
+    });
 }
 
 function findCatalogIdForRewardName(name: string, catalogNameMap: Map<string, string>): CatalogId | null {
@@ -322,11 +452,18 @@ export default function StarChartMap(props: {
         steelPathMode,
         setSteelPathMode,
         setMainMapMode,
-        dropMetaLookup = {},
+        dropMetaLookup: dropMetaLookupProp,
         hideAlternateMaps = false,
         tauVisuals = false,
         planetFilter = isInMainMap,
     } = props;
+
+    const dropMetaLookup = useMemo<DropMetaLookup>(
+        () => dropMetaLookupProp ?? buildDropMetaLookup(),
+        [dropMetaLookupProp],
+    );
+
+    useCatalogMediaReady(showDropsPanel);
 
     // 6.5: Build prereq label index for junction inspector
     const prereqLabelIndex = useMemo(() => {
@@ -1297,7 +1434,7 @@ export default function StarChartMap(props: {
     }, [zoomedPlanetLayers, canInteractPlanetNodes, reveal, selectedPlanetId, unfocusedOpacity, boundsTick, vb, svgSize]);
 
     const nodeLabelScreens = useMemo(() => {
-        if (!canInteractPlanetNodes || tauVisuals || !svgSize) return [];
+        if (!canInteractPlanetNodes || !svgSize) return [];
         void boundsTick;
 
         const out: Array<{
@@ -1321,6 +1458,7 @@ export default function StarChartMap(props: {
             : zoomedPlanetLayers;
 
         for (const zl of visibleLayers) {
+            if (zl.planet.id === "region:tau_natahgasa" || zl.planet.selectable === false) continue;
             const nodeScreens: Array<{
                 nd: NodeLayout;
                 px: { x: number; y: number };
@@ -1504,7 +1642,7 @@ export default function StarChartMap(props: {
         }
 
         return out;
-    }, [zoomedPlanetLayers, zoomedPlanetLabelScreens, canInteractPlanetNodes, isFocusMode, selectedPlanetId, boundsTick, vb, svgSize, tauVisuals, nodeDotR]);
+    }, [zoomedPlanetLayers, zoomedPlanetLabelScreens, canInteractPlanetNodes, isFocusMode, selectedPlanetId, boundsTick, vb, svgSize, nodeDotR]);
 
     // Region resources are merged into Drops (base tab) for the selected planet.
     const regionResources = useMemo(() => {
@@ -1546,20 +1684,43 @@ export default function StarChartMap(props: {
         return keys;
     }, [tabsForPanel, dropMetaLookup, selectedGroupBaseNodeId]);
 
+    const regionResourceRows = useMemo<ItemRow[]>(() => (
+        regionResources.map((r) => ({
+            catalogId: `region_resource:${String(selectedPlanetId)}:${r.name}`,
+            name: r.name,
+        }))
+    ), [regionResources, selectedPlanetId]);
+
+    const mergedAllItems = useMemo<ItemRow[]>(() => {
+        const combined: ItemRow[] = [...regionResourceRows];
+        for (const tab of tabsForPanel) {
+            combined.push(...disambiguateItemRows(tab.items));
+        }
+        return dedupeItemsByName(combined);
+    }, [regionResourceRows, tabsForPanel]);
+
+    const mergedItemsByTabKind = useMemo(() => {
+        const map = new Map<NodeGroupKind, ItemRow[]>();
+        for (const tab of tabsForPanel) {
+            if (tab.kind === "all") {
+                map.set(tab.kind, mergedAllItems);
+                continue;
+            }
+            if (tab.kind === "base") {
+                const merged = dedupeItemsByName([...regionResourceRows, ...disambiguateItemRows(tab.items)])
+                    .filter((item) => !missionRewardNameKeys.has(itemNameKey(item.name)));
+                map.set(tab.kind, merged);
+                continue;
+            }
+            map.set(tab.kind, dedupeItemsByName(disambiguateItemRows(tab.items)));
+        }
+        return map;
+    }, [tabsForPanel, mergedAllItems, regionResourceRows, missionRewardNameKeys]);
+
     const mergedActiveItems = useMemo(() => {
         if (!activeTab) return [];
-        if (activeTab.kind !== "base" && activeTab.kind !== "all") return activeTab.items;
-
-        const rrRows: ItemRow[] = regionResources.map((r) => ({
-            catalogId: `region_resource:${String(selectedPlanetId)}:${r.name}`,
-            name: r.name
-        }));
-
-        const merged = dedupeItemsByName([...rrRows, ...activeTab.items]);
-        return activeTab.kind === "base"
-            ? merged.filter((item) => !missionRewardNameKeys.has(itemNameKey(item.name)))
-            : merged;
-    }, [activeTab, regionResources, selectedPlanetId, missionRewardNameKeys]);
+        return mergedItemsByTabKind.get(activeTab.kind) ?? dedupeItemsByName(disambiguateItemRows(activeTab.items));
+    }, [activeTab, mergedItemsByTabKind]);
 
     const filteredActiveItems = useMemo(() => {
         const q = itemFilter.trim().toLowerCase();
@@ -1623,88 +1784,159 @@ export default function StarChartMap(props: {
         });
     }, [activeTab, wantedGoalsBySource]);
 
-    /** Catalog name → catalogId for ownership lookup when rendering from drop table */
     const catalogNameMap = useMemo(() => {
         const m = new Map<string, string>();
-        for (const it of mergedActiveItems) {
+        for (const it of mergedAllItems) {
             m.set(it.name.toLowerCase().trim(), it.catalogId);
         }
         return m;
-    }, [mergedActiveItems]);
+    }, [mergedAllItems]);
 
-    /**
-     * Items built directly from the missionRewards drop table for tabs that have
-     * rotation sources.  Bypasses the catalog index so we show the authoritative
-     * names with quantities (e.g. "400 Endo", "2X Orokin Cell") and include items
-     * like Endo / Cyclone Kraken that have no catalog entry.
-     */
-    const currencySourceIds = useMemo(() => {
-        if (!activeTab || !["all", "base", "mission_rewards", "caches"].includes(activeTab.kind)) return [];
-        const nodeId = activeTab.kind === "caches" ? activeTab.nodeId : steelPathMode ? tabsForPanel.find(tab => tab.kind === "extra")?.nodeId ?? null : activeTab.nodeId;
-        const ids = [currencySourceForStarChartNode(nodeId)];
-        if (activeTab.kind === "all" && !steelPathMode)
-            ids.push(currencySourceForStarChartNode(tabsForPanel.find(tab => tab.kind === "caches")?.nodeId ?? null));
-        return [...new Set(ids.filter((id): id is string => !!id))];
-    }, [activeTab, steelPathMode, tabsForPanel]);
-    const currencySourceKey = JSON.stringify(currencySourceIds);
-    const [currencyState, setCurrencyState] = useState<{ sourceKey: string; rewards: CurrencyReward[]; error?: boolean } | null>(null);
+    const currencySourceIdsByTab = useMemo(() => {
+        const map = new Map<NodeGroupKind, string[]>();
+        const extraNodeId = tabsForPanel.find((tab) => tab.kind === "extra")?.nodeId ?? null;
+        const cachesNodeId = tabsForPanel.find((tab) => tab.kind === "caches")?.nodeId ?? null;
+        for (const tab of tabsForPanel) {
+            if (!["all", "base", "mission_rewards", "caches"].includes(tab.kind)) {
+                map.set(tab.kind, []);
+                continue;
+            }
+            const nodeId = tab.kind === "caches"
+                ? tab.nodeId
+                : steelPathMode
+                    ? extraNodeId
+                    : tab.nodeId;
+            const ids = [currencySourceForStarChartNode(nodeId)];
+            if (tab.kind === "all" && !steelPathMode) {
+                ids.push(currencySourceForStarChartNode(cachesNodeId));
+            }
+            map.set(tab.kind, [...new Set(ids.filter((id): id is string => Boolean(id)))]);
+        }
+        return map;
+    }, [tabsForPanel, steelPathMode]);
+
+    const allCurrencySourceIds = useMemo(() => {
+        const ids = new Set<string>();
+        for (const list of currencySourceIdsByTab.values()) {
+            for (const id of list) ids.add(id);
+        }
+        return Array.from(ids).sort();
+    }, [currencySourceIdsByTab]);
+
+    const currencySourceKey = JSON.stringify(allCurrencySourceIds);
+    const [currencyState, setCurrencyState] = useState<{
+        sourceKey: string;
+        rewardsBySource: Record<string, CurrencyReward[]>;
+        error?: boolean;
+    } | null>(null);
+
     useEffect(() => {
         const sourceIds: string[] = JSON.parse(currencySourceKey);
         if (!sourceIds.length) return;
         let cancelled = false;
-        Promise.all(sourceIds.map(getCurrencyRewardsForSource)).then(rewards => {
-            if (!cancelled) setCurrencyState({ sourceKey: currencySourceKey, rewards: rewards.flat() });
-        }).catch(() => {
-            if (!cancelled) setCurrencyState({ sourceKey: currencySourceKey, rewards: [], error: true });
-        });
+        Promise.all(sourceIds.map(async (sid) => [sid, await getCurrencyRewardsForSource(sid)] as const))
+            .then((entries) => {
+                if (!cancelled) {
+                    setCurrencyState({
+                        sourceKey: currencySourceKey,
+                        rewardsBySource: Object.fromEntries(entries),
+                    });
+                }
+            })
+            .catch(() => {
+                if (!cancelled) {
+                    setCurrencyState({
+                        sourceKey: currencySourceKey,
+                        rewardsBySource: {},
+                        error: true,
+                    });
+                }
+            });
         return () => { cancelled = true; };
     }, [currencySourceKey]);
-    const currencyRewards = useMemo(() => currencyState?.sourceKey === currencySourceKey ? currencyState.rewards : [], [currencyState, currencySourceKey]);
-    const indexWagers = currencyRewards.some(reward => !!reward.indexWager);
-    const currencyLabels = useMemo(() => new Set(currencyRewards.map(reward =>
-        JSON.stringify([reward.sourceLabel.toLowerCase(), reward.indexWager ? "" : reward.context.rotation ?? ""]))), [currencyRewards]);
 
-    const rotationItems = useMemo((): RotationItem[] => {
-        if (!activeTab) return [];
-        const rotSources = activeTab.dropSources.filter((s) => /\/rotation[abc]$/.test(s));
-        if (rotSources.length === 0) return [];
-
-        const items: RotationItem[] = [];
-        for (const sid of rotSources) {
-            const entries = dropMetaLookup[sid];
-            if (!entries) continue;
-            for (const [normKey, meta] of Object.entries(entries)) {
-                // Skip no-Blueprint alias entries (they share displayName with the full name entry)
-                const normDisplay = normItemKey(meta.displayName);
-                if (normDisplay !== normKey) continue;
-
-                if (indexWagers && /^Return:/i.test(meta.displayName)) continue;
-                if (currencyLabels.has(JSON.stringify([meta.displayName.toLowerCase(), meta.rotation ?? ""]))
-                    || currencyLabels.has(JSON.stringify([meta.displayName.toLowerCase(), ""]))) continue;
-                const baseName = stripQtyPrefix(meta.displayName);
-                const catalogId = findCatalogIdForRewardName(baseName, catalogNameMap);
-                items.push({
-                    key: `${sid}:${normKey}`,
-                    displayName: meta.displayName,
-                    baseName,
-                    catalogId,
-                    meta,
-                });
-            }
+    const currencyRewardsByTab = useMemo(() => {
+        const map = new Map<NodeGroupKind, CurrencyReward[]>();
+        const rewardsBySource = currencyState?.sourceKey === currencySourceKey ? currencyState.rewardsBySource : {};
+        for (const [kind, sourceIds] of currencySourceIdsByTab.entries()) {
+            map.set(kind, sourceIds.flatMap((sid) => rewardsBySource[sid] ?? []));
         }
-        // Sort: rotation A → B → C, then by chance desc within each rotation.
-        items.sort((a, b) => {
-            const ro: Record<string, number> = { A: 0, B: 1, C: 2 };
-            const rd = (ro[a.meta.rotation] ?? 3) - (ro[b.meta.rotation] ?? 3);
-            if (rd !== 0) return rd;
-            return b.meta.chance - a.meta.chance;
-        });
-        return items;
-    }, [activeTab, dropMetaLookup, catalogNameMap, currencyLabels, indexWagers]);
+        return map;
+    }, [currencyState, currencySourceKey, currencySourceIdsByTab]);
 
-    const visibleCurrencyRewards = currencyRewards.filter(reward =>
-        (reward.indexWager ? !rotationFilter : !rotationFilter || reward.context.rotation === rotationFilter)
-        && (!itemFilter.trim() || reward.sourceLabel.toLowerCase().includes(itemFilter.trim().toLowerCase())));
+    const currencyRewards = useMemo(
+        () => (activeTab ? (currencyRewardsByTab.get(activeTab.kind) ?? []) : []),
+        [activeTab, currencyRewardsByTab],
+    );
+
+    const rotationItemsByTab = useMemo(() => {
+        const map = new Map<NodeGroupKind, RotationItem[]>();
+
+        for (const tab of tabsForPanel) {
+            const rotSources = tab.dropSources.filter((s) => /\/rotation[abc]$/.test(s));
+            if (rotSources.length === 0) {
+                map.set(tab.kind, []);
+                continue;
+            }
+
+            const tabCurrencyRewards = currencyRewardsByTab.get(tab.kind) ?? [];
+            const tabIndexWagers = tabCurrencyRewards.some((reward) => Boolean(reward.indexWager));
+            const tabCurrencyLabels = new Set(tabCurrencyRewards.map((reward) =>
+                JSON.stringify([reward.sourceLabel.toLowerCase(), reward.indexWager ? "" : (reward.context.rotation ?? "")]),
+            ));
+
+            const items: RotationItem[] = [];
+            for (const sid of rotSources) {
+                const entries = dropMetaLookup[sid];
+                if (!entries) continue;
+                for (const [normKey, meta] of Object.entries(entries)) {
+                    const normDisplay = normItemKey(meta.displayName);
+                    if (normDisplay !== normKey) continue;
+
+                    if (tabIndexWagers && /^Return:/i.test(meta.displayName)) continue;
+                    if (
+                        tabCurrencyLabels.has(JSON.stringify([meta.displayName.toLowerCase(), meta.rotation ?? ""]))
+                        || tabCurrencyLabels.has(JSON.stringify([meta.displayName.toLowerCase(), ""]))
+                    ) continue;
+
+                    const baseName = stripQtyPrefix(meta.displayName);
+                    const catalogId = findCatalogIdForRewardName(baseName, catalogNameMap);
+                    const displayName = resolveObtainableItemDisplayName(catalogId, meta.displayName);
+                    items.push({
+                        key: `${sid}:${normKey}`,
+                        displayName,
+                        baseName,
+                        catalogId,
+                        meta,
+                    });
+                }
+            }
+
+            items.sort((a, b) => {
+                const rd = (ROTATION_SORT_ORDER[a.meta.rotation] ?? 3) - (ROTATION_SORT_ORDER[b.meta.rotation] ?? 3);
+                if (rd !== 0) return rd;
+                return b.meta.chance - a.meta.chance || a.displayName.localeCompare(b.displayName);
+            });
+            map.set(tab.kind, items);
+        }
+
+        return map;
+    }, [tabsForPanel, dropMetaLookup, catalogNameMap, currencyRewardsByTab]);
+
+    const rotationItems = useMemo(
+        () => (activeTab ? (rotationItemsByTab.get(activeTab.kind) ?? []) : []),
+        [activeTab, rotationItemsByTab],
+    );
+
+    const visibleCurrencyRewards = useMemo(() => {
+        const q = itemFilter.trim().toLowerCase();
+        const filtered = currencyRewards.filter((reward) =>
+            (reward.indexWager ? !rotationFilter : !rotationFilter || reward.context.rotation === rotationFilter)
+            && (!q || reward.sourceLabel.toLowerCase().includes(q) || currencyRewardDisplayName(reward).toLowerCase().includes(q)),
+        );
+        return combineAndSortCurrencyRewards(filtered);
+    }, [currencyRewards, rotationFilter, itemFilter]);
+
     const filteredRotationItems = useMemo(() => {
         const q = itemFilter.trim().toLowerCase();
         let items = rotationFilter ? rotationItems.filter((it) => it.meta.rotation === rotationFilter) : rotationItems;
@@ -1718,45 +1950,22 @@ export default function StarChartMap(props: {
         const counts = new Map<NodeGroupKind, number>();
 
         for (const tab of tabsForPanel) {
-            if (tab.kind === "base") {
-                const rrRows: ItemRow[] = regionResources.map((r) => ({
-                    catalogId: `region_resource:${String(selectedPlanetId)}:${r.name}`,
-                    name: r.name,
-                }));
-                counts.set(
-                    tab.kind,
-                    dedupeItemsByName([...rrRows, ...tab.items]).filter((item) => !missionRewardNameKeys.has(itemNameKey(item.name))).length,
-                );
+            const tabRotationItems = rotationItemsByTab.get(tab.kind) ?? [];
+            if (tabRotationItems.length > 0) {
+                counts.set(tab.kind, tabRotationItems.length);
                 continue;
             }
-
-            const rotSources = tab.dropSources.filter((s) => /\/rotation[abc]$/.test(s));
-            if (rotSources.length > 0) {
-                const seen = new Set<string>();
-                for (const sid of rotSources) {
-                    const entries = dropMetaLookup[sid];
-                    if (!entries) continue;
-                    for (const [normKey, meta] of Object.entries(entries)) {
-                        const normDisplay = normItemKey(meta.displayName);
-                        if (normDisplay !== normKey) continue;
-                        seen.add(`${sid}:${normKey}`);
-                    }
-                }
-                counts.set(tab.kind, seen.size);
-                continue;
-            }
-
-            counts.set(tab.kind, tab.items.length);
+            counts.set(tab.kind, (mergedItemsByTabKind.get(tab.kind) ?? []).length);
         }
 
         return counts;
-    }, [tabsForPanel, regionResources, selectedPlanetId, dropMetaLookup, missionRewardNameKeys]);
+    }, [tabsForPanel, rotationItemsByTab, mergedItemsByTabKind]);
 
     return (
         <div className={["relative w-full", isInModal ? "h-full" : "h-[calc(100dvh-215px)] min-h-[540px]"].join(" ")}>
             {showDropsPanel && (
-                <div className="fixed inset-x-0 bottom-0 z-40 max-h-[calc(100dvh-4rem)] pointer-events-none lg:absolute lg:inset-y-4 lg:bottom-auto lg:left-auto lg:right-4 lg:w-[520px] lg:max-w-[42vw] lg:max-h-[calc(100%-2rem)]">
-                    <div className="pointer-events-auto flex h-full min-h-0 max-h-[calc(100dvh-4rem)] flex-col overflow-hidden rounded-t-3xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-inspector)] shadow-[var(--wf-shadow-overlay)] backdrop-blur-sm lg:max-h-full lg:rounded-2xl">
+                <div className="fixed inset-x-0 bottom-0 z-40 flex max-h-[calc(100dvh-4rem)] flex-col pointer-events-none lg:absolute lg:top-4 lg:bottom-4 lg:left-auto lg:right-4 lg:w-[520px] lg:max-w-[42vw] lg:max-h-none">
+                    <div className="pointer-events-auto flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-t-3xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-inspector)] shadow-[var(--wf-shadow-overlay)] backdrop-blur-sm lg:h-full lg:rounded-2xl">
                         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3">
                             <div className="flex items-start justify-between gap-2">
                                 <div className="min-w-0">
@@ -2190,20 +2399,47 @@ export default function StarChartMap(props: {
                                                 <section className="mb-3 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-2">
                                                     <div className="mb-1 text-[11px] uppercase tracking-wide text-[color:var(--wf-text-muted)]">Published currency rewards</div>
                                                     <ul className="space-y-1 text-xs text-[color:var(--wf-text)]">
-                                                        {visibleCurrencyRewards.map(reward => (
-                                                            <li key={reward.id} className="flex flex-wrap gap-x-2">
-                                                                <span className="font-semibold">{reward.bundleCount > 1 ? reward.bundleCount + " × " : ""}{reward.unitsPerBundle.toLocaleString()} {currencyRewardDisplayName(reward)}</span>
-                                                                <span>{[(reward.context.gameMode === "Caches" ? reward.context.stageLabel : undefined) ?? (reward.context.gameMode === "Caches" && reward.context.rotation ? "Find " + ({ A: 1, B: 2, C: 3 }[reward.context.rotation] ?? "?") + " caches" : reward.context.gameMode), reward.context.rotation ? "Rotation " + reward.context.rotation : null,
-                                                                    reward.matchingSlot && reward.context.gameMode !== "Caches" ? "Entry " + reward.matchingSlot : null, reward.context.isEvent ? "Event table · current availability unconfirmed" : null].filter(Boolean).join(" · ")}</span>
-                                                                {reward.indexWager && <span>{reward.indexWager.risk} risk · {reward.indexWager.entryCredits.toLocaleString()} Credits wager per match · {reward.indexWager.pointTarget} points for full return</span>}
-                                                                <span>{reward.chance.kind === "known" ? formatChance(reward.chance.value * 100)
-                                                                    : reward.chance.kind === "conditional" ? formatChance(reward.chance.value * 100) + " when the table rolls"
-                                                                        + (reward.chance.trigger.kind === "known" ? " (" + formatChance(reward.chance.trigger.value * 100) + " trigger)" : "")
-                                                                    : "Chance not published"}</span>
-                                                                {reward.indexWager && <a className="underline" href="https://wiki.warframe.com/w/The_Index" target="_blank" rel="noreferrer">Wager details</a>}
-                                                                <a className="underline" href="https://www.warframe.com/droptables" target="_blank" rel="noreferrer">Source</a>
-                                                            </li>
-                                                        ))}
+                                                        {visibleCurrencyRewards.map(({ key, reward, slotCount, combinedChanceValue }) => {
+                                                            const modeLabel = (reward.context.gameMode === "Caches" ? reward.context.stageLabel : undefined)
+                                                                ?? (reward.context.gameMode === "Caches" && reward.context.rotation
+                                                                    ? `Find ${({ A: 1, B: 2, C: 3 } as Record<string, number>)[reward.context.rotation] ?? "?"} caches`
+                                                                    : reward.context.gameMode);
+                                                            const slotLabel = slotCount > 1
+                                                                ? `${slotCount} slots`
+                                                                : reward.matchingSlot && reward.context.gameMode !== "Caches"
+                                                                    ? `Slot ${reward.matchingSlot}`
+                                                                    : null;
+                                                            const chancePercent = combinedChanceValue !== null ? formatChance(combinedChanceValue * 100) : null;
+                                                            const chanceText = reward.chance.kind === "known" && chancePercent
+                                                                ? chancePercent
+                                                                : reward.chance.kind === "conditional" && chancePercent
+                                                                    ? `${chancePercent} when the table rolls${reward.chance.trigger.kind === "known" ? ` (${formatChance(reward.chance.trigger.value * 100)} trigger)` : ""}`
+                                                                    : "Chance not published";
+                                                            return (
+                                                                <li key={key} className="flex flex-wrap gap-x-2">
+                                                                    <span className="font-semibold">
+                                                                        {reward.bundleCount > 1 ? `${reward.bundleCount} × ` : ""}
+                                                                        {reward.unitsPerBundle.toLocaleString()} {currencyRewardDisplayName(reward)}
+                                                                    </span>
+                                                                    <span>
+                                                                        {[
+                                                                            modeLabel,
+                                                                            reward.context.rotation ? `Rotation ${reward.context.rotation}` : null,
+                                                                            slotLabel,
+                                                                            reward.context.isEvent ? "Event table · current availability unconfirmed" : null,
+                                                                        ].filter(Boolean).join(" · ")}
+                                                                    </span>
+                                                                    {reward.indexWager && (
+                                                                        <span>
+                                                                            {reward.indexWager.risk} risk · {reward.indexWager.entryCredits.toLocaleString()} Credits wager per match · {reward.indexWager.pointTarget} points for full return
+                                                                        </span>
+                                                                    )}
+                                                                    <span>{chanceText}</span>
+                                                                    {reward.indexWager && <a className="underline" href="https://wiki.warframe.com/w/The_Index" target="_blank" rel="noreferrer">Wager details</a>}
+                                                                    <a className="underline" href="https://www.warframe.com/droptables" target="_blank" rel="noreferrer">Source</a>
+                                                                </li>
+                                                            );
+                                                        })}
                                                     </ul>
                                                 </section>
                                             )}
@@ -2212,19 +2448,25 @@ export default function StarChartMap(props: {
                                             {!activeTab ? (
                                                 <div className="text-sm text-[color:var(--wf-text-muted)]">No tab selected.</div>
                                             ) : useRotationView ? (
-                                                /* Rotation-table view: renders directly from missionRewards.json data */
                                                 filteredRotationItems.length === 0 ? (
                                                     <div className="text-sm text-[color:var(--wf-text-muted)]">No items for this rotation.</div>
                                                 ) : (
-                                                    <div className="max-h-[520px] overflow-auto rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-2">
-                                                        <ul className="space-y-0.5 text-sm text-[color:var(--wf-text-strong)]">
+                                                    <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-2">
+                                                        <ul className="space-y-1 text-sm text-[color:var(--wf-text-strong)]">
                                                             {filteredRotationItems.map((it) => {
                                                                 const owned = it.catalogId ? Number(inventoryCounts[it.catalogId] ?? 0) > 0 : false;
+                                                                const media = resolveCatalogMedia(it.catalogId, it.baseName);
                                                                 return (
-                                                                    <li key={it.key} className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-0.5 border-b border-[color:var(--wf-border-subtle)] last:border-0">
+                                                                    <li key={it.key} className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-[color:var(--wf-border-subtle)] py-1 last:border-0">
+                                                                        <CatalogThumb
+                                                                            name={it.displayName}
+                                                                            imageName={media.imageName}
+                                                                            wikiaThumbnail={media.wikiaThumbnail}
+                                                                            size="xs"
+                                                                        />
                                                                         <span className={owned ? "text-[color:var(--wf-text-muted)] line-through" : "font-semibold"}>
                                                                             {it.displayName}
-                                                                            {owned && <span className="ml-1.5 text-[10px] text-emerald-500">✓</span>}
+                                                                            {owned && <span className="ml-1.5 text-[11px] text-emerald-500">✓</span>}
                                                                         </span>
                                                                         <span className="flex items-center gap-1 text-[11px]">
                                                                             <span className="rounded px-1 py-px bg-[color:var(--wf-surface-strong)] text-[color:var(--wf-text)] font-mono font-bold">{it.meta.rotation}</span>
@@ -2235,7 +2477,7 @@ export default function StarChartMap(props: {
                                                                             <button
                                                                                 type="button"
                                                                                 className={[
-                                                                                    "ml-auto rounded border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide transition-colors",
+                                                                                    "ml-auto rounded border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
                                                                                     owned
                                                                                         ? "border-emerald-700/70 bg-emerald-950/30 text-emerald-300 hover:bg-emerald-900/40"
                                                                                         : "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-input)] hover:text-[color:var(--wf-text-strong)]",
@@ -2255,17 +2497,24 @@ export default function StarChartMap(props: {
                                             ) : filteredActiveItems.length === 0 ? (
                                                 <div className="text-sm text-[color:var(--wf-text-muted)]">No items resolve for this tab in the current catalog mapping.</div>
                                             ) : (
-                                                /* Catalog view: for Drops / base tab */
-                                                <div className="max-h-[520px] overflow-auto rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-2">
-                                                    <ul className="space-y-0.5 text-sm text-[color:var(--wf-text-strong)]">
+                                                <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-2">
+                                                    <ul className="space-y-1 text-sm text-[color:var(--wf-text-strong)]">
                                                         {filteredActiveItems.slice(0, 600).map((it) => {
                                                             const owned = Number(inventoryCounts[it.catalogId] ?? 0) > 0;
                                                             const dropMeta = resolveDropMeta(it, activeTab?.dropSources ?? [], dropMetaLookup);
+                                                            const isRegionResource = String(it.catalogId).startsWith("region_resource:");
+                                                            const media = resolveCatalogMedia(isRegionResource ? null : it.catalogId, it.name);
                                                             return (
-                                                                <li key={it.catalogId} className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 py-0.5 border-b border-[color:var(--wf-border-subtle)] last:border-0">
+                                                                <li key={it.catalogId} className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-[color:var(--wf-border-subtle)] py-1 last:border-0">
+                                                                    <CatalogThumb
+                                                                        name={it.name}
+                                                                        imageName={media.imageName}
+                                                                        wikiaThumbnail={media.wikiaThumbnail}
+                                                                        size="xs"
+                                                                    />
                                                                     <span className={owned ? "text-[color:var(--wf-text-muted)] line-through" : "font-semibold"}>
                                                                         {it.name}
-                                                                        {owned && <span className="ml-1.5 text-[10px] text-emerald-500">✓</span>}
+                                                                        {owned && <span className="ml-1.5 text-[11px] text-emerald-500">✓</span>}
                                                                     </span>
                                                                     {dropMeta && (
                                                                         <span className="flex items-center gap-1 text-[11px]">
@@ -2274,11 +2523,11 @@ export default function StarChartMap(props: {
                                                                             <span className={rarityClass(dropMeta.rarity)}>{dropMeta.rarity}</span>
                                                                         </span>
                                                                     )}
-                                                                    {!String(it.catalogId).startsWith("region_resource:") && (
+                                                                    {!isRegionResource && (
                                                                         <button
                                                                             type="button"
                                                                             className={[
-                                                                                "ml-auto rounded border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide transition-colors",
+                                                                                "ml-auto rounded border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
                                                                                 owned
                                                                                     ? "border-emerald-700/70 bg-emerald-950/30 text-emerald-300 hover:bg-emerald-900/40"
                                                                                     : "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-input)] hover:text-[color:var(--wf-text-strong)]",
@@ -2493,7 +2742,7 @@ export default function StarChartMap(props: {
                                             x={pl.x - pl.r} y={pl.y - pl.r}
                                             width={pl.r * 2} height={pl.r * 2}
                                             preserveAspectRatio="xMidYMid meet"
-                                            mask="url(#sphereVignetteMask)"
+                                            mask={imgUrl.endsWith(".svg") ? undefined : "url(#sphereVignetteMask)"}
                                         />
                                     ) : (
                                         <circle cx={pl.x} cy={pl.y} r={pl.r} fill={`url(#${gId})`} stroke="rgba(180,200,230,0.55)" strokeWidth={circleStroke} />
@@ -2550,7 +2799,7 @@ export default function StarChartMap(props: {
                                                         x={zl.cx - zl.grownR} y={zl.cy - zl.grownR}
                                                         width={zl.grownR * 2} height={zl.grownR * 2}
                                                         preserveAspectRatio="xMidYMid meet"
-                                                        mask="url(#sphereVignetteMask)"
+                                                        mask={imgUrl.endsWith(".svg") ? undefined : "url(#sphereVignetteMask)"}
                                                     />
                                                 ) : (
                                                     <circle cx={zl.cx} cy={zl.cy} r={zl.grownR} fill={`url(#${zGId})`} />

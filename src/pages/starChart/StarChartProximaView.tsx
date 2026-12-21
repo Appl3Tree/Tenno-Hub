@@ -14,6 +14,7 @@ import {
 } from "./starChartMapData";
 import type { ViewBox, NodeGroupKind, NodeGroup, TabSpec } from "./starChartMapData";
 import { buildSourceToItemsIndex } from "./starChartUtils";
+import { buildDropMetaLookup, type DropMetaLookup } from "./dropMetaLookup";
 import StarChartMap from "./StarChartMap";
 import { IntrinsicsPanel } from "../../components/intrinsics/IntrinsicsDetails";
 
@@ -30,16 +31,27 @@ function isProximaPlanet(p: StarChartPlanet): boolean {
     return p.id.endsWith("_proxima");
 }
 
-function StarChartProximaView({ onBack, isInModal = false }: { onBack: () => void; isInModal?: boolean }) {
+function StarChartProximaView({
+    onBack,
+    isInModal = false,
+    dropMetaLookup,
+}: {
+    onBack: () => void;
+    isInModal?: boolean;
+    dropMetaLookup?: DropMetaLookup;
+}) {
     const [selectedPlanetId, setSelectedPlanetId] = useState<PlanetId | null>(null);
     const [selectedGroupKey, setSelectedGroupKey] = useState<string | null>(null);
     const [selectedTab, setSelectedTab] = useState<NodeGroupKind>(DEFAULT_NODE_GROUP_TAB);
     const [vb, setVb] = useState<ViewBox>(PROXIMA_INITIAL_VB);
     const [showIntrinsics, setShowIntrinsics] = useState(false);
-    // Railjack/Proxima has no Steel Path variant — always use normal mode.
     const steelPathMode = false;
 
     const sourceToItemsIndex = useMemo(() => buildSourceToItemsIndex(), []);
+    const resolvedDropMetaLookup = useMemo<DropMetaLookup>(
+        () => dropMetaLookup ?? buildDropMetaLookup(),
+        [dropMetaLookup],
+    );
 
     const planetsById = useMemo(() => {
         const m = new Map<string, StarChartPlanet>();
@@ -145,6 +157,7 @@ function StarChartProximaView({ onBack, isInModal = false }: { onBack: () => voi
                     selectedGroupBaseNodeId={selectedGroup?.baseNodeId ?? null}
                     steelPathMode={steelPathMode}
                     setMainMapMode={() => {}}
+                    dropMetaLookup={resolvedDropMetaLookup}
                     hideAlternateMaps={true}
                     planetFilter={isProximaPlanet}
                 />

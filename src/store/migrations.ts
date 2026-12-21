@@ -317,7 +317,7 @@ function normalizeMissions(raw: unknown): {
         for (const [k, v] of Object.entries(m.nodeCompleted as Record<string, unknown>)) {
             if (v === true) nc[k] = true;
         }
-        result.nodeCompleted = nc;
+        result.nodeCompleted = migrateStarChartNodeCompletionAliases(nc);
     }
 
     if (m.steelPathNodeCompleted && typeof m.steelPathNodeCompleted === "object") {
@@ -325,10 +325,29 @@ function normalizeMissions(raw: unknown): {
         for (const [k, v] of Object.entries(m.steelPathNodeCompleted as Record<string, unknown>)) {
             if (v === true) sp[k] = true;
         }
-        result.steelPathNodeCompleted = sp;
+        result.steelPathNodeCompleted = migrateStarChartNodeCompletionAliases(sp);
     }
 
     return result;
+}
+
+const STAR_CHART_NODE_COMPLETION_ALIASES: Readonly<Record<string, string>> = {
+    "node:duviri/circuit": "node:mr/duviri/the-circuit",
+    "node:mr/duviri/the-duviri-experience": "node:duviri/experience",
+    "node:mr/duviri/the-lone-story": "node:duviri/lone_story",
+};
+
+export function migrateStarChartNodeCompletionAliases(
+    raw: Record<string, boolean> | undefined,
+): Record<string, boolean> {
+    if (!raw || typeof raw !== "object") return {};
+    const out: Record<string, boolean> = {};
+    for (const [key, value] of Object.entries(raw)) {
+        if (value !== true) continue;
+        const canonical = STAR_CHART_NODE_COMPLETION_ALIASES[key] ?? key;
+        out[canonical] = true;
+    }
+    return out;
 }
 
 function normalizePrereqsCompleted(raw: unknown): Record<string, boolean> {

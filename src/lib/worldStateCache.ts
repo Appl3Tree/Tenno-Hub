@@ -13,6 +13,9 @@ import {
     type WorldStateNodeRegion,
 } from "./worldStateNodeNames";
 import { WORLD_STATE_MAX_AGE_MS } from "./worldStateFreshness";
+import { normalizeDescendia, type NormalizedDescendiaRotation } from "../domain/worldState/descendiaData";
+
+export type { NormalizedDescendiaRotation };
 
 interface RawCountedItem {
     count?: number;
@@ -345,6 +348,8 @@ interface RawWorldStateJson {
     clanWeeklyInitiative?: (WorldStateRecord & { activation?: string; expiry?: string; active?: boolean; expired?: boolean }) | null;
     faceoffBonus?: (WorldStateRecord & { activation?: string; expiry?: string; active?: boolean; expired?: boolean; next?: string }) | null;
     kinepage?: (WorldStateRecord & { timestamp?: string; date?: string }) | null;
+    questToConquerCancer?: { count?: unknown; goal?: unknown } | null;
+    weeklyChallenges?: (WorldStateRecord & { activation?: string; expiry?: string; active?: boolean; expired?: boolean }) | null;
 }
 
 // ── Types ─────────────────────────────────────────────────────────────────────
@@ -1143,12 +1148,15 @@ export type WorldStateData = {
     persistentEnemies:    PersistentEnemy[];
     darkSectors:          WorldStateRecord[];
     flashSales:           WorldStateRecord[];
-    conclaveChallenges:   WorldStateRecord[];
-    descendia:            WorldStateRecord | null;
-    clanWeeklyInitiative: WorldStateRecord | null;
-    faceoffBonus:         WorldStateRecord | null;
-    kinepage:             WorldStateRecord | null;
-    voidTraders:          VoidTrader[];
+    conclaveChallenges:    WorldStateRecord[];
+    descendia:             WorldStateRecord | null;
+    descendiaRotation:     NormalizedDescendiaRotation | null;
+    clanWeeklyInitiative:  WorldStateRecord | null;
+    faceoffBonus:          WorldStateRecord | null;
+    kinepage:              WorldStateRecord | null;
+    questToConquerCancer?: { count: number; goal: number } | null;
+    weeklyChallenges?:     WorldStateRecord | null;
+    voidTraders:           VoidTrader[];
 };
 
 /** Recheck availability against local time so an item can disappear at expiry between API polls. */
@@ -1237,6 +1245,19 @@ export function arbitrationCompletionKey(arbitration: Pick<Arbitration, "node" |
     return worldStateActivityCompletionKey("arbitration", `${arbitration.node}|${arbitration.type}`, arbitration.expiry);
 }
 
+export function descendiaCompletionKey(
+    rotationIdOrExpiry: string,
+    difficulty: "normal" | "sp",
+    scope: number | "full" = "full",
+): string {
+    return `descendia:${encodeURIComponent(rotationIdOrExpiry)}:${difficulty}:${scope}`;
+}
+
+export function getDescendiaRotationToken(rotation: Pick<NormalizedDescendiaRotation, "id" | "expiry">): string {
+    if (rotation.id && rotation.expiry) return `${rotation.id}@${rotation.expiry}`;
+    return rotation.expiry || rotation.id || "unscheduled";
+}
+
 // ── Cache ─────────────────────────────────────────────────────────────────────
 
 const API = "https://api.warframestat.us/pc";
@@ -1271,6 +1292,11 @@ function readPersistedWorldStateCache(): { data: WorldStateData; fetchedAt: numb
                 ...arch,
                 tag: normalizeArchimedeaTag(arch.tag),
             }));
+        }
+        if (saved.data.descendiaRotation === undefined) {
+            saved.data.descendiaRotation = saved.data.descendia
+                ? normalizeDescendia(saved.data.descendia, { nowMs: saved.fetchedAt })
+                : null;
         }
         return { data: saved.data, fetchedAt: saved.fetchedAt };
     } catch {
@@ -1311,8 +1337,9 @@ function hasWorldStateContent(data: WorldStateData): boolean {
         data.cetusCycle, data.vallisCycle, data.cambionCycle, data.zarimanCycle, data.earthCycle,
         data.duviriCycle, data.sortie, data.archonHunt, data.nightwave, data.voidTrader,
         data.vaultTrader, data.steelPath, data.constructionProgress, data.sentientOutposts,
-        data.simaris, data.arbitration, data.descendia, data.clanWeeklyInitiative,
-        data.faceoffBonus, data.kinepage,
+        data.simaris, data.arbitration, data.descendia, data.descendiaRotation,
+        data.clanWeeklyInitiative, data.faceoffBonus, data.kinepage,
+        data.questToConquerCancer, data.weeklyChallenges,
     ].some(Boolean);
 }
 
@@ -1996,6 +2023,9 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                         .map((challenge) => [String(challenge.id ?? `${String(challenge.title)}:${challenge.expiry ?? ""}`), challenge as WorldStateRecord] as [string, WorldStateRecord])).values()]
                     : [],
                 descendia: j.descendia && activeInWindow(j.descendia, fetchedAt) ? j.descendia : null,
+                descendiaRotation: j.descendia && activeInWindow(j.descendia, fetchedAt)
+                    ? normalizeDescendia(j.descendia, { nowMs: fetchedAt })
+                    : null,
                 clanWeeklyInitiative: j.clanWeeklyInitiative && activeInWindow(j.clanWeeklyInitiative, fetchedAt)
                     ? j.clanWeeklyInitiative
                     : null,
@@ -2009,6 +2039,22 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                     const age = fetchedAt - date;
                     return Number.isFinite(date) && age >= -24 * 60 * 60 * 1000 && age <= 7 * 24 * 60 * 60 * 1000 ? kp : null;
                 })() : null,
+                questToConquerCancer: j.questToConquerCancer
+                    && typeof j.questToConquerCancer === "object"
+                    && !Array.isArray(j.questToConquerCancer)
+                    && Number.isFinite(Number(j.questToConquerCancer.count))
+                    && Number.isFinite(Number(j.questToConquerCancer.goal))
+                    ? {
+                        count: Number(j.questToConquerCancer.count),
+                        goal: Number(j.questToConquerCancer.goal),
+                    }
+                    : null,
+                weeklyChallenges: j.weeklyChallenges
+                    && typeof j.weeklyChallenges === "object"
+                    && !Array.isArray(j.weeklyChallenges)
+                    && activeInWindow(j.weeklyChallenges, fetchedAt)
+                    ? j.weeklyChallenges
+                    : null,
             };
 
             if (_cache && hasWorldStateContent(_cache.data) && !hasWorldStateContent(data)) {

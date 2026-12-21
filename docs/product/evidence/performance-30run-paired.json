@@ -1,0 +1,264 @@
+{
+  "baselineSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
+  "candidateSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
+  "runsPerWorkload": 30,
+  "baseline": {
+    "desktop": {
+      "profile": "desktop-1440x900",
+      "coldSwitchMs": {
+        "inventory": 362,
+        "mods": 348,
+        "arcanes": 354,
+        "star-chart": 348,
+        "farming": 352,
+        "build-planner": 342
+      },
+      "warmSwitch30Runs": {
+        "inventory": {
+          "runCount": 30,
+          "min": 47,
+          "p50": 58,
+          "p75": 62,
+          "p95": 67,
+          "worstCase": 68,
+          "mean": 58,
+          "maxLongTaskMs": 0
+        },
+        "mods": {
+          "runCount": 30,
+          "min": 47,
+          "p50": 56,
+          "p75": 60,
+          "p95": 64,
+          "worstCase": 78,
+          "mean": 56.3,
+          "maxLongTaskMs": 0
+        },
+        "arcanes": {
+          "runCount": 30,
+          "min": 38,
+          "p50": 48,
+          "p75": 51,
+          "p95": 57,
+          "worstCase": 61,
+          "mean": 46.6,
+          "maxLongTaskMs": 0
+        }
+      },
+      "inventoryLocalSearch30Runs": {
+        "runCount": 30,
+        "min": 9,
+        "p50": 15,
+        "p75": 19,
+        "p95": 28,
+        "worstCase": 48,
+        "mean": 16.9
+      }
+    },
+    "mobile": {
+      "profile": "constrained-mobile-390x844",
+      "coldSwitchMs": {
+        "inventory": 345,
+        "mods": 343,
+        "arcanes": 345,
+        "star-chart": 340,
+        "farming": 338,
+        "build-planner": 337
+      },
+      "warmSwitch30Runs": {
+        "inventory": {
+          "runCount": 30,
+          "min": 68,
+          "p50": 80,
+          "p75": 85,
+          "p95": 100,
+          "worstCase": 108,
+          "mean": 80,
+          "maxLongTaskMs": 68
+        },
+        "mods": {
+          "runCount": 30,
+          "min": 51,
+          "p50": 60,
+          "p75": 65,
+          "p95": 72,
+          "worstCase": 76,
+          "mean": 60.9,
+          "maxLongTaskMs": 0
+        },
+        "arcanes": {
+          "runCount": 30,
+          "min": 45,
+          "p50": 54,
+          "p75": 55,
+          "p95": 69,
+          "worstCase": 76,
+          "mean": 53.6,
+          "maxLongTaskMs": 0
+        }
+      },
+      "inventoryLocalSearch30Runs": {
+        "runCount": 30,
+        "min": 20,
+        "p50": 23,
+        "p75": 25,
+        "p95": 31,
+        "worstCase": 37,
+        "mean": 24.4
+      }
+    }
+  },
+  "candidate": {
+    "desktop": {
+      "profile": "desktop-1440x900",
+      "coldSwitchMs": {
+        "inventory": 1065,
+        "mods": 973,
+        "arcanes": 837,
+        "star-chart": 1027,
+        "farming": 947,
+        "build-planner": 896
+      },
+      "warmSwitch30Runs": {
+        "inventory": {
+          "runCount": 30,
+          "min": 48,
+          "p50": 58,
+          "p75": 61,
+          "p95": 72,
+          "worstCase": 74,
+          "mean": 58.3,
+          "maxLongTaskMs": 0
+        },
+        "mods": {
+          "runCount": 30,
+          "min": 40,
+          "p50": 50,
+          "p75": 59,
+          "p95": 66,
+          "worstCase": 73,
+          "mean": 51,
+          "maxLongTaskMs": 0
+        },
+        "arcanes": {
+          "runCount": 30,
+          "min": 34,
+          "p50": 47,
+          "p75": 50,
+          "p95": 55,
+          "worstCase": 66,
+          "mean": 46.9,
+          "maxLongTaskMs": 0
+        }
+      },
+      "inventoryLocalSearch30Runs": {
+        "runCount": 30,
+        "min": 21,
+        "p50": 31,
+        "p75": 35,
+        "p95": 43,
+        "worstCase": 44,
+        "mean": 31.9
+      }
+    },
+    "mobile": {
+      "profile": "constrained-mobile-390x844",
+      "coldSwitchMs": {
+        "inventory": 1128,
+        "mods": 937,
+        "arcanes": 854,
+        "star-chart": 947,
+        "farming": 1016,
+        "build-planner": 957
+      },
+      "warmSwitch30Runs": {
+        "inventory": {
+          "runCount": 30,
+          "min": 42,
+          "p50": 46,
+          "p75": 52,
+          "p95": 79,
+          "worstCase": 102,
+          "mean": 50.5,
+          "maxLongTaskMs": 56
+        },
+        "mods": {
+          "runCount": 30,
+          "min": 32,
+          "p50": 40,
+          "p75": 43,
+          "p95": 56,
+          "worstCase": 70,
+          "mean": 41.9,
+          "maxLongTaskMs": 0
+        },
+        "arcanes": {
+          "runCount": 30,
+          "min": 47,
+          "p50": 52,
+          "p75": 57,
+          "p95": 69,
+          "worstCase": 79,
+          "mean": 54.3,
+          "maxLongTaskMs": 0
+        }
+      },
+      "inventoryLocalSearch30Runs": {
+        "runCount": 30,
+        "min": 26,
+        "p50": 31,
+        "p75": 44,
+        "p95": 57,
+        "worstCase": 64,
+        "mean": 36.6
+      }
+    },
+    "cwvAndWorker": {
+      "lcpSeconds30Runs": {
+        "runCount": 30,
+        "min": 0.488,
+        "p50": 0.56,
+        "p75": 1.224,
+        "p95": 1.288,
+        "worstCase": 1.288,
+        "mean": 0.9
+      },
+      "inputFeedbackMs30Runs": {
+        "runCount": 30,
+        "min": 2,
+        "p50": 15,
+        "p75": 15,
+        "p95": 15,
+        "worstCase": 17,
+        "mean": 13.9
+      },
+      "inpLabMs30Runs": {
+        "runCount": 30,
+        "min": 17,
+        "p50": 32,
+        "p75": 32,
+        "p95": 33,
+        "worstCase": 41,
+        "mean": 31.1
+      },
+      "clsScore30Runs": {
+        "runCount": 30,
+        "min": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "worstCase": 0.0001,
+        "mean": 0
+      },
+      "workerOptimizerMs30Runs": {
+        "runCount": 30,
+        "min": 165,
+        "p50": 200,
+        "p75": 215,
+        "p95": 1327,
+        "worstCase": 1373,
+        "mean": 371.8
+      }
+    }
+  }
+}

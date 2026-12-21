@@ -1,11 +1,12 @@
-import { useMemo, useState } from "react";
+import { useId, useMemo, useRef, useState } from "react";
 import type { CalendarEvent, WorldStateData } from "../../lib/worldStateCache";
+import { useAccessibleDialog } from "../../ui/hooks/useAccessibleDialog";
 
 export function WsChip({ children, color = "text-[color:var(--wf-text-muted)]", bg = "bg-[color:var(--wf-surface-2)]", border = "border-[color:var(--wf-border-strong)]" }: {
     children: React.ReactNode; color?: string; bg?: string; border?: string;
 }) {
     return (
-        <span className={`inline-block rounded-full border px-1.5 py-px text-[9px] font-medium leading-tight ${color} ${bg} ${border}`}>
+        <span className={`inline-block rounded-full border px-1.5 py-px text-[11px] font-medium leading-tight ${color} ${bg} ${border}`}>
             {children}
         </span>
     );
@@ -92,24 +93,46 @@ function TrackerCalendarModal({ calendar, onClose }: {
     calendar: NonNullable<WorldStateData["calendar"]>;
     onClose: () => void;
 }) {
+    const dialogRef = useRef<HTMLDivElement | null>(null);
+    const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+    const titleId = useId();
+    useAccessibleDialog({ isOpen: true, onClose, dialogRef, initialFocusRef: closeBtnRef });
     const [selectedEntry, setSelectedEntry] = useState<CalEntry | null>(null);
     const months = useMemo(() => groupCalendarByMonth(calendar.days ?? []), [calendar.days]);
     const todayDayIndex = calendar.currentDay !== undefined ? Number(calendar.currentDay) : -1;
+    const seasonSubtitle = [
+        calendar.season ? `${calendar.season} Season` : null,
+        calendar.yearIteration !== undefined ? `Year Iteration ${calendar.yearIteration}` : null,
+    ]
+        .filter(Boolean)
+        .join(" · ");
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4" onClick={onClose}>
-            <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
+            <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" aria-hidden="true" />
             <div
+                ref={dialogRef}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby={titleId}
+                tabIndex={-1}
                 className="relative z-10 rounded-2xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] shadow-2xl max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden"
                 onClick={(e) => e.stopPropagation()}
             >
-                {/* Header */}
                 <div className="flex items-center justify-between px-5 py-4 border-b border-[color:var(--wf-border-subtle)] sticky top-0 bg-[color:var(--wf-surface-dialog)] z-10">
                     <div>
-                        <div className="text-base font-semibold text-[color:var(--wf-text-strong)]">1999 Calendar Season</div>
+                        <h2 id={titleId} className="text-base font-semibold text-[color:var(--wf-text-strong)]">
+                            1999 Calendar{seasonSubtitle ? ` · ${seasonSubtitle}` : " Season"}
+                        </h2>
                         <div className="text-xs text-[color:var(--wf-text-dim)] mt-0.5">Weekly challenges, prizes, and Hex Override choices</div>
                     </div>
-                    <button onClick={onClose} className="text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text)] p-1 rounded-lg hover:bg-[color:var(--wf-hover)] transition-colors">
+                    <button
+                        ref={closeBtnRef}
+                        type="button"
+                        aria-label="Close 1999 Calendar dialog"
+                        onClick={onClose}
+                        className="min-h-11 min-w-11 flex items-center justify-center text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text)] p-1 rounded-lg hover:bg-[color:var(--wf-hover)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                    >
                         <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none">
                             <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                         </svg>
@@ -225,7 +248,8 @@ export function CalendarHint({ calendar }: { calendar: NonNullable<WorldStateDat
             <div className="mt-1.5 flex items-center">
                 <button
                     onClick={(e) => { e.stopPropagation(); setOpen(true); }}
-                    className="ml-auto flex items-center gap-1 text-[9px] text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text)] border border-[color:var(--wf-border-strong)] hover:border-[color:var(--wf-border-accent)] rounded px-1.5 py-0.5 transition-colors"
+                    type="button"
+                    className="ml-auto flex items-center gap-1 text-[11px] text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text)] border border-[color:var(--wf-border-strong)] hover:border-[color:var(--wf-border-accent)] rounded px-2 py-0.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                 >
                     <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none">
                         <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="1.75" />

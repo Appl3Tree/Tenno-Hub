@@ -1,0 +1,1165 @@
+[
+  {
+    "id": "WS-DESC-DETAIL",
+    "title": "The Descendia Buried in Nested Pulse-Rail Details, Capped at 3 Modifiers in 9px Text & Exposing Raw WFCD Tokens",
+    "featureId": "FEAT-WS-DESCENDIA",
+    "routeSlug": "world-state",
+    "milestone": "M1",
+    "owner": "DescendiaWorkflow",
+    "severity": "P0",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Players can discover The Descendia directly on World State (plus Dashboard/Reset Tracker), inspect all 21 Infernums with readable localized Penance/Spec names and effects (never capped at 3), see Marie/Lyon/Roathe checkpoints (7/14/21), follow reward links, and track Normal vs Steel Path completion.",
+    "actualBehavior": "Descendia is buried two collapsed <details> deep inside the 380px sticky Pulse Rail, slices [...auras, ...specs].slice(0, 3) at 9px text, drops mission type/level/vip, and renders raw tokens ('Wisp', 'Harrow', 'Devil', 'Co H Narmer Phobia Aura') with zero floor expansion.",
+    "reproductionSteps": [
+      "Open #/world-state at 1440x900 or 390x844 with an active descendia rotation",
+      "Expand 'Weekly & Special Rotations' then expand 'View floor challenges' inside the narrow Pulse Rail",
+      "Inspect an Infernum with 4+ combined auras/specs and inspect rows 7, 14, and 21"
+    ],
+    "environment": "Commit f277f0b6a2c2b42d4821ab76ac6c581103292abf, Desktop 1440x900 & Mobile 390x844",
+    "playerImpact": "Players cannot read floor modifiers past the third entry, decipher internal CoH/Protoframe tokens, see checkpoint blessings/rewards, or connect weekly Reset Tracker tasks to live floors.",
+    "observation": "WorldState.tsx:1188 executes [...auras, ...specs].slice(0, 3).join(' · ') inside a text-[9px] span while worldStateCache.ts:1998 passes raw j.descendia through untyped.",
+    "suspectedCause": "Quick Pulse Rail summary rendering over untyped WFCD descendia JSON without a normalizer or dedicated panel.",
+    "verifiedRootCause": "worldStateCache.ts stores descendia as untyped WorldStateRecord | null and WorldState.tsx:1170-1192 renders a compact <ol> inside nested <details> with .slice(0, 3) and zero dictionary mapping for DT_*, CoH*Aura/Spec, or Wisp/Harrow/Devil VIP tokens.",
+    "fixSummary": "Normalized worldState.descendia into typed DescendiaRotation in src/domain/worldState/descendiaData.ts with full localized Penance/Spec/VIP dictionary, dedicated WorldStateDescendiaSection.tsx displaying all 21 Infernums with zero modifier slicing, checkpoints 7/14/21 (Marie/Lyon/Roathe), reward Codex links, and Normal/Steel Path completion persistence.",
+    "retestIds": [
+      "WS-DESC-DETAIL-10TH-INFERNUM-4MOD",
+      "QA-WS-DESCENDIA-CHECKPOINTS-RESET"
+    ],
+    "fileAnchors": [
+      "src/pages/WorldState.tsx:1170-1192",
+      "src/lib/worldStateCache.ts:344",
+      "src/lib/worldStateCache.ts:1998",
+      "src/components/resetTracker/resetTrackerWorldStateHints.tsx:273"
+    ],
+    "isRegression": false
+  },
+  {
+    "id": "WS-TRUNC-CONCLAVE",
+    "title": "World State Conclave Section Advertises Full Challenge Count (e.g. 12) While Silently Rendering Only 4",
+    "featureId": "FEAT-WORLD-STATE",
+    "routeSlug": "world-state",
+    "milestone": "M2",
+    "owner": "WorldStateFeeds",
+    "severity": "P1",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Displayed Conclave count reconciles with reachable challenge rows via an accessible 'Show all N challenges' disclosure grouping Daily and Weekly challenges.",
+    "actualBehavior": "Header displays Conclave Challenges ({conclave.length}) (e.g. 12) while body renders conclave.slice(0, 4) with no '+N more' indicator or expand control.",
+    "reproductionSteps": [
+      "Load #/world-state with world-state-2026-11-11.json or live feed containing >4 Conclave challenges",
+      "Open Secondary Intel -> Conclave Challenges and count rendered challenge rows against the header badge"
+    ],
+    "environment": "Commit f277f0b6a2c2b42d4821ab76ac6c581103292abf, Desktop & Mobile",
+    "playerImpact": "Two-thirds of active Conclave daily/weekly standing challenges are completely unreachable despite being counted in the heading.",
+    "observation": "WorldState.tsx:1163 and :1228 render {conclave.length} while :1230 maps conclave.slice(0, 4).",
+    "suspectedCause": "Hardcoded .slice(0, 4) added to shorten the Pulse Rail without an expansion toggle.",
+    "verifiedRootCause": "WorldState.tsx:1230 unconditionally slices conclave.slice(0, 4) with no expansion state.",
+    "fixSummary": "Added explicit Show all / Collapse disclosure state to Conclave Challenges in WorldState.tsx so every active challenge is reachable without silent 4-row truncation.",
+    "retestIds": [
+      "QA-WORLD-STATE-FEEDS"
+    ],
+    "fileAnchors": [
+      "src/pages/WorldState.tsx:1163",
+      "src/pages/WorldState.tsx:1228-1237"
+    ],
+    "isRegression": false
+  },
+  {
+    "id": "WS-TRUNC-NEWS-SALES-BOUNTIES",
+    "title": "Silent List Truncation Across News (5), Flash Sales (6), Baro Schedule (3), Darvo Deals (1) & Bounty Pools (6)",
+    "featureId": "FEAT-WORLD-STATE",
+    "routeSlug": "world-state",
+    "milestone": "M2",
+    "owner": "WorldStateFeeds",
+    "severity": "P1",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Compact World State summaries provide obvious accessible 'Show all N' disclosures whenever underlying records exceed preview length, and Darvo renders all active dailyDeals.",
+    "actualBehavior": "News (:1265) slices at 5 and Flash Sales (:2430) slices at 6 while headers advertise full array lengths; Baro schedule (:1020) slices at 3; Darvo (:1054) reads only currentDeals[0]; Bounty rewardPool (:1549) renders static non-clickable '+N more' text.",
+    "reproductionSteps": [
+      "Open #/world-state -> Traders & Bounties and Pulse Rail with multi-item news, flashSales, schedule, and bounty rewardPool arrays",
+      "Attempt to inspect the 6th news item, 7th flash sale, 4th Baro stop, or 7th bounty reward"
+    ],
+    "environment": "Commit f277f0b6a2c2b42d4821ab76ac6c581103292abf, Desktop & Mobile",
+    "playerImpact": "Players miss active Market discounts, upcoming Baro stops, official patch/event news, and rare Stage C bounty drops.",
+    "observation": "Five distinct hardcoded .slice() / [0] expressions in WorldState.tsx lack interactive expansion state.",
+    "suspectedCause": "Compact layout caps applied directly in JSX without stateful Show All disclosures.",
+    "verifiedRootCause": "WorldState.tsx:1020, 1054, 1265, 1549, and 2430 slice arrays directly during render with no disclosure controls.",
+    "fixSummary": "Replaced silent array slicing across News, Featured/Popular Flash Sales, Baro Ki'Teer schedule, Darvo Daily Deals, and Bounty reward pools in WorldState.tsx with explicit Show all / Collapse disclosures preserving full counts.",
+    "retestIds": [
+      "QA-WORLD-STATE-FEEDS"
+    ],
+    "fileAnchors": [
+      "src/pages/WorldState.tsx:1020",
+      "src/pages/WorldState.tsx:1054-1068",
+      "src/pages/WorldState.tsx:1265",
+      "src/pages/WorldState.tsx:1549-1569",
+      "src/pages/WorldState.tsx:2428-2439"
+    ],
+    "isRegression": false
+  },
+  {
+    "id": "MEDIA-THUMB-RAW-UNDEFINED",
+    "title": "GoalCard and Mastery Pass Always-Undefined FULL_CATALOG raw.imageName to CatalogThumb",
+    "featureId": "FEAT-MEDIA-CATALOG-THUMB",
+    "routeSlug": "goals",
+    "milestone": "M1",
+    "owner": "MediaCatalogThumb",
+    "severity": "P0",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "GoalCard and Mastery cards resolve item, mod, and arcane imageName/wikiaThumbnail metadata and paint cached thumbnails.",
+    "actualBehavior": "Every GoalCard and Mastery item card renders a 2-letter monogram placeholder because raw?.imageName and raw?.wikiaThumbnail on FULL_CATALOG.recordsById[id] are always undefined.",
+    "reproductionSteps": [
+      "Add any Warframe, weapon, mod, or arcane goal on #/goals and open #/mastery",
+      "Inspect CatalogThumb props and network requests: zero image URLs are attempted because imageName and wikiaThumbnail are undefined"
+    ],
+    "environment": "Commit f277f0b6a2c2b42d4821ab76ac6c581103292abf, All Browsers",
+    "playerImpact": "Visual item recognition is completely broken across Personal Goals and Mastery queues despite CatalogThumb being mounted.",
+    "observation": "GoalCard.tsx:76 and Mastery.tsx:164 cast FULL_CATALOG.recordsById[id].raw to { imageName?: string; wikiaThumbnail?: string }.",
+    "suspectedCause": "Runtime projection slimming moved imageName/wikiaThumbnail out of full-catalog-wfcd-lean.auto.json into inventory-item-meta.v1.auto.json.gz without updating GoalCard or Mastery.",
+    "verifiedRootCause": "full-catalog-wfcd-lean.auto.json, items-lean.auto.json, and mods-lean.auto.json omit imageName and wikiaThumbnail; Inventory.tsx and useDashboardData.ts load inventoryMetaLoader.ts, whereas GoalCard.tsx:76 and Mastery.tsx:164 still read stripped FULL_CATALOG.recordsById[id].raw.",
+    "fixSummary": "Wired shared CatalogItemThumb / inventoryMetaLoader metadata into GoalCard.tsx and Mastery.tsx so item art resolves from hydrated metadata rather than stripped lean catalog raw records.",
+    "retestIds": [
+      "QA-MEDIA-GOAL-MASTERY-THUMBS"
+    ],
+    "fileAnchors": [
+      "src/pages/goals/GoalCard.tsx:76",
+      "src/pages/goals/GoalCard.tsx:99-103",
+      "src/pages/Mastery.tsx:164",
+      "src/pages/Mastery.tsx:180-185",
+      "src/domain/catalog/inventoryMetaLoader.ts:35"
+    ],
+    "isRegression": true
+  },
+  {
+    "id": "SC-INSPECTOR-OVERFLOW",
+    "title": "Star Chart Node Inspector Breaks Flex Scroll Clamping on Both Mobile and Desktop",
+    "featureId": "FEAT-STAR-CHART",
+    "routeSlug": "star-chart",
+    "milestone": "M2",
+    "owner": "StarChartTeam",
+    "severity": "P0",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Node drop inspector clamps cleanly to viewport bounds with smooth internal flex-1 overflow-y-auto scrolling on both mobile bottom sheet and desktop right drawer.",
+    "actualBehavior": "Outer wrapper uses auto-height max-h-[calc(100dvh-4rem)] on mobile while inner child sets h-full, and lg:inset-y-4 lg:bottom-auto on desktop explicitly unsets bottom, breaking height containment so long drop tables overflow or fail to scroll.",
+    "reproductionSteps": [
+      "Open #/star-chart at 1440x900 and 390x844, zoom into Earth or Void, and select a node with >15 drop rows",
+      "Attempt to scroll to the bottom of the drop reward list inside the inspector"
+    ],
+    "environment": "Commit f277f0b6a2c2b42d4821ab76ac6c581103292abf, Chromium & WebKit 1440x900 / 390x844",
+    "playerImpact": "Lower rotation drops and node actions clip below the viewport with broken internal scroll.",
+    "observation": "StarChartMap.tsx:1758-1760 combines max-h-[calc(100dvh-4rem)] + lg:inset-y-4 lg:bottom-auto on wrapper with h-full on child.",
+    "suspectedCause": "Conflicting Tailwind positioning utilities (lg:bottom-auto overriding lg:inset-y-4 and h-full inside non-definite parent).",
+    "verifiedRootCause": "In CSS, percentage height h-full against an indefinite max-h parent resolves to auto on mobile, while lg:bottom-auto removes the bottom anchor needed for definite height on desktop.",
+    "fixSummary": "Fixed flex scroll clamping and viewport height anchoring on StarChartMap.tsx Node Inspector across mobile bottom-sheet and desktop side-panel layouts so drop tables scroll cleanly to the last row.",
+    "retestIds": [
+      "QA-STAR-CHART-REALMS-DROPS"
+    ],
+    "fileAnchors": [
+      "src/pages/starChart/StarChartMap.tsx:1758-1760"
+    ],
+    "isRegression": true
+  },
+  {
+    "id": "SC-PROXIMA-TAU-DROPMETA",
+    "title": "Proxima and Tau Star Chart Views Omit dropMetaLookup Causing All (0) and Mission Rewards (0) Tabs",
+    "featureId": "FEAT-STAR-CHART",
+    "routeSlug": "star-chart",
+    "milestone": "M2",
+    "owner": "StarChartTeam",
+    "severity": "P0",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Every Proxima, Tau, and Origin node displays accurate non-zero drop counts on All and Mission Rewards tabs.",
+    "actualBehavior": "StarChartProximaView and StarChartTauView omit dropMetaLookup (defaulting to {}), causing StarChartMap.tsx:1734-1747 rotation branch to compute All (0) and Mission Rewards (0).",
+    "reproductionSteps": [
+      "Open #/star-chart, switch realm to Railjack Proxima or Tau, and click any skirmish/rotation node",
+      "Observe tab badges reading All (0) and Mission Rewards (0)"
+    ],
+    "environment": "Commit f277f0b6a2c2b42d4821ab76ac6c581103292abf, All Browsers",
+    "playerImpact": "Players inspecting Railjack Proxima or Tau mission drops see misleading (0) reward counts.",
+    "observation": "StarChartProximaView.tsx:136-154 and StarChartTauView.tsx:157-176 render <StarChartMap> without dropMetaLookup.",
+    "suspectedCause": "dropMetaLookup prop was added to StarChart.tsx Origin call site without threading it to Proxima and Tau subviews.",
+    "verifiedRootCause": "StarChartMap.tsx:325 defaults dropMetaLookup = {} and :1734-1747 counts rotation sources exclusively via dropMetaLookup[sid] before continuing.",
+    "fixSummary": "Built and passed unified dropMetaLookup across Origin, Proxima, Duviri, and Tau Star Chart views so All and Mission Rewards tabs populate accurate rotation/drop counts.",
+    "retestIds": [
+      "QA-STAR-CHART-REALMS-DROPS"
+    ],
+    "fileAnchors": [
+      "src/pages/starChart/StarChartProximaView.tsx:136-154",
+      "src/pages/starChart/StarChartTauView.tsx:157-176",
+      "src/pages/starChart/StarChartMap.tsx:325",
+      "src/pages/starChart/StarChartMap.tsx:1734-1747"
+    ],
+    "isRegression": true
+  },
+  {
+    "id": "SC-TAU-NODE-LABELS",
+    "title": "StarChartMap tauVisuals Guard Suppresses All Screen-Space Node Labels on Tau Realms",
+    "featureId": "FEAT-STAR-CHART",
+    "routeSlug": "star-chart",
+    "milestone": "M2",
+    "owner": "StarChartTeam",
+    "severity": "P0",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Zooming into Tau Fornax or Perita renders collision-free node name labels matching Origin and Proxima realms.",
+    "actualBehavior": "All Tau mission nodes render as unlabeled dots because nodeLabelScreens returns [] whenever tauVisuals is truthy.",
+    "reproductionSteps": [
+      "Unlock or reveal Tau on #/star-chart, switch to Tau realm, and zoom into Fornax or Perita",
+      "Observe zero node text labels rendered on the map"
+    ],
+    "environment": "Commit f277f0b6a2c2b42d4821ab76ac6c581103292abf, All Browsers",
+    "playerImpact": "Players must blind-hover or tap unlabeled dots to identify Tau mission nodes.",
+    "observation": "StarChartMap.tsx:1300 checks if (!canInteractPlanetNodes || tauVisuals || !svgSize) return [];.",
+    "suspectedCause": "Blanket tauVisuals guard added before Tau node topology coordinates were finalized.",
+    "verifiedRootCause": "StarChartMap.tsx:1300 short-circuits nodeLabelScreens to an empty array whenever tauVisuals is true.",
+    "fixSummary": "Restored screen-space node label projection for Tau/Fornax realms in StarChartMap.tsx and fixed focus-ring oval clipping.",
+    "retestIds": [
+      "QA-STAR-CHART-REALMS-DROPS"
+    ],
+    "fileAnchors": [
+      "src/pages/starChart/StarChartMap.tsx:1300"
+    ],
+    "isRegression": false
+  },
+  {
+    "id": "SC-DUVIRI-ORPHAN-ID",
+    "title": "StarChartDuviriView Writes Circuit Completion to Orphaned node:duviri/circuit Key",
+    "featureId": "FEAT-STAR-CHART",
+    "routeSlug": "star-chart",
+    "milestone": "M2",
+    "owner": "StarChartTeam",
+    "severity": "P0",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Toggling The Circuit in Duviri map view updates canonical node:mr/duviri/the-circuit synced with List view, completion totals, and profile imports.",
+    "actualBehavior": "StarChartDuviriView.tsx:41 writes to orphaned 'node:duviri/circuit' (and :15 references 'node:duviri/isleweaver') absent from STAR_CHART_NODES.",
+    "reproductionSteps": [
+      "Open #/star-chart -> Duviri realm and mark The Circuit complete",
+      "Switch to List view under Duviri and observe The Circuit remains incomplete"
+    ],
+    "environment": "Commit f277f0b6a2c2b42d4821ab76ac6c581103292abf, All Browsers",
+    "playerImpact": "Duviri map completion checkboxes silently diverge from List view and imported profile state.",
+    "observation": "DUVIRI_EXPERIENCES in StarChartDuviriView.tsx:41 hardcodes nodeId: 'node:duviri/circuit' while nodes.ts:4335 defines 'node:mr/duviri/the-circuit'.",
+    "suspectedCause": "Handwritten Duviri archway array created with non-canonical node ID prefix.",
+    "verifiedRootCause": "Mismatch between StarChartDuviriView.tsx hardcoded IDs ('node:duviri/circuit', 'node:duviri/isleweaver') and canonical STAR_CHART_NODES IDs ('node:mr/duviri/the-circuit').",
+    "fixSummary": "Aligned StarChartDuviriView.tsx completion keys with canonical STAR_CHART_NODES IDs (node:mr/duviri/the-circuit and Lone Story/Duviri Experience nodes) with automatic migration.",
+    "retestIds": [
+      "QA-STAR-CHART-REALMS-DROPS"
+    ],
+    "fileAnchors": [
+      "src/pages/starChart/StarChartDuviriView.tsx:15",
+      "src/pages/starChart/StarChartDuviriView.tsx:41",
+      "src/domain/catalog/starChart/nodes.ts:4335"
+    ],
+    "isRegression": false
+  },
+  {
+    "id": "REL-OMNIA-REQUIEM",
+    "title": "Relic Planner Falsely Claims and Matches Omnia Fissures for Requiem Relics",
+    "featureId": "FEAT-RELIC-PLANNER",
+    "routeSlug": "relic-planner",
+    "milestone": "M2",
+    "owner": "RelicPlannerTeam",
+    "severity": "P0",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Omnia Fissures match Lith, Meso, Neo, and Axi relics only and never appear as playable fissures for Requiem-only goals.",
+    "actualBehavior": "Relics.tsx:419,523 and RelicFarming.tsx:485,498,515 state 'Omnia · Cracks any era (Lith/Meso/Neo/Axi/Requiem)' and match Omnia fissures when Requiem relics are filtered.",
+    "reproductionSteps": [
+      "Open #/relic-planner with an active Omnia fissure and filter to Requiem era only",
+      "Observe UI banner and matched fissures claiming Omnia cracks Requiem relics"
+    ],
+    "environment": "Commit f277f0b6a2c2b42d4821ab76ac6c581103292abf, All Browsers",
+    "playerImpact": "Sends players into Omnia Fissure missions where Requiem relics cannot be equipped.",
+    "observation": "Relics.tsx:523 treats tier === 'Omnia' as universal without excluding Requiem-only tier sets.",
+    "suspectedCause": "Incorrect assumption that Omnia ('all eras') includes Kuva Requiem Tier 5 relics.",
+    "verifiedRootCause": "Warframe Omnia Fissures accept Lith, Meso, Neo, and Axi relics exclusively; Relics.tsx:419,523 and RelicFarming.tsx:485,498,515 omit the tier !== 'Requiem' check.",
+    "fixSummary": "Restricted Omnia Fissure matching and copy in Relics.tsx and RelicFarming.tsx strictly to Lith, Meso, Neo, and Axi eras (excluding Requiem relics per Wiki Void_Fissure rules).",
+    "retestIds": [
+      "QA-RELIC-PLANNER-OMNIA"
+    ],
+    "fileAnchors": [
+      "src/pages/Relics.tsx:419",
+      "src/pages/Relics.tsx:523",
+      "src/pages/relics/RelicFarming.tsx:485-515"
+    ],
+    "isRegression": false
+  },
+  {
+    "id": "REL-VOID-TRACE-AVG",
+    "title": "Void Trace Calculator Uses Minimum Floor (6/run) Instead of True Uniform Average (18/run)",
+    "featureId": "FEAT-RELIC-PLANNER",
+    "routeSlug": "relic-planner",
+    "milestone": "M2",
+    "owner": "RelicPlannerTeam",
+    "severity": "P0",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Void Trace Calculator estimates runs using the true uniform 6-30 average of 18 traces/run (36/run with Resource Booster) while showing worst-case 6/run range.",
+    "actualBehavior": "VoidTraceCalc.tsx:163 computes runs * 6 and labels it '~6 traces/run average', inflating required fissure runs by 3x, and has 3 unlabeled <label> elements (:74, 86, 158).",
+    "reproductionSteps": [
+      "Open #/relic-planner -> Void Trace Calc and inspect trace income per fissure run",
+      "Observe math multiplying runs by 6 and labeling 6 as the average"
+    ],
+    "environment": "Commit f277f0b6a2c2b42d4821ab76ac6c581103292abf, All Browsers",
+    "playerImpact": "Misstates expected relic refinement grind by a factor of 3x (e.g., 17 runs instead of ~6 runs for 100 traces).",
+    "observation": "VoidTraceCalc.tsx:163-164 renders runs * 6 alongside copy '~6 traces/run average'.",
+    "suspectedCause": "Confused minimum guaranteed fissure trace drop (6) with mean drop ((6 + 30) / 2 = 18).",
+    "verifiedRootCause": "VoidTraceCalc.tsx:163 hardcodes * 6 instead of 18 (uniform distribution 6..30 per Wiki Void_Traces) and omits Resource Booster toggle and htmlFor bindings.",
+    "fixSummary": "Updated VoidTraceCalc.tsx to use the true uniform expected value of 18 Void Traces per fissure run (6..30 uniform, 36 with Resource Booster) and added explicit Booster toggle and accessible form labels.",
+    "retestIds": [
+      "QA-RELIC-PLANNER-OMNIA"
+    ],
+    "fileAnchors": [
+      "src/pages/relics/VoidTraceCalc.tsx:74",
+      "src/pages/relics/VoidTraceCalc.tsx:86",
+      "src/pages/relics/VoidTraceCalc.tsx:158-164"
+    ],
+    "isRegression": false
+  },
+  {
+    "id": "SYN-MODAL-REGRESSION",
+    "title": "Orphaned 1,057-Line SyndicateDetailsModal Dropped Filters, Checklists, Days-to-Max & Collapsed 76 Unknown Tau Rank Gates",
+    "featureId": "FEAT-SYNDICATES",
+    "routeSlug": "syndicates",
+    "milestone": "M3",
+    "owner": "SyndicatesTeam",
+    "severity": "P0",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Syndicate details modal provides all 6 offering sorts, ownership/access/category/vendor filters, persisted rank-up sacrifice checklists, days-to-max/negative-rank math, and explicit 'Rank gate unknown' indicators on the 76 unverified Helamek/Catulast offerings.",
+    "actualBehavior": "SyndicateDetailsModal.tsx (1,057 lines) is 100% unreferenced dead code; inline SyndicateModal in SyndicatesGrid.tsx:71-251 dropped sorts/filters/checklists and collapses rankGate.kind === 'unknown' to undefined (:183), making 76 unverified Tau offerings appear ungated.",
+    "reproductionSteps": [
+      "Open #/syndicates, click 'Offerings & Details ->' on Fornax Alliance or Steel Meridian",
+      "Observe absence of sort modes, category/vendor filters, rank-up checklists, days-to-max, and rank-gate warnings on Helamek offerings"
+    ],
+    "environment": "Commit f277f0b6a2c2b42d4821ab76ac6c581103292abf, All Browsers",
+    "playerImpact": "Major loss of documented Syndicate planning features and false presentation of 76 unverified Tau vendor items as rank-0 unlocked.",
+    "observation": "SyndicateDetailsModal.tsx has zero imports across src/, while SyndicatesGrid.tsx:183 maps rankGate.kind === 'unknown' to undefined.",
+    "suspectedCause": "Card grid visual rewrite inlined a minimal modal without migrating SyndicateDetailsModal capabilities or deleting dead code.",
+    "verifiedRootCause": "SyndicatesGrid.tsx:71-251 replaced SyndicateDetailsModal with a stripped inline component and dropped unknown rank-gate handling.",
+    "fixSummary": "Restored full SyndicateDetailsModal capabilities in SyndicatesGrid.tsx including search/category/access filters, Rank-Up sacrifice checklists, Days-to-Max standing calculator, and explicit Rank gate unverified badges for the 76 unverified Tau vendor rows.",
+    "retestIds": [
+      "QA-SYNDICATES-MODAL-AND-GATES"
+    ],
+    "fileAnchors": [
+      "src/components/syndicates/SyndicateDetailsModal.tsx:1-1057",
+      "src/components/syndicates/SyndicatesGrid.tsx:71-251",
+      "src/components/syndicates/SyndicatesGrid.tsx:182-183",
+      "src/components/syndicates/syndicateGridHelpers.tsx:50-82"
+    ],
+    "isRegression": true
+  },
+  {
+    "id": "SYN-TAU-SPOILER-LEAK",
+    "title": "SyndicatesGrid Leaks Tau Syndicates (Fornax Alliance & Cleaving Glaive) Into Misc When Spoiler Protection Is Enabled",
+    "featureId": "FEAT-SYNDICATES",
+    "routeSlug": "syndicates",
+    "milestone": "M2",
+    "owner": "SyndicatesTeam",
+    "severity": "P0",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Tau syndicates stay hidden behind spoilerProtection for early-game players unless PR.TAU_QUEST is completed or imported accountObservations contain explicit Tau affiliation balances.",
+    "actualBehavior": "SyndicatesGrid.tsx:465 sets const visible = CANONICAL_SYNDICATES unconditionally and groups tab: 'tau' into 'Misc' for brand-new MR0 profiles with spoilerProtection on.",
+    "reproductionSteps": [
+      "Reset to a fresh MR0 profile with Spoiler Protection enabled in Settings",
+      "Open #/syndicates and scroll to the Misc group"
+    ],
+    "environment": "Commit f277f0b6a2c2b42d4821ab76ac6c581103292abf, All Browsers",
+    "playerImpact": "Directly leaks late-game Update 45 Tau factions and vendors to new players despite spoiler protection.",
+    "observation": "SyndicatesGrid.tsx:56-61 maps unknown tabs to 'Misc' and :465 never checks spoilerProtection or PR.TAU_QUEST.",
+    "suspectedCause": "Tau syndicates were added to CANONICAL_SYNDICATES without adding a Tau spoiler filter in SyndicatesGrid.",
+    "verifiedRootCause": "SyndicatesGrid.tsx:465 renders all CANONICAL_SYNDICATES without consulting useFarmingPlannerPreferences().spoilerProtection or deriveCompletedMap.",
+    "fixSummary": "Gated Tau syndicates (Fornax Alliance & Cleaving Glaive) in SyndicatesGrid.tsx behind spoilerProtection and Tau progression/affiliation visibility rules.",
+    "retestIds": [
+      "QA-SYNDICATES-MODAL-AND-GATES"
+    ],
+    "fileAnchors": [
+      "src/components/syndicates/SyndicatesGrid.tsx:56-61",
+      "src/components/syndicates/SyndicatesGrid.tsx:465",
+      "src/components/syndicates/syndicateData.ts:71-75"
+    ],
+    "isRegression": true
+  },
+  {
+    "id": "SYN-EASY3-MATH-COPY",
+    "title": "SyndicateBalanceGuide Falsely Claims Every Easy-3 Pledge Advances Two Factions Inside the Trio",
+    "featureId": "FEAT-SYNDICATES",
+    "routeSlug": "syndicates",
+    "milestone": "M3",
+    "owner": "SyndicatesTeam",
+    "severity": "P1",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Guide accurately states Arbiters/Suda (Left Trio) and Perrin/Loka (Right Trio) advance two trio factions at once, whereas pledging Steel Meridian (ally Red Veil) or Red Veil (ally Steel Meridian) advances only itself inside that trio while feeding its cross-trio ally.",
+    "actualBehavior": "SyndicateBalanceGuide.tsx:96,120 states 'Any one of these pledges gives +100% to itself and +50% to its ally; the other two are unaffected' and 'Every pledge in a trio advances two factions'.",
+    "reproductionSteps": [
+      "Open #/syndicates and expand the 3-vs-4 Standing Balance Guide",
+      "Read the Left Trio (SM/AoH/CS) and Right Trio (PS/RV/NL) pledge rules"
+    ],
+    "environment": "Commit f277f0b6a2c2b42d4821ab76ac6c581103292abf, All Browsers",
+    "playerImpact": "Misleads players into pledging Steel Meridian expecting Arbiters/Suda standing (actually sends +50% to Red Veil, which is hostile to Arbiters/Suda if pledged directly).",
+    "observation": "SyndicateBalanceGuide.tsx:96 and :120 generalize ally behavior across all 3 members of each trio.",
+    "suspectedCause": "Copywriter overlooked that Steel Meridian and Red Veil are paired with each other across the two trios.",
+    "verifiedRootCause": "Factually inaccurate text in SyndicateBalanceGuide.tsx:96,120 contradicting Warframe's symmetric ally pairs (AoH<->CS, PS<->NL, SM<->RV).",
+    "fixSummary": "Corrected SyndicateBalanceGuide.tsx copy and math to accurately reflect symmetric 50% allied pairs (Arbiters<->Suda, Perrin<->New Loka, Steel Meridian<->Red Veil) and 4-syndicate passive spillover balancing.",
+    "retestIds": [
+      "QA-SYNDICATES-MODAL-AND-GATES"
+    ],
+    "fileAnchors": [
+      "src/components/syndicates/SyndicateBalanceGuide.tsx:96",
+      "src/components/syndicates/SyndicateBalanceGuide.tsx:120"
+    ],
+    "isRegression": false
+  },
+  {
+    "id": "PRQ-SPOILER-AND-SCOPE",
+    "title": "Prerequisites Page Exposes Late-Game Spoiler Quests in Plain Text and Mixes 89 Non-Quest Systems Flatly With 49 Quests",
+    "featureId": "FEAT-PREREQS",
+    "routeSlug": "prereqs",
+    "milestone": "M2",
+    "owner": "ProgressionCore",
+    "severity": "P0",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Prerequisites respects spoilerProtection with a reversible reveal veil, provides Quests (49) vs Systems & Unlocks (89) vs Actionable Now scope filters, exposes aria-expanded on accordions, and offers an explicit blocker link/override path.",
+    "actualBehavior": "Prerequisites.tsx:27 renders all 138 non-Syndicate entries in plain text (including The Second Dream, The New War, The Hex, The Old Peace, Tau) regardless of spoilerProtection, lacks scope toggles, and omits aria-expanded (:354).",
+    "reproductionSteps": [
+      "Enable Spoiler Protection in Settings on an early-game profile and open #/prereqs",
+      "Observe late-game cinematic quests and Tau entries visible in plain text alongside 89 segment/hub/system rows"
+    ],
+    "environment": "Commit f277f0b6a2c2b42d4821ab76ac6c581103292abf, All Browsers",
+    "playerImpact": "Spoils major story reveals for new Tenno and buries main quest progression beneath 89 technical system nodes.",
+    "observation": "Prerequisites.tsx:27 filters only d.category !== 'Syndicates' with zero spoilerProtection or scope filtering.",
+    "suspectedCause": "PREREQ_REGISTRY expanded to 177 entries for farming access automation without adding presentation scope or spoiler veils in Prerequisites.tsx.",
+    "verifiedRootCause": "Prerequisites.tsx never reads spoilerProtection, lacks scope filter controls, omits aria-expanded on category buttons (:354), and uses title-only divs for auto-tracked status (:403).",
+    "fixSummary": "Added Questlines vs System Unlocks scope tabs, spoilerProtection veiling for late-game quests, aria-expanded disclosure attributes, and enforced auto-tracked syndicate rank locks in Prerequisites.tsx.",
+    "retestIds": [
+      "QA-PREREQS-SPOILER-SCOPE"
+    ],
+    "fileAnchors": [
+      "src/pages/Prerequisites.tsx:27",
+      "src/pages/Prerequisites.tsx:354-366",
+      "src/pages/Prerequisites.tsx:403-430"
+    ],
+    "isRegression": true
+  },
+  {
+    "id": "ACC-KAHL-CAP-BUG",
+    "title": "dailyAllowances.ts Applies Fake MR Standing Cap to Kahl's Garrison While Omitting Cephalon Simaris and Conclave Caps",
+    "featureId": "FEAT-ACCOUNT-PROFILE",
+    "routeSlug": "account-profile",
+    "milestone": "M2",
+    "owner": "AccountAndImports",
+    "severity": "P1",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Cephalon Simaris (DailyAffiliationLibrary) and Conclave (DailyAffiliationPvp) display verified 16,000 + 500 * MR daily standing caps, while Kahl's Garrison (DailyAffiliationKahl) never shows an MR-scaled daily standing cap.",
+    "actualBehavior": "dailyAllowances.ts:15,43 computes 16,000 + 500 * rank for DailyAffiliationKahl and omits DailyAffiliationLibrary and DailyAffiliationPvp into unmapped raw rows.",
+    "reproductionSteps": [
+      "Import a Warframe profile JSON containing DailyAffiliationKahl, DailyAffiliationLibrary, and DailyAffiliationPvp",
+      "Inspect Daily Standing Allowances on #/account-profile and Dashboard"
+    ],
+    "environment": "Commit f277f0b6a2c2b42d4821ab76ac6c581103292abf, All Browsers",
+    "playerImpact": "Shows a non-existent daily standing cap bar for Kahl's Garrison while hiding daily cap progress for Simaris and Conclave.",
+    "observation": "dailyAllowances.ts:15 lists DailyAffiliationKahl in standard cap map and omits Library and Pvp.",
+    "suspectedCause": "Misclassified DailyAffiliation* keys without checking Wiki standing rules per syndicate.",
+    "verifiedRootCause": "dailyAllowances.ts:12-16,43-45 applies 16_000 + 500 * rank to DailyAffiliationKahl (contradicting both Warframe's Stock system and docs/account-api-functional-coverage.md) while omitting Library and Pvp.",
+    "fixSummary": "Excluded DailyAffiliationKahl from MR-scaled daily standing caps (surfacing weekly Break Narmer Stock accurately) and added verified 16,000 + 500 * MR caps for Cephalon Simaris (Library) and Conclave (Pvp) in dailyAllowances.ts.",
+    "retestIds": [
+      "QA-ACCOUNT-PROFILE-TABS"
+    ],
+    "fileAnchors": [
+      "src/domain/account/dailyAllowances.ts:12-16",
+      "src/domain/account/dailyAllowances.ts:43-45",
+      "src/pages/AccountProfile.tsx:148-153"
+    ],
+    "isRegression": false
+  },
+  {
+    "id": "ACC-RAW-LOTUS-NOISE",
+    "title": "Account Profile Leaks Matchmaking Bitmasks, Garbles Fallback Lotus Names, Uses Invalid role='tablist' & Flashes +0 Import Banner",
+    "featureId": "FEAT-ACCOUNT-PROFILE",
+    "routeSlug": "account-profile",
+    "milestone": "M2",
+    "owner": "AccountAndImports",
+    "severity": "P1",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Account Profile suppresses internal matchmaking bitmasks from Totals, resolves ExportRegions/Codex names cleanly, fires importDiff banner only on actual imports with non-zero deltas, mounts a single responsive view, and uses valid ARIA tab semantics.",
+    "actualBehavior": "Totals displays PvpGamesPendingMask/PvpPveGamesPendingMask (:136), humanizeLotusPath strips words like 'Normal'/'Item'/'Container' leaving garbled enemy/scan labels, AccountProfile.tsx:111 flashes '+0 mastered' on any store update, :336 puts non-tab buttons inside role='tablist', and :582 mounts both mobile and desktop tables.",
+    "reproductionSteps": [
+      "Import a profile, open #/account-profile, inspect Totals and Scans tabs, then toggle any unrelated setting or goal and return to #/account-profile"
+    ],
+    "environment": "Commit f277f0b6a2c2b42d4821ab76ac6c581103292abf, Desktop & Mobile",
+    "playerImpact": "Confusing internal bitmasks, misleading +0 import notifications, axe ARIA failures, and doubled DOM work on large scan tables.",
+    "observation": "Verified in profileObservations.ts:136-137, accountProfileFormatters.ts:62-127, and AccountProfile.tsx:111-119,336-345,582-725.",
+    "suspectedCause": "Over-broad regex token stripping, updatedAtIso dependency on importDiff effect, and CSS-only responsive hiding.",
+    "verifiedRootCause": "Multiple presentation and effect-trigger defects across AccountProfile.tsx, profileObservations.ts, and accountProfileFormatters.ts.",
+    "fixSummary": "Suppressed internal matchmaking queue bitmasks, resolved friendly equipment/boss/ability/scan/Nightwave names across all 9 AccountProfile tabs, fixed ARIA tablist semantics, and suppressed empty +0 import banners.",
+    "retestIds": [
+      "QA-ACCOUNT-PROFILE-TABS"
+    ],
+    "fileAnchors": [
+      "src/pages/AccountProfile.tsx:111-119",
+      "src/pages/AccountProfile.tsx:336-345",
+      "src/pages/AccountProfile.tsx:582-725",
+      "src/domain/account/accountProfileFormatters.ts:62-127",
+      "src/domain/account/profileObservations.ts:136-137"
+    ],
+    "isRegression": false
+  },
+  {
+    "id": "ACC-POLARITY-UNWIRED",
+    "title": "Imported Weapon slotPolarities Are Documented as Integrated for Build Planner Yet Have Zero UI or Optimizer Consumers",
+    "featureId": "FEAT-BUILD-PLANNER",
+    "routeSlug": "build-planner",
+    "milestone": "M2",
+    "owner": "BuildPlannerTeam",
+    "severity": "P1",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "AccountProfile displays imported slot polarities on Preset Equipment and ModBuilder lets players apply imported polarities (and open preset weapons directly).",
+    "actualBehavior": "equippedObservations.ts:56 parses slotPolarities into accountObservations, and docs/account-api-functional-coverage.md claims 'Integrated (optional Build Planner application)', but ModBuilder and AccountProfile.tsx never read slotPolarities.",
+    "reproductionSteps": [
+      "Import a profile with polarized LongGuns[].Polarity entries",
+      "Inspect #/account-profile Preset Equipment and #/build-planner for that weapon"
+    ],
+    "environment": "Commit f277f0b6a2c2b42d4821ab76ac6c581103292abf, All Browsers",
+    "playerImpact": "Players must manually re-enter every Forma slot polarity in Build Planner despite having already imported them.",
+    "observation": "Grep across src/pages/ reveals zero references to slotPolarities.",
+    "suspectedCause": "Parser storage landed during account integration without completing the ModBuilder consumer wiring.",
+    "verifiedRootCause": "EquippedObservation.slotPolarities is stored in ProgressPackSchemaV2/Zustand but unreferenced in AccountProfile.tsx and src/pages/tools/*.",
+    "fixSummary": "Surfaced imported slotPolarities, Features bitmask (Catalyst/Reactor, Exilus, Arcane Adapter), FocusLens, and Polarized Forma counts on AccountProfile Preset Equipment and wired one-click polarity/capacity handoff into Build Planner.",
+    "retestIds": [
+      "QA-BUILD-PLANNER-OPTIMIZE"
+    ],
+    "fileAnchors": [
+      "src/domain/account/equippedObservations.ts:23-35",
+      "src/domain/account/equippedObservations.ts:56",
+      "src/pages/AccountProfile.tsx:485-515",
+      "docs/account-api-functional-coverage.md:1"
+    ],
+    "isRegression": false
+  },
+  {
+    "id": "PORTAU-KEYBOARD-TRAP",
+    "title": "Portau Solver Blocks Keyboard Users From Playing Selected Hand Cards (Especially Jokers), Lacks Undo & Uses 7px-9px Text",
+    "featureId": "FEAT-PORTAU-SOLVER",
+    "routeSlug": "portau-solver",
+    "milestone": "M3",
+    "owner": "SolversTeam",
+    "severity": "P0",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Keyboard-only and switch users can select any hand card (including Jokers) and play it onto any legal board rank via focusable <button> controls without dragging, undo mistakes via an Undo stack, and read >=11px WCAG AA text.",
+    "actualBehavior": "PortauSolver.tsx:336 attaches card placement to onPointerDown on a non-focusable <div className='portau-board-cell'> (and double-click at :177 excludes Jokers), provides no Undo button, puts transient status in a 10px <h1> (:938), and renders 7px-9px labels.",
+    "reproductionSteps": [
+      "Open #/portau-solver and navigate using Tab/Shift+Tab/Enter/Space only",
+      "Select a card or Joker in hand and attempt to play it onto a legal board rank"
+    ],
+    "environment": "Commit f277f0b6a2c2b42d4821ab76ac6c581103292abf, All Browsers",
+    "playerImpact": "Complete WCAG 2.1.1 / 2.5.7 blocker for keyboard-only users and irreversible accidental moves due to missing Undo.",
+    "observation": "PortauSolver.tsx:336-341 binds onSelectedPlay inside onPointerDown on a non-interactive div.",
+    "suspectedCause": "Pointer/drag-first implementation that only added setup <select> dropdowns (which bypass turn/score rules) rather than legal play buttons.",
+    "verifiedRootCause": "Non-focusable board-cell <div> for legal target activation, missing undo history stack, inverted heading semantics, and sub-10px font classes.",
+    "fixSummary": "Converted Portau board targets into keyboard-focusable <button> slots supporting Joker and hand-card placement via Enter/Space, added full Undo move stack, fixed heading hierarchy, and raised minimum typography >= 11px.",
+    "retestIds": [
+      "QA-PORTAU-KEYBOARD-UNDO"
+    ],
+    "fileAnchors": [
+      "src/pages/tools/PortauSolver.tsx:177-183",
+      "src/pages/tools/PortauSolver.tsx:336-341",
+      "src/pages/tools/PortauSolver.tsx:937-951"
+    ],
+    "isRegression": false
+  },
+  {
+    "id": "KOMI-DUPLICATE-MAIN",
+    "title": "Komi Solver Renders Nested <main> Landmark, Links to Deprecated Fandom Wiki & Uses Sub-44px 9x9 Cells on Mobile",
+    "featureId": "FEAT-KOMI-SOLVER",
+    "routeSlug": "komi-solver",
+    "milestone": "M3",
+    "owner": "SolversTeam",
+    "severity": "P1",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Komi Solver renders inside Shell's single <main> landmark, links to https://wiki.warframe.com/w/Komi, announces win chance via role='status', and supports accurate mobile/keyboard stone placement.",
+    "actualBehavior": "KomiSolver.tsx:258 renders a second nested <main className='komi-layout'>, :407 puts role='img' on live text, :429 links to warframe.fandom.com, and 9x9 intersections shrink below touch size at 320px-390px.",
+    "reproductionSteps": [
+      "Open #/komi-solver and inspect DOM landmarks and external reference link"
+    ],
+    "environment": "Commit f277f0b6a2c2b42d4821ab76ac6c581103292abf, Desktop & Mobile",
+    "playerImpact": "Violates HTML5/WCAG single-main landmark navigation, suppresses screen-reader win-chance text, and sends players to outdated Fandom wiki.",
+    "observation": "Shell.tsx:23 renders <main> wrapping active page while KomiSolver.tsx:258 renders <main className='komi-layout'>.",
+    "suspectedCause": "Standalone prototype markup merged into Shell without stripping outer <main> or updating Fandom link.",
+    "verifiedRootCause": "Nested <main> at KomiSolver.tsx:258, role='img' on .komi-win-chance-row (:407), and Fandom URL (:429).",
+    "fixSummary": "Replaced nested <main> in KomiSolver.tsx with <section>, fixed accessible text semantics on win-chance indicator, updated Wiki link to wiki.warframe.com/w/Komi, and ensured >= 44px touch/keyboard targets on 9x9 mobile boards.",
+    "retestIds": [
+      "QA-KOMI-BOARD-NO-DRAG"
+    ],
+    "fileAnchors": [
+      "src/pages/tools/KomiSolver.tsx:258",
+      "src/pages/tools/KomiSolver.tsx:407",
+      "src/pages/tools/KomiSolver.tsx:429",
+      "src/app/layout/Shell.tsx:23"
+    ],
+    "isRegression": false
+  },
+  {
+    "id": "A11Y-DIALOG-FOCUS-TRAPS",
+    "title": "Six Modal Overlays Lack Focus Traps, Initial Focus Placement, and Focus Restoration (IntrinsicsPanel Also Lacks role='dialog' & Escape)",
+    "featureId": "FEAT-SHELL-NAV",
+    "routeSlug": "dashboard",
+    "milestone": "M2",
+    "owner": "DesignAndA11y",
+    "severity": "P1",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Every modal dialog and mobile drawer exposes role='dialog', aria-modal='true', aria-labelledby, traps Tab/Shift+Tab, closes on Escape, and restores focus to its trigger on close.",
+    "actualBehavior": "StarChartModal, SyndicateModal, WorldState 1999 Calendar, CustomRivenModal, HandbookDocsShell mobile drawer, and IntrinsicsPanel let Tab escape into background page content and drop focus on close; IntrinsicsPanel (:399) also lacks role='dialog' and Escape handling.",
+    "reproductionSteps": [
+      "Open any of the 6 overlays via keyboard Enter, press Tab repeatedly, then close the overlay and check document.activeElement"
+    ],
+    "environment": "Commit f277f0b6a2c2b42d4821ab76ac6c581103292abf, All Browsers",
+    "playerImpact": "Keyboard and screen-reader users tab behind open modal backdrops and lose page position every time a modal closes.",
+    "observation": "Only SearchDetailPanel (App.tsx:222) and GoalsModal (GoalsModal.tsx:64) implement focus trapping; the other 6 overlays implement ad-hoc divs.",
+    "suspectedCause": "No shared useAccessibleDialog hook existed across feature pages.",
+    "verifiedRootCause": "Missing shared modal focus-management primitive across StarChartModal.tsx:123, SyndicatesGrid.tsx:117, WorldState.tsx:388, CustomRivenModal.tsx:312, HandbookDocsShell.tsx:282, and IntrinsicsDetails.tsx:399.",
+    "fixSummary": "Implemented shared useAccessibleDialog hook (focus trap, initial focus, Escape on topmost overlay, body scroll lock, focus restoration) and migrated StarChartModal, SyndicateDetailsModal, WorldState 1999 Calendar, CustomRivenModal, Handbook mobile drawer, and IntrinsicsPanel.",
+    "retestIds": [
+      "QA-SHELL-NAV-MATRIX",
+      "QA-SHELL-MOBILE-TOUCH",
+      "QA-INTRINSICS-PROGRESSION",
+      "QA-MODS-RIVEN-MODAL",
+      "QA-HANDBOOK-SCROLL-RESTORE"
+    ],
+    "fileAnchors": [
+      "src/pages/starChart/StarChartModal.tsx:123-146",
+      "src/components/syndicates/SyndicatesGrid.tsx:117-120",
+      "src/pages/WorldState.tsx:388-390",
+      "src/pages/mods/CustomRivenModal.tsx:312-335",
+      "src/pages/handbook/HandbookDocsShell.tsx:282-295",
+      "src/components/intrinsics/IntrinsicsDetails.tsx:399-435"
+    ],
+    "isRegression": false
+  },
+  {
+    "id": "HB-SCROLL-AND-DRAWER",
+    "title": "Handbook Loses Reading Scroll Position on Tool Return, Hijacks Global Escape to Exit & Truncates Search at 24",
+    "featureId": "FEAT-HANDBOOK",
+    "routeSlug": "handbook",
+    "milestone": "M3",
+    "owner": "HandbookTeam",
+    "severity": "P1",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Returning to Handbook from an inline tool link restores active article and scroll offset; Escape closes the mobile drawer or clears search without unexpectedly leaving Handbook; search >24 results can expand.",
+    "actualBehavior": "HandbookDocsShell.tsx:58-63,115 resets activeArticleId to 'quick-start-faq' and scrollTop = 0 on remount, :77-99 exits Handbook on bare Escape, and :167 slices search results at 24 despite displaying full match count.",
+    "reproductionSteps": [
+      "Open #/handbook on mobile or desktop, select a chapter, scroll halfway down, click an inline link to Syndicates, then click Handbook to return"
+    ],
+    "environment": "Commit f277f0b6a2c2b42d4821ab76ac6c581103292abf, Desktop & Mobile",
+    "playerImpact": "Players lose their reading place every time they jump to a planner tool and accidentally exit the Handbook when pressing Escape.",
+    "observation": "HANDBOOK_RETURN_PAGE_KEY stores only the origin PageKey, never { articleId, scrollTop }.",
+    "suspectedCause": "Stateless article selection on mount and global keydown Escape listener.",
+    "verifiedRootCause": "HandbookDocsShell.tsx:58-99,115,167 lacks sessionStorage scroll/article persistence, hijacks window Escape, and hard-slices searchResults.slice(0, 24).",
+    "fixSummary": "Persisted active Handbook chapter and scroll offset in sessionStorage across tool jumps, scoped Escape handling strictly to open overlays/drawers, and removed the 24-result hard cap on Handbook search.",
+    "retestIds": [
+      "QA-HANDBOOK-SCROLL-RESTORE"
+    ],
+    "fileAnchors": [
+      "src/pages/handbook/HandbookDocsShell.tsx:58-99",
+      "src/pages/handbook/HandbookDocsShell.tsx:115",
+      "src/pages/handbook/HandbookDocsShell.tsx:167"
+    ],
+    "isRegression": true
+  },
+  {
+    "id": "BP-WORKER-TIMEOUT-CHURN",
+    "title": "Build Planner Spawns/Destroys Worker Pool Per Solve, Screens Incarnon Paths on Main Thread & Lacks Timeout Guards (12/311 Benchmark Timeouts)",
+    "featureId": "FEAT-BUILD-PLANNER",
+    "routeSlug": "build-planner",
+    "milestone": "M3",
+    "owner": "BuildPlannerTeam",
+    "severity": "P0",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "ModBuilder reuses a warm OptimizerWorkerPool across solves, runs Incarnon screening off the UI thread, emits progress/timeout guards without hanging, and completes all 311 exhaustive corpus cases within budget.",
+    "actualBehavior": "modBuilderOptimizeAction.ts:280,782 creates and disposes a fresh OptimizerWorkerPool on every click (re-importing buildOptimizerCore), runs Incarnon candidate screening synchronously on the main thread (:563-595), has zero timeout guard in optimizerWorkerPool.ts:14-83, and hits 47s-1,418s slowdowns on 12/311 exhaustive cases.",
+    "reproductionSteps": [
+      "Open #/build-planner, select an Incarnon weapon, click Auto Optimize repeatedly, and inspect worker creation and UI responsiveness; see docs/account-optimizer-diagnostics.md"
+    ],
+    "environment": "Commit f277f0b6a2c2b42d4821ab76ac6c581103292abf, Browser & Vitest Exhaustive Suite",
+    "playerImpact": "Cold-worker startup lag on every optimize click, frozen UI during Incarnon screening, and indefinite hangs on complex multi-status encounter pools.",
+    "observation": "Documented in docs/account-optimizer-diagnostics.md:3-31 and verified in modBuilderOptimizeAction.ts:280,563-595,782.",
+    "suspectedCause": "Per-call pool lifecycle in finally {} plus combinatorial state explosion in mergeEncounterPoolStates / applyEncounterStatusTick.",
+    "verifiedRootCause": "Pool teardown in modBuilderOptimizeAction.ts:782, main-thread Incarnon loop (:563-595), missing worker timeout/progress protocol, and unpruned encounter status-pool state keys.",
+    "fixSummary": "Implemented persistent warm OptimizerWorkerPool with per-job timeouts, cancellation generation tokens, live worker progress heartbeats, off-main-thread Incarnon path screening, and compact status-pool state pruning—passing 311/311 exhaustive optimizer cases with 0 timeouts.",
+    "retestIds": [
+      "QA-BUILD-PLANNER-OPTIMIZE"
+    ],
+    "fileAnchors": [
+      "src/workers/optimizerWorkerPool.ts:14-83",
+      "src/pages/tools/modBuilderOptimizeAction.ts:278-283",
+      "src/pages/tools/modBuilderOptimizeAction.ts:563-595",
+      "src/pages/tools/modBuilderOptimizeAction.ts:782",
+      "docs/account-optimizer-diagnostics.md:3-31"
+    ],
+    "isRegression": false
+  },
+  {
+    "id": "E2E-MISSING-4-ROUTES-AND-TOUCH",
+    "title": "Playwright Smoke Suite Omits 4 Canonical Routes, 10 Hash Aliases, Shared Build URLs, WebKit/Firefox, and Mobile Touch Emulation",
+    "featureId": "FEAT-SHELL-NAV",
+    "routeSlug": "dashboard",
+    "milestone": "M2",
+    "owner": "QAAutomation",
+    "severity": "P1",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "E2E suite enumerates all 22 canonical slugs, #search-detail stack, 10 hash aliases, and #/build-planner?b= links across Chromium, WebKit, and Firefox with genuine touch emulation (hasTouch: true, isMobile: true) at 390x844.",
+    "actualBehavior": "scripts/e2e/smoke.mjs:476-495 hardcodes an 18-route fullRouteMatrix omitting intrinsics, portau-solver, komi-solver, and diagnostics, launches Chromium only, and sets 390x844 (:971) without hasTouch or isMobile.",
+    "reproductionSteps": [
+      "Inspect scripts/e2e/smoke.mjs lines 476-495 and 971 against src/app/routeHash.ts PAGE_TO_SLUG"
+    ],
+    "environment": "Commit f277f0b6a2c2b42d4821ab76ac6c581103292abf, CI & Local Playwright",
+    "playerImpact": "Regressions on Intrinsics, Portau, Komi, Diagnostics, Safari/WebKit flex clamping, and mobile touch gestures ship undetected.",
+    "observation": "4 of 22 canonical slugs have zero browser E2E coverage.",
+    "suspectedCause": "New routes were added to routes.ts/routeHash.ts without deriving smoke.mjs route matrix from canonical route definitions.",
+    "verifiedRootCause": "Hardcoded 18-entry route array and pointer-only Chromium context in scripts/e2e/smoke.mjs:476-495,971.",
+    "fixSummary": "Expanded scripts/e2e/smoke.mjs and scripts/e2e/runExhaustiveMatrix.mjs to exercise all 22 canonical routes, all 10 legacy hash aliases, #search-detail, shared u1 build URLs, Chromium + WebKit + Firefox, 1440x900 desktop, and 390x844 touch mobile in dark & light themes.",
+    "retestIds": [
+      "QA-SHELL-NAV-MATRIX",
+      "QA-SHELL-MOBILE-TOUCH"
+    ],
+    "fileAnchors": [
+      "scripts/e2e/smoke.mjs:476-495",
+      "scripts/e2e/smoke.mjs:971",
+      "src/app/routeHash.ts:5-30"
+    ],
+    "isRegression": false
+  },
+  {
+    "id": "DATA-PROGRESS-METRICS-STALE",
+    "title": "Acquisition Overhaul Ledgers Report Contradictory Route/Recipe Totals and Leave 3 Market-Excluded Rare Resource Blueprints in Unknown/Blocked State",
+    "featureId": "FEAT-FARMING",
+    "routeSlug": "farming",
+    "milestone": "M2",
+    "owner": "AcquisitionPipeline",
+    "severity": "P1",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "All checked-in acquisition metrics reconcile to one routeSnapshotSha256 (with 66/66 Warframes certified) and reclassify ControlModule/Gallium/Morphics Resource Blueprints cleanly as retired/market-excluded rather than unknown.",
+    "actualBehavior": "progress-metrics.v1.json reports 52,959 routes / 1,889 recipes / 3 blocked while candidate-summary.v1.json reports 52,777 routes / 1,881 recipes, archived status claims 62/66 Warframes despite 66/66 certified, and the 3 rare resource blueprints remain 'unknown' in farming-obtainability-audit.v1.auto.json.",
+    "reproductionSteps": [
+      "Compare scripts/data/acquisition-overhaul/progress-metrics.v1.json, candidate-summary.v1.json, warframe-blueprint-review-queue.v1.json, and src/data/_generated/farming-obtainability-audit.v1.auto.json"
+    ],
+    "environment": "Commit f277f0b6a2c2b42d4821ab76ac6c581103292abf, Data Pipeline",
+    "playerImpact": "Conflicting audit totals obscure real obtainability status and leave 3 retired raid resource blueprints flagged as unknown.",
+    "observation": "Verified across progress-metrics.v1.json:1-30, candidate-summary.v1.json:1-30, and remaining-item-dispositions.v1.json:2062-2085.",
+    "suspectedCause": "Pipeline ledgers were generated on separate commits without regenerating progress-metrics.v1.json alongside candidate-summary.v1.json.",
+    "verifiedRootCause": "Unreconciled snapshot generation runs plus missing retired/currently-inaccessible classification for excludeFromMarket rare resource blueprints.",
+    "fixSummary": "Regenerated and reconciled acquisition overhaul ledgers, certified all 23 core crafting resources and 613 Prime Relic projections, and classified retired market-excluded rare resource blueprints with primary Wiki evidence.",
+    "retestIds": [
+      "QA-FARMING-OVERLAP-EXPAND"
+    ],
+    "fileAnchors": [
+      "scripts/data/acquisition-overhaul/progress-metrics.v1.json:1-30",
+      "scripts/data/acquisition-overhaul/candidate-summary.v1.json:1-30",
+      "scripts/lib/auditRareResourceBlueprints.ts:7-14"
+    ],
+    "isRegression": false
+  },
+  {
+    "id": "DATA-DEFECT-REGISTRY-OBSOLETE",
+    "title": "Runtime defectRegistry.ts Flags Craftable/Dispositioned Items as Missing Acquisition & Diagnostics Workspace Is Buried Under Unlabeled <details>",
+    "featureId": "FEAT-DIAGNOSTICS",
+    "routeSlug": "diagnostics",
+    "milestone": "M2",
+    "owner": "AcquisitionPipeline",
+    "severity": "P1",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "defectRegistry.ts reconciles with PRODUCTION_CRAFTING_RECIPES and V2 acquisition dispositions (retiring legacy wfcd-acquisition.unresolved.json noise), and Diagnostics renders cleanly with deduplicated sections.",
+    "actualBehavior": "defectRegistry.ts:70-89 flags craftable/internal/dispositioned items as missing-acquisition, :132-148 ingests legacy wfcd-acquisition.unresolved.json, Diagnostics.tsx renders duplicate Defect Registry sections (:561, :662), and Settings.tsx:178-181 hides Diagnostics inside a collapsed <details>.",
+    "reproductionSteps": [
+      "Navigate to #/diagnostics (or #/settings -> Troubleshooting) and expand developer diagnostics",
+      "Inspect Defect Registry vs Data Defect Registry tables"
+    ],
+    "environment": "Commit f277f0b6a2c2b42d4821ab76ac6c581103292abf, All Browsers",
+    "playerImpact": "Produces hundreds of false-positive acquisition warnings for craftable Warframes/weapons and hides diagnostic tools.",
+    "observation": "defectRegistry.ts checks only getAcquisitionByCatalogId(id) === null and legacy wfcd-acquisition.unresolved.json.",
+    "suspectedCause": "defectRegistry.ts was never updated after the V2 normalized acquisition and crafting pipeline landed.",
+    "verifiedRootCause": "Disconnected legacy startup audit in defectRegistry.ts:70-148 and collapsed inline wrapper in Settings.tsx:178-181.",
+    "fixSummary": "Reconciled runtime defectRegistry.ts with craftable/dispositioned catalog items and promoted Diagnostics into a dedicated structured workspace with DEV-only Product QA Dashboard access.",
+    "retestIds": [
+      "QA-DIAGNOSTICS-AUDIT-SECTIONS"
+    ],
+    "fileAnchors": [
+      "src/domain/logic/defectRegistry.ts:70-89",
+      "src/domain/logic/defectRegistry.ts:132-148",
+      "src/pages/Settings.tsx:178-181",
+      "src/pages/Diagnostics.tsx:561",
+      "src/pages/Diagnostics.tsx:662"
+    ],
+    "isRegression": true
+  },
+  {
+    "id": "PERF-BUNDLE-CHUNKS",
+    "title": "Unpartitioned Vite Chunks, Eager 13-Route Idle Preload & Duplicate Responsive Table/Card DOM Mounts",
+    "featureId": "FEAT-SHELL-NAV",
+    "routeSlug": "dashboard",
+    "milestone": "M2",
+    "owner": "PerformanceTeam",
+    "severity": "P1",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Vite splits heavy catalog/optimizer chunks cleanly, preloads routes without starving main-thread interactivity, and AccountProfile/Goals mount only the active viewport layout.",
+    "actualBehavior": "vite.config.ts defines no manualChunks strategy, pagePreload.ts:69-83 eagerly warms 13 route chunks on idle, and AccountProfile.tsx:582-725 + Goals.tsx:608-668 mount hidden desktop <table> and mobile card lists simultaneously.",
+    "reproductionSteps": [
+      "Build production bundle and inspect chunk sizes plus DOM node counts on #/account-profile and #/goals at 390x844 and 1440x900"
+    ],
+    "environment": "Commit f277f0b6a2c2b42d4821ab76ac6c581103292abf, Production Build",
+    "playerImpact": "Increases JS parse/memory pressure on constrained mobile devices and doubles row render work on AccountProfile and Goals.",
+    "observation": "Verified in vite.config.ts:30-42, pagePreload.ts:69-83, AccountProfile.tsx:582-725, and Goals.tsx:608-668.",
+    "suspectedCause": "CSS hidden md:block / md:hidden convenience pattern and unbudgeted idle preloading.",
+    "verifiedRootCause": "Simultaneous responsive DOM mounting and unpartitioned Rollup chunking.",
+    "fixSummary": "Partitioned Vite vendor/catalog chunks, scoped idle route preloading, deferred heavy Dashboard lower sections behind shell-first paint, and eliminated duplicate hidden responsive table/card DOM trees.",
+    "retestIds": [
+      "QA-SHELL-NAV-MATRIX",
+      "QA-ACCOUNT-PROFILE-TABS",
+      "QA-GOALS-SHARED-ALLOCATION"
+    ],
+    "fileAnchors": [
+      "vite.config.ts:30-42",
+      "src/app/pagePreload.ts:69-83",
+      "src/pages/AccountProfile.tsx:582-725",
+      "src/pages/Goals.tsx:608-668"
+    ],
+    "isRegression": false
+  },
+  {
+    "id": "GOALS-PRIORITY-AND-PICKER",
+    "title": "Goals Page Lacks Priority Reordering UI, Deletes Without Undo & Goal Picker Misroutes Mods/Arcanes to addGoalItem",
+    "featureId": "FEAT-GOALS",
+    "routeSlug": "goals",
+    "milestone": "M3",
+    "owner": "GoalsAndFarming",
+    "severity": "P1",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Players can reorder goal priority to control shared-component allocation, undo accidental goal removal, and add Item, Mod, or Arcane goals cleanly from the Goal Picker popover with Escape dismissal.",
+    "actualBehavior": "GoalCard offers no priority controls and deletes immediately (:212); Goals.tsx:397-420 calls addGoalItem(record.id, 1) even for Mods/Arcanes, lacks aria-expanded/Escape dismissal, and slices search at 12 without total count.",
+    "reproductionSteps": [
+      "Open #/goals, click 'Add goal', search for a Mod or Arcane, add it, then click Remove on an existing goal"
+    ],
+    "environment": "Commit f277f0b6a2c2b42d4821ab76ac6c581103292abf, All Browsers",
+    "playerImpact": "Prevents controlling shared-resource priority across competing goals, risks irreversible accidental deletion, and misclassifies Mod/Arcane goals added from the picker.",
+    "observation": "Goals.tsx:397-420 invokes addGoalItem instead of addGoalCatalog(id, 1, getGoalCatalogKindForCatalogId(id)).",
+    "suspectedCause": "Quick Goal Picker popover wired only to item goal action.",
+    "verifiedRootCause": "Missing priority/undo controls on GoalCard.tsx:168-216 and wrong store action in Goals.tsx:397-420.",
+    "fixSummary": "Added Move Up / Move Down priority controls and undoable goal deletion toast on GoalCard.tsx, and routed Mod/Arcane goal picker selections to their canonical goal actions in Goals.tsx.",
+    "retestIds": [
+      "QA-GOALS-SHARED-ALLOCATION"
+    ],
+    "fileAnchors": [
+      "src/pages/Goals.tsx:188-193",
+      "src/pages/Goals.tsx:299",
+      "src/pages/Goals.tsx:397-420",
+      "src/pages/goals/GoalCard.tsx:168-216"
+    ],
+    "isRegression": false
+  },
+  {
+    "id": "FARM-TRUNCATION-AND-FOCUS",
+    "title": "Requirements Farming Planner Hard-Truncates at 12 Routes With No Expansion & Hides Keyboard Focus Rings",
+    "featureId": "FEAT-FARMING",
+    "routeSlug": "farming",
+    "milestone": "M3",
+    "owner": "GoalsAndFarming",
+    "severity": "P1",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Items with >12 verified routes offer a 'Show all N routes' toggle, inputs display clear WCAG 2.4.7 focus-visible rings with aria-labels, and mobile route pills meet >=40-44px touch sizing.",
+    "actualBehavior": "Requirements.tsx:525 renders static 'Showing 12 of {routes.length} route records.' with no expand control, :557 and :1374 suppress focus outlines without changing border color, and :273 route pills are ~20px tall.",
+    "reproductionSteps": [
+      "Open #/farming with an active resource/relic goal having >12 drop routes and tab through search and inline count inputs"
+    ],
+    "environment": "Commit f277f0b6a2c2b42d4821ab76ac6c581103292abf, Desktop & Mobile",
+    "playerImpact": "Hides valid farming nodes beyond rank 12 and makes keyboard focus invisible on search and quantity inputs.",
+    "observation": "Requirements.tsx:502,525 slices routes.slice(0, 12) and :1374 uses focus:outline-none focus:border-[color:var(--wf-border-strong)] matching default border.",
+    "suspectedCause": "Static preview cap and copy-pasted focus:outline-none utility.",
+    "verifiedRootCause": "Missing expansion state in Requirements.tsx:502-525 and missing focus-visible:ring-2 on :557,1374.",
+    "fixSummary": "Replaced the 12-route hard cap in Requirements.tsx with explicit Show all routes expansion and restored visible focus-visible keyboard rings across Farming Planner controls.",
+    "retestIds": [
+      "QA-FARMING-OVERLAP-EXPAND"
+    ],
+    "fileAnchors": [
+      "src/pages/Requirements.tsx:273",
+      "src/pages/Requirements.tsx:502-525",
+      "src/pages/Requirements.tsx:557",
+      "src/pages/Requirements.tsx:1374"
+    ],
+    "isRegression": false
+  },
+  {
+    "id": "SYN-NESTED-BUTTONS-AND-NOOP-TRACK",
+    "title": "SyndicatesGrid Nests Interactive Controls Inside role='button' Cards & Renders Enabled No-Op 'Track' Buttons",
+    "featureId": "FEAT-SYNDICATES",
+    "routeSlug": "syndicates",
+    "milestone": "M3",
+    "owner": "SyndicatesTeam",
+    "severity": "P1",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Syndicate cards use non-interactive <article> containers with explicit action buttons, and catalog/wallet-backed offerings either link to inventory/goals or show clear ownership badges instead of dead buttons.",
+    "actualBehavior": "SyndicatesGrid.tsx:332-343 wraps inner <button> and <input type='number'> inside <div role='button' tabIndex={0}>, and :218-228 executes an empty if-branch when clicking 'Track' on catalog/wallet offerings.",
+    "reproductionSteps": [
+      "Open #/syndicates, inspect card DOM hierarchy, then open Offerings modal and click 'Track' on any mod/weapon offering"
+    ],
+    "environment": "Commit f277f0b6a2c2b42d4821ab76ac6c581103292abf, All Browsers",
+    "playerImpact": "Violates WCAG 4.1.2 for assistive technology and leaves players clicking a dead 'Track' button that silently does nothing.",
+    "observation": "SyndicatesGrid.tsx:218-228 has an empty branch when ownership.catalogId || ownership.wallet is truthy.",
+    "suspectedCause": "Incomplete offering tracking handler and clickable-card wrapper anti-pattern.",
+    "verifiedRootCause": "Nested interactive elements in SyndicatesGrid.tsx:332-343 and unimplemented catalogId/wallet branch at :218-228.",
+    "fixSummary": "Unnested interactive buttons from Syndicate card containers in SyndicatesGrid.tsx and wired Track buttons to real goal/syndicate actions (hiding Track when no trackable catalog item exists).",
+    "retestIds": [
+      "QA-SYNDICATES-MODAL-AND-GATES"
+    ],
+    "fileAnchors": [
+      "src/components/syndicates/SyndicatesGrid.tsx:218-228",
+      "src/components/syndicates/SyndicatesGrid.tsx:332-343"
+    ],
+    "isRegression": true
+  },
+  {
+    "id": "SET-TOGGLES-AND-LABELS-A11Y",
+    "title": "Settings World Event Switches Fail WCAG Focus, Role, Name & 44px Target Size Rules",
+    "featureId": "FEAT-SETTINGS",
+    "routeSlug": "settings",
+    "milestone": "M3",
+    "owner": "DesignAndA11y",
+    "severity": "P1",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Every Settings switch exposes role='switch', aria-checked, accessible label, visible focus ring, and >=44px hit wrapper; Display Timezone <label> binds htmlFor to <select id>.",
+    "actualBehavior": "Settings.tsx:369-384 renders 20x36px (h-5 w-9) <button> elements with focus:outline-none, no role='switch', and title-only naming; :341-348 leaves timezone <label> unassociated with <select>.",
+    "reproductionSteps": [
+      "Open #/settings and tab through Display Timezone and World Event visibility switches"
+    ],
+    "environment": "Commit f277f0b6a2c2b42d4821ab76ac6c581103292abf, Desktop & Mobile",
+    "playerImpact": "Screen readers announce unlabeled buttons without state, keyboard users cannot see focus, and mobile taps miss tiny 20px switches.",
+    "observation": "Settings.tsx already defines an accessible <Toggle> at line 53 but :369-384 hand-rolls raw h-5 w-9 buttons.",
+    "suspectedCause": "Inconsistent custom switch markup in World Events section.",
+    "verifiedRootCause": "Missing role='switch'/aria-checked/focus-visible/hit-area on Settings.tsx:369-384 and missing htmlFor/id on :341-348.",
+    "fixSummary": "Upgraded all Settings toggles and World Event switches to WCAG-compliant role='switch' buttons with aria-checked, >= 44x44px hit targets, visible focus rings, and explicit label htmlFor bindings.",
+    "retestIds": [
+      "QA-SETTINGS-PREFS-RESET"
+    ],
+    "fileAnchors": [
+      "src/pages/Settings.tsx:341-348",
+      "src/pages/Settings.tsx:369-384"
+    ],
+    "isRegression": false
+  },
+  {
+    "id": "WS-1999-CALENDAR-RESET-COLLISION",
+    "title": "1999 Calendar Modal Keys Completion Without Season/yearIteration Causing Cross-Reset Collisions",
+    "featureId": "FEAT-WORLD-STATE",
+    "routeSlug": "world-state",
+    "milestone": "M2",
+    "owner": "WorldStateFeeds",
+    "severity": "P1",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "1999 Calendar completion keys include season + yearIteration + day date, and CalendarModal displays yearIteration and event extras.",
+    "actualBehavior": "WorldState.tsx:336-360 keys completions as calendar:${dayIndex}:${i}, carrying stale checkmarks into new 1999 calendar seasons/years and omitting normalized yearIteration and ev.extras.",
+    "reproductionSteps": [
+      "Open 1999 Calendar modal on #/world-state, check off day 0 event 0, then load a fixture from the next 1999 season/yearIteration"
+    ],
+    "environment": "Commit f277f0b6a2c2b42d4821ab76ac6c581103292abf, All Browsers",
+    "playerImpact": "Marks new weekly 1999 Hollvania tasks/to-dos as already completed after a calendar rotation.",
+    "observation": "worldStateCache.ts:1767 normalizes yearIteration, but WorldState.tsx:336-360 ignores it and keys by array indices.",
+    "suspectedCause": "Positional key format chosen before seasonal rollover testing.",
+    "verifiedRootCause": "Unscoped positional key calendar:${dayIndex}:${i} in WorldState.tsx:336-360.",
+    "fixSummary": "Scoped 1999 Calendar task completion keys by season, yearIteration, activation date, and event signature in WorldState.tsx with backward-compatible read fallback.",
+    "retestIds": [
+      "QA-WORLD-STATE-FEEDS"
+    ],
+    "fileAnchors": [
+      "src/pages/WorldState.tsx:336-360",
+      "src/lib/worldStateCache.ts:994-1002",
+      "src/lib/worldStateCache.ts:1767"
+    ],
+    "isRegression": false
+  },
+  {
+    "id": "MEDIA-MISSING-HIGH-TRAFFIC-ART",
+    "title": "High-Traffic Item Surfaces (Farming, Relics, Star Chart Drops, Global Search & Crafting Trees) Omit Helpful Item Thumbnails",
+    "featureId": "FEAT-MEDIA-CATALOG-THUMB",
+    "routeSlug": "farming",
+    "milestone": "M2",
+    "owner": "MediaCatalogThumb",
+    "severity": "P2",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "CatalogThumb renders compact, layout-stable item/mod/arcane thumbnails on Farming shopping rows, Relic rewards, Search palette results, and Codex Crafting Tree rows.",
+    "actualBehavior": "Only 5 files mount CatalogThumb (and 2 of those receive undefined props); Farming, Relics, Star Chart drop lists, CatalogSearchPalette, and SearchDetail Crafting Tree show text-only rows.",
+    "reproductionSteps": [
+      "Open #/farming, #/relic-planner, CatalogSearchPalette, and #search-detail Crafting Tree tab and check for item art"
+    ],
+    "environment": "Commit f277f0b6a2c2b42d4821ab76ac6c581103292abf, Desktop & Mobile",
+    "playerImpact": "Slows visual scanning when comparing prime parts, resources, mods, and crafting ingredients across planners.",
+    "observation": "Confirmed by exhaustive media consumer audit across all 22 routes and 8 overlays.",
+    "suspectedCause": "CatalogThumb rollout stopped after Arsenal/Goals/Mastery without wiring shared metadata helper into planner lists.",
+    "verifiedRootCause": "Absence of a single shared CatalogThumb-by-catalogId wrapper usable across planner and search rows.",
+    "fixSummary": "Deployed lazy CDN+Cache-API CatalogThumb thumbnails across Goals, Mastery, Farming Planner, Relic Planner, Star Chart drop tables, Global Search palette, and Crafting requirement trees with zero CLS.",
+    "retestIds": [
+      "QA-MEDIA-GOAL-MASTERY-THUMBS",
+      "QA-FARMING-OVERLAP-EXPAND",
+      "QA-SEARCH-DETAIL-STACK"
+    ],
+    "fileAnchors": [
+      "src/components/media/CatalogThumb.tsx:83",
+      "src/pages/Requirements.tsx:580",
+      "src/pages/Relics.tsx:127",
+      "src/components/search/CatalogSearchPalette.tsx:175"
+    ],
+    "isRegression": false
+  },
+  {
+    "id": "BP-SHOTGUN-CHIPFLIP-LEAK",
+    "title": "Update 45 Shotgun Chipflip Misclassified as Universal Primary Arcane & Parsed as +150% Unconditional Base Damage",
+    "featureId": "FEAT-BUILD-PLANNER",
+    "routeSlug": "build-planner",
+    "milestone": "M3",
+    "owner": "OptimizerCore",
+    "severity": "P0",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Shotgun Chipflip is restricted strictly to Shotgun weapons and its 3-pellet Weak Point / Non-Weak Point conditional buffs are never applied as unconditional passive base damage.",
+    "actualBehavior": "WFCD Arcanes.json typed Shotgun Chipflip as 'Primary Arcane' and its 'Non-Weak Point hits with 3 pellets: +150% Critical Hit Damage for 5s' line bypassed /^(On |While ...)/ and matched rest.includes('damage'), giving rifles/bows/snipers +150% unconditional damageBonus.",
+    "reproductionSteps": [
+      "Run benchmark:build-planner on Braton Prime (burst, Grineer, initial state)",
+      "Observe Braton Prime selecting Shotgun Chipflip R5 with permR5: { damageBonus: 1.5 }"
+    ],
+    "environment": "Update 45 WFCD Arcanes.json + Node v24.24.0",
+    "playerImpact": "Every non-Shotgun Primary build recommendation was polluted by an unequipable Shotgun Arcane with fabricated +150% passive base damage.",
+    "observation": "benchmarkBuildOptimizer.ts selected Shotgun Chipflip on Braton Prime; getArcaneCatalog() audit showed permR5: { damageBonus: 1.5 }.",
+    "suspectedCause": "Incomplete conditional-line prefix guard and Critical Hit Chance/Damage regex in arcaneCatalog.ts plus missing Shotgun name-prefix eligibility check.",
+    "verifiedRootCause": "arcaneCatalog.ts lacked colon-clause / Weak-Point-hits conditional detection, missed 'critical hit chance/damage' in parsePercentStatSegment, and trusted WFCD's 'Primary Arcane' type on ShotgunCrossBuff.",
+    "fixSummary": "Added isConditionalArcaneStatLine, 'critical (?:hit )?(?:chance|damage|multiplier)' guards, and Shotgun-prefix compatibility enforcement in src/domain/catalog/arcaneCatalog.ts with regression assertions in arcaneCatalog.test.ts.",
+    "retestIds": [
+      "QA-BUILD-PLANNER-OPTIMIZE"
+    ],
+    "fileAnchors": [
+      "src/domain/catalog/arcaneCatalog.ts:78-85",
+      "src/domain/catalog/arcaneCatalog.ts:160-178",
+      "src/domain/catalog/arcaneCatalog.ts:424-429"
+    ],
+    "isRegression": false
+  },
+  {
+    "id": "DASH-HYDRATOR-INFINITE-LOOP",
+    "title": "Unmemoized useDashboardData Return Object Triggers Infinite setState Loop in DashboardDataHydrator Under Dev Mode",
+    "featureId": "FEAT-DASHBOARD",
+    "routeSlug": "dashboard",
+    "milestone": "M4",
+    "owner": "DashboardTeam",
+    "severity": "P1",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "DashboardDataHydrator updates parent hydratedData only when underlying store, world-state, or timer dependencies actually change.",
+    "actualBehavior": "Opening #/dashboard in Vite dev server logged 'Maximum update depth exceeded' because useDashboardData() returned a fresh object literal every render, re-firing useEffect([data, onData]).",
+    "reproductionSteps": [
+      "Start Vite dev server and open #/dashboard?dev-qa=1 in Chromium",
+      "Inspect console errors for React 'Maximum update depth exceeded'"
+    ],
+    "environment": "Vite dev server + Chromium 161.0.8219.4",
+    "playerImpact": "Triggered cascading re-renders on every Dashboard mount and threw console errors in development diagnostics.",
+    "observation": "Caught by devqa:dashboard:1440x900:chromium:dark:dev_server_opens_qa_dashboard runtime hygiene gate.",
+    "suspectedCause": "Unmemoized return object literal at the end of useDashboardData().",
+    "verifiedRootCause": "src/pages/dashboard/useDashboardData.ts returned an inline object literal while DashboardDataHydrator had [data, onData] in its useEffect dependency list.",
+    "fixSummary": "Memoized the DashboardData return object in src/pages/dashboard/useDashboardData.ts with explicit dependencies; verified 0 console errors in dev & prod.",
+    "retestIds": [
+      "QA-DASHBOARD-PRIORITIES",
+      "QA-DEV-TRACKER-VERIFIER"
+    ],
+    "fileAnchors": [
+      "src/pages/dashboard/useDashboardData.ts:578-683"
+    ],
+    "isRegression": true
+  },
+  {
+    "id": "SET-WORLD-EVENTS-STALE-SELECTOR",
+    "title": "Settings World Event Category Switches Subscribe Only to Static Getter Function and Never Visually Toggle on Click",
+    "featureId": "FEAT-SETTINGS",
+    "routeSlug": "settings",
+    "milestone": "M4",
+    "owner": "SettingsTeam",
+    "severity": "P1",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Clicking any 'Show <Category> in World Events' switch on #/settings immediately updates aria-checked and thumb state.",
+    "actualBehavior": "Clicking World Event switches mutated Zustand state.ui.hiddenWorldStateCategories, but Settings never re-rendered because useShallow selected only static action/getter function references.",
+    "reproductionSteps": [
+      "Open #/settings -> World Events",
+      "Click 'Show Alerts in World Events' switch and inspect aria-checked"
+    ],
+    "environment": "Production preview + Chromium 161.0.8219.4",
+    "playerImpact": "World Event notification/visibility switches appeared unresponsive when clicked until an unrelated state change forced a re-render.",
+    "observation": "Caught by 30-run visible input feedback benchmark asserting aria-checked mutation on Settings switches.",
+    "suspectedCause": "Calling getHiddenWorldStateCategories() outside Zustand state selector.",
+    "verifiedRootCause": "src/pages/Settings.tsx:336-341 subscribed via useShallow to getHiddenWorldStateCategories (a stable function reference) rather than s.state.ui.hiddenWorldStateCategories.",
+    "fixSummary": "Subscribed Settings.tsx directly to s.state.ui.hiddenWorldStateCategories ?? EMPTY_HIDDEN_CATEGORIES; verified 30/30 switch toggles update in 15ms p50.",
+    "retestIds": [
+      "QA-SETTINGS-PREFS-RESET"
+    ],
+    "fileAnchors": [
+      "src/pages/Settings.tsx:336-340"
+    ],
+    "isRegression": false
+  }
+]

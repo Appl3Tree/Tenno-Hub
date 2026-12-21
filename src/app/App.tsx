@@ -9,6 +9,7 @@ import { buildSearchDetailHash, parseSearchDetailHash, type SearchDetailRef } fr
 import { appendSearchDetailRef, searchDetailRefsEqual, syncSearchDetailStack } from "../domain/search/searchDetailNavigation";
 import { buildRouteHash, normalizePageKey, parseRouteHash } from "./routeHash";
 import { PAGE_LOADERS, scheduleIdlePagePreload } from "./pagePreload";
+import { useAccessibleDialog } from "../ui/hooks/useAccessibleDialog";
 
 const Dashboard = lazy(PAGE_LOADERS.dashboard);
 const AccountProfile = lazy(PAGE_LOADERS.account_profile);
@@ -32,7 +33,9 @@ const RelicPlanner = lazy(PAGE_LOADERS.relic_planner);
 const BuildPlanner = lazy(PAGE_LOADERS.build_planner);
 const PortauSolver = lazy(PAGE_LOADERS.portau_solver);
 const KomiSolver = lazy(PAGE_LOADERS.komi_solver);
-
+const DevDashboardTrigger = import.meta.env.DEV
+    ? lazy(() => import("../dev/DevDashboardTrigger"))
+    : null;
 
 const PAGE_COMPONENTS: Record<PageKey, React.ComponentType> = {
     dashboard: Dashboard,
@@ -205,58 +208,14 @@ function SearchDetailPanel(props: {
 }) {
     const dialogRef = useRef<HTMLDivElement | null>(null);
     const closeButtonRef = useRef<HTMLButtonElement | null>(null);
-    const onCloseRef = useRef(props.onClose);
-    const onBackRef = useRef(props.onBack);
-    const canGoBackRef = useRef(props.canGoBack);
     const [isFullScreen, setIsFullScreen] = useState(false);
 
-    useEffect(() => {
-        onCloseRef.current = props.onClose;
-        onBackRef.current = props.onBack;
-        canGoBackRef.current = props.canGoBack;
-    }, [props.onClose, props.onBack, props.canGoBack]);
-
-    useEffect(() => {
-        const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-        closeButtonRef.current?.focus();
-
-        function onKeyDown(event: KeyboardEvent) {
-            if (event.key === "Escape") {
-                event.preventDefault();
-                onCloseRef.current();
-                return;
-            }
-            if (event.altKey && event.key === "ArrowLeft" && canGoBackRef.current) {
-                event.preventDefault();
-                onBackRef.current();
-                return;
-            }
-            if (event.key !== "Tab" || !dialogRef.current) return;
-            const focusable = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(
-                'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-            ));
-            if (focusable.length === 0) {
-                event.preventDefault();
-                dialogRef.current.focus();
-                return;
-            }
-            const first = focusable[0];
-            const last = focusable[focusable.length - 1];
-            if (event.shiftKey && document.activeElement === first) {
-                event.preventDefault();
-                last?.focus();
-            } else if (!event.shiftKey && document.activeElement === last) {
-                event.preventDefault();
-                first?.focus();
-            }
-        }
-
-        document.addEventListener("keydown", onKeyDown);
-        return () => {
-            document.removeEventListener("keydown", onKeyDown);
-            previouslyFocused?.focus();
-        };
-    }, []);
+    useAccessibleDialog({
+        isOpen: true,
+        onClose: props.onClose,
+        dialogRef,
+        initialFocusRef: closeButtonRef,
+    });
 
     return (
         <div className="fixed inset-0 z-[70] flex items-center justify-center p-2 sm:p-4 lg:p-6">
@@ -271,6 +230,12 @@ function SearchDetailPanel(props: {
                 aria-modal="true"
                 aria-labelledby="search-detail-title"
                 tabIndex={-1}
+                onKeyDown={(event) => {
+                    if (!event.defaultPrevented && event.altKey && event.key === "ArrowLeft" && props.canGoBack) {
+                        event.preventDefault();
+                        props.onBack();
+                    }
+                }}
                 className={[
                     "relative z-10 flex w-full flex-col overflow-hidden rounded-2xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] shadow-2xl transition-all duration-150",
                     isFullScreen
@@ -431,6 +396,11 @@ function AppWorkspace() {
                     canGoBack={canGoBackSearchDetail}
                     onBack={goBackSearchDetail}
                 />
+            ) : null}
+            {import.meta.env.DEV && DevDashboardTrigger ? (
+                <Suspense fallback={null}>
+                    <DevDashboardTrigger />
+                </Suspense>
             ) : null}
         </div>
     );

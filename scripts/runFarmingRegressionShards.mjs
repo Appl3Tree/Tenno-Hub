@@ -6,7 +6,7 @@ import path from "node:path";
 
 const args = process.argv.slice(2);
 const option = (name, fallback) => args.includes(name) ? Number(args[args.indexOf(name) + 1]) : fallback;
-const timeout = option("--timeout-ms", 120000);
+const timeout = option("--timeout-ms", 360000);
 if (!Number.isSafeInteger(timeout) || timeout < 1000) throw new Error("Invalid timeout.");
 const groupSize = option("--group-size", 5);
 const jobs = option("--jobs", 1);
@@ -27,22 +27,32 @@ function filesIn(dir) {
     });
 }
 const optimizer = "src/domain/logic/__tests__/buildOptimizer.test.ts";
-const files = [...filesIn("src"), ...filesIn("scripts")].filter((file) => file !== optimizer).sort();
+const isExhaustiveTestFile = (file) => /\/buildOptimizer\.exhaustive\.[^/]+\.test\.ts$/.test(file);
+const allOtherFiles = [...filesIn("src"), ...filesIn("scripts")].filter((file) => file !== optimizer).sort();
+const files = allOtherFiles.filter((file) => !isExhaustiveTestFile(file));
+const exhaustiveFiles = allOtherFiles.filter(isExhaustiveTestFile);
 const shards = [];
 for (let i = 0; i < files.length; i += 12) shards.push({ files: files.slice(i, i + 12) });
-const collected = spawnSync(process.execPath, [vitest, "list", optimizer, "--json", "--configLoader", "runner"], { encoding: "utf8", timeout, maxBuffer: 20 * 1024 * 1024 });
+const escape = (name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const perTestSuites = [optimizer, ...exhaustiveFiles];
+const collected = spawnSync(process.execPath, [vitest, "list", ...perTestSuites, "--json", "--configLoader", "runner"], { encoding: "utf8", timeout, maxBuffer: 20 * 1024 * 1024 });
 if (collected.status !== 0) throw new Error(`Optimizer collection failed: ${collected.error?.message ?? collected.stderr}`);
 const tests = JSON.parse(collected.stdout);
-// Vitest's list output separates suites with " > ", while its name
-// filter matches the space-separated full test name.
-const names = [...new Set(tests.map((test) => test.name.replaceAll(" > ", " ")))].sort();
-const escape = (name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-// Expensive exhaustive and randomized oracle tests each receive their own process.
-const expensive = names.filter((name) => /exhaustive|seeded|randomized|rank.limited/i.test(name));
-const regular = names.filter((name) => !expensive.includes(name));
-for (let i = 0; i < regular.length; i += groupSize) shards.push({ files: [optimizer], pattern: `^(?:${regular.slice(i, i + groupSize).map(escape).join("|")})$` });
-for (const name of expensive) shards.push({ files: [optimizer], pattern: `^${escape(name)}$` });
-if (args.includes("--list")) { console.log(JSON.stringify(shards.map((s, index) => ({ index, ...s })), null, 2)); process.exit(0); }
+for (const suiteFile of perTestSuites) {
+    const absSuite = path.resolve(suiteFile);
+    const suiteTests = tests.filter((t) => path.resolve(t.file) === absSuite);
+    const names = [...new Set(suiteTests.map((test) => test.name.replaceAll(" > ", " ")))].sort();
+    if (isExhaustiveTestFile(suiteFile)) {
+        // Every exhaustive test case gets its own isolated process and respects its declared up-to-30m Vitest timeout.
+        for (const name of names) shards.push({ files: [suiteFile], pattern: `^${escape(name)}$`, exhaustive: true });
+    } else {
+        const expensive = names.filter((name) => /exhaustive|seeded|randomized|rank.limited/i.test(name));
+        const regular = names.filter((name) => !expensive.includes(name));
+        for (let i = 0; i < regular.length; i += groupSize) shards.push({ files: [suiteFile], pattern: `^(?:${regular.slice(i, i + groupSize).map(escape).join("|")})$` });
+        for (const name of expensive) shards.push({ files: [suiteFile], pattern: `^${escape(name)}$` });
+    }
+}
+if (args.includes("--list")) { writeFileSync(1, `${JSON.stringify(shards.map((s, index) => ({ index, ...s })), null, 2)}\n`); process.exit(0); }
 const fileShardCount = Math.ceil(files.length / 12);
 // Retry inconclusive groups one test at a time on both revisions.
 const retryReport = stringOption("--retry-report");
@@ -100,11 +110,12 @@ async function runShard(index, cwd) {
         let output = "", timedOut = false;
         const append = (data) => { output = (output + data.toString()).slice(-16000); };
         child.stdout.on("data", append); child.stderr.on("data", append);
+        const shardTimeoutMs = shard.exhaustive ? Math.max(timeout, 1_860_000) : timeout;
         const timer = setTimeout(() => {
             timedOut = true;
             if (process.platform === "win32" && child.pid) spawnSync("taskkill", ["/PID", String(child.pid), "/T", "/F"], { windowsHide: true });
             else child.kill("SIGKILL");
-        }, timeout);
+        }, shardTimeoutMs);
         child.on("error", (error) => { clearTimeout(timer); resolve({ code: 1, timedOut, output: error.message }); });
         child.on("close", (code) => { clearTimeout(timer); resolve({ code, timedOut, output }); });
     });

@@ -32,8 +32,24 @@ export default defineConfig({
         rollupOptions: {
             input: {
                 main: resolve("index.html"),
-                farmingPlannerBenchmark: resolve("benchmarks/farming-planner.html"),
-                farmingNavigationApp: resolve("benchmarks/farming-navigation-app.html"),
+                ...(process.env.VITE_BUILD_BENCHMARKS === "1"
+                    ? {
+                        farmingPlannerBenchmark: resolve("benchmarks/farming-planner.html"),
+                        farmingNavigationApp: resolve("benchmarks/farming-navigation-app.html"),
+                    }
+                    : {}),
+            },
+            output: {
+                manualChunks(id) {
+                    if (id.includes("node_modules/firebase") || id.includes("node_modules/@firebase")) {
+                        return "firebase-vendor";
+                    }
+                    if (id.includes("node_modules/")) {
+                        return "vendor";
+                    }
+                    if (id.includes("wfcd-mods-catalog.auto.json")) return "mods-media-catalog";
+                    if (id.includes("external/warframe-items/raw/Arcanes.json")) return "arcanes-media-catalog";
+                },
             },
         },
     },

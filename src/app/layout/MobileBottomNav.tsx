@@ -1,9 +1,24 @@
-import { startTransition, useEffect, useState } from "react";
+import { startTransition, useRef, useState } from "react";
 import type { PageKey } from "../../domain/models/userState";
 import { getRouteByKey } from "../routes";
 import { NavRouteIcon, TOP_NAV_GROUPS } from "./TopNavMenus";
 import { setAppTheme, useAppTheme } from "../../lib/settingsPreferences";
 import { preloadPage } from "../pagePreload";
+import { useAccessibleDialog } from "../../ui/hooks/useAccessibleDialog";
+
+const MORE_SECONDARY_PAGES: Partial<Record<PageKey, true>> = {
+    mastery: true,
+    prereqs: true,
+    syndicates: true,
+    intrinsics: true,
+    challenges: true,
+    account_profile: true,
+    portau_solver: true,
+    komi_solver: true,
+    imports: true,
+    settings: true,
+    diagnostics: true,
+};
 
 export default function MobileBottomNav({
     activePage,
@@ -13,28 +28,29 @@ export default function MobileBottomNav({
     onSelectPage: (page: PageKey) => void;
 }) {
     const [moreOpen, setMoreOpen] = useState(false);
+    const sheetDialogRef = useRef<HTMLDivElement | null>(null);
+    const closeButtonRef = useRef<HTMLButtonElement | null>(null);
     const theme = useAppTheme();
     const isDark = theme === "dark";
 
-    useEffect(() => {
-        if (!moreOpen) return;
-        function onKeyDown(e: KeyboardEvent) {
-            if (e.key === "Escape") {
-                setMoreOpen(false);
-            }
-        }
-        document.addEventListener("keydown", onKeyDown);
-        return () => document.removeEventListener("keydown", onKeyDown);
-    }, [moreOpen]);
+    useAccessibleDialog({
+        isOpen: moreOpen,
+        onClose: () => setMoreOpen(false),
+        dialogRef: sheetDialogRef,
+        initialFocusRef: closeButtonRef,
+    });
 
     const todayActive = activePage === "dashboard" || activePage === "world_state";
     const arsenalActive = activePage === "inventory" || activePage === "mods" || activePage === "arcanes";
     const farmActive =
         activePage === "requirements" ||
         activePage === "relic_planner" ||
+        activePage === "relics" ||
         activePage === "goals" ||
         activePage === "build_planner";
     const starChartActive = activePage === "starchart";
+    const morePageActive = Boolean(MORE_SECONDARY_PAGES[activePage]);
+    const moreActive = moreOpen || morePageActive;
 
     function navigate(page: PageKey) {
         preloadPage(page);
@@ -56,7 +72,7 @@ export default function MobileBottomNav({
                         onClick={() => navigate("dashboard")}
                         aria-current={todayActive ? "page" : undefined}
                         className={[
-                            "flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-1.5 text-[11px] font-medium transition-colors",
+                            "flex h-14 min-h-11 flex-col items-center justify-center gap-1 px-1 py-1.5 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[color:var(--wf-focus-ring)]",
                             todayActive
                                 ? "text-[color:var(--wf-accent-text)]"
                                 : "text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]",
@@ -71,7 +87,7 @@ export default function MobileBottomNav({
                         onClick={() => navigate("inventory")}
                         aria-current={arsenalActive ? "page" : undefined}
                         className={[
-                            "flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-1.5 text-[11px] font-medium transition-colors",
+                            "flex h-14 min-h-11 flex-col items-center justify-center gap-1 px-1 py-1.5 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[color:var(--wf-focus-ring)]",
                             arsenalActive
                                 ? "text-[color:var(--wf-accent-text)]"
                                 : "text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]",
@@ -86,7 +102,7 @@ export default function MobileBottomNav({
                         onClick={() => navigate("requirements")}
                         aria-current={farmActive ? "page" : undefined}
                         className={[
-                            "flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-1.5 text-[11px] font-medium transition-colors",
+                            "flex h-14 min-h-11 flex-col items-center justify-center gap-1 px-1 py-1.5 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[color:var(--wf-focus-ring)]",
                             farmActive
                                 ? "text-[color:var(--wf-accent-text)]"
                                 : "text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]",
@@ -101,7 +117,7 @@ export default function MobileBottomNav({
                         onClick={() => navigate("starchart")}
                         aria-current={starChartActive ? "page" : undefined}
                         className={[
-                            "flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-1.5 text-[11px] font-medium transition-colors",
+                            "flex h-14 min-h-11 flex-col items-center justify-center gap-1 px-1 py-1.5 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[color:var(--wf-focus-ring)]",
                             starChartActive
                                 ? "text-[color:var(--wf-accent-text)]"
                                 : "text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]",
@@ -114,11 +130,12 @@ export default function MobileBottomNav({
                     <button
                         type="button"
                         onClick={() => setMoreOpen((v) => !v)}
+                        aria-current={morePageActive ? "page" : undefined}
                         aria-expanded={moreOpen}
                         aria-haspopup="dialog"
                         className={[
-                            "flex min-h-[56px] flex-col items-center justify-center gap-1 px-1 py-1.5 text-[11px] font-medium transition-colors",
-                            moreOpen
+                            "flex h-14 min-h-11 flex-col items-center justify-center gap-1 px-1 py-1.5 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[color:var(--wf-focus-ring)]",
+                            moreActive
                                 ? "text-[color:var(--wf-accent-text)]"
                                 : "text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]",
                         ].join(" ")}
@@ -143,28 +160,31 @@ export default function MobileBottomNav({
             </nav>
 
             {moreOpen && (
-                <div
-                    role="dialog"
-                    aria-modal="true"
-                    aria-label="All pages and quick actions"
-                    className="lg:hidden fixed inset-0 z-50 flex flex-col justify-end"
-                >
+                <div className="lg:hidden fixed inset-0 z-50 flex flex-col justify-end">
                     <div
                         className="wf-modal-backdrop fixed inset-0"
                         aria-hidden="true"
                         onClick={() => setMoreOpen(false)}
                     />
 
-                    <div className="relative z-10 flex max-h-[88dvh] flex-col rounded-t-2xl border-t border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-dialog)] shadow-2xl pb-[env(safe-area-inset-bottom)]">
+                    <div
+                        ref={sheetDialogRef}
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="mobile-more-sheet-title"
+                        tabIndex={-1}
+                        className="relative z-10 flex max-h-[88dvh] flex-col rounded-t-2xl border-t border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-dialog)] shadow-2xl pb-[env(safe-area-inset-bottom)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                    >
                         <div className="flex items-center justify-between border-b border-[color:var(--wf-border-subtle)] px-4 py-3">
-                            <span className="text-sm font-semibold text-[color:var(--wf-text-strong)]">All Pages</span>
+                            <h2 id="mobile-more-sheet-title" className="text-sm font-semibold text-[color:var(--wf-text-strong)]">All Pages</h2>
                             <button
+                                ref={closeButtonRef}
                                 type="button"
                                 onClick={() => setMoreOpen(false)}
                                 aria-label="Close navigation menu"
-                                className="flex h-11 w-11 items-center justify-center rounded-lg text-[color:var(--wf-text-muted)] transition-colors hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]"
+                                className="flex h-11 w-11 min-h-11 min-w-11 items-center justify-center rounded-lg text-[color:var(--wf-text-muted)] transition-colors hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                             >
-                                <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                     <path d="M18 6 6 18M6 6l12 12" />
                                 </svg>
                             </button>
@@ -175,15 +195,15 @@ export default function MobileBottomNav({
                                 <button
                                     type="button"
                                     onClick={() => setAppTheme(isDark ? "light" : "dark")}
-                                    className="flex min-h-[44px] items-center gap-2.5 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-left text-xs font-medium text-[color:var(--wf-text)] transition-colors hover:bg-[color:var(--wf-hover)]"
+                                    className="flex min-h-11 items-center gap-2.5 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-left text-xs font-medium text-[color:var(--wf-text)] transition-colors hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                                 >
                                     {isDark ? (
-                                        <svg className="h-4 w-4 shrink-0 text-[color:var(--wf-accent-text)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                                        <svg className="h-4 w-4 shrink-0 text-[color:var(--wf-accent-text)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                             <circle cx="12" cy="12" r="4" />
                                             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
                                         </svg>
                                     ) : (
-                                        <svg className="h-4 w-4 shrink-0 text-[color:var(--wf-accent-text)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                                        <svg className="h-4 w-4 shrink-0 text-[color:var(--wf-accent-text)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
                                         </svg>
                                     )}
@@ -195,9 +215,9 @@ export default function MobileBottomNav({
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     onClick={() => setMoreOpen(false)}
-                                    className="flex min-h-[44px] items-center gap-2.5 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-left text-xs font-medium text-[color:var(--wf-accent-text)] transition-colors hover:bg-[color:var(--wf-hover)]"
+                                    className="flex min-h-11 items-center gap-2.5 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-left text-xs font-medium text-[color:var(--wf-accent-text)] transition-colors hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                                 >
-                                    <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                                    <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                         <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
                                         <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
                                         <line x1="6" y1="1" x2="6" y2="4" />
@@ -224,7 +244,7 @@ export default function MobileBottomNav({
                                                     onClick={() => navigate(route.key)}
                                                     aria-current={isCurrent ? "page" : undefined}
                                                     className={[
-                                                        "flex min-h-[48px] items-center gap-2.5 rounded-xl border px-3 py-2 text-left transition-colors",
+                                                        "flex min-h-12 items-center gap-2.5 rounded-xl border px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
                                                         isCurrent
                                                             ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
                                                             : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]",

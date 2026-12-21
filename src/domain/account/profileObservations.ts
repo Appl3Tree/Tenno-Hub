@@ -2,7 +2,12 @@ import { isNightwaveSeason, PROFILE_SYNDICATES, resolveProfileSyndicate } from "
 import type { SyndicateState } from "../types";
 import { resolveChallengeIdentity } from "./challengeIdentity";
 import exportEvidence from "../../data/_generated/syndicate-export-evidence.auto.json";
-import { readEquippedObservations, type EquippedObservation } from "./equippedObservations";
+import {
+    readEquippedHeavyObservation,
+    readEquippedObservations,
+    type EquippedHeavyObservation,
+    type EquippedObservation,
+} from "./equippedObservations";
 
 export type AffiliationObservation = {
     tag: string;
@@ -32,7 +37,8 @@ export type AccountObservations = {
     focusSchool?: FocusSchool;
     metadata?: { createdAt?: string; allianceId?: string | null; unlockedOperator?: boolean; unlockedAlignment?: boolean; alignmentValue?: number; wisdom?: number;
         guildId?: string; platformNames?: string[]; deathMarks?: string[]; deathSquadable?: boolean;
-        harvestable?: boolean; titleType?: string; statisticsGuildName?: string };
+        harvestable?: boolean; titleType?: string; statisticsGuildName?: string;
+        presetName?: string; xpCacheExpiryDate?: string };
     affiliations?: AffiliationObservation[];
     dailyAllowances?: Record<string, number>;
     dailyAllowancesImportedAt?: Record<string, string>;
@@ -40,6 +46,7 @@ export type AccountObservations = {
     challenges?: ChallengeObservation[];
     intrinsicPools?: Record<string, number>;
     equipped?: EquippedObservation[];
+    heavyEquipped?: EquippedHeavyObservation;
     statisticsPresent?: Array<"totals" | "equipment" | "enemies" | "scans" | "abilities" | "missions" | "pvp" | "races">;
     statistics?: {
         totals: Record<string, number>;
@@ -53,10 +60,32 @@ export type AccountObservations = {
     };
 };
 
+const MAX_OBSERVATION_BYTES = 25 * 1024 * 1024;
+const MAX_OBSERVATION_ARRAY_ITEMS = 100_000;
+const MAX_OBSERVATION_STRING_LENGTH = 512;
+const observationEncoder = new TextEncoder();
+
+const isPrototypeKey = (key: string): boolean =>
+    key === "__proto__" || key === "constructor" || key === "prototype" || key === "toString" || key === "valueOf";
+
 const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
 const integer = (v: unknown): number | undefined => typeof v === "number" && Number.isSafeInteger(v) ? v : undefined;
 const numeric = (v: unknown): number | undefined => typeof v === "number" && Number.isFinite(v) ? v : undefined;
-const string = (v: unknown): string | undefined => typeof v === "string" && v.trim() ? v : undefined;
+const string = (v: unknown): string | undefined =>
+    typeof v === "string" && v.length <= MAX_OBSERVATION_STRING_LENGTH && v.trim() ? v : undefined;
+const presetLabel = (v: unknown): string | undefined => {
+    if (typeof v !== "string") return undefined;
+    const bounded = v.slice(0, MAX_OBSERVATION_STRING_LENGTH);
+    let out = "";
+    for (let i = 0; i < bounded.length; i++) {
+        const c = bounded.charCodeAt(i);
+        if (c >= 0x20 && !(c >= 0x7f && c <= 0x9f) && !(c >= 0xe000 && c <= 0xf8ff)) {
+            out += bounded[i];
+        }
+    }
+    const cleaned = out.trim().slice(0, 128);
+    return cleaned || undefined;
+};
 
 export function readExtendedDate(value: unknown): string | undefined {
     const date = object(value) && "$date" in value ? value.$date : value;
@@ -71,10 +100,10 @@ export function readExtendedDate(value: unknown): string | undefined {
 export function readAffiliations(input: unknown, normalized = false): AffiliationObservation[] | undefined {
     if (!Array.isArray(input)) return undefined;
     const result: AffiliationObservation[] = [];
-    for (const entry of input) {
+    for (const entry of input.slice(0, MAX_OBSERVATION_ARRAY_ITEMS)) {
         if (!object(entry)) continue;
         const tag = string(entry[normalized ? "name" : "Tag"]);
-        if (!tag) continue;
+        if (!tag || isPrototypeKey(tag)) continue;
         const definition = resolveProfileSyndicate(tag);
         const kind = isNightwaveSeason(tag) ? "nightwave" : definition ? "syndicate" : "unknown";
         result.push({ tag, kind, syndicateId: definition?.id,
@@ -94,9 +123,10 @@ export function normalizeProfileStanding(id: string, rank: number, raw: number |
     // Simaris has no rank transitions and uses a fixed 125,000 standing capacity.
     // https://wiki.warframe.com/w/Cephalon_Simaris
     if (definition.model === "rankless") return raw >= 0 && raw <= 125_000 ? raw : undefined;
-    const evidence = (exportEvidence.boundaries as Record<string, {
+    const boundaries = exportEvidence.boundaries as Record<string, {
         titles: Array<{ level: number; minStanding: number; maxStanding: number }>
-    }>)[id];
+    }>;
+    const evidence = Object.hasOwn(boundaries, id) ? boundaries[id] : undefined;
     if (!evidence) return undefined;
     if (rank === 0) {
         const next = evidence.titles.find(t => t.level === 1);
@@ -115,7 +145,8 @@ export function syndicatesFromObservations(rows: AffiliationObservation[] | unde
         const definition = resolveProfileSyndicate(row.tag);
         if (!definition || row.rank === undefined || row.rank < definition.minRank || row.rank > definition.maxRank) continue;
         const standing = normalizeProfileStanding(definition.id, row.rank, row.rawStanding);
-        const evidence = (exportEvidence.boundaries as Record<string, { source?: string }>)[definition.id];
+        const boundaries = exportEvidence.boundaries as Record<string, { source?: string }>;
+        const evidence = Object.hasOwn(boundaries, definition.id) ? boundaries[definition.id] : undefined;
         result.push({ id: definition.id, name: definition.id, rank: row.rank,
             standing, standingKnown: standing !== undefined, rawStanding: row.rawStanding,
             standingSource: standing === undefined ? undefined : definition.model === "rankless" ? "rankless-wiki" : evidence?.source?.includes("wiki.warframe.com")
@@ -134,18 +165,23 @@ const totalFields = [
 
 function statisticRows(input: unknown, fields: string[]): StatisticRow[] {
     if (!Array.isArray(input)) return [];
-    return input.flatMap(entry => {
-        if (!object(entry) || !string(entry.type)) return [];
+    return input.slice(0, MAX_OBSERVATION_ARRAY_ITEMS).flatMap(entry => {
+        if (!object(entry)) return [];
+        const rowType = string(entry.type);
+        if (!rowType || isPrototypeKey(rowType)) return [];
         const values: Record<string, number> = {};
         for (const field of fields) {
-            const value = numeric(entry[field]);
+            const value = numeric(Object.hasOwn(entry, field) ? entry[field] : undefined);
             if (value !== undefined) values[field] = value;
         }
-        return [{ type: entry.type as string, values }];
+        return [{ type: rowType, values }];
     });
 }
 
 export function readProfileObservations(root: unknown, stats: unknown, source: AccountObservations["source"], now = new Date()): AccountObservations {
+    if (typeof root === "string" && (root.length > MAX_OBSERVATION_BYTES || (root.length > Math.floor(MAX_OBSERVATION_BYTES / 3) && observationEncoder.encode(root).byteLength > MAX_OBSERVATION_BYTES))) {
+        throw new Error("Profile observations input exceeds the 25 MiB size limit.");
+    }
     const r = object(root) ? root : {};
     const snapshot: AccountObservations = { source, importedAt: now.toISOString() };
     const id = object(r.AccountId) ? string(r.AccountId.$oid) : string(r.AccountId) ?? string(r.accountId);
@@ -171,8 +207,9 @@ export function readProfileObservations(root: unknown, stats: unknown, source: A
     }
     const raw = source !== "warframestat";
     const strings = (value: unknown): string[] | undefined => Array.isArray(value)
-        ? value.flatMap(entry => typeof entry === "string" && entry.length <= 512 ? [entry] : []).slice(0, 1000) : undefined;
+        ? value.slice(0, 1000).flatMap(entry => typeof entry === "string" && entry.length <= MAX_OBSERVATION_STRING_LENGTH ? [entry] : []) : undefined;
     const guild = r[raw ? "GuildId" : "guildId"];
+    const rawPreset = raw ? r.LoadOutPreset : r.preset;
     const extraMetadata = {
         guildId: object(guild) ? string(guild.$oid) : string(guild),
         platformNames: strings(r[raw ? "PlatformNames" : "platformNames"]),
@@ -182,13 +219,17 @@ export function readProfileObservations(root: unknown, stats: unknown, source: A
         harvestable: typeof r[raw ? "Harvestable" : "harvestable"] === "boolean"
             ? r[raw ? "Harvestable" : "harvestable"] as boolean : undefined,
         titleType: string(r[raw ? "TitleType" : "titleType"]),
-        statisticsGuildName: object(stats) ? string(stats.GuildName) : undefined
+        statisticsGuildName: object(stats) ? string(stats.GuildName) : undefined,
+        presetName: object(rawPreset) ? presetLabel(rawPreset.n ?? rawPreset.name) : undefined,
+        xpCacheExpiryDate: readExtendedDate(r[raw ? "XpCacheExpiryDate" : "xpCacheExpiryDate"] ?? r.XpCacheExpiryDate),
     };
     if (Object.values(extraMetadata).some(value => value !== undefined)) snapshot.metadata = { ...snapshot.metadata, ...
         Object.fromEntries(Object.entries(extraMetadata).filter(([, value]) => value !== undefined)) };
     if (source === "warframe-profile") {
         const equipped = readEquippedObservations(r.LoadOutPreset, r.LoadOutInventory);
         if (equipped) snapshot.equipped = equipped;
+        const heavyEquipped = readEquippedHeavyObservation(r.LoadOutPreset, r.LoadOutInventory);
+        if (heavyEquipped) snapshot.heavyEquipped = heavyEquipped;
         const school = object(r.LoadOutPreset) ? r.LoadOutPreset.FocusSchool : undefined;
         if (typeof school === "string" && Object.prototype.hasOwnProperty.call(FOCUS_SCHOOLS, school))
             snapshot.focusSchool = school as FocusSchool;
@@ -238,6 +279,7 @@ export function readProfileObservations(root: unknown, stats: unknown, source: A
     const daily: Record<string, number> = {};
     if (raw) {
         for (const field of [...new Set(PROFILE_SYNDICATES.map(d => d.dailyField).filter((v): v is string => !!v)), "DailyFocus", "DailyAffiliationKahl"]) {
+            if (!Object.hasOwn(r, field)) continue;
             const value = integer(r[field]);
             if (value !== undefined && value >= 0) daily[field] = value;
         }
@@ -250,10 +292,14 @@ export function readProfileObservations(root: unknown, stats: unknown, source: A
             hex: "DailyAffiliationHex", glaive: "DailyAffiliationGlaive", taufornax: "DailyAffiliationTaufornax",
             kahl: "DailyAffiliationKahl"
         };
-        for (const [key, value] of Object.entries(object(r.dailyStanding) ? r.dailyStanding : {})) {
-            if (integer(value) !== undefined && (value as number) >= 0) daily[normalizedDailyFields[key] ?? key] = value as number;
+        for (const [key, value] of Object.entries(object(r.dailyStanding) ? r.dailyStanding : {}).slice(0, MAX_OBSERVATION_ARRAY_ITEMS)) {
+            if (key.length > MAX_OBSERVATION_STRING_LENGTH || isPrototypeKey(key)) continue;
+            if (integer(value) !== undefined && (value as number) >= 0) {
+                const mappedKey = Object.hasOwn(normalizedDailyFields, key) ? normalizedDailyFields[key]! : key;
+                if (!isPrototypeKey(mappedKey)) daily[mappedKey] = value as number;
+            }
         }
-        const focus = integer(r.dailyFocus);
+        const focus = Object.hasOwn(r, "dailyFocus") ? integer(r.dailyFocus) : undefined;
         if (focus !== undefined && focus >= 0) daily.DailyFocus = focus;
     }
     if (Object.keys(daily).length) {
@@ -261,16 +307,18 @@ export function readProfileObservations(root: unknown, stats: unknown, source: A
         snapshot.dailyAllowancesImportedAt = Object.fromEntries(Object.keys(daily).map(key => [key, snapshot.importedAt]));
     }
     const missions = r[raw ? "Missions" : "missions"];
-    if (Array.isArray(missions)) snapshot.missions = missions.flatMap(m => {
+    if (Array.isArray(missions)) snapshot.missions = missions.slice(0, MAX_OBSERVATION_ARRAY_ITEMS).flatMap(m => {
         if (!object(m)) return [];
         const tag = string(m[raw ? "Tag" : "nodeKey"]);
-        return tag ? [{ tag, completes: integer(raw ? m.Completes : m.completes), tier: integer(raw ? m.Tier : m.tier) }] : [];
+        return tag && !isPrototypeKey(tag)
+            ? [{ tag, completes: integer(raw ? m.Completes : m.completes), tier: integer(raw ? m.Tier : m.tier) }]
+            : [];
     });
     const challenges = r[raw ? "ChallengeProgress" : "challengeProgress"];
-    if (Array.isArray(challenges)) snapshot.challenges = challenges.flatMap(c => {
+    if (Array.isArray(challenges)) snapshot.challenges = challenges.slice(0, MAX_OBSERVATION_ARRAY_ITEMS).flatMap(c => {
         if (!object(c)) return [];
         const name = string(c[raw ? "Name" : "name"]);
-        if (!name) return [];
+        if (!name || isPrototypeKey(name)) return [];
         const value = integer(c[raw ? "Progress" : "progress"]);
         return [{ name, id: resolveChallengeIdentity(name), progress: value !== undefined && value >= 0 ? value : undefined,
             completed: typeof c.Completed === "boolean" ? c.Completed : typeof c.completed === "boolean" ? c.completed : undefined }];
@@ -296,8 +344,10 @@ export function readProfileObservations(root: unknown, stats: unknown, source: A
             const value = numeric(stats[key]);
             if (value !== undefined) totals[key] = value;
         }
-        const races = object(stats.Races) ? Object.entries(stats.Races).flatMap(([type, value]) =>
-            object(value) && integer(value.highScore) !== undefined ? [{ type, values: { highScore: value.highScore as number } }] : []) : [];
+        const races = object(stats.Races) ? Object.entries(stats.Races).slice(0, MAX_OBSERVATION_ARRAY_ITEMS).flatMap(([type, value]) =>
+            type.length <= MAX_OBSERVATION_STRING_LENGTH && !isPrototypeKey(type) && object(value) && integer(value.highScore) !== undefined
+                ? [{ type, values: { highScore: value.highScore as number } }]
+                : []) : [];
         snapshot.statistics = {
             totals,
             equipment: statisticRows(stats.Weapons, ["equipTime", "headshots", "hits", "assists", "kills", "xp", "fired"]),
@@ -324,7 +374,7 @@ function observedFields(snapshot: AccountObservations): string[] {
     const fields: string[] = [];
     if (snapshot.accountId !== undefined) fields.push("accountId");
     if (snapshot.focusSchool !== undefined) fields.push("focusSchool");
-    for (const key of ["affiliations", "missions", "challenges", "equipped"] as const)
+    for (const key of ["affiliations", "missions", "challenges", "equipped", "heavyEquipped"] as const)
         if (snapshot[key] !== undefined) fields.push(key);
     for (const group of ["metadata", "dailyAllowances", "intrinsicPools"] as const)
         for (const [key, value] of Object.entries(snapshot[group] ?? {}))

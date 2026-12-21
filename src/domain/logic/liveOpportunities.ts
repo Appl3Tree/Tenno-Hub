@@ -126,7 +126,7 @@ const EMPTY_DATA: WorldStateData = {
     duviriCycle: null, steelPath: null, constructionProgress: null, dailyDeals: [], syndicateMissions: [],
     sentientOutposts: null, archimedeas: [], calendar: null, simaris: null, globalUpgrades: [], news: [],
     arbitration: null, kuva: [], persistentEnemies: [], darkSectors: [], flashSales: [], conclaveChallenges: [],
-    descendia: null, clanWeeklyInitiative: null, faceoffBonus: null, kinepage: null,
+    descendia: null, descendiaRotation: null, clanWeeklyInitiative: null, faceoffBonus: null, kinepage: null,
 };
 
 function normalizeLabel(value: string): string {
@@ -437,7 +437,7 @@ function buildFissureOpportunities(
             const omniaGoalItems = new Set<string>();
             const omniaRelics = new Set<string>();
             for (const tier of resolution.tiers) {
-                if (STANDARD_TIERS.has(tier) || tier === "Requiem") {
+                if (STANDARD_TIERS.has(tier)) {
                     for (const itemKey of resolution.goalItemsByTier.get(tier) ?? []) omniaGoalItems.add(itemKey);
                     for (const relicKey of resolution.matchedRelicsByTier.get(tier) ?? []) omniaRelics.add(relicKey);
                     if (!resolution.matchedRelicsByTier.get(tier)?.size) {

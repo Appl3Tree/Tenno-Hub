@@ -1,7 +1,10 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { fmtMs, getNextResets } from "../../components/resetTracker/resetTrackerTime";
-import { buildLiveOpportunities } from "../../domain/logic/liveOpportunities";
+import type {
+    buildLiveOpportunities as BuildLiveOpportunitiesFn,
+    LiveOpportunity,
+} from "../../domain/logic/liveOpportunities";
 import type { PageKey, WorldStateCategoryKey } from "../../domain/models/userState";
 import { useFarmingPlannerPreferences } from "../../lib/farmingPlannerPreferences";
 import { useVisibleWorldActivitySummary } from "../../lib/useVisibleWorldActivitySummary";
@@ -85,9 +88,26 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
     const sentientActive = Boolean(data?.sentientOutposts && isWorldStateEntryActive(data.sentientOutposts, now));
     const baroMs = baro ? new Date(baro.activation).getTime() - now : 0;
 
-    const opportunities = useMemo(() => {
-        if (!data) return [];
-        return buildLiveOpportunities({
+    const [liveOppModule, setLiveOppModule] = useState<{ buildLiveOpportunities: typeof BuildLiveOpportunitiesFn } | null>(null);
+    const [bellWarmed, setBellWarmed] = useState(false);
+
+    useEffect(() => {
+        if (liveOppModule) return;
+        if (!open && !bellWarmed) return;
+        let cancelled = false;
+        void import("../../domain/logic/liveOpportunities")
+            .then((mod) => {
+                if (!cancelled) setLiveOppModule(mod);
+            })
+            .catch(() => {});
+        return () => {
+            cancelled = true;
+        };
+    }, [bellWarmed, liveOppModule, open]);
+
+    const opportunities = useMemo<LiveOpportunity[]>(() => {
+        if (!data || !liveOppModule) return [];
+        return liveOppModule.buildLiveOpportunities({
             snapshot,
             now,
             goals,
@@ -97,7 +117,7 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
             spoilerProtectionEnabled: spoilerProtection,
             masteryRank,
         });
-    }, [completedPrereqs, data, goals, inventory, masteryRank, nodeCompleted, now, snapshot, spoilerProtection]);
+    }, [completedPrereqs, data, goals, inventory, liveOppModule, masteryRank, nodeCompleted, now, snapshot, spoilerProtection]);
 
     const summary = useMemo(
         () =>
@@ -213,6 +233,8 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
             <button
                 ref={bellButtonRef}
                 type="button"
+                onPointerEnter={() => setBellWarmed(true)}
+                onFocus={() => setBellWarmed(true)}
                 onClick={() => setOpen((value) => !value)}
                 className={`relative flex h-10 w-10 items-center justify-center rounded-lg border transition-colors ${
                     open

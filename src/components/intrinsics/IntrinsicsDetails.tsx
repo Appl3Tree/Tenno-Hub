@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { useTrackerStore } from "../../store/store";
+import { useAccessibleDialog } from "../../ui/hooks/useAccessibleDialog";
 import {
     COLOR_MAP,
     MAX_RANK,
@@ -9,6 +10,43 @@ import {
     type IntrinsicSkill,
     type IntrinsicsMode,
 } from "./intrinsicsHelpers";
+
+function ReportedIntrinsicPoolReadout({
+    mode,
+    ranksEarned,
+    ranksMax,
+    pointsSpent,
+    pointsMax,
+}: {
+    mode: IntrinsicsMode;
+    ranksEarned: number;
+    ranksMax: number;
+    pointsSpent: number;
+    pointsMax: number;
+}) {
+    const poolKey = mode === "proxima" ? "LPP_SPACE" : "LPP_DRIFTER";
+    const reportedPool = useTrackerStore((s) => s.state.accountObservations?.intrinsicPools?.[poolKey]);
+    if (typeof reportedPool !== "number" || !Number.isFinite(reportedPool)) {
+        return null;
+    }
+
+    return (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3.5 py-2.5 text-xs">
+            <div className="flex flex-wrap items-center gap-2">
+                <span className="font-medium text-[color:var(--wf-text)]">Reported profile intrinsic pool</span>
+                <span className="rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-1.5 py-0.5 font-mono text-[11px] text-[color:var(--wf-text-muted)]">
+                    {poolKey}
+                </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
+                <span className="font-semibold text-[color:var(--wf-text-strong)]">{reportedPool.toLocaleString()}</span>
+                <span className="text-[color:var(--wf-text-muted)]">
+                    Tracked: {ranksEarned}/{ranksMax} ranks · {pointsSpent.toLocaleString()}/{pointsMax.toLocaleString()} pts spent
+                </span>
+            </div>
+        </div>
+    );
+}
 
 
 function IntrinsicProgressRing({ rank, color }: { rank: number; color: string }) {
@@ -109,7 +147,7 @@ function IntrinsicFlipCard({
                             aria-label={`Quick rank preview for ${skill.label}`}
                             aria-expanded={helpOpen}
                             onClick={() => setHelpOpen(value => !value)}
-                            className={["flex h-7 w-7 items-center justify-center rounded-full border text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300", clr.border, clr.bg, clr.text].join(" ")}
+                            className={["flex h-7 w-7 items-center justify-center rounded-full border text-xs font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]", clr.border, clr.bg, clr.text].join(" ")}
                         >
                             ?
                         </button>
@@ -121,12 +159,12 @@ function IntrinsicFlipCard({
                             <p className="mt-2 text-xs leading-5 text-[color:var(--wf-text-muted)]">{skill.description}</p>
                             {nextReward && (
                                 <div className="mt-3 border-t border-[color:var(--wf-border-subtle)] pt-3">
-                                    <div className="text-[10px] font-semibold uppercase tracking-wider text-[color:var(--wf-text-dim)]">Next rank · {nextReward.split(" — ")[0]}</div>
+                                    <div className="text-[11px] font-semibold uppercase tracking-wider text-[color:var(--wf-text-dim)]">Next rank · {nextReward.split(" — ")[0]}</div>
                                     <p className="mt-1 text-xs leading-5 text-[color:var(--wf-text)]">{nextReward.includes(" — ") ? nextReward.slice(nextReward.indexOf(" — ") + 3) : nextReward}</p>
                                 </div>
                             )}
                             <div className="mt-3 border-t border-[color:var(--wf-border-subtle)] pt-3">
-                                <div className="text-[10px] font-semibold uppercase tracking-wider text-[color:var(--wf-text-dim)]">Acquired</div>
+                                <div className="text-[11px] font-semibold uppercase tracking-wider text-[color:var(--wf-text-dim)]">Acquired</div>
                                 {rank === 0 ? (
                                     <p className="mt-1 text-xs text-[color:var(--wf-text-dim)]">No rank rewards acquired yet.</p>
                                 ) : (
@@ -138,7 +176,7 @@ function IntrinsicFlipCard({
                             <button
                                 type="button"
                                 onClick={flip}
-                                className="mt-3 w-full rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-3 py-2 text-[10px] font-semibold uppercase tracking-widest text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
+                                className="mt-3 w-full rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-3 py-2 text-[11px] font-semibold uppercase tracking-widest text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                             >
                                 Details <span aria-hidden="true">→</span>
                             </button>
@@ -146,30 +184,30 @@ function IntrinsicFlipCard({
                     </div>
 
                     <div className={["mt-1 text-xs font-semibold uppercase tracking-[0.2em]", clr.text].join(" ")}>{skill.label}</div>
-                    <div className="mt-1 h-8 min-h-8 w-full max-w-full overflow-hidden px-1 text-[10px] leading-4 text-[color:var(--wf-text-dim)] line-clamp-2">{skill.description}</div>
+                    <div className="mt-1 h-8 min-h-8 w-full max-w-full overflow-hidden px-1 text-[11px] leading-4 text-[color:var(--wf-text-dim)] line-clamp-2">{skill.description}</div>
                     <div className="relative mt-2 flex h-36 w-36 items-center justify-center">
                         <IntrinsicProgressRing rank={rank} color={clr.hex} />
-                        <span className="absolute text-[10px] font-semibold uppercase tracking-[0.25em] text-[color:var(--wf-text-muted)]">{skill.label.slice(0, 3)}</span>
+                        <span className="absolute text-[11px] font-semibold uppercase tracking-[0.25em] text-[color:var(--wf-text-muted)]">{skill.label.slice(0, 3)}</span>
                     </div>
                     <div className="mt-1 flex items-baseline gap-1.5">
                         <span className="font-mono text-4xl font-semibold leading-none text-[color:var(--wf-text-strong)]">{rank}</span>
                         <span className="font-mono text-xs text-[color:var(--wf-text-dim)]">/ {MAX_RANK}</span>
                     </div>
                     <div className="mt-2 h-[5.75rem] w-full shrink-0 overflow-hidden rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-2 text-left">
-                        <div className="flex items-center justify-between gap-2 text-[9px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">
+                        <div className="flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[color:var(--wf-text-dim)]">
                             <span>{nextRank === null ? "Max rank" : `Next rank · R${nextRank}`}</span>
                             {nextCost !== null && <span>{nextCost.toLocaleString()} pts</span>}
                         </div>
                         <div className="mt-1 h-4 truncate text-[11px] font-semibold text-[color:var(--wf-text)]">{nextReward ? nextReward.split(" — ")[0] : "All ranks acquired"}</div>
-                        <p className="mt-0.5 h-8 line-clamp-2 text-[10px] leading-4 text-[color:var(--wf-text-dim)]">{nextReward && nextReward.includes(" — ") ? nextReward.slice(nextReward.indexOf(" — ") + 3) : nextReward ?? "This discipline is fully ranked."}</p>
+                        <p className="mt-0.5 h-8 line-clamp-2 text-[11px] leading-4 text-[color:var(--wf-text-dim)]">{nextReward && nextReward.includes(" — ") ? nextReward.slice(nextReward.indexOf(" — ") + 3) : nextReward ?? "This discipline is fully ranked."}</p>
                     </div>
-                    <div className="mt-1 text-[9px] text-[color:var(--wf-text-dim)]">{currentCost.toLocaleString()} / {totalCost.toLocaleString()} pts spent</div>
+                    <div className="mt-1 text-[11px] text-[color:var(--wf-text-dim)]">{currentCost.toLocaleString()} / {totalCost.toLocaleString()} pts spent</div>
                     <button
                         ref={frontActionRef}
                         type="button"
                         onClick={flip}
                         aria-label={`View all ${skill.label} rank details`}
-                        className={["mt-auto rounded-lg px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300", clr.text].join(" ")}
+                        className={["mt-auto rounded-lg px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]", clr.text].join(" ")}
                     >
                         View all ranks <span aria-hidden="true">→</span>
                     </button>
@@ -184,7 +222,7 @@ function IntrinsicFlipCard({
                 >
                     <header className="flex items-center justify-between gap-2 border-b border-[color:var(--wf-border-subtle)] pb-2">
                         <div className="min-w-0">
-                            <div className="text-[9px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">{mode === "proxima" ? "Railjack" : "Duviri"} · Rank Details</div>
+                            <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">{mode === "proxima" ? "Railjack" : "Duviri"} · Rank Details</div>
                             <h3 className={["truncate text-sm font-semibold", clr.text].join(" ")}>{skill.label}</h3>
                         </div>
                         <button
@@ -192,12 +230,12 @@ function IntrinsicFlipCard({
                             type="button"
                             onClick={flip}
                             aria-label={`Flip ${skill.label} panel back`}
-                            className="shrink-0 rounded-md border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-2 py-1.5 text-[9px] font-semibold uppercase tracking-wider text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300"
+                            className="shrink-0 rounded-md border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-2.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                         >
                             ← Front
                         </button>
                     </header>
-                    <div className="mt-2 flex items-center justify-between text-[10px] text-[color:var(--wf-text-muted)]">
+                    <div className="mt-2 flex items-center justify-between text-[11px] text-[color:var(--wf-text-muted)]">
                         <span>Tracked rank <span className="font-mono text-[color:var(--wf-text-strong)]">{rank}/{MAX_RANK}</span></span>
                         <span>{currentCost.toLocaleString()} pts spent</span>
                     </div>
@@ -207,16 +245,16 @@ function IntrinsicFlipCard({
                             return (
                                 <div key={index} className={["rounded-lg border px-2.5 py-2", acquired ? "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)]" : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]"].join(" ")}>
                                     <div className="flex items-center justify-between gap-2">
-                                        <span className={["text-[10px] font-semibold uppercase tracking-wider", acquired ? clr.text : "text-[color:var(--wf-text-dim)]"].join(" ")}>Rank {index + 1}{acquired ? " · Acquired" : ""}</span>
-                                        <span className="shrink-0 text-[9px] font-mono text-[color:var(--wf-text-dim)]">{costPerRank[index].toLocaleString()} · {getCumulativeCost(costPerRank, index + 1).toLocaleString()}</span>
+                                        <span className={["text-[11px] font-semibold uppercase tracking-wider", acquired ? clr.text : "text-[color:var(--wf-text-dim)]"].join(" ")}>Rank {index + 1}{acquired ? " · Acquired" : ""}</span>
+                                        <span className="shrink-0 text-[11px] font-mono text-[color:var(--wf-text-dim)]">{costPerRank[index].toLocaleString()} · {getCumulativeCost(costPerRank, index + 1).toLocaleString()}</span>
                                     </div>
-                                    <p className={["mt-1 text-[10px] leading-4", acquired ? "text-[color:var(--wf-text)]" : "text-[color:var(--wf-text-muted)]"].join(" ")}>{description}</p>
+                                    <p className={["mt-1 text-[11px] leading-4", acquired ? "text-[color:var(--wf-text)]" : "text-[color:var(--wf-text-muted)]"].join(" ")}>{description}</p>
                                 </div>
                             );
                         })}
                     </div>
                     <footer className="mt-2 border-t border-[color:var(--wf-border-subtle)] pt-2">
-                        <div className="mb-1.5 flex items-center justify-between text-[9px] font-semibold uppercase tracking-wider text-[color:var(--wf-text-dim)]">
+                        <div className="mb-1.5 flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-[color:var(--wf-text-dim)]">
                             <span>Set rank</span>
                             <span>Rank cost / Total spent</span>
                         </div>
@@ -227,7 +265,7 @@ function IntrinsicFlipCard({
                                     type="button"
                                     aria-label={`Set tracked ${skill.label} rank to ${value}`}
                                     aria-pressed={value === rank}
-                                    className={["rounded-md border py-1 text-[9px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-300", value === rank ? `${clr.border} ${clr.bg} ${clr.text}` : "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] hover:border-[color:var(--wf-border-accent)] hover:text-[color:var(--wf-text)]"].join(" ")}
+                                    className={["rounded-md border py-1 text-[11px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]", value === rank ? `${clr.border} ${clr.bg} ${clr.text}` : "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] hover:border-[color:var(--wf-border-accent)] hover:text-[color:var(--wf-text)]"].join(" ")}
                                     onClick={() => setIntrinsicRank(mode, skill.key, value)}
                                 >
                                     R{value}
@@ -248,9 +286,23 @@ export function IntrinsicDisciplineBoard({ mode, className }: { mode: Intrinsics
     const { skills, costPerRank } = getIntrinsicModeData(mode);
     const values = mode === "proxima" ? railjack : duviri;
     const columnClass = mode === "proxima" ? "xl:grid-cols-5" : "xl:grid-cols-4";
+    const ranksEarned = skills.reduce((sum, skill) => sum + Math.min(values[skill.key] ?? 0, MAX_RANK), 0);
+    const ranksMax = skills.length * MAX_RANK;
+    const pointsSpent = skills.reduce(
+        (sum, skill) => sum + getCumulativeCost(costPerRank, Math.min(values[skill.key] ?? 0, MAX_RANK)),
+        0,
+    );
+    const pointsMax = skills.length * getTotalCost(costPerRank);
 
     return (
-        <div className={className}>
+        <div className={["space-y-3", className].filter(Boolean).join(" ")}>
+            <ReportedIntrinsicPoolReadout
+                mode={mode}
+                ranksEarned={ranksEarned}
+                ranksMax={ranksMax}
+                pointsSpent={pointsSpent}
+                pointsMax={pointsMax}
+            />
             <div className={["grid grid-cols-1 gap-3 sm:grid-cols-2", columnClass].join(" ")}>
                 {skills.map((skill) => (
                     <IntrinsicFlipCard
@@ -275,9 +327,23 @@ export function IntrinsicsDetails(props: { mode: IntrinsicsMode; className?: str
     const values = mode === "proxima" ? railjack : duviri;
     const [expanded, setExpanded] = useState<string | null>(skills[0]?.key ?? null);
     const totalCost = getTotalCost(costPerRank);
+    const ranksEarned = skills.reduce((sum, sk) => sum + Math.min(values[sk.key] ?? 0, MAX_RANK), 0);
+    const ranksMax = skills.length * MAX_RANK;
+    const pointsSpent = skills.reduce(
+        (sum, sk) => sum + getCumulativeCost(costPerRank, Math.min(values[sk.key] ?? 0, MAX_RANK)),
+        0,
+    );
+    const pointsMax = skills.length * totalCost;
 
     return (
         <div className={["space-y-3", className].filter(Boolean).join(" ")}>
+            <ReportedIntrinsicPoolReadout
+                mode={mode}
+                ranksEarned={ranksEarned}
+                ranksMax={ranksMax}
+                pointsSpent={pointsSpent}
+                pointsMax={pointsMax}
+            />
             {skills.map((sk) => {
                 const rank = Math.min(values[sk.key] ?? 0, MAX_RANK);
                 const isExpanded = expanded === sk.key;
@@ -291,7 +357,9 @@ export function IntrinsicsDetails(props: { mode: IntrinsicsMode; className?: str
                 return (
                     <div key={sk.key} className={["rounded-xl border overflow-hidden", clr.border, clr.bg].join(" ")}>
                         <button
-                            className="w-full flex items-center gap-3 px-4 py-3 text-left"
+                            type="button"
+                            aria-expanded={isExpanded}
+                            className="w-full flex items-center gap-3 px-4 py-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[color:var(--wf-focus-ring)]"
                             onClick={() => setExpanded(isExpanded ? null : sk.key)}
                         >
                             <div className="flex-1 min-w-0">
@@ -299,7 +367,7 @@ export function IntrinsicsDetails(props: { mode: IntrinsicsMode; className?: str
                                     <span className={["text-sm font-semibold", clr.text].join(" ")}>{sk.label}</span>
                                     <span className="text-xs text-[color:var(--wf-text-muted)] font-mono">R{rank} / {MAX_RANK}</span>
                                     {nextCost && nextRank && nextCumulative && (
-                                        <span className="text-[10px] text-[color:var(--wf-text-dim)] sm:ml-auto">
+                                        <span className="text-[11px] text-[color:var(--wf-text-dim)] sm:ml-auto">
                                             R{nextRank}: {nextCost.toLocaleString()} pts · {nextCumulative.toLocaleString()} total
                                         </span>
                                     )}
@@ -309,7 +377,7 @@ export function IntrinsicsDetails(props: { mode: IntrinsicsMode; className?: str
                                 </p>
                                 <div className="mt-2 space-y-2">
                                     <div>
-                                        <div className="mb-1 flex items-center justify-between text-[10px] uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">
+                                        <div className="mb-1 flex items-center justify-between text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">
                                             <span>Rank Progress</span>
                                             <span>{rank}/{MAX_RANK}</span>
                                         </div>
@@ -323,7 +391,7 @@ export function IntrinsicsDetails(props: { mode: IntrinsicsMode; className?: str
                                         </div>
                                     </div>
                                     <div>
-                                        <div className="mb-1 flex items-center justify-between text-[10px] uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">
+                                        <div className="mb-1 flex items-center justify-between text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">
                                             <span>Points spent</span>
                                             <span>{currentCumulative.toLocaleString()} / {totalCost.toLocaleString()}</span>
                                         </div>
@@ -349,13 +417,14 @@ export function IntrinsicsDetails(props: { mode: IntrinsicsMode; className?: str
 
                         {isExpanded && (
                             <div className="border-t border-[color:var(--wf-border-strong)] px-4 py-3 space-y-1.5">
-                                <div className="mb-2 flex flex-wrap gap-1.5">
+                                <div className="mb-2 flex flex-wrap gap-1.5" role="group" aria-label={`${sk.label} rank selector`}>
                                     {Array.from({ length: MAX_RANK + 1 }, (_, value) => (
                                         <button
                                             key={value}
                                             type="button"
+                                            aria-pressed={value === rank}
                                             className={[
-                                                "rounded-md border px-2 py-1 text-[11px] font-medium transition-colors",
+                                                "min-h-9 rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
                                                 value === rank
                                                     ? `${clr.border} ${clr.bg} ${clr.text}`
                                                     : "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] hover:border-[color:var(--wf-border-accent)] hover:text-[color:var(--wf-text)]",
@@ -378,13 +447,13 @@ export function IntrinsicsDetails(props: { mode: IntrinsicsMode; className?: str
                                             R{r + 1}
                                         </div>
                                         <div className={r < rank ? "text-[color:var(--wf-text)]" : "text-[color:var(--wf-text-dim)]"}>{desc}</div>
-                                        <div className="ml-auto shrink-0 text-right text-[10px] text-[color:var(--wf-text-dim)] font-mono">
+                                        <div className="ml-auto shrink-0 text-right text-[11px] text-[color:var(--wf-text-dim)] font-mono">
                                             <div>Rank cost: {costPerRank[r].toLocaleString()}</div>
                                             <div>Total spent: {getCumulativeCost(costPerRank, r + 1).toLocaleString()}</div>
                                         </div>
                                     </div>
                                 ))}
-                                <div className="text-[10px] text-[color:var(--wf-text-dim)] pt-1 text-right">
+                                <div className="text-[11px] text-[color:var(--wf-text-dim)] pt-1 text-right">
                                     Total spent: {currentCumulative.toLocaleString()} · Max: {costPerRank.reduce((a, b) => a + b, 0).toLocaleString()} pts
                                 </div>
                             </div>
@@ -397,6 +466,9 @@ export function IntrinsicsDetails(props: { mode: IntrinsicsMode; className?: str
 }
 
 export function IntrinsicsPanel({ mode, onClose }: { mode: IntrinsicsMode; onClose: () => void }) {
+    const titleId = useId();
+    const dialogRef = useRef<HTMLDivElement | null>(null);
+    const closeButtonRef = useRef<HTMLButtonElement | null>(null);
     const intrinsics = useTrackerStore(s => s.state.intrinsics);
     const railjack = intrinsics?.railjack ?? {};
     const duviri = intrinsics?.duviri ?? {};
@@ -405,19 +477,33 @@ export function IntrinsicsPanel({ mode, onClose }: { mode: IntrinsicsMode; onClo
     const totalPoints = skills.reduce((sum, sk) => sum + (values[sk.key] ?? 0), 0);
     const totalMax = skills.length * MAX_RANK;
 
+    useAccessibleDialog({
+        isOpen: true,
+        onClose,
+        dialogRef,
+        initialFocusRef: closeButtonRef,
+    });
+
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
-            <div className="relative w-full max-w-2xl max-h-[90vh] flex flex-col rounded-2xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] shadow-2xl overflow-hidden">
-                <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-[color:var(--wf-border-subtle)] shrink-0">
+            <div className="wf-modal-backdrop absolute inset-0 backdrop-blur-sm" aria-hidden="true" onClick={onClose} />
+            <div
+                ref={dialogRef}
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby={titleId}
+                tabIndex={-1}
+                className="wf-dialog relative flex max-h-[90dvh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] shadow-[var(--wf-shadow-overlay)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+            >
+                <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[color:var(--wf-border-subtle)] px-5 py-4">
                     <div>
-                        <div className="text-base font-semibold text-[color:var(--wf-text-strong)]">{title}</div>
-                        <div className="text-xs text-[color:var(--wf-text-muted)] mt-0.5">
-                            {totalPoints} / {totalMax} points invested
+                        <h2 id={titleId} className="text-base font-semibold text-[color:var(--wf-text-strong)]">{title}</h2>
+                        <div className="mt-0.5 text-xs text-[color:var(--wf-text-muted)]">
+                            {totalPoints} / {totalMax} ranks invested
                             {!Object.keys(values).length && " — import your profile or enter ranks manually"}
                         </div>
-                        <div className="text-[11px] text-amber-400/80 mt-1 flex items-center gap-1">
-                            <svg className="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <div className="mt-1 flex items-center gap-1 text-[11px] text-[color:var(--wf-warning)]">
+                            <svg className="h-3 w-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                                 <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
                                 <line x1="12" y1="9" x2="12" y2="13" />
                                 <line x1="12" y1="17" x2="12.01" y2="17" />
@@ -426,14 +512,16 @@ export function IntrinsicsPanel({ mode, onClose }: { mode: IntrinsicsMode; onClo
                         </div>
                     </div>
                     <button
+                        ref={closeButtonRef}
+                        type="button"
                         onClick={onClose}
-                        className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-3 py-1.5 text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
+                        className="min-h-11 sm:min-h-9 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-3 py-1.5 text-xs font-medium text-[color:var(--wf-text)] transition-colors hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                     >
                         Close
                     </button>
                 </div>
 
-                <div className="overflow-y-auto flex-1 p-4">
+                <div className="flex-1 overflow-y-auto p-4">
                     <IntrinsicsDetails mode={mode} />
                 </div>
             </div>

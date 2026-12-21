@@ -12,6 +12,9 @@ describe("weapon arcane compatibility", () => {
         expect(byName.get("Fractalized Reset")?.weaponType).toBe("Primary");
         expect(byName.get("Longbow Sharpshot")?.compatibleModCompats).toEqual(["Bow"]);
         expect(byName.get("Shotgun Vendetta")?.compatibleModCompats).toEqual(["Shotgun"]);
+        expect(byName.get("Shotgun Chipflip")?.compatibleModCompats).toEqual(["Shotgun"]);
+        expect(byName.get("Shotgun Chipflip")?.permanentEffectByRank[5]).toEqual({});
+        expect(getArcaneEffectAtRank(byName.get("Shotgun Chipflip")!, 5)).toBeNull();
         expect(byName.get("Pax Bolt")?.requiresKitgun).toBe(true);
     });
 
@@ -77,6 +80,7 @@ describe("weapon arcane compatibility", () => {
         expect(names.has("Fractalized Reset")).toBe(true);
         expect(names.has("Longbow Sharpshot")).toBe(true);
         expect(names.has("Shotgun Vendetta")).toBe(false);
+        expect(names.has("Shotgun Chipflip")).toBe(false);
     });
 
     it("does not include bow-only arcanes for non-bow primaries", () => {
@@ -89,6 +93,7 @@ describe("weapon arcane compatibility", () => {
         expect(names.has("Fractalized Reset")).toBe(true);
         expect(names.has("Longbow Sharpshot")).toBe(false);
         expect(names.has("Shotgun Vendetta")).toBe(false);
+        expect(names.has("Shotgun Chipflip")).toBe(false);
     });
 
     it("includes shotgun-only arcanes for shotguns but not bow-only arcanes", () => {
@@ -100,6 +105,7 @@ describe("weapon arcane compatibility", () => {
 
         expect(names.has("Fractalized Reset")).toBe(true);
         expect(names.has("Shotgun Vendetta")).toBe(true);
+        expect(names.has("Shotgun Chipflip")).toBe(true);
         expect(names.has("Longbow Sharpshot")).toBe(false);
     });
 

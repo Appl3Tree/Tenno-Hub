@@ -5,7 +5,7 @@
 //   GoalCard.tsx        — individual goal expansion card
 //   GoalsModal.tsx      — full-screen overlay tree modal
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { ItemAcquisitionMethods } from "../components/acquisition/ItemAcquisitionMethods";
 import type { ReactNode } from "react";
 import { useTrackerStore } from "../store/store";
@@ -22,11 +22,12 @@ import { TreeStyles } from "./goals/GoalsTreeView";
 import { WorkspaceAction, WorkspaceCommandBar, WorkspaceFilterBar, WorkspaceFilterGroup, WorkspaceHero, WorkspacePillButton, WorkspaceSection, WorkspaceSegmented, WorkspaceSegmentedButton, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
 import { buildSearchDetailHash } from "../domain/search/searchDetailHash";
 import { getSearchDetailRefForCatalogId } from "../domain/search/globalSearch";
-import { getOwnedCountForCatalogId } from "../domain/goals/catalogGoals";
+import { getGoalCatalogKindForCatalogId, getOwnedCountForCatalogId } from "../domain/goals/catalogGoals";
 import { buildCatalogSharedRequirementPlan, type SharedCatalogGoal } from "../domain/logic/sharedRequirementCatalog";
 import type { RequirementPlanNode } from "../domain/logic/sharedRequirementEngine";
 import { canShowFarmingCatalogItem } from "../domain/logic/farmingPlannerAccess";
 import { useFarmingPlannerPreferences } from "../lib/farmingPlannerPreferences";
+import { useIsMobileViewport } from "../lib/useIsMobileViewport";
 
 const EMPTY_NUMBER_MAP: Record<string, number> = {};
 const EMPTY_GOALS: UserGoalV1[] = [];
@@ -40,7 +41,7 @@ function PillButton(props: { label: string; active: boolean; onClick: () => void
 }
 
 // Inline count editor for requirements items — updates the shared inventory counts.
-function InlineCountEditor(props: { catalogId: string; have: number; totalNeed: number }) {
+function InlineCountEditor(props: { catalogId: string; itemName: string; have: number; totalNeed: number }) {
     const setCount = useTrackerStore((s) => s.setCount);
     const [editing, setEditing] = useState(false);
     const [draft, setDraft] = useState("");
@@ -58,7 +59,8 @@ function InlineCountEditor(props: { catalogId: string; have: number; totalNeed: 
                     autoFocus
                     type="number"
                     min={0}
-                    className="w-20 rounded border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-xs font-mono text-[color:var(--wf-text-strong)] focus:outline-none focus:border-[color:var(--wf-text-muted)]"
+                    aria-label={`Owned count for ${props.itemName}`}
+                    className="min-h-10 w-20 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-2 py-1 text-xs font-mono text-[color:var(--wf-text-strong)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                     value={draft}
                     onChange={(e) => setDraft(e.target.value)}
                     onKeyDown={(e) => { if (e.key === "Enter") commit(); if (e.key === "Escape") setEditing(false); }}
@@ -71,14 +73,16 @@ function InlineCountEditor(props: { catalogId: string; have: number; totalNeed: 
 
     return (
         <button
-            className="flex items-center gap-1 group"
+            type="button"
+            aria-label={`Update owned count for ${props.itemName} (${props.have.toLocaleString()} of ${props.totalNeed.toLocaleString()})`}
+            className="group inline-flex min-h-10 items-center gap-1 rounded-lg px-2 transition-colors hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
             onClick={() => { setDraft(String(props.have)); setEditing(true); }}
             title="Click to update your count"
         >
             <span className="text-[11px] text-[color:var(--wf-text-muted)] font-mono group-hover:text-[color:var(--wf-text)] transition-colors">
                 {props.have.toLocaleString()} / {props.totalNeed.toLocaleString()}
             </span>
-            <svg className="w-3 h-3 text-[color:var(--wf-text-disabled)] group-hover:text-[color:var(--wf-text-muted)] transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg className="w-3 h-3 text-[color:var(--wf-text-disabled)] group-hover:text-[color:var(--wf-text-muted)] transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                 <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
                 <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
             </svg>
@@ -133,7 +137,7 @@ function ReqItemRow(props: { catalogId: CatalogId; name: string; totalNeed: numb
                         <div className="flex-1 h-1.5 rounded-full bg-[color:var(--wf-surface-strong)] overflow-hidden">
                             <div className="h-full rounded-full bg-[color:var(--wf-progress-fill)] transition-all" style={{ width: `${pct}%` }} />
                         </div>
-                        <InlineCountEditor catalogId={String(catalogId)} have={have} totalNeed={totalNeed} />
+                        <InlineCountEditor catalogId={String(catalogId)} itemName={name} have={have} totalNeed={totalNeed} />
                     </div>
                 </div>
 
@@ -170,11 +174,24 @@ function ReqItemRow(props: { catalogId: CatalogId; name: string; totalNeed: numb
     );
 }
 
+const GOAL_PICKER_PREVIEW_LIMIT = 12;
+const GOAL_PICKER_EXPANDED_CAP = 500;
+
+type RemovedGoalUndoState = {
+    goal: UserGoalV1;
+    index: number;
+    name: string;
+};
+
 export default function Goals() {
     const worldState = useWorldStateData();
+    const isMobileViewport = useIsMobileViewport();
     const { accessibilityMode, spoilerProtection } = useFarmingPlannerPreferences();
     const setActivePage = useTrackerStore((s) => s.setActivePage);
-    const addGoalItem = useTrackerStore((s) => s.addGoalItem);
+    const addGoalCatalog = useTrackerStore((s) => s.addGoalCatalog);
+    const goalPickerPopoverId = useId();
+    const addGoalButtonRef = useRef<HTMLButtonElement | null>(null);
+    const goalPickerContainerRef = useRef<HTMLDivElement | null>(null);
 
     const { goals, syndicates, completedPrereqs, inventory, masteryRank, nodeCompletedMap, railjackIntrinsics } = useTrackerStore(
         useShallow((s) => ({
@@ -214,6 +231,74 @@ export default function Goals() {
     const [tab, setTab] = useState<GoalsTab>("personal");
     const [goalPickerOpen, setGoalPickerOpen] = useState(false);
     const [goalPickerSearch, setGoalPickerSearch] = useState("");
+    const [goalPickerShowAll, setGoalPickerShowAll] = useState(false);
+    const [removedGoalUndo, setRemovedGoalUndo] = useState<RemovedGoalUndoState | null>(null);
+
+    const closeGoalPicker = useCallback((restoreFocus: boolean) => {
+        setGoalPickerOpen(false);
+        setGoalPickerSearch("");
+        setGoalPickerShowAll(false);
+        if (restoreFocus) {
+            requestAnimationFrame(() => {
+                addGoalButtonRef.current?.focus();
+            });
+        }
+    }, []);
+
+    useEffect(() => {
+        if (!goalPickerOpen) return;
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === "Escape") {
+                event.preventDefault();
+                event.stopPropagation();
+                closeGoalPicker(true);
+            }
+        };
+        const onPointerDown = (event: MouseEvent | TouchEvent) => {
+            const container = goalPickerContainerRef.current;
+            const target = event.target as Node | null;
+            if (container && target && !container.contains(target)) {
+                closeGoalPicker(false);
+            }
+        };
+        document.addEventListener("keydown", onKeyDown);
+        document.addEventListener("mousedown", onPointerDown);
+        document.addEventListener("touchstart", onPointerDown, { passive: true });
+        return () => {
+            document.removeEventListener("keydown", onKeyDown);
+            document.removeEventListener("mousedown", onPointerDown);
+            document.removeEventListener("touchstart", onPointerDown);
+        };
+    }, [goalPickerOpen, closeGoalPicker]);
+
+    useEffect(() => {
+        return useTrackerStore.subscribe((next, prev) => {
+            const prevGoals = Array.isArray(prev.state.goals) ? prev.state.goals : EMPTY_GOALS;
+            const nextGoals = Array.isArray(next.state.goals) ? next.state.goals : EMPTY_GOALS;
+            if (nextGoals.length === prevGoals.length - 1) {
+                const nextIds = new Set(nextGoals.map((g) => g?.id));
+                const removedIndex = prevGoals.findIndex((g) => g && !nextIds.has(g.id));
+                if (removedIndex >= 0) {
+                    const removed = prevGoals[removedIndex];
+                    if (removed) {
+                        const cid = String(removed.catalogId) as CatalogId;
+                        const itemName = FULL_CATALOG.recordsById[cid]?.displayName ?? String(removed.catalogId);
+                        setRemovedGoalUndo({
+                            goal: structuredClone(removed),
+                            index: removedIndex,
+                            name: itemName,
+                        });
+                    }
+                }
+            }
+        });
+    }, []);
+
+    const handleUndoRemoveGoal = useCallback(() => {
+        if (!removedGoalUndo) return;
+        useTrackerStore.getState().restoreRemovedGoal(removedGoalUndo.goal, removedGoalUndo.index);
+        setRemovedGoalUndo(null);
+    }, [removedGoalUndo]);
 
     // Requirements Goals scope toggle
     const [reqScope, setReqScope] = useState<SyndicateScopeMode>("nextOnly");
@@ -222,7 +307,7 @@ export default function Goals() {
     const [search, setSearch] = useState("");
     const [filterStatus, setFilterStatus] = useState<"all" | "active" | "inactive">("all");
     const [filterDone, setFilterDone] = useState<"all" | "remaining" | "done">("all");
-    const [sortBy, setSortBy] = useState<"default" | "nameAZ" | "nameZA" | "mostRemaining" | "leastRemaining" | "mostProgress" | "leastProgress">("default");
+    const [sortBy, setSortBy] = useState<"default" | "activeFirst" | "nameAZ" | "nameZA" | "mostRemaining" | "leastRemaining" | "mostProgress" | "leastProgress">("default");
 
     // Requirements-only snapshot — only computed when the tab needs it
     const needsRequirements = tab === "requirements" || tab === "total";
@@ -242,22 +327,28 @@ export default function Goals() {
     }, [needsRequirements, syndicates, effectiveCompletedPrereqs, completedPrereqs, inventory, reqScope, accessibilityMode, spoilerProtection, worldState?.vaultTrader]);
 
     // Sorted + filtered goal IDs — GoalCard fetches its own data from the store
-    const { sortedGoalIds, totalGoalCount } = useMemo(() => {
-        if (!Array.isArray(goals)) return { sortedGoalIds: [] as string[], totalGoalCount: 0 };
+    const { sortedGoalIds, goalNamesById, totalGoalCount } = useMemo(() => {
+        if (!Array.isArray(goals)) {
+            return { sortedGoalIds: [] as string[], goalNamesById: new Map<string, string>(), totalGoalCount: 0 };
+        }
 
         const raw = goals
             .filter((g) => g && (g.type === "item" || g.type === "mod" || g.type === "arcane"))
             .filter((g) => canShowFarmingCatalogItem(String(g.catalogId), completedPrereqs, spoilerProtection))
-            .map((g) => {
+            .map((g, orderIndex) => {
                 const cid = String(g.catalogId) as CatalogId;
                 const name = FULL_CATALOG.recordsById[cid]?.displayName ?? "Unknown item";
                 const qty = Math.max(1, safeInt(g.qty ?? 1, 1));
                 const have = getOwnedCountForCatalogId(cid, inventory);
                 const remaining = Math.max(0, qty - have);
-                return { id: String(g.id), isActive: g.isActive !== false, remaining, have, qty, name };
+                const explicitPriority = "priority" in g && typeof g.priority === "number"
+                    ? g.priority
+                    : 0;
+                return { id: String(g.id), orderIndex, explicitPriority, isActive: g.isActive !== false, remaining, have, qty, name };
             });
 
         const totalGoalCount = raw.length;
+        const namesById = new Map<string, string>(raw.map((entry) => [entry.id, entry.name]));
 
         const searchLower = search.trim().toLowerCase();
         let filtered = raw;
@@ -281,25 +372,49 @@ export default function Goals() {
                     const pb = b.qty > 0 ? b.have / b.qty : 1;
                     return pa - pb || a.name.localeCompare(b.name);
                 }
-                default:
+                case "activeFirst":
                     if (a.isActive !== b.isActive) return a.isActive ? -1 : 1;
                     if (a.remaining !== b.remaining) return b.remaining - a.remaining;
                     return a.name.localeCompare(b.name);
+                default:
+                    return (b.explicitPriority - a.explicitPriority) || (a.orderIndex - b.orderIndex);
             }
         });
 
-        return { sortedGoalIds: filtered.map((x) => x.id), totalGoalCount };
+        return { sortedGoalIds: filtered.map((x) => x.id), goalNamesById: namesById, totalGoalCount };
     }, [goals, inventory, search, filterStatus, filterDone, sortBy, completedPrereqs, spoilerProtection]);
 
-    // Requirements goals lines (actionable items; remaining > 0 already filtered by engine)
-    const goalPickerCandidates = useMemo(() => {
-        const query = goalPickerSearch.trim().toLowerCase();
+    const moveGoalPriority = useCallback((goalId: string, direction: -1 | 1) => {
+        if (sortBy !== "default") return;
+        const visibleIdx = sortedGoalIds.indexOf(goalId);
+        const targetIdx = visibleIdx + direction;
+        if (visibleIdx < 0 || targetIdx < 0 || targetIdx >= sortedGoalIds.length) return;
+        const targetGoalId = sortedGoalIds[targetIdx];
+        if (!targetGoalId) return;
+        useTrackerStore.getState().reorderGoalPriority(goalId, targetGoalId);
+    }, [sortedGoalIds, sortBy]);
+
+    const goalPickerMatches = useMemo(() => {
         if (!goalPickerOpen) return [];
+        const query = goalPickerSearch.trim().toLowerCase();
         return Object.values(FULL_CATALOG.recordsById)
-            .filter((record) => record.isDisplayable && (!query || record.displayName.toLowerCase().includes(query)))
-            .sort((a, b) => a.displayName.localeCompare(b.displayName))
-            .slice(0, 12);
-    }, [goalPickerOpen, goalPickerSearch]);
+            .filter(
+                (record) =>
+                    record.isDisplayable
+                    && canShowFarmingCatalogItem(String(record.id), completedPrereqs, spoilerProtection)
+                    && (!query || record.displayName.toLowerCase().includes(query)),
+            )
+            .sort((a, b) => a.displayName.localeCompare(b.displayName));
+    }, [goalPickerOpen, goalPickerSearch, completedPrereqs, spoilerProtection]);
+
+    const goalPickerCandidates = useMemo(() => {
+        if (!goalPickerShowAll) {
+            return goalPickerMatches.slice(0, GOAL_PICKER_PREVIEW_LIMIT);
+        }
+        return goalPickerSearch.trim().length > 0
+            ? goalPickerMatches
+            : goalPickerMatches.slice(0, GOAL_PICKER_EXPANDED_CAP);
+    }, [goalPickerMatches, goalPickerSearch, goalPickerShowAll]);
 
     const requirementsLines = useMemo(() => {
         const base = requirementsOnly.itemLines.slice();
@@ -409,31 +524,80 @@ export default function Goals() {
                                     <span className="text-xs text-[color:var(--wf-text-muted)]">Open Crafting Tree on any goal for full-width breakdowns and missing resources.</span>
                                 </div>
                                 <div className="flex flex-wrap items-center gap-2">
-                                    <div className="relative flex items-center gap-2">
-                                        <WorkspaceAction variant="primary" className="min-h-10" onClick={() => setGoalPickerOpen((value) => !value)}>Add goal</WorkspaceAction>
+                                    <div ref={goalPickerContainerRef} className="relative flex items-center gap-2">
+                                        <button
+                                            ref={addGoalButtonRef}
+                                            type="button"
+                                            aria-expanded={goalPickerOpen}
+                                            aria-haspopup="dialog"
+                                            aria-controls={goalPickerOpen ? goalPickerPopoverId : undefined}
+                                            onClick={() => {
+                                                if (goalPickerOpen) {
+                                                    closeGoalPicker(false);
+                                                } else {
+                                                    setGoalPickerOpen(true);
+                                                }
+                                            }}
+                                            className="min-h-11 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 py-2 text-sm font-medium text-[color:var(--wf-accent-text)] transition-colors hover:bg-[color:var(--wf-selection)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                        >
+                                            Add goal
+                                        </button>
                                         {goalPickerOpen ? (
-                                            <div className="wf-popover absolute left-0 sm:left-auto sm:right-0 top-full z-20 mt-2 w-[min(360px,calc(100vw-2rem))] rounded-2xl border p-3 shadow-[var(--wf-shadow-overlay)]">
+                                            <div
+                                                id={goalPickerPopoverId}
+                                                role="dialog"
+                                                aria-label="Add goal from catalog"
+                                                className="wf-popover absolute left-0 sm:left-auto sm:right-0 top-full z-20 mt-2 w-[min(380px,calc(100vw-2rem))] rounded-2xl border p-3 shadow-[var(--wf-shadow-overlay)]"
+                                            >
                                                 <input
                                                     autoFocus
                                                     type="search"
                                                     value={goalPickerSearch}
-                                                    onChange={(event) => setGoalPickerSearch(event.target.value)}
-                                                    placeholder="Search catalog…"
+                                                    onChange={(event) => {
+                                                        setGoalPickerSearch(event.target.value);
+                                                        setGoalPickerShowAll(false);
+                                                    }}
+                                                    placeholder="Search items, mods, or arcanes…"
                                                     aria-label="Search catalog to add a goal"
-                                                    className="min-h-10 w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 text-sm text-[color:var(--wf-text-strong)]"
+                                                    className="min-h-10 w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 text-sm text-[color:var(--wf-text-strong)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                                                 />
-                                                <div className="mt-2 max-h-64 space-y-1 overflow-y-auto">
-                                                    {goalPickerCandidates.map((record) => (
-                                                        <button
-                                                            key={record.id}
-                                                            type="button"
-                                                            className="flex min-h-10 w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
-                                                            onClick={() => { addGoalItem(record.id, 1); setGoalPickerOpen(false); setGoalPickerSearch(""); }}
-                                                        >
-                                                            <span className="min-w-0 truncate font-medium">{record.displayName}</span>
-                                                            <span className="shrink-0 text-[10px] text-[color:var(--wf-text-dim)]">{record.categories[0] ?? "Item"}</span>
-                                                        </button>
-                                                    ))}
+                                                {goalPickerMatches.length > 0 ? (
+                                                    <div className="mt-2 flex items-center justify-between gap-2 px-1 text-[11px] text-[color:var(--wf-text-muted)]">
+                                                        <span>
+                                                            Showing {goalPickerCandidates.length.toLocaleString()} of {goalPickerMatches.length.toLocaleString()} matches
+                                                        </span>
+                                                        {goalPickerMatches.length > GOAL_PICKER_PREVIEW_LIMIT ? (
+                                                            <button
+                                                                type="button"
+                                                                onClick={() => setGoalPickerShowAll((prev) => !prev)}
+                                                                className="rounded px-1.5 py-0.5 font-medium text-[color:var(--wf-accent-text)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                                            >
+                                                                {goalPickerShowAll
+                                                                    ? `Show first ${GOAL_PICKER_PREVIEW_LIMIT}`
+                                                                    : "Show all"}
+                                                            </button>
+                                                        ) : null}
+                                                    </div>
+                                                ) : null}
+                                                <div className="mt-1.5 max-h-64 space-y-1 overflow-y-auto">
+                                                    {goalPickerCandidates.map((record) => {
+                                                        const kind = getGoalCatalogKindForCatalogId(record.id);
+                                                        const kindBadge = kind === "arcane" ? "Arcane" : kind === "mod" ? "Mod" : (record.categories[0] ?? "Item");
+                                                        return (
+                                                            <button
+                                                                key={record.id}
+                                                                type="button"
+                                                                className="flex min-h-10 w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                                                onClick={() => {
+                                                                    addGoalCatalog(record.id, 1, kind);
+                                                                    closeGoalPicker(true);
+                                                                }}
+                                                            >
+                                                                <span className="min-w-0 truncate font-medium">{record.displayName}</span>
+                                                                <span className="shrink-0 text-[10px] text-[color:var(--wf-text-dim)]">{kindBadge}</span>
+                                                            </button>
+                                                        );
+                                                    })}
                                                     {goalPickerCandidates.length === 0 ? <div className="px-2 py-3 text-xs text-[color:var(--wf-text-muted)]">No catalog entries match.</div> : null}
                                                 </div>
                                             </div>
@@ -447,6 +611,35 @@ export default function Goals() {
                                 </div>
                             </div>
                         </WorkspaceCommandBar>
+
+            {removedGoalUndo ? (
+                <div
+                    role="status"
+                    aria-live="polite"
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-surface-1)] px-4 py-2.5 text-sm text-[color:var(--wf-text-strong)] shadow-[var(--wf-shadow-panel)]"
+                >
+                    <span>
+                        Removed goal <strong className="font-semibold">{removedGoalUndo.name}</strong>.
+                    </span>
+                    <div className="flex items-center gap-2">
+                        <button
+                            type="button"
+                            onClick={handleUndoRemoveGoal}
+                            className="min-h-11 rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3.5 py-1.5 text-xs font-semibold text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-selection)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                        >
+                            Undo
+                        </button>
+                        <button
+                            type="button"
+                            aria-label="Dismiss removed goal notification"
+                            onClick={() => setRemovedGoalUndo(null)}
+                            className="min-h-11 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-xs font-medium text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                        >
+                            Dismiss
+                        </button>
+                    </div>
+                </div>
+            ) : null}
 
             {tab === "personal" && (
                 <Section
@@ -501,11 +694,13 @@ export default function Goals() {
                         {/* Sort */}
                         <WorkspaceFilterGroup>
                             <select
+                                aria-label="Sort personal goals"
                                 value={sortBy}
                                 onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-                                className="min-h-10 rounded-lg bg-[color:var(--wf-surface-soft)] border border-[color:var(--wf-border-subtle)] px-2.5 py-1.5 text-xs text-[color:var(--wf-text)]"
+                                className="min-h-10 rounded-lg bg-[color:var(--wf-surface-soft)] border border-[color:var(--wf-border-subtle)] px-2.5 py-1.5 text-xs text-[color:var(--wf-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                             >
-                                <option value="default">Active first</option>
+                                <option value="default">Priority order</option>
+                                <option value="activeFirst">Active first</option>
                                 <option value="nameAZ">Name A → Z</option>
                                 <option value="nameZA">Name Z → A</option>
                                 <option value="mostRemaining">Most remaining</option>
@@ -532,14 +727,47 @@ export default function Goals() {
                         </div>
                     ) : (
                         <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
-                            {sortedGoalIds.map((goalId) => (
-                                <GoalCard
-                                    key={goalId}
-                                    goalId={goalId}
-                                    planRoot={goalRoots.get(goalId)}
-                                    previewInactiveGoal={previewInactiveGoal}
-                                />
-                            ))}
+                            {sortedGoalIds.map((goalId, index) => {
+                                const goalName = goalNamesById.get(goalId) ?? "goal";
+                                const isFirst = index === 0;
+                                const isLast = index === sortedGoalIds.length - 1;
+                                return (
+                                    <div key={goalId} className="flex flex-col gap-1.5">
+                                        {sortedGoalIds.length > 1 && sortBy === "default" ? (
+                                            <div className="flex items-center justify-between gap-2 px-1">
+                                                <span className="font-mono text-[11px] text-[color:var(--wf-text-dim)]">
+                                                    Priority #{index + 1}
+                                                </span>
+                                                <div className="flex items-center gap-1" role="group" aria-label={`Reorder ${goalName} priority`}>
+                                                    <button
+                                                        type="button"
+                                                        disabled={isFirst}
+                                                        aria-label={`Move ${goalName} up in priority`}
+                                                        onClick={() => moveGoalPriority(goalId, -1)}
+                                                        className="inline-flex min-h-11 sm:min-h-8 items-center justify-center rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 text-xs font-medium text-[color:var(--wf-text)] transition-colors hover:bg-[color:var(--wf-hover)] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                                    >
+                                                        ↑ Up
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        disabled={isLast}
+                                                        aria-label={`Move ${goalName} down in priority`}
+                                                        onClick={() => moveGoalPriority(goalId, 1)}
+                                                        className="inline-flex min-h-11 sm:min-h-8 items-center justify-center rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 text-xs font-medium text-[color:var(--wf-text)] transition-colors hover:bg-[color:var(--wf-hover)] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                                    >
+                                                        ↓ Down
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        ) : null}
+                                        <GoalCard
+                                            goalId={goalId}
+                                            planRoot={goalRoots.get(goalId)}
+                                            previewInactiveGoal={previewInactiveGoal}
+                                        />
+                                    </div>
+                                );
+                            })}
                         </div>
                     )}
                 </Section>
@@ -604,16 +832,16 @@ export default function Goals() {
                             No goals to compile yet.
                         </div>
                     ) : (
-                        <>
-                            <div className="space-y-2 md:hidden">
+                        isMobileViewport ? (
+                            <div className="space-y-2">
                                 {totalLines.map((r) => {
                                     const detailRef = getSearchDetailRefForCatalogId(r.catalogId);
-                                    return (
+                                    return detailRef ? (
                                         <button
                                             key={String(r.catalogId)}
                                             type="button"
-                                            onClick={() => { if (detailRef) window.location.hash = buildSearchDetailHash(detailRef); }}
-                                            className="min-h-10 w-full min-w-0 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-left transition-colors hover:bg-[color:var(--wf-hover)]"
+                                            onClick={() => { window.location.hash = buildSearchDetailHash(detailRef); }}
+                                            className="min-h-11 w-full min-w-0 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-left transition-colors hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                                         >
                                             <div className="flex items-center justify-between gap-2">
                                                 <span className="min-w-0 truncate text-sm font-semibold text-[color:var(--wf-accent-text)]">{r.name}</span>
@@ -627,19 +855,37 @@ export default function Goals() {
                                                 <span>Have {r.have.toLocaleString()} / {r.totalNeed.toLocaleString()}</span>
                                             </div>
                                         </button>
+                                    ) : (
+                                        <div
+                                            key={String(r.catalogId)}
+                                            className="w-full min-w-0 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"
+                                        >
+                                            <div className="flex items-center justify-between gap-2">
+                                                <span className="min-w-0 truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">{r.name}</span>
+                                                <span className="shrink-0 font-mono text-xs font-semibold tabular-nums text-[color:var(--wf-warning)]">
+                                                    {r.remaining.toLocaleString()} left
+                                                </span>
+                                            </div>
+                                            <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
+                                                <span>Personal {r.personalNeed.toLocaleString()}</span>
+                                                <span>Req {r.requirementsNeed.toLocaleString()}</span>
+                                                <span>Have {r.have.toLocaleString()} / {r.totalNeed.toLocaleString()}</span>
+                                            </div>
+                                        </div>
                                     );
                                 })}
                             </div>
-                            <div className="hidden max-h-[70vh] overflow-auto rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)]/30 md:block">
+                        ) : (
+                            <div className="max-h-[70vh] overflow-auto rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)]/30">
                                 <table className="w-full text-sm">
                                     <thead className="sticky top-0 bg-[color:var(--wf-surface-input)]/90">
                                         <tr className="border-b border-[color:var(--wf-border-subtle)]">
-                                            <th className="text-left px-3 py-2 text-[color:var(--wf-text)] font-semibold">Item</th>
-                                            <th className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold">Personal</th>
-                                            <th className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold">Requirements</th>
-                                            <th className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold">Total</th>
-                                            <th className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold">Have</th>
-                                            <th className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold">Remaining</th>
+                                            <th scope="col" className="text-left px-3 py-2 text-[color:var(--wf-text)] font-semibold">Item</th>
+                                            <th scope="col" className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold">Personal</th>
+                                            <th scope="col" className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold">Requirements</th>
+                                            <th scope="col" className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold">Total</th>
+                                            <th scope="col" className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold">Have</th>
+                                            <th scope="col" className="text-right px-3 py-2 text-[color:var(--wf-text)] font-semibold">Remaining</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -648,11 +894,20 @@ export default function Goals() {
                                             return (
                                                 <tr
                                                     key={String(r.catalogId)}
-                                                    onClick={() => { if (detailRef) window.location.hash = buildSearchDetailHash(detailRef); }}
-                                                    className="cursor-pointer border-b border-[color:var(--wf-border-subtle)]/70 transition-colors hover:bg-[color:var(--wf-hover)]"
+                                                    className="border-b border-[color:var(--wf-border-subtle)]/70 transition-colors hover:bg-[color:var(--wf-hover)]"
                                                 >
-                                                    <td className="px-3 py-2 text-[color:var(--wf-accent-text)]">
-                                                        <div className="font-semibold">{r.name}</div>
+                                                    <td className="px-3 py-2">
+                                                        {detailRef ? (
+                                                            <button
+                                                                type="button"
+                                                                onClick={() => { window.location.hash = buildSearchDetailHash(detailRef); }}
+                                                                className="min-h-10 rounded-md px-1 text-left font-semibold text-[color:var(--wf-accent-text)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                                            >
+                                                                {r.name}
+                                                            </button>
+                                                        ) : (
+                                                            <span className="font-semibold text-[color:var(--wf-text-strong)]">{r.name}</span>
+                                                        )}
                                                     </td>
                                                     <td className="px-3 py-2 text-right font-mono tabular-nums text-[color:var(--wf-text)]">{r.personalNeed.toLocaleString()}</td>
                                                     <td className="px-3 py-2 text-right font-mono tabular-nums text-[color:var(--wf-text)]">{r.requirementsNeed.toLocaleString()}</td>
@@ -665,7 +920,7 @@ export default function Goals() {
                                     </tbody>
                                 </table>
                             </div>
-                        </>
+                        )
                     )}
                 </Section>
             )}

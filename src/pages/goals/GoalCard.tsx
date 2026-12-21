@@ -8,6 +8,7 @@ import { createPortal } from "react-dom";
 import { useTrackerStore } from "../../store/store";
 import { useShallow } from "zustand/react/shallow";
 import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
+import { resolveCatalogMedia, useCatalogMediaReady } from "../../domain/catalog/useCatalogItemMedia";
 import { CARD_STYLE, safeInt } from "./goalsUtils";
 import { CraftingTreeModal } from "./GoalsTreeView";
 import { getGoalCatalogKind, getOwnedCountForGoal } from "../../domain/goals/catalogGoals";
@@ -57,6 +58,7 @@ export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInacti
     const setGoalQty = useTrackerStore((s) => s.setGoalQty);
     const setGoalNote = useTrackerStore((s) => s.setGoalNote);
 
+    useCatalogMediaReady();
     const [inactiveRoot, setInactiveRoot] = useState<RequirementPlanNode>();
     const [isTreeOpen, setIsTreeOpen] = useState(false);
     const [showDetails, setShowDetails] = useState(false);
@@ -73,7 +75,7 @@ export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInacti
     const have = planRoot?.owned ?? d.have;
     const record = FULL_CATALOG.recordsById[catalogId];
     const name = record?.displayName ?? "Unknown item";
-    const raw = record?.raw as { imageName?: string; wikiaThumbnail?: string } | undefined;
+    const media = resolveCatalogMedia(catalogId, name);
     const remaining = Math.max(0, qty - have);
     const pct = qty > 0 ? Math.min(100, Math.round((have / qty) * 100)) : 100;
     const done = remaining === 0;
@@ -98,8 +100,8 @@ export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInacti
                 <div className="flex-1 min-w-0 flex items-start gap-2">
                     <CatalogThumb
                         name={name}
-                        imageName={raw?.imageName}
-                        wikiaThumbnail={raw?.wikiaThumbnail}
+                        imageName={media.imageName}
+                        wikiaThumbnail={media.wikiaThumbnail}
                         size="sm"
                         className="mt-0.5 shrink-0"
                     />

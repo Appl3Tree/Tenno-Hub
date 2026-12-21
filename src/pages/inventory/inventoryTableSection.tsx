@@ -5,6 +5,7 @@ import { getPrimeAvailabilityStatus } from "../../domain/catalog/vaultedItems";
 import { SAFE_TO_SELL_PROTECTION_META, type SafeToSellProtectionKey } from "../../domain/logic/safeToSell";
 import { type createCatalogSourceAccessEvaluator } from "../../domain/logic/sharedRequirementCatalog";
 import { WorkspaceAction } from "../../components/workspace/WorkspaceChrome";
+import { BufferedSearchInput } from "../../components/collection/BufferedSearchInput";
 import { CollectionFiltersToggle } from "../../components/collection/CollectionLedgerShell";
 import { type WorldStateData } from "../../lib/worldStateCache";
 import { type UserGoalV1 } from "../../domain/models/userState";
@@ -84,11 +85,11 @@ export function InventorySearchAndBulkBar({
 }: InventorySearchAndBulkBarProps) {
   return (
             <div className="grid grid-cols-[76px_minmax(0,1fr)_48px] items-center gap-1.5 p-1.5 sm:flex sm:gap-2 sm:p-2">
-              <input
+              <BufferedSearchInput
                 aria-label="Search inventory items"
                 className="col-span-full min-h-10 min-w-0 rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] sm:flex-1 sm:text-base"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onValueChange={setQuery}
                 placeholder="Search inventory..."
               />
               <CollectionFiltersToggle
@@ -325,9 +326,9 @@ export function InventoryTableSection({
 }: InventoryTableSectionProps) {
   const [mobilePaging, setMobilePaging] = useState<{ rows: Row[]; limit: number }>({
     rows: allRows,
-    limit: 60,
+    limit: 20,
   });
-  const mobileLimit = mobilePaging.rows === allRows ? mobilePaging.limit : 60;
+  const mobileLimit = mobilePaging.rows === allRows ? mobilePaging.limit : 20;
   const mobileSentinelRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -337,8 +338,8 @@ export function InventoryTableSection({
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
           setMobilePaging((current) => {
-            const base = current.rows === allRows ? current.limit : 60;
-            return { rows: allRows, limit: Math.min(allRows.length, base + 60) };
+            const base = current.rows === allRows ? current.limit : 20;
+            return { rows: allRows, limit: Math.min(allRows.length, base + 40) };
           });
         }
       },
@@ -353,6 +354,14 @@ export function InventoryTableSection({
 
   return (
     <>
+          <span
+            className="sr-only"
+            role="status"
+            aria-live="polite"
+            aria-label={`${allRows.length.toLocaleString()} catalog rows`}
+          >
+            {allRows.length.toLocaleString()} shown
+          </span>
           {primaryTab === "safeToSell" && (
             <div className="mb-3 flex flex-wrap items-center gap-2 px-3 pt-2 text-xs text-[color:var(--wf-text-muted)]">
               <SafeToSellStatusPill tone="safe">Safe now: {safeToSellSafeCount}</SafeToSellStatusPill>
@@ -541,8 +550,8 @@ export function InventoryTableSection({
                   type="button"
                   onClick={() =>
                     setMobilePaging((current) => {
-                      const base = current.rows === allRows ? current.limit : 60;
-                      return { rows: allRows, limit: Math.min(allRows.length, base + 60) };
+                      const base = current.rows === allRows ? current.limit : 20;
+                      return { rows: allRows, limit: Math.min(allRows.length, base + 40) };
                     })
                   }
                   className="min-h-[40px] w-full rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-2 text-xs font-semibold text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
@@ -642,7 +651,7 @@ export function InventoryTableSection({
                 <div style={{ gridColumn: "span 2 / span 2" }}>
                   <div
                     className="grid items-center"
-                    style={{ gridTemplateColumns: "48px minmax(320px,1.8fr)" }}
+                    style={{ gridTemplateColumns: "40px minmax(230px,1.8fr)" }}
                   >
                     <div className="flex items-center justify-center px-2 py-2">
                       <input
@@ -681,6 +690,7 @@ export function InventoryTableSection({
                     return (
                       <div key={column} className="px-2 py-2">
                         <select
+                          aria-label="Filter by item type"
                           className="w-full rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 py-1.5 text-xs text-[color:var(--wf-text)]"
                           value={tableTypeFilter}
                           onChange={(e) => setTableTypeFilter(e.target.value)}
@@ -699,6 +709,7 @@ export function InventoryTableSection({
                     return (
                       <div key={column} className="px-2 py-2 space-y-1">
                         <select
+                          aria-label="Filter by release date mode"
                           className="w-full rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 py-1.5 text-xs text-[color:var(--wf-text)]"
                           value={tableReleaseFilterMode}
                           onChange={(e) => setTableReleaseFilterMode(e.target.value as ReleaseColumnFilterMode)}
@@ -710,6 +721,7 @@ export function InventoryTableSection({
                         </select>
                         {(tableReleaseFilterMode === "before" || tableReleaseFilterMode === "after") && (
                           <input
+                            aria-label="Filter release date value"
                             className="w-full rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 py-1.5 text-xs text-[color:var(--wf-text)]"
                             type="date"
                             value={tableReleaseFilterValue}
@@ -723,6 +735,7 @@ export function InventoryTableSection({
                     return (
                       <div key={column} className="px-2 py-2">
                         <select
+                          aria-label="Filter by acquisition access"
                           className="w-full rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 py-1.5 text-xs text-[color:var(--wf-text)]"
                           value={tableAccessFilter}
                           onChange={(e) => setTableAccessFilter(e.target.value as AccessFilter)}
@@ -744,6 +757,7 @@ export function InventoryTableSection({
                     return (
                       <div key={column} className="px-2 py-2 space-y-1">
                         <select
+                          aria-label="Filter by Mastery Rank comparison"
                           className="w-full rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 py-1.5 text-xs text-[color:var(--wf-text)]"
                           value={tableMrFilterMode}
                           onChange={(e) => setTableMrFilterMode(e.target.value as MrColumnFilterMode)}
@@ -758,6 +772,7 @@ export function InventoryTableSection({
                           tableMrFilterMode === "lte" ||
                           tableMrFilterMode === "gte") && (
                           <select
+                            aria-label="Filter Mastery Rank value"
                             className="w-full rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 py-1.5 text-xs text-[color:var(--wf-text)]"
                             value={tableMrFilterValue}
                             onChange={(e) => setTableMrFilterValue(e.target.value)}
@@ -777,6 +792,7 @@ export function InventoryTableSection({
                     return (
                       <div key={column} className="px-2 py-2">
                         <select
+                          aria-label="Filter by mastered status"
                           className="w-full rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2 py-1.5 text-xs text-[color:var(--wf-text)]"
                           value={tableMasteredFilter}
                           onChange={(e) => setTableMasteredFilter(e.target.value as MasteredColumnFilter)}
@@ -1004,6 +1020,7 @@ export function InventoryTableSection({
                                 −
                               </button>
                               <input
+                                aria-label={`Owned quantity for ${r.label}`}
                                 className="w-14 rounded-lg border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] py-1.5 text-center text-sm text-[color:var(--wf-text-strong)]"
                                 type="number"
                                 min={0}
@@ -1055,6 +1072,7 @@ export function InventoryTableSection({
                           <div key={column} className="px-2 py-2">
                             <div className="flex items-center gap-1.5">
                               <input
+                                aria-label={`Goal target quantity for ${r.label}`}
                                 className={[
                                   "w-full rounded-lg border px-2 py-1.5 text-sm text-[color:var(--wf-text-strong)]",
                                   goal ? "border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)]" : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)]",

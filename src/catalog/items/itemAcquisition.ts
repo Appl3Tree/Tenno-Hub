@@ -1,6 +1,5 @@
 import { exactOfferingIdentity } from "../../domain/syndicates/offeringIdentityCandidates";
 import { canonicalizeVendorSourceId, getSyndicateAcquisitionRoutes, type SyndicateAcquisitionRoute } from "../../domain/syndicates/vendorAcquisition";
-// ===== FILE: src/catalog/items/itemAcquisition.ts =====
 
 import { getCanonicalCatalogId } from "../../domain/catalog/catalogIdentity";
 import type { CatalogId } from "../../domain/catalog/loadFullCatalog";
@@ -26,17 +25,56 @@ function normalizeSources(rawSources: unknown): string[] {
     return Array.from(new Set(normalized)).sort((a, b) => a.localeCompare(b));
 }
 
-const ACQUISITION_BY_CATALOG_ID: Record<string, AcquisitionDef> = Object.create(null);
-const routeIndex = ROUTE_SOURCE_INDEX_JSON as { sourcePool: string[]; byCatalogId: Record<string, number[]>; canonicalByCatalogId?: Record<string, string> };
-for (const [id, indices] of Object.entries(routeIndex.byCatalogId)) {
-    const canonicalId = getCanonicalCatalogId(routeIndex.canonicalByCatalogId?.[id] ?? id);
-    const sources = normalizeSources(indices.map((index) => routeIndex.sourcePool[index]).filter(Boolean).map(canonicalizeVendorSourceId));
-    if (!sources.length) continue;
-    const existing = ACQUISITION_BY_CATALOG_ID[canonicalId];
-    ACQUISITION_BY_CATALOG_ID[canonicalId] = {
-        sources: normalizeSources([...(existing?.sources ?? []), ...sources]),
-        routes: existing?.routes ?? [],
-    };
+const ACQUISITION_BY_CATALOG_ID: Record<string, AcquisitionDef | null> = Object.create(null);
+const routeIndex = ROUTE_SOURCE_INDEX_JSON as {
+    sourcePool: string[];
+    byCatalogId: Record<string, number[]>;
+    canonicalByCatalogId?: Record<string, string>;
+};
+let reverseAliasKeysByCanonical: Map<string, string[]> | null = null;
+
+function ensureReverseAliasMap(): Map<string, string[]> {
+    if (reverseAliasKeysByCanonical) return reverseAliasKeysByCanonical;
+    const map = new Map<string, string[]>();
+    if (routeIndex.canonicalByCatalogId) {
+        for (const [rawKey, mapped] of Object.entries(routeIndex.canonicalByCatalogId)) {
+            const canon = getCanonicalCatalogId(mapped);
+            const list = map.get(canon);
+            if (list) list.push(rawKey);
+            else map.set(canon, [rawKey]);
+        }
+    }
+    reverseAliasKeysByCanonical = map;
+    return map;
+}
+
+function getLazyAcquisitionDef(canonicalId: string): AcquisitionDef | null {
+    if (Object.prototype.hasOwnProperty.call(ACQUISITION_BY_CATALOG_ID, canonicalId)) {
+        return ACQUISITION_BY_CATALOG_ID[canonicalId] ?? null;
+    }
+    const candidateKeys = new Set<string>([canonicalId]);
+    const alt = alternatePrefixCatalogId(canonicalId);
+    if (alt && getCanonicalCatalogId(routeIndex.canonicalByCatalogId?.[alt] ?? alt) === canonicalId) {
+        candidateKeys.add(alt);
+    }
+    const reverseAliases = ensureReverseAliasMap().get(canonicalId);
+    if (reverseAliases) {
+        for (const rawKey of reverseAliases) candidateKeys.add(rawKey);
+    }
+
+    const collected: string[] = [];
+    for (const key of candidateKeys) {
+        const indices = routeIndex.byCatalogId[key];
+        if (!indices) continue;
+        for (let i = 0; i < indices.length; i += 1) {
+            const rawSource = routeIndex.sourcePool[indices[i]!];
+            if (rawSource) collected.push(canonicalizeVendorSourceId(rawSource));
+        }
+    }
+    const sources = collected.length > 0 ? normalizeSources(collected) : [];
+    const def = sources.length > 0 ? { sources, routes: [] } : null;
+    ACQUISITION_BY_CATALOG_ID[canonicalId] = def;
+    return def;
 }
 
 async function fetchRouteJson(assetPath: string): Promise<unknown> {
@@ -124,10 +162,12 @@ export function alternatePrefixCatalogId(id: string): string | null {
 }
 
 function hasCatalogAcquisition(canonicalId: string, requestedId: string): boolean {
-    return Boolean(ACQUISITION_BY_CATALOG_ID[canonicalId]
-        || routeIndex.byCatalogId[canonicalId]
-        || routeIndex.byCatalogId[requestedId]
-        || getSyndicateAcquisitionRoutes(canonicalId).length);
+    return Boolean(
+        getLazyAcquisitionDef(canonicalId) ||
+            routeIndex.byCatalogId[canonicalId] ||
+            routeIndex.byCatalogId[requestedId] ||
+            getSyndicateAcquisitionRoutes(canonicalId).length,
+    );
 }
 
 /** Resolve aliases and the parallel items:/mods: namespace used by WFCD exports. */
@@ -185,7 +225,7 @@ function synthesizeVendorRoute(catalogId: string, route: SyndicateAcquisitionRou
         costs,
         prerequisitesDisposition: route.prerequisiteIds.length ? "known" : "none",
         prerequisites: route.prerequisiteIds.map((id) => ({ kind: "other", id })),
-        availability: route.rotating ? "available" : "available",
+        availability: "available",
         evidence: [{ source: "maintainer", dataset: "syndicates/vendor-catalog", recordKey: route.vendorId, confidence: "verified" }],
     };
 }
@@ -193,15 +233,20 @@ function synthesizeVendorRoute(catalogId: string, route: SyndicateAcquisitionRou
 export function getAcquisitionByCatalogId(catalogId: CatalogId): AcquisitionDef | null {
     const requested = String(catalogId);
     const canonical = resolveAcquisitionCatalogId(requested);
-    const existing = ACQUISITION_BY_CATALOG_ID[canonical] ?? ACQUISITION_BY_CATALOG_ID[requested];
-    const sources = normalizeSources([...(existing?.sources ?? []).map(canonicalSourceId), ...getSyndicateAcquisitionRoutes(canonical).map(route => canonicalSourceId(route.sourceId))]);
+    const existing = getLazyAcquisitionDef(canonical) ?? getLazyAcquisitionDef(requested);
+    const sources = normalizeSources([
+        ...(existing?.sources ?? []).map(canonicalSourceId),
+        ...getSyndicateAcquisitionRoutes(canonical).map((route) => canonicalSourceId(route.sourceId)),
+    ]);
     return sources.length ? { sources, routes: existing?.routes ?? [] } : null;
 }
 
 export async function getAcquisitionRoutesByCatalogId(catalogId: CatalogId): Promise<readonly AcquisitionRoute[]> {
     const requested = String(catalogId);
     const canonical = resolveAcquisitionCatalogId(requested);
-    const hasBucketRoutes = Boolean(ACQUISITION_BY_CATALOG_ID[canonical] || routeIndex.byCatalogId[canonical] || routeIndex.byCatalogId[requested]);
+    const hasBucketRoutes = Boolean(
+        getLazyAcquisitionDef(canonical) || routeIndex.byCatalogId[canonical] || routeIndex.byCatalogId[requested],
+    );
     const bucketRoutes = hasBucketRoutes ? await loadAcquisitionBucket(acquisitionBucketForId(canonical)) : null;
     const normalizedRoutes = (bucketRoutes?.get(canonical) ?? []).map(normalizeAcquisitionRoute);
     const representedSources = new Set(normalizedRoutes.map((route) => canonicalSourceId(route.sourceId)));

@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import fixture from "./fixtures/world-state-2026-11-11.json";
+import descendia21Fixture from "./fixtures/world-state-descendia-21-floors.json";
 
 const NOW = new Date("2026-11-11T14:55:15.000Z").getTime();
 
@@ -67,6 +68,17 @@ describe("shared World State service", () => {
         expect(data.nightwave?.possibleChallenges.map((act) => act.id)).toEqual(["nw-possible"]);
         expect(data.conclaveChallenges).toHaveLength(1);
         expect(data.descendia?.challenges).toHaveLength(2);
+        expect(data.descendiaRotation).toMatchObject({
+            id: "rotation-665",
+            observedFloorCount: 2,
+            expectedFloorCount: 21,
+            isComplete21FloorSet: false,
+        });
+        expect(data.descendiaRotation?.missingFloorIndices).toHaveLength(19);
+        expect(data.descendiaRotation?.floors.map((floor) => floor.objectiveTitle)).toEqual([
+            "Precipice Race",
+            "Infested Salvage",
+        ]);
         expect(data.clanWeeklyInitiative?.rewwards).toHaveLength(1);
         expect(data.faceoffBonus?.next).toBe("2026-11-11T16:00:00.000Z");
         expect(data.flashSales.map((sale) => sale.id)).toEqual(["sale-current"]);
@@ -224,5 +236,97 @@ describe("shared World State service", () => {
         expect(refreshed.alerts.some((a) => a.id === "official-alert-1")).toBe(true);
         expect(listener).toHaveBeenCalled();
         expect(service.getWorldStateSnapshot().data?.alerts.some((a) => a.id === "official-alert-1")).toBe(true);
+    });
+
+    it("normalizes the complete 21-floor Descendia rotation and filters it at the Monday 00:00 UTC reset boundary", async () => {
+        vi.useFakeTimers();
+        const activeMs = new Date("2026-08-26T12:00:00.000Z").getTime();
+        vi.setSystemTime(activeMs);
+        vi.stubGlobal("fetch", vi.fn().mockImplementation(() => Promise.resolve(response(descendia21Fixture))));
+
+        const activeService = await freshService();
+        const activeData = await activeService.fetchWorldState();
+
+        expect(activeData.descendiaRotation).not.toBeNull();
+        expect(activeData.descendiaRotation).toMatchObject({
+            id: "descendia-seed-2512983008",
+            seed: 2512983008,
+            observedFloorCount: 21,
+            expectedFloorCount: 21,
+            isComplete21FloorSet: true,
+            missingFloorIndices: [],
+            duplicateFloorIndices: [],
+        });
+        expect(activeData.descendiaRotation?.floors[6]?.checkpoint?.hostName).toBe("Marie Leroux");
+        expect(activeData.descendiaRotation?.floors[13]?.checkpoint?.hostName).toBe("Lyon Allard");
+        expect(activeData.descendiaRotation?.floors[20]?.checkpoint?.hostName).toBe("Roathe");
+
+        const justBeforeResetMs = new Date("2026-08-30T23:59:59.999Z").getTime();
+        vi.setSystemTime(justBeforeResetMs);
+        const preResetService = await freshService();
+        const preResetData = await preResetService.fetchWorldState();
+        expect(preResetData.descendiaRotation?.observedFloorCount).toBe(21);
+
+        const exactResetMs = new Date("2026-08-31T00:00:00.000Z").getTime();
+        vi.setSystemTime(exactResetMs);
+        const postResetService = await freshService();
+        const postResetData = await postResetService.fetchWorldState();
+        expect(postResetData.descendia).toBeNull();
+        expect(postResetData.descendiaRotation).toBeNull();
+    });
+
+    it("scopes descendiaCompletionKey by rotation occurrence, difficulty, and checkpoint/full scope", async () => {
+        const service = await freshService();
+        const weekA = "descendia-seed-2512983008@2026-08-31T00:00:00.000Z";
+        const weekB = "descendia-seed-2512983008@2026-09-07T00:00:00.000Z";
+
+        expect(service.descendiaCompletionKey(weekA, "normal")).toBe(
+            `descendia:${encodeURIComponent(weekA)}:normal:full`,
+        );
+        expect(service.descendiaCompletionKey(weekA, "sp", 7)).toBe(
+            `descendia:${encodeURIComponent(weekA)}:sp:7`,
+        );
+        expect(service.descendiaCompletionKey(weekA, "normal", 14)).not.toBe(
+            service.descendiaCompletionKey(weekA, "sp", 14),
+        );
+        expect(service.descendiaCompletionKey(weekA, "sp", 21)).not.toBe(
+            service.descendiaCompletionKey(weekB, "sp", 21),
+        );
+    });
+
+    it("normalizes questToConquerCancer and weeklyChallenges without loss", async () => {
+        vi.useFakeTimers();
+        vi.setSystemTime(NOW);
+        const mockFetch = vi.fn()
+            .mockResolvedValueOnce(response({
+                timestamp: new Date(NOW).toISOString(),
+                questToConquerCancer: { count: 78500, goal: 100000 },
+                weeklyChallenges: {
+                    id: "weekly-1",
+                    activation: "2026-11-09T00:00:00.000Z",
+                    expiry: "2026-11-16T00:00:00.000Z",
+                    challenges: [{ id: "wc-a" }],
+                },
+            }))
+            .mockResolvedValueOnce(response({
+                timestamp: new Date(NOW).toISOString(),
+                earthCycle: { state: "day", expiry: "2026-11-12T00:00:00.000Z", timeLeft: "1h" },
+                questToConquerCancer: { count: "invalid", goal: null },
+                weeklyChallenges: {
+                    id: "weekly-expired",
+                    activation: "2026-11-01T00:00:00.000Z",
+                    expiry: "2026-11-08T00:00:00.000Z",
+                },
+            }));
+        vi.stubGlobal("fetch", mockFetch);
+
+        const service = await freshService();
+        const valid = await service.fetchWorldState();
+        expect(valid.questToConquerCancer).toEqual({ count: 78500, goal: 100000 });
+        expect(valid.weeklyChallenges).toMatchObject({ id: "weekly-1" });
+
+        const invalid = await service.fetchWorldState(true);
+        expect(invalid.questToConquerCancer).toBeNull();
+        expect(invalid.weeklyChallenges).toBeNull();
     });
 });

@@ -51,6 +51,7 @@ import {
 import { useTrackerStore } from "../../store/store";
 import { getHighestOwnedArcaneRankWithFallback, hasOwnedArcane } from "../../domain/logic/arcaneInventory";
 import { getModRankInventorySnapshot } from "../../domain/logic/modInventory";
+import { decodeEquipmentFeatures, type EquippedObservation } from "../../domain/account/equippedObservations";
 import type { SavedBuild, SavedBuildPlannerConfig, SavedBuildTargetConfig } from "../../domain/models/userState";
 import { WorkspaceAction, WorkspaceSegmented, WorkspaceSegmentedButton } from "../../components/workspace/WorkspaceChrome";
 import { InfoHint } from "../../ui/components/InfoHint";
@@ -70,7 +71,7 @@ import {
     type ModBuilderBuildSnapshot,
     type ModBuilderCompareContext,
 } from "./modBuilderComparePanel";
-import { buildExportPayload } from "./modBuilderMath";
+import { buildExportPayload, disposeEncounterSimWorker } from "./modBuilderMath";
 import {
     GoalChip, WeaponSelector, ExclusionList,
     SavedBuildsPanel, OwnedModsPanel, OwnedArcanesPanel,
@@ -82,7 +83,13 @@ import {
     ModBuilderSidebarSection,
 } from "./modBuilderStatsSection";
 import { useModBuilderCalculations } from "./modBuilderCalculationsHook";
-import { runBuildOptimization } from "./modBuilderOptimizeAction";
+import {
+    cancelSharedOptimizerPool,
+    disposeSharedOptimizerPool,
+    resolveImportedWeaponUpgradeState,
+    runBuildOptimization,
+    type ImportedEquipmentFeaturesLike,
+} from "./modBuilderOptimizeAction";
 import { ModBuilderConditionalPanel } from "./modBuilderConditionalPanel";
 import { ModBuilderWeaponConfigPanel } from "./modBuilderWeaponConfigPanel";
 import { ModBuilderTargetPanel } from "./modBuilderTargetPanel";
@@ -92,6 +99,72 @@ import { decodeSharedBuild, encodeSharedBuild, parseSharedBuildFromHash, type Sh
 const EMPTY_ARCANE_RANK_COUNTS: Record<string, Record<string, number>> = {};
 const EMPTY_ARCANE_UNKNOWN_RANK_COUNTS: Record<string, number> = {};
 const EMPTY_GOALS: never[] = [];
+const EMPTY_EQUIPPED: EquippedObservation[] = [];
+const IMPORTED_WEAPON_HANDOFF_KEY = "tenno_imported_weapon_handoff_v1";
+
+type ImportedSlotPolarity = { slot: number; polarity: string };
+
+
+interface ImportedWeaponHandoffPayload {
+    weaponPath?: string;
+    itemType?: string;
+    weaponUniqueName?: string;
+    slotPolarities?: ImportedSlotPolarity[];
+    polarized?: number;
+    polarizedCount?: number;
+    features?: number | ImportedEquipmentFeaturesLike;
+}
+
+function normalizeWeaponLotusPath(path: string | undefined): string {
+    if (!path) return "";
+    return path.replace(/^\/Lotus\/StoreItems\//, "/Lotus/");
+}
+
+function weaponMatchesImportedPath(entry: WeaponEntry, itemPath: string): boolean {
+    const normalizedTarget = normalizeWeaponLotusPath(itemPath);
+    if (!normalizedTarget) return false;
+    return normalizeWeaponLotusPath(entry.uniqueName) === normalizedTarget ||
+        normalizeWeaponLotusPath(entry.sourceUniqueName) === normalizedTarget;
+}
+
+function findWeaponForImportedPath(itemPath: string): WeaponEntry | undefined {
+    const normalizedTarget = normalizeWeaponLotusPath(itemPath);
+    if (!normalizedTarget) return undefined;
+    const catalog = getWeaponCatalog();
+    return catalog.find((entry) => normalizeWeaponLotusPath(entry.uniqueName) === normalizedTarget) ??
+        catalog.find((entry) => normalizeWeaponLotusPath(entry.sourceUniqueName) === normalizedTarget);
+}
+
+function buildMainSlotPolaritiesFromImport(
+    importedPolarities: readonly ImportedSlotPolarity[],
+    defaultPols: readonly string[],
+): { slotPols: string[]; exilusPolarity?: string; stancePolarity?: string; appliedSlotCount: number } {
+    const nextPols = Array.from({ length: SLOT_COUNT }, (_, index) => defaultPols[index] ?? "");
+    let appliedSlotCount = 0;
+    let exilusPolarity: string | undefined;
+    let stancePolarity: string | undefined;
+    for (const entry of importedPolarities) {
+        if (
+            typeof entry?.slot !== "number" ||
+            !Number.isInteger(entry.slot) ||
+            typeof entry.polarity !== "string" ||
+            entry.polarity.length === 0
+        ) {
+            continue;
+        }
+        if (entry.slot >= 0 && entry.slot < SLOT_COUNT) {
+            nextPols[entry.slot] = entry.polarity;
+            appliedSlotCount += 1;
+        } else if (entry.slot === SLOT_COUNT) {
+            exilusPolarity = entry.polarity;
+            appliedSlotCount += 1;
+        } else if (entry.slot === SLOT_COUNT + 1) {
+            stancePolarity = entry.polarity;
+            appliedSlotCount += 1;
+        }
+    }
+    return { slotPols: nextPols, exilusPolarity, stancePolarity, appliedSlotCount };
+}
 
 export function ModBuilderController() {
     const masteryRank      = useTrackerStore(s => s.state.player.masteryRank) ?? 0;
@@ -106,6 +179,7 @@ export function ModBuilderController() {
     const savedBuilds = useTrackerStore(s => s.state.modBuilder?.savedBuilds ?? EMPTY_SAVED_BUILDS);
     const saveModBuild = useTrackerStore(s => s.saveModBuild);
     const goals = useTrackerStore(s => s.state.goals ?? EMPTY_GOALS);
+    const accountEquipped = useTrackerStore(s => s.state.accountObservations?.equipped ?? EMPTY_EQUIPPED);
     const addGoalCatalog = useTrackerStore(s => s.addGoalCatalog);
     const setActivePage = useTrackerStore(s => s.setActivePage);
 
@@ -498,6 +572,12 @@ export function ModBuilderController() {
     const [optimizing, setOptimizing]  = useState(false);
     const [optimizerProgress, setOptimizerProgress] = useState<string | null>(null);
     const [optimizerNotice, setOptimizerNotice] = useState<string | null>(null);
+    const [importedPolarityNotice, setImportedPolarityNotice] = useState<string | null>(null);
+    const [importedPolarizedBaseline, setImportedPolarizedBaseline] = useState<{
+        weaponUniqueName: string;
+        baseMainPolarities: string[];
+        formaCount: number;
+    } | null>(null);
     const optimizerPoolRef = useRef<OptimizerWorkerPool | null>(null);
     const optimizerResultCacheRef = useRef<OptimizerResultCache | null>(null);
     const optimizerCancelledRef = useRef(false);
@@ -505,7 +585,7 @@ export function ModBuilderController() {
     const cancelOptimization = useCallback(() => {
         if (optimizerApplyingRef.current || (!optimizerPoolRef.current && !optimizing)) return;
         optimizerCancelledRef.current = true;
-        optimizerPoolRef.current?.dispose(new Error("Optimization cancelled."));
+        cancelSharedOptimizerPool(new Error("Optimization cancelled."));
         optimizerPoolRef.current = null;
         setOptimizerProgress(null);
         setOptimizerNotice("Optimization cancelled.");
@@ -726,7 +806,8 @@ export function ModBuilderController() {
 
     useEffect(() => () => {
         optimizerCancelledRef.current = true;
-        optimizerPoolRef.current?.dispose(new Error("Build optimizer was closed."));
+        disposeSharedOptimizerPool(new Error("Build optimizer was closed."));
+        disposeEncounterSimWorker();
         optimizerPoolRef.current = null;
     }, []);
 
@@ -814,12 +895,103 @@ export function ModBuilderController() {
         setShowMathWindow(false);
         setPreviousOptimizationSnapshot(null);
         setCompareOpen(false);
+        setImportedPolarityNotice(null);
+        setImportedPolarizedBaseline(null);
+    }
+
+    function applyImportedPolaritiesForWeapon(
+        targetWeapon: WeaponEntry,
+        importedPolarities: readonly ImportedSlotPolarity[],
+        importedPolarized?: number,
+        importedFeatures?: number | ImportedEquipmentFeaturesLike,
+    ) {
+        const defaultPols = Array(SLOT_COUNT).fill("") as string[];
+        targetWeapon.polarities.forEach((polarity, index) => {
+            if (index < SLOT_COUNT) defaultPols[index] = polarity;
+        });
+        const {
+            slotPols: nextPols,
+            exilusPolarity: importedExilusPol,
+            stancePolarity: importedStancePol,
+            appliedSlotCount,
+        } = importedPolarities.length > 0
+            ? buildMainSlotPolaritiesFromImport(importedPolarities, defaultPols)
+            : { slotPols: defaultPols, exilusPolarity: undefined, stancePolarity: undefined, appliedSlotCount: 0 };
+        setSlotPols(nextPols);
+        if (importedExilusPol) {
+            setExilusPol(importedExilusPol);
+        }
+        if (importedStancePol && supportsStanceLikeMods(targetWeapon)) {
+            setStancePol(importedStancePol);
+        }
+        setBuildCfg((prev) => {
+            const resolved = resolveImportedWeaponUpgradeState({
+                canOverLevel: targetWeapon.canOverLevel,
+                currentWeaponRank: prev.weaponRank,
+                currentHasCatalyst: prev.hasCatalyst,
+                currentHasExilus: false,
+                polarizedCount: importedPolarized,
+                features: importedFeatures,
+            });
+            if (resolved.weaponRank === prev.weaponRank && resolved.hasCatalyst === prev.hasCatalyst) {
+                return prev;
+            }
+            return {
+                ...prev,
+                weaponRank: resolved.weaponRank,
+                hasCatalyst: resolved.hasCatalyst,
+            };
+        });
+        const upgradeFlags = resolveImportedWeaponUpgradeState({
+            canOverLevel: targetWeapon.canOverLevel,
+            currentWeaponRank: 30,
+            currentHasCatalyst: false,
+            currentHasExilus: false,
+            polarizedCount: importedPolarized,
+            features: importedFeatures,
+        });
+        if (upgradeFlags.hasExilus) {
+            setHasExilus(true);
+        }
+        const reportedForma = typeof importedPolarized === "number" && Number.isSafeInteger(importedPolarized) && importedPolarized >= 0
+            ? importedPolarized
+            : undefined;
+        if (reportedForma !== undefined) {
+            setImportedPolarizedBaseline({
+                weaponUniqueName: targetWeapon.uniqueName,
+                baseMainPolarities: [...nextPols],
+                formaCount: reportedForma,
+            });
+            setMaxFormaAllowed((current) => Math.max(
+                current,
+                Math.min(maxOptimizerFormaForWeapon(targetWeapon), reportedForma),
+            ));
+        } else {
+            setImportedPolarizedBaseline(null);
+        }
+        setReasoning(null);
+        setReasoningMath(null);
+        setShowMathWindow(false);
+        const formaNote = reportedForma !== undefined ? ` (${reportedForma} Forma)` : "";
+        setImportedPolarityNotice(
+            importedPolarities.length > 0
+                ? `Applied ${appliedSlotCount} imported slot ${appliedSlotCount === 1 ? "polarity" : "polarities"}${formaNote} for ${getWeaponDisplayName(targetWeapon)}.`
+                : `Loaded ${getWeaponDisplayName(targetWeapon)} from Account Profile${formaNote}.`,
+        );
     }
 
     function handleSelectWeapon(w: WeaponEntry) {
         setWeapon(w);
         resetBuildForWeapon(w, { resetConfig: true });
     }
+
+    const matchedEquippedObservation = useMemo(() => {
+        if (!weapon) return null;
+        return accountEquipped.find(
+            (obs) => obs.slot !== "suit" && weaponMatchesImportedPath(weapon, obs.itemType),
+        ) ?? null;
+    }, [weapon, accountEquipped]);
+    const matchedImportedSlotPolarities = matchedEquippedObservation?.slotPolarities ?? [];
 
     const compatMods   = useMemo(() => {
         if (!weapon) return [];
@@ -1118,7 +1290,6 @@ export function ModBuilderController() {
         optimizerInputSignatureRef.current = optimizerInputSignature;
     }, [optimizerInputSignature, optimizing, cancelOptimization]);
 
-    // Forma count: count slots whose current polarity differs from weapon default
     const formaCount = useMemo(() => {
         if (!weapon) return 0;
         const defaultMainPolarities = [...weapon.polarities];
@@ -1135,10 +1306,17 @@ export function ModBuilderController() {
             ...(includesStance ? [stancePol] : []),
             ...(includesExilus ? [exilusPol] : []),
         ];
-        return countPolarityChanges(defaults, current);
-    }, [weapon, slotPols, stancePol, exilusPol, hasExilus, exilusMod]);
+        const diffFromDefault = countPolarityChanges(defaults, current);
+        if (importedPolarizedBaseline && importedPolarizedBaseline.weaponUniqueName === weapon.uniqueName) {
+            const extraMainChanges = countPolarityChanges(importedPolarizedBaseline.baseMainPolarities, slotPols);
+            const extraStanceChanges = includesStance ? countPolarityChanges([weapon.stancePolarity ?? ""], [stancePol]) : 0;
+            const extraExilusChanges = includesExilus ? countPolarityChanges([""], [exilusPol]) : 0;
+            return Math.max(diffFromDefault, importedPolarizedBaseline.formaCount + extraMainChanges + extraStanceChanges + extraExilusChanges);
+        }
+        return diffFromDefault;
+    }, [weapon, slotPols, stancePol, exilusPol, hasExilus, exilusMod, importedPolarizedBaseline]);
 
-    const currentBuildExport = useMemo(() => buildExportPayload({
+    const buildExportArgs = useMemo(() => ({
         weapon,
         selectedAttackIdx,
         meleeDpsInputs,
@@ -1184,6 +1362,7 @@ export function ModBuilderController() {
         ownedArcaneUniqueNames,
         ownedArcaneMaxRankByUniqueName,
         excluded,
+        precomputedExpectedKillRatePerSecond: null as number | null,
     }), [
         weapon, selectedAttackIdx, goal, conditionalState, factionOn, faction, targetProfileOverride, targetStatusImmunities, meleeDpsInputs, buildCfg, includeArcaneStats, warframeArmor, warframeMaxEnergy, warframeEnergyPercent,
         slots, ranks, slotPols, stanceMod, stanceRank, stancePol, formaCount, hasExilus, exilusMod, exilusRank, exilusPol, arcane1, arcane1Rank,
@@ -1191,6 +1370,33 @@ export function ModBuilderController() {
         compatMods, weaponArcanes, ownedSet, ownedModMaxRankByUniqueName, ownedModRankCountsByUniqueName,
         ownedModUnknownRankCountsByUniqueName, ownedArcaneUniqueNames, ownedArcaneMaxRankByUniqueName, excluded,
     ]);
+
+    const [deferredBuildExportEntry, setDeferredBuildExportEntry] = useState<{
+        args: typeof buildExportArgs;
+        payload: ReturnType<typeof buildExportPayload>;
+    } | null>(null);
+    useEffect(() => {
+        const currentArgs = buildExportArgs;
+        let timer: number | null = null;
+        const raf = window.requestAnimationFrame(() => {
+            timer = window.setTimeout(() => {
+                setDeferredBuildExportEntry({
+                    args: currentArgs,
+                    payload: buildExportPayload(currentArgs),
+                });
+            }, 40);
+        });
+        return () => {
+            window.cancelAnimationFrame(raf);
+            if (timer !== null) window.clearTimeout(timer);
+        };
+    }, [buildExportArgs]);
+    const currentBuildExport =
+        deferredBuildExportEntry?.args === buildExportArgs
+            ? deferredBuildExportEntry.payload
+            : weapon
+              ? deferredBuildExportEntry?.payload ?? null
+              : null;
 
     const activeWeaponState = useMemo(() => {
         if (!weapon) return null;
@@ -1264,17 +1470,70 @@ export function ModBuilderController() {
     }
 
     useEffect(() => {
-        const code = parseSharedBuildFromHash(window.location.hash);
-        if (!code) return;
-        void decodeSharedBuild(code).then((payload) => {
-            if (!payload) return;
-            const nextWeapon = getWeaponCatalog().find((entry) => entry.uniqueName === payload.w);
-            if (!nextWeapon) return;
-            queueMicrotask(() => {
-                setSharedBuild(payload); setPendingSharedBuild(payload);
-                setWeapon(nextWeapon); resetBuildForWeapon(nextWeapon, { resetConfig: true });
+        const hydrateFromSharedHash = (): boolean => {
+            const code = parseSharedBuildFromHash(window.location.hash);
+            if (!code) return false;
+            void decodeSharedBuild(code).then((payload) => {
+                if (!payload) return;
+                const nextWeapon = getWeaponCatalog().find((entry) => entry.uniqueName === payload.w);
+                if (!nextWeapon) return;
+                queueMicrotask(() => {
+                    setSharedBuild(payload); setPendingSharedBuild(payload);
+                    setWeapon(nextWeapon); resetBuildForWeapon(nextWeapon, { resetConfig: true });
+                });
             });
+            return true;
+        };
+        const onHashChange = () => {
+            hydrateFromSharedHash();
+        };
+        window.addEventListener("hashchange", onHashChange);
+        const cleanup = () => window.removeEventListener("hashchange", onHashChange);
+        if (hydrateFromSharedHash()) {
+            return cleanup;
+        }
+        let rawHandoff: string | null = null;
+        try {
+            rawHandoff = window.sessionStorage.getItem(IMPORTED_WEAPON_HANDOFF_KEY);
+            if (rawHandoff !== null) {
+                window.sessionStorage.removeItem(IMPORTED_WEAPON_HANDOFF_KEY);
+            }
+        } catch {
+            return cleanup;
+        }
+        if (!rawHandoff) return cleanup;
+        let parsed: ImportedWeaponHandoffPayload | null = null;
+        try {
+            const value = JSON.parse(rawHandoff) as unknown;
+            if (value && typeof value === "object") {
+                parsed = value as ImportedWeaponHandoffPayload;
+            }
+        } catch {
+            return cleanup;
+        }
+        const targetPath = parsed?.weaponPath ?? parsed?.itemType ?? parsed?.weaponUniqueName;
+        if (!targetPath) return cleanup;
+        const matchedWeapon = findWeaponForImportedPath(targetPath);
+        if (!matchedWeapon) return cleanup;
+        const storeEquipped = useTrackerStore.getState().state.accountObservations?.equipped ?? [];
+        const fallbackObs = storeEquipped.find(
+            (obs) => obs.slot !== "suit" && weaponMatchesImportedPath(matchedWeapon, obs.itemType),
+        );
+        const polarities = Array.isArray(parsed?.slotPolarities) && parsed.slotPolarities.length > 0
+            ? parsed.slotPolarities
+            : (fallbackObs?.slotPolarities ?? []);
+        const polarized = typeof parsed?.polarizedCount === "number"
+            ? parsed.polarizedCount
+            : typeof parsed?.polarized === "number"
+                ? parsed.polarized
+                : fallbackObs?.polarized;
+        const features = parsed?.features !== undefined ? parsed.features : fallbackObs?.features;
+        queueMicrotask(() => {
+            setWeapon(matchedWeapon);
+            resetBuildForWeapon(matchedWeapon, { resetConfig: true });
+            applyImportedPolaritiesForWeapon(matchedWeapon, polarities, polarized, features);
         });
+        return cleanup;
     }, []);
 
     useEffect(() => {
@@ -1820,6 +2079,8 @@ export function ModBuilderController() {
         if (!weapon) return;
         const mods = build.slotModUniqueNames.map(un => compatMods.find(m => m.uniqueName === un) ?? null);
         const ns   = [...mods, ...Array(SLOT_COUNT).fill(null)].slice(0, SLOT_COUNT) as (ModEntry | null)[];
+        setImportedPolarityNotice(null);
+        setImportedPolarizedBaseline(null);
         setSlots(ns);
         setRanks(ns.map((m, i) => m ? (build.slotRanks?.[i] ?? m.fusionLimit) : 0));
         setSlotPols([...build.slotPolarities, ...Array(SLOT_COUNT).fill("")].slice(0, SLOT_COUNT));
@@ -2229,7 +2490,34 @@ export function ModBuilderController() {
                                                         {formaCount} forma
                                                     </span>
                                                 )}
+                                                {weapon && matchedEquippedObservation && (
+                                                    matchedImportedSlotPolarities.length > 0 ||
+                                                    (typeof matchedEquippedObservation.polarized === "number" && matchedEquippedObservation.polarized > 0) ||
+                                                    decodeEquipmentFeatures(matchedEquippedObservation.features).hasCatalystOrReactor ||
+                                                    decodeEquipmentFeatures(matchedEquippedObservation.features).hasExilusAdapter
+                                                ) && (
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => applyImportedPolaritiesForWeapon(
+                                                            weapon,
+                                                            matchedImportedSlotPolarities,
+                                                            matchedEquippedObservation.polarized,
+                                                            matchedEquippedObservation.features,
+                                                        )}
+                                                        className="min-h-11 rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 py-1.5 text-[11px] font-medium text-[color:var(--wf-accent-text)] transition-colors hover:bg-[color:var(--wf-selection)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)] sm:min-h-0"
+                                                        title="Apply slot polarities, rank cap, and upgrade adapters from your imported equipped preset."
+                                                    >
+                                                        {matchedImportedSlotPolarities.length > 0
+                                                            ? `Apply Imported Polarities (${matchedImportedSlotPolarities.length} ${matchedImportedSlotPolarities.length === 1 ? "slot" : "slots"})`
+                                                            : "Apply Imported Upgrades"}
+                                                    </button>
+                                                )}
                                             </div>
+                                            {importedPolarityNotice && (
+                                                <div role="status" className="mt-1.5 text-[11px] text-[color:var(--wf-accent-text)]">
+                                                    {importedPolarityNotice}
+                                                </div>
+                                            )}
                                         </div>
                                         <div className="flex flex-wrap items-center gap-2 justify-end">
                                             <div className="flex flex-wrap gap-1.5">

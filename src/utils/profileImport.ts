@@ -2,7 +2,7 @@
 // src/utils/profileImport.ts
 import type { SyndicateState } from "../domain/types";
 import { getEquipmentMasteryThreshold } from "../domain/catalog/masteryEquipment";
-import { FULL_CATALOG, type CatalogId } from "../domain/catalog/loadFullCatalog";
+import { FULL_CATALOG } from "../domain/catalog/loadFullCatalog";
 import { STAR_CHART_NODES, STAR_CHART_SOURCE_ID_TO_NODE_ID } from "../domain/catalog/starChart/nodes";
 import solNodesRaw from "../../external/warframestat-api/solNodes.json";
 import { readProfileObservations, syndicatesFromObservations, type AccountObservations } from "../domain/account/profileObservations";
@@ -63,12 +63,37 @@ export type ProfileImportResult = {
     };
 };
 
+const MAX_PROFILE_IMPORT_BYTES = 25 * 1024 * 1024;
+const MAX_PROFILE_ARRAY_ITEMS = 100_000;
+const MAX_PROFILE_STRING_LENGTH = 512;
+const profileTextEncoder = new TextEncoder();
+
+function isUnsafeRecordKey(key: string): boolean {
+    return (
+        key === "__proto__" ||
+        key === "constructor" ||
+        key === "prototype" ||
+        key === "toString" ||
+        key === "valueOf"
+    );
+}
+
+function assertProfileInputByteLimit(raw: string): void {
+    if (
+        raw.length > MAX_PROFILE_IMPORT_BYTES ||
+        (raw.length > Math.floor(MAX_PROFILE_IMPORT_BYTES / 3) &&
+            profileTextEncoder.encode(raw).byteLength > MAX_PROFILE_IMPORT_BYTES)
+    ) {
+        throw new Error("Profile import exceeds the 25 MiB size limit.");
+    }
+}
+
 function challengeStateFromObservations(observations: AccountObservations): ProfileImportResult["challenges"] {
     if (!observations.challenges) return undefined;
     const progress: Record<string, number> = {};
     const completed: Record<string, boolean> = {};
-    for (const row of observations.challenges) {
-        if (!row.id) continue;
+    for (const row of observations.challenges.slice(0, MAX_PROFILE_ARRAY_ITEMS)) {
+        if (!row.id || row.id.length > MAX_PROFILE_STRING_LENGTH || isUnsafeRecordKey(row.id)) continue;
         if (row.progress !== undefined) progress[row.id] = row.progress;
         if (row.completed !== undefined) completed[row.id] = row.completed;
     }
@@ -98,14 +123,16 @@ function addXp(
     itemType: unknown,
     xp: unknown
 ): void {
-    if (typeof itemType !== "string" || !itemType.trim()) return;
+    if (typeof itemType !== "string" || itemType.length > MAX_PROFILE_STRING_LENGTH) return;
+    const trimmedKey = itemType.trim();
+    if (!trimmedKey || isUnsafeRecordKey(itemType) || isUnsafeRecordKey(trimmedKey)) return;
 
     if (typeof xp !== "number" || !Number.isSafeInteger(xp) || xp < 0) return;
     const v = xp;
 
     const key = itemType;
     const next = Math.max(0, Math.floor(v));
-    const prev = xpByItem[key];
+    const prev = Object.hasOwn(xpByItem, key) ? xpByItem[key] : undefined;
 
     xpByItem[key] = typeof prev === "number" ? Math.max(prev, next) : next;
 }
@@ -117,7 +144,7 @@ function addXpFromEntries(
     xpKey: "xp" | "XP" = "xp"
 ): void {
     if (!Array.isArray(entries)) return;
-    for (const entry of entries) {
+    for (const entry of entries.slice(0, MAX_PROFILE_ARRAY_ITEMS)) {
         if (!isObject(entry)) continue;
         addXp(xpByItem, entry[pathKey], entry[xpKey]);
     }
@@ -221,11 +248,14 @@ for (const node of STAR_CHART_NODES) {
 }
 
 function resolveNodeIdFromDisplayLabel(label: string): string | null {
+    if (label.length > MAX_PROFILE_STRING_LENGTH) return null;
     const match = label.trim().match(/^(.+?)\s*\(([^)]+)\)\s*$/);
     if (!match) return null;
     const nodeToken = normalizeChartLookupToken(match[1]);
     const systemToken = normalizeChartLookupToken(match[2]);
-    const planetId = SYSTEM_NAME_TO_PLANET_ID[systemToken];
+    const planetId = Object.hasOwn(SYSTEM_NAME_TO_PLANET_ID, systemToken)
+        ? SYSTEM_NAME_TO_PLANET_ID[systemToken]
+        : undefined;
     if (!planetId || !nodeToken) return null;
     return NODE_ID_BY_SYSTEM_AND_NAME.get(`${planetId}::${nodeToken}`) ?? null;
 }
@@ -364,7 +394,8 @@ const SOL_NODE_TO_NODE_ID: Record<string, string> = (() => {
 })();
 
 export function missionTagToNodeId(tag: string, nodeDisplayName?: string): string | null {
-    const direct = SOL_NODE_TO_NODE_ID[tag];
+    if (tag.length > MAX_PROFILE_STRING_LENGTH || isUnsafeRecordKey(tag)) return null;
+    const direct = Object.hasOwn(SOL_NODE_TO_NODE_ID, tag) ? SOL_NODE_TO_NODE_ID[tag] : undefined;
     if (direct) return direct;
 
     // Legacy fallback: full Lotus path format (older API responses)
@@ -402,7 +433,7 @@ const PLANET_SEGMENT_MAP: Record<string, string> = {
 
 function normalizePlanetSegment(raw: string): string {
     const lower = raw.toLowerCase();
-    return PLANET_SEGMENT_MAP[lower] ?? lower.replace(/\s+/g, "-");
+    return (Object.hasOwn(PLANET_SEGMENT_MAP, lower) ? PLANET_SEGMENT_MAP[lower] : undefined) ?? lower.replace(/\s+/g, "-");
 }
 
 function normalizeNodeSegment(raw: string): string {
@@ -415,7 +446,9 @@ function normalizeNodeSegment(raw: string): string {
 }
 
 export function parseProfileViewingData(inputText: string): ProfileImportResult {
-    const trimmed = String(inputText ?? "").trim();
+    const rawInput = String(inputText ?? "");
+    assertProfileInputByteLimit(rawInput);
+    const trimmed = rawInput.trim();
 
     let jsonText = trimmed;
 
@@ -453,6 +486,7 @@ export function parseProfileViewingData(inputText: string): ProfileImportResult 
     // symbols, and separators per Unicode categories).
     const displayName = typeof displayNameRaw === "string"
         ? displayNameRaw
+            .slice(0, MAX_PROFILE_STRING_LENGTH)
             // First pass: explicit known problem chars
             // eslint-disable-next-line no-control-regex -- Remove control characters from imported names.
             .replace(/[\x00-\x1F\x7F\x80-\x9F\u200B-\u200F\u2028-\u202F\uFEFF\uFFFD\uFFFE]/g, "")
@@ -465,7 +499,7 @@ export function parseProfileViewingData(inputText: string): ProfileImportResult 
     const masteryRank = typeof playerLevelRaw === "number" && Number.isFinite(playerLevelRaw) ? clampInt(playerLevelRaw, 0) : null;
 
     const clan = {
-        name: typeof root?.GuildName === "string" ? root.GuildName : undefined,
+        name: typeof root?.GuildName === "string" && root.GuildName.length <= MAX_PROFILE_STRING_LENGTH ? root.GuildName : undefined,
         tier: typeof root?.GuildTier === "number" && Number.isFinite(root.GuildTier) ? clampInt(root.GuildTier, 0) : undefined,
         clanClass: typeof root?.GuildClass === "number" && Number.isFinite(root.GuildClass) ? clampInt(root.GuildClass, 0) : undefined,
         xp: typeof root?.GuildXp === "number" && Number.isFinite(root.GuildXp) ? clampInt(root.GuildXp, 0) : undefined
@@ -481,10 +515,10 @@ export function parseProfileViewingData(inputText: string): ProfileImportResult 
     const completedNodeIdSet = new Set<string>();
     const completedSteelPathNodeIdSet = new Set<string>();
     if (Array.isArray(root?.Missions)) {
-        for (const m of root.Missions) {
+        for (const m of root.Missions.slice(0, MAX_PROFILE_ARRAY_ITEMS)) {
             if (!isObject(m)) continue;
-            const tag = typeof m.Tag === "string" ? m.Tag : "";
-            if (!tag) continue;
+            const tag = typeof m.Tag === "string" && m.Tag.length <= MAX_PROFILE_STRING_LENGTH ? m.Tag : "";
+            if (!tag || isUnsafeRecordKey(tag)) continue;
             if (typeof m.Completes !== "number" || !Number.isSafeInteger(m.Completes) || m.Completes < 0) continue;
             const completes = m.Completes;
             completesByTag[tag] = completes;
@@ -515,12 +549,16 @@ export function parseProfileViewingData(inputText: string): ProfileImportResult 
         : null;
 
     if (inv) {
-        for (const v of Object.values(inv)) {
+        let totalXpEntries = 0;
+        for (const v of Object.values(inv).slice(0, 256)) {
             if (!Array.isArray(v)) continue;
             for (const e of v) {
+                if (totalXpEntries >= MAX_PROFILE_ARRAY_ITEMS) break;
+                totalXpEntries += 1;
                 if (!isObject(e)) continue;
                 addXp(xpByItem, e.ItemType, e.XP);
             }
+            if (totalXpEntries >= MAX_PROFILE_ARRAY_ITEMS) break;
         }
     }
 
@@ -566,15 +604,15 @@ export function parseProfileViewingData(inputText: string): ProfileImportResult 
     let modCountsResult: Record<string, number> | undefined;
     if (Array.isArray(root?.Mods)) {
         const counts: Record<string, number> = {};
-        for (const m of root.Mods) {
+        for (const m of root.Mods.slice(0, MAX_PROFILE_ARRAY_ITEMS)) {
             if (!isObject(m)) continue;
-            const itemType = typeof m.ItemType === "string" ? m.ItemType : "";
-            if (!itemType) continue;
+            const itemType = typeof m.ItemType === "string" && m.ItemType.length <= MAX_PROFILE_STRING_LENGTH ? m.ItemType : "";
+            if (!itemType || isUnsafeRecordKey(itemType)) continue;
             if (typeof m.ItemCount !== "number" || !Number.isSafeInteger(m.ItemCount) || m.ItemCount < 0) continue;
             // A stacked veiled Riven is a template, distinct from an individually rolled Riven.
             const rivenId = `rivens:${itemType}`;
             const id = itemType === "/Lotus/Upgrades/Mods/Randomized/RawSentinelWeaponRandomMod"
-                && FULL_CATALOG.recordsById[rivenId as CatalogId] ? rivenId : `mods:${itemType}`;
+                && Object.hasOwn(FULL_CATALOG.recordsById, rivenId) ? rivenId : `mods:${itemType}`;
             counts[id] = m.ItemCount;
         }
         if (Object.keys(counts).length > 0) modCountsResult = counts;
@@ -600,7 +638,9 @@ export function parseProfileViewingData(inputText: string): ProfileImportResult 
 }
 
 export function parseProfileImportText(inputText: string): ProfileImportResult {
-    const trimmed = String(inputText ?? "").trim();
+    const rawInput = String(inputText ?? "");
+    assertProfileInputByteLimit(rawInput);
+    const trimmed = rawInput.trim();
     if (!trimmed) {
         throw new Error("No profile data provided.");
     }
@@ -654,7 +694,7 @@ export function parseWarframeStatApiProfile(json: unknown): ProfileImportResult 
     }
 
     // ── Basic player info ───────────────────────────────────────────────────
-    const rawName = typeof json.displayName === "string" ? json.displayName : "";
+    const rawName = typeof json.displayName === "string" ? json.displayName.slice(0, MAX_PROFILE_STRING_LENGTH) : "";
     const displayName = rawName
         // eslint-disable-next-line no-control-regex -- Remove control characters from imported names.
         .replace(/[\x00-\x1F\x7F\x80-\x9F\u200B-\u200F\u2028-\u202F\uFEFF\uFFFD\uFFFE]/g, "")
@@ -668,7 +708,7 @@ export function parseWarframeStatApiProfile(json: unknown): ProfileImportResult 
 
     // ── Clan ────────────────────────────────────────────────────────────────
     const clan: ProfileImportResult["clan"] = {};
-    if (typeof json.guildName === "string" && json.guildName) {
+    if (typeof json.guildName === "string" && json.guildName && json.guildName.length <= MAX_PROFILE_STRING_LENGTH) {
         clan.name = json.guildName;
     }
     if (typeof json.guildTier === "number" && Number.isFinite(json.guildTier)) {
@@ -693,7 +733,7 @@ export function parseWarframeStatApiProfile(json: unknown): ProfileImportResult 
         addXpFromEntries(xpByItem, loadout.xpInfo, "uniqueName", "xp");
 
         // Fallback: some payloads only expose XP on the loadout item arrays.
-        for (const value of Object.values(loadout)) {
+        for (const value of Object.values(loadout).slice(0, 256)) {
             if (!Array.isArray(value)) continue;
             addXpFromEntries(xpByItem, value, "uniqueName", "xp");
         }
@@ -710,16 +750,17 @@ export function parseWarframeStatApiProfile(json: unknown): ProfileImportResult 
     const completedNodeIdSet = new Set<string>();
     const completedSteelPathNodeIdSet = new Set<string>();
     if (Array.isArray(json.missions)) {
-        for (const m of json.missions) {
+        for (const m of json.missions.slice(0, MAX_PROFILE_ARRAY_ITEMS)) {
             if (!isObject(m)) continue;
-            const nodeKey = typeof m.nodeKey === "string"
+            const rawNodeKey = typeof m.nodeKey === "string"
                 ? m.nodeKey
                 : typeof m.tag === "string"
                     ? m.tag
                     : typeof m.type === "string"
                         ? m.type
                         : "";
-            const nodeName = typeof m.node === "string" ? m.node : undefined;
+            const nodeKey = rawNodeKey.length <= MAX_PROFILE_STRING_LENGTH && !isUnsafeRecordKey(rawNodeKey) ? rawNodeKey : "";
+            const nodeName = typeof m.node === "string" && m.node.length <= MAX_PROFILE_STRING_LENGTH ? m.node : undefined;
             if (!nodeKey && !nodeName) continue;
             const completes = typeof m.completes === "number" && Number.isSafeInteger(m.completes) && m.completes >= 0
                 ? m.completes

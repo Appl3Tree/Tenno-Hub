@@ -125,6 +125,8 @@ export interface TrackerStore {
     addGoalCatalog: (catalogId: string, qty?: number, goalType?: "item" | "mod" | "arcane") => void;
     addGoalItem: (catalogId: string, qty?: number) => void;
     removeGoal: (goalId: string) => void;
+    restoreRemovedGoal: (goal: UserGoalV1, index: number) => void;
+    reorderGoalPriority: (goalId: string, targetGoalId: string) => void;
     setGoalQty: (goalId: string, qty: number) => void;
     setGoalNote: (goalId: string, note: string) => void;
     toggleGoalActive: (goalId: string) => void;
@@ -171,6 +173,30 @@ export interface TrackerStore {
  * Shared between importProfileViewingDataJson and importProfileFromWarframeStatApi,
  * which differ only in their parsing step.
  */
+const MAX_PACK_IMPORT_BYTES = 25 * 1024 * 1024;
+const packEncoder = new TextEncoder();
+
+function normalizeGoalPrioritiesIfNeeded(goals: UserGoalV1[]): UserGoalV1[] {
+    if (!goals.some((g) => g && typeof g.priority === "number")) {
+        return goals;
+    }
+    const ordered = goals
+        .map((goal, orderIndex) => ({
+            goal,
+            orderIndex,
+            explicitPriority:
+                typeof goal.priority === "number" && Number.isFinite(goal.priority)
+                    ? goal.priority
+                    : 0,
+        }))
+        .sort((a, b) => (b.explicitPriority - a.explicitPriority) || (a.orderIndex - b.orderIndex))
+        .map((entry) => entry.goal);
+    return ordered.map((goal, idx) => ({
+        ...goal,
+        priority: ordered.length - idx,
+    }));
+}
+
 function applyParsedProfile(state: UserStateV2, parsed: ProfileImportResult): void {
     assertAccountMerge(state, { accountObservations: parsed.accountObservations });
     // Check identity before changing any part of the draft.
@@ -821,14 +847,28 @@ export const useTrackerStore = create<TrackerStore>()(
 
             importProgressPackJson: (json) => {
                 try {
+                    if (
+                        typeof json !== "string" ||
+                        json.length > MAX_PACK_IMPORT_BYTES ||
+                        (json.length > Math.floor(MAX_PACK_IMPORT_BYTES / 3) &&
+                            packEncoder.encode(json).byteLength > MAX_PACK_IMPORT_BYTES)
+                    ) {
+                        return { ok: false, error: "Progress Pack exceeds the 25 MiB size limit." };
+                    }
                     const parsed = JSON.parse(json);
                     const ok = ProgressPackSchemaV2.safeParse(parsed);
                     if (!ok.success) {
                         return { ok: false, error: "Invalid Progress Pack (schema v2 required)." };
                     }
 
+                    const merged = mergeProgressPackIntoState(get().state, ok.data);
+                    const normalized = migrateToUserStateV2(merged);
+                    if (!normalized) {
+                        return { ok: false, error: "Invalid Progress Pack." };
+                    }
+
                     set((s) => {
-                        s.state = mergeProgressPackIntoState(s.state, ok.data);
+                        s.state = normalized;
                         ensureGoalsArray(s.state);
                         ensureUiExpansion(s.state);
                         ensureResetChecklistState(s.state);
@@ -842,6 +882,14 @@ export const useTrackerStore = create<TrackerStore>()(
 
             restoreProgressPackJson: (json) => {
                 try {
+                    if (
+                        typeof json !== "string" ||
+                        json.length > MAX_PACK_IMPORT_BYTES ||
+                        (json.length > Math.floor(MAX_PACK_IMPORT_BYTES / 3) &&
+                            packEncoder.encode(json).byteLength > MAX_PACK_IMPORT_BYTES)
+                    ) {
+                        return { ok: false, error: "Progress Pack exceeds the 25 MiB size limit." };
+                    }
                     const parsed = JSON.parse(json);
                     const ok = ProgressPackSchemaV2.safeParse(parsed);
                     if (!ok.success) {
@@ -849,8 +897,13 @@ export const useTrackerStore = create<TrackerStore>()(
                     }
 
                     const restored = replaceProgressPackState(ok.data);
+                    const normalized = migrateToUserStateV2(restored);
+                    if (!normalized) {
+                        return { ok: false, error: "Invalid Progress Pack." };
+                    }
+
                     set((s) => {
-                        s.state = restored;
+                        s.state = normalized;
                         ensureGoalsArray(s.state);
                         ensureUiExpansion(s.state);
                         ensureResetChecklistState(s.state);
@@ -966,6 +1019,8 @@ export const useTrackerStore = create<TrackerStore>()(
                         existing.updatedAtIso = nowIso();
                     } else {
                         const iso = nowIso();
+                        const hasExplicitPriority = s.state.goals.some((g) => g && typeof g.priority === "number");
+                        const orderedExisting = normalizeGoalPrioritiesIfNeeded(s.state.goals);
                         const goal: UserGoalV1 = {
                             id: uid("goal"),
                             type: goalType,
@@ -975,8 +1030,19 @@ export const useTrackerStore = create<TrackerStore>()(
                             createdAtIso: iso,
                             updatedAtIso: iso
                         };
-                        s.state.goals.push(goal);
+                        if (hasExplicitPriority) {
+                            const nextGoals = [...orderedExisting, goal];
+                            s.state.goals = nextGoals.map((entry, idx) => ({
+                                ...entry,
+                                priority: nextGoals.length - idx,
+                            }));
+                        } else {
+                            s.state.goals.push(goal);
+                        }
+                        s.state.meta.updatedAtIso = iso;
+                        return;
                     }
+                    s.state.goals = normalizeGoalPrioritiesIfNeeded(s.state.goals);
                     s.state.meta.updatedAtIso = nowIso();
                 });
             },
@@ -990,8 +1056,56 @@ export const useTrackerStore = create<TrackerStore>()(
                     ensureGoalsArray(s.state);
                     ensureUiExpansion(s.state);
                     ensureResetChecklistState(s.state);
-                    s.state.goals = s.state.goals.filter((g) => g.id !== goalId);
+                    s.state.goals = normalizeGoalPrioritiesIfNeeded(
+                        s.state.goals.filter((g) => g.id !== goalId),
+                    );
                     s.state.meta.updatedAtIso = nowIso();
+                });
+            },
+
+            restoreRemovedGoal: (goal, index) => {
+                set((s) => {
+                    ensureGoalsArray(s.state);
+                    ensureUiExpansion(s.state);
+                    ensureResetChecklistState(s.state);
+                    if (s.state.goals.some((g) => g && g.id === goal.id)) return;
+                    const insertAt = Math.min(Math.max(0, Math.floor(index)), s.state.goals.length);
+                    s.state.goals.splice(insertAt, 0, goal);
+                    if (s.state.goals.some((g) => g && typeof g.priority === "number")) {
+                        s.state.goals = s.state.goals.map((entry, idx) => ({
+                            ...entry,
+                            priority: s.state.goals.length - idx,
+                        }));
+                    }
+                    s.state.meta.updatedAtIso = nowIso();
+                });
+            },
+
+            reorderGoalPriority: (goalId, targetGoalId) => {
+                set((s) => {
+                    ensureGoalsArray(s.state);
+                    ensureUiExpansion(s.state);
+                    ensureResetChecklistState(s.state);
+                    const ordered = s.state.goals
+                        .map((g, orderIndex) => ({
+                            goal: g,
+                            orderIndex,
+                            explicitPriority: typeof g.priority === "number" ? g.priority : 0,
+                        }))
+                        .sort((a, b) => (b.explicitPriority - a.explicitPriority) || (a.orderIndex - b.orderIndex))
+                        .map((entry) => entry.goal);
+                    const fromIdx = ordered.findIndex((g) => g && String(g.id) === goalId);
+                    const toIdx = ordered.findIndex((g) => g && String(g.id) === targetGoalId);
+                    if (fromIdx < 0 || toIdx < 0 || fromIdx === toIdx) return;
+                    const iso = nowIso();
+                    const [moved] = ordered.splice(fromIdx, 1);
+                    if (!moved) return;
+                    ordered.splice(toIdx, 0, { ...moved, updatedAtIso: iso });
+                    s.state.goals = ordered.map((g, idx) => ({
+                        ...g,
+                        priority: ordered.length - idx,
+                    }));
+                    s.state.meta.updatedAtIso = iso;
                 });
             },
 

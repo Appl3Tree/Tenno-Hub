@@ -10,7 +10,9 @@ import type { SyndicateId } from "../domain/ids/syndicateIds";
 import {
     archonHuntCompletionKey,
     arbitrationCompletionKey,
+    descendiaCompletionKey,
     fetchWorldState,
+    getDescendiaRotationToken,
     isWorldStateEntryActive,
     sortieCompletionKey,
 } from "../lib/worldStateCache";
@@ -129,6 +131,24 @@ export default function WarframeResetTracker() {
                 bucket: "weekly_monday",
             },
             {
+                key:
+                    wsData?.descendiaRotation &&
+                    (!wsData.descendiaRotation.expiry || isWorldStateEntryActive({ expiry: wsData.descendiaRotation.expiry }, now.getTime()))
+                        ? descendiaCompletionKey(getDescendiaRotationToken(wsData.descendiaRotation), "normal", "full")
+                        : null,
+                id: "the_descendia_normal",
+                bucket: "weekly_monday",
+            },
+            {
+                key:
+                    wsData?.descendiaRotation &&
+                    (!wsData.descendiaRotation.expiry || isWorldStateEntryActive({ expiry: wsData.descendiaRotation.expiry }, now.getTime()))
+                        ? descendiaCompletionKey(getDescendiaRotationToken(wsData.descendiaRotation), "sp", "full")
+                        : null,
+                id: "the_descendia_sp",
+                bucket: "weekly_monday",
+            },
+            {
                 key: wsData?.arbitration && isWorldStateEntryActive(wsData.arbitration, now.getTime()) ? arbitrationCompletionKey(wsData.arbitration) : null,
                 id: "arbitration",
                 bucket: "rotation",
@@ -156,9 +176,14 @@ export default function WarframeResetTracker() {
             completedSecondaryDailyTaskIds: migratedIds.has("sortie_set")
                 ? prev.completedSecondaryDailyTaskIds.filter((id) => id !== "sortie_set")
                 : prev.completedSecondaryDailyTaskIds,
-            completedWeeklyMondayTaskIds: migratedIds.has("archon_hunt")
-                ? prev.completedWeeklyMondayTaskIds.filter((id) => id !== "archon_hunt")
-                : prev.completedWeeklyMondayTaskIds,
+            completedWeeklyMondayTaskIds: prev.completedWeeklyMondayTaskIds.filter(
+                (id) =>
+                    !(
+                        (id === "archon_hunt" && migratedIds.has("archon_hunt")) ||
+                        (id === "the_descendia_normal" && migratedIds.has("the_descendia_normal")) ||
+                        (id === "the_descendia_sp" && migratedIds.has("the_descendia_sp"))
+                    ),
+            ),
             completedRotationTaskInstanceKeys: Object.fromEntries(
                 Object.entries(prev.completedRotationTaskInstanceKeys).filter(([id]) => id !== "arbitration" || !migratedIds.has("arbitration"))
             ),
@@ -202,17 +227,32 @@ export default function WarframeResetTracker() {
         const get = (rk: keyof RCState, ck: keyof RCState, key: string) => rc[rk] === key ? (rc[ck] as string[]) : [];
         const activeSortieKey = wsData?.sortie && isWorldStateEntryActive(wsData.sortie, now.getTime()) ? sortieCompletionKey(wsData.sortie) : null;
         const activeArchonHuntKey = wsData?.archonHunt && isWorldStateEntryActive(wsData.archonHunt, now.getTime()) ? archonHuntCompletionKey(wsData.archonHunt) : null;
+        const activeDescendiaToken =
+            wsData?.descendiaRotation &&
+            (!wsData.descendiaRotation.expiry || isWorldStateEntryActive({ expiry: wsData.descendiaRotation.expiry }, now.getTime()))
+                ? getDescendiaRotationToken(wsData.descendiaRotation)
+                : null;
+        const activeDescendiaNormalKey = activeDescendiaToken ? descendiaCompletionKey(activeDescendiaToken, "normal", "full") : null;
+        const activeDescendiaSpKey = activeDescendiaToken ? descendiaCompletionKey(activeDescendiaToken, "sp", "full") : null;
         const secondaryDaily = get("secondaryDailyResetKey", "completedSecondaryDailyTaskIds", keys.secondary_daily);
         const weeklyMonday = get("weeklyMondayResetKey", "completedWeeklyMondayTaskIds", keys.weekly_monday);
+        const syncedWeeklyMonday = new Set(weeklyMonday);
+        if (activeArchonHuntKey && doneWorldStateActivityInstances.includes(activeArchonHuntKey)) {
+            syncedWeeklyMonday.add("archon_hunt");
+        }
+        if (activeDescendiaNormalKey && doneWorldStateActivityInstances.includes(activeDescendiaNormalKey)) {
+            syncedWeeklyMonday.add("the_descendia_normal");
+        }
+        if (activeDescendiaSpKey && doneWorldStateActivityInstances.includes(activeDescendiaSpKey)) {
+            syncedWeeklyMonday.add("the_descendia_sp");
+        }
         return {
             primary_daily: get("primaryDailyResetKey", "completedPrimaryDailyTaskIds", keys.primary_daily),
             eight_hour: get("eightHourResetKey", "completedEightHourTaskIds", keys.eight_hour),
             secondary_daily: activeSortieKey && doneWorldStateActivityInstances.includes(activeSortieKey)
                 ? [...new Set([...secondaryDaily, "sortie_set"])]
                 : secondaryDaily,
-            weekly_monday: activeArchonHuntKey && doneWorldStateActivityInstances.includes(activeArchonHuntKey)
-                ? [...new Set([...weeklyMonday, "archon_hunt"])]
-                : weeklyMonday,
+            weekly_monday: [...syncedWeeklyMonday],
             four_day: get("fourDayResetKey", "completedFourDayTaskIds", keys.four_day),
             rotation: [],
             conclave_daily: get("conclaveDailyResetKey", "completedConclaveDailyTaskIds", keys.conclave_daily),
@@ -414,6 +454,24 @@ export default function WarframeResetTracker() {
                     return;
                 }
             }
+            if (id === "the_descendia_normal" || id === "the_descendia_sp") {
+                const activeDescendiaToken =
+                    wsData?.descendiaRotation &&
+                    (!wsData.descendiaRotation.expiry || isWorldStateEntryActive({ expiry: wsData.descendiaRotation.expiry }, now.getTime()))
+                        ? getDescendiaRotationToken(wsData.descendiaRotation)
+                        : null;
+                if (activeDescendiaToken) {
+                    const difficulty = id === "the_descendia_sp" ? "sp" : "normal";
+                    const key = descendiaCompletionKey(activeDescendiaToken, difficulty, "full");
+                    const markingDone = !completedIds.weekly_monday.includes(id);
+                    setWorldStateActivityInstanceDone(key, markingDone);
+                    setRc((prev) => ({
+                        ...prev,
+                        completedWeeklyMondayTaskIds: prev.completedWeeklyMondayTaskIds.filter((taskId) => taskId !== id),
+                    }));
+                    return;
+                }
+            }
             if (id === TEMPORAL_ARCHIMEDEA_TASK_ID) {
                 setRc((prev) => {
                     const alreadyCompleted = prev.completedWeeklyMondayTaskIds.includes(TEMPORAL_ARCHIMEDEA_TASK_ID);
@@ -492,6 +550,14 @@ export default function WarframeResetTracker() {
         if (wsData?.archonHunt && isWorldStateEntryActive(wsData.archonHunt, now.getTime())) {
             const key = archonHuntCompletionKey(wsData.archonHunt);
             if (key) setWorldStateActivityInstanceDone(key, false);
+        }
+        if (
+            wsData?.descendiaRotation &&
+            (!wsData.descendiaRotation.expiry || isWorldStateEntryActive({ expiry: wsData.descendiaRotation.expiry }, now.getTime()))
+        ) {
+            const token = getDescendiaRotationToken(wsData.descendiaRotation);
+            setWorldStateActivityInstanceDone(descendiaCompletionKey(token, "normal", "full"), false);
+            setWorldStateActivityInstanceDone(descendiaCompletionKey(token, "sp", "full"), false);
         }
     }, [wsData, now, setWorldStateActivityInstanceDone]);
 

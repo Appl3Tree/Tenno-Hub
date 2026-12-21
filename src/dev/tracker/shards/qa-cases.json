@@ -1,0 +1,1056 @@
+[
+  {
+    "id": "WS-DESC-DETAIL-10TH-INFERNUM-4MOD",
+    "featureId": "FEAT-WS-DESCENDIA",
+    "routeSlug": "world-state",
+    "entryPoint": "#/world-state",
+    "panel": "The Descendia Weekly Progression Panel",
+    "state": "Synthetic active week with 21 Infernums where Infernum 10 has 4 distinct modifiers",
+    "recordType": "descendia_infernum",
+    "canonicalRecordId": "descendia:infernum:10",
+    "control": "Infernum Row Expand Button",
+    "action": "Expand 10th Infernum row, verify all 4 modifier names and effects, follow linked reward to #search-detail and return, toggle Normal/Steel Path difficulty, and reload page",
+    "expectedOutcome": "All 4 modifier IDs, localized names, and Penance/Spec effects render with zero truncation; returning from #search-detail preserves Infernum 10 scroll/expansion; difficulty toggle and reload persist cleanly.",
+    "fixture": "src/lib/__tests__/fixtures/world-state-descendia-synthetic-4mod.json",
+    "browsers": [
+      "chromium",
+      "webkit",
+      "firefox"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ]
+  },
+  {
+    "id": "QA-WS-DESCENDIA-CHECKPOINTS-RESET",
+    "featureId": "FEAT-WS-DESCENDIA",
+    "routeSlug": "world-state",
+    "entryPoint": "#/world-state",
+    "panel": "The Descendia Checkpoints & Partial-Data Banner",
+    "state": "Mobile touch session across complete 21-floor week, partial 2-floor fixture, and Monday 00:00 UTC reset boundary",
+    "recordType": "descendia_checkpoint",
+    "canonicalRecordId": "descendia:checkpoints:7-14-21",
+    "control": "Difficulty Track Toggle (Normal / Steel Path)",
+    "action": "Tap Normal/Steel Path track toggle, jump to Infernums 7 (Marie), 14 (Lyon), and 21 (Roathe), mark checkpoint progress, and advance frozen clock past Monday 00:00 UTC",
+    "expectedOutcome": "Marie Leroux, Lyon Allard, and Roathe render friendly names/roles instead of Wisp/Harrow/Devil; partial fixture flags missing floors visibly without fabricating data; weekly reset clears stale week progress cleanly.",
+    "fixture": "src/lib/__tests__/fixtures/world-state-2026-11-11.json",
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "viewports": [
+      "390x844"
+    ],
+    "inputMode": "touch",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ]
+  },
+  {
+    "id": "QA-SHELL-NAV-MATRIX",
+    "featureId": "FEAT-SHELL-NAV",
+    "routeSlug": "dashboard",
+    "entryPoint": "#/dashboard",
+    "panel": "Topbar & 6 Desktop Navigation Groups",
+    "state": "Fresh and seeded profiles across 1440x900 desktop",
+    "recordType": "canonical_route_set",
+    "canonicalRecordId": "routes:all-22",
+    "control": "Desktop Group Nav Trigger",
+    "action": "Navigate to all 22 canonical slugs plus 10 hash aliases via menus and URL bar, open and close modals with Escape, and step browser Back/Forward",
+    "expectedOutcome": "All 22 canonical routes render usable content with single <main> landmark, visible focus indicators, and intact focus restoration.",
+    "fixture": "default-seeded-profile",
+    "browsers": [
+      "chromium",
+      "webkit",
+      "firefox"
+    ],
+    "viewports": [
+      "1440x900"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ]
+  },
+  {
+    "id": "QA-SHELL-MOBILE-TOUCH",
+    "featureId": "FEAT-SHELL-NAV",
+    "routeSlug": "dashboard",
+    "entryPoint": "#/dashboard",
+    "panel": "MobileBottomNav & More Sheet Dialog",
+    "state": "390x844 viewport with genuine touch emulation (hasTouch: true, isMobile: true)",
+    "recordType": "mobile_nav_tab",
+    "canonicalRecordId": "mobile-nav:5-tabs",
+    "control": "Mobile Bottom Tab Bar",
+    "action": "Tap Today, Arsenal, Farm, Star Chart, and More bottom tabs, navigate through More sheet to unmapped pages, and verify touch target dimensions and focus containment",
+    "expectedOutcome": "All 5 bottom tabs respond to touch dispatch with >=44px hit targets, zero horizontal overflow at 320px-390px, and trapped focus inside More sheet.",
+    "fixture": "default-seeded-profile",
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "viewports": [
+      "390x844"
+    ],
+    "inputMode": "touch",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ]
+  },
+  {
+    "id": "QA-DASHBOARD-PRIORITIES",
+    "featureId": "FEAT-DASHBOARD",
+    "routeSlug": "dashboard",
+    "entryPoint": "#/dashboard",
+    "panel": "Reset Checklist, Live Activities & Command Deck",
+    "state": "Midgame profile with active goals and live world state",
+    "recordType": "reset_task",
+    "canonicalRecordId": "reset:the_descendia_sp",
+    "control": "Reset Checklist Task Checkbox",
+    "action": "Toggle daily/weekly reset tasks including Descendia, undo completion, and follow live opportunity and mastery spotlight links",
+    "expectedOutcome": "Checklist persists across reload, Descendia live hint appears when unlocked, undo restores prior state, and destination routes open exact targets.",
+    "fixture": "midgame-goals-worldstate",
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ]
+  },
+  {
+    "id": "QA-WORLD-STATE-FEEDS",
+    "featureId": "FEAT-WORLD-STATE",
+    "routeSlug": "world-state",
+    "entryPoint": "#/world-state",
+    "panel": "Pulse Rail, Activities, Traders & 1999 Calendar Modal",
+    "state": "World state fixture with 12 Conclave challenges, >6 Flash Sales, >5 News items, >3 Baro stops, and 1999 Calendar",
+    "recordType": "worldstate_feed",
+    "canonicalRecordId": "worldstate:conclave-news-sales-calendar",
+    "control": "Feed Show All Disclosure",
+    "action": "Expand Conclave, News, Flash Sales, Baro schedule, and Bounty reward pools; open 1999 Calendar modal, toggle a task, advance yearIteration, and close with Escape",
+    "expectedOutcome": "Every advertised count reconciles with reachable rows; 1999 Calendar traps/restores focus and scopes completions by season + yearIteration.",
+    "fixture": "world-state-full-feeds-fixture",
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ]
+  },
+  {
+    "id": "QA-GOALS-SHARED-ALLOCATION",
+    "featureId": "FEAT-GOALS",
+    "routeSlug": "goals",
+    "entryPoint": "#/goals",
+    "panel": "Personal Goals & Shared Requirements Allocation",
+    "state": "Two active goals requiring 3 and 2 copies of the same component with 4 owned in stock",
+    "recordType": "shared_goal_portfolio",
+    "canonicalRecordId": "goals:shared-shortage-3-plus-2-have-4",
+    "control": "Goal Priority Move Up/Down",
+    "action": "Verify unmet demand equals 1, reorder goal priority to shift shortage between goals, increment stock to 5, remove a goal, trigger Undo toast, and reload",
+    "expectedOutcome": "Total unmet demand remains 1 across reprioritization, drops to 0 everywhere at 5 owned, and Undo restores removed goal cleanly.",
+    "fixture": "synthetic-shared-component-goals",
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ]
+  },
+  {
+    "id": "QA-MEDIA-GOAL-MASTERY-THUMBS",
+    "featureId": "FEAT-MEDIA-CATALOG-THUMB",
+    "routeSlug": "goals",
+    "entryPoint": "#/goals",
+    "panel": "GoalCard & Mastery Item Grid",
+    "state": "Seeded item, mod, and arcane goals plus unmastered items with intercepted local image responses and simulated 404 fallback",
+    "recordType": "catalog_media",
+    "canonicalRecordId": "items:/Lotus/Powersuits/Alchemist/Alchemist",
+    "control": "CatalogThumb Lazy Image Container",
+    "action": "Scroll GoalCard and Mastery cards into view, inspect naturalWidth and aspect ratio, then simulate offline/404 response",
+    "expectedOutcome": "GoalCard and Mastery resolve real imageName/wikiaThumbnail URLs via inventoryMetaLoader with naturalWidth > 0, zero CLS, and crisp monogram fallback when offline.",
+    "fixture": "media-goals-mastery-fixture",
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ]
+  },
+  {
+    "id": "QA-MASTERY-RANK40",
+    "featureId": "FEAT-MASTERY",
+    "routeSlug": "mastery",
+    "entryPoint": "#/mastery",
+    "panel": "Mastery Breakdown & Ready-to-Craft Queue",
+    "state": "Profile with partial Rank-34 Kuva weapon, Star Chart completions, and Intrinsics",
+    "recordType": "mastery_item",
+    "canonicalRecordId": "items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Bramma/KuvaBramma",
+    "control": "Mark Selected Mastered Action",
+    "action": "Verify 27,569 Star Chart XP ceiling and partial Rank-40 weapon XP, select two unmastered items, batch mark mastered, and recheck MR progress",
+    "expectedOutcome": "Mastery XP updates deterministically across equipment, Star Chart, and Intrinsics without miscounting Rank-40 5-Forma rules.",
+    "fixture": "mastery-rank40-profile",
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ]
+  },
+  {
+    "id": "QA-PREREQS-SPOILER-SCOPE",
+    "featureId": "FEAT-PREREQS",
+    "routeSlug": "prereqs",
+    "entryPoint": "#/prereqs",
+    "panel": "Prerequisite Checklist & Scope Bar",
+    "state": "Early-game MR3 profile with spoilerProtection enabled",
+    "recordType": "prerequisite_entry",
+    "canonicalRecordId": "prereq:the_old_peace",
+    "control": "Prerequisite Scope Filter",
+    "action": "Switch between Quests (49), Systems & Unlocks (89), and Actionable Now; verify spoiler veil hides post-Second-Dream titles until revealed; click blocker deep link",
+    "expectedOutcome": "Unreached late-game spoilers stay veiled when spoilerProtection is on, accordion buttons expose aria-expanded, and blocker links navigate to exact upstream requirement.",
+    "fixture": "early-mr3-spoiler-on",
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ]
+  },
+  {
+    "id": "QA-SYNDICATES-MODAL-AND-GATES",
+    "featureId": "FEAT-SYNDICATES",
+    "routeSlug": "syndicates",
+    "entryPoint": "#/syndicates",
+    "panel": "Syndicates Grid, Balance Guide & Offerings Dialog",
+    "state": "MR14 profile testing spoilerProtection on/off and Helamek/Catulast vendor offerings",
+    "recordType": "syndicate_faction",
+    "canonicalRecordId": "syndicate:fornax_alliance",
+    "control": "Syndicate Offerings & Details Trigger",
+    "action": "Verify Tau syndicates hide under spoilerProtection unless imported/unlocked; open Offerings dialog, exercise 6 sorts, access/vendor filters, rank-up checklist, and inspect Helamek unknown rank gate",
+    "expectedOutcome": "Full offerings browser, days-to-max, and rank-up checklists work inside a focus-trapped dialog; 76 unverified Tau offerings show explicit 'Rank gate unknown' badge; Easy-3 guide states accurate Steel Meridian/Red Veil cross-trio math.",
+    "fixture": "syndicates-tau-and-trio-fixture",
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ]
+  },
+  {
+    "id": "QA-INTRINSICS-PROGRESSION",
+    "featureId": "FEAT-INTRINSICS",
+    "routeSlug": "intrinsics",
+    "entryPoint": "#/intrinsics",
+    "panel": "Railjack & Duviri Intrinsics Ranks & Details Overlay",
+    "state": "Profile with partial Railjack and Drifter Intrinsics and imported LPP_DRIFTER / LPP_SPACE pools",
+    "recordType": "intrinsic_discipline",
+    "canonicalRecordId": "intrinsic:duviri:opportunity",
+    "control": "Intrinsic Rank Stepper",
+    "action": "Increment and decrement Railjack and Duviri discipline ranks, open Intrinsics details panel, verify focus trap and Escape dismissal",
+    "expectedOutcome": "Cumulative and remaining Intrinsic point totals and 1,500 XP/rank Mastery contributions update accurately; overlay traps and restores focus.",
+    "fixture": "intrinsics-pools-fixture",
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ]
+  },
+  {
+    "id": "QA-CHALLENGES-FILTERS",
+    "featureId": "FEAT-CHALLENGES",
+    "routeSlug": "challenges",
+    "entryPoint": "#/challenges",
+    "panel": "Challenges Grid & Filter Bar",
+    "state": "Imported challenge progress with partial counters and completed achievements",
+    "recordType": "challenge_achievement",
+    "canonicalRecordId": "challenge:all-categories",
+    "control": "Challenge Search Input",
+    "action": "Filter challenges by search text and completion state, toggle manual challenge state, and verify visible focus ring and badge image decode",
+    "expectedOutcome": "Filtered counts match rendered cards, unearned progress stays distinct from missing observations, and badge icons decode cleanly.",
+    "fixture": "account-challenges-fixture",
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ]
+  },
+  {
+    "id": "QA-ACCOUNT-PROFILE-TABS",
+    "featureId": "FEAT-ACCOUNT-PROFILE",
+    "routeSlug": "account-profile",
+    "entryPoint": "#/account-profile",
+    "panel": "9-Section Imported Account Ledger",
+    "state": "Imported official Warframe profile snapshot with Kahl, Simaris, Conclave, FocusLens, InfestationDate, and Preset Equipment",
+    "recordType": "account_snapshot_section",
+    "canonicalRecordId": "account:9-sections",
+    "control": "Account Section Navigation",
+    "action": "Walk Progression, Totals, Equipment, Enemies, Scans, Abilities, Missions, Conclave, and Races; trigger unrelated store edit and verify no spurious +0 import banner",
+    "expectedOutcome": "Zero raw Lotus/PvpGamesPendingMask noise in player tables, accurate Simaris/Conclave caps without fake Kahl cap, single responsive layout mounted, and valid ARIA tab/nav roles.",
+    "fixture": "sanitized-account-profile-v2",
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ]
+  },
+  {
+    "id": "QA-HANDBOOK-SCROLL-RESTORE",
+    "featureId": "FEAT-HANDBOOK",
+    "routeSlug": "handbook",
+    "entryPoint": "#/handbook",
+    "panel": "HandbookDocsShell Chapter Drawer & Article Reader",
+    "state": "Mobile 390x844 touch session scrolled mid-article",
+    "recordType": "handbook_article",
+    "canonicalRecordId": "handbook:progression-and-unlocks",
+    "control": "Mobile Chapters Drawer Trigger",
+    "action": "Open Chapters drawer on mobile, select a mid-game article, scroll 600px down, follow an inline tool link to Syndicates, then return to Handbook",
+    "expectedOutcome": "Drawer traps/restores focus and closes on Escape without exiting Handbook; returning from tool restores exact article and scroll offset.",
+    "fixture": "default-seeded-profile",
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "viewports": [
+      "390x844"
+    ],
+    "inputMode": "touch",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ]
+  },
+  {
+    "id": "QA-INVENTORY-VIRTUAL-SYNC",
+    "featureId": "FEAT-INVENTORY",
+    "routeSlug": "inventory",
+    "entryPoint": "#/inventory",
+    "panel": "Virtualized Inventory Table & Mobile Cards",
+    "state": "Full catalog with active goals consuming Orokin Cells and Neurodes",
+    "recordType": "inventory_item",
+    "canonicalRecordId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
+    "control": "Owned Quantity Stepper",
+    "action": "Search Orokin Cell, increment/decrement owned count at 0 and large boundaries, open Codex dossier, and verify Goals/Farming shortage updates",
+    "expectedOutcome": "Virtualized rows recycle without stale thumbnails, counts clamp >= 0, and downstream Goals/Farming plans update immediately.",
+    "fixture": "midgame-goals-worldstate",
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ]
+  },
+  {
+    "id": "QA-MODS-RIVEN-MODAL",
+    "featureId": "FEAT-MODS",
+    "routeSlug": "mods",
+    "entryPoint": "#/mods",
+    "panel": "Virtualized Mods List & CustomRivenModal",
+    "state": "Arsenal Mods workspace with owned ranked mods and custom Riven creation",
+    "recordType": "mod_record",
+    "canonicalRecordId": "mods:/Lotus/Upgrades/Mods/Rifle/WeaponCritChanceMod",
+    "control": "Custom Riven Modal Trigger",
+    "action": "Adjust per-rank owned copies on Vital Sense/Point Strike, open Custom Riven modal, verify labeled Weapon input and Tab focus trap, save Riven, and close",
+    "expectedOutcome": "Rank distribution persists cleanly, Custom Riven appears in Build Planner candidate pool, and dialog restores focus to trigger.",
+    "fixture": "arsenal-mods-riven-fixture",
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ]
+  },
+  {
+    "id": "QA-ARCANES-RANK-STEPPER",
+    "featureId": "FEAT-ARCANES",
+    "routeSlug": "arcanes",
+    "entryPoint": "#/arcanes",
+    "panel": "Arcanes Virtualized Grid",
+    "state": "Owned partial-rank Melee Influence and Old Peace Descendia Arcanes",
+    "recordType": "arcane_record",
+    "canonicalRecordId": "items:/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeArcaneSpreadElemental",
+    "control": "Arcane Rank/Copy Stepper",
+    "action": "Increment rank and unranked copy count on Melee Influence, filter by missing copies, and open How to Get in #search-detail",
+    "expectedOutcome": "21-copy Rank 5 math computes exact remaining copies needed and propagates owned max rank into Build Planner.",
+    "fixture": "arsenal-arcanes-fixture",
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ]
+  },
+  {
+    "id": "QA-STAR-CHART-REALMS-DROPS",
+    "featureId": "FEAT-STAR-CHART",
+    "routeSlug": "star-chart",
+    "entryPoint": "#/star-chart",
+    "panel": "Origin, Proxima, Duviri & Tau Maps + Node Inspector + List View",
+    "state": "Unlocked realms at 1440x900 and 390x844",
+    "recordType": "starchart_node",
+    "canonicalRecordId": "node:mr/duviri/the-circuit",
+    "control": "Realm Switcher (Origin / Proxima / Duviri / Tau)",
+    "action": "Zoom Origin planets, switch to Proxima and Tau to inspect rotation node drop tabs and Tau node labels, toggle The Circuit in Duviri map, and verify List view sync",
+    "expectedOutcome": "Inspector scrolls cleanly on mobile and desktop without clipping, Proxima/Tau rotation nodes show real non-zero drop counts, Tau nodes display collision-free labels, and Duviri Circuit syncs via node:mr/duviri/the-circuit.",
+    "fixture": "starchart-all-realms-unlocked",
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ]
+  },
+  {
+    "id": "QA-FARMING-OVERLAP-EXPAND",
+    "featureId": "FEAT-FARMING",
+    "routeSlug": "farming",
+    "entryPoint": "#/farming",
+    "panel": "Targeted vs Overlap Farming Planner",
+    "state": "Active multi-goal portfolio including items with >12 verified drop routes",
+    "recordType": "farming_requirement",
+    "canonicalRecordId": "items:/Lotus/Types/Items/MiscItems/Maphica",
+    "control": "Show All Routes Toggle",
+    "action": "Switch Targeted and Overlap modes, expand >12 route list via Show All, edit inline owned count via keyboard, and verify light/dark contrast",
+    "expectedOutcome": "All verified routes are reachable past 12, keyboard focus rings are clearly visible, and locked/vaulted/retired routes never leak into actionable farms.",
+    "fixture": "farming-multi-goal-fixture",
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ]
+  },
+  {
+    "id": "QA-RELIC-PLANNER-OMNIA",
+    "featureId": "FEAT-RELIC-PLANNER",
+    "routeSlug": "relic-planner",
+    "entryPoint": "#/relic-planner",
+    "panel": "Goal Tracker, Relic Farming & Void Trace Calculator",
+    "state": "Active Requiem I + Axi目標 goals with live Omnia and Requiem fissures",
+    "recordType": "relic_goal",
+    "canonicalRecordId": "relic:requiem-omnia-check",
+    "control": "Relic Era & Omnia Filter",
+    "action": "Filter to Requiem relics and verify Omnia fissures are excluded; switch to Axi and verify Omnia matches; open Void Trace Calculator for 300 traces with/without booster",
+    "expectedOutcome": "Omnia never matches Requiem relics, >9 active fissures can expand, and Void Trace Calculator computes 18 avg traces/run (36 with booster) with labeled inputs.",
+    "fixture": "relic-omnia-requiem-fixture",
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ]
+  },
+  {
+    "id": "QA-BUILD-PLANNER-OPTIMIZE",
+    "featureId": "FEAT-BUILD-PLANNER",
+    "routeSlug": "build-planner",
+    "entryPoint": "#/build-planner",
+    "panel": "ModBuilder Studio & OptimizerWorkerPool",
+    "state": "Torid Incarnon & Kuva Bramma with imported account slotPolarities",
+    "recordType": "weapon_build",
+    "canonicalRecordId": "weapon:torid-incarnon",
+    "control": "Auto Optimize Trigger & Cancel",
+    "action": "Apply imported polarities, run Auto Optimize twice back-to-back verifying warm worker reuse, trigger Cancel mid-solve, and verify non-blocking UI",
+    "expectedOutcome": "Warm worker pool avoids cold re-import churn, Incarnon screening does not freeze main thread, Cancel aborts cleanly, and timeout guard prevents hangs.",
+    "fixture": "build-planner-torid-polarities",
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ]
+  },
+  {
+    "id": "QA-BUILD-SHARE-ROUNDTRIP",
+    "featureId": "FEAT-BUILD-SHARE",
+    "routeSlug": "build-planner",
+    "entryPoint": "#/build-planner",
+    "panel": "Build Share & Import Bar",
+    "state": "Populated 8-slot + Exilus + Arcane + Valence + Incarnon build",
+    "recordType": "shared_build_url",
+    "canonicalRecordId": "build-share:v1-deflate-and-raw",
+    "control": "Copy Share Link Button",
+    "action": "Generate #/build-planner?b=z1... link, navigate to it in a clean session, and test u1. uncompressed and malformed ?b= recovery",
+    "expectedOutcome": "Exact weapon, attack mode, polarities, mod ranks, arcane, valence, and encounter config hydrate cleanly while malformed codes show a non-crashing recovery notice.",
+    "fixture": "shared-build-v1-payload",
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ]
+  },
+  {
+    "id": "QA-PORTAU-KEYBOARD-UNDO",
+    "featureId": "FEAT-PORTAU-SOLVER",
+    "routeSlug": "portau-solver",
+    "entryPoint": "#/portau-solver",
+    "panel": "Portau Hand & Board Solver",
+    "state": "Mid-match Portau position including a playable Joker in hand",
+    "recordType": "portau_position",
+    "canonicalRecordId": "portau:joker-keyboard-play",
+    "control": "Keyboard-Focusable Board Slot Button",
+    "action": "Using keyboard Tab/Enter/Space only (zero pointer events), select a hand card and Joker, play onto a legal board slot, then press Undo",
+    "expectedOutcome": "Every legal card play including Jokers is completable by keyboard alone, Undo restores exact prior board/hand/score state, and text meets >=11px WCAG AA contrast.",
+    "fixture": "portau-seeded-joker-state",
+    "browsers": [
+      "chromium",
+      "webkit",
+      "firefox"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ]
+  },
+  {
+    "id": "QA-KOMI-BOARD-NO-DRAG",
+    "featureId": "FEAT-KOMI-SOLVER",
+    "routeSlug": "komi-solver",
+    "entryPoint": "#/komi-solver",
+    "panel": "Komi 9x9 & 5x5 Board",
+    "state": "Active 9x9 Duviri Komi game at 1440x900 and 390x844",
+    "recordType": "komi_position",
+    "canonicalRecordId": "komi:9x9-corner-trap",
+    "control": "Intersection Play Button",
+    "action": "Place stones via keyboard and tap without dragging, verify single <main> landmark in DOM, trigger Undo, and inspect official wiki link",
+    "expectedOutcome": "Only Shell owns <main>, intersections are operable by keyboard and mobile touch, win-chance status announces cleanly, and wiki link points to wiki.warframe.com/w/Komi.",
+    "fixture": "komi-opening-position",
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ]
+  },
+  {
+    "id": "QA-IMPORTS-ROUNDTRIP",
+    "featureId": "FEAT-IMPORTS",
+    "routeSlug": "imports",
+    "entryPoint": "#/imports",
+    "panel": "Profile Import, AlecaFrame & Progress Pack Backup",
+    "state": "Existing user goals/builds merging a sanitized official profile JSON and round-tripping Progress Pack v2",
+    "recordType": "import_payload",
+    "canonicalRecordId": "imports:progress-pack-v2-roundtrip",
+    "control": "Import Preview Confirm Merge/Replace",
+    "action": "Paste sanitized profile JSON, inspect preview diff, confirm merge, export Progress Pack v2, restore into clean profile, and verify ItemId.$oid/cosmetics non-retention",
+    "expectedOutcome": "Saved ModBuilder builds, goals, Steel Path Missions[].Tier, and observations survive round-trip with automatic pre-import backup and zero retained $oid or cosmetic swatch bloat.",
+    "fixture": "sanitized-account-profile-v2",
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ]
+  },
+  {
+    "id": "QA-SETTINGS-PREFS-RESET",
+    "featureId": "FEAT-SETTINGS",
+    "routeSlug": "settings",
+    "entryPoint": "#/settings",
+    "panel": "Preferences, World Event Visibility & Reset Confirmation",
+    "state": "Authenticated-mock and local-only sessions",
+    "recordType": "user_preference",
+    "canonicalRecordId": "settings:world-events-and-reset",
+    "control": "World Event Visibility Switches",
+    "action": "Tab through Display Timezone select and World Event switches, toggle via Space/Enter and 390x844 touch, and open/cancel Reset to Defaults modal",
+    "expectedOutcome": "Every switch exposes role='switch', aria-checked, visible focus ring, and >=44px hit wrapper; Reset copy clearly states local backup vs cloud overwrite behavior.",
+    "fixture": "default-seeded-profile",
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ]
+  },
+  {
+    "id": "QA-DIAGNOSTICS-AUDIT-SECTIONS",
+    "featureId": "FEAT-DIAGNOSTICS",
+    "routeSlug": "diagnostics",
+    "entryPoint": "#/diagnostics",
+    "panel": "Diagnostics & Catalog Audit Workspace",
+    "state": "Direct navigation to #/diagnostics and Settings Troubleshooting handoff",
+    "recordType": "diagnostic_section",
+    "canonicalRecordId": "diagnostics:acquisition-and-completeness",
+    "control": "Diagnostics Section Navigator",
+    "action": "Open #/diagnostics directly, switch audit sections, filter acquisition findings, and export diagnostic snapshot JSON",
+    "expectedOutcome": "Diagnostics workspace is directly discoverable without an unlabeled <details>, deduplicates defect tables, and reconciles craftable/dispositioned items accurately.",
+    "fixture": "default-seeded-profile",
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ]
+  },
+  {
+    "id": "QA-SEARCH-DETAIL-STACK",
+    "featureId": "FEAT-SEARCH-DETAIL",
+    "routeSlug": "#search-detail",
+    "entryPoint": "#search-detail?kind=item&id=items:/Lotus/Powersuits/DemonFrame/DemonFrame",
+    "panel": "SearchDetailPanel Codex Dossier Modal",
+    "state": "Opened over #/world-state via reward link and via Global Search Palette",
+    "recordType": "codex_dossier",
+    "canonicalRecordId": "items:/Lotus/Powersuits/DemonFrame/DemonFrame",
+    "control": "Breadcrumb Back Button",
+    "action": "Open Uriel dossier, drill into Chassis blueprint and Maphica in Crafting Tree, step Back via breadcrumb and Alt+ArrowLeft, then press Escape",
+    "expectedOutcome": "Nested history stack unwinds step-by-step, blueprint overlays and item art render accurately, and closing restores exact underlying route and trigger focus.",
+    "fixture": "default-seeded-profile",
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ]
+  },
+  {
+    "id": "QA-DEV-TRACKER-VERIFIER",
+    "featureId": "FEAT-DEV-TRACKER",
+    "routeSlug": "diagnostics",
+    "entryPoint": "#/diagnostics",
+    "panel": "Dev-Only Product Tracker Dashboard",
+    "state": "Vite DEV mode vs production dist/ build",
+    "recordType": "tracker_snapshot",
+    "canonicalRecordId": "tracker:schema-v1",
+    "control": "Metric Card Drill-Down Button",
+    "action": "Run verifyProductTracker omission tests, filter Dev Dashboard by milestone/status/route, click P0 Defects metric card to drill into exact IDs, and scan production dist/ bundle",
+    "expectedOutcome": "Verifier fails closed on omitted rows/controls/fields/shards/premature-verified states, Dev Dashboard drills down into every count, and dist/ contains zero tracker bytes.",
+    "fixture": "src/dev/tracker/shards/*.json",
+    "browsers": [
+      "chromium"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ]
+  },
+  {
+    "id": "QA-ADD-NIGHTWAVE-PLANNER",
+    "featureId": "FEAT-ADD-NIGHTWAVE-PLANNER",
+    "routeSlug": "world-state",
+    "entryPoint": "#/world-state",
+    "panel": "Nightwave Standing & Cred Efficiency Planner",
+    "state": "Active Nightwave season with daily, weekly, and elite weekly Acts",
+    "recordType": "nightwave_plan",
+    "canonicalRecordId": "nightwave:weekly-efficiency-plan",
+    "control": "Nightwave Cred Target Input",
+    "action": "Enter desired rank/Cred target and sort active Acts by standing efficiency and mission overlap",
+    "expectedOutcome": "Ranks simultaneously completable Acts without inventing unannounced future Acts.",
+    "fixture": "world-state-full-feeds-fixture",
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ]
+  },
+  {
+    "id": "QA-ADD-SP-CALENDAR",
+    "featureId": "FEAT-ADD-SP-CALENDAR",
+    "routeSlug": "world-state",
+    "entryPoint": "#/world-state",
+    "panel": "Steel Path 8-Week Honors Rotation Calendar",
+    "state": "Active World State steelPath payload with 8-item rotation and expiry",
+    "recordType": "steel_path_rotation",
+    "canonicalRecordId": "steelpath:umbra-forma-blueprint",
+    "control": "8-Week Rotation Reward Filter",
+    "action": "Filter Teshin Honors calendar for Umbra Forma Blueprint and inspect projected UTC arrival window and Steel Essence cost",
+    "expectedOutcome": "Displays exact 8-week schedule derived strictly from steelPath.rotation + currentReward + expiry plus evergreen stock.",
+    "fixture": "src/lib/__tests__/fixtures/world-state-2026-11-11.json",
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ]
+  },
+  {
+    "id": "QA-ADD-SESSION-PLAN",
+    "featureId": "FEAT-ADD-SESSION-PLAN",
+    "routeSlug": "dashboard",
+    "entryPoint": "#/dashboard",
+    "panel": "Time-Budgeted Explainable Session Planner",
+    "state": "Midgame profile with active goals, expiring fissure match, and incomplete daily synthesis/descendia",
+    "recordType": "session_plan",
+    "canonicalRecordId": "session-plan:30m",
+    "control": "Session Duration Selector (15 / 30 / 60m)",
+    "action": "Select 30-minute window, inspect ranked step explanations (why timely, what drops, what blocks), and launch top step",
+    "expectedOutcome": "Produces deterministic explainable recommendations grounded in live expiry windows and accessible player routes.",
+    "fixture": "midgame-goals-worldstate",
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ]
+  }
+]

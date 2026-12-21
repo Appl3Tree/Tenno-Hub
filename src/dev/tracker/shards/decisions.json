@@ -1,0 +1,115 @@
+[
+  {
+    "id": "DEC-WORKTREE-ISOLATION",
+    "title": "Execute Product Overhaul in Isolated Worktree Off Main",
+    "date": "2026-12-20",
+    "status": "accepted",
+    "context": "A pre-existing local checkout contained unrelated in-progress changes while .github/workflows/deploy.yml deploys every push to main directly to GitHub Pages.",
+    "optionsConsidered": [
+      "Work directly in the existing dirty checkout and stash unrelated edits",
+      "Create an isolated git worktree on branch feat/product-overhaul anchored to origin/main f277f0b6a2c2b42d4821ab76ac6c581103292abf and keep intermediate batches off main"
+    ],
+    "chosenOption": "Create an isolated git worktree at /home/u1512563739157004/Repos/Tenno-Hub-overhaul on feat/product-overhaul from f277f0b6a2c2b42d4821ab76ac6c581103292abf and gate main merge on full M0-M4 verification.",
+    "consequences": "Preserves unrelated local work untouched and prevents premature GitHub Pages deployments while enabling reproducible checkpoint commits.",
+    "requiresUserApproval": false,
+    "relatedIds": [
+      "FEAT-DEV-TRACKER",
+      "GATE-INDEPENDENT-REVIEW-AND-ROLLBACK"
+    ]
+  },
+  {
+    "id": "DEC-DEV-DASHBOARD-BUILD-GUARD",
+    "title": "Guard In-App Product Tracker Dashboard Behind Build-Time import.meta.env.DEV",
+    "date": "2026-12-20",
+    "status": "accepted",
+    "context": "Maintainers need an interactive in-app dashboard to search, filter, and drill down into features, defects, API fields, QA cases, performance budgets, and release gates without shipping tracker JSON shards to players.",
+    "optionsConsidered": [
+      "Bundle the tracker shards into the production Settings/Diagnostics page behind a runtime URL query flag",
+      "Wrap tracker imports in a build-time import.meta.env.DEV branch with dynamic import so Rollup dead-code-eliminates all tracker code and shards from dist/"
+    ],
+    "chosenOption": "Use a build-time import.meta.env.DEV guard plus isolated dynamic import, verified by an automated production bundle scan gate.",
+    "consequences": "Zero bytes of tracker JSON or dev dashboard UI enter production bundles while development sessions get live interactive drill-down backed by repository shards.",
+    "requiresUserApproval": false,
+    "relatedIds": [
+      "FEAT-DEV-TRACKER",
+      "GATE-DEV-PROD-EXCLUSION",
+      "QA-DEV-TRACKER-VERIFIER"
+    ]
+  },
+  {
+    "id": "DEC-UNIFIED-CATALOG-THUMB-META",
+    "title": "Resolve GoalCard and Mastery Item Art Through inventoryMetaLoader Without Re-Bloating Startup JSON",
+    "date": "2026-12-20",
+    "status": "accepted",
+    "context": "Runtime projection slimming stripped imageName and wikiaThumbnail out of full-catalog-wfcd-lean.auto.json into public/data/inventory-item-meta.v1.auto.json.gz, leaving GoalCard.tsx:76 and Mastery.tsx:164 reading undefined from FULL_CATALOG.recordsById[id].raw.",
+    "optionsConsidered": [
+      "Copy imageName and wikiaThumbnail back into full-catalog-wfcd-lean.auto.json for all 24,555 catalog records",
+      "Provide a shared image-metadata hook/resolver backed by inventoryMetaLoader, wfcd-mods-catalog, and Arcanes metadata so CatalogThumb resolves item, mod, and arcane art lazily and caches decoded blobs"
+    ],
+    "chosenOption": "Wire CatalogThumb consumers to a shared metadata lookup backed by inventoryMetaLoader, mods catalog, and arcanes catalog without re-inflating the synchronous startup bundle.",
+    "consequences": "Restores real thumbnails across Goals, Mastery, and high-traffic item lists while keeping cold startup bundle size within performance budgets.",
+    "requiresUserApproval": false,
+    "relatedIds": [
+      "FEAT-MEDIA-CATALOG-THUMB",
+      "MEDIA-THUMB-RAW-UNDEFINED",
+      "MEDIA-MISSING-HIGH-TRAFFIC-ART"
+    ]
+  },
+  {
+    "id": "DEC-PERSISTED-STATE-COMPAT",
+    "title": "Preserve Canonical node:mr/* Keys, Legacy Junction IDs, and ProgressPackSchemaV2 Compatibility",
+    "date": "2026-12-20",
+    "status": "accepted",
+    "context": "Players rely on saved localStorage state, cloud snapshots, and exported Progress Pack v2 files containing canonical node IDs and goal/inventory maps.",
+    "optionsConsidered": [
+      "Rename historical node and junction keys during Star Chart and Duviri cleanup",
+      "Preserve canonical persisted IDs, migrate orphaned aliases such as node:duviri/circuit -> node:mr/duviri/the-circuit in migrations.ts, and keep ProgressPackSchemaV2 backward-compatible for rollback"
+    ],
+    "chosenOption": "Preserve all canonical persisted keys and add non-destructive forward-and-rollback-safe migrations for orphaned node keys such as node:duviri/circuit.",
+    "consequences": "Existing saves, drop-source joins, and exported backups survive both upgrade and rehearsed rollback with zero lost completion progress.",
+    "requiresUserApproval": false,
+    "relatedIds": [
+      "FEAT-STAR-CHART",
+      "FEAT-IMPORTS",
+      "SC-DUVIRI-ORPHAN-ID"
+    ]
+  },
+  {
+    "id": "DEC-RESTORE-SYNDICATE-MODAL-DEPTH",
+    "title": "Restore Full SyndicateDetailsModal Capabilities and Explicit Unknown Tau Rank-Gate Blocking",
+    "date": "2026-12-20",
+    "status": "accepted",
+    "context": "A prior UI rewrite orphaned the 1,057-line SyndicateDetailsModal.tsx in favor of a minimal inline modal that dropped 6 sort modes, 4 access filters, rank-up checklists, days-to-max math, and collapsed 76 unverified Helamek/Catulast rank gates to undefined.",
+    "optionsConsidered": [
+      "Delete the orphaned SyndicateDetailsModal.tsx and keep the simplified inline modal",
+      "Re-integrate the full offering filters, sorts, rank-up sacrifice checklists, days-to-max/negative-rank recovery math, and explicit unknown-rank-gate badges into one accessible dialog"
+    ],
+    "chosenOption": "Recover all lost SyndicateDetailsModal capabilities into a single accessible Syndicate dialog while keeping unverified Tau vendor rank gates explicitly labeled and blocked from automatic purchase recommendations.",
+    "consequences": "Recovers documented player functionality from README.md and prevents unverified Tau offerings from appearing ungated.",
+    "requiresUserApproval": false,
+    "relatedIds": [
+      "FEAT-SYNDICATES",
+      "SYN-MODAL-REGRESSION",
+      "SYN-TAU-SPOILER-LEAK"
+    ]
+  },
+  {
+    "id": "DEC-DESCENDIA-DEDICATED-WORKFLOW",
+    "title": "Promote The Descendia From Nested Pulse-Rail Drawer to Full Typed 21-Infernum Workflow",
+    "date": "2026-12-20",
+    "status": "accepted",
+    "context": "WorldState.tsx buried Descendia inside two collapsed <details> drawers in the 380px rail, sliced modifiers to 3 at 9px text, rendered raw WFCD tokens (D T_ R A C E, Co H *, Wisp/Harrow/Devil), and omitted checkpoint, reward, and Normal/Steel Path tracking.",
+    "optionsConsidered": [
+      "Only remove .slice(0, 3) inside the existing Pulse Rail <details> list",
+      "Introduce a pure typed Descendia domain model + curated Penance/VIP dictionary and surface an expandable 21-Infernum workflow across World State, Dashboard, and Reset Tracker without fabricating missing weekly floors"
+    ],
+    "chosenOption": "Build a pure typed Descendia normalizer with curated Update 41 Penance/Blessing/VIP mappings and a first-class 21-Infernum UI supporting full modifier inspection, checkpoints 7/14/21, reward links, and Normal/Steel Path progress.",
+    "consequences": "Eliminates modifier truncation and cryptic internal tokens while keeping missing or partial upstream floor records visibly flagged rather than backfilled.",
+    "requiresUserApproval": false,
+    "relatedIds": [
+      "FEAT-WS-DESCENDIA",
+      "WS-DESC-DETAIL",
+      "WS-DESC-DETAIL-10TH-INFERNUM-4MOD"
+    ]
+  }
+]

@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { PageKey } from "../../domain/models/userState";
 import { useTrackerStore } from "../../store/store";
+import { hasOpenAccessibleDialogs, useAccessibleDialog } from "../../ui/hooks/useAccessibleDialog";
 import { SpoilerBadge } from "./SpoilerVeil";
 import {
     HANDBOOK_ARTICLES,
@@ -35,19 +36,77 @@ function HighlightSnippet({ text, query }: { text: string; query: string }) {
     );
 }
 
+const HANDBOOK_READING_POS_KEY = "tenno_handbook_reading_pos_v1";
+const DEFAULT_VISIBLE_SEARCH_RESULTS = 24;
+
 const SEARCH_KIND_LABEL: Record<HandbookSearchResult["kind"], string> = {
     article: "Guide",
     myth: "Myth",
     faq: "FAQ",
 };
 
+interface HandbookReadingPosition {
+    articleId: string;
+    scrollTop: number;
+}
+
+function readSavedReadingPosition(): HandbookReadingPosition | null {
+    try {
+        if (typeof sessionStorage === "undefined") return null;
+        const raw = sessionStorage.getItem(HANDBOOK_READING_POS_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw) as Partial<HandbookReadingPosition> | null;
+        if (
+            !parsed ||
+            typeof parsed.articleId !== "string" ||
+            parsed.articleId.length === 0 ||
+            typeof parsed.scrollTop !== "number" ||
+            !Number.isFinite(parsed.scrollTop) ||
+            parsed.scrollTop < 0
+        ) {
+            return null;
+        }
+        return { articleId: parsed.articleId, scrollTop: parsed.scrollTop };
+    } catch {
+        return null;
+    }
+}
+
+function writeSavedReadingPosition(articleId: string, scrollTop: number): void {
+    try {
+        if (typeof sessionStorage === "undefined") return;
+        const safeScrollTop = Number.isFinite(scrollTop) && scrollTop > 0 ? Math.round(scrollTop) : 0;
+        sessionStorage.setItem(
+            HANDBOOK_READING_POS_KEY,
+            JSON.stringify({ articleId, scrollTop: safeScrollTop }),
+        );
+    } catch {
+        return;
+    }
+}
+
 export default function HandbookDocsShell({ initialArticleId = "quick-start-faq" }: { initialArticleId?: string }) {
     const setActivePage = useTrackerStore((s) => s.setActivePage);
-    const [activeArticleId, setActiveArticleId] = useState<string>(() => getHandbookArticleById(initialArticleId).id);
+    const [initialPosition] = useState<{ articleId: string; scrollTop: number | null }>(() => {
+        const saved = readSavedReadingPosition();
+        if (saved && (initialArticleId === "quick-start-faq" || saved.articleId === initialArticleId)) {
+            return { articleId: getHandbookArticleById(saved.articleId).id, scrollTop: saved.scrollTop };
+        }
+        return { articleId: getHandbookArticleById(initialArticleId).id, scrollTop: null };
+    });
+    const [activeArticleId, setActiveArticleId] = useState<string>(initialPosition.articleId);
     const [searchQuery, setSearchQuery] = useState("");
+    const [showAllSearchResults, setShowAllSearchResults] = useState(false);
     const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
     const [pendingAnchorId, setPendingAnchorId] = useState<string | null>(null);
     const centerScrollRef = useRef<HTMLDivElement | null>(null);
+    const mobileDrawerRef = useRef<HTMLDivElement | null>(null);
+    const mobileDrawerCloseRef = useRef<HTMLButtonElement | null>(null);
+    const pendingRestoreScrollRef = useRef<number | null>(initialPosition.scrollTop);
+    const lastScrollTopRef = useRef<number>(initialPosition.scrollTop ?? 0);
+    const activeArticleIdRef = useRef<string>(activeArticleId);
+    const mobileDrawerId = useId();
+    const mobileDrawerTitleId = useId();
 
     const activeArticle = useMemo(() => getHandbookArticleById(activeArticleId), [activeArticleId]);
     const activeIndex = useMemo(
@@ -58,13 +117,37 @@ export default function HandbookDocsShell({ initialArticleId = "quick-start-faq"
     const nextArticle = activeIndex >= 0 && activeIndex < HANDBOOK_ARTICLES.length - 1 ? HANDBOOK_ARTICLES[activeIndex + 1] : null;
 
     const searchResults = useMemo(() => searchHandbook(searchQuery), [searchQuery]);
+    const visibleSearchResults = showAllSearchResults
+        ? searchResults
+        : searchResults.slice(0, DEFAULT_VISIBLE_SEARCH_RESULTS);
     const isSearching = searchQuery.trim().length >= 2;
 
     useEffect(() => {
+        activeArticleIdRef.current = activeArticle.id;
+    }, [activeArticle.id]);
+
+    useEffect(() => {
+        const scrollEl = centerScrollRef.current;
         if (!pendingAnchorId) {
-            if (centerScrollRef.current) centerScrollRef.current.scrollTop = 0;
+            const restoreTop = pendingRestoreScrollRef.current;
+            if (restoreTop !== null) {
+                pendingRestoreScrollRef.current = null;
+                lastScrollTopRef.current = restoreTop;
+                if (scrollEl) {
+                    scrollEl.scrollTop = restoreTop;
+                    const raf = window.requestAnimationFrame(() => {
+                        if (centerScrollRef.current) centerScrollRef.current.scrollTop = restoreTop;
+                    });
+                    return () => window.cancelAnimationFrame(raf);
+                }
+                return;
+            }
+            if (scrollEl) scrollEl.scrollTop = 0;
+            lastScrollTopRef.current = 0;
+            writeSavedReadingPosition(activeArticle.id, 0);
             return;
         }
+        pendingRestoreScrollRef.current = null;
         const target = typeof document !== "undefined" ? document.getElementById(pendingAnchorId) : null;
         if (target) {
             if (target instanceof HTMLDetailsElement) {
@@ -74,46 +157,79 @@ export default function HandbookDocsShell({ initialArticleId = "quick-start-faq"
         }
     }, [activeArticle.id, pendingAnchorId]);
 
-    function handleBackToApp() {
+    useEffect(() => {
+        return () => {
+            writeSavedReadingPosition(activeArticleIdRef.current, lastScrollTopRef.current);
+        };
+    }, []);
+
+    const handleBackToApp = useCallback(() => {
+        const currentTop = centerScrollRef.current ? centerScrollRef.current.scrollTop : lastScrollTopRef.current;
+        lastScrollTopRef.current = currentTop;
+        writeSavedReadingPosition(activeArticle.id, currentTop);
         setActivePage(getHandbookReturnPage("dashboard"));
-    }
+    }, [activeArticle.id, setActivePage]);
+
+    const handleCloseMobileDrawer = useCallback(() => {
+        setMobileDrawerOpen(false);
+    }, []);
+
+    useAccessibleDialog({
+        isOpen: mobileDrawerOpen,
+        onClose: handleCloseMobileDrawer,
+        dialogRef: mobileDrawerRef,
+        initialFocusRef: mobileDrawerCloseRef,
+    });
 
     useEffect(() => {
+        if (mobileDrawerOpen) return;
         function onKeyDown(e: KeyboardEvent) {
-            if (e.key !== "Escape" || e.defaultPrevented) return;
+            if (e.defaultPrevented) return;
+            if (hasOpenAccessibleDialogs() || document.querySelector('[role="dialog"], #world-events-popover, #profile-popover')) {
+                return;
+            }
+            if (e.key === "Escape" && searchQuery) {
+                e.preventDefault();
+                setSearchQuery("");
+                setShowAllSearchResults(false);
+                return;
+            }
             const target = e.target as HTMLElement | null;
             if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable)) {
                 return;
             }
-            if (document.querySelector('[role="dialog"], #world-events-popover, #profile-popover')) {
-                return;
+            if (e.altKey && e.key === "ArrowLeft") {
+                e.preventDefault();
+                handleBackToApp();
             }
-            if (mobileDrawerOpen) {
-                setMobileDrawerOpen(false);
-                return;
-            }
-            setActivePage(getHandbookReturnPage("dashboard"));
         }
         window.addEventListener("keydown", onKeyDown);
         return () => window.removeEventListener("keydown", onKeyDown);
-    }, [mobileDrawerOpen, setActivePage]);
+    }, [handleBackToApp, mobileDrawerOpen, searchQuery]);
 
-    function handleSelectArticle(articleId: string, anchorId?: string) {
+    const handleSelectArticle = useCallback((articleId: string, anchorId?: string) => {
+        writeSavedReadingPosition(articleId, 0);
         setActiveArticleId(articleId);
         setPendingAnchorId(anchorId ?? null);
         setMobileDrawerOpen(false);
-    }
+    }, []);
 
     function handleSelectSearchResult(result: HandbookSearchResult) {
+        lastScrollTopRef.current = 0;
+        writeSavedReadingPosition(result.articleId, 0);
         setActiveArticleId(result.articleId);
         setPendingAnchorId(result.anchorId ?? null);
         setSearchQuery("");
+        setShowAllSearchResults(false);
         setMobileDrawerOpen(false);
     }
 
-    function handleNavigatePage(page: PageKey) {
+    const handleNavigatePage = useCallback((page: PageKey) => {
+        const scrollEl = typeof document !== "undefined" ? document.getElementById("handbook-center-scroll") : null;
+        const currentTop = scrollEl ? scrollEl.scrollTop : (readSavedReadingPosition()?.scrollTop ?? 0);
+        writeSavedReadingPosition(activeArticle.id, currentTop);
         setActivePage(page);
-    }
+    }, [activeArticle.id, setActivePage]);
 
     function scrollToHeading(headingId: string) {
         const el = typeof document !== "undefined" ? document.getElementById(headingId) : null;
@@ -128,33 +244,41 @@ export default function HandbookDocsShell({ initialArticleId = "quick-start-faq"
                 <button
                     type="button"
                     onClick={handleBackToApp}
-                    className="inline-flex w-full items-center justify-between gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-xs font-semibold text-[color:var(--wf-text-strong)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)]"
+                    className="inline-flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-xs font-semibold text-[color:var(--wf-text-strong)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                 >
                     <span>← Back to App</span>
-                    <span className="font-mono text-[10px] text-[color:var(--wf-text-dim)]">ESC / Book</span>
+                    <span className="font-mono text-[11px] text-[color:var(--wf-text-dim)]">Alt+←</span>
                 </button>
 
                 <div className="relative">
                     <input
                         type="search"
                         value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
+                        onChange={(e) => {
+                            setSearchQuery(e.target.value);
+                            setShowAllSearchResults(false);
+                        }}
                         onKeyDown={(e) => {
                             if (e.key === "Escape" && searchQuery) {
+                                e.preventDefault();
                                 e.stopPropagation();
                                 setSearchQuery("");
+                                setShowAllSearchResults(false);
                             }
                         }}
                         placeholder="Search guides, myths, FAQs…"
                         aria-label="Search Tenno's Handbook"
-                        className="w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] py-2 pr-8 pl-3 text-xs text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)]"
+                        className="min-h-11 w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] py-2 pr-11 pl-3 text-xs text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                     />
                     {searchQuery && (
                         <button
                             type="button"
-                            onClick={() => setSearchQuery("")}
+                            onClick={() => {
+                                setSearchQuery("");
+                                setShowAllSearchResults(false);
+                            }}
                             aria-label="Clear handbook search"
-                            className="absolute top-1/2 right-2 -translate-y-1/2 rounded px-1 text-xs text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text-strong)]"
+                            className="absolute top-1/2 right-1 inline-flex min-h-11 min-w-11 -translate-y-1/2 items-center justify-center rounded-lg text-xs text-[color:var(--wf-text-dim)] hover:text-[color:var(--wf-text-strong)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                         >
                             ✕
                         </button>
@@ -174,15 +298,15 @@ export default function HandbookDocsShell({ initialArticleId = "quick-start-faq"
                             </p>
                         ) : (
                             <div className="space-y-1.5">
-                                {searchResults.slice(0, 24).map((result) => (
+                                {visibleSearchResults.map((result) => (
                                     <button
                                         key={result.id}
                                         type="button"
                                         onClick={() => handleSelectSearchResult(result)}
-                                        className="w-full rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-2.5 text-left transition-colors hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)]"
+                                        className="min-h-11 w-full rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-2.5 text-left transition-colors hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                                     >
                                         <div className="flex flex-wrap items-center justify-between gap-1.5">
-                                            <span className="rounded bg-[color:var(--wf-accent-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[color:var(--wf-accent-text)]">
+                                            <span className="rounded bg-[color:var(--wf-accent-soft)] px-1.5 py-0.5 text-[11px] font-semibold text-[color:var(--wf-accent-text)]">
                                                 {SEARCH_KIND_LABEL[result.kind]} · {result.categoryLabel}
                                             </span>
                                             {result.spoilerMilestone && <SpoilerBadge milestone={result.spoilerMilestone} compact />}
@@ -195,6 +319,18 @@ export default function HandbookDocsShell({ initialArticleId = "quick-start-faq"
                                         </div>
                                     </button>
                                 ))}
+                                {searchResults.length > DEFAULT_VISIBLE_SEARCH_RESULTS && (
+                                    <button
+                                        type="button"
+                                        aria-expanded={showAllSearchResults}
+                                        onClick={() => setShowAllSearchResults((prev) => !prev)}
+                                        className="min-h-11 w-full rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-xs font-semibold text-[color:var(--wf-text-strong)] transition-colors hover:bg-[color:var(--wf-hover)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                    >
+                                        {showAllSearchResults
+                                            ? "Show fewer matches"
+                                            : `Show all ${searchResults.length} matches`}
+                                    </button>
+                                )}
                             </div>
                         )}
                     </div>
@@ -208,7 +344,7 @@ export default function HandbookDocsShell({ initialArticleId = "quick-start-faq"
                                         <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">
                                             {track.label}
                                         </span>
-                                        <span className="font-mono text-[10px] text-[color:var(--wf-text-dim)]">
+                                        <span className="font-mono text-[11px] text-[color:var(--wf-text-dim)]">
                                             {trackArticles.length}
                                         </span>
                                     </div>
@@ -222,7 +358,7 @@ export default function HandbookDocsShell({ initialArticleId = "quick-start-faq"
                                                     onClick={() => handleSelectArticle(article.id)}
                                                     aria-current={active ? "page" : undefined}
                                                     className={[
-                                                        "flex w-full items-center justify-between gap-2 rounded-xl border px-2.5 py-2 text-left text-xs transition-colors",
+                                                        "flex min-h-11 w-full items-center justify-between gap-2 rounded-xl border px-2.5 py-2 text-left text-xs transition-colors focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
                                                         active
                                                             ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] font-semibold text-[color:var(--wf-selection-text)]"
                                                             : "border-transparent text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-surface-soft)] hover:text-[color:var(--wf-text-strong)]",
@@ -247,12 +383,13 @@ export default function HandbookDocsShell({ initialArticleId = "quick-start-faq"
 
     return (
         <div className="flex h-full min-h-0 flex-col bg-[color:var(--wf-bg-app)] text-[color:var(--wf-text)]">
-            {/* Mobile Docs Header */}
             <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-bg-navigation)] px-3 py-2 lg:hidden">
                 <button
                     type="button"
                     onClick={() => setMobileDrawerOpen(true)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1.5 text-xs font-semibold text-[color:var(--wf-text-strong)]"
+                    aria-expanded={mobileDrawerOpen}
+                    aria-controls={mobileDrawerId}
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-xs font-semibold text-[color:var(--wf-text-strong)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                     aria-label="Open Handbook chapters"
                 >
                     <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -266,14 +403,13 @@ export default function HandbookDocsShell({ initialArticleId = "quick-start-faq"
                 <button
                     type="button"
                     onClick={handleBackToApp}
-                    className="shrink-0 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1.5 text-xs font-semibold text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]"
+                    className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-xs font-semibold text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                 >
                     ← App
                 </button>
             </div>
 
             <div className="relative flex min-h-0 flex-1 overflow-hidden">
-                {/* Mobile Slide-over Drawer (mounted only while open so desktop search stays unique) */}
                 {mobileDrawerOpen && (
                     <>
                         <div
@@ -281,29 +417,37 @@ export default function HandbookDocsShell({ initialArticleId = "quick-start-faq"
                             aria-hidden="true"
                             onClick={() => setMobileDrawerOpen(false)}
                         />
-                        <aside
-                            aria-label="Handbook chapter drawer"
-                            className="wf-rail fixed inset-y-0 left-0 z-50 w-[280px] border-r lg:hidden"
+                        <div
+                            id={mobileDrawerId}
+                            ref={mobileDrawerRef}
+                            role="dialog"
+                            aria-modal="true"
+                            aria-labelledby={mobileDrawerTitleId}
+                            tabIndex={-1}
+                            className="wf-rail fixed inset-y-0 left-0 z-50 flex w-[280px] max-w-[85vw] flex-col border-r lg:hidden"
                         >
-                            <div className="flex h-11 items-center justify-between border-b border-[color:var(--wf-border-subtle)] px-3.5">
-                                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-strong)]">
+                            <div className="flex min-h-12 shrink-0 items-center justify-between border-b border-[color:var(--wf-border-subtle)] px-3.5">
+                                <span
+                                    id={mobileDrawerTitleId}
+                                    className="text-xs font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-strong)]"
+                                >
                                     Tenno&apos;s Handbook
                                 </span>
                                 <button
+                                    ref={mobileDrawerCloseRef}
                                     type="button"
                                     onClick={() => setMobileDrawerOpen(false)}
                                     aria-label="Close Handbook chapters"
-                                    className="rounded-lg p-1 text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]"
+                                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                                 >
                                     ✕
                                 </button>
                             </div>
-                            <div className="h-[calc(100%-2.75rem)]">{sidebarContent}</div>
-                        </aside>
+                            <div className="min-h-0 flex-1">{sidebarContent}</div>
+                        </div>
                     </>
                 )}
 
-                {/* Desktop Left Column (272px independent scroll) */}
                 <aside
                     aria-label="Handbook chapters and search"
                     className="wf-rail hidden w-[272px] shrink-0 border-r lg:flex lg:flex-col"
@@ -311,8 +455,16 @@ export default function HandbookDocsShell({ initialArticleId = "quick-start-faq"
                     {sidebarContent}
                 </aside>
 
-                {/* Center Editorial Reading Column (independent scroll) */}
-                <div ref={centerScrollRef} className="min-w-0 flex-1 overflow-y-auto">
+                <div
+                    id="handbook-center-scroll"
+                    ref={centerScrollRef}
+                    onScroll={(event) => {
+                        const nextTop = event.currentTarget.scrollTop;
+                        lastScrollTopRef.current = nextTop;
+                        writeSavedReadingPosition(activeArticle.id, nextTop);
+                    }}
+                    className="min-w-0 flex-1 overflow-y-auto"
+                >
                     <article className="mx-auto w-full max-w-3xl px-5 py-6 sm:px-8 sm:py-8">
                         <header className="border-b border-[color:var(--wf-border-subtle)] pb-6">
                             <div className="flex flex-wrap items-center gap-2">
@@ -345,7 +497,7 @@ export default function HandbookDocsShell({ initialArticleId = "quick-start-faq"
                                             key={`${activeArticle.id}-${link.page}`}
                                             type="button"
                                             onClick={() => handleNavigatePage(link.page)}
-                                            className="inline-flex items-center gap-1.5 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 py-1.5 text-xs font-semibold text-[color:var(--wf-accent-text)] transition-colors hover:bg-[color:var(--wf-selection)] hover:text-[color:var(--wf-selection-text)]"
+                                            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 py-1.5 text-xs font-semibold text-[color:var(--wf-accent-text)] transition-colors hover:bg-[color:var(--wf-selection)] hover:text-[color:var(--wf-selection-text)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                                         >
                                             {link.label}
                                         </button>
@@ -366,9 +518,9 @@ export default function HandbookDocsShell({ initialArticleId = "quick-start-faq"
                                 <button
                                     type="button"
                                     onClick={() => handleSelectArticle(prevArticle.id)}
-                                    className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3.5 py-2 text-left transition-colors hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)]"
+                                    className="min-h-11 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3.5 py-2 text-left transition-colors hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                                 >
-                                    <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">
+                                    <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">
                                         ← Previous
                                     </div>
                                     <div className="mt-0.5 text-xs font-semibold text-[color:var(--wf-text-strong)]">
@@ -383,9 +535,9 @@ export default function HandbookDocsShell({ initialArticleId = "quick-start-faq"
                                 <button
                                     type="button"
                                     onClick={() => handleSelectArticle(nextArticle.id)}
-                                    className="ml-auto rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3.5 py-2 text-right transition-colors hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)]"
+                                    className="ml-auto min-h-11 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3.5 py-2 text-right transition-colors hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                                 >
-                                    <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">
+                                    <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">
                                         Next →
                                     </div>
                                     <div className="mt-0.5 text-xs font-semibold text-[color:var(--wf-text-strong)]">

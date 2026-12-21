@@ -1,0 +1,391 @@
+{
+  "timestamp": "2026-08-26T12:00:00.000Z",
+  "buildLabel": "2026.08.24.10.00/wfcd-descendia-2512983008",
+  "descendia": {
+    "id": "descendia-seed-2512983008",
+    "activation": "2026-08-24T00:00:00.000Z",
+    "expiry": "2026-08-31T00:00:00.000Z",
+    "seed": 2512983008,
+    "challenges": [
+      {
+        "index": 1,
+        "type": "D T_ E X T E R M I N A T E",
+        "typeKey": "DT_EXTERMINATE",
+        "challenge": "Jade Guardian",
+        "challengeKey": "JadeGuardian",
+        "level": "Arena Peach.level",
+        "levelUniqueName": "/Lotus/Levels/DevilTower/ArenaPeach.level",
+        "specs": [
+          {
+            "name": "Co H Grineer Sealab Exterminate",
+            "uniqueName": "/Lotus/Types/Game/EnemySpecs/Tau/CoHGrineerSealabExterminate"
+          }
+        ],
+        "auras": [
+          {
+            "name": "Jade Guardian Enhancement Aura",
+            "uniqueName": "/Lotus/Types/Scripts/Tau/CoH/Complications/JadeGuardianEnhancementAura"
+          }
+        ]
+      },
+      {
+        "index": 2,
+        "type": "D T_ A L C H E M Y",
+        "typeKey": "DT_ALCHEMY",
+        "challenge": "Unseen Foes",
+        "challengeKey": "UnseenFoes",
+        "level": "Arena Eggplant.level",
+        "levelUniqueName": "/Lotus/Levels/DevilTower/ArenaEggplant.level",
+        "specs": [
+          {
+            "name": "Co H Grineer Zariman Exterminate",
+            "uniqueName": "/Lotus/Types/Game/EnemySpecs/Tau/CoHGrineerZarimanExterminate"
+          }
+        ],
+        "auras": [
+          {
+            "name": "Co H Unseen Foes Aura",
+            "uniqueName": "/Lotus/Types/Scripts/Tau/CoH/Complications/CoHUnseenFoesAura"
+          }
+        ]
+      },
+      {
+        "index": 3,
+        "type": "D T_ D E F E N S E",
+        "typeKey": "DT_DEFENSE",
+        "challenge": "Security Spin",
+        "challengeKey": "SecuritySpin",
+        "level": "Arena Mango.level",
+        "levelUniqueName": "/Lotus/Levels/DevilTower/ArenaMango.level",
+        "specs": [
+          {
+            "name": "Co H Grineer Nightwatch Exterminate",
+            "uniqueName": "/Lotus/Types/Game/EnemySpecs/Tau/CoHGrineerNightwatchExterminate"
+          }
+        ],
+        "auras": [
+          {
+            "name": "Co H Security Spin Aura",
+            "uniqueName": "/Lotus/Types/Scripts/Tau/CoH/Complications/CoHSecuritySpinAura"
+          }
+        ]
+      },
+      {
+        "index": 4,
+        "type": "D T_ S A B O T A G E_ H I V E",
+        "typeKey": "DT_SABOTAGE_HIVE",
+        "challenge": "Shocking Leech",
+        "challengeKey": "ShockingLeech",
+        "level": "Arena Peach.level",
+        "levelUniqueName": "/Lotus/Levels/DevilTower/ArenaPeach.level",
+        "specs": [
+          {
+            "name": "Corpus Grineer Mix",
+            "uniqueName": "/Lotus/Types/Game/EnemySpecs/CorpusGrineerMix"
+          }
+        ],
+        "auras": [
+          {
+            "name": "Shocking Leech Enhancement Aura",
+            "uniqueName": "/Lotus/Types/Scripts/Tau/CoH/Complications/ShockingLeechEnhancementAura"
+          }
+        ]
+      },
+      {
+        "index": 5,
+        "type": "D T_ P R E S U R E_ G A U G E",
+        "typeKey": "DT_PRESURE_GAUGE",
+        "challenge": "Freeze In Shoot",
+        "challengeKey": "FreezeInShoot",
+        "level": "Arena Coconut.level",
+        "levelUniqueName": "/Lotus/Levels/DevilTower/ArenaCoconut.level",
+        "specs": [
+          {
+            "name": "Duviri M I T W Survival Spec A",
+            "uniqueName": "/Lotus/Types/Game/EnemySpecs/Duviri/Arena/DuviriMITWSurvivalSpecA"
+          }
+        ],
+        "auras": [
+          {
+            "name": "Freeze N Shoot Enhancement Aura",
+            "uniqueName": "/Lotus/Types/Scripts/Tau/CoH/Complications/FreezeNShootEnhancementAura"
+          }
+        ]
+      },
+      {
+        "index": 6,
+        "type": "D T_ C O L L E C T I O N",
+        "typeKey": "DT_COLLECTION",
+        "challenge": "N C_ Narmer Phobia",
+        "challengeKey": "NC_NarmerPhobia",
+        "level": "Arena Waffle.level",
+        "levelUniqueName": "/Lotus/Levels/DevilTower/ArenaWaffle.level",
+        "specs": [],
+        "auras": [
+          {
+            "name": "Co H Narmer Phobia Aura",
+            "uniqueName": "/Lotus/Types/Scripts/Tau/CoH/Complications/CoHNarmerPhobiaAura"
+          }
+        ]
+      },
+      {
+        "index": 7,
+        "type": "D T_ P R O T O F R A M E",
+        "typeKey": "DT_PROTOFRAME",
+        "challenge": "Wisp",
+        "challengeKey": "Wisp",
+        "level": "Protoframe Room Wisp.level",
+        "levelUniqueName": "/Lotus/Levels/DevilTower/ProtoframeRoomWisp.level",
+        "specs": [],
+        "auras": []
+      },
+      {
+        "index": 8,
+        "type": "D T_ N E T R A C E L L S",
+        "typeKey": "DT_NETRACELLS",
+        "challenge": "Rockets Only",
+        "challengeKey": "RocketsOnly",
+        "level": "Arena Mango.level",
+        "levelUniqueName": "/Lotus/Levels/DevilTower/ArenaMango.level",
+        "specs": [
+          {
+            "name": "Co H Forest Grineer Fairy",
+            "uniqueName": "/Lotus/Types/Game/EnemySpecs/Tau/CoHForestGrineerFairy"
+          }
+        ],
+        "auras": [
+          {
+            "name": "Rocket Spawn Aura",
+            "uniqueName": "/Lotus/Types/Scripts/Tau/CoH/Complications/RocketSpawnAura"
+          },
+          {
+            "name": "Rockets Only Aura",
+            "uniqueName": "/Lotus/Types/Scripts/Tau/CoH/Complications/RocketsOnlyAura"
+          }
+        ]
+      },
+      {
+        "index": 9,
+        "type": "D T_ M I M I C S",
+        "typeKey": "DT_MIMICS",
+        "challenge": "Basic Mimics",
+        "challengeKey": "BasicMimics",
+        "level": "Arena Mango.level",
+        "levelUniqueName": "/Lotus/Levels/DevilTower/ArenaMango.level",
+        "specs": [],
+        "auras": []
+      },
+      {
+        "index": 10,
+        "type": "D T_ S A B O T A G E_ D E F E N S E",
+        "typeKey": "DT_SABOTAGE_DEFENSE",
+        "challenge": "Mine Field",
+        "challengeKey": "MineField",
+        "level": "Arena Cherry.level",
+        "levelUniqueName": "/Lotus/Levels/DevilTower/ArenaCherry.level",
+        "specs": [
+          {
+            "name": "Vania Exterminate Techrot Spec",
+            "uniqueName": "/Lotus/Types/Game/EnemySpecs/VaniaExterminateTechrotSpec"
+          }
+        ],
+        "auras": [
+          {
+            "name": "Co H Mine Field Aura",
+            "uniqueName": "/Lotus/Types/Scripts/Tau/CoH/Complications/CoHMineFieldAura"
+          }
+        ]
+      },
+      {
+        "index": 11,
+        "type": "D T_ S H R I N E_ D E F E N S E",
+        "typeKey": "DT_SHRINE_DEFENSE",
+        "challenge": "Glass Maker",
+        "challengeKey": "GlassMaker",
+        "level": "Arena Melon.level",
+        "levelUniqueName": "/Lotus/Levels/DevilTower/ArenaMelon.level",
+        "specs": [
+          {
+            "name": "Corpus Exterminate Robots",
+            "uniqueName": "/Lotus/Types/Game/EnemySpecs/CorpusExterminateRobots"
+          }
+        ],
+        "auras": [
+          {
+            "name": "Glass Maker Aura",
+            "uniqueName": "/Lotus/Types/Scripts/Tau/CoH/Complications/GlassMakerAura"
+          }
+        ]
+      },
+      {
+        "index": 12,
+        "type": "D T_ E X C A V A T I O N",
+        "typeKey": "DT_EXCAVATION",
+        "challenge": "Toxic Fire",
+        "challengeKey": "ToxicFire",
+        "level": "Arena Waffle.level",
+        "levelUniqueName": "/Lotus/Levels/DevilTower/ArenaWaffle.level",
+        "specs": [
+          {
+            "name": "Corpus Grineer Invasion Hard",
+            "uniqueName": "/Lotus/Types/Game/EnemySpecs/CorpusGrineerInvasionHard"
+          }
+        ],
+        "auras": [
+          {
+            "name": "Toxic Fire Enhancement Aura",
+            "uniqueName": "/Lotus/Types/Scripts/Tau/CoH/Complications/ToxicFireEnhancementAura"
+          }
+        ]
+      },
+      {
+        "index": 13,
+        "type": "D T_ E X T E R M I N A T E",
+        "typeKey": "DT_EXTERMINATE",
+        "challenge": "Necro Mech Weakpoints",
+        "challengeKey": "NecroMechWeakpoints",
+        "level": "Arena Grape.level",
+        "levelUniqueName": "/Lotus/Levels/DevilTower/ArenaGrape.level",
+        "specs": [
+          {
+            "name": "Co H Necro Mech Spec",
+            "uniqueName": "/Lotus/Types/Game/EnemySpecs/Tau/CoHNecroMechSpec"
+          }
+        ],
+        "auras": [
+          {
+            "name": "Generic Fortified Foes Weakpoint Aura",
+            "uniqueName": "/Lotus/Types/Gameplay/EntratiLab/LabConquest/GenericFortifiedFoesWeakpointAura"
+          }
+        ]
+      },
+      {
+        "index": 14,
+        "type": "D T_ P R O T O F R A M E",
+        "typeKey": "DT_PROTOFRAME",
+        "challenge": "Harrow",
+        "challengeKey": "Harrow",
+        "level": "Protoframe Room Harrow.level",
+        "levelUniqueName": "/Lotus/Levels/DevilTower/ProtoframeRoomHarrow.level",
+        "specs": [],
+        "auras": []
+      },
+      {
+        "index": 15,
+        "type": "D T_ B O S S",
+        "typeKey": "DT_BOSS",
+        "challenge": "John Prodman",
+        "challengeKey": "JohnProdman",
+        "level": "Arena Waffle.level",
+        "levelUniqueName": "/Lotus/Levels/DevilTower/ArenaWaffle.level",
+        "specs": [
+          {
+            "name": "Corpus Venus Research Facility",
+            "uniqueName": "/Lotus/Types/Game/EnemySpecs/CorpusVenusResearchFacility"
+          }
+        ],
+        "auras": []
+      },
+      {
+        "index": 16,
+        "type": "D T_ C O L L E C T I O N",
+        "typeKey": "DT_COLLECTION",
+        "challenge": "N C_ Security Spin",
+        "challengeKey": "NC_SecuritySpin",
+        "level": "Arena Eggplant.level",
+        "levelUniqueName": "/Lotus/Levels/DevilTower/ArenaEggplant.level",
+        "specs": [],
+        "auras": [
+          {
+            "name": "Co H Security Spin Aura",
+            "uniqueName": "/Lotus/Types/Scripts/Tau/CoH/Complications/CoHSecuritySpinAura"
+          }
+        ]
+      },
+      {
+        "index": 17,
+        "type": "D T_ L O O T_ C R E A T U R E S",
+        "typeKey": "DT_LOOT_CREATURES",
+        "challenge": "Basic Loot Creatures",
+        "challengeKey": "BasicLootCreatures",
+        "level": "Arena Eggplant.level",
+        "levelUniqueName": "/Lotus/Levels/DevilTower/ArenaEggplant.level",
+        "specs": [],
+        "auras": []
+      },
+      {
+        "index": 18,
+        "type": "D T_ A L C H E M Y",
+        "typeKey": "DT_ALCHEMY",
+        "challenge": "Manics",
+        "challengeKey": "Manics",
+        "level": "Arena Melon.level",
+        "levelUniqueName": "/Lotus/Levels/DevilTower/ArenaMelon.level",
+        "specs": [
+          {
+            "name": "Co H Manic Spec",
+            "uniqueName": "/Lotus/Types/Game/EnemySpecs/Tau/CoHManicSpec"
+          }
+        ],
+        "auras": []
+      },
+      {
+        "index": 19,
+        "type": "D T_ N E T R A C E L L S",
+        "typeKey": "DT_NETRACELLS",
+        "challenge": "Grenades Only",
+        "challengeKey": "GrenadesOnly",
+        "level": "Arena Coconut.level",
+        "levelUniqueName": "/Lotus/Levels/DevilTower/ArenaCoconut.level",
+        "specs": [
+          {
+            "name": "Orokin Exterminate B",
+            "uniqueName": "/Lotus/Types/Game/EnemySpecs/OrokinExterminateB"
+          }
+        ],
+        "auras": [
+          {
+            "name": "Grenade Spawn Aura",
+            "uniqueName": "/Lotus/Types/Scripts/Tau/CoH/Complications/GrenadeSpawnAura"
+          },
+          {
+            "name": "Grenades Only Aura",
+            "uniqueName": "/Lotus/Types/Scripts/Tau/CoH/Complications/GrenadesOnlyAura"
+          }
+        ]
+      },
+      {
+        "index": 20,
+        "type": "D T_ D E F E N S E",
+        "typeKey": "DT_DEFENSE",
+        "challenge": "Fiery Trail",
+        "challengeKey": "FieryTrail",
+        "level": "Arena Waffle.level",
+        "levelUniqueName": "/Lotus/Levels/DevilTower/ArenaWaffle.level",
+        "specs": [
+          {
+            "name": "Co H P N W Narmer Corpus Gas Exterminate",
+            "uniqueName": "/Lotus/Types/Game/EnemySpecs/Tau/CoHPNWNarmerCorpusGasExterminate"
+          }
+        ],
+        "auras": [
+          {
+            "name": "Fiery Trail Aura",
+            "uniqueName": "/Lotus/Types/Scripts/Tau/CoH/Complications/FieryTrailAura"
+          }
+        ]
+      },
+      {
+        "index": 21,
+        "type": "D T_ P R O T O F R A M E",
+        "typeKey": "DT_PROTOFRAME",
+        "challenge": "Devil",
+        "challengeKey": "Devil",
+        "level": "Boss Arena Uriel.level",
+        "levelUniqueName": "/Lotus/Levels/DevilTower/BossArenaUriel.level",
+        "specs": [],
+        "auras": []
+      }
+    ]
+  }
+}

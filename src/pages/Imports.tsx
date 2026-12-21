@@ -17,6 +17,8 @@ import { fetchWarframeStatProfile, getWarframeStatProfileUrl, type WarframeStatP
 import type { UserStateV2 } from "../domain/models/userState";
 import { parseProfileImportText, parseWarframeStatApiProfile, type ProfileImportResult } from "../utils/profileImport";
 
+const MAX_PROFILE_FILE_BYTES = 25 * 1024 * 1024;
+
 type ImportSourceTab = "warframestat" | "profile-json" | "alecaframe" | "backup";
 type PlatformOptionValue = "PC" | "PlayStation" | "Xbox" | "Switch" | "Mobile" | "Android";
 
@@ -558,6 +560,12 @@ export default function Imports() {
                                     onChange={async (e) => {
                                         const file = e.target.files?.[0];
                                         if (!file) return;
+                                        if (file.size > MAX_PROFILE_FILE_BYTES) {
+                                            setPendingJsonPreview(null);
+                                            setJsonError("Profile file exceeds the 25 MiB size limit.");
+                                            e.target.value = "";
+                                            return;
+                                        }
                                         const raw = await file.text();
                                         setJsonText(raw);
                                         await previewProfileJson(raw, file.name);

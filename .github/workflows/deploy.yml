@@ -47,6 +47,7 @@ jobs:
             if [ -z "${!name}" ]; then echo "Missing required Firebase repository secret: $name"; exit 1; fi
           done
           npm run build
+          npm run verify:prod-no-dev-leak
         env:
           # TypeScript's default heap limit is too small for the current project graph.
           NODE_OPTIONS: --max-old-space-size=6144

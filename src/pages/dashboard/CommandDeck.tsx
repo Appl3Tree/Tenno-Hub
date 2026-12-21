@@ -1,8 +1,12 @@
-import { lazy, Suspense, useState, type KeyboardEvent } from "react";
+import { lazy, Suspense, useMemo, useState, type KeyboardEvent } from "react";
 import DashboardWeeklyInitiative from "../../components/DashboardWeeklyInitiative";
 import DailyChecklist from "../../components/DailyChecklist";
 import WarframeResetTracker from "../../components/WarframeResetTracker";
 import { WorkspaceAction } from "../../components/workspace/WorkspaceChrome";
+import {
+    buildExplainableSessionPlan,
+    type SessionWindowMinutes,
+} from "../../domain/logic/sessionPlanner";
 import { InfoHint } from "../../ui/components/InfoHint";
 import type { DashboardData, DashboardFeaturedItem } from "./useDashboardData";
 
@@ -243,6 +247,134 @@ function CraftAndMasteryPanel({ data }: { data: DashboardData }) {
     );
 }
 
+const SESSION_WINDOWS: ReadonlyArray<SessionWindowMinutes> = [15, 30, 60];
+
+function SessionPlannerPanel({ data }: { data: DashboardData }) {
+    const [budgetMinutes, setBudgetMinutes] = useState<SessionWindowMinutes>(30);
+
+    const plan = useMemo(
+        () =>
+            buildExplainableSessionPlan({
+                budgetMinutes,
+                worldStateAvailable: Boolean(data.worldData && !data.worldError),
+                opportunities: data.opportunities,
+                actionableUnlocks: data.actionableSteps,
+                activeGoals: data.activeGoals,
+                featuredMastery: data.featuredItems,
+                allowances: data.allowances,
+                dailyTasksRemaining: Math.max(0, data.resets.dailyTasksTotal - data.resets.dailyTasksDone),
+                weeklyTasksRemaining: Math.max(0, data.resets.weeklyTasksTotal - data.resets.weeklyTasksDone),
+                dailyCountdown: data.resets.dailyCountdown,
+                weeklyCountdown: data.resets.weeklyCountdown,
+            }),
+        [
+            budgetMinutes,
+            data.worldData,
+            data.worldError,
+            data.opportunities,
+            data.actionableSteps,
+            data.activeGoals,
+            data.featuredItems,
+            data.allowances,
+            data.resets.dailyTasksTotal,
+            data.resets.dailyTasksDone,
+            data.resets.weeklyTasksTotal,
+            data.resets.weeklyTasksDone,
+            data.resets.dailyCountdown,
+            data.resets.weeklyCountdown,
+        ],
+    );
+
+    return (
+        <div
+            data-testid="session-planner-panel"
+            className="border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/55 px-3 py-3 sm:px-4"
+        >
+            <div className="flex flex-wrap items-center justify-between gap-2.5">
+                <div>
+                    <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-text-dim)]">
+                        Time-Budgeted Session Planner
+                    </div>
+                    <p className="mt-0.5 text-xs text-[color:var(--wf-text-muted)]">
+                        Accessible high-leverage sequence (~{plan.totalEstimatedMinutes}m of {plan.budgetMinutes}m window)
+                    </p>
+                </div>
+
+                <div
+                    role="group"
+                    aria-label="Session Duration Selector"
+                    className="inline-flex items-center gap-1 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-1"
+                >
+                    {SESSION_WINDOWS.map((mins) => {
+                        const selected = budgetMinutes === mins;
+                        return (
+                            <button
+                                key={mins}
+                                type="button"
+                                aria-pressed={selected}
+                                onClick={() => setBudgetMinutes(mins)}
+                                className={`min-h-8 rounded-lg px-2.5 py-1 font-mono text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)] sm:min-h-7 ${
+                                    selected
+                                        ? "border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)]"
+                                        : "border border-transparent text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]"
+                                }`}
+                            >
+                                {mins}m
+                            </button>
+                        );
+                    })}
+                </div>
+            </div>
+
+            {plan.statusNotice && (
+                <div className="mt-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 py-1.5 text-[11px] text-[color:var(--wf-text-muted)]">
+                    {plan.statusNotice}
+                </div>
+            )}
+
+            <ol className="mt-2.5 grid gap-2 lg:grid-cols-2">
+                {plan.selectedSteps.map((step, idx) => (
+                    <li
+                        key={step.id}
+                        className="flex flex-col justify-between gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3"
+                    >
+                        <div>
+                            <div className="flex items-start justify-between gap-2">
+                                <div className="min-w-0">
+                                    <div className="truncate text-xs font-semibold text-[color:var(--wf-text-strong)]">
+                                        {idx + 1}. {step.title}
+                                    </div>
+                                    <div className="mt-0.5 truncate text-[11px] text-[color:var(--wf-text-muted)]">
+                                        {step.subtitle}
+                                    </div>
+                                </div>
+                                <span className="shrink-0 rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[color:var(--wf-accent-text)]">
+                                    ~{step.estimatedMinutes}m
+                                </span>
+                            </div>
+                            <p className="mt-1.5 text-[11px] leading-relaxed text-[color:var(--wf-text)]">
+                                {step.whyNow}
+                            </p>
+                        </div>
+
+                        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[color:var(--wf-border-subtle)]/60 pt-2">
+                            <span className="text-[10px] text-[color:var(--wf-text-dim)]">
+                                {step.assumptionNote}
+                            </span>
+                            <WorkspaceAction
+                                onClick={() => data.navigateTo(step.targetPage)}
+                                className="px-2.5 py-1 text-[11px]"
+                            >
+                                {step.launchLabel}
+                            </WorkspaceAction>
+                        </div>
+                    </li>
+                ))}
+            </ol>
+        </div>
+    );
+}
+
 export default function CommandDeck({ data }: { data: DashboardData }) {
     const [tab, setTab] = useState<DeckTabKey>("resets");
 
@@ -315,6 +447,8 @@ export default function CommandDeck({ data }: { data: DashboardData }) {
                     })}
                 </div>
             </div>
+
+            <SessionPlannerPanel data={data} />
 
             <div
                 id={`dashboard-panel-${tab}`}

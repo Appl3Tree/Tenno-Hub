@@ -366,6 +366,7 @@ export function ModSlot({ index, label, headIsWeakPoint, selectedAttackName, sel
                         <span className="text-[9px] text-[color:var(--wf-text-disabled)]">Rank</span>
                         <div className="min-w-0 px-2">
                             <input
+                                aria-label={`Slot ${index + 1} ${mod.name} rank`}
                                 type="range"
                                 min={0}
                                 max={mod.fusionLimit}
@@ -386,7 +387,7 @@ export function ModSlot({ index, label, headIsWeakPoint, selectedAttackName, sel
                 )}
 
                 {/* Slot polarity */}
-                {(!compactEmpty || mod) && (
+                {(!compactEmpty || mod || Boolean(slotPolarity)) && (
                 <div className="flex items-center gap-1.5 px-3 pb-2.5 border-t border-[color:var(--wf-border-subtle)] pt-1.5"
                     onClick={e => e.stopPropagation()}>
                     <span className="text-[9px] text-[color:var(--wf-text-disabled)] uppercase tracking-wide">Slot</span>
@@ -571,6 +572,7 @@ export function ArcaneSlot({ label, headIsWeakPoint, arcane, rank, onChange, onR
                         <span className="text-[9px] text-[color:var(--wf-text-disabled)]">Rank</span>
                         <div className="min-w-0 px-2">
                             <input
+                                aria-label={`${arcane.name} rank`}
                                 type="range"
                                 min={0}
                                 max={arcane.maxRank}
