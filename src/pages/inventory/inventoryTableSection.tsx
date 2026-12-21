@@ -257,6 +257,11 @@ export interface InventoryTableSectionProps {
   overLevelMastered: Record<string, boolean>;
   evaluateSourceAccess: ReturnType<typeof createCatalogSourceAccessEvaluator>;
   getPrimeAvailabilityStatus: typeof GetPrimeAvailabilityStatusFn;
+  isBadgesPending?: boolean;
+  isAccessResolving?: boolean;
+  isSafeToSellPending?: boolean;
+  heavyCatalogLoadError?: string | null;
+  onRetryHeavyCatalog?: () => void;
   worldState: WorldStateData | null;
   setCount: (id: string, count: number) => void;
   setOverLevelMastered: (id: string, marked: boolean) => void;
@@ -318,6 +323,11 @@ export function InventoryTableSection({
   overLevelMastered,
   evaluateSourceAccess,
   getPrimeAvailabilityStatus,
+  isBadgesPending = false,
+  isAccessResolving = false,
+  isSafeToSellPending = false,
+  heavyCatalogLoadError = null,
+  onRetryHeavyCatalog,
   worldState,
   setCount,
   setOverLevelMastered,
@@ -355,7 +365,11 @@ export function InventoryTableSection({
   const mobileRows = isMobileViewport ? allRows.slice(0, mobileLimit) : [];
 
   return (
-    <>
+    <div
+      className="contents"
+      aria-busy={isBadgesPending || isSafeToSellPending || undefined}
+      data-inventory-badges-pending={isBadgesPending ? "true" : undefined}
+    >
           <span
             className="sr-only"
             role="status"
@@ -364,11 +378,36 @@ export function InventoryTableSection({
           >
             {allRows.length.toLocaleString()} shown
           </span>
+          {heavyCatalogLoadError && (
+            <div
+              role="alert"
+              className="mx-3 mt-2 mb-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-700/50 bg-rose-950/30 px-3 py-2 text-xs text-rose-200"
+            >
+              <span>
+                Unable to load full progression and goal dependency rules ({heavyCatalogLoadError}). Unverified items are withheld from Available and Safe-to-Sell filters.
+              </span>
+              {onRetryHeavyCatalog && (
+                <button
+                  type="button"
+                  onClick={onRetryHeavyCatalog}
+                  className="rounded-lg border border-rose-500/60 bg-rose-900/40 px-2.5 py-1 text-xs font-semibold text-rose-100 hover:bg-rose-800/50"
+                >
+                  Retry
+                </button>
+              )}
+            </div>
+          )}
           {primaryTab === "safeToSell" && (
             <div className="mb-3 flex flex-wrap items-center gap-2 px-3 pt-2 text-xs text-[color:var(--wf-text-muted)]">
-              <SafeToSellStatusPill tone="safe">Safe now: {safeToSellSafeCount}</SafeToSellStatusPill>
+              <SafeToSellStatusPill tone="safe">
+                Safe now: {isSafeToSellPending ? "Checking goals…" : safeToSellSafeCount}
+              </SafeToSellStatusPill>
               <SafeToSellStatusPill tone="protected">Protected: {safeToSellProtectedCount}</SafeToSellStatusPill>
-              <SafeToSellStatusPill tone="neutral">Search below to check unknown item</SafeToSellStatusPill>
+              <SafeToSellStatusPill tone="neutral">
+                {isSafeToSellPending
+                  ? "Verifying active goal crafting dependencies before marking items safe"
+                  : "Search below to check unknown item"}
+              </SafeToSellStatusPill>
             </div>
           )}
 
@@ -381,7 +420,10 @@ export function InventoryTableSection({
               const weaponRecipeUses = sellSafety?.weaponRecipeUses ?? [];
               const activeGoalNeeds = sellSafety?.activeGoalNeeds ?? [];
               const activeSellProtections = (sellSafety?.protectionKeys ?? []).filter((key) => safeToSellProtections[key]);
-              const isSafeToSell = primaryTab === "safeToSell" ? activeSellProtections.length === 0 : false;
+              const isSafeToSell =
+                primaryTab === "safeToSell" && !isSafeToSellPending
+                  ? activeSellProtections.length === 0 && activeGoalNeeds.length === 0
+                  : false;
               const isSelected = selectedDetailId === r.id;
               const isOwned = r.value > 0;
               const isMastered =
@@ -395,6 +437,10 @@ export function InventoryTableSection({
               const rowAllE = ALL_BY_UNIQUE[r.path];
               const sourceAccess = evaluateSourceAccess(r.id);
               const availabilityMeta = CATALOG_ACCESS_STATE_META[sourceAccess.state];
+              const mobileAvailabilityLabel =
+                isAccessResolving && sourceAccess.state === "unknown"
+                  ? "Checking…"
+                  : availabilityMeta.label;
               const primeAvailability = getPrimeAvailabilityStatus(String(r.id), worldState);
               const isVaulted = primeAvailability === "vaulted";
               const isPrimeResurgence = primeAvailability === "prime_resurgence";
@@ -467,13 +513,13 @@ export function InventoryTableSection({
                                 : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)]",
                             ].join(" ")}
                           >
-                            {isSafeToSell ? "SAFE" : "PROTECTED"}
+                            {isSafeToSell ? "SAFE" : isSafeToSellPending && activeSellProtections.length === 0 ? "CHECKING…" : "PROTECTED"}
                           </span>
                         )}
                       </div>
                     </div>
                     <span className={["shrink-0 inline-flex rounded-full border px-2 py-0.5 text-[11px] font-semibold", availabilityMeta.badgeTone].join(" ")}>
-                      {availabilityMeta.label}
+                      {mobileAvailabilityLabel}
                     </span>
                   </div>
 
@@ -826,7 +872,10 @@ export function InventoryTableSection({
                   const weaponRecipeUses = sellSafety?.weaponRecipeUses ?? [];
                   const activeGoalNeeds = sellSafety?.activeGoalNeeds ?? [];
                   const activeSellProtections = (sellSafety?.protectionKeys ?? []).filter((key) => safeToSellProtections[key]);
-                  const isSafeToSell = primaryTab === "safeToSell" ? activeSellProtections.length === 0 : false;
+                  const isSafeToSell =
+                    primaryTab === "safeToSell" && !isSafeToSellPending
+                      ? activeSellProtections.length === 0 && activeGoalNeeds.length === 0
+                      : false;
                   const isSelected = selectedDetailId === r.id;
                   const isChecked = selectedRowIds.has(String(r.id));
                   const isOwned = r.value > 0;
@@ -841,7 +890,10 @@ export function InventoryTableSection({
                   const rowAllE = ALL_BY_UNIQUE[r.path];
                   const sourceAccess = evaluateSourceAccess(r.id);
                   const availabilityMeta = CATALOG_ACCESS_STATE_META[sourceAccess.state];
-                  const availabilityLabel = availabilityMeta.label;
+                  const availabilityLabel =
+                    isAccessResolving && sourceAccess.state === "unknown"
+                      ? "Checking…"
+                      : availabilityMeta.label;
                   const availabilityTone = availabilityMeta.badgeTone;
                   const primeAvailability = getPrimeAvailabilityStatus(String(r.id), worldState);
                   const isVaulted = primeAvailability === "vaulted";
@@ -950,10 +1002,14 @@ export function InventoryTableSection({
                                       title={
                                         isSafeToSell
                                           ? "Safe to sell under the current rules."
-                                          : `Protected by ${activeSellProtections.map((key) => SAFE_TO_SELL_PROTECTION_META[key].label).join(", ")}`
+                                          : isSafeToSellPending && activeSellProtections.length === 0
+                                            ? "Verifying active goal crafting dependencies…"
+                                            : activeGoalNeeds.length > 0 && activeSellProtections.length === 0
+                                              ? `Needed by active goal: ${activeGoalNeeds.map((n) => n.goalName).join(", ")}`
+                                              : `Protected by ${activeSellProtections.map((key) => SAFE_TO_SELL_PROTECTION_META[key].label).join(", ")}`
                                       }
                                     >
-                                      {isSafeToSell ? "SAFE" : "PROTECTED"}
+                                      {isSafeToSell ? "SAFE" : isSafeToSellPending && activeSellProtections.length === 0 ? "CHECKING…" : "PROTECTED"}
                                     </span>
                                   )}
                                 </div>
@@ -1116,6 +1172,6 @@ export function InventoryTableSection({
               No matches.
             </div>
           )}
-    </>
+    </div>
   );
 }

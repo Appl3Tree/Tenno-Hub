@@ -29,11 +29,11 @@ export function useWorldStateData(): WorldStateData | null {
 }
 
 /** Local clock for expiry-aware World State selectors; it does not trigger network requests. */
-export function useWorldStateNow(): number {
+export function useWorldStateNow(intervalMs = 1000): number {
     const [now, setNow] = useState(() => Date.now());
     useEffect(() => {
-        const timer = setInterval(() => setNow(Date.now()), 1000);
+        const timer = setInterval(() => setNow(Date.now()), intervalMs);
         return () => clearInterval(timer);
-    }, []);
+    }, [intervalMs]);
     return now;
 }

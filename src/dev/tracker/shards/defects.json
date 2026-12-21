@@ -1161,5 +1161,74 @@
       "src/pages/Settings.tsx:336-340"
     ],
     "isRegression": false
+  },
+  {
+    "id": "INV-ASYNC-FALSE-AVAILABLE-SAFE",
+    "title": "Deferred Inventory Module Load Briefly Returned False 'Available' & False 'SAFE TO SELL' Verdicts and Lacked Retry Recovery",
+    "featureId": "FEAT-INVENTORY",
+    "routeSlug": "inventory",
+    "milestone": "M5",
+    "owner": "InventoryTeam",
+    "severity": "P0",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Inventory rows resolve Prime vaulted status, WEAPON INGREDIENT badges, Safe-to-Sell protections, and default source access synchronously on frame 0; when dynamic player progression/goals are loading or fail to load, unverified items fail closed (never 'Available' or 'SAFE TO SELL'), usable-content timers wait via aria-busy, and failed chunk loads can be retried.",
+    "actualBehavior": "PR #487 deferred sharedRequirementCatalog/itemAcquisition/vaultedItems behind setTimeout(..., 180) with FALLBACK_ACCESS_EVALUATOR returning 'available', FALLBACK_PRIME_AVAILABILITY returning 'available', empty weapon-ingredient/protection maps in sellSafetyById, and an uncleared rejected promise.",
+    "reproductionSteps": [
+      "Open #/inventory cold or switch to Safe to Sell before heavyCatalogMods resolves",
+      "Inspect Banshee Prime access/VAULTED badge and Boltor SAFE vs PROTECTED verdict, or simulate a transient chunk error"
+    ],
+    "environment": "Commit 0e2e36b103cd898d4eedf6019f3384fb629415d5, Desktop & Mobile",
+    "playerImpact": "Vaulted/locked/retired items briefly appeared Available and protected weapons in Safe to Sell briefly appeared SAFE TO SELL; a transient network failure permanently trapped Inventory in that state.",
+    "observation": "Post-PR-#487 review identified FALLBACK_ACCESS_EVALUATOR, FALLBACK_PRIME_AVAILABILITY, unguarded sellSafetyById, and uncleared heavyCatalogModulesPromise.",
+    "suspectedCause": "Optimistic 'available' and empty-protection placeholders used during post-paint dynamic import deferral.",
+    "verifiedRootCause": "src/pages/Inventory.tsx:129-160,810-883 substituted optimistic fallbacks before heavyCatalogMods loaded and never reset heavyCatalogModulesPromise on rejection.",
+    "fixSummary": "Generated deterministic compact projection src/data/_generated/inventory-fast-index.v1.auto.json + src/domain/catalog/inventoryFastIndex.ts (verified 100% parity across 20,743 Prime paths & 5,668 Inventory rows in inventoryFastIndex.test.ts), replaced optimistic fallbacks with fail-closed createPendingProgressionAccessEvaluator + aria-busy gating, withheld Safe-to-Sell verdicts while active-goal needs resolve, and added createRetryableHeavyLoader + Retry alert.",
+    "retestIds": [
+      "QA-INVENTORY-VIRTUAL-SYNC"
+    ],
+    "fileAnchors": [
+      "src/pages/Inventory.tsx:118-168",
+      "src/domain/catalog/inventoryFastIndex.ts:1-315",
+      "src/pages/inventory/inventoryHeavyModules.ts:13-56",
+      "src/pages/inventory/inventoryTableSection.tsx:368-425"
+    ],
+    "isRegression": true
+  },
+  {
+    "id": "DASH-1HZ-SEARCH-TRANSITION-STARVATION",
+    "title": "1Hz Full-Tree Clocks in Dashboard, WarframeResetTracker & Closed NotificationBell Starved React 19 Transitions and Spiked Mobile Search Feedback",
+    "featureId": "FEAT-SEARCH-DETAIL",
+    "routeSlug": "dashboard",
+    "milestone": "M5",
+    "owner": "ShellAndSearchTeam",
+    "severity": "P1",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Typing into Topbar CatalogSearchPalette on hydrated #/dashboard updates results reliably and maintains <=100ms p95 input feedback and <=300ms p95 search settle on 4x-CPU-throttled mobile.",
+    "actualBehavior": "1Hz synchronous setNow intervals in Dashboard, WarframeResetTracker, and closed NotificationBell continuously preempted React 19 startTransition updates in BufferedSearchInput and caused 126-131ms p95 input feedback spikes on 4x-throttled dpr=3 mobile.",
+    "reproductionSteps": [
+      "Open #/dashboard, wait >1s for DashboardHydratedLower to mount, and run 30-run 4x-CPU-throttled mobile CatalogSearchPalette typing benchmark",
+      "Observe stalled transition updates and >100ms p95 input feedback spikes"
+    ],
+    "environment": "Production preview + Chromium 161.0.8219.4 (390x844, dpr=3, 4x CPU throttle)",
+    "playerImpact": "Global Codex search in the Topbar could fail to update while on Dashboard or stutter above 100ms per keystroke on constrained mobile devices.",
+    "observation": "Caught by node scripts/benchmarkOverhaulPerf.mjs --runs=30 on mobile.search.catalogSearchPalette.",
+    "suspectedCause": "1,000ms synchronous timer ticks across Dashboard/Topbar plus heavy dpr=3 backdrop-blur-xl popover repaints during controlled input reconciliation.",
+    "verifiedRootCause": "Dashboard.tsx, useDashboardData.ts, WarframeResetTracker.tsx, and closed NotificationBell.tsx all ran 1,000ms synchronous state intervals while CatalogSearchPalette reconciled controlled state and a backdrop-blur-xl overlay on every keystroke.",
+    "fixSummary": "Moved minute-granular Dashboard/WarframeResetTracker clocks to 60s (skipping ticks while typing) and closed NotificationBell to 30s, deferred idle route preloads while an input is focused, and switched CatalogSearchPalette to native uncontrolled keystroke coalescing with single-in-flight worker dispatch (mobile 4x feedback p95=35.2ms, settle p95=271.9ms across 30 runs; 25/25 budgets pass).",
+    "retestIds": [
+      "QA-DASHBOARD-PRIORITIES",
+      "QA-SEARCH-DETAIL-STACK"
+    ],
+    "fileAnchors": [
+      "src/components/search/CatalogSearchPalette.tsx:47-191",
+      "src/components/WarframeResetTracker.tsx:209-213",
+      "src/app/layout/NotificationBell.tsx:45",
+      "src/app/pagePreload.ts:164-177"
+    ],
+    "isRegression": true
   }
 ]

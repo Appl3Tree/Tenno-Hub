@@ -1,264 +1,1460 @@
 {
-  "baselineSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
-  "candidateSha": "0d4f2bebb623630f8c7852f585672afeea8ca0d5",
-  "runsPerWorkload": 30,
-  "baseline": {
-    "desktop": {
-      "profile": "desktop-1440x900",
-      "coldSwitchMs": {
-        "inventory": 362,
-        "mods": 348,
-        "arcanes": 354,
-        "star-chart": 348,
-        "farming": 352,
-        "build-planner": 342
-      },
-      "warmSwitch30Runs": {
-        "inventory": {
-          "runCount": 30,
-          "min": 47,
-          "p50": 58,
-          "p75": 62,
-          "p95": 67,
-          "worstCase": 68,
-          "mean": 58,
-          "maxLongTaskMs": 0
+  "schemaVersion": 1,
+  "ok": true,
+  "totalDurationMs": 763235.91,
+  "appUrl": "http://127.0.0.1:40415/Tenno-Hub/",
+  "machineProfile": {
+    "timestampIso": "2026-12-21T21:17:20.211Z",
+    "hostname": "U-3NYHSS6QFAISL",
+    "platform": "linux",
+    "arch": "x64",
+    "osRelease": "7.0.0-1021-aws",
+    "nodeVersion": "v24.24.0",
+    "chromiumVersion": "161.0.8219.4",
+    "commitSha": "0e2e36b103cd898d4eedf6019f3384fb629415d5",
+    "commitShortSha": "0e2e36b1",
+    "buildId": "0e2e36b1",
+    "totalMemBytes": 16464248832,
+    "totalMemGiB": 15.33,
+    "cpus": {
+      "logicalCount": 4,
+      "model": "Intel(R) Xeon(R) 6975P-C",
+      "speedMhz": 0,
+      "cores": [
+        {
+          "model": "Intel(R) Xeon(R) 6975P-C",
+          "speedMhz": 0
         },
-        "mods": {
-          "runCount": 30,
-          "min": 47,
-          "p50": 56,
-          "p75": 60,
-          "p95": 64,
-          "worstCase": 78,
-          "mean": 56.3,
-          "maxLongTaskMs": 0
+        {
+          "model": "Intel(R) Xeon(R) 6975P-C",
+          "speedMhz": 0
         },
-        "arcanes": {
-          "runCount": 30,
-          "min": 38,
-          "p50": 48,
-          "p75": 51,
-          "p95": 57,
-          "worstCase": 61,
-          "mean": 46.6,
-          "maxLongTaskMs": 0
+        {
+          "model": "Intel(R) Xeon(R) 6975P-C",
+          "speedMhz": 0
+        },
+        {
+          "model": "Intel(R) Xeon(R) 6975P-C",
+          "speedMhz": 0
         }
-      },
-      "inventoryLocalSearch30Runs": {
-        "runCount": 30,
-        "min": 9,
-        "p50": 15,
-        "p75": 19,
-        "p95": 28,
-        "worstCase": 48,
-        "mean": 16.9
-      }
+      ]
     },
-    "mobile": {
-      "profile": "constrained-mobile-390x844",
-      "coldSwitchMs": {
-        "inventory": 345,
-        "mods": 343,
-        "arcanes": 345,
-        "star-chart": 340,
-        "farming": 338,
-        "build-planner": 337
-      },
-      "warmSwitch30Runs": {
-        "inventory": {
-          "runCount": 30,
-          "min": 68,
-          "p50": 80,
-          "p75": 85,
-          "p95": 100,
-          "worstCase": 108,
-          "mean": 80,
-          "maxLongTaskMs": 68
-        },
-        "mods": {
-          "runCount": 30,
-          "min": 51,
-          "p50": 60,
-          "p75": 65,
-          "p95": 72,
-          "worstCase": 76,
-          "mean": 60.9,
-          "maxLongTaskMs": 0
-        },
-        "arcanes": {
-          "runCount": 30,
-          "min": 45,
-          "p50": 54,
-          "p75": 55,
-          "p95": 69,
-          "worstCase": 76,
-          "mean": 53.6,
-          "maxLongTaskMs": 0
-        }
-      },
-      "inventoryLocalSearch30Runs": {
-        "runCount": 30,
-        "min": 20,
-        "p50": 23,
-        "p75": 25,
-        "p95": 31,
-        "worstCase": 37,
-        "mean": 24.4
-      }
+    "config": {
+      "runs": 30,
+      "coldLoadRuns": 10,
+      "workerRuns": 10,
+      "mobileCpuThrottleRate": 4,
+      "reportOnly": false
     }
   },
-  "candidate": {
-    "desktop": {
-      "profile": "desktop-1440x900",
-      "coldSwitchMs": {
-        "inventory": 1065,
-        "mods": 973,
-        "arcanes": 837,
-        "star-chart": 1027,
-        "farming": 947,
-        "build-planner": 896
+  "budgets": {
+    "allPassed": true,
+    "passedCount": 25,
+    "failedCount": 0,
+    "checks": [
+      {
+        "id": "desktop.route_switch.cold.p95",
+        "description": "Desktop cold route switch p95 <= 1500 ms",
+        "observed": 467.4,
+        "limit": 1500,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true,
+        "aggregateP95Ms": 440.3,
+        "worstRouteP95Ms": 467.4
       },
-      "warmSwitch30Runs": {
-        "inventory": {
-          "runCount": 30,
-          "min": 48,
-          "p50": 58,
-          "p75": 61,
-          "p95": 72,
-          "worstCase": 74,
-          "mean": 58.3,
-          "maxLongTaskMs": 0
+      {
+        "id": "desktop.route_switch.warm.p95",
+        "description": "Desktop warm route switch p95 <= 250 ms",
+        "observed": 76.5,
+        "limit": 250,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true,
+        "aggregateP95Ms": 70,
+        "worstRouteP95Ms": 76.5
+      },
+      {
+        "id": "desktop.route_switch.warm.long_task",
+        "description": "Desktop warm route switch long task p95 <= 120 ms",
+        "observed": 0,
+        "limit": 120,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true,
+        "typicalP50Ms": 0,
+        "worstCaseMaxMs": 0
+      },
+      {
+        "id": "mobile.route_switch.cold.p95",
+        "description": "Constrained Mobile (4x CPU) cold route switch p95 <= 2000 ms",
+        "observed": 1663.6,
+        "limit": 2000,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true,
+        "aggregateP95Ms": 1358.1,
+        "worstRouteP95Ms": 1663.6
+      },
+      {
+        "id": "mobile.route_switch.warm.p95",
+        "description": "Constrained Mobile (4x CPU) warm route switch p95 <= 400 ms",
+        "observed": 180.2,
+        "limit": 400,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true,
+        "aggregateP95Ms": 158.5,
+        "worstRouteP95Ms": 180.2
+      },
+      {
+        "id": "desktop.search.inventory.feedback.p95",
+        "description": "Desktop inventory input feedback p95 <= 100 ms",
+        "observed": 32.6,
+        "limit": 100,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "desktop.search.inventory.settle.p95",
+        "description": "Desktop inventory search settle p95 <= 200 ms",
+        "observed": 53.7,
+        "limit": 200,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "mobile.search.inventory.feedback.p95",
+        "description": "Mobile inventory input feedback p95 <= 100 ms",
+        "observed": 63.6,
+        "limit": 100,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "mobile.search.inventory.settle.p95",
+        "description": "Mobile inventory search settle p95 <= 300 ms",
+        "observed": 115.7,
+        "limit": 300,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "desktop.search.mods.feedback.p95",
+        "description": "Desktop mods input feedback p95 <= 100 ms",
+        "observed": 34.7,
+        "limit": 100,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "desktop.search.mods.settle.p95",
+        "description": "Desktop mods search settle p95 <= 200 ms",
+        "observed": 49.2,
+        "limit": 200,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "mobile.search.mods.feedback.p95",
+        "description": "Mobile mods input feedback p95 <= 100 ms",
+        "observed": 42.2,
+        "limit": 100,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "mobile.search.mods.settle.p95",
+        "description": "Mobile mods search settle p95 <= 300 ms",
+        "observed": 61.6,
+        "limit": 300,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "desktop.search.catalogSearchPalette.feedback.p95",
+        "description": "Desktop catalogSearchPalette input feedback p95 <= 100 ms",
+        "observed": 54.4,
+        "limit": 100,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "desktop.search.catalogSearchPalette.settle.p95",
+        "description": "Desktop catalogSearchPalette search settle p95 <= 200 ms",
+        "observed": 137.7,
+        "limit": 200,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "mobile.search.catalogSearchPalette.feedback.p95",
+        "description": "Mobile catalogSearchPalette input feedback p95 <= 100 ms",
+        "observed": 35.2,
+        "limit": 100,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "mobile.search.catalogSearchPalette.settle.p95",
+        "description": "Mobile catalogSearchPalette search settle p95 <= 300 ms",
+        "observed": 271.9,
+        "limit": 300,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "search.zero_dropped_characters",
+        "description": "Zero dropped characters across all Desktop and Mobile search runs",
+        "observed": 0,
+        "limit": 0,
+        "comparator": "eq",
+        "unit": "count",
+        "passed": true
+      },
+      {
+        "id": "web_vitals.desktop.lcp.p75",
+        "description": "Desktop lab LCP p75 <= 2500 ms",
+        "observed": 624,
+        "limit": 2500,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "web_vitals.mobile.lcp.p75",
+        "description": "Constrained Mobile lab LCP p75 <= 2500 ms",
+        "observed": 1036,
+        "limit": 2500,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "web_vitals.desktop.cls.p75",
+        "description": "Desktop lab CLS p75 <= 0.1",
+        "observed": 0.0001,
+        "limit": 0.1,
+        "comparator": "lte",
+        "unit": "score",
+        "passed": true
+      },
+      {
+        "id": "web_vitals.mobile.cls.p75",
+        "description": "Constrained Mobile lab CLS p75 <= 0.1",
+        "observed": 0.0015,
+        "limit": 0.1,
+        "comparator": "lte",
+        "unit": "score",
+        "passed": true
+      },
+      {
+        "id": "build_planner.warm_faster_than_cold",
+        "description": "Build Planner warm worker pool mean solve faster than cold worker start",
+        "observed": 1008.51,
+        "limit": 1332.12,
+        "comparator": "lt",
+        "unit": "ms",
+        "passed": true,
+        "coldMeanMs": 1332.12,
+        "warmMeanMs": 1008.51
+      },
+      {
+        "id": "build_planner.main_thread_unblocked",
+        "description": "Build Planner warm worker solve keeps UI main thread long tasks p95 <= 120 ms",
+        "observed": 51,
+        "limit": 120,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true,
+        "worstCaseLongTaskMs": 51
+      },
+      {
+        "id": "hygiene.zero_runtime_errors",
+        "description": "Zero console, page, or local HTTP errors during benchmark suite",
+        "observed": 0,
+        "limit": 0,
+        "comparator": "eq",
+        "unit": "count",
+        "passed": true
+      }
+    ]
+  },
+  "results": {
+    "initialLoad": {
+      "desktop": {
+        "cold": {
+          "usableMs": {
+            "count": 10,
+            "min": 2279.95,
+            "p50": 2341.48,
+            "p75": 2402.55,
+            "p95": 2500.52,
+            "max": 2500.52,
+            "mean": 2366.65,
+            "longTaskP50Ms": 482,
+            "longTaskP75Ms": 593,
+            "longTaskP95Ms": 617,
+            "longTaskMaxMs": 617
+          },
+          "lcpMs": {
+            "count": 10,
+            "min": 584,
+            "p50": 624,
+            "p75": 644,
+            "p95": 724,
+            "max": 724,
+            "mean": 638.8
+          },
+          "cls": {
+            "count": 10,
+            "min": 0.0001,
+            "p50": 0.0001,
+            "p75": 0.0001,
+            "p95": 0.0001,
+            "max": 0.0001,
+            "mean": 0.0001
+          },
+          "transferBytesAvg": {
+            "jsBytes": 38499371,
+            "cssBytes": 226833,
+            "dataBytes": 222058,
+            "otherBytes": 138575,
+            "totalBytes": 39086837,
+            "responseCount": 37
+          }
         },
-        "mods": {
-          "runCount": 30,
-          "min": 40,
-          "p50": 50,
-          "p75": 59,
-          "p95": 66,
-          "worstCase": 73,
-          "mean": 51,
-          "maxLongTaskMs": 0
+        "warm": {
+          "usableMs": {
+            "count": 30,
+            "min": 1949.64,
+            "p50": 2510.29,
+            "p75": 2544.57,
+            "p95": 2572.18,
+            "max": 2669.64,
+            "mean": 2466.89,
+            "longTaskP50Ms": 404,
+            "longTaskP75Ms": 479,
+            "longTaskP95Ms": 509,
+            "longTaskMaxMs": 534
+          },
+          "lcpMs": {
+            "count": 30,
+            "min": 504,
+            "p50": 564,
+            "p75": 608,
+            "p95": 652,
+            "max": 668,
+            "mean": 571.6
+          },
+          "cls": {
+            "count": 30,
+            "min": 0.0001,
+            "p50": 0.0001,
+            "p75": 0.0001,
+            "p95": 0.0001,
+            "max": 0.0001,
+            "mean": 0.0001
+          },
+          "transferBytesAvg": {
+            "jsBytes": 41399987,
+            "cssBytes": 226833,
+            "dataBytes": 1036273,
+            "otherBytes": 138575,
+            "totalBytes": 42801668,
+            "responseCount": 44
+          }
         },
-        "arcanes": {
-          "runCount": 30,
-          "min": 34,
-          "p50": 47,
-          "p75": 50,
-          "p95": 55,
-          "worstCase": 66,
-          "mean": 46.9,
-          "maxLongTaskMs": 0
+        "combined": {
+          "lcpMs": {
+            "count": 40,
+            "min": 504,
+            "p50": 592,
+            "p75": 624,
+            "p95": 668,
+            "max": 724,
+            "mean": 588.4
+          },
+          "cls": {
+            "count": 40,
+            "min": 0.0001,
+            "p50": 0.0001,
+            "p75": 0.0001,
+            "p95": 0.0001,
+            "max": 0.0001,
+            "mean": 0.0001
+          }
         }
       },
-      "inventoryLocalSearch30Runs": {
-        "runCount": 30,
-        "min": 21,
-        "p50": 31,
-        "p75": 35,
-        "p95": 43,
-        "worstCase": 44,
-        "mean": 31.9
+      "mobile": {
+        "cold": {
+          "usableMs": {
+            "count": 10,
+            "min": 6418.1,
+            "p50": 6569.7,
+            "p75": 6674,
+            "p95": 7027.59,
+            "max": 7027.59,
+            "mean": 6625.28,
+            "longTaskP50Ms": 1879,
+            "longTaskP75Ms": 2229,
+            "longTaskP95Ms": 2253,
+            "longTaskMaxMs": 2253
+          },
+          "lcpMs": {
+            "count": 10,
+            "min": 928,
+            "p50": 960,
+            "p75": 976,
+            "p95": 1000,
+            "max": 1000,
+            "mean": 962.4
+          },
+          "cls": {
+            "count": 10,
+            "min": 0.0015,
+            "p50": 0.0015,
+            "p75": 0.0015,
+            "p95": 0.0015,
+            "max": 0.0015,
+            "mean": 0.0015
+          },
+          "transferBytesAvg": {
+            "jsBytes": 38821662,
+            "cssBytes": 226833,
+            "dataBytes": 1110292,
+            "otherBytes": 138575,
+            "totalBytes": 40297362,
+            "responseCount": 39
+          }
+        },
+        "warm": {
+          "usableMs": {
+            "count": 30,
+            "min": 6371.7,
+            "p50": 6803.1,
+            "p75": 7232.6,
+            "p95": 7524.81,
+            "max": 7535.63,
+            "mean": 6902.53,
+            "longTaskP50Ms": 2035,
+            "longTaskP75Ms": 2243,
+            "longTaskP95Ms": 2427,
+            "longTaskMaxMs": 2430
+          },
+          "lcpMs": {
+            "count": 30,
+            "min": 868,
+            "p50": 988,
+            "p75": 1096,
+            "p95": 1164,
+            "max": 1184,
+            "mean": 1016.67
+          },
+          "cls": {
+            "count": 30,
+            "min": 0.0015,
+            "p50": 0.0015,
+            "p75": 0.0015,
+            "p95": 0.0015,
+            "max": 0.0015,
+            "mean": 0.0015
+          },
+          "transferBytesAvg": {
+            "jsBytes": 39044006,
+            "cssBytes": 226833,
+            "dataBytes": 1110292,
+            "otherBytes": 138575,
+            "totalBytes": 40519706,
+            "responseCount": 39
+          }
+        },
+        "combined": {
+          "lcpMs": {
+            "count": 40,
+            "min": 868,
+            "p50": 980,
+            "p75": 1036,
+            "p95": 1136,
+            "max": 1184,
+            "mean": 1003.1
+          },
+          "cls": {
+            "count": 40,
+            "min": 0.0015,
+            "p50": 0.0015,
+            "p75": 0.0015,
+            "p95": 0.0015,
+            "max": 0.0015,
+            "mean": 0.0015
+          }
+        }
       }
     },
-    "mobile": {
-      "profile": "constrained-mobile-390x844",
-      "coldSwitchMs": {
-        "inventory": 1128,
-        "mods": 937,
-        "arcanes": 854,
-        "star-chart": 947,
-        "farming": 1016,
-        "build-planner": 957
-      },
-      "warmSwitch30Runs": {
-        "inventory": {
-          "runCount": 30,
-          "min": 42,
-          "p50": 46,
-          "p75": 52,
-          "p95": 79,
-          "worstCase": 102,
-          "mean": 50.5,
-          "maxLongTaskMs": 56
+    "routeSwitching": {
+      "desktop": {
+        "pairCount": 30,
+        "cold": {
+          "count": 30,
+          "min": 318,
+          "p50": 353.5,
+          "p75": 368.8,
+          "p95": 440.3,
+          "max": 467.4,
+          "mean": 365.43,
+          "longTaskP50Ms": 79,
+          "longTaskP75Ms": 149,
+          "longTaskP95Ms": 180,
+          "longTaskMaxMs": 187
         },
-        "mods": {
-          "runCount": 30,
-          "min": 32,
-          "p50": 40,
-          "p75": 43,
-          "p95": 56,
-          "worstCase": 70,
-          "mean": 41.9,
-          "maxLongTaskMs": 0
+        "warm": {
+          "count": 30,
+          "min": 39.8,
+          "p50": 50.3,
+          "p75": 57.4,
+          "p95": 70,
+          "max": 76.5,
+          "mean": 53.12,
+          "longTaskP50Ms": 0,
+          "longTaskP75Ms": 0,
+          "longTaskP95Ms": 0,
+          "longTaskMaxMs": 0
         },
-        "arcanes": {
-          "runCount": 30,
-          "min": 47,
-          "p50": 52,
-          "p75": 57,
-          "p95": 69,
-          "worstCase": 79,
-          "mean": 54.3,
-          "maxLongTaskMs": 0
+        "arsenal": {
+          "cold": {
+            "count": 9,
+            "min": 318,
+            "p50": 352.4,
+            "p75": 355,
+            "p95": 368.8,
+            "max": 368.8,
+            "mean": 348.21,
+            "longTaskP50Ms": 0,
+            "longTaskP75Ms": 170,
+            "longTaskP95Ms": 187,
+            "longTaskMaxMs": 187
+          },
+          "warm": {
+            "count": 9,
+            "min": 44.8,
+            "p50": 53.9,
+            "p75": 54.5,
+            "p95": 66.5,
+            "max": 66.5,
+            "mean": 53.43,
+            "longTaskP50Ms": 0,
+            "longTaskP75Ms": 0,
+            "longTaskP95Ms": 0,
+            "longTaskMaxMs": 0
+          }
+        },
+        "byRoute": {
+          "inventory": {
+            "cold": {
+              "count": 3,
+              "min": 318,
+              "p50": 336.9,
+              "p75": 368.8,
+              "p95": 368.8,
+              "max": 368.8,
+              "mean": 341.23,
+              "longTaskP50Ms": 180,
+              "longTaskP75Ms": 187,
+              "longTaskP95Ms": 187,
+              "longTaskMaxMs": 187
+            },
+            "warm": {
+              "count": 3,
+              "min": 54.5,
+              "p50": 62.8,
+              "p75": 66.5,
+              "p95": 66.5,
+              "max": 66.5,
+              "mean": 61.27,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "mods": {
+            "cold": {
+              "count": 3,
+              "min": 345.5,
+              "p50": 355,
+              "p75": 357.2,
+              "p95": 357.2,
+              "max": 357.2,
+              "mean": 352.57,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            },
+            "warm": {
+              "count": 3,
+              "min": 45.8,
+              "p50": 49.4,
+              "p75": 53.9,
+              "p95": 53.9,
+              "max": 53.9,
+              "mean": 49.7,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "arcanes": {
+            "cold": {
+              "count": 3,
+              "min": 346.6,
+              "p50": 352.4,
+              "p75": 353.5,
+              "p95": 353.5,
+              "max": 353.5,
+              "mean": 350.83,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            },
+            "warm": {
+              "count": 3,
+              "min": 44.8,
+              "p50": 49.2,
+              "p75": 54,
+              "p95": 54,
+              "max": 54,
+              "mean": 49.33,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "world-state": {
+            "cold": {
+              "count": 3,
+              "min": 341.3,
+              "p50": 343.4,
+              "p75": 360,
+              "p95": 360,
+              "max": 360,
+              "mean": 348.23,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            },
+            "warm": {
+              "count": 3,
+              "min": 44.7,
+              "p50": 46.7,
+              "p75": 46.9,
+              "p95": 46.9,
+              "max": 46.9,
+              "mean": 46.1,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "star-chart": {
+            "cold": {
+              "count": 3,
+              "min": 347,
+              "p50": 367.9,
+              "p75": 467.4,
+              "p95": 467.4,
+              "max": 467.4,
+              "mean": 394.1,
+              "longTaskP50Ms": 124,
+              "longTaskP75Ms": 144,
+              "longTaskP95Ms": 144,
+              "longTaskMaxMs": 144
+            },
+            "warm": {
+              "count": 3,
+              "min": 47.7,
+              "p50": 54.7,
+              "p75": 76.5,
+              "p95": 76.5,
+              "max": 76.5,
+              "mean": 59.63,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "farming": {
+            "cold": {
+              "count": 3,
+              "min": 411.8,
+              "p50": 416.5,
+              "p75": 440.3,
+              "p95": 440.3,
+              "max": 440.3,
+              "mean": 422.87,
+              "longTaskP50Ms": 149,
+              "longTaskP75Ms": 161,
+              "longTaskP95Ms": 161,
+              "longTaskMaxMs": 161
+            },
+            "warm": {
+              "count": 3,
+              "min": 57.3,
+              "p50": 57.4,
+              "p75": 70,
+              "p95": 70,
+              "max": 70,
+              "mean": 61.57,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "relic-planner": {
+            "cold": {
+              "count": 3,
+              "min": 354.5,
+              "p50": 385.7,
+              "p75": 388.3,
+              "p95": 388.3,
+              "max": 388.3,
+              "mean": 376.17,
+              "longTaskP50Ms": 169,
+              "longTaskP75Ms": 169,
+              "longTaskP95Ms": 169,
+              "longTaskMaxMs": 169
+            },
+            "warm": {
+              "count": 3,
+              "min": 43.2,
+              "p50": 46.2,
+              "p75": 50.3,
+              "p95": 50.3,
+              "max": 50.3,
+              "mean": 46.57,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "build-planner": {
+            "cold": {
+              "count": 3,
+              "min": 342.9,
+              "p50": 345.5,
+              "p75": 347.6,
+              "p95": 347.6,
+              "max": 347.6,
+              "mean": 345.33,
+              "longTaskP50Ms": 52,
+              "longTaskP75Ms": 79,
+              "longTaskP95Ms": 79,
+              "longTaskMaxMs": 79
+            },
+            "warm": {
+              "count": 3,
+              "min": 39.8,
+              "p50": 42.6,
+              "p75": 47,
+              "p95": 47,
+              "max": 47,
+              "mean": 43.13,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "syndicates": {
+            "cold": {
+              "count": 3,
+              "min": 348.5,
+              "p50": 349.3,
+              "p75": 355,
+              "p95": 355,
+              "max": 355,
+              "mean": 350.93,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 62,
+              "longTaskP95Ms": 62,
+              "longTaskMaxMs": 62
+            },
+            "warm": {
+              "count": 3,
+              "min": 45.9,
+              "p50": 52.2,
+              "p75": 61.4,
+              "p95": 61.4,
+              "max": 61.4,
+              "mean": 53.17,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "goals": {
+            "cold": {
+              "count": 3,
+              "min": 342.7,
+              "p50": 368.8,
+              "p75": 404.7,
+              "p95": 404.7,
+              "max": 404.7,
+              "mean": 372.07,
+              "longTaskP50Ms": 108,
+              "longTaskP75Ms": 110,
+              "longTaskP95Ms": 110,
+              "longTaskMaxMs": 110
+            },
+            "warm": {
+              "count": 3,
+              "min": 56.2,
+              "p50": 62.2,
+              "p75": 63.7,
+              "p95": 63.7,
+              "max": 63.7,
+              "mean": 60.7,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          }
         }
       },
-      "inventoryLocalSearch30Runs": {
-        "runCount": 30,
-        "min": 26,
-        "p50": 31,
-        "p75": 44,
-        "p95": 57,
-        "worstCase": 64,
-        "mean": 36.6
+      "mobile": {
+        "pairCount": 30,
+        "cold": {
+          "count": 30,
+          "min": 465.4,
+          "p50": 709.2,
+          "p75": 914.7,
+          "p95": 1358.1,
+          "max": 1663.6,
+          "mean": 815.57,
+          "longTaskP50Ms": 365,
+          "longTaskP75Ms": 548,
+          "longTaskP95Ms": 599,
+          "longTaskMaxMs": 627
+        },
+        "warm": {
+          "count": 30,
+          "min": 37.4,
+          "p50": 91.6,
+          "p75": 128.1,
+          "p95": 158.5,
+          "max": 180.2,
+          "mean": 99.62,
+          "longTaskP50Ms": 0,
+          "longTaskP75Ms": 66,
+          "longTaskP95Ms": 79,
+          "longTaskMaxMs": 95
+        },
+        "arsenal": {
+          "cold": {
+            "count": 9,
+            "min": 543.9,
+            "p50": 702.8,
+            "p75": 709.2,
+            "p95": 776,
+            "max": 776,
+            "mean": 651.31,
+            "longTaskP50Ms": 323,
+            "longTaskP75Ms": 572,
+            "longTaskP95Ms": 577,
+            "longTaskMaxMs": 577
+          },
+          "warm": {
+            "count": 9,
+            "min": 77.5,
+            "p50": 105.5,
+            "p75": 118.3,
+            "p95": 128.1,
+            "max": 128.1,
+            "mean": 103.61,
+            "longTaskP50Ms": 67,
+            "longTaskP75Ms": 72,
+            "longTaskP95Ms": 79,
+            "longTaskMaxMs": 79
+          }
+        },
+        "byRoute": {
+          "inventory": {
+            "cold": {
+              "count": 3,
+              "min": 702.8,
+              "p50": 706.8,
+              "p75": 709.2,
+              "p95": 709.2,
+              "max": 709.2,
+              "mean": 706.27,
+              "longTaskP50Ms": 574,
+              "longTaskP75Ms": 577,
+              "longTaskP95Ms": 577,
+              "longTaskMaxMs": 577
+            },
+            "warm": {
+              "count": 3,
+              "min": 98.6,
+              "p50": 105.5,
+              "p75": 109,
+              "p95": 109,
+              "max": 109,
+              "mean": 104.37,
+              "longTaskP50Ms": 67,
+              "longTaskP75Ms": 69,
+              "longTaskP95Ms": 69,
+              "longTaskMaxMs": 69
+            }
+          },
+          "mods": {
+            "cold": {
+              "count": 3,
+              "min": 543.9,
+              "p50": 568.9,
+              "p75": 776,
+              "p95": 776,
+              "max": 776,
+              "mean": 629.6,
+              "longTaskP50Ms": 292,
+              "longTaskP75Ms": 297,
+              "longTaskP95Ms": 297,
+              "longTaskMaxMs": 297
+            },
+            "warm": {
+              "count": 3,
+              "min": 77.5,
+              "p50": 84.4,
+              "p75": 86.8,
+              "p95": 86.8,
+              "max": 86.8,
+              "mean": 82.9,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "arcanes": {
+            "cold": {
+              "count": 3,
+              "min": 568.7,
+              "p50": 572.1,
+              "p75": 713.4,
+              "p95": 713.4,
+              "max": 713.4,
+              "mean": 618.07,
+              "longTaskP50Ms": 323,
+              "longTaskP75Ms": 343,
+              "longTaskP95Ms": 343,
+              "longTaskMaxMs": 343
+            },
+            "warm": {
+              "count": 3,
+              "min": 118.3,
+              "p50": 124.3,
+              "p75": 128.1,
+              "p95": 128.1,
+              "max": 128.1,
+              "mean": 123.57,
+              "longTaskP50Ms": 77,
+              "longTaskP75Ms": 79,
+              "longTaskP95Ms": 79,
+              "longTaskMaxMs": 79
+            }
+          },
+          "world-state": {
+            "cold": {
+              "count": 3,
+              "min": 465.4,
+              "p50": 554.9,
+              "p75": 574,
+              "p95": 574,
+              "max": 574,
+              "mean": 531.43,
+              "longTaskP50Ms": 292,
+              "longTaskP75Ms": 365,
+              "longTaskP95Ms": 365,
+              "longTaskMaxMs": 365
+            },
+            "warm": {
+              "count": 3,
+              "min": 55.1,
+              "p50": 55.7,
+              "p75": 56.2,
+              "p95": 56.2,
+              "max": 56.2,
+              "mean": 55.67,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "star-chart": {
+            "cold": {
+              "count": 3,
+              "min": 699.7,
+              "p50": 752.5,
+              "p75": 870.6,
+              "p95": 870.6,
+              "max": 870.6,
+              "mean": 774.27,
+              "longTaskP50Ms": 472,
+              "longTaskP75Ms": 496,
+              "longTaskP95Ms": 496,
+              "longTaskMaxMs": 496
+            },
+            "warm": {
+              "count": 3,
+              "min": 116.7,
+              "p50": 145.5,
+              "p75": 149.1,
+              "p95": 149.1,
+              "max": 149.1,
+              "mean": 137.1,
+              "longTaskP50Ms": 59,
+              "longTaskP75Ms": 66,
+              "longTaskP95Ms": 66,
+              "longTaskMaxMs": 66
+            }
+          },
+          "farming": {
+            "cold": {
+              "count": 3,
+              "min": 1076.1,
+              "p50": 1090.4,
+              "p75": 1307.2,
+              "p95": 1307.2,
+              "max": 1307.2,
+              "mean": 1157.9,
+              "longTaskP50Ms": 548,
+              "longTaskP75Ms": 599,
+              "longTaskP95Ms": 599,
+              "longTaskMaxMs": 599
+            },
+            "warm": {
+              "count": 3,
+              "min": 146.1,
+              "p50": 158.5,
+              "p75": 180.2,
+              "p95": 180.2,
+              "max": 180.2,
+              "mean": 161.6,
+              "longTaskP50Ms": 68,
+              "longTaskP75Ms": 95,
+              "longTaskP95Ms": 95,
+              "longTaskMaxMs": 95
+            }
+          },
+          "relic-planner": {
+            "cold": {
+              "count": 3,
+              "min": 887.1,
+              "p50": 914.7,
+              "p75": 1001.6,
+              "p95": 1001.6,
+              "max": 1001.6,
+              "mean": 934.47,
+              "longTaskP50Ms": 594,
+              "longTaskP75Ms": 627,
+              "longTaskP95Ms": 627,
+              "longTaskMaxMs": 627
+            },
+            "warm": {
+              "count": 3,
+              "min": 79.5,
+              "p50": 81.7,
+              "p75": 91.6,
+              "p95": 91.6,
+              "max": 91.6,
+              "mean": 84.27,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "build-planner": {
+            "cold": {
+              "count": 3,
+              "min": 677.5,
+              "p50": 738.5,
+              "p75": 760.7,
+              "p95": 760.7,
+              "max": 760.7,
+              "mean": 725.57,
+              "longTaskP50Ms": 284,
+              "longTaskP75Ms": 311,
+              "longTaskP95Ms": 311,
+              "longTaskMaxMs": 311
+            },
+            "warm": {
+              "count": 3,
+              "min": 37.4,
+              "p50": 41.5,
+              "p75": 45.3,
+              "p95": 45.3,
+              "max": 45.3,
+              "mean": 41.4,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "syndicates": {
+            "cold": {
+              "count": 3,
+              "min": 586.8,
+              "p50": 630.2,
+              "p75": 664,
+              "p95": 664,
+              "max": 664,
+              "mean": 627,
+              "longTaskP50Ms": 309,
+              "longTaskP75Ms": 329,
+              "longTaskP95Ms": 329,
+              "longTaskMaxMs": 329
+            },
+            "warm": {
+              "count": 3,
+              "min": 126.2,
+              "p50": 139.5,
+              "p75": 140.1,
+              "p95": 140.1,
+              "max": 140.1,
+              "mean": 135.27,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 53,
+              "longTaskP95Ms": 53,
+              "longTaskMaxMs": 53
+            }
+          },
+          "goals": {
+            "cold": {
+              "count": 3,
+              "min": 1331.8,
+              "p50": 1358.1,
+              "p75": 1663.6,
+              "p95": 1663.6,
+              "max": 1663.6,
+              "mean": 1451.17,
+              "longTaskP50Ms": 475,
+              "longTaskP75Ms": 509,
+              "longTaskP95Ms": 509,
+              "longTaskMaxMs": 509
+            },
+            "warm": {
+              "count": 3,
+              "min": 60.3,
+              "p50": 71.6,
+              "p75": 78.3,
+              "p95": 78.3,
+              "max": 78.3,
+              "mean": 70.07,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          }
+        }
       }
     },
-    "cwvAndWorker": {
-      "lcpSeconds30Runs": {
-        "runCount": 30,
-        "min": 0.488,
-        "p50": 0.56,
-        "p75": 1.224,
-        "p95": 1.288,
-        "worstCase": 1.288,
-        "mean": 0.9
+    "searchAndFilter": {
+      "desktop": {
+        "droppedCharFailures": 0,
+        "worstSurfaceFeedbackP95Ms": 54.4,
+        "worstSurfaceSettleP95Ms": 137.7,
+        "longTaskMaxMs": 0,
+        "bySurface": {
+          "inventory": {
+            "runs": 30,
+            "droppedCharFailures": 0,
+            "inputFeedbackMs": {
+              "count": 30,
+              "min": 22.1,
+              "p50": 29.6,
+              "p75": 31.3,
+              "p95": 32.6,
+              "max": 37.9,
+              "mean": 29.2,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            },
+            "settleMs": {
+              "count": 30,
+              "min": 17.9,
+              "p50": 38,
+              "p75": 48.2,
+              "p95": 53.7,
+              "max": 63,
+              "mean": 38.44,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "mods": {
+            "runs": 30,
+            "droppedCharFailures": 0,
+            "inputFeedbackMs": {
+              "count": 30,
+              "min": 24.5,
+              "p50": 31.1,
+              "p75": 32.3,
+              "p95": 34.7,
+              "max": 36.4,
+              "mean": 31.01,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            },
+            "settleMs": {
+              "count": 30,
+              "min": 16.8,
+              "p50": 26.9,
+              "p75": 32.7,
+              "p95": 49.2,
+              "max": 54.9,
+              "mean": 29.75,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "catalogSearchPalette": {
+            "runs": 30,
+            "droppedCharFailures": 0,
+            "inputFeedbackMs": {
+              "count": 30,
+              "min": 28.4,
+              "p50": 30.6,
+              "p75": 32,
+              "p95": 54.4,
+              "max": 56.5,
+              "mean": 33.3,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            },
+            "settleMs": {
+              "count": 30,
+              "min": 108.7,
+              "p50": 114.4,
+              "p75": 121.4,
+              "p95": 137.7,
+              "max": 140.2,
+              "mean": 118.63,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          }
+        }
       },
-      "inputFeedbackMs30Runs": {
-        "runCount": 30,
-        "min": 2,
-        "p50": 15,
-        "p75": 15,
-        "p95": 15,
-        "worstCase": 17,
-        "mean": 13.9
-      },
-      "inpLabMs30Runs": {
-        "runCount": 30,
-        "min": 17,
-        "p50": 32,
-        "p75": 32,
-        "p95": 33,
-        "worstCase": 41,
-        "mean": 31.1
-      },
-      "clsScore30Runs": {
-        "runCount": 30,
-        "min": 0,
-        "p50": 0,
-        "p75": 0,
-        "p95": 0,
-        "worstCase": 0.0001,
-        "mean": 0
-      },
-      "workerOptimizerMs30Runs": {
-        "runCount": 30,
-        "min": 165,
-        "p50": 200,
-        "p75": 215,
-        "p95": 1327,
-        "worstCase": 1373,
-        "mean": 371.8
+      "mobile": {
+        "droppedCharFailures": 0,
+        "worstSurfaceFeedbackP95Ms": 63.6,
+        "worstSurfaceSettleP95Ms": 271.9,
+        "longTaskMaxMs": 73,
+        "bySurface": {
+          "inventory": {
+            "runs": 30,
+            "droppedCharFailures": 0,
+            "inputFeedbackMs": {
+              "count": 30,
+              "min": 26.2,
+              "p50": 31.5,
+              "p75": 41.2,
+              "p95": 63.6,
+              "max": 102.3,
+              "mean": 38.01,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 73
+            },
+            "settleMs": {
+              "count": 30,
+              "min": 48.6,
+              "p50": 62.3,
+              "p75": 68.9,
+              "p95": 115.7,
+              "max": 145.2,
+              "mean": 67.07,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 73
+            }
+          },
+          "mods": {
+            "runs": 30,
+            "droppedCharFailures": 0,
+            "inputFeedbackMs": {
+              "count": 30,
+              "min": 28,
+              "p50": 31.3,
+              "p75": 32.6,
+              "p95": 42.2,
+              "max": 57,
+              "mean": 32.93,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            },
+            "settleMs": {
+              "count": 30,
+              "min": 42.4,
+              "p50": 47.5,
+              "p75": 56.4,
+              "p95": 61.6,
+              "max": 100.9,
+              "mean": 51.83,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "catalogSearchPalette": {
+            "runs": 30,
+            "droppedCharFailures": 0,
+            "inputFeedbackMs": {
+              "count": 30,
+              "min": 25.9,
+              "p50": 30.3,
+              "p75": 32.8,
+              "p95": 35.2,
+              "max": 39.2,
+              "mean": 30.72,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            },
+            "settleMs": {
+              "count": 30,
+              "min": 139.1,
+              "p50": 158.2,
+              "p75": 167.1,
+              "p95": 271.9,
+              "max": 296.2,
+              "mean": 172.16,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          }
+        }
       }
+    },
+    "buildPlannerWorker": {
+      "runs": 10,
+      "coldWorker": {
+        "firstFeedbackMs": {
+          "count": 10,
+          "min": 36,
+          "p50": 43.8,
+          "p75": 46.5,
+          "p95": 50.2,
+          "max": 50.2,
+          "mean": 44.09
+        },
+        "finalResultMs": {
+          "count": 10,
+          "min": 1204.3,
+          "p50": 1266.1,
+          "p75": 1411.2,
+          "p95": 1458.5,
+          "max": 1458.5,
+          "mean": 1332.12,
+          "longTaskP50Ms": 73,
+          "longTaskP75Ms": 83,
+          "longTaskP95Ms": 100,
+          "longTaskMaxMs": 100
+        },
+        "maxFrameGapMs": {
+          "count": 10,
+          "min": 67.3,
+          "p50": 84.7,
+          "p75": 94.8,
+          "p95": 104,
+          "max": 104,
+          "mean": 86.32
+        }
+      },
+      "warmWorker": {
+        "firstFeedbackMs": {
+          "count": 10,
+          "min": 5.5,
+          "p50": 35.8,
+          "p75": 42.8,
+          "p95": 46.9,
+          "max": 46.9,
+          "mean": 30.54
+        },
+        "finalResultMs": {
+          "count": 10,
+          "min": 886.2,
+          "p50": 965,
+          "p75": 1089.5,
+          "p95": 1122.2,
+          "max": 1122.2,
+          "mean": 1008.51,
+          "longTaskP50Ms": 0,
+          "longTaskP75Ms": 0,
+          "longTaskP95Ms": 51,
+          "longTaskMaxMs": 51
+        },
+        "maxFrameGapMs": {
+          "count": 10,
+          "min": 32.7,
+          "p50": 39.6,
+          "p75": 48,
+          "p95": 55.6,
+          "max": 55.6,
+          "mean": 42.21
+        }
+      },
+      "warmSpeedupMs": 323.61
     }
+  },
+  "runtimeHygiene": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "localHttpErrors": []
   }
 }

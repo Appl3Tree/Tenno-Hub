@@ -42,7 +42,7 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
     const snapshot = useWorldStateSnapshot();
     const { data, isLoading, isRefreshing, error, fetchedAt } = snapshot;
     const loading = isLoading || isRefreshing;
-    const now = useWorldStateNow();
+    const now = useWorldStateNow(open ? 1000 : 30_000);
     const bellRef = useRef<HTMLDivElement>(null);
     const bellButtonRef = useRef<HTMLButtonElement>(null);
     const { spoilerProtection } = useFarmingPlannerPreferences();

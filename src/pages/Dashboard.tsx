@@ -34,7 +34,7 @@ export default function Dashboard() {
         }, 350);
         return () => window.clearTimeout(timerId);
     }, []);
-    const now = useWorldStateNow();
+    const now = useWorldStateNow(60_000);
 
     const { masteryRank, accountId, importedAt, completedPrereqs, goals, activePageSet } = useTrackerStore(
         useShallow((s) => ({

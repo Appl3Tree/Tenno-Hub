@@ -28,7 +28,7 @@
 | Defects | `openDefects` | 0 |
 | Defects | `p0Defects` | 0 |
 | Defects | `p1Defects` | 0 |
-| Defects | `regressions` | 10 |
+| Defects | `regressions` | 12 |
 | Evidence | `researchRecords` | 14 |
 | API Accountability | `apiFieldsTotal` | 30 |
 | API Accountability | `apiFieldsIntegrated` | 27 |
