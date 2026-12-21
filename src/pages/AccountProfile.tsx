@@ -2,7 +2,14 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useTrackerStore } from "../store/store";
 import type { StatisticRow } from "../domain/account/profileObservations";
 import { FOCUS_SCHOOLS } from "../domain/account/profileObservations";
-import { resolveStatisticIdentity } from "../domain/account/statisticIdentities";
+import {
+    formatAccountStatisticName,
+    formatDeathMarkLabel,
+    formatEquipmentPathName,
+    formatNightwaveSeasonName,
+    formatPlatformName,
+    formatTitleTypeLabel,
+} from "../domain/account/accountProfileFormatters";
 import { getCodexScanProgress, getCodexScanRequirement } from "../domain/account/codexRequirements";
 import {
     WorkspaceAction,
@@ -23,7 +30,6 @@ import { SY, getSyndicateDisplayName } from "../domain/ids/syndicateIds";
 import { getNightwaveProgress } from "../domain/account/nightwaveProgress";
 import { fetchWorldState } from "../lib/worldStateCache";
 import { useWorldStateData } from "../lib/useWorldStateData";
-import { FULL_CATALOG, type CatalogId } from "../domain/catalog/loadFullCatalog";
 import { computeProfileImportDiff, formatSyncAge, type ProfileImportDiff } from "../utils/profileImportDiff";
 
 type Section = "progress" | "totals" | "equipment" | "enemies" | "scans" | "abilities" | "missions" | "pvp" | "races";
@@ -74,17 +80,17 @@ function formatAllowanceValue(key: string, value: number): string {
     return /seconds?|duration/i.test(key) ? formatDuration(value) : value.toLocaleString();
 }
 
+function formatStatCellValue(field: string, value: number, rowType?: string): string {
+    if (field === "equipTime" || /time|sec$/i.test(field) || (rowType && /time|sec$/i.test(rowType))) {
+        return formatDuration(value);
+    }
+    return Math.round(value) === value
+        ? value.toLocaleString()
+        : value.toLocaleString(undefined, { maximumFractionDigits: 2 });
+}
+
 function statisticName(type: string, section: Section): string {
-    if (section === "enemies" || section === "scans" || section === "abilities") {
-        const name = resolveStatisticIdentity(type, section);
-        if (name) return name;
-    }
-    if (section === "equipment") {
-        const record = FULL_CATALOG.recordsById[("items:" + type) as CatalogId] ??
-            FULL_CATALOG.recordsById[("mods:" + type) as CatalogId];
-        if (record) return record.displayName;
-    }
-    return label(type);
+    return formatAccountStatisticName(type, section);
 }
 
 export default function AccountProfile() {
@@ -261,9 +267,10 @@ export default function AccountProfile() {
                                             snapshot.metadata.deathMarks.map((mark) => (
                                                 <span
                                                     key={mark}
+                                                    title={mark}
                                                     className="inline-flex items-center rounded-full border border-[color:var(--wf-danger)]/40 bg-[color:var(--wf-danger-soft)] px-3 py-1 text-xs font-medium text-[color:var(--wf-danger)]"
                                                 >
-                                                    Mark: {mark}
+                                                    Marked by {formatDeathMarkLabel(mark)}
                                                 </span>
                                             ))
                                         ) : (
@@ -308,11 +315,11 @@ export default function AccountProfile() {
                                 )}
                                 {snapshot.metadata?.guildId && !clanName && <div>Guild ID present</div>}
                                 {snapshot.metadata?.platformNames && (
-                                    <div>Platform names: {snapshot.metadata.platformNames.join(", ") || "None"}</div>
+                                    <div>Platform names: {[...new Set(snapshot.metadata.platformNames.map(formatPlatformName))].join(", ") || "None"}</div>
                                 )}
-                                {snapshot.metadata?.titleType && <div>Title type: {snapshot.metadata.titleType}</div>}
+                                {snapshot.metadata?.titleType && <div>Equipped title: {formatTitleTypeLabel(snapshot.metadata.titleType)}</div>}
                                 {snapshot.metadata?.deathMarks && (
-                                    <div>Assassin Marks: {snapshot.metadata.deathMarks.join(", ") || "None"}</div>
+                                    <div>Assassin Marks: {snapshot.metadata.deathMarks.map(formatDeathMarkLabel).join(", ") || "None"}</div>
                                 )}
                                 {snapshot.metadata?.deathSquadable !== undefined && (
                                     <div>Death squad eligible: {snapshot.metadata.deathSquadable ? "Yes" : "No"}</div>
@@ -354,7 +361,14 @@ export default function AccountProfile() {
                                 {visibleAffiliations.length > 0 ? (
                                     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                                         {visibleAffiliations.map((a, i) => {
-                                            const title = a.syndicateId ? getSyndicateDisplayName(a.syndicateId) : a.tag;
+                                            const title = a.syndicateId
+                                                ? getSyndicateDisplayName(a.syndicateId)
+                                                : a.kind === "nightwave"
+                                                    ? formatNightwaveSeasonName(
+                                                        a.tag,
+                                                        nightwave.active?.tag === a.tag ? world?.nightwave?.season : undefined,
+                                                    )
+                                                    : formatAccountStatisticName(a.tag, "progress");
                                             const range = a.syndicateId && a.rank !== undefined
                                                 ? spendableStandingRange(a.syndicateId, a.rank)
                                                 : undefined;
@@ -488,7 +502,7 @@ export default function AccountProfile() {
                                         </div>
                                         <p className="mt-1 text-sm text-[color:var(--wf-text)]">
                                             {nightwave.active
-                                                ? `${nightwave.active.tag} · Rank ${nightwave.active.rank ?? "unknown"}`
+                                                ? `${formatNightwaveSeasonName(nightwave.active.tag, world?.nightwave?.season)} · Rank ${nightwave.active.rank ?? "unknown"}`
                                                 : "Active Nightwave season is unknown until a matching current World State tag is available."}
                                         </p>
                                         {nightwave.active?.rank !== undefined && (
@@ -526,7 +540,7 @@ export default function AccountProfile() {
                                 >
                                     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                                         {snapshot.equipped.map(row => {
-                                            const name = FULL_CATALOG.recordsById[("items:" + row.itemType) as CatalogId]?.displayName ?? row.itemType;
+                                            const name = formatEquipmentPathName(row.itemType);
                                             return (
                                                 <div
                                                     key={row.slot}
@@ -550,7 +564,7 @@ export default function AccountProfile() {
                                                         {row.polarized !== undefined && <span>Polarizations {row.polarized}</span>}
                                                         {row.focusLens && (
                                                             <span>
-                                                                Lens {FULL_CATALOG.recordsById[("items:" + row.focusLens) as CatalogId]?.displayName ?? row.focusLens}
+                                                                Lens {formatEquipmentPathName(row.focusLens)}
                                                             </span>
                                                         )}
                                                     </div>
@@ -622,7 +636,7 @@ export default function AccountProfile() {
                                                                 </td>
                                                                 {fields.map(f => (
                                                                     <td key={f} className="px-3 py-2.5 text-right font-mono text-xs text-[color:var(--wf-text)] tabular-nums whitespace-nowrap">
-                                                                        {row.values[f] !== undefined ? row.values[f].toLocaleString() : "—"}
+                                                                        {row.values[f] !== undefined ? formatStatCellValue(f, row.values[f], section === "totals" ? row.type : undefined) : "—"}
                                                                     </td>
                                                                 ))}
                                                                 {section === "scans" && (() => {
@@ -667,7 +681,7 @@ export default function AccountProfile() {
                                                             {Object.entries(row.values).map(([k, v]) => (
                                                                 <div key={k} className="flex justify-between gap-2 tabular-nums">
                                                                     <span className="text-[color:var(--wf-text-muted)]">{label(k)}</span>
-                                                                    <span className="font-mono font-medium text-[color:var(--wf-text-strong)]">{v.toLocaleString()}</span>
+                                                                    <span className="font-mono font-medium text-[color:var(--wf-text-strong)]">{formatStatCellValue(k, v, section === "totals" ? row.type : undefined)}</span>
                                                                 </div>
                                                             ))}
                                                         </div>
