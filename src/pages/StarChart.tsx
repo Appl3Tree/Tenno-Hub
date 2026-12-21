@@ -22,6 +22,7 @@ import {
     normalizeMissionRewardItemsForDisplay,
     groupPlanetNodesForDisplay,
     isInTauMap,
+    isStarChartDisplayNode,
 } from "./starChart/starChartMapData";
 import type { ViewBox, NodeGroupKind, NodeGroup, TabSpec } from "./starChart/starChartMapData";
 import { buildSourceToItemsIndex } from "./starChart/starChartUtils";
@@ -195,6 +196,7 @@ export default function StarChart() {
     }, []);
 
     const [isOpen, setIsOpen] = useState<boolean>(false);
+    const [modalMapMode, setModalMapMode] = useState<"normal" | "proxima" | "duviri" | "tau">("normal");
 
     // View mode: "map" shows the SVG star chart, "list" shows the flat node list.
     const [viewMode, setViewMode] = useState<"map" | "list">("map");
@@ -259,6 +261,7 @@ export default function StarChart() {
             : "Origin System nodes and mission rewards.";
 
     const visibleNodeCatalog = STAR_CHART_DATA.nodes.filter((node) =>
+        isStarChartDisplayNode(node) &&
         !/\s+\((?:caches|extra)\)$/i.test(node.name) &&
         (node.planetId !== "region:duviri" || canViewDuviri) &&
         (!String(node.planetId).startsWith("region:tau_") || canViewTau)
@@ -318,7 +321,7 @@ export default function StarChart() {
 
                         {viewMode === "map" && visibleMapMode === "normal" && (
                             <>
-                                <WorkspaceAction variant="primary" onClick={() => setIsOpen(true)}>
+                                <WorkspaceAction variant="primary" onClick={() => { setModalMapMode("normal"); setIsOpen(true); }}>
                                     Open Map
                                 </WorkspaceAction>
                                 <WorkspaceAction onClick={resetView}>
@@ -351,11 +354,47 @@ export default function StarChart() {
             <StarChartModal
                 isOpen={isOpen}
                 title="Star Chart"
-                subtitle={steelPathMode ? "Steel Path · Origin System" : "Origin System"}
+                subtitle={`${steelPathMode ? "Steel Path · " : ""}${
+                    modalMapMode === "proxima"
+                        ? "Proxima / Railjack"
+                        : modalMapMode === "duviri"
+                        ? "Duviri"
+                        : modalMapMode === "tau"
+                        ? "Tau System"
+                        : "Origin System"
+                }`}
                 onClose={() => setIsOpen(false)}
+                headerControls={(
+                    <div className="flex items-center gap-1 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] p-1" aria-label="Star Chart realm">
+                        {(["normal", "proxima", "duviri", "tau"] as const).map((mode) => {
+                            const gated = mode === "duviri" ? !canViewDuviri : mode === "tau" ? !canViewTau : false;
+                            const label = mode === "normal" ? "Origin" : mode[0].toUpperCase() + mode.slice(1);
+                            return (
+                                <button
+                                    key={mode}
+                                    type="button"
+                                    disabled={gated}
+                                    aria-pressed={modalMapMode === mode}
+                                    title={gated ? `${label} is locked` : `Show ${label} map`}
+                                    className={["min-h-8 rounded-md px-2 text-[11px] font-semibold", modalMapMode === mode ? "bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]" : "text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)]", gated ? "cursor-not-allowed opacity-40" : ""].join(" ")}
+                                    onClick={() => setModalMapMode(mode)}
+                                >
+                                    {label}
+                                </button>
+                            );
+                        })}
+                    </div>
+                )}
             >
-
-                <StarChartMap isInModal={true} {...sharedMapProps} />
+                {modalMapMode === "proxima" ? (
+                    <StarChartProximaView isInModal onBack={() => setModalMapMode("normal")} />
+                ) : modalMapMode === "duviri" && canViewDuviri ? (
+                    <StarChartDuviriView isInModal isUnlocked={canViewDuviri} onBack={() => setModalMapMode("normal")} />
+                ) : modalMapMode === "tau" && canViewTau ? (
+                    <StarChartTauView isInModal onBack={() => setModalMapMode("normal")} steelPathMode={steelPathMode} isUnlocked={canViewTau} pendingNodeId={null} onPendingNodeHandled={() => {}} />
+                ) : (
+                    <StarChartMap isInModal {...sharedMapProps} setMainMapMode={setModalMapMode} />
+                )}
             </StarChartModal>
         </div>
     );

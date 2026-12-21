@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { STAR_CHART_NODES } from "../nodes";
-import { STAR_CHART_NODE_TOPOLOGY } from "../starChartTopology";
+import { STAR_CHART_NODE_TOPOLOGY, deriveStarChartNodeLockState } from "../starChartTopology";
 
 const ORIGIN_AND_PROXIMA_BODIES = [
     "planet:earth",
@@ -28,6 +28,7 @@ const ORIGIN_AND_PROXIMA_BODIES = [
     "region:neptune_proxima",
     "region:pluto_proxima",
     "region:veil_proxima",
+    "region:uranus_proxima",
 ] as const;
 
 describe("STAR_CHART_NODE_TOPOLOGY integrity", () => {
@@ -57,13 +58,15 @@ describe("STAR_CHART_NODE_TOPOLOGY integrity", () => {
         }
     });
 
-    it("provides connected progression-oriented layouts for all 19 Origin System bodies and 6 Proxima regions", () => {
+    it("provides connected progression-oriented layouts for all 19 Origin System bodies and 7 Proxima regions", () => {
         for (const planetId of ORIGIN_AND_PROXIMA_BODIES) {
             const planetNodes = STAR_CHART_NODES.filter((n) => n.planetId === planetId);
             const positioned = planetNodes.filter((n) => Boolean(n.pos));
             const connected = planetNodes.filter((n) => Array.isArray(n.edges) && n.edges.length > 0);
-            expect(positioned.length, `${planetId} should have positioned nodes`).toBeGreaterThanOrEqual(5);
-            expect(connected.length, `${planetId} should have connected mission-chain edges`).toBeGreaterThanOrEqual(4);
+            const minimumPositioned = planetId === "region:uranus_proxima" ? 3 : 5;
+            const minimumConnected = planetId === "region:uranus_proxima" ? 2 : 4;
+            expect(positioned.length, `${planetId} should have positioned nodes`).toBeGreaterThanOrEqual(minimumPositioned);
+            expect(connected.length, `${planetId} should have connected mission-chain edges`).toBeGreaterThanOrEqual(minimumConnected);
         }
     });
 
@@ -77,5 +80,57 @@ describe("STAR_CHART_NODE_TOPOLOGY integrity", () => {
         expect(perita.length).toBeGreaterThanOrEqual(6);
         expect(duviri.length).toBeGreaterThanOrEqual(3);
         expect(hollvania.length).toBeGreaterThanOrEqual(8);
+    });
+
+    it("derives node locks from topology adjacency and completion while keeping entry nodes open", () => {
+        const sample = [
+            { id: "a", edges: ["b"] },
+            { id: "b", edges: ["c"] },
+            { id: "c", edges: [] },
+        ];
+
+        expect(deriveStarChartNodeLockState(sample, {})).toEqual({
+            a: false,
+            b: true,
+            c: true,
+        });
+
+        expect(deriveStarChartNodeLockState(sample, { a: true })).toEqual({
+            a: false,
+            b: false,
+            c: true,
+        });
+
+        expect(deriveStarChartNodeLockState(sample, { c: true })).toEqual({
+            a: false,
+            b: false,
+            c: false,
+        });
+
+        const noTopology = [
+            { id: "x", edges: [] },
+            { id: "y", edges: [] },
+        ];
+        expect(deriveStarChartNodeLockState(noTopology, {})).toEqual({
+            x: false,
+            y: false,
+        });
+    });
+
+    it("unlocks Uranus Proxima progression from The Kuva Wytch through Scoria's Angel to Pontis Tower", () => {
+        const uranusProxima = STAR_CHART_NODES.filter((n) => n.planetId === "region:uranus_proxima");
+        expect(uranusProxima).toHaveLength(3);
+        expect(deriveStarChartNodeLockState(uranusProxima, {})).toEqual({
+            "node:mr/uranus-proxima/the-kuva-wytch": false,
+            "node:mr/uranus-proxima/scorias-angel": true,
+            "node:hub/uranus-proxima/pontis-tower": true,
+        });
+        expect(deriveStarChartNodeLockState(uranusProxima, {
+            "node:mr/uranus-proxima/the-kuva-wytch": true,
+        })).toEqual({
+            "node:mr/uranus-proxima/the-kuva-wytch": false,
+            "node:mr/uranus-proxima/scorias-angel": false,
+            "node:hub/uranus-proxima/pontis-tower": true,
+        });
     });
 });

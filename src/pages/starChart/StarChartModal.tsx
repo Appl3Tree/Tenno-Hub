@@ -38,6 +38,7 @@ function StarChartModalStyles() {
 
 .wf-star-modal-header {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
@@ -77,15 +78,33 @@ function StarChartModalStyles() {
 
 .wf-star-modal-body {
     flex: 1;
+    min-height: 0;
     overflow: hidden;
     padding: 0;
+}
+
+/* SVG <g tabindex> gets a browser-generated focus oval in Chromium. Keep
+   keyboard focus visible without allowing that outline to cover the map. */
+.wf-star-map-focusable,
+.wf-star-map-focusable:focus {
+    outline: none;
+}
+.wf-star-map-focusable:focus-visible {
+    filter: drop-shadow(0 0 2px rgba(255,255,255,0.95)) drop-shadow(0 0 4px rgba(96,165,250,0.9));
 }
         `}</style>
     );
 }
 
-function StarChartModal(props: { isOpen: boolean; title: string; subtitle: string; onClose: () => void; children: ReactNode }) {
-    const { isOpen, title, subtitle, onClose, children } = props;
+function StarChartModal(props: {
+    isOpen: boolean;
+    title: string;
+    subtitle: string;
+    onClose: () => void;
+    headerControls?: ReactNode;
+    children: ReactNode;
+}) {
+    const { isOpen, title, subtitle, onClose, headerControls, children } = props;
 
     useEffect(() => {
         if (!isOpen) return;
@@ -110,6 +129,7 @@ function StarChartModal(props: { isOpen: boolean; title: string; subtitle: strin
                     </div>
 
                     <div className="wf-star-modal-actions">
+                        {headerControls}
                         <button
                             className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-3 py-1.5 text-xs text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]"
                             onClick={onClose}

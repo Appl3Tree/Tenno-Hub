@@ -15,6 +15,7 @@ import { PR } from "../../domain/ids/prereqIds";
 import { canAccessDuviriStarChart, canAccessTauStarChart } from "./starChartAccess";
 import { useFarmingPlannerPreferences } from "../../lib/farmingPlannerPreferences";
 import { getUnlockedStarChartDestinationIds } from "../../domain/logic/starChartUnlocks";
+import { deriveStarChartNodeLockState } from "../../domain/catalog/starChart/starChartTopology";
 import { deriveCompletedMap } from "../../domain/logic/syndicatePrereqs";
 import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
 import { useTrackerStore } from "../../store/store";
@@ -240,6 +241,13 @@ export default function StarChartMap(props: {
         return PREREQ_REGISTRY.find((def) => def.id === prereqId);
     }, [junctionNode]);
 
+    const selectedBaseNode = useMemo(
+        () => selectedGroupBaseNodeId
+            ? STAR_CHART_DATA.nodes.find((node) => node.id === selectedGroupBaseNodeId) ?? null
+            : null,
+        [selectedGroupBaseNodeId],
+    );
+
     // 6.5: Derive unlocked planet name for junction node
     const planetsById = useMemo(() => {
         const m = new Map<string, StarChartPlanet>();
@@ -450,6 +458,16 @@ export default function StarChartMap(props: {
 
         return out;
     }, []);
+
+    const nodeLockStateByPlanet = useMemo(() => {
+        const out = new Map<string, Record<string, boolean>>();
+        for (const [planetId, groups] of groupedByPlanet) {
+            const baseIds = new Set(groups.map((group) => String(group.baseNodeId)));
+            const nodes = STAR_CHART_DATA.nodes.filter((node) => node.planetId === planetId && baseIds.has(String(node.id)));
+            out.set(planetId, deriveStarChartNodeLockState(nodes, effectiveNodeCompletedMap));
+        }
+        return out;
+    }, [groupedByPlanet, effectiveNodeCompletedMap]);
 
     const sortedPlanets = useMemo(() => {
         const arr = [...STAR_CHART_DATA.planets];
@@ -1481,9 +1499,9 @@ export default function StarChartMap(props: {
     return (
         <div className={["relative w-full", isInModal ? "h-full" : "h-[calc(100dvh-215px)] min-h-[540px]"].join(" ")}>
             {showDropsPanel && (
-                <div className="fixed inset-x-0 bottom-0 z-40 max-h-[75dvh] pointer-events-none lg:absolute lg:inset-y-4 lg:bottom-auto lg:left-auto lg:right-4 lg:w-[520px] lg:max-w-[42vw]">
-                    <div className="pointer-events-auto h-full max-h-[75dvh] overflow-hidden rounded-t-3xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-inspector)] shadow-[var(--wf-shadow-overlay)] backdrop-blur-sm lg:max-h-none lg:rounded-2xl">
-                        <div className="h-full overflow-auto overscroll-contain p-3">
+                <div className="fixed inset-x-0 bottom-0 z-40 max-h-[calc(100dvh-4rem)] pointer-events-none lg:absolute lg:inset-y-4 lg:bottom-auto lg:left-auto lg:right-4 lg:w-[520px] lg:max-w-[42vw] lg:max-h-[calc(100%-2rem)]">
+                    <div className="pointer-events-auto flex h-full min-h-0 max-h-[calc(100dvh-4rem)] flex-col overflow-hidden rounded-t-3xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-inspector)] shadow-[var(--wf-shadow-overlay)] backdrop-blur-sm lg:max-h-full lg:rounded-2xl">
+                        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3">
                             <div className="flex items-start justify-between gap-2">
                                 <div className="min-w-0">
                                     <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">
@@ -1550,8 +1568,10 @@ export default function StarChartMap(props: {
 
                                     {junctionNode.unlocksPlanetId && (
                                         <div>
-                                            <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-muted)] mb-1">Unlocks</div>
+                                            <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-muted)] mb-1">Connection</div>
                                             <div className="text-sm text-[color:var(--wf-text-strong)] font-semibold">
+                                                {planetsById.get(junctionNode.planetId)?.name ?? junctionNode.planetId}
+                                                <span className="mx-1.5 text-cyan-300" aria-hidden="true">→</span>
                                                 {planetsById.get(junctionNode.unlocksPlanetId)?.name ?? junctionNode.unlocksPlanetId}
                                             </div>
                                         </div>
@@ -1589,7 +1609,14 @@ export default function StarChartMap(props: {
                                                     })}
                                                 </ul>
                                             )}
-                                            <p className="mt-2 text-xs leading-relaxed text-[color:var(--wf-text-muted)]">{junctionPrereqDef.description}</p>
+                                            {/\b(?:award|reward|unlock)/i.test(junctionPrereqDef.description) ? (
+                                                <div className="mt-2 rounded-lg border border-cyan-900/40 bg-cyan-950/20 px-2 py-1.5">
+                                                    <div className="text-[10px] uppercase tracking-wide text-cyan-300">Recorded completion outcome</div>
+                                                    <div className="mt-0.5 text-xs leading-relaxed text-[color:var(--wf-text-muted)]">{junctionPrereqDef.description}</div>
+                                                </div>
+                                            ) : (
+                                                <p className="mt-2 text-xs leading-relaxed text-[color:var(--wf-text-muted)]">{junctionPrereqDef.description}</p>
+                                            )}
                                         </div>
                                     )}
 
@@ -1598,6 +1625,31 @@ export default function StarChartMap(props: {
                                     </div>
                                 </div>
                             )}
+
+                            {selectedBaseNode?.nodeType === "hub" && (() => {
+                                const planetName = planetsById.get(selectedBaseNode.planetId)?.name ?? selectedBaseNode.planetId.replace(/^planet:|^region:/, "");
+                                const incomingNames = STAR_CHART_DATA.nodes
+                                    .filter((node) => node.planetId === selectedBaseNode.planetId && node.edges.includes(selectedBaseNode.id))
+                                    .map((node) => node.name);
+                                const outgoingNames = selectedBaseNode.edges
+                                    .map((edge) => STAR_CHART_DATA.nodes.find((node) => node.id === edge)?.name ?? edge);
+                                return (
+                                    <div className="mt-3 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 space-y-1">
+                                        <div className="text-xs font-semibold uppercase tracking-wide text-[color:var(--wf-text-muted)]">Relay / Hub</div>
+                                        <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">{planetName}</div>
+                                        {incomingNames.length > 0 && (
+                                            <div className="text-xs text-[color:var(--wf-text-muted)]">
+                                                From: <span className="text-[color:var(--wf-text)]">{incomingNames.join(", ")}</span>
+                                            </div>
+                                        )}
+                                        {outgoingNames.length > 0 && (
+                                            <div className="text-xs text-[color:var(--wf-text-muted)]">
+                                                To: <span className="text-[color:var(--wf-text)]">{outgoingNames.join(", ")}</span>
+                                            </div>
+                                        )}
+                                    </div>
+                                );
+                            })()}
 
                             {/* Node completion status */}
                             {selectedGroupBaseNodeId && (() => {
@@ -2026,6 +2078,7 @@ export default function StarChartMap(props: {
                             return (
                                 <g
                                     key={p.id}
+                                    className="wf-star-map-focusable"
                                     data-clickable="true"
                                     role={isSelectable ? "button" : "img"}
                                     tabIndex={isSelectable ? 0 : -1}
@@ -2038,7 +2091,7 @@ export default function StarChartMap(props: {
                                             onClickPlanet(p.id);
                                         }
                                     } : undefined}
-                                    style={{ cursor: isSelectable ? "pointer" : "default" }}
+                                    style={{ cursor: isSelectable ? "pointer" : "default", outline: "none" }}
                                 >
                                     {!isSelectable && <title>Mission map details are pending</title>}
                                     {tauVisuals && p.id === "region:tau_fornax" && (
@@ -2087,6 +2140,7 @@ export default function StarChartMap(props: {
                                 return (
                                     <g key={`zl-${zl.planet.id}`}>
                                         <g
+                                            className="wf-star-map-focusable"
                                             data-clickable="true"
                                             role="button"
                                             tabIndex={0}
@@ -2099,7 +2153,7 @@ export default function StarChartMap(props: {
                                                     onClickPlanet(pid);
                                                 }
                                             }}
-                                            style={{ cursor: "pointer" }}
+                                            style={{ cursor: "pointer", outline: "none" }}
                                         >
                                             {/* Planet image grows with grownR — gradient fallback for unmapped planets */}
                                             {(() => {
@@ -2154,8 +2208,9 @@ export default function StarChartMap(props: {
                                                 const isActive = selectedPlanetId === pid && selectedGroupKey === nd.group.key;
                                                 const isCompleted = Boolean(effectiveNodeCompletedMap[nd.group.baseNodeId]);
                                                 const isTauMission = tauVisuals && isInTauMap(zl.planet);
-                                                const isAvailable = !isCompleted && (isTauMission || unlockedPlanetIds.has(String(pid)));
-                                                const isLocked = !isCompleted && !isAvailable;
+                                                const topologyLocked = nodeLockStateByPlanet.get(String(pid))?.[String(nd.group.baseNodeId)] === true;
+                                                const isAvailable = !isCompleted && (isTauMission || (unlockedPlanetIds.has(String(pid)) && !topologyLocked));
+                                                const isLocked = !isCompleted && (topologyLocked || (!isTauMission && !unlockedPlanetIds.has(String(pid))));
 
                                                 // 3-state: active > completed (grey) > available (blue) > locked
                                                 const nodeFill = isActive
@@ -2283,10 +2338,11 @@ export default function StarChartMap(props: {
                                                 return (
                                                     <g
                                                         key={`nd-${zl.planet.id}-${nd.group.key}`}
+                                                        className="wf-star-map-focusable"
                                                         data-clickable="true"
                                                         role="button"
                                                         tabIndex={canInteractPlanetNodes ? 0 : -1}
-                                                        aria-label={`${nd.group.displayName} on ${zl.planet.name}`}
+                                                        aria-label={`${isLocked ? "Locked: " : ""}${nd.group.displayName} on ${zl.planet.name}`}
                                                         aria-pressed={selectedGroupKey === nd.group.key && selectedPlanetId === pid}
                                                         onClick={() => onClickGroup(pid, nd.group)}
                                                         onKeyDown={(event) => {
@@ -2295,7 +2351,7 @@ export default function StarChartMap(props: {
                                                                 onClickGroup(pid, nd.group);
                                                             }
                                                         }}
-                                                        style={{ cursor: "pointer" }}
+                                                        style={{ cursor: "pointer", outline: "none" }}
                                                     >
                                                         {tauVisuals && <title>{nd.group.displayName}</title>}
                                                         <circle cx={acx} cy={acy} r={nodeDotR * 2} fill="transparent" />

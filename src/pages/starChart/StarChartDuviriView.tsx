@@ -241,7 +241,7 @@ function DuviriArchway({
   );
 }
 
-function StarChartDuviriView({ onBack, isUnlocked }: { onBack: () => void; isUnlocked: boolean }) {
+function StarChartDuviriView({ onBack, isUnlocked, isInModal = false }: { onBack: () => void; isUnlocked: boolean; isInModal?: boolean }) {
   const setNodeCompleted = useTrackerStore((s) => s.setNodeCompleted);
   const nodeCompletedMap = useTrackerStore(
     (s) => s.state.missions?.nodeCompleted ?? EMPTY_NODE_COMPLETED,
@@ -255,7 +255,7 @@ function StarChartDuviriView({ onBack, isUnlocked }: { onBack: () => void; isUnl
   if (!isUnlocked) return null;
 
   return (
-    <div className="flex h-[72vh] min-h-[560px] flex-col">
+    <div className={isInModal ? "flex h-full min-h-0 flex-col" : "flex h-[72vh] min-h-[560px] flex-col"}>
       {showIntrinsics && (
         <IntrinsicsPanel
           mode="duviri"

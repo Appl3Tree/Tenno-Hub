@@ -22,15 +22,15 @@ import { IntrinsicsPanel } from "../../components/intrinsics/IntrinsicsDetails";
 // Proxima / Railjack map — reuses StarChartMap with a proxima planet filter
 // ─────────────────────────────────────────────────────────────────────────────
 
-// Calibrated to show all 6 proxima regions with padding at initial load.
-// Proxima world positions span roughly x: -55 to 165, y: -20 to 85.
+// Calibrated to show all 7 proxima regions with padding at initial load.
+// Proxima world positions span roughly x: -55 to 165, y: -20 to 106.
 const PROXIMA_INITIAL_VB: ViewBox = { x: -95, y: -60, w: 301, h: 185 };
 
 function isProximaPlanet(p: StarChartPlanet): boolean {
     return p.id.endsWith("_proxima");
 }
 
-function StarChartProximaView({ onBack }: { onBack: () => void }) {
+function StarChartProximaView({ onBack, isInModal = false }: { onBack: () => void; isInModal?: boolean }) {
     const [selectedPlanetId, setSelectedPlanetId] = useState<PlanetId | null>(null);
     const [selectedGroupKey, setSelectedGroupKey] = useState<string | null>(null);
     const [selectedTab, setSelectedTab] = useState<NodeGroupKind>(DEFAULT_NODE_GROUP_TAB);
@@ -130,7 +130,7 @@ function StarChartProximaView({ onBack }: { onBack: () => void }) {
             </div>
             <div className="flex-1 min-h-0">
                 <StarChartMap
-                    isInModal={false}
+                    isInModal={isInModal}
                     vb={vb} setVb={setVb}
                     selectedPlanetId={selectedPlanetId} setSelectedPlanetId={setSelectedPlanetId}
                     selectedPlanetName={focusedPlanet?.name ?? null}

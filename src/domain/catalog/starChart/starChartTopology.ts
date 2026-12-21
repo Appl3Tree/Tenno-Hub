@@ -1,7 +1,7 @@
 /**
  * Progression-oriented per-planet and Proxima node layouts in unit-disk space
  * ([-0.86, 0.86]) with mission-chain edges for all 19 Origin System bodies
- * and all 6 Railjack Proxima regions.
+ * and all 7 Railjack Proxima regions.
  *
  * Provenance & scope:
  * - DE's Public Export (`Node.json`) and drop tables (`missionRewards.json`)
@@ -18,6 +18,62 @@ export type StarChartNodeTopology = {
     pos: { x: number; y: number };
     edges: string[];
 };
+
+export type StarChartNodeLockState = Record<string, boolean>;
+
+/**
+ * Derive node locks from the curated topology instead of treating every node
+ * on an unlocked planet as immediately available. A node is available when it
+ * is an entry node (no incoming topology edge), completed, or adjacent to a
+ * completed node. If a catalog slice has no topology at all we fail open so a
+ * missing layout can never make progression impossible.
+ */
+export function deriveStarChartNodeLockState(
+    nodes: ReadonlyArray<{ id: string; edges?: ReadonlyArray<string> }>,
+    completed: Readonly<Record<string, boolean | undefined>> = {},
+): StarChartNodeLockState {
+    const ids = new Set(nodes.map((node) => String(node.id)));
+    if (ids.size === 0) return {};
+
+    const incoming = new Set<string>();
+    const neighbors = new Map<string, Set<string>>();
+    let hasTopology = false;
+
+    for (const node of nodes) {
+        const id = String(node.id);
+        const linked = new Set<string>();
+        for (const edge of node.edges ?? []) {
+            const target = String(edge);
+            if (!ids.has(target)) continue;
+            hasTopology = true;
+            linked.add(target);
+            incoming.add(target);
+            const targetNeighbors = neighbors.get(target) ?? new Set<string>();
+            targetNeighbors.add(id);
+            neighbors.set(target, targetNeighbors);
+        }
+        const ownNeighbors = neighbors.get(id) ?? new Set<string>();
+        for (const target of linked) ownNeighbors.add(target);
+        neighbors.set(id, ownNeighbors);
+    }
+
+    if (!hasTopology) return Object.fromEntries([...ids].map((id) => [id, false]));
+
+    const entries = new Set([...ids].filter((id) => !incoming.has(id)));
+    return Object.fromEntries([...ids].map((id) => {
+        const isCompleted = completed[id] === true;
+        const adjacentToCompleted = [...(neighbors.get(id) ?? [])].some((neighbor) => completed[neighbor] === true);
+        return [id, !(isCompleted || entries.has(id) || adjacentToCompleted)];
+    }));
+}
+
+export function isStarChartNodeLocked(
+    nodeId: string,
+    nodes: ReadonlyArray<{ id: string; edges?: ReadonlyArray<string> }>,
+    completed: Readonly<Record<string, boolean | undefined>> = {},
+): boolean {
+    return deriveStarChartNodeLockState(nodes, completed)[nodeId] === true;
+}
 
 export const STAR_CHART_NODE_TOPOLOGY: Record<string, StarChartNodeTopology> = {
     // ── Earth ──────────────────────────────────────────────────────────────────
@@ -1285,6 +1341,20 @@ export const STAR_CHART_NODE_TOPOLOGY: Record<string, StarChartNodeTopology> = {
     },
     "node:mr/veil/arc-silver": {
         pos: { x: 0.76, y: 0.14 },
+        edges: [],
+    },
+
+    // Uranus Proxima
+    "node:mr/uranus-proxima/the-kuva-wytch": {
+        pos: { x: -0.58, y: -0.10 },
+        edges: ["node:mr/uranus-proxima/scorias-angel"],
+    },
+    "node:mr/uranus-proxima/scorias-angel": {
+        pos: { x: 0.02, y: 0.18 },
+        edges: ["node:hub/uranus-proxima/pontis-tower"],
+    },
+    "node:hub/uranus-proxima/pontis-tower": {
+        pos: { x: 0.58, y: -0.12 },
         edges: [],
     },
 };

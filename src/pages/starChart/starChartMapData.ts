@@ -87,6 +87,7 @@ export const PLANET_IMAGES: Record<string, string> = {
     "region:neptune_proxima": "Neptune.webp",
     "region:pluto_proxima":   "Pluto.webp",
     "region:veil_proxima":    "Kuva_Fortress.webp",
+    "region:uranus_proxima":  "Uranus.webp",
     "region:tau_natahgasa":   "Natahgasa.svg",
     "region:tau_fornax":      "Fornax.svg",
     "region:tau_perita":      "Perita.svg",
@@ -144,6 +145,7 @@ export const MANUAL_POS: Record<string, ManualPos> = {
     "region:neptune_proxima": { x: 65, y: 30 },
     "region:pluto_proxima":   { x: 70, y: 60 },
     "region:veil_proxima":    { x: 83, y: 45 },
+    "region:uranus_proxima":  { x: 46, y: 66 },
 
     // Tau bodies are arranged left-to-right like the in-game system view.
     "region:tau_natahgasa": { x: 20, y: 78 },
@@ -223,6 +225,7 @@ export const PLANET_COLORS: Record<string, { base: string; light: string; dark: 
     "region:sanctuary":      { base: "#409880", light: "#68c8a8", dark: "#104028", glow: "rgba(60,170,140,0.45)" },
     "region:hollvania":      { base: "#507060", light: "#789090", dark: "#182820", glow: "rgba(80,120,100,0.38)" },
     "region:dark_refractory_deimos": { base: "#806048", light: "#b09070", dark: "#302010", glow: "rgba(150,110,80,0.38)" },
+    "region:uranus_proxima":         { base: "#40b8c8", light: "#70dae8", dark: "#084850", glow: "rgba(60,190,210,0.50)" },
     "region:tau_natahgasa": { base: "#ad542a", light: "#f59e52", dark: "#451b20", glow: "rgba(239,105,55,0.58)" },
     "region:tau_fornax": { base: "#198f91", light: "#55d3c3", dark: "#073a49", glow: "rgba(45,190,180,0.52)" },
     "region:tau_perita": { base: "#8e6847", light: "#d3b17b", dark: "#3f2d34", glow: "rgba(207,154,94,0.48)" },
@@ -365,7 +368,7 @@ function parseNodeVariant(n: StarChartNode): { baseKey: string; kind: Exclude<No
     return { baseKey: baseKeyFromNode(n), kind: "base" };
 }
 
-const RETIRED_MAP_NODE_IDS: Record<string, true> = {
+export const RETIRED_MAP_NODE_IDS: Record<string, true> = {
     "node:mr/venus/vesper-relay": true,
     "node:mr/europa/cryotic-front": true,
     "node:mr/europa/eligor": true,
@@ -387,18 +390,56 @@ const RETIRED_MAP_NODE_IDS: Record<string, true> = {
     "node:mr/neptune/the-index-endurance-medium-risk": true,
 };
 
-function isRetiredOrClutterMapNode(n: StarChartNode): boolean {
+export function isRetiredOrClutterMapNode(n: StarChartNode): boolean {
     if (n.missionType === "Ancient Retribution") return true;
     const id = String(n.id);
     if (RETIRED_MAP_NODE_IDS[id]) return true;
     return false;
 }
 
+/**
+ * Index Endurance exposes three risk variants in upstream data, but they are
+ * one logical navigation node. Keep the canonical node and hide the variants
+ * from map/list views (their reward data remains available through the source
+ * aliases used by the drop panel).
+ */
+export function isIndexEnduranceRiskVariant(n: Pick<StarChartNode, "id" | "name">): boolean {
+    const id = String(n.id).toLowerCase();
+    const name = String(n.name ?? "").toLowerCase();
+    return id === "node:mr/neptune/the-index-endurance-high-risk"
+        || id === "node:mr/neptune/the-index-endurance-low-risk"
+        || id === "node:mr/neptune/the-index-endurance-medium-risk"
+        || /^the index: endurance \((?:high|low|medium) risk\)$/.test(name);
+}
+
+/**
+ * Collapse duplicate Index Endurance risk variants into one logical node while
+ * preserving order. If the canonical base node is absent, retain one fallback.
+ */
+export function collapseIndexEnduranceNodes<T extends Pick<StarChartNode, "id" | "name">>(nodes: readonly T[]): T[] {
+    const hasCanonical = nodes.some((n) => n.id === "node:mr/neptune/the-index-endurance");
+    let keptFallback = false;
+    const out: T[] = [];
+    for (const node of nodes) {
+        if (isIndexEnduranceRiskVariant(node)) {
+            if (hasCanonical || keptFallback) continue;
+            keptFallback = true;
+        }
+        out.push(node);
+    }
+    return out;
+}
+
+/** Shared predicate for every visible map/list/count projection. */
+export function isStarChartDisplayNode(n: StarChartNode): boolean {
+    return !isRetiredOrClutterMapNode(n) && !isIndexEnduranceRiskVariant(n);
+}
+
 export function groupPlanetNodesForDisplay(nodes: StarChartNode[]): NodeGroup[] {
     const byKey = new Map<string, NodeGroup>();
 
     for (const n of nodes) {
-        if (isRetiredOrClutterMapNode(n)) continue;
+        if (!isStarChartDisplayNode(n)) continue;
         const v = parseNodeVariant(n);
         const key = v.baseKey;
 

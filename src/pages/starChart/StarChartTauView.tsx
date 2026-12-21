@@ -26,12 +26,14 @@ function StarChartTauView({
     isUnlocked,
     pendingNodeId,
     onPendingNodeHandled,
+    isInModal = false,
 }: {
     onBack: () => void;
     steelPathMode: boolean;
     isUnlocked: boolean;
     pendingNodeId: string | null;
     onPendingNodeHandled: () => void;
+    isInModal?: boolean;
 }) {
     const [selectedPlanetId, setSelectedPlanetId] = useState<PlanetId | null>(null);
     const [selectedGroupKey, setSelectedGroupKey] = useState<string | null>(null);
@@ -159,7 +161,7 @@ function StarChartTauView({
             </div>
             <div className="flex-1 min-h-0">
                 <StarChartMap
-                    isInModal={false}
+                    isInModal={isInModal}
                     vb={vb} setVb={setVb}
                     selectedPlanetId={selectedPlanetId} setSelectedPlanetId={setSelectedPlanetId}
                     selectedPlanetName={focusedPlanet?.name ?? null}

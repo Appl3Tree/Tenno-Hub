@@ -7,8 +7,17 @@ import { PR } from "../../domain/ids/prereqIds";
 import type { StarChartNode } from "../../domain/models/starChart";
 import { getUnlockedStarChartDestinationIds } from "../../domain/logic/starChartUnlocks";
 import { deriveCompletedMap } from "../../domain/logic/syndicatePrereqs";
+import { deriveStarChartNodeLockState } from "../../domain/catalog/starChart/starChartTopology";
 import { useTrackerStore } from "../../store/store";
-import { EMPTY_NODE_COMPLETED, VORS_PRIZE_IMPLIES_COMPLETED, isInMainMap, isInTauMap, displayNameFromBase } from "./starChartMapData";
+import {
+    EMPTY_NODE_COMPLETED,
+    VORS_PRIZE_IMPLIES_COMPLETED,
+    isInMainMap,
+    isInTauMap,
+    displayNameFromBase,
+    isStarChartDisplayNode,
+    collapseIndexEnduranceNodes,
+} from "./starChartMapData";
 import { canAccessDuviriStarChart, canAccessTauStarChart } from "./starChartAccess";
 import { useFarmingPlannerPreferences } from "../../lib/farmingPlannerPreferences";
 
@@ -101,11 +110,12 @@ function StarChartListView({ steelPathMode, mapMode = "normal" }: SCListProps) {
     const groupedByPlanet = useMemo(() => {
         const m = new Map<string, StarChartNode[]>();
         for (const n of STAR_CHART_DATA.nodes) {
-            if (/\s+\((?:caches|extra)\)$/i.test(n.name)) continue;
+            if (!isStarChartDisplayNode(n)) continue;
             const arr = m.get(n.planetId) ?? [];
             arr.push(n);
             m.set(n.planetId, arr);
         }
+        for (const [planetId, nodes] of m) m.set(planetId, collapseIndexEnduranceNodes(nodes));
         return m;
     }, []);
 
@@ -142,7 +152,7 @@ function StarChartListView({ steelPathMode, mapMode = "normal" }: SCListProps) {
             <div className="flex flex-wrap items-center gap-2">
                 <input
                     className="flex-1 min-w-[200px] rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-3 py-2 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-muted)] focus:outline-none focus:ring-2 focus:ring-[color:var(--wf-accent-border)]"
-                    placeholder="Filter planets or nodes…"
+                    placeholder="Search planets, nodes, mission types, or factions…"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                 />
@@ -158,11 +168,18 @@ function StarChartListView({ steelPathMode, mapMode = "normal" }: SCListProps) {
             </div>
 
             {planets.map((planet) => {
-                const rawNodes = (groupedByPlanet.get(planet.id) ?? [])
-                    .filter((n) => (!incompleteOnly || !effectiveMap[n.id]) && (!q || n.name.toLowerCase().includes(q) || planet.name.toLowerCase().includes(q)))
+                const allPlanetNodes = collapseIndexEnduranceNodes(filterNodes(groupedByPlanet.get(planet.id) ?? []));
+                const nodeLockState = deriveStarChartNodeLockState(allPlanetNodes, effectiveMap);
+                const nodes = allPlanetNodes
+                    .filter((n) => {
+                        if (incompleteOnly && effectiveMap[n.id]) return false;
+                        if (!q) return true;
+                        return n.name.toLowerCase().includes(q)
+                            || planet.name.toLowerCase().includes(q)
+                            || String(n.missionType ?? "").toLowerCase().includes(q)
+                            || String(n.faction ?? "").toLowerCase().includes(q);
+                    })
                     .sort((a, b) => a.name.localeCompare(b.name));
-
-                const nodes = filterNodes(rawNodes);
 
                 if (nodes.length === 0) return null;
 
@@ -209,7 +226,7 @@ function StarChartListView({ steelPathMode, mapMode = "normal" }: SCListProps) {
                             <div className="border-t border-[color:var(--wf-border-subtle)] px-3 py-1 space-y-0.5">
                                 {nodes.map((node) => {
                                     const isCompleted = Boolean(effectiveMap[node.id]);
-                                    const isLocked    = !isUnlocked;
+                                    const isLocked    = !isUnlocked || nodeLockState[node.id] === true;
                                     const typeLabel   = nodeTypeLabel[node.nodeType] ?? "";
                                     return (
                                         <label
@@ -230,8 +247,9 @@ function StarChartListView({ steelPathMode, mapMode = "normal" }: SCListProps) {
                                                 {displayNameFromBase(node)}
                                             </span>
                                             <span className="ml-auto flex items-center gap-1.5 shrink-0">
+                                                {isLocked && <span aria-label="Locked" title="Locked by node progression">🔒</span>}
                                                 {node.faction && (
-                                                    <span className="text-[10px] text-[color:var(--wf-text-muted)]">{node.faction}</span>
+                                                    <span className="rounded border border-[color:var(--wf-border-subtle)] px-1 text-[10px] text-[color:var(--wf-text-muted)]">{node.faction}</span>
                                                 )}
                                                 {node.missionType && (
                                                     <span className="text-[10px] rounded px-1 py-0.5 border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] text-[color:var(--wf-text-muted)]">{node.missionType}</span>
