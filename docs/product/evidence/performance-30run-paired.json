@@ -1,6 +1,6 @@
 {
   "baselineSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
-  "candidateSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
+  "candidateSha": "0d4f2bebb623630f8c7852f585672afeea8ca0d5",
   "runsPerWorkload": 30,
   "baseline": {
     "desktop": {

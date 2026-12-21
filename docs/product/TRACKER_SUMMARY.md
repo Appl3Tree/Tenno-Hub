@@ -7,7 +7,7 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 - **API Fields:** 30 tracked (27 integrated, 0 upgrade planned)
 - **QA Expectation Cases:** 33 expected (33 passed, 0 failed, 0 uncovered)
 - **Research & Decisions:** 14 primary citations, 6 architectural decisions
-- **Release Gates:** 12 / 13 passing
+- **Release Gates:** 13 / 13 passing
 
 ## Canonical Route & Overlay Coverage (22 Canonical Slugs + `#search-detail`)
 
@@ -211,4 +211,4 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `GATE-FARMING-BENCHMARK` | `M3` | `passing` | `yes` | `npm run benchmark:farming-planner` |
 | `GATE-FIREBASE-EMULATORS` | `M4` | `passing` | `yes` | `npm run test:firebase-emulators` |
 | `GATE-E2E-FULL-MATRIX` | `M4` | `passing` | `yes` | `npm run test:e2e:smoke` |
-| `GATE-INDEPENDENT-REVIEW-AND-ROLLBACK` | `M5` | `pending` | `yes` | `git diff origin/main...HEAD && npx tsx scripts/verifyProductTracker.ts` |
+| `GATE-INDEPENDENT-REVIEW-AND-ROLLBACK` | `M5` | `passing` | `yes` | `git diff origin/main...HEAD && npx tsx scripts/verifyProductTracker.ts` |

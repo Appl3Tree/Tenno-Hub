@@ -1,0 +1,72 @@
+{
+  "releasePr": "https://github.com/Appl3Tree/Tenno-Hub/pull/485",
+  "featureCommitSha": "de275414235de7e0b23d3980ce8bc2a8e8ca2070",
+  "mergedMainSha": "0d4f2bebb623630f8c7852f585672afeea8ca0d5",
+  "deployedBuildId": "0d4f2be",
+  "deploymentUrl": "https://appl3tree.github.io/Tenno-Hub/",
+  "deployWorkflowRunUrl": "https://github.com/Appl3Tree/Tenno-Hub/actions/runs/50858587719",
+  "postMergeWorkflowRuns": {
+    "deployPages": "https://github.com/Appl3Tree/Tenno-Hub/actions/runs/50858587719",
+    "e2eSmoke": "https://github.com/Appl3Tree/Tenno-Hub/actions/runs/50858588001",
+    "accountIntegration": "https://github.com/Appl3Tree/Tenno-Hub/actions/runs/50858587613",
+    "farmingPlanner": "https://github.com/Appl3Tree/Tenno-Hub/actions/runs/50858587546"
+  },
+  "liveMatrix": [
+    {
+      "engine": "chromium",
+      "viewport": "1440x900",
+      "touch": false,
+      "buildId": "0d4f2be",
+      "routesVerified": 22,
+      "searchDetailVerified": true,
+      "sharedBuildUrlVerified": true,
+      "pagesAssetsFetched200": 336,
+      "jsChunksScannedForDevLeak": 40,
+      "appConsoleErrors": 0,
+      "pageErrors": 0,
+      "pagesHttpErrors": 0
+    },
+    {
+      "engine": "chromium",
+      "viewport": "390x844",
+      "touch": true,
+      "buildId": "0d4f2be",
+      "routesVerified": 22,
+      "searchDetailVerified": true,
+      "sharedBuildUrlVerified": true,
+      "pagesAssetsFetched200": 334,
+      "jsChunksScannedForDevLeak": 40,
+      "appConsoleErrors": 0,
+      "pageErrors": 0,
+      "pagesHttpErrors": 0
+    },
+    {
+      "engine": "webkit",
+      "viewport": "1440x900",
+      "touch": false,
+      "buildId": "0d4f2be",
+      "routesVerified": 22,
+      "searchDetailVerified": true,
+      "sharedBuildUrlVerified": true,
+      "pagesAssetsFetched200": 336,
+      "jsChunksScannedForDevLeak": 41,
+      "appConsoleErrors": 0,
+      "pageErrors": 0,
+      "pagesHttpErrors": 0
+    },
+    {
+      "engine": "webkit",
+      "viewport": "390x844",
+      "touch": true,
+      "buildId": "0d4f2be",
+      "routesVerified": 22,
+      "searchDetailVerified": true,
+      "sharedBuildUrlVerified": true,
+      "pagesAssetsFetched200": 337,
+      "jsChunksScannedForDevLeak": 40,
+      "appConsoleErrors": 0,
+      "pageErrors": 0,
+      "pagesHttpErrors": 0
+    }
+  ]
+}
