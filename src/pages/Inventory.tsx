@@ -35,7 +35,8 @@ import {
   type SafeToSellProtectionKey,
 } from "../domain/logic/safeToSell";
 import { WorkspaceCommandBar } from "../components/workspace/WorkspaceChrome";
-import { buildSearchDetailHash, getSearchDetailRefForCatalogId } from "../domain/search/globalSearch";
+import { buildSearchDetailHash } from "../domain/search/searchDetailHash";
+import { getSearchDetailRefForCatalogId } from "../domain/search/catalogDetailRef";
 import {
   COLLECTION_LEDGER_SHELL_CLASS,
   CollectionActiveFilterSummary,
@@ -325,11 +326,26 @@ export default function Inventory() {
   useEffect(() => {
     if (inventoryMeta) return;
     let cancelled = false;
-    void ensureInventorySourceMeta().then((loaded) => {
-      if (!cancelled && loaded) setInventoryMeta(getLoadedInventoryMeta());
-    });
+    let idleId: number | null = null;
+    const timerId = window.setTimeout(() => {
+      const load = () => {
+        if (cancelled) return;
+        void ensureInventorySourceMeta().then((loaded) => {
+          if (!cancelled && loaded) setInventoryMeta(getLoadedInventoryMeta());
+        });
+      };
+      if (typeof window.requestIdleCallback === "function") {
+        idleId = window.requestIdleCallback(load, { timeout: 2000 });
+      } else {
+        load();
+      }
+    }, 1200);
     return () => {
       cancelled = true;
+      window.clearTimeout(timerId);
+      if (idleId !== null && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
+      }
     };
   }, [inventoryMeta]);
   const counts = useTrackerStore(
@@ -491,34 +507,66 @@ export default function Inventory() {
   const needsDynamicCatalogModules =
     hasDynamicAccessInputs || hasActiveGoals || (needsFullDispositions && hasDynamicAccessInputs);
 
+  const [primaryTab, setPrimaryTab] = useState<PrimaryTab>("all");
+
   const retryHeavyCatalogLoad = useCallback(() => {
     setHeavyCatalogLoadError(null);
     setHeavyCatalogRetryTick((n) => n + 1);
   }, []);
 
+  const requiresImmediateHeavyCatalog =
+    heavyCatalogRetryTick > 0 || primaryTab === "safeToSell" || needsFullDispositions;
+
   useEffect(() => {
     if (heavyCatalogMods || !needsDynamicCatalogModules) return;
     let cancelled = false;
-    void loadInventoryHeavyCatalogModules()
-      .then((mods) => {
-        if (!cancelled) {
-          setHeavyCatalogLoadError(null);
-          setHeavyCatalogMods(mods);
+    let timerId: number | null = null;
+    let idleId: number | null = null;
+
+    const triggerLoad = () => {
+      if (cancelled) return;
+      void loadInventoryHeavyCatalogModules()
+        .then((mods) => {
+          if (!cancelled) {
+            setHeavyCatalogLoadError(null);
+            setHeavyCatalogMods(mods);
+          }
+        })
+        .catch((error: unknown) => {
+          if (!cancelled) {
+            setHeavyCatalogLoadError(
+              error instanceof Error && error.message
+                ? error.message
+                : "Failed to load progression and goal rules.",
+            );
+          }
+        });
+    };
+
+    if (requiresImmediateHeavyCatalog) {
+      triggerLoad();
+    } else {
+      timerId = window.setTimeout(() => {
+        timerId = null;
+        if (typeof window.requestIdleCallback === "function") {
+          idleId = window.requestIdleCallback(() => {
+            idleId = null;
+            triggerLoad();
+          }, { timeout: 1500 });
+        } else {
+          triggerLoad();
         }
-      })
-      .catch((error: unknown) => {
-        if (!cancelled) {
-          setHeavyCatalogLoadError(
-            error instanceof Error && error.message
-              ? error.message
-              : "Failed to load progression and goal rules.",
-          );
-        }
-      });
+      }, 400);
+    }
+
     return () => {
       cancelled = true;
+      if (timerId !== null) window.clearTimeout(timerId);
+      if (idleId !== null && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
+      }
     };
-  }, [heavyCatalogMods, needsDynamicCatalogModules, heavyCatalogRetryTick]);
+  }, [heavyCatalogMods, needsDynamicCatalogModules, requiresImmediateHeavyCatalog, heavyCatalogRetryTick]);
 
   useEffect(() => {
     if (!needsFullDispositions || !heavyCatalogMods) return;
@@ -575,8 +623,6 @@ export default function Inventory() {
     };
     window.location.hash = buildSearchDetailHash(ref);
   }, []);
-
-  const [primaryTab, setPrimaryTab] = useState<PrimaryTab>("all");
 
   const [wfVehTab, setWfVehTab] = useState<WarframesVehiclesTab>("all");
   const [companionsTab, setCompanionsTab] = useState<CompanionsTab>("all");

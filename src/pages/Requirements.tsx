@@ -45,7 +45,7 @@ import { getVisibleFarmingGoalLabelsById } from "../domain/logic/farmingGoalLabe
 import type { AcquisitionRoute } from "../domain/items/normalizedFarmingData";
 import { expectedEligibleRolls } from "../domain/items/expectedAcquisitionRolls";
 import type { CatalogId } from "../domain/catalog/loadFullCatalog";
-import { buildFarmRightNowMatches, type FarmRightNowMatch } from "../domain/logic/farmRightNow";
+import type { FarmRightNowMatch } from "../domain/logic/farmRightNow";
 import {
     FARMING_METHOD_FAMILY_LABELS,
     getFarmingMethodFamily,
@@ -293,20 +293,25 @@ function TargetedMethodFamily(props: {
     useEffect(() => {
         let cancelled = false;
         if (uniqueSources.length === 0) return;
-        void getAcquisitionRoutesByCatalogId(props.catalogId as CatalogId).then((routes) => {
-            if (cancelled) return;
-            const ids = new Set(uniqueSources.map((source) => String(source.sourceId)));
-            const map = new Map<string, number>();
-            for (const route of routes) {
-                if (!ids.has(route.sourceId)) continue;
-                const chance = route.chance.kind === "known" || route.chance.kind === "conditional" ? route.chance.value : -1;
-                if (chance < 0) continue;
-                const prev = map.get(route.sourceId);
-                if (prev === undefined || chance > prev) map.set(route.sourceId, chance);
-            }
-            setChanceBySource(map);
-        }).catch(() => { if (!cancelled) setChanceBySource(null); });
-        return () => { cancelled = true; };
+        const timerId = window.setTimeout(() => {
+            void getAcquisitionRoutesByCatalogId(props.catalogId as CatalogId).then((routes) => {
+                if (cancelled) return;
+                const ids = new Set(uniqueSources.map((source) => String(source.sourceId)));
+                const map = new Map<string, number>();
+                for (const route of routes) {
+                    if (!ids.has(route.sourceId)) continue;
+                    const chance = route.chance.kind === "known" || route.chance.kind === "conditional" ? route.chance.value : -1;
+                    if (chance < 0) continue;
+                    const prev = map.get(route.sourceId);
+                    if (prev === undefined || chance > prev) map.set(route.sourceId, chance);
+                }
+                setChanceBySource(map);
+            }).catch(() => { if (!cancelled) setChanceBySource(null); });
+        }, 300);
+        return () => {
+            cancelled = true;
+            window.clearTimeout(timerId);
+        };
     }, [props.catalogId, uniqueSources]);
 
     const orderedSources = useMemo(() => {
@@ -372,20 +377,25 @@ function RelicOverlapSummary(props: {
 
     useEffect(() => {
         let cancelled = false;
-        void Promise.all(items.slice(0, 6).map((item) => getAcquisitionRoutesByCatalogId(item.key as CatalogId))).then((allRoutes) => {
-            if (cancelled) return;
-            const ids = new Set(sources.map((source) => source.sourceId));
-            const map = new Map<string, number>();
-            for (const route of allRoutes.flat()) {
-                if (!ids.has(route.sourceId)) continue;
-                const chance = route.chance.kind === "known" || route.chance.kind === "conditional" ? route.chance.value : -1;
-                if (chance < 0) continue;
-                const prev = map.get(route.sourceId);
-                if (prev === undefined || chance > prev) map.set(route.sourceId, chance);
-            }
-            setChanceBySource(map);
-        }).catch(() => { if (!cancelled) setChanceBySource(null); });
-        return () => { cancelled = true; };
+        const timerId = window.setTimeout(() => {
+            void Promise.all(items.slice(0, 6).map((item) => getAcquisitionRoutesByCatalogId(item.key as CatalogId))).then((allRoutes) => {
+                if (cancelled) return;
+                const ids = new Set(sources.map((source) => source.sourceId));
+                const map = new Map<string, number>();
+                for (const route of allRoutes.flat()) {
+                    if (!ids.has(route.sourceId)) continue;
+                    const chance = route.chance.kind === "known" || route.chance.kind === "conditional" ? route.chance.value : -1;
+                    if (chance < 0) continue;
+                    const prev = map.get(route.sourceId);
+                    if (prev === undefined || chance > prev) map.set(route.sourceId, chance);
+                }
+                setChanceBySource(map);
+            }).catch(() => { if (!cancelled) setChanceBySource(null); });
+        }, 300);
+        return () => {
+            cancelled = true;
+            window.clearTimeout(timerId);
+        };
     }, [items, sources]);
 
     const orderedSources = useMemo(() => {
@@ -977,28 +987,46 @@ export default function Requirements() {
         });
     }, [requirements, effectiveCompletedPrereqs, completedPrereqs, accessibilityMode, spoilerProtection]);
 
-    const farmRightNowMatches = useMemo(() => {
-        if (!worldState) return [];
-        const goalItems = requirements.itemLines
-            .filter((line) => line.remaining > 0)
-            .map((line) => ({ name: line.name, catalogId: String(line.key), remaining: line.remaining }));
-        const requiredSources = [
-            ...requirements.itemLines.flatMap((line) => line.sources.map((source) => ({
-                sourceId: source.id,
-                sourceLabel: source.label,
-            }))),
-            ...farming.targeted.flatMap((line) => (line.sources ?? []).map((source) => ({
-                sourceId: String(source.sourceId),
-                sourceLabel: source.sourceLabel,
-            }))),
-        ];
-        return buildFarmRightNowMatches({
-            snapshot: worldState,
-            goalItems,
-            requiredSources,
-            maxResults: 8,
-        });
+    const [hydratedFarmRightNowMatches, setHydratedFarmRightNowMatches] = useState<FarmRightNowMatch[]>([]);
+    useEffect(() => {
+        if (!worldState) return;
+        let cancelled = false;
+        const timerId = window.setTimeout(() => {
+            void import("../domain/logic/farmRightNow")
+                .then((mod) => {
+                    if (cancelled) return;
+                    const goalItems = requirements.itemLines
+                        .filter((line) => line.remaining > 0)
+                        .map((line) => ({ name: line.name, catalogId: String(line.key), remaining: line.remaining }));
+                    const requiredSources = [
+                        ...requirements.itemLines.flatMap((line) => line.sources.map((source) => ({
+                            sourceId: source.id,
+                            sourceLabel: source.label,
+                        }))),
+                        ...farming.targeted.flatMap((line) => (line.sources ?? []).map((source) => ({
+                            sourceId: String(source.sourceId),
+                            sourceLabel: source.sourceLabel,
+                        }))),
+                    ];
+                    setHydratedFarmRightNowMatches(
+                        mod.buildFarmRightNowMatches({
+                            snapshot: worldState,
+                            goalItems,
+                            requiredSources,
+                            maxResults: 8,
+                        }),
+                    );
+                })
+                .catch(() => {
+                    if (!cancelled) setHydratedFarmRightNowMatches([]);
+                });
+        }, 250);
+        return () => {
+            cancelled = true;
+            window.clearTimeout(timerId);
+        };
     }, [worldState, requirements.itemLines, farming.targeted]);
+    const farmRightNowMatches = worldState ? hydratedFarmRightNowMatches : [];
 
     const sourceOptions = useMemo(() => {
         const seen = new Map<string, SourceFilterOption>();

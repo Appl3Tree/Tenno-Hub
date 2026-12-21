@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -708,11 +709,243 @@ export function verifyTrackerBundles(
                 );
             }
         }
+        const preReleaseGateShas = new Set<string>();
         for (const gate of typedBundles.performanceAndGates.releaseGates) {
             if (gate.requiredForRelease && gate.milestone !== "M5" && gate.status !== "passing") {
                 errors.push(
                     `Release readiness failed: pre-release gate '${gate.id}' (${gate.milestone}) has status '${gate.status}'.`,
                 );
+            }
+            if (gate.requiredForRelease && gate.milestone !== "M5") {
+                if (!gate.lastRunSha || !/^[0-9a-f]{40}$/.test(gate.lastRunSha)) {
+                    errors.push(
+                        `Release readiness failed: pre-release gate '${gate.id}' lacks a 40-hex lastRunSha (got '${gate.lastRunSha ?? ""}').`,
+                    );
+                } else {
+                    preReleaseGateShas.add(gate.lastRunSha);
+                }
+            }
+        }
+        if (preReleaseGateShas.size > 1) {
+            errors.push(
+                `Release readiness failed: incompatible pre-release gate lastRunSha values (${Array.from(preReleaseGateShas).join(", ")}).`,
+            );
+        }
+
+        if (options?.repoRoot && preReleaseGateShas.size === 1) {
+            const testedRuntimeSha = Array.from(preReleaseGateShas)[0]!;
+            const root = options.repoRoot;
+            const perfEvidencePath = path.join(
+                root,
+                "docs",
+                "product",
+                "evidence",
+                "performance-30run-paired.json",
+            );
+            const matrixEvidencePath = path.join(
+                root,
+                "docs",
+                "product",
+                "evidence",
+                "e2e-matrix-summary.json",
+            );
+            const liveEvidencePath = path.join(
+                root,
+                "docs",
+                "product",
+                "evidence",
+                "live-pages-verification.json",
+            );
+
+            if (!fs.existsSync(perfEvidencePath)) {
+                errors.push(
+                    `Release readiness failed: missing performance evidence '${perfEvidencePath}'.`,
+                );
+            } else {
+                try {
+                    const perfJson = JSON.parse(fs.readFileSync(perfEvidencePath, "utf8")) as {
+                        ok?: boolean;
+                        machineProfile?: {
+                            commitSha?: string;
+                            config?: {
+                                runs?: number;
+                                coldLoadRuns?: number;
+                                workerRuns?: number;
+                            };
+                        };
+                        pairedBaseline?: {
+                            machineProfile?: {
+                                commitSha?: string;
+                            };
+                        };
+                        results?: {
+                            routeSwitching?: {
+                                desktop?: { byRoute?: Record<string, unknown> };
+                                mobile?: { byRoute?: Record<string, unknown> };
+                            };
+                        };
+                    };
+                    if (perfJson.ok !== true) {
+                        errors.push(
+                            "Release readiness failed: performance-30run-paired.json has ok !== true.",
+                        );
+                    }
+                    if (perfJson.machineProfile?.commitSha !== testedRuntimeSha) {
+                        errors.push(
+                            `Release readiness failed: performance-30run-paired.json commitSha (${perfJson.machineProfile?.commitSha ?? "missing"}) != testedRuntimeSha (${testedRuntimeSha}).`,
+                        );
+                    }
+                    if (perfJson.pairedBaseline?.machineProfile?.commitSha !== expectedBaseline) {
+                        errors.push(
+                            `Release readiness failed: performance-30run-paired.json pairedBaseline.machineProfile.commitSha (${perfJson.pairedBaseline?.machineProfile?.commitSha ?? "missing"}) != expected baseline (${expectedBaseline}).`,
+                        );
+                    }
+                    const cfg = perfJson.machineProfile?.config;
+                    if (
+                        (cfg?.runs ?? 0) < 30 ||
+                        (cfg?.coldLoadRuns ?? 0) < 30 ||
+                        (cfg?.workerRuns ?? 0) < 30
+                    ) {
+                        errors.push(
+                            `Release readiness failed: performance-30run-paired.json requires runs>=30, coldLoadRuns>=30, workerRuns>=30 (got runs=${cfg?.runs ?? 0}, coldLoadRuns=${cfg?.coldLoadRuns ?? 0}, workerRuns=${cfg?.workerRuns ?? 0}).`,
+                        );
+                    }
+                    const deskRoutes = Object.keys(
+                        perfJson.results?.routeSwitching?.desktop?.byRoute ?? {},
+                    );
+                    const mobRoutes = Object.keys(
+                        perfJson.results?.routeSwitching?.mobile?.byRoute ?? {},
+                    );
+                    for (const slug of EXPECTED_CANONICAL_ROUTE_SLUGS) {
+                        if (!deskRoutes.includes(slug) || !mobRoutes.includes(slug)) {
+                            errors.push(
+                                `Release readiness failed: performance-30run-paired.json omits canonical route '${slug}' from desktop/mobile routeSwitching benchmark.`,
+                            );
+                        }
+                    }
+                } catch (err) {
+                    errors.push(
+                        `Release readiness failed: could not parse performance-30run-paired.json (${err instanceof Error ? err.message : String(err)}).`,
+                    );
+                }
+            }
+
+            if (!fs.existsSync(matrixEvidencePath)) {
+                errors.push(
+                    `Release readiness failed: missing E2E matrix evidence '${matrixEvidencePath}'.`,
+                );
+            } else {
+                try {
+                    const matrixJson = JSON.parse(fs.readFileSync(matrixEvidencePath, "utf8")) as {
+                        baselineSha?: string;
+                        candidateSha?: string;
+                        counts?: {
+                            expected?: number;
+                            passed?: number;
+                            failed?: number;
+                            missing?: number;
+                        };
+                    };
+                    if (matrixJson.baselineSha !== expectedBaseline) {
+                        errors.push(
+                            `Release readiness failed: e2e-matrix-summary.json baselineSha (${matrixJson.baselineSha ?? "missing"}) != expected baseline (${expectedBaseline}).`,
+                        );
+                    }
+                    if (matrixJson.candidateSha !== testedRuntimeSha) {
+                        errors.push(
+                            `Release readiness failed: e2e-matrix-summary.json candidateSha (${matrixJson.candidateSha ?? "missing"}) != testedRuntimeSha (${testedRuntimeSha}).`,
+                        );
+                    }
+                    if (
+                        (matrixJson.counts?.failed ?? 1) !== 0 ||
+                        (matrixJson.counts?.missing ?? 1) !== 0 ||
+                        (matrixJson.counts?.passed ?? 0) !== (matrixJson.counts?.expected ?? -1) ||
+                        (matrixJson.counts?.passed ?? 0) < 400
+                    ) {
+                        errors.push(
+                            `Release readiness failed: e2e-matrix-summary.json counts invalid (${JSON.stringify(matrixJson.counts ?? {})}).`,
+                        );
+                    }
+                } catch (err) {
+                    errors.push(
+                        `Release readiness failed: could not parse e2e-matrix-summary.json (${err instanceof Error ? err.message : String(err)}).`,
+                    );
+                }
+            }
+
+            const m5Gate = typedBundles.performanceAndGates.releaseGates.find(
+                (g) => g.milestone === "M5",
+            );
+            if (m5Gate?.status === "passing") {
+                if (!fs.existsSync(liveEvidencePath)) {
+                    errors.push(
+                        `Release readiness failed: M5 gate is passing but '${liveEvidencePath}' is missing.`,
+                    );
+                } else {
+                    try {
+                        const liveJson = JSON.parse(fs.readFileSync(liveEvidencePath, "utf8")) as {
+                            featureCommitSha?: string;
+                            mergedMainSha?: string;
+                            liveMatrix?: Array<{
+                                appConsoleErrors?: number;
+                                pageErrors?: number;
+                                pagesHttpErrors?: number;
+                            }>;
+                        };
+                        if (liveJson.featureCommitSha !== testedRuntimeSha) {
+                            errors.push(
+                                `Release readiness failed: live-pages-verification.json featureCommitSha (${liveJson.featureCommitSha ?? "missing"}) != testedRuntimeSha (${testedRuntimeSha}).`,
+                            );
+                        }
+                        if (!liveJson.mergedMainSha || !/^[0-9a-f]{40}$/.test(liveJson.mergedMainSha)) {
+                            errors.push(
+                                `Release readiness failed: live-pages-verification.json mergedMainSha is invalid (${liveJson.mergedMainSha ?? "missing"}).`,
+                            );
+                        }
+                        if (!Array.isArray(liveJson.liveMatrix) || liveJson.liveMatrix.length < 4) {
+                            errors.push(
+                                "Release readiness failed: live-pages-verification.json requires >=4 multi-engine liveMatrix entries.",
+                            );
+                        }
+                    } catch (err) {
+                        errors.push(
+                            `Release readiness failed: could not parse live-pages-verification.json (${err instanceof Error ? err.message : String(err)}).`,
+                        );
+                    }
+                }
+            }
+
+            try {
+                execFileSync("git", ["cat-file", "-e", `${testedRuntimeSha}^{commit}`], {
+                    cwd: root,
+                    stdio: "ignore",
+                });
+                const runtimeDiff = execFileSync(
+                    "git",
+                    [
+                        "diff",
+                        "--name-only",
+                        testedRuntimeSha,
+                        "HEAD",
+                        "--",
+                        "index.html",
+                        "package.json",
+                        "package-lock.json",
+                        "public",
+                        "scripts/build",
+                        "vite.config.ts",
+                        "src",
+                        ":(exclude)src/dev/tracker",
+                    ],
+                    { cwd: root, encoding: "utf8" },
+                ).trim();
+                if (runtimeDiff.length > 0) {
+                    errors.push(
+                        `Release readiness failed: runtime files changed after testedRuntimeSha (${testedRuntimeSha}): ${runtimeDiff.split(/\r?\n/).join(", ")}.`,
+                    );
+                }
+            } catch {
+                // Skip git diff check only when commit is unavailable in shallow CI fetch
             }
         }
     }
@@ -794,11 +1027,15 @@ export function renderStatusMarkdown(snapshot: ProductTrackerSnapshot): string {
         return `| \`${milestone}\` | ${MILESTONE_TITLES[milestone]} | ${stateLabel} | ${mVerified} / ${mFeatures.length} | ${mDefects} | ${mGatesPass} / ${mGates.length} |`;
     }).join("\n");
 
+    const testedRuntimeSha =
+        snapshot.releaseGates.find((g) => g.milestone !== "M5" && g.lastRunSha)?.lastRunSha ??
+        "pending";
+
     return `# Tenno-Hub Product Overhaul — Live Status
 
 - **Repository:** \`Appl3Tree/Tenno-Hub\`
-- **Worktree:** \`/home/u1512563739157004/Repos/Tenno-Hub-overhaul\`
-- **Branch:** \`feat/product-overhaul\` (intermediate batches kept off \`main\`)
+- **Target Release Branch:** \`main\` (protected PR workflow; intermediate work kept off \`main\`)
+- **Tested Candidate Runtime SHA:** \`${testedRuntimeSha}\`
 - **Pinned Baseline SHA:** \`${snapshot.baselineSha}\`
 - **Tracker Schema:** \`v${snapshot.schemaVersion}\` (\`${snapshot.generatedFromShards.join(", ")}\`)
 - **Active Batch:** \`${

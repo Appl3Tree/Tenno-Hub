@@ -16,26 +16,35 @@ function SearchIcon({ className = "h-4 w-4" }: { className?: string }) {
 }
 
 export default function CatalogSearchPalette() {
-    const [query, setQuery] = useState("");
+    const [hasQuery, setHasQuery] = useState(false);
+    const [isSearching, setIsSearching] = useState(false);
     const [open, setOpen] = useState(false);
-    useCatalogMediaReady(open);
     const [highlightedIndex, setHighlightedIndex] = useState(0);
     const [searchResultState, setSearchResultState] = useState<{ query: string; results: SearchEntityResult[] }>({
         query: "",
         results: [],
     });
+    const [mediaReadyEnabled, setMediaReadyEnabled] = useState(false);
+    useCatalogMediaReady(mediaReadyEnabled);
+
     const containerRef = useRef<HTMLDivElement | null>(null);
     const inputRef = useRef<HTMLInputElement | null>(null);
     const searchClient = useRef<ReturnType<typeof createCatalogSearchClient> | null>(null);
-    const queryTimerRef = useRef<number | null>(null);
+    const rafIdRef = useRef<number | null>(null);
     const inFlightRef = useRef(false);
     const latestWantedQueryRef = useRef("");
     const mountedRef = useRef(true);
 
-    const normalizedQuery = query.trim();
-    const results = normalizedQuery && searchResultState.query === normalizedQuery ? searchResultState.results : [];
-    const isSearching = Boolean(normalizedQuery) && searchResultState.query !== normalizedQuery;
+    const results = hasQuery ? searchResultState.results : [];
     const selectedResult = results[highlightedIndex] ?? results[0] ?? null;
+
+    useEffect(() => {
+        if (!open || results.length === 0 || mediaReadyEnabled) return;
+        const timerId = window.setTimeout(() => {
+            setMediaReadyEnabled(true);
+        }, 200);
+        return () => window.clearTimeout(timerId);
+    }, [mediaReadyEnabled, open, results.length]);
 
     const warmSearchWorker = useCallback(() => {
         const client = (searchClient.current ??= createCatalogSearchClient());
@@ -57,10 +66,12 @@ export default function CatalogSearchPalette() {
                         const nextResults = await client.search(target, 12);
                         if (mountedRef.current && latestWantedQueryRef.current === target) {
                             setSearchResultState({ query: target, results: nextResults });
+                            setIsSearching(false);
                         }
                     } catch {
                         if (mountedRef.current && latestWantedQueryRef.current === target) {
                             setSearchResultState({ query: target, results: [] });
+                            setIsSearching(false);
                         }
                     }
                     if (latestWantedQueryRef.current === target) {
@@ -74,18 +85,12 @@ export default function CatalogSearchPalette() {
     }, []);
 
     useEffect(() => {
-        latestWantedQueryRef.current = normalizedQuery;
-        if (!normalizedQuery) return;
-        pumpWorkerSearch();
-    }, [normalizedQuery, pumpWorkerSearch]);
-
-    useEffect(() => {
         mountedRef.current = true;
         return () => {
             mountedRef.current = false;
-            if (queryTimerRef.current !== null) {
-                window.clearTimeout(queryTimerRef.current);
-                queryTimerRef.current = null;
+            if (rafIdRef.current !== null) {
+                window.cancelAnimationFrame(rafIdRef.current);
+                rafIdRef.current = null;
             }
             searchClient.current?.dispose();
             searchClient.current = null;
@@ -134,15 +139,17 @@ export default function CatalogSearchPalette() {
         const nextUrl = `${window.location.pathname}${window.location.search}${buildSearchDetailHash({ kind: result.kind, id: result.id })}`;
         window.history.pushState(nextState, "", nextUrl);
         window.dispatchEvent(new PopStateEvent("popstate", { state: nextState }));
-        if (queryTimerRef.current !== null) {
-            window.clearTimeout(queryTimerRef.current);
-            queryTimerRef.current = null;
+        if (rafIdRef.current !== null) {
+            window.cancelAnimationFrame(rafIdRef.current);
+            rafIdRef.current = null;
         }
         latestWantedQueryRef.current = "";
         if (inputRef.current) {
             inputRef.current.value = "";
         }
-        setQuery("");
+        setHasQuery(false);
+        setIsSearching(false);
+        setSearchResultState({ query: "", results: [] });
         setOpen(false);
         setHighlightedIndex(0);
     }
@@ -173,21 +180,28 @@ export default function CatalogSearchPalette() {
                     }}
                     onChange={(event) => {
                         const next = event.target.value;
+                        const trimmed = next.trim();
                         if (!open) setOpen(true);
                         if (highlightedIndex !== 0) setHighlightedIndex(0);
-                        if (queryTimerRef.current !== null) {
-                            window.clearTimeout(queryTimerRef.current);
-                            queryTimerRef.current = null;
+                        if (rafIdRef.current !== null) {
+                            window.cancelAnimationFrame(rafIdRef.current);
+                            rafIdRef.current = null;
                         }
-                        if (next === "") {
-                            latestWantedQueryRef.current = "";
-                            setQuery("");
+                        latestWantedQueryRef.current = trimmed;
+                        if (!trimmed) {
+                            setHasQuery(false);
+                            setIsSearching(false);
+                            setSearchResultState({ query: "", results: [] });
                             return;
                         }
-                        queryTimerRef.current = window.setTimeout(() => {
-                            queryTimerRef.current = null;
-                            setQuery(next);
-                        }, 85);
+                        if (!hasQuery) setHasQuery(true);
+                        if (!isSearching && searchResultState.query !== trimmed) {
+                            setIsSearching(true);
+                        }
+                        rafIdRef.current = window.requestAnimationFrame(() => {
+                            rafIdRef.current = null;
+                            pumpWorkerSearch();
+                        });
                     }}
                     onBlur={(event) => {
                         if (!containerRef.current?.contains(event.relatedTarget as Node | null)) setOpen(false);
@@ -202,10 +216,13 @@ export default function CatalogSearchPalette() {
                             setHighlightedIndex((current) => Math.max(current - 1, 0));
                         } else if (event.key === "Enter") {
                             const rawDraft = inputRef.current?.value.trim() ?? "";
-                            if (rawDraft && rawDraft !== normalizedQuery) {
+                            if (rawDraft && rawDraft !== searchResultState.query) {
                                 event.preventDefault();
-                                setQuery(rawDraft);
+                                latestWantedQueryRef.current = rawDraft;
+                                if (!hasQuery) setHasQuery(true);
+                                setIsSearching(true);
                                 setOpen(true);
+                                pumpWorkerSearch();
                                 return;
                             }
                             if (selectedResult) {
@@ -236,7 +253,7 @@ export default function CatalogSearchPalette() {
                         <span className="hidden sm:inline">Opens in side panel</span>
                     </div>
                     <div id="wf-catalog-search-options" role="listbox" aria-label="Catalog search results" className="max-h-[420px] overflow-y-auto p-2">
-                        {!query.trim() ? (
+                        {!hasQuery ? (
                             <div role="status" className="px-3 py-8 text-center text-sm text-[color:var(--wf-text-muted)]">
                                 Start typing to search the catalog without mixing in page navigation.
                             </div>

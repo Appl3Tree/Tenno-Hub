@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import { spendableStandingRange } from "../../domain/account/standingReconciliation";
 import { getSyndicateVendorEntry } from "../../domain/catalog/syndicates/syndicateVendorCatalog";
 import { PR } from "../../domain/ids/prereqIds";
@@ -9,7 +9,9 @@ import type { SyndicateState } from "../../domain/types";
 import { useFarmingPlannerPreferences } from "../../lib/farmingPlannerPreferences";
 import { useTrackerStore } from "../../store/store";
 import { WorkspaceCommandBar, WorkspaceEmptyState, WorkspacePillButton } from "../workspace/WorkspaceChrome";
-import SyndicateDetailsModal, { type ModalTab } from "./SyndicateDetailsModal";
+import type { ModalTab } from "./SyndicateDetailsModal";
+
+const SyndicateDetailsModal = lazy(() => import("./SyndicateDetailsModal"));
 import { CANONICAL_SYNDICATES, syndicateIconUrl, type CanonicalSyndicate } from "./syndicateData";
 import {
     clamp,
@@ -596,20 +598,24 @@ export default function SyndicatesGrid() {
                 ))
             )}
 
-            <SyndicateDetailsModal
-                open={selectedCanon !== null}
-                onClose={() => setSelectedId(null)}
-                title={selectedCanon?.name ?? "Syndicate"}
-                entry={selectedCanon ? getSyndicateVendorEntry(selectedCanon.id) : null}
-                canon={selectedCanon}
-                initialTab={initialModalTab}
-                playerRank={selectedState?.rank ?? 0}
-                playerStanding={selectedState?.standing}
-                standingKnown={selectedState ? selectedState.standingKnown !== false : true}
-                masteryRank={masteryRank}
-                pledgedIds={pledgedIds}
-                onSetPledged={setPledged}
-            />
+            {selectedCanon !== null ? (
+                <Suspense fallback={null}>
+                    <SyndicateDetailsModal
+                        open={selectedCanon !== null}
+                        onClose={() => setSelectedId(null)}
+                        title={selectedCanon.name}
+                        entry={getSyndicateVendorEntry(selectedCanon.id)}
+                        canon={selectedCanon}
+                        initialTab={initialModalTab}
+                        playerRank={selectedState?.rank ?? 0}
+                        playerStanding={selectedState?.standing}
+                        standingKnown={selectedState ? selectedState.standingKnown !== false : true}
+                        masteryRank={masteryRank}
+                        pledgedIds={pledgedIds}
+                        onSetPledged={setPledged}
+                    />
+                </Suspense>
+            ) : null}
         </div>
     );
 }

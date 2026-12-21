@@ -142,6 +142,7 @@ export interface FullCatalog {
 }
 
 const CATALOG_SOURCES: CatalogSource[] = ["items", "mods", "modsets", "rivens", "moddescriptions"];
+const DISPLAY_NAME_COLLATOR = new Intl.Collator();
 
 /** Rebuild all derived catalog indexes after a validated maintainer item patch. */
 export function rebuildFullCatalogFromRecords(input: Record<string, unknown>): FullCatalog {
@@ -217,8 +218,8 @@ export function rebuildFullCatalogFromRecords(input: Record<string, unknown>): F
         }
     }
     for (const source of CATALOG_SOURCES) {
-        idsBySource[source].sort((a, b) => recordsById[a].displayName.localeCompare(recordsById[b].displayName));
-        displayableIdsBySource[source].sort((a, b) => recordsById[a].displayName.localeCompare(recordsById[b].displayName));
+        idsBySource[source].sort((a, b) => DISPLAY_NAME_COLLATOR.compare(recordsById[a].displayName, recordsById[b].displayName));
+        displayableIdsBySource[source].sort((a, b) => DISPLAY_NAME_COLLATOR.compare(recordsById[a].displayName, recordsById[b].displayName));
     }
 
     const itemIds = idsBySource.items.slice();
@@ -755,33 +756,6 @@ export function buildFullCatalog(includeApproved = true): FullCatalog {
 
     const recordsById: Record<CatalogId, CatalogRecordBase> = {} as Record<CatalogId, CatalogRecordBase>;
 
-    const idsBySource: Record<CatalogSource, CatalogId[]> = {
-        items: [],
-        mods: [],
-        modsets: [],
-        rivens: [],
-        moddescriptions: []
-    };
-
-    const displayableIdsBySource: Record<CatalogSource, CatalogId[]> = {
-        items: [],
-        mods: [],
-        modsets: [],
-        rivens: [],
-        moddescriptions: []
-    };
-
-    const nameIndex: Record<string, CatalogId[]> = {};
-    const categoryIndex: Record<string, CatalogId[]> = {};
-
-    const missingNameBySource: Record<CatalogSource, number> = {
-        items: 0,
-        mods: 0,
-        modsets: 0,
-        rivens: 0,
-        moddescriptions: 0
-    };
-
     function ingestMap(source: CatalogSource, map: Record<string, CatalogRaw>): void {
         for (const [pathKey, rec] of Object.entries(map)) {
             const id = toCatalogId(source, pathKey);
@@ -789,13 +763,9 @@ export function buildFullCatalog(includeApproved = true): FullCatalog {
             const displayName = (source === "items" && (syndicateBlueprintLabels as Record<string, string>)[pathKey]) || getDisplayName(pathKey, rec);
             const isDisplayable = displayName !== pathKey;
 
-            if (!isDisplayable) {
-                missingNameBySource[source] += 1;
-            }
-
             const categories = getCategoriesFromWfcdLike(rec);
 
-            const record: CatalogRecordBase = {
+            recordsById[id] = {
                 id,
                 source,
                 path: pathKey,
@@ -805,23 +775,7 @@ export function buildFullCatalog(includeApproved = true): FullCatalog {
                 categories,
                 raw: rec
             };
-
-            recordsById[id] = record;
-            idsBySource[source].push(id);
-
-            if (isDisplayable) {
-                displayableIdsBySource[source].push(id);
-            }
-
-            pushIndex(nameIndex, normalizeName(displayName), id);
-
-            for (const cat of categories) {
-                pushIndex(categoryIndex, cat, id);
-            }
         }
-
-        idsBySource[source].sort((a, b) => recordsById[a].displayName.localeCompare(recordsById[b].displayName));
-        displayableIdsBySource[source].sort((a, b) => recordsById[a].displayName.localeCompare(recordsById[b].displayName));
     }
 
     ingestMap("items", itemsMap);
@@ -904,6 +858,15 @@ export function applyGeneratedItemOverrides(base: FullCatalog, rawOverrides: unk
     return rebuildFullCatalogFromRecords(records);
 }
 
-export const FULL_CATALOG_BASE: FullCatalog = buildFullCatalog();
-export const FULL_CATALOG: FullCatalog = applyGeneratedItemOverrides(FULL_CATALOG_BASE, farmingItemOverrides);
+function buildDefaultFullCatalogWithOverrides(): FullCatalog {
+    const base = buildFullCatalog();
+    const doc = farmingItemOverrides as unknown as { overrides?: unknown[] };
+    if (Array.isArray(doc?.overrides) && doc.overrides.length === 0) {
+        return base;
+    }
+    return applyGeneratedItemOverrides(base, farmingItemOverrides);
+}
+
+export const FULL_CATALOG: FullCatalog = buildDefaultFullCatalogWithOverrides();
+export const FULL_CATALOG_BASE: FullCatalog = FULL_CATALOG;
 

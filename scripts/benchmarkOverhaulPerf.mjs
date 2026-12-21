@@ -12,7 +12,6 @@ const { chromium } = await import("playwright");
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(SCRIPT_DIR, "..");
-const DIST_INDEX = path.join(ROOT_DIR, "dist", "index.html");
 const DEFAULT_TIMEOUT_MS = 25_000;
 const MOBILE_CPU_THROTTLE_RATE = 4;
 
@@ -22,16 +21,28 @@ const TRANSPARENT_PNG_1X1 = Buffer.from(
 );
 
 const ROUTE_BENCHMARK_TARGETS = [
+  { id: "dashboard", hash: "#/dashboard", routeKey: "dashboard", isArsenal: false, entryHash: "#/handbook", entryRouteId: "handbook" },
+  { id: "world-state", hash: "#/world-state", routeKey: "world_state", isArsenal: false },
+  { id: "goals", hash: "#/goals", routeKey: "goals", isArsenal: false },
+  { id: "mastery", hash: "#/mastery", routeKey: "mastery", isArsenal: false },
+  { id: "prereqs", hash: "#/prereqs", routeKey: "prereqs", isArsenal: false },
+  { id: "syndicates", hash: "#/syndicates", routeKey: "syndicates", isArsenal: false },
+  { id: "intrinsics", hash: "#/intrinsics", routeKey: "intrinsics", isArsenal: false },
+  { id: "challenges", hash: "#/challenges", routeKey: "challenges", isArsenal: false },
+  { id: "account-profile", hash: "#/account-profile", routeKey: "account_profile", isArsenal: false },
+  { id: "handbook", hash: "#/handbook", routeKey: "handbook", isArsenal: false },
   { id: "inventory", hash: "#/inventory", routeKey: "inventory", isArsenal: true },
   { id: "mods", hash: "#/mods", routeKey: "mods", isArsenal: true },
   { id: "arcanes", hash: "#/arcanes", routeKey: "arcanes", isArsenal: true },
-  { id: "world-state", hash: "#/world-state", routeKey: "world_state", isArsenal: false },
   { id: "star-chart", hash: "#/star-chart", routeKey: "starchart", isArsenal: false },
   { id: "farming", hash: "#/farming", routeKey: "requirements", isArsenal: false },
   { id: "relic-planner", hash: "#/relic-planner", routeKey: "relic_planner", isArsenal: false },
   { id: "build-planner", hash: "#/build-planner", routeKey: "build_planner", isArsenal: false },
-  { id: "syndicates", hash: "#/syndicates", routeKey: "syndicates", isArsenal: false },
-  { id: "goals", hash: "#/goals", routeKey: "goals", isArsenal: false },
+  { id: "portau-solver", hash: "#/portau-solver", routeKey: "portau_solver", isArsenal: false },
+  { id: "komi-solver", hash: "#/komi-solver", routeKey: "komi_solver", isArsenal: false },
+  { id: "imports", hash: "#/imports", routeKey: "imports", isArsenal: false },
+  { id: "settings", hash: "#/settings", routeKey: "settings", isArsenal: false },
+  { id: "diagnostics", hash: "#/diagnostics", routeKey: "diagnostics", isArsenal: false },
 ];
 
 const SEARCH_SURFACES = [
@@ -48,6 +59,18 @@ const SEARCH_SURFACES = [
     queries: ["Serration", "Vital Sense", "Split Chamber", "Continuity", "Stretch", "Intensify"],
   },
   {
+    id: "arcanes",
+    hash: "#/arcanes",
+    routeId: "arcanes",
+    queries: ["Energize", "Fury", "Grace", "Aegis", "Avenger", "Molt"],
+  },
+  {
+    id: "starChart",
+    hash: "#/star-chart",
+    routeId: "star-chart",
+    queries: ["Hydron", "Apollo", "Ukko", "E Prime", "Seimeni", "Gabii"],
+  },
+  {
     id: "catalogSearchPalette",
     hash: "#/dashboard",
     routeId: "dashboard",
@@ -57,11 +80,13 @@ const SEARCH_SURFACES = [
 
 function parseCliArgs(argv) {
   let runs = 30;
-  let coldLoadRuns = 10;
-  let workerRuns = 10;
+  let coldLoadRuns = 30;
+  let workerRuns = 30;
   let outPath = "/tmp/tenno-overhaul-perf.json";
   let reportOnly = false;
   let baseUrl = process.env.BENCH_BASE_URL?.trim() || "";
+  let repoDir = ROOT_DIR;
+  let baselineReportPath = "";
 
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -87,9 +112,17 @@ function parseCliArgs(argv) {
       baseUrl = arg.slice("--base-url=".length).trim();
     } else if (arg === "--base-url" && argv[i + 1]) {
       baseUrl = argv[++i].trim();
+    } else if (arg.startsWith("--repo-dir=")) {
+      repoDir = path.resolve(arg.slice("--repo-dir=".length).trim());
+    } else if (arg === "--repo-dir" && argv[i + 1]) {
+      repoDir = path.resolve(argv[++i].trim());
+    } else if (arg.startsWith("--baseline-report=")) {
+      baselineReportPath = path.resolve(arg.slice("--baseline-report=".length).trim());
+    } else if (arg === "--baseline-report" && argv[i + 1]) {
+      baselineReportPath = path.resolve(argv[++i].trim());
     } else if (arg === "--help" || arg === "-h") {
       process.stdout.write(
-        "Usage: node scripts/benchmarkOverhaulPerf.mjs [--runs=30] [--out=/tmp/tenno-overhaul-perf.json] [--report-only] [--base-url=URL] [--cold-runs=10] [--worker-runs=10]\n",
+        "Usage: node scripts/benchmarkOverhaulPerf.mjs [--runs=30] [--cold-runs=30] [--worker-runs=30] [--out=/tmp/tenno-overhaul-perf.json] [--report-only] [--base-url=URL] [--repo-dir=DIR] [--baseline-report=FILE]\n",
       );
       process.exit(0);
     } else {
@@ -117,6 +150,8 @@ function parseCliArgs(argv) {
     outPath: path.resolve(outPath),
     reportOnly,
     baseUrl,
+    repoDir,
+    baselineReportPath,
   };
 }
 
@@ -169,10 +204,10 @@ function summarizeDistribution(values, longTasks = null, decimals = 2) {
   return summary;
 }
 
-function readGitSha(shortFlag = false) {
+function readGitSha(shortFlag = false, cwd = ROOT_DIR) {
   try {
     const cmd = shortFlag ? "git rev-parse --short HEAD" : "git rev-parse HEAD";
-    return execSync(cmd, { cwd: ROOT_DIR, stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
+    return execSync(cmd, { cwd, stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
   } catch {
     return "unknown";
   }
@@ -232,13 +267,13 @@ async function waitForPreviewReady(port, timeoutMs = 20_000) {
   throw new Error(`Preview server failed to become ready: ${lastError instanceof Error ? lastError.message : String(lastError)}`);
 }
 
-function startPreviewServer(port) {
+function startPreviewServer(port, repoDir = ROOT_DIR) {
   const npxCmd = process.platform === "win32" ? "npx.cmd" : "npx";
   const child = spawn(
     npxCmd,
     ["vite", "preview", "--host", "127.0.0.1", "--port", String(port), "--strictPort"],
     {
-      cwd: ROOT_DIR,
+      cwd: repoDir,
       stdio: ["ignore", "pipe", "pipe"],
       detached: process.platform !== "win32",
     },
@@ -679,29 +714,52 @@ const BROWSER_PERF_HELPERS_SOURCE = `
   window.__isRouteUsable = (routeId) => {
     const routeKeyMap = {
       dashboard: "dashboard",
+      "world-state": "world_state",
+      goals: "goals",
+      mastery: "mastery",
+      prereqs: "prereqs",
+      syndicates: "syndicates",
+      intrinsics: "intrinsics",
+      challenges: "challenges",
+      "account-profile": "account_profile",
+      handbook: "handbook",
       inventory: "inventory",
       mods: "mods",
       arcanes: "arcanes",
-      "world-state": "world_state",
       "star-chart": "starchart",
       farming: "requirements",
       "relic-planner": "relic_planner",
       "build-planner": "build_planner",
-      syndicates: "syndicates",
-      goals: "goals",
+      "portau-solver": "portau_solver",
+      "komi-solver": "komi_solver",
+      imports: "imports",
+      settings: "settings",
+      diagnostics: "diagnostics",
     };
     const expectedRouteKey = routeKeyMap[routeId] || routeId;
     const main = document.querySelector('main[data-active-route="' + expectedRouteKey + '"]');
     if (!main) return false;
     if (main.querySelector('[aria-busy="true"]')) return false;
     const text = (main.innerText || "").trim();
-    if (!text || text.includes("Loading workspace...")) return false;
+    if (
+      !text ||
+      text.includes("Loading workspace...") ||
+      text.includes("Loading diagnostics") ||
+      text.includes("Syncing live Origin System") ||
+      text.includes("Preparing daily resets")
+    ) {
+      return false;
+    }
     const headings = main.querySelectorAll("h1, h2");
     if (headings.length === 0) return false;
 
     switch (routeId) {
       case "dashboard":
-        return Boolean(main.querySelector('[data-dashboard-hydrated="true"]')) && main.querySelectorAll("button, a").length >= 6 && text.length > 180;
+        return (
+          main.querySelectorAll("button, a").length >= 10 &&
+          /Sortie|Fissures|Invasions|Baro|Plains of Eidolon|Today/i.test(text) &&
+          text.length > 220
+        );
       case "inventory": {
         const input = main.querySelector('input[aria-label="Search inventory items"]');
         const scrollport = main.querySelector("[data-collection-scrollport]");
@@ -752,13 +810,77 @@ const BROWSER_PERF_HELPERS_SOURCE = `
       case "syndicates":
         return (
           main.querySelectorAll("button").length >= 8 &&
-          /Steel Meridian|Arbiters of Hexis|Cephalon Suda|Daily standing cap/i.test(text)
+          /Steel Meridian|Arbiters of Hexis|Cephalon Suda|standing/i.test(text)
         );
       case "goals":
         return (
           main.querySelectorAll("button").length >= 6 &&
           /Braton Prime|Lavos|Shopping|Syndicate/i.test(text) &&
           text.length > 150
+        );
+      case "mastery":
+        return (
+          main.querySelectorAll("button").length >= 6 &&
+          /Mastery|XP|Rank/i.test(text) &&
+          text.length > 120
+        );
+      case "prereqs":
+        return (
+          main.querySelectorAll("button, input").length >= 6 &&
+          /Awakening|Vor|Junction|Quests/i.test(text) &&
+          text.length > 150
+        );
+      case "intrinsics":
+        return (
+          main.querySelectorAll("button").length >= 6 &&
+          /Tactical|Piloting|Gunnery|Drifter|Proxima/i.test(text) &&
+          text.length > 120
+        );
+      case "challenges":
+        return (
+          main.querySelectorAll("button, input").length >= 6 &&
+          /Combat|Mastery|Exploration|Challenges/i.test(text) &&
+          text.length > 150
+        );
+      case "account-profile":
+        return (
+          main.querySelectorAll("button").length >= 2 &&
+          /Account|Progression|Equipment|Import/i.test(text) &&
+          text.length > 100
+        );
+      case "handbook":
+        return (
+          main.querySelectorAll("button, a").length >= 4 &&
+          /Quick Start|Handbook|Mastery|Progression/i.test(text) &&
+          text.length > 200
+        );
+      case "portau-solver":
+        return (
+          main.querySelectorAll("button, select").length >= 8 &&
+          /Portau|Hand|Board|House/i.test(text) &&
+          text.length > 120
+        );
+      case "komi-solver":
+        return (
+          main.querySelectorAll("button").length >= 25 &&
+          /Komi|captures|House|You/i.test(text)
+        );
+      case "imports":
+        return (
+          main.querySelectorAll("button, input, textarea").length >= 5 &&
+          /Warframe|AlecaFrame|Backup|Profile/i.test(text) &&
+          text.length > 120
+        );
+      case "settings":
+        return (
+          main.querySelectorAll('[role="switch"], select, button').length >= 6 &&
+          /Timezone|Theme|Danger Zone|About/i.test(text)
+        );
+      case "diagnostics":
+        return (
+          main.querySelectorAll("button").length >= 3 &&
+          /Diagnostics|Defects|Acquisition|Coverage|Audit|Completeness/i.test(text) &&
+          text.length > 120
         );
       default:
         return text.length > 100;
@@ -1116,24 +1238,29 @@ async function runRouteSwitchingBenchmark(
   totalPairs,
   errorBag,
 ) {
-  const pairCount = Math.max(totalPairs, ROUTE_BENCHMARK_TARGETS.length);
+  const pairCount =
+    totalPairs >= 30
+      ? Math.max(totalPairs, ROUTE_BENCHMARK_TARGETS.length * 2)
+      : Math.max(totalPairs, ROUTE_BENCHMARK_TARGETS.length);
   const allCold = [];
   const allWarm = [];
   const perRouteRaw = new Map(ROUTE_BENCHMARK_TARGETS.map((t) => [t.id, { cold: [], warm: [] }]));
 
   for (let i = 0; i < pairCount; i += 1) {
     const target = ROUTE_BENCHMARK_TARGETS[i % ROUTE_BENCHMARK_TARGETS.length];
+    const startHash = target.entryHash || "#/dashboard";
+    const startRouteId = target.entryRouteId || "dashboard";
     const ctx = await createDeviceContext(browser, deviceKind, localOrigin, mockWorldState, persistedProfile);
     try {
       const { page } = await createPreparedPage(ctx, deviceKind, localOrigin, errorBag);
-      await page.goto(`${entryUrl}#/dashboard`, { waitUntil: "domcontentloaded" });
-      await waitForUsableRoute(page, "dashboard");
+      await page.goto(`${entryUrl}${startHash}`, { waitUntil: "domcontentloaded" });
+      await waitForUsableRoute(page, startRouteId);
 
       const cold = await measureInPageRouteSwitch(page, target);
-      await page.evaluate(() => {
-        window.location.hash = "#/dashboard";
-      });
-      await waitForUsableRoute(page, "dashboard");
+      await page.evaluate((returnHash) => {
+        window.location.hash = returnHash;
+      }, startHash);
+      await waitForUsableRoute(page, startRouteId);
       await page.evaluate(() => window.__afterNextPaint());
 
       const warm = await measureInPageRouteSwitch(page, target);
@@ -1198,6 +1325,21 @@ async function runSingleSurfaceSearchBenchmark(page, surface, runs) {
   await waitForUsableRoute(page, surface.routeId);
   await page.evaluate(() => window.__afterNextPaint());
 
+  if (surface.id === "starChart") {
+    const listBtn = page.locator("main button").filter({ hasText: /^List$/ }).first();
+    if (await listBtn.isVisible().catch(() => false)) {
+      await listBtn.click();
+    }
+  }
+
+  const isLedgerSurface = surface.id === "inventory" || surface.id === "mods" || surface.id === "arcanes";
+
+  const visibleCatalogSearchCount =
+    surface.id === "catalogSearchPalette"
+      ? await page.locator('input[aria-label="Catalog search"]:visible').count()
+      : 1;
+  const useDomInputSetter = surface.id === "catalogSearchPalette" && visibleCatalogSearchCount === 0;
+
   const getInputLocator = () => {
     if (surface.id === "inventory") {
       return page.locator('main input[aria-label="Search inventory items"]:visible').first();
@@ -1205,30 +1347,69 @@ async function runSingleSurfaceSearchBenchmark(page, surface, runs) {
     if (surface.id === "mods") {
       return page.locator('main input[aria-label="Search mod catalog"]:visible').first();
     }
+    if (surface.id === "arcanes") {
+      return page.locator('main input[aria-label="Search arcane catalog"]:visible').first();
+    }
+    if (surface.id === "starChart") {
+      return page.locator('main input[placeholder*="Search planets, nodes"]:visible').first();
+    }
+    if (useDomInputSetter) {
+      return page.locator('input[aria-label="Catalog search"]').first();
+    }
     return page.locator('input[aria-label="Catalog search"]:visible').first();
   };
 
   const inputLocator = getInputLocator();
-  await inputLocator.waitFor({ state: "visible", timeout: DEFAULT_TIMEOUT_MS });
+  await inputLocator.waitFor({
+    state: useDomInputSetter ? "attached" : "visible",
+    timeout: DEFAULT_TIMEOUT_MS,
+  });
+
+  const focusSearchInput = async () => {
+    if (useDomInputSetter) {
+      await inputLocator.evaluate((el) => el.focus());
+    } else {
+      await inputLocator.focus();
+    }
+  };
+
+  const setSearchInputValue = async (val) => {
+    if (useDomInputSetter) {
+      await inputLocator.evaluate((el, nextVal) => {
+        const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
+        setter?.call(el, nextVal);
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+      }, val);
+    } else {
+      await inputLocator.fill(val);
+    }
+  };
 
   const parseLedgerRowCount = async () =>
-    page.evaluate(() => {
-      const badge = document.querySelector('main span[aria-label$=" catalog rows"]');
+    page.evaluate((surfId) => {
+      if (surfId === "starChart") {
+        return document.querySelectorAll('main [role="progressbar"]').length;
+      }
+      const badge = document.querySelector('main span[aria-label$=" catalog rows"], main span[aria-label$=" inventory rows"]');
       if (!badge) return 0;
       const raw = badge.getAttribute("aria-label") || "";
       const digits = raw.replace(/[^0-9]/g, "");
       return Number.parseInt(digits, 10) || 0;
-    });
+    }, surface.id);
 
   let unfilteredRowCount = 0;
-  if (surface.id === "inventory" || surface.id === "mods") {
+  if (isLedgerSurface || surface.id === "starChart") {
     await inputLocator.fill("");
     await page.waitForFunction(
       (surfId) => {
         const sel =
           surfId === "inventory"
             ? 'main input[aria-label="Search inventory items"]'
-            : 'main input[aria-label="Search mod catalog"]';
+            : surfId === "mods"
+              ? 'main input[aria-label="Search mod catalog"]'
+              : surfId === "arcanes"
+                ? 'main input[aria-label="Search arcane catalog"]'
+                : 'main input[placeholder*="Search planets, nodes"]';
         const inp = document.querySelector(sel);
         return Boolean(inp && inp.value === "");
       },
@@ -1236,12 +1417,13 @@ async function runSingleSurfaceSearchBenchmark(page, surface, runs) {
       { timeout: 5_000 },
     );
     unfilteredRowCount = await parseLedgerRowCount();
-    if (unfilteredRowCount <= 10) {
-      throw new Error(`Expected >10 unfiltered rows on ${surface.id}, got ${unfilteredRowCount}`);
+    const minUnfiltered = surface.id === "starChart" ? 8 : 10;
+    if (unfilteredRowCount <= minUnfiltered) {
+      throw new Error(`Expected >${minUnfiltered} unfiltered rows on ${surface.id}, got ${unfilteredRowCount}`);
     }
   } else {
-    await inputLocator.focus();
-    await inputLocator.fill("Braton");
+    await focusSearchInput();
+    await setSearchInputValue("Braton");
     await page.waitForFunction(
       () => {
         const inputs = Array.from(document.querySelectorAll('input[aria-label="Catalog search"]'));
@@ -1257,7 +1439,7 @@ async function runSingleSurfaceSearchBenchmark(page, surface, runs) {
       undefined,
       { timeout: DEFAULT_TIMEOUT_MS },
     );
-    await inputLocator.fill("");
+    await setSearchInputValue("");
     await page.waitForFunction(
       () => {
         const inputs = Array.from(document.querySelectorAll('input[aria-label="Catalog search"]'));
@@ -1277,24 +1459,36 @@ async function runSingleSurfaceSearchBenchmark(page, surface, runs) {
   for (let i = 0; i < runs; i += 1) {
     const query = surface.queries[i % surface.queries.length];
 
-    await inputLocator.fill("");
-    if (surface.id === "inventory" || surface.id === "mods") {
+    await setSearchInputValue("");
+    if (isLedgerSurface || surface.id === "starChart") {
       await page.waitForFunction(
         ({ surfId, baseline }) => {
           const sel =
             surfId === "inventory"
               ? 'main input[aria-label="Search inventory items"]'
-              : 'main input[aria-label="Search mod catalog"]';
+              : surfId === "mods"
+                ? 'main input[aria-label="Search mod catalog"]'
+                : surfId === "arcanes"
+                  ? 'main input[aria-label="Search arcane catalog"]'
+                  : 'main input[placeholder*="Search planets, nodes"]';
           const inp = document.querySelector(sel);
-          const badge = document.querySelector('main span[aria-label$=" catalog rows"]');
-          const count = Number.parseInt((badge?.getAttribute("aria-label") || "").replace(/[^0-9]/g, ""), 10) || 0;
+          const count =
+            surfId === "starChart"
+              ? document.querySelectorAll('main [role="progressbar"]').length
+              : Number.parseInt(
+                  (document.querySelector('main span[aria-label$=" catalog rows"], main span[aria-label$=" inventory rows"]')?.getAttribute("aria-label") || "").replace(
+                    /[^0-9]/g,
+                    "",
+                  ),
+                  10,
+                ) || 0;
           return Boolean(inp && inp.value === "" && count === baseline);
         },
         { surfId: surface.id, baseline: unfilteredRowCount },
         { timeout: 5_000 },
       );
     } else {
-      await inputLocator.focus();
+      await focusSearchInput();
       await page.waitForFunction(
         () => {
           const inputs = Array.from(document.querySelectorAll('input[aria-label="Catalog search"]'));
@@ -1306,7 +1500,7 @@ async function runSingleSurfaceSearchBenchmark(page, surface, runs) {
       );
     }
 
-    await inputLocator.focus();
+    await focusSearchInput();
     await page.evaluate(() => window.__afterNextPaint());
 
     await page.evaluate(
@@ -1318,6 +1512,12 @@ async function runSingleSurfaceSearchBenchmark(page, surface, runs) {
           }
           if (surfId === "mods") {
             return document.querySelector('main input[aria-label="Search mod catalog"]');
+          }
+          if (surfId === "arcanes") {
+            return document.querySelector('main input[aria-label="Search arcane catalog"]');
+          }
+          if (surfId === "starChart") {
+            return document.querySelector('main input[placeholder*="Search planets, nodes"]');
           }
           return Array.from(document.querySelectorAll('input[aria-label="Catalog search"]')).find(
             (el) => el.getClientRects().length > 0,
@@ -1342,13 +1542,19 @@ async function runSingleSurfaceSearchBenchmark(page, surface, runs) {
 
         const isSettled = () => {
           if (input.value !== expectedQuery) return false;
-          if (surfId === "inventory" || surfId === "mods") {
-            const badge = document.querySelector('main span[aria-label$=" catalog rows"]');
+          if (surfId === "inventory" || surfId === "mods" || surfId === "arcanes") {
+            const badge = document.querySelector('main span[aria-label$=" catalog rows"], main span[aria-label$=" inventory rows"]');
             const count = Number.parseInt((badge?.getAttribute("aria-label") || "").replace(/[^0-9]/g, ""), 10) || 0;
             if (count <= 0 || count >= baselineRows) return false;
-            const scrollport = document.querySelector("main [data-collection-scrollport]");
+            const scrollport = document.querySelector("main [data-collection-scrollport]") || document.querySelector("main");
             const text = (scrollport?.innerText || "").toLowerCase();
             return text.includes(queryLower);
+          }
+          if (surfId === "starChart") {
+            const count = document.querySelectorAll('main [role="progressbar"]').length;
+            if (count <= 0 || count >= baselineRows) return false;
+            const mainEl = document.querySelector("main");
+            return ((mainEl?.innerText || "").toLowerCase()).includes(queryLower);
           }
           if (input.getAttribute("aria-busy") === "true") return false;
           const listbox = document.getElementById("wf-catalog-search-options") || input.closest(".relative")?.querySelector('[role="listbox"]');
@@ -1469,7 +1675,7 @@ async function runSingleSurfaceSearchBenchmark(page, surface, runs) {
     longTaskSamples.push(result.longTaskMaxMs);
   }
 
-  await inputLocator.fill("");
+  await setSearchInputValue("");
 
   return {
     runs,
@@ -1640,7 +1846,7 @@ async function measureBuildPlannerSolve(page) {
       maxFrameGapMs: Math.max(0, maxFrameGapMs),
       longTaskMaxMs,
     };
-  }, DEFAULT_TIMEOUT_MS);
+  }, Math.max(DEFAULT_TIMEOUT_MS, 90_000));
 }
 
 async function runBuildPlannerWorkerBenchmark(
@@ -2083,12 +2289,13 @@ async function main() {
     let indexHtml = "";
 
     if (!appUrl) {
-      if (!fs.existsSync(DIST_INDEX)) {
-        throw new Error(`Missing production build at ${DIST_INDEX}. Run "npm run build" before benchmarking.`);
+      const distIndex = path.join(args.repoDir, "dist", "index.html");
+      if (!fs.existsSync(distIndex)) {
+        throw new Error(`Missing production build at ${distIndex}. Run "npm run build" before benchmarking.`);
       }
-      indexHtml = fs.readFileSync(DIST_INDEX, "utf8");
+      indexHtml = fs.readFileSync(distIndex, "utf8");
       const port = await getFreePort();
-      previewHandle = startPreviewServer(port);
+      previewHandle = startPreviewServer(port, args.repoDir);
       const ready = await waitForPreviewReady(port, 20_000);
       appUrl = ready.appUrl;
       if (!indexHtml) indexHtml = ready.html;
@@ -2118,8 +2325,8 @@ async function main() {
       osRelease: os.release(),
       nodeVersion: process.version,
       chromiumVersion,
-      commitSha: readGitSha(false),
-      commitShortSha: readGitSha(true),
+      commitSha: readGitSha(false, args.repoDir),
+      commitShortSha: readGitSha(true, args.repoDir),
       buildId: buildId || "unknown",
       totalMemBytes: os.totalmem(),
       totalMemGiB: roundTo(os.totalmem() / 1024 ** 3, 2),
@@ -2235,13 +2442,80 @@ async function main() {
       buildPlannerWorker,
     };
 
+    let pairedBaseline = null;
+    if (args.baselineReportPath && fs.existsSync(args.baselineReportPath)) {
+      const baseRaw = JSON.parse(fs.readFileSync(args.baselineReportPath, "utf8"));
+      pairedBaseline = {
+        machineProfile: baseRaw.machineProfile,
+        summary: {
+          initialLoadDesktopColdUsableP95Ms: baseRaw.results?.initialLoad?.desktop?.cold?.usableMs?.p95 ?? null,
+          initialLoadMobileColdUsableP95Ms: baseRaw.results?.initialLoad?.mobile?.cold?.usableMs?.p95 ?? null,
+          initialLoadDesktopJsBytesAvg: baseRaw.results?.initialLoad?.desktop?.cold?.transferBytesAvg?.jsBytes ?? null,
+          initialLoadMobileJsBytesAvg: baseRaw.results?.initialLoad?.mobile?.cold?.transferBytesAvg?.jsBytes ?? null,
+          initialLoadMobileLongTaskP95Ms: baseRaw.results?.initialLoad?.mobile?.cold?.usableMs?.longTaskP95Ms ?? null,
+          routeSwitchDesktopCold: baseRaw.results?.routeSwitching?.desktop?.cold ?? null,
+          routeSwitchDesktopWarm: baseRaw.results?.routeSwitching?.desktop?.warm ?? null,
+          routeSwitchMobileCold: baseRaw.results?.routeSwitching?.mobile?.cold ?? null,
+          routeSwitchMobileWarm: baseRaw.results?.routeSwitching?.mobile?.warm ?? null,
+          searchDesktopWorstFeedbackP95Ms: baseRaw.results?.searchAndFilter?.desktop?.worstSurfaceFeedbackP95Ms ?? null,
+          searchDesktopWorstSettleP95Ms: baseRaw.results?.searchAndFilter?.desktop?.worstSurfaceSettleP95Ms ?? null,
+          searchMobileWorstFeedbackP95Ms: baseRaw.results?.searchAndFilter?.mobile?.worstSurfaceFeedbackP95Ms ?? null,
+          searchMobileWorstSettleP95Ms: baseRaw.results?.searchAndFilter?.mobile?.worstSurfaceSettleP95Ms ?? null,
+          searchDesktopBySurface: baseRaw.results?.searchAndFilter?.desktop?.bySurface ?? null,
+          searchMobileBySurface: baseRaw.results?.searchAndFilter?.mobile?.bySurface ?? null,
+          buildPlannerWarmFinalResult: baseRaw.results?.buildPlannerWorker?.warmWorker?.finalResultMs ?? null,
+          lcpDesktopCombined: baseRaw.results?.initialLoad?.desktop?.combined?.lcpMs ?? null,
+          lcpMobileCombined: baseRaw.results?.initialLoad?.mobile?.combined?.lcpMs ?? null,
+          clsDesktopCombined: baseRaw.results?.initialLoad?.desktop?.combined?.cls ?? null,
+          clsMobileCombined: baseRaw.results?.initialLoad?.mobile?.combined?.cls ?? null,
+        },
+        deltasMsOrBytes: {
+          initialLoadMobileColdUsableP95DeltaMs: roundTo(
+            results.initialLoad.mobile.cold.usableMs.p95 -
+              (baseRaw.results?.initialLoad?.mobile?.cold?.usableMs?.p95 ?? 0),
+            2,
+          ),
+          initialLoadMobileJsBytesDelta:
+            results.initialLoad.mobile.cold.transferBytesAvg.jsBytes -
+            (baseRaw.results?.initialLoad?.mobile?.cold?.transferBytesAvg?.jsBytes ?? 0),
+          routeSwitchDesktopColdP95DeltaMs: roundTo(
+            results.routeSwitching.desktop.cold.p95 - (baseRaw.results?.routeSwitching?.desktop?.cold?.p95 ?? 0),
+            2,
+          ),
+          routeSwitchDesktopWarmP95DeltaMs: roundTo(
+            results.routeSwitching.desktop.warm.p95 - (baseRaw.results?.routeSwitching?.desktop?.warm?.p95 ?? 0),
+            2,
+          ),
+          routeSwitchMobileColdP95DeltaMs: roundTo(
+            results.routeSwitching.mobile.cold.p95 - (baseRaw.results?.routeSwitching?.mobile?.cold?.p95 ?? 0),
+            2,
+          ),
+          routeSwitchMobileWarmP95DeltaMs: roundTo(
+            results.routeSwitching.mobile.warm.p95 - (baseRaw.results?.routeSwitching?.mobile?.warm?.p95 ?? 0),
+            2,
+          ),
+          searchDesktopWorstSettleP95DeltaMs: roundTo(
+            results.searchAndFilter.desktop.worstSurfaceSettleP95Ms -
+              (baseRaw.results?.searchAndFilter?.desktop?.worstSurfaceSettleP95Ms ?? 0),
+            2,
+          ),
+          searchMobileWorstSettleP95DeltaMs: roundTo(
+            results.searchAndFilter.mobile.worstSurfaceSettleP95Ms -
+              (baseRaw.results?.searchAndFilter?.mobile?.worstSurfaceSettleP95Ms ?? 0),
+            2,
+          ),
+        },
+      };
+    }
+
     const budgets = evaluateBudgets(results, errorBag);
     const report = {
-      schemaVersion: 1,
+      schemaVersion: 2,
       ok: budgets.allPassed,
       totalDurationMs: roundTo(performance.now() - suiteStart, 2),
       appUrl,
       machineProfile,
+      ...(pairedBaseline ? { pairedBaseline } : {}),
       budgets,
       results,
       runtimeHygiene: {

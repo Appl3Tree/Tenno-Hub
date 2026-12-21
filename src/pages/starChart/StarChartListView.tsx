@@ -1,7 +1,7 @@
 // StarChartListView — flat planet/node list with completion checkboxes.
 // Extracted from StarChart.tsx as part of Phase 5 file decomposition.
 
-import { useMemo, useState } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import { STAR_CHART_DATA } from "../../domain/catalog/starChart";
 import { PR } from "../../domain/ids/prereqIds";
 import type { StarChartNode } from "../../domain/models/starChart";
@@ -129,7 +129,24 @@ function StarChartListView({ steelPathMode, mapMode = "normal" }: SCListProps) {
     const [incompleteOnly, setIncompleteOnly] = useState(false);
     const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
 
-    const q = search.trim().toLowerCase();
+    const deferredSearch = useDeferredValue(search);
+    const q = deferredSearch.trim().toLowerCase();
+
+    const nodeLockStateByPlanet = useMemo(() => {
+        const map = new Map<string, ReturnType<typeof deriveStarChartNodeLockState>>();
+        for (const planet of planets) {
+            const allPlanetNodes = groupedByPlanet.get(planet.id) ?? [];
+            map.set(
+                planet.id,
+                deriveStarChartNodeLockState(
+                    allPlanetNodes,
+                    effectiveMap,
+                    PLANET_ENTRY_NODE_IDS[planet.id] ?? new Set<string>(),
+                ),
+            );
+        }
+        return map;
+    }, [effectiveMap, groupedByPlanet, planets]);
 
     const nodeTypeLabel: Record<string, string> = {
         mission: "", junction: "Junction", boss: "Boss", quest: "Quest", hub: "Hub", special: "Special"
@@ -159,11 +176,7 @@ function StarChartListView({ steelPathMode, mapMode = "normal" }: SCListProps) {
 
             {planets.map((planet) => {
                 const allPlanetNodes = groupedByPlanet.get(planet.id) ?? [];
-                const nodeLockState = deriveStarChartNodeLockState(
-                    allPlanetNodes,
-                    effectiveMap,
-                    PLANET_ENTRY_NODE_IDS[planet.id] ?? new Set<string>(),
-                );
+                const nodeLockState = nodeLockStateByPlanet.get(planet.id) ?? {};
                 const nodes = allPlanetNodes
                     .filter((n) => {
                         if (incompleteOnly && effectiveMap[n.id]) return false;

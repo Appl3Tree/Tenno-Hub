@@ -1,7 +1,7 @@
 // GoalCard — individual goal expansion card with tree view.
 // Extracted from Goals.tsx (Phase 5 decomposition).
 
-import { memo, useState, useCallback } from "react";
+import { Suspense, lazy, memo, useState, useCallback } from "react";
 import { CatalogThumb } from "../../components/media/CatalogThumb";
 import { ItemAcquisitionMethods } from "../../components/acquisition/ItemAcquisitionMethods";
 import { createPortal } from "react-dom";
@@ -10,11 +10,14 @@ import { useShallow } from "zustand/react/shallow";
 import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
 import { resolveCatalogMedia, useCatalogMediaReady } from "../../domain/catalog/useCatalogItemMedia";
 import { CARD_STYLE, safeInt } from "./goalsUtils";
-import { CraftingTreeModal } from "./GoalsTreeView";
+
+const LazyCraftingTreeModal = lazy(() =>
+    import("./GoalsTreeView").then((m) => ({ default: m.CraftingTreeModal })),
+);
 import { getGoalCatalogKind, getOwnedCountForGoal } from "../../domain/goals/catalogGoals";
 import type { RequirementPlanNode, RequirementStatus } from "../../domain/logic/sharedRequirementEngine";
 import { buildSearchDetailHash } from "../../domain/search/searchDetailHash";
-import { getSearchDetailRefForCatalogId } from "../../domain/search/globalSearch";
+import { getSearchDetailRefForCatalogId } from "../../domain/search/catalogDetailRef";
 
 function getGoalStatusBadge(status: RequirementStatus): { label: string; className: string } {
     if (status === "complete" || status === "craftable-now") {
@@ -245,12 +248,14 @@ export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInacti
             )}
 
             {goalKind === "item" && isTreeOpen && activeTreeRoot && createPortal(
-                <CraftingTreeModal
-                    title={name}
-                    subtitle={`Need ${qty.toLocaleString()} · Have ${have.toLocaleString()} · Remaining ${remaining.toLocaleString()}`}
-                    onClose={() => setIsTreeOpen(false)}
-                    root={activeTreeRoot}
-                />,
+                <Suspense fallback={null}>
+                    <LazyCraftingTreeModal
+                        title={name}
+                        subtitle={`Need ${qty.toLocaleString()} · Have ${have.toLocaleString()} · Remaining ${remaining.toLocaleString()}`}
+                        onClose={() => setIsTreeOpen(false)}
+                        root={activeTreeRoot}
+                    />
+                </Suspense>,
                 document.body
             )}
         </div>

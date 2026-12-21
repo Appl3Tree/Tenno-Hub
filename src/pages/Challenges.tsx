@@ -110,6 +110,7 @@ const ALL_CHALLENGES: ChallengeEntry[] = Object.values(
 
 const EMPTY_PROGRESS: Record<string, number> = {};
 const EMPTY_COMPLETED: Record<string, boolean> = {};
+const CHALLENGES_PAGE_SIZE = 48;
 
 type FilterMode = "all" | "completed" | "incomplete";
 
@@ -125,6 +126,7 @@ export default function Challenges() {
     const [filter, setFilter] = useState<FilterMode>("all");
     const [category, setCategory] = useState<ChallengeCategory>("All");
     const [sortMode, setSortMode] = useState<ChallengeSortMode>("default");
+    const [visibleLimit, setVisibleLimit] = useState(CHALLENGES_PAGE_SIZE);
 
     const hasImportedData = Object.keys(challengeProgress).length > 0 || Object.keys(challengeCompleted).length > 0;
 
@@ -313,8 +315,9 @@ export default function Challenges() {
                     }}
                 />
             ) : (
+                <div className="space-y-4">
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                    {filtered.map(c => {
+                    {filtered.slice(0, visibleLimit).map(c => {
                         const name = loc(c.name);
                         const desc = loc(c.description);
                         const progress = challengeProgress[c.uniqueName];
@@ -347,6 +350,8 @@ export default function Challenges() {
                                             <img
                                                 src={imgUrl}
                                                 alt={name}
+                                                loading="lazy"
+                                                decoding="async"
                                                 className="h-11 w-11 object-contain"
                                             />
                                         ) : (
@@ -424,6 +429,18 @@ export default function Challenges() {
                             </article>
                         );
                     })}
+                </div>
+                {filtered.length > visibleLimit ? (
+                    <div className="flex justify-center">
+                        <button
+                            type="button"
+                            onClick={() => setVisibleLimit((n) => n + CHALLENGES_PAGE_SIZE)}
+                            className="min-h-10 rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-4 py-2 text-xs font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]"
+                        >
+                            Show more challenges ({Math.min(visibleLimit, filtered.length)} of {filtered.length} shown)
+                        </button>
+                    </div>
+                ) : null}
                 </div>
             )}
         </div>

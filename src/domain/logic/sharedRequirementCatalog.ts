@@ -1,5 +1,5 @@
 import { FACTION_INITIATIONS, FACTION_OFFER_RANK_IDS } from "../catalog/syndicates/factionAugmentRanks";
-import { getRelicRefinementInputOptions, VOID_TRACES_ID } from "../items/relicRefinementInputs";
+import { getRelicRefinementInputOptions } from "../items/relicRefinementInputs";
 import { canonicalizeCatalogCounts, getCanonicalCatalogId } from "../catalog/catalogIdentity";
 import { getSyndicateAcquisitionRoutes, getSyndicateSourcePrerequisites, evaluateSyndicateAcquisitionRoute } from "../syndicates/vendorAcquisition";
 import type { SyndicateState } from "../types";
@@ -76,9 +76,6 @@ let catalogRecipeIndex: CatalogRecipeIndex | null = null;
 const internalRecordIds = new Set(internalFarmingRecords.ids);
 const routeAccess = routeAccessJson as unknown as CompactFarmingRouteAccess;
 const acquisitionInputs = acquisitionInputsJson as unknown as Record<string, Record<string, import("./sharedRequirementEngine").AcquisitionInputOption[]>>;
-const acquisitionInputIds = new Set<string>([VOID_TRACES_ID]);
-for (const sources of Object.values(acquisitionInputs)) for (const options of Object.values(sources))
-    for (const option of options) for (const part of option.inputs) acquisitionInputIds.add(part.itemId);
 const trackedPrerequisites = new Set<string>([...Object.values(PR), ...PERITA_GARNET_PRECEDING_NODES, ...FACTION_OFFER_RANK_IDS, ...FACTION_INITIATIONS.flatMap(f => [f.initiationId, f.firstInitiationId, f.disfavorId])]);
 
 type CompactRouteSourceIndex = { sourcePool?: unknown; byCatalogId?: unknown; canonicalByCatalogId?: unknown };
@@ -601,15 +598,33 @@ function inventoryCountWasRecorded(itemId: string, inventory: SharedCatalogInven
 
 function buildSharedRequirementInput(args: SharedCatalogPlanArgs): SharedRequirementInput {
     const index = buildCatalogRecipeIndex();
-    const itemIds = new Set(index.itemIds);
-    for (const itemId of acquisitionInputIds) itemIds.add(itemId);
-    for (const goal of args.goals) itemIds.add(getCanonicalCatalogId(goal.catalogId));
-
     const items: Record<string, RequirementItemDefinition> = Object.create(null) as Record<string, RequirementItemDefinition>;
     const spoilerProtection = args.spoilerProtection !== false;
     const explicitCompletedPrereqs = args.explicitCompletedPrereqs ?? args.completedPrereqs;
     const accessCache = new Map<string, Pick<RequirementAcquisitionOption, "state" | "availability" | "missingPrereqs" | "unconfirmedPrereqs">>();
-    for (const itemId of itemIds) {
+
+    // Expand only the exact transitive dependency closure reachable from the requested
+    // goals and pending crafts (recipes + acquisition inputs + relic refinement inputs).
+    const visited = new Set<string>();
+    const queue: string[] = [];
+    const enqueue = (rawId: string | undefined) => {
+        if (!rawId) return;
+        if (!visited.has(rawId)) {
+            visited.add(rawId);
+            queue.push(rawId);
+        }
+        const canonical = getCanonicalCatalogId(rawId);
+        if (!visited.has(canonical)) {
+            visited.add(canonical);
+            queue.push(canonical);
+        }
+    };
+
+    for (const goal of args.goals) enqueue(goal.catalogId);
+    for (const craft of args.pendingCrafts ?? []) enqueue(craft.itemId);
+
+    for (let cursor = 0; cursor < queue.length; cursor += 1) {
+        const itemId = queue[cursor]!;
         const record = FULL_CATALOG.recordsById[itemId as CatalogId];
         const isInternal = internalRecordIds.has(itemId) || isInternalFarmingRecord(itemId, record?.displayName) || isInherentFarmingRecord(itemId)
             || isMissionLaunchDescriptor(itemId, record?.categories ?? []);
@@ -621,6 +636,21 @@ function buildSharedRequirementInput(args: SharedCatalogPlanArgs): SharedRequire
             isInternal,
             acquisitions: isInternal ? [] : sourceResolution.options,
         };
+
+        const recipes = index.recipesByOutput[itemId];
+        if (recipes) {
+            for (const recipe of recipes) {
+                for (const part of recipe.ingredients) enqueue(part.itemId);
+                for (const part of recipe.blueprints) enqueue(part.itemId);
+            }
+        }
+        if (!isInternal) {
+            for (const option of sourceResolution.options) {
+                for (const inputOption of option.inputOptions ?? []) {
+                    for (const part of inputOption.inputs) enqueue(part.itemId);
+                }
+            }
+        }
     }
 
     const counts = canonicalizeCatalogCounts(args.inventory.counts);

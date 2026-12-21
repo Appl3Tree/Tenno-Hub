@@ -2,7 +2,7 @@ import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react"
 import { createPortal } from "react-dom";
 import type { CatalogId } from "../../domain/catalog/loadFullCatalog";
 import type { RelicEntry, RelicRarity, RelicReward } from "../../domain/catalog/relicCatalog";
-import { getSearchDetailRefForCatalogId } from "../../domain/search/globalSearch";
+import { getSearchDetailRefForCatalogId } from "../../domain/search/catalogDetailRef";
 import { buildSearchDetailHash } from "../../domain/search/searchDetailHash";
 
 const RARITIES: readonly RelicRarity[] = ["Common", "Uncommon", "Rare"];

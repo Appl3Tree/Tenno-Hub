@@ -4,47 +4,11 @@ type PageLoader = () => Promise<unknown>;
 
 const chunkPromises = new Map<string, Promise<unknown>>();
 
-function hasPersistedDynamicInventoryState(): boolean {
-    if (typeof window === "undefined") return false;
-    try {
-        const raw = window.localStorage.getItem("wf_tracker_state_v3");
-        if (!raw) return false;
-        const parsed = JSON.parse(raw) as {
-            state?: {
-                state?: {
-                    prereqs?: { completed?: Record<string, boolean> };
-                    inventory?: { counts?: Record<string, number> };
-                    goals?: Array<{ isActive?: boolean; type?: string }>;
-                };
-            };
-        };
-        const st =
-            parsed?.state?.state ??
-            (parsed as { state?: { prereqs?: { completed?: Record<string, boolean> }; inventory?: { counts?: Record<string, number> }; goals?: Array<{ isActive?: boolean; type?: string }> } })?.state;
-        if (!st) return false;
-        if (st.prereqs?.completed && Object.keys(st.prereqs.completed).length > 0) return true;
-        if (st.inventory?.counts && Object.values(st.inventory.counts).some((v) => Number(v) > 0)) return true;
-        if (Array.isArray(st.goals) && st.goals.some((g) => Boolean(g) && g.isActive !== false)) return true;
-        return false;
-    } catch {
-        return false;
-    }
-}
-
 export const PAGE_LOADERS = {
     dashboard: () => import("../pages/Dashboard"),
     account_profile: () => import("../pages/AccountProfile"),
     world_state: () => import("../pages/WorldState"),
-    inventory: async () => {
-        const modPromise = import("../pages/Inventory");
-        if (hasPersistedDynamicInventoryState()) {
-            const heavyPromise = import("../pages/inventory/inventoryHeavyModules").then((m) =>
-                m.loadInventoryHeavyCatalogModules(),
-            );
-            await Promise.all([modPromise, heavyPromise]);
-        }
-        return modPromise;
-    },
+    inventory: () => import("../pages/Inventory"),
     arcanes: () => import("../pages/Arcanes"),
     starchart: () => import("../pages/StarChart"),
     prereqs: () => import("../pages/Prerequisites"),
@@ -55,6 +19,10 @@ export const PAGE_LOADERS = {
     handbook: () => import("../pages/Handbook"),
     imports: () => import("../pages/Imports"),
     settings: () => import("../pages/Settings"),
+    diagnostics: () =>
+        Promise.all([import("../pages/Settings"), import("../pages/Diagnostics")]).then(
+            ([settingsMod]) => settingsMod,
+        ),
     mods: () => import("../pages/Mods"),
     challenges: () => import("../pages/Challenges"),
     intrinsics: () => import("../pages/Intrinsics"),
@@ -81,7 +49,7 @@ const PAGE_KEY_TO_LOADER: Record<PageKey, keyof typeof PAGE_LOADERS> = {
     handbook: "handbook",
     imports: "imports",
     settings: "settings",
-    diagnostics: "settings",
+    diagnostics: "diagnostics",
     mods: "mods",
     challenges: "challenges",
     intrinsics: "intrinsics",
@@ -110,24 +78,14 @@ export function preloadPage(page: PageKey): void {
 }
 
 export const IDLE_PRELOAD_ORDER: readonly PageKey[] = [
+    "world_state",
     "inventory",
     "mods",
     "arcanes",
-    "starchart",
-    "requirements",
-    "build_planner",
-    "world_state",
-    "goals",
-    "relic_planner",
-    "mastery",
-    "syndicates",
-    "prereqs",
-    "account_profile",
-    "search_detail",
 ];
 
-export const IDLE_PRELOAD_INITIAL_DELAY_MS = 0;
-export const IDLE_PRELOAD_STEP_GAP_MS = 80;
+export const IDLE_PRELOAD_INITIAL_DELAY_MS = 5000;
+export const IDLE_PRELOAD_STEP_GAP_MS = 600;
 
 export function isSaveDataConnection(nav: unknown = typeof navigator !== "undefined" ? navigator : undefined): boolean {
     if (!nav || typeof nav !== "object" || !("connection" in nav)) return false;
@@ -140,22 +98,47 @@ export function isSaveDataConnection(nav: unknown = typeof navigator !== "undefi
     );
 }
 
+export function shouldSuppressIdlePreload(
+    nav: unknown = typeof navigator !== "undefined" ? navigator : undefined,
+    win: Pick<Window, "matchMedia"> | undefined = typeof window !== "undefined" ? window : undefined,
+): boolean {
+    if (isSaveDataConnection(nav)) return true;
+    if (nav && typeof nav === "object" && "connection" in nav) {
+        const connection = (nav as { connection?: { effectiveType?: unknown } }).connection;
+        const effectiveType = typeof connection?.effectiveType === "string" ? connection.effectiveType.toLowerCase() : "";
+        if (effectiveType === "slow-2g" || effectiveType === "2g" || effectiveType === "3g") {
+            return true;
+        }
+    }
+    try {
+        if (win && typeof win.matchMedia === "function") {
+            if (win.matchMedia("(max-width: 767px), (pointer: coarse)").matches) {
+                return true;
+            }
+        }
+    } catch {
+        // Ignore matchMedia errors in non-browser test environments
+    }
+    return false;
+}
+
 export interface IdlePreloadEnvironment {
     setTimeout: (cb: () => void, ms: number) => unknown;
     requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => unknown;
     isSaveData?: () => boolean;
+    shouldSuppress?: () => boolean;
     preloadChunk: (page: PageKey) => Promise<unknown>;
     pages?: readonly PageKey[];
 }
 
 export function startIdlePagePreloadSequence(env: IdlePreloadEnvironment): void {
     const pages = env.pages ?? IDLE_PRELOAD_ORDER;
-    const isSaveData = env.isSaveData ?? (() => false);
-    if (pages.length === 0 || isSaveData()) return;
+    const isSuppressed = env.shouldSuppress ?? env.isSaveData ?? (() => false);
+    if (pages.length === 0 || isSuppressed()) return;
 
     const scheduleIdle = (cb: () => void) => {
         if (typeof env.requestIdleCallback === "function") {
-            env.requestIdleCallback(cb, { timeout: 1500 });
+            env.requestIdleCallback(cb, { timeout: 2500 });
         } else {
             cb();
         }
@@ -170,35 +153,29 @@ export function startIdlePagePreloadSequence(env: IdlePreloadEnvironment): void 
     };
 
     const runStep = (index: number) => {
-        if (index >= pages.length || isSaveData()) return;
+        if (index >= pages.length || isSuppressed()) return;
         if (isUserActivelyTyping()) {
-            env.setTimeout(() => scheduleIdle(() => runStep(index)), 400);
+            env.setTimeout(() => scheduleIdle(() => runStep(index)), 600);
             return;
         }
         void env.preloadChunk(pages[index]!).finally(() => {
-            if (index + 1 >= pages.length || isSaveData()) return;
+            if (index + 1 >= pages.length || isSuppressed()) return;
             env.setTimeout(() => {
                 scheduleIdle(() => runStep(index + 1));
             }, IDLE_PRELOAD_STEP_GAP_MS);
         });
     };
 
-    if (IDLE_PRELOAD_INITIAL_DELAY_MS > 0) {
-        env.setTimeout(() => {
-            scheduleIdle(() => runStep(0));
-        }, IDLE_PRELOAD_INITIAL_DELAY_MS);
-    } else if (typeof env.requestIdleCallback === "function") {
-        env.requestIdleCallback(() => runStep(0), { timeout: 250 });
-    } else {
-        env.setTimeout(() => runStep(0), 50);
-    }
+    env.setTimeout(() => {
+        scheduleIdle(() => runStep(0));
+    }, IDLE_PRELOAD_INITIAL_DELAY_MS);
 }
 
 let idleScheduled = false;
 
-/** Warm primary workspace chunks during browser idle time after initial LCP paint (~0.9s). */
+/** Warm lightweight shell-adjacent chunks on desktop only after post-hydration idle. */
 export function scheduleIdlePagePreload(): void {
-    if (idleScheduled || typeof window === "undefined" || isSaveDataConnection()) return;
+    if (idleScheduled || typeof window === "undefined" || shouldSuppressIdlePreload()) return;
     idleScheduled = true;
 
     startIdlePagePreloadSequence({
@@ -206,7 +183,7 @@ export function scheduleIdlePagePreload(): void {
         requestIdleCallback: typeof window.requestIdleCallback === "function"
             ? (cb, opts) => window.requestIdleCallback(cb, opts)
             : undefined,
-        isSaveData: () => isSaveDataConnection(),
+        shouldSuppress: () => shouldSuppressIdlePreload(),
         preloadChunk: preloadPageChunk,
     });
 }

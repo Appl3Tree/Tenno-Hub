@@ -453,18 +453,30 @@ export function getSearchDetailRefForCatalogId(catalogId: CatalogId): SearchDeta
     const colonIndex = rawId.indexOf(":");
     if (colonIndex < 0) return null;
 
+    const prefix = rawId.slice(0, colonIndex);
     const path = rawId.slice(colonIndex + 1);
-    ensureHydratedMeta();
-    const entry = entityDataById.get(path);
-    if (!entry) {
-        return {
-            kind: inferKindFromCatalogRecord(path),
-            id: path,
-        };
+    if (hydratedGeneration === getInventoryMetaGeneration() && entityDataById.size > 0) {
+        const entry = entityDataById.get(path);
+        if (entry) {
+            return {
+                kind: getEntityKind(entry),
+                id: path,
+            };
+        }
+    }
+    const directRec = FULL_CATALOG.recordsById[catalogId];
+    if (directRec) {
+        if (directRec.categories.includes("Arcanes") || path.includes("/Upgrades/CosmeticEnhancers/")) {
+            return { kind: "arcane", id: path };
+        }
+        if (prefix === "mods" || prefix === "rivens" || prefix === "modsets" || directRec.categories.includes("Mods")) {
+            return { kind: "mod", id: path };
+        }
+        return { kind: "item", id: path };
     }
 
     return {
-        kind: getEntityKind(entry),
+        kind: inferKindFromCatalogRecord(path),
         id: path,
     };
 }

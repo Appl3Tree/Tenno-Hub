@@ -179,4 +179,31 @@ describe("verifyProductTracker", () => {
         expect(result.ok).toBe(false);
         expect(result.errors.some((e) => e.includes("Release readiness failed"))).toBe(true);
     });
+
+    it("(g) fails closed under requireReleaseReady when pre-release gates combine incompatible lastRunSha values", () => {
+        const bundles = cloneValidBundles();
+        bundles.performanceAndGates = {
+            ...bundles.performanceAndGates,
+            releaseGates: bundles.performanceAndGates.releaseGates.map((gate, idx) =>
+                gate.milestone !== "M5"
+                    ? {
+                          ...gate,
+                          status: "passing",
+                          lastRunSha:
+                              idx === 0
+                                  ? "1111111111111111111111111111111111111111"
+                                  : "2222222222222222222222222222222222222222",
+                      }
+                    : gate,
+            ),
+        };
+
+        const result = verifyTrackerBundles(bundles, BASELINE_COMMIT_SHA, undefined, {
+            requireReleaseReady: true,
+        });
+        expect(result.ok).toBe(false);
+        expect(result.errors.some((e) => e.includes("incompatible pre-release gate lastRunSha"))).toBe(
+            true,
+        );
+    });
 });

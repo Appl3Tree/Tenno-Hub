@@ -7,7 +7,6 @@ import { isHiddenModPath } from "../domain/catalog/modCatalog";
 import { POLARITIES, polImg, type Polarity } from "./mods/rivenModalHelpers";
 
 const CustomRivenModal = React.lazy(() => import("./mods/CustomRivenModal"));
-import { FULL_CATALOG } from "../domain/catalog/loadFullCatalog";
 import { CURRENT_RIVEN_STAT_MULTIPLIER, formatRivenStatValue, getCustomRivenStatDef, type CustomRivenRecord as CustomRivenInventoryRecord, type CustomRivenStatValue } from "../domain/rivens";
 import { withManualReleaseDateFallback } from "../catalog/items/manualReleaseDates";
 import MODS_RAW from "../data/_generated/mods-lean.auto.json";
@@ -21,7 +20,7 @@ import {
   WorkspacePillButton,
   WorkspaceStat,
 } from "../components/workspace/WorkspaceChrome";
-import { buildSearchDetailHash } from "../domain/search/globalSearch";
+import { buildSearchDetailHash } from "../domain/search/searchDetailHash";
 import {
   CollectionChipRail,
   CollectionActiveFilterSummary,
@@ -43,10 +42,19 @@ import { getModRankInventorySnapshot } from "../domain/logic/modInventory";
 import { InfoHint } from "../ui/components/InfoHint";
 
 const EMPTY_CUSTOM_RIVENS: CustomRivenInventoryRecord[] = [];
-const RIVEN_TEMPLATE_CATALOG = FULL_CATALOG.idsBySource.rivens.flatMap((catalogId) => {
-    const record = FULL_CATALOG.recordsById[catalogId];
-    return record?.isDisplayable ? [{ catalogId, name: record.displayName, path: record.path }] : [];
-  });
+const RIVEN_TEMPLATE_CATALOG = (() => {
+  const seen = new Set<string>();
+  const out: Array<{ catalogId: string; name: string; path: string }> = [];
+  for (const item of ALL_RAW as Array<{ uniqueName?: unknown; name?: unknown }>) {
+    const rawPath = typeof item?.uniqueName === "string" ? item.uniqueName.trim() : "";
+    const name = typeof item?.name === "string" ? item.name.trim() : "";
+    if (!rawPath || !rawPath.includes("/Randomized/") || !name || name === rawPath || seen.has(rawPath)) continue;
+    seen.add(rawPath);
+    out.push({ catalogId: `rivens:${rawPath}`, name, path: rawPath });
+  }
+  out.sort((a, b) => a.name.localeCompare(b.name) || a.path.localeCompare(b.path));
+  return out;
+})();
 
 // Build a lookup from All.json keyed by uniqueName — includes Mods + Arcanes
 interface AllModDrop {
