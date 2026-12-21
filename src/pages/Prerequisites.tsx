@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { InfoHint } from "../ui/components/InfoHint";
 import { PREREQ_REGISTRY } from "../catalog/prereqs/prereqRegistry";
 import { computePrereqStatuses, buildPrereqIndex } from "../domain/logic/prereqEngine";
 import { describePrereqCondition } from "../catalog/prereqs/prereqRegistry";
@@ -17,11 +16,16 @@ const EMPTY_COMPLETED_MAP: Record<string, boolean> = {};
 const EMPTY_INVENTORY_COUNTS: Record<string, number> = {};
 const EMPTY_INTRINSICS: Record<string, number> = {};
 const EMPTY_SYNDICATES: UserStateV2["syndicates"] = [];
-const SPOILER_GATED_QUEST_IDS = new Set<string>([
-    PR.DUVIRI_PARADOX,
-    ...TAU_PROLOGUE_PREREQUISITES,
-    PR.TAU_QUEST,
-]);
+const CATEGORY_LABELS: Record<string, string> = {
+    Quests: "Main Story Quests",
+    SideQuests: "Side & Warframe Quests",
+    Segments: "Orbiter & Helminth Segments",
+    Systems: "Core Systems & Modes",
+    Hubs: "Open Worlds & Hubs",
+    Necramech: "Necramech",
+    Railjack: "Railjack",
+};
+const VISIBLE_PREREQUISITES = PREREQ_REGISTRY.filter((definition) => definition.category !== "Syndicates");
 
 // ── Chevron icon ──────────────────────────────────────────────────────────────
 function Chevron({ open }: { open: boolean }) {
@@ -109,17 +113,17 @@ export default function Prerequisites() {
         return map;
     }, [statuses]);
 
-    // Overall totals (always full registry, ignoring search/status filters)
+    // Overall totals for the player-facing quest and content unlock registry.
     const totals = useMemo(() => {
-        const total = PREREQ_REGISTRY.length;
-        const done  = PREREQ_REGISTRY.filter((d) => mergedMap[d.id] === true).length;
+        const total = VISIBLE_PREREQUISITES.length;
+        const done  = VISIBLE_PREREQUISITES.filter((d) => mergedMap[d.id] === true).length;
         return { total, done };
     }, [mergedMap]);
 
-    // Per-category totals (full registry)
+    // Per-category totals for the player-facing registry.
     const categoryTotals = useMemo(() => {
         const result: Record<string, { total: number; done: number }> = {};
-        for (const d of PREREQ_REGISTRY) {
+        for (const d of VISIBLE_PREREQUISITES) {
             if (!result[d.category]) result[d.category] = { total: 0, done: 0 };
             result[d.category].total++;
             if (mergedMap[d.id]) result[d.category].done++;
@@ -131,7 +135,7 @@ export default function Prerequisites() {
     const grouped = useMemo(() => {
         const f = search.trim().toLowerCase();
 
-        const items = PREREQ_REGISTRY.filter((d) => {
+        const items = VISIBLE_PREREQUISITES.filter((d) => {
             if (f) {
                 const hay = `${d.label} ${d.description} ${d.category} ${d.id}`.toLowerCase();
                 if (!hay.includes(f)) return false;
@@ -162,6 +166,25 @@ export default function Prerequisites() {
         return groups;
     }, [search, statusFilter, snap.rankById, mergedMap]);
 
+    const downstreamById = useMemo(() => {
+        const result: Record<string, string[]> = {};
+        for (const definition of VISIBLE_PREREQUISITES) {
+            result[definition.id] = VISIBLE_PREREQUISITES
+                .filter((candidate) => candidate.id !== definition.id && (
+                    candidate.prerequisites.includes(definition.id) ||
+                    candidate.anyPrerequisites?.includes(definition.id) ||
+                    candidate.progressionAfter?.includes(definition.id) ||
+                    candidate.conditions?.some((condition) =>
+                        (condition.type === "quest_complete" && condition.prereqId === definition.id) ||
+                        (condition.type === "junction_complete" && condition.junctionId === definition.id)
+                    )
+                ))
+                .map((candidate) => candidate.label)
+                .slice(0, 5);
+        }
+        return result;
+    }, []);
+
     function labelFor(id: string) {
         return index[id]?.label ?? id;
     }
@@ -172,35 +195,31 @@ export default function Prerequisites() {
 
     const categories = Object.keys(grouped);
     const actionableCount = snap.actionable
+        .filter((status) => VISIBLE_PREREQUISITES.some((definition) => definition.id === status.id))
         .filter((status) => snap.index[status.id]?.showInPlanner !== false).length;
-    const lockedCount = snap.blocked.filter((status) => !status.completed).length;
+    const lockedCount = snap.blocked.filter((status) =>
+        !status.completed && VISIBLE_PREREQUISITES.some((definition) => definition.id === status.id),
+    ).length;
     const queuedCount = snap.statuses.filter((status) =>
-        !status.completed && status.unlocked && !status.progressionReady,
+        !status.completed && status.unlocked && !status.progressionReady &&
+        VISIBLE_PREREQUISITES.some((definition) => definition.id === status.id),
     ).length;
     const readyToUnlock = useMemo(() => snap.statuses
         .filter((status) => {
             const current = statusById[status.id];
-            const spoilerGated = SPOILER_GATED_QUEST_IDS.has(status.id);
             return Boolean(current?.isUnlocked && !current.completed)
+                && !isAutoTrackedPrereq(status.id)
+                && current.missingPrereqs.length === 0
+                && current.missingAnyPrerequisites.length === 0
+                && current.missingConditions.length === 0
                 && snap.index[status.id]?.showInPlanner !== false
-                && (!spoilerGated || current.missingPrereqs.length === 0);
+                && VISIBLE_PREREQUISITES.some((definition) => definition.id === status.id);
         })
         .map((status) => {
             const definition = snap.index[status.id];
-            const downstream = PREREQ_REGISTRY
-                .filter((candidate) => candidate.id !== status.id && (
-                    candidate.prerequisites.includes(status.id) ||
-                    candidate.anyPrerequisites?.includes(status.id) ||
-                    candidate.progressionAfter?.includes(status.id) ||
-                    candidate.conditions?.some((condition) =>
-                        (condition.type === "quest_complete" && condition.prereqId === status.id) ||
-                        (condition.type === "junction_complete" && condition.junctionId === status.id)
-                    )
-                ))
-                .map((candidate) => candidate.label)
-                .slice(0, 5);
+            const downstream = downstreamById[status.id] ?? [];
             return { status, definition, downstream };
-        }), [snap, statusById]);
+        }), [snap, statusById, downstreamById]);
 
     return (
         <div className="flex flex-col gap-4">
@@ -219,9 +238,9 @@ export default function Prerequisites() {
                         <WorkspaceStat label="Completed" value={totals.done.toLocaleString()} hint="Requirements currently marked complete." />
                         <WorkspaceStat label="Next steps" value={actionableCount.toLocaleString()} hint="Unlock steps you can work on now." />
                         <WorkspaceStat label="Locked" value={lockedCount.toLocaleString()} hint="Requirements still blocked by earlier progression work." />
-                        <InfoHint label="About later progression">
+                        <span className="text-xs text-[color:var(--wf-text-dim)]">
                             {queuedCount.toLocaleString()} later tracks unlock after their linked progression step.
-                        </InfoHint>
+                        </span>
                     </>
                 }
             />
@@ -239,6 +258,11 @@ export default function Prerequisites() {
             >
 
                 <ProgressBar done={totals.done} total={totals.total} className="mt-3" />
+
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[color:var(--wf-info)]/25 bg-[color:var(--wf-info-soft)] px-3 py-2 text-xs text-[color:var(--wf-text-muted)]">
+                    <span>Syndicate rank gates are tracked automatically from your Syndicates page.</span>
+                    <WorkspaceAction className="min-h-8 px-2 py-1 text-xs" onClick={() => setActivePage("syndicates")}>Open Syndicates</WorkspaceAction>
+                </div>
 
                 {/* Search + status filter */}
                 <WorkspaceFilterBar className="mt-3 sm:flex-nowrap">
@@ -282,7 +306,7 @@ export default function Prerequisites() {
                                 <div className="flex flex-wrap items-start justify-between gap-2">
                                     <div className="min-w-0">
                                         <div className="font-semibold text-[color:var(--wf-text-strong)]">{definition.label}</div>
-                                        <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">{definition.category} · all prerequisites satisfied</div>
+                                        <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">{CATEGORY_LABELS[definition.category] ?? definition.category} · all prerequisites satisfied</div>
                                     </div>
                                     <WorkspaceAction variant="gold" className="min-h-11 shrink-0" onClick={() => setPrereqCompleted(status.id, true)}>
                                         Mark Complete
@@ -329,7 +353,7 @@ export default function Prerequisites() {
                             <Chevron open={isOpen} />
 
                             <span className={`flex-1 font-semibold ${allDone ? "text-[color:var(--wf-success)]" : "text-[color:var(--wf-text-strong)]"}`}>
-                                {category}
+                                {CATEGORY_LABELS[category] ?? category}
                             </span>
 
                             <span className="shrink-0 text-xs text-[color:var(--wf-text-muted)]">{cats.done}/{cats.total}</span>
@@ -362,15 +386,19 @@ export default function Prerequisites() {
                                         ...missingAnyLabels,
                                         ...missingConditionLabels,
                                         ...tauPrerequisiteLabels,
+                                        ...missingProgressionLabels,
                                     ])];
-                                    const spoilerGatedQuest = SPOILER_GATED_QUEST_IDS.has(d.id);
-                                    const spoilerPrerequisitesIncomplete = spoilerGatedQuest && missingLabels.length > 0;
-                                    const completionCheckboxDisabled = !st.completed && (
-                                        missingProgressionLabels.length > 0 || spoilerPrerequisitesIncomplete
-                                    );
+                                    const requiredLabels = [...new Set([
+                                        ...d.prerequisites.map(labelFor),
+                                        ...(d.anyPrerequisites?.length ? [`Either ${d.anyPrerequisites.map(labelFor).join(" or ")}`] : []),
+                                        ...(d.conditions?.map((condition) => describePrereqCondition(condition, (id) => labelFor(id))) ?? []),
+                                    ])].slice(0, 5);
+                                    const completionCheckboxDisabled = !st.completed && (locked || missingLabels.length > 0);
                                     const completionCheckboxTitle = completionCheckboxDisabled
-                                        ? `Complete and mark ${missingLabels.join(", ")} before marking ${d.label} complete.`
+                                        ? `Complete ${missingLabels.length > 0 ? `after ${missingLabels.join(", ")}` : "the required progression"} before marking ${d.label} complete.`
                                         : undefined;
+                                    const syndicateRankBlocked = st.missingConditions.some((condition) => condition.type === "syndicate_rank");
+                                    const downstream = downstreamById[d.id] ?? [];
 
                                     return (
                                         <div
@@ -454,23 +482,38 @@ export default function Prerequisites() {
                                                     </div>
 
                                                     {d.description && (
-                                                        <InfoHint label={`About ${d.label}`}>
-                                                            {d.description}
-                                                        </InfoHint>
+                                                        <p className="mt-1 text-xs leading-relaxed text-[color:var(--wf-text-muted)]">{d.description}</p>
                                                     )}
 
-                                                    {/* Missing prereqs — compact inline */}
-                                                    {locked && !st.completed && missingLabels.length > 0 && (
-                                                        <div className="mt-1 text-[11px] text-[color:var(--wf-warning)]">
-                                                            Needs: {missingLabels.join(", ")}
+                                                    {requiredLabels.length > 0 && (
+                                                        <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                                                            <span className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[color:var(--wf-text-dim)]">Requires:</span>
+                                                            {requiredLabels.map((label) => (
+                                                                <span key={label} className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-2 py-0.5 text-[11px] text-[color:var(--wf-text-muted)]">{label}</span>
+                                                            ))}
                                                         </div>
                                                     )}
 
-                                                    {/* Inconsistency warning */}
+                                                    {downstream.length > 0 && (
+                                                        <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                                                            <span className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[color:var(--wf-text-dim)]">Unlocks:</span>
+                                                            {downstream.map((label) => (
+                                                                <span key={label} className="rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-0.5 text-[11px] text-[color:var(--wf-accent-text)]">{label}</span>
+                                                            ))}
+                                                        </div>
+                                                    )}
+
+                                                    {locked && !st.completed && (missingLabels.length > 0 || syndicateRankBlocked) && (
+                                                        <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-[color:var(--wf-warning)]">
+                                                            <span>Needs: {missingLabels.length > 0 ? missingLabels.join(", ") : "a higher Syndicate rank"}</span>
+                                                            {syndicateRankBlocked && (
+                                                                <WorkspaceAction className="min-h-7 px-2 py-0 text-[11px]" onClick={() => setActivePage("syndicates")}>Open Syndicates</WorkspaceAction>
+                                                            )}
+                                                        </div>
+                                                    )}
+
                                                     {st.completed && locked && (
-                                                        <InfoHint label="About this completion">
-                                                            Marked complete, but prerequisites are still unmet; imported progress can occasionally be incomplete.
-                                                        </InfoHint>
+                                                        <p className="mt-1 text-[11px] text-[color:var(--wf-text-dim)]">Marked complete; imported progress still has unmet requirements.</p>
                                                     )}
                                                 </div>
                                             </div>

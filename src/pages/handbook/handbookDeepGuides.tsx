@@ -9,6 +9,7 @@ import { useTrackerStore } from "../../store/store";
 import SpoilerVeil, { SpoilerBadge } from "./SpoilerVeil";
 import { HANDBOOK_MYTHS } from "./handbookMythsData";
 import { HANDBOOK_FAQS } from "./handbookFaqData";
+import { HANDBOOK_TIPS_SECTIONS } from "./handbookTipsData";
 import {
     FAQ_CATEGORIES,
     MYTH_DOMAINS,
@@ -758,6 +759,38 @@ function FaqBrowserSection({
     );
 }
 
+function TipsAndTricksSection() {
+    return (
+        <div className="space-y-5">
+            <Callout color="blue" label="Veteran habit">
+                Warframe rewards preparation and account space more than impulse spending. These are small habits that keep compounding after the early Star Chart.
+            </Callout>
+            {HANDBOOK_TIPS_SECTIONS.map((section) => (
+                <section key={section.id} className="space-y-3">
+                    <SectionHeading id={section.id}>{section.title}</SectionHeading>
+                    <P>{section.summary}</P>
+                    <div className="grid gap-3 md:grid-cols-2">
+                        {section.tips.map((tip) => (
+                            <article
+                                key={tip.label}
+                                className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] p-3.5"
+                            >
+                                <SubHeading>{tip.label}</SubHeading>
+                                <p className="mt-1 text-sm leading-6 text-[color:var(--wf-text)]">{tip.detail}</p>
+                                {tip.note && (
+                                    <p className="mt-2 border-l-2 border-[color:var(--wf-accent-border)] pl-2.5 text-xs leading-5 text-[color:var(--wf-text-muted)]">
+                                        {tip.note}
+                                    </p>
+                                )}
+                            </article>
+                        ))}
+                    </div>
+                </section>
+            ))}
+        </div>
+    );
+}
+
 // ─────────────────────────────────────────────────────────────────────────────
 // Full 5-Track Knowledge Base Articles
 // ─────────────────────────────────────────────────────────────────────────────
@@ -783,6 +816,93 @@ export const HANDBOOK_ARTICLES: readonly HandbookArticle[] = [
             { id: "top-faqs", text: "Frequently Asked Questions", level: 2 },
         ],
         render: (ctx) => <FaqBrowserSection {...ctx} />,
+    },
+    {
+        id: "tips-tricks",
+        trackId: "start-here",
+        title: "Tips & Tricks",
+        eyebrow: "Veteran Field Notes",
+        summary: "High-leverage habits for Platinum and slot economy, efficient mod capacity, faster movement, repeatable standing routines, and Foundry preparation.",
+        readTimeMinutes: 7,
+        lastUpdated: "2026-12",
+        keywords: [
+            "tips",
+            "tricks",
+            "veteran",
+            "starter platinum",
+            "platinum",
+            "warframe slot",
+            "weapon slots",
+            "nightwave",
+            "foundry",
+            "rush",
+            "quest-only",
+            "crafting ingredients",
+            "modding",
+            "capacity",
+            "aura polarity",
+            "stance polarity",
+            "forma",
+            "orokin reactor",
+            "orokin catalyst",
+            "potato",
+            "base damage",
+            "multishot",
+            "critical",
+            "status",
+            "elemental combo",
+            "bullet jump",
+            "aim glide",
+            "roll",
+            "slam cancel",
+            "cipher",
+            "Y hotkey",
+            "energy squad restore",
+            "ammo squad restore",
+            "gear wheel",
+            "synthesis scanner",
+            "sol-battery widget",
+            "infinite scans",
+            "standing",
+            "syndicate pledge",
+            "zero balancing",
+            "four syndicate",
+            "2:1 balance",
+            "ducats",
+            "warframe.market",
+            "market",
+            "nightwave creds",
+            "nitain extract",
+            "maroo",
+            "ayatan",
+            "clem",
+            "radshare",
+            "intact share",
+            "forma every 24h",
+            "dojo blueprint",
+            "credit blueprint",
+            "sanctuary onslaught",
+            "hydron",
+            "railjack affinity",
+            "prerequisites",
+            "steel path",
+            "arbitrations",
+            "zariman",
+            "sanctum anatomica",
+            "duviri",
+        ],
+        toolLinks: [
+            { label: "Open Inventory →", page: "inventory", description: "Protect slots and track owned gear" },
+            { label: "Open Build Planner →", page: "build_planner", description: "Plan capacity, Forma, and damage buckets" },
+            { label: "Open Syndicates →", page: "syndicates", description: "Compare pledges and standing balances" },
+            { label: "Open Prerequisites →", page: "prereqs", description: "Check gates before endgame farming" },
+        ],
+        headings: HANDBOOK_TIPS_SECTIONS.map((section) => ({
+            id: section.id,
+            text: section.title,
+            level: 2 as const,
+        })),
+        render: () => <TipsAndTricksSection />,
     },
     {
         id: "myths-mechanics",
@@ -1720,14 +1840,53 @@ export function searchHandbook(rawQuery: string): HandbookSearchResult[] {
         const summaryScore = scoreMatch(article.summary, query, effectiveTokens);
         const keywordScore = scoreMatch(article.keywords.join(" "), query, effectiveTokens) * 1.1;
         const headingScore = scoreMatch(article.headings.map((h) => h.text).join(" "), query, effectiveTokens);
-        const best = Math.max(titleScore, summaryScore, keywordScore, headingScore);
+
+        let best = Math.max(titleScore, summaryScore, keywordScore, headingScore);
+        let anchorId: string | undefined;
+        let snippetSource = article.summary;
+
+        if (article.id === "tips-tricks") {
+            let bestTipScore = 0;
+            for (const section of HANDBOOK_TIPS_SECTIONS) {
+                const sectionText = `${section.title} ${section.summary}`;
+                const sectionScore = scoreMatch(sectionText, query, effectiveTokens);
+                if (sectionScore > bestTipScore) {
+                    bestTipScore = sectionScore;
+                    anchorId = section.id;
+                    snippetSource = section.summary;
+                }
+                for (const tip of section.tips) {
+                    const tipText = `${tip.label}: ${tip.detail}${tip.note ? ` ${tip.note}` : ""}`;
+                    const tipScore = Math.max(
+                        scoreMatch(tip.label, query, effectiveTokens) * 1.15,
+                        scoreMatch(tipText, query, effectiveTokens),
+                    );
+                    if (tipScore > bestTipScore) {
+                        bestTipScore = tipScore;
+                        anchorId = section.id;
+                        snippetSource = tipText;
+                    }
+                }
+            }
+            if (bestTipScore > best) {
+                best = bestTipScore;
+            }
+            if (!article.summary.toLowerCase().includes(query) && bestTipScore >= 35) {
+                // Keep snippet aligned with the specific tip matched when summary does not mention it.
+                snippetSource = snippetSource || article.summary;
+            } else {
+                snippetSource = article.summary;
+            }
+        }
+
         if (best >= 35) {
             results.push({
                 id: `article:${article.id}`,
                 kind: "article",
                 articleId: article.id,
+                anchorId,
                 title: article.title,
-                snippet: buildSnippet(article.summary, query),
+                snippet: buildSnippet(snippetSource, query),
                 categoryLabel: article.eyebrow,
                 spoilerMilestone: article.spoilerMilestone,
                 score: best + 10,

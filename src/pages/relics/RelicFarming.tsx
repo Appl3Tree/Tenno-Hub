@@ -26,8 +26,8 @@ const missionTypesByNode = new Map<string, string>();
     }
 }
 
-const TIER_ORDER = ["Lith", "Meso", "Neo", "Axi", "Requiem", "Omnia"] as const;
-const TIER_FILTERS = ["all", "lith", "meso", "neo", "axi", "requiem", "omnia"] as const;
+const TIER_ORDER = ["Lith", "Meso", "Neo", "Axi", "Requiem"] as const;
+const TIER_FILTERS = ["all", "lith", "meso", "neo", "axi", "requiem"] as const;
 
 type FarmingMode = "max-drops" | "coverage" | "total-chance";
 type RotationLimit = null | "A" | "B";
@@ -94,7 +94,6 @@ function tierLabelClass(tier: string): string {
         Neo: "text-[color:var(--wf-accent-text)]",
         Axi: "text-[color:var(--wf-accent-gold)]",
         Requiem: "text-[color:var(--wf-danger)]",
-        Omnia: "text-[color:var(--wf-accent-teal)]",
     };
     return colors[tier] ?? "text-[color:var(--wf-text-muted)]";
 }
@@ -259,7 +258,7 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }
         return allRelics.filter((relic) => {
             const avail = availabilityByKey.get(relic.key) ?? "vaulted";
             if (!showVaulted && (avail === "vaulted" || avail === "retired")) return false;
-            if (tierFilter !== "all" && tierFilter !== "omnia" && relic.tier.toLowerCase() !== tierFilter) return false;
+            if (tierFilter !== "all" && relic.tier.toLowerCase() !== tierFilter) return false;
             if (!q) return true;
             return relic.displayName.toLowerCase().includes(q) || relic.rewards.some((rw) => rw.itemName.toLowerCase().includes(q));
         });
@@ -408,7 +407,7 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }
                     {TIER_FILTERS.map((t) => (
                         <WorkspacePillButton
                             key={t}
-                            label={t === "all" ? "All" : t === "omnia" ? "Omnia" : t[0]!.toUpperCase() + t.slice(1)}
+                            label={t === "all" ? "All" : t[0]!.toUpperCase() + t.slice(1)}
                             active={tierFilter === t}
                             onClick={() => setTierFilter(t)}
                             className="min-h-10 px-2.5 py-1 text-xs"
@@ -422,12 +421,6 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }
                     />
                 </div>
 
-                {tierFilter === "omnia" ? (
-                    <div className="rounded-xl border border-[color:var(--wf-accent-teal)]/40 bg-[color:var(--wf-info-soft)] px-3 py-2 text-xs text-[color:var(--wf-accent-teal)]">
-                        Omnia Void Fissures accept relics from any era (Lith, Meso, Neo, Axi, Requiem).
-                    </div>
-                ) : null}
-
                 <div role="region" aria-label="Available relics" tabIndex={0} className="max-h-[34rem] space-y-4 overflow-y-auto pr-1">
                     {TIER_ORDER.map((tier) => {
                         const relics = byTier.get(tier) ?? [];
@@ -435,7 +428,7 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }
                         return (
                             <div key={tier}>
                                 <div className={`mb-1.5 text-[10px] font-bold uppercase tracking-widest ${tierLabelClass(tier)}`}>
-                                    {tier === "Omnia" ? "Omnia (Any-Era Void Fissure)" : tier}
+                                    {tier}
                                 </div>
                                 <div className="space-y-1">
                                     {relics.map((relic) => {
@@ -488,13 +481,32 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }
                     >
                         <div className="grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
                             {activeFissures.slice(0, 9).map((fissure) => {
+                                const isOmnia = fissure.tier === "Omnia";
                                 const minutes = Math.max(0, Math.floor((Date.parse(fissure.expiry) - now) / 60_000));
                                 return (
-                                    <div key={fissure.id} className="min-w-0 rounded-xl border border-[color:var(--wf-info)]/30 bg-[color:var(--wf-info-soft)] p-2.5 text-xs">
+                                    <div
+                                        key={fissure.id}
+                                        title={isOmnia ? "Omnia · Cracks any era (Lith/Meso/Neo/Axi/Requiem)" : undefined}
+                                        className={`min-w-0 rounded-xl border p-2.5 text-xs ${
+                                            isOmnia
+                                                ? "border-[color:var(--wf-accent-teal)]/50 bg-[color:var(--wf-accent-soft)]"
+                                                : "border-[color:var(--wf-info)]/30 bg-[color:var(--wf-info-soft)]"
+                                        }`}
+                                    >
                                         <div className="flex items-center justify-between gap-2">
-                                            <span className="font-semibold text-[color:var(--wf-text-strong)]">
-                                                {fissure.tier}{fissure.isStorm ? " Storm" : ""}
-                                            </span>
+                                            <div className="flex min-w-0 items-center gap-1.5">
+                                                <span className={`font-semibold ${isOmnia ? "text-[color:var(--wf-accent-teal)]" : "text-[color:var(--wf-text-strong)]"}`}>
+                                                    {fissure.tier}{fissure.isStorm ? " Storm" : ""}
+                                                </span>
+                                                {isOmnia ? (
+                                                    <span
+                                                        title="Omnia · Cracks any era (Lith/Meso/Neo/Axi/Requiem)"
+                                                        className="shrink-0 rounded-full border border-[color:var(--wf-accent-teal)]/40 bg-[color:var(--wf-info-soft)] px-1.5 py-0.5 text-[9px] font-semibold text-[color:var(--wf-accent-teal)]"
+                                                    >
+                                                        Any Era
+                                                    </span>
+                                                ) : null}
+                                            </div>
                                             <div className="flex items-center gap-1.5">
                                                 <span className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold ${fissure.isHard ? "bg-[color:var(--wf-danger-soft)] text-[color:var(--wf-danger)]" : "bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"}`}>
                                                     {fissure.isHard ? "Steel Path" : "Normal"}
@@ -505,6 +517,11 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }
                                         <div className="mt-1 truncate text-[11px] text-[color:var(--wf-text-muted)]">
                                             {fissure.missionType} · {fissure.node}
                                         </div>
+                                        {isOmnia ? (
+                                            <div className="mt-0.5 text-[10px] font-medium text-[color:var(--wf-accent-teal)]">
+                                                Omnia · Cracks any era (Lith/Meso/Neo/Axi/Requiem)
+                                            </div>
+                                        ) : null}
                                     </div>
                                 );
                             })}

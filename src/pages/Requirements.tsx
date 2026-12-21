@@ -44,6 +44,15 @@ import type { AcquisitionRoute } from "../domain/items/normalizedFarmingData";
 import { expectedEligibleRolls } from "../domain/items/expectedAcquisitionRolls";
 import type { CatalogId } from "../domain/catalog/loadFullCatalog";
 import { buildFarmRightNowMatches, type FarmRightNowMatch } from "../domain/logic/farmRightNow";
+import {
+    FARMING_METHOD_FAMILY_LABELS,
+    getFarmingMethodFamily,
+    groupRelicOverlapByExactItemSet,
+    partitionSingleItemOverlapTails,
+    partitionUnverifiedRelicGroups,
+    type FarmingMethodFamily,
+    type RelicOverlapSummaryGroup,
+} from "../domain/logic/farmingSourceGrouping";
 
 function normalize(s: string): string {
     return s.trim().toLowerCase();
@@ -247,6 +256,198 @@ function formatRouteContext(route: AcquisitionRoute): string[] {
     ].filter((value): value is string => Boolean(value));
 }
 
+
+function TargetedRoutePill(props: {
+    source: { sourceId: string; sourceLabel: string; progressionLocked?: boolean; missingPrereqs?: string[]; availability?: string; bestChance?: number | null };
+    onStarChart: (nodeId: string) => void;
+    onPage: (page: "relic_planner" | "prereqs" | "syndicates") => void;
+}) {
+    const { source } = props;
+    const nodeId = sourceIdToStarChartNodeId(String(source.sourceId));
+    const navigationTarget = getSourceNavigationTarget(String(source.sourceId), source.sourceLabel);
+    const lockSummary = source.progressionLocked ? getSourceLockSummary(source.missingPrereqs) : "";
+    const availabilityLabel = source.availability && source.availability !== "permanent" ? ` · ${source.availability.replaceAll("-", " ")}` : "";
+    const chanceLabel = source.bestChance !== undefined && source.bestChance !== null && source.bestChance >= 0
+        ? ` · ${(source.bestChance * 100).toLocaleString(undefined, { maximumFractionDigits: 2 })}%`
+        : "";
+    const className = "text-[10px] rounded-full border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[color:var(--wf-text)] hover:border-[color:var(--wf-accent-border)] hover:text-[color:var(--wf-accent-text)] transition-colors";
+    const content = <span className="inline-flex items-center gap-1">{formatSourceDisplayLabel(source.sourceLabel || String(source.sourceId))}{chanceLabel}{availabilityLabel}{source.progressionLocked ? " · Locked" : <JumpArrowIcon />}</span>;
+    if (nodeId) return <button type="button" className={className} title={lockSummary || "Open in Star Chart"} onClick={() => props.onStarChart(nodeId)}>{content}</button>;
+    if (navigationTarget) return <button type="button" className={className} title={lockSummary || `Open ${navigationTarget === "relic_planner" ? "Relic Planner" : navigationTarget === "prereqs" ? "Prerequisites" : "Syndicates"}`} onClick={() => props.onPage(navigationTarget)}>{content}</button>;
+    return <span className={className} title={lockSummary || undefined}>{content}</span>;
+}
+
+function TargetedMethodFamily(props: {
+    family: FarmingMethodFamily;
+    catalogId: string;
+    sources: readonly { sourceId: string; sourceLabel: string; progressionLocked?: boolean; missingPrereqs?: string[]; availability?: string }[];
+    onStarChart: (nodeId: string) => void;
+    onPage: (page: "relic_planner" | "prereqs" | "syndicates") => void;
+}) {
+    const [expanded, setExpanded] = useState(false);
+    const [chanceBySource, setChanceBySource] = useState<Map<string, number> | null>(null);
+    const uniqueSources = useMemo(() => Array.from(new Map(props.sources.map((source) => [String(source.sourceId), source])).values()), [props.sources]);
+
+    useEffect(() => {
+        let cancelled = false;
+        if (uniqueSources.length === 0) return;
+        void getAcquisitionRoutesByCatalogId(props.catalogId as CatalogId).then((routes) => {
+            if (cancelled) return;
+            const ids = new Set(uniqueSources.map((source) => String(source.sourceId)));
+            const map = new Map<string, number>();
+            for (const route of routes) {
+                if (!ids.has(route.sourceId)) continue;
+                const chance = route.chance.kind === "known" || route.chance.kind === "conditional" ? route.chance.value : -1;
+                if (chance < 0) continue;
+                const prev = map.get(route.sourceId);
+                if (prev === undefined || chance > prev) map.set(route.sourceId, chance);
+            }
+            setChanceBySource(map);
+        }).catch(() => { if (!cancelled) setChanceBySource(null); });
+        return () => { cancelled = true; };
+    }, [props.catalogId, uniqueSources]);
+
+    const orderedSources = useMemo(() => {
+        return [...uniqueSources]
+            .map((source) => ({ ...source, bestChance: chanceBySource?.get(String(source.sourceId)) ?? null }))
+            .sort((a, b) => {
+                const lockedDiff = Number(Boolean(a.progressionLocked)) - Number(Boolean(b.progressionLocked));
+                if (lockedDiff !== 0) return lockedDiff;
+                const chanceDiff = (b.bestChance ?? -1) - (a.bestChance ?? -1);
+                if (chanceDiff !== 0) return chanceDiff;
+                return a.sourceLabel.localeCompare(b.sourceLabel);
+            });
+    }, [uniqueSources, chanceBySource]);
+
+    const bestChance = useMemo(() => {
+        if (!chanceBySource || chanceBySource.size === 0) return null;
+        return Math.max(...chanceBySource.values());
+    }, [chanceBySource]);
+
+    const visible = expanded ? orderedSources : orderedSources.slice(0, 3);
+
+    return (
+        <section className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="text-xs font-semibold text-[color:var(--wf-text-strong)]">
+                    {FARMING_METHOD_FAMILY_LABELS[props.family]} ({orderedSources.length}{props.family === "relic" ? " relics" : " routes"}
+                    {bestChance !== null ? ` · best ${(bestChance * 100).toLocaleString(undefined, { maximumFractionDigits: 2 })}% chance` : ""})
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                    {props.family === "relic" && (
+                        <button
+                            type="button"
+                            className="text-[11px] font-medium text-[color:var(--wf-accent-text)] underline"
+                            onClick={() => props.onPage("relic_planner")}
+                        >
+                            Open Relic Planner
+                        </button>
+                    )}
+                    {orderedSources.length > 3 && (
+                        <button
+                            type="button"
+                            className="text-[11px] font-medium text-[color:var(--wf-accent-text)] underline"
+                            onClick={() => setExpanded((value) => !value)}
+                        >
+                            {expanded ? "Show top 3" : `Show all ${orderedSources.length} ${props.family === "relic" ? "relics" : "routes"}`}
+                        </button>
+                    )}
+                </div>
+            </div>
+            <div className="mt-1.5 flex flex-wrap gap-1">{visible.map((source) => <TargetedRoutePill key={String(source.sourceId)} source={source} onStarChart={props.onStarChart} onPage={props.onPage} />)}</div>
+        </section>
+    );
+}
+
+function RelicOverlapSummary(props: {
+    summary: RelicOverlapSummaryGroup;
+    onStarChart: (nodeId: string) => void;
+    onPage: (page: "relic_planner" | "prereqs" | "syndicates") => void;
+}) {
+    const [expanded, setExpanded] = useState(false);
+    const [chanceBySource, setChanceBySource] = useState<Map<string, number> | null>(null);
+    const { items, sources } = props.summary;
+
+    useEffect(() => {
+        let cancelled = false;
+        void Promise.all(items.slice(0, 6).map((item) => getAcquisitionRoutesByCatalogId(item.key as CatalogId))).then((allRoutes) => {
+            if (cancelled) return;
+            const ids = new Set(sources.map((source) => source.sourceId));
+            const map = new Map<string, number>();
+            for (const route of allRoutes.flat()) {
+                if (!ids.has(route.sourceId)) continue;
+                const chance = route.chance.kind === "known" || route.chance.kind === "conditional" ? route.chance.value : -1;
+                if (chance < 0) continue;
+                const prev = map.get(route.sourceId);
+                if (prev === undefined || chance > prev) map.set(route.sourceId, chance);
+            }
+            setChanceBySource(map);
+        }).catch(() => { if (!cancelled) setChanceBySource(null); });
+        return () => { cancelled = true; };
+    }, [items, sources]);
+
+    const orderedSources = useMemo(() => {
+        return [...sources]
+            .map((source) => ({ ...source, bestChance: chanceBySource?.get(source.sourceId) ?? null }))
+            .sort((a, b) => {
+                const lockedDiff = Number(Boolean(a.progressionLocked)) - Number(Boolean(b.progressionLocked));
+                if (lockedDiff !== 0) return lockedDiff;
+                const chanceDiff = (b.bestChance ?? -1) - (a.bestChance ?? -1);
+                if (chanceDiff !== 0) return chanceDiff;
+                return a.sourceLabel.localeCompare(b.sourceLabel);
+            });
+    }, [sources, chanceBySource]);
+
+    const bestChance = useMemo(() => {
+        if (!chanceBySource || chanceBySource.size === 0) return null;
+        return Math.max(...chanceBySource.values());
+    }, [chanceBySource]);
+
+    return (
+        <div className="rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] p-3">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="min-w-0 flex-1">
+                    <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">
+                        Void Fissures · Relic Drops ({orderedSources.length} relics)
+                    </div>
+                    <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
+                        Advances {items.map((item) => `${item.name} (${item.remaining.toLocaleString()} left)`).join(", ")}
+                        {bestChance !== null ? ` · best ${(bestChance * 100).toLocaleString(undefined, { maximumFractionDigits: 2 })}% drop chance` : ""}
+                    </div>
+                    <div className="mt-1.5 flex flex-wrap gap-1">
+                        {orderedSources.slice(0, 3).map((source) => (
+                            <TargetedRoutePill key={source.sourceId} source={source} onStarChart={props.onStarChart} onPage={props.onPage} />
+                        ))}
+                    </div>
+                </div>
+                <button
+                    type="button"
+                    className="shrink-0 rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-surface-1)] px-2.5 py-1.5 text-xs font-medium text-[color:var(--wf-accent-text)] hover:text-[color:var(--wf-text-strong)] transition-colors"
+                    onClick={() => props.onPage("relic_planner")}
+                >
+                    Open Relic Planner
+                </button>
+            </div>
+            {orderedSources.length > 3 && (
+                <button
+                    type="button"
+                    aria-expanded={expanded}
+                    className="mt-2 text-[11px] font-medium text-[color:var(--wf-accent-text)] underline"
+                    onClick={() => setExpanded((value) => !value)}
+                >
+                    {expanded ? "Hide relic list" : `Show all ${orderedSources.length} relics`}
+                </button>
+            )}
+            {expanded && (
+                <div className="mt-2 flex flex-wrap gap-1">
+                    {orderedSources.map((source) => (
+                        <TargetedRoutePill key={source.sourceId} source={source} onStarChart={props.onStarChart} onPage={props.onPage} />
+                    ))}
+                </div>
+            )}
+        </div>
+    );
+}
 function SourceRouteDetails(props: { catalogId: string; sourceIds: string[] }) {
     return <ItemAcquisitionMethods key={props.catalogId + props.sourceIds.join("|")}
         catalogId={props.catalogId} sourceIds={props.sourceIds} defaultExpanded={false} />;
@@ -696,6 +897,7 @@ export default function Requirements() {
     const [sourceMenuOpen, setSourceMenuOpen] = useState(false);
     const [sourceFilterGranularity, setSourceFilterGranularity] = useState<SourceFilterGranularity>(() => loadSourceFilterGranularity());
     const [targetFamily, setTargetFamily] = useState<FarmingRouteFamily>("all");
+    const [expandedOverlapItems, setExpandedOverlapItems] = useState<Set<string>>(new Set());
     // "farming" = default farming view (platinum excluded from overlap/targeted display)
     // "platinum" = platinum cost summary view
     const [platView, setPlatView] = useState<"farming" | "platinum">("farming");
@@ -958,7 +1160,22 @@ export default function Requirements() {
         });
     }, [farming.hidden, query, showHidden]);
 
+    const relicOverlapSummaries = useMemo(
+        () => groupRelicOverlapByExactItemSet(filteredTargeted),
+        [filteredTargeted],
+    );
+
     const activeGoals = goals.filter((goal) => goal.isActive).length;
+
+    const singleOverlapTails = useMemo(
+        () => partitionSingleItemOverlapTails(filteredOverlap),
+        [filteredOverlap],
+    );
+
+    const partitionedUnverified = useMemo(
+        () => partitionUnverifiedRelicGroups(unverifiedGroups),
+        [unverifiedGroups],
+    );
     const platinumLine = requirements.currencyLines.find((cl) => cl.key === "platinum");
 
     return (
@@ -1368,54 +1585,27 @@ export default function Requirements() {
                                                     </div>
                                                 )}
 
-                                                {/* Sources */}
-                                                <div className="mt-2 flex flex-wrap gap-1">
-                                                    {(l.sources ?? []).map((s) => {
-                                                        const nodeId = sourceIdToStarChartNodeId(String(s.sourceId));
-                                                        const navigationTarget = getSourceNavigationTarget(String(s.sourceId), s.sourceLabel);
-                                                        const lockSummary = s.progressionLocked ? getSourceLockSummary(s.missingPrereqs) : "";
-                                                        const sourceTitle = lockSummary || "Open in Star Chart";
-                                                        const availabilityLabel = s.availability && s.availability !== "permanent" ? ` · ${s.availability.replaceAll("-", " ")}` : "";
-                                                        if (nodeId) {
-                                                            return (
-                                                                <button
-                                                                    key={String(s.sourceId)}
-                                                                    className="text-[10px] rounded-full border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[color:var(--wf-text)] hover:border-cyan-700 hover:text-cyan-300 hover:bg-cyan-950/30 transition-colors cursor-pointer"
-                                                                    title={sourceTitle}
-                                                                    onClick={() => {
-                                                                        setPendingStarChartNodeId(nodeId);
-                                                                        setActivePage("starchart");
-                                                                    }}
-                                                                >
-                                                                    <span className="inline-flex items-center gap-1">{formatSourceDisplayLabel(s.sourceLabel || String(s.sourceId))}{availabilityLabel}{s.progressionLocked ? " · Locked" : <JumpArrowIcon />}</span>
-                                                                </button>
-                                                            );
-                                                        }
-                                                        if (navigationTarget) {
-                                                            return (
-                                                                <button
-                                                                    key={String(s.sourceId)}
-                                                                    type="button"
-                                                                    className="text-[10px] rounded-full border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[color:var(--wf-text)] hover:border-cyan-700 hover:text-cyan-300 hover:bg-cyan-950/30 transition-colors"
-                                                                    title={lockSummary || `Open ${navigationTarget === "relic_planner" ? "Relic Planner" : navigationTarget === "prereqs" ? "Prerequisites" : "Syndicates"}`}
-                                                                    onClick={() => setActivePage(navigationTarget)}
-                                                                >
-                                                                    <span className="inline-flex items-center gap-1">{formatSourceDisplayLabel(s.sourceLabel || String(s.sourceId))}{availabilityLabel}{s.progressionLocked ? " · Locked" : <JumpArrowIcon />}</span>
-                                                                </button>
-                                                            );
-                                                        }
+                                                {/* Sources grouped by method family so relic-heavy goals stay scannable. */}
+                                                <div className="mt-2 space-y-2">
+                                                    {(Object.keys(FARMING_METHOD_FAMILY_LABELS) as FarmingMethodFamily[]).map((family) => {
+                                                        const familySources = l.sources.filter((source) => getFarmingMethodFamily(String(source.sourceId), source.sourceLabel) === family);
+                                                        if (familySources.length === 0) return null;
                                                         return (
-                                                            <span
-                                                                key={String(s.sourceId)}
-                                                                className="text-[10px] rounded-full border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[color:var(--wf-text)]"
-                                                                title={lockSummary || undefined}
-                                                            >
-                                                                {formatSourceDisplayLabel(s.sourceLabel || String(s.sourceId))}{availabilityLabel}{s.progressionLocked ? " · Locked" : ""}
-                                                            </span>
+                                                            <TargetedMethodFamily
+                                                                key={family}
+                                                                family={family}
+                                                                catalogId={catalogId}
+                                                                sources={familySources}
+                                                                onStarChart={(nodeId) => {
+                                                                    setPendingStarChartNodeId(nodeId);
+                                                                    setActivePage("starchart");
+                                                                }}
+                                                                onPage={setActivePage}
+                                                            />
                                                         );
                                                     })}
                                                     {l.sources.some((source) => source.progressionLocked) && (
-                                                        <span className="basis-full text-[10px] text-amber-300/80">
+                                                        <span className="text-[10px] text-amber-300/80">
                                                             {Array.from(new Set(l.sources.flatMap((source) => source.missingPrereqs ?? [])))
                                                                 .map((id) => PREREQUISITE_LABEL_BY_ID.get(id) ?? id)
                                                                 .join(" · ") || "Progression gate not met"}
@@ -1486,23 +1676,37 @@ export default function Requirements() {
             {platView === "farming" && mode === "overlap" && (
                 <Section
                     title="Overlap & Top Routes"
-                    subtitle={`${filteredOverlap.length.toLocaleString()} source groups · ${filteredOverlap.filter((group) => group.itemCount >= 2).length.toLocaleString()} cover 2+ needed items; single-item fallback routes follow them`}
+                    subtitle={`${(filteredOverlap.length + relicOverlapSummaries.length).toLocaleString()} route groups · ${filteredOverlap.filter((group) => group.itemCount >= 2).length.toLocaleString()} cover 2+ needed items; repetitive relic and single-item routes are grouped`}
                 >
                     <div className="mb-3 flex items-center gap-1 text-xs text-[color:var(--wf-text-muted)]">
                         <span>Ranked routes</span>
                         <InfoHint label="Route ranking details">Sources rank by accessible item needs, active goals served, distinct items, then total quantity. Mission times are not estimated; each reward’s chance and drop semantics stay attached to its source evidence.</InfoHint>
                     </div>
-                    {filteredOverlap.length === 0 ? (
+                    {filteredOverlap.length === 0 && relicOverlapSummaries.length === 0 ? (
                         <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-sm text-[color:var(--wf-text-muted)]">
                             {query ? "No sources match the search." : "No known direct farming routes yet. Try Targeted Farming to review relic, vendor, and quest routes, or inspect the unknown and locked requirements."}
                         </div>
                     ) : (
                         <div className="space-y-2">
-                            {filteredOverlap.map((g) => {
+                            {relicOverlapSummaries.map((summary) => (
+                                <RelicOverlapSummary
+                                    key={summary.signature}
+                                    summary={summary}
+                                    onStarChart={(nodeId) => {
+                                        setPendingStarChartNodeId(nodeId);
+                                        setActivePage("starchart");
+                                    }}
+                                    onPage={setActivePage}
+                                />
+                            ))}
+                            {filteredOverlap.filter((group) => !singleOverlapTails.hiddenSourceIds.has(String(group.sourceId))).map((g) => {
                                 const visibleGoalCount = new Set((g.items ?? []).flatMap((item) => item.goalIds ?? [])
                                     .filter((goalId) => visibleGoalLabelsById.has(goalId))).size;
+                                const tailEntry = singleOverlapTails.tailsByAnchorSourceId.get(String(g.sourceId));
+                                const tailExpanded = tailEntry ? expandedOverlapItems.has(tailEntry.itemKey) : false;
                                 return (
-                                <div key={g.sourceId} className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3">
+                                <div key={g.sourceId} className="space-y-2">
+                                <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3">
                                     <div className="flex items-start justify-between gap-3">
                                         <div>
                                             {sourceIdToStarChartNodeId(String(g.sourceId)) ? (
@@ -1584,6 +1788,64 @@ export default function Requirements() {
                                         items={g.items.map((item) => ({ catalogId: String(item.key), name: item.name }))}
                                     />
                                 </div>
+                                {tailEntry && (
+                                    <details
+                                        open={tailExpanded}
+                                        className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2"
+                                    >
+                                        <summary
+                                            className="cursor-pointer list-none text-xs font-medium text-[color:var(--wf-accent-text)] hover:text-[color:var(--wf-text-strong)]"
+                                            onClick={(event) => {
+                                                event.preventDefault();
+                                                setExpandedOverlapItems((current) => {
+                                                    const next = new Set(current);
+                                                    if (next.has(tailEntry.itemKey)) next.delete(tailEntry.itemKey);
+                                                    else next.add(tailEntry.itemKey);
+                                                    return next;
+                                                });
+                                            }}
+                                        >
+                                            {tailExpanded ? "Hide extra routes" : `More routes (+${tailEntry.groups.length}) · ${tailEntry.itemName}`}
+                                        </summary>
+                                        {tailExpanded && (
+                                            <div className="mt-2 space-y-2">
+                                                {tailEntry.groups.map((tailGroup) => {
+                                                    const tailNodeId = sourceIdToStarChartNodeId(String(tailGroup.sourceId));
+                                                    return (
+                                                        <div key={tailGroup.sourceId} className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 py-2 text-xs text-[color:var(--wf-text)]">
+                                                            <div className="flex items-start justify-between gap-2">
+                                                                <div>
+                                                                    {tailNodeId ? (
+                                                                        <button
+                                                                            type="button"
+                                                                            className="text-left font-semibold text-[color:var(--wf-accent-text)] underline underline-offset-2 hover:text-[color:var(--wf-text-strong)]"
+                                                                            onClick={() => {
+                                                                                setPendingStarChartNodeId(tailNodeId);
+                                                                                setActivePage("starchart");
+                                                                            }}
+                                                                        >
+                                                                            <span className="inline-flex items-center gap-1">{formatSourceDisplayLabel(tailGroup.sourceLabel)}<JumpArrowIcon /></span>
+                                                                        </button>
+                                                                    ) : (
+                                                                        <div className="font-semibold text-[color:var(--wf-text-strong)]">{formatSourceDisplayLabel(tailGroup.sourceLabel)}</div>
+                                                                    )}
+                                                                    <div className="mt-0.5 text-[color:var(--wf-text-muted)]">
+                                                                        {tailGroup.totalRemaining.toLocaleString()} remaining · {tailGroup.accessibleItemCount} accessible now
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <OverlapRouteDetails
+                                                                sourceId={String(tailGroup.sourceId)}
+                                                                items={tailGroup.items.map((item) => ({ catalogId: String(item.key), name: item.name }))}
+                                                            />
+                                                        </div>
+                                                    );
+                                                })}
+                                            </div>
+                                        )}
+                                    </details>
+                                )}
+                                </div>
                                 );
                             })}
                         </div>
@@ -1598,21 +1860,51 @@ export default function Requirements() {
                         <WorkspaceAction onClick={() => setActivePage("starchart")}>Star Chart</WorkspaceAction>
                         <WorkspaceAction onClick={() => setActivePage("syndicates")}>Syndicates</WorkspaceAction>
                     </div>
-                    <div className="grid gap-2 sm:grid-cols-2">
-                        {unverifiedGroups.slice(0, showHidden ? undefined : 8).map(([sourceId, group]) => (
-                            <div key={sourceId} className="rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2">
-                                <div className="text-sm font-semibold">{formatSourceDisplayLabel(group.label)}</div>
-                                <div className="mt-1 text-xs text-amber-200/80">{sourceId.startsWith("data:relic/") ? "Check relic ownership and availability" : "Access unverified"} · {group.goalIds.size} goal{group.goalIds.size === 1 ? "" : "s"}</div>
-                                {[...group.items].map(([id, item]) => (
-                                    <div key={id} className="mt-1 text-xs text-[color:var(--wf-text)]">
-                                        {item.name} · need {item.remaining.toLocaleString()}
-                                        <SourceRouteDetails catalogId={id} sourceIds={[sourceId]} />
+                    {partitionedUnverified.relicSummaries.length > 0 && (
+                        <div className="mb-3 space-y-2">
+                            {partitionedUnverified.relicSummaries.map((summary) => (
+                                <RelicOverlapSummary
+                                    key={`unverified:${summary.signature}`}
+                                    summary={{
+                                        signature: summary.signature,
+                                        items: summary.items,
+                                        sources: summary.relics.map((relic) => ({
+                                            sourceId: relic.sourceId,
+                                            sourceLabel: relic.label,
+                                        })),
+                                    }}
+                                    onStarChart={(nodeId) => {
+                                        setPendingStarChartNodeId(nodeId);
+                                        setActivePage("starchart");
+                                    }}
+                                    onPage={setActivePage}
+                                />
+                            ))}
+                        </div>
+                    )}
+                    {partitionedUnverified.otherGroups.length > 0 && (
+                        <>
+                            <div className="grid gap-2 sm:grid-cols-2">
+                                {partitionedUnverified.otherGroups.slice(0, showHidden ? undefined : 8).map(([sourceId, group]) => (
+                                    <div key={sourceId} className="rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2">
+                                        <div className="text-sm font-semibold">{formatSourceDisplayLabel(group.label)}</div>
+                                        <div className="mt-1 text-xs text-amber-200/80">{sourceId.startsWith("data:relic/") ? "Check relic ownership and availability" : "Access unverified"} · {group.goalIds.size} goal{group.goalIds.size === 1 ? "" : "s"}</div>
+                                        {[...group.items].map(([id, item]) => (
+                                            <div key={id} className="mt-1 text-xs text-[color:var(--wf-text)]">
+                                                {item.name} · need {item.remaining.toLocaleString()}
+                                                <SourceRouteDetails catalogId={id} sourceIds={[sourceId]} />
+                                            </div>
+                                        ))}
                                     </div>
                                 ))}
                             </div>
-                        ))}
-                    </div>
-                    {!showHidden && unverifiedGroups.length > 8 && <div className="mt-2 text-xs text-[color:var(--wf-text-muted)]">Showing 8 of {unverifiedGroups.length} sources. Show hidden items to see all.</div>}
+                            {!showHidden && partitionedUnverified.otherGroups.length > 8 && (
+                                <div className="mt-2 text-xs text-[color:var(--wf-text-muted)]">
+                                    Showing 8 of {partitionedUnverified.otherGroups.length} sources. Show hidden items to see all.
+                                </div>
+                            )}
+                        </>
+                    )}
                 </Section>
             )}
                 </div>

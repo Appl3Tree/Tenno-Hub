@@ -1,12 +1,14 @@
 // ===== FILE: src/pages/Syndicates.tsx =====
 import { useMemo } from "react";
 import SyndicatesGrid from "../components/SyndicatesGrid";
+import SyndicateBalanceGuide from "../components/syndicates/SyndicateBalanceGuide";
 import { useTrackerStore } from "../store/store";
+import { isPrimaryFactionId } from "../store/syndicateSlice";
 import { WorkspaceHero, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
 
 export default function Syndicates() {
     const syndicates = useTrackerStore((s) => s.state.syndicates ?? []);
-    const pledgedCount = syndicates.filter((syndicate) => syndicate.pledged).length;
+    const pledgedCount = syndicates.filter((syndicate) => syndicate.pledged && isPrimaryFactionId(syndicate.id)).length;
     const maxRankCount = useMemo(
         () => syndicates.filter((syndicate) => (syndicate.rank ?? 0) >= 5).length,
         [syndicates]
@@ -45,6 +47,7 @@ export default function Syndicates() {
                 }
             />
 
+            <SyndicateBalanceGuide syndicates={syndicates} />
             <SyndicatesGrid />
         </div>
     );

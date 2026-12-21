@@ -15,7 +15,6 @@ import { SynthesisTargetsPanel } from "./SimarisSynthesisModal";
 import {
     clamp,
     computeNetRatesForPrimary,
-    computeRankedCombos,
     formatNet,
     formatRange,
     findCanonNameById,
@@ -289,7 +288,6 @@ function RankSacrifices({ entry, rank, inventory }: { entry: SyndicateVendorEntr
 function ConflictSimulator({ canon, pledgedIds, setPledged }: { canon: CanonicalSyndicate; pledgedIds: string[]; setPledged: (id: string, value: boolean) => void }) {
     const primary = useMemo(() => CANONICAL_SYNDICATES.filter((item) => item.tab === "primary"), []);
     const currentNet = useMemo(() => computeNetRatesForPrimary(primary, pledgedIds), [pledgedIds, primary]);
-    const recommendations = useMemo(() => computeRankedCombos(primary).filter((combo) => combo.ids.length > 0).slice(0, 6), [primary]);
     return (
         <div className="space-y-4">
             <WorkspaceSection title="Pledge Conflict Simulator" subtitle={`Exact ally, opposed, and enemy relationship matrix for ${canon.name}.`}>
@@ -297,15 +295,19 @@ function ConflictSimulator({ canon, pledgedIds, setPledged }: { canon: Canonical
                     {primary.map((item) => (
                         <label key={item.id} className="flex min-h-10 cursor-pointer items-center gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 text-xs font-medium text-[color:var(--wf-text)]">
                             <input
-                                type="checkbox"
+                                type="radio"
+                                name="active-relay-pledge"
                                 className="h-4 w-4 accent-[var(--wf-accent-primary)]"
                                 checked={pledgedIds.includes(item.id)}
-                                disabled={!pledgedIds.includes(item.id) && pledgedIds.length >= 3}
-                                onChange={(event) => setPledged(item.id, event.target.checked)}
+                                onChange={() => setPledged(item.id, true)}
                             />
-                            {item.name}
-                        </label>
-                    ))}
+                        {item.name}
+                    </label>
+                ))}
+                </div>
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                    <span className="text-xs text-[color:var(--wf-text-muted)]">Only one Relay pledge can be active; selecting another switches the pledge.</span>
+                    {pledgedIds.length > 0 ? <button type="button" className={tokenButton(false)} onClick={() => setPledged(pledgedIds[0], false)}>Clear active pledge</button> : null}
                 </div>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                     {currentNet.map((row) => (
@@ -315,25 +317,8 @@ function ConflictSimulator({ canon, pledgedIds, setPledged }: { canon: Canonical
                     ))}
                 </div>
             </WorkspaceSection>
-            <WorkspaceSection title="Recommended combinations">
-                <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
-                    {recommendations.map((combo) => (
-                        <div key={combo.ids.join("-")} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-xs">
-                            <span className="text-[color:var(--wf-text)]">
-                                {combo.ids.map(findCanonNameById).join(" + ")} · {combo.posCount} positive / {combo.negCount} negative
-                            </span>
-                            <button
-                                type="button"
-                                className={tokenButton(false)}
-                                onClick={() => {
-                                    primary.forEach((item) => setPledged(item.id, combo.ids.includes(item.id)));
-                                }}
-                            >
-                                Apply
-                            </button>
-                        </div>
-                    ))}
-                </div>
+            <WorkspaceSection title="Single-pledge planning" subtitle="The relationship preview is based on the one active Relay pledge selected above.">
+                <p className="text-xs leading-relaxed text-[color:var(--wf-text-muted)]">Use the balance guide on the Syndicates page for the zero-balancing trios or the opt-in 2:1 four-syndicate rotations. This simulator intentionally never applies a multi-pledge combination.</p>
             </WorkspaceSection>
         </div>
     );
@@ -438,7 +423,7 @@ function SyndicateCard({ canon, state, selected, pledgedCount, onSelect, onPledg
                             if (pledged || pledgedCount < 3) onPledge(!pledged);
                         }}
                     >
-                        {pledged ? "Pledge active" : "Pledge"}
+                        {pledged ? "Pledge active" : "Switch pledge"}
                     </button>
                 ) : <span />}
                 <button
@@ -469,7 +454,33 @@ export default function SyndicatesGrid() {
     const [inspectorTab, setInspectorTab] = useState<InspectorTab>("offerings");
     const selectedCanon = visible.find((item) => item.id === selectedId) ?? null;
     const pledgedIds = useMemo(() => visible.filter((item) => item.isFaction && overlay.get(item.id)?.pledged).map((item) => item.id), [overlay, visible]);
-    const setPledged = (id: string, value: boolean) => upsertSyndicate({ id, name: visible.find((item) => item.id === id)?.name ?? id, pledged: value });
+    const activePledgeId = pledgedIds[0] ?? null;
+    useEffect(() => {
+        // Older imports and the former UI could persist several relay pledges.
+        // Keep the first one and repair the persisted state before rendering it.
+        if (pledgedIds.length <= 1) return;
+        const keep = pledgedIds[0];
+        for (const id of pledgedIds.slice(1)) {
+            upsertSyndicate({ id, name: visible.find((item) => item.id === id)?.name ?? id, pledged: false });
+        }
+        upsertSyndicate({ id: keep, name: visible.find((item) => item.id === keep)?.name ?? keep, pledged: true });
+    }, [pledgedIds, upsertSyndicate, visible]);
+    const setPledged = (id: string, value: boolean) => {
+        if (!visible.some((item) => item.id === id && item.isFaction)) return;
+        if (value) {
+            for (const item of visible) {
+                if (item.isFaction && item.id !== id && overlay.get(item.id)?.pledged) {
+                    upsertSyndicate({ id: item.id, name: item.name, pledged: false });
+                }
+            }
+        }
+        upsertSyndicate({ id, name: visible.find((item) => item.id === id)?.name ?? id, pledged: value });
+    };
+    const effectiveState = (id: string): SyndicateState | undefined => {
+        const state = overlay.get(id);
+        if (!state || !state.pledged || id === activePledgeId) return state;
+        return { ...state, pledged: false };
+    };
     const groups = useMemo(
         () => ["Relay 6-Faction", "Open World", "Hub & Story", "Misc"].map((label) => ({ label, items: visible.filter((item) => groupLabel(item) === label) })).filter((group) => group.items.length),
         [visible]
@@ -484,7 +495,7 @@ export default function SyndicatesGrid() {
                         <div className="text-xs text-[color:var(--wf-text-muted)]">Select any syndicate to open its offerings, sacrifices, and pledge simulator.</div>
                     </div>
                     <span className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-1 text-xs font-medium text-[color:var(--wf-text-muted)]">
-                        {pledgedIds.length}/3 pledged
+                        {activePledgeId ? `Active: ${findCanonNameById(activePledgeId)}` : "No active Relay pledge"}
                     </span>
                 </div>
             </WorkspaceCommandBar>
@@ -497,9 +508,9 @@ export default function SyndicatesGrid() {
                             <SyndicateCard
                                 key={canon.id}
                                 canon={canon}
-                                state={overlay.get(canon.id)}
+                                state={effectiveState(canon.id)}
                                 selected={selectedId === canon.id}
-                                pledgedCount={pledgedIds.length}
+                                pledgedCount={activePledgeId ? 1 : 0}
                                 onSelect={() => {
                                     setSelectedId(canon.id);
                                     setInspectorTab("offerings");
@@ -519,7 +530,7 @@ export default function SyndicatesGrid() {
             {selectedCanon ? (
                 <SyndicateModal
                     canon={selectedCanon}
-                    state={overlay.get(selectedCanon.id)}
+                    state={effectiveState(selectedCanon.id)}
                     entry={getSyndicateVendorEntry(selectedCanon.id)}
                     inventory={inventory}
                     evidence={evidence}
