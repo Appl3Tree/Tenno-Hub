@@ -424,7 +424,10 @@ async function stageDataset(config: DatasetConfig): Promise<PreparedDataset> {
 
         const stampPath = path.join(config.targetDir, ".last-sync.json");
         const hasStamp = await pathExists(stampPath);
-        const shouldCommit = changedFiles.size > 0 || !hasStamp;
+        const accountStampPath = path.join(config.targetDir, ".account-export-sync.json");
+        const needsAccountStamp = config.key === "warframe-public-export-plus";
+        const hasAccountStamp = needsAccountStamp ? await pathExists(accountStampPath) : true;
+        const shouldCommit = changedFiles.size > 0 || !hasStamp || !hasAccountStamp;
         if (shouldCommit) {
             const stamp = {
                 dataset: config.key,
@@ -436,10 +439,24 @@ async function stageDataset(config: DatasetConfig): Promise<PreparedDataset> {
                 changedFiles: [...changedFiles].sort((a, b) => a.localeCompare(b)),
             };
             await writeFile(path.join(stageDir, ".last-sync.json"), JSON.stringify(stamp, null, 2), "utf8");
+            if (needsAccountStamp) {
+                const accountExportSync = {
+                    files: ["ExportSyndicates.json", "ExportEnemies.json", "ExportCodex.json"],
+                    sourceCommitSha: commitSha,
+                };
+                await writeFile(
+                    path.join(stageDir, ".account-export-sync.json"),
+                    `${JSON.stringify(accountExportSync, null, 2)}\n`,
+                    "utf8",
+                );
+            }
         } else {
             // Preserve metadata too: repeated refreshes with identical upstream
             // content are byte-for-byte idempotent.
             await writeFile(path.join(stageDir, ".last-sync.json"), await readFile(stampPath));
+            if (needsAccountStamp) {
+                await writeFile(path.join(stageDir, ".account-export-sync.json"), await readFile(accountStampPath));
+            }
         }
 
         return {

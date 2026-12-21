@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { useIsMobileViewport } from "../../lib/useIsMobileViewport";
 import { type CatalogId } from "../../domain/catalog/loadFullCatalog";
-import { getPrimeAvailabilityStatus } from "../../domain/catalog/vaultedItems";
+import type { getPrimeAvailabilityStatus as GetPrimeAvailabilityStatusFn } from "../../domain/catalog/vaultedItems";
 import { SAFE_TO_SELL_PROTECTION_META, type SafeToSellProtectionKey } from "../../domain/logic/safeToSell";
-import { type createCatalogSourceAccessEvaluator } from "../../domain/logic/sharedRequirementCatalog";
+import type { createCatalogSourceAccessEvaluator } from "../../domain/logic/sharedRequirementCatalog";
 import { WorkspaceAction } from "../../components/workspace/WorkspaceChrome";
 import { BufferedSearchInput } from "../../components/collection/BufferedSearchInput";
 import { CollectionFiltersToggle } from "../../components/collection/CollectionLedgerShell";
@@ -256,6 +256,7 @@ export interface InventoryTableSectionProps {
   mastered: Record<string, boolean>;
   overLevelMastered: Record<string, boolean>;
   evaluateSourceAccess: ReturnType<typeof createCatalogSourceAccessEvaluator>;
+  getPrimeAvailabilityStatus: typeof GetPrimeAvailabilityStatusFn;
   worldState: WorldStateData | null;
   setCount: (id: string, count: number) => void;
   setOverLevelMastered: (id: string, marked: boolean) => void;
@@ -316,6 +317,7 @@ export function InventoryTableSection({
   mastered,
   overLevelMastered,
   evaluateSourceAccess,
+  getPrimeAvailabilityStatus,
   worldState,
   setCount,
   setOverLevelMastered,

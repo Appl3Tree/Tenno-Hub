@@ -20,8 +20,8 @@ import {
   FilterTagButton,
 } from "./inventory/InventoryDetailComponents";
 import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
-import { getAcquisitionByCatalogId } from "../catalog/items/itemAcquisition";
-import { getPrimeAvailabilityStatus } from "../domain/catalog/vaultedItems";
+import type { getAcquisitionByCatalogId as GetAcquisitionByCatalogIdFn } from "../catalog/items/itemAcquisition";
+import type { getPrimeAvailabilityStatus as GetPrimeAvailabilityStatusFn } from "../domain/catalog/vaultedItems";
 import { useWorldStateData } from "../lib/useWorldStateData";
 import {
   SAFE_TO_SELL_PROTECTION_META,
@@ -46,7 +46,11 @@ import {
 } from "../components/collection/CollectionLedgerShell";
 import { useCollectionVirtualWindow } from "../components/collection/useCollectionVirtualWindow";
 import { getAllWikiBlueprintReferencedCatalogIds, getWikiBlueprintRequirements } from "../catalog/items/wikiBlueprintRequirements";
-import { buildCatalogSharedRequirementPlan, createCatalogSourceAccessEvaluator, getWfcdRequirementRecipes } from "../domain/logic/sharedRequirementCatalog";
+import type {
+  buildCatalogSharedRequirementPlan as BuildCatalogSharedRequirementPlanFn,
+  createCatalogSourceAccessEvaluator as CreateCatalogSourceAccessEvaluatorFn,
+  getWfcdRequirementRecipes as GetWfcdRequirementRecipesFn,
+} from "../domain/logic/sharedRequirementCatalog";
 import { getManualReleaseDateFallback } from "../catalog/items/manualReleaseDates";
 import { normalize } from "./inventory/inventoryHelpers";
 import {
@@ -56,7 +60,7 @@ import {
   isStarChartCollectionSource,
 } from "./inventory/inventorySourceHelpers";
 import { isInternalFarmingRecord, isMissionLaunchDescriptor } from "../domain/items/internalFarmingRecord";
-import { loadItemAcquisitionDispositions } from "../domain/items/itemAcquisitionDispositions";
+import type { loadItemAcquisitionDispositions as LoadItemAcquisitionDispositionsFn } from "../domain/items/itemAcquisitionDispositions";
 import { getLoadedInventoryMeta } from "../domain/catalog/inventoryMetaLoader";
 import {
   DEFAULT_INVENTORY_COLUMNS,
@@ -112,27 +116,72 @@ import {
 } from "./inventory/inventoryRows";
 import { InventorySearchAndBulkBar, InventoryTableSection } from "./inventory/inventoryTableSection";
 
+type InventoryHeavyCatalogModules = {
+  getAcquisitionByCatalogId: typeof GetAcquisitionByCatalogIdFn;
+  buildCatalogSharedRequirementPlan: typeof BuildCatalogSharedRequirementPlanFn;
+  createCatalogSourceAccessEvaluator: typeof CreateCatalogSourceAccessEvaluatorFn;
+  getWfcdRequirementRecipes: typeof GetWfcdRequirementRecipesFn;
+  getPrimeAvailabilityStatus: typeof GetPrimeAvailabilityStatusFn;
+  loadItemAcquisitionDispositions: typeof LoadItemAcquisitionDispositionsFn;
+};
 
-function buildInventoryCatalogIds(): CatalogId[] {
+let loadedHeavyCatalogModules: InventoryHeavyCatalogModules | null = null;
+let heavyCatalogModulesPromise: Promise<InventoryHeavyCatalogModules> | null = null;
+
+function loadInventoryHeavyCatalogModules(): Promise<InventoryHeavyCatalogModules> {
+  if (loadedHeavyCatalogModules) return Promise.resolve(loadedHeavyCatalogModules);
+  if (!heavyCatalogModulesPromise) {
+    heavyCatalogModulesPromise = Promise.all([
+      import("../catalog/items/itemAcquisition"),
+      import("../domain/logic/sharedRequirementCatalog"),
+      import("../domain/catalog/vaultedItems"),
+      import("../domain/items/itemAcquisitionDispositions"),
+    ]).then(([acqMod, reqMod, vaultedMod, dispositionsMod]) => {
+      loadedHeavyCatalogModules = {
+        getAcquisitionByCatalogId: acqMod.getAcquisitionByCatalogId,
+        buildCatalogSharedRequirementPlan: reqMod.buildCatalogSharedRequirementPlan,
+        createCatalogSourceAccessEvaluator: reqMod.createCatalogSourceAccessEvaluator,
+        getWfcdRequirementRecipes: reqMod.getWfcdRequirementRecipes,
+        getPrimeAvailabilityStatus: vaultedMod.getPrimeAvailabilityStatus,
+        loadItemAcquisitionDispositions: dispositionsMod.loadItemAcquisitionDispositions,
+      };
+      return loadedHeavyCatalogModules;
+    });
+  }
+  return heavyCatalogModulesPromise;
+}
+
+const FALLBACK_ACCESS_EVALUATOR: ReturnType<typeof CreateCatalogSourceAccessEvaluatorFn> = () => ({
+  state: "available",
+  missing: [],
+});
+
+const FALLBACK_PRIME_AVAILABILITY: typeof GetPrimeAvailabilityStatusFn = () => "available";
+
+function buildInventoryCatalogIds(
+  getAcquisition?: typeof GetAcquisitionByCatalogIdFn,
+): CatalogId[] {
   const seen = new Set<string>(FULL_CATALOG.displayableInventoryItemIds as CatalogId[]);
   const supplemental: CatalogId[] = [];
 
-  for (const id of FULL_CATALOG.displayableItemIds as CatalogId[]) {
-    if (seen.has(id)) continue;
-    const rec = FULL_CATALOG.recordsById[id];
-    if (!rec?.displayName) continue;
-    const cls = classifyFromRecord(String(id), rec);
-    const collectionRelevant =
-      cls.groups.has("warframesVehicles") ||
-      cls.groups.has("companions") ||
-      cls.groups.has("weapons") ||
-      cls.groups.has("resources") ||
-      cls.groups.has("components");
-    if (!collectionRelevant) continue;
-    const sources = getAcquisitionByCatalogId(id)?.sources ?? [];
-    if (!sources.some(isStarChartCollectionSource)) continue;
-    seen.add(id);
-    supplemental.push(id);
+  if (getAcquisition) {
+    for (const id of FULL_CATALOG.displayableItemIds as CatalogId[]) {
+      if (seen.has(id)) continue;
+      const rec = FULL_CATALOG.recordsById[id];
+      if (!rec?.displayName) continue;
+      const cls = classifyFromRecord(String(id), rec);
+      const collectionRelevant =
+        cls.groups.has("warframesVehicles") ||
+        cls.groups.has("companions") ||
+        cls.groups.has("weapons") ||
+        cls.groups.has("resources") ||
+        cls.groups.has("components");
+      if (!collectionRelevant) continue;
+      const sources = getAcquisition(id)?.sources ?? [];
+      if (!sources.some(isStarChartCollectionSource)) continue;
+      seen.add(id);
+      supplemental.push(id);
+    }
   }
 
   for (const id of getAllWikiBlueprintReferencedCatalogIds()) {
@@ -144,8 +193,10 @@ function buildInventoryCatalogIds(): CatalogId[] {
   return [...(FULL_CATALOG.displayableInventoryItemIds as CatalogId[]), ...supplemental];
 }
 
-function buildInventoryWeaponIngredientIndex(): Map<string, WeaponIngredientUse[]> {
-  const recipesByOutput = getWfcdRequirementRecipes();
+function buildInventoryWeaponIngredientIndex(
+  getRecipes: typeof GetWfcdRequirementRecipesFn,
+): Map<string, WeaponIngredientUse[]> {
+  const recipesByOutput = getRecipes();
   return buildWeaponIngredientIndex({
     outputCatalogIds: Object.keys(recipesByOutput),
     getRequirements: () => [],
@@ -166,19 +217,30 @@ function buildInventoryWeaponIngredientIndex(): Map<string, WeaponIngredientUse[
 }
 
 const INVENTORY_LABEL_COLLATOR = new Intl.Collator();
+const EMPTY_WEAPON_INGREDIENT_INDEX = new Map<string, WeaponIngredientUse[]>();
 
-let lazyInventoryCatalogIds: CatalogId[] | null = null;
-function getInventoryCatalogIds(): CatalogId[] {
-  if (!lazyInventoryCatalogIds) {
-    lazyInventoryCatalogIds = buildInventoryCatalogIds();
+let lazyInventoryCatalogIdsNoAcq: CatalogId[] | null = null;
+let lazyInventoryCatalogIdsWithAcq: CatalogId[] | null = null;
+function getInventoryCatalogIds(getAcquisition?: typeof GetAcquisitionByCatalogIdFn): CatalogId[] {
+  if (getAcquisition) {
+    if (!lazyInventoryCatalogIdsWithAcq) {
+      lazyInventoryCatalogIdsWithAcq = buildInventoryCatalogIds(getAcquisition);
+    }
+    return lazyInventoryCatalogIdsWithAcq;
   }
-  return lazyInventoryCatalogIds;
+  if (!lazyInventoryCatalogIdsNoAcq) {
+    lazyInventoryCatalogIdsNoAcq = buildInventoryCatalogIds();
+  }
+  return lazyInventoryCatalogIdsNoAcq;
 }
 
 let lazyWeaponIngredientIndex: Map<string, WeaponIngredientUse[]> | null = null;
-function getInventoryWeaponIngredientIndex(): Map<string, WeaponIngredientUse[]> {
+function getInventoryWeaponIngredientIndex(
+  getRecipes?: typeof GetWfcdRequirementRecipesFn,
+): Map<string, WeaponIngredientUse[]> {
+  if (!getRecipes) return EMPTY_WEAPON_INGREDIENT_INDEX;
   if (!lazyWeaponIngredientIndex) {
-    lazyWeaponIngredientIndex = buildInventoryWeaponIngredientIndex();
+    lazyWeaponIngredientIndex = buildInventoryWeaponIngredientIndex(getRecipes);
   }
   return lazyWeaponIngredientIndex;
 }
@@ -196,8 +258,7 @@ const PLEXUS_CLS: Classification = {
   isComponent: false,
 };
 
-let cachedBaseRowsNoMeta: Row[] | null = null;
-let cachedBaseRowsWithMeta: Row[] | null = null;
+const cachedBaseRowsByKey = new Map<string, Row[]>();
 const cachedSearchBlobById = new Map<string, string>();
 
 function getInventoryRowSearchBlob(r: Row): string {
@@ -226,12 +287,19 @@ function getInventoryRowSearchBlob(r: Row): string {
   return blob;
 }
 
-function getBaseInventoryRows(hasMeta: boolean): Row[] {
-  if (hasMeta && cachedBaseRowsWithMeta) return cachedBaseRowsWithMeta;
-  if (!hasMeta && cachedBaseRowsNoMeta) return cachedBaseRowsNoMeta;
+function getBaseInventoryRows(
+  hasMeta: boolean,
+  getAcquisition?: typeof GetAcquisitionByCatalogIdFn,
+): Row[] {
+  const cacheKey = `${hasMeta ? "meta" : "nometa"}:${getAcquisition ? "acq" : "noacq"}`;
+  const hit = cachedBaseRowsByKey.get(cacheKey);
+  if (hit) return hit;
 
-  if (hasMeta && cachedBaseRowsNoMeta) {
-    const upgraded = cachedBaseRowsNoMeta.map((row) => {
+  const noMetaSameAcq = hasMeta
+    ? cachedBaseRowsByKey.get(`nometa:${getAcquisition ? "acq" : "noacq"}`)
+    : undefined;
+  if (hasMeta && noMetaSameAcq) {
+    const upgraded = noMetaSameAcq.map((row) => {
       if (row.id === PLEXUS_ID) return row;
       const allEntry = getAllEntry(row.path, row.label);
       if (!allEntry) return row;
@@ -252,11 +320,11 @@ function getBaseInventoryRows(hasMeta: boolean): Row[] {
         masteryReq: Number(allEntry.masteryReq ?? row.masteryReq ?? 0),
       };
     });
-    cachedBaseRowsWithMeta = upgraded;
+    cachedBaseRowsByKey.set(cacheKey, upgraded);
     return upgraded;
   }
 
-  const catalogIds = getInventoryCatalogIds();
+  const catalogIds = getInventoryCatalogIds(getAcquisition);
   const base: Row[] = [];
 
   for (const id of catalogIds) {
@@ -351,22 +419,21 @@ function getBaseInventoryRows(hasMeta: boolean): Row[] {
     if (!existing) {
       dedupedByLabel.set(key, row);
     } else {
-      dedupedByLabel.set(key, preferInventoryRow(existing, row));
+      dedupedByLabel.set(key, preferInventoryRow(existing, row, getAcquisition));
     }
   }
 
   const result = Array.from(dedupedByLabel.values());
-  if (hasMeta) {
-    cachedBaseRowsWithMeta = result;
-  } else {
-    cachedBaseRowsNoMeta = result;
-  }
+  cachedBaseRowsByKey.set(cacheKey, result);
   return result;
 }
 
 export default function Inventory() {
   const worldState = useWorldStateData();
   const [inventoryMeta, setInventoryMeta] = useState(() => getLoadedInventoryMeta());
+  const [heavyCatalogMods, setHeavyCatalogMods] = useState<InventoryHeavyCatalogModules | null>(
+    () => loadedHeavyCatalogModules,
+  );
   useEffect(() => {
     if (inventoryMeta) return;
     let cancelled = false;
@@ -377,6 +444,22 @@ export default function Inventory() {
       cancelled = true;
     };
   }, [inventoryMeta]);
+
+  useEffect(() => {
+    if (heavyCatalogMods) return;
+    let cancelled = false;
+    const timerId = window.setTimeout(() => {
+      void loadInventoryHeavyCatalogModules()
+        .then((mods) => {
+          if (!cancelled) setHeavyCatalogMods(mods);
+        })
+        .catch(() => {});
+    }, 180);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timerId);
+    };
+  }, [heavyCatalogMods]);
   const counts = useTrackerStore(
     (s) => s.state.inventory.counts ?? EMPTY_NUM_RECORD,
   );
@@ -436,14 +519,14 @@ export default function Inventory() {
         qty: goal.qty,
         isActive: goal.isActive,
       }));
-    if (activeGoals.length === 0) return null;
-    return buildCatalogSharedRequirementPlan({
+    if (activeGoals.length === 0 || !heavyCatalogMods) return null;
+    return heavyCatalogMods.buildCatalogSharedRequirementPlan({
       goals: activeGoals,
       inventory: { counts, credits: inventoryCredits, arcaneRanks },
       completedPrereqs: effectiveCompletedPrereqs,
       vaultTrader: worldState?.vaultTrader,
     });
-  }, [goals, counts, inventoryCredits, arcaneRanks, effectiveCompletedPrereqs, worldState?.vaultTrader]);
+  }, [heavyCatalogMods, goals, counts, inventoryCredits, arcaneRanks, effectiveCompletedPrereqs, worldState?.vaultTrader]);
 
   const activeGoalNeedsByCatalogId = useMemo(() => {
     const byItemId = new Map<string, ActiveGoalRequirement[]>();
@@ -506,9 +589,9 @@ export default function Inventory() {
   const [dispositionsLoadedTick, setDispositionsLoadedTick] = useState(0);
   const needsFullDispositions = tableAccessFilter !== "all" || showAvailableNow || showAvailableOnly;
   useEffect(() => {
-    if (!needsFullDispositions) return;
+    if (!needsFullDispositions || !heavyCatalogMods) return;
     let cancelled = false;
-    void loadItemAcquisitionDispositions()
+    void heavyCatalogMods.loadItemAcquisitionDispositions()
       .then(() => {
         if (!cancelled) setDispositionsLoadedTick((n) => n + 1);
       })
@@ -516,16 +599,17 @@ export default function Inventory() {
     return () => {
       cancelled = true;
     };
-  }, [needsFullDispositions]);
+  }, [needsFullDispositions, heavyCatalogMods]);
 
   const evaluateSourceAccess = useMemo(() => {
     void dispositionsLoadedTick;
-    return createCatalogSourceAccessEvaluator({
+    if (!heavyCatalogMods) return FALLBACK_ACCESS_EVALUATOR;
+    return heavyCatalogMods.createCatalogSourceAccessEvaluator({
       completedPrereqs: effectiveCompletedPrereqs,
       counts,
       vaultTrader: worldState?.vaultTrader,
     });
-  }, [dispositionsLoadedTick, effectiveCompletedPrereqs, counts, worldState?.vaultTrader]);
+  }, [heavyCatalogMods, dispositionsLoadedTick, effectiveCompletedPrereqs, counts, worldState?.vaultTrader]);
 
   const openItemDossier = useCallback((id: CatalogId | null) => {
     if (!id) return;
@@ -612,16 +696,19 @@ export default function Inventory() {
   }
 
   const baseRows = useMemo<Row[]>(() => {
-    const staticRows = getBaseInventoryRows(Boolean(inventoryMeta));
+    const staticRows = getBaseInventoryRows(
+      Boolean(inventoryMeta),
+      heavyCatalogMods?.getAcquisitionByCatalogId,
+    );
     return staticRows.map((row) => {
       const value = safeInt(counts[String(row.id)] ?? 0, 0);
-      const isVaulted = row.isPrime
-        ? getPrimeAvailabilityStatus(String(row.id), worldState) === "vaulted"
+      const isVaulted = row.isPrime && heavyCatalogMods
+        ? heavyCatalogMods.getPrimeAvailabilityStatus(String(row.id), worldState) === "vaulted"
         : false;
       if (value === row.value && isVaulted === row.isVaulted) return row;
       return { ...row, value, isVaulted };
     });
-  }, [counts, inventoryMeta, worldState]);
+  }, [counts, inventoryMeta, heavyCatalogMods, worldState]);
 
   const rows = useMemo<Row[]>(() => {
     const q = normalize(query);
@@ -711,7 +798,7 @@ export default function Inventory() {
 
   const sellSafetyById = useMemo(() => {
     const map = new Map<string, SellSafetyInfo>();
-    const index = getInventoryWeaponIngredientIndex();
+    const index = getInventoryWeaponIngredientIndex(heavyCatalogMods?.getWfcdRequirementRecipes);
     if (primaryTab !== "safeToSell") {
       for (const [key, weaponRecipeUses] of index.entries()) {
         if (weaponRecipeUses.length > 0) {
@@ -744,9 +831,12 @@ export default function Inventory() {
       nextSeen.add(key);
 
       const cls = classifyFromRecord(key, rec);
-      const siblingBlueprintCatalogId = getSiblingBlueprintCatalogId(catalogId);
+      const siblingBlueprintCatalogId = getSiblingBlueprintCatalogId(
+        catalogId,
+        heavyCatalogMods?.getWfcdRequirementRecipes,
+      );
       const ownProtections = getSafeToSellProtectionKeys({
-        acquisitionSources: getAcquisitionByCatalogId(catalogId)?.sources ?? [],
+        acquisitionSources: heavyCatalogMods?.getAcquisitionByCatalogId(catalogId)?.sources ?? [],
         isIncarnonItem: isIncarnonCatalogRecord(rec),
         isProgenitorWeapon: isOverLevelWeaponPath(resolveRecordPath(rec)),
         hasWeaponRecipeConsumers: (index.get(key)?.length ?? 0) > 0,
@@ -794,7 +884,7 @@ export default function Inventory() {
     }
 
     return map;
-  }, [primaryTab, rows, activeGoalNeedsByCatalogId]);
+  }, [primaryTab, rows, activeGoalNeedsByCatalogId, heavyCatalogMods]);
 
   const safeToSellCandidateRows = useMemo(() => {
     return primaryTab === "safeToSell" ? rows.filter(isSafeToSellSlotBearingRow) : [];
@@ -1876,6 +1966,7 @@ export default function Inventory() {
             mastered={mastered}
             overLevelMastered={overLevelMastered}
             evaluateSourceAccess={evaluateSourceAccess}
+            getPrimeAvailabilityStatus={heavyCatalogMods?.getPrimeAvailabilityStatus ?? FALLBACK_PRIME_AVAILABILITY}
             worldState={worldState}
             setCount={setCount}
             setOverLevelMastered={setOverLevelMastered}

@@ -7,37 +7,32 @@
 //
 // Affected weapon families: Kuva Lich, Tenet, Technocyte Coda, Paracesis.
 
-import PRIMARY_RAW from "../../../external/warframe-items/raw/Primary.json";
-import SECONDARY_RAW from "../../../external/warframe-items/raw/Secondary.json";
-import MELEE_RAW from "../../../external/warframe-items/raw/Melee.json";
+import { FULL_CATALOG } from "./loadFullCatalog";
 
 const OVERLEVEL_NAME_PREFIXES = ["Kuva ", "Tenet ", "Coda ", "Dual Coda ", "Dual Tenet ", "Dual Kuva "];
 const OVERLEVEL_EXACT_NAMES = new Set(["Paracesis"]);
-
-interface RawWeapon { name?: unknown; uniqueName?: unknown }
-
-const _wfdata = {
-    primary:   { items: PRIMARY_RAW as RawWeapon[] },
-    secondary: { items: SECONDARY_RAW as RawWeapon[] },
-    melee:     { items: MELEE_RAW as RawWeapon[] },
-};
+const OVERLEVEL_WEAPON_CATEGORIES = new Set(["primary", "secondary", "melee"]);
 
 function buildOverLevelWeaponPaths(): Set<string> {
     const paths = new Set<string>();
 
-    for (const cat of ["primary", "secondary", "melee"] as const) {
-        const items: RawWeapon[] = _wfdata[cat]?.items ?? [];
-        for (const item of items) {
-            const name = String(item?.name ?? "");
-            const path = String(item?.uniqueName ?? "");
-            if (!path) continue;
+    for (const id of FULL_CATALOG.displayableInventoryItemIds) {
+        const rec = FULL_CATALOG.recordsById[id];
+        if (!rec) continue;
+        const cats = (rec.categories ?? []).map((cat) => String(cat).toLowerCase());
+        if (!cats.some((cat) => OVERLEVEL_WEAPON_CATEGORIES.has(cat))) continue;
 
-            if (
-                OVERLEVEL_NAME_PREFIXES.some((p) => name.startsWith(p)) ||
-                OVERLEVEL_EXACT_NAMES.has(name)
-            ) {
-                paths.add(path);
-            }
+        const name = String(rec.displayName ?? "");
+        if (!name || name.endsWith(" Blueprint")) continue;
+
+        const path = String(id).replace(/^items:/, "");
+        if (!path || path.includes("/Types/Recipes/")) continue;
+
+        if (
+            OVERLEVEL_NAME_PREFIXES.some((prefix) => name.startsWith(prefix)) ||
+            OVERLEVEL_EXACT_NAMES.has(name)
+        ) {
+            paths.add(path);
         }
     }
 
