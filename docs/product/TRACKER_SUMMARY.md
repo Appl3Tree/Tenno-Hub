@@ -3,7 +3,7 @@
 Generated deterministically from `src/dev/tracker/shards/*.json` against baseline `f277f0b6a2c2b42d4821ab76ac6c581103292abf`.
 
 - **Features:** 31 total (31 verified, 3 proposed additions)
-- **Defects:** 0 open (0 P0, 0 P1, 10 regressions)
+- **Defects:** 0 open (0 P0, 0 P1, 12 regressions)
 - **API Fields:** 30 tracked (27 integrated, 0 upgrade planned)
 - **QA Expectation Cases:** 33 expected (33 passed, 0 failed, 0 uncovered)
 - **Research & Decisions:** 14 primary citations, 6 architectural decisions
@@ -13,7 +13,7 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 
 | Route / Surface | Features | Linked Defects | QA Cases |
 |---|---|---:|---:|
-| `dashboard` | `FEAT-SHELL-NAV`, `FEAT-DASHBOARD`, `FEAT-ADD-SESSION-PLAN` | 4 | 4 |
+| `dashboard` | `FEAT-SHELL-NAV`, `FEAT-DASHBOARD`, `FEAT-ADD-SESSION-PLAN` | 5 | 4 |
 | `world-state` | `FEAT-WS-DESCENDIA`, `FEAT-WORLD-STATE`, `FEAT-ADD-NIGHTWAVE-PLANNER`, `FEAT-ADD-SP-CALENDAR` | 4 | 5 |
 | `goals` | `FEAT-MEDIA-CATALOG-THUMB`, `FEAT-GOALS` | 2 | 2 |
 | `mastery` | `FEAT-MASTERY` | 0 | 1 |
@@ -23,7 +23,7 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `challenges` | `FEAT-CHALLENGES` | 0 | 1 |
 | `account-profile` | `FEAT-ACCOUNT-PROFILE` | 2 | 1 |
 | `handbook` | `FEAT-HANDBOOK` | 1 | 1 |
-| `inventory` | `FEAT-INVENTORY` | 0 | 1 |
+| `inventory` | `FEAT-INVENTORY` | 1 | 1 |
 | `mods` | `FEAT-MODS` | 0 | 1 |
 | `arcanes` | `FEAT-ARCANES` | 0 | 1 |
 | `star-chart` | `FEAT-STAR-CHART` | 4 | 1 |
@@ -45,7 +45,7 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `FEAT-WS-DESCENDIA` | `M1` | `world-state` | `P0` | `verified` | `independently_verified` | 1 | 2 | core |
 | `FEAT-MEDIA-CATALOG-THUMB` | `M1` | `goals` | `P0` | `verified` | `independently_verified` | 2 | 1 | core |
 | `FEAT-SHELL-NAV` | `M2` | `dashboard` | `P0` | `verified` | `independently_verified` | 3 | 2 | core |
-| `FEAT-SEARCH-DETAIL` | `M2` | `#search-detail` | `P0` | `verified` | `independently_verified` | 0 | 1 | core |
+| `FEAT-SEARCH-DETAIL` | `M2` | `#search-detail` | `P0` | `verified` | `independently_verified` | 1 | 1 | core |
 | `FEAT-DASHBOARD` | `M3` | `dashboard` | `P1` | `verified` | `independently_verified` | 1 | 1 | core |
 | `FEAT-WORLD-STATE` | `M2` | `world-state` | `P0` | `verified` | `independently_verified` | 3 | 1 | core |
 | `FEAT-GOALS` | `M3` | `goals` | `P0` | `verified` | `independently_verified` | 1 | 1 | core |
@@ -56,7 +56,7 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `FEAT-CHALLENGES` | `M3` | `challenges` | `P2` | `verified` | `independently_verified` | 0 | 1 | core |
 | `FEAT-ACCOUNT-PROFILE` | `M2` | `account-profile` | `P1` | `verified` | `independently_verified` | 2 | 1 | core |
 | `FEAT-HANDBOOK` | `M3` | `handbook` | `P1` | `verified` | `independently_verified` | 1 | 1 | historical |
-| `FEAT-INVENTORY` | `M3` | `inventory` | `P1` | `verified` | `independently_verified` | 0 | 1 | core |
+| `FEAT-INVENTORY` | `M3` | `inventory` | `P1` | `verified` | `independently_verified` | 1 | 1 | core |
 | `FEAT-MODS` | `M3` | `mods` | `P1` | `verified` | `independently_verified` | 0 | 1 | core |
 | `FEAT-ARCANES` | `M3` | `arcanes` | `P1` | `verified` | `independently_verified` | 0 | 1 | core |
 | `FEAT-STAR-CHART` | `M2` | `star-chart` | `P0` | `verified` | `independently_verified` | 4 | 1 | historical |
@@ -73,7 +73,7 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `FEAT-ADD-SP-CALENDAR` | `M3` | `world-state` | `P1` | `verified` | `independently_verified` | 0 | 1 | proposed |
 | `FEAT-ADD-SESSION-PLAN` | `M3` | `dashboard` | `P2` | `verified` | `independently_verified` | 0 | 1 | proposed |
 
-## Verified Baseline Defect Ledger (35)
+## Verified Baseline Defect Ledger (37)
 
 | ID | Sev | Milestone | Feature | Status | Regression | Primary Anchor | Title |
 |---|---|---|---|---|---|---|---|
@@ -112,6 +112,8 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `BP-SHOTGUN-CHIPFLIP-LEAK` | `P0` | `M3` | `FEAT-BUILD-PLANNER` | `verified` | `no` | `src/domain/catalog/arcaneCatalog.ts:78-85` | Update 45 Shotgun Chipflip Misclassified as Universal Primary Arcane & Parsed as +150% Unconditional Base Damage |
 | `DASH-HYDRATOR-INFINITE-LOOP` | `P1` | `M4` | `FEAT-DASHBOARD` | `verified` | `yes` | `src/pages/dashboard/useDashboardData.ts:578-683` | Unmemoized useDashboardData Return Object Triggers Infinite setState Loop in DashboardDataHydrator Under Dev Mode |
 | `SET-WORLD-EVENTS-STALE-SELECTOR` | `P1` | `M4` | `FEAT-SETTINGS` | `verified` | `no` | `src/pages/Settings.tsx:336-340` | Settings World Event Category Switches Subscribe Only to Static Getter Function and Never Visually Toggle on Click |
+| `INV-ASYNC-FALSE-AVAILABLE-SAFE` | `P0` | `M5` | `FEAT-INVENTORY` | `verified` | `yes` | `src/pages/Inventory.tsx:118-168` | Deferred Inventory Module Load Briefly Returned False 'Available' & False 'SAFE TO SELL' Verdicts and Lacked Retry Recovery |
+| `DASH-1HZ-SEARCH-TRANSITION-STARVATION` | `P1` | `M5` | `FEAT-SEARCH-DETAIL` | `verified` | `yes` | `src/components/search/CatalogSearchPalette.tsx:47-191` | 1Hz Full-Tree Clocks in Dashboard, WarframeResetTracker & Closed NotificationBell Starved React 19 Transitions and Spiked Mobile Search Feedback |
 
 ## API Source Field Accountability (30)
 

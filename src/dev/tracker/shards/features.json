@@ -343,13 +343,15 @@
     "testIds": [
       "QA-SEARCH-DETAIL-STACK"
     ],
-    "defectIds": [],
+    "defectIds": [
+      "DASH-1HZ-SEARCH-TRANSITION-STARVATION"
+    ],
     "evidenceRefs": [
       "docs/product/evidence/e2e-matrix-summary.json",
       "docs/product/evidence/performance-30run-paired.json",
       "docs/product/STATUS.md"
     ],
-    "commitSha": "0d4f2bebb623630f8c7852f585672afeea8ca0d5",
+    "commitSha": "2144ca13e4246e8b1de2fd761c09cef6778b0d7a",
     "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
   },
   {
@@ -1080,13 +1082,15 @@
     "testIds": [
       "QA-INVENTORY-VIRTUAL-SYNC"
     ],
-    "defectIds": [],
+    "defectIds": [
+      "INV-ASYNC-FALSE-AVAILABLE-SAFE"
+    ],
     "evidenceRefs": [
       "docs/product/evidence/e2e-matrix-summary.json",
       "docs/product/evidence/performance-30run-paired.json",
       "docs/product/STATUS.md"
     ],
-    "commitSha": "0d4f2bebb623630f8c7852f585672afeea8ca0d5",
+    "commitSha": "2144ca13e4246e8b1de2fd761c09cef6778b0d7a",
     "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
   },
   {

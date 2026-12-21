@@ -8,8 +8,8 @@
       "unit": "ms",
       "baselineP50": 348,
       "baselineP95": 354,
-      "candidateP50": 708,
-      "candidateP95": 792,
+      "candidateP50": 353.5,
+      "candidateP95": 440.3,
       "ceilingP95": 1500,
       "runsRequired": 30,
       "status": "passing"
@@ -22,8 +22,8 @@
       "unit": "ms",
       "baselineP50": 58,
       "baselineP95": 67,
-      "candidateP50": 58,
-      "candidateP95": 72,
+      "candidateP50": 50.3,
+      "candidateP95": 70,
       "ceilingP95": 250,
       "runsRequired": 30,
       "status": "passing"
@@ -50,8 +50,8 @@
       "unit": "ms",
       "baselineP50": 340,
       "baselineP95": 345,
-      "candidateP50": 715,
-      "candidateP95": 804,
+      "candidateP50": 709.2,
+      "candidateP95": 1358.1,
       "ceilingP95": 2000,
       "runsRequired": 30,
       "status": "passing"
@@ -64,8 +64,8 @@
       "unit": "ms",
       "baselineP50": 80,
       "baselineP95": 100,
-      "candidateP50": 52,
-      "candidateP95": 79,
+      "candidateP50": 91.6,
+      "candidateP95": 158.5,
       "ceilingP95": 400,
       "runsRequired": 30,
       "status": "passing"
@@ -78,8 +78,8 @@
       "unit": "ms",
       "baselineP50": null,
       "baselineP95": null,
-      "candidateP50": 15,
-      "candidateP95": 15,
+      "candidateP50": 31.5,
+      "candidateP95": 63.6,
       "ceilingP95": 100,
       "runsRequired": 30,
       "status": "passing"
@@ -92,8 +92,8 @@
       "unit": "ms",
       "baselineP50": 15,
       "baselineP95": 28,
-      "candidateP50": 31,
-      "candidateP95": 43,
+      "candidateP50": 38,
+      "candidateP95": 137.7,
       "ceilingP95": 200,
       "runsRequired": 30,
       "status": "passing"
@@ -106,8 +106,8 @@
       "unit": "ms",
       "baselineP50": 23,
       "baselineP95": 31,
-      "candidateP50": 31,
-      "candidateP95": 57,
+      "candidateP50": 62.3,
+      "candidateP95": 271.9,
       "ceilingP95": 300,
       "runsRequired": 30,
       "status": "passing"
@@ -120,8 +120,8 @@
       "unit": "s",
       "baselineP50": null,
       "baselineP95": null,
-      "candidateP50": 0.56,
-      "candidateP95": 1.224,
+      "candidateP50": 0.592,
+      "candidateP95": 1.136,
       "ceilingP95": 2.5,
       "runsRequired": 30,
       "status": "passing"
@@ -134,8 +134,8 @@
       "unit": "ms",
       "baselineP50": null,
       "baselineP95": null,
-      "candidateP50": 32,
-      "candidateP95": 32,
+      "candidateP50": 31.5,
+      "candidateP95": 63.6,
       "ceilingP95": 200,
       "runsRequired": 30,
       "status": "passing"
@@ -148,8 +148,8 @@
       "unit": "score",
       "baselineP50": null,
       "baselineP95": null,
-      "candidateP50": 0,
-      "candidateP95": 0,
+      "candidateP50": 0.0001,
+      "candidateP95": 0.0015,
       "ceilingP95": 0.1,
       "runsRequired": 30,
       "status": "passing"
@@ -162,8 +162,8 @@
       "unit": "ms",
       "baselineP50": null,
       "baselineP95": 47000,
-      "candidateP50": 200,
-      "candidateP95": 1327,
+      "candidateP50": 965,
+      "candidateP95": 1122.2,
       "ceilingP95": 5000,
       "runsRequired": 30,
       "status": "passing"
@@ -177,7 +177,7 @@
       "command": "npx tsx scripts/verifyProductTracker.ts",
       "requiredForRelease": true,
       "status": "passing",
-      "lastRunSha": "504ad8d578505e89f11a9d55f32a9abe2d456807",
+      "lastRunSha": "2144ca13e4246e8b1de2fd761c09cef6778b0d7a",
       "summary": "Validates all 7 tracker shards, 22 canonical route slugs, expected controls, API field dispositions, counts, and zero premature verified claims."
     },
     {
@@ -187,7 +187,7 @@
       "command": "npx tsc -b && npm run build",
       "requiredForRelease": true,
       "status": "passing",
-      "lastRunSha": "504ad8d578505e89f11a9d55f32a9abe2d456807",
+      "lastRunSha": "2144ca13e4246e8b1de2fd761c09cef6778b0d7a",
       "summary": "Verifies zero TypeScript errors across tsconfig.app.json and tsconfig.node.json and builds /Tenno-Hub/ production assets."
     },
     {
@@ -197,7 +197,7 @@
       "command": "npm run lint",
       "requiredForRelease": true,
       "status": "passing",
-      "lastRunSha": "504ad8d578505e89f11a9d55f32a9abe2d456807",
+      "lastRunSha": "2144ca13e4246e8b1de2fd761c09cef6778b0d7a",
       "summary": "Verifies ESLint passes across all TypeScript and React files."
     },
     {
@@ -207,7 +207,7 @@
       "command": "npm run build && node -e \"const fs=require('fs'),path=require('path');for(const f of fs.readdirSync('dist/assets')){if(f.endsWith('.js')&&fs.readFileSync(path.join('dist/assets',f),'utf8').includes('FEAT-DEV-TRACKER'))process.exit(1)}\"",
       "requiredForRelease": true,
       "status": "passing",
-      "lastRunSha": "504ad8d578505e89f11a9d55f32a9abe2d456807",
+      "lastRunSha": "2144ca13e4246e8b1de2fd761c09cef6778b0d7a",
       "summary": "Proves import.meta.env.DEV tree-shaking excludes all product tracker JSON shards and dev dashboard UI from dist/."
     },
     {
@@ -217,7 +217,7 @@
       "command": "npm test",
       "requiredForRelease": true,
       "status": "passing",
-      "lastRunSha": "504ad8d578505e89f11a9d55f32a9abe2d456807",
+      "lastRunSha": "2144ca13e4246e8b1de2fd761c09cef6778b0d7a",
       "summary": "Runs all non-exhaustive Vitest suites including Descendia normalizer, tracker verifier, Star Chart, and progression engines."
     },
     {
@@ -227,7 +227,7 @@
       "command": "npm run test:data-refresh && npm run validate:external-data && npm run validate:data-snapshot && npm run validate:sources",
       "requiredForRelease": true,
       "status": "passing",
-      "lastRunSha": "504ad8d578505e89f11a9d55f32a9abe2d456807",
+      "lastRunSha": "2144ca13e4246e8b1de2fd761c09cef6778b0d7a",
       "summary": "Validates synchronized upstream raw datasets, generated JSON growth/shrinkage bounds, and acquisition source mappings."
     },
     {
@@ -237,7 +237,7 @@
       "command": "npm run audit:catalog-search && npm run audit:unknown-sources && npm run audit:prerequisites && npm run audit:acquisition-validation",
       "requiredForRelease": true,
       "status": "passing",
-      "lastRunSha": "504ad8d578505e89f11a9d55f32a9abe2d456807",
+      "lastRunSha": "2144ca13e4246e8b1de2fd761c09cef6778b0d7a",
       "summary": "Enforces zero unreviewed unknown items, primary-source acquisition lineage, intact prerequisite DAG, and full searchable Codex coverage."
     },
     {
@@ -247,7 +247,7 @@
       "command": "npm run test:farming-data && npm run test:farming-shards && npm run audit:farming-availability && npm run audit:farming-obtainability && npm run validate:farming-production && npm run validate:farming-recommendations && npm run audit:syndicate-integration",
       "requiredForRelease": true,
       "status": "passing",
-      "lastRunSha": "504ad8d578505e89f11a9d55f32a9abe2d456807",
+      "lastRunSha": "2144ca13e4246e8b1de2fd761c09cef6778b0d7a",
       "summary": "Runs full deterministic farming route, availability, obtainability, recommendation, and syndicate offering/ownership gates."
     },
     {
@@ -257,7 +257,7 @@
       "command": "npm run test:optimizer-exhaustive && npm run audit:incarnon-path-search && npm run audit:mod-effect-coverage && npm run benchmark:build-planner",
       "requiredForRelease": true,
       "status": "passing",
-      "lastRunSha": "504ad8d578505e89f11a9d55f32a9abe2d456807",
+      "lastRunSha": "2144ca13e4246e8b1de2fd761c09cef6778b0d7a",
       "summary": "Verifies all 311 exhaustive weapon optimizer cases complete within timeout with legal builds plus Incarnon and mod-parser coverage."
     },
     {
@@ -267,7 +267,7 @@
       "command": "npm run benchmark:farming-planner",
       "requiredForRelease": true,
       "status": "passing",
-      "lastRunSha": "504ad8d578505e89f11a9d55f32a9abe2d456807",
+      "lastRunSha": "2144ca13e4246e8b1de2fd761c09cef6778b0d7a",
       "summary": "Verifies deterministic Farming Planner recomputation stays within latency ceilings across small and large goal portfolios."
     },
     {
@@ -277,7 +277,7 @@
       "command": "npm run test:firebase-emulators",
       "requiredForRelease": true,
       "status": "passing",
-      "lastRunSha": "504ad8d578505e89f11a9d55f32a9abe2d456807",
+      "lastRunSha": "2144ca13e4246e8b1de2fd761c09cef6778b0d7a",
       "summary": "Verifies isolated per-account cloud sync rules, chunked snapshot writes, and zero cross-account read/write leakage."
     },
     {
@@ -287,7 +287,7 @@
       "command": "npm run test:e2e:smoke",
       "requiredForRelease": true,
       "status": "passing",
-      "lastRunSha": "504ad8d578505e89f11a9d55f32a9abe2d456807",
+      "lastRunSha": "2144ca13e4246e8b1de2fd761c09cef6778b0d7a",
       "summary": "Exercises all 22 canonical routes, #search-detail, shared build URLs, Descendia 4-modifier expansion, Chromium/WebKit/Firefox, and 1440x900 + 390x844 touch."
     },
     {
@@ -297,7 +297,7 @@
       "command": "git diff origin/main...HEAD && npx tsx scripts/verifyProductTracker.ts",
       "requiredForRelease": true,
       "status": "passing",
-      "lastRunSha": "504ad8d578505e89f11a9d55f32a9abe2d456807",
+      "lastRunSha": "2144ca13e4246e8b1de2fd761c09cef6778b0d7a",
       "summary": "Confirms zero unresolved defects, rehearsed ProgressPackSchemaV2 rollback compatibility, protected PR merge, and verified live GitHub Pages deployment."
     }
   ]
