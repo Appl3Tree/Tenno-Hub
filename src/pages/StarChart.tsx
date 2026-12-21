@@ -262,6 +262,7 @@ export default function StarChart() {
 
     const visibleNodeCatalog = STAR_CHART_DATA.nodes.filter((node) =>
         isStarChartDisplayNode(node) &&
+        node.isTrackedForCompletion === true &&
         !/\s+\((?:caches|extra)\)$/i.test(node.name) &&
         (node.planetId !== "region:duviri" || canViewDuviri) &&
         (!String(node.planetId).startsWith("region:tau_") || canViewTau)
@@ -270,13 +271,11 @@ export default function StarChart() {
     const activeCompletedNodeMap = steelPathMode ? steelPathNodeCompleted : nodeCompleted;
     const completedNodeCount = Object.entries(activeCompletedNodeMap).filter(([id, complete]) => complete && visibleNodeIds.has(id)).length;
     const totalNodeCount = visibleNodeCatalog.length;
-    const nodeMasteryXp = (node: StarChartNode) =>
-        node.nodeType === "junction" ? 1_000 : node.nodeType === "mission" || node.nodeType === "boss" ? 63 : 0;
     const earnedStarChartXp = visibleNodeCatalog.reduce(
-        (sum, node) => sum + (activeCompletedNodeMap[node.id] ? nodeMasteryXp(node) : 0),
+        (sum, node) => sum + (activeCompletedNodeMap[node.id] ? (node.masteryExp ?? 0) : 0),
         0,
     );
-    const totalStarChartXp = visibleNodeCatalog.reduce((sum, node) => sum + nodeMasteryXp(node), 0);
+    const totalStarChartXp = visibleNodeCatalog.reduce((sum, node) => sum + (node.masteryExp ?? 0), 0);
 
     return (
         <div className="space-y-3">

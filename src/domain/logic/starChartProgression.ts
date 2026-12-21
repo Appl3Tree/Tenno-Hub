@@ -1,62 +1,80 @@
 import { STAR_CHART_NODES } from "../catalog/starChart/nodes";
+import type { StarChartNode } from "../models/starChart";
+import { isStarChartDisplayNode } from "../../pages/starChart/starChartMapData";
 
-const STEEL_PATH_PLANET_IDS = new Set([
-    "planet:mercury",
-    "planet:venus",
-    "planet:earth",
-    "planet:mars",
-    "planet:phobos",
-    "planet:ceres",
-    "planet:jupiter",
-    "planet:europa",
-    "planet:saturn",
-    "planet:uranus",
-    "planet:neptune",
-    "planet:pluto",
-    "planet:sedna",
-    "planet:eris",
-    "planet:deimos",
-    "region:void",
-    "region:lua",
-    "region:kuva_fortress",
-]);
+const STEEL_PATH_PLANET_IDS: Record<string, true> = {
+    "planet:mercury": true,
+    "planet:venus": true,
+    "planet:earth": true,
+    "planet:mars": true,
+    "planet:phobos": true,
+    "planet:ceres": true,
+    "planet:jupiter": true,
+    "planet:europa": true,
+    "planet:saturn": true,
+    "planet:uranus": true,
+    "planet:neptune": true,
+    "planet:pluto": true,
+    "planet:sedna": true,
+    "planet:eris": true,
+    "planet:deimos": true,
+    "region:void": true,
+    "region:lua": true,
+    "region:kuva_fortress": true,
+};
 
-const STEEL_PATH_EXCLUDED_NODE_IDS = new Set([
-    "node:mr/uranus/brutus",
-]);
+/** Nodes that are not part of DE's pre-New-War Steel Path completion gate. */
+const STEEL_PATH_EXCLUDED_NODE_IDS: Record<string, true> = {
+    "node:mr/earth/sayas-visions": true,
+    "node:mr/mars/tyana-pass": true,
+    "node:mr/uranus/brutus": true,
+    "node:mr/lua/yuvarium": true,
+    "node:mr/lua/circulus": true,
+    "node:mr/deimos/effervo": true,
+    "node:mr/deimos/nex": true,
+    "node:mr/deimos/persto": true,
+    "node:mr/deimos/cambire": true,
+    "node:mr/deimos/munio": true,
+    "node:mr/deimos/armatus": true,
+    "node:mr/venus/deepmines": true,
+    "node:mr/neptune/the-index-endurance": true,
+    "node:mr/eris/jordas-golem": true,
+    "node:mr/eris/mutalist-alad-v": true,
+};
 
-const NIGHTMARE_EXCLUDED_PLANET_IDS = new Set([
-    "region:earth_proxima",
-    "region:venus_proxima",
-    "region:saturn_proxima",
-    "region:neptune_proxima",
-    "region:pluto_proxima",
-    "planet:zariman",
-    "region:zariman",
-    "region:albrechts_laboratories",
-    "region:hollvania",
-    "region:duviri",
-]);
+const NIGHTMARE_ALLOWED_PLANET_IDS: Record<string, true> = {
+    "planet:mercury": true, "planet:venus": true, "planet:earth": true, "planet:mars": true,
+    "planet:phobos": true, "planet:ceres": true, "planet:jupiter": true, "planet:europa": true,
+    "planet:saturn": true, "planet:uranus": true, "planet:neptune": true, "planet:pluto": true,
+    "planet:sedna": true, "planet:eris": true, "planet:deimos": true,
+};
 
-function isDuplicateVariantNode(nodeId: string): boolean {
-    return /-\(extra\)$|-\(caches\)$/i.test(nodeId);
+/** Keep cache-only canonical DE nodes, but drop cache/extra rows with a base twin. */
+function buildVariantTwinSet(nodes: readonly StarChartNode[]): Set<string> {
+    return new Set(nodes
+        .filter((node) => /-\((?:caches|extra)\)$/i.test(node.id))
+        .filter((node) => nodes.some((other) => other.id === node.id.replace(/-\((?:caches|extra)\)$/i, "")
+            || (other.planetId === node.planetId && other.name.replace(/\s*\([^)]*\)\s*$/, "") === node.name.replace(/\s*\([^)]*\)\s*$/, "")
+                && !/-\((?:caches|extra)\)$/i.test(other.id))))
+        .map((node) => node.id));
 }
 
 function buildRequiredNodeIds(): { steelPath: string[]; nightmareByPlanet: Record<string, string[]> } {
     const steelPath = new Set<string>();
     const nightmareByPlanet = new Map<string, Set<string>>();
+    const duplicateVariants = buildVariantTwinSet(STAR_CHART_NODES);
 
     for (const node of STAR_CHART_NODES) {
-        if (node.nodeType === "hub") continue;
-        if (isDuplicateVariantNode(node.id)) continue;
-
-        if (STEEL_PATH_PLANET_IDS.has(node.planetId) && !STEEL_PATH_EXCLUDED_NODE_IDS.has(node.id)) {
+        const metadata = node as StarChartNode & { isHiddenNode?: boolean; isTrackedForCompletion?: boolean };
+        if (node.nodeType === "hub" || !isStarChartDisplayNode(node)
+            || metadata.isHiddenNode === true || metadata.isTrackedForCompletion === false) continue;
+        if (duplicateVariants.has(node.id)) continue;
+        if (STEEL_PATH_PLANET_IDS[node.planetId] === true && STEEL_PATH_EXCLUDED_NODE_IDS[node.id] !== true) {
             steelPath.add(node.id);
         }
 
         if (node.nodeType === "junction") continue;
-        if (NIGHTMARE_EXCLUDED_PLANET_IDS.has(node.planetId)) continue;
-
+        if (NIGHTMARE_ALLOWED_PLANET_IDS[node.planetId] !== true || STEEL_PATH_EXCLUDED_NODE_IDS[node.id] === true) continue;
         const set = nightmareByPlanet.get(node.planetId) ?? new Set<string>();
         set.add(node.id);
         nightmareByPlanet.set(node.planetId, set);

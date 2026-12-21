@@ -2,7 +2,8 @@
 
 import type { StarChartNode } from "../../models/starChart";
 import nodeJson from "../../../../external/warframe-items/raw/Node.json";
-import { STAR_CHART_NODE_TOPOLOGY } from "./starChartTopology";
+import { AUTHORITATIVE_TAG_BY_NODE_ID, STAR_CHART_NODE_TOPOLOGY } from "./starChartTopology";
+import { EXPORT_REGIONS, type ExportRegionRecord } from "./exportRegions";
 
 /**
  * Authoritative node registry.
@@ -20,19 +21,19 @@ const CURATED_STAR_CHART_NODES: StarChartNode[] = [
     // =============================
     // Keep the legacy IDs because imported profiles store these keys; the
     // in-game profile tags establish the actual planet direction.
-    { id: "node:junction_venus_earth", planetId: "planet:earth", name: "Venus Junction", nodeType: "junction", pos: undefined, edges: [], unlocksPlanetId: "planet:venus" },
-    { id: "node:junction_mercury_venus", planetId: "planet:venus", name: "Mercury Junction", nodeType: "junction", pos: undefined, edges: [], unlocksPlanetId: "planet:mercury" },
-    { id: "node:junction_earth_mars", planetId: "planet:earth", name: "Earth → Mars Junction", nodeType: "junction", pos: undefined, edges: [], unlocksPlanetId: "planet:mars" },
-    { id: "node:junction_mars_phobos", planetId: "planet:mars", name: "Mars → Phobos Junction", nodeType: "junction", pos: undefined, edges: [], unlocksPlanetId: "planet:phobos" },
-    { id: "node:junction_mars_ceres", planetId: "planet:mars", name: "Mars → Ceres Junction", nodeType: "junction", pos: undefined, edges: [], unlocksPlanetId: "planet:ceres" },
-    { id: "node:junction_ceres_jupiter", planetId: "planet:deimos", name: "Jupiter Junction", nodeType: "junction", pos: undefined, edges: [], unlocksPlanetId: "planet:jupiter" },
-    { id: "node:junction_jupiter_europa", planetId: "planet:jupiter", name: "Jupiter → Europa Junction", nodeType: "junction", pos: undefined, edges: [], unlocksPlanetId: "planet:europa" },
-    { id: "node:junction_europa_saturn", planetId: "planet:europa", name: "Europa → Saturn Junction", nodeType: "junction", pos: undefined, edges: [], unlocksPlanetId: "planet:saturn" },
-    { id: "node:junction_saturn_uranus", planetId: "planet:saturn", name: "Saturn → Uranus Junction", nodeType: "junction", pos: undefined, edges: [], unlocksPlanetId: "planet:uranus" },
-    { id: "node:junction_uranus_neptune", planetId: "planet:uranus", name: "Uranus → Neptune Junction", nodeType: "junction", pos: undefined, edges: [], unlocksPlanetId: "planet:neptune" },
-    { id: "node:junction_neptune_pluto", planetId: "planet:neptune", name: "Neptune → Pluto Junction", nodeType: "junction", pos: undefined, edges: [], unlocksPlanetId: "planet:pluto" },
-    { id: "node:junction_pluto_sedna", planetId: "planet:pluto", name: "Pluto → Eris Junction", nodeType: "junction", pos: undefined, edges: [], unlocksPlanetId: "planet:eris" },
-    { id: "node:junction_sedna_eris", planetId: "planet:eris", name: "Eris → Sedna Junction", nodeType: "junction", pos: undefined, edges: [], unlocksPlanetId: "planet:sedna" },
+    { id: "node:junction_venus_earth", planetId: "planet:earth", name: "Venus Junction", nodeType: "junction", pos: undefined, edges: [], unlocksPlanetId: "planet:venus", junctionTag: "EarthToVenusJunction" },
+    { id: "node:junction_mercury_venus", planetId: "planet:venus", name: "Mercury Junction", nodeType: "junction", pos: undefined, edges: [], unlocksPlanetId: "planet:mercury", junctionTag: "VenusToMercuryJunction" },
+    { id: "node:junction_earth_mars", planetId: "planet:earth", name: "Mars Junction", nodeType: "junction", pos: undefined, edges: [], unlocksPlanetId: "planet:mars", junctionTag: "EarthToMarsJunction" },
+    { id: "node:junction_mars_phobos", planetId: "planet:mars", name: "Phobos Junction", nodeType: "junction", pos: undefined, edges: [], unlocksPlanetId: "planet:phobos", junctionTag: "MarsToPhobosJunction" },
+    { id: "node:junction_mars_ceres", planetId: "planet:mars", name: "Ceres Junction", nodeType: "junction", pos: undefined, edges: [], unlocksPlanetId: "planet:ceres", junctionTag: "MarsToCeresJunction" },
+    { id: "node:junction_ceres_jupiter", planetId: "planet:deimos", name: "Jupiter Junction", nodeType: "junction", pos: undefined, edges: [], unlocksPlanetId: "planet:jupiter", junctionTag: "CeresToJupiterJunction" },
+    { id: "node:junction_jupiter_europa", planetId: "planet:jupiter", name: "Europa Junction", nodeType: "junction", pos: undefined, edges: [], unlocksPlanetId: "planet:europa", junctionTag: "JupiterToEuropaJunction" },
+    { id: "node:junction_europa_saturn", planetId: "planet:jupiter", name: "Saturn Junction", nodeType: "junction", pos: undefined, edges: [], unlocksPlanetId: "planet:saturn", junctionTag: "JupiterToSaturnJunction" },
+    { id: "node:junction_saturn_uranus", planetId: "planet:saturn", name: "Uranus Junction", nodeType: "junction", pos: undefined, edges: [], unlocksPlanetId: "planet:uranus", junctionTag: "SaturnToUranusJunction" },
+    { id: "node:junction_uranus_neptune", planetId: "planet:uranus", name: "Neptune Junction", nodeType: "junction", pos: undefined, edges: [], unlocksPlanetId: "planet:neptune", junctionTag: "UranusToNeptuneJunction" },
+    { id: "node:junction_neptune_pluto", planetId: "planet:neptune", name: "Pluto Junction", nodeType: "junction", pos: undefined, edges: [], unlocksPlanetId: "planet:pluto", junctionTag: "NeptuneToPlutoJunction" },
+    { id: "node:junction_pluto_sedna", planetId: "planet:pluto", name: "Eris Junction", nodeType: "junction", pos: undefined, edges: [], unlocksPlanetId: "planet:eris", junctionTag: "PlutoToErisJunction" },
+    { id: "node:junction_sedna_eris", planetId: "planet:eris", name: "Sedna Junction", nodeType: "junction", pos: undefined, edges: [], unlocksPlanetId: "planet:sedna", junctionTag: "ErisToSednaJunction" },
     // =============================
     // Earth (missionRewards-backed starters)
     // These ids auto-map to data:node/<planet>/<node> via nodeDropSourceMap.ts
@@ -2895,6 +2896,8 @@ const CURATED_STAR_CHART_NODES: StarChartNode[] = [
         planetId: "planet:neptune",
         name: "The Index: Endurance",
         nodeType: "mission",
+        sourceUniqueName: "EventNode763",
+        isTrackedForCompletion: false,
         pos: undefined,
         edges: []
     },
@@ -3857,7 +3860,7 @@ const CURATED_STAR_CHART_NODES: StarChartNode[] = [
     {
         id: "node:mr/lua/stofler",
         planetId: "region:lua",
-        name: "StöFler",
+        name: "Stöfler",
         nodeType: "mission",
         pos: undefined,
         edges: []
@@ -4993,6 +4996,84 @@ const CURATED_STAR_CHART_NODES: StarChartNode[] = [
     // but lead to social hubs or open-world zones rather than standard missions.
     // =============================
 
+    {
+        id: "node:hub/earth/iron-wake",
+        planetId: "planet:earth",
+        name: "Iron Wake",
+        nodeType: "hub",
+        sourceUniqueName: "IronwakeHUB3",
+        pos: undefined,
+        edges: [],
+    },
+    {
+        id: "node:mr/earth/free-flight",
+        planetId: "region:earth_proxima",
+        name: "Free Flight",
+        nodeType: "mission",
+        missionType: "Free Flight",
+        sourceUniqueName: "CrewBattleNode556",
+        isTrackedForCompletion: false,
+        pos: undefined,
+        edges: [],
+    },
+    {
+        id: "node:mr/venus/deepmines",
+        planetId: "planet:venus",
+        name: "Deepmines",
+        nodeType: "mission",
+        missionType: "Free Roam",
+        sourceUniqueName: "NokkoColony",
+        isTrackedForCompletion: false,
+        pos: undefined,
+        edges: [],
+    },
+    {
+        id: "node:hub/deimos/sanctum-anatomica",
+        planetId: "planet:deimos",
+        name: "Sanctum Anatomica",
+        nodeType: "hub",
+        sourceUniqueName: "EntratiLabHub",
+        pos: undefined,
+        edges: [],
+    },
+    {
+        id: "node:hub/hollvania/central-mall",
+        planetId: "region:hollvania",
+        name: "Höllvania Central Mall",
+        nodeType: "hub",
+        sourceUniqueName: "1999Hub",
+        pos: undefined,
+        edges: [],
+    },
+    {
+        id: "node:hub/zariman/dormizone",
+        planetId: "region:zariman",
+        name: "Dormizone",
+        nodeType: "hub",
+        sourceUniqueName: "SolNode234",
+        pos: undefined,
+        edges: [],
+    },
+    {
+        id: "node:mr/eris/jordas-golem",
+        planetId: "planet:eris",
+        name: "Jordas Golem Assassinate",
+        nodeType: "boss",
+        sourceUniqueName: "SolNode701",
+        isTrackedForCompletion: false,
+        pos: undefined,
+        edges: [],
+    },
+    {
+        id: "node:mr/eris/mutalist-alad-v",
+        planetId: "planet:eris",
+        name: "Mutalist Alad V Assassinate",
+        nodeType: "boss",
+        sourceUniqueName: "SolNode705",
+        isTrackedForCompletion: false,
+        pos: undefined,
+        edges: [],
+    },
     // --- Earth hubs & missing mission nodes ---
     {
         id: "node:mr/earth/e-prime",
@@ -5054,7 +5135,11 @@ const CURATED_STAR_CHART_NODES: StarChartNode[] = [
         id: "node:mr/venus/vesper-relay",
         planetId: "planet:venus",
         name: "Vesper Relay",
-        nodeType: "special",
+        nodeType: "mission",
+        missionType: "Follie's Hunt",
+        faction: "Tenno",
+        sourceUniqueName: "SolNode239",
+        isTrackedForCompletion: true,
         pos: undefined,
         edges: []
     },
@@ -5367,7 +5452,7 @@ function findCuratedNodeForSource(source: SourceStarChartNode): StarChartNode | 
 
     if (exactMatches.length === 1) return exactMatches[0];
     if (exactMatches.length > 1 && source.uniqueName === "SolNode239") {
-        return exactMatches.find((node) => node.id === "node:hub/venus/vesper-relay");
+        return exactMatches.find((node) => node.id === "node:mr/venus/vesper-relay");
     }
 
     const cacheVariantMatches = onSystem.filter((node) =>
@@ -5394,25 +5479,65 @@ const VERIFIED_MISSION_METADATA: Record<string, Partial<Pick<StarChartNode, "nam
     SolNode741: { missionType: "Assault" },
 };
 
+const OPTIONAL_UNTRACKED_NODE_IDS = new Set([
+    "node:mr/earth/sayas-visions", "node:mr/uranus/brutus",
+    "node:mr/lua/yuvarium", "node:mr/lua/circulus", "node:mr/venus/deepmines",
+    "node:mr/neptune/the-index-endurance", "node:mr/eris/jordas-golem", "node:mr/eris/mutalist-alad-v",
+    "node:mr/deimos/effervo", "node:mr/deimos/nex", "node:mr/deimos/persto", "node:mr/deimos/cambire",
+    "node:mr/deimos/munio", "node:mr/deimos/armatus",
+]);
+
+function isCompletionTracked(node: StarChartNode, record: ExportRegionRecord | undefined): boolean {
+    if (node.isTrackedForCompletion !== undefined) return node.isTrackedForCompletion;
+    if (record?.hidden === true || node.nodeType === "hub" || OPTIONAL_UNTRACKED_NODE_IDS.has(node.id)) return false;
+    if (node.nodeType === "junction") return true;
+    const system = record?.systemName ?? "";
+    if (/Proxima$|^Duviri$|^Zariman$|Höllvania|Sanctuary|Dark Refractory|^(Fornax|Perita)$/.test(system)) return false;
+    return node.nodeType === "mission" || node.nodeType === "boss" || node.nodeType === "quest";
+}
+
+function authoritativeMetadata(node: StarChartNode, source?: SourceStarChartNode): Partial<StarChartNode> {
+    const sourceTag = source?.uniqueName ?? node.sourceUniqueName ?? AUTHORITATIVE_TAG_BY_NODE_ID[node.id];
+    const record = sourceTag ? EXPORT_REGIONS[sourceTag] : node.junctionTag ? EXPORT_REGIONS[node.junctionTag] : undefined;
+    if (!record) {
+        return {
+            masteryExp: node.masteryExp ?? (node.nodeType === "junction" ? 1_000 : 0),
+            isTrackedForCompletion: node.isTrackedForCompletion ?? (node.nodeType === "junction"),
+        };
+    }
+    const hidden = record.hidden === true;
+    const exactXp = record.masteryExp ?? 0;
+    return {
+        masteryExp: exactXp,
+        isHiddenNode: hidden || node.isHiddenNode === true ? true : undefined,
+        isTrackedForCompletion: isCompletionTracked(node, record),
+        missionType: record.missionType ?? node.missionType,
+        faction: record.faction ?? node.faction,
+        minEnemyLevel: record.minEnemyLevel,
+        maxEnemyLevel: record.maxEnemyLevel,
+        sourceUniqueName: sourceTag,
+        sourceSystemName: record.systemName,
+    };
+}
+
 export const STAR_CHART_NODES: StarChartNode[] = CURATED_STAR_CHART_NODES.map((node) => {
     const source = SOURCE_BY_CURATED_NODE_ID.get(node.id);
+    const sourceTag = source?.uniqueName ?? node.sourceUniqueName ?? AUTHORITATIVE_TAG_BY_NODE_ID[node.id];
     const topo = STAR_CHART_NODE_TOPOLOGY[node.id];
-
-    if (!source) {
-        return topo ? { ...node, pos: topo.pos, edges: topo.edges } : node;
-    }
-
     return {
         ...node,
         ...(topo ? { pos: topo.pos, edges: topo.edges } : {}),
-        ...(source.uniqueName && node.id.endsWith("-(caches)") ? { name: node.name.replace(/ \(Caches\)$/i, "") } : {}),
-        ...VERIFIED_MISSION_METADATA[source.uniqueName],
-        sourceUniqueName: source.uniqueName,
-        sourceSystemName: source.systemName,
-        sourceMissionIndex: source.missionIndex,
-        sourceFactionIndex: source.factionIndex,
-        minEnemyLevel: source.minEnemyLevel,
-        maxEnemyLevel: source.maxEnemyLevel,
+        ...(sourceTag && node.id.endsWith("-(caches)") ? { name: node.name.replace(/ \(Caches\)$/i, "") } : {}),
+        ...(sourceTag ? {
+            ...VERIFIED_MISSION_METADATA[sourceTag],
+            sourceUniqueName: sourceTag,
+            ...(source ? {
+                sourceSystemName: source.systemName,
+                sourceMissionIndex: source.missionIndex,
+                sourceFactionIndex: source.factionIndex,
+            } : {}),
+        } : {}),
+        ...authoritativeMetadata(node, source),
     };
 });
 

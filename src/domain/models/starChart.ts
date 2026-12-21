@@ -60,6 +60,15 @@ export interface StarChartNode {
     /** Optional encounter target shown for assassination missions. */
     targetLabel?: string;
 
+    /** Exact Digital Extremes mastery XP for this location. */
+    masteryExp?: number;
+    /** Upstream ExportRegions hidden marker. */
+    isHiddenNode?: boolean;
+    /** Whether this location participates in normal completion / XP counters. */
+    isTrackedForCompletion?: boolean;
+    /** Canonical DE ExportRegions junction tag. */
+    junctionTag?: string;
+
     pos?: { x: number; y: number };
     /**
      * Adjacency list for navigation and reachability checks.

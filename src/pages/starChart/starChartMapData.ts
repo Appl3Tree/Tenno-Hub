@@ -124,8 +124,8 @@ export const MANUAL_POS: Record<string, ManualPos> = {
     "planet:eris":    { x: 74, y: 32.5 },
 
     // Mid right — Earth/Lua/Pluto horizontal midline
-    "planet:earth":   { x: 63.2, y: 50 },
-    "region:lua":     { x: 68.5, y: 50 },
+    "planet:earth":   { x: 62.5, y: 50 },
+    "region:lua":     { x: 71.0, y: 44.5 },
     "planet:pluto":   { x: 83.6, y: 50 },
 
     // Lower centre / bottom
@@ -369,7 +369,38 @@ function parseNodeVariant(n: StarChartNode): { baseKey: string; kind: Exclude<No
 }
 
 export const RETIRED_MAP_NODE_IDS: Record<string, true> = {
-    "node:mr/venus/vesper-relay": true,
+    "node:hub/venus/vesper-relay": true,
+    "node:mr/venus/vesper-relay-(extra)": true,
+    "node:mr/deimos/testudo": true,
+    "node:mr/uranus/trinculo": true,
+    "node:mr/sedna/phithale-(caches)": true,
+    "node:mr/sedna/tikoloshe": true,
+    "node:mr/eris/sporid": true,
+    "node:hub/europa/leonov-relay": true,
+    "node:hub/eris/kuiper-relay": true,
+    "node:mr/veil/gian-point": true,
+    "node:mr/veil/rya": true,
+    "node:mr/veil/galanens-grave": true,
+    "node:mr/veil/ruse-war-field": true,
+    "node:hub/zariman/yuvan-peak": true,
+    "node:hub/hollvania/sanctum-anatomica": true,
+    "node:mr/hollvania/antivirus-bounty": true,
+    "node:mr/hollvania/antivirus-bounty-(caches)": true,
+    "node:mr/duviri/endless-repeated-rewards": true,
+    "node:mr/duviri/endless-repeated-rewards-hard": true,
+    "node:mr/duviri/endless-tier-1": true,
+    "node:mr/duviri/endless-tier-1-hard": true,
+    "node:mr/duviri/endless-tier-2": true,
+    "node:mr/duviri/endless-tier-3": true,
+    "node:mr/duviri/endless-tier-3-hard": true,
+    "node:mr/duviri/endless-tier-4": true,
+    "node:mr/duviri/endless-tier-4-hard": true,
+    "node:mr/duviri/endless-tier-6": true,
+    "node:mr/duviri/endless-tier-6-hard": true,
+    "node:mr/duviri/endless-tier-7": true,
+    "node:mr/duviri/endless-tier-8": true,
+    "node:mr/duviri/endless-tier-9": true,
+    "node:mr/duviri/endless-tier-9-hard": true,
     "node:mr/europa/cryotic-front": true,
     "node:mr/europa/eligor": true,
     "node:mr/europa/shax": true,
@@ -384,6 +415,13 @@ export const RETIRED_MAP_NODE_IDS: Record<string, true> = {
     "node:mr/saturn/variant-annihilation": true,
     "node:mr/saturn/variant-cephalon-capture": true,
     "node:mr/saturn/variant-team-annihilation": true,
+    "node:mr/saturn/annihilation-(extra)": true,
+    "node:mr/saturn/cephalon-capture-(extra)": true,
+    "node:mr/saturn/lunaro-arena-(extra)": true,
+    "node:mr/saturn/team-annihilation-(extra)": true,
+    "node:mr/saturn/variant-annihilation-(extra)": true,
+    "node:mr/saturn/variant-cephalon-capture-(extra)": true,
+    "node:mr/saturn/variant-team-annihilation-(extra)": true,
     "node:mr/neptune/cephalon-capture": true,
     "node:mr/neptune/the-index-endurance-high-risk": true,
     "node:mr/neptune/the-index-endurance-low-risk": true,
@@ -392,8 +430,12 @@ export const RETIRED_MAP_NODE_IDS: Record<string, true> = {
 
 export function isRetiredOrClutterMapNode(n: StarChartNode): boolean {
     if (n.missionType === "Ancient Retribution") return true;
+    if (n.isHiddenNode === true) return true;
     const id = String(n.id);
     if (RETIRED_MAP_NODE_IDS[id]) return true;
+    // Legacy curated placeholders with no authoritative DE tag are not map nodes.
+    if (n.nodeType === "mission" && n.planetId.startsWith("planet:") && !n.sourceUniqueName && !n.missionType
+        && n.id !== "node:mr/neptune/the-index-endurance") return true;
     return false;
 }
 

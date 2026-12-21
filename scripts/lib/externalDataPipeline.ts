@@ -464,6 +464,24 @@ export function validatePublicExportJson(fileName: string, value: unknown): void
         }
         return;
     }
+    if (fileName === "ExportRegions.json") {
+        for (const [tag, entry] of Object.entries(records)) {
+            if (!tag || !entry || typeof entry !== "object" || Array.isArray(entry)) {
+                throw new Error(`${fileName}: invalid region entry ${tag}`);
+            }
+            const rec = entry as Record<string, unknown>;
+            if (
+                typeof rec.name !== "string" ||
+                typeof rec.systemName !== "string" ||
+                typeof rec.nodeType !== "number" ||
+                typeof rec.masteryExp !== "number" ||
+                !Array.isArray(rec.nextNodes)
+            ) {
+                throw new Error(`${fileName}: malformed region metadata for ${tag}`);
+            }
+        }
+        return;
+    }
     for (const [key, record] of Object.entries(records)) {
         if (!key.startsWith("/Lotus/") || !record || typeof record !== "object" || Array.isArray(record)) {
             throw new Error(`${fileName}: invalid Lotus-path export record`);

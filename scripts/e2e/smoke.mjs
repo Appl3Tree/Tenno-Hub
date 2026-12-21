@@ -1265,13 +1265,76 @@ async function run() {
           throw new Error("Expected Tau, Proxima, Duviri, and Normal/Steel Path controls on Star Chart canvas");
         }
 
-        // 1. Origin System zoomed planet renders connected progression-oriented node edges
-        await qaPage.locator('[aria-label="Select Earth"]').first().click({ force: true });
-        await qaPage.waitForFunction(
-          () => document.querySelectorAll('main svg [aria-label$=" on Earth"]').length >= 10,
-          undefined,
-          { timeout: 10_000 },
-        );
+        // 1. Zoom into 8 key Origin System bodies and prove zero clipped titles, zero overlapping labels,
+        //    and live DE Junction tasks/rewards on Saturn Junction (Jupiter)
+        const inspectedPlanets = {};
+        for (const planetName of ["Earth", "Venus", "Mars", "Deimos", "Jupiter", "Saturn", "Void", "Pluto"]) {
+          await qaPage.locator(`main svg [aria-label="Select ${planetName}"]`).first().dispatchEvent("click");
+          await qaPage.waitForFunction(
+            (name) => document.querySelectorAll(`main svg [aria-label$=" on ${name}"]`).length >= 8,
+            planetName,
+            { timeout: 10_000 },
+          );
+          await qaPage.waitForTimeout(550);
+
+          const layoutCheck = await qaPage.evaluate((name) => {
+            const canvas = document.querySelector("main svg")?.parentElement;
+            const canvasRect = canvas?.getBoundingClientRect();
+            const titleEls = [...document.querySelectorAll('.wf-starchart-label[data-label-kind="planet"]')]
+              .filter((el) => parseFloat(getComputedStyle(el).opacity || "0") > 0.5 && el.textContent?.trim().toLowerCase() === name.toLowerCase());
+            const titleRect = titleEls[0]?.getBoundingClientRect() ?? null;
+            const titleClipped = !canvasRect || !titleRect
+              || titleRect.top < canvasRect.top - 1
+              || titleRect.bottom > canvasRect.bottom + 1
+              || titleRect.left < canvasRect.left - 1
+              || titleRect.right > canvasRect.right + 1;
+
+            const nodeLabels = [...document.querySelectorAll('.wf-starchart-label[data-label-kind="node"]')]
+              .map((el) => {
+                const r = el.getBoundingClientRect();
+                const op = parseFloat(getComputedStyle(el).opacity || "0");
+                return { text: el.textContent?.trim() ?? "", left: r.left, top: r.top, right: r.right, bottom: r.bottom, op };
+              })
+              .filter((l) => l.op > 0.4 && l.right > l.left);
+
+            const overlaps = [];
+            for (let i = 0; i < nodeLabels.length; i++) {
+              for (let j = i + 1; j < nodeLabels.length; j++) {
+                const a = nodeLabels[i];
+                const b = nodeLabels[j];
+                const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+                const oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+                if (ox > 1 && oy > 1) {
+                  overlaps.push(`${a.text} <-> ${b.text} (${Math.round(ox)}x${Math.round(oy)}px)`);
+                }
+              }
+            }
+            return { nodeLabelCount: nodeLabels.length, titleClipped, overlaps };
+          }, planetName);
+
+          if (layoutCheck.titleClipped) {
+            throw new Error(`Zoomed Star Chart title clipped on ${planetName}`);
+          }
+          if (layoutCheck.overlaps.length > 0) {
+            throw new Error(`Overlapping Star Chart node labels on ${planetName}: ${layoutCheck.overlaps.join(", ")}`);
+          }
+          inspectedPlanets[planetName] = layoutCheck.nodeLabelCount;
+
+          if (planetName === "Jupiter") {
+            await qaPage.locator('main svg [aria-label*="Saturn Junction on Jupiter"]').first().dispatchEvent("click");
+            await qaPage.waitForFunction(
+              () => {
+                const t = document.querySelector("main")?.textContent ?? "";
+                return /40,000 Credits/i.test(t) && /Penta Blueprint/i.test(t) && /The Deadlock Protocol/i.test(t);
+              },
+              undefined,
+              { timeout: 5_000 },
+            );
+          }
+
+          await qaPage.getByRole("button", { name: /Reset View/i }).first().click();
+          await qaPage.waitForTimeout(350);
+        }
 
         // 2. Proxima realm renders Railjack Proxima map + Earth Proxima nodes
         await qaPage.locator('button[title="Open Railjack / Proxima map"]').click();
@@ -1306,7 +1369,7 @@ async function run() {
         await qaPage.getByRole("button", { name: /Back to Star Chart/i }).first().click();
         await qaPage.getByRole("button", { name: /^List$/i }).first().waitFor({ state: "visible", timeout: 5_000 });
 
-        // 5. List view exposes 1999 Höllvania nodes
+        // 5. List view exposes 1999 Höllvania nodes, zero (Caches)/(Extra) duplicates, and supports mission-type search ("Spy")
         await qaPage.getByRole("button", { name: /^List$/i }).first().click();
         await qaPage.waitForFunction(
           () => /Höllvania/i.test(document.querySelector("main")?.textContent ?? ""),
@@ -1314,7 +1377,32 @@ async function run() {
           { timeout: 10_000 },
         );
 
-        return { originEarth: true, proxima: true, duviri: true, tau: true, hollvaniaList: true };
+        const dupCheck = await qaPage.evaluate(() => {
+          const rows = [...document.querySelectorAll("main label")].map((el) => el.textContent?.trim() ?? "");
+          const badSuffix = rows.filter((t) => /\((?:Caches|Extra)\)/i.test(t));
+          const conclaveLeak = rows.filter((t) => /Annihilation|Lunaro Arena|Cephalon Capture/i.test(t));
+          return { badSuffix, conclaveLeak, rowCount: rows.length };
+        });
+        if (dupCheck.badSuffix.length > 0) {
+          throw new Error(`Star Chart List view leaked variant rows: ${dupCheck.badSuffix.slice(0, 5).join(", ")}`);
+        }
+        if (dupCheck.conclaveLeak.length > 0) {
+          throw new Error(`Star Chart List view leaked Conclave PvP modes: ${dupCheck.conclaveLeak.join(", ")}`);
+        }
+
+        const listSearch = qaPage.locator('main input[placeholder*="mission types"]').first();
+        await listSearch.fill("Spy");
+        await qaPage.waitForTimeout(200);
+        const spyCheck = await qaPage.evaluate(() => {
+          const labels = [...document.querySelectorAll('main label input[type="checkbox"]')].map((cb) => cb.closest("label")).filter((el) => el && !/Incomplete only/i.test(el.textContent ?? ""));
+          const nonSpy = labels.filter((el) => ![...el.querySelectorAll("span")].some((s) => /^Spy$/i.test(s.textContent?.trim() ?? ""))).map((el) => el.textContent?.trim() ?? "");
+          return { spyCount: labels.length, nonSpy };
+        });
+        if (spyCheck.spyCount < 10 || spyCheck.nonSpy.length > 0) {
+          throw new Error(`Star Chart List "Spy" search mismatch: count=${spyCheck.spyCount}, nonSpy=${spyCheck.nonSpy.slice(0, 5).join(", ")}`);
+        }
+
+        return { inspectedPlanets, saturnJunctionOnJupiter: true, proxima: true, duviri: true, tau: true, hollvaniaList: true, spyCount: spyCheck.spyCount };
       });
 
       await recordCheck("qa.arsenal_route_switch_latency", async () => {

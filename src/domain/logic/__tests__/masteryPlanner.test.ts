@@ -89,11 +89,11 @@ describe("mastery planner", () => {
         expect(summary.mastery.computedMr).toBeLessThan(30);
         expect(summary.mastery.breakdown).toEqual({
             equipment: 6_000,
-            starChartNormal: 1_063,
-            starChartSteelPath: 63,
+            starChartNormal: 1_000,
+            starChartSteelPath: 157,
             railjackIntrinsics: 48_000,
             duviriIntrinsics: 45_000,
         });
-        expect(summary.mastery.totalXp).toBe(100_126);
+        expect(summary.mastery.totalXp).toBe(100_157);
     });
 });

@@ -16,6 +16,7 @@ import { canAccessDuviriStarChart, canAccessTauStarChart } from "./starChartAcce
 import { useFarmingPlannerPreferences } from "../../lib/farmingPlannerPreferences";
 import { getUnlockedStarChartDestinationIds } from "../../domain/logic/starChartUnlocks";
 import { deriveStarChartNodeLockState } from "../../domain/catalog/starChart/starChartTopology";
+import { getExportRegionJunctionMeta, PLANET_ENTRY_NODE_IDS } from "../../domain/catalog/starChart/exportRegions";
 import { deriveCompletedMap } from "../../domain/logic/syndicatePrereqs";
 import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
 import { useTrackerStore } from "../../store/store";
@@ -160,6 +161,107 @@ function tauMissionGlyph(missionType: string): ReactNode {
 
 const EMPTY_INTRINSICS: Record<string, number> = {};
 
+// Authoritative DE inter-planet rail graph for the overview chart.
+const INTERPLANETARY_RAIL_LINKS: ReadonlyArray<readonly [string, string]> = [
+    ["planet:earth", "planet:venus"],
+    ["planet:venus", "planet:mercury"],
+    ["planet:earth", "planet:mars"],
+    ["planet:earth", "region:lua"],
+    ["planet:mars", "planet:phobos"],
+    ["planet:mars", "planet:ceres"],
+    ["planet:mars", "planet:deimos"],
+    ["planet:deimos", "planet:jupiter"],
+    ["planet:jupiter", "planet:europa"],
+    ["planet:jupiter", "planet:saturn"],
+    ["planet:saturn", "planet:uranus"],
+    ["planet:uranus", "planet:neptune"],
+    ["planet:neptune", "planet:pluto"],
+    ["planet:pluto", "planet:eris"],
+    ["planet:eris", "planet:sedna"],
+    ["planet:phobos", "region:void"],
+    ["planet:europa", "region:void"],
+    ["planet:neptune", "region:void"],
+    ["planet:sedna", "region:void"],
+    ["planet:sedna", "region:zariman"],
+];
+
+type LabelPlacement = "right" | "left" | "above" | "below";
+type ScreenBox = { left: number; top: number; right: number; bottom: number };
+
+function projectWorldToOverlayPx(
+    world: { x: number; y: number },
+    vb: ViewBox,
+    svgSize: { w: number; h: number } | null,
+): { x: number; y: number } | null {
+    if (!svgSize) return null;
+    const scalePx = Math.min(svgSize.w / vb.w, svgSize.h / vb.h);
+    const padX = (svgSize.w - vb.w * scalePx) / 2;
+    const padY = (svgSize.h - vb.h * scalePx) / 2;
+    const x = padX + (world.x - vb.x) * scalePx;
+    const y = padY + (world.y - vb.y) * scalePx;
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+    return { x, y };
+}
+
+function estimateNodeLabelSize(text: string): { w: number; h: number } {
+    let w = 12;
+    const upper = text.toUpperCase();
+    for (let i = 0; i < upper.length; i++) {
+        const ch = upper[i];
+        if (ch === " ") w += 6.5;
+        else if (ch === "I" || ch === "1" || ch === "." || ch === "'") w += 7.0;
+        else if (ch === "M" || ch === "W") w += 12.6;
+        else w += 10.6;
+    }
+    return { w: Math.ceil(w), h: 20 };
+}
+
+function boxOverlapArea(a: ScreenBox, b: ScreenBox, pad = 0): number {
+    const ox = Math.min(a.right + pad, b.right) - Math.max(a.left - pad, b.left);
+    if (ox <= 0) return 0;
+    const oy = Math.min(a.bottom + pad, b.bottom) - Math.max(a.top - pad, b.top);
+    return oy > 0 ? ox * oy : 0;
+}
+
+function describeHubRole(node: StarChartNode): string {
+    const id = String(node.id).toLowerCase();
+    const name = String(node.name ?? "").toLowerCase();
+    if (id.includes("maroos-bazaar") || name.includes("maroo")) {
+        return "Trading Hub — Ayatan Sculpture hunts and player-to-player trading.";
+    }
+    if (id.includes("iron-wake") || name.includes("iron wake")) {
+        return "Steel Meridian Outpost — Palladino and weekly Riven Sliver exchange.";
+    }
+    if (id.includes("dormizone") || name.includes("dormizone")) {
+        return "Personal Quarters — Zariman Dormizone and Acrithis vendor access.";
+    }
+    if (id.includes("cetus") || name.includes("cetus")) {
+        return "Open-World Hub — Ostrons, The Quills, and Plains of Eidolon access.";
+    }
+    if (id.includes("fortuna") || name.includes("fortuna")) {
+        return "Open-World Hub — Solaris United, Vox Solaris, Ventkids, and Orb Vallis access.";
+    }
+    if (id.includes("necralisk") || name.includes("necralisk")) {
+        return "Open-World Hub — Entrati, Necraloid, and Cambion Drift access.";
+    }
+    if (id.includes("chrysalith") || name.includes("chrysalith")) {
+        return "Syndicate Hub — The Holdfasts and Zariman Ten Zero bounties.";
+    }
+    if (id.includes("sanctum-anatomica") || name.includes("sanctum anatomica")) {
+        return "Syndicate Hub — Cavia, Deep Archimedea, and Albrecht's Laboratories.";
+    }
+    if (id.includes("central-mall") || name.includes("höllvania central mall") || name.includes("hollvania central mall")) {
+        return "Syndicate Hub — The Hex, 1999 bounties, and POM-2 access.";
+    }
+    if (id.includes("pontis-tower") || name.includes("pontis tower")) {
+        return "Railjack Hub — Uranus Proxima outpost.";
+    }
+    if (name.includes("relay")) {
+        return "Tenno Relay — Syndicate rooms, Cephalon Simaris, Darvo's Market, and Baro Ki'Teer visits.";
+    }
+    return "Social Hub / Relay";
+}
+
 export default function StarChartMap(props: {
     isInModal: boolean;
     vb: ViewBox;
@@ -268,6 +370,7 @@ export default function StarChartMap(props: {
     const nodeCompletedMap       = useTrackerStore((s) => s.state.missions?.nodeCompleted       ?? EMPTY_NODE_COMPLETED);
     const spNodeCompletedMap     = useTrackerStore((s) => s.state.missions?.steelPathNodeCompleted ?? EMPTY_NODE_COMPLETED);
     const baseCompletedPrereqs  = useTrackerStore((s) => s.state.prereqs?.completed            ?? EMPTY_NODE_COMPLETED);
+    const accountObservations    = useTrackerStore((s) => s.state.accountObservations);
     const railjackIntrinsics    = useTrackerStore((s) => s.state.intrinsics?.railjack          ?? EMPTY_INTRINSICS);
     const inventoryCounts       = useTrackerStore((s) => s.state.inventory?.counts             ?? EMPTY_INTRINSICS);
     const masteryRank           = useTrackerStore((s) => s.state.player?.masteryRank ?? null);
@@ -464,7 +567,7 @@ export default function StarChartMap(props: {
         for (const [planetId, groups] of groupedByPlanet) {
             const baseIds = new Set(groups.map((group) => String(group.baseNodeId)));
             const nodes = STAR_CHART_DATA.nodes.filter((node) => node.planetId === planetId && baseIds.has(String(node.id)));
-            out.set(planetId, deriveStarChartNodeLockState(nodes, effectiveNodeCompletedMap));
+            out.set(planetId, deriveStarChartNodeLockState(nodes, effectiveNodeCompletedMap, PLANET_ENTRY_NODE_IDS[planetId]));
         }
         return out;
     }, [groupedByPlanet, effectiveNodeCompletedMap]);
@@ -537,33 +640,19 @@ export default function StarChartMap(props: {
         return m;
     }, [overviewPlanets]);
 
-    // Lines between planets derived from junction nodes + Update 38.5+ progression links.
+    // Authoritative inter-planet rail graph matching DE ExportRegions progression.
     const junctionEdges = useMemo(() => {
         const out: Array<{ from: { x: number; y: number }; to: { x: number; y: number } }> = [];
         const seen = new Set<string>();
-        const addLink = (aId: string, bId: string) => {
+        for (const [aId, bId] of INTERPLANETARY_RAIL_LINKS) {
             const key = aId < bId ? `${aId}|${bId}` : `${bId}|${aId}`;
-            if (seen.has(key)) return;
+            if (seen.has(key)) continue;
             const from = planetCenterById.get(aId);
             const to = planetCenterById.get(bId);
-            if (!from || !to) return;
+            if (!from || !to) continue;
             seen.add(key);
             out.push({ from, to });
-        };
-
-        for (const node of STAR_CHART_DATA.nodes) {
-            if (node.nodeType !== "junction" || !node.unlocksPlanetId) continue;
-            addLink(String(node.planetId), String(node.unlocksPlanetId));
         }
-
-        // Non-junction progression links (Lua, Void branches, Zariman)
-        addLink("planet:earth", "region:lua");
-        addLink("planet:phobos", "region:void");
-        addLink("planet:europa", "region:void");
-        addLink("planet:neptune", "region:void");
-        addLink("planet:sedna", "region:void");
-        addLink("planet:sedna", "region:zariman");
-
         return out;
     }, [planetCenterById]);
 
@@ -583,22 +672,11 @@ export default function StarChartMap(props: {
         return { x: out.x, y: out.y };
     }
 
-    // IMPORTANT: our overlay is in the *SVG element's pixel box*, while the SVG viewBox uses preserveAspectRatio="xMidYMid meet".
-    // That means there can be letterboxing padding. This projection matches the SVG renderer exactly.
-    function worldToOverlayPx(world: { x: number; y: number }): { x: number; y: number } | null {
-        const s = svgSize;
-        if (!s) return null;
-
-        const scalePx = Math.min(s.w / vb.w, s.h / vb.h);
-        const padX = (s.w - vb.w * scalePx) / 2;
-        const padY = (s.h - vb.h * scalePx) / 2;
-
-        const x = padX + (world.x - vb.x) * scalePx;
-        const y = padY + (world.y - vb.y) * scalePx;
-
-        if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
-        return { x, y };
-    }
+    const overviewVbRef = useRef<ViewBox>(
+        tauVisuals
+            ? { x: -91, y: 63, w: 264, h: 130 }
+            : { x: -102, y: -104, w: 292, h: 292 },
+    );
 
     // Pan + pinch-to-zoom (pointer events handle both mouse and touch/stylus)
     useEffect(() => {
@@ -790,13 +868,20 @@ export default function StarChartMap(props: {
         return () => svg.removeEventListener("wheel", onWheel);
     }, [setVb]);
 
-    // Clear selection when zoomed out.
+    // Track overview ViewBox and clear selection when zoomed out (unless animating into a selected planet).
     useEffect(() => {
-        if (scale <= 1.10 && selectedPlanetId) {
-            setSelectedPlanetId(null);
-            setSelectedGroupKey(null);
+        if (scale <= 1.10) {
+            const animTarget = zoomAnimTargetRef.current;
+            const zoomingIn = animTarget !== null && viewBoxToScale(animTarget) > 1.10;
+            if (!zoomingIn) {
+                overviewVbRef.current = vb;
+                if (selectedPlanetId) {
+                    setSelectedPlanetId(null);
+                    setSelectedGroupKey(null);
+                }
+            }
         }
-    }, [scale, selectedPlanetId, setSelectedPlanetId, setSelectedGroupKey]);
+    }, [scale, vb, selectedPlanetId, setSelectedPlanetId, setSelectedGroupKey]);
 
     // Keep nodes/lines from getting “noisy” as you zoom further in.
     const nodeDotR = useMemo(() => {
@@ -832,31 +917,17 @@ export default function StarChartMap(props: {
         return m;
     }, []);
 
-    function nodeManualLocal(n: StarChartNode): { x: number; y: number } | null {
-
-        const p = n.pos;
-        if (!p) return null;
-        const x = typeof p.x === "number" ? p.x : Number(p.x);
-        const y = typeof p.y === "number" ? p.y : Number(p.y);
-        if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
-        return { x, y };
-    }
-
-    function getNodeRecordById(id: NodeId): StarChartNode | null {
-        const n = (STAR_CHART_DATA.nodes as StarChartNode[]).find((x) => x.id === id);
-        return n ?? null;
-    }
-
-    function groupBaseNode(group: NodeGroup): StarChartNode | null {
-        return getNodeRecordById(group.baseNodeId);
-    }
+    const nodesById = useMemo(() => {
+        const m = new Map<NodeId, StarChartNode>();
+        for (const n of STAR_CHART_DATA.nodes) m.set(n.id, n);
+        return m;
+    }, []);
 
     const expandedRadiusByPlanetId = useMemo(() => {
         const out = new Map<string, number>();
 
-        // World is now 420 units wide; cap disk radius so isolated planets don't
-        // dominate the screen and close pairs stay comfortably separate.
-        const desired = clamp(vb.w * 0.28, 10.0, 26.0);
+        // Cap min desired at 8.5 so 2.65 * diskR = 22.525 <= 24.69 (scale >= 4.05, reveal === 1.0).
+        const desired = clamp(vb.w * 0.28, 8.5, 26.0);
 
         for (let i = 0; i < overviewPlanets.length; i++) {
             const a = overviewPlanets[i];
@@ -878,10 +949,6 @@ export default function StarChartMap(props: {
                 if (d < minDist) minDist = d;
             }
 
-            // Use the planet's own base radius as the minimum cap so that when
-            // Kuva Fortress (or any two closely-spaced planets) approaches,
-            // their disks never visually overlap — Math.max(8) was too large
-            // for the ~12-world-unit closest approach Kuva makes to Earth.
             const padBetween = 4.0;
             const neighborCap = Number.isFinite(minDist) ? Math.max(a.r, minDist / 2 - padBetween) : desired;
 
@@ -891,166 +958,139 @@ export default function StarChartMap(props: {
         return out;
     }, [overviewPlanets, vb.w, tauVisuals]);
 
-    // Physics runs in a unit disk (center = 0, radius = 1) with a fixed node
-    // size so that the resulting normalized positions never shift with zoom.
-    const LAYOUT_NODE_R = 0.035; // node radius as a fraction of diskR
+    // Stable layout: only recomputes when planet groupings or topology edges change.
+    const planetNodeLayouts = useMemo(() => {
+        const LAYOUT_NODE_R = 0.035;
+        const out = new Map<string, { layouts: NodeLayout[]; links: Array<{ a: NodeLayout; b: NodeLayout }> }>();
 
-    function computePlanetNodeLayout(args: {
-        planetId: PlanetId;
-        groups: NodeGroup[];
-    }): { layouts: NodeLayout[]; links: Array<{ a: NodeLayout; b: NodeLayout }> } {
-        const { groups } = args;
-
-        if (!groups.length) return { layouts: [], links: [] };
-
-        const clusterR = 0.92; // fraction of unit disk
-
-        const pts: Array<{
-            group: NodeGroup;
-            x: number;
-            y: number;
-            hasManual: boolean;
-        }> = [];
-
-        for (let i = 0; i < groups.length; i++) {
-            const g = groups[i];
-            const base = groupBaseNode(g);
-            const manual = base ? nodeManualLocal(base) : null;
-
-            if (manual) {
-                pts.push({
-                    group: g,
-                    x: clamp(manual.x, -0.98, 0.98),
-                    y: clamp(manual.y, -0.98, 0.98),
-                    hasManual: true
-                });
+        for (const [planetId, groups] of groupedByPlanet) {
+            if (!groups.length) {
+                out.set(planetId, { layouts: [], links: [] });
                 continue;
             }
 
-            const a = (i / Math.max(1, groups.length)) * Math.PI * 2;
-            const r0 = clusterR * (0.48 + 0.48 * hashToUnitFloat(g.key + ":r"));
-            pts.push({
-                group: g,
-                x: Math.cos(a) * r0,
-                y: Math.sin(a) * r0,
-                hasManual: false
-            });
-        }
+            const clusterR = 0.92;
+            const pts: Array<{
+                group: NodeGroup;
+                x: number;
+                y: number;
+                hasManual: boolean;
+            }> = [];
 
-        const steps = 70;
-        const padding = LAYOUT_NODE_R * 3.1;
-        const pull = 0.008;
+            for (let i = 0; i < groups.length; i++) {
+                const g = groups[i];
+                const base = nodesById.get(g.baseNodeId) ?? null;
+                const p = base?.pos;
+                const px = p ? (typeof p.x === "number" ? p.x : Number(p.x)) : NaN;
+                const py = p ? (typeof p.y === "number" ? p.y : Number(p.y)) : NaN;
 
-        for (let s = 0; s < steps; s++) {
-            for (let i = 0; i < pts.length; i++) {
-                const a = pts[i];
-                if (a.hasManual) continue;
+                if (Number.isFinite(px) && Number.isFinite(py)) {
+                    pts.push({
+                        group: g,
+                        x: clamp(px, -0.98, 0.98),
+                        y: clamp(py, -0.98, 0.98),
+                        hasManual: true,
+                    });
+                    continue;
+                }
 
-                // Gentle pull toward center (coords are relative to 0,0)
-                a.x -= a.x * pull;
-                a.y -= a.y * pull;
+                const a = (i / Math.max(1, groups.length)) * Math.PI * 2;
+                const r0 = clusterR * (0.48 + 0.48 * hashToUnitFloat(g.key + ":r"));
+                pts.push({
+                    group: g,
+                    x: Math.cos(a) * r0,
+                    y: Math.sin(a) * r0,
+                    hasManual: false,
+                });
+            }
 
-                for (let j = 0; j < pts.length; j++) {
-                    if (i === j) continue;
-                    const b = pts[j];
+            const steps = 70;
+            const padding = LAYOUT_NODE_R * 3.1;
+            const pull = 0.008;
 
-                    const dx = a.x - b.x;
-                    const dy = a.y - b.y;
-                    const d = Math.sqrt(dx * dx + dy * dy) || 0.0001;
-                    const minD = LAYOUT_NODE_R * 2 + padding;
+            for (let s = 0; s < steps; s++) {
+                for (let i = 0; i < pts.length; i++) {
+                    const a = pts[i];
+                    if (a.hasManual) continue;
 
-                    if (d < minD) {
-                        const push = (minD - d) * 0.42;
-                        const ux = dx / d;
-                        const uy = dy / d;
+                    a.x -= a.x * pull;
+                    a.y -= a.y * pull;
 
-                        const wA = b.hasManual ? 1.0 : 0.5;
-                        const wB = b.hasManual ? 0.0 : 0.5;
+                    for (let j = 0; j < pts.length; j++) {
+                        if (i === j) continue;
+                        const b = pts[j];
 
-                        a.x += ux * push * wA;
-                        a.y += uy * push * wA;
+                        const dx = a.x - b.x;
+                        const dy = a.y - b.y;
+                        const d = Math.sqrt(dx * dx + dy * dy) || 0.0001;
+                        const minD = LAYOUT_NODE_R * 2 + padding;
 
-                        b.x -= ux * push * wB;
-                        b.y -= uy * push * wB;
+                        if (d < minD) {
+                            const push = (minD - d) * 0.42;
+                            const ux = dx / d;
+                            const uy = dy / d;
+
+                            const wA = b.hasManual ? 1.0 : 0.5;
+                            const wB = b.hasManual ? 0.0 : 0.5;
+
+                            a.x += ux * push * wA;
+                            a.y += uy * push * wA;
+
+                            b.x -= ux * push * wB;
+                            b.y -= uy * push * wB;
+                        }
                     }
                 }
             }
-        }
 
-        const labelDist = LAYOUT_NODE_R * 3.1;
+            const labelDist = LAYOUT_NODE_R * 3.1;
+            const layouts: NodeLayout[] = pts.map((p) => {
+                const ang = Math.atan2(p.y, p.x);
+                const preferRight = Math.cos(ang) >= 0;
+                return {
+                    group: p.group,
+                    ncx: p.x,
+                    ncy: p.y,
+                    nlx: p.x + (preferRight ? labelDist : -labelDist),
+                    nly: p.y,
+                    lAnchor: preferRight ? "start" : "end",
+                };
+            });
 
-        const layouts: NodeLayout[] = pts.map((p) => {
-            const ang = Math.atan2(p.y, p.x);
-            const preferRight = Math.cos(ang) >= 0;
-            const altRight = !preferRight;
+            const groupByBaseNodeId = new Map<string, NodeGroup>();
+            for (const g of groups) groupByBaseNodeId.set(String(g.baseNodeId), g);
 
-            function penalty(lx: number, ly: number): number {
-                let pen = 0;
-                for (const q of pts) {
-                    const dx = lx - q.x;
-                    const dy = ly - q.y;
-                    const d = Math.sqrt(dx * dx + dy * dy);
-                    const minD = LAYOUT_NODE_R * 4.4;
-                    if (d < minD) pen += minD - d;
+            const byKey = new Map<string, NodeLayout>();
+            for (const l of layouts) byKey.set(l.group.key, l);
+
+            const outLinks: Array<{ a: NodeLayout; b: NodeLayout }> = [];
+            for (const l of layouts) {
+                const aBaseId = String(l.group.baseNodeId);
+                const edges = edgesById.get(aBaseId) ?? [];
+                for (const toId of edges) {
+                    const toGroup = groupByBaseNodeId.get(String(toId));
+                    if (!toGroup) continue;
+                    const b = byKey.get(toGroup.key);
+                    if (!b) continue;
+                    outLinks.push({ a: l, b });
                 }
-                return pen;
             }
 
-            const lxA = p.x + (preferRight ? labelDist : -labelDist);
-            const lxB = p.x + (altRight ? labelDist : -labelDist);
-            const useRight = penalty(lxA, p.y) <= penalty(lxB, p.y) ? preferRight : altRight;
-
-            return {
-                group: p.group,
-                ncx: p.x,
-                ncy: p.y,
-                nlx: p.x + (useRight ? labelDist : -labelDist),
-                nly: p.y,
-                lAnchor: useRight ? "start" : "end"
-            };
-        });
-
-        const groupByBaseNodeId = new Map<string, NodeGroup>();
-        for (const g of groups) groupByBaseNodeId.set(String(g.baseNodeId), g);
-
-        const byKey = new Map<string, NodeLayout>();
-        for (const l of layouts) byKey.set(l.group.key, l);
-
-        const outLinks: Array<{ a: NodeLayout; b: NodeLayout }> = [];
-
-        for (const l of layouts) {
-            const aBaseId = String(l.group.baseNodeId);
-            const edges = edgesById.get(aBaseId) ?? [];
-            for (const toId of edges) {
-                const toGroup = groupByBaseNodeId.get(String(toId));
-                if (!toGroup) continue;
-                const b = byKey.get(toGroup.key);
-                if (!b) continue;
-                outLinks.push({ a: l, b });
+            const seen = new Set<string>();
+            const uniq: Array<{ a: NodeLayout; b: NodeLayout }> = [];
+            for (const e of outLinks) {
+                const k1 = `${e.a.group.key}=>${e.b.group.key}`;
+                const k2 = `${e.b.group.key}=>${e.a.group.key}`;
+                if (seen.has(k1) || seen.has(k2)) continue;
+                seen.add(k1);
+                uniq.push(e);
             }
+
+            out.set(planetId, { layouts, links: uniq });
         }
 
-        const seen = new Set<string>();
-        const uniq: Array<{ a: NodeLayout; b: NodeLayout }> = [];
-        for (const e of outLinks) {
-            const k1 = `${e.a.group.key}=>${e.b.group.key}`;
-            const k2 = `${e.b.group.key}=>${e.a.group.key}`;
-            if (seen.has(k1) || seen.has(k2)) continue;
-            seen.add(k1);
-            uniq.push(e);
-        }
-
-        return { layouts, links: uniq };
-    }
-
-    // Stable layout: only recomputes when planet groupings change, not on zoom/pan.
-    const planetNodeLayouts = (() => {
-        const out = new Map<string, { layouts: NodeLayout[]; links: Array<{ a: NodeLayout; b: NodeLayout }> }>();
-        for (const [planetId, groups] of groupedByPlanet) {
-            out.set(planetId, computePlanetNodeLayout({ planetId: planetId as PlanetId, groups }));
-        }
         return out;
-    })();
+    }, [groupedByPlanet, edgesById, nodesById]);
 
     const zoomedPlanetLayers = useMemo(() => {
         if (reveal <= 0.01) {
@@ -1106,19 +1146,50 @@ export default function StarChartMap(props: {
 
     const canInteractPlanetNodes = reveal > 0.18;
 
+    function getTargetZoomDiskRadius(pid: PlanetId): number {
+        const planet = planetsById.get(pid);
+        if (tauVisuals && planet && isInTauMap(planet)) {
+            return pid === "region:tau_natahgasa" ? 6.2 : 6.4;
+        }
+        const baseDesired = 8.5;
+        const idx = overviewPlanets.findIndex((x) => x.planet.id === pid);
+        if (idx < 0) return baseDesired;
+        const a = overviewPlanets[idx];
+        let minDist = Infinity;
+        for (let j = 0; j < overviewPlanets.length; j++) {
+            if (j === idx) continue;
+            const b = overviewPlanets[j];
+            const d = Math.hypot(a.x - b.x, a.y - b.y);
+            if (d < minDist) minDist = d;
+        }
+        const neighborCap = Number.isFinite(minDist) ? Math.max(a.r, minDist / 2 - 4.0) : baseDesired;
+        return Math.min(baseDesired, neighborCap);
+    }
+
     function zoomIntoPlanet(pid: PlanetId) {
         const c = planetCenterById.get(pid);
         if (!c) return;
 
-        // Always zoom all the way in (vb.w=20 → scale=5 → past the full-reveal threshold).
-        // This guarantees one click takes you from any zoom level straight to the node view.
-        const zoomW = 20;
+        // Fit 2.65 * diskR vertically, centered slightly upward (0.08 * diskR) so
+        // the planet title always has comfortable headroom below the top HUD.
+        const diskR = getTargetZoomDiskRadius(pid);
+        const zoomH = 2.65 * diskR;
+        const zoomW = zoomH;
+        const centerY = c.y - 0.08 * diskR;
         animateToVb(clampViewBox({
             x: c.x - zoomW / 2,
-            y: c.y - zoomW / 2,
+            y: centerY - zoomH / 2,
             w: zoomW,
-            h: zoomW
+            h: zoomH,
         }));
+    }
+
+    function backToSystem() {
+        cancelZoomAnim();
+        setSelectedGroupKey(null);
+        setSelectedTab(DEFAULT_NODE_GROUP_TAB);
+        setSelectedPlanetId(null);
+        animateToVb(overviewVbRef.current);
     }
 
     function onClickPlanet(pid: PlanetId) {
@@ -1173,82 +1244,267 @@ export default function StarChartMap(props: {
     }, []);
 
     const overviewLayerOpacity = useMemo(() => clamp(1 - reveal * 1.15, 0, 1), [reveal]);
-
-
-    // SCREEN-SPACE locked label: put it a fixed PX amount above the *screen-projected* circle top.
-    function circleTopLabelPx(centerWorld: { x: number; y: number }, rWorld: number, padPx: number): { x: number; y: number } | null {
-        const topPx = worldToOverlayPx({ x: centerWorld.x, y: centerWorld.y - rWorld });
-        if (!topPx) return null;
-        return { x: topPx.x, y: topPx.y - padPx };
-    }
+    const isFocusMode = selectedPlanetId !== null && reveal > 0.35;
+    const focusFade = selectedPlanetId !== null ? smoothstep01((reveal - 0.20) / 0.15) : 0;
+    const unfocusedOpacity = lerp(1, 0.08, focusFade);
 
     const overviewPlanetLabelScreens = useMemo(() => {
+        if (canInteractPlanetNodes) return [];
+        void boundsTick;
         const out: Array<{ id: string; x: number; y: number; text: string; opacity: number }> = [];
         const padPx = 10;
 
         for (const pl of overviewPlanets) {
-            const p = circleTopLabelPx({ x: pl.x, y: pl.y }, pl.r, padPx);
-            if (!p) continue;
+            const topPx = projectWorldToOverlayPx({ x: pl.x, y: pl.y - pl.r }, vb, svgSize);
+            if (!topPx) continue;
             out.push({
                 id: pl.planet.id,
-                x: p.x,
-                y: p.y,
+                x: topPx.x,
+                y: topPx.y - padPx,
                 text: pl.planet.name,
-                opacity: 0.95 * overviewLayerOpacity
+                opacity: 0.95 * overviewLayerOpacity,
             });
         }
 
         return out;
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [overviewPlanets, boundsTick, overviewLayerOpacity, vb, svgSize]);
+    }, [overviewPlanets, canInteractPlanetNodes, boundsTick, overviewLayerOpacity, vb, svgSize]);
 
     const isCompactPlanetMap = (svgSize?.w ?? Number.POSITIVE_INFINITY) < 520;
 
     const zoomedPlanetLabelScreens = useMemo(() => {
         if (!canInteractPlanetNodes) return [];
+        void boundsTick;
         const out: Array<{ id: string; x: number; y: number; text: string; opacity: number }> = [];
         const padPx = 12;
 
         for (const zl of zoomedPlanetLayers) {
-            const p = circleTopLabelPx({ x: zl.cx, y: zl.cy }, zl.grownR, padPx);
-            if (!p) continue;
+            const topPx = projectWorldToOverlayPx({ x: zl.cx, y: zl.cy - zl.grownR }, vb, svgSize);
+            if (!topPx) continue;
+            const isSelected = zl.planet.id === selectedPlanetId;
+            const opacity = selectedPlanetId !== null
+                ? (isSelected ? 1 : unfocusedOpacity)
+                : reveal;
             out.push({
                 id: zl.planet.id,
-                x: p.x,
-                y: p.y,
+                x: topPx.x,
+                y: topPx.y - padPx,
                 text: zl.planet.name,
-                opacity: reveal
+                opacity,
             });
         }
 
         return out;
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [zoomedPlanetLayers, canInteractPlanetNodes, reveal, boundsTick, vb, svgSize]);
+    }, [zoomedPlanetLayers, canInteractPlanetNodes, reveal, selectedPlanetId, unfocusedOpacity, boundsTick, vb, svgSize]);
 
     const nodeLabelScreens = useMemo(() => {
-        if (!canInteractPlanetNodes || tauVisuals) return [];
-        const out: Array<{ key: string; x: number; y: number; text: string; anchor: "start" | "end" }> = [];
+        if (!canInteractPlanetNodes || tauVisuals || !svgSize) return [];
+        void boundsTick;
 
-        for (const zl of zoomedPlanetLayers) {
+        const out: Array<{
+            key: string;
+            planetId: string;
+            nodeKey: string;
+            x: number;
+            y: number;
+            text: string;
+            placement: LabelPlacement;
+            box: ScreenBox;
+        }> = [];
+
+        const scalePx = Math.min(svgSize.w / vb.w, svgSize.h / vb.h);
+        const iconR = clamp(nodeDotR * scalePx * 1.45, 8, 18);
+        const gap = iconR + 6;
+        const titleByPlanetId = new Map(zoomedPlanetLabelScreens.map((t) => [t.id, t]));
+
+        const visibleLayers = isFocusMode
+            ? zoomedPlanetLayers.filter((zl) => zl.planet.id === selectedPlanetId)
+            : zoomedPlanetLayers;
+
+        for (const zl of visibleLayers) {
+            const nodeScreens: Array<{
+                nd: NodeLayout;
+                px: { x: number; y: number };
+                iconBox: ScreenBox;
+            }> = [];
+
             for (const nd of zl.layouts) {
-                const p = worldToOverlayPx({
-                    x: zl.cx + nd.nlx * zl.grownR,
-                    y: zl.cy + nd.nly * zl.grownR
+                const px = projectWorldToOverlayPx(
+                    { x: zl.cx + nd.ncx * zl.grownR, y: zl.cy + nd.ncy * zl.grownR },
+                    vb,
+                    svgSize,
+                );
+                if (!px) continue;
+                nodeScreens.push({
+                    nd,
+                    px,
+                    iconBox: {
+                        left: px.x - iconR,
+                        top: px.y - iconR,
+                        right: px.x + iconR,
+                        bottom: px.y + iconR,
+                    },
                 });
-                if (!p) continue;
+            }
+
+            // Deterministic top-to-bottom, left-to-right placement order.
+            nodeScreens.sort((a, b) => (a.px.y - b.px.y) || (a.px.x - b.px.x) || a.nd.group.key.localeCompare(b.nd.group.key));
+
+            const iconBoxes = nodeScreens.map((n) => n.iconBox);
+            const placedBoxes: ScreenBox[] = [];
+            const titleLabel = titleByPlanetId.get(zl.planet.id);
+            const titleBox: ScreenBox | null = titleLabel
+                ? (() => {
+                    const halfW = (titleLabel.text.length * 11 + 16) / 2;
+                    return {
+                        left: titleLabel.x - halfW,
+                        top: titleLabel.y - 10,
+                        right: titleLabel.x + halfW,
+                        bottom: titleLabel.y + 10,
+                    };
+                })()
+                : null;
+
+            const minBoundX = 8;
+            const maxBoundX = Math.max(minBoundX + 40, svgSize.w - 8);
+            const minBoundY = 58;
+            const maxBoundY = Math.max(minBoundY + 40, svgSize.h - 10);
+
+            for (const item of nodeScreens) {
+                const { nd, px } = item;
+                const text = nd.group.displayName;
+                const { w, h } = estimateNodeLabelSize(text);
+                const preferRight = nd.ncx >= -0.05;
+
+                type Candidate = {
+                    x: number;
+                    y: number;
+                    placement: LabelPlacement;
+                    box: ScreenBox;
+                    bias: number;
+                };
+
+                const makeCandidate = (placement: LabelPlacement, dx: number, dy: number, bias: number): Candidate => {
+                    switch (placement) {
+                        case "right": {
+                            const x = px.x + gap + dx;
+                            const y = px.y + dy;
+                            return {
+                                x,
+                                y,
+                                placement,
+                                box: { left: x, top: y - h / 2, right: x + w, bottom: y + h / 2 },
+                                bias,
+                            };
+                        }
+                        case "left": {
+                            const x = px.x - gap + dx;
+                            const y = px.y + dy;
+                            return {
+                                x,
+                                y,
+                                placement,
+                                box: { left: x - w, top: y - h / 2, right: x, bottom: y + h / 2 },
+                                bias,
+                            };
+                        }
+                        case "above": {
+                            const x = px.x + dx;
+                            const y = px.y - gap + dy;
+                            return {
+                                x,
+                                y,
+                                placement,
+                                box: { left: x - w / 2, top: y - h, right: x + w / 2, bottom: y },
+                                bias,
+                            };
+                        }
+                        case "below": {
+                            const x = px.x + dx;
+                            const y = px.y + gap + dy;
+                            return {
+                                x,
+                                y,
+                                placement,
+                                box: { left: x - w / 2, top: y, right: x + w / 2, bottom: y + h },
+                                bias,
+                            };
+                        }
+                    }
+                };
+
+                const candidates: Candidate[] = [];
+                if (preferRight) {
+                    candidates.push(makeCandidate("right", 0, 0, 0));
+                    candidates.push(makeCandidate("left", 0, 0, 0.6));
+                } else {
+                    candidates.push(makeCandidate("left", 0, 0, 0));
+                    candidates.push(makeCandidate("right", 0, 0, 0.6));
+                }
+                candidates.push(makeCandidate("above", 0, 0, 1.2));
+                candidates.push(makeCandidate("below", 0, 0, 1.4));
+
+                for (const dy of [-14, 14, -26, 26, -38, 38, -52, 52]) {
+                    const dyPenalty = 4 + Math.abs(dy) * 0.15;
+                    if (preferRight) {
+                        candidates.push(makeCandidate("right", 0, dy, dyPenalty));
+                        candidates.push(makeCandidate("left", 0, dy, dyPenalty + 0.5));
+                    } else {
+                        candidates.push(makeCandidate("left", 0, dy, dyPenalty));
+                        candidates.push(makeCandidate("right", 0, dy, dyPenalty + 0.5));
+                    }
+                }
+                for (const dx of [-28, 28, -56, 56]) {
+                    const dxPenalty = 6 + Math.abs(dx) * 0.12;
+                    candidates.push(makeCandidate("above", dx, 0, dxPenalty));
+                    candidates.push(makeCandidate("below", dx, 0, dxPenalty + 0.5));
+                }
+
+                let best = candidates[0];
+                let bestScore = Infinity;
+
+                for (const cand of candidates) {
+                    let score = cand.bias;
+
+                    for (const ib of iconBoxes) {
+                        const ov = boxOverlapArea(cand.box, ib, 3);
+                        if (ov > 0) score += 10_000 + ov * 10;
+                    }
+                    for (const pb of placedBoxes) {
+                        const ov = boxOverlapArea(cand.box, pb, 4);
+                        if (ov > 0) score += 10_000 + ov * 10;
+                    }
+                    if (titleBox) {
+                        const ov = boxOverlapArea(cand.box, titleBox, 6);
+                        if (ov > 0) score += 10_000 + ov * 10;
+                    }
+                    if (cand.box.left < minBoundX) score += 2_000 + (minBoundX - cand.box.left) * 20;
+                    if (cand.box.right > maxBoundX) score += 2_000 + (cand.box.right - maxBoundX) * 20;
+                    if (cand.box.top < minBoundY) score += 2_000 + (minBoundY - cand.box.top) * 20;
+                    if (cand.box.bottom > maxBoundY) score += 2_000 + (cand.box.bottom - maxBoundY) * 20;
+
+                    if (score < bestScore) {
+                        bestScore = score;
+                        best = cand;
+                        if (score < 1.0) break;
+                    }
+                }
+
+                placedBoxes.push(best.box);
                 out.push({
                     key: `${zl.planet.id}::${nd.group.key}`,
-                    x: p.x,
-                    y: p.y,
-                    text: nd.group.displayName,
-                    anchor: nd.lAnchor
+                    planetId: String(zl.planet.id),
+                    nodeKey: nd.group.key,
+                    x: best.x,
+                    y: best.y,
+                    text,
+                    placement: best.placement,
+                    box: best.box,
                 });
             }
         }
 
         return out;
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [zoomedPlanetLayers, canInteractPlanetNodes, boundsTick, vb, svgSize, tauVisuals]);
+    }, [zoomedPlanetLayers, zoomedPlanetLabelScreens, canInteractPlanetNodes, isFocusMode, selectedPlanetId, boundsTick, vb, svgSize, tauVisuals, nodeDotR]);
 
     // Region resources are merged into Drops (base tab) for the selected planet.
     const regionResources = useMemo(() => {
@@ -1562,69 +1818,154 @@ export default function StarChartMap(props: {
                             )}
 
                             {/* 6.5 Junction Inspector */}
-                            {junctionNode && junctionNode.nodeType === "junction" && (
-                                <div className="mt-3 rounded-xl border border-cyan-900/50 bg-cyan-950/20 p-3 space-y-3">
-                                    <div className="text-xs font-semibold uppercase tracking-wide text-cyan-300">Junction</div>
+                            {junctionNode && junctionNode.nodeType === "junction" && (() => {
+                                const junctionTag = junctionNode.junctionTag ?? null;
+                                const junctionMeta = getExportRegionJunctionMeta(junctionTag);
+                                const isJunctionCompleted = Boolean(effectiveNodeCompletedMap[junctionNode.id]);
+                                const observedChallenges = accountObservations?.challenges ?? [];
+                                const isTaskDone = (task: { challengeId: string; label: string }): boolean => {
+                                    if (isJunctionCompleted) return true;
+                                    const matchedChallenge = observedChallenges.some((c) => {
+                                        const idMatch =
+                                            c.name === task.challengeId
+                                            || c.name.endsWith(`/${task.challengeId}`)
+                                            || (c.id ? c.id.endsWith(`/${task.challengeId}`) : false);
+                                        if (!idMatch) return false;
+                                        return c.completed === true || (c.progress !== undefined && c.progress > 0);
+                                    });
+                                    if (matchedChallenge) return true;
 
-                                    {junctionNode.unlocksPlanetId && (
-                                        <div>
-                                            <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-muted)] mb-1">Connection</div>
-                                            <div className="text-sm text-[color:var(--wf-text-strong)] font-semibold">
-                                                {planetsById.get(junctionNode.planetId)?.name ?? junctionNode.planetId}
-                                                <span className="mx-1.5 text-cyan-300" aria-hidden="true">→</span>
-                                                {planetsById.get(junctionNode.unlocksPlanetId)?.name ?? junctionNode.unlocksPlanetId}
+                                    const questMatch = /^Complete Quest:\s*(.+)$/i.exec(task.label);
+                                    if (questMatch) {
+                                        const qName = questMatch[1].trim().toLowerCase();
+                                        const def = PREREQ_REGISTRY.find(
+                                            (d) => (d.category === "Quests" || d.category === "SideQuests") && d.label.toLowerCase() === qName,
+                                        );
+                                        if (def && completedPrereqs[def.id] === true) return true;
+                                    }
+
+                                    const lowerLabel = task.label.toLowerCase();
+                                    for (const cond of junctionPrereqDef?.conditions ?? []) {
+                                        if (cond.type === "node_complete" && effectiveNodeCompletedMap[cond.nodeId] === true) {
+                                            const condNodeName = nodesById.get(cond.nodeId)?.name.toLowerCase();
+                                            if (condNodeName && lowerLabel.includes(condNodeName)) return true;
+                                        }
+                                    }
+                                    return false;
+                                };
+
+                                return (
+                                    <div className="mt-3 rounded-xl border border-cyan-900/50 bg-cyan-950/20 p-3 space-y-3">
+                                        <div className="text-xs font-semibold uppercase tracking-wide text-cyan-300">Junction</div>
+
+                                        {junctionNode.unlocksPlanetId && (
+                                            <div>
+                                                <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-muted)] mb-1">Connection</div>
+                                                <div className="text-sm text-[color:var(--wf-text-strong)] font-semibold">
+                                                    {planetsById.get(junctionNode.planetId)?.name ?? junctionMeta?.planetName ?? junctionNode.planetId}
+                                                    <span className="mx-1.5 text-cyan-300" aria-hidden="true">→</span>
+                                                    {planetsById.get(junctionNode.unlocksPlanetId)?.name ?? junctionNode.unlocksPlanetId}
+                                                </div>
+                                                {junctionMeta && junctionMeta.nextNodeNames.length > 0 && (
+                                                    <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
+                                                        Opens: <span className="text-[color:var(--wf-text)]">{junctionMeta.nextNodeNames.join(", ")}</span>
+                                                    </div>
+                                                )}
                                             </div>
-                                        </div>
-                                    )}
+                                        )}
 
-                                    {junctionPrereqDef && (
-                                        <div>
-                                            <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-muted)] mb-1">Requirements</div>
-                                            {(junctionPrereqDef.prerequisites.length > 0
-                                                || (junctionPrereqDef.anyPrerequisites?.length ?? 0) > 0
-                                                || (junctionPrereqDef.conditions?.length ?? 0) > 0) && (
+                                        {junctionMeta && junctionMeta.tasks.length > 0 ? (
+                                            <div>
+                                                <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-muted)] mb-1">Junction Tasks</div>
                                                 <ul className="space-y-1">
-                                                    {junctionPrereqDef.prerequisites.map((pid) => (
-                                                        <li key={pid} className="text-xs text-[color:var(--wf-text)] flex items-center gap-1">
-                                                            <span className="text-cyan-500">—</span>
-                                                            {prereqLabelIndex[pid] ?? pid}
-                                                        </li>
-                                                    ))}
-                                                    {!!junctionPrereqDef.anyPrerequisites?.length && (
-                                                        <li key="any" className="text-xs text-[color:var(--wf-text)] flex items-center gap-1">
-                                                            <span className="text-cyan-500">—</span>
-                                                            Either {junctionPrereqDef.anyPrerequisites.map((pid) => prereqLabelIndex[pid] ?? pid).join(" or ")}
-                                                        </li>
-                                                    )}
-                                                    {(junctionPrereqDef.conditions ?? []).map((condition, index) => {
-                                                        const label = condition.type === "node_complete"
-                                                            ? `Complete ${STAR_CHART_DATA.nodes.find((node) => node.id === condition.nodeId)?.name ?? condition.nodeId}`
-                                                            : describePrereqCondition(condition, (id) => prereqLabelIndex[id] ?? id);
+                                                    {junctionMeta.tasks.map((task) => {
+                                                        const done = isTaskDone(task);
                                                         return (
-                                                            <li key={`condition-${index}`} className="text-xs text-[color:var(--wf-text)] flex items-center gap-1">
-                                                                <span className="text-cyan-500">—</span>
-                                                                {label}
+                                                            <li key={task.challengeId} className="text-xs text-[color:var(--wf-text)] flex items-start gap-1.5">
+                                                                <span className={done ? "text-emerald-400 font-bold" : "text-cyan-500"} aria-hidden="true">
+                                                                    {done ? "✓" : "○"}
+                                                                </span>
+                                                                <span className={done ? "text-[color:var(--wf-text-muted)]" : ""}>{task.label}</span>
                                                             </li>
                                                         );
                                                     })}
                                                 </ul>
-                                            )}
-                                            {/\b(?:award|reward|unlock)/i.test(junctionPrereqDef.description) ? (
-                                                <div className="mt-2 rounded-lg border border-cyan-900/40 bg-cyan-950/20 px-2 py-1.5">
-                                                    <div className="text-[10px] uppercase tracking-wide text-cyan-300">Recorded completion outcome</div>
-                                                    <div className="mt-0.5 text-xs leading-relaxed text-[color:var(--wf-text-muted)]">{junctionPrereqDef.description}</div>
-                                                </div>
-                                            ) : (
-                                                <p className="mt-2 text-xs leading-relaxed text-[color:var(--wf-text-muted)]">{junctionPrereqDef.description}</p>
-                                            )}
-                                        </div>
-                                    )}
+                                            </div>
+                                        ) : junctionPrereqDef ? (
+                                            <div>
+                                                <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-muted)] mb-1">Requirements</div>
+                                                {(junctionPrereqDef.prerequisites.length > 0
+                                                    || (junctionPrereqDef.anyPrerequisites?.length ?? 0) > 0
+                                                    || (junctionPrereqDef.conditions?.length ?? 0) > 0) && (
+                                                    <ul className="space-y-1">
+                                                        {junctionPrereqDef.prerequisites.map((pid) => (
+                                                            <li key={pid} className="text-xs text-[color:var(--wf-text)] flex items-center gap-1">
+                                                                <span className="text-cyan-500">—</span>
+                                                                {prereqLabelIndex[pid] ?? pid}
+                                                            </li>
+                                                        ))}
+                                                        {!!junctionPrereqDef.anyPrerequisites?.length && (
+                                                            <li key="any" className="text-xs text-[color:var(--wf-text)] flex items-center gap-1">
+                                                                <span className="text-cyan-500">—</span>
+                                                                Either {junctionPrereqDef.anyPrerequisites.map((pid) => prereqLabelIndex[pid] ?? pid).join(" or ")}
+                                                            </li>
+                                                        )}
+                                                        {(junctionPrereqDef.conditions ?? []).map((condition, index) => {
+                                                            const label = condition.type === "node_complete"
+                                                                ? `Complete ${STAR_CHART_DATA.nodes.find((node) => node.id === condition.nodeId)?.name ?? condition.nodeId}`
+                                                                : describePrereqCondition(condition, (id) => prereqLabelIndex[id] ?? id);
+                                                            return (
+                                                                <li key={`condition-${index}`} className="text-xs text-[color:var(--wf-text)] flex items-center gap-1">
+                                                                    <span className="text-cyan-500">—</span>
+                                                                    {label}
+                                                                </li>
+                                                            );
+                                                        })}
+                                                    </ul>
+                                                )}
+                                                {/\b(?:award|reward|unlock)/i.test(junctionPrereqDef.description) ? (
+                                                    <div className="mt-2 rounded-lg border border-cyan-900/40 bg-cyan-950/20 px-2 py-1.5">
+                                                        <div className="text-[10px] uppercase tracking-wide text-cyan-300">Recorded completion outcome</div>
+                                                        <div className="mt-0.5 text-xs leading-relaxed text-[color:var(--wf-text-muted)]">{junctionPrereqDef.description}</div>
+                                                    </div>
+                                                ) : (
+                                                    <p className="mt-2 text-xs leading-relaxed text-[color:var(--wf-text-muted)]">{junctionPrereqDef.description}</p>
+                                                )}
+                                            </div>
+                                        ) : null}
 
-                                    <div className="text-[11px] text-[color:var(--wf-text-muted)]">
-                                        Completing this junction unlocks access to the next planet and its mission nodes.
+                                        {junctionMeta && (junctionMeta.credits > 0 || junctionMeta.masteryExp > 0 || junctionMeta.rewardItems.length > 0) && (
+                                            <div>
+                                                <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-muted)] mb-1">Completion Rewards</div>
+                                                <ul className="space-y-1">
+                                                    {junctionMeta.credits > 0 && (
+                                                        <li className="text-xs text-[color:var(--wf-text)] flex items-center gap-1.5">
+                                                            <span className="text-amber-300">•</span>
+                                                            <span>{junctionMeta.credits.toLocaleString()} Credits</span>
+                                                        </li>
+                                                    )}
+                                                    {junctionMeta.masteryExp > 0 && (
+                                                        <li className="text-xs text-[color:var(--wf-text)] flex items-center gap-1.5">
+                                                            <span className="text-cyan-300">•</span>
+                                                            <span>{junctionMeta.masteryExp.toLocaleString()} Mastery XP</span>
+                                                        </li>
+                                                    )}
+                                                    {junctionMeta.rewardItems.map((reward) => (
+                                                        <li key={reward} className="text-xs text-[color:var(--wf-text)] flex items-center gap-1.5">
+                                                            <span className="text-emerald-300">•</span>
+                                                            <span>{reward}</span>
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                        )}
+
+                                        <div className="text-[11px] text-[color:var(--wf-text-muted)]">
+                                            Completing this junction unlocks access to the next planet and its mission nodes.
+                                        </div>
                                     </div>
-                                </div>
-                            )}
+                                );
+                            })()}
 
                             {selectedBaseNode?.nodeType === "hub" && (() => {
                                 const planetName = planetsById.get(selectedBaseNode.planetId)?.name ?? selectedBaseNode.planetId.replace(/^planet:|^region:/, "");
@@ -1632,11 +1973,12 @@ export default function StarChartMap(props: {
                                     .filter((node) => node.planetId === selectedBaseNode.planetId && node.edges.includes(selectedBaseNode.id))
                                     .map((node) => node.name);
                                 const outgoingNames = selectedBaseNode.edges
-                                    .map((edge) => STAR_CHART_DATA.nodes.find((node) => node.id === edge)?.name ?? edge);
+                                    .map((edge) => nodesById.get(edge)?.name ?? edge);
                                 return (
-                                    <div className="mt-3 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 space-y-1">
+                                    <div className="mt-3 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 space-y-1.5">
                                         <div className="text-xs font-semibold uppercase tracking-wide text-[color:var(--wf-text-muted)]">Relay / Hub</div>
                                         <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">{planetName}</div>
+                                        <div className="text-xs text-[color:var(--wf-text-muted)]">{describeHubRole(selectedBaseNode)}</div>
                                         {incomingNames.length > 0 && (
                                             <div className="text-xs text-[color:var(--wf-text-muted)]">
                                                 From: <span className="text-[color:var(--wf-text)]">{incomingNames.join(", ")}</span>
@@ -1654,28 +1996,68 @@ export default function StarChartMap(props: {
                             {/* Node completion status */}
                             {selectedGroupBaseNodeId && (() => {
                                 const isCompleted = Boolean(effectiveNodeCompletedMap[selectedGroupBaseNodeId]);
-                                return isCompleted ? (
-                                    <div className="mt-3 flex items-center justify-between gap-2 rounded-lg border border-emerald-800/50 bg-emerald-950/30 px-3 py-2">
-                                        <div className="flex items-center gap-2 text-xs text-emerald-300 font-medium">
-                                            <span className="text-emerald-400 text-sm">✓</span>
-                                            {steelPathMode ? "Steel Path node completed" : "Node completed"}
+                                if (isCompleted) {
+                                    return (
+                                        <div className="mt-3 flex items-center justify-between gap-2 rounded-lg border border-emerald-800/50 bg-emerald-950/30 px-3 py-2">
+                                            <div className="flex items-center gap-2 text-xs text-emerald-300 font-medium">
+                                                <span className="text-emerald-400 text-sm">✓</span>
+                                                {steelPathMode ? "Steel Path node completed" : "Node completed"}
+                                            </div>
+                                            <button
+                                                className="text-[10px] text-emerald-600 hover:text-emerald-400 transition-colors"
+                                                onClick={() => activeSetNodeCompleted(selectedGroupBaseNodeId, false)}
+                                            >
+                                                Unmark
+                                            </button>
                                         </div>
-                                        <button
-                                            className="text-[10px] text-emerald-600 hover:text-emerald-400 transition-colors"
-                                            onClick={() => activeSetNodeCompleted(selectedGroupBaseNodeId, false)}
-                                        >
-                                            Unmark
-                                        </button>
-                                    </div>
-                                ) : (
-                                    <div className="mt-3 flex items-center gap-2">
+                                    );
+                                }
+
+                                const selPlanet = selectedPlanetId ? planetsById.get(selectedPlanetId) : null;
+                                const isTauSel = Boolean(selPlanet && tauVisuals && isInTauMap(selPlanet));
+                                const planetUnlocked = !selectedPlanetId || isTauSel || unlockedPlanetIds.has(String(selectedPlanetId));
+                                const topologyLocked = selectedPlanetId
+                                    ? nodeLockStateByPlanet.get(String(selectedPlanetId))?.[String(selectedGroupBaseNodeId)] === true
+                                    : false;
+                                const isLocked = !planetUnlocked || topologyLocked;
+
+                                let lockReasonText: string | null = null;
+                                if (!planetUnlocked && selectedPlanetId) {
+                                    const unlockingJunction = STAR_CHART_DATA.nodes.find(
+                                        (n) => n.nodeType === "junction" && n.unlocksPlanetId === selectedPlanetId,
+                                    );
+                                    if (unlockingJunction) {
+                                        const label = unlockingJunction.name.includes("→")
+                                            ? `${selectedPlanetName ?? "target"} Junction`
+                                            : unlockingJunction.name;
+                                        lockReasonText = `Locked — complete the ${label} first`;
+                                    } else if (selectedPlanetId === "planet:deimos") {
+                                        lockReasonText = "Locked — complete War on Mars first";
+                                    } else if (selectedPlanetId === "region:lua") {
+                                        lockReasonText = "Locked — complete The Second Dream first";
+                                    } else if (selectedPlanetId === "region:kuva_fortress") {
+                                        lockReasonText = "Locked — complete The War Within first";
+                                    } else {
+                                        lockReasonText = `Locked — complete the ${selectedPlanetName ?? "preceding"} Junction first`;
+                                    }
+                                } else if (topologyLocked) {
+                                    lockReasonText = "Locked — complete an adjacent node first";
+                                }
+
+                                return (
+                                    <div className="mt-3 space-y-1.5">
+                                        {isLocked && lockReasonText && (
+                                            <div className="rounded-lg border border-amber-800/50 bg-amber-950/25 px-3 py-1.5 text-xs text-amber-200">
+                                                {lockReasonText}
+                                            </div>
+                                        )}
                                         <label className="flex items-center gap-2 cursor-pointer text-xs text-[color:var(--wf-text)] select-none">
                                             <input
                                                 type="checkbox"
                                                 checked={false}
                                                 onChange={(e) => activeSetNodeCompleted(selectedGroupBaseNodeId, e.target.checked)}
                                             />
-                                            <span>Mark node as completed</span>
+                                            <span>{isLocked ? "Mark complete out of order" : "Mark node as completed"}</span>
                                         </label>
                                     </div>
                                 );
@@ -2133,19 +2515,23 @@ export default function StarChartMap(props: {
                         <g>
                             {zoomedPlanetLayers.map((zl) => {
                                 const pid = zl.planet.id as PlanetId;
+                                const isPlanetSelected = selectedPlanetId === pid;
+                                const isDimmedNeighbor = selectedPlanetId !== null && !isPlanetSelected;
+                                const layerOpacity = isDimmedNeighbor ? unfocusedOpacity : 1;
+                                const layerPointerEvents = isFocusMode && isDimmedNeighbor ? "none" : undefined;
 
                                 const zGId = planetGradId(pid);
                                 // Dark overlay fades in as you zoom in so mission nodes stay readable.
                                 const diskAlpha = clamp(reveal * 1.6, 0, 1);
                                 return (
-                                    <g key={`zl-${zl.planet.id}`}>
+                                    <g key={`zl-${zl.planet.id}`} opacity={layerOpacity} pointerEvents={layerPointerEvents}>
                                         <g
                                             className="wf-star-map-focusable"
-                                            data-clickable="true"
+                                            data-clickable={!isFocusMode || isPlanetSelected ? "true" : undefined}
                                             role="button"
-                                            tabIndex={0}
+                                            tabIndex={isFocusMode && isDimmedNeighbor ? -1 : 0}
                                             aria-label={`Select ${zl.planet.name}`}
-                                            aria-pressed={selectedPlanetId === pid}
+                                            aria-pressed={isPlanetSelected}
                                             onClick={() => onClickPlanet(pid)}
                                             onKeyDown={(event) => {
                                                 if (event.key === "Enter" || event.key === " ") {
@@ -2153,7 +2539,7 @@ export default function StarChartMap(props: {
                                                     onClickPlanet(pid);
                                                 }
                                             }}
-                                            style={{ cursor: "pointer", outline: "none" }}
+                                            style={{ cursor: isFocusMode && isDimmedNeighbor ? "default" : "pointer", outline: "none" }}
                                         >
                                             {/* Planet image grows with grownR — gradient fallback for unmapped planets */}
                                             {(() => {
@@ -2180,7 +2566,10 @@ export default function StarChartMap(props: {
                                             )}
                                         </g>
 
-                                        <g pointerEvents={canInteractPlanetNodes ? "auto" : "none"} opacity={clamp(reveal * 3.0, 0, 1)}>
+                                        <g
+                                            pointerEvents={canInteractPlanetNodes && !(isFocusMode && isDimmedNeighbor) ? "auto" : "none"}
+                                            opacity={isFocusMode && isDimmedNeighbor ? 0 : clamp(reveal * 3.0, 0, 1)}
+                                        >
                                             <g opacity={0.90}>
                                                 {zl.links.map((l, idx) => {
                                                     const isSelectedA = selectedGroupKey === l.a.group.key && selectedPlanetId === pid;
@@ -2233,7 +2622,7 @@ export default function StarChartMap(props: {
                                                 const acy = zl.cy + nd.ncy * zl.grownR;
                                                 const r = nodeDotR;
                                                 const isFornaxNode = pid === "region:tau_fornax";
-                                                const missionType = groupBaseNode(nd.group)?.missionType ?? nd.group.displayName;
+                                                const missionType = nodesById.get(nd.group.baseNodeId)?.missionType ?? nd.group.displayName;
                                                 const tauGlyph = tauMissionGlyph(missionType);
 
                                                 // Shape by nodeType (locked nodes always show padlock)
@@ -2371,6 +2760,8 @@ export default function StarChartMap(props: {
                     {overviewPlanetLabelScreens.filter((p) => !isCompactPlanetMap || p.id === selectedPlanetId).map((p) => (
                         <div
                             key={`pllbl-${p.id}`}
+                            data-label-kind="planet"
+                            data-planet-id={p.id}
                             className={[
                                 "wf-starchart-label absolute uppercase",
                                 isCompactPlanetMap ? "text-[9px] tracking-[0.12em]" : "text-[11px] tracking-[0.35em]",
@@ -2378,7 +2769,6 @@ export default function StarChartMap(props: {
                             style={{
                                 left: p.x,
                                 top: p.y,
-                                // Selected planet label stays fully visible as overview fades
                                 opacity: p.id === selectedPlanetId ? 1 : p.opacity,
                                 transform: "translate(-50%, -50%)",
                                 textShadow: "-1px -1px 0 rgba(0,0,0,0.95), 1px -1px 0 rgba(0,0,0,0.95), -1px 1px 0 rgba(0,0,0,0.95), 1px 1px 0 rgba(0,0,0,0.95), 0 0 10px rgba(0,0,0,0.8)",
@@ -2392,6 +2782,8 @@ export default function StarChartMap(props: {
                     {zoomedPlanetLabelScreens.filter((p) => !isCompactPlanetMap || p.id === selectedPlanetId).map((p) => (
                         <div
                             key={`zpl-${p.id}`}
+                            data-label-kind="planet"
+                            data-planet-id={p.id}
                             className={[
                                 "wf-starchart-label absolute font-semibold uppercase",
                                 isCompactPlanetMap ? "text-[10px] tracking-[0.14em]" : "text-[12px] tracking-[0.35em]",
@@ -2399,7 +2791,6 @@ export default function StarChartMap(props: {
                             style={{
                                 left: p.x,
                                 top: p.y,
-                                // Selected planet label stays fully visible as zoom reveal fades
                                 opacity: p.id === selectedPlanetId ? 1 : p.opacity,
                                 transform: "translate(-50%, -50%)",
                                 textShadow: "-1px -1px 0 rgba(0,0,0,0.95), 1px -1px 0 rgba(0,0,0,0.95), -1px 1px 0 rgba(0,0,0,0.95), 1px 1px 0 rgba(0,0,0,0.95), 0 0 10px rgba(0,0,0,0.8)",
@@ -2412,22 +2803,36 @@ export default function StarChartMap(props: {
 
                     {canInteractPlanetNodes &&
                         !isDragging &&
-                        nodeLabelScreens.map((l) => (
-                            <div
-                                key={`lbl-${l.key}`}
-                                className="wf-starchart-label absolute text-[11px] uppercase tracking-[0.22em]"
-                                style={{
-                                    left: l.x,
-                                    top: l.y,
-                                    opacity: clamp(reveal * 3.0, 0, 1),
-                                    transform: l.anchor === "end" ? "translate(-100%, -50%)" : "translate(0%, -50%)",
-                                    textShadow: "-1px -1px 0 rgba(0,0,0,0.95), 1px -1px 0 rgba(0,0,0,0.95), -1px 1px 0 rgba(0,0,0,0.95), 1px 1px 0 rgba(0,0,0,0.95), 0 0 10px rgba(0,0,0,0.8)",
-                                    whiteSpace: "nowrap"
-                                }}
-                            >
-                                {l.text}
-                            </div>
-                        ))}
+                        nodeLabelScreens.map((l) => {
+                            const transform = l.placement === "left"
+                                ? "translate(-100%, -50%)"
+                                : l.placement === "above"
+                                    ? "translate(-50%, -100%)"
+                                    : l.placement === "below"
+                                        ? "translate(-50%, 0%)"
+                                        : "translate(0%, -50%)";
+                            return (
+                                <div
+                                    key={`lbl-${l.key}`}
+                                    data-label-kind="node"
+                                    data-planet-id={l.planetId}
+                                    data-node-key={l.nodeKey}
+                                    data-placement={l.placement}
+                                    data-label-box={`${Math.round(l.box.left)},${Math.round(l.box.top)},${Math.round(l.box.right)},${Math.round(l.box.bottom)}`}
+                                    className="wf-starchart-label absolute text-[11px] uppercase tracking-[0.22em]"
+                                    style={{
+                                        left: l.x,
+                                        top: l.y,
+                                        opacity: clamp(reveal * 3.0, 0, 1),
+                                        transform,
+                                        textShadow: "-1px -1px 0 rgba(0,0,0,0.95), 1px -1px 0 rgba(0,0,0,0.95), -1px 1px 0 rgba(0,0,0,0.95), 1px 1px 0 rgba(0,0,0,0.95), 0 0 10px rgba(0,0,0,0.8)",
+                                        whiteSpace: "nowrap"
+                                    }}
+                                >
+                                    {l.text}
+                                </div>
+                            );
+                        })}
                 </div>
 
                 {/* ── Bottom-right controls: Legend + Help ────────────────────── */}
@@ -2529,19 +2934,37 @@ export default function StarChartMap(props: {
                         −
                     </button>
 
+                    {(selectedPlanetId !== null || scale > 1.15) && (
+                        <button
+                            type="button"
+                            className="flex min-h-10 items-center gap-1.5 rounded-full border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-inspector)] px-3 py-1.5 text-xs font-semibold text-[color:var(--wf-text-strong)] backdrop-blur-sm hover:bg-[color:var(--wf-hover)] transition-colors"
+                            onClick={backToSystem}
+                            title="Return to system overview"
+                        >
+                            <span aria-hidden="true">←</span>
+                            <span>Back to System</span>
+                        </button>
+                    )}
+
                     {focusedTitle && (
                         <div className="ml-2 hidden items-center gap-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-inspector)] px-2.5 py-1 backdrop-blur-sm sm:flex">
                             <div className="text-xs text-[color:var(--wf-text-muted)]">{focusedTitle}</div>
                             {selectedPlanetId && (() => {
+                                const selPlanet = planetsById.get(selectedPlanetId);
+                                const isTauPlanet = Boolean(selPlanet && tauVisuals && isInTauMap(selPlanet));
+                                const isPlanetUnlocked = steelPathMode || isTauPlanet || unlockedPlanetIds.has(String(selectedPlanetId));
+                                if (!isPlanetUnlocked) return null;
                                 const ids = (groupedByPlanet.get(selectedPlanetId) ?? []).map((g) => g.baseNodeId);
+                                if (ids.length === 0) return null;
                                 const allDone = ids.every((id) => effectiveNodeCompletedMap[id]);
                                 return (
                                     <button
+                                        type="button"
                                         className="rounded border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-2 py-0.5 text-[11px] text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] transition-colors"
-                                        title="Toggle completion for all nodes on this planet"
+                                        title={allDone ? "Unmark all nodes on this planet" : "Mark remaining incomplete nodes on this planet as completed"}
                                         onClick={() => activeSetBulkNodesCompleted(ids, !allDone)}
                                     >
-                                        {allDone ? "Unmark all" : "Mark all complete"}
+                                        {allDone ? "Unmark all" : "Mark remaining complete"}
                                     </button>
                                 );
                             })()}

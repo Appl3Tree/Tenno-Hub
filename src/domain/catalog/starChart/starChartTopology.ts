@@ -1,18 +1,4 @@
-/**
- * Progression-oriented per-planet and Proxima node layouts in unit-disk space
- * ([-0.86, 0.86]) with mission-chain edges for all 19 Origin System bodies
- * and all 7 Railjack Proxima regions.
- *
- * Provenance & scope:
- * - DE's Public Export (`Node.json`) and drop tables (`missionRewards.json`)
- *   do not publish 2D screen-space coordinates or node adjacency lists.
- * - These coordinates and edges are curated progression-oriented layouts
- *   (entry → mission chain → boss/junction/Dark Sector/hub branches, including
- *   the 4 Void branches and Deimos Sanctum Anatomica cluster) rather than
- *   pixel-exact exports of DE's in-game 3D planet meshes.
- * - Integrity (valid node IDs, same-planet edges, bounds, coverage) is
- *   enforced by `starChartTopology.test.ts`.
- */
+import { EXPORT_REGIONS, PLANET_ENTRY_NODE_IDS, type ExportRegionRecord } from "./exportRegions";
 
 export type StarChartNodeTopology = {
     pos: { x: number; y: number };
@@ -21,49 +7,402 @@ export type StarChartNodeTopology = {
 
 export type StarChartNodeLockState = Record<string, boolean>;
 
-/**
- * Derive node locks from the curated topology instead of treating every node
- * on an unlocked planet as immediately available. A node is available when it
- * is an entry node (no incoming topology edge), completed, or adjacent to a
- * completed node. If a catalog slice has no topology at all we fail open so a
- * missing layout can never make progression impossible.
- */
+const SYSTEM_TO_PLANET: Record<string, string> = {
+    Earth: "planet:earth", Venus: "planet:venus", Mercury: "planet:mercury",
+    Mars: "planet:mars", Phobos: "planet:phobos", Ceres: "planet:ceres",
+    Deimos: "planet:deimos", Jupiter: "planet:jupiter", Europa: "planet:europa",
+    Saturn: "planet:saturn", Uranus: "planet:uranus", Neptune: "planet:neptune",
+    Pluto: "planet:pluto", Eris: "planet:eris", Sedna: "planet:sedna",
+    Lua: "region:lua", "Kuva Fortress": "region:kuva_fortress", Void: "region:void",
+    Zariman: "region:zariman", Duviri: "region:duviri", Sanctuary: "region:sanctuary",
+    "Höllvania": "region:hollvania", "Dark Refractory, Deimos": "region:dark_refractory_deimos",
+    "Earth Proxima": "region:earth_proxima", "Venus Proxima": "region:venus_proxima",
+    "Saturn Proxima": "region:saturn_proxima", "Neptune Proxima": "region:neptune_proxima",
+    "Pluto Proxima": "region:pluto_proxima", "Veil Proxima": "region:veil_proxima",
+    "Uranus Proxima": "region:uranus_proxima", Fornax: "region:tau_fornax", Perita: "region:tau_perita",
+};
+
+const SPECIAL_TAG_NODE_IDS: Record<string, string> = {
+    EarthToVenusJunction: "node:junction_venus_earth", VenusToMercuryJunction: "node:junction_mercury_venus",
+    EarthToMarsJunction: "node:junction_earth_mars", MarsToPhobosJunction: "node:junction_mars_phobos",
+    MarsToCeresJunction: "node:junction_mars_ceres", CeresToJupiterJunction: "node:junction_ceres_jupiter",
+    JupiterToEuropaJunction: "node:junction_jupiter_europa", JupiterToSaturnJunction: "node:junction_europa_saturn",
+    SaturnToUranusJunction: "node:junction_saturn_uranus", UranusToNeptuneJunction: "node:junction_uranus_neptune",
+    NeptuneToPlutoJunction: "node:junction_neptune_pluto", PlutoToErisJunction: "node:junction_pluto_sedna",
+    ErisToSednaJunction: "node:junction_sedna_eris",
+    CetusHub4: "node:hub/earth/cetus", EarthHUB: "node:hub/earth/strata-relay", IronwakeHUB3: "node:hub/earth/iron-wake",
+    SolarisUnitedHub1: "node:hub/venus/fortuna", NokkoColony: "node:mr/venus/deepmines",
+    MercuryHUB: "node:hub/mercury/larunda-relay", DeimosHub: "node:hub/deimos/necralisk",
+    EntratiLabHub: "node:hub/deimos/sanctum-anatomica", TradeHUB1: "node:hub/mars/maroos-bazaar",
+    SaturnHUB: "node:hub/saturn/kronia-relay", PlutoHUB: "node:hub/pluto/orcus-relay",
+    ZarimanHub: "node:hub/zariman/chrysalith", SolNode234: "node:hub/zariman/dormizone",
+    JadeShadows2HUB: "node:hub/uranus-proxima/pontis-tower", "1999Hub": "node:hub/hollvania/central-mall",
+    EventNode763: "node:mr/neptune/the-index-endurance",
+    SolNode236: "node:duviri/experience", SolNode237: "node:duviri/lone_story", SolNode238: "node:mr/duviri/the-circuit",
+    SolNode701: "node:mr/eris/jordas-golem", SolNode705: "node:mr/eris/mutalist-alad-v",
+    SolNode720: "node:mr/deimos/testudo", SolNode723: "node:mr/uranus/brutus",
+    SolNode761: "node:mr/neptune/the-index-endurance-low-risk", SolNode762: "node:mr/neptune/the-index-endurance-medium-risk",
+    SolNode763: "node:mr/neptune/the-index-endurance-high-risk", SolNode801: "node:mr/sanctuary/sanctuary-onslaught",
+    SolNode802: "node:mr/sanctuary/elite-sanctuary-onslaught", CrewBattleNode556: "node:mr/earth/free-flight",
+    CrewBattleNode560: "node:mr/uranus-proxima/the-kuva-wytch", CrewBattleNode561: "node:mr/uranus-proxima/scorias-angel",
+};
+
+const QUEST_SCRIPT_EDGES: ReadonlyArray<readonly [string, string]> = [
+    ["SolNode63", "SolNode26"], // Mantle -> Lith
+    ["SolNode26", "SolNode59"], // Lith -> Eurasia
+    ["SolNode107", "SolNode66"], // Venera -> Unda
+    ["SolNode710", "CeresToJupiterJunction"], // Formido -> Jupiter Junction
+    ["SolNode167", "ErisToSednaJunction"], // Oestrus -> Sedna Junction
+];
+
+const CACHE_TAGS = new Set([
+    "SolNode28", "SolNode61", "SolNode75", "SolNode65", "SolNode710", "SolNode141", "SolNode135",
+    "SolNode88", "SolNode121", "SolNode82", "SolNode98", "SolNode56", "SolNode184", "SolNode175",
+    "SolNode300", "SolNode746",
+]);
+
+function slug(value: string): string {
+    return value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+        .replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+function nodeIdForTag(tag: string, record: ExportRegionRecord): string {
+    const special = SPECIAL_TAG_NODE_IDS[tag];
+    if (special) return special;
+    const system = SYSTEM_TO_PLANET[record.systemName];
+    if (!system) return `node:mr/${slug(record.systemName)}/${slug(record.name)}`;
+    const region = system.replace(/^planet:/, "").replace(/^region:/, "");
+    let prefix = region.replace(/_/g, "-");
+    if (system === "region:veil_proxima") prefix = "veil";
+    else if (system === "region:uranus_proxima") prefix = "uranus-proxima";
+    else if (system.endsWith("_proxima")) prefix = region.replace(/_proxima$/, "");
+    else if (system === "region:sanctuary") prefix = "sanctuary";
+    const result = `node:mr/${prefix}/${slug(record.name)}`;
+    return CACHE_TAGS.has(tag) ? `${result}-(caches)` : result;
+}
+
+const tagToNodeId = new Map<string, string>();
+for (const [tag, record] of Object.entries(EXPORT_REGIONS)) tagToNodeId.set(tag, nodeIdForTag(tag, record));
+
+export const AUTHORITATIVE_TAG_BY_NODE_ID: Readonly<Record<string, string>> = Object.fromEntries(
+    [...tagToNodeId.entries()].map(([tag, nodeId]) => [nodeId, tag]),
+);
+
+type Pt = { x: number; y: number };
+type GraphNode = { id: string; edges: string[] };
+
+function segmentsIntersect(a: Pt, b: Pt, c: Pt, d: Pt): boolean {
+    const cross = (p: Pt, q: Pt, r: Pt) => (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x);
+    const d1 = cross(c, d, a), d2 = cross(c, d, b);
+    const d3 = cross(a, b, c), d4 = cross(a, b, d);
+    return ((d1 > 1e-6 && d2 < -1e-6) || (d1 < -1e-6 && d2 > 1e-6))
+        && ((d3 > 1e-6 && d4 < -1e-6) || (d3 < -1e-6 && d4 > 1e-6));
+}
+
+function countCrossings(nodes: GraphNode[], posMap: Map<string, Pt>): number {
+    const edges: Array<[string, string]> = [];
+    const seen = new Set<string>();
+    for (const n of nodes) {
+        for (const t of n.edges) {
+            if (!posMap.has(t)) continue;
+            const k = n.id < t ? `${n.id}|${t}` : `${t}|${n.id}`;
+            if (seen.has(k)) continue;
+            seen.add(k);
+            edges.push([n.id, t]);
+        }
+    }
+    let c = 0;
+    for (let i = 0; i < edges.length; i++) {
+        for (let j = i + 1; j < edges.length; j++) {
+            const [a, b] = edges[i]!, [d, e] = edges[j]!;
+            if (a === d || a === e || b === d || b === e) continue;
+            if (segmentsIntersect(posMap.get(a)!, posMap.get(b)!, posMap.get(d)!, posMap.get(e)!)) c++;
+        }
+    }
+    return c;
+}
+
+function computePlanarUnitLayout(planetId: string, nodes: GraphNode[]): Map<string, Pt> {
+    const pos = new Map<string, Pt>();
+    if (planetId === "region:zariman") {
+        const chrysalith = nodes.find((n) => n.id === "node:hub/zariman/chrysalith");
+        const dormizone = nodes.find((n) => n.id === "node:hub/zariman/dormizone");
+        const missions = nodes.filter((n) => n.id !== chrysalith?.id && n.id !== dormizone?.id).sort((a, b) => a.id.localeCompare(b.id));
+        if (chrysalith) pos.set(chrysalith.id, { x: 0, y: 0 });
+        const ring = [...missions, ...(dormizone ? [dormizone] : [])];
+        ring.forEach((n, i) => {
+            const ang = -Math.PI / 2 + (i * Math.PI * 2) / ring.length;
+            pos.set(n.id, { x: Number((Math.cos(ang) * 0.56).toFixed(3)), y: Number((Math.sin(ang) * 0.56).toFixed(3)) });
+        });
+        return pos;
+    }
+    if (planetId === "region:void") {
+        const branches = [
+            ["node:mr/void/teshub", "node:mr/void/hepit", "node:mr/void/taranis"],
+            ["node:mr/void/tiwaz", "node:mr/void/stribog", "node:mr/void/ani"],
+            ["node:mr/void/ukko", "node:mr/void/oxomoco", "node:mr/void/belenus"],
+            ["node:mr/void/aten", "node:mr/void/marduk", "node:mr/void/mithra", "node:mr/void/mot"],
+        ];
+        const ys = [-0.54, -0.18, 0.18, 0.54];
+        branches.forEach((row, r) => {
+            const xs = row.length === 4 ? [-0.54, -0.18, 0.18, 0.54] : [-0.42, 0, 0.42];
+            row.forEach((id, c) => pos.set(id, { x: xs[c]!, y: ys[r]! }));
+        });
+        return pos;
+    }
+
+    const idSet = new Set(nodes.map((n) => n.id));
+    const adjOut = new Map(nodes.map((n) => [n.id, n.edges.filter((t) => idSet.has(t))]));
+    const adjIn = new Map(nodes.map((n) => [n.id, [] as string[]]));
+    for (const n of nodes) for (const t of adjOut.get(n.id)!) adjIn.get(t)!.push(n.id);
+    const isIsolated = (id: string) => adjOut.get(id)!.length === 0 && adjIn.get(id)!.length === 0;
+    const connected = nodes.filter((n) => !isIsolated(n.id));
+    const isolated = nodes.filter((n) => isIsolated(n.id)).sort((a, b) => a.id.localeCompare(b.id));
+
+    if (connected.length === 0) {
+        const cols = Math.min(4, Math.ceil(Math.sqrt(isolated.length * 1.3)));
+        const rows = Math.ceil(isolated.length / cols);
+        isolated.forEach((n, i) => {
+            const r = Math.floor(i / cols), c = i % cols;
+            const rowCount = r === rows - 1 ? isolated.length - r * cols : cols;
+            const dx = rowCount === 1 ? 0 : (c - (rowCount - 1) / 2) * 0.40;
+            const dy = rows === 1 ? 0 : (r - (rows - 1) / 2) * 0.36;
+            pos.set(n.id, { x: Number(dx.toFixed(3)), y: Number(dy.toFixed(3)) });
+        });
+        return pos;
+    }
+
+    const entrySet = PLANET_ENTRY_NODE_IDS[planetId];
+    const seeds = connected.filter((n) => (entrySet ? entrySet.has(n.id) : adjIn.get(n.id)!.length === 0)).map((n) => n.id);
+    for (const n of connected) if (adjIn.get(n.id)!.length === 0 && !seeds.includes(n.id)) seeds.push(n.id);
+    if (seeds.length === 0) seeds.push(connected[0]!.id);
+
+    const depth = new Map<string, number>();
+    const q: string[] = [];
+    for (const s of seeds) { depth.set(s, 0); q.push(s); }
+    while (q.length > 0) {
+        const cur = q.shift()!;
+        const d = depth.get(cur)!;
+        for (const nxt of adjOut.get(cur)!) {
+            if (!depth.has(nxt)) { depth.set(nxt, d + 1); q.push(nxt); }
+        }
+    }
+    for (const n of connected) if (!depth.has(n.id)) depth.set(n.id, 0);
+
+    const layers = new Map<number, string[]>();
+    let maxD = 0;
+    for (const n of connected) {
+        const d = depth.get(n.id)!;
+        maxD = Math.max(maxD, d);
+        const arr = layers.get(d) ?? [];
+        arr.push(n.id);
+        layers.set(d, arr);
+    }
+
+    if (maxD >= 6 && [...layers.values()].every((a) => a.length === 1) && isolated.length === 0) {
+        const ordered: string[] = [];
+        for (let d = 0; d <= maxD; d++) ordered.push(layers.get(d)![0]!);
+        const topCount = Math.ceil(ordered.length / 2);
+        const botCount = ordered.length - topCount;
+        ordered.forEach((id, idx) => {
+            if (idx < topCount) {
+                const x = topCount === 1 ? 0 : -0.56 + (idx / (topCount - 1)) * 1.12;
+                pos.set(id, { x: Number(x.toFixed(3)), y: -0.28 });
+            } else {
+                const bi = idx - topCount;
+                const x = botCount === 1 ? 0 : 0.56 - (bi / (botCount - 1)) * 1.12;
+                pos.set(id, { x: Number(x.toFixed(3)), y: 0.28 });
+            }
+        });
+        return pos;
+    }
+
+    const order = new Map<string, number>();
+    let tick = 0;
+    const visited = new Set<string>();
+    const dfs = (u: string) => {
+        if (visited.has(u)) return;
+        visited.add(u);
+        order.set(u, tick++);
+        for (const v of adjOut.get(u)!) dfs(v);
+    };
+    for (const s of seeds) dfs(s);
+    for (const n of connected) dfs(n.id);
+    for (const arr of layers.values()) arr.sort((a, b) => order.get(a)! - order.get(b)!);
+
+    const placeAll = () => {
+        const xSpan = maxD === 0 ? 0 : 1.32;
+        for (let d = 0; d <= maxD; d++) {
+            const arr = layers.get(d) ?? [];
+            const x = maxD === 0 ? 0 : -0.66 + (d / maxD) * xSpan;
+            const maxChord = Math.sqrt(Math.max(0.04, 0.74 * 0.74 - x * x));
+            const n = arr.length;
+            arr.forEach((id, i) => {
+                const y = n === 1 ? 0 : ((i / (n - 1)) * 2 - 1) * Math.min(maxChord, Math.max(0.28, (n - 1) * 0.17));
+                pos.set(id, { x, y });
+            });
+        }
+    };
+    placeAll();
+
+    for (let pass = 0; pass < 10; pass++) {
+        let improved = false;
+        for (let d = 0; d <= maxD; d++) {
+            const arr = layers.get(d) ?? [];
+            for (let i = 0; i < arr.length; i++) {
+                for (let j = i + 1; j < arr.length; j++) {
+                    const before = countCrossings(connected, pos);
+                    [arr[i], arr[j]] = [arr[j]!, arr[i]!];
+                    placeAll();
+                    const after = countCrossings(connected, pos);
+                    if (after < before) improved = true;
+                    else {
+                        [arr[i], arr[j]] = [arr[j]!, arr[i]!];
+                        placeAll();
+                    }
+                }
+            }
+        }
+        if (!improved) break;
+    }
+
+    for (let pass = 0; pass < 4; pass++) {
+        let improved = false;
+        const cIds = connected.map((n) => n.id);
+        for (let i = 0; i < cIds.length; i++) {
+            for (let j = i + 1; j < cIds.length; j++) {
+                const a = cIds[i]!, b = cIds[j]!;
+                if (Math.abs(depth.get(a)! - depth.get(b)!) > 1) continue;
+                const before = countCrossings(connected, pos);
+                if (before === 0) break;
+                const pa = pos.get(a)!, pb = pos.get(b)!;
+                pos.set(a, pb); pos.set(b, pa);
+                const after = countCrossings(connected, pos);
+                if (after < before) improved = true;
+                else { pos.set(a, pa); pos.set(b, pb); }
+            }
+        }
+        if (!improved) break;
+    }
+
+    isolated.forEach((n, i) => {
+        const sign = i % 2 === 0 ? -1 : 1;
+        const k = Math.floor(i / 2);
+        const x = (k - (Math.ceil(isolated.length / 2) - 1) / 2) * 0.42;
+        pos.set(n.id, { x, y: sign * 0.62 });
+    });
+
+    const allIds = [...pos.keys()];
+    for (let iter = 0; iter < 200; iter++) {
+        for (let i = 0; i < allIds.length; i++) {
+            for (let j = i + 1; j < allIds.length; j++) {
+                const p1 = pos.get(allIds[i]!)!, p2 = pos.get(allIds[j]!)!;
+                let dx = p2.x - p1.x, dy = p2.y - p1.y;
+                let dist = Math.hypot(dx, dy);
+                if (dist < 1e-4) { dx = 0.01; dy = 0.01; dist = Math.hypot(dx, dy); }
+                const target = 0.275;
+                if (dist < target) {
+                    const push = (target - dist) * 0.52;
+                    const ux = dx / dist, uy = dy / dist;
+                    p1.x -= ux * push; p1.y -= uy * push;
+                    p2.x += ux * push; p2.y += uy * push;
+                }
+            }
+        }
+        for (const id of allIds) {
+            const p = pos.get(id)!;
+            const r = Math.hypot(p.x, p.y);
+            if (r > 0.76) {
+                p.x = (p.x / r) * 0.76;
+                p.y = (p.y / r) * 0.76;
+            }
+        }
+    }
+    for (const [id, p] of pos) pos.set(id, { x: Number(p.x.toFixed(3)), y: Number(p.y.toFixed(3)) });
+    return pos;
+}
+
+/** Authoritative DE graph projected to stable tracker node IDs with planar unit-disk layouts. */
+export const STAR_CHART_NODE_TOPOLOGY: Record<string, StarChartNodeTopology> = (() => {
+    const grouped = new Map<string, Array<[string, ExportRegionRecord]>>();
+    for (const [tag, record] of Object.entries(EXPORT_REGIONS)) {
+        if (record.hidden === true) continue;
+        const planetId = SYSTEM_TO_PLANET[record.systemName];
+        if (!planetId) continue;
+        const list = grouped.get(planetId) ?? [];
+        list.push([tag, record]);
+        grouped.set(planetId, list);
+    }
+
+    const edgesById = new Map<string, string[]>();
+    const idsByPlanet = new Map<string, string[]>();
+    for (const [planetId, entries] of grouped.entries()) {
+        entries.sort(([a], [b]) => a.localeCompare(b));
+        const ids = new Set(entries.map(([tag]) => tagToNodeId.get(tag)!));
+        idsByPlanet.set(planetId, [...ids]);
+        for (const [tag, record] of entries) {
+            const nodeId = tagToNodeId.get(tag)!;
+            const edges = record.nextNodes
+                .map((next) => tagToNodeId.get(next))
+                .filter((next): next is string => typeof next === "string" && ids.has(next));
+            edgesById.set(nodeId, [...new Set(edges)]);
+        }
+    }
+
+    for (const [sourceTag, targetTag] of QUEST_SCRIPT_EDGES) {
+        const sourceId = tagToNodeId.get(sourceTag);
+        const targetId = tagToNodeId.get(targetTag);
+        if (!sourceId || !targetId) continue;
+        const edges = edgesById.get(sourceId);
+        if (edges && !edges.includes(targetId)) edges.push(targetId);
+    }
+
+    const out: Record<string, StarChartNodeTopology> = {};
+    for (const [planetId, ids] of idsByPlanet.entries()) {
+        const graphNodes = ids.map((id) => ({ id, edges: edgesById.get(id) ?? [] }));
+        const posMap = computePlanarUnitLayout(planetId, graphNodes);
+        for (const gn of graphNodes) {
+            out[gn.id] = { pos: posMap.get(gn.id)!, edges: gn.edges };
+        }
+    }
+    return out;
+})();
+
+/** Derive locks using explicit authoritative entry sets; completed nodes always open. */
 export function deriveStarChartNodeLockState(
     nodes: ReadonlyArray<{ id: string; edges?: ReadonlyArray<string> }>,
     completed: Readonly<Record<string, boolean | undefined>> = {},
+    entryNodeIds?: ReadonlySet<string>,
 ): StarChartNodeLockState {
     const ids = new Set(nodes.map((node) => String(node.id)));
     if (ids.size === 0) return {};
-
-    const incoming = new Set<string>();
     const neighbors = new Map<string, Set<string>>();
     let hasTopology = false;
-
     for (const node of nodes) {
         const id = String(node.id);
-        const linked = new Set<string>();
-        for (const edge of node.edges ?? []) {
-            const target = String(edge);
+        const own = neighbors.get(id) ?? new Set<string>();
+        for (const target of node.edges ?? []) {
             if (!ids.has(target)) continue;
             hasTopology = true;
-            linked.add(target);
-            incoming.add(target);
-            const targetNeighbors = neighbors.get(target) ?? new Set<string>();
-            targetNeighbors.add(id);
-            neighbors.set(target, targetNeighbors);
+            own.add(target);
+            const targetSet = neighbors.get(target) ?? new Set<string>();
+            targetSet.add(id);
+            neighbors.set(target, targetSet);
         }
-        const ownNeighbors = neighbors.get(id) ?? new Set<string>();
-        for (const target of linked) ownNeighbors.add(target);
-        neighbors.set(id, ownNeighbors);
+        neighbors.set(id, own);
     }
-
     if (!hasTopology) return Object.fromEntries([...ids].map((id) => [id, false]));
-
-    const entries = new Set([...ids].filter((id) => !incoming.has(id)));
+    const entries = entryNodeIds ? new Set([...entryNodeIds].filter((id) => ids.has(id))) : new Set<string>();
+    if (!entryNodeIds) {
+        for (const id of ids) entries.add(id);
+        for (const node of nodes) {
+            for (const target of node.edges ?? []) if (ids.has(target)) entries.delete(target);
+        }
+    }
     return Object.fromEntries([...ids].map((id) => {
-        const isCompleted = completed[id] === true;
-        const adjacentToCompleted = [...(neighbors.get(id) ?? [])].some((neighbor) => completed[neighbor] === true);
-        return [id, !(isCompleted || entries.has(id) || adjacentToCompleted)];
+        const open = completed[id] === true || entries.has(id)
+            || [...(neighbors.get(id) ?? [])].some((neighbor) => completed[neighbor] === true);
+        return [id, !open];
     }));
 }
 
@@ -71,1290 +410,7 @@ export function isStarChartNodeLocked(
     nodeId: string,
     nodes: ReadonlyArray<{ id: string; edges?: ReadonlyArray<string> }>,
     completed: Readonly<Record<string, boolean | undefined>> = {},
+    entryNodeIds?: ReadonlySet<string>,
 ): boolean {
-    return deriveStarChartNodeLockState(nodes, completed)[nodeId] === true;
+    return deriveStarChartNodeLockState(nodes, completed, entryNodeIds)[nodeId] === true;
 }
-
-export const STAR_CHART_NODE_TOPOLOGY: Record<string, StarChartNodeTopology> = {
-    // ── Earth ──────────────────────────────────────────────────────────────────
-    "node:mr/earth/e-prime": {
-        pos: { x: -0.68, y: -0.20 },
-        edges: ["node:mr/earth/mariana", "node:hub/earth/cetus"],
-    },
-    "node:mr/earth/mariana": {
-        pos: { x: -0.50, y: -0.44 },
-        edges: ["node:mr/earth/mantle"],
-    },
-    "node:mr/earth/mantle": {
-        pos: { x: -0.18, y: -0.56 },
-        edges: ["node:mr/earth/gaia"],
-    },
-    "node:mr/earth/gaia": {
-        pos: { x: 0.16, y: -0.52 },
-        edges: ["node:mr/earth/pacific"],
-    },
-    "node:mr/earth/pacific": {
-        pos: { x: 0.44, y: -0.34 },
-        edges: ["node:mr/earth/cambria", "node:junction_earth_mars"],
-    },
-    "node:mr/earth/cambria": {
-        pos: { x: 0.68, y: -0.14 },
-        edges: [],
-    },
-    "node:junction_earth_mars": {
-        pos: { x: 0.62, y: -0.54 },
-        edges: [],
-    },
-    "node:hub/earth/cetus": {
-        pos: { x: -0.48, y: 0.18 },
-        edges: ["node:mr/earth/plains-of-eidolon", "node:mr/earth/everest", "node:mr/earth/sayas-visions"],
-    },
-    "node:mr/earth/plains-of-eidolon": {
-        pos: { x: -0.74, y: 0.34 },
-        edges: ["node:hub/earth/cetus"],
-    },
-    "node:mr/earth/sayas-visions": {
-        pos: { x: -0.46, y: 0.52 },
-        edges: [],
-    },
-    "node:mr/earth/everest": {
-        pos: { x: -0.12, y: 0.24 },
-        edges: ["node:mr/earth/eurasia", "node:mr/earth/tikal", "node:mr/earth/oro"],
-    },
-    "node:mr/earth/tikal": {
-        pos: { x: -0.14, y: 0.62 },
-        edges: [],
-    },
-    "node:mr/earth/oro": {
-        pos: { x: -0.06, y: -0.12 },
-        edges: [],
-    },
-    "node:mr/earth/eurasia": {
-        pos: { x: 0.22, y: 0.26 },
-        edges: ["node:mr/earth/lith", "node:mr/earth/erpo"],
-    },
-    "node:mr/earth/erpo": {
-        pos: { x: 0.28, y: -0.06 },
-        edges: [],
-    },
-    "node:mr/earth/lith": {
-        pos: { x: 0.48, y: 0.44 },
-        edges: ["node:junction_venus_earth", "node:mr/earth/coba"],
-    },
-    "node:mr/earth/coba": {
-        pos: { x: 0.26, y: 0.68 },
-        edges: [],
-    },
-    "node:junction_venus_earth": {
-        pos: { x: 0.68, y: 0.28 },
-        edges: [],
-    },
-    "node:hub/earth/strata-relay": {
-        pos: { x: -0.14, y: -0.78 },
-        edges: [],
-    },
-
-    // ── Venus ──────────────────────────────────────────────────────────────────
-    "node:mr/venus/e-gate": {
-        pos: { x: -0.70, y: -0.12 },
-        edges: ["node:hub/venus/fortuna", "node:mr/venus/kiliken", "node:mr/venus/linea"],
-    },
-    "node:hub/venus/fortuna": {
-        pos: { x: -0.52, y: 0.34 },
-        edges: ["node:mr/venus/orb-vallis"],
-    },
-    "node:mr/venus/orb-vallis": {
-        pos: { x: -0.74, y: 0.54 },
-        edges: ["node:hub/venus/fortuna"],
-    },
-    "node:mr/venus/kiliken": {
-        pos: { x: -0.34, y: -0.38 },
-        edges: ["node:mr/venus/aphrodite", "node:mr/venus/tessera"],
-    },
-    "node:mr/venus/aphrodite": {
-        pos: { x: 0.02, y: -0.52 },
-        edges: ["node:mr/venus/unda"],
-    },
-    "node:mr/venus/unda": {
-        pos: { x: 0.38, y: -0.44 },
-        edges: ["node:mr/venus/fossa"],
-    },
-    "node:mr/venus/fossa": {
-        pos: { x: 0.62, y: -0.16 },
-        edges: ["node:junction_mercury_venus"],
-    },
-    "node:junction_mercury_venus": {
-        pos: { x: 0.74, y: 0.18 },
-        edges: [],
-    },
-    "node:mr/venus/linea": {
-        pos: { x: -0.22, y: 0.26 },
-        edges: ["node:mr/venus/venera", "node:mr/venus/romula"],
-    },
-    "node:mr/venus/venera": {
-        pos: { x: 0.14, y: 0.24 },
-        edges: ["node:mr/venus/cytherean"],
-    },
-    "node:mr/venus/cytherean": {
-        pos: { x: 0.46, y: 0.42 },
-        edges: ["node:mr/venus/malva"],
-    },
-    "node:mr/venus/tessera": {
-        pos: { x: -0.02, y: -0.08 },
-        edges: ["node:mr/venus/v-prime", "node:mr/venus/montes"],
-    },
-    "node:mr/venus/v-prime": {
-        pos: { x: 0.32, y: 0.04 },
-        edges: [],
-    },
-    "node:mr/venus/montes": {
-        pos: { x: 0.24, y: -0.26 },
-        edges: [],
-    },
-    "node:mr/venus/romula": {
-        pos: { x: -0.16, y: 0.62 },
-        edges: [],
-    },
-    "node:mr/venus/malva": {
-        pos: { x: 0.24, y: 0.68 },
-        edges: [],
-    },
-    "node:hub/venus/vesper-relay": {
-        pos: { x: -0.46, y: -0.66 },
-        edges: [],
-    },
-
-    // ── Mercury ────────────────────────────────────────────────────────────────
-    "node:mr/mercury/m-prime": {
-        pos: { x: -0.68, y: 0.10 },
-        edges: ["node:mr/mercury/lares", "node:mr/mercury/apollodorus"],
-    },
-    "node:mr/mercury/lares": {
-        pos: { x: -0.38, y: -0.24 },
-        edges: ["node:mr/mercury/caloris", "node:mr/mercury/odin"],
-    },
-    "node:mr/mercury/caloris": {
-        pos: { x: -0.02, y: -0.38 },
-        edges: ["node:mr/mercury/elion"],
-    },
-    "node:mr/mercury/elion": {
-        pos: { x: 0.34, y: -0.32 },
-        edges: ["node:mr/mercury/suisei", "node:mr/mercury/boethius"],
-    },
-    "node:mr/mercury/suisei": {
-        pos: { x: 0.56, y: -0.02 },
-        edges: ["node:mr/mercury/pantheon"],
-    },
-    "node:mr/mercury/pantheon": {
-        pos: { x: 0.42, y: 0.34 },
-        edges: ["node:mr/mercury/tolstoj"],
-    },
-    "node:mr/mercury/tolstoj": {
-        pos: { x: 0.08, y: 0.54 },
-        edges: [],
-    },
-    "node:mr/mercury/apollodorus": {
-        pos: { x: -0.38, y: 0.46 },
-        edges: [],
-    },
-    "node:mr/mercury/odin": {
-        pos: { x: -0.44, y: -0.60 },
-        edges: [],
-    },
-    "node:mr/mercury/boethius": {
-        pos: { x: 0.20, y: 0.06 },
-        edges: [],
-    },
-    "node:hub/mercury/larunda-relay": {
-        pos: { x: -0.02, y: -0.74 },
-        edges: [],
-    },
-
-    // ── Mars ───────────────────────────────────────────────────────────────────
-    "node:mr/mars/hellas": {
-        pos: { x: -0.70, y: 0.12 },
-        edges: ["node:mr/mars/spear", "node:mr/mars/olympus"],
-    },
-    "node:mr/mars/spear": {
-        pos: { x: -0.46, y: -0.22 },
-        edges: ["node:mr/mars/martialis", "node:mr/mars/tyana-pass"],
-    },
-    "node:mr/mars/martialis": {
-        pos: { x: -0.18, y: -0.42 },
-        edges: ["node:mr/mars/ares"],
-    },
-    "node:mr/mars/ares": {
-        pos: { x: 0.14, y: -0.42 },
-        edges: ["node:mr/mars/tharsis", "node:mr/mars/alator"],
-    },
-    "node:mr/mars/alator": {
-        pos: { x: 0.46, y: -0.56 },
-        edges: ["node:junction_mars_phobos"],
-    },
-    "node:junction_mars_phobos": {
-        pos: { x: 0.72, y: -0.38 },
-        edges: [],
-    },
-    "node:mr/mars/tharsis": {
-        pos: { x: 0.22, y: -0.08 },
-        edges: ["node:mr/mars/ara", "node:mr/mars/syrtis"],
-    },
-    "node:mr/mars/ara": {
-        pos: { x: 0.48, y: 0.12 },
-        edges: ["node:mr/mars/war"],
-    },
-    "node:mr/mars/war": {
-        pos: { x: 0.64, y: 0.42 },
-        edges: ["node:junction_mars_ceres"],
-    },
-    "node:junction_mars_ceres": {
-        pos: { x: 0.34, y: 0.68 },
-        edges: [],
-    },
-    "node:mr/mars/olympus": {
-        pos: { x: -0.44, y: 0.42 },
-        edges: ["node:mr/mars/arval", "node:mr/mars/kadesh"],
-    },
-    "node:mr/mars/arval": {
-        pos: { x: -0.10, y: 0.46 },
-        edges: ["node:mr/mars/augustus"],
-    },
-    "node:mr/mars/augustus": {
-        pos: { x: -0.10, y: 0.12 },
-        edges: ["node:mr/mars/vallis"],
-    },
-    "node:mr/mars/vallis": {
-        pos: { x: 0.20, y: 0.28 },
-        edges: ["node:mr/mars/ultor"],
-    },
-    "node:mr/mars/ultor": {
-        pos: { x: 0.06, y: 0.68 },
-        edges: ["node:mr/mars/wahiba"],
-    },
-    "node:mr/mars/kadesh": {
-        pos: { x: -0.46, y: 0.70 },
-        edges: [],
-    },
-    "node:mr/mars/wahiba": {
-        pos: { x: -0.18, y: 0.76 },
-        edges: [],
-    },
-    "node:mr/mars/syrtis": {
-        pos: { x: 0.56, y: -0.16 },
-        edges: [],
-    },
-    "node:mr/mars/tyana-pass": {
-        pos: { x: -0.58, y: -0.56 },
-        edges: [],
-    },
-    "node:hub/mars/maroos-bazaar": {
-        pos: { x: -0.18, y: -0.74 },
-        edges: [],
-    },
-
-    // ── Deimos ─────────────────────────────────────────────────────────────────
-    "node:mr/deimos/horend": {
-        pos: { x: -0.68, y: -0.10 },
-        edges: ["node:mr/deimos/phlegyas", "node:hub/deimos/necralisk"],
-    },
-    "node:hub/deimos/necralisk": {
-        pos: { x: -0.56, y: 0.34 },
-        edges: ["node:mr/deimos/cambion-drift", "node:mr/deimos/effervo"],
-    },
-    "node:mr/deimos/cambion-drift": {
-        pos: { x: -0.78, y: 0.56 },
-        edges: ["node:hub/deimos/necralisk"],
-    },
-    "node:mr/deimos/phlegyas": {
-        pos: { x: -0.38, y: -0.42 },
-        edges: ["node:mr/deimos/dirus"],
-    },
-    "node:mr/deimos/dirus": {
-        pos: { x: -0.02, y: -0.52 },
-        edges: ["node:mr/deimos/hyf", "node:mr/deimos/terrorem"],
-    },
-    "node:mr/deimos/hyf": {
-        pos: { x: 0.34, y: -0.44 },
-        edges: ["node:mr/deimos/magnacidium"],
-    },
-    "node:mr/deimos/terrorem": {
-        pos: { x: 0.10, y: -0.18 },
-        edges: ["node:mr/deimos/magnacidium"],
-    },
-    "node:mr/deimos/magnacidium": {
-        pos: { x: 0.56, y: -0.14 },
-        edges: ["node:mr/deimos/exequias"],
-    },
-    "node:mr/deimos/exequias": {
-        pos: { x: 0.66, y: 0.22 },
-        edges: ["node:junction_ceres_jupiter"],
-    },
-    "node:junction_ceres_jupiter": {
-        pos: { x: 0.72, y: 0.54 },
-        edges: [],
-    },
-    // Sanctum Anatomica chain
-    "node:mr/deimos/effervo": {
-        pos: { x: -0.24, y: 0.24 },
-        edges: ["node:mr/deimos/cambire", "node:mr/deimos/persto"],
-    },
-    "node:mr/deimos/cambire": {
-        pos: { x: 0.08, y: 0.16 },
-        edges: ["node:mr/deimos/munio", "node:mr/deimos/armatus"],
-    },
-    "node:mr/deimos/persto": {
-        pos: { x: -0.20, y: 0.58 },
-        edges: ["node:mr/deimos/nex"],
-    },
-    "node:mr/deimos/munio": {
-        pos: { x: 0.36, y: 0.28 },
-        edges: ["node:mr/deimos/testudo"],
-    },
-    "node:mr/deimos/nex": {
-        pos: { x: 0.12, y: 0.62 },
-        edges: [],
-    },
-    "node:mr/deimos/armatus": {
-        pos: { x: 0.40, y: 0.60 },
-        edges: [],
-    },
-    "node:mr/deimos/testudo": {
-        pos: { x: 0.38, y: -0.06 },
-        edges: [],
-    },
-
-    // ── Phobos ─────────────────────────────────────────────────────────────────
-    "node:mr/phobos/roche": {
-        pos: { x: -0.68, y: 0.04 },
-        edges: ["node:mr/phobos/skyresh", "node:mr/phobos/memphis"],
-    },
-    "node:mr/phobos/skyresh": {
-        pos: { x: -0.44, y: -0.32 },
-        edges: ["node:mr/phobos/stickney"],
-    },
-    "node:mr/phobos/stickney": {
-        pos: { x: -0.10, y: -0.50 },
-        edges: ["node:mr/phobos/shklovsky"],
-    },
-    "node:mr/phobos/shklovsky": {
-        pos: { x: 0.28, y: -0.46 },
-        edges: ["node:mr/phobos/sharpless"],
-    },
-    "node:mr/phobos/sharpless": {
-        pos: { x: 0.56, y: -0.18 },
-        edges: ["node:mr/phobos/gulliver", "node:mr/phobos/kepler"],
-    },
-    "node:mr/phobos/gulliver": {
-        pos: { x: 0.48, y: 0.22 },
-        edges: ["node:mr/phobos/monolith"],
-    },
-    "node:mr/phobos/monolith": {
-        pos: { x: 0.16, y: 0.48 },
-        edges: ["node:mr/phobos/iliad"],
-    },
-    "node:mr/phobos/iliad": {
-        pos: { x: -0.22, y: 0.58 },
-        edges: ["node:mr/phobos/zeugma"],
-    },
-    "node:mr/phobos/kepler": {
-        pos: { x: 0.14, y: -0.06 },
-        edges: [],
-    },
-    "node:mr/phobos/memphis": {
-        pos: { x: -0.52, y: 0.44 },
-        edges: [],
-    },
-    "node:mr/phobos/zeugma": {
-        pos: { x: -0.48, y: 0.72 },
-        edges: [],
-    },
-
-    // ── Ceres ──────────────────────────────────────────────────────────────────
-    "node:mr/ceres/pallas": {
-        pos: { x: -0.68, y: -0.10 },
-        edges: ["node:mr/ceres/bode", "node:mr/ceres/casta"],
-    },
-    "node:mr/ceres/bode": {
-        pos: { x: -0.40, y: -0.44 },
-        edges: ["node:mr/ceres/lex"],
-    },
-    "node:mr/ceres/lex": {
-        pos: { x: -0.02, y: -0.56 },
-        edges: ["node:mr/ceres/kiste"],
-    },
-    "node:mr/ceres/kiste": {
-        pos: { x: 0.36, y: -0.42 },
-        edges: ["node:mr/ceres/nuovo"],
-    },
-    "node:mr/ceres/nuovo": {
-        pos: { x: 0.62, y: -0.08 },
-        edges: ["node:mr/ceres/ludi"],
-    },
-    "node:mr/ceres/ludi": {
-        pos: { x: 0.50, y: 0.34 },
-        edges: ["node:mr/ceres/exta"],
-    },
-    "node:mr/ceres/exta": {
-        pos: { x: 0.16, y: 0.56 },
-        edges: ["node:mr/ceres/seimeni"],
-    },
-    "node:mr/ceres/casta": {
-        pos: { x: -0.46, y: 0.30 },
-        edges: ["node:mr/ceres/cinxia", "node:mr/ceres/gabii"],
-    },
-    "node:mr/ceres/cinxia": {
-        pos: { x: -0.10, y: 0.24 },
-        edges: ["node:mr/ceres/draco"],
-    },
-    "node:mr/ceres/draco": {
-        pos: { x: 0.20, y: 0.10 },
-        edges: [],
-    },
-    "node:mr/ceres/gabii": {
-        pos: { x: -0.44, y: 0.64 },
-        edges: [],
-    },
-    "node:mr/ceres/seimeni": {
-        pos: { x: -0.14, y: 0.68 },
-        edges: [],
-    },
-
-    // ── Jupiter ────────────────────────────────────────────────────────────────
-    "node:mr/jupiter/metis": {
-        pos: { x: -0.70, y: -0.12 },
-        edges: ["node:mr/jupiter/ananke", "node:mr/jupiter/callisto"],
-    },
-    "node:mr/jupiter/ananke": {
-        pos: { x: -0.46, y: -0.44 },
-        edges: ["node:mr/jupiter/thebe"],
-    },
-    "node:mr/jupiter/thebe": {
-        pos: { x: -0.12, y: -0.56 },
-        edges: ["node:mr/jupiter/carme", "node:mr/jupiter/galilea"],
-    },
-    "node:mr/jupiter/carme": {
-        pos: { x: 0.24, y: -0.48 },
-        edges: ["node:mr/jupiter/amalthea"],
-    },
-    "node:mr/jupiter/amalthea": {
-        pos: { x: 0.54, y: -0.24 },
-        edges: ["node:mr/jupiter/io"],
-    },
-    "node:mr/jupiter/io": {
-        pos: { x: 0.62, y: 0.14 },
-        edges: ["node:mr/jupiter/elara"],
-    },
-    "node:mr/jupiter/elara": {
-        pos: { x: 0.42, y: 0.48 },
-        edges: ["node:mr/jupiter/themisto"],
-    },
-    "node:mr/jupiter/themisto": {
-        pos: { x: 0.08, y: 0.58 },
-        edges: ["node:junction_jupiter_europa", "node:mr/jupiter/the-ropalolyst"],
-    },
-    "node:junction_jupiter_europa": {
-        pos: { x: 0.72, y: 0.46 },
-        edges: [],
-    },
-    "node:mr/jupiter/callisto": {
-        pos: { x: -0.44, y: 0.28 },
-        edges: ["node:mr/jupiter/ganymede", "node:mr/jupiter/sinai"],
-    },
-    "node:mr/jupiter/ganymede": {
-        pos: { x: -0.10, y: 0.18 },
-        edges: ["node:mr/jupiter/cameria"],
-    },
-    "node:mr/jupiter/the-ropalolyst": {
-        pos: { x: 0.20, y: 0.04 },
-        edges: [],
-    },
-    "node:mr/jupiter/galilea": {
-        pos: { x: -0.12, y: -0.18 },
-        edges: [],
-    },
-    "node:mr/jupiter/sinai": {
-        pos: { x: -0.46, y: 0.62 },
-        edges: [],
-    },
-    "node:mr/jupiter/cameria": {
-        pos: { x: -0.18, y: 0.66 },
-        edges: [],
-    },
-
-    // ── Europa ─────────────────────────────────────────────────────────────────
-    "node:mr/europa/morax": {
-        pos: { x: -0.70, y: -0.08 },
-        edges: ["node:mr/europa/baal", "node:mr/europa/paimon"],
-    },
-    "node:mr/europa/baal": {
-        pos: { x: -0.46, y: -0.42 },
-        edges: ["node:mr/europa/valefor"],
-    },
-    "node:mr/europa/valefor": {
-        pos: { x: -0.12, y: -0.56 },
-        edges: ["node:mr/europa/abaddon"],
-    },
-    "node:mr/europa/abaddon": {
-        pos: { x: 0.24, y: -0.48 },
-        edges: ["node:mr/europa/armaros"],
-    },
-    "node:mr/europa/armaros": {
-        pos: { x: 0.54, y: -0.22 },
-        edges: ["node:mr/europa/kokabiel"],
-    },
-    "node:mr/europa/kokabiel": {
-        pos: { x: 0.62, y: 0.16 },
-        edges: ["node:mr/europa/valac"],
-    },
-    "node:mr/europa/valac": {
-        pos: { x: 0.40, y: 0.48 },
-        edges: ["node:mr/europa/naamah"],
-    },
-    "node:mr/europa/naamah": {
-        pos: { x: 0.06, y: 0.56 },
-        edges: ["node:junction_europa_saturn"],
-    },
-    "node:junction_europa_saturn": {
-        pos: { x: 0.72, y: 0.48 },
-        edges: [],
-    },
-    "node:mr/europa/paimon": {
-        pos: { x: -0.44, y: 0.30 },
-        edges: ["node:mr/europa/ose", "node:mr/europa/larzac"],
-    },
-    "node:mr/europa/ose": {
-        pos: { x: -0.12, y: 0.18 },
-        edges: ["node:mr/europa/sorath"],
-    },
-    "node:mr/europa/sorath": {
-        pos: { x: 0.20, y: 0.04 },
-        edges: ["node:mr/europa/orias"],
-    },
-    "node:mr/europa/orias": {
-        pos: { x: 0.16, y: -0.20 },
-        edges: [],
-    },
-    "node:mr/europa/larzac": {
-        pos: { x: -0.48, y: 0.62 },
-        edges: [],
-    },
-    "node:mr/europa/cholistan": {
-        pos: { x: -0.22, y: 0.68 },
-        edges: [],
-    },
-    "node:hub/europa/leonov-relay": {
-        pos: { x: -0.16, y: -0.24 },
-        edges: [],
-    },
-
-    // ── Saturn ─────────────────────────────────────────────────────────────────
-    "node:mr/saturn/cassini": {
-        pos: { x: -0.70, y: -0.10 },
-        edges: ["node:mr/saturn/enceladus", "node:mr/saturn/anthe"],
-    },
-    "node:mr/saturn/enceladus": {
-        pos: { x: -0.48, y: -0.42 },
-        edges: ["node:mr/saturn/titan"],
-    },
-    "node:mr/saturn/titan": {
-        pos: { x: -0.14, y: -0.56 },
-        edges: ["node:mr/saturn/helene", "node:mr/saturn/pandora"],
-    },
-    "node:mr/saturn/helene": {
-        pos: { x: 0.22, y: -0.48 },
-        edges: ["node:mr/saturn/keeler"],
-    },
-    "node:mr/saturn/keeler": {
-        pos: { x: 0.52, y: -0.26 },
-        edges: ["node:mr/saturn/telesto"],
-    },
-    "node:mr/saturn/telesto": {
-        pos: { x: 0.62, y: 0.10 },
-        edges: ["node:mr/saturn/dione"],
-    },
-    "node:mr/saturn/dione": {
-        pos: { x: 0.44, y: 0.44 },
-        edges: ["node:mr/saturn/numa"],
-    },
-    "node:mr/saturn/numa": {
-        pos: { x: 0.12, y: 0.58 },
-        edges: ["node:mr/saturn/tethys"],
-    },
-    "node:mr/saturn/tethys": {
-        pos: { x: -0.24, y: 0.56 },
-        edges: ["node:junction_saturn_uranus"],
-    },
-    "node:junction_saturn_uranus": {
-        pos: { x: 0.72, y: 0.48 },
-        edges: [],
-    },
-    "node:mr/saturn/anthe": {
-        pos: { x: -0.44, y: 0.28 },
-        edges: ["node:mr/saturn/rhea", "node:mr/saturn/caracol"],
-    },
-    "node:mr/saturn/rhea": {
-        pos: { x: -0.06, y: 0.22 },
-        edges: ["node:mr/saturn/piscinas"],
-    },
-    "node:mr/saturn/pandora": {
-        pos: { x: 0.04, y: -0.16 },
-        edges: [],
-    },
-    "node:mr/saturn/caracol": {
-        pos: { x: -0.54, y: 0.62 },
-        edges: [],
-    },
-    "node:mr/saturn/piscinas": {
-        pos: { x: 0.26, y: 0.16 },
-        edges: [],
-    },
-    "node:hub/saturn/kronia-relay": {
-        pos: { x: -0.24, y: -0.18 },
-        edges: [],
-    },
-
-    // ── Uranus ─────────────────────────────────────────────────────────────────
-    "node:mr/uranus/sycorax": {
-        pos: { x: -0.70, y: -0.12 },
-        edges: ["node:mr/uranus/puck", "node:mr/uranus/brutus"],
-    },
-    "node:mr/uranus/puck": {
-        pos: { x: -0.48, y: -0.44 },
-        edges: ["node:mr/uranus/umbriel"],
-    },
-    "node:mr/uranus/umbriel": {
-        pos: { x: -0.14, y: -0.58 },
-        edges: ["node:mr/uranus/ariel", "node:mr/uranus/caelus"],
-    },
-    "node:mr/uranus/ariel": {
-        pos: { x: 0.22, y: -0.50 },
-        edges: ["node:mr/uranus/caliban"],
-    },
-    "node:mr/uranus/caliban": {
-        pos: { x: 0.52, y: -0.26 },
-        edges: ["node:mr/uranus/cressida"],
-    },
-    "node:mr/uranus/cressida": {
-        pos: { x: 0.62, y: 0.12 },
-        edges: ["node:mr/uranus/rosalind"],
-    },
-    "node:mr/uranus/rosalind": {
-        pos: { x: 0.44, y: 0.46 },
-        edges: ["node:mr/uranus/stephano"],
-    },
-    "node:mr/uranus/stephano": {
-        pos: { x: 0.10, y: 0.58 },
-        edges: ["node:mr/uranus/ophelia"],
-    },
-    "node:mr/uranus/ophelia": {
-        pos: { x: -0.24, y: 0.52 },
-        edges: ["node:mr/uranus/titania", "node:mr/uranus/assur"],
-    },
-    "node:mr/uranus/titania": {
-        pos: { x: 0.24, y: 0.22 },
-        edges: ["node:junction_uranus_neptune"],
-    },
-    "node:junction_uranus_neptune": {
-        pos: { x: 0.72, y: 0.48 },
-        edges: [],
-    },
-    "node:mr/uranus/brutus": {
-        pos: { x: -0.50, y: 0.26 },
-        edges: ["node:mr/uranus/trinculo", "node:mr/uranus/ur"],
-    },
-    "node:mr/uranus/trinculo": {
-        pos: { x: -0.12, y: 0.16 },
-        edges: [],
-    },
-    "node:mr/uranus/caelus": {
-        pos: { x: -0.02, y: -0.18 },
-        edges: [],
-    },
-    "node:mr/uranus/assur": {
-        pos: { x: -0.34, y: 0.72 },
-        edges: [],
-    },
-    "node:mr/uranus/ur": {
-        pos: { x: -0.60, y: 0.58 },
-        edges: [],
-    },
-
-    // ── Neptune ────────────────────────────────────────────────────────────────
-    "node:mr/neptune/galatea": {
-        pos: { x: -0.70, y: -0.12 },
-        edges: ["node:mr/neptune/laomedeia", "node:mr/neptune/the-index-endurance"],
-    },
-    "node:mr/neptune/laomedeia": {
-        pos: { x: -0.48, y: -0.44 },
-        edges: ["node:mr/neptune/neso"],
-    },
-    "node:mr/neptune/neso": {
-        pos: { x: -0.14, y: -0.58 },
-        edges: ["node:mr/neptune/despina", "node:mr/neptune/salacia"],
-    },
-    "node:mr/neptune/despina": {
-        pos: { x: 0.22, y: -0.50 },
-        edges: ["node:mr/neptune/proteus"],
-    },
-    "node:mr/neptune/proteus": {
-        pos: { x: 0.52, y: -0.26 },
-        edges: ["node:mr/neptune/larissa"],
-    },
-    "node:mr/neptune/larissa": {
-        pos: { x: 0.62, y: 0.10 },
-        edges: ["node:mr/neptune/nereid"],
-    },
-    "node:mr/neptune/nereid": {
-        pos: { x: 0.44, y: 0.44 },
-        edges: ["node:mr/neptune/sao"],
-    },
-    "node:mr/neptune/sao": {
-        pos: { x: 0.12, y: 0.58 },
-        edges: ["node:mr/neptune/triton"],
-    },
-    "node:mr/neptune/triton": {
-        pos: { x: -0.24, y: 0.54 },
-        edges: ["node:mr/neptune/psamathe", "node:mr/neptune/kelashin"],
-    },
-    "node:mr/neptune/psamathe": {
-        pos: { x: 0.22, y: 0.20 },
-        edges: ["node:junction_neptune_pluto"],
-    },
-    "node:junction_neptune_pluto": {
-        pos: { x: 0.72, y: 0.48 },
-        edges: [],
-    },
-    "node:mr/neptune/the-index-endurance": {
-        pos: { x: -0.46, y: 0.28 },
-        edges: ["node:mr/neptune/yursa"],
-    },
-    "node:mr/neptune/salacia": {
-        pos: { x: -0.02, y: -0.16 },
-        edges: [],
-    },
-    "node:mr/neptune/kelashin": {
-        pos: { x: -0.34, y: 0.74 },
-        edges: [],
-    },
-    "node:mr/neptune/yursa": {
-        pos: { x: -0.60, y: 0.58 },
-        edges: [],
-    },
-
-    // ── Pluto ──────────────────────────────────────────────────────────────────
-    "node:mr/pluto/hydra": {
-        pos: { x: -0.70, y: -0.10 },
-        edges: ["node:mr/pluto/minthe", "node:mr/pluto/hieracon"],
-    },
-    "node:mr/pluto/minthe": {
-        pos: { x: -0.48, y: -0.42 },
-        edges: ["node:mr/pluto/acheron"],
-    },
-    "node:mr/pluto/acheron": {
-        pos: { x: -0.14, y: -0.56 },
-        edges: ["node:mr/pluto/narcissus"],
-    },
-    "node:mr/pluto/narcissus": {
-        pos: { x: 0.22, y: -0.48 },
-        edges: ["node:mr/pluto/oceanum"],
-    },
-    "node:mr/pluto/oceanum": {
-        pos: { x: 0.52, y: -0.24 },
-        edges: ["node:mr/pluto/regna"],
-    },
-    "node:mr/pluto/regna": {
-        pos: { x: 0.62, y: 0.14 },
-        edges: ["node:mr/pluto/outer-terminus"],
-    },
-    "node:mr/pluto/outer-terminus": {
-        pos: { x: 0.42, y: 0.48 },
-        edges: ["node:mr/pluto/palus"],
-    },
-    "node:mr/pluto/palus": {
-        pos: { x: 0.08, y: 0.58 },
-        edges: ["node:mr/pluto/cerberus"],
-    },
-    "node:mr/pluto/cerberus": {
-        pos: { x: -0.24, y: 0.52 },
-        edges: ["node:mr/pluto/hades", "node:mr/pluto/sechura"],
-    },
-    "node:mr/pluto/hades": {
-        pos: { x: 0.20, y: 0.16 },
-        edges: ["node:junction_pluto_sedna"],
-    },
-    "node:junction_pluto_sedna": {
-        pos: { x: 0.72, y: 0.48 },
-        edges: [],
-    },
-    "node:mr/pluto/hieracon": {
-        pos: { x: -0.44, y: 0.24 },
-        edges: [],
-    },
-    "node:mr/pluto/sechura": {
-        pos: { x: -0.46, y: 0.64 },
-        edges: [],
-    },
-    "node:hub/pluto/orcus-relay": {
-        pos: { x: -0.12, y: -0.16 },
-        edges: [],
-    },
-
-    // ── Eris ───────────────────────────────────────────────────────────────────
-    "node:mr/eris/saxis": {
-        pos: { x: -0.70, y: -0.10 },
-        edges: ["node:mr/eris/isos", "node:mr/eris/sporid"],
-    },
-    "node:mr/eris/isos": {
-        pos: { x: -0.44, y: -0.44 },
-        edges: ["node:mr/eris/solium"],
-    },
-    "node:mr/eris/solium": {
-        pos: { x: -0.06, y: -0.56 },
-        edges: ["node:mr/eris/brugia"],
-    },
-    "node:mr/eris/brugia": {
-        pos: { x: 0.32, y: -0.44 },
-        edges: ["node:mr/eris/nimus"],
-    },
-    "node:mr/eris/nimus": {
-        pos: { x: 0.58, y: -0.12 },
-        edges: ["node:mr/eris/kala-azar"],
-    },
-    "node:mr/eris/kala-azar": {
-        pos: { x: 0.52, y: 0.28 },
-        edges: ["node:mr/eris/oestrus"],
-    },
-    "node:mr/eris/oestrus": {
-        pos: { x: 0.20, y: 0.54 },
-        edges: ["node:mr/eris/xini"],
-    },
-    "node:mr/eris/xini": {
-        pos: { x: -0.18, y: 0.54 },
-        edges: ["node:junction_sedna_eris", "node:mr/eris/akkad"],
-    },
-    "node:junction_sedna_eris": {
-        pos: { x: 0.72, y: 0.48 },
-        edges: [],
-    },
-    "node:mr/eris/sporid": {
-        pos: { x: -0.44, y: 0.28 },
-        edges: ["node:mr/eris/zabala"],
-    },
-    "node:mr/eris/akkad": {
-        pos: { x: -0.34, y: 0.74 },
-        edges: [],
-    },
-    "node:mr/eris/zabala": {
-        pos: { x: -0.58, y: 0.58 },
-        edges: [],
-    },
-    "node:hub/eris/kuiper-relay": {
-        pos: { x: -0.08, y: -0.14 },
-        edges: [],
-    },
-
-    // ── Sedna ──────────────────────────────────────────────────────────────────
-    "node:mr/sedna/naga": {
-        pos: { x: -0.70, y: -0.10 },
-        edges: ["node:mr/sedna/berehynia", "node:mr/sedna/amarna"],
-    },
-    "node:mr/sedna/berehynia": {
-        pos: { x: -0.48, y: -0.42 },
-        edges: ["node:mr/sedna/adaro"],
-    },
-    "node:mr/sedna/adaro": {
-        pos: { x: -0.14, y: -0.58 },
-        edges: ["node:mr/sedna/charybdis"],
-    },
-    "node:mr/sedna/charybdis": {
-        pos: { x: 0.22, y: -0.50 },
-        edges: ["node:mr/sedna/marid"],
-    },
-    "node:mr/sedna/marid": {
-        pos: { x: 0.54, y: -0.26 },
-        edges: ["node:mr/sedna/kelpie"],
-    },
-    "node:mr/sedna/kelpie": {
-        pos: { x: 0.64, y: 0.12 },
-        edges: ["node:mr/sedna/kappa"],
-    },
-    "node:mr/sedna/kappa": {
-        pos: { x: 0.46, y: 0.46 },
-        edges: ["node:mr/sedna/hydron"],
-    },
-    "node:mr/sedna/hydron": {
-        pos: { x: 0.12, y: 0.60 },
-        edges: ["node:mr/sedna/selkie"],
-    },
-    "node:mr/sedna/selkie": {
-        pos: { x: -0.24, y: 0.54 },
-        edges: ["node:mr/sedna/nakki", "node:mr/sedna/sangeru"],
-    },
-    "node:mr/sedna/nakki": {
-        pos: { x: -0.14, y: 0.14 },
-        edges: ["node:mr/sedna/yam"],
-    },
-    "node:mr/sedna/yam": {
-        pos: { x: 0.14, y: -0.08 },
-        edges: ["node:mr/sedna/vodyanoi"],
-    },
-    "node:mr/sedna/vodyanoi": {
-        pos: { x: 0.24, y: 0.20 },
-        edges: ["node:mr/sedna/merrow"],
-    },
-    "node:mr/sedna/merrow": {
-        pos: { x: -0.16, y: -0.20 },
-        edges: [],
-    },
-    "node:mr/sedna/amarna": {
-        pos: { x: -0.54, y: 0.28 },
-        edges: [],
-    },
-    "node:mr/sedna/sangeru": {
-        pos: { x: -0.44, y: 0.70 },
-        edges: [],
-    },
-
-    // ── Lua ────────────────────────────────────────────────────────────────────
-    "node:mr/lua/copernicus": {
-        pos: { x: -0.68, y: 0.04 },
-        edges: ["node:mr/lua/tycho"],
-    },
-    "node:mr/lua/tycho": {
-        pos: { x: -0.44, y: -0.34 },
-        edges: ["node:mr/lua/stofler"],
-    },
-    "node:mr/lua/stofler": {
-        pos: { x: -0.06, y: -0.52 },
-        edges: ["node:mr/lua/grimaldi"],
-    },
-    "node:mr/lua/grimaldi": {
-        pos: { x: 0.34, y: -0.38 },
-        edges: ["node:mr/lua/zeipel"],
-    },
-    "node:mr/lua/zeipel": {
-        pos: { x: 0.56, y: -0.02 },
-        edges: ["node:mr/lua/pavlov"],
-    },
-    "node:mr/lua/pavlov": {
-        pos: { x: 0.42, y: 0.38 },
-        edges: ["node:mr/lua/apollo"],
-    },
-    "node:mr/lua/apollo": {
-        pos: { x: 0.04, y: 0.52 },
-        edges: ["node:mr/lua/yuvarium"],
-    },
-    "node:mr/lua/yuvarium": {
-        pos: { x: -0.36, y: 0.42 },
-        edges: ["node:mr/lua/circulus"],
-    },
-    "node:mr/lua/circulus": {
-        pos: { x: -0.12, y: 0.04 },
-        edges: [],
-    },
-
-    // ── Kuva Fortress ──────────────────────────────────────────────────────────
-    "node:mr/kuva-fortress/koro": {
-        pos: { x: -0.66, y: -0.06 },
-        edges: ["node:mr/kuva-fortress/nabuk"],
-    },
-    "node:mr/kuva-fortress/nabuk": {
-        pos: { x: -0.38, y: -0.42 },
-        edges: ["node:mr/kuva-fortress/rotuma"],
-    },
-    "node:mr/kuva-fortress/rotuma": {
-        pos: { x: 0.08, y: -0.50 },
-        edges: ["node:mr/kuva-fortress/garus"],
-    },
-    "node:mr/kuva-fortress/garus": {
-        pos: { x: 0.48, y: -0.24 },
-        edges: ["node:mr/kuva-fortress/pago"],
-    },
-    "node:mr/kuva-fortress/pago": {
-        pos: { x: 0.48, y: 0.22 },
-        edges: ["node:mr/kuva-fortress/taveuni"],
-    },
-    "node:mr/kuva-fortress/taveuni": {
-        pos: { x: 0.08, y: 0.50 },
-        edges: ["node:mr/kuva-fortress/tamu"],
-    },
-    "node:mr/kuva-fortress/tamu": {
-        pos: { x: -0.38, y: 0.40 },
-        edges: [],
-    },
-
-    // ── Void (4 iconic branches) ───────────────────────────────────────────────
-    // Upper-left (Phobos branch)
-    "node:mr/void/teshub": {
-        pos: { x: -0.68, y: -0.26 },
-        edges: ["node:mr/void/hepit"],
-    },
-    "node:mr/void/hepit": {
-        pos: { x: -0.44, y: -0.46 },
-        edges: ["node:mr/void/taranis"],
-    },
-    "node:mr/void/taranis": {
-        pos: { x: -0.18, y: -0.58 },
-        edges: [],
-    },
-    // Upper-right (Europa branch)
-    "node:mr/void/tiwaz": {
-        pos: { x: 0.16, y: -0.56 },
-        edges: ["node:mr/void/stribog"],
-    },
-    "node:mr/void/stribog": {
-        pos: { x: 0.44, y: -0.42 },
-        edges: ["node:mr/void/ani"],
-    },
-    "node:mr/void/ani": {
-        pos: { x: 0.62, y: -0.18 },
-        edges: ["node:mr/void/belenus"],
-    },
-    "node:mr/void/belenus": {
-        pos: { x: 0.34, y: -0.14 },
-        edges: [],
-    },
-    // Lower-left (Neptune branch)
-    "node:mr/void/ukko": {
-        pos: { x: -0.56, y: 0.28 },
-        edges: ["node:mr/void/oxomoco"],
-    },
-    "node:mr/void/oxomoco": {
-        pos: { x: -0.30, y: 0.52 },
-        edges: [],
-    },
-    // Lower-right (Sedna branch)
-    "node:mr/void/aten": {
-        pos: { x: 0.16, y: 0.22 },
-        edges: ["node:mr/void/marduk"],
-    },
-    "node:mr/void/marduk": {
-        pos: { x: 0.48, y: 0.22 },
-        edges: ["node:mr/void/mithra"],
-    },
-    "node:mr/void/mithra": {
-        pos: { x: 0.56, y: 0.52 },
-        edges: ["node:mr/void/mot"],
-    },
-    "node:mr/void/mot": {
-        pos: { x: 0.20, y: 0.60 },
-        edges: [],
-    },
-
-    // ── Zariman ────────────────────────────────────────────────────────────────
-    "node:hub/zariman/chrysalith": {
-        pos: { x: -0.68, y: 0.04 },
-        edges: ["node:mr/zariman/halako-perimeter"],
-    },
-    "node:mr/zariman/halako-perimeter": {
-        pos: { x: -0.30, y: 0.04 },
-        edges: ["node:mr/zariman/everview-arc", "node:mr/zariman/the-greenway"],
-    },
-    "node:mr/zariman/everview-arc": {
-        pos: { x: 0.10, y: -0.34 },
-        edges: ["node:mr/zariman/tuvul-commons"],
-    },
-    "node:mr/zariman/the-greenway": {
-        pos: { x: 0.10, y: 0.38 },
-        edges: ["node:mr/zariman/oro-works"],
-    },
-    "node:mr/zariman/tuvul-commons": {
-        pos: { x: 0.54, y: -0.26 },
-        edges: [],
-    },
-    "node:mr/zariman/oro-works": {
-        pos: { x: 0.54, y: 0.30 },
-        edges: [],
-    },
-    "node:hub/zariman/yuvan-peak": {
-        pos: { x: -0.58, y: -0.44 },
-        edges: [],
-    },
-
-    // ── Proxima Regions ────────────────────────────────────────────────────────
-    // Earth Proxima
-    "node:mr/earth/sover-strait": {
-        pos: { x: -0.68, y: 0.0 },
-        edges: ["node:mr/earth/korms-belt"],
-    },
-    "node:mr/earth/korms-belt": {
-        pos: { x: -0.34, y: -0.24 },
-        edges: ["node:mr/earth/bendar-cluster"],
-    },
-    "node:mr/earth/bendar-cluster": {
-        pos: { x: 0.04, y: 0.18 },
-        edges: ["node:mr/earth/ogal-cluster"],
-    },
-    "node:mr/earth/ogal-cluster": {
-        pos: { x: 0.38, y: -0.18 },
-        edges: ["node:mr/earth/iota-temple"],
-    },
-    "node:mr/earth/iota-temple": {
-        pos: { x: 0.70, y: 0.08 },
-        edges: [],
-    },
-
-    // Venus Proxima
-    "node:mr/venus/bifrost-echo": {
-        pos: { x: -0.70, y: 0.04 },
-        edges: ["node:mr/venus/vesper-strait"],
-    },
-    "node:mr/venus/vesper-strait": {
-        pos: { x: -0.42, y: -0.28 },
-        edges: ["node:mr/venus/falling-glory"],
-    },
-    "node:mr/venus/falling-glory": {
-        pos: { x: -0.10, y: 0.22 },
-        edges: ["node:mr/venus/luckless-expanse"],
-    },
-    "node:mr/venus/luckless-expanse": {
-        pos: { x: 0.22, y: -0.24 },
-        edges: ["node:mr/venus/orvin-haarc"],
-    },
-    "node:mr/venus/orvin-haarc": {
-        pos: { x: 0.48, y: 0.20 },
-        edges: ["node:mr/venus/beacon-shield-ring"],
-    },
-    "node:mr/venus/beacon-shield-ring": {
-        pos: { x: 0.72, y: -0.04 },
-        edges: [],
-    },
-
-    // Saturn Proxima
-    "node:mr/saturn/lupal-pass": {
-        pos: { x: -0.68, y: 0.04 },
-        edges: ["node:mr/saturn/mordo-cluster"],
-    },
-    "node:mr/saturn/mordo-cluster": {
-        pos: { x: -0.34, y: -0.26 },
-        edges: ["node:mr/saturn/kasios-rest"],
-    },
-    "node:mr/saturn/kasios-rest": {
-        pos: { x: 0.02, y: 0.20 },
-        edges: ["node:mr/saturn/nodo-gap"],
-    },
-    "node:mr/saturn/nodo-gap": {
-        pos: { x: 0.36, y: -0.22 },
-        edges: ["node:mr/saturn/vand-cluster"],
-    },
-    "node:mr/saturn/vand-cluster": {
-        pos: { x: 0.70, y: 0.08 },
-        edges: [],
-    },
-
-    // Neptune Proxima
-    "node:mr/neptune/nu-gua-mines": {
-        pos: { x: -0.70, y: 0.04 },
-        edges: ["node:mr/neptune/sovereign-grasp"],
-    },
-    "node:mr/neptune/sovereign-grasp": {
-        pos: { x: -0.42, y: -0.28 },
-        edges: ["node:mr/neptune/arva-vector"],
-    },
-    "node:mr/neptune/arva-vector": {
-        pos: { x: -0.10, y: 0.22 },
-        edges: ["node:mr/neptune/brom-cluster"],
-    },
-    "node:mr/neptune/brom-cluster": {
-        pos: { x: 0.22, y: -0.24 },
-        edges: ["node:mr/neptune/enkidu-ice-drifts"],
-    },
-    "node:mr/neptune/enkidu-ice-drifts": {
-        pos: { x: 0.48, y: 0.20 },
-        edges: ["node:mr/neptune/mammons-prospect"],
-    },
-    "node:mr/neptune/mammons-prospect": {
-        pos: { x: 0.72, y: -0.04 },
-        edges: [],
-    },
-
-    // Pluto Proxima
-    "node:mr/pluto/seven-sirens": {
-        pos: { x: -0.70, y: 0.04 },
-        edges: ["node:mr/pluto/obol-crossing"],
-    },
-    "node:mr/pluto/obol-crossing": {
-        pos: { x: -0.42, y: -0.28 },
-        edges: ["node:mr/pluto/profit-margin"],
-    },
-    "node:mr/pluto/profit-margin": {
-        pos: { x: -0.10, y: 0.22 },
-        edges: ["node:mr/pluto/peregrine-axis"],
-    },
-    "node:mr/pluto/peregrine-axis": {
-        pos: { x: 0.22, y: -0.24 },
-        edges: ["node:mr/pluto/fentons-field"],
-    },
-    "node:mr/pluto/fentons-field": {
-        pos: { x: 0.48, y: 0.20 },
-        edges: ["node:mr/pluto/khufu-envoy"],
-    },
-    "node:mr/pluto/khufu-envoy": {
-        pos: { x: 0.72, y: -0.04 },
-        edges: [],
-    },
-
-    // Veil Proxima
-    "node:mr/veil/rya": {
-        pos: { x: -0.74, y: 0.0 },
-        edges: ["node:mr/veil/flexa"],
-    },
-    "node:mr/veil/flexa": {
-        pos: { x: -0.52, y: -0.32 },
-        edges: ["node:mr/veil/nsu-grid"],
-    },
-    "node:mr/veil/nsu-grid": {
-        pos: { x: -0.26, y: 0.24 },
-        edges: ["node:mr/veil/h-2-cloud", "node:mr/veil/calabash"],
-    },
-    "node:mr/veil/h-2-cloud": {
-        pos: { x: -0.02, y: -0.30 },
-        edges: ["node:mr/veil/r-9-cloud"],
-    },
-    "node:mr/veil/calabash": {
-        pos: { x: 0.06, y: 0.46 },
-        edges: ["node:mr/veil/numina"],
-    },
-    "node:mr/veil/r-9-cloud": {
-        pos: { x: 0.26, y: -0.14 },
-        edges: ["node:mr/veil/gian-point", "node:mr/veil/lu-yan"],
-    },
-    "node:mr/veil/numina": {
-        pos: { x: 0.34, y: 0.36 },
-        edges: ["node:mr/veil/erato"],
-    },
-    "node:mr/veil/gian-point": {
-        pos: { x: 0.52, y: -0.44 },
-        edges: ["node:mr/veil/ruse-war-field"],
-    },
-    "node:mr/veil/lu-yan": {
-        pos: { x: 0.54, y: 0.02 },
-        edges: ["node:mr/veil/arc-silver"],
-    },
-    "node:mr/veil/erato": {
-        pos: { x: 0.62, y: 0.36 },
-        edges: [],
-    },
-    "node:mr/veil/ruse-war-field": {
-        pos: { x: 0.74, y: -0.18 },
-        edges: [],
-    },
-    "node:mr/veil/arc-silver": {
-        pos: { x: 0.76, y: 0.14 },
-        edges: [],
-    },
-
-    // Uranus Proxima
-    "node:mr/uranus-proxima/the-kuva-wytch": {
-        pos: { x: -0.58, y: -0.10 },
-        edges: ["node:mr/uranus-proxima/scorias-angel"],
-    },
-    "node:mr/uranus-proxima/scorias-angel": {
-        pos: { x: 0.02, y: 0.18 },
-        edges: ["node:hub/uranus-proxima/pontis-tower"],
-    },
-    "node:hub/uranus-proxima/pontis-tower": {
-        pos: { x: 0.58, y: -0.12 },
-        edges: [],
-    },
-};

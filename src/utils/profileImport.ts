@@ -207,12 +207,15 @@ const SYSTEM_NAME_TO_PLANET_ID: Record<string, string> = {
 
 const NODE_ID_BY_SYSTEM_AND_NAME = new Map<string, string>();
 for (const node of STAR_CHART_NODES) {
-    if (node.id.includes("-(caches)") || node.id.includes("-(extra)") || /\(mission rewards\)$/i.test(node.name)) {
-        continue;
-    }
+    // Extra and mission-reward rows are never display-name import targets.
+    // Cache-only DE missions are valid canonical nodes and must remain
+    // resolvable when no non-cache twin exists (Cervantes, Terminus, etc.).
+    if (node.id.includes("-(extra)") || /\(mission rewards\)$/i.test(node.name)) continue;
     const baseName = normalizeChartLookupToken(node.name.replace(/\s*\([^)]+\)\s*$/, ""));
     const key = `${node.planetId}::${baseName}`;
-    if (!NODE_ID_BY_SYSTEM_AND_NAME.has(key) || node.nodeType === "mission" || node.nodeType === "boss") {
+    const existing = NODE_ID_BY_SYSTEM_AND_NAME.get(key);
+    const existingIsCache = existing?.includes("-(caches)") === true;
+    if (!existing || (existingIsCache && !node.id.includes("-(caches)"))) {
         NODE_ID_BY_SYSTEM_AND_NAME.set(key, node.id);
     }
 }
@@ -302,14 +305,33 @@ const CURATED_MISSION_TAG_ALIASES: Record<string, string> = {
     CrewBattleNode553: "node:mr/veil/flexa",
     CrewBattleNode554: "node:mr/veil/h-2-cloud",
     CrewBattleNode555: "node:mr/veil/r-9-cloud",
-    // Hubs
+    // Existing profile hub tags.
     CetusHub4: "node:hub/earth/cetus",
     ZarimanHub: "node:hub/zariman/chrysalith",
     SolarisUnitedHub1: "node:hub/venus/fortuna",
     DeimosHub: "node:hub/deimos/necralisk",
-    EntratiLabHub: "node:hub/hollvania/sanctum-anatomica",
-    "1999Hub": "node:hub/hollvania/sanctum-anatomica",
-    NokkoColony: "node:hub/hollvania/sanctum-anatomica",
+    // Verified DE ExportRegions mission tags and canonical hub identities.
+    EventNode763: "node:mr/neptune/the-index-endurance",
+    SolNode701: "node:mr/eris/jordas-golem",
+    SolNode705: "node:mr/eris/mutalist-alad-v",
+    SolNode723: "node:mr/uranus/brutus",
+    SolNode234: "node:hub/zariman/dormizone",
+    SolNode239: "node:mr/venus/vesper-relay",
+    NokkoColony: "node:mr/venus/deepmines",
+    EntratiLabHub: "node:hub/deimos/sanctum-anatomica",
+    "1999Hub": "node:hub/hollvania/central-mall",
+    EarthHUB: "node:hub/earth/strata-relay",
+    IronwakeHUB3: "node:hub/earth/iron-wake",
+    MercuryHUB: "node:hub/mercury/larunda-relay",
+    TradeHUB1: "node:hub/mars/maroos-bazaar",
+    SaturnHUB: "node:hub/saturn/kronia-relay",
+    PlutoHUB: "node:hub/pluto/orcus-relay",
+    JadeShadows2HUB: "node:hub/uranus-proxima/pontis-tower",
+    CrewBattleNode556: "node:mr/earth/free-flight",
+    CrewBattleNode560: "node:mr/uranus-proxima/the-kuva-wytch",
+    CrewBattleNode561: "node:mr/uranus-proxima/scorias-angel",
+    SolNode801: "node:mr/sanctuary/sanctuary-onslaught",
+    SolNode802: "node:mr/sanctuary/elite-sanctuary-onslaught",
 };
 
 const SOL_NODE_TO_NODE_ID: Record<string, string> = (() => {

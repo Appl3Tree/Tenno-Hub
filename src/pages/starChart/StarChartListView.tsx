@@ -8,6 +8,7 @@ import type { StarChartNode } from "../../domain/models/starChart";
 import { getUnlockedStarChartDestinationIds } from "../../domain/logic/starChartUnlocks";
 import { deriveCompletedMap } from "../../domain/logic/syndicatePrereqs";
 import { deriveStarChartNodeLockState } from "../../domain/catalog/starChart/starChartTopology";
+import { PLANET_ENTRY_NODE_IDS } from "../../domain/catalog/starChart/exportRegions";
 import { useTrackerStore } from "../../store/store";
 import {
     EMPTY_NODE_COMPLETED,
@@ -15,8 +16,7 @@ import {
     isInMainMap,
     isInTauMap,
     displayNameFromBase,
-    isStarChartDisplayNode,
-    collapseIndexEnduranceNodes,
+    groupPlanetNodesForDisplay,
 } from "./starChartMapData";
 import { canAccessDuviriStarChart, canAccessTauStarChart } from "./starChartAccess";
 import { useFarmingPlannerPreferences } from "../../lib/farmingPlannerPreferences";
@@ -101,41 +101,29 @@ function StarChartListView({ steelPathMode, mapMode = "normal" }: SCListProps) {
                 : [];
         }
         const canViewHollvania = !spoilerProtection || Boolean(completedPrereqs[PR.THE_HEX]);
+        const canViewDarkRefractory = !spoilerProtection || Boolean(completedPrereqs[PR.THE_OLD_PEACE]);
         return all
-            .filter((planet) => isInMainMap(planet) || (canViewHollvania && planet.id === "region:hollvania"))
+            .filter((planet) => isInMainMap(planet)
+                || (canViewHollvania && planet.id === "region:hollvania")
+                || (canViewDarkRefractory && planet.id === "region:dark_refractory_deimos"))
             .sort((a, b) => a.name.localeCompare(b.name));
     }, [mapMode, canViewDuviri, canViewTau, spoilerProtection, completedPrereqs]);
 
-    // Nodes grouped by planet — deduplicate variant nodes (Caches/Extra suffixes)
+    // Group variants once so Caches/Extra/Mission Rewards are tabs on one
+    // logical node rather than duplicate rows. Cache-only DE nodes retain the
+    // cache ID as their representative for imported completion compatibility.
     const groupedByPlanet = useMemo(() => {
-        const m = new Map<string, StarChartNode[]>();
-        for (const n of STAR_CHART_DATA.nodes) {
-            if (!isStarChartDisplayNode(n)) continue;
-            const arr = m.get(n.planetId) ?? [];
-            arr.push(n);
-            m.set(n.planetId, arr);
+        const byId = new Map(STAR_CHART_DATA.nodes.map((node) => [node.id, node] as const));
+        const grouped = new Map<string, StarChartNode[]>();
+        for (const group of groupPlanetNodesForDisplay(STAR_CHART_DATA.nodes)) {
+            const representative = byId.get(group.baseNodeId);
+            if (!representative) continue;
+            const rows = grouped.get(group.planetId) ?? [];
+            rows.push(representative);
+            grouped.set(group.planetId, rows);
         }
-        for (const [planetId, nodes] of m) m.set(planetId, collapseIndexEnduranceNodes(nodes));
-        return m;
+        return grouped;
     }, []);
-
-    // For proxima/duviri, deduplicate variant nodes keeping only the base entry
-    // (strips nodes whose name ends with "(Caches)", "(Extra)", etc.)
-    function filterNodes(nodes: StarChartNode[]): StarChartNode[] {
-        if (mapMode !== "proxima" && mapMode !== "duviri") return nodes;
-        const variantSuffixRe = /\s*\([^)]+\)$/;
-        const baseNames = new Set<string>();
-        // First pass: collect base names
-        for (const n of nodes) {
-            if (!variantSuffixRe.test(n.name)) baseNames.add(n.name);
-        }
-        // Keep base nodes; keep variant only if no base exists with same root
-        return nodes.filter(n => {
-            if (!variantSuffixRe.test(n.name)) return true; // base node
-            const baseName = n.name.replace(variantSuffixRe, "").trim();
-            return !baseNames.has(baseName); // only keep variant if no base
-        });
-    }
 
     const [search, setSearch] = useState("");
     const [incompleteOnly, setIncompleteOnly] = useState(false);
@@ -168,13 +156,18 @@ function StarChartListView({ steelPathMode, mapMode = "normal" }: SCListProps) {
             </div>
 
             {planets.map((planet) => {
-                const allPlanetNodes = collapseIndexEnduranceNodes(filterNodes(groupedByPlanet.get(planet.id) ?? []));
-                const nodeLockState = deriveStarChartNodeLockState(allPlanetNodes, effectiveMap);
+                const allPlanetNodes = groupedByPlanet.get(planet.id) ?? [];
+                const nodeLockState = deriveStarChartNodeLockState(
+                    allPlanetNodes,
+                    effectiveMap,
+                    PLANET_ENTRY_NODE_IDS[planet.id] ?? new Set<string>(),
+                );
                 const nodes = allPlanetNodes
                     .filter((n) => {
                         if (incompleteOnly && effectiveMap[n.id]) return false;
                         if (!q) return true;
-                        return n.name.toLowerCase().includes(q)
+                        return displayNameFromBase(n).toLowerCase().includes(q)
+                            || n.name.toLowerCase().includes(q)
                             || planet.name.toLowerCase().includes(q)
                             || String(n.missionType ?? "").toLowerCase().includes(q)
                             || String(n.faction ?? "").toLowerCase().includes(q);

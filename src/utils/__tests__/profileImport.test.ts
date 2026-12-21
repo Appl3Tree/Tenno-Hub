@@ -45,7 +45,7 @@ describe("parseWarframeStatApiProfile", () => {
         const sample = JSON.parse(readFileSync(samplePath, "utf8"));
         const parsed = parseWarframeStatApiProfile(sample);
 
-        expect(parsed.completedSteelPathNodeIds).toHaveLength(52);
+        expect(parsed.completedSteelPathNodeIds).toHaveLength(53);
         expect(parsed.completedSteelPathNodeIds).toContain("node:mr/phobos/roche");
         // Tier 1 (Steel Path) entries also mark the underlying Normal Star Chart node complete
         expect(parsed.completedNodeIds).toContain("node:mr/phobos/roche");
@@ -76,6 +76,45 @@ describe("parseWarframeStatApiProfile", () => {
         expect(parsed.missions.completesByTag.SolNode1).toBe(0);
     });
 
+    it("maps verified ExportRegions tags without losing the hidden Testudo proof", () => {
+        const parsed = parseWarframeStatApiProfile({
+            missions: [
+                { nodeKey: "EventNode763", completes: 1 },
+                { nodeKey: "SolNode701", completes: 1 },
+                { nodeKey: "SolNode705", completes: 1 },
+                { nodeKey: "SolNode234", completes: 1 },
+                { nodeKey: "SolNode239", completes: 1 },
+                { nodeKey: "NokkoColony", completes: 1 },
+                { nodeKey: "EntratiLabHub", completes: 1 },
+                { nodeKey: "1999Hub", completes: 1 },
+                { nodeKey: "EarthHUB", completes: 1 },
+                { nodeKey: "IronwakeHUB3", completes: 1 },
+                { nodeKey: "CrewBattleNode556", completes: 1 },
+                { nodeKey: "CrewBattleNode560", completes: 1 },
+                { nodeKey: "CrewBattleNode561", completes: 1 },
+                { nodeKey: "SolNode720", completes: 1 },
+                { nodeKey: "UnknownCacheTag", node: "Terminus (Mercury)", completes: 1 },
+            ],
+        });
+
+        expect(parsed.completedNodeIds).toEqual(expect.arrayContaining([
+            "node:mr/neptune/the-index-endurance",
+            "node:mr/eris/jordas-golem",
+            "node:mr/eris/mutalist-alad-v",
+            "node:hub/zariman/dormizone",
+            "node:mr/venus/vesper-relay",
+            "node:mr/venus/deepmines",
+            "node:hub/deimos/sanctum-anatomica",
+            "node:hub/hollvania/central-mall",
+            "node:hub/earth/strata-relay",
+            "node:hub/earth/iron-wake",
+            "node:mr/earth/free-flight",
+            "node:mr/uranus-proxima/the-kuva-wytch",
+            "node:mr/uranus-proxima/scorias-angel",
+            "node:mr/deimos/testudo",
+            "node:mr/mercury/terminus-(caches)",
+        ]));
+    });
     it("marks both Normal and Steel Path nodes complete for Tier 1 missions and resolves authoritative solNodes + display-name fallbacks", () => {
         const parsed = parseWarframeStatApiProfile({
             missions: [

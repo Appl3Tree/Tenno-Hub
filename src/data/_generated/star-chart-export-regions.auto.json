@@ -1,0 +1,4846 @@
+{
+  "1999Hub": {
+    "name": "Höllvania Central Mall",
+    "systemName": "Höllvania",
+    "nodeType": 3,
+    "minEnemyLevel": 0,
+    "maxEnemyLevel": 0,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "questReqs": [
+      "/Lotus/Types/Keys/1999Quest/1999QuestKeyChain"
+    ]
+  },
+  "CeresToJupiterJunction": {
+    "name": "JUPITER JUNCTION",
+    "systemName": "Deimos",
+    "nodeType": 7,
+    "minEnemyLevel": 1,
+    "maxEnemyLevel": 3,
+    "masteryExp": 1000,
+    "nextNodes": [
+      "SolNode100"
+    ],
+    "junction": {
+      "credits": 30000,
+      "rewardItems": [
+        "Amphis Blueprint"
+      ],
+      "tasks": [
+        {
+          "challengeId": "DJCompleteQuest",
+          "label": "Complete Quest: Heart of Deimos"
+        },
+        {
+          "challengeId": "DJRandomizedWallClingKillstreak",
+          "label": "Get 1 Kill while Wall Latching"
+        },
+        {
+          "challengeId": "DJPlayedParkourTutorial",
+          "label": "Complete the Advanced Movement Tutorial in the Codex"
+        },
+        {
+          "challengeId": "DJUpgradeRedirectionToRankFive",
+          "label": "Upgrade a Redirection Mod to Rank 5"
+        }
+      ]
+    }
+  },
+  "CetusHub4": {
+    "name": "Cetus",
+    "systemName": "Earth",
+    "nodeType": 3,
+    "minEnemyLevel": 0,
+    "maxEnemyLevel": 0,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode228",
+      "SolNode451"
+    ]
+  },
+  "ClanNode0": {
+    "name": "Romula",
+    "systemName": "Venus",
+    "nodeType": 4,
+    "minEnemyLevel": 8,
+    "maxEnemyLevel": 18,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Defense",
+    "faction": "Infested"
+  },
+  "ClanNode1": {
+    "name": "Malva",
+    "systemName": "Venus",
+    "nodeType": 4,
+    "minEnemyLevel": 8,
+    "maxEnemyLevel": 18,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Survival",
+    "faction": "Infested"
+  },
+  "ClanNode10": {
+    "name": "Memphis",
+    "systemName": "Phobos",
+    "nodeType": 4,
+    "minEnemyLevel": 15,
+    "maxEnemyLevel": 25,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Defection",
+    "faction": "Infested"
+  },
+  "ClanNode11": {
+    "name": "Zeugma",
+    "systemName": "Phobos",
+    "nodeType": 4,
+    "minEnemyLevel": 15,
+    "maxEnemyLevel": 25,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Survival",
+    "faction": "Infested"
+  },
+  "ClanNode12": {
+    "name": "Caracol",
+    "systemName": "Saturn",
+    "nodeType": 4,
+    "minEnemyLevel": 26,
+    "maxEnemyLevel": 36,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Defection",
+    "faction": "Infested"
+  },
+  "ClanNode13": {
+    "name": "Piscinas",
+    "systemName": "Saturn",
+    "nodeType": 4,
+    "minEnemyLevel": 26,
+    "maxEnemyLevel": 36,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode82"
+    ],
+    "missionType": "Survival",
+    "faction": "Infested"
+  },
+  "ClanNode14": {
+    "name": "Amarna",
+    "systemName": "Sedna",
+    "nodeType": 4,
+    "minEnemyLevel": 35,
+    "maxEnemyLevel": 45,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Survival",
+    "faction": "Infested"
+  },
+  "ClanNode15": {
+    "name": "Sangeru",
+    "systemName": "Sedna",
+    "nodeType": 4,
+    "minEnemyLevel": 35,
+    "maxEnemyLevel": 45,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Defense",
+    "faction": "Infested"
+  },
+  "ClanNode16": {
+    "name": "Ur",
+    "systemName": "Uranus",
+    "nodeType": 4,
+    "minEnemyLevel": 30,
+    "maxEnemyLevel": 35,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Disruption",
+    "faction": "Infested"
+  },
+  "ClanNode17": {
+    "name": "Assur",
+    "systemName": "Uranus",
+    "nodeType": 4,
+    "minEnemyLevel": 25,
+    "maxEnemyLevel": 35,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Survival",
+    "faction": "Infested"
+  },
+  "ClanNode18": {
+    "name": "Akkad",
+    "systemName": "Eris",
+    "nodeType": 4,
+    "minEnemyLevel": 35,
+    "maxEnemyLevel": 45,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Defense",
+    "faction": "Infested"
+  },
+  "ClanNode19": {
+    "name": "Zabala",
+    "systemName": "Eris",
+    "nodeType": 4,
+    "minEnemyLevel": 35,
+    "maxEnemyLevel": 45,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Survival",
+    "faction": "Infested"
+  },
+  "ClanNode2": {
+    "name": "Coba",
+    "systemName": "Earth",
+    "nodeType": 4,
+    "minEnemyLevel": 6,
+    "maxEnemyLevel": 16,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Defense",
+    "faction": "Infested"
+  },
+  "ClanNode20": {
+    "name": "Yursa",
+    "systemName": "Neptune",
+    "nodeType": 4,
+    "minEnemyLevel": 30,
+    "maxEnemyLevel": 40,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Defection",
+    "faction": "Infested"
+  },
+  "ClanNode21": {
+    "name": "Kelashin",
+    "systemName": "Neptune",
+    "nodeType": 4,
+    "minEnemyLevel": 30,
+    "maxEnemyLevel": 40,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Survival",
+    "faction": "Infested"
+  },
+  "ClanNode22": {
+    "name": "Seimeni",
+    "systemName": "Ceres",
+    "nodeType": 4,
+    "minEnemyLevel": 15,
+    "maxEnemyLevel": 25,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Defense",
+    "faction": "Infested"
+  },
+  "ClanNode23": {
+    "name": "Gabii",
+    "systemName": "Ceres",
+    "nodeType": 4,
+    "minEnemyLevel": 15,
+    "maxEnemyLevel": 25,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Survival",
+    "faction": "Infested"
+  },
+  "ClanNode24": {
+    "name": "Sechura",
+    "systemName": "Pluto",
+    "nodeType": 4,
+    "minEnemyLevel": 35,
+    "maxEnemyLevel": 45,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Defense",
+    "faction": "Infested"
+  },
+  "ClanNode25": {
+    "name": "Hieracon",
+    "systemName": "Pluto",
+    "nodeType": 4,
+    "minEnemyLevel": 35,
+    "maxEnemyLevel": 45,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Excavation",
+    "faction": "Infested"
+  },
+  "ClanNode3": {
+    "name": "Tikal",
+    "systemName": "Earth",
+    "nodeType": 4,
+    "minEnemyLevel": 6,
+    "maxEnemyLevel": 16,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Excavation",
+    "faction": "Infested",
+    "questReqs": [
+      "/Lotus/Types/Keys/GlassQuest/GlassQuestKeyChain"
+    ]
+  },
+  "ClanNode4": {
+    "name": "Sinai",
+    "systemName": "Jupiter",
+    "nodeType": 4,
+    "minEnemyLevel": 20,
+    "maxEnemyLevel": 30,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Defense",
+    "faction": "Infested"
+  },
+  "ClanNode5": {
+    "name": "Cameria",
+    "systemName": "Jupiter",
+    "nodeType": 4,
+    "minEnemyLevel": 20,
+    "maxEnemyLevel": 30,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Survival",
+    "faction": "Infested"
+  },
+  "ClanNode6": {
+    "name": "Larzac",
+    "systemName": "Europa",
+    "nodeType": 4,
+    "minEnemyLevel": 23,
+    "maxEnemyLevel": 33,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Defense",
+    "faction": "Infested"
+  },
+  "ClanNode7": {
+    "name": "Cholistan",
+    "systemName": "Europa",
+    "nodeType": 4,
+    "minEnemyLevel": 23,
+    "maxEnemyLevel": 33,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Excavation",
+    "faction": "Infested"
+  },
+  "ClanNode8": {
+    "name": "Kadesh",
+    "systemName": "Mars",
+    "nodeType": 4,
+    "minEnemyLevel": 10,
+    "maxEnemyLevel": 20,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Defense",
+    "faction": "Infested"
+  },
+  "ClanNode9": {
+    "name": "Wahiba",
+    "systemName": "Mars",
+    "nodeType": 4,
+    "minEnemyLevel": 10,
+    "maxEnemyLevel": 20,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Survival",
+    "faction": "Infested"
+  },
+  "CrewBattleNode501": {
+    "name": "Mordo Cluster",
+    "systemName": "Saturn Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 55,
+    "maxEnemyLevel": 60,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode534"
+    ],
+    "missionType": "Skirmish",
+    "faction": "Grineer"
+  },
+  "CrewBattleNode502": {
+    "name": "Sover Strait",
+    "systemName": "Earth Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 15,
+    "maxEnemyLevel": 20,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode509"
+    ],
+    "missionType": "Skirmish",
+    "faction": "Grineer",
+    "questReqs": [
+      "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+    ]
+  },
+  "CrewBattleNode503": {
+    "name": "Bifrost Echo",
+    "systemName": "Venus Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 15,
+    "maxEnemyLevel": 18,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode511"
+    ],
+    "missionType": "Exterminate",
+    "faction": "Corpus"
+  },
+  "CrewBattleNode504": {
+    "name": "Arva Vector",
+    "systemName": "Neptune Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 25,
+    "maxEnemyLevel": 28,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode516"
+    ],
+    "missionType": "Defense",
+    "faction": "Corpus"
+  },
+  "CrewBattleNode509": {
+    "name": "Iota Temple",
+    "systemName": "Earth Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 20,
+    "maxEnemyLevel": 28,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode518"
+    ],
+    "missionType": "Skirmish",
+    "faction": "Grineer"
+  },
+  "CrewBattleNode511": {
+    "name": "Beacon Shield Ring",
+    "systemName": "Venus Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 17,
+    "maxEnemyLevel": 20,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode512"
+    ],
+    "missionType": "Volatile",
+    "faction": "Corpus",
+    "questReqs": [
+      "/Lotus/Types/Keys/RailJackBuildQuest/RailjackBuildQuestKeyChain"
+    ]
+  },
+  "CrewBattleNode512": {
+    "name": "Orvin-Haarc",
+    "systemName": "Venus Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 19,
+    "maxEnemyLevel": 22,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode513"
+    ],
+    "missionType": "Spy",
+    "faction": "Corpus"
+  },
+  "CrewBattleNode513": {
+    "name": "Vesper Strait",
+    "systemName": "Venus Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 21,
+    "maxEnemyLevel": 24,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode515"
+    ],
+    "missionType": "Orphix",
+    "faction": "Corpus",
+    "questReqs": [
+      "/Lotus/Types/Keys/WarWithinQuest/WarWithinQuestKeyChain"
+    ]
+  },
+  "CrewBattleNode514": {
+    "name": "Falling Glory",
+    "systemName": "Venus Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 23,
+    "maxEnemyLevel": 26,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode533"
+    ],
+    "missionType": "Defense",
+    "faction": "Corpus"
+  },
+  "CrewBattleNode515": {
+    "name": "Luckless Expanse",
+    "systemName": "Venus Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 22,
+    "maxEnemyLevel": 25,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode514"
+    ],
+    "missionType": "Survival",
+    "faction": "Corpus"
+  },
+  "CrewBattleNode516": {
+    "name": "Nu-gua Mines",
+    "systemName": "Neptune Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 27,
+    "maxEnemyLevel": 30,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode521"
+    ],
+    "missionType": "Exterminate",
+    "faction": "Corpus"
+  },
+  "CrewBattleNode518": {
+    "name": "Ogal Cluster",
+    "systemName": "Earth Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 21,
+    "maxEnemyLevel": 26,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode519"
+    ],
+    "missionType": "Skirmish",
+    "faction": "Grineer"
+  },
+  "CrewBattleNode519": {
+    "name": "Korm's Belt",
+    "systemName": "Earth Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 24,
+    "maxEnemyLevel": 30,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode522"
+    ],
+    "missionType": "Skirmish",
+    "faction": "Grineer"
+  },
+  "CrewBattleNode521": {
+    "name": "Enkidu Ice Drifts",
+    "systemName": "Neptune Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 29,
+    "maxEnemyLevel": 32,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode523"
+    ],
+    "missionType": "Survival",
+    "faction": "Corpus"
+  },
+  "CrewBattleNode522": {
+    "name": "Bendar Cluster",
+    "systemName": "Earth Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 29,
+    "maxEnemyLevel": 36,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode533"
+    ],
+    "missionType": "Skirmish",
+    "faction": "Grineer"
+  },
+  "CrewBattleNode523": {
+    "name": "Mammon's Prospect",
+    "systemName": "Neptune Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 31,
+    "maxEnemyLevel": 34,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode525"
+    ],
+    "missionType": "Orphix",
+    "faction": "Corpus"
+  },
+  "CrewBattleNode524": {
+    "name": "Sovereign Grasp",
+    "systemName": "Neptune Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 33,
+    "maxEnemyLevel": 36,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode526"
+    ],
+    "missionType": "Volatile",
+    "faction": "Corpus"
+  },
+  "CrewBattleNode525": {
+    "name": "Brom Cluster",
+    "systemName": "Neptune Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 32,
+    "maxEnemyLevel": 35,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode524"
+    ],
+    "missionType": "Spy",
+    "faction": "Corpus"
+  },
+  "CrewBattleNode526": {
+    "name": "Khufu Envoy",
+    "systemName": "Pluto Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 35,
+    "maxEnemyLevel": 38,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode527"
+    ],
+    "missionType": "Orphix",
+    "faction": "Corpus"
+  },
+  "CrewBattleNode527": {
+    "name": "Seven Sirens",
+    "systemName": "Pluto Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 37,
+    "maxEnemyLevel": 40,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode528"
+    ],
+    "missionType": "Exterminate",
+    "faction": "Corpus"
+  },
+  "CrewBattleNode528": {
+    "name": "Obol Crossing",
+    "systemName": "Pluto Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 39,
+    "maxEnemyLevel": 42,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode531"
+    ],
+    "missionType": "Defense",
+    "faction": "Corpus"
+  },
+  "CrewBattleNode529": {
+    "name": "Profit Margin",
+    "systemName": "Pluto Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 41,
+    "maxEnemyLevel": 44,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode536"
+    ],
+    "missionType": "Volatile",
+    "faction": "Corpus"
+  },
+  "CrewBattleNode530": {
+    "name": "Kasio's Rest",
+    "systemName": "Saturn Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 70,
+    "maxEnemyLevel": 75,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode504"
+    ],
+    "missionType": "Skirmish",
+    "faction": "Grineer"
+  },
+  "CrewBattleNode531": {
+    "name": "Fenton's Field",
+    "systemName": "Pluto Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 40,
+    "maxEnemyLevel": 43,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode529"
+    ],
+    "missionType": "Survival",
+    "faction": "Corpus"
+  },
+  "CrewBattleNode533": {
+    "name": "Nodo Gap",
+    "systemName": "Saturn Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 54,
+    "maxEnemyLevel": 60,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode501"
+    ],
+    "missionType": "Skirmish",
+    "faction": "Grineer"
+  },
+  "CrewBattleNode534": {
+    "name": "Lupal Pass",
+    "systemName": "Saturn Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 48,
+    "maxEnemyLevel": 56,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode535"
+    ],
+    "missionType": "Skirmish",
+    "faction": "Grineer"
+  },
+  "CrewBattleNode535": {
+    "name": "Vand Cluster",
+    "systemName": "Saturn Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 65,
+    "maxEnemyLevel": 70,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode530"
+    ],
+    "missionType": "Skirmish",
+    "faction": "Grineer"
+  },
+  "CrewBattleNode536": {
+    "name": "Peregrine Axis",
+    "systemName": "Pluto Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 43,
+    "maxEnemyLevel": 46,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode550"
+    ],
+    "missionType": "Spy",
+    "faction": "Corpus"
+  },
+  "CrewBattleNode538": {
+    "name": "Calabash",
+    "systemName": "Veil Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 45,
+    "maxEnemyLevel": 49,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode539"
+    ],
+    "missionType": "Exterminate",
+    "faction": "Corpus"
+  },
+  "CrewBattleNode539": {
+    "name": "Numina",
+    "systemName": "Veil Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 48,
+    "maxEnemyLevel": 52,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode540"
+    ],
+    "missionType": "Volatile",
+    "faction": "Corpus"
+  },
+  "CrewBattleNode540": {
+    "name": "Arc Silver",
+    "systemName": "Veil Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 51,
+    "maxEnemyLevel": 55,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode541"
+    ],
+    "missionType": "Defense",
+    "faction": "Corpus"
+  },
+  "CrewBattleNode541": {
+    "name": "Erato",
+    "systemName": "Veil Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 54,
+    "maxEnemyLevel": 58,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode542"
+    ],
+    "missionType": "Orphix",
+    "faction": "Corpus"
+  },
+  "CrewBattleNode542": {
+    "name": "Lu-yan",
+    "systemName": "Veil Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 55,
+    "maxEnemyLevel": 59,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode543"
+    ],
+    "missionType": "Survival",
+    "faction": "Corpus"
+  },
+  "CrewBattleNode543": {
+    "name": "Sabmir Cloud",
+    "systemName": "Veil Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 57,
+    "maxEnemyLevel": 60,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Spy",
+    "faction": "Corpus"
+  },
+  "CrewBattleNode550": {
+    "name": "Nsu Grid",
+    "systemName": "Veil Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 80,
+    "maxEnemyLevel": 90,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode553"
+    ],
+    "missionType": "Skirmish",
+    "faction": "Grineer"
+  },
+  "CrewBattleNode553": {
+    "name": "Flexa",
+    "systemName": "Veil Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 80,
+    "maxEnemyLevel": 90,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode554"
+    ],
+    "missionType": "Skirmish",
+    "faction": "Grineer"
+  },
+  "CrewBattleNode554": {
+    "name": "H-2 Cloud",
+    "systemName": "Veil Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 80,
+    "maxEnemyLevel": 90,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode555"
+    ],
+    "missionType": "Skirmish",
+    "faction": "Grineer"
+  },
+  "CrewBattleNode555": {
+    "name": "R-9 Cloud",
+    "systemName": "Veil Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 80,
+    "maxEnemyLevel": 90,
+    "masteryExp": 0,
+    "nextNodes": [
+      "CrewBattleNode538"
+    ],
+    "missionType": "Skirmish",
+    "faction": "Grineer"
+  },
+  "CrewBattleNode556": {
+    "name": "Free Flight",
+    "systemName": "Earth Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 1,
+    "maxEnemyLevel": 1,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Skirmish",
+    "faction": "Grineer"
+  },
+  "CrewBattleNode557": {
+    "name": "Kuva Lich Confrontation",
+    "systemName": "Saturn Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 63,
+    "maxEnemyLevel": 70,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Assassination",
+    "faction": "Grineer",
+    "hidden": true
+  },
+  "CrewBattleNode558": {
+    "name": "Sister of Parvos Confrontation",
+    "systemName": "Neptune Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 63,
+    "maxEnemyLevel": 70,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Assassination",
+    "faction": "Corpus",
+    "hidden": true
+  },
+  "CrewBattleNode559": {
+    "name": "TECHNOCYTE CODA CONCERT",
+    "systemName": "Earth Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 100,
+    "maxEnemyLevel": 100,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Assassination",
+    "hidden": true
+  },
+  "CrewBattleNode560": {
+    "name": "The Kuva Wytch",
+    "systemName": "Uranus Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 65,
+    "maxEnemyLevel": 70,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Skirmish + Assassinate",
+    "faction": "Corpus"
+  },
+  "CrewBattleNode561": {
+    "name": "Scoria's Angel",
+    "systemName": "Uranus Proxima",
+    "nodeType": 0,
+    "minEnemyLevel": 65,
+    "maxEnemyLevel": 70,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Skirmish + Assassinate",
+    "faction": "Corpus"
+  },
+  "DeimosHub": {
+    "name": "Necralisk",
+    "systemName": "Deimos",
+    "nodeType": 3,
+    "minEnemyLevel": 0,
+    "maxEnemyLevel": 0,
+    "masteryExp": 0,
+    "nextNodes": [
+      "EntratiLabHub"
+    ]
+  },
+  "EarthHUB": {
+    "name": "Strata Relay",
+    "systemName": "Earth",
+    "nodeType": 3,
+    "minEnemyLevel": 0,
+    "maxEnemyLevel": 0,
+    "masteryExp": 0,
+    "nextNodes": []
+  },
+  "EarthToMarsJunction": {
+    "name": "MARS JUNCTION",
+    "systemName": "Earth",
+    "nodeType": 7,
+    "minEnemyLevel": 1,
+    "maxEnemyLevel": 1,
+    "masteryExp": 1000,
+    "nextNodes": [],
+    "junction": {
+      "credits": 25000,
+      "rewardItems": [
+        "Fragor (Built Weapon)",
+        "Quest: The Archwing",
+        "Quest: Heart of Deimos"
+      ],
+      "tasks": [
+        {
+          "challengeId": "EMCompleteQuest",
+          "label": "Complete Quest: Once Awake"
+        },
+        {
+          "challengeId": "EMVisitSideQuest",
+          "label": "Visit the Side Quest section of the Codex in the Orbiter"
+        },
+        {
+          "challengeId": "EMBoltorOnly",
+          "label": "Complete a mission with the Boltor Primary Weapon equipped"
+        },
+        {
+          "challengeId": "EMPurchaseWeapon",
+          "label": "Purchase an MK1 Weapon from the Market"
+        }
+      ]
+    }
+  },
+  "EarthToVenusJunction": {
+    "name": "VENUS JUNCTION",
+    "systemName": "Earth",
+    "nodeType": 7,
+    "minEnemyLevel": 1,
+    "maxEnemyLevel": 3,
+    "masteryExp": 1000,
+    "nextNodes": [
+      "SolNode128"
+    ],
+    "junction": {
+      "credits": 15000,
+      "rewardItems": [
+        "Furis (Built Weapon)"
+      ],
+      "tasks": [
+        {
+          "challengeId": "EVCompleteQuest",
+          "label": "Complete Quest: The Teacher"
+        },
+        {
+          "challengeId": "EVEquipDreamersBondMod",
+          "label": "Equip the Dreamer's Bond Mod"
+        },
+        {
+          "challengeId": "EVUpgradeDreamersBondMod",
+          "label": "Upgrade Dreamer's Bond Mod"
+        },
+        {
+          "challengeId": "EVStartCraftingTaxon",
+          "label": "Start building a Taxon Sentinel in the Foundry"
+        }
+      ]
+    }
+  },
+  "EntratiLabHub": {
+    "name": "Sanctum Anatomica",
+    "systemName": "Deimos",
+    "nodeType": 3,
+    "minEnemyLevel": 0,
+    "maxEnemyLevel": 0,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode715",
+      "SolNode716",
+      "SolNode717",
+      "SolNode718",
+      "SolNode719",
+      "SolNode720",
+      "SolNode721"
+    ]
+  },
+  "ErisToSednaJunction": {
+    "name": "SEDNA JUNCTION",
+    "systemName": "Eris",
+    "nodeType": 7,
+    "minEnemyLevel": 1,
+    "maxEnemyLevel": 1,
+    "masteryExp": 1000,
+    "nextNodes": [
+      "SolNode189"
+    ],
+    "junction": {
+      "credits": 100000,
+      "rewardItems": [
+        "Fang Blueprint",
+        "Quest: Hidden Messages"
+      ],
+      "tasks": [
+        {
+          "challengeId": "ESCompleteQuest",
+          "label": "Complete Quest: The Rising Tide"
+        },
+        {
+          "challengeId": "ESCompleteRailjackMission",
+          "label": "Complete the Railjack mission Sover Strait (Earth Proxima)"
+        },
+        {
+          "challengeId": "ESGetKills",
+          "label": "Defeat 5 Vomvalysts on the Plains of Eidolon (Earth)"
+        },
+        {
+          "challengeId": "ESKillBossAmbulas",
+          "label": "Defeat the Ambulas at Hades (Pluto)"
+        }
+      ]
+    }
+  },
+  "EventNode763": {
+    "name": "The Index: Endurance",
+    "systemName": "Neptune",
+    "nodeType": 1,
+    "minEnemyLevel": 30,
+    "maxEnemyLevel": 30,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Arena",
+    "faction": "Corpus"
+  },
+  "IronwakeHUB3": {
+    "name": "Iron Wake",
+    "systemName": "Earth",
+    "nodeType": 3,
+    "minEnemyLevel": 0,
+    "maxEnemyLevel": 0,
+    "masteryExp": 0,
+    "nextNodes": []
+  },
+  "JadeShadows2HUB": {
+    "name": "Pontis Tower",
+    "systemName": "Uranus Proxima",
+    "nodeType": 3,
+    "minEnemyLevel": 0,
+    "maxEnemyLevel": 0,
+    "masteryExp": 0,
+    "nextNodes": []
+  },
+  "JupiterToEuropaJunction": {
+    "name": "EUROPA JUNCTION",
+    "systemName": "Jupiter",
+    "nodeType": 7,
+    "minEnemyLevel": 1,
+    "maxEnemyLevel": 3,
+    "masteryExp": 1000,
+    "nextNodes": [
+      "SolNode209"
+    ],
+    "junction": {
+      "credits": 30000,
+      "rewardItems": [
+        "Cestra Blueprint",
+        "Quest: The Limbo Theorem",
+        "Quest: The New Strange"
+      ],
+      "tasks": [
+        {
+          "challengeId": "JELearnSynthesis",
+          "label": "Learn how to perform Synthesis from Cephalon Simaris"
+        },
+        {
+          "challengeId": "JEVisitDojo",
+          "label": "Visit a Dojo"
+        },
+        {
+          "challengeId": "JEStartCraftingForma",
+          "label": "Start building 1 Forma in the Foundry"
+        },
+        {
+          "challengeId": "JECompleteNightmare",
+          "label": "Complete a Nightmare Mission"
+        }
+      ]
+    }
+  },
+  "JupiterToSaturnJunction": {
+    "name": "SATURN JUNCTION",
+    "systemName": "Jupiter",
+    "nodeType": 7,
+    "minEnemyLevel": 1,
+    "maxEnemyLevel": 3,
+    "masteryExp": 1000,
+    "nextNodes": [
+      "SolNode70",
+      "SolNode67",
+      "SaturnHUB"
+    ],
+    "junction": {
+      "credits": 40000,
+      "rewardItems": [
+        "Penta Blueprint",
+        "Quest: The Deadlock Protocol"
+      ],
+      "tasks": [
+        {
+          "challengeId": "JSCompleteQuest",
+          "label": "Complete Quest: The Archwing"
+        },
+        {
+          "challengeId": "JSEquipCodexScanner",
+          "label": "Equip a Codex Scanner to your Gear Wheel"
+        },
+        {
+          "challengeId": "JSCodexScan",
+          "label": "Fully scan a single enemy type to add it to the Codex"
+        },
+        {
+          "challengeId": "JSDissolveFiveMods",
+          "label": "Dissolve 5 Mods"
+        }
+      ]
+    }
+  },
+  "MarsToCeresJunction": {
+    "name": "CERES JUNCTION",
+    "systemName": "Mars",
+    "nodeType": 7,
+    "minEnemyLevel": 1,
+    "maxEnemyLevel": 1,
+    "masteryExp": 1000,
+    "nextNodes": [
+      "SolNode131"
+    ],
+    "junction": {
+      "credits": 20000,
+      "rewardItems": [
+        "Vulkar Blueprint"
+      ],
+      "tasks": [
+        {
+          "challengeId": "MCCompleteTreasureHunt",
+          "label": "Complete Maroo's Weekly Ayatan Treasure Hunt"
+        },
+        {
+          "challengeId": "MCFillTreasure",
+          "label": "Fill an Ayatan Sculpture with Ayatan Stars"
+        },
+        {
+          "challengeId": "MCTradeTreasure",
+          "label": "Trade an Ayatan Sculpture in with Maroo for Endo"
+        },
+        {
+          "challengeId": "MCPledgeSyndicate",
+          "label": "Pledge to a Syndicate"
+        }
+      ]
+    }
+  },
+  "MarsToPhobosJunction": {
+    "name": "PHOBOS JUNCTION",
+    "systemName": "Mars",
+    "nodeType": 7,
+    "minEnemyLevel": 1,
+    "maxEnemyLevel": 3,
+    "masteryExp": 1000,
+    "nextNodes": [
+      "SettlementNode1"
+    ],
+    "junction": {
+      "credits": 20000,
+      "rewardItems": [
+        "Kraken Blueprint",
+        "Quest: Stolen Dreams"
+      ],
+      "tasks": [
+        {
+          "challengeId": "MCVoidProjectionUpgrade",
+          "label": "Refine a Void Relic once at the Void Relic console"
+        },
+        {
+          "challengeId": "MPVoidTears",
+          "label": "Open 3 Void Relics in Void Fissure missions"
+        },
+        {
+          "challengeId": "MPHeadshotKills",
+          "label": "Get 10 Headshot Kills in a single mission"
+        },
+        {
+          "challengeId": "MPVisitMaroo",
+          "label": "Visit Maroo at Maroo's Bazaar (Mars)"
+        }
+      ]
+    }
+  },
+  "MercuryHUB": {
+    "name": "Larunda Relay",
+    "systemName": "Mercury",
+    "nodeType": 3,
+    "minEnemyLevel": 0,
+    "maxEnemyLevel": 0,
+    "masteryExp": 0,
+    "nextNodes": []
+  },
+  "NeptuneToPlutoJunction": {
+    "name": "PLUTO JUNCTION",
+    "systemName": "Neptune",
+    "nodeType": 7,
+    "minEnemyLevel": 1,
+    "maxEnemyLevel": 3,
+    "masteryExp": 1000,
+    "nextNodes": [
+      "SolNode76",
+      "SolNode38",
+      "PlutoHUB"
+    ],
+    "junction": {
+      "credits": 80000,
+      "rewardItems": [
+        "Drakgoon Blueprint",
+        "Quest: The War Within"
+      ],
+      "tasks": [
+        {
+          "challengeId": "NPCompleteQuest",
+          "label": "Complete Quest: The Second Dream"
+        },
+        {
+          "challengeId": "NPKillBossHyena",
+          "label": "Defeat the Hyena Pack at Psamathe (Neptune)"
+        },
+        {
+          "challengeId": "NPEquipArchwingLauncher",
+          "label": "Equip the Archwing Launcher in the Gear Wheel"
+        },
+        {
+          "challengeId": "NPCompleteFactionInvasionMission",
+          "label": "Play the same Invasion mission 3 times in support of a single Faction"
+        }
+      ]
+    }
+  },
+  "NokkoColony": {
+    "name": "Deepmines",
+    "systemName": "Venus",
+    "nodeType": 0,
+    "minEnemyLevel": 30,
+    "maxEnemyLevel": 40,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Free Roam",
+    "faction": "Corpus"
+  },
+  "PlutoHUB": {
+    "name": "Orcus Relay",
+    "systemName": "Pluto",
+    "nodeType": 3,
+    "minEnemyLevel": 0,
+    "maxEnemyLevel": 0,
+    "masteryExp": 0,
+    "nextNodes": []
+  },
+  "PlutoToErisJunction": {
+    "name": "ERIS JUNCTION",
+    "systemName": "Pluto",
+    "nodeType": 7,
+    "minEnemyLevel": 1,
+    "maxEnemyLevel": 1,
+    "masteryExp": 1000,
+    "nextNodes": [
+      "SolNode175"
+    ],
+    "junction": {
+      "credits": 100000,
+      "rewardItems": [
+        "Mire Blueprint",
+        "Quest: Patient Zero"
+      ],
+      "tasks": [
+        {
+          "challengeId": "PEDefenseWaves",
+          "label": "Complete 6 Defense waves at Stöfler (Lua) in a single mission"
+        },
+        {
+          "challengeId": "PEEquipFocusLens",
+          "label": "Equip a Focus Lens"
+        },
+        {
+          "challengeId": "PEFindOrokinVault",
+          "label": "Find a locked Orokin Vault at Phlegyas (Deimos)"
+        },
+        {
+          "challengeId": "PETheWarWithin",
+          "label": "Complete Quest: The War Within"
+        }
+      ]
+    }
+  },
+  "PvpNode0": {
+    "name": "Cephalon Capture",
+    "systemName": "Saturn",
+    "nodeType": 2,
+    "minEnemyLevel": 0,
+    "maxEnemyLevel": 0,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Conclave",
+    "hidden": true
+  },
+  "PvpNode10": {
+    "name": "Annihilation",
+    "systemName": "Saturn",
+    "nodeType": 2,
+    "minEnemyLevel": 0,
+    "maxEnemyLevel": 0,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Conclave",
+    "hidden": true
+  },
+  "PvpNode9": {
+    "name": "Team Annihilation",
+    "systemName": "Saturn",
+    "nodeType": 2,
+    "minEnemyLevel": 0,
+    "maxEnemyLevel": 0,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Conclave",
+    "hidden": true
+  },
+  "SaturnHUB": {
+    "name": "Kronia Relay",
+    "systemName": "Saturn",
+    "nodeType": 3,
+    "minEnemyLevel": 0,
+    "maxEnemyLevel": 0,
+    "masteryExp": 0,
+    "nextNodes": []
+  },
+  "SaturnToUranusJunction": {
+    "name": "URANUS JUNCTION",
+    "systemName": "Saturn",
+    "nodeType": 7,
+    "minEnemyLevel": 1,
+    "maxEnemyLevel": 3,
+    "masteryExp": 1000,
+    "nextNodes": [
+      "SolNode34"
+    ],
+    "junction": {
+      "credits": 40000,
+      "rewardItems": [
+        "Lecta Blueprint",
+        "Quest: The Duviri Paradox",
+        "Sun & Moon (Built Weapon)"
+      ],
+      "tasks": [
+        {
+          "challengeId": "SUKillBossSargasRuk",
+          "label": "Defeat General Sargas Ruk at Tethys (Saturn)"
+        },
+        {
+          "challengeId": "SUHeavyMeleeKills",
+          "label": "Kill 10 enemies with Heavy Melee attacks"
+        },
+        {
+          "challengeId": "SUTitanSurvival",
+          "label": "Complete 20 minutes of Survival at Titan (Saturn) in one mission"
+        },
+        {
+          "challengeId": "SUTransmuteMod",
+          "label": "Transmute a Mod"
+        }
+      ]
+    }
+  },
+  "SettlementNode1": {
+    "name": "Roche",
+    "systemName": "Phobos",
+    "nodeType": 0,
+    "minEnemyLevel": 10,
+    "maxEnemyLevel": 12,
+    "masteryExp": 157,
+    "nextNodes": [
+      "SettlementNode15",
+      "SettlementNode14"
+    ],
+    "missionType": "Exterminate",
+    "faction": "Corpus"
+  },
+  "SettlementNode10": {
+    "name": "Kepler",
+    "systemName": "Phobos",
+    "nodeType": 0,
+    "minEnemyLevel": 12,
+    "maxEnemyLevel": 14,
+    "masteryExp": 157,
+    "nextNodes": [
+      "SettlementNode20",
+      "ClanNode10",
+      "ClanNode11"
+    ],
+    "missionType": "Rush",
+    "faction": "Corpus"
+  },
+  "SettlementNode11": {
+    "name": "Gulliver",
+    "systemName": "Phobos",
+    "nodeType": 0,
+    "minEnemyLevel": 10,
+    "maxEnemyLevel": 15,
+    "masteryExp": 157,
+    "nextNodes": [],
+    "missionType": "Defense",
+    "faction": "Corpus"
+  },
+  "SettlementNode12": {
+    "name": "Monolith",
+    "systemName": "Phobos",
+    "nodeType": 0,
+    "minEnemyLevel": 13,
+    "maxEnemyLevel": 15,
+    "masteryExp": 157,
+    "nextNodes": [
+      "SettlementNode20"
+    ],
+    "missionType": "Rescue",
+    "faction": "Corpus"
+  },
+  "SettlementNode14": {
+    "name": "Shklovsky",
+    "systemName": "Phobos",
+    "nodeType": 0,
+    "minEnemyLevel": 11,
+    "maxEnemyLevel": 13,
+    "masteryExp": 157,
+    "nextNodes": [
+      "SettlementNode2"
+    ],
+    "missionType": "Spy",
+    "faction": "Corpus"
+  },
+  "SettlementNode15": {
+    "name": "Sharpless",
+    "systemName": "Phobos",
+    "nodeType": 0,
+    "minEnemyLevel": 11,
+    "maxEnemyLevel": 13,
+    "masteryExp": 157,
+    "nextNodes": [
+      "SettlementNode11",
+      "SettlementNode10"
+    ],
+    "missionType": "Mobile Defense",
+    "faction": "Corpus"
+  },
+  "SettlementNode2": {
+    "name": "Skyresh",
+    "systemName": "Phobos",
+    "nodeType": 0,
+    "minEnemyLevel": 12,
+    "maxEnemyLevel": 14,
+    "masteryExp": 157,
+    "nextNodes": [
+      "SettlementNode12",
+      "SettlementNode3"
+    ],
+    "missionType": "Capture",
+    "faction": "Corpus"
+  },
+  "SettlementNode20": {
+    "name": "Iliad",
+    "systemName": "Phobos",
+    "nodeType": 0,
+    "minEnemyLevel": 13,
+    "maxEnemyLevel": 15,
+    "masteryExp": 100,
+    "nextNodes": [],
+    "missionType": "Assassination",
+    "faction": "Corpus"
+  },
+  "SettlementNode3": {
+    "name": "Stickney",
+    "systemName": "Phobos",
+    "nodeType": 0,
+    "minEnemyLevel": 10,
+    "maxEnemyLevel": 15,
+    "masteryExp": 157,
+    "nextNodes": [
+      "SolNode400"
+    ],
+    "missionType": "Survival",
+    "faction": "Corpus"
+  },
+  "SolNode1": {
+    "name": "Galatea",
+    "systemName": "Neptune",
+    "nodeType": 0,
+    "minEnemyLevel": 27,
+    "maxEnemyLevel": 29,
+    "masteryExp": 52,
+    "nextNodes": [
+      "SolNode6",
+      "SolNode78"
+    ],
+    "missionType": "Capture",
+    "faction": "Corpus"
+  },
+  "SolNode10": {
+    "name": "Thebe",
+    "systemName": "Jupiter",
+    "nodeType": 0,
+    "minEnemyLevel": 18,
+    "maxEnemyLevel": 20,
+    "masteryExp": 51,
+    "nextNodes": [
+      "SolNode905",
+      "SolNode53"
+    ],
+    "missionType": "Sabotage",
+    "faction": "Corpus"
+  },
+  "SolNode100": {
+    "name": "Elara",
+    "systemName": "Jupiter",
+    "nodeType": 0,
+    "minEnemyLevel": 15,
+    "maxEnemyLevel": 20,
+    "masteryExp": 51,
+    "nextNodes": [
+      "SolNode88"
+    ],
+    "missionType": "Survival",
+    "faction": "Corpus"
+  },
+  "SolNode101": {
+    "name": "Kiliken",
+    "systemName": "Venus",
+    "nodeType": 0,
+    "minEnemyLevel": 3,
+    "maxEnemyLevel": 7,
+    "masteryExp": 18,
+    "nextNodes": [
+      "SolNode2"
+    ],
+    "missionType": "Excavation",
+    "faction": "Corpus"
+  },
+  "SolNode102": {
+    "name": "Oceanum",
+    "systemName": "Pluto",
+    "nodeType": 0,
+    "minEnemyLevel": 32,
+    "maxEnemyLevel": 36,
+    "masteryExp": 51,
+    "nextNodes": [
+      "SolNode4",
+      "SolNode48",
+      "SolNode72"
+    ],
+    "missionType": "Spy",
+    "faction": "Corpus"
+  },
+  "SolNode103": {
+    "name": "M Prime",
+    "systemName": "Mercury",
+    "nodeType": 0,
+    "minEnemyLevel": 7,
+    "maxEnemyLevel": 9,
+    "masteryExp": 3,
+    "nextNodes": [
+      "SolNode223",
+      "SolNode28"
+    ],
+    "missionType": "Exterminate",
+    "faction": "Infested"
+  },
+  "SolNode104": {
+    "name": "Fossa",
+    "systemName": "Venus",
+    "nodeType": 0,
+    "minEnemyLevel": 6,
+    "maxEnemyLevel": 8,
+    "masteryExp": 41,
+    "nextNodes": [
+      "VenusToMercuryJunction"
+    ],
+    "missionType": "Assassination",
+    "faction": "Corpus"
+  },
+  "SolNode105": {
+    "name": "Titania",
+    "systemName": "Uranus",
+    "nodeType": 0,
+    "minEnemyLevel": 27,
+    "maxEnemyLevel": 29,
+    "masteryExp": 69,
+    "nextNodes": [
+      "UranusToNeptuneJunction"
+    ],
+    "missionType": "Assassination",
+    "faction": "Grineer"
+  },
+  "SolNode106": {
+    "name": "Alator",
+    "systemName": "Mars",
+    "nodeType": 0,
+    "minEnemyLevel": 8,
+    "maxEnemyLevel": 13,
+    "masteryExp": 51,
+    "nextNodes": [
+      "SolNode14"
+    ],
+    "missionType": "Interception",
+    "faction": "Grineer"
+  },
+  "SolNode107": {
+    "name": "Venera",
+    "systemName": "Venus",
+    "nodeType": 0,
+    "minEnemyLevel": 5,
+    "maxEnemyLevel": 7,
+    "masteryExp": 18,
+    "nextNodes": [
+      "SolNode2"
+    ],
+    "missionType": "Capture",
+    "faction": "Corpus"
+  },
+  "SolNode108": {
+    "name": "Tolstoj",
+    "systemName": "Mercury",
+    "nodeType": 0,
+    "minEnemyLevel": 8,
+    "maxEnemyLevel": 10,
+    "masteryExp": 25,
+    "nextNodes": [],
+    "missionType": "Assassination",
+    "faction": "Grineer"
+  },
+  "SolNode109": {
+    "name": "Linea",
+    "systemName": "Venus",
+    "nodeType": 0,
+    "minEnemyLevel": 5,
+    "maxEnemyLevel": 7,
+    "masteryExp": 18,
+    "nextNodes": [
+      "SolNode61"
+    ],
+    "missionType": "Rescue",
+    "faction": "Corpus"
+  },
+  "SolNode11": {
+    "name": "Tharsis",
+    "systemName": "Mars",
+    "nodeType": 0,
+    "minEnemyLevel": 9,
+    "maxEnemyLevel": 11,
+    "masteryExp": 51,
+    "nextNodes": [
+      "SolNode65",
+      "TradeHUB1"
+    ],
+    "missionType": "Mobile Defense",
+    "faction": "Grineer"
+  },
+  "SolNode113": {
+    "name": "Ares",
+    "systemName": "Mars",
+    "nodeType": 0,
+    "minEnemyLevel": 8,
+    "maxEnemyLevel": 10,
+    "masteryExp": 51,
+    "nextNodes": [
+      "SolNode11",
+      "SolNode16"
+    ],
+    "missionType": "Sabotage",
+    "faction": "Grineer"
+  },
+  "SolNode114": {
+    "name": "Puck",
+    "systemName": "Uranus",
+    "nodeType": 0,
+    "minEnemyLevel": 27,
+    "maxEnemyLevel": 29,
+    "masteryExp": 44,
+    "nextNodes": [
+      "ClanNode17",
+      "SolNode105"
+    ],
+    "missionType": "Exterminate",
+    "faction": "Grineer"
+  },
+  "SolNode118": {
+    "name": "Laomedeia",
+    "systemName": "Neptune",
+    "nodeType": 0,
+    "minEnemyLevel": 25,
+    "maxEnemyLevel": 30,
+    "masteryExp": 52,
+    "nextNodes": [
+      "SolNode127"
+    ],
+    "missionType": "Disruption",
+    "faction": "Corpus"
+  },
+  "SolNode119": {
+    "name": "Caloris",
+    "systemName": "Mercury",
+    "nodeType": 0,
+    "minEnemyLevel": 6,
+    "maxEnemyLevel": 8,
+    "masteryExp": 3,
+    "nextNodes": [
+      "SolNode12"
+    ],
+    "missionType": "Rescue",
+    "faction": "Grineer"
+  },
+  "SolNode12": {
+    "name": "Elion",
+    "systemName": "Mercury",
+    "nodeType": 0,
+    "minEnemyLevel": 7,
+    "maxEnemyLevel": 9,
+    "masteryExp": 3,
+    "nextNodes": [
+      "SolNode225"
+    ],
+    "missionType": "Capture",
+    "faction": "Grineer"
+  },
+  "SolNode121": {
+    "name": "Carpo",
+    "systemName": "Jupiter",
+    "nodeType": 0,
+    "minEnemyLevel": 17,
+    "maxEnemyLevel": 19,
+    "masteryExp": 51,
+    "nextNodes": [
+      "JupiterToEuropaJunction",
+      "SolNode10"
+    ],
+    "missionType": "Exterminate",
+    "faction": "Corpus"
+  },
+  "SolNode122": {
+    "name": "Stephano",
+    "systemName": "Uranus",
+    "nodeType": 0,
+    "minEnemyLevel": 24,
+    "maxEnemyLevel": 29,
+    "masteryExp": 69,
+    "nextNodes": [
+      "SolNode64"
+    ],
+    "missionType": "Defense",
+    "faction": "Grineer"
+  },
+  "SolNode123": {
+    "name": "V Prime",
+    "systemName": "Venus",
+    "nodeType": 0,
+    "minEnemyLevel": 6,
+    "maxEnemyLevel": 8,
+    "masteryExp": 18,
+    "nextNodes": [],
+    "missionType": "Survival",
+    "faction": "Corpus"
+  },
+  "SolNode125": {
+    "name": "Io",
+    "systemName": "Jupiter",
+    "nodeType": 0,
+    "minEnemyLevel": 15,
+    "maxEnemyLevel": 20,
+    "masteryExp": 51,
+    "nextNodes": [
+      "SolNode53"
+    ],
+    "missionType": "Defense",
+    "faction": "Corpus"
+  },
+  "SolNode126": {
+    "name": "Metis",
+    "systemName": "Jupiter",
+    "nodeType": 0,
+    "minEnemyLevel": 15,
+    "maxEnemyLevel": 17,
+    "masteryExp": 51,
+    "nextNodes": [
+      "SolNode73",
+      "SolNode74"
+    ],
+    "missionType": "Rescue",
+    "faction": "Corpus"
+  },
+  "SolNode127": {
+    "name": "Psamathe",
+    "systemName": "Neptune",
+    "nodeType": 0,
+    "minEnemyLevel": 30,
+    "maxEnemyLevel": 32,
+    "masteryExp": 52,
+    "nextNodes": [
+      "NeptuneToPlutoJunction"
+    ],
+    "missionType": "Assassination",
+    "faction": "Corpus"
+  },
+  "SolNode128": {
+    "name": "E Gate",
+    "systemName": "Venus",
+    "nodeType": 0,
+    "minEnemyLevel": 3,
+    "maxEnemyLevel": 5,
+    "masteryExp": 18,
+    "nextNodes": [
+      "SolNode22",
+      "SolarisUnitedHub1",
+      "SolNode101"
+    ],
+    "missionType": "Exterminate",
+    "faction": "Corpus"
+  },
+  "SolNode129": {
+    "name": "Orb Vallis",
+    "systemName": "Venus",
+    "nodeType": 0,
+    "minEnemyLevel": 10,
+    "maxEnemyLevel": 30,
+    "masteryExp": 24,
+    "nextNodes": [
+      "SolNode104"
+    ],
+    "missionType": "Free Roam",
+    "faction": "Corpus"
+  },
+  "SolNode130": {
+    "name": "Lares",
+    "systemName": "Mercury",
+    "nodeType": 0,
+    "minEnemyLevel": 6,
+    "maxEnemyLevel": 11,
+    "masteryExp": 3,
+    "nextNodes": [],
+    "missionType": "Defense",
+    "faction": "Infested"
+  },
+  "SolNode131": {
+    "name": "Pallas",
+    "systemName": "Ceres",
+    "nodeType": 0,
+    "minEnemyLevel": 12,
+    "maxEnemyLevel": 14,
+    "masteryExp": 163,
+    "nextNodes": [
+      "SolNode132",
+      "SolNode147"
+    ],
+    "missionType": "Exterminate",
+    "faction": "Grineer"
+  },
+  "SolNode132": {
+    "name": "Bode",
+    "systemName": "Ceres",
+    "nodeType": 0,
+    "minEnemyLevel": 12,
+    "maxEnemyLevel": 14,
+    "masteryExp": 163,
+    "nextNodes": [
+      "SolNode149",
+      "SolNode137"
+    ],
+    "missionType": "Spy",
+    "faction": "Grineer"
+  },
+  "SolNode135": {
+    "name": "Thon",
+    "systemName": "Ceres",
+    "nodeType": 0,
+    "minEnemyLevel": 15,
+    "maxEnemyLevel": 17,
+    "masteryExp": 163,
+    "nextNodes": [],
+    "missionType": "Sabotage",
+    "faction": "Grineer"
+  },
+  "SolNode137": {
+    "name": "Nuovo",
+    "systemName": "Ceres",
+    "nodeType": 0,
+    "minEnemyLevel": 13,
+    "maxEnemyLevel": 15,
+    "masteryExp": 163,
+    "nextNodes": [
+      "SolNode144"
+    ],
+    "missionType": "Rescue",
+    "faction": "Grineer"
+  },
+  "SolNode138": {
+    "name": "Ludi",
+    "systemName": "Ceres",
+    "nodeType": 0,
+    "minEnemyLevel": 15,
+    "maxEnemyLevel": 17,
+    "masteryExp": 163,
+    "nextNodes": [],
+    "missionType": "Hijack",
+    "faction": "Grineer"
+  },
+  "SolNode139": {
+    "name": "Lex",
+    "systemName": "Ceres",
+    "nodeType": 0,
+    "minEnemyLevel": 14,
+    "maxEnemyLevel": 16,
+    "masteryExp": 163,
+    "nextNodes": [
+      "ClanNode23",
+      "SolNode138"
+    ],
+    "missionType": "Capture",
+    "faction": "Grineer"
+  },
+  "SolNode14": {
+    "name": "Ultor",
+    "systemName": "Mars",
+    "nodeType": 0,
+    "minEnemyLevel": 11,
+    "maxEnemyLevel": 13,
+    "masteryExp": 51,
+    "nextNodes": [
+      "ClanNode9"
+    ],
+    "missionType": "Exterminate",
+    "faction": "Corpus"
+  },
+  "SolNode140": {
+    "name": "Kiste",
+    "systemName": "Ceres",
+    "nodeType": 0,
+    "minEnemyLevel": 13,
+    "maxEnemyLevel": 15,
+    "masteryExp": 163,
+    "nextNodes": [
+      "SolNode141",
+      "SolNode135"
+    ],
+    "missionType": "Mobile Defense",
+    "faction": "Grineer"
+  },
+  "SolNode141": {
+    "name": "Ker",
+    "systemName": "Ceres",
+    "nodeType": 0,
+    "minEnemyLevel": 14,
+    "maxEnemyLevel": 16,
+    "masteryExp": 163,
+    "nextNodes": [
+      "SolNode146",
+      "SolNode138"
+    ],
+    "missionType": "Sabotage",
+    "faction": "Grineer"
+  },
+  "SolNode144": {
+    "name": "Exta",
+    "systemName": "Ceres",
+    "nodeType": 0,
+    "minEnemyLevel": 14,
+    "maxEnemyLevel": 16,
+    "masteryExp": 163,
+    "nextNodes": [
+      "SolNode138"
+    ],
+    "missionType": "Assassination",
+    "faction": "Grineer"
+  },
+  "SolNode146": {
+    "name": "Draco",
+    "systemName": "Ceres",
+    "nodeType": 0,
+    "minEnemyLevel": 12,
+    "maxEnemyLevel": 17,
+    "masteryExp": 163,
+    "nextNodes": [],
+    "missionType": "Survival",
+    "faction": "Grineer"
+  },
+  "SolNode147": {
+    "name": "Cinxia",
+    "systemName": "Ceres",
+    "nodeType": 0,
+    "minEnemyLevel": 12,
+    "maxEnemyLevel": 17,
+    "masteryExp": 163,
+    "nextNodes": [
+      "SolNode140",
+      "SolNode137"
+    ],
+    "missionType": "Interception",
+    "faction": "Grineer"
+  },
+  "SolNode149": {
+    "name": "Casta",
+    "systemName": "Ceres",
+    "nodeType": 0,
+    "minEnemyLevel": 12,
+    "maxEnemyLevel": 17,
+    "masteryExp": 163,
+    "nextNodes": [
+      "SolNode139",
+      "ClanNode22"
+    ],
+    "missionType": "Defense",
+    "faction": "Grineer"
+  },
+  "SolNode15": {
+    "name": "Pacific",
+    "systemName": "Earth",
+    "nodeType": 0,
+    "minEnemyLevel": 3,
+    "maxEnemyLevel": 6,
+    "masteryExp": 24,
+    "nextNodes": [],
+    "missionType": "Rescue",
+    "faction": "Grineer"
+  },
+  "SolNode153": {
+    "name": "Brugia",
+    "systemName": "Eris",
+    "nodeType": 0,
+    "minEnemyLevel": 32,
+    "maxEnemyLevel": 36,
+    "masteryExp": 279,
+    "nextNodes": [
+      "SolNode164",
+      "SolNode171"
+    ],
+    "missionType": "Rescue",
+    "faction": "Infested"
+  },
+  "SolNode16": {
+    "name": "Augustus",
+    "systemName": "Mars",
+    "nodeType": 0,
+    "minEnemyLevel": 9,
+    "maxEnemyLevel": 11,
+    "masteryExp": 51,
+    "nextNodes": [
+      "SolNode41",
+      "SolNode99"
+    ],
+    "missionType": "Excavation",
+    "faction": "Grineer"
+  },
+  "SolNode162": {
+    "name": "Isos",
+    "systemName": "Eris",
+    "nodeType": 0,
+    "minEnemyLevel": 32,
+    "maxEnemyLevel": 36,
+    "masteryExp": 279,
+    "nextNodes": [
+      "SolNode167",
+      "SolNode173"
+    ],
+    "missionType": "Capture",
+    "faction": "Infested"
+  },
+  "SolNode164": {
+    "name": "Kala-azar",
+    "systemName": "Eris",
+    "nodeType": 0,
+    "minEnemyLevel": 30,
+    "maxEnemyLevel": 40,
+    "masteryExp": 279,
+    "nextNodes": [
+      "SolNode172"
+    ],
+    "missionType": "Defense",
+    "faction": "Infested"
+  },
+  "SolNode166": {
+    "name": "Nimus",
+    "systemName": "Eris",
+    "nodeType": 0,
+    "minEnemyLevel": 30,
+    "maxEnemyLevel": 40,
+    "masteryExp": 279,
+    "nextNodes": [
+      "ClanNode18"
+    ],
+    "missionType": "Survival",
+    "faction": "Infested"
+  },
+  "SolNode167": {
+    "name": "Oestrus",
+    "systemName": "Eris",
+    "nodeType": 0,
+    "minEnemyLevel": 34,
+    "maxEnemyLevel": 38,
+    "masteryExp": 279,
+    "nextNodes": [],
+    "missionType": "Infested Salvage",
+    "faction": "Infested"
+  },
+  "SolNode17": {
+    "name": "Proteus",
+    "systemName": "Neptune",
+    "nodeType": 0,
+    "minEnemyLevel": 27,
+    "maxEnemyLevel": 32,
+    "masteryExp": 52,
+    "nextNodes": [
+      "ClanNode21"
+    ],
+    "missionType": "Defense",
+    "faction": "Corpus"
+  },
+  "SolNode171": {
+    "name": "Saxis",
+    "systemName": "Eris",
+    "nodeType": 0,
+    "minEnemyLevel": 34,
+    "maxEnemyLevel": 38,
+    "masteryExp": 279,
+    "nextNodes": [],
+    "missionType": "Exterminate",
+    "faction": "Infested"
+  },
+  "SolNode172": {
+    "name": "Xini",
+    "systemName": "Eris",
+    "nodeType": 0,
+    "minEnemyLevel": 30,
+    "maxEnemyLevel": 40,
+    "masteryExp": 279,
+    "nextNodes": [
+      "ClanNode19"
+    ],
+    "missionType": "Interception",
+    "faction": "Infested"
+  },
+  "SolNode173": {
+    "name": "Solium",
+    "systemName": "Eris",
+    "nodeType": 0,
+    "minEnemyLevel": 34,
+    "maxEnemyLevel": 38,
+    "masteryExp": 279,
+    "nextNodes": [
+      "SolNode166"
+    ],
+    "missionType": "Mobile Defense",
+    "faction": "Infested"
+  },
+  "SolNode175": {
+    "name": "Naeglar",
+    "systemName": "Eris",
+    "nodeType": 0,
+    "minEnemyLevel": 30,
+    "maxEnemyLevel": 34,
+    "masteryExp": 279,
+    "nextNodes": [
+      "SolNode153",
+      "SolNode162"
+    ],
+    "missionType": "Hive",
+    "faction": "Infested"
+  },
+  "SolNode177": {
+    "name": "Kappa",
+    "systemName": "Sedna",
+    "nodeType": 0,
+    "minEnemyLevel": 34,
+    "maxEnemyLevel": 38,
+    "masteryExp": 177,
+    "nextNodes": [],
+    "missionType": "Disruption",
+    "faction": "Grineer"
+  },
+  "SolNode18": {
+    "name": "Rhea",
+    "systemName": "Saturn",
+    "nodeType": 0,
+    "minEnemyLevel": 21,
+    "maxEnemyLevel": 26,
+    "masteryExp": 55,
+    "nextNodes": [
+      "ClanNode13"
+    ],
+    "missionType": "Interception",
+    "faction": "Grineer"
+  },
+  "SolNode181": {
+    "name": "Adaro",
+    "systemName": "Sedna",
+    "nodeType": 0,
+    "minEnemyLevel": 32,
+    "maxEnemyLevel": 36,
+    "masteryExp": 177,
+    "nextNodes": [
+      "SolNode187"
+    ],
+    "missionType": "Exterminate",
+    "faction": "Grineer"
+  },
+  "SolNode183": {
+    "name": "Vodyanoi",
+    "systemName": "Sedna",
+    "nodeType": 0,
+    "minEnemyLevel": 85,
+    "maxEnemyLevel": 85,
+    "masteryExp": 177,
+    "nextNodes": [],
+    "missionType": "Arena",
+    "faction": "Grineer"
+  },
+  "SolNode184": {
+    "name": "Rusalka",
+    "systemName": "Sedna",
+    "nodeType": 0,
+    "minEnemyLevel": 32,
+    "maxEnemyLevel": 36,
+    "masteryExp": 177,
+    "nextNodes": [
+      "SolNode185",
+      "SolNode195"
+    ],
+    "missionType": "Sabotage",
+    "faction": "Grineer"
+  },
+  "SolNode185": {
+    "name": "Berehynia",
+    "systemName": "Sedna",
+    "nodeType": 0,
+    "minEnemyLevel": 30,
+    "maxEnemyLevel": 40,
+    "masteryExp": 50,
+    "nextNodes": [
+      "ClanNode15"
+    ],
+    "missionType": "Interception",
+    "faction": "Grineer"
+  },
+  "SolNode187": {
+    "name": "Selkie",
+    "systemName": "Sedna",
+    "nodeType": 0,
+    "minEnemyLevel": 30,
+    "maxEnemyLevel": 40,
+    "masteryExp": 177,
+    "nextNodes": [
+      "SolNode196",
+      "SolNode191"
+    ],
+    "missionType": "Survival",
+    "faction": "Grineer"
+  },
+  "SolNode188": {
+    "name": "Kelpie",
+    "systemName": "Sedna",
+    "nodeType": 0,
+    "minEnemyLevel": 35,
+    "maxEnemyLevel": 40,
+    "masteryExp": 177,
+    "nextNodes": [
+      "SolNode410"
+    ],
+    "missionType": "Spy",
+    "faction": "Grineer"
+  },
+  "SolNode189": {
+    "name": "Naga",
+    "systemName": "Sedna",
+    "nodeType": 0,
+    "minEnemyLevel": 30,
+    "maxEnemyLevel": 34,
+    "masteryExp": 177,
+    "nextNodes": [
+      "SolNode181",
+      "SolNode184"
+    ],
+    "missionType": "Rescue",
+    "faction": "Grineer"
+  },
+  "SolNode19": {
+    "name": "Enceladus",
+    "systemName": "Saturn",
+    "nodeType": 0,
+    "minEnemyLevel": 23,
+    "maxEnemyLevel": 25,
+    "masteryExp": 49,
+    "nextNodes": [
+      "SolNode42",
+      "SolNode96"
+    ],
+    "missionType": "Sabotage",
+    "faction": "Grineer"
+  },
+  "SolNode190": {
+    "name": "Nakki",
+    "systemName": "Sedna",
+    "nodeType": 0,
+    "minEnemyLevel": 40,
+    "maxEnemyLevel": 40,
+    "masteryExp": 177,
+    "nextNodes": [
+      "SolNode193",
+      "SolNode199"
+    ],
+    "missionType": "Arena",
+    "faction": "Grineer"
+  },
+  "SolNode191": {
+    "name": "Marid",
+    "systemName": "Sedna",
+    "nodeType": 0,
+    "minEnemyLevel": 34,
+    "maxEnemyLevel": 38,
+    "masteryExp": 177,
+    "nextNodes": [
+      "SolNode190"
+    ],
+    "missionType": "Hijack",
+    "faction": "Grineer"
+  },
+  "SolNode193": {
+    "name": "Merrow",
+    "systemName": "Sedna",
+    "nodeType": 0,
+    "minEnemyLevel": 35,
+    "maxEnemyLevel": 40,
+    "masteryExp": 100,
+    "nextNodes": [],
+    "missionType": "Assassination",
+    "faction": "Grineer"
+  },
+  "SolNode195": {
+    "name": "Hydron",
+    "systemName": "Sedna",
+    "nodeType": 0,
+    "minEnemyLevel": 30,
+    "maxEnemyLevel": 40,
+    "masteryExp": 177,
+    "nextNodes": [
+      "ClanNode14",
+      "SolNode177"
+    ],
+    "missionType": "Defense",
+    "faction": "Grineer"
+  },
+  "SolNode196": {
+    "name": "Charybdis",
+    "systemName": "Sedna",
+    "nodeType": 0,
+    "minEnemyLevel": 34,
+    "maxEnemyLevel": 38,
+    "masteryExp": 177,
+    "nextNodes": [
+      "SolNode188"
+    ],
+    "missionType": "Mobile Defense",
+    "faction": "Grineer"
+  },
+  "SolNode199": {
+    "name": "Yam",
+    "systemName": "Sedna",
+    "nodeType": 0,
+    "minEnemyLevel": 60,
+    "maxEnemyLevel": 60,
+    "masteryExp": 177,
+    "nextNodes": [
+      "SolNode183"
+    ],
+    "missionType": "Arena",
+    "faction": "Grineer"
+  },
+  "SolNode2": {
+    "name": "Aphrodite",
+    "systemName": "Venus",
+    "nodeType": 0,
+    "minEnemyLevel": 5,
+    "maxEnemyLevel": 8,
+    "masteryExp": 18,
+    "nextNodes": [
+      "SolNode104",
+      "SolNode23"
+    ],
+    "missionType": "Mobile Defense",
+    "faction": "Corpus"
+  },
+  "SolNode20": {
+    "name": "Telesto",
+    "systemName": "Saturn",
+    "nodeType": 0,
+    "minEnemyLevel": 22,
+    "maxEnemyLevel": 24,
+    "masteryExp": 55,
+    "nextNodes": [
+      "SolNode32"
+    ],
+    "missionType": "Exterminate",
+    "faction": "Grineer"
+  },
+  "SolNode203": {
+    "name": "Abaddon",
+    "systemName": "Europa",
+    "nodeType": 0,
+    "minEnemyLevel": 21,
+    "maxEnemyLevel": 23,
+    "masteryExp": 138,
+    "nextNodes": [
+      "ClanNode6"
+    ],
+    "missionType": "Capture",
+    "faction": "Corpus"
+  },
+  "SolNode204": {
+    "name": "Armaros",
+    "systemName": "Europa",
+    "nodeType": 0,
+    "minEnemyLevel": 18,
+    "maxEnemyLevel": 20,
+    "masteryExp": 138,
+    "nextNodes": [],
+    "missionType": "Exterminate",
+    "faction": "Infested"
+  },
+  "SolNode205": {
+    "name": "Baal",
+    "systemName": "Europa",
+    "nodeType": 0,
+    "minEnemyLevel": 21,
+    "maxEnemyLevel": 23,
+    "masteryExp": 138,
+    "nextNodes": [
+      "ClanNode7",
+      "SolNode403"
+    ],
+    "missionType": "Exterminate",
+    "faction": "Corpus"
+  },
+  "SolNode209": {
+    "name": "Morax",
+    "systemName": "Europa",
+    "nodeType": 0,
+    "minEnemyLevel": 18,
+    "maxEnemyLevel": 20,
+    "masteryExp": 138,
+    "nextNodes": [
+      "SolNode217",
+      "SolNode211",
+      "SolNode216"
+    ],
+    "missionType": "Mobile Defense",
+    "faction": "Corpus"
+  },
+  "SolNode21": {
+    "name": "Narcissus",
+    "systemName": "Pluto",
+    "nodeType": 0,
+    "minEnemyLevel": 32,
+    "maxEnemyLevel": 36,
+    "masteryExp": 51,
+    "nextNodes": [
+      "SolNode56",
+      "SolNode72"
+    ],
+    "missionType": "Exterminate",
+    "faction": "Corpus"
+  },
+  "SolNode210": {
+    "name": "Naamah",
+    "systemName": "Europa",
+    "nodeType": 0,
+    "minEnemyLevel": 21,
+    "maxEnemyLevel": 23,
+    "masteryExp": 138,
+    "nextNodes": [
+      "SolNode204"
+    ],
+    "missionType": "Assassination",
+    "faction": "Corpus"
+  },
+  "SolNode211": {
+    "name": "Ose",
+    "systemName": "Europa",
+    "nodeType": 0,
+    "minEnemyLevel": 18,
+    "maxEnemyLevel": 23,
+    "masteryExp": 138,
+    "nextNodes": [
+      "SolNode214"
+    ],
+    "missionType": "Interception",
+    "faction": "Corpus"
+  },
+  "SolNode212": {
+    "name": "Paimon",
+    "systemName": "Europa",
+    "nodeType": 0,
+    "minEnemyLevel": 18,
+    "maxEnemyLevel": 23,
+    "masteryExp": 138,
+    "nextNodes": [],
+    "missionType": "Defense",
+    "faction": "Corpus"
+  },
+  "SolNode214": {
+    "name": "Sorath",
+    "systemName": "Europa",
+    "nodeType": 0,
+    "minEnemyLevel": 19,
+    "maxEnemyLevel": 21,
+    "masteryExp": 138,
+    "nextNodes": [
+      "SolNode205",
+      "SolNode212"
+    ],
+    "missionType": "Hijack",
+    "faction": "Corpus"
+  },
+  "SolNode215": {
+    "name": "Valac",
+    "systemName": "Europa",
+    "nodeType": 0,
+    "minEnemyLevel": 18,
+    "maxEnemyLevel": 20,
+    "masteryExp": 138,
+    "nextNodes": [],
+    "missionType": "Spy",
+    "faction": "Infested"
+  },
+  "SolNode216": {
+    "name": "Valefor",
+    "systemName": "Europa",
+    "nodeType": 0,
+    "minEnemyLevel": 18,
+    "maxEnemyLevel": 23,
+    "masteryExp": 138,
+    "nextNodes": [
+      "SolNode220"
+    ],
+    "missionType": "Excavation",
+    "faction": "Corpus"
+  },
+  "SolNode217": {
+    "name": "Orias",
+    "systemName": "Europa",
+    "nodeType": 0,
+    "minEnemyLevel": 20,
+    "maxEnemyLevel": 22,
+    "masteryExp": 138,
+    "nextNodes": [
+      "SolNode215"
+    ],
+    "missionType": "Rescue",
+    "faction": "Corpus"
+  },
+  "SolNode22": {
+    "name": "Tessera",
+    "systemName": "Venus",
+    "nodeType": 0,
+    "minEnemyLevel": 3,
+    "maxEnemyLevel": 7,
+    "masteryExp": 18,
+    "nextNodes": [
+      "SolNode109",
+      "SolNode107"
+    ],
+    "missionType": "Defense",
+    "faction": "Corpus"
+  },
+  "SolNode220": {
+    "name": "Kokabiel",
+    "systemName": "Europa",
+    "nodeType": 0,
+    "minEnemyLevel": 20,
+    "maxEnemyLevel": 22,
+    "masteryExp": 138,
+    "nextNodes": [
+      "SolNode203",
+      "SolNode210"
+    ],
+    "missionType": "Sabotage",
+    "faction": "Corpus"
+  },
+  "SolNode223": {
+    "name": "Boethius",
+    "systemName": "Mercury",
+    "nodeType": 0,
+    "minEnemyLevel": 8,
+    "maxEnemyLevel": 10,
+    "masteryExp": 3,
+    "nextNodes": [
+      "SolNode94"
+    ],
+    "missionType": "Mobile Defense",
+    "faction": "Infested"
+  },
+  "SolNode224": {
+    "name": "Odin",
+    "systemName": "Mercury",
+    "nodeType": 0,
+    "minEnemyLevel": 6,
+    "maxEnemyLevel": 11,
+    "masteryExp": 3,
+    "nextNodes": [],
+    "missionType": "Interception",
+    "faction": "Grineer"
+  },
+  "SolNode225": {
+    "name": "Suisei",
+    "systemName": "Mercury",
+    "nodeType": 0,
+    "minEnemyLevel": 8,
+    "maxEnemyLevel": 10,
+    "masteryExp": 3,
+    "nextNodes": [
+      "SolNode224",
+      "SolNode108"
+    ],
+    "missionType": "Spy",
+    "faction": "Grineer"
+  },
+  "SolNode226": {
+    "name": "Pantheon",
+    "systemName": "Mercury",
+    "nodeType": 0,
+    "minEnemyLevel": 6,
+    "maxEnemyLevel": 8,
+    "masteryExp": 3,
+    "nextNodes": [
+      "SolNode119"
+    ],
+    "missionType": "Exterminate",
+    "faction": "Grineer"
+  },
+  "SolNode228": {
+    "name": "Plains of Eidolon",
+    "systemName": "Earth",
+    "nodeType": 0,
+    "minEnemyLevel": 10,
+    "maxEnemyLevel": 30,
+    "masteryExp": 24,
+    "nextNodes": [
+      "SolNode39"
+    ],
+    "missionType": "Free Roam",
+    "faction": "Grineer"
+  },
+  "SolNode229": {
+    "name": "Cambion Drift",
+    "systemName": "Deimos",
+    "nodeType": 0,
+    "minEnemyLevel": 15,
+    "maxEnemyLevel": 30,
+    "masteryExp": 0,
+    "nextNodes": [
+      "DeimosHub"
+    ],
+    "missionType": "Free Roam",
+    "faction": "Infested"
+  },
+  "SolNode23": {
+    "name": "Cytherean",
+    "systemName": "Venus",
+    "nodeType": 0,
+    "minEnemyLevel": 6,
+    "maxEnemyLevel": 8,
+    "masteryExp": 18,
+    "nextNodes": [
+      "ClanNode0",
+      "SolNode123"
+    ],
+    "missionType": "Interception",
+    "faction": "Corpus"
+  },
+  "SolNode230": {
+    "name": "Everview Arc",
+    "systemName": "Zariman",
+    "nodeType": 0,
+    "minEnemyLevel": 50,
+    "maxEnemyLevel": 55,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Void Flood",
+    "faction": "Grineer",
+    "questReqs": [
+      "/Lotus/Types/Keys/ZarimanQuest/ZarimanQuestKeyChain"
+    ]
+  },
+  "SolNode231": {
+    "name": "Halako Perimeter",
+    "systemName": "Zariman",
+    "nodeType": 0,
+    "minEnemyLevel": 50,
+    "maxEnemyLevel": 55,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Exterminate",
+    "faction": "Grineer",
+    "questReqs": [
+      "/Lotus/Types/Keys/ZarimanQuest/ZarimanQuestKeyChain"
+    ]
+  },
+  "SolNode232": {
+    "name": "Tuvul Commons",
+    "systemName": "Zariman",
+    "nodeType": 0,
+    "minEnemyLevel": 50,
+    "maxEnemyLevel": 55,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Void Cascade",
+    "faction": "Grineer",
+    "questReqs": [
+      "/Lotus/Types/Keys/ZarimanQuest/ZarimanQuestKeyChain"
+    ]
+  },
+  "SolNode233": {
+    "name": "Oro Works",
+    "systemName": "Zariman",
+    "nodeType": 0,
+    "minEnemyLevel": 50,
+    "maxEnemyLevel": 55,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Void Armageddon",
+    "faction": "Grineer",
+    "questReqs": [
+      "/Lotus/Types/Keys/ZarimanQuest/ZarimanQuestKeyChain"
+    ]
+  },
+  "SolNode234": {
+    "name": "Dormizone",
+    "systemName": "Zariman",
+    "nodeType": 6,
+    "minEnemyLevel": 0,
+    "maxEnemyLevel": 0,
+    "masteryExp": 0,
+    "nextNodes": []
+  },
+  "SolNode235": {
+    "name": "The Greenway",
+    "systemName": "Zariman",
+    "nodeType": 0,
+    "minEnemyLevel": 50,
+    "maxEnemyLevel": 55,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Mobile Defense",
+    "faction": "Grineer",
+    "questReqs": [
+      "/Lotus/Types/Keys/ZarimanQuest/ZarimanQuestKeyChain"
+    ]
+  },
+  "SolNode236": {
+    "name": "The Duviri Experience",
+    "systemName": "Duviri",
+    "nodeType": 0,
+    "minEnemyLevel": 20,
+    "maxEnemyLevel": 20,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Free Roam",
+    "faction": "Duviri",
+    "questReqs": [
+      "/Lotus/Types/Keys/DuviriQuest/DuviriQuestKeyChain"
+    ]
+  },
+  "SolNode237": {
+    "name": "The Lone Story",
+    "systemName": "Duviri",
+    "nodeType": 0,
+    "minEnemyLevel": 20,
+    "maxEnemyLevel": 20,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Free Roam",
+    "faction": "Duviri",
+    "questReqs": [
+      "/Lotus/Types/Keys/DuviriQuest/DuviriQuestKeyChain"
+    ]
+  },
+  "SolNode238": {
+    "name": "The Circuit",
+    "systemName": "Duviri",
+    "nodeType": 0,
+    "minEnemyLevel": 35,
+    "maxEnemyLevel": 55,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "The Circuit",
+    "faction": "Orokin",
+    "questReqs": [
+      "/Lotus/Types/Keys/DuviriQuest/DuviriQuestKeyChain"
+    ]
+  },
+  "SolNode239": {
+    "name": "Vesper Relay",
+    "systemName": "Venus",
+    "nodeType": 0,
+    "minEnemyLevel": 35,
+    "maxEnemyLevel": 45,
+    "masteryExp": 50,
+    "nextNodes": [],
+    "missionType": "Follie's Hunt",
+    "faction": "Tenno"
+  },
+  "SolNode24": {
+    "name": "Oro",
+    "systemName": "Earth",
+    "nodeType": 0,
+    "minEnemyLevel": 20,
+    "maxEnemyLevel": 25,
+    "masteryExp": 24,
+    "nextNodes": [
+      "ClanNode3"
+    ],
+    "missionType": "Assassination",
+    "faction": "Grineer"
+  },
+  "SolNode25": {
+    "name": "Callisto",
+    "systemName": "Jupiter",
+    "nodeType": 0,
+    "minEnemyLevel": 15,
+    "maxEnemyLevel": 20,
+    "masteryExp": 51,
+    "nextNodes": [
+      "ClanNode5"
+    ],
+    "missionType": "Interception",
+    "faction": "Corpus"
+  },
+  "SolNode250": {
+    "name": "Recall: Hunhullus",
+    "systemName": "Dark Refractory, Deimos",
+    "nodeType": 0,
+    "minEnemyLevel": 65,
+    "maxEnemyLevel": 70,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "The Perita Rebellion",
+    "faction": "Orokin",
+    "questReqs": [
+      "/Lotus/Types/Keys/TauPrequel/TauPrequelQuestKeyChain"
+    ]
+  },
+  "SolNode251": {
+    "name": "Recall: Dactolyst",
+    "systemName": "Dark Refractory, Deimos",
+    "nodeType": 0,
+    "minEnemyLevel": 65,
+    "maxEnemyLevel": 70,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "The Perita Rebellion",
+    "faction": "Orokin",
+    "questReqs": [
+      "/Lotus/Types/Keys/TauPrequel/TauPrequelQuestKeyChain"
+    ]
+  },
+  "SolNode252": {
+    "name": "Recall: Vanguard",
+    "systemName": "Dark Refractory, Deimos",
+    "nodeType": 0,
+    "minEnemyLevel": 65,
+    "maxEnemyLevel": 70,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "The Perita Rebellion",
+    "faction": "Orokin",
+    "questReqs": [
+      "/Lotus/Types/Keys/TauPrequel/TauPrequelQuestKeyChain"
+    ]
+  },
+  "SolNode253": {
+    "name": "Descend",
+    "systemName": "Dark Refractory, Deimos",
+    "nodeType": 0,
+    "minEnemyLevel": 65,
+    "maxEnemyLevel": 65,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "The Descendia",
+    "faction": "Orokin",
+    "questReqs": [
+      "/Lotus/Types/Keys/TauPrequel/TauPrequelQuestKeyChain"
+    ]
+  },
+  "SolNode254": {
+    "name": "Descend from Marie's Sanctuary",
+    "systemName": "Dark Refractory, Deimos",
+    "nodeType": 0,
+    "minEnemyLevel": 72,
+    "maxEnemyLevel": 72,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "The Descendia",
+    "faction": "Orokin"
+  },
+  "SolNode255": {
+    "name": "Descend from Lyon's Sanctuary",
+    "systemName": "Dark Refractory, Deimos",
+    "nodeType": 0,
+    "minEnemyLevel": 79,
+    "maxEnemyLevel": 79,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "The Descendia",
+    "faction": "Orokin"
+  },
+  "SolNode256": {
+    "name": "Roathe's Oblivion",
+    "systemName": "Dark Refractory, Deimos",
+    "nodeType": 0,
+    "minEnemyLevel": 86,
+    "maxEnemyLevel": 86,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "The Descendia",
+    "faction": "Orokin"
+  },
+  "SolNode257": {
+    "name": "The Guilty",
+    "systemName": "Dark Refractory, Deimos",
+    "nodeType": 0,
+    "minEnemyLevel": 165,
+    "maxEnemyLevel": 170,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "The Perita Rebellion",
+    "faction": "Orokin"
+  },
+  "SolNode26": {
+    "name": "Lith",
+    "systemName": "Earth",
+    "nodeType": 0,
+    "minEnemyLevel": 2,
+    "maxEnemyLevel": 5,
+    "masteryExp": 24,
+    "nextNodes": [
+      "SolNode79"
+    ],
+    "missionType": "Defense",
+    "faction": "Grineer"
+  },
+  "SolNode27": {
+    "name": "E Prime",
+    "systemName": "Earth",
+    "nodeType": 0,
+    "minEnemyLevel": 1,
+    "maxEnemyLevel": 3,
+    "masteryExp": 24,
+    "nextNodes": [
+      "SolNode89"
+    ],
+    "missionType": "Exterminate",
+    "faction": "Grineer"
+  },
+  "SolNode28": {
+    "name": "Terminus",
+    "systemName": "Mercury",
+    "nodeType": 0,
+    "minEnemyLevel": 8,
+    "maxEnemyLevel": 10,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode130"
+    ],
+    "missionType": "Sabotage",
+    "faction": "Infested"
+  },
+  "SolNode30": {
+    "name": "Olympus",
+    "systemName": "Mars",
+    "nodeType": 0,
+    "minEnemyLevel": 15,
+    "maxEnemyLevel": 20,
+    "masteryExp": 51,
+    "nextNodes": [],
+    "missionType": "Disruption",
+    "faction": "Grineer"
+  },
+  "SolNode300": {
+    "name": "Plato",
+    "systemName": "Lua",
+    "nodeType": 0,
+    "minEnemyLevel": 25,
+    "maxEnemyLevel": 30,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode304",
+      "SolNode307"
+    ],
+    "missionType": "Exterminate",
+    "faction": "Grineer",
+    "questReqs": [
+      "/Lotus/Types/Keys/OrokinMoonQuest/OrokinMoonQuestKeyChain"
+    ]
+  },
+  "SolNode301": {
+    "name": "Grimaldi",
+    "systemName": "Lua",
+    "nodeType": 0,
+    "minEnemyLevel": 25,
+    "maxEnemyLevel": 30,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode305",
+      "SolNode309"
+    ],
+    "missionType": "Mobile Defense",
+    "faction": "Grineer"
+  },
+  "SolNode302": {
+    "name": "Tycho",
+    "systemName": "Lua",
+    "nodeType": 0,
+    "minEnemyLevel": 25,
+    "maxEnemyLevel": 30,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode306"
+    ],
+    "missionType": "Survival",
+    "faction": "Corpus"
+  },
+  "SolNode304": {
+    "name": "Copernicus",
+    "systemName": "Lua",
+    "nodeType": 0,
+    "minEnemyLevel": 25,
+    "maxEnemyLevel": 30,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode301"
+    ],
+    "missionType": "Capture",
+    "faction": "Corpus"
+  },
+  "SolNode305": {
+    "name": "Stöfler",
+    "systemName": "Lua",
+    "nodeType": 0,
+    "minEnemyLevel": 25,
+    "maxEnemyLevel": 30,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode308"
+    ],
+    "missionType": "Defense",
+    "faction": "Grineer"
+  },
+  "SolNode306": {
+    "name": "Pavlov",
+    "systemName": "Lua",
+    "nodeType": 0,
+    "minEnemyLevel": 25,
+    "maxEnemyLevel": 30,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode308"
+    ],
+    "missionType": "Spy",
+    "faction": "Corpus"
+  },
+  "SolNode307": {
+    "name": "Zeipel",
+    "systemName": "Lua",
+    "nodeType": 0,
+    "minEnemyLevel": 25,
+    "maxEnemyLevel": 30,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode302"
+    ],
+    "missionType": "Rescue",
+    "faction": "Corpus"
+  },
+  "SolNode308": {
+    "name": "Apollo",
+    "systemName": "Lua",
+    "nodeType": 0,
+    "minEnemyLevel": 35,
+    "maxEnemyLevel": 40,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Disruption",
+    "faction": "Corpus",
+    "questReqs": [
+      "/Lotus/Types/Keys/WarWithinQuest/WarWithinQuestKeyChain"
+    ]
+  },
+  "SolNode309": {
+    "name": "Yuvarium",
+    "systemName": "Lua",
+    "nodeType": 0,
+    "minEnemyLevel": 25,
+    "maxEnemyLevel": 30,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode310"
+    ],
+    "missionType": "Conjunction Survival",
+    "faction": "Orokin"
+  },
+  "SolNode31": {
+    "name": "Anthe",
+    "systemName": "Saturn",
+    "nodeType": 0,
+    "minEnemyLevel": 22,
+    "maxEnemyLevel": 24,
+    "masteryExp": 55,
+    "nextNodes": [
+      "SolNode18"
+    ],
+    "missionType": "Rescue",
+    "faction": "Grineer"
+  },
+  "SolNode310": {
+    "name": "Circulus",
+    "systemName": "Lua",
+    "nodeType": 0,
+    "minEnemyLevel": 80,
+    "maxEnemyLevel": 100,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Conjunction Survival",
+    "faction": "Orokin"
+  },
+  "SolNode32": {
+    "name": "Tethys",
+    "systemName": "Saturn",
+    "nodeType": 0,
+    "minEnemyLevel": 24,
+    "maxEnemyLevel": 26,
+    "masteryExp": 55,
+    "nextNodes": [
+      "SaturnToUranusJunction"
+    ],
+    "missionType": "Assassination",
+    "faction": "Grineer"
+  },
+  "SolNode33": {
+    "name": "Ariel",
+    "systemName": "Uranus",
+    "nodeType": 0,
+    "minEnemyLevel": 25,
+    "maxEnemyLevel": 27,
+    "masteryExp": 69,
+    "nextNodes": [
+      "SolNode83"
+    ],
+    "missionType": "Capture",
+    "faction": "Grineer"
+  },
+  "SolNode34": {
+    "name": "Sycorax",
+    "systemName": "Uranus",
+    "nodeType": 0,
+    "minEnemyLevel": 24,
+    "maxEnemyLevel": 26,
+    "masteryExp": 69,
+    "nextNodes": [
+      "SolNode33",
+      "SolNode60",
+      "SolNode98"
+    ],
+    "missionType": "Exterminate",
+    "faction": "Grineer"
+  },
+  "SolNode36": {
+    "name": "Martialis",
+    "systemName": "Mars",
+    "nodeType": 0,
+    "minEnemyLevel": 10,
+    "maxEnemyLevel": 12,
+    "masteryExp": 51,
+    "nextNodes": [
+      "MarsToCeresJunction",
+      "SolNode68",
+      "SolNode45"
+    ],
+    "missionType": "Rescue",
+    "faction": "Grineer"
+  },
+  "SolNode38": {
+    "name": "Minthe",
+    "systemName": "Pluto",
+    "nodeType": 0,
+    "minEnemyLevel": 30,
+    "maxEnemyLevel": 34,
+    "masteryExp": 51,
+    "nextNodes": [
+      "SolNode102"
+    ],
+    "missionType": "Mobile Defense",
+    "faction": "Corpus"
+  },
+  "SolNode39": {
+    "name": "Everest",
+    "systemName": "Earth",
+    "nodeType": 0,
+    "minEnemyLevel": 1,
+    "maxEnemyLevel": 6,
+    "masteryExp": 24,
+    "nextNodes": [
+      "SolNode75",
+      "ClanNode2"
+    ],
+    "missionType": "Excavation",
+    "faction": "Grineer"
+  },
+  "SolNode4": {
+    "name": "Acheron",
+    "systemName": "Pluto",
+    "nodeType": 0,
+    "minEnemyLevel": 34,
+    "maxEnemyLevel": 38,
+    "masteryExp": 51,
+    "nextNodes": [
+      "PlutoToErisJunction"
+    ],
+    "missionType": "Exterminate",
+    "faction": "Corpus"
+  },
+  "SolNode400": {
+    "name": "Teshub",
+    "systemName": "Void",
+    "nodeType": 0,
+    "minEnemyLevel": 10,
+    "maxEnemyLevel": 15,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode401"
+    ],
+    "missionType": "Exterminate",
+    "faction": "Orokin"
+  },
+  "SolNode401": {
+    "name": "Hepit",
+    "systemName": "Void",
+    "nodeType": 0,
+    "minEnemyLevel": 10,
+    "maxEnemyLevel": 15,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode402"
+    ],
+    "missionType": "Capture",
+    "faction": "Orokin"
+  },
+  "SolNode402": {
+    "name": "Taranis",
+    "systemName": "Void",
+    "nodeType": 0,
+    "minEnemyLevel": 10,
+    "maxEnemyLevel": 15,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Defense",
+    "faction": "Orokin"
+  },
+  "SolNode403": {
+    "name": "Tiwaz",
+    "systemName": "Void",
+    "nodeType": 0,
+    "minEnemyLevel": 20,
+    "maxEnemyLevel": 25,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode404"
+    ],
+    "missionType": "Mobile Defense",
+    "faction": "Orokin"
+  },
+  "SolNode404": {
+    "name": "Stribog",
+    "systemName": "Void",
+    "nodeType": 0,
+    "minEnemyLevel": 20,
+    "maxEnemyLevel": 25,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode405"
+    ],
+    "missionType": "Sabotage",
+    "faction": "Orokin"
+  },
+  "SolNode405": {
+    "name": "Ani",
+    "systemName": "Void",
+    "nodeType": 0,
+    "minEnemyLevel": 20,
+    "maxEnemyLevel": 25,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Survival",
+    "faction": "Orokin"
+  },
+  "SolNode406": {
+    "name": "Ukko",
+    "systemName": "Void",
+    "nodeType": 0,
+    "minEnemyLevel": 30,
+    "maxEnemyLevel": 35,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode407"
+    ],
+    "missionType": "Capture",
+    "faction": "Orokin"
+  },
+  "SolNode407": {
+    "name": "Oxomoco",
+    "systemName": "Void",
+    "nodeType": 0,
+    "minEnemyLevel": 30,
+    "maxEnemyLevel": 35,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode408"
+    ],
+    "missionType": "Exterminate",
+    "faction": "Orokin"
+  },
+  "SolNode408": {
+    "name": "Belenus",
+    "systemName": "Void",
+    "nodeType": 0,
+    "minEnemyLevel": 30,
+    "maxEnemyLevel": 35,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Defense",
+    "faction": "Orokin"
+  },
+  "SolNode409": {
+    "name": "Mot",
+    "systemName": "Void",
+    "nodeType": 0,
+    "minEnemyLevel": 40,
+    "maxEnemyLevel": 45,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Survival",
+    "faction": "Orokin"
+  },
+  "SolNode41": {
+    "name": "Arval",
+    "systemName": "Mars",
+    "nodeType": 0,
+    "minEnemyLevel": 9,
+    "maxEnemyLevel": 11,
+    "masteryExp": 51,
+    "nextNodes": [
+      "SolNode46",
+      "SolNode58"
+    ],
+    "missionType": "Spy",
+    "faction": "Grineer"
+  },
+  "SolNode410": {
+    "name": "Aten",
+    "systemName": "Void",
+    "nodeType": 0,
+    "minEnemyLevel": 40,
+    "maxEnemyLevel": 45,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode411"
+    ],
+    "missionType": "Mobile Defense",
+    "faction": "Orokin"
+  },
+  "SolNode411": {
+    "name": "Marduk",
+    "systemName": "Void",
+    "nodeType": 0,
+    "minEnemyLevel": 40,
+    "maxEnemyLevel": 45,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode412"
+    ],
+    "missionType": "Sabotage",
+    "faction": "Orokin"
+  },
+  "SolNode412": {
+    "name": "Mithra",
+    "systemName": "Void",
+    "nodeType": 0,
+    "minEnemyLevel": 40,
+    "maxEnemyLevel": 45,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode409"
+    ],
+    "missionType": "Interception",
+    "faction": "Orokin"
+  },
+  "SolNode42": {
+    "name": "Helene",
+    "systemName": "Saturn",
+    "nodeType": 0,
+    "minEnemyLevel": 21,
+    "maxEnemyLevel": 26,
+    "masteryExp": 55,
+    "nextNodes": [
+      "SolNode32"
+    ],
+    "missionType": "Defense",
+    "faction": "Grineer"
+  },
+  "SolNode43": {
+    "name": "Cerberus",
+    "systemName": "Pluto",
+    "nodeType": 0,
+    "minEnemyLevel": 30,
+    "maxEnemyLevel": 40,
+    "masteryExp": 51,
+    "nextNodes": [
+      "SolNode81"
+    ],
+    "missionType": "Interception",
+    "faction": "Corpus"
+  },
+  "SolNode45": {
+    "name": "Ara",
+    "systemName": "Mars",
+    "nodeType": 0,
+    "minEnemyLevel": 10,
+    "maxEnemyLevel": 12,
+    "masteryExp": 51,
+    "nextNodes": [
+      "SolNode106",
+      "SolNode904"
+    ],
+    "missionType": "Capture",
+    "faction": "Grineer"
+  },
+  "SolNode450": {
+    "name": "Tyana Pass",
+    "systemName": "Mars",
+    "nodeType": 0,
+    "minEnemyLevel": 25,
+    "maxEnemyLevel": 30,
+    "masteryExp": 18,
+    "nextNodes": [],
+    "missionType": "Mirror Defense",
+    "faction": "Corpus",
+    "questReqs": [
+      "/Lotus/Types/Keys/InfestedMicroplanetQuest/InfestedMicroplanetQuestKeyChain"
+    ]
+  },
+  "SolNode451": {
+    "name": "Saya's Visions",
+    "systemName": "Earth",
+    "nodeType": 0,
+    "minEnemyLevel": 5,
+    "maxEnemyLevel": 15,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Shrine Defense",
+    "faction": "Infested"
+  },
+  "SolNode46": {
+    "name": "Spear",
+    "systemName": "Mars",
+    "nodeType": 0,
+    "minEnemyLevel": 8,
+    "maxEnemyLevel": 12,
+    "masteryExp": 51,
+    "nextNodes": [
+      "SolNode45",
+      "SolNode450"
+    ],
+    "missionType": "Defense",
+    "faction": "Grineer"
+  },
+  "SolNode48": {
+    "name": "Regna",
+    "systemName": "Pluto",
+    "nodeType": 0,
+    "minEnemyLevel": 34,
+    "maxEnemyLevel": 38,
+    "masteryExp": 51,
+    "nextNodes": [
+      "ClanNode25",
+      "ErisToSednaJunction"
+    ],
+    "missionType": "Rescue",
+    "faction": "Corpus"
+  },
+  "SolNode49": {
+    "name": "Larissa",
+    "systemName": "Neptune",
+    "nodeType": 0,
+    "minEnemyLevel": 29,
+    "maxEnemyLevel": 31,
+    "masteryExp": 52,
+    "nextNodes": [
+      "SolNode406"
+    ],
+    "missionType": "Mobile Defense",
+    "faction": "Corpus"
+  },
+  "SolNode50": {
+    "name": "Numa",
+    "systemName": "Saturn",
+    "nodeType": 0,
+    "minEnemyLevel": 22,
+    "maxEnemyLevel": 24,
+    "masteryExp": 55,
+    "nextNodes": [
+      "SolNode19",
+      "SolNode906"
+    ],
+    "missionType": "Rescue",
+    "faction": "Grineer"
+  },
+  "SolNode51": {
+    "name": "Hades",
+    "systemName": "Pluto",
+    "nodeType": 0,
+    "minEnemyLevel": 35,
+    "maxEnemyLevel": 45,
+    "masteryExp": 51,
+    "nextNodes": [],
+    "missionType": "Assassination",
+    "faction": "Corpus"
+  },
+  "SolNode53": {
+    "name": "Themisto",
+    "systemName": "Jupiter",
+    "nodeType": 0,
+    "minEnemyLevel": 18,
+    "maxEnemyLevel": 20,
+    "masteryExp": 51,
+    "nextNodes": [
+      "JupiterToSaturnJunction"
+    ],
+    "missionType": "Assassination",
+    "faction": "Corpus"
+  },
+  "SolNode56": {
+    "name": "Cypress",
+    "systemName": "Pluto",
+    "nodeType": 0,
+    "minEnemyLevel": 34,
+    "maxEnemyLevel": 38,
+    "masteryExp": 51,
+    "nextNodes": [
+      "SolNode43"
+    ],
+    "missionType": "Sabotage",
+    "faction": "Corpus"
+  },
+  "SolNode57": {
+    "name": "Sao",
+    "systemName": "Neptune",
+    "nodeType": 0,
+    "minEnemyLevel": 30,
+    "maxEnemyLevel": 32,
+    "masteryExp": 52,
+    "nextNodes": [
+      "SolNode118",
+      "SolNode17",
+      "NeptuneToPlutoJunction"
+    ],
+    "missionType": "Sabotage",
+    "faction": "Corpus"
+  },
+  "SolNode58": {
+    "name": "Hellas",
+    "systemName": "Mars",
+    "nodeType": 0,
+    "minEnemyLevel": 8,
+    "maxEnemyLevel": 12,
+    "masteryExp": 51,
+    "nextNodes": [
+      "SolNode65",
+      "SolNode30"
+    ],
+    "missionType": "Exterminate",
+    "faction": "Grineer"
+  },
+  "SolNode59": {
+    "name": "Eurasia",
+    "systemName": "Earth",
+    "nodeType": 0,
+    "minEnemyLevel": 3,
+    "maxEnemyLevel": 6,
+    "masteryExp": 24,
+    "nextNodes": [
+      "EarthToMarsJunction"
+    ],
+    "missionType": "Mobile Defense",
+    "faction": "Grineer"
+  },
+  "SolNode6": {
+    "name": "Despina",
+    "systemName": "Neptune",
+    "nodeType": 0,
+    "minEnemyLevel": 27,
+    "maxEnemyLevel": 32,
+    "masteryExp": 52,
+    "nextNodes": [
+      "SolNode57"
+    ],
+    "missionType": "Excavation",
+    "faction": "Corpus"
+  },
+  "SolNode60": {
+    "name": "Caliban",
+    "systemName": "Uranus",
+    "nodeType": 0,
+    "minEnemyLevel": 25,
+    "maxEnemyLevel": 27,
+    "masteryExp": 69,
+    "nextNodes": [
+      "SolNode122",
+      "SolNode114"
+    ],
+    "missionType": "Rescue",
+    "faction": "Grineer"
+  },
+  "SolNode61": {
+    "name": "Ishtar",
+    "systemName": "Venus",
+    "nodeType": 0,
+    "minEnemyLevel": 6,
+    "maxEnemyLevel": 8,
+    "masteryExp": 24,
+    "nextNodes": [
+      "ClanNode1",
+      "SolNode902"
+    ],
+    "missionType": "Sabotage",
+    "faction": "Corpus"
+  },
+  "SolNode62": {
+    "name": "Neso",
+    "systemName": "Neptune",
+    "nodeType": 0,
+    "minEnemyLevel": 29,
+    "maxEnemyLevel": 31,
+    "masteryExp": 52,
+    "nextNodes": [
+      "SolNode84",
+      "SolNode908"
+    ],
+    "missionType": "Exterminate",
+    "faction": "Corpus"
+  },
+  "SolNode63": {
+    "name": "Mantle",
+    "systemName": "Earth",
+    "nodeType": 0,
+    "minEnemyLevel": 2,
+    "maxEnemyLevel": 4,
+    "masteryExp": 24,
+    "nextNodes": [
+      "CetusHub4",
+      "SolNode85"
+    ],
+    "missionType": "Capture",
+    "faction": "Grineer"
+  },
+  "SolNode64": {
+    "name": "Umbriel",
+    "systemName": "Uranus",
+    "nodeType": 0,
+    "minEnemyLevel": 24,
+    "maxEnemyLevel": 29,
+    "masteryExp": 69,
+    "nextNodes": [
+      "SolNode69"
+    ],
+    "missionType": "Interception",
+    "faction": "Grineer"
+  },
+  "SolNode65": {
+    "name": "Gradivus",
+    "systemName": "Mars",
+    "nodeType": 0,
+    "minEnemyLevel": 9,
+    "maxEnemyLevel": 12,
+    "masteryExp": 45,
+    "nextNodes": [
+      "MarsToPhobosJunction"
+    ],
+    "missionType": "Sabotage",
+    "faction": "Corpus"
+  },
+  "SolNode66": {
+    "name": "Unda",
+    "systemName": "Venus",
+    "nodeType": 0,
+    "minEnemyLevel": 6,
+    "maxEnemyLevel": 8,
+    "masteryExp": 18,
+    "nextNodes": [
+      "SolNode104"
+    ],
+    "missionType": "Spy",
+    "faction": "Corpus"
+  },
+  "SolNode67": {
+    "name": "Dione",
+    "systemName": "Saturn",
+    "nodeType": 0,
+    "minEnemyLevel": 21,
+    "maxEnemyLevel": 23,
+    "masteryExp": 55,
+    "nextNodes": [
+      "SolNode31",
+      "SolNode20"
+    ],
+    "missionType": "Spy",
+    "faction": "Grineer"
+  },
+  "SolNode68": {
+    "name": "Vallis",
+    "systemName": "Mars",
+    "nodeType": 0,
+    "minEnemyLevel": 11,
+    "maxEnemyLevel": 13,
+    "masteryExp": 51,
+    "nextNodes": [],
+    "missionType": "Mobile Defense",
+    "faction": "Grineer"
+  },
+  "SolNode69": {
+    "name": "Ophelia",
+    "systemName": "Uranus",
+    "nodeType": 0,
+    "minEnemyLevel": 24,
+    "maxEnemyLevel": 29,
+    "masteryExp": 69,
+    "nextNodes": [
+      "SolNode114"
+    ],
+    "missionType": "Survival",
+    "faction": "Grineer"
+  },
+  "SolNode70": {
+    "name": "Cassini",
+    "systemName": "Saturn",
+    "nodeType": 0,
+    "minEnemyLevel": 21,
+    "maxEnemyLevel": 23,
+    "masteryExp": 55,
+    "nextNodes": [
+      "SolNode50"
+    ],
+    "missionType": "Capture",
+    "faction": "Grineer"
+  },
+  "SolNode701": {
+    "name": "Jordas Golem Assassinate",
+    "systemName": "Eris",
+    "nodeType": 0,
+    "minEnemyLevel": 32,
+    "maxEnemyLevel": 34,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Assassination",
+    "faction": "Infested"
+  },
+  "SolNode705": {
+    "name": "Mutalist Alad V Assassinate",
+    "systemName": "Eris",
+    "nodeType": 0,
+    "minEnemyLevel": 30,
+    "maxEnemyLevel": 35,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Assassination",
+    "faction": "Infested"
+  },
+  "SolNode706": {
+    "name": "Horend",
+    "systemName": "Deimos",
+    "nodeType": 0,
+    "minEnemyLevel": 12,
+    "maxEnemyLevel": 14,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode708"
+    ],
+    "missionType": "Capture",
+    "faction": "Infested"
+  },
+  "SolNode707": {
+    "name": "Hyf",
+    "systemName": "Deimos",
+    "nodeType": 0,
+    "minEnemyLevel": 15,
+    "maxEnemyLevel": 20,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode712"
+    ],
+    "missionType": "Defense",
+    "faction": "Infested"
+  },
+  "SolNode708": {
+    "name": "Phlegyas",
+    "systemName": "Deimos",
+    "nodeType": 0,
+    "minEnemyLevel": 13,
+    "maxEnemyLevel": 15,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode229",
+      "SolNode710"
+    ],
+    "missionType": "Exterminate",
+    "faction": "Infested"
+  },
+  "SolNode709": {
+    "name": "Dirus",
+    "systemName": "Deimos",
+    "nodeType": 0,
+    "minEnemyLevel": 15,
+    "maxEnemyLevel": 17,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode712"
+    ],
+    "missionType": "Mobile Defense",
+    "faction": "Infested"
+  },
+  "SolNode710": {
+    "name": "Formido",
+    "systemName": "Deimos",
+    "nodeType": 0,
+    "minEnemyLevel": 14,
+    "maxEnemyLevel": 16,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode709",
+      "SolNode707"
+    ],
+    "missionType": "Sabotage",
+    "faction": "Infested"
+  },
+  "SolNode711": {
+    "name": "Terrorem",
+    "systemName": "Deimos",
+    "nodeType": 0,
+    "minEnemyLevel": 25,
+    "maxEnemyLevel": 35,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode713"
+    ],
+    "missionType": "Survival",
+    "faction": "Infested"
+  },
+  "SolNode712": {
+    "name": "Magnacidium",
+    "systemName": "Deimos",
+    "nodeType": 0,
+    "minEnemyLevel": 20,
+    "maxEnemyLevel": 25,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode711"
+    ],
+    "missionType": "Assassination",
+    "faction": "Infested"
+  },
+  "SolNode713": {
+    "name": "Exequias",
+    "systemName": "Deimos",
+    "nodeType": 0,
+    "minEnemyLevel": 30,
+    "maxEnemyLevel": 35,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Assassination",
+    "faction": "Infested"
+  },
+  "SolNode715": {
+    "name": "Effervo",
+    "systemName": "Deimos",
+    "nodeType": 0,
+    "minEnemyLevel": 55,
+    "maxEnemyLevel": 60,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Assassination",
+    "faction": "The Murmur",
+    "questReqs": [
+      "/Lotus/Types/Keys/EntratiLab/EntratiQuestKeyChain"
+    ]
+  },
+  "SolNode716": {
+    "name": "Nex",
+    "systemName": "Deimos",
+    "nodeType": 0,
+    "minEnemyLevel": 55,
+    "maxEnemyLevel": 60,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Exterminate",
+    "faction": "The Murmur",
+    "questReqs": [
+      "/Lotus/Types/Keys/EntratiLab/EntratiQuestKeyChain"
+    ]
+  },
+  "SolNode717": {
+    "name": "Persto",
+    "systemName": "Deimos",
+    "nodeType": 0,
+    "minEnemyLevel": 55,
+    "maxEnemyLevel": 60,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Survival",
+    "faction": "The Murmur",
+    "questReqs": [
+      "/Lotus/Types/Keys/EntratiLab/EntratiQuestKeyChain"
+    ]
+  },
+  "SolNode718": {
+    "name": "Cambire",
+    "systemName": "Deimos",
+    "nodeType": 0,
+    "minEnemyLevel": 55,
+    "maxEnemyLevel": 60,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Alchemy",
+    "faction": "The Murmur",
+    "questReqs": [
+      "/Lotus/Types/Keys/EntratiLab/EntratiQuestKeyChain"
+    ]
+  },
+  "SolNode719": {
+    "name": "Munio",
+    "systemName": "Deimos",
+    "nodeType": 0,
+    "minEnemyLevel": 55,
+    "maxEnemyLevel": 60,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Mirror Defense",
+    "faction": "The Murmur",
+    "questReqs": [
+      "/Lotus/Types/Keys/EntratiLab/EntratiQuestKeyChain"
+    ]
+  },
+  "SolNode72": {
+    "name": "Outer Terminus",
+    "systemName": "Pluto",
+    "nodeType": 0,
+    "minEnemyLevel": 30,
+    "maxEnemyLevel": 40,
+    "masteryExp": 51,
+    "nextNodes": [
+      "ClanNode24"
+    ],
+    "missionType": "Defense",
+    "faction": "Corpus"
+  },
+  "SolNode720": {
+    "name": "Testudo",
+    "systemName": "Deimos",
+    "nodeType": 0,
+    "minEnemyLevel": 220,
+    "maxEnemyLevel": 240,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Netracell",
+    "hidden": true
+  },
+  "SolNode721": {
+    "name": "Armatus",
+    "systemName": "Deimos",
+    "nodeType": 0,
+    "minEnemyLevel": 55,
+    "maxEnemyLevel": 60,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Disruption",
+    "faction": "The Murmur",
+    "questReqs": [
+      "/Lotus/Types/Keys/ProteaQuest/ProteaQuestKeyChain",
+      "/Lotus/Types/Keys/EntratiLab/EntratiQuestKeyChain"
+    ]
+  },
+  "SolNode723": {
+    "name": "Brutus",
+    "systemName": "Uranus",
+    "nodeType": 0,
+    "minEnemyLevel": 45,
+    "maxEnemyLevel": 50,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Ascension",
+    "faction": "Corpus",
+    "hidden": true,
+    "questReqs": [
+      "/Lotus/Types/Keys/JadeShadows/JadeShadowQuestKeyChain"
+    ]
+  },
+  "SolNode73": {
+    "name": "Ananke",
+    "systemName": "Jupiter",
+    "nodeType": 0,
+    "minEnemyLevel": 16,
+    "maxEnemyLevel": 18,
+    "masteryExp": 51,
+    "nextNodes": [
+      "SolNode97",
+      "SolNode25"
+    ],
+    "missionType": "Capture",
+    "faction": "Corpus"
+  },
+  "SolNode74": {
+    "name": "Carme",
+    "systemName": "Jupiter",
+    "nodeType": 0,
+    "minEnemyLevel": 16,
+    "maxEnemyLevel": 18,
+    "masteryExp": 51,
+    "nextNodes": [
+      "SolNode121"
+    ],
+    "missionType": "Mobile Defense",
+    "faction": "Corpus"
+  },
+  "SolNode740": {
+    "name": "The Ropalolyst",
+    "systemName": "Jupiter",
+    "nodeType": 0,
+    "minEnemyLevel": 40,
+    "maxEnemyLevel": 40,
+    "masteryExp": 55,
+    "nextNodes": [],
+    "missionType": "Assassination",
+    "faction": "Sentient"
+  },
+  "SolNode741": {
+    "name": "Koro",
+    "systemName": "Kuva Fortress",
+    "nodeType": 0,
+    "minEnemyLevel": 29,
+    "maxEnemyLevel": 31,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode743",
+      "SolNode742"
+    ],
+    "missionType": "Assault",
+    "faction": "Grineer"
+  },
+  "SolNode742": {
+    "name": "Nabuk",
+    "systemName": "Kuva Fortress",
+    "nodeType": 0,
+    "minEnemyLevel": 30,
+    "maxEnemyLevel": 32,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode747"
+    ],
+    "missionType": "Defense",
+    "faction": "Grineer"
+  },
+  "SolNode743": {
+    "name": "Rotuma",
+    "systemName": "Kuva Fortress",
+    "nodeType": 0,
+    "minEnemyLevel": 30,
+    "maxEnemyLevel": 32,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode748"
+    ],
+    "missionType": "Mobile Defense",
+    "faction": "Grineer"
+  },
+  "SolNode744": {
+    "name": "Taveuni",
+    "systemName": "Kuva Fortress",
+    "nodeType": 0,
+    "minEnemyLevel": 32,
+    "maxEnemyLevel": 37,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Survival",
+    "faction": "Grineer"
+  },
+  "SolNode745": {
+    "name": "Tamu",
+    "systemName": "Kuva Fortress",
+    "nodeType": 0,
+    "minEnemyLevel": 35,
+    "maxEnemyLevel": 40,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Disruption",
+    "faction": "Grineer"
+  },
+  "SolNode746": {
+    "name": "Dakata",
+    "systemName": "Kuva Fortress",
+    "nodeType": 0,
+    "minEnemyLevel": 28,
+    "maxEnemyLevel": 30,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode741"
+    ],
+    "missionType": "Exterminate",
+    "faction": "Grineer",
+    "questReqs": [
+      "/Lotus/Types/Keys/WarWithinQuest/WarWithinQuestKeyChain"
+    ]
+  },
+  "SolNode747": {
+    "name": "Pago",
+    "systemName": "Kuva Fortress",
+    "nodeType": 0,
+    "minEnemyLevel": 31,
+    "maxEnemyLevel": 33,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode744"
+    ],
+    "missionType": "Spy",
+    "faction": "Grineer"
+  },
+  "SolNode748": {
+    "name": "Garus",
+    "systemName": "Kuva Fortress",
+    "nodeType": 0,
+    "minEnemyLevel": 31,
+    "maxEnemyLevel": 33,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode745"
+    ],
+    "missionType": "Rescue",
+    "faction": "Grineer"
+  },
+  "SolNode75": {
+    "name": "Cervantes",
+    "systemName": "Earth",
+    "nodeType": 0,
+    "minEnemyLevel": 4,
+    "maxEnemyLevel": 6,
+    "masteryExp": 24,
+    "nextNodes": [
+      "SolNode903",
+      "SolNode300"
+    ],
+    "missionType": "Sabotage",
+    "faction": "Grineer"
+  },
+  "SolNode76": {
+    "name": "Hydra",
+    "systemName": "Pluto",
+    "nodeType": 0,
+    "minEnemyLevel": 30,
+    "maxEnemyLevel": 34,
+    "masteryExp": 51,
+    "nextNodes": [
+      "SolNode21"
+    ],
+    "missionType": "Capture",
+    "faction": "Corpus"
+  },
+  "SolNode761": {
+    "name": "THE INDEX: ENDURANCE (LOW RISK)",
+    "systemName": "Neptune",
+    "nodeType": 1,
+    "minEnemyLevel": 30,
+    "maxEnemyLevel": 30,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Arena",
+    "faction": "Corpus",
+    "hidden": true
+  },
+  "SolNode762": {
+    "name": "THE INDEX: ENDURANCE (MEDIUM RISK)",
+    "systemName": "Neptune",
+    "nodeType": 1,
+    "minEnemyLevel": 30,
+    "maxEnemyLevel": 30,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Arena",
+    "faction": "Corpus",
+    "hidden": true
+  },
+  "SolNode763": {
+    "name": "THE INDEX: ENDURANCE (HIGH RISK)",
+    "systemName": "Neptune",
+    "nodeType": 1,
+    "minEnemyLevel": 30,
+    "maxEnemyLevel": 30,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Arena",
+    "faction": "Corpus",
+    "hidden": true
+  },
+  "SolNode78": {
+    "name": "Triton",
+    "systemName": "Neptune",
+    "nodeType": 0,
+    "minEnemyLevel": 28,
+    "maxEnemyLevel": 30,
+    "masteryExp": 52,
+    "nextNodes": [
+      "SolNode62",
+      "SolNode49"
+    ],
+    "missionType": "Rescue",
+    "faction": "Corpus"
+  },
+  "SolNode79": {
+    "name": "Cambria",
+    "systemName": "Earth",
+    "nodeType": 0,
+    "minEnemyLevel": 3,
+    "maxEnemyLevel": 6,
+    "masteryExp": 24,
+    "nextNodes": [
+      "EarthToVenusJunction"
+    ],
+    "missionType": "Spy",
+    "faction": "Grineer"
+  },
+  "SolNode801": {
+    "name": "Sanctuary Onslaught",
+    "systemName": "Sanctuary",
+    "nodeType": 0,
+    "minEnemyLevel": 20,
+    "maxEnemyLevel": 30,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Sanctuary Onslaught",
+    "hidden": true,
+    "questReqs": [
+      "/Lotus/Types/Keys/DragonQuest/DragonQuestKeyChain"
+    ]
+  },
+  "SolNode802": {
+    "name": "Elite Sanctuary Onslaught",
+    "systemName": "Sanctuary",
+    "nodeType": 0,
+    "minEnemyLevel": 60,
+    "maxEnemyLevel": 70,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Sanctuary Onslaught",
+    "hidden": true,
+    "questReqs": [
+      "/Lotus/Types/Keys/DragonQuest/DragonQuestKeyChain"
+    ]
+  },
+  "SolNode81": {
+    "name": "Palus",
+    "systemName": "Pluto",
+    "nodeType": 0,
+    "minEnemyLevel": 30,
+    "maxEnemyLevel": 40,
+    "masteryExp": 51,
+    "nextNodes": [
+      "SolNode51"
+    ],
+    "missionType": "Survival",
+    "faction": "Corpus"
+  },
+  "SolNode82": {
+    "name": "Calypso",
+    "systemName": "Saturn",
+    "nodeType": 0,
+    "minEnemyLevel": 24,
+    "maxEnemyLevel": 26,
+    "masteryExp": 55,
+    "nextNodes": [
+      "SolNode93"
+    ],
+    "missionType": "Sabotage",
+    "faction": "Grineer"
+  },
+  "SolNode83": {
+    "name": "Cressida",
+    "systemName": "Uranus",
+    "nodeType": 0,
+    "minEnemyLevel": 27,
+    "maxEnemyLevel": 29,
+    "masteryExp": 69,
+    "nextNodes": [
+      "SolNode907",
+      "SolNode105",
+      "ClanNode16"
+    ],
+    "missionType": "Mobile Defense",
+    "faction": "Grineer"
+  },
+  "SolNode84": {
+    "name": "Nereid",
+    "systemName": "Neptune",
+    "nodeType": 0,
+    "minEnemyLevel": 30,
+    "maxEnemyLevel": 32,
+    "masteryExp": 52,
+    "nextNodes": [
+      "SolNode127",
+      "EventNode763"
+    ],
+    "missionType": "Spy",
+    "faction": "Corpus"
+  },
+  "SolNode85": {
+    "name": "Gaia",
+    "systemName": "Earth",
+    "nodeType": 0,
+    "minEnemyLevel": 1,
+    "maxEnemyLevel": 6,
+    "masteryExp": 20,
+    "nextNodes": [
+      "SolNode79",
+      "SolNode15"
+    ],
+    "missionType": "Interception",
+    "faction": "Grineer"
+  },
+  "SolNode850": {
+    "name": "Legacyte Harvest",
+    "systemName": "Höllvania",
+    "nodeType": 0,
+    "minEnemyLevel": 65,
+    "maxEnemyLevel": 70,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Legacyte Harvest",
+    "faction": "Techrot",
+    "questReqs": [
+      "/Lotus/Types/Keys/1999Quest/1999QuestKeyChain"
+    ]
+  },
+  "SolNode851": {
+    "name": "Hell-Scrub: Scaldra",
+    "systemName": "Höllvania",
+    "nodeType": 0,
+    "minEnemyLevel": 65,
+    "maxEnemyLevel": 70,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Survival",
+    "faction": "Scaldra",
+    "questReqs": [
+      "/Lotus/Types/Keys/1999Quest/1999QuestKeyChain"
+    ]
+  },
+  "SolNode852": {
+    "name": "Hell-Scrub: Techrot",
+    "systemName": "Höllvania",
+    "nodeType": 0,
+    "minEnemyLevel": 65,
+    "maxEnemyLevel": 70,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Survival",
+    "faction": "Techrot",
+    "questReqs": [
+      "/Lotus/Types/Keys/1999Quest/1999QuestKeyChain"
+    ]
+  },
+  "SolNode853": {
+    "name": "Exterminate: Scaldra",
+    "systemName": "Höllvania",
+    "nodeType": 0,
+    "minEnemyLevel": 65,
+    "maxEnemyLevel": 70,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Exterminate",
+    "faction": "Scaldra",
+    "questReqs": [
+      "/Lotus/Types/Keys/1999Quest/1999QuestKeyChain"
+    ]
+  },
+  "SolNode854": {
+    "name": "Exterminate: Techrot",
+    "systemName": "Höllvania",
+    "nodeType": 0,
+    "minEnemyLevel": 65,
+    "maxEnemyLevel": 70,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Exterminate",
+    "faction": "Techrot",
+    "questReqs": [
+      "/Lotus/Types/Keys/1999Quest/1999QuestKeyChain"
+    ]
+  },
+  "SolNode855": {
+    "name": "Faceoff: Squad VS Squad",
+    "systemName": "Höllvania",
+    "nodeType": 0,
+    "minEnemyLevel": 65,
+    "maxEnemyLevel": 70,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Faceoff",
+    "faction": "Scaldra",
+    "questReqs": [
+      "/Lotus/Types/Keys/1999Quest/1999QuestKeyChain"
+    ]
+  },
+  "SolNode856": {
+    "name": "Assassinate: H-09 Tank",
+    "systemName": "Höllvania",
+    "nodeType": 0,
+    "minEnemyLevel": 65,
+    "maxEnemyLevel": 70,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Assassination",
+    "faction": "Scaldra",
+    "questReqs": [
+      "/Lotus/Types/Keys/1999Quest/1999QuestKeyChain"
+    ]
+  },
+  "SolNode857": {
+    "name": "Faceoff: Single Squad",
+    "systemName": "Höllvania",
+    "nodeType": 0,
+    "minEnemyLevel": 65,
+    "maxEnemyLevel": 70,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Faceoff",
+    "faction": "Scaldra",
+    "questReqs": [
+      "/Lotus/Types/Keys/1999Quest/1999QuestKeyChain"
+    ]
+  },
+  "SolNode858": {
+    "name": "Solstice Square",
+    "systemName": "Höllvania",
+    "nodeType": 0,
+    "minEnemyLevel": 65,
+    "maxEnemyLevel": 70,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Defense",
+    "faction": "Scaldra",
+    "questReqs": [
+      "/Lotus/Types/Keys/1999Quest/1999QuestKeyChain"
+    ]
+  },
+  "SolNode87": {
+    "name": "Ganymede",
+    "systemName": "Jupiter",
+    "nodeType": 0,
+    "minEnemyLevel": 30,
+    "maxEnemyLevel": 35,
+    "masteryExp": 51,
+    "nextNodes": [
+      "SolNode740"
+    ],
+    "missionType": "Disruption",
+    "faction": "Corpus",
+    "questReqs": [
+      "/Lotus/Types/Keys/SentientQuest/SentientQuestKeyChain"
+    ]
+  },
+  "SolNode88": {
+    "name": "Adrastea",
+    "systemName": "Jupiter",
+    "nodeType": 0,
+    "minEnemyLevel": 18,
+    "maxEnemyLevel": 20,
+    "masteryExp": 51,
+    "nextNodes": [
+      "SolNode125"
+    ],
+    "missionType": "Sabotage",
+    "faction": "Corpus"
+  },
+  "SolNode89": {
+    "name": "Mariana",
+    "systemName": "Earth",
+    "nodeType": 0,
+    "minEnemyLevel": 1,
+    "maxEnemyLevel": 3,
+    "masteryExp": 24,
+    "nextNodes": [
+      "SolNode63"
+    ],
+    "missionType": "Exterminate",
+    "faction": "Grineer"
+  },
+  "SolNode9": {
+    "name": "Rosalind",
+    "systemName": "Uranus",
+    "nodeType": 0,
+    "minEnemyLevel": 27,
+    "maxEnemyLevel": 29,
+    "masteryExp": 69,
+    "nextNodes": [
+      "SolNode105"
+    ],
+    "missionType": "Spy",
+    "faction": "Grineer"
+  },
+  "SolNode902": {
+    "name": "Montes",
+    "systemName": "Venus",
+    "nodeType": 0,
+    "minEnemyLevel": 3,
+    "maxEnemyLevel": 8,
+    "masteryExp": 18,
+    "nextNodes": [],
+    "missionType": "Exterminate",
+    "faction": "Corpus"
+  },
+  "SolNode903": {
+    "name": "Erpo",
+    "systemName": "Earth",
+    "nodeType": 0,
+    "minEnemyLevel": 1,
+    "maxEnemyLevel": 6,
+    "masteryExp": 24,
+    "nextNodes": [
+      "SolNode24"
+    ],
+    "missionType": "Mobile Defense",
+    "faction": "Grineer"
+  },
+  "SolNode904": {
+    "name": "Syrtis",
+    "systemName": "Mars",
+    "nodeType": 0,
+    "minEnemyLevel": 8,
+    "maxEnemyLevel": 13,
+    "masteryExp": 51,
+    "nextNodes": [],
+    "missionType": "Exterminate",
+    "faction": "Grineer"
+  },
+  "SolNode905": {
+    "name": "Galilea",
+    "systemName": "Jupiter",
+    "nodeType": 0,
+    "minEnemyLevel": 15,
+    "maxEnemyLevel": 20,
+    "masteryExp": 51,
+    "nextNodes": [],
+    "missionType": "Sabotage",
+    "faction": "Corpus"
+  },
+  "SolNode906": {
+    "name": "Pandora",
+    "systemName": "Saturn",
+    "nodeType": 0,
+    "minEnemyLevel": 21,
+    "maxEnemyLevel": 23,
+    "masteryExp": 55,
+    "nextNodes": [
+      "ClanNode12"
+    ],
+    "missionType": "Pursuit",
+    "faction": "Grineer"
+  },
+  "SolNode907": {
+    "name": "Caelus",
+    "systemName": "Uranus",
+    "nodeType": 0,
+    "minEnemyLevel": 24,
+    "maxEnemyLevel": 29,
+    "masteryExp": 69,
+    "nextNodes": [],
+    "missionType": "Interception",
+    "faction": "Grineer"
+  },
+  "SolNode908": {
+    "name": "Salacia",
+    "systemName": "Neptune",
+    "nodeType": 0,
+    "minEnemyLevel": 27,
+    "maxEnemyLevel": 32,
+    "masteryExp": 52,
+    "nextNodes": [
+      "ClanNode20"
+    ],
+    "missionType": "Mobile Defense",
+    "faction": "Corpus"
+  },
+  "SolNode93": {
+    "name": "Keeler",
+    "systemName": "Saturn",
+    "nodeType": 0,
+    "minEnemyLevel": 23,
+    "maxEnemyLevel": 25,
+    "masteryExp": 55,
+    "nextNodes": [
+      "SolNode82"
+    ],
+    "missionType": "Mobile Defense",
+    "faction": "Grineer"
+  },
+  "SolNode94": {
+    "name": "Apollodorus",
+    "systemName": "Mercury",
+    "nodeType": 0,
+    "minEnemyLevel": 6,
+    "maxEnemyLevel": 11,
+    "masteryExp": 0,
+    "nextNodes": [],
+    "missionType": "Survival",
+    "faction": "Infested"
+  },
+  "SolNode96": {
+    "name": "Titan",
+    "systemName": "Saturn",
+    "nodeType": 0,
+    "minEnemyLevel": 21,
+    "maxEnemyLevel": 26,
+    "masteryExp": 55,
+    "nextNodes": [],
+    "missionType": "Survival",
+    "faction": "Grineer"
+  },
+  "SolNode97": {
+    "name": "Amalthea",
+    "systemName": "Jupiter",
+    "nodeType": 0,
+    "minEnemyLevel": 17,
+    "maxEnemyLevel": 19,
+    "masteryExp": 51,
+    "nextNodes": [
+      "ClanNode4",
+      "SolNode10"
+    ],
+    "missionType": "Spy",
+    "faction": "Corpus"
+  },
+  "SolNode98": {
+    "name": "Desdemona",
+    "systemName": "Uranus",
+    "nodeType": 0,
+    "minEnemyLevel": 26,
+    "maxEnemyLevel": 28,
+    "masteryExp": 69,
+    "nextNodes": [
+      "SolNode9",
+      "SolNode723"
+    ],
+    "missionType": "Sabotage",
+    "faction": "Grineer"
+  },
+  "SolNode99": {
+    "name": "War",
+    "systemName": "Mars",
+    "nodeType": 0,
+    "minEnemyLevel": 11,
+    "maxEnemyLevel": 13,
+    "masteryExp": 51,
+    "nextNodes": [
+      "SolNode36",
+      "SolNode706"
+    ],
+    "missionType": "Assassination",
+    "faction": "Grineer"
+  },
+  "SolarisUnitedHub1": {
+    "name": "Fortuna",
+    "systemName": "Venus",
+    "nodeType": 3,
+    "minEnemyLevel": 0,
+    "maxEnemyLevel": 0,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode129"
+    ]
+  },
+  "TradeHUB1": {
+    "name": "Maroo's Bazaar",
+    "systemName": "Mars",
+    "nodeType": 3,
+    "minEnemyLevel": 0,
+    "maxEnemyLevel": 0,
+    "masteryExp": 0,
+    "nextNodes": []
+  },
+  "UranusToNeptuneJunction": {
+    "name": "NEPTUNE JUNCTION",
+    "systemName": "Uranus",
+    "nodeType": 7,
+    "minEnemyLevel": 1,
+    "maxEnemyLevel": 3,
+    "masteryExp": 1000,
+    "nextNodes": [
+      "SolNode1"
+    ],
+    "junction": {
+      "credits": 80000,
+      "rewardItems": [
+        "Gammacor Blueprint",
+        "Quest: The Second Dream"
+      ],
+      "tasks": [
+        {
+          "challengeId": "UNCompleteQuest",
+          "label": "Complete Quest: Natah"
+        },
+        {
+          "challengeId": "UNKillBossTylRegor",
+          "label": "Defeat Tyl Regor at Titania (Uranus)"
+        },
+        {
+          "challengeId": "UNMeleeOnly",
+          "label": "Complete 5 missions on Uranus with only a Melee weapon equipped"
+        },
+        {
+          "challengeId": "UNCompleteCaliban",
+          "label": "Complete a Rescue Mission at Caliban (Uranus)"
+        }
+      ]
+    }
+  },
+  "VenusToMercuryJunction": {
+    "name": "MERCURY JUNCTION",
+    "systemName": "Venus",
+    "nodeType": 7,
+    "minEnemyLevel": 1,
+    "maxEnemyLevel": 3,
+    "masteryExp": 1000,
+    "nextNodes": [
+      "SolNode103",
+      "SolNode226",
+      "MercuryHUB"
+    ],
+    "junction": {
+      "credits": 20000,
+      "rewardItems": [
+        "Boltor (Built Weapon)",
+        "Quest: Once Awake",
+        "Quest: Howl of the Kubrow"
+      ],
+      "tasks": [
+        {
+          "challengeId": "VMCompleteQuestVox",
+          "label": "Complete Quest: Vox Solaris"
+        },
+        {
+          "challengeId": "VMPurchaseRhinoBlueprint",
+          "label": "Purchase a Rhino Blueprint from the Market for Credits"
+        },
+        {
+          "challengeId": "VMKillBossJackal",
+          "label": "Defeat the Jackal at Fossa (Venus)"
+        },
+        {
+          "challengeId": "VMStartCraftingRhino",
+          "label": "Start building a Rhino Component in the Foundry"
+        }
+      ]
+    }
+  },
+  "ZarimanHub": {
+    "name": "Chrysalith",
+    "systemName": "Zariman",
+    "nodeType": 3,
+    "minEnemyLevel": 0,
+    "maxEnemyLevel": 0,
+    "masteryExp": 0,
+    "nextNodes": [
+      "SolNode230",
+      "SolNode231",
+      "SolNode232",
+      "SolNode233",
+      "SolNode235"
+    ],
+    "questReqs": [
+      "/Lotus/Types/Keys/ZarimanQuest/ZarimanQuestKeyChain"
+    ]
+  }
+}

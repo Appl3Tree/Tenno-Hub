@@ -683,10 +683,10 @@ export const PREREQ_REGISTRY: PrereqDef[] = [
     },
     {
         id: PR.JUNCTION_EUROPA_SATURN,
-        label: "Junction: Europa → Saturn",
+        label: "Junction: Jupiter → Saturn",
         category: "Systems",
         description: "Unlocks Saturn. The Archwing quest is one of its current Junction tasks.",
-        prerequisites: [PR.JUNCTION_JUPITER_EUROPA, PR.ARCHWING],
+        prerequisites: [PR.JUNCTION_CERES_JUPITER, PR.ARCHWING],
         evidence: [{ kind: "official", url: "https://www.warframe.com/en/patch-notes/pc/38-5-0", verifiedOn: "2026-11-14", classification: "required", note: "Update 38.5 moved The Archwing quest Junction requirement from Mars Junction to Saturn Junction." }]
     },
     {

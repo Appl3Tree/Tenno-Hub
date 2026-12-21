@@ -3,6 +3,7 @@ import { getEquipmentMasteryScale } from "../catalog/masteryEquipment";
 import { isOverLevelWeapon } from "../catalog/overLevelWeapons";
 import { getPrimeAvailabilityStatus } from "../catalog/primeAvailability";
 import { getWfcdRequirementRecipes } from "./sharedRequirementCatalog";
+import { STAR_CHART_NODES } from "../catalog/starChart/nodes";
 import {
     computeMasteryResult,
     formatMasteryRankLabel,
@@ -226,18 +227,24 @@ export function computeMasteryPlannerSummary(state: MasteryPlannerState, filters
     }
     const equipmentMp = Object.values(equipmentMpByItem).reduce((sum, v) => sum + v, 0);
 
-    // Star Chart Normal & Steel Path: Junctions (1,000 MP) + mission nodes (~63 MP/node)
+    // Star Chart Normal & Steel Path use exact DE masteryExp values. Legacy
+    // junction keys remain valid profile inputs and retain their 1,000 XP award.
+    const masteryByNodeId = new Map(STAR_CHART_NODES.map((node) => [node.id, node.masteryExp ?? 0] as const));
+    const exactStarChartXp = (completed: Record<string, boolean>, junctions: Record<string, boolean> = {}): number => {
+        let total = 0;
+        for (const [id, complete] of Object.entries(completed)) {
+            if (!complete) continue;
+            total += masteryByNodeId.get(id) ?? (id.includes("junction") ? 1_000 : 0);
+        }
+        for (const [id, complete] of Object.entries(junctions)) {
+            if (complete) total += masteryByNodeId.get(id) ?? 1_000;
+        }
+        return total;
+    };
     const normalCompleted = state.starChart?.completedNodes ?? state.missions?.nodeCompleted ?? {};
-    const normalJunctions = Object.entries(state.starChart?.junctions ?? {}).filter(([, complete]) => complete).length +
-        Object.entries(normalCompleted).filter(([id, complete]) => complete && id.includes("junction")).length;
-    const normalNodes = Object.entries(normalCompleted).filter(([id, complete]) => complete && !id.includes("junction")).length;
-    const starChartNormal = normalJunctions * 1_000 + normalNodes * 63;
-
+    const starChartNormal = exactStarChartXp(normalCompleted, state.starChart?.junctions);
     const steelPathCompleted = state.starChart?.steelPathCompletedNodes ?? state.missions?.steelPathNodeCompleted ?? {};
-    const spJunctions = Object.entries(state.starChart?.steelPathJunctions ?? {}).filter(([, complete]) => complete).length +
-        Object.entries(steelPathCompleted).filter(([id, complete]) => complete && id.includes("junction")).length;
-    const spNodes = Object.entries(steelPathCompleted).filter(([id, complete]) => complete && !id.includes("junction")).length;
-    const starChartSteelPath = spJunctions * 1_000 + spNodes * 63;
+    const starChartSteelPath = exactStarChartXp(steelPathCompleted, state.starChart?.steelPathJunctions);
 
     // Railjack Intrinsics (1,500 MP/rank) & Duviri Intrinsics (1,500 MP/rank)
     const profileIntrinsics = state.accountSnapshot?.intrinsics ?? {};

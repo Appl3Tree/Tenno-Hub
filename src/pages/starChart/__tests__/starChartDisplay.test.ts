@@ -46,4 +46,17 @@ describe("Star Chart display helpers", () => {
             "node:mr/uranus-proxima/the-kuva-wytch",
         ]);
     });
+
+    it("excludes Conclave, retired clutter, and reward-table pseudo-nodes while tracking exact 27,569 XP", () => {
+        const displayNodes = STAR_CHART_DATA.nodes.filter((node) => isStarChartDisplayNode(node));
+        expect(displayNodes.some((n) => n.missionType === "Ancient Retribution")).toBe(false);
+        expect(displayNodes.some((n) => n.planetId === "planet:saturn" && /annihilation|lunaro|cephalon/i.test(n.name))).toBe(false);
+        expect(groupPlanetNodesForDisplay(STAR_CHART_DATA.nodes.filter((n) => n.planetId === "planet:venus"))
+            .filter((g) => g.displayName === "Vesper Relay")).toHaveLength(1);
+        expect(groupPlanetNodesForDisplay(STAR_CHART_DATA.nodes.filter((n) => n.planetId === "region:duviri"))).toHaveLength(3);
+        expect(groupPlanetNodesForDisplay(STAR_CHART_DATA.nodes.filter((n) => n.planetId === "region:veil_proxima"))).toHaveLength(10);
+
+        const tracked = displayNodes.filter((n) => n.isTrackedForCompletion === true);
+        expect(tracked.reduce((sum, n) => sum + (n.masteryExp ?? 0), 0)).toBe(27_569);
+    });
 });

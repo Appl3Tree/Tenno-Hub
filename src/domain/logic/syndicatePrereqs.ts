@@ -34,6 +34,7 @@ const SANCTUM_ANATOMICA_NODE_IDS: Record<string, true> = {
     "node:mr/deimos/persto": true,
     "node:mr/deimos/testudo": true,
     "node:hub/hollvania/sanctum-anatomica": true,
+    "node:hub/deimos/sanctum-anatomica": true,
 };
 
 /**
