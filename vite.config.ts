@@ -49,6 +49,13 @@ export default defineConfig({
                     }
                     if (id.includes("wfcd-mods-catalog.auto.json")) return "mods-media-catalog";
                     if (id.includes("external/warframe-items/raw/Arcanes.json")) return "arcanes-media-catalog";
+                    if (
+                        id.includes("src/domain/catalog/primeAvailability") ||
+                        id.includes("src/domain/catalog/vaultedItems") ||
+                        id.includes("prime-availability.auto.json")
+                    ) {
+                        return "prime-availability";
+                    }
                 },
             },
         },

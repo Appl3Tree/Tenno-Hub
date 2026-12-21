@@ -18,7 +18,7 @@ import { getPrimeAvailabilityStatus } from "../../domain/catalog/vaultedItems";
 import { WorkspaceAction, WorkspaceHero, WorkspaceSection, WorkspaceStat } from "../../components/workspace/WorkspaceChrome";
 import { SAFE_TO_SELL_PROTECTION_META } from "../../domain/logic/safeToSell";
 import { getEntityImageUrl } from "../../utils/entityImage";
-import { type createCatalogSourceAccessEvaluator } from "../../domain/logic/sharedRequirementCatalog";
+import type { createCatalogSourceAccessEvaluator } from "../../domain/logic/sharedRequirementCatalog";
 import { type WorldStateData } from "../../lib/worldStateCache";
 import { useEffect, useState, type ReactNode } from "react";
 import { loadEntityDetail, type EntityDetail } from "../../domain/catalog/entityDetailsLoader";

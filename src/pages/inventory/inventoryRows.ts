@@ -1,6 +1,9 @@
 import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
-import { getAcquisitionByCatalogId } from "../../catalog/items/itemAcquisition";
-import { getWfcdRequirementRecipes, type CatalogSourceAccessState } from "../../domain/logic/sharedRequirementCatalog";
+import type { getAcquisitionByCatalogId as GetAcquisitionByCatalogIdFn } from "../../catalog/items/itemAcquisition";
+import type {
+  CatalogSourceAccessState,
+  getWfcdRequirementRecipes as GetWfcdRequirementRecipesFn,
+} from "../../domain/logic/sharedRequirementCatalog";
 import { type SafeToSellProtectionKey, type WeaponIngredientUse } from "../../domain/logic/safeToSell";
 import { type Classification } from "./inventoryClassification";
 
@@ -34,8 +37,11 @@ export function inventoryRowDuplicatePenalty(row: Pick<Row, "path" | "label">): 
   return penalty;
 }
 
-export function inventoryRowSourceSpecificityScore(row: Pick<Row, "id">): number {
-  const acquisition = getAcquisitionByCatalogId(row.id);
+export function inventoryRowSourceSpecificityScore(
+  row: Pick<Row, "id">,
+  getAcquisition?: typeof GetAcquisitionByCatalogIdFn,
+): number {
+  const acquisition = getAcquisition?.(row.id);
   const sources = acquisition?.sources ?? [];
   let score = 0;
 
@@ -52,9 +58,13 @@ export function inventoryRowSourceSpecificityScore(row: Pick<Row, "id">): number
   return score;
 }
 
-export function preferInventoryRow(a: Row, b: Row): Row {
-  const specificityA = inventoryRowSourceSpecificityScore(a);
-  const specificityB = inventoryRowSourceSpecificityScore(b);
+export function preferInventoryRow(
+  a: Row,
+  b: Row,
+  getAcquisition?: typeof GetAcquisitionByCatalogIdFn,
+): Row {
+  const specificityA = inventoryRowSourceSpecificityScore(a, getAcquisition);
+  const specificityB = inventoryRowSourceSpecificityScore(b, getAcquisition);
   if (specificityA !== specificityB) return specificityA > specificityB ? a : b;
 
   const penaltyA = inventoryRowDuplicatePenalty(a);
@@ -79,9 +89,13 @@ export function checkMastered(
   );
 }
 
-/** Returns true if the given Lotus path is an overlevel weapon. */
-export function getSiblingBlueprintCatalogId(catalogId: CatalogId): CatalogId | null {
-  const candidates = new Set((getWfcdRequirementRecipes()[String(catalogId)] ?? [])
+/** Returns the unique blueprint catalog ID associated with an item when recipe data is loaded. */
+export function getSiblingBlueprintCatalogId(
+  catalogId: CatalogId,
+  getRecipes?: typeof GetWfcdRequirementRecipesFn,
+): CatalogId | null {
+  if (!getRecipes) return null;
+  const candidates = new Set((getRecipes()[String(catalogId)] ?? [])
     .flatMap((recipe) => recipe.blueprints.map((blueprint) => blueprint.itemId)));
   if (candidates.size !== 1) return null;
   const exactBlueprintId = [...candidates][0] as CatalogId;
