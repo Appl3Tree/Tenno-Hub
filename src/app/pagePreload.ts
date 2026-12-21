@@ -90,8 +90,8 @@ export const IDLE_PRELOAD_ORDER: readonly PageKey[] = [
     "search_detail",
 ];
 
-export const IDLE_PRELOAD_INITIAL_DELAY_MS = 1200;
-export const IDLE_PRELOAD_STEP_GAP_MS = 120;
+export const IDLE_PRELOAD_INITIAL_DELAY_MS = 0;
+export const IDLE_PRELOAD_STEP_GAP_MS = 80;
 
 export function isSaveDataConnection(nav: unknown = typeof navigator !== "undefined" ? navigator : undefined): boolean {
     if (!nav || typeof nav !== "object" || !("connection" in nav)) return false;
@@ -135,9 +135,15 @@ export function startIdlePagePreloadSequence(env: IdlePreloadEnvironment): void 
         });
     };
 
-    env.setTimeout(() => {
-        scheduleIdle(() => runStep(0));
-    }, IDLE_PRELOAD_INITIAL_DELAY_MS);
+    if (IDLE_PRELOAD_INITIAL_DELAY_MS > 0) {
+        env.setTimeout(() => {
+            scheduleIdle(() => runStep(0));
+        }, IDLE_PRELOAD_INITIAL_DELAY_MS);
+    } else if (typeof env.requestIdleCallback === "function") {
+        env.requestIdleCallback(() => runStep(0), { timeout: 250 });
+    } else {
+        env.setTimeout(() => runStep(0), 50);
+    }
 }
 
 let idleScheduled = false;
