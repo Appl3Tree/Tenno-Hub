@@ -191,7 +191,7 @@ export default function MobileBottomNav({
                                 </button>
 
                                 <a
-                                    href="https://ko-fi.com/tennohub"
+                                    href="https://ko-fi.com/appl3tree"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     onClick={() => setMoreOpen(false)}

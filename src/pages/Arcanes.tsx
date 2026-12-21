@@ -30,6 +30,7 @@ import {
   type CollectionActiveFilter,
 } from "../components/collection/CollectionLedgerShell";
 import { useCollectionVirtualWindow } from "../components/collection/useCollectionVirtualWindow";
+import { useIsMobileViewport } from "../lib/useIsMobileViewport";
 import { CatalogThumb } from "../components/media/CatalogThumb";
 import { buildArcaneBrowseEntries, type ArcaneBrowseEntry as ModEntry } from "../domain/catalog/arcaneBrowseCatalog";
 
@@ -388,6 +389,7 @@ export default function ArcanesPage() {
   const arcaneUnknownRankCountsMap = useTrackerStore((state) => state.state.inventory.arcaneUnknownRankCounts ?? EMPTY_ARCANE_UNKNOWN_RANK_COUNTS);
   const addGoalCatalog = useTrackerStore((state) => state.addGoalCatalog);
 
+  const isMobileViewport = useIsMobileViewport();
   const [categoryFilters, setCategoryFilters] = useState<Partial<Record<ArcaneFilterCategory, TagFilterState>>>({});
   const [query, setQuery] = useState("");
   const [sortKey, setSortKey] = useState<ModSortKey>("az");
@@ -607,6 +609,7 @@ export default function ArcanesPage() {
                 />
               ) : (
                 <div>
+                  {isMobileViewport ? (
                   <div className="space-y-2 p-3 md:hidden">
                     {filteredArcanes.slice(0, mobileVisibleCount).map((entry) => {
                       const isSelected = false;
@@ -697,6 +700,7 @@ export default function ArcanesPage() {
                     ) : null}
                   </div>
 
+                  ) : (
                   <div role="table" aria-label="Arcanes catalog results" className="hidden min-w-0 md:block">
                     <div
                       role="row"
@@ -812,6 +816,7 @@ export default function ArcanesPage() {
                       </div>
                     </div>
                   </div>
+                  )}
                 </div>
               )}
         </CollectionScrollSurface>

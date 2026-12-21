@@ -94,16 +94,16 @@ export function scheduleIdlePagePreload(): void {
         preloadPage(IDLE_PRELOAD_ORDER[index]!);
         const scheduleNext = () => runStep(index + 1);
         if (typeof window.requestIdleCallback === "function") {
-            window.requestIdleCallback(scheduleNext, { timeout: 2500 });
+            window.requestIdleCallback(scheduleNext, { timeout: 900 });
         } else {
-            window.setTimeout(scheduleNext, 220);
+            window.setTimeout(scheduleNext, 120);
         }
     };
 
     const kickoff = () => runStep(0);
     if (typeof window.requestIdleCallback === "function") {
-        window.requestIdleCallback(kickoff, { timeout: 1800 });
+        window.requestIdleCallback(kickoff, { timeout: 250 });
     } else {
-        window.setTimeout(kickoff, 700);
+        window.setTimeout(kickoff, 100);
     }
 }

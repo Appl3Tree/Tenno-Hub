@@ -2,6 +2,7 @@
 import React, { Suspense, useMemo, useState, useEffect } from "react";
 import type { ReactNode } from "react";
 import { useTrackerStore } from "../store/store";
+import { useIsMobileViewport } from "../lib/useIsMobileViewport";
 import { isHiddenModPath } from "../domain/catalog/modCatalog";
 import { POLARITIES, polImg, type Polarity } from "./mods/rivenModalHelpers";
 
@@ -873,6 +874,44 @@ const ALL_MODS_SUPPLEMENT: ModEntry[] = (ALL_RAW as RawSupplementEntry[])
 
 const MOD_ENTRIES: ModEntry[] = [...MOD_ENTRIES_BASE, ...ALL_MODS_SUPPLEMENT];
 
+const MOD_NAME_COLLATOR = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
+
+function compareModNames(a: ModEntry, b: ModEntry): number {
+  return (
+    MOD_NAME_COLLATOR.compare(getDisplayModName(a), getDisplayModName(b)) ||
+    (a.path < b.path ? -1 : a.path > b.path ? 1 : 0)
+  );
+}
+
+let cachedDefaultSortedMods: ModEntry[] | null = null;
+function getDefaultSortedMods(): ModEntry[] {
+  if (cachedDefaultSortedMods) return cachedDefaultSortedMods;
+  const dedupedBrowse = dedupeBrowseMods(MOD_ENTRIES);
+  const byPath = new Map<string, ModEntry>();
+  for (const entry of dedupedBrowse) {
+    if (!byPath.has(entry.path)) byPath.set(entry.path, entry);
+  }
+  const sorted = [...byPath.values()].sort(compareModNames);
+  cachedDefaultSortedMods = sorted;
+  return sorted;
+}
+
+const MOD_GROUP_FLAGS_CACHE = new Map<ModGroup, ModSpecialFlag[]>();
+function getModGroupSpecialFlags(modGroup: ModGroup): ModSpecialFlag[] {
+  if (modGroup === "rivens") return [];
+  const cached = MOD_GROUP_FLAGS_CACHE.get(modGroup);
+  if (cached) return cached;
+  const options = new Set<ModSpecialFlag>();
+  for (const entry of MOD_ENTRIES) {
+    const taxonomy = getModTaxonomy(entry);
+    if (modGroup !== "all" && !taxonomy.groups.has(modGroup)) continue;
+    for (const flag of taxonomy.flags) options.add(flag);
+  }
+  const result = MOD_SPECIAL_FLAG_ORDER.filter((flag) => options.has(flag));
+  MOD_GROUP_FLAGS_CACHE.set(modGroup, result);
+  return result;
+}
+
 // ─── Sub-components ───────────────────────────────────────────────────────────
 
 function SubPill({
@@ -1068,6 +1107,7 @@ function countTriStateFilters<T extends string>(filters: Partial<Record<T, TagFi
 }
 
 function ModsPage() {
+  const isMobileViewport = useIsMobileViewport();
   const counts = useTrackerStore((s) => s.state.inventory.counts ?? EMPTY_COUNTS);
   const modRanksMap = useTrackerStore((s) => s.state.inventory.modRanks ?? EMPTY_MOD_RANKS);
   const modRankCountsMap = useTrackerStore((s) => s.state.inventory.modRankCounts ?? EMPTY_MOD_RANK_COUNTS);
@@ -1153,22 +1193,31 @@ function ModsPage() {
     );
   }, [modGroup]);
 
-  const availableModSpecialFlags = useMemo<ModSpecialFlag[]>(() => {
-    if (modGroup === "rivens") return [];
-    const options = new Set<ModSpecialFlag>();
-    for (const entry of MOD_ENTRIES) {
-      const taxonomy = getModTaxonomy(entry);
-      if (modGroup !== "all" && !taxonomy.groups.has(modGroup)) continue;
-      for (const flag of taxonomy.flags) options.add(flag);
-    }
-    return MOD_SPECIAL_FLAG_ORDER.filter((flag) => options.has(flag));
-  }, [modGroup]);
+  const availableModSpecialFlags = useMemo<ModSpecialFlag[]>(
+    () => getModGroupSpecialFlags(modGroup),
+    [modGroup],
+  );
 
   const filteredMods = useMemo<ModEntry[]>(() => {
     const q = normalize(query.trim());
     if (modGroup === "rivens") return [];
 
-    let list = MOD_ENTRIES.filter((entry) => {
+    const isDefaultUnfilteredAll =
+      modGroup === "all" &&
+      !q &&
+      ownershipFilter === "all" &&
+      includedModSubtypes.length === 0 &&
+      excludedModSubtypes.length === 0 &&
+      includedModFlags.length === 0 &&
+      excludedModFlags.length === 0;
+
+    if (isDefaultUnfilteredAll && sortKey === "az") {
+      return getDefaultSortedMods();
+    }
+
+    let list = isDefaultUnfilteredAll
+      ? [...getDefaultSortedMods()]
+      : MOD_ENTRIES.filter((entry) => {
       const taxonomy = getModTaxonomy(entry);
       if (modGroup !== "all" && !taxonomy.groups.has(modGroup)) return false;
       if (includedModSubtypes.length > 0 && !includedModSubtypes.some((subtype) => taxonomy.subtypes.has(subtype))) return false;
@@ -1216,25 +1265,27 @@ function ModsPage() {
       });
     }
 
-    if (q) {
-      list = list.filter((entry) => {
-        const displayName = getDisplayModName(entry);
-        return normalize(entry.name).includes(q) || normalize(displayName).includes(q);
-      });
+    if (!isDefaultUnfilteredAll) {
+      if (q) {
+        list = list.filter((entry) => {
+          const displayName = getDisplayModName(entry);
+          return normalize(entry.name).includes(q) || normalize(displayName).includes(q);
+        });
+      }
+
+      if (ownershipFilter !== "all") {
+        list = list.filter((entry) => matchesOwnershipFilter(counts[modKey(entry.path)] ?? 0, ownershipFilter));
+      }
+      list = dedupeBrowseMods(list);
+
+      const deduped = new Map<string, ModEntry>();
+      for (const entry of list) {
+        if (!deduped.has(entry.path)) deduped.set(entry.path, entry);
+      }
+      list = [...deduped.values()];
     }
 
-    list = list.filter((entry) => matchesOwnershipFilter(counts[modKey(entry.path)] ?? 0, ownershipFilter));
-    list = dedupeBrowseMods(list);
-
-    const deduped = new Map<string, ModEntry>();
-    for (const entry of list) {
-      if (!deduped.has(entry.path)) deduped.set(entry.path, entry);
-    }
-    list = [...deduped.values()];
-
-    const compareNames = (a: ModEntry, b: ModEntry) =>
-      getDisplayModName(a).localeCompare(getDisplayModName(b), undefined, { numeric: true, sensitivity: "base" }) ||
-      a.path.localeCompare(b.path);
+    const compareNames = compareModNames;
 
     list.sort((a, b) => {
       if (sortKey === "az" || sortKey === "za") {
@@ -1734,6 +1785,7 @@ function ModsPage() {
                 />
               ) : (
                 <div>
+                  {isMobileViewport ? (
                   <div className="space-y-2 p-3 md:hidden">
                     {filteredMods.slice(0, mobileVisibleCount).map((entry) => {
                       const isSelected = false;
@@ -1847,6 +1899,7 @@ function ModsPage() {
                       </div>
                     ) : null}
                   </div>
+                  ) : (
                   <div role="table" aria-label="Mods catalog results" className="hidden min-w-0 md:block">
                     <div
                       role="row"
@@ -2036,6 +2089,7 @@ function ModsPage() {
                       </div>
                     </div>
                   </div>
+                  )}
                 </div>
               )}
         </CollectionScrollSurface>

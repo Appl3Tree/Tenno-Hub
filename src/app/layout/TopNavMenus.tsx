@@ -317,7 +317,7 @@ export default function TopNavMenus({
                                 {group.key === "system" && (
                                     <div className="mt-1 border-t border-[color:var(--wf-border-subtle)] pt-1">
                                         <a
-                                            href="https://ko-fi.com/tennohub"
+                                            href="https://ko-fi.com/appl3tree"
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             role="menuitem"

@@ -1288,6 +1288,88 @@ async function run() {
         return { originEarth: true, proxima: true, duviri: true, tau: true, hollvaniaList: true };
       });
 
+      await recordCheck("qa.arsenal_route_switch_latency", async () => {
+        const results = {};
+        for (const route of ["inventory", "mods", "arcanes"]) {
+          const perfCtx = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
+          const perfPage = await perfCtx.newPage();
+          try {
+            await perfPage.addInitScript(() => {
+              window.__routeLongTasks = [];
+              if (typeof PerformanceObserver !== "undefined") {
+                try {
+                  new PerformanceObserver((list) => {
+                    for (const entry of list.getEntries()) {
+                      window.__routeLongTasks.push({
+                        start: Math.round(entry.startTime),
+                        duration: Math.round(entry.duration),
+                      });
+                    }
+                  }).observe({ type: "longtask", buffered: true });
+                } catch {
+                  // Ignore if longtask unsupported
+                }
+              }
+            });
+            await perfPage.goto(`${baseUrl}#/dashboard`, { waitUntil: "domcontentloaded" });
+            await perfPage.waitForSelector('main[data-active-route="dashboard"] h1, main[data-active-route="dashboard"] h2', { timeout: 15_000 });
+
+            const measureSwitch = async (targetRoute) =>
+              perfPage.evaluate(async (name) => {
+                const start = performance.now();
+                window.__routeLongTasks = [];
+                window.location.hash = `#/${name}`;
+                await new Promise((resolve, reject) => {
+                  const deadline = performance.now() + 15_000;
+                  const tick = () => {
+                    const main = document.querySelector(`main[data-active-route="${name}"]`);
+                    const heading = main?.querySelector("h1, h2");
+                    if (heading && (main?.innerText.trim().length ?? 0) > 40) {
+                      resolve();
+                      return;
+                    }
+                    if (performance.now() > deadline) {
+                      reject(new Error(`Timed out switching to ${name}`));
+                      return;
+                    }
+                    requestAnimationFrame(tick);
+                  };
+                  tick();
+                });
+                await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+                const longTasks = Array.isArray(window.__routeLongTasks) ? window.__routeLongTasks : [];
+                const maxLongTaskMs = longTasks.reduce((max, item) => Math.max(max, item.duration || 0), 0);
+                return {
+                  ms: Math.round(performance.now() - start),
+                  longTaskCount: longTasks.length,
+                  maxLongTaskMs,
+                };
+              }, targetRoute);
+
+            const cold = await measureSwitch(route);
+            await perfPage.evaluate(() => {
+              window.location.hash = "#/dashboard";
+            });
+            await perfPage.waitForSelector('main[data-active-route="dashboard"]', { timeout: 10_000 });
+            const warm = await measureSwitch(route);
+            results[route] = { cold, warm };
+
+            if (cold.ms > 1500) {
+              throw new Error(`Cold Dashboard->${route} switch too slow: ${cold.ms}ms (budget 1500ms)`);
+            }
+            if (warm.ms > 250) {
+              throw new Error(`Warmed Dashboard->${route} switch too slow: ${warm.ms}ms (budget 250ms)`);
+            }
+            if (warm.maxLongTaskMs > 120) {
+              throw new Error(`Warmed Dashboard->${route} long task stalled main thread: ${warm.maxLongTaskMs}ms (budget 120ms)`);
+            }
+          } finally {
+            await perfCtx.close();
+          }
+        }
+        return results;
+      });
+
       await recordCheck("qa.settings_confirm_modal_no_native_dialog", async () => {
         let sawNativeDialog = false;
         qaPage.on("dialog", async (dialog) => {

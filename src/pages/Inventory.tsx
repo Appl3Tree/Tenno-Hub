@@ -28,6 +28,7 @@ import {
   buildWeaponIngredientIndex,
   getSafeToSellProtectionKeys,
   type SafeToSellProtectionKey,
+  type WeaponIngredientUse,
 } from "../domain/logic/safeToSell";
 import { WorkspaceCommandBar } from "../components/workspace/WorkspaceChrome";
 import { buildSearchDetailHash, getSearchDetailRefForCatalogId } from "../domain/search/globalSearch";
@@ -111,6 +112,203 @@ import {
 import { InventorySearchAndBulkBar, InventoryTableSection } from "./inventory/inventoryTableSection";
 
 
+function buildInventoryCatalogIds(): CatalogId[] {
+  const seen = new Set<string>(FULL_CATALOG.displayableInventoryItemIds as CatalogId[]);
+  const supplemental: CatalogId[] = [];
+
+  for (const id of FULL_CATALOG.displayableItemIds as CatalogId[]) {
+    if (seen.has(id)) continue;
+    const rec = FULL_CATALOG.recordsById[id];
+    if (!rec?.displayName) continue;
+    const cls = classifyFromRecord(String(id), rec);
+    const collectionRelevant =
+      cls.groups.has("warframesVehicles") ||
+      cls.groups.has("companions") ||
+      cls.groups.has("weapons") ||
+      cls.groups.has("resources") ||
+      cls.groups.has("components");
+    if (!collectionRelevant) continue;
+    const sources = getAcquisitionByCatalogId(id)?.sources ?? [];
+    if (!sources.some(isStarChartCollectionSource)) continue;
+    seen.add(id);
+    supplemental.push(id);
+  }
+
+  for (const id of getAllWikiBlueprintReferencedCatalogIds()) {
+    if (seen.has(id) || !FULL_CATALOG.recordsById[id]?.displayName) continue;
+    seen.add(id);
+    supplemental.push(id);
+  }
+
+  return [...(FULL_CATALOG.displayableInventoryItemIds as CatalogId[]), ...supplemental];
+}
+
+function buildInventoryWeaponIngredientIndex(): Map<string, WeaponIngredientUse[]> {
+  const recipesByOutput = getWfcdRequirementRecipes();
+  return buildWeaponIngredientIndex({
+    outputCatalogIds: Object.keys(recipesByOutput),
+    getRequirements: () => [],
+    getRequirementAlternatives: (outputCatalogId) => (recipesByOutput[outputCatalogId] ?? []).map((recipe) => [
+      ...recipe.ingredients.map((ingredient) => ({ catalogId: ingredient.itemId, count: ingredient.count })),
+      ...recipe.blueprints
+        .filter((blueprint) => blueprint.consumption !== "reusable")
+        .map((blueprint) => ({ catalogId: blueprint.itemId, count: blueprint.count })),
+    ]),
+    isWeaponCatalogId: (catalogId) => {
+      const rec = FULL_CATALOG.recordsById[catalogId as CatalogId];
+      if (!rec) return false;
+      const cls = classifyFromRecord(catalogId, rec);
+      return cls.groups.has("weapons") && !cls.groups.has("components");
+    },
+    getDisplayName: (catalogId) => FULL_CATALOG.recordsById[catalogId as CatalogId]?.displayName ?? null,
+  });
+}
+
+const INVENTORY_LABEL_COLLATOR = new Intl.Collator();
+
+let lazyInventoryCatalogIds: CatalogId[] | null = null;
+function getInventoryCatalogIds(): CatalogId[] {
+  if (!lazyInventoryCatalogIds) {
+    lazyInventoryCatalogIds = buildInventoryCatalogIds();
+  }
+  return lazyInventoryCatalogIds;
+}
+
+let lazyWeaponIngredientIndex: Map<string, WeaponIngredientUse[]> | null = null;
+function getInventoryWeaponIngredientIndex(): Map<string, WeaponIngredientUse[]> {
+  if (!lazyWeaponIngredientIndex) {
+    lazyWeaponIngredientIndex = buildInventoryWeaponIngredientIndex();
+  }
+  return lazyWeaponIngredientIndex;
+}
+
+const PLEXUS_PATH = "/Lotus/Types/Game/CrewShip/RailJack/DefaultHarness";
+const PLEXUS_ID = `items:${PLEXUS_PATH}` as CatalogId;
+const PLEXUS_CLS: Classification = {
+  groups: new Set(["warframesVehicles", "railjack"]),
+  warframesVehiclesSub: new Set(["warframes"]),
+  weaponClasses: new Set(),
+  weaponTypesByClass: {},
+  companionsSub: new Set(),
+  specialSub: new Set(),
+  isResource: false,
+  isComponent: false,
+};
+
+let cachedBaseRowsNoMeta: Row[] | null = null;
+let cachedBaseRowsWithMeta: Row[] | null = null;
+
+function getBaseInventoryRows(hasMeta: boolean): Row[] {
+  if (hasMeta && cachedBaseRowsWithMeta) return cachedBaseRowsWithMeta;
+  if (!hasMeta && cachedBaseRowsNoMeta) return cachedBaseRowsNoMeta;
+
+  const catalogIds = getInventoryCatalogIds();
+  const base: Row[] = [];
+
+  for (const id of catalogIds) {
+    const rec = FULL_CATALOG.recordsById[id];
+    if (!rec?.displayName) continue;
+    const rawPath = resolveRecordPath(rec);
+    const categories = rec.categories ?? [];
+
+    if (
+      EXCLUDED_INVENTORY_PATHS.has(rawPath) ||
+      isInternalFarmingRecord(String(id), rec.displayName) ||
+      isMissionLaunchDescriptor(String(id), categories)
+    ) {
+      continue;
+    }
+
+    const cls = classifyFromRecord(String(id), rec);
+    if (cls.groups.has("companions") && isBaseTemplateCompanion(String(id), rec)) {
+      continue;
+    }
+    if (isBaseTemplateRelic(String(id), rec)) {
+      continue;
+    }
+
+    const allEntry = hasMeta ? getAllEntry(rawPath, rec.displayName) : null;
+    const isPrime =
+      allEntry?.isPrime === true ||
+      /\bprime\b/i.test(rec.displayName) ||
+      /\bprime\b/i.test(rawPath);
+
+    base.push({
+      id,
+      label: rec.displayName,
+      value: 0,
+      categories,
+      cls,
+      path: rawPath,
+      isMasterable: isMasterableItem(cls, rawPath),
+      isOverLevel: isOverLevelWeaponPath(rawPath),
+      itemType: getInventoryItemTypeLabel({
+        rawType: String(
+          allEntry?.type ??
+            readRawField(rec, "type") ??
+            readRawField(rec?.raw, "type") ??
+            readRawField(readRawField(rec?.raw, "rawWfcd"), "type") ??
+            readRawField(readRawField(rec?.raw, "rawLotus"), "type") ??
+            "",
+        ),
+        cls,
+        label: rec.displayName,
+        path: rawPath,
+      }),
+      releaseDate: allEntry?.releaseDate,
+      masteryReq: Number(
+        allEntry?.masteryReq ??
+          readRawField(rec, "masteryReq") ??
+          readRawField(rec?.raw, "masteryReq") ??
+          readRawField(readRawField(rec?.raw, "rawWfcd"), "masteryReq") ??
+          readRawField(readRawField(rec?.raw, "rawLotus"), "masteryReq") ??
+          0,
+      ),
+      isPrime,
+      isVaulted: false,
+    });
+  }
+
+  base.push({
+    id: PLEXUS_ID,
+    label: "Plexus",
+    value: 0,
+    categories: ["warframes"],
+    cls: PLEXUS_CLS,
+    path: PLEXUS_PATH,
+    isMasterable: true,
+    isOverLevel: false,
+    itemType: "Plexus",
+    releaseDate: getManualReleaseDateFallback({
+      uniqueName: PLEXUS_PATH,
+      category: "Warframes",
+    }),
+    masteryReq: 0,
+    isPrime: false,
+    isVaulted: false,
+  });
+
+  base.sort((a, b) => INVENTORY_LABEL_COLLATOR.compare(a.label, b.label));
+
+  const dedupedByLabel = new Map<string, Row>();
+  for (const row of base) {
+    const key = normalize(row.label);
+    const existing = dedupedByLabel.get(key);
+    if (!existing) {
+      dedupedByLabel.set(key, row);
+    } else {
+      dedupedByLabel.set(key, preferInventoryRow(existing, row));
+    }
+  }
+
+  const result = Array.from(dedupedByLabel.values());
+  if (hasMeta) {
+    cachedBaseRowsWithMeta = result;
+  } else {
+    cachedBaseRowsNoMeta = result;
+  }
+  return result;
+}
 
 export default function Inventory() {
   const worldState = useWorldStateData();
@@ -338,221 +536,65 @@ export default function Inventory() {
     });
   }
 
-  const inventoryCatalogIds = useMemo(() => {
-    const seen = new Set<string>(FULL_CATALOG.displayableInventoryItemIds as CatalogId[]);
-    const supplemental: CatalogId[] = [];
-
-    for (const id of FULL_CATALOG.displayableItemIds as CatalogId[]) {
-      if (seen.has(id)) continue;
-      const rec = FULL_CATALOG.recordsById[id];
-      if (!rec?.displayName) continue;
-
-      const cls = classifyFromRecord(String(id), rec);
-      const collectionRelevant =
-        cls.groups.has("warframesVehicles") ||
-        cls.groups.has("companions") ||
-        cls.groups.has("weapons") ||
-        cls.groups.has("resources") ||
-        cls.groups.has("components");
-
-      if (!collectionRelevant) continue;
-
-      const acq = getAcquisitionByCatalogId(id);
-      const sources = Array.isArray(acq?.sources) ? acq.sources : [];
-      if (!sources.some(isStarChartCollectionSource)) continue;
-
-      seen.add(id);
-      supplemental.push(id);
-    }
-
-    for (const id of getAllWikiBlueprintReferencedCatalogIds()) {
-      if (seen.has(id)) continue;
-      const rec = FULL_CATALOG.recordsById[id];
-      if (!rec?.displayName) continue;
-
-      seen.add(id);
-      supplemental.push(id);
-    }
-
-    return [
-      ...(FULL_CATALOG.displayableInventoryItemIds as CatalogId[]),
-      ...supplemental,
-    ];
-  }, []);
+  const baseRows = useMemo<Row[]>(() => {
+    const staticRows = getBaseInventoryRows(Boolean(inventoryMeta));
+    return staticRows.map((row) => {
+      const value = safeInt(counts[String(row.id)] ?? 0, 0);
+      const isVaulted = row.isPrime
+        ? getPrimeAvailabilityStatus(String(row.id), worldState) === "vaulted"
+        : false;
+      if (value === row.value && isVaulted === row.isVaulted) return row;
+      return { ...row, value, isVaulted };
+    });
+  }, [counts, inventoryMeta, worldState]);
 
   const rows = useMemo<Row[]>(() => {
     const q = normalize(query);
+    let list = !q
+      ? baseRows
+      : baseRows.filter((r) => {
+          if (r.id === PLEXUS_ID) {
+            return "plexus".includes(q) || "railjack".includes(q);
+          }
+          const label = normalize(r.label);
+          const id = normalize(String(r.id));
+          if (label.includes(q) || id.includes(q)) return true;
 
-    const base: Row[] = inventoryCatalogIds
-      .map((id) => {
-        const rec = FULL_CATALOG.recordsById[id];
-        if (!rec?.displayName) return null;
-        const rawPath = resolveRecordPath(rec);
-        const allEntry = inventoryMeta ? getAllEntry(rawPath, rec.displayName) : null;
-        const isPrime =
-          allEntry?.isPrime === true ||
-          /\bprime\b/i.test(rec.displayName ?? "") ||
-          /\bprime\b/i.test(rawPath);
-        const primeAvailability = getPrimeAvailabilityStatus(String(id), worldState);
-        const isVaulted = primeAvailability === "vaulted";
+          const aliases = inventorySearchAliases(r).map(normalize).join(" | ");
+          if (aliases.includes(q)) return true;
 
-        const categories = rec.categories ?? [];
-        const cls = classifyFromRecord(String(id), rec);
+          const cats = Array.isArray(r.categories)
+            ? r.categories.map(normalize).join(" | ")
+            : "";
+          if (cats.includes(q)) return true;
 
-        if (
-          EXCLUDED_INVENTORY_PATHS.has(rawPath) ||
-          isInternalFarmingRecord(String(id), rec.displayName) ||
-          isMissionLaunchDescriptor(String(id), categories)
-        ) {
-          return null;
-        }
+          const rec = FULL_CATALOG.recordsById[r.id];
+          if (isRelicProjectionItem(r.id, rec)) {
+            if ("relic".includes(q) || q.includes("relic")) return true;
+            const tier = relicTierFromName(r.label);
+            if (tier && tier.includes(q)) return true;
+          }
 
-        // Hide base/template companion records like "VULPAPHYLA" / "PREDASITE" (Base*PowerSuit).
-        // Keep real companions and non-companion items that mention these words (tags, floofs, lures, glyphs).
-        if (
-          cls.groups.has("companions") &&
-          isBaseTemplateCompanion(String(id), rec)
-        ) {
-          return null;
-        }
+          return false;
+        });
 
-        // Hide base/template relic records like "Neo Relic", "Axi Relic", etc.
-        // Keep actual projection relic items like "Axi A1 Intact", etc.
-        if (isBaseTemplateRelic(String(id), rec)) {
-          return null;
-        }
+    if (sortKey === "az") return list;
 
-        return {
-          id,
-          label: rec.displayName,
-          value: safeInt(counts[String(id)] ?? 0, 0),
-          categories,
-          cls,
-          path: rawPath,
-          isMasterable: isMasterableItem(cls, rawPath),
-          isOverLevel: isOverLevelWeaponPath(rawPath),
-          itemType: getInventoryItemTypeLabel({
-            rawType: String(
-              allEntry?.type ??
-                readRawField(rec, "type") ??
-                readRawField(rec?.raw, "type") ??
-                readRawField(readRawField(rec?.raw, "rawWfcd"), "type") ??
-                readRawField(readRawField(rec?.raw, "rawLotus"), "type") ??
-                "",
-            ),
-            cls,
-            label: rec.displayName,
-            path: rawPath,
-          }),
-          releaseDate: allEntry?.releaseDate,
-          masteryReq: Number(
-            allEntry?.masteryReq ??
-              readRawField(rec, "masteryReq") ??
-              readRawField(rec?.raw, "masteryReq") ??
-              readRawField(readRawField(rec?.raw, "rawWfcd"), "masteryReq") ??
-              readRawField(readRawField(rec?.raw, "rawLotus"), "masteryReq") ??
-              0,
-          ),
-          isPrime,
-          isVaulted,
-        } as Row;
-      })
-      .filter((r): r is Row => !!r)
-      .filter((r) => {
-        if (!q) return true;
-
-        const label = normalize(r.label);
-        const id = normalize(String(r.id));
-        const aliases = inventorySearchAliases(r).map(normalize).join(" | ");
-
-        // Base searchable fields
-        if (label.includes(q) || id.includes(q)) return true;
-        if (aliases.includes(q)) return true;
-
-        // Also search categories (helps a lot for non-obvious items)
-        const cats = Array.isArray(r.categories)
-          ? r.categories.map(normalize).join(" | ")
-          : "";
-        if (cats.includes(q)) return true;
-
-        // Relic keyword augmentation:
-        // If it’s a relic projection, allow "relic" to match even if displayName doesn’t include it.
-        const rec = FULL_CATALOG.recordsById[r.id];
-        if (isRelicProjectionItem(r.id, rec)) {
-          if ("relic".includes(q) || q.includes("relic")) return true;
-
-          // Optional: let "axi/neo/meso/lith" match via derived tier token (even if name format changes)
-          const tier = relicTierFromName(r.label);
-          if (tier && tier.includes(q)) return true;
-        }
-
-        return false;
-      });
-
-    // Add Plexus as a synthetic row — it's not in the catalog but counts toward mastery
-    const PLEXUS_PATH = "/Lotus/Types/Game/CrewShip/RailJack/DefaultHarness";
-    const PLEXUS_ID = `items:${PLEXUS_PATH}` as CatalogId;
-    const plexusReleaseDate = getManualReleaseDateFallback({
-      uniqueName: PLEXUS_PATH,
-      category: "Warframes",
-    });
-    const plexusCls: Classification = {
-      groups: new Set(["warframesVehicles", "railjack"]),
-      warframesVehiclesSub: new Set(["warframes"]),
-      weaponClasses: new Set(),
-      weaponTypesByClass: {},
-      companionsSub: new Set(),
-      specialSub: new Set(),
-      isResource: false,
-      isComponent: false,
-    };
-    const plexusQ = normalize(query);
-    if (
-      !plexusQ ||
-      "plexus".includes(plexusQ) ||
-      "railjack".includes(plexusQ)
-    ) {
-      base.push({
-        id: PLEXUS_ID,
-        label: "Plexus",
-        value: 0,
-        categories: ["warframes"],
-        cls: plexusCls,
-        path: PLEXUS_PATH,
-        isMasterable: true,
-        isOverLevel: false,
-        itemType: "Plexus",
-        releaseDate: plexusReleaseDate,
-        masteryReq: 0,
-        isPrime: false,
-        isVaulted: false,
-      });
-    }
-
-    base.sort((a, b) => {
-      const aCount = safeInt(counts[String(a.id)] ?? 0, 0);
-      const bCount = safeInt(counts[String(b.id)] ?? 0, 0);
-      const aMastered = checkMastered(
-        mastered,
-        overLevelMastered,
-        String(a.id),
-        a.path,
-      );
-      const bMastered = checkMastered(
-        mastered,
-        overLevelMastered,
-        String(b.id),
-        b.path,
-      );
+    list = [...list];
+    list.sort((a, b) => {
+      const aCount = a.value;
+      const bCount = b.value;
+      const aMastered = checkMastered(mastered, overLevelMastered, String(a.id), a.path);
+      const bMastered = checkMastered(mastered, overLevelMastered, String(b.id), b.path);
 
       switch (sortKey) {
         case "za":
-          return b.label.localeCompare(a.label);
+          return INVENTORY_LABEL_COLLATOR.compare(b.label, a.label);
         case "type-asc":
-          if (a.itemType !== b.itemType) return a.itemType.localeCompare(b.itemType);
+          if (a.itemType !== b.itemType) return INVENTORY_LABEL_COLLATOR.compare(a.itemType, b.itemType);
           break;
         case "type-desc":
-          if (a.itemType !== b.itemType) return b.itemType.localeCompare(a.itemType);
+          if (a.itemType !== b.itemType) return INVENTORY_LABEL_COLLATOR.compare(b.itemType, a.itemType);
           break;
         case "count-desc":
           if (aCount !== bCount) return bCount - aCount;
@@ -605,46 +647,23 @@ export default function Inventory() {
         default:
           break;
       }
-      return a.label.localeCompare(b.label);
+      return INVENTORY_LABEL_COLLATOR.compare(a.label, b.label);
     });
 
-    const dedupedByLabel = new Map<string, Row>();
-    for (const row of base) {
-      const key = normalize(row.label);
-      const existing = dedupedByLabel.get(key);
-      if (!existing) {
-        dedupedByLabel.set(key, row);
-        continue;
-      }
-      dedupedByLabel.set(key, preferInventoryRow(existing, row));
-    }
-
-    return Array.from(dedupedByLabel.values());
-  }, [counts, inventoryCatalogIds, inventoryMeta, mastered, overLevelMastered, query, sortKey, worldState]);
-
-  const weaponIngredientIndex = useMemo(() => {
-    const recipesByOutput = getWfcdRequirementRecipes();
-    return buildWeaponIngredientIndex({
-      outputCatalogIds: Object.keys(recipesByOutput),
-      getRequirements: () => [],
-      getRequirementAlternatives: (outputCatalogId) => (recipesByOutput[outputCatalogId] ?? []).map((recipe) => [
-        ...recipe.ingredients.map((ingredient) => ({ catalogId: ingredient.itemId, count: ingredient.count })),
-        ...recipe.blueprints
-          .filter((blueprint) => blueprint.consumption !== "reusable")
-          .map((blueprint) => ({ catalogId: blueprint.itemId, count: blueprint.count })),
-      ]),
-      isWeaponCatalogId: (catalogId) => {
-        const rec = FULL_CATALOG.recordsById[catalogId as CatalogId];
-        if (!rec) return false;
-        const cls = classifyFromRecord(catalogId, rec);
-        return cls.groups.has("weapons") && !cls.groups.has("components");
-      },
-      getDisplayName: (catalogId) => FULL_CATALOG.recordsById[catalogId as CatalogId]?.displayName ?? null,
-    });
-  }, []);
+    return list;
+  }, [baseRows, mastered, overLevelMastered, query, sortKey]);
 
   const sellSafetyById = useMemo(() => {
     const map = new Map<string, SellSafetyInfo>();
+    if (primaryTab !== "safeToSell") {
+      for (const [key, activeGoalNeeds] of activeGoalNeedsByCatalogId.entries()) {
+        if (activeGoalNeeds.length > 0) {
+          map.set(key, { protectionKeys: [], weaponRecipeUses: [], activeGoalNeeds });
+        }
+      }
+      return map;
+    }
+    const index = getInventoryWeaponIngredientIndex();
     const protectionMemo = new Map<string, SafeToSellProtectionKey[]>();
     const NON_INHERITABLE_SAFE_TO_SELL_KEYS = new Set<SafeToSellProtectionKey>(["weaponIngredients"]);
 
@@ -665,7 +684,7 @@ export default function Inventory() {
         acquisitionSources: getAcquisitionByCatalogId(catalogId)?.sources ?? [],
         isIncarnonItem: isIncarnonCatalogRecord(rec),
         isProgenitorWeapon: isOverLevelWeaponPath(resolveRecordPath(rec)),
-        hasWeaponRecipeConsumers: (weaponIngredientIndex.get(key)?.length ?? 0) > 0,
+        hasWeaponRecipeConsumers: (index.get(key)?.length ?? 0) > 0,
         rawPath: resolveRecordPath(rec),
         displayName: String(rec?.displayName ?? ""),
       });
@@ -699,7 +718,7 @@ export default function Inventory() {
     };
 
     for (const row of rows) {
-      const weaponRecipeUses = weaponIngredientIndex.get(String(row.id)) ?? [];
+      const weaponRecipeUses = index.get(String(row.id)) ?? [];
       const protectionKeys = collectProtectionKeys(row.id);
 
       map.set(String(row.id), {
@@ -710,11 +729,11 @@ export default function Inventory() {
     }
 
     return map;
-  }, [rows, weaponIngredientIndex, activeGoalNeedsByCatalogId]);
+  }, [primaryTab, rows, activeGoalNeedsByCatalogId]);
 
   const safeToSellCandidateRows = useMemo(() => {
-    return rows.filter(isSafeToSellSlotBearingRow);
-  }, [rows]);
+    return primaryTab === "safeToSell" ? rows.filter(isSafeToSellSlotBearingRow) : [];
+  }, [primaryTab, rows]);
 
   const safeToSellRows = useMemo(() => {
     return safeToSellCandidateRows.filter((row) => {

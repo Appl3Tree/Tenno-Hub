@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
+import { useIsMobileViewport } from "../../lib/useIsMobileViewport";
 import { type CatalogId } from "../../domain/catalog/loadFullCatalog";
 import { getPrimeAvailabilityStatus } from "../../domain/catalog/vaultedItems";
 import { SAFE_TO_SELL_PROTECTION_META, type SafeToSellProtectionKey } from "../../domain/logic/safeToSell";
@@ -347,7 +348,8 @@ export function InventoryTableSection({
     return () => observer.disconnect();
   }, [allRows, mobileLimit]);
 
-  const mobileRows = allRows.slice(0, mobileLimit);
+  const isMobileViewport = useIsMobileViewport();
+  const mobileRows = isMobileViewport ? allRows.slice(0, mobileLimit) : [];
 
   return (
     <>
@@ -360,6 +362,7 @@ export function InventoryTableSection({
           )}
 
           {/* Mobile-native row cards (< md) */}
+          {isMobileViewport ? (
           <div className="space-y-2 p-2.5 md:hidden">
             {mobileRows.map((r) => {
               const goal = goalByCatalogId.get(String(r.id));
@@ -550,7 +553,8 @@ export function InventoryTableSection({
             )}
           </div>
 
-          {/* Desktop virtualized grid table (md+) */}
+          ) : (
+          /* Desktop virtualized grid table (md+) */
           <div className="hidden md:block">
             <div className="min-w-max">
             {/* Header */}
@@ -1085,6 +1089,7 @@ export function InventoryTableSection({
             </div>
             </div>
           </div>
+          )}
 
           {finalFilteredLength === 0 && (
             <div className="px-3 py-3 text-sm text-[color:var(--wf-text-muted)]">
