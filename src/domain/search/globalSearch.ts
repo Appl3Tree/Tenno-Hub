@@ -77,8 +77,16 @@ function duplicateVariant(path: string): string {
         ?? path.match(/ZanukaPetCompleteHead([ABC])Blueprint$/i)?.[1]?.toUpperCase()
         ?? path.match(/ZanukaPetPartHead([ABC])(?:Blueprint)?$/i)?.[1]?.toUpperCase();
     if (model) return `${({ A: "Dorma", B: "Bhaira", C: "Hec" } as Record<string, string>)[model] ?? model} Model`;
-    const tail = path.split("/").pop()?.replace(/Blueprint$/i, "");
-    return tail ? `Variant ${tail}` : "Distinct catalog entry";
+    const lower = path.toLowerCase();
+    if (lower.includes("/pvp") || lower.includes("conclave")) return "Conclave";
+    if (lower.includes("flawed") || lower.includes("beginner")) return "Flawed";
+    if (lower.includes("/nemesis/")) return "Adversary";
+    if (lower.includes("/railjack/") || lower.includes("crewship")) return "Railjack";
+    if (lower.includes("/archwing/")) return "Archwing";
+    if (lower.includes("/sentinels/") || lower.includes("/pets/") || lower.includes("kubrow") || lower.includes("kavat")) return "Companion";
+    if (lower.includes("/recipes/") || lower.endsWith("blueprint")) return "Blueprint";
+    if (lower.includes("/cosmetics/") || lower.includes("/skins/")) return "Cosmetic";
+    return "Alternate Entry";
 }
 
 function buildSubtitle(entry: SearchEntityRecord, kind: SearchEntityKind): string {

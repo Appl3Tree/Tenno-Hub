@@ -2,6 +2,7 @@
 // Extracted from Goals.tsx (Phase 5 decomposition).
 
 import { memo, useState, useCallback } from "react";
+import { CatalogThumb } from "../../components/media/CatalogThumb";
 import { ItemAcquisitionMethods } from "../../components/acquisition/ItemAcquisitionMethods";
 import { createPortal } from "react-dom";
 import { useTrackerStore } from "../../store/store";
@@ -70,7 +71,9 @@ export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInacti
 
     const { catalogId, goalKind, qty, note, isActive } = d;
     const have = planRoot?.owned ?? d.have;
-    const name = FULL_CATALOG.recordsById[catalogId]?.displayName ?? "Unknown item";
+    const record = FULL_CATALOG.recordsById[catalogId];
+    const name = record?.displayName ?? "Unknown item";
+    const raw = record?.raw as { imageName?: string; wikiaThumbnail?: string } | undefined;
     const remaining = Math.max(0, qty - have);
     const pct = qty > 0 ? Math.min(100, Math.round((have / qty) * 100)) : 100;
     const done = remaining === 0;
@@ -92,7 +95,15 @@ export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInacti
             <div>
             {/* Row 1: name + active badge + have/need */}
             <div className="flex flex-wrap items-start gap-x-3 gap-y-1">
-                <div className="flex-1 min-w-0 flex flex-wrap items-center gap-1.5">
+                <div className="flex-1 min-w-0 flex items-start gap-2">
+                    <CatalogThumb
+                        name={name}
+                        imageName={raw?.imageName}
+                        wikiaThumbnail={raw?.wikiaThumbnail}
+                        size="sm"
+                        className="mt-0.5 shrink-0"
+                    />
+                    <div className="flex-1 min-w-0 flex flex-wrap items-center gap-1.5">
                     {detailRef ? (
                         <button
                             type="button"
@@ -113,6 +124,7 @@ export const GoalCard = memo(function GoalCard({ goalId, planRoot, previewInacti
                     <span className="text-[10px] rounded-full border border-[color:var(--wf-border-subtle)] px-1.5 py-0.5 text-[color:var(--wf-text-muted)] shrink-0">
                         {kindLabel}
                     </span>
+                    </div>
                 </div>
                 <div className="shrink-0 flex items-center gap-1.5 text-xs">
                     <span className="text-[color:var(--wf-text-muted)]">{have.toLocaleString()} / {qty.toLocaleString()}</span>

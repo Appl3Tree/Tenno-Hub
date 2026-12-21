@@ -118,6 +118,7 @@ function CompletedActivitySummary({
     now,
     onUndo,
     trailing,
+    embedded = false,
 }: {
     label: string;
     expiry?: string;
@@ -125,9 +126,15 @@ function CompletedActivitySummary({
     now: number;
     onUndo: () => void;
     trailing?: React.ReactNode;
+    embedded?: boolean;
 }) {
     return (
-        <div className="rounded-xl border border-emerald-900/40 bg-emerald-950/10 px-3 py-2 flex items-center gap-2">
+        <div
+            className={[
+                "flex items-center gap-2 px-3 py-2 bg-emerald-950/10",
+                embedded ? "" : "rounded-xl border border-emerald-900/40",
+            ].join(" ")}
+        >
             <span className="text-green-500 text-sm shrink-0" aria-hidden="true">✓</span>
             <span className="min-w-0 flex-1 truncate text-xs text-[color:var(--wf-text-dim)] line-through">{label}</span>
             {trailing && <div className="shrink-0 flex items-center gap-1.5">{trailing}</div>}
@@ -237,92 +244,36 @@ function CycleCard({ name, cycle, nextLabel, now }: { name: string; cycle: WsCyc
     );
 }
 
-function DuviriCard({ cycle, now }: { cycle: DuviriCycle; now: number }) {
-    const [open, setOpen] = useState(false);
-    const vis = getVisual(cycle.state);
-
+function DuviriCircuitPanel({ cycle }: { cycle: DuviriCycle }) {
     const normalGroup = cycle.choices.find((g) => g.category === "normal" || g.categoryKey?.includes("NORMAL"));
     const hardGroup   = cycle.choices.find((g) => g.category === "hard"   || g.categoryKey?.includes("HARD"));
 
     return (
-        <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40">
-            <div className="px-3 py-2.5">
-                <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <div>
-                        <div className="text-[11px] text-[color:var(--wf-text-dim)] mb-0.5">Duviri</div>
-                        <div className="flex items-center gap-1.5">
-                            <span className={["w-2 h-2 rounded-full shrink-0", vis.dot].join(" ")} />
-                            <span className={["text-sm font-semibold", vis.color].join(" ")}>{vis.label}</span>
-                        </div>
+        <div className="col-span-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/50 px-2.5 py-2 space-y-2">
+            {normalGroup && (
+                <div>
+                    <div className="text-[10px] text-[color:var(--wf-text-dim)] mb-1">Normal — Warframe picks</div>
+                    <div className="flex flex-wrap gap-1">
+                        {normalGroup.choices.map((name, i) => (
+                            <span key={i} className="rounded-full border border-blue-700/50 bg-blue-950/30 px-2 py-px text-[10px] text-blue-300 font-medium">
+                                {name}
+                            </span>
+                        ))}
                     </div>
-                    <div className="flex items-center gap-2">
-                        <div className="text-right">
-                            <div className="text-[10px] text-[color:var(--wf-text-dim)]">next in</div>
-                            <Countdown expiry={cycle.expiry} now={now} className="font-mono text-xs text-[color:var(--wf-text)]" />
-                        </div>
-                    </div>
-                </div>
-                {/* Circuit choices toggle */}
-                {cycle.choices.length > 0 && (
-                    <button
-                        onClick={() => setOpen((v) => !v)}
-                        className="flex items-center gap-1 text-[10px] text-violet-400 hover:text-violet-300 transition-colors"
-                    >
-                        <svg className={["w-3 h-3 transition-transform", open ? "rotate-90" : ""].join(" ")} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                            <polyline points="9 18 15 12 9 6" />
-                        </svg>
-                        The Circuit choices
-                    </button>
-                )}
-            </div>
-            {/* Expanded circuit panel */}
-            {open && cycle.choices.length > 0 && (
-                <div className="border-t border-[color:var(--wf-border-subtle)]/60 px-3 py-2.5 space-y-2">
-                    {normalGroup && (
-                        <div>
-                            <div className="text-[10px] text-[color:var(--wf-text-dim)] mb-1">Normal — Warframe picks</div>
-                            <div className="flex flex-wrap gap-1">
-                                {normalGroup.choices.map((name, i) => (
-                                    <span key={i} className="rounded-full border border-blue-700/50 bg-blue-950/30 px-2 py-px text-[10px] text-blue-300 font-medium">
-                                        {name}
-                                    </span>
-                                ))}
-                            </div>
-                        </div>
-                    )}
-                    {hardGroup && (
-                        <div>
-                            <div className="text-[10px] text-red-400/70 mb-1">Steel Path — Incarnon picks</div>
-                            <div className="flex flex-wrap gap-1">
-                                {hardGroup.choices.map((name, i) => (
-                                    <span key={i} className="rounded-full border border-red-700/50 bg-red-950/20 px-2 py-px text-[10px] text-red-300 font-medium">
-                                        {name}
-                                    </span>
-                                ))}
-                            </div>
-                        </div>
-                    )}
                 </div>
             )}
-        </div>
-    );
-}
-
-// ── Simaris card ───────────────────────────────────────────────────────────────
-
-function SimarisCard({ target, isTargetActive }: { target: string; isTargetActive: boolean }) {
-    return (
-        <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-3 py-2.5">
-            <div className="text-[11px] text-[color:var(--wf-text-dim)] mb-0.5">Sanctuary Onslaught Target</div>
-            <div className="flex items-center gap-1.5">
-                <span className={["w-2 h-2 rounded-full shrink-0", isTargetActive ? "bg-green-400" : "bg-[color:var(--wf-text-disabled)]"].join(" ")} />
-                <span className={["text-sm font-semibold", isTargetActive ? "text-green-300" : "text-[color:var(--wf-text)]"].join(" ")}>
-                    {target || "Unknown"}
-                </span>
-            </div>
-            <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-0.5">
-                {isTargetActive ? "Currently active in mission" : "Scan in Sanctuary Onslaught"}
-            </div>
+            {hardGroup && (
+                <div>
+                    <div className="text-[10px] text-red-400/70 mb-1">Steel Path — Incarnon picks</div>
+                    <div className="flex flex-wrap gap-1">
+                        {hardGroup.choices.map((name, i) => (
+                            <span key={i} className="rounded-full border border-red-700/50 bg-red-950/20 px-2 py-px text-[10px] text-red-300 font-medium">
+                                {name}
+                            </span>
+                        ))}
+                    </div>
+                </div>
+            )}
         </div>
     );
 }
@@ -566,31 +517,44 @@ function CalendarModal({ calendar, onClose, doneActivityInstances, onToggleActiv
     );
 }
 
-function OverviewTab({ data }: { data: WorldStateData }) {
+function PulseRailContent({ data }: { data: WorldStateData }) {
     const now = useWorldStateNow();
     const [calendarOpen, setCalendarOpen] = useState(false);
+    const [circuitOpen, setCircuitOpen] = useState(false);
+    const [baroScheduleOpen, setBaroScheduleOpen] = useState(false);
+    const [sortieExpanded, setSortieExpanded] = useState(false);
+    const [archonExpanded, setArchonExpanded] = useState(false);
+    const [expandedArchs, setExpandedArchs] = useState<Record<string, boolean>>({});
     const doneActivityInstances = useTrackerStore((s) => s.state.worldState?.doneWorldStateActivityInstances ?? EMPTY_COMPLETION_IDS);
     const setWorldStateActivityInstanceDone = useTrackerStore((s) => s.setWorldStateActivityInstanceDone);
     const sortieKey = data.sortie ? sortieCompletionKey(data.sortie) : null;
     const archonHuntKey = data.archonHunt ? archonHuntCompletionKey(data.archonHunt) : null;
+    const arbitrationKey = data.arbitration ? arbitrationCompletionKey(data.arbitration) : null;
     const sortieDone = !!sortieKey && doneActivityInstances.includes(sortieKey);
     const archonHuntDone = !!archonHuntKey && doneActivityInstances.includes(archonHuntKey);
+    const arbitrationDone = !!arbitrationKey && doneActivityInstances.includes(arbitrationKey);
 
     const cycles: Array<{ name: string; cycle: WsCycle; nextLabel: string }> = [
-        data.cetusCycle   && { name: "Plains of Eidolon", cycle: data.cetusCycle,   nextLabel: data.cetusCycle.state   === "day"  ? "Night" : "Day"  },
-        data.vallisCycle  && { name: "Orb Vallis",        cycle: data.vallisCycle,  nextLabel: data.vallisCycle.state  === "warm" ? "Cold"  : "Warm" },
-        data.cambionCycle && { name: "Cambion Drift",     cycle: data.cambionCycle, nextLabel: data.cambionCycle.state === "fass" ? "Vome"  : "Fass" },
-        data.zarimanCycle && { name: "Zariman",           cycle: data.zarimanCycle, nextLabel: "Next" },
-        data.earthCycle   && { name: "Earth",             cycle: data.earthCycle,   nextLabel: data.earthCycle.state   === "day"  ? "Night" : "Day"  },
+        data.cetusCycle   && { name: "Cetus",         cycle: data.cetusCycle,   nextLabel: data.cetusCycle.state   === "day"  ? "Night" : "Day"  },
+        data.vallisCycle  && { name: "Orb Vallis",    cycle: data.vallisCycle,  nextLabel: data.vallisCycle.state  === "warm" ? "Cold"  : "Warm" },
+        data.cambionCycle && { name: "Cambion Drift", cycle: data.cambionCycle, nextLabel: data.cambionCycle.state === "fass" ? "Vome"  : "Fass" },
+        data.zarimanCycle && { name: "Zariman",       cycle: data.zarimanCycle, nextLabel: "Next" },
+        data.earthCycle   && { name: "Earth",         cycle: data.earthCycle,   nextLabel: data.earthCycle.state   === "day"  ? "Night" : "Day"  },
     ].filter(Boolean) as Array<{ name: string; cycle: WsCycle; nextLabel: string }>;
 
     const baroWindow = getCurrentOrNextVoidTrader(data.voidTraders, now);
     const baro = baroWindow?.trader ?? data.voidTrader;
     const baroActive = baroWindow ? baroWindow.active : (baro ? isWorldStateEntryActive(baro, now) : false);
     const varziaActive = data.vaultTrader ? isWorldStateEntryActive(data.vaultTrader, now) : false;
-    const baroDue    = baro && !baroActive && new Date(baro.activation).getTime() > now;
+    const baroDue = baro && !baroActive && new Date(baro.activation).getTime() > now;
 
     const cp = data.constructionProgress;
+    const activeArchs = data.archimedeas.filter((a) =>
+        isWorldStateEntryActive({ expiry: a.endDate, expired: a.expired }, now),
+    );
+    const activeKuva = data.kuva.filter((mission) => isWorldStateEntryActive(mission, now));
+    const kuvaFloodCount = activeKuva.filter((mission) => mission.isFlood).length;
+    const activeSyndicates = data.syndicateMissions.filter((m) => isWorldStateEntryActive(m, now) && (m.jobs.length > 0 || m.nodes.length > 0));
     const descendia = worldStateRecord(data.descendia);
     const descendiaChallenges = recordList(descendia?.challenges);
     const initiative = worldStateRecord(data.clanWeeklyInitiative);
@@ -599,9 +563,20 @@ function OverviewTab({ data }: { data: WorldStateData }) {
     const conclave = data.conclaveChallenges.filter((challenge) => isWorldStateEntryActive(challenge, now));
     const currentDeals = data.dailyDeals.filter((deal) => isWorldStateEntryActive(deal, now));
     const currentGlobalUpgrades = data.globalUpgrades.filter((upgrade) => isWorldStateEntryActive(upgrade, now));
+    const sentientActive = !!(data.sentientOutposts && isWorldStateEntryActive(data.sentientOutposts, now));
+
+    const hasPriorityMissions = Boolean(
+        (data.sortie && isWorldStateEntryActive(data.sortie, now))
+        || (data.archonHunt && isWorldStateEntryActive(data.archonHunt, now))
+        || (data.arbitration && isWorldStateEntryActive(data.arbitration, now))
+        || activeArchs.length > 0,
+    );
+    const hasSpecialRotations = Boolean(descendia || initiative || faceoff || conclave.length > 0);
+    const hasNews = Boolean(data.news.length > 0 || (data.kinepage && typeof data.kinepage.message === "string"));
+    const hasSecondary = activeKuva.length > 0 || activeSyndicates.length > 0 || hasSpecialRotations || hasNews;
 
     return (
-        <div className="space-y-4">
+        <div className="space-y-3">
             {calendarOpen && data.calendar && (
                 <CalendarModal
                     calendar={data.calendar}
@@ -611,239 +586,507 @@ function OverviewTab({ data }: { data: WorldStateData }) {
                 />
             )}
 
-            {/* Cycles grid */}
-            <section>
-                <div className="flex items-center justify-between mb-2">
-                    <div className="text-xs font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wider">Open World Cycles</div>
+            {/* Open-world cycles — compact 2-col grid */}
+            <section className="space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                    <h2 className="text-[11px] font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wider">Open-World Cycles</h2>
                     {data.calendar && (
                         <button
+                            type="button"
                             onClick={() => setCalendarOpen(true)}
-                            className="flex items-center gap-1.5 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-[11px] text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text)] transition-colors"
+                            className="inline-flex items-center gap-1 rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[10px] font-medium text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text)] transition-colors"
                             title="1999 Calendar"
                         >
-                            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                 <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
                             </svg>
                             1999 Calendar
                         </button>
                     )}
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-                    {cycles.map((c) => <CycleCard key={c.name} {...c} now={now} />)}
-                    {data.duviriCycle && <DuviriCard cycle={data.duviriCycle} now={now} />}
-                    {data.simaris && data.simaris.target && (
-                        <SimarisCard target={data.simaris.target} isTargetActive={data.simaris.isTargetActive} />
+
+                <div className="grid grid-cols-2 gap-1.5">
+                    {cycles.map(({ name, cycle, nextLabel }) => {
+                        const vis = getVisual(cycle.state);
+                        return (
+                            <div
+                                key={name}
+                                className="min-w-0 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/35 px-2.5 py-1.5"
+                            >
+                                <div className="flex items-center justify-between gap-1">
+                                    <span className="truncate text-[10px] text-[color:var(--wf-text-dim)]">{name}</span>
+                                    <span className="shrink-0 text-[9px] text-[color:var(--wf-text-disabled)]">→ {nextLabel}</span>
+                                </div>
+                                <div className="mt-0.5 flex items-baseline justify-between gap-1.5">
+                                    <span className="min-w-0 flex items-center gap-1.5">
+                                        <span className={["w-1.5 h-1.5 rounded-full shrink-0", vis.dot].join(" ")} />
+                                        <span className={["truncate text-xs font-semibold", vis.color].join(" ")}>{vis.label}</span>
+                                    </span>
+                                    <Countdown expiry={cycle.expiry} now={now} className="shrink-0 font-mono text-[11px] text-[color:var(--wf-text)]" />
+                                </div>
+                            </div>
+                        );
+                    })}
+
+                    {data.duviriCycle && (() => {
+                        const vis = getVisual(data.duviriCycle.state);
+                        return (
+                            <div className="min-w-0 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/35 px-2.5 py-1.5">
+                                <div className="flex items-center justify-between gap-1">
+                                    <span className="truncate text-[10px] text-[color:var(--wf-text-dim)]">Duviri</span>
+                                    {data.duviriCycle.choices.length > 0 && (
+                                        <button
+                                            type="button"
+                                            onClick={() => setCircuitOpen((v) => !v)}
+                                            aria-expanded={circuitOpen}
+                                            className="shrink-0 text-[10px] font-medium text-violet-400 hover:text-violet-300 transition-colors"
+                                        >
+                                            Circuit {circuitOpen ? "▾" : "▸"}
+                                        </button>
+                                    )}
+                                </div>
+                                <div className="mt-0.5 flex items-baseline justify-between gap-1.5">
+                                    <span className="min-w-0 flex items-center gap-1.5">
+                                        <span className={["w-1.5 h-1.5 rounded-full shrink-0", vis.dot].join(" ")} />
+                                        <span className={["truncate text-xs font-semibold", vis.color].join(" ")}>{vis.label}</span>
+                                    </span>
+                                    <Countdown expiry={data.duviriCycle.expiry} now={now} className="shrink-0 font-mono text-[11px] text-[color:var(--wf-text)]" />
+                                </div>
+                            </div>
+                        );
+                    })()}
+
+                    {circuitOpen && data.duviriCycle && data.duviriCycle.choices.length > 0 && (
+                        <DuviriCircuitPanel cycle={data.duviriCycle} />
                     )}
                 </div>
+
+                {data.simaris && data.simaris.target && (
+                    <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/30 px-2.5 py-1.5 flex items-center justify-between gap-2">
+                        <div className="min-w-0 flex items-center gap-1.5">
+                            <span className={["w-1.5 h-1.5 rounded-full shrink-0", data.simaris.isTargetActive ? "bg-green-400" : "bg-[color:var(--wf-text-disabled)]"].join(" ")} />
+                            <span className="shrink-0 text-[10px] text-[color:var(--wf-text-dim)]">Simaris:</span>
+                            <span className={["truncate text-xs font-semibold", data.simaris.isTargetActive ? "text-green-300" : "text-[color:var(--wf-text)]"].join(" ")}>
+                                {data.simaris.target}
+                            </span>
+                        </div>
+                        <span className="shrink-0 text-[10px] text-[color:var(--wf-text-dim)]">
+                            {data.simaris.isTargetActive ? "Active" : "Onslaught"}
+                        </span>
+                    </div>
+                )}
             </section>
 
-            {/* Baro + Varzia + Steel Path row */}
-            <section>
-                <div className="text-xs font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wider mb-2">Traders & Rewards</div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-
-                    {/* Baro Ki'Teer */}
-                    {data.voidTrader && (
-                        <div className={[
-                            "rounded-xl border px-3 py-2.5",
-                            baroActive
-                                ? "border-amber-700/60 bg-amber-950/20"
-                                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40",
-                        ].join(" ")}>
-                            <div className="text-[11px] text-[color:var(--wf-text-dim)] mb-0.5">Baro Ki'Teer</div>
-                            <div className={["text-sm font-semibold mb-1", baroActive ? "text-amber-300" : "text-[color:var(--wf-text-muted)]"].join(" ")}>
-                                {baroActive ? "● Here Now" : "○ Away"}
-                            </div>
-                            <div className="text-[11px] text-[color:var(--wf-text-muted)]">{data.voidTrader.location}</div>
-                            <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-1">
-                                {baroActive
-                                    ? <>Leaves <Countdown expiry={data.voidTrader.expiry} now={now} className="font-mono text-[color:var(--wf-text)]" /></>
-                                    : baroDue
-                                        ? <>Arrives <Countdown expiry={data.voidTrader.activation} now={now} className="font-mono text-[color:var(--wf-text)]" /></>
-                                        : null
-                                }
-                            </div>
-                            {baroActive && data.voidTrader.inventory.length > 0 && (
-                                <div className="mt-1.5 text-[10px] text-amber-400/80">
-                                    {data.voidTrader.inventory.length} items available
+            {/* Active global boosters & Sentient Outpost (only rendered when live) */}
+            {(currentGlobalUpgrades.length > 0 || sentientActive) && (
+                <section className="space-y-1.5">
+                    {currentGlobalUpgrades.length > 0 && (
+                        <div className="flex flex-wrap gap-1.5">
+                            {currentGlobalUpgrades.map((g, i) => (
+                                <div key={i} className="inline-flex items-center gap-2 rounded-lg border border-green-800/40 bg-green-950/20 px-2.5 py-1">
+                                    <span className="text-[11px] font-semibold text-green-300">{g.desc || `${g.operationSymbol}${g.upgradeOperationValue} ${g.upgrade}`}</span>
+                                    {g.expiry && <Countdown expiry={g.expiry} now={now} className="font-mono text-[10px] text-[color:var(--wf-text-muted)]" />}
                                 </div>
+                            ))}
+                        </div>
+                    )}
+                    {sentientActive && data.sentientOutposts && (
+                        <div id="sentient-outpost" className="rounded-lg border border-rose-800/50 bg-rose-950/20 px-2.5 py-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                            <span className="text-[11px] font-semibold text-rose-300">● Sentient Outpost</span>
+                            {data.sentientOutposts.mission && (
+                                <span className="text-[11px] text-[color:var(--wf-text)] truncate">
+                                    {data.sentientOutposts.mission.type} · {data.sentientOutposts.mission.node}
+                                </span>
                             )}
-                            {!baroActive && data.voidTrader.schedule.length > 0 && (
-                                <div className="mt-1.5 space-y-0.5">
-                                    {data.voidTrader.schedule.slice(0, 3).map((s, i) => (
-                                        <div key={i} className="text-[10px] text-[color:var(--wf-text-dim)]">
-                                            {s.item && <span className="text-[color:var(--wf-text-muted)] mr-1">{s.item}</span>}
-                                            <Countdown expiry={s.expiry} now={now} className="font-mono text-[color:var(--wf-text-dim)]" />
-                                        </div>
-                                    ))}
-                                </div>
+                            {data.sentientOutposts.expiry && (
+                                <Countdown expiry={data.sentientOutposts.expiry} now={now} className="ml-auto font-mono text-[10px] text-[color:var(--wf-text-muted)]" />
                             )}
                         </div>
                     )}
+                </section>
+            )}
 
-                    {/* Varzia (Vault Trader) */}
+            {/* Priority Missions — single unified container */}
+            {hasPriorityMissions && (
+                <section className="space-y-1.5">
+                    <h2 className="text-[11px] font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wider">Priority Missions</h2>
+                    <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/30 divide-y divide-[color:var(--wf-border-subtle)]/60 overflow-hidden">
+                        {/* Daily Sortie */}
+                        {data.sortie && isWorldStateEntryActive(data.sortie, now) && (
+                            sortieDone ? (
+                                <CompletedActivitySummary
+                                    embedded
+                                    label="Daily Sortie"
+                                    expiry={data.sortie.expiry}
+                                    expiryLabel="Resets"
+                                    now={now}
+                                    onUndo={() => { if (sortieKey) setWorldStateActivityInstanceDone(sortieKey, false); }}
+                                />
+                            ) : (
+                                <div className="px-3 py-2">
+                                    <div className="flex items-center justify-between gap-2">
+                                        <div className="min-w-0 flex items-center gap-1.5">
+                                            <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wide text-[color:var(--wf-text-dim)]">Sortie</span>
+                                            <span className={["truncate text-xs font-semibold", FACTION_COLORS[data.sortie.faction] ?? "text-[color:var(--wf-text)]"].join(" ")}>
+                                                {data.sortie.boss}
+                                            </span>
+                                            <span className="shrink-0 text-[10px] text-[color:var(--wf-text-muted)]">{data.sortie.faction}</span>
+                                        </div>
+                                        <div className="shrink-0 flex items-center gap-1.5">
+                                            <Countdown expiry={data.sortie.expiry} now={now} className="font-mono text-[10px] text-[color:var(--wf-text-muted)]" />
+                                            {sortieKey && (
+                                                <WorldStateCompletionButton
+                                                    done={false}
+                                                    label="Daily Sortie"
+                                                    onToggle={() => setWorldStateActivityInstanceDone(sortieKey, true)}
+                                                    compact
+                                                />
+                                            )}
+                                        </div>
+                                    </div>
+                                    <div className="mt-1 flex items-center justify-between gap-2">
+                                        <div className="min-w-0 flex items-center gap-1.5">
+                                            <span className="truncate text-[10px] text-[color:var(--wf-text-dim)]">
+                                                {data.sortie.variants.map((v) => v.missionType).join(" · ")}
+                                            </span>
+                                            {data.sortie.rewardPool && (
+                                                <span className="shrink-0 rounded-full border border-amber-700/50 bg-amber-950/30 px-1.5 py-px text-[9px] text-amber-300">
+                                                    {data.sortie.rewardPool}
+                                                </span>
+                                            )}
+                                        </div>
+                                        <button
+                                            type="button"
+                                            onClick={() => setSortieExpanded((v) => !v)}
+                                            aria-expanded={sortieExpanded}
+                                            className="shrink-0 text-[10px] font-medium text-[color:var(--wf-accent-text)] hover:underline"
+                                        >
+                                            {sortieExpanded ? "Hide ▾" : "Missions ▸"}
+                                        </button>
+                                    </div>
+                                    {sortieExpanded && (
+                                        <div className="mt-2 space-y-1.5 border-t border-[color:var(--wf-border-subtle)]/50 pt-2">
+                                            {data.sortie.variants.map((v, i) => (
+                                                <div key={i} className="rounded-lg border border-[color:var(--wf-border-subtle)]/80 bg-[color:var(--wf-surface-soft)]/40 px-2.5 py-1.5">
+                                                    <div className="flex items-center justify-between gap-2">
+                                                        <div className="min-w-0">
+                                                            <div className="text-[11px] font-medium text-[color:var(--wf-text)]">{i + 1}. {v.missionType}</div>
+                                                            <div className="text-[10px] text-[color:var(--wf-text-dim)] truncate">{v.node}</div>
+                                                        </div>
+                                                        {v.modifier && (
+                                                            <span className="shrink-0 rounded-full border border-orange-700/50 bg-orange-950/20 px-1.5 py-px text-[9px] text-orange-300">
+                                                                {v.modifier}
+                                                            </span>
+                                                        )}
+                                                    </div>
+                                                    {v.modifierDescription && (
+                                                        <div className="mt-1 text-[10px] leading-snug text-[color:var(--wf-text-muted)]">
+                                                            {v.modifierDescription}
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
+                            )
+                        )}
+
+                        {/* Weekly Archon Hunt */}
+                        {data.archonHunt && isWorldStateEntryActive(data.archonHunt, now) && (
+                            archonHuntDone ? (
+                                <CompletedActivitySummary
+                                    embedded
+                                    label="Weekly Archon Hunt"
+                                    expiry={data.archonHunt.expiry}
+                                    expiryLabel="Resets"
+                                    now={now}
+                                    onUndo={() => { if (archonHuntKey) setWorldStateActivityInstanceDone(archonHuntKey, false); }}
+                                />
+                            ) : (
+                                <div className="px-3 py-2">
+                                    <div className="flex items-center justify-between gap-2">
+                                        <div className="min-w-0 flex items-center gap-1.5">
+                                            <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wide text-[color:var(--wf-text-dim)]">Archon</span>
+                                            <span className={["truncate text-xs font-semibold", FACTION_COLORS[data.archonHunt.faction] ?? "text-[color:var(--wf-text)]"].join(" ")}>
+                                                {data.archonHunt.boss}
+                                            </span>
+                                            <span className="shrink-0 text-[10px] text-[color:var(--wf-text-muted)]">{data.archonHunt.faction}</span>
+                                        </div>
+                                        <div className="shrink-0 flex items-center gap-1.5">
+                                            <Countdown expiry={data.archonHunt.expiry} now={now} className="font-mono text-[10px] text-[color:var(--wf-text-muted)]" />
+                                            {archonHuntKey && (
+                                                <WorldStateCompletionButton
+                                                    done={false}
+                                                    label="Weekly Archon Hunt"
+                                                    onToggle={() => setWorldStateActivityInstanceDone(archonHuntKey, true)}
+                                                    compact
+                                                />
+                                            )}
+                                        </div>
+                                    </div>
+                                    <div className="mt-1 flex items-center justify-between gap-2">
+                                        <span className="min-w-0 truncate text-[10px] text-[color:var(--wf-text-dim)]">
+                                            {data.archonHunt.missions.map((m) => m.type).join(" · ")}
+                                        </span>
+                                        <button
+                                            type="button"
+                                            onClick={() => setArchonExpanded((v) => !v)}
+                                            aria-expanded={archonExpanded}
+                                            className="shrink-0 text-[10px] font-medium text-[color:var(--wf-accent-text)] hover:underline"
+                                        >
+                                            {archonExpanded ? "Hide ▾" : "Missions ▸"}
+                                        </button>
+                                    </div>
+                                    {archonExpanded && (
+                                        <div className="mt-2 space-y-1 border-t border-[color:var(--wf-border-subtle)]/50 pt-2">
+                                            {data.archonHunt.missions.map((m, i) => (
+                                                <div key={i} className="flex items-center gap-2 rounded-lg border border-[color:var(--wf-border-subtle)]/80 bg-[color:var(--wf-surface-soft)]/40 px-2.5 py-1.5">
+                                                    <span className="w-4 h-4 shrink-0 rounded-full bg-[color:var(--wf-surface-strong)] border border-[color:var(--wf-border-subtle)] flex items-center justify-center text-[9px] font-bold text-[color:var(--wf-text-muted)]">
+                                                        {i + 1}
+                                                    </span>
+                                                    <div className="min-w-0">
+                                                        <div className="text-[11px] font-medium text-[color:var(--wf-text)]">{m.type}</div>
+                                                        <div className="text-[10px] text-[color:var(--wf-text-dim)] truncate">{m.node}</div>
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
+                            )
+                        )}
+
+                        {/* Arbitration */}
+                        {data.arbitration && isWorldStateEntryActive(data.arbitration, now) && (
+                            arbitrationDone ? (
+                                <CompletedActivitySummary
+                                    embedded
+                                    label="Arbitration"
+                                    expiry={data.arbitration.expiry}
+                                    expiryLabel="Rotates"
+                                    now={now}
+                                    onUndo={() => { if (arbitrationKey) setWorldStateActivityInstanceDone(arbitrationKey, false); }}
+                                />
+                            ) : (
+                                <div className="px-3 py-2">
+                                    <div className="flex items-center justify-between gap-2">
+                                        <div className="min-w-0 flex items-center gap-1.5">
+                                            <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wide text-[color:var(--wf-text-dim)]">Arbi</span>
+                                            <span className="truncate text-xs font-semibold text-[color:var(--wf-text)]">{data.arbitration.type}</span>
+                                            {data.arbitration.isSteel && (
+                                                <span className="shrink-0 rounded-full border border-red-700/50 bg-red-950/20 px-1.5 py-px text-[9px] font-bold text-red-300">SP</span>
+                                            )}
+                                        </div>
+                                        <div className="shrink-0 flex items-center gap-1.5">
+                                            <Countdown expiry={data.arbitration.expiry} now={now} className="font-mono text-[10px] text-[color:var(--wf-text-muted)]" />
+                                            {arbitrationKey && (
+                                                <WorldStateCompletionButton
+                                                    done={false}
+                                                    label="Arbitration"
+                                                    onToggle={() => setWorldStateActivityInstanceDone(arbitrationKey, true)}
+                                                    compact
+                                                />
+                                            )}
+                                        </div>
+                                    </div>
+                                    <div className="mt-0.5 flex items-center gap-1.5 text-[10px]">
+                                        <span className="truncate text-[color:var(--wf-text-dim)]">{data.arbitration.node}</span>
+                                        <span className="text-[color:var(--wf-text-disabled)]">·</span>
+                                        <span className={["shrink-0 font-medium", FACTION_COLORS[data.arbitration.enemy] ?? "text-[color:var(--wf-text-muted)]"].join(" ")}>
+                                            {data.arbitration.enemy}
+                                        </span>
+                                    </div>
+                                </div>
+                            )
+                        )}
+
+                        {/* Archimedeas — concise summaries with inline detail expand */}
+                        {activeArchs.map((arch) => {
+                            const meta = getArchimedeaMeta(arch.tag);
+                            const isOpen = !!expandedArchs[arch.id];
+                            const modCount = (arch.personalModifiers?.length ?? 0) + (arch.deviations?.length ?? 0) + (arch.risks?.length ?? 0);
+                            return (
+                                <div key={arch.id} className="px-3 py-2">
+                                    <div className="flex items-center justify-between gap-2">
+                                        <div className="min-w-0 flex items-center gap-1.5">
+                                            <span className="truncate text-xs font-semibold text-[color:var(--wf-text-strong)]">{meta.title}</span>
+                                            <span className="shrink-0 text-[10px] text-[color:var(--wf-text-dim)]">{meta.hub}</span>
+                                        </div>
+                                        {arch.endDate && (
+                                            <Countdown expiry={arch.endDate} now={now} className="shrink-0 font-mono text-[10px] text-[color:var(--wf-text-muted)]" />
+                                        )}
+                                    </div>
+                                    <div className="mt-1 flex items-center justify-between gap-2">
+                                        <span className="min-w-0 truncate text-[10px] text-[color:var(--wf-text-dim)]">
+                                            {arch.variants.map((v) => v.type).join(" · ")}
+                                            {modCount > 0 ? ` (${modCount} mods)` : ""}
+                                        </span>
+                                        <button
+                                            type="button"
+                                            onClick={() => setExpandedArchs((prev) => ({ ...prev, [arch.id]: !prev[arch.id] }))}
+                                            aria-expanded={isOpen}
+                                            className="shrink-0 text-[10px] font-medium text-[color:var(--wf-accent-text)] hover:underline"
+                                        >
+                                            {isOpen ? "Hide ▾" : "Details ▸"}
+                                        </button>
+                                    </div>
+                                    {isOpen && (
+                                        <div className="mt-2 border-t border-[color:var(--wf-border-subtle)]/50 pt-2">
+                                            <ArchimedeaDetails arch={arch} />
+                                        </div>
+                                    )}
+                                </div>
+                            );
+                        })}
+                    </div>
+                </section>
+            )}
+
+            {/* Traders & Status — dense 2-col grid */}
+            <section className="space-y-1.5">
+                <h2 className="text-[11px] font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wider">Traders & Status</h2>
+                <div className="grid grid-cols-2 gap-1.5">
+                    {data.voidTrader && (
+                        <div className={[
+                            "min-w-0 rounded-lg border px-2.5 py-1.5",
+                            baroActive
+                                ? "border-amber-700/60 bg-amber-950/20"
+                                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/35",
+                        ].join(" ")}>
+                            <div className="flex items-center justify-between gap-1">
+                                <span className="truncate text-[10px] text-[color:var(--wf-text-dim)]">Baro Ki'Teer</span>
+                                <span className={["shrink-0 text-[10px] font-semibold", baroActive ? "text-amber-300" : "text-[color:var(--wf-text-muted)]"].join(" ")}>
+                                    {baroActive ? "● Here" : "○ Away"}
+                                </span>
+                            </div>
+                            <div className="mt-0.5 truncate text-[11px] text-[color:var(--wf-text)]">
+                                {data.voidTrader.location || "Relay"}
+                            </div>
+                            <div className="mt-0.5 flex items-center justify-between gap-1 text-[10px] text-[color:var(--wf-text-dim)]">
+                                <span className="truncate">
+                                    {baroActive
+                                        ? <>Leaves <Countdown expiry={data.voidTrader.expiry} now={now} className="font-mono text-[color:var(--wf-text)]" /></>
+                                        : baroDue
+                                            ? <>In <Countdown expiry={data.voidTrader.activation} now={now} className="font-mono text-[color:var(--wf-text)]" /></>
+                                            : "Scheduled"}
+                                </span>
+                                {baroActive && data.voidTrader.inventory.length > 0 && (
+                                    <span className="shrink-0 text-amber-300 font-medium">{data.voidTrader.inventory.length}</span>
+                                )}
+                                {!baroActive && data.voidTrader.schedule.length > 0 && (
+                                    <button
+                                        type="button"
+                                        onClick={() => setBaroScheduleOpen((v) => !v)}
+                                        aria-expanded={baroScheduleOpen}
+                                        className="shrink-0 text-[10px] text-amber-300/90 hover:underline"
+                                    >
+                                        {baroScheduleOpen ? "▾" : "▸"}
+                                    </button>
+                                )}
+                            </div>
+                        </div>
+                    )}
+
                     {data.vaultTrader && (
                         <div className={[
-                            "rounded-xl border px-3 py-2.5",
+                            "min-w-0 rounded-lg border px-2.5 py-1.5",
                             varziaActive
                                 ? "border-violet-700/60 bg-violet-950/20"
-                                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40",
+                                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/35",
                         ].join(" ")}>
-                            <div className="text-[11px] text-[color:var(--wf-text-dim)] mb-0.5">Varzia (Primed Resurgence)</div>
-                            <div className={["text-sm font-semibold mb-1", varziaActive ? "text-violet-300" : "text-[color:var(--wf-text-muted)]"].join(" ")}>
-                                {varziaActive ? "● Active" : "○ Inactive"}
+                            <div className="flex items-center justify-between gap-1">
+                                <span className="truncate text-[10px] text-[color:var(--wf-text-dim)]">Varzia</span>
+                                <span className={["shrink-0 text-[10px] font-semibold", varziaActive ? "text-violet-300" : "text-[color:var(--wf-text-muted)]"].join(" ")}>
+                                    {varziaActive ? "● Active" : "○ Off"}
+                                </span>
                             </div>
-                            {data.vaultTrader.location && (
-                                <div className="text-[11px] text-[color:var(--wf-text-muted)]">{data.vaultTrader.location}</div>
-                            )}
-                            <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-1">
+                            <div className="mt-0.5 truncate text-[11px] text-[color:var(--wf-text)]">
+                                {data.vaultTrader.location || "Prime Resurgence"}
+                            </div>
+                            <div className="mt-0.5 truncate text-[10px] text-[color:var(--wf-text-dim)]">
                                 {varziaActive && data.vaultTrader.expiry
                                     ? <>Ends <Countdown expiry={data.vaultTrader.expiry} now={now} className="font-mono text-[color:var(--wf-text)]" /></>
                                     : data.vaultTrader.activation && new Date(data.vaultTrader.activation).getTime() > now
                                         ? <>Next <Countdown expiry={data.vaultTrader.activation} now={now} className="font-mono text-[color:var(--wf-text)]" /></>
-                                        : null
-                                }
+                                        : "Resurgence"}
                             </div>
                         </div>
                     )}
 
-                    {/* Steel Path current reward */}
+                    {baroScheduleOpen && !baroActive && data.voidTrader && data.voidTrader.schedule.length > 0 && (
+                        <div className="col-span-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/45 px-2.5 py-1.5 space-y-0.5">
+                            <div className="text-[10px] font-medium text-[color:var(--wf-text-muted)]">Upcoming Baro Stops</div>
+                            {data.voidTrader.schedule.slice(0, 3).map((s, i) => (
+                                <div key={i} className="flex items-center justify-between gap-2 text-[10px] text-[color:var(--wf-text-dim)]">
+                                    <span className="truncate text-[color:var(--wf-text-muted)]">{s.item || "Scheduled visit"}</span>
+                                    <Countdown expiry={s.expiry} now={now} className="shrink-0 font-mono" />
+                                </div>
+                            ))}
+                        </div>
+                    )}
+
                     {data.steelPath?.currentReward && (!data.steelPath.expiry || isWorldStateEntryActive({ expiry: data.steelPath.expiry }, now)) && (
-                        <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-3 py-2.5">
-                            <div className="text-[11px] text-[color:var(--wf-text-dim)] mb-0.5">Steel Path Honor</div>
-                            <div className="text-sm font-semibold text-[color:var(--wf-text)] mb-0.5">
+                        <div className="min-w-0 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/35 px-2.5 py-1.5">
+                            <div className="text-[10px] text-[color:var(--wf-text-dim)]">Steel Path Honor</div>
+                            <div className="mt-0.5 truncate text-[11px] font-semibold text-[color:var(--wf-text)]">
                                 {data.steelPath.currentReward.name}
                             </div>
-                            <div className="text-[11px] text-[color:var(--wf-text-muted)]">
-                                {data.steelPath.currentReward.cost} Steel Essence
-                            </div>
-                            {data.steelPath.expiry && (
-                                <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-1">
-                                    Rotates <Countdown expiry={data.steelPath.expiry} now={now} className="font-mono text-[color:var(--wf-text)]" />
-                                </div>
-                            )}
-                        </div>
-                    )}
-
-                    {/* Darvo daily deal */}
-                    {currentDeals.length > 0 && (
-                        <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-3 py-2.5">
-                            <div className="text-[11px] text-[color:var(--wf-text-dim)] mb-0.5">Darvo Deal</div>
-                            <div className="text-sm font-semibold text-[color:var(--wf-text)] mb-0.5 truncate">
-                                {currentDeals[0].item}
-                            </div>
-                            <div className="flex items-center gap-2 text-[11px]">
-                                <span className="text-green-400 font-semibold">{currentDeals[0].discount}% off</span>
-                                <span className="text-[color:var(--wf-text-dim)] line-through">{currentDeals[0].originalPrice.toLocaleString()}</span>
-                                <span className="text-yellow-300">{currentDeals[0].salePrice.toLocaleString()} ◈</span>
-                            </div>
-                            <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-1">
-                                {currentDeals[0].sold}/{currentDeals[0].total} sold ·{" "}
-                                <Countdown expiry={currentDeals[0].expiry} now={now} className="font-mono text-[color:var(--wf-text)]" />
-                            </div>
-                        </div>
-                    )}
-                </div>
-            </section>
-
-            {/* Sortie + Archon + Construction */}
-            <section>
-                <div className="text-xs font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wider mb-2">Weekly & Daily</div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-
-                    {data.sortie && isWorldStateEntryActive(data.sortie, now) && (
-                        sortieDone ? (
-                            <CompletedActivitySummary
-                                label="Daily Sortie"
-                                expiry={data.sortie.expiry}
-                                expiryLabel="Resets"
-                                now={now}
-                                onUndo={() => sortieKey && setWorldStateActivityInstanceDone(sortieKey, false)}
-                            />
-                        ) : <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-3 py-2.5">
-                            <div className="flex items-center justify-between gap-2 mb-0.5">
-                                <div className="text-[11px] text-[color:var(--wf-text-dim)]">Daily Sortie</div>
-                                {sortieKey && <WorldStateCompletionButton
-                                    done={false}
-                                    label="Daily Sortie"
-                                    onToggle={() => setWorldStateActivityInstanceDone(sortieKey, true)}
-                                    compact
-                                />}
-                            </div>
-                            <div className={["text-sm font-semibold", FACTION_COLORS[data.sortie.faction] ?? "text-[color:var(--wf-text)]"].join(" ")}>
-                                {data.sortie.boss}
-                            </div>
-                            <div className="text-[11px] text-[color:var(--wf-text-muted)] mt-0.5">{data.sortie.faction}</div>
-                            {data.sortie.rewardPool && (
-                                <span className="inline-block mt-1.5 rounded-full border border-amber-700/50 bg-amber-950/30 px-1.5 py-px text-[10px] text-amber-300">
-                                    {data.sortie.rewardPool}
-                                </span>
-                            )}
-                            <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-1">
-                                Resets <Countdown expiry={data.sortie.expiry} now={now} className="font-mono text-[color:var(--wf-text)]" />
-                            </div>
-                        </div>
-                    )}
-
-                    {data.archonHunt && isWorldStateEntryActive(data.archonHunt, now) && (
-                        archonHuntDone ? (
-                            <CompletedActivitySummary
-                                label="Weekly Archon Hunt"
-                                expiry={data.archonHunt.expiry}
-                                expiryLabel="Resets"
-                                now={now}
-                                onUndo={() => archonHuntKey && setWorldStateActivityInstanceDone(archonHuntKey, false)}
-                            />
-                        ) : <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-3 py-2.5">
-                            <div className="flex items-center justify-between gap-2 mb-0.5">
-                                <div className="text-[11px] text-[color:var(--wf-text-dim)]">Weekly Archon Hunt</div>
-                                {archonHuntKey && <WorldStateCompletionButton
-                                    done={false}
-                                    label="Weekly Archon Hunt"
-                                    onToggle={() => setWorldStateActivityInstanceDone(archonHuntKey, true)}
-                                    compact
-                                />}
-                            </div>
-                            <div className={["text-sm font-semibold", FACTION_COLORS[data.archonHunt.faction] ?? "text-[color:var(--wf-text)]"].join(" ")}>
-                                {data.archonHunt.boss}
-                            </div>
-                            <div className="text-[11px] text-[color:var(--wf-text-muted)] mt-0.5">{data.archonHunt.faction}</div>
-                            <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-1">
-                                Resets <Countdown expiry={data.archonHunt.expiry} now={now} className="font-mono text-[color:var(--wf-text)]" />
+                            <div className="mt-0.5 flex items-center justify-between gap-1 text-[10px] text-[color:var(--wf-text-dim)]">
+                                <span className="shrink-0">{data.steelPath.currentReward.cost} SE</span>
+                                {data.steelPath.expiry && <Countdown expiry={data.steelPath.expiry} now={now} className="shrink-0 font-mono text-[color:var(--wf-text)]" />}
                             </div>
                         </div>
                     )}
 
                     {data.nightwave && (
-                        <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-3 py-2.5">
-                            <div className="text-[11px] text-[color:var(--wf-text-dim)] mb-0.5">Nightwave</div>
-                            <div className="text-sm font-semibold text-blue-300">Season {data.nightwave.season}</div>
-                            <div className="text-[11px] text-[color:var(--wf-text-muted)] mt-0.5">
-                                {getCurrentNightwaveChallenges(data.nightwave, now).length} active acts
+                        <div className="min-w-0 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/35 px-2.5 py-1.5">
+                            <div className="text-[10px] text-[color:var(--wf-text-dim)]">Nightwave</div>
+                            <div className="mt-0.5 truncate text-[11px] font-semibold text-blue-300">
+                                Season {data.nightwave.season}
                             </div>
-                            <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-1">
-                                Ends <Countdown expiry={data.nightwave.expiry} now={now} className="font-mono text-[color:var(--wf-text)]" />
+                            <div className="mt-0.5 flex items-center justify-between gap-1 text-[10px] text-[color:var(--wf-text-dim)]">
+                                <span className="shrink-0">{getCurrentNightwaveChallenges(data.nightwave, now).length} acts</span>
+                                <Countdown expiry={data.nightwave.expiry} now={now} className="shrink-0 font-mono text-[color:var(--wf-text)]" />
+                            </div>
+                        </div>
+                    )}
+
+                    {currentDeals.length > 0 && (
+                        <div className="col-span-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/35 px-2.5 py-1.5">
+                            <div className="flex items-center justify-between gap-2">
+                                <div className="min-w-0 flex items-center gap-1.5">
+                                    <span className="shrink-0 text-[10px] text-[color:var(--wf-text-dim)]">Darvo:</span>
+                                    <span className="truncate text-[11px] font-semibold text-[color:var(--wf-text)]">{currentDeals[0].item}</span>
+                                </div>
+                                <div className="shrink-0 flex items-center gap-1.5 text-[10px]">
+                                    <span className="text-green-400 font-semibold">{currentDeals[0].discount}% off</span>
+                                    <span className="text-yellow-300">{currentDeals[0].salePrice.toLocaleString()} ◈</span>
+                                </div>
+                            </div>
+                            <div className="mt-0.5 flex items-center justify-between gap-2 text-[10px] text-[color:var(--wf-text-dim)]">
+                                <span>{currentDeals[0].sold}/{currentDeals[0].total} sold</span>
+                                <Countdown expiry={currentDeals[0].expiry} now={now} className="font-mono text-[color:var(--wf-text)]" />
                             </div>
                         </div>
                     )}
 
                     {cp && (
-                        <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-3 py-2.5">
-                            <div className="text-[11px] text-[color:var(--wf-text-dim)] mb-1.5">Construction Progress</div>
-                            <div className="space-y-1.5">
+                        <div className="col-span-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/35 px-2.5 py-1.5">
+                            <div className="grid grid-cols-2 gap-2.5">
                                 {[
-                                    { label: "Fomorian", value: cp.fomorianProgress, color: "bg-red-500/60",  text: "text-red-400"  },
+                                    { label: "Fomorian", value: cp.fomorianProgress, color: "bg-red-500/60", text: "text-red-400" },
                                     { label: "Razorback", value: cp.razorbackProgress, color: "bg-blue-500/60", text: "text-blue-400" },
                                     ...(parseFloat(cp.unknownProgress) > 0
                                         ? [{ label: "Unknown", value: cp.unknownProgress, color: "bg-[color:var(--wf-text-disabled)]/60", text: "text-[color:var(--wf-text-muted)]" }]
                                         : []),
                                 ].map(({ label, value, color, text }) => (
-                                    <div key={label}>
-                                        <div className="flex justify-between text-[11px] mb-0.5">
+                                    <div key={label} className="min-w-0">
+                                        <div className="flex justify-between text-[10px] mb-0.5">
                                             <span className={text}>{label}</span>
                                             <span className="text-[color:var(--wf-text)] font-mono">{parseFloat(value).toFixed(1)}%</span>
                                         </div>
-                                        <div className="h-1.5 bg-[color:var(--wf-progress-track)] rounded-full overflow-hidden">
+                                        <div className="h-1 bg-[color:var(--wf-progress-track)] rounded-full overflow-hidden">
                                             <div className={`h-full ${color} rounded-full`} style={{ width: `${Math.min(100, parseFloat(value))}%` }} />
                                         </div>
                                     </div>
@@ -854,173 +1097,198 @@ function OverviewTab({ data }: { data: WorldStateData }) {
                 </div>
             </section>
 
-            {/* Active global boosters */}
-            {currentGlobalUpgrades.length > 0 && (
-                <section>
-                    <div className="text-xs font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wider mb-2">Active Boosters</div>
-                    <div className="flex flex-wrap gap-2">
-                        {currentGlobalUpgrades.map((g, i) => (
-                            <div key={i} className="rounded-xl border border-green-800/40 bg-green-950/20 px-3 py-2">
-                                <div className="text-xs font-semibold text-green-300">{g.desc || `${g.operationSymbol}${g.upgradeOperationValue} ${g.upgrade}`}</div>
-                                {g.expiry && (
-                                    <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-0.5">
-                                        Ends <Countdown expiry={g.expiry} now={now} className="font-mono text-[color:var(--wf-text-muted)]" />
-                                    </div>
-                                )}
-                            </div>
-                        ))}
-                    </div>
-                </section>
-            )}
-
-            {/* Sentient Outpost */}
-            {data.sentientOutposts && isWorldStateEntryActive(data.sentientOutposts, now) && (
-                <section id="sentient-outpost">
-                    <div className="text-xs font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wider mb-2">Sentient Outpost</div>
-                    <div className="rounded-xl border border-rose-800/50 bg-rose-950/20 px-3 py-2.5 inline-flex flex-wrap items-center gap-3">
-                        <span className="text-xs font-semibold text-rose-300">● Active</span>
-                        {data.sentientOutposts.mission && (
-                            <>
-                                <span className="text-[11px] text-[color:var(--wf-text)]">{data.sentientOutposts.mission.type}</span>
-                                <span className="text-[11px] text-[color:var(--wf-text-dim)]">{data.sentientOutposts.mission.node}</span>
-                                <span className={["text-[11px] font-medium", FACTION_COLORS[data.sentientOutposts.mission.faction] ?? "text-[color:var(--wf-text-muted)]"].join(" ")}>
-                                    {data.sentientOutposts.mission.faction}
-                                </span>
-                            </>
-                        )}
-                        {data.sentientOutposts.expiry && (
-                            <span className="text-[10px] text-[color:var(--wf-text-dim)] ml-auto">
-                                Ends <Countdown expiry={data.sentientOutposts.expiry} now={now} className="font-mono text-[color:var(--wf-text-muted)]" />
-                            </span>
-                        )}
-                    </div>
-                </section>
-            )}
-
-            {/* Current weekly and competitive rotations. */}
-            {(descendia || initiative || faceoff || conclave.length > 0) && (
-                <section>
-                    <div className="text-xs font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wider mb-2">Weekly and special rotations</div>
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-2">
-                        {descendia && (
-                            <div className="rounded-xl border border-cyan-900/40 bg-cyan-950/10 px-3 py-2.5">
-                                <div className="flex items-start justify-between gap-2">
-                                    <div>
-                                        <div className="text-xs font-semibold text-cyan-200">Descendia</div>
-                                        <div className="mt-0.5 text-[10px] text-[color:var(--wf-text-muted)]">{descendiaChallenges.length} floor challenges · weekly rotation</div>
-                                    </div>
-                                    {typeof descendia.expiry === "string" && <Countdown expiry={descendia.expiry} now={now} className="font-mono text-[10px] text-[color:var(--wf-text-muted)]" />}
-                                </div>
-                                <details className="mt-2">
-                                    <summary className="cursor-pointer text-[10px] text-cyan-300/80">View floor challenges</summary>
-                                    <ol className="mt-2 grid gap-1.5 sm:grid-cols-2">
-                                        {descendiaChallenges.map((floor, index) => {
-                                            const auras = recordList(floor.auras).map((aura) => recordText(aura, "name")).filter(Boolean);
-                                            const specs = recordList(floor.specs).map((spec) => recordText(spec, "name")).filter(Boolean);
-                                            return (
-                                                <li key={`${String(floor.index ?? index)}:${String(floor.challengeKey ?? floor.challenge ?? index)}`} className="rounded-lg border border-cyan-900/30 bg-[color:var(--wf-surface-input)]/20 px-2 py-1.5">
-                                                    <div className="text-[10px] font-medium text-[color:var(--wf-text)]">{String(floor.index ?? index + 1)}. {String(floor.challenge ?? "Challenge")}</div>
-                                                    {(auras.length > 0 || specs.length > 0) && <div className="mt-0.5 text-[9px] leading-snug text-[color:var(--wf-text-dim)]">{[...auras, ...specs].slice(0, 3).join(" · ")}</div>}
-                                                </li>
-                                            );
-                                        })}
-                                    </ol>
-                                </details>
-                            </div>
-                        )}
-
-                        {initiative && (
-                            <div className="rounded-xl border border-indigo-900/40 bg-indigo-950/10 px-3 py-2.5">
-                                <div className="flex items-start justify-between gap-2">
-                                    <div>
-                                        <div className="text-xs font-semibold text-indigo-200">Clan Weekly Initiative</div>
-                                        <div className="mt-0.5 text-[10px] text-[color:var(--wf-text-muted)]">Week {String(initiative.week ?? "")} · {String(initiative.bonusRegion ?? "Bonus region")}</div>
-                                    </div>
-                                    {typeof initiative.expiry === "string" && <Countdown expiry={initiative.expiry} now={now} className="font-mono text-[10px] text-[color:var(--wf-text-muted)]" />}
-                                </div>
-                                <ul className="mt-2 space-y-1">
-                                    {initiativeRewards.map((reward, index) => (
-                                        <li key={`${String(reward.PointThreshold ?? index)}:${String(reward.Reward ?? index)}`} className="flex items-center justify-between gap-2 text-[10px]">
-                                            <span className="text-[color:var(--wf-text-muted)]">{Number(reward.PointThreshold || 0).toLocaleString()} clan points</span>
-                                            <span className="truncate text-right text-[color:var(--wf-text)]">{Number(reward.ItemCount || 1)}× {sourceDisplayName(String(reward.Reward ?? "Reward"))}</span>
-                                        </li>
+            {/* Secondary Details — collapsible drawers so 1080p stays clutter-free while keeping every feed accessible */}
+            {hasSecondary && (
+                <section className="space-y-1.5">
+                    <h2 className="text-[11px] font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wider">Secondary Intel</h2>
+                    <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/25 divide-y divide-[color:var(--wf-border-subtle)]/60 overflow-hidden">
+                        {activeKuva.length > 0 && (
+                            <details className="group">
+                                <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 text-xs font-medium text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]/40 transition-colors">
+                                    <span className="flex items-center gap-1.5 min-w-0">
+                                        <span>Kuva Missions</span>
+                                        <span className="rounded-full border border-[color:var(--wf-border-subtle)] px-1.5 py-px text-[10px] text-[color:var(--wf-text-muted)]">{activeKuva.length}</span>
+                                        {kuvaFloodCount > 0 && (
+                                            <span className="rounded-full border border-violet-700/50 bg-violet-950/30 px-1.5 py-px text-[9px] font-semibold text-violet-300">
+                                                {kuvaFloodCount} Flood
+                                            </span>
+                                        )}
+                                    </span>
+                                    <span className="text-[10px] text-[color:var(--wf-text-dim)] group-open:rotate-90 transition-transform">▸</span>
+                                </summary>
+                                <div className="px-3 pb-2.5 pt-1 space-y-1.5 border-t border-[color:var(--wf-border-subtle)]/40">
+                                    {activeKuva.map((k, i) => (
+                                        <div key={i} className={[
+                                            "rounded-lg border px-2.5 py-1.5 flex items-center justify-between gap-2",
+                                            k.isFlood ? "border-violet-800/40 bg-violet-950/10" : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/35",
+                                        ].join(" ")}>
+                                            <div className="min-w-0">
+                                                <div className={["text-[11px] font-medium", k.isFlood ? "text-violet-300" : "text-[color:var(--wf-text)]"].join(" ")}>
+                                                    {k.isFlood ? "Kuva Flood" : "Kuva Siphon"} · {k.type}
+                                                </div>
+                                                <div className="text-[10px] text-[color:var(--wf-text-dim)] truncate">{k.node}</div>
+                                            </div>
+                                            <Countdown expiry={k.expiry} now={now} className="shrink-0 font-mono text-[10px] text-[color:var(--wf-text-muted)]" />
+                                        </div>
                                     ))}
-                                </ul>
-                            </div>
+                                </div>
+                            </details>
                         )}
 
-                        {faceoff && (
-                            <div className="rounded-xl border border-amber-900/40 bg-amber-950/10 px-3 py-2.5">
-                                <div className="text-xs font-semibold text-amber-200">Faceoff Bonus</div>
-                                {isWorldStateEntryActive(faceoff, now) && typeof faceoff.expiry === "string"
-                                    ? <div className="mt-1 text-[10px] text-[color:var(--wf-text-muted)]">Active · ends in <Countdown expiry={faceoff.expiry} now={now} className="font-mono text-[color:var(--wf-text)]" /></div>
-                                    : typeof faceoff.next === "string" && <div className="mt-1 text-[10px] text-[color:var(--wf-text-muted)]">Next bonus in <Countdown expiry={faceoff.next} now={now} className="font-mono text-[color:var(--wf-text)]" /></div>}
-                            </div>
+                        {activeSyndicates.length > 0 && (
+                            <details className="group">
+                                <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 text-xs font-medium text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]/40 transition-colors">
+                                    <span className="flex items-center gap-1.5 min-w-0">
+                                        <span>Syndicate Bounties</span>
+                                        <span className="rounded-full border border-[color:var(--wf-border-subtle)] px-1.5 py-px text-[10px] text-[color:var(--wf-text-muted)]">{activeSyndicates.length}</span>
+                                    </span>
+                                    <span className="text-[10px] text-[color:var(--wf-text-dim)] group-open:rotate-90 transition-transform">▸</span>
+                                </summary>
+                                <div className="px-2.5 pb-2.5 pt-2 border-t border-[color:var(--wf-border-subtle)]/40">
+                                    <SyndicateBountiesSection missions={data.syndicateMissions} now={now} columns={1} showHeading={false} />
+                                </div>
+                            </details>
                         )}
 
-                        {conclave.length > 0 && (
-                            <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/30 px-3 py-2.5">
-                                <div className="text-xs font-semibold text-[color:var(--wf-text)]">Conclave Challenges <span className="font-normal text-[color:var(--wf-text-dim)]">({conclave.length})</span></div>
-                                <ul className="mt-2 space-y-1.5">
-                                    {conclave.slice(0, 4).map((challenge, index) => (
-                                        <li key={String(challenge.id ?? index)}>
-                                            <div className="text-[10px] font-medium text-[color:var(--wf-text)]">{String(challenge.title ?? "Challenge")}{typeof challenge.amount === "number" ? ` · ${challenge.amount}` : ""}</div>
-                                            {typeof challenge.description === "string" && <div className="text-[9px] leading-snug text-[color:var(--wf-text-dim)]">{challenge.description}</div>}
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        )}
-                    </div>
-                </section>
-            )}
+                        {hasSpecialRotations && (
+                            <details className="group">
+                                <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 text-xs font-medium text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]/40 transition-colors">
+                                    <span className="flex items-center gap-1.5 min-w-0 truncate">
+                                        <span>Weekly & Special Rotations</span>
+                                        <span className="truncate text-[10px] font-normal text-[color:var(--wf-text-dim)]">
+                                            {[
+                                                descendia && "Descendia",
+                                                initiative && "Clan",
+                                                faceoff && "Faceoff",
+                                                conclave.length > 0 && `Conclave (${conclave.length})`,
+                                            ].filter(Boolean).join(" · ")}
+                                        </span>
+                                    </span>
+                                    <span className="text-[10px] text-[color:var(--wf-text-dim)] group-open:rotate-90 transition-transform">▸</span>
+                                </summary>
+                                <div className="px-2.5 pb-2.5 pt-2 space-y-2 border-t border-[color:var(--wf-border-subtle)]/40">
+                                    {descendia && (
+                                        <div className="rounded-lg border border-cyan-900/40 bg-cyan-950/10 px-2.5 py-2">
+                                            <div className="flex items-start justify-between gap-2">
+                                                <div>
+                                                    <div className="text-xs font-semibold text-cyan-200">Descendia</div>
+                                                    <div className="text-[10px] text-[color:var(--wf-text-muted)]">{descendiaChallenges.length} floor challenges</div>
+                                                </div>
+                                                {typeof descendia.expiry === "string" && <Countdown expiry={descendia.expiry} now={now} className="font-mono text-[10px] text-[color:var(--wf-text-muted)]" />}
+                                            </div>
+                                            <details className="mt-1.5">
+                                                <summary className="cursor-pointer text-[10px] text-cyan-300/80">View floor challenges</summary>
+                                                <ol className="mt-1.5 space-y-1">
+                                                    {descendiaChallenges.map((floor, index) => {
+                                                        const auras = recordList(floor.auras).map((aura) => recordText(aura, "name")).filter(Boolean);
+                                                        const specs = recordList(floor.specs).map((spec) => recordText(spec, "name")).filter(Boolean);
+                                                        return (
+                                                            <li key={`${String(floor.index ?? index)}:${String(floor.challengeKey ?? floor.challenge ?? index)}`} className="rounded border border-cyan-900/30 bg-[color:var(--wf-surface-input)]/20 px-2 py-1">
+                                                                <div className="text-[10px] font-medium text-[color:var(--wf-text)]">{String(floor.index ?? index + 1)}. {String(floor.challenge ?? "Challenge")}</div>
+                                                                {(auras.length > 0 || specs.length > 0) && <div className="mt-0.5 text-[9px] leading-snug text-[color:var(--wf-text-dim)]">{[...auras, ...specs].slice(0, 3).join(" · ")}</div>}
+                                                            </li>
+                                                        );
+                                                    })}
+                                                </ol>
+                                            </details>
+                                        </div>
+                                    )}
 
-            {/* News */}
-            {data.kinepage && typeof data.kinepage.message === "string" && (
-                <section className="rounded-xl border border-violet-900/40 bg-violet-950/10 px-3 py-2.5">
-                    <div className="text-[10px] font-semibold uppercase tracking-wider text-violet-300">Recent Kinepage announcement</div>
-                    <div className="mt-1 text-xs text-[color:var(--wf-text)]">{data.kinepage.message}</div>
-                    {typeof data.kinepage.timestamp === "string" && <div className="mt-1 text-[9px] text-[color:var(--wf-text-dim)]">{new Date(data.kinepage.timestamp).toLocaleString()}</div>}
-                </section>
-            )}
-            {data.news.length > 0 && (
-                <section>
-                    <div className="text-xs font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wider mb-2">News</div>
-                    <div className="space-y-1.5">
-                        {data.news.slice(0, 5).map((n, i) => (
-                            <a
-                                key={i}
-                                href={n.link || undefined}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-center gap-2.5 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-3 py-2 hover:bg-[color:var(--wf-hover)] transition-colors group"
-                            >
-                                <div className="min-w-0 flex-1">
-                                    <div className="flex flex-wrap items-center gap-1.5 mb-0.5">
-                                        {n.update && (
-                                            <span className="rounded border border-blue-700/50 bg-blue-950/30 px-1 py-px text-[9px] font-bold text-blue-300">UPDATE</span>
-                                        )}
-                                        {n.primeAccess && (
-                                            <span className="rounded border border-amber-700/50 bg-amber-950/30 px-1 py-px text-[9px] font-bold text-amber-300">PRIME</span>
-                                        )}
-                                        {n.stream && (
-                                            <span className="rounded border border-violet-700/50 bg-violet-950/30 px-1 py-px text-[9px] font-bold text-violet-300">STREAM</span>
-                                        )}
-                                        <span className="text-xs text-[color:var(--wf-text)] group-hover:text-[color:var(--wf-text-strong)] truncate">{n.message}</span>
-                                    </div>
-                                    {n.date && (
-                                        <div className="text-[10px] text-[color:var(--wf-text-dim)]">
-                                            {new Date(n.date).toLocaleDateString()}
+                                    {initiative && (
+                                        <div className="rounded-lg border border-indigo-900/40 bg-indigo-950/10 px-2.5 py-2">
+                                            <div className="flex items-start justify-between gap-2">
+                                                <div>
+                                                    <div className="text-xs font-semibold text-indigo-200">Clan Weekly Initiative</div>
+                                                    <div className="text-[10px] text-[color:var(--wf-text-muted)]">Week {String(initiative.week ?? "")} · {String(initiative.bonusRegion ?? "Bonus region")}</div>
+                                                </div>
+                                                {typeof initiative.expiry === "string" && <Countdown expiry={initiative.expiry} now={now} className="font-mono text-[10px] text-[color:var(--wf-text-muted)]" />}
+                                            </div>
+                                            <ul className="mt-1.5 space-y-0.5">
+                                                {initiativeRewards.map((reward, index) => (
+                                                    <li key={`${String(reward.PointThreshold ?? index)}:${String(reward.Reward ?? index)}`} className="flex items-center justify-between gap-2 text-[10px]">
+                                                        <span className="text-[color:var(--wf-text-muted)]">{Number(reward.PointThreshold || 0).toLocaleString()} pts</span>
+                                                        <span className="truncate text-right text-[color:var(--wf-text)]">{Number(reward.ItemCount || 1)}× {sourceDisplayName(String(reward.Reward ?? "Reward"))}</span>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    )}
+
+                                    {faceoff && (
+                                        <div className="rounded-lg border border-amber-900/40 bg-amber-950/10 px-2.5 py-2">
+                                            <div className="text-xs font-semibold text-amber-200">Faceoff Bonus</div>
+                                            {isWorldStateEntryActive(faceoff, now) && typeof faceoff.expiry === "string"
+                                                ? <div className="mt-0.5 text-[10px] text-[color:var(--wf-text-muted)]">Active · ends <Countdown expiry={faceoff.expiry} now={now} className="font-mono text-[color:var(--wf-text)]" /></div>
+                                                : typeof faceoff.next === "string" && <div className="mt-0.5 text-[10px] text-[color:var(--wf-text-muted)]">Next <Countdown expiry={faceoff.next} now={now} className="font-mono text-[color:var(--wf-text)]" /></div>}
+                                        </div>
+                                    )}
+
+                                    {conclave.length > 0 && (
+                                        <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/30 px-2.5 py-2">
+                                            <div className="text-xs font-semibold text-[color:var(--wf-text)]">Conclave Challenges <span className="font-normal text-[color:var(--wf-text-dim)]">({conclave.length})</span></div>
+                                            <ul className="mt-1.5 space-y-1">
+                                                {conclave.slice(0, 4).map((challenge, index) => (
+                                                    <li key={String(challenge.id ?? index)}>
+                                                        <div className="text-[10px] font-medium text-[color:var(--wf-text)]">{String(challenge.title ?? "Challenge")}{typeof challenge.amount === "number" ? ` · ${challenge.amount}` : ""}</div>
+                                                        {typeof challenge.description === "string" && <div className="text-[9px] leading-snug text-[color:var(--wf-text-dim)]">{challenge.description}</div>}
+                                                    </li>
+                                                ))}
+                                            </ul>
                                         </div>
                                     )}
                                 </div>
-                                {n.link && (
-                                    <svg className="w-3 h-3 shrink-0 text-[color:var(--wf-text-disabled)] group-hover:text-[color:var(--wf-text-muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
-                                    </svg>
-                                )}
-                            </a>
-                        ))}
+                            </details>
+                        )}
+
+                        {hasNews && (
+                            <details className="group">
+                                <summary className="flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 text-xs font-medium text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]/40 transition-colors">
+                                    <span className="flex items-center gap-1.5 min-w-0">
+                                        <span className="shrink-0">News & Kinepage</span>
+                                        {data.news.length > 0 && (
+                                            <span className="shrink-0 rounded-full border border-[color:var(--wf-border-subtle)] px-1.5 py-px text-[10px] text-[color:var(--wf-text-muted)]">{data.news.length}</span>
+                                        )}
+                                        {data.news[0]?.message && (
+                                            <span className="truncate text-[10px] font-normal text-[color:var(--wf-text-dim)]">· {data.news[0].message}</span>
+                                        )}
+                                    </span>
+                                    <span className="shrink-0 text-[10px] text-[color:var(--wf-text-dim)] group-open:rotate-90 transition-transform">▸</span>
+                                </summary>
+                                <div className="px-2.5 pb-2.5 pt-2 space-y-1.5 border-t border-[color:var(--wf-border-subtle)]/40">
+                                    {data.kinepage && typeof data.kinepage.message === "string" && (
+                                        <div className="rounded-lg border border-violet-900/40 bg-violet-950/10 px-2.5 py-2">
+                                            <div className="text-[10px] font-semibold uppercase tracking-wider text-violet-300">Kinepage</div>
+                                            <div className="mt-0.5 text-[11px] text-[color:var(--wf-text)]">{data.kinepage.message}</div>
+                                            {typeof data.kinepage.timestamp === "string" && <div className="mt-0.5 text-[9px] text-[color:var(--wf-text-dim)]">{new Date(data.kinepage.timestamp).toLocaleString()}</div>}
+                                        </div>
+                                    )}
+                                    {data.news.slice(0, 5).map((n, i) => (
+                                        <a
+                                            key={i}
+                                            href={n.link || undefined}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="flex items-center gap-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/35 px-2.5 py-1.5 hover:bg-[color:var(--wf-hover)] transition-colors group/link"
+                                        >
+                                            <div className="min-w-0 flex-1">
+                                                <div className="flex flex-wrap items-center gap-1">
+                                                    {n.update && <span className="rounded border border-blue-700/50 bg-blue-950/30 px-1 py-px text-[9px] font-bold text-blue-300">UPDATE</span>}
+                                                    {n.primeAccess && <span className="rounded border border-amber-700/50 bg-amber-950/30 px-1 py-px text-[9px] font-bold text-amber-300">PRIME</span>}
+                                                    {n.stream && <span className="rounded border border-violet-700/50 bg-violet-950/30 px-1 py-px text-[9px] font-bold text-violet-300">STREAM</span>}
+                                                    <span className="text-[11px] text-[color:var(--wf-text)] group-hover/link:text-[color:var(--wf-text-strong)] truncate">{n.message}</span>
+                                                </div>
+                                                {n.date && <div className="text-[9px] text-[color:var(--wf-text-dim)]">{new Date(n.date).toLocaleDateString()}</div>}
+                                            </div>
+                                            {n.link && (
+                                                <svg className="w-3 h-3 shrink-0 text-[color:var(--wf-text-disabled)] group-hover/link:text-[color:var(--wf-text-muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+                                                </svg>
+                                            )}
+                                        </a>
+                                    ))}
+                                </div>
+                            </details>
+                        )}
                     </div>
                 </section>
             )}
@@ -1123,7 +1391,7 @@ function FissuresTab({ fissures, opportunityIndex, matchesOnly }: { fissures: Fi
 
 // ── Archimedea card ────────────────────────────────────────────────────────────
 
-function ArchimedeaCard({ arch, now }: { arch: Archimedea; now: number }) {
+function ArchimedeaDetails({ arch }: { arch: Archimedea }) {
     const meta = getArchimedeaMeta(arch.tag);
     const allModifiers = [
         ...(arch.personalModifiers ?? []),
@@ -1132,96 +1400,91 @@ function ArchimedeaCard({ arch, now }: { arch: Archimedea; now: number }) {
     ];
 
     return (
-        <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/30 overflow-hidden">
-            <div className="flex items-center justify-between gap-2 px-4 py-2.5 border-b border-[color:var(--wf-border-subtle)]/60 bg-[color:var(--wf-surface-soft)]/40">
-                <div className="min-w-0">
-                    <div className="text-xs font-semibold text-[color:var(--wf-text-strong)] uppercase tracking-wide">{meta.title}</div>
-                    <div className="text-[10px] text-[color:var(--wf-text-dim)]">{meta.hub}</div>
-                </div>
-                {arch.endDate && (
-                    <div className="shrink-0 text-[10px] text-[color:var(--wf-text-dim)]">
-                        Ends <Countdown expiry={arch.endDate} now={now} className="font-mono text-[color:var(--wf-text-muted)]" />
-                    </div>
-                )}
+        <div className="space-y-2">
+            <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 py-1.5 text-[10px] leading-relaxed text-[color:var(--wf-text-muted)]">
+                <div>{meta.summary}</div>
+                <div className="mt-0.5 text-[color:var(--wf-text-dim)]">Start: {meta.unlockHint}</div>
             </div>
-            <div className="p-3 space-y-3">
-                <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 py-2 text-[11px] leading-relaxed text-[color:var(--wf-text-muted)]">
-                    <div>{meta.summary}</div>
-                    <div className="mt-1 text-[10px] text-[color:var(--wf-text-dim)]">Start: {meta.unlockHint}</div>
-                </div>
-                {/* Missions */}
-                {arch.variants.length > 0 && (
-                    <div className="space-y-1.5">
-                        {arch.variants.map((v, i) => (
-                            <div key={i} className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-2.5 py-2">
-                                <div className="flex items-center justify-between gap-2">
-                                    <div>
-                                        <div className="text-xs font-medium text-[color:var(--wf-text-strong)]">{v.type}</div>
-                                        <div className="text-[10px] text-[color:var(--wf-text-dim)]">
-                                            {v.node}{v.faction ? ` · ${v.faction}` : ""}
-                                        </div>
+            {arch.variants.length > 0 && (
+                <div className="space-y-1">
+                    {arch.variants.map((v, i) => (
+                        <div key={i} className="rounded-lg border border-[color:var(--wf-border-subtle)]/80 bg-[color:var(--wf-surface-soft)]/40 px-2.5 py-1.5">
+                            <div className="flex items-center justify-between gap-2">
+                                <div className="min-w-0">
+                                    <div className="text-[11px] font-medium text-[color:var(--wf-text-strong)]">{v.type}</div>
+                                    <div className="text-[10px] text-[color:var(--wf-text-dim)] truncate">
+                                        {v.node}{v.faction ? ` · ${v.faction}` : ""}
                                     </div>
-                                    {v.modifier && (
-                                        <span className="shrink-0 rounded-full border border-[color:var(--wf-warning)]/45 bg-[color:var(--wf-warning-soft)] px-1.5 py-px text-[10px] font-medium text-[color:var(--wf-warning)]">
-                                            {v.modifier}
-                                        </span>
-                                    )}
                                 </div>
-                                {v.modifierDescription && (
-                                    <div className="mt-1.5 text-[10px] text-[color:var(--wf-text-muted)] border-t border-[color:var(--wf-border-subtle)]/60 pt-1.5 leading-relaxed">
-                                        {v.modifierDescription}
-                                    </div>
-                                )}
-                                {v.risks && v.risks.length > 0 && (
-                                    <div className="mt-1.5 space-y-1 border-t border-[color:var(--wf-border-subtle)]/60 pt-1.5">
-                                        {v.risks.map((risk, ri) => (
-                                            <div key={ri} className="text-[10px] text-[color:var(--wf-text-muted)]">
-                                                <span className="mr-1.5 inline-block rounded-full border border-[color:var(--wf-danger)]/45 bg-[color:var(--wf-danger-soft)] px-1.5 py-px font-medium text-[color:var(--wf-danger)]">
-                                                    {risk.tag}
-                                                </span>
-                                                {risk.description ? <span>{risk.description}</span> : null}
-                                            </div>
-                                        ))}
-                                    </div>
+                                {v.modifier && (
+                                    <span className="shrink-0 rounded-full border border-[color:var(--wf-warning)]/45 bg-[color:var(--wf-warning-soft)] px-1.5 py-px text-[9px] font-medium text-[color:var(--wf-warning)]">
+                                        {v.modifier}
+                                    </span>
                                 )}
                             </div>
-                        ))}
-                    </div>
-                )}
-                {/* Modifiers / Deviations / Risks */}
-                {allModifiers.length > 0 && (
-                    <div>
-                        <div className="text-[10px] text-[color:var(--wf-text-dim)] mb-1.5">Active Modifiers</div>
-                        <div className="space-y-1">
-                            {allModifiers.map((m, i) => (
-                                <div key={i} className="text-[10px] text-[color:var(--wf-text-muted)]">
-                                    <span className="mr-1.5 inline-block rounded-full border border-[color:var(--wf-info)]/45 bg-[color:var(--wf-info-soft)] px-2 py-px font-medium text-[color:var(--wf-info)]">
-                                        {m.tag}
-                                    </span>
-                                    {m.description ? <span>{m.description}</span> : null}
+                            {v.modifierDescription && (
+                                <div className="mt-1 text-[10px] text-[color:var(--wf-text-muted)] border-t border-[color:var(--wf-border-subtle)]/50 pt-1 leading-snug">
+                                    {v.modifierDescription}
                                 </div>
-                            ))}
+                            )}
+                            {v.risks && v.risks.length > 0 && (
+                                <div className="mt-1 space-y-0.5 border-t border-[color:var(--wf-border-subtle)]/50 pt-1">
+                                    {v.risks.map((risk, ri) => (
+                                        <div key={ri} className="text-[10px] text-[color:var(--wf-text-muted)]">
+                                            <span className="mr-1 inline-block rounded-full border border-[color:var(--wf-danger)]/45 bg-[color:var(--wf-danger-soft)] px-1.5 py-px text-[9px] font-medium text-[color:var(--wf-danger)]">
+                                                {risk.tag}
+                                            </span>
+                                            {risk.description ? <span>{risk.description}</span> : null}
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
                         </div>
-                    </div>
-                )}
-            </div>
+                    ))}
+                </div>
+            )}
+            {allModifiers.length > 0 && (
+                <div className="space-y-1">
+                    <div className="text-[10px] text-[color:var(--wf-text-dim)]">Active Modifiers</div>
+                    {allModifiers.map((m, i) => (
+                        <div key={i} className="text-[10px] text-[color:var(--wf-text-muted)]">
+                            <span className="mr-1 inline-block rounded-full border border-[color:var(--wf-info)]/45 bg-[color:var(--wf-info-soft)] px-1.5 py-px text-[9px] font-medium text-[color:var(--wf-info)]">
+                                {m.tag}
+                            </span>
+                            {m.description ? <span>{m.description}</span> : null}
+                        </div>
+                    ))}
+                </div>
+            )}
         </div>
     );
 }
 
-// ── Missions tab ──────────────────────────────────────────────────────────────
+// ── Syndicate Bounties section ────────────────────────────────────────────────
 
-function SyndicateBountiesSection({ missions, now }: { missions: WorldStateData["syndicateMissions"]; now: number }) {
+function SyndicateBountiesSection({
+    missions,
+    now,
+    columns = 2,
+    showHeading = true,
+}: {
+    missions: WorldStateData["syndicateMissions"];
+    now: number;
+    columns?: 1 | 2;
+    showHeading?: boolean;
+}) {
     const [openSyndicates, setOpenSyndicates] = useState<Record<string, boolean>>({});
     const active = missions.filter((m) => isWorldStateEntryActive(m, now) && (m.jobs.length > 0 || m.nodes.length > 0));
     if (active.length === 0) return null;
 
     return (
         <div>
-            <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-[color:var(--wf-text-dim)]">
-                Open-World &amp; Syndicate Bounties ({active.length})
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {showHeading && (
+                <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-[color:var(--wf-text-dim)]">
+                    Open-World &amp; Syndicate Bounties ({active.length})
+                </div>
+            )}
+            <div className={columns === 1 ? "grid grid-cols-1 gap-2" : "grid grid-cols-1 md:grid-cols-2 gap-3"}>
                 {active.map((m) => {
                     const isOpen = !!openSyndicates[m.id || m.syndicate];
                     const key = m.id || m.syndicate;
@@ -1330,225 +1593,6 @@ function SyndicateBountiesSection({ missions, now }: { missions: WorldStateData[
     );
 }
 
-function MissionsTab({ data }: { data: WorldStateData }) {
-    const now = useWorldStateNow();
-    const activeArchs = data.archimedeas.filter((a) =>
-        isWorldStateEntryActive({ expiry: a.endDate, expired: a.expired }, now),
-    );
-    const doneActivityInstances = useTrackerStore((s) => s.state.worldState?.doneWorldStateActivityInstances ?? EMPTY_COMPLETION_IDS);
-    const setWorldStateActivityInstanceDone = useTrackerStore((s) => s.setWorldStateActivityInstanceDone);
-    const sortieKey = data.sortie ? sortieCompletionKey(data.sortie) : null;
-    const archonHuntKey = data.archonHunt ? archonHuntCompletionKey(data.archonHunt) : null;
-    const arbitrationKey = data.arbitration ? arbitrationCompletionKey(data.arbitration) : null;
-    const sortieDone = !!sortieKey && doneActivityInstances.includes(sortieKey);
-    const archonHuntDone = !!archonHuntKey && doneActivityInstances.includes(archonHuntKey);
-    const arbitrationDone = !!arbitrationKey && doneActivityInstances.includes(arbitrationKey);
-    return (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-
-            {/* Sortie */}
-            {data.sortie && isWorldStateEntryActive(data.sortie, now) && (
-                sortieDone ? (
-                    <CompletedActivitySummary
-                        label="Daily Sortie"
-                        expiry={data.sortie.expiry}
-                        expiryLabel="Resets"
-                        now={now}
-                        onUndo={() => { if (sortieKey) setWorldStateActivityInstanceDone(sortieKey, false); }}
-                    />
-                ) : (
-                <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/30 overflow-hidden">
-                    <div className="flex items-center justify-between px-4 py-2.5 border-b border-[color:var(--wf-border-subtle)]/60 bg-[color:var(--wf-surface-soft)]/40">
-                        <div className="text-xs font-semibold text-[color:var(--wf-text)] uppercase tracking-wide">Daily Sortie</div>
-                        <div className="flex items-center gap-2">
-                            <div className="text-[10px] text-[color:var(--wf-text-dim)]">
-                                Resets <Countdown expiry={data.sortie.expiry} now={now} className="font-mono text-[color:var(--wf-text-muted)]" />
-                            </div>
-                            {sortieKey && <WorldStateCompletionButton
-                                done={false}
-                                label="Daily Sortie"
-                                onToggle={() => setWorldStateActivityInstanceDone(sortieKey, true)}
-                                compact
-                            />}
-                        </div>
-                    </div>
-                    <div className="p-3">
-                        <div className="flex flex-wrap items-center gap-1.5 text-xs mb-3">
-                            <span className={[FACTION_COLORS[data.sortie.faction] ?? "text-[color:var(--wf-text)]", "font-semibold"].join(" ")}>
-                                {data.sortie.faction}
-                            </span>
-                            <span className="text-[color:var(--wf-text-disabled)]">·</span>
-                            <span className="text-[color:var(--wf-text-muted)]">{data.sortie.boss}</span>
-                            {data.sortie.rewardPool && (
-                                <span className="rounded-full border border-amber-700/50 bg-amber-950/30 px-1.5 py-px text-[10px] text-amber-300">
-                                    {data.sortie.rewardPool}
-                                </span>
-                            )}
-                        </div>
-                        <div className="space-y-1.5">
-                            {data.sortie.variants.map((v, i) => (
-                                <div key={i} className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-2.5 py-2">
-                                    <div className="flex items-center justify-between gap-2">
-                                        <div>
-                                            <div className="text-xs font-medium text-[color:var(--wf-text)]">{v.missionType}</div>
-                                            <div className="text-[10px] text-[color:var(--wf-text-dim)]">{v.node}</div>
-                                        </div>
-                                        {v.modifier && (
-                                            <span className="shrink-0 rounded-full border border-orange-700/50 bg-orange-950/20 px-1.5 py-px text-[10px] text-orange-300">
-                                                {v.modifier}
-                                            </span>
-                                        )}
-                                    </div>
-                                    {v.modifierDescription && (
-                                        <div className="mt-1.5 text-[10px] text-[color:var(--wf-text-muted)] border-t border-[color:var(--wf-border-subtle)]/60 pt-1.5 leading-relaxed">
-                                            {v.modifierDescription}
-                                        </div>
-                                    )}
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-                )
-            )}
-
-            {/* Archon Hunt */}
-            {data.archonHunt && isWorldStateEntryActive(data.archonHunt, now) && (
-                archonHuntDone ? (
-                    <CompletedActivitySummary
-                        label="Weekly Archon Hunt"
-                        expiry={data.archonHunt.expiry}
-                        expiryLabel="Resets"
-                        now={now}
-                        onUndo={() => { if (archonHuntKey) setWorldStateActivityInstanceDone(archonHuntKey, false); }}
-                    />
-                ) : (
-                <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/30 overflow-hidden">
-                    <div className="flex items-center justify-between px-4 py-2.5 border-b border-[color:var(--wf-border-subtle)]/60 bg-[color:var(--wf-surface-soft)]/40">
-                        <div className="text-xs font-semibold text-[color:var(--wf-text)] uppercase tracking-wide">Weekly Archon Hunt</div>
-                        <div className="flex items-center gap-2">
-                            <div className="text-[10px] text-[color:var(--wf-text-dim)]">
-                                Resets <Countdown expiry={data.archonHunt.expiry} now={now} className="font-mono text-[color:var(--wf-text-muted)]" />
-                            </div>
-                            {archonHuntKey && <WorldStateCompletionButton
-                                done={false}
-                                label="Weekly Archon Hunt"
-                                onToggle={() => setWorldStateActivityInstanceDone(archonHuntKey, true)}
-                                compact
-                            />}
-                        </div>
-                    </div>
-                    <div className="p-3">
-                        <div className="flex flex-wrap items-center gap-1.5 text-xs mb-3">
-                            <span className={[FACTION_COLORS[data.archonHunt.faction] ?? "text-[color:var(--wf-text)]", "font-semibold"].join(" ")}>
-                                {data.archonHunt.faction}
-                            </span>
-                            <span className="text-[color:var(--wf-text-disabled)]">·</span>
-                            <span className="text-[color:var(--wf-text-muted)]">{data.archonHunt.boss}</span>
-                        </div>
-                        <div className="space-y-1.5">
-                            {data.archonHunt.missions.map((m, i) => (
-                                <div key={i} className="flex items-center gap-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-2.5 py-2">
-                                    <span className="w-5 h-5 shrink-0 rounded-full bg-[color:var(--wf-surface-strong)] border border-[color:var(--wf-border-subtle)] flex items-center justify-center text-[10px] font-bold text-[color:var(--wf-text-muted)]">
-                                        {i + 1}
-                                    </span>
-                                    <div>
-                                        <div className="text-xs font-medium text-[color:var(--wf-text)]">{m.type}</div>
-                                        <div className="text-[10px] text-[color:var(--wf-text-dim)]">{m.node}</div>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-                )
-            )}
-
-            {/* Nightwave challenges */}
-            {/* Archimedeas */}
-            {activeArchs.map((arch) => (
-                <ArchimedeaCard key={arch.id} arch={arch} now={now} />
-            ))}
-
-            {/* Arbitration */}
-            {data.arbitration && isWorldStateEntryActive(data.arbitration, now) && (
-                arbitrationDone ? (
-                    <CompletedActivitySummary
-                        label="Arbitration"
-                        expiry={data.arbitration.expiry}
-                        expiryLabel="Rotates"
-                        now={now}
-                        onUndo={() => { if (arbitrationKey) setWorldStateActivityInstanceDone(arbitrationKey, false); }}
-                    />
-                ) : (
-                <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/30 overflow-hidden">
-                    <div className="flex items-center justify-between px-4 py-2.5 border-b border-[color:var(--wf-border-subtle)]/60 bg-[color:var(--wf-surface-soft)]/40">
-                        <div className="text-xs font-semibold text-[color:var(--wf-text)] uppercase tracking-wide">Arbitration</div>
-                        <div className="flex items-center gap-2">
-                            <div className="text-[10px] text-[color:var(--wf-text-dim)]">
-                                Rotates <Countdown expiry={data.arbitration.expiry} now={now} className="font-mono text-[color:var(--wf-text-muted)]" />
-                            </div>
-                            {arbitrationKey && <WorldStateCompletionButton
-                                done={false}
-                                label="Arbitration"
-                                onToggle={() => setWorldStateActivityInstanceDone(arbitrationKey, true)}
-                                compact
-                            />}
-                        </div>
-                    </div>
-                    <div className="p-3 flex items-center gap-3">
-                        <div className="min-w-0">
-                            <div className="text-xs font-medium text-[color:var(--wf-text)]">{data.arbitration.type}</div>
-                            <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-0.5">{data.arbitration.node}</div>
-                            <div className={["text-[10px] font-medium mt-0.5", FACTION_COLORS[data.arbitration.enemy] ?? "text-[color:var(--wf-text-muted)]"].join(" ")}>
-                                {data.arbitration.enemy}
-                            </div>
-                        </div>
-                        {data.arbitration.isSteel && (
-                            <span className="ml-auto shrink-0 rounded-full border border-red-700/50 bg-red-950/20 px-2 py-px text-[10px] font-bold text-red-300">SP</span>
-                        )}
-                    </div>
-                </div>
-                )
-            )}
-
-            {/* Kuva Siphons & Floods */}
-            {data.kuva.filter((mission) => isWorldStateEntryActive(mission, now)).length > 0 && (
-                <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/30 overflow-hidden lg:col-span-2">
-                    <div className="px-4 py-2.5 border-b border-[color:var(--wf-border-subtle)]/60 bg-[color:var(--wf-surface-soft)]/40">
-                        <div className="text-xs font-semibold text-[color:var(--wf-text)] uppercase tracking-wide">Live Kuva Missions</div>
-                    </div>
-                    <div className="p-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5">
-                        {data.kuva.filter((mission) => isWorldStateEntryActive(mission, now)).map((k, i) => (
-                            <div key={i} className={[
-                                "rounded-lg border px-2.5 py-2",
-                                k.isFlood
-                                    ? "border-violet-800/40 bg-violet-950/10"
-                                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40",
-                            ].join(" ")}>
-                                <div className="flex items-center justify-between gap-2">
-                                    <div>
-                                        <div className="flex items-center gap-1">
-                                            <span className={["text-xs font-medium", k.isFlood ? "text-violet-300" : "text-[color:var(--wf-text)]"].join(" ")}>
-                                                {k.isFlood ? "Kuva Flood" : "Kuva Siphon"}
-                                            </span>
-                                        </div>
-                                        <div className="text-[10px] text-[color:var(--wf-text-dim)] mt-0.5">{k.node}</div>
-                                        <div className="text-[10px] text-[color:var(--wf-text-muted)]">{k.type}</div>
-                                    </div>
-                                    <Countdown expiry={k.expiry} now={now} className="shrink-0 font-mono text-[10px] text-[color:var(--wf-text-muted)] text-right" />
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            )}
-
-            <SyndicateBountiesSection missions={data.syndicateMissions} now={now} />
-
-        </div>
-    );
-}
 
 // ── Nightwave section (with optimizer) ────────────────────────────────────────
 
@@ -2374,8 +2418,10 @@ function TradersTab({ data, opportunityIndex, matchesOnly }: { data: WorldStateD
             )}
 
             {!baro && !data.vaultTrader && (
-                <div className="py-8 text-center text-sm text-[color:var(--wf-text-dim)]">No trader data available.</div>
+                <div className="py-4 text-center text-sm text-[color:var(--wf-text-dim)]">No trader data available.</div>
             )}
+
+            <SyndicateBountiesSection missions={data.syndicateMissions} now={now} />
 
             {currentFlashSales.length > 0 && (
                 <section>
@@ -2531,7 +2577,7 @@ export default function WorldState() {
             {data && (
                 <>
                     {/* Mobile cycle strip: the pulse stays reachable without a wide layout. */}
-                    <div className="lg:hidden">
+                    <div className="lg:hidden min-w-0">
                         <WorldStatePulseRail compact>
                             <div className="flex min-w-max gap-2">
                                 {[
@@ -2550,7 +2596,7 @@ export default function WorldState() {
                     </div>
 
                     {/* Mobile: Pulse / Fissures / Activities / Traders */}
-                    <div className="lg:hidden space-y-3">
+                    <div className="lg:hidden min-w-0 space-y-3">
                         <WorkspaceSegmented className="grid w-full grid-cols-4 gap-1">
                             {([
                                 ["overview", "Pulse"],
@@ -2560,7 +2606,7 @@ export default function WorldState() {
                             ] as Array<[Tab, string]>).map(([key, label]) => (
                                 <WorkspaceSegmentedButton
                                     key={key}
-                                    className="min-h-10 px-1.5 text-center"
+                                    className="min-h-10 px-1 text-center text-xs"
                                     active={(activeTab === key) || (key === "overview" && activeTab === "missions")}
                                     onClick={() => setActiveTab(key)}
                                 >
@@ -2568,18 +2614,20 @@ export default function WorldState() {
                                 </WorkspaceSegmentedButton>
                             ))}
                         </WorkspaceSegmented>
-                        <div className="flex justify-end">
-                            {matchCount > 0 && <WorkspacePillButton className="min-h-10" label={`Matches my goals (${matchCount})`} active={matchesOnly} onClick={() => setMatchesOnly((value) => !value)} />}
-                        </div>
-                        {activeTab === "overview" || activeTab === "missions" ? <WorldStatePulseRail><OverviewTab data={data} /><MissionsTab data={data} /></WorldStatePulseRail> : null}
+                        {matchCount > 0 && (
+                            <div className="flex justify-end">
+                                <WorkspacePillButton className="min-h-10" label={`Matches my goals (${matchCount})`} active={matchesOnly} onClick={() => setMatchesOnly((value) => !value)} />
+                            </div>
+                        )}
+                        {activeTab === "overview" || activeTab === "missions" ? <WorldStatePulseRail><PulseRailContent data={data} /></WorldStatePulseRail> : null}
                         {activeTab === "fissures" && <WorldStateFissuresPanel><FissuresTab fissures={data.fissures} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} /></WorldStateFissuresPanel>}
                         {activeTab === "activities" && <WorldStateActivitiesPanel><ActivitiesTab data={data} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} /></WorldStateActivitiesPanel>}
                         {activeTab === "traders" && <WorldStateTradersPanel><TradersTab data={data} opportunityIndex={opportunityIndex} matchesOnly={matchesOnly} /></WorldStateTradersPanel>}
                     </div>
 
                     {/* Desktop: sticky pulse rail + active operations pane. */}
-                    <div className="hidden lg:grid lg:grid-cols-[400px_minmax(0,1fr)] lg:items-start lg:gap-4">
-                        <WorldStatePulseRail><OverviewTab data={data} /><MissionsTab data={data} /></WorldStatePulseRail>
+                    <div className="hidden lg:grid lg:grid-cols-[380px_minmax(0,1fr)] xl:grid-cols-[400px_minmax(0,1fr)] lg:items-start lg:gap-4">
+                        <WorldStatePulseRail><PulseRailContent data={data} /></WorldStatePulseRail>
                         <main className="min-w-0 space-y-3" aria-label="Active operations">
                             <div className="flex flex-wrap items-center justify-between gap-2">
                                 <WorkspaceSegmented>

@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { WorkspaceAction, WorkspaceHero, WorkspacePanel, WorkspaceSection, WorkspaceSegmented, WorkspaceSegmentedButton, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
+import { CatalogThumb } from "../components/media/CatalogThumb";
 import { InfoHint } from "../ui/components/InfoHint";
 import { buildSearchDetailHash } from "../domain/search/searchDetailHash";
 import { FULL_CATALOG, type CatalogId } from "../domain/catalog/loadFullCatalog";
@@ -159,6 +160,8 @@ export default function Mastery() {
                                 const pinned = goalIds.has(item.catalogId);
                                 const missing = item.recipe?.missing[0];
                                 const checked = selectedIds.has(item.catalogId);
+                                const record = FULL_CATALOG.recordsById[item.catalogId as CatalogId];
+                                const raw = record?.raw as { imageName?: string; wikiaThumbnail?: string } | undefined;
                                 return (
                                     <div
                                         key={item.catalogId}
@@ -174,6 +177,13 @@ export default function Mastery() {
                                                     className="h-4 w-4 accent-[var(--wf-accent-primary)]"
                                                 />
                                             </label>
+                                            <CatalogThumb
+                                                name={item.name}
+                                                imageName={raw?.imageName}
+                                                wikiaThumbnail={raw?.wikiaThumbnail}
+                                                size="md"
+                                                className="mt-1 shrink-0"
+                                            />
                                             <div className="min-w-0 flex-1">
                                                 <button
                                                     type="button"

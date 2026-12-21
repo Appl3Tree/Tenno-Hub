@@ -303,10 +303,10 @@ function splitCatalogSubtitle(value: string): string[] {
         .filter(Boolean);
 }
 
-function buildSupportingDescription(entitySubtitle: string, description: unknown): string {
-    if (typeof description === "string" && description.trim()) return description.trim();
-    const parts = splitCatalogSubtitle(entitySubtitle);
-    return parts.length > 0 ? parts.join(" · ") : "Catalog entry";
+function getRealCodexDescription(description: unknown): string | null {
+    if (typeof description !== "string") return null;
+    const trimmed = description.trim();
+    return trimmed.length > 0 ? trimmed : null;
 }
 
 function isBlueprintName(name: string | null | undefined): boolean {
@@ -485,13 +485,31 @@ function asDrops(value: unknown): DropEntry[] {
     return parsed.sort((a, b) => b.chance - a.chance).slice(0, 12);
 }
 
-function statLinesFor(entry: SearchEntityRecord | null): string[] {
+type RankEffectRow = {
+    rank: number;
+    drain: number | null;
+    lines: string[];
+};
+
+function statLinesByRank(entry: SearchEntityRecord | null): RankEffectRow[] {
     if (!entry || !Array.isArray(entry.levelStats) || entry.levelStats.length === 0) return [];
-    const lastRank = entry.levelStats[entry.levelStats.length - 1];
-    if (!lastRank || typeof lastRank !== "object") return [];
-    const stats = (lastRank as { stats?: unknown }).stats;
-    if (!Array.isArray(stats)) return [];
-    return stats.filter((line): line is string => typeof line === "string" && line.trim().length > 0).slice(0, 10);
+    const rawBaseDrain = typeof entry.baseDrain === "number" && Number.isFinite(entry.baseDrain) ? entry.baseDrain : null;
+    const rows: RankEffectRow[] = [];
+    for (let rank = 0; rank < entry.levelStats.length; rank += 1) {
+        const levelEntry = entry.levelStats[rank];
+        if (!levelEntry || typeof levelEntry !== "object") continue;
+        const rawStats = (levelEntry as { stats?: unknown }).stats;
+        if (!Array.isArray(rawStats)) continue;
+        const lines = rawStats
+            .filter((line): line is string => typeof line === "string" && line.trim().length > 0)
+            .map((line) => line.replace(/\\n/g, " ").replace(/\s+/g, " ").trim());
+        if (lines.length === 0) continue;
+        const drain = rawBaseDrain !== null
+            ? (rawBaseDrain < 0 ? rawBaseDrain - rank : rawBaseDrain + rank)
+            : null;
+        rows.push({ rank, drain, lines });
+    }
+    return rows;
 }
 
 const DAMAGE_TYPE_ORDER: Array<keyof WeaponDamage> = [
@@ -1150,16 +1168,17 @@ function SearchDetailContent(props: SearchDetailProps) {
         });
     }, [acquisition?.sources, drops, entry, rawLotusData]);
 
-    const stats = useMemo(() => statLinesFor(entry), [entry]);
+    const rankEffects = useMemo(() => statLinesByRank(entry), [entry]);
     const weaponStats = useMemo(() => (weapon ? getWeaponStatRows(weapon) : []), [weapon]);
     const weaponDamageRows = useMemo(() => (weapon ? getWeaponDamageRows(weapon.damage) : []), [weapon]);
     const overviewStats = useMemo(
         () => buildOverviewStats({ kind: detailRef?.kind ?? "item", entitySubtitle: entity?.subtitle ?? "", entry: entry ?? {} }),
         [detailRef?.kind, entity?.subtitle, entry],
     );
+    const realCodexDescription = useMemo(() => getRealCodexDescription(entry?.description), [entry?.description]);
     const descriptionNode = useMemo(
-        () => renderCodexText(buildSupportingDescription(entity?.subtitle ?? "", entry?.description)),
-        [entity?.subtitle, entry?.description],
+        () => (realCodexDescription ? renderCodexText(realCodexDescription) : null),
+        [realCodexDescription],
     );
 
     const craftingTree = useMemo(
@@ -1785,8 +1804,8 @@ function SearchDetailContent(props: SearchDetailProps) {
             >
                 {/* TAB 1: OVERVIEW & STATS */}
                 <div role="tabpanel" className={activeTab === "overview" ? "block" : "hidden"}>
-                    <div className="grid gap-5 lg:grid-cols-[320px_minmax(0,1fr)] lg:items-start">
-                        {/* Left Column: Artwork + Metadata + Collection/Rank Editor */}
+                    <div className="grid gap-5 lg:grid-cols-[300px_minmax(0,1fr)] lg:items-start">
+                        {/* Left Column: Artwork + Metadata + Quick Links */}
                         <div className="min-w-0 space-y-4">
                             <div className="overflow-hidden rounded-[24px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)]">
                                 {isBlueprint ? (
@@ -1836,6 +1855,147 @@ function SearchDetailContent(props: SearchDetailProps) {
                                     ))}
                                 </div>
                             </WorkspaceSection>
+
+                            {!isAppliedEffect ? (
+                                <WorkspaceSection title="Workspaces" subtitle="Jump straight to a tool.">
+                                    <div className="grid gap-2">
+                                        <WorkspaceAction onClick={() => clearDetailAndGo("inventory")} className="justify-start">
+                                            Open Inventory Workspace
+                                        </WorkspaceAction>
+                                        <WorkspaceAction
+                                            onClick={() => clearDetailAndGo(weapon ? "build_planner" : detailRef.kind === "arcane" ? "arcanes" : "mods")}
+                                            className="justify-start"
+                                        >
+                                            {weapon ? "Open Build Planner" : detailRef.kind === "arcane" ? "Open Arcanes Workspace" : "Open Mods Workspace"}
+                                        </WorkspaceAction>
+                                    </div>
+                                </WorkspaceSection>
+                            ) : null}
+                        </div>
+
+                        {/* Right Column: Quick Tab Jumps, Description, Effects by Rank, Collection & Weapon Stats */}
+                        <div className="min-w-0 space-y-4">
+                            {(hasHowToGet || hasCraftingTree) ? (
+                                <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3">
+                                    {hasHowToGet ? (
+                                        <button
+                                            type="button"
+                                            onClick={() => setActiveTab("how_to_get")}
+                                            className="inline-flex min-h-[38px] items-center gap-2 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 text-xs font-semibold text-[color:var(--wf-accent-text)] transition hover:brightness-105"
+                                        >
+                                            <span>How to Get{howToGetCount > 0 ? ` (${howToGetCount})` : ""} →</span>
+                                        </button>
+                                    ) : null}
+                                    {hasCraftingTree ? (
+                                        <button
+                                            type="button"
+                                            onClick={() => setActiveTab("crafting_tree")}
+                                            className={[
+                                                "inline-flex min-h-[38px] items-center gap-2 rounded-xl border px-3 text-xs font-semibold transition",
+                                                stillNeededList.length === 0
+                                                    ? "border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
+                                                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text-strong)] hover:border-[color:var(--wf-border-strong)]",
+                                            ].join(" ")}
+                                        >
+                                            <span>
+                                                {stillNeededList.length === 0
+                                                    ? "Crafting Tree · Ready in Foundry →"
+                                                    : `Crafting Tree · ${stillNeededList.length} item${stillNeededList.length === 1 ? "" : "s"} needed →`}
+                                            </span>
+                                        </button>
+                                    ) : null}
+                                </div>
+                            ) : null}
+
+                            {descriptionNode ? (
+                                <WorkspaceSection title="Codex Description">
+                                    <div className="text-sm leading-7 text-[color:var(--wf-text)]">{descriptionNode}</div>
+                                </WorkspaceSection>
+                            ) : null}
+
+                            {activeRequirement ? (
+                                <WorkspaceSection title="Active Goal Demand" subtitle="Tracked in your active goals.">
+                                    <div className="rounded-2xl border border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)] px-4 py-3 text-sm text-[color:var(--wf-text-muted)]">
+                                        <div className="font-medium text-[color:var(--wf-text-strong)]">
+                                            {activeRequirement.need.totalDemand} needed · {activeRequirement.need.ownedAllocated} owned and allocated
+                                            {activeRequirement.need.pending > 0 ? ` · ${activeRequirement.need.pending} pending` : ""}
+                                            {activeRequirement.need.planned > 0 ? ` · ${activeRequirement.need.planned} planned` : ""}
+                                            {activeRequirement.need.remainingToPlan > 0 ? ` · ${activeRequirement.need.remainingToPlan} still to plan` : ""}
+                                        </div>
+                                        {activeRequirement.goalNames.length > 0 ? (
+                                            <div className="mt-1">Goals: {activeRequirement.goalNames.join(", ")}</div>
+                                        ) : null}
+                                        {!activeRequirement.need.inventoryRecorded ? (
+                                            <div className="mt-1 text-[color:var(--wf-warning)]">Owned count not set yet.</div>
+                                        ) : null}
+                                    </div>
+                                </WorkspaceSection>
+                            ) : null}
+
+                            {rankEffects.length > 0 ? (
+                                <WorkspaceSection
+                                    title={rankEffects.length > 1 ? `Effects by Rank (R0–R${rankEffects[rankEffects.length - 1]!.rank})` : "Effects"}
+                                    subtitle={rankEffects.length > 1 ? "Complete rank progression from unranked to max rank." : undefined}
+                                >
+                                    <div className="overflow-x-auto rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]">
+                                        <table className="w-full border-collapse text-left text-sm">
+                                            <thead className="border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">
+                                                <tr>
+                                                    <th className="w-20 px-3 py-2 font-semibold">Rank</th>
+                                                    {rankEffects.some((r) => r.drain !== null) ? (
+                                                        <th className="w-16 px-2.5 py-2 text-right font-semibold">Drain</th>
+                                                    ) : null}
+                                                    <th className="px-3 py-2 font-semibold">Effect</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody className="divide-y divide-[color:var(--wf-border-subtle)]">
+                                                {rankEffects.map((row) => {
+                                                    const isMax = row.rank === rankEffects[rankEffects.length - 1]!.rank;
+                                                    const isOwnedRank =
+                                                        (detailRef.kind === "mod" && ownedCount > 0 && ownedRank === row.rank) ||
+                                                        (detailRef.kind === "arcane" && highestOwnedArcaneRank === row.rank);
+                                                    return (
+                                                        <tr
+                                                            key={row.rank}
+                                                            className={
+                                                                isOwnedRank
+                                                                    ? "bg-[color:var(--wf-success-soft)]/70"
+                                                                    : isMax
+                                                                        ? "bg-[color:var(--wf-accent-soft)]/50"
+                                                                        : "hover:bg-[color:var(--wf-hover)]"
+                                                            }
+                                                        >
+                                                            <td className="px-3 py-2 align-top font-mono text-xs font-semibold text-[color:var(--wf-text-strong)] whitespace-nowrap">
+                                                                <span>R{row.rank}</span>
+                                                                {isMax && rankEffects.length > 1 ? (
+                                                                    <span className="ml-1.5 rounded border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-1 py-0.5 text-[9px] font-bold uppercase text-[color:var(--wf-accent-text)]">
+                                                                        Max
+                                                                    </span>
+                                                                ) : null}
+                                                                {isOwnedRank ? (
+                                                                    <span className="ml-1 rounded border border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] px-1 py-0.5 text-[9px] font-bold uppercase text-[color:var(--wf-success)]">
+                                                                        Yours
+                                                                    </span>
+                                                                ) : null}
+                                                            </td>
+                                                            {rankEffects.some((r) => r.drain !== null) ? (
+                                                                <td className="px-2.5 py-2 align-top text-right font-mono text-xs tabular-nums text-[color:var(--wf-text-muted)]">
+                                                                    {row.drain !== null ? (row.drain < 0 ? `+${Math.abs(row.drain)}` : row.drain) : "—"}
+                                                                </td>
+                                                            ) : null}
+                                                            <td className="px-3 py-2 align-top text-xs leading-5 text-[color:var(--wf-text)] sm:text-sm">
+                                                                {row.lines.map((line, idx) => (
+                                                                    <div key={`${row.rank}-${idx}`}>{renderCodexText(line)}</div>
+                                                                ))}
+                                                            </td>
+                                                        </tr>
+                                                    );
+                                                })}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </WorkspaceSection>
+                            ) : null}
 
                             {isAppliedEffect ? (
                                 <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3 text-sm text-[color:var(--wf-text-muted)]">
@@ -1901,7 +2061,7 @@ function SearchDetailContent(props: SearchDetailProps) {
                                             </div>
                                         </div>
                                     ) : (
-                                        <div className="grid gap-3">
+                                        <div className="grid gap-3 sm:grid-cols-2">
                                             <StepperControl
                                                 label="Owned Copies"
                                                 value={ownedCount}
@@ -1941,95 +2101,6 @@ function SearchDetailContent(props: SearchDetailProps) {
                                     )}
                                 </WorkspaceSection>
                             )}
-
-                            {!isAppliedEffect ? (
-                                <WorkspaceSection title="Workspaces" subtitle="Jump straight to a tool.">
-                                    <div className="grid gap-2">
-                                        <WorkspaceAction onClick={() => clearDetailAndGo("inventory")} className="justify-start">
-                                            Open Inventory Workspace
-                                        </WorkspaceAction>
-                                        <WorkspaceAction
-                                            onClick={() => clearDetailAndGo(weapon ? "build_planner" : detailRef.kind === "arcane" ? "arcanes" : "mods")}
-                                            className="justify-start"
-                                        >
-                                            {weapon ? "Open Build Planner" : detailRef.kind === "arcane" ? "Open Arcanes Workspace" : "Open Mods Workspace"}
-                                        </WorkspaceAction>
-                                    </div>
-                                </WorkspaceSection>
-                            ) : null}
-                        </div>
-
-                        {/* Right Column: Description, Effects, Quick Tab Jumps & Full Weapon Stats */}
-                        <div className="min-w-0 space-y-4">
-                            {(hasHowToGet || hasCraftingTree) ? (
-                                <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3">
-                                    {hasHowToGet ? (
-                                        <button
-                                            type="button"
-                                            onClick={() => setActiveTab("how_to_get")}
-                                            className="inline-flex min-h-[38px] items-center gap-2 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 text-xs font-semibold text-[color:var(--wf-accent-text)] transition hover:brightness-105"
-                                        >
-                                            <span>How to Get{howToGetCount > 0 ? ` (${howToGetCount})` : ""} →</span>
-                                        </button>
-                                    ) : null}
-                                    {hasCraftingTree ? (
-                                        <button
-                                            type="button"
-                                            onClick={() => setActiveTab("crafting_tree")}
-                                            className={[
-                                                "inline-flex min-h-[38px] items-center gap-2 rounded-xl border px-3 text-xs font-semibold transition",
-                                                stillNeededList.length === 0
-                                                    ? "border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
-                                                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text-strong)] hover:border-[color:var(--wf-border-strong)]",
-                                            ].join(" ")}
-                                        >
-                                            <span>
-                                                {stillNeededList.length === 0
-                                                    ? "Crafting Tree · Ready in Foundry →"
-                                                    : `Crafting Tree · ${stillNeededList.length} item${stillNeededList.length === 1 ? "" : "s"} needed →`}
-                                            </span>
-                                        </button>
-                                    ) : null}
-                                </div>
-                            ) : null}
-
-                            <WorkspaceSection title="Description" subtitle="In-game Codex summary.">
-                                <div className="text-sm leading-7 text-[color:var(--wf-text)]">{descriptionNode}</div>
-                            </WorkspaceSection>
-
-                            {activeRequirement ? (
-                                <WorkspaceSection title="Active Goal Demand" subtitle="Tracked in your active goals.">
-                                    <div className="rounded-2xl border border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)] px-4 py-3 text-sm text-[color:var(--wf-text-muted)]">
-                                        <div className="font-medium text-[color:var(--wf-text-strong)]">
-                                            {activeRequirement.need.totalDemand} needed · {activeRequirement.need.ownedAllocated} owned and allocated
-                                            {activeRequirement.need.pending > 0 ? ` · ${activeRequirement.need.pending} pending` : ""}
-                                            {activeRequirement.need.planned > 0 ? ` · ${activeRequirement.need.planned} planned` : ""}
-                                            {activeRequirement.need.remainingToPlan > 0 ? ` · ${activeRequirement.need.remainingToPlan} still to plan` : ""}
-                                        </div>
-                                        {activeRequirement.goalNames.length > 0 ? (
-                                            <div className="mt-1">Goals: {activeRequirement.goalNames.join(", ")}</div>
-                                        ) : null}
-                                        {!activeRequirement.need.inventoryRecorded ? (
-                                            <div className="mt-1 text-[color:var(--wf-warning)]">Owned count not set yet.</div>
-                                        ) : null}
-                                    </div>
-                                </WorkspaceSection>
-                            ) : null}
-
-                            {stats.length > 0 ? (
-                                <WorkspaceSection title="Key Effects" subtitle="Highest-rank effect lines at a glance.">
-                                    <div className="grid gap-2">
-                                        {stats.map((line) => (
-                                            <div
-                                                key={line}
-                                                className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3 text-sm leading-6 text-[color:var(--wf-text)]"
-                                            >
-                                                {renderCodexText(line)}
-                                            </div>
-                                        ))}
-                                    </div>
-                                </WorkspaceSection>
-                            ) : null}
 
                             {weapon ? (
                                 <>

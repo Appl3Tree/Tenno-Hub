@@ -10,10 +10,10 @@ export function WorldStatePulseRail({ children, compact = false }: { children: R
         <aside
             aria-label="Live pulse rail"
             className={[
-                "min-w-0 space-y-3",
+                "min-w-0 space-y-2.5",
                 compact
                     ? "overflow-x-auto overscroll-x-contain pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-                    : "lg:sticky lg:top-3 lg:max-h-[calc(100dvh-110px)] lg:overflow-y-auto",
+                    : "lg:sticky lg:top-3 lg:max-h-[calc(100dvh-96px)] lg:overflow-y-auto lg:pr-1 [scrollbar-width:thin]",
             ].join(" ")}
         >
             {children}
