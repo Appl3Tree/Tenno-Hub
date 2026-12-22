@@ -61,7 +61,7 @@
       "docs/product/evidence/performance-30run-paired.json",
       "docs/product/STATUS.md"
     ],
-    "commitSha": "0d4f2bebb623630f8c7852f585672afeea8ca0d5",
+    "commitSha": "2b1b232c6afd63cd43e6dfce8f95d48347dab065",
     "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
   },
   {
@@ -134,7 +134,7 @@
       "docs/product/evidence/performance-30run-paired.json",
       "docs/product/STATUS.md"
     ],
-    "commitSha": "0d4f2bebb623630f8c7852f585672afeea8ca0d5",
+    "commitSha": "2b1b232c6afd63cd43e6dfce8f95d48347dab065",
     "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
   },
   {
@@ -207,7 +207,7 @@
       "docs/product/evidence/performance-30run-paired.json",
       "docs/product/STATUS.md"
     ],
-    "commitSha": "0d4f2bebb623630f8c7852f585672afeea8ca0d5",
+    "commitSha": "2b1b232c6afd63cd43e6dfce8f95d48347dab065",
     "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
   },
   {
@@ -282,7 +282,7 @@
       "docs/product/evidence/performance-30run-paired.json",
       "docs/product/STATUS.md"
     ],
-    "commitSha": "0d4f2bebb623630f8c7852f585672afeea8ca0d5",
+    "commitSha": "2b1b232c6afd63cd43e6dfce8f95d48347dab065",
     "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
   },
   {
@@ -351,7 +351,7 @@
       "docs/product/evidence/performance-30run-paired.json",
       "docs/product/STATUS.md"
     ],
-    "commitSha": "2144ca13e4246e8b1de2fd761c09cef6778b0d7a",
+    "commitSha": "2b1b232c6afd63cd43e6dfce8f95d48347dab065",
     "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
   },
   {
@@ -414,14 +414,15 @@
       "QA-DASHBOARD-PRIORITIES"
     ],
     "defectIds": [
-      "DASH-HYDRATOR-INFINITE-LOOP"
+      "DASH-HYDRATOR-INFINITE-LOOP",
+      "PERF-STARTUP-PRELOAD-38MB"
     ],
     "evidenceRefs": [
       "docs/product/evidence/e2e-matrix-summary.json",
       "docs/product/evidence/performance-30run-paired.json",
       "docs/product/STATUS.md"
     ],
-    "commitSha": "0d4f2bebb623630f8c7852f585672afeea8ca0d5",
+    "commitSha": "2b1b232c6afd63cd43e6dfce8f95d48347dab065",
     "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
   },
   {
@@ -494,7 +495,7 @@
       "docs/product/evidence/performance-30run-paired.json",
       "docs/product/STATUS.md"
     ],
-    "commitSha": "0d4f2bebb623630f8c7852f585672afeea8ca0d5",
+    "commitSha": "2b1b232c6afd63cd43e6dfce8f95d48347dab065",
     "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
   },
   {
@@ -564,7 +565,7 @@
       "docs/product/evidence/performance-30run-paired.json",
       "docs/product/STATUS.md"
     ],
-    "commitSha": "0d4f2bebb623630f8c7852f585672afeea8ca0d5",
+    "commitSha": "2b1b232c6afd63cd43e6dfce8f95d48347dab065",
     "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
   },
   {
@@ -628,7 +629,7 @@
       "docs/product/evidence/performance-30run-paired.json",
       "docs/product/STATUS.md"
     ],
-    "commitSha": "0d4f2bebb623630f8c7852f585672afeea8ca0d5",
+    "commitSha": "2b1b232c6afd63cd43e6dfce8f95d48347dab065",
     "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
   },
   {
@@ -698,7 +699,7 @@
       "docs/product/evidence/performance-30run-paired.json",
       "docs/product/STATUS.md"
     ],
-    "commitSha": "0d4f2bebb623630f8c7852f585672afeea8ca0d5",
+    "commitSha": "2b1b232c6afd63cd43e6dfce8f95d48347dab065",
     "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
   },
   {
@@ -771,7 +772,7 @@
       "docs/product/evidence/performance-30run-paired.json",
       "docs/product/STATUS.md"
     ],
-    "commitSha": "0d4f2bebb623630f8c7852f585672afeea8ca0d5",
+    "commitSha": "2b1b232c6afd63cd43e6dfce8f95d48347dab065",
     "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
   },
   {
@@ -832,7 +833,7 @@
       "docs/product/evidence/performance-30run-paired.json",
       "docs/product/STATUS.md"
     ],
-    "commitSha": "0d4f2bebb623630f8c7852f585672afeea8ca0d5",
+    "commitSha": "2b1b232c6afd63cd43e6dfce8f95d48347dab065",
     "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
   },
   {
@@ -889,7 +890,7 @@
       "docs/product/evidence/performance-30run-paired.json",
       "docs/product/STATUS.md"
     ],
-    "commitSha": "0d4f2bebb623630f8c7852f585672afeea8ca0d5",
+    "commitSha": "2b1b232c6afd63cd43e6dfce8f95d48347dab065",
     "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
   },
   {
@@ -958,7 +959,7 @@
       "docs/product/evidence/performance-30run-paired.json",
       "docs/product/STATUS.md"
     ],
-    "commitSha": "0d4f2bebb623630f8c7852f585672afeea8ca0d5",
+    "commitSha": "2b1b232c6afd63cd43e6dfce8f95d48347dab065",
     "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
   },
   {
@@ -1025,7 +1026,7 @@
       "docs/product/evidence/performance-30run-paired.json",
       "docs/product/STATUS.md"
     ],
-    "commitSha": "0d4f2bebb623630f8c7852f585672afeea8ca0d5",
+    "commitSha": "2b1b232c6afd63cd43e6dfce8f95d48347dab065",
     "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
   },
   {
@@ -1090,7 +1091,7 @@
       "docs/product/evidence/performance-30run-paired.json",
       "docs/product/STATUS.md"
     ],
-    "commitSha": "2144ca13e4246e8b1de2fd761c09cef6778b0d7a",
+    "commitSha": "2b1b232c6afd63cd43e6dfce8f95d48347dab065",
     "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
   },
   {
@@ -1149,7 +1150,7 @@
       "docs/product/evidence/performance-30run-paired.json",
       "docs/product/STATUS.md"
     ],
-    "commitSha": "0d4f2bebb623630f8c7852f585672afeea8ca0d5",
+    "commitSha": "2b1b232c6afd63cd43e6dfce8f95d48347dab065",
     "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
   },
   {
@@ -1208,7 +1209,7 @@
       "docs/product/evidence/performance-30run-paired.json",
       "docs/product/STATUS.md"
     ],
-    "commitSha": "0d4f2bebb623630f8c7852f585672afeea8ca0d5",
+    "commitSha": "2b1b232c6afd63cd43e6dfce8f95d48347dab065",
     "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
   },
   {
@@ -1284,7 +1285,7 @@
       "docs/product/evidence/performance-30run-paired.json",
       "docs/product/STATUS.md"
     ],
-    "commitSha": "0d4f2bebb623630f8c7852f585672afeea8ca0d5",
+    "commitSha": "2b1b232c6afd63cd43e6dfce8f95d48347dab065",
     "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
   },
   {
@@ -1348,14 +1349,15 @@
     ],
     "defectIds": [
       "DATA-PROGRESS-METRICS-STALE",
-      "FARM-TRUNCATION-AND-FOCUS"
+      "FARM-TRUNCATION-AND-FOCUS",
+      "PERF-PLANNER-6500-ITEM-SCAN"
     ],
     "evidenceRefs": [
       "docs/product/evidence/e2e-matrix-summary.json",
       "docs/product/evidence/performance-30run-paired.json",
       "docs/product/STATUS.md"
     ],
-    "commitSha": "0d4f2bebb623630f8c7852f585672afeea8ca0d5",
+    "commitSha": "2b1b232c6afd63cd43e6dfce8f95d48347dab065",
     "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
   },
   {
@@ -1424,7 +1426,7 @@
       "docs/product/evidence/performance-30run-paired.json",
       "docs/product/STATUS.md"
     ],
-    "commitSha": "0d4f2bebb623630f8c7852f585672afeea8ca0d5",
+    "commitSha": "2b1b232c6afd63cd43e6dfce8f95d48347dab065",
     "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
   },
   {
@@ -1498,7 +1500,7 @@
       "docs/product/evidence/performance-30run-paired.json",
       "docs/product/STATUS.md"
     ],
-    "commitSha": "0d4f2bebb623630f8c7852f585672afeea8ca0d5",
+    "commitSha": "2b1b232c6afd63cd43e6dfce8f95d48347dab065",
     "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
   },
   {
@@ -1556,7 +1558,7 @@
       "docs/product/evidence/performance-30run-paired.json",
       "docs/product/STATUS.md"
     ],
-    "commitSha": "0d4f2bebb623630f8c7852f585672afeea8ca0d5",
+    "commitSha": "2b1b232c6afd63cd43e6dfce8f95d48347dab065",
     "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
   },
   {
@@ -1619,7 +1621,7 @@
       "docs/product/evidence/performance-30run-paired.json",
       "docs/product/STATUS.md"
     ],
-    "commitSha": "0d4f2bebb623630f8c7852f585672afeea8ca0d5",
+    "commitSha": "2b1b232c6afd63cd43e6dfce8f95d48347dab065",
     "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
   },
   {
@@ -1681,7 +1683,7 @@
       "docs/product/evidence/performance-30run-paired.json",
       "docs/product/STATUS.md"
     ],
-    "commitSha": "0d4f2bebb623630f8c7852f585672afeea8ca0d5",
+    "commitSha": "2b1b232c6afd63cd43e6dfce8f95d48347dab065",
     "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
   },
   {
@@ -1750,7 +1752,7 @@
       "docs/product/evidence/performance-30run-paired.json",
       "docs/product/STATUS.md"
     ],
-    "commitSha": "0d4f2bebb623630f8c7852f585672afeea8ca0d5",
+    "commitSha": "2b1b232c6afd63cd43e6dfce8f95d48347dab065",
     "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
   },
   {
@@ -1816,7 +1818,7 @@
       "docs/product/evidence/performance-30run-paired.json",
       "docs/product/STATUS.md"
     ],
-    "commitSha": "0d4f2bebb623630f8c7852f585672afeea8ca0d5",
+    "commitSha": "2b1b232c6afd63cd43e6dfce8f95d48347dab065",
     "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
   },
   {
@@ -1880,7 +1882,7 @@
       "docs/product/evidence/performance-30run-paired.json",
       "docs/product/STATUS.md"
     ],
-    "commitSha": "0d4f2bebb623630f8c7852f585672afeea8ca0d5",
+    "commitSha": "2b1b232c6afd63cd43e6dfce8f95d48347dab065",
     "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
   },
   {
@@ -1935,7 +1937,7 @@
       "docs/product/evidence/performance-30run-paired.json",
       "docs/product/STATUS.md"
     ],
-    "commitSha": "0d4f2bebb623630f8c7852f585672afeea8ca0d5",
+    "commitSha": "2b1b232c6afd63cd43e6dfce8f95d48347dab065",
     "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification.",
     "isProposedAddition": true
   },
@@ -1991,7 +1993,7 @@
       "docs/product/evidence/performance-30run-paired.json",
       "docs/product/STATUS.md"
     ],
-    "commitSha": "0d4f2bebb623630f8c7852f585672afeea8ca0d5",
+    "commitSha": "2b1b232c6afd63cd43e6dfce8f95d48347dab065",
     "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification.",
     "isProposedAddition": true
   },
@@ -2052,7 +2054,7 @@
       "docs/product/evidence/performance-30run-paired.json",
       "docs/product/STATUS.md"
     ],
-    "commitSha": "0d4f2bebb623630f8c7852f585672afeea8ca0d5",
+    "commitSha": "2b1b232c6afd63cd43e6dfce8f95d48347dab065",
     "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification.",
     "isProposedAddition": true
   }

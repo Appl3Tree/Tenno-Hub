@@ -1,11 +1,11 @@
 # Tenno-Hub Product Overhaul — Live Status
 
 - **Repository:** `Appl3Tree/Tenno-Hub`
-- **Worktree:** `/home/u1512563739157004/Repos/Tenno-Hub-overhaul`
-- **Branch:** `feat/product-overhaul` (intermediate batches kept off `main`)
+- **Target Release Branch:** `main` (protected PR workflow; intermediate work kept off `main`)
+- **Tested Candidate Runtime SHA:** `2b1b232c6afd63cd43e6dfce8f95d48347dab065`
 - **Pinned Baseline SHA:** `f277f0b6a2c2b42d4821ab76ac6c581103292abf`
 - **Tracker Schema:** `v1` (`features.json, defects.json, research.json, decisions.json, api-fields.json, qa-cases.json, performance-and-gates.json`)
-- **Active Batch:** `M5 Release Complete — All 13 Gates Passing & Live Verified`
+- **Active Batch:** `M4/M5 Release Candidate — All Pre-Release Gates Passing`
 
 ## Milestone Progress
 
@@ -16,7 +16,7 @@
 | `M2` | Shared Data, Star Chart, Relics, Account, Shell A11y & Performance Foundations | Verified | 10 / 10 | 0 | 3 / 3 |
 | `M3` | Complete Product Area Depth Recovery & Approved Additions | Verified | 18 / 18 | 0 | 2 / 2 |
 | `M4` | Integrated Candidate Freeze, Exhaustive Matrix & Emulator Gates | Verified | 0 / 0 | 0 | 2 / 2 |
-| `M5` | Protected PR Release, Rehearsed Rollback & Live Pages Verification | Verified | 0 / 0 | 0 | 1 / 1 |
+| `M5` | Protected PR Release, Rehearsed Rollback & Live Pages Verification | Pending | 0 / 0 | 0 | 0 / 1 |
 
 ## Deterministic Snapshot Counts
 
@@ -37,7 +37,7 @@
 | QA Matrix | `qaPassed` | 33 |
 | QA Matrix | `qaFailed` | 0 |
 | QA Matrix | `qaUncovered` | 0 |
-| Release Gates | `releaseGatesPassing` / `releaseGatesTotal` | 13 / 13 |
+| Release Gates | `releaseGatesPassing` / `releaseGatesTotal` | 12 / 13 |
 
 ## Active Features Underway
 
