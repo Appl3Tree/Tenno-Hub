@@ -1,0 +1,2195 @@
+import {
+    memo,
+    startTransition,
+    useCallback,
+    useEffect,
+    useId,
+    useMemo,
+    useRef,
+    useState,
+    type MouseEvent as ReactMouseEvent,
+    type RefObject,
+} from "react";
+import { buildRouteHash, parseRouteHash } from "../app/routeHash";
+import { CodexBulkGoalsModal } from "../components/codex/CodexBulkGoalsModal";
+import { CodexReleasePicker } from "../components/codex/CodexReleasePicker";
+import { CodexResultViews, type CodexResultViewsHandle } from "../components/codex/CodexResultViews";
+import { COLLECTION_LEDGER_SHELL_CLASS } from "../components/collection/CollectionLedgerShell";
+import {
+    WorkspaceCommandBar,
+    WorkspaceSegmented,
+    WorkspaceSegmentedButton,
+} from "../components/workspace/WorkspaceChrome";
+import {
+    getCachedCodexQueryResult,
+    getSharedCodexQueryClient,
+    setCachedCodexQueryResult,
+} from "../domain/codex/codexClient";
+import {
+    getCodexReleaseRegistry,
+    getLoadedCodexDataset,
+    loadCodexDataset,
+} from "../domain/codex/codexDataLoader";
+import type {
+    CodexQueryRequestPayload,
+    CodexQueryResult,
+    CodexWorkerPlayerOverlay,
+} from "../domain/codex/codexEngine";
+import {
+    buildBulkMissingGoalPreview,
+    buildCodexPlayerSignals,
+    isDurableCollectionCategory,
+    loadBulkGoalRecipes,
+    type BulkGoalPreviewItem,
+    type BulkGoalPreviewSummary,
+    type CodexRecipeTreeMap,
+} from "../domain/codex/codexOwnership";
+import {
+    clearCodexReturnRestorePending,
+    CODEX_CATEGORIES,
+    createDefaultCodexQueryState,
+    isCodexReturnRestorePending,
+    loadPreferredCodexView,
+    markCodexReturnRestorePending,
+    parseCodexUrlParams,
+    readCodexHandoffContext,
+    saveCodexHandoffContext,
+    savePreferredCodexView,
+    serializeCodexUrlParams,
+    type CodexAvailabilityFilter,
+    type CodexCategoryKey,
+    type CodexIndexEntry,
+    type CodexMasteryFilter,
+    type CodexOwnershipFilter,
+    type CodexQueryState,
+    type CodexReleaseStatusFilter,
+    type CodexSortKey,
+    type CodexViewMode,
+} from "../domain/codex/codexTypes";
+import { resolveCodexReleaseFilter, type CodexReleaseRegistry } from "../domain/codex/releaseVersion";
+import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
+import type { PageKey, UserGoalV1 } from "../domain/models/userState";
+import { buildSearchDetailHash, parseSearchDetailHash } from "../domain/search/searchDetailHash";
+import { useFarmingPlannerPreferences } from "../lib/farmingPlannerPreferences";
+import { useTrackerStore } from "../store/store";
+import { hasOpenAccessibleDialogs } from "../ui/hooks/useAccessibleDialog";
+
+const CODEX_SCROLL_FOCUS_STORAGE_KEY = "tnh.codex.scrollFocusState";
+function computeOverlayFingerprint(overlay: CodexWorkerPlayerOverlay): string {
+    let h = 0x811c9dc5;
+    const feed = (str: string) => {
+        for (let i = 0; i < str.length; i += 1) {
+            h ^= str.charCodeAt(i);
+            h = Math.imul(h, 0x01000193);
+        }
+        h ^= 0x7c;
+        h = Math.imul(h, 0x01000193);
+    };
+    feed(overlay.spoilerProtection ? "sp1" : "sp0");
+    feed(overlay.hasEquipmentOrStockData ? "eq1" : "eq0");
+    feed(overlay.hasStockInventorySnapshot ? "st1" : "st0");
+    feed(overlay.hasModOrArcaneData ? "ma1" : "ma0");
+    for (const k of Object.keys(overlay.ownedCounts).sort()) {
+        feed(`${k}=${overlay.ownedCounts[k]}`);
+    }
+    for (const k of [...(overlay.recordedZeroCids ?? [])].sort()) feed(`z:${k}`);
+    for (const k of [...overlay.ownedModPaths].sort()) feed(`m:${k}`);
+    for (const k of [...overlay.ownedArcanePaths].sort()) {
+        feed(`a:${k}=${overlay.arcaneCopyCounts?.[k] ?? 1}`);
+    }
+    for (const k of [...overlay.masteredCids].sort()) feed(`mr:${k}`);
+    for (const k of [...overlay.activeGoalCids].sort()) feed(`g:${k}`);
+    for (const k of [...overlay.completedPrereqIds].sort()) feed(`pr:${k}`);
+    return (h >>> 0).toString(16);
+}
+
+interface SavedCodexScrollFocusState {
+    hash: string;
+    scrollTop: number;
+    focusedCid: string | null;
+}
+
+function readSavedScrollFocusState(): SavedCodexScrollFocusState | null {
+    if (typeof window === "undefined") return null;
+    try {
+        const raw = window.sessionStorage.getItem(CODEX_SCROLL_FOCUS_STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw) as Partial<SavedCodexScrollFocusState>;
+        if (typeof parsed.hash !== "string" || !parsed.hash.startsWith("#/codex")) return null;
+        return {
+            hash: parsed.hash,
+            scrollTop: typeof parsed.scrollTop === "number" && Number.isFinite(parsed.scrollTop) ? Math.max(0, parsed.scrollTop) : 0,
+            focusedCid: typeof parsed.focusedCid === "string" && parsed.focusedCid.length > 0 ? parsed.focusedCid : null,
+        };
+    } catch {
+        return null;
+    }
+}
+
+function writeSavedScrollFocusState(state: SavedCodexScrollFocusState): void {
+    if (typeof window === "undefined") return;
+    try {
+        window.sessionStorage.setItem(CODEX_SCROLL_FOCUS_STORAGE_KEY, JSON.stringify(state));
+    } catch (err) {
+        void err;
+    }
+}
+
+function getFocusedCodexCidFromDocument(): string | null {
+    if (typeof document === "undefined") return null;
+    const active = document.activeElement;
+    if (active instanceof HTMLElement) {
+        const direct = active.getAttribute("data-codex-cid");
+        if (direct) return direct;
+    }
+    return null;
+}
+
+function readInitialCodexQueryState(): CodexQueryState {
+    if (typeof window === "undefined") return createDefaultCodexQueryState();
+    const currentHash = window.location.hash;
+    const parsed = parseRouteHash(currentHash);
+    const hasPendingReturn = isCodexReturnRestorePending();
+    if (parsed && parsed.page === "codex" && (!hasPendingReturn || currentHash.includes("?"))) {
+        clearCodexReturnRestorePending();
+        return parseCodexUrlParams(parsed.params, loadPreferredCodexView());
+    }
+    if (parseSearchDetailHash(currentHash) || hasPendingReturn) {
+        const savedHandoff = readCodexHandoffContext();
+        if (savedHandoff?.codexHash) {
+            const parsedSaved = parseRouteHash(savedHandoff.codexHash);
+            if (parsedSaved && parsedSaved.page === "codex") {
+                return parseCodexUrlParams(parsedSaved.params, loadPreferredCodexView());
+            }
+        }
+    }
+    return createDefaultCodexQueryState();
+}
+
+function codexQueryStatesEqual(a: CodexQueryState, b: CodexQueryState): boolean {
+    return (
+        a.q === b.q &&
+        a.releaseFilter.mode === b.releaseFilter.mode &&
+        a.releaseFilter.from?.kind === b.releaseFilter.from?.kind &&
+        a.releaseFilter.from?.value === b.releaseFilter.from?.value &&
+        a.releaseFilter.to?.kind === b.releaseFilter.to?.kind &&
+        a.releaseFilter.to?.value === b.releaseFilter.to?.value &&
+        a.includeCategories.join(",") === b.includeCategories.join(",") &&
+        a.excludeCategories.join(",") === b.excludeCategories.join(",") &&
+        a.ownership === b.ownership &&
+        a.goalsOnly === b.goalsOnly &&
+        a.mastery === b.mastery &&
+        a.availability === b.availability &&
+        a.groupRelated === b.groupRelated &&
+        a.releaseStatus === b.releaseStatus &&
+        a.sort === b.sort &&
+        a.view === b.view
+    );
+}
+
+function buildHandoffSummaryLabel(state: CodexQueryState, registry: CodexReleaseRegistry): string {
+    const parts: string[] = ["Codex"];
+    if (state.releaseFilter.mode !== "any") {
+        const resolved = resolveCodexReleaseFilter(registry, state.releaseFilter);
+        if (resolved.valid) parts.push(resolved.chipLabel);
+    }
+    const trimmedQ = state.q.trim();
+    if (trimmedQ) parts.push(`“${trimmedQ}”`);
+    if (state.includeCategories.length === 1) {
+        const cat = CODEX_CATEGORIES.find((c) => c.key === state.includeCategories[0]);
+        if (cat) parts.push(cat.shortLabel);
+    } else if (state.includeCategories.length > 1) {
+        parts.push(`${state.includeCategories.length} categories`);
+    }
+    return parts.join(" · ");
+}
+
+function FilterChoicePill({
+    label,
+    active,
+    onClick,
+}: {
+    label: string;
+    active: boolean;
+    onClick: () => void;
+}) {
+    return (
+        <button
+            type="button"
+            aria-pressed={active}
+            onClick={onClick}
+            className={[
+                "min-h-11 sm:min-h-8 rounded-xl border px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
+                active
+                    ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)]",
+            ].join(" ")}
+        >
+            {label}
+        </button>
+    );
+}
+
+interface ActiveFilterChip {
+    id: string;
+    label: string;
+    tone?: "default" | "exclude" | "release";
+    onRemove: () => void;
+}
+
+interface BulkUndoNotice {
+    addedCount: number;
+    priorSnapshot: UserGoalV1[];
+    undone: boolean;
+}
+
+const CodexSearchBox = memo(function CodexSearchBox({
+    committedQuery,
+    inputRef,
+    onCommitQuery,
+}: {
+    committedQuery: string;
+    inputRef: RefObject<HTMLInputElement | null>;
+    onCommitQuery: (nextQuery: string, historyMode: "push" | "replace") => void;
+}) {
+    const [localDraft, setLocalDraft] = useState<string | null>(null);
+    const timerRef = useRef<number | null>(null);
+    const displayedValue = localDraft ?? committedQuery;
+
+    useEffect(
+        () => () => {
+            if (timerRef.current !== null) {
+                window.clearTimeout(timerRef.current);
+            }
+        },
+        [],
+    );
+
+    const handleChange = (nextVal: string) => {
+        if (timerRef.current !== null) {
+            window.clearTimeout(timerRef.current);
+            timerRef.current = null;
+        }
+        if (nextVal === "") {
+            setLocalDraft(null);
+            onCommitQuery("", "replace");
+            return;
+        }
+        setLocalDraft(nextVal);
+        timerRef.current = window.setTimeout(() => {
+            timerRef.current = null;
+            startTransition(() => {
+                setLocalDraft(null);
+                onCommitQuery(nextVal, "replace");
+            });
+        }, 18);
+    };
+
+    const handleClear = () => {
+        if (timerRef.current !== null) {
+            window.clearTimeout(timerRef.current);
+            timerRef.current = null;
+        }
+        setLocalDraft(null);
+        onCommitQuery("", "push");
+    };
+
+    return (
+        <div className="relative flex min-w-[200px] flex-1 items-center">
+            <svg
+                className="pointer-events-none absolute left-3 h-4 w-4 text-[color:var(--wf-text-dim)]"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+            >
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input
+                ref={inputRef}
+                type="search"
+                value={displayedValue}
+                onChange={(e) => handleChange(e.target.value)}
+                onKeyDown={(e) => {
+                    if (e.key === "Enter" && timerRef.current !== null) {
+                        window.clearTimeout(timerRef.current);
+                        timerRef.current = null;
+                        setLocalDraft(null);
+                        onCommitQuery(displayedValue, "replace");
+                    }
+                }}
+                placeholder="Search collectibles by name, type, or keyword… (press /)"
+                aria-label="Search all Codex collectibles"
+                autoComplete="off"
+                className="min-h-11 sm:min-h-9 w-full rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] pl-9 pr-9 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus:border-[color:var(--wf-accent-border)] focus:outline-none focus:ring-2 focus:ring-[color:var(--wf-focus-ring)]"
+            />
+            {displayedValue.length > 0 ? (
+                <button
+                    type="button"
+                    aria-label="Clear search query"
+                    onClick={handleClear}
+                    className="absolute right-1 inline-flex h-8 w-8 sm:h-7 sm:w-7 items-center justify-center rounded-lg text-xs text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                >
+                    ✕
+                </button>
+            ) : null}
+        </div>
+    );
+});
+
+export default function Codex() {
+    const registry = useMemo(() => getCodexReleaseRegistry(), []);
+    const [queryState, setQueryState] = useState<CodexQueryState>(readInitialCodexQueryState);
+    const [filtersExpanded, setFiltersExpanded] = useState(false);
+    const [mobileWorkspacesOpen, setMobileWorkspacesOpen] = useState(false);
+    const [showOwnershipStripManual, setShowOwnershipStripManual] = useState(false);
+    const [rawSelectedCids, setRawSelectedCids] = useState<Set<string>>(() => new Set());
+    const [visibleMissingCids, setVisibleMissingCids] = useState<string[]>([]);
+    const [retryNonce, setRetryNonce] = useState(0);
+
+    const [queryEnvelope, setQueryEnvelope] = useState<{
+        result: CodexQueryResult | null;
+        error: string | null;
+        settledKey: string | null;
+    }>({
+        result: null,
+        error: null,
+        settledKey: null,
+    });
+
+    const [bulkPreviewState, setBulkPreviewState] = useState<{
+        open: boolean;
+        loading: boolean;
+        error: string | null;
+        payload: {
+            scope: "selected" | "all_matching_missing";
+            candidateEntries: readonly CodexIndexEntry[];
+            recipesByOutput: CodexRecipeTreeMap;
+        } | null;
+    }>({
+        open: false,
+        loading: false,
+        error: null,
+        payload: null,
+    });
+
+    const [bulkUndoNotice, setBulkUndoNotice] = useState<BulkUndoNotice | null>(null);
+
+    const searchInputRef = useRef<HTMLInputElement | null>(null);
+    const resultViewsRef = useRef<CodexResultViewsHandle | null>(null);
+    const filtersPanelId = useId();
+
+    const setActivePage = useTrackerStore((s) => s.setActivePage);
+    const addGoalCatalog = useTrackerStore((s) => s.addGoalCatalog);
+    const addBulkCatalogGoals = useTrackerStore((s) => s.addBulkCatalogGoals);
+    const restoreGoalsSnapshot = useTrackerStore((s) => s.restoreGoalsSnapshot);
+
+    const fullUserState = useTrackerStore((s) => s.state);
+    const inventory = fullUserState.inventory;
+    const mastery = fullUserState.mastery;
+    const goals = fullUserState.goals;
+    const prereqsCompleted = fullUserState.prereqs.completed;
+    const syndicates = fullUserState.syndicates;
+    const masteryRank = fullUserState.player.masteryRank;
+    const accountId = fullUserState.player.accountId;
+    const nodeCompleted = fullUserState.missions.nodeCompleted;
+    const steelPathNodeCompleted = fullUserState.missions.steelPathNodeCompleted;
+    const railjackIntrinsics = fullUserState.intrinsics?.railjack;
+    const duviriIntrinsics = fullUserState.intrinsics?.duviri;
+    const accountObservations = fullUserState.accountObservations;
+    const alecaFrameProgress = fullUserState.alecaFrameProgress;
+
+    const { spoilerProtection } = useFarmingPlannerPreferences();
+
+    const effectiveCompletedPrereqs = useMemo(
+        () =>
+            deriveCompletedMap(
+                prereqsCompleted,
+                syndicates,
+                masteryRank,
+                nodeCompleted ?? {},
+                railjackIntrinsics ?? {},
+                inventory.counts ?? {},
+                accountObservations,
+                steelPathNodeCompleted ?? {},
+                duviriIntrinsics ?? {},
+                mastery.mastered ?? {},
+            ),
+        [
+            prereqsCompleted,
+            syndicates,
+            masteryRank,
+            nodeCompleted,
+            railjackIntrinsics,
+            inventory.counts,
+            accountObservations,
+            steelPathNodeCompleted,
+            duviriIntrinsics,
+            mastery.mastered,
+        ],
+    );
+
+    const playerSignals = useMemo(
+        () => buildCodexPlayerSignals(fullUserState, effectiveCompletedPrereqs, spoilerProtection),
+        // Recompute specifically when collection, mastery, goals, account, or prereq signals change
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+        [
+            inventory,
+            mastery,
+            goals,
+            accountObservations,
+            alecaFrameProgress,
+            accountId,
+            effectiveCompletedPrereqs,
+            spoilerProtection,
+        ],
+    );
+
+    const workerOverlay = useMemo<CodexWorkerPlayerOverlay>(() => {
+        const sparseOwnedCounts: Record<string, number> = {};
+        for (const [cid, count] of Object.entries(playerSignals.canonicalCounts)) {
+            if (count > 0) sparseOwnedCounts[cid] = count;
+        }
+        const completedPrereqIds: string[] = [];
+        for (const [id, done] of Object.entries(playerSignals.completedPrereqs)) {
+            if (done) completedPrereqIds.push(id);
+        }
+        return {
+            hasEquipmentOrStockData: playerSignals.hasEquipmentOrStockData,
+            hasStockInventorySnapshot: playerSignals.hasStockInventorySnapshot,
+            hasModOrArcaneData: playerSignals.hasModOrArcaneData,
+            ownedCounts: sparseOwnedCounts,
+            recordedZeroCids: [...playerSignals.recordedZeroCids],
+            ownedModPaths: [...playerSignals.ownedModPaths],
+            ownedArcanePaths: [...playerSignals.ownedArcanePaths],
+            arcaneCopyCounts: playerSignals.arcaneCopyCounts,
+            masteredCids: [...playerSignals.masteredCids],
+            activeGoalCids: [...playerSignals.activeGoalCids],
+            completedPrereqIds,
+            spoilerProtection,
+        };
+    }, [playerSignals, spoilerProtection]);
+
+    const currentCodexHash = useMemo(
+        () => buildRouteHash("codex", serializeCodexUrlParams(queryState)),
+        [queryState],
+    );
+    const currentSummaryLabel = useMemo(
+        () => buildHandoffSummaryLabel(queryState, registry),
+        [queryState, registry],
+    );
+
+    const latestQueryStateRef = useRef(queryState);
+    const currentCodexHashRef = useRef(currentCodexHash);
+    const currentSummaryLabelRef = useRef(currentSummaryLabel);
+    const pendingInitialRestoreRef = useRef<SavedCodexScrollFocusState | null>(readSavedScrollFocusState());
+    const wasSearchDetailOpenRef = useRef<boolean>(
+        typeof window !== "undefined" ? Boolean(parseSearchDetailHash(window.location.hash)) : false,
+    );
+
+    useEffect(() => {
+        latestQueryStateRef.current = queryState;
+        currentCodexHashRef.current = currentCodexHash;
+        currentSummaryLabelRef.current = currentSummaryLabel;
+        saveCodexHandoffContext({
+            codexHash: currentCodexHash,
+            summaryLabel: currentSummaryLabel,
+            query: queryState.q,
+            releaseFilter: queryState.releaseFilter,
+        });
+        if (typeof window !== "undefined" && !parseSearchDetailHash(window.location.hash)) {
+            const parsed = parseRouteHash(window.location.hash);
+            if (!parsed || parsed.page === "codex") {
+                clearCodexReturnRestorePending();
+                if (window.location.hash !== currentCodexHash) {
+                    window.history.replaceState(
+                        { tennoHubRoute: "codex" },
+                        "",
+                        `${window.location.pathname}${window.location.search}${currentCodexHash}`,
+                    );
+                }
+            }
+        }
+    }, [currentCodexHash, currentSummaryLabel, queryState]);
+
+    const applyQueryState = useCallback(
+        (
+            updater: CodexQueryState | ((prev: CodexQueryState) => CodexQueryState),
+            historyMode: "push" | "replace",
+            options?: { preserveScroll?: boolean },
+        ) => {
+            setQueryState((prev) => {
+                const next = typeof updater === "function" ? updater(prev) : updater;
+                if (codexQueryStatesEqual(prev, next)) return prev;
+
+                const nextHash = buildRouteHash("codex", serializeCodexUrlParams(next));
+                const nextSummary = buildHandoffSummaryLabel(next, registry);
+                saveCodexHandoffContext({
+                    codexHash: nextHash,
+                    summaryLabel: nextSummary,
+                    query: next.q,
+                    releaseFilter: next.releaseFilter,
+                });
+
+                if (typeof window !== "undefined" && !parseSearchDetailHash(window.location.hash)) {
+                    const nextUrl = `${window.location.pathname}${window.location.search}${nextHash}`;
+                    if (historyMode === "push") {
+                        window.history.pushState({ tennoHubRoute: "codex" }, "", nextUrl);
+                    } else {
+                        window.history.replaceState({ tennoHubRoute: "codex" }, "", nextUrl);
+                    }
+                }
+
+                if (!options?.preserveScroll) {
+                    pendingInitialRestoreRef.current = null;
+                    requestAnimationFrame(() => {
+                        resultViewsRef.current?.resetScrollTop();
+                    });
+                }
+                return next;
+            });
+        },
+        [registry],
+    );
+
+    const handleCommitSearchQuery = useCallback(
+        (nextQ: string, historyMode: "push" | "replace") => {
+            applyQueryState((prev) => ({ ...prev, q: nextQ }), historyMode);
+        },
+        [applyQueryState],
+    );
+
+
+    useEffect(() => {
+        function handleHistoryOrHashChange() {
+            const hash = window.location.hash;
+            const isDetailNow = Boolean(parseSearchDetailHash(hash));
+            const wasDetail = wasSearchDetailOpenRef.current;
+            wasSearchDetailOpenRef.current = isDetailNow;
+
+            if (isDetailNow) return;
+
+            const parsed = parseRouteHash(hash);
+            if (parsed && parsed.page === "codex") {
+                const nextFromUrl = parseCodexUrlParams(parsed.params, loadPreferredCodexView());
+                const changed = !codexQueryStatesEqual(latestQueryStateRef.current, nextFromUrl);
+                if (changed) {
+                    setQueryState(nextFromUrl);
+                }
+
+                const saved = readSavedScrollFocusState();
+                const targetHash = buildRouteHash("codex", serializeCodexUrlParams(nextFromUrl));
+                if (wasDetail && saved && saved.hash === targetHash) {
+                    requestAnimationFrame(() => {
+                        resultViewsRef.current?.restoreScrollAndFocus(saved.scrollTop, saved.focusedCid);
+                    });
+                } else if (!wasDetail && saved && saved.hash === targetHash) {
+                    pendingInitialRestoreRef.current = saved;
+                }
+            }
+        }
+
+        window.addEventListener("popstate", handleHistoryOrHashChange);
+        window.addEventListener("hashchange", handleHistoryOrHashChange);
+        return () => {
+            window.removeEventListener("popstate", handleHistoryOrHashChange);
+            window.removeEventListener("hashchange", handleHistoryOrHashChange);
+        };
+    }, []);
+
+    useEffect(() => {
+        function handleSlashShortcut(event: KeyboardEvent) {
+            if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
+            if (hasOpenAccessibleDialogs()) return;
+            const target = event.target;
+            if (
+                target instanceof HTMLElement &&
+                (target.tagName === "INPUT" ||
+                    target.tagName === "TEXTAREA" ||
+                    target.tagName === "SELECT" ||
+                    target.isContentEditable)
+            ) {
+                return;
+            }
+            event.preventDefault();
+            searchInputRef.current?.focus();
+            searchInputRef.current?.select();
+        }
+        window.addEventListener("keydown", handleSlashShortcut);
+        return () => window.removeEventListener("keydown", handleSlashShortcut);
+    }, []);
+
+    const queryPayload = useMemo<CodexQueryRequestPayload>(
+        () => ({
+            q: queryState.q,
+            releaseFilter: queryState.releaseFilter,
+            includeCategories: queryState.includeCategories,
+            excludeCategories: queryState.excludeCategories,
+            ownership: queryState.ownership,
+            goalsOnly: queryState.goalsOnly,
+            mastery: queryState.mastery,
+            availability: queryState.availability,
+            groupRelated: queryState.groupRelated,
+            releaseStatus: queryState.releaseStatus,
+            sort: queryState.sort,
+            overlay: workerOverlay,
+        }),
+        [
+            queryState.availability,
+            queryState.excludeCategories,
+            queryState.goalsOnly,
+            queryState.groupRelated,
+            queryState.includeCategories,
+            queryState.mastery,
+            queryState.ownership,
+            queryState.q,
+            queryState.releaseFilter,
+            queryState.releaseStatus,
+            queryState.sort,
+            workerOverlay,
+        ],
+    );
+
+    const overlayFingerprint = useMemo(
+        () => computeOverlayFingerprint(workerOverlay),
+        [workerOverlay],
+    );
+
+    const requestSignature = useMemo(
+        () => `${retryNonce}:${currentCodexHash}:${overlayFingerprint}`,
+        [currentCodexHash, overlayFingerprint, retryNonce],
+    );
+
+    const warmCachedResult = useMemo(
+        () => getCachedCodexQueryResult(requestSignature),
+        [requestSignature],
+    );
+
+    useEffect(() => {
+        if (warmCachedResult !== null) {
+            const pendingRestore = pendingInitialRestoreRef.current;
+            if (pendingRestore && pendingRestore.hash === currentCodexHashRef.current) {
+                pendingInitialRestoreRef.current = null;
+                requestAnimationFrame(() => {
+                    resultViewsRef.current?.restoreScrollAndFocus(
+                        pendingRestore.scrollTop,
+                        pendingRestore.focusedCid,
+                    );
+                });
+            } else {
+                pendingInitialRestoreRef.current = null;
+            }
+            return;
+        }
+
+        const client = getSharedCodexQueryClient();
+        let cancelled = false;
+
+        client
+            .query(queryPayload)
+            .then((res) => {
+                if (cancelled || res === null) return;
+                setCachedCodexQueryResult(requestSignature, res);
+                setQueryEnvelope({
+                    result: res,
+                    error: null,
+                    settledKey: requestSignature,
+                });
+
+                const pendingRestore = pendingInitialRestoreRef.current;
+                if (pendingRestore && pendingRestore.hash === currentCodexHashRef.current) {
+                    pendingInitialRestoreRef.current = null;
+                    requestAnimationFrame(() => {
+                        resultViewsRef.current?.restoreScrollAndFocus(
+                            pendingRestore.scrollTop,
+                            pendingRestore.focusedCid,
+                        );
+                    });
+                } else {
+                    pendingInitialRestoreRef.current = null;
+                }
+            })
+            .catch((err: unknown) => {
+                if (cancelled) return;
+                const message = err instanceof Error ? err.message : "Failed to query Codex collectibles.";
+                setQueryEnvelope((prev) => ({
+                    result: prev.result,
+                    error: message,
+                    settledKey: requestSignature,
+                }));
+            });
+
+        return () => {
+            cancelled = true;
+        };
+    }, [queryPayload, requestSignature, warmCachedResult]);
+
+    const result =
+        (queryEnvelope.settledKey === requestSignature ? queryEnvelope.result : null) ??
+        warmCachedResult ??
+        queryEnvelope.result;
+    const queryError = queryEnvelope.settledKey === requestSignature ? queryEnvelope.error : null;
+    const isInitialLoading = result === null && queryError === null;
+    const isRefreshing = result !== null && warmCachedResult === null && queryEnvelope.settledKey !== requestSignature;
+
+    const resolvedRelease = useMemo(
+        () => result?.resolvedRange ?? resolveCodexReleaseFilter(registry, queryState.releaseFilter),
+        [queryState.releaseFilter, registry, result?.resolvedRange],
+    );
+
+    const validSelectableCidSet = useMemo<ReadonlySet<string>>(() => {
+        if (!result) return new Set();
+        const set = new Set<string>();
+        for (const r of result.rows) {
+            if (!r.isContextOnlyParent && r.entry.goalEligible && r.ownership !== "owned" && !r.inGoals) {
+                set.add(r.entry.cid);
+            }
+            if (r.groupChildren) {
+                for (const child of r.groupChildren) {
+                    if (child.entry.goalEligible && child.ownership !== "owned" && !child.inGoals) {
+                        set.add(child.entry.cid);
+                    }
+                }
+            }
+        }
+        return set;
+    }, [result]);
+
+    const effectiveSelectedCids = useMemo<ReadonlySet<string>>(() => {
+        if (rawSelectedCids.size === 0 || validSelectableCidSet.size === 0) return new Set();
+        const pruned = new Set<string>();
+        for (const cid of rawSelectedCids) {
+            if (validSelectableCidSet.has(cid)) {
+                pruned.add(cid);
+            }
+        }
+        return pruned;
+    }, [rawSelectedCids, validSelectableCidSet]);
+
+    const onToggleSelectCid = useCallback(
+        (cid: string) => {
+            setRawSelectedCids(() => {
+                const next = new Set(effectiveSelectedCids);
+                if (next.has(cid)) next.delete(cid);
+                else if (validSelectableCidSet.has(cid)) next.add(cid);
+                return next;
+            });
+        },
+        [effectiveSelectedCids, validSelectableCidSet],
+    );
+
+    const selectVisibleMissing = useCallback(() => {
+        if (visibleMissingCids.length === 0) return;
+        setRawSelectedCids(() => {
+            const next = new Set(effectiveSelectedCids);
+            for (const cid of visibleMissingCids) {
+                if (validSelectableCidSet.has(cid)) next.add(cid);
+            }
+            return next;
+        });
+    }, [effectiveSelectedCids, validSelectableCidSet, visibleMissingCids]);
+
+    const clearSelection = useCallback(() => {
+        setRawSelectedCids(new Set());
+    }, []);
+
+    const persistCodexSnapshot = useCallback(
+        (overrideFocusedCid?: string | null) => {
+            const scrollTop = resultViewsRef.current?.getScrollTop() ?? 0;
+            const focusedCid =
+                overrideFocusedCid !== undefined ? overrideFocusedCid : getFocusedCodexCidFromDocument();
+            const hash = currentCodexHashRef.current;
+            writeSavedScrollFocusState({
+                hash,
+                scrollTop,
+                focusedCid,
+            });
+            saveCodexHandoffContext({
+                codexHash: hash,
+                summaryLabel: currentSummaryLabelRef.current,
+                query: latestQueryStateRef.current.q,
+                releaseFilter: latestQueryStateRef.current.releaseFilter,
+            });
+        },
+        [],
+    );
+
+    const scrollSaveFrameRef = useRef(0);
+    const handleScrollPositionChange = useCallback((scrollTop: number) => {
+        if (typeof window !== "undefined" && parseSearchDetailHash(window.location.hash)) return;
+        cancelAnimationFrame(scrollSaveFrameRef.current);
+        scrollSaveFrameRef.current = requestAnimationFrame(() => {
+            const existing = readSavedScrollFocusState();
+            const hash = currentCodexHashRef.current;
+            writeSavedScrollFocusState({
+                hash,
+                scrollTop,
+                focusedCid: existing?.hash === hash ? existing.focusedCid : getFocusedCodexCidFromDocument(),
+            });
+        });
+    }, []);
+
+    useEffect(
+        () => () => {
+            cancelAnimationFrame(scrollSaveFrameRef.current);
+        },
+        [],
+    );
+
+    const navigateToWorkspace = useCallback(
+        (targetPage: PageKey) => {
+            persistCodexSnapshot();
+            markCodexReturnRestorePending();
+            if (targetPage === "inventory" || targetPage === "mods" || targetPage === "arcanes") {
+                const st = latestQueryStateRef.current;
+                const params: Record<string, string | undefined> = {
+                    from: "codex",
+                    q: st.q.trim() || undefined,
+                };
+                if (st.releaseFilter.mode === "family" && st.releaseFilter.from) {
+                    params.update = st.releaseFilter.from.value;
+                } else if (st.releaseFilter.mode === "exact" && st.releaseFilter.from) {
+                    params.op = "exact";
+                    params.patch = st.releaseFilter.from.value;
+                } else if (
+                    (st.releaseFilter.mode === "since" || st.releaseFilter.mode === "before" || st.releaseFilter.mode === "after") &&
+                    st.releaseFilter.from
+                ) {
+                    params.op = st.releaseFilter.mode;
+                    params.from = st.releaseFilter.from.value;
+                } else if (st.releaseFilter.mode === "between") {
+                    params.op = "between";
+                    if (st.releaseFilter.from) params.from = st.releaseFilter.from.value;
+                    if (st.releaseFilter.to) params.to = st.releaseFilter.to.value;
+                }
+                const targetHash = buildRouteHash(targetPage, params);
+                window.history.pushState(
+                    { tennoHubRoute: targetPage },
+                    "",
+                    `${window.location.pathname}${window.location.search}${targetHash}`,
+                );
+            }
+            startTransition(() => {
+                setActivePage(targetPage);
+            });
+        },
+        [persistCodexSnapshot, setActivePage],
+    );
+
+    const handleInspectEntry = useCallback(
+        (entry: CodexIndexEntry) => {
+            persistCodexSnapshot(entry.cid);
+            wasSearchDetailOpenRef.current = true;
+            const currentHistoryState =
+                window.history.state && typeof window.history.state === "object"
+                    ? (window.history.state as Record<string, unknown>)
+                    : {};
+            const nextState = { ...currentHistoryState, tennoHubSearchDetail: true };
+            const detailHash = buildSearchDetailHash({
+                kind: entry.detailKind,
+                id: entry.path,
+            });
+            const nextUrl = `${window.location.pathname}${window.location.search}${detailHash}`;
+            window.history.pushState(nextState, "", nextUrl);
+            window.dispatchEvent(new PopStateEvent("popstate", { state: nextState }));
+        },
+        [persistCodexSnapshot],
+    );
+
+    const handleAddSingleGoal = useCallback(
+        (entry: CodexIndexEntry) => {
+            addGoalCatalog(entry.cid, 1, entry.detailKind);
+        },
+        [addGoalCatalog],
+    );
+
+    const openBulkGoalsPreview = useCallback(
+        async (scope: "selected" | "all_matching_missing") => {
+            const targetCids =
+                scope === "selected"
+                    ? [...effectiveSelectedCids]
+                    : (result?.allMatchingMissingGoalEligibleCids ?? []);
+            if (targetCids.length === 0) return;
+
+            setBulkPreviewState({
+                open: false,
+                loading: true,
+                error: null,
+                payload: null,
+            });
+
+            try {
+                const [dataset, recipesByOutput] = await Promise.all([
+                    getLoadedCodexDataset() ?? loadCodexDataset(),
+                    loadBulkGoalRecipes(),
+                ]);
+                const candidateEntries: CodexIndexEntry[] = [];
+                for (const cid of targetCids) {
+                    const found = dataset.byCid.get(cid);
+                    if (found) candidateEntries.push(found);
+                }
+                setBulkPreviewState({
+                    open: true,
+                    loading: false,
+                    error: null,
+                    payload: { scope, candidateEntries, recipesByOutput },
+                });
+            } catch (err: unknown) {
+                const msg = err instanceof Error ? err.message : "Unable to prepare bulk goal preview.";
+                setBulkPreviewState({
+                    open: false,
+                    loading: false,
+                    error: msg,
+                    payload: null,
+                });
+            }
+        },
+        [effectiveSelectedCids, result?.allMatchingMissingGoalEligibleCids],
+    );
+
+    const liveBulkPreview = useMemo<BulkGoalPreviewSummary | null>(() => {
+        if (!bulkPreviewState.open || !bulkPreviewState.payload) return null;
+        return buildBulkMissingGoalPreview({
+            scope: bulkPreviewState.payload.scope,
+            candidateEntries: bulkPreviewState.payload.candidateEntries,
+            signals: playerSignals,
+            existingGoals: goals ?? [],
+            recipesByOutput: bulkPreviewState.payload.recipesByOutput,
+        });
+    }, [bulkPreviewState.open, bulkPreviewState.payload, goals, playerSignals]);
+
+    const handleConfirmBulkGoals = useCallback(
+        (items: readonly BulkGoalPreviewItem[]) => {
+            if (items.length === 0) {
+                setBulkPreviewState({ open: false, loading: false, error: null, payload: null });
+                return;
+            }
+            const priorSnapshot = addBulkCatalogGoals(
+                items.map((item) => ({
+                    catalogId: item.cid,
+                    qty: item.qty,
+                    goalType: item.goalType,
+                })),
+            );
+            setRawSelectedCids(new Set());
+            setBulkPreviewState({ open: false, loading: false, error: null, payload: null });
+            setBulkUndoNotice({
+                addedCount: items.length,
+                priorSnapshot,
+                undone: false,
+            });
+        },
+        [addBulkCatalogGoals],
+    );
+
+    const handleUndoBulkGoals = useCallback(() => {
+        if (!bulkUndoNotice || bulkUndoNotice.undone) return;
+        restoreGoalsSnapshot(bulkUndoNotice.priorSnapshot);
+        setBulkUndoNotice((prev) => (prev ? { ...prev, undone: true } : null));
+    }, [bulkUndoNotice, restoreGoalsSnapshot]);
+
+    const toggleCategoryPill = useCallback(
+        (catKey: CodexCategoryKey, forceExclude: boolean) => {
+            setRawSelectedCids((prev) => (prev.size > 0 ? new Set(effectiveSelectedCids) : prev));
+            applyQueryState((prev) => {
+                const isIncluded = prev.includeCategories.includes(catKey);
+                const isExcluded = prev.excludeCategories.includes(catKey);
+
+                if (forceExclude) {
+                    return {
+                        ...prev,
+                        includeCategories: prev.includeCategories.filter((k) => k !== catKey),
+                        excludeCategories: isExcluded
+                            ? prev.excludeCategories.filter((k) => k !== catKey)
+                            : [...prev.excludeCategories, catKey],
+                    };
+                }
+
+                if (isIncluded || isExcluded) {
+                    return {
+                        ...prev,
+                        includeCategories: prev.includeCategories.filter((k) => k !== catKey),
+                        excludeCategories: prev.excludeCategories.filter((k) => k !== catKey),
+                    };
+                }
+
+                return {
+                    ...prev,
+                    includeCategories: [...prev.includeCategories, catKey],
+                };
+            }, "push");
+        },
+        [applyQueryState, effectiveSelectedCids],
+    );
+
+    const setCategoryExplicitMode = useCallback(
+        (catKey: CodexCategoryKey, mode: "neutral" | "include" | "exclude") => {
+            applyQueryState((prev) => {
+                const nextInclude = prev.includeCategories.filter((k) => k !== catKey);
+                const nextExclude = prev.excludeCategories.filter((k) => k !== catKey);
+                if (mode === "include") nextInclude.push(catKey);
+                else if (mode === "exclude") nextExclude.push(catKey);
+                return {
+                    ...prev,
+                    includeCategories: nextInclude,
+                    excludeCategories: nextExclude,
+                };
+            }, "push");
+        },
+        [applyQueryState],
+    );
+
+    const activeFilterChips = useMemo<ActiveFilterChip[]>(() => {
+        const chips: ActiveFilterChip[] = [];
+        const trimmedQ = queryState.q.trim();
+        if (trimmedQ) {
+            chips.push({
+                id: "q",
+                label: `Search: “${trimmedQ}”`,
+                onRemove: () => applyQueryState((prev) => ({ ...prev, q: "" }), "push"),
+            });
+        }
+        if (queryState.releaseFilter.mode !== "any") {
+            chips.push({
+                id: "release",
+                label: `Added in: ${resolvedRelease.chipLabel}`,
+                tone: "release",
+                onRemove: () => applyQueryState((prev) => ({ ...prev, releaseFilter: { mode: "any" } }), "push"),
+            });
+        }
+        for (const catKey of queryState.includeCategories) {
+            const cat = CODEX_CATEGORIES.find((c) => c.key === catKey);
+            chips.push({
+                id: `cat:${catKey}`,
+                label: `+ ${cat?.shortLabel ?? catKey}`,
+                onRemove: () =>
+                    applyQueryState(
+                        (prev) => ({
+                            ...prev,
+                            includeCategories: prev.includeCategories.filter((k) => k !== catKey),
+                        }),
+                        "push",
+                    ),
+            });
+        }
+        for (const catKey of queryState.excludeCategories) {
+            const cat = CODEX_CATEGORIES.find((c) => c.key === catKey);
+            chips.push({
+                id: `xcat:${catKey}`,
+                label: `− Exclude ${cat?.shortLabel ?? catKey}`,
+                tone: "exclude",
+                onRemove: () =>
+                    applyQueryState(
+                        (prev) => ({
+                            ...prev,
+                            excludeCategories: prev.excludeCategories.filter((k) => k !== catKey),
+                        }),
+                        "push",
+                    ),
+            });
+        }
+        if (queryState.ownership !== "all") {
+            const ownLabel =
+                queryState.ownership === "owned"
+                    ? "Owned"
+                    : queryState.ownership === "missing"
+                        ? "Confirmed Missing"
+                        : "Unknown Ownership";
+            chips.push({
+                id: "ownership",
+                label: `Ownership: ${ownLabel}`,
+                onRemove: () => applyQueryState((prev) => ({ ...prev, ownership: "all" }), "push"),
+            });
+        }
+        if (queryState.goalsOnly) {
+            chips.push({
+                id: "goals",
+                label: "In Goals",
+                onRemove: () => applyQueryState((prev) => ({ ...prev, goalsOnly: false }), "push"),
+            });
+        }
+        if (queryState.mastery !== "all") {
+            chips.push({
+                id: "mastery",
+                label: queryState.mastery === "mastered" ? "Mastered" : "Not mastered",
+                onRemove: () => applyQueryState((prev) => ({ ...prev, mastery: "all" }), "push"),
+            });
+        }
+        if (queryState.availability !== "all") {
+            const availLabel =
+                queryState.availability === "prime_available"
+                    ? "Prime (Available)"
+                    : queryState.availability === "prime_vaulted"
+                        ? "Prime (Vaulted)"
+                        : "Non-Prime";
+            chips.push({
+                id: "availability",
+                label: availLabel,
+                onRemove: () => applyQueryState((prev) => ({ ...prev, availability: "all" }), "push"),
+            });
+        }
+        if (queryState.groupRelated) {
+            chips.push({
+                id: "groupRelated",
+                label: "Grouped related items",
+                onRemove: () => applyQueryState((prev) => ({ ...prev, groupRelated: false }), "push"),
+            });
+        }
+        if (queryState.releaseStatus !== "all") {
+            const relStatusLabel =
+                queryState.releaseStatus === "verified"
+                    ? "Verified release"
+                    : queryState.releaseStatus === "interval"
+                        ? "Bounded interval"
+                        : "Release unverified";
+            chips.push({
+                id: "releaseStatus",
+                label: `Release: ${relStatusLabel}`,
+                onRemove: () => applyQueryState((prev) => ({ ...prev, releaseStatus: "all" }), "push"),
+            });
+        }
+        return chips;
+    }, [applyQueryState, queryState, resolvedRelease.chipLabel]);
+
+    const advancedFilterBadgeCount = useMemo(() => {
+        let count = 0;
+        if (queryState.ownership !== "all") count += 1;
+        if (queryState.goalsOnly) count += 1;
+        if (queryState.mastery !== "all") count += 1;
+        if (queryState.availability !== "all") count += 1;
+        if (queryState.groupRelated) count += 1;
+        if (queryState.releaseStatus !== "all") count += 1;
+        count += queryState.excludeCategories.length;
+        return count;
+    }, [queryState]);
+
+    const clearAllFilters = useCallback(() => {
+        setRawSelectedCids(new Set());
+        applyQueryState((prev) => createDefaultCodexQueryState(prev.view), "push");
+    }, [applyQueryState]);
+
+    const handleViewChange = useCallback(
+        (nextView: CodexViewMode) => {
+            savePreferredCodexView(nextView);
+            applyQueryState((prev) => ({ ...prev, view: nextView }), "replace", { preserveScroll: true });
+        },
+        [applyQueryState],
+    );
+
+    const hasAnyCollectionImport =
+        playerSignals.hasEquipmentOrStockData || playerSignals.hasModOrArcaneData;
+    const isReleaseFilterActive = queryState.releaseFilter.mode !== "any";
+    const showOwnershipSummary =
+        Boolean(result && resolvedRelease.valid) && (isReleaseFilterActive || showOwnershipStripManual);
+
+    const allMatchingMissingCount = result?.allMatchingMissingGoalEligibleCids.length ?? 0;
+
+    const exactZeroAdditionRelease = useMemo(() => {
+        if (queryState.releaseFilter.mode !== "exact" || !resolvedRelease.valid || !resolvedRelease.exactReleaseId) {
+            return null;
+        }
+        const rec = registry.byId.get(resolvedRelease.exactReleaseId);
+        if (!rec) return null;
+        const hasOtherConstraints =
+            queryState.q.trim().length > 0 ||
+            queryState.includeCategories.length > 0 ||
+            queryState.excludeCategories.length > 0 ||
+            queryState.ownership !== "all" ||
+            queryState.goalsOnly ||
+            queryState.mastery !== "all" ||
+            queryState.availability !== "all" ||
+            queryState.releaseStatus !== "all";
+        if (!hasOtherConstraints && (rec.additionCount ?? 0) === 0) {
+            return rec;
+        }
+        return null;
+    }, [queryState, registry.byId, resolvedRelease]);
+
+    const emptyOrStatusContent = useMemo(() => {
+        if (queryError && !result) {
+            return (
+                <div
+                    role="alert"
+                    className="rounded-2xl border border-[color:var(--wf-danger)]/45 bg-[color:var(--wf-danger-soft)] p-5 text-center"
+                >
+                    <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">
+                        Unable to load the Warframe Codex index
+                    </div>
+                    <p className="mt-1 text-xs text-[color:var(--wf-text-muted)]">{queryError}</p>
+                    <button
+                        type="button"
+                        onClick={() => setRetryNonce((n) => n + 1)}
+                        className="mt-3 min-h-11 sm:min-h-9 rounded-xl border border-[color:var(--wf-danger)]/50 bg-[color:var(--wf-surface-dialog)] px-4 py-2 text-xs font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                    >
+                        Retry loading Codex
+                    </button>
+                </div>
+            );
+        }
+
+        if (isInitialLoading) {
+            return (
+                <div
+                    role="status"
+                    aria-live="polite"
+                    className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-5 py-10 text-center"
+                >
+                    <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">
+                        Loading Unified Codex…
+                    </div>
+                    <p className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
+                        Preparing collectibles, verified Warframe update history, and your collection state.
+                    </p>
+                </div>
+            );
+        }
+
+        if (!resolvedRelease.valid) {
+            return (
+                <div
+                    role="alert"
+                    className="rounded-2xl border border-[color:var(--wf-danger)]/45 bg-[color:var(--wf-danger-soft)] p-5 text-center"
+                >
+                    <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">
+                        Invalid update filter range
+                    </div>
+                    <p className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
+                        {resolvedRelease.errorMessage ?? "Select a valid Warframe update or patch boundary."}
+                    </p>
+                    <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+                        {resolvedRelease.swappedFilter ? (
+                            <button
+                                type="button"
+                                onClick={() =>
+                                    applyQueryState(
+                                        (prev) => ({ ...prev, releaseFilter: resolvedRelease.swappedFilter! }),
+                                        "push",
+                                    )
+                                }
+                                className="min-h-11 sm:min-h-9 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] px-4 py-2 text-xs font-semibold text-[color:var(--wf-selection-text)] hover:border-[color:var(--wf-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                            >
+                                Swap endpoints
+                            </button>
+                        ) : null}
+                        <button
+                            type="button"
+                            onClick={() =>
+                                applyQueryState((prev) => ({ ...prev, releaseFilter: { mode: "any" } }), "push")
+                            }
+                            className="min-h-11 sm:min-h-9 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-4 py-2 text-xs font-semibold text-[color:var(--wf-text-strong)] hover:border-[color:var(--wf-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                        >
+                            Reset to Any update
+                        </button>
+                    </div>
+                </div>
+            );
+        }
+
+        if (result && result.rows.length === 0) {
+            if (exactZeroAdditionRelease) {
+                return (
+                    <div className="rounded-2xl border border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-5 py-9 text-center">
+                        <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">
+                            {exactZeroAdditionRelease.officialName} introduced 0 new collectibles
+                        </div>
+                        <p className="mx-auto mt-1 max-w-lg text-xs leading-5 text-[color:var(--wf-text-muted)]">
+                            Released {exactZeroAdditionRelease.date}. This patch contained fixes, balance adjustments, or engine changes without introducing a new collectible identity. Existing items mentioned in fixes keep their original release version.
+                        </p>
+                        <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2">
+                            <button
+                                type="button"
+                                onClick={() =>
+                                    applyQueryState(
+                                        (prev) => ({
+                                            ...prev,
+                                            releaseFilter: {
+                                                mode: "family",
+                                                from: {
+                                                    kind: "family",
+                                                    value: String(exactZeroAdditionRelease.majorFamily),
+                                                },
+                                            },
+                                        }),
+                                        "push",
+                                    )
+                                }
+                                className="min-h-11 sm:min-h-9 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] px-3.5 py-1.5 text-xs font-semibold text-[color:var(--wf-selection-text)] hover:border-[color:var(--wf-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                            >
+                                Browse full Update {exactZeroAdditionRelease.majorFamily} cycle
+                            </button>
+                            {exactZeroAdditionRelease.patchNotesUrl ? (
+                                <a
+                                    href={exactZeroAdditionRelease.patchNotesUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex min-h-11 sm:min-h-9 items-center rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3.5 py-1.5 text-xs font-medium text-[color:var(--wf-accent-text)] hover:border-[color:var(--wf-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                >
+                                    Official patch notes ↗
+                                </a>
+                            ) : null}
+                            <button
+                                type="button"
+                                onClick={() =>
+                                    applyQueryState((prev) => ({ ...prev, releaseFilter: { mode: "any" } }), "push")
+                                }
+                                className="min-h-11 sm:min-h-9 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3.5 py-1.5 text-xs font-medium text-[color:var(--wf-text)] hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                            >
+                                Show Any update
+                            </button>
+                        </div>
+                    </div>
+                );
+            }
+
+            if (queryState.ownership === "missing" && !hasAnyCollectionImport) {
+                return (
+                    <div className="rounded-2xl border border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-5 py-9 text-center">
+                        <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">
+                            No confirmed-missing items without imported collection data
+                        </div>
+                        <p className="mx-auto mt-1 max-w-lg text-xs leading-5 text-[color:var(--wf-text-muted)]">
+                            Tenno-Hub never marks the entire Warframe catalog missing when no account or inventory snapshot is loaded. Import your profile or AlecaFrame inventory, or switch Ownership to All or Unknown.
+                        </p>
+                        <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2">
+                            <button
+                                type="button"
+                                onClick={() => applyQueryState((prev) => ({ ...prev, ownership: "all" }), "push")}
+                                className="min-h-11 sm:min-h-9 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] px-3.5 py-1.5 text-xs font-semibold text-[color:var(--wf-selection-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                            >
+                                Show All ownership
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => navigateToWorkspace("imports")}
+                                className="min-h-11 sm:min-h-9 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3.5 py-1.5 text-xs font-semibold text-[color:var(--wf-text-strong)] hover:border-[color:var(--wf-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                            >
+                                Open Imports
+                            </button>
+                        </div>
+                    </div>
+                );
+            }
+
+            return (
+                <div className="rounded-2xl border border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-5 py-9 text-center">
+                    <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">
+                        No collectibles match your current Codex filters
+                    </div>
+                    <p className="mx-auto mt-1 max-w-lg text-xs leading-5 text-[color:var(--wf-text-muted)]">
+                        {isReleaseFilterActive && queryState.includeCategories.length > 0
+                            ? `Zero collectibles in the selected category were introduced in ${resolvedRelease.chipLabel}.`
+                            : "Try clearing your search text, widening the Added in update filter, or removing restrictive category/ownership filters."}
+                    </p>
+                    <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2">
+                        {queryState.q.trim() ? (
+                            <button
+                                type="button"
+                                onClick={() => applyQueryState((prev) => ({ ...prev, q: "" }), "push")}
+                                className="min-h-11 sm:min-h-9 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3.5 py-1.5 text-xs font-semibold text-[color:var(--wf-text-strong)] hover:border-[color:var(--wf-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                            >
+                                Clear search text
+                            </button>
+                        ) : null}
+                        {queryState.includeCategories.length > 0 || queryState.excludeCategories.length > 0 ? (
+                            <button
+                                type="button"
+                                onClick={() =>
+                                    applyQueryState(
+                                        (prev) => ({ ...prev, includeCategories: [], excludeCategories: [] }),
+                                        "push",
+                                    )
+                                }
+                                className="min-h-11 sm:min-h-9 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3.5 py-1.5 text-xs font-semibold text-[color:var(--wf-text-strong)] hover:border-[color:var(--wf-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                            >
+                                Clear category filters
+                            </button>
+                        ) : null}
+                        <button
+                            type="button"
+                            onClick={clearAllFilters}
+                            className="min-h-11 sm:min-h-9 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] px-3.5 py-1.5 text-xs font-semibold text-[color:var(--wf-selection-text)] hover:border-[color:var(--wf-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                        >
+                            Clear all filters
+                        </button>
+                    </div>
+                </div>
+            );
+        }
+
+        return null;
+    }, [
+        applyQueryState,
+        clearAllFilters,
+        exactZeroAdditionRelease,
+        hasAnyCollectionImport,
+        isInitialLoading,
+        isReleaseFilterActive,
+        navigateToWorkspace,
+        queryError,
+        queryState.excludeCategories.length,
+        queryState.includeCategories.length,
+        queryState.ownership,
+        queryState.q,
+        resolvedRelease,
+        result,
+    ]);
+
+    const scrollSurfaceTopContent = (
+        <>
+            {queryError && result ? (
+                <div
+                    role="alert"
+                    className="flex flex-wrap items-center justify-between gap-2 border-b border-[color:var(--wf-danger)]/40 bg-[color:var(--wf-danger-soft)] px-3.5 py-2 text-xs text-[color:var(--wf-danger)]"
+                >
+                    <span>Update query failed: {queryError}</span>
+                    <button
+                        type="button"
+                        onClick={() => setRetryNonce((n) => n + 1)}
+                        className="min-h-9 rounded-lg border border-[color:var(--wf-danger)]/50 bg-[color:var(--wf-surface-dialog)] px-2.5 py-1 font-semibold text-[color:var(--wf-text-strong)]"
+                    >
+                        Retry
+                    </button>
+                </div>
+            ) : null}
+
+            {bulkPreviewState.error ? (
+                <div
+                    role="alert"
+                    className="flex flex-wrap items-center justify-between gap-2 border-b border-[color:var(--wf-danger)]/40 bg-[color:var(--wf-danger-soft)] px-3.5 py-2 text-xs text-[color:var(--wf-danger)]"
+                >
+                    <span>{bulkPreviewState.error}</span>
+                    <button
+                        type="button"
+                        onClick={() => setBulkPreviewState((prev) => ({ ...prev, error: null }))}
+                        className="min-h-9 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-dialog)] px-2.5 py-1 font-semibold text-[color:var(--wf-text-strong)]"
+                    >
+                        Dismiss
+                    </button>
+                </div>
+            ) : null}
+
+            {bulkUndoNotice ? (
+                <div
+                    role="status"
+                    aria-live="polite"
+                    className="flex flex-wrap items-center justify-between gap-2 border-b border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3.5 py-2 text-xs"
+                >
+                    <span className="font-medium text-[color:var(--wf-text-strong)]">
+                        {bulkUndoNotice.undone
+                            ? "Restored your previous Goals snapshot."
+                            : `Added ${bulkUndoNotice.addedCount.toLocaleString()} ${bulkUndoNotice.addedCount === 1 ? "goal" : "goals"} to your tracker.`}
+                    </span>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                        {!bulkUndoNotice.undone ? (
+                            <button
+                                type="button"
+                                onClick={handleUndoBulkGoals}
+                                className="min-h-11 sm:min-h-8 rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-surface-dialog)] px-2.5 py-1 text-xs font-semibold text-[color:var(--wf-accent-text)] hover:border-[color:var(--wf-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                            >
+                                Undo
+                            </button>
+                        ) : null}
+                        <button
+                            type="button"
+                            onClick={() => navigateToWorkspace("goals")}
+                            className="min-h-11 sm:min-h-8 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-dialog)] px-2.5 py-1 text-xs font-semibold text-[color:var(--wf-text-strong)] hover:border-[color:var(--wf-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                        >
+                            Open Goals
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => navigateToWorkspace("requirements")}
+                            className="min-h-11 sm:min-h-8 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-dialog)] px-2.5 py-1 text-xs font-semibold text-[color:var(--wf-text-strong)] hover:border-[color:var(--wf-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                        >
+                            Open Farming
+                        </button>
+                        <button
+                            type="button"
+                            aria-label="Dismiss Goals notification"
+                            onClick={() => setBulkUndoNotice(null)}
+                            className="inline-flex min-h-11 min-w-11 sm:min-h-8 sm:min-w-8 items-center justify-center rounded-lg text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                        >
+                            ✕
+                        </button>
+                    </div>
+                </div>
+            ) : null}
+
+            <section
+                id={filtersPanelId}
+                aria-label="Advanced Codex filters"
+                hidden={!filtersExpanded}
+                className="border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 sm:p-4"
+            >
+                <div className="grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
+                    <div className="space-y-2 rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3">
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-muted)]">
+                                Ownership &amp; Goals
+                            </span>
+                            <FilterChoicePill
+                                label="In Goals"
+                                active={queryState.goalsOnly}
+                                onClick={() =>
+                                    applyQueryState((prev) => ({ ...prev, goalsOnly: !prev.goalsOnly }), "push")
+                                }
+                            />
+                        </div>
+                        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Ownership filter">
+                            {(
+                                [
+                                    { value: "all", label: "All" },
+                                    { value: "owned", label: "Owned" },
+                                    { value: "missing", label: "Missing" },
+                                    { value: "unknown", label: "Unknown" },
+                                ] as ReadonlyArray<{ value: CodexOwnershipFilter; label: string }>
+                            ).map((opt) => (
+                                <FilterChoicePill
+                                    key={opt.value}
+                                    label={opt.label}
+                                    active={queryState.ownership === opt.value}
+                                    onClick={() =>
+                                        applyQueryState((prev) => ({ ...prev, ownership: opt.value }), "push")
+                                    }
+                                />
+                            ))}
+                        </div>
+                        <p className="text-[11px] leading-relaxed text-[color:var(--wf-text-muted)]">
+                            {!hasAnyCollectionImport
+                                ? "No profile or inventory snapshot imported yet — items remain Unknown rather than falsely marked Missing."
+                                : !playerSignals.hasStockInventorySnapshot
+                                    ? "Account profile loaded (equipment mastery/XP known). Import AlecaFrame or record counts to confirm stock balances for blueprints, parts, and resources."
+                                    : "Matches your imported stock counts, ranked Mods/Arcanes, and manual overrides."}
+                        </p>
+                    </div>
+
+                    <div className="space-y-3 rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3">
+                        <div className="space-y-1.5">
+                            <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-muted)]">
+                                Mastery (Equipment)
+                            </div>
+                            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Mastery filter">
+                                {(
+                                    [
+                                        { value: "all", label: "All" },
+                                        { value: "mastered", label: "Mastered" },
+                                        { value: "unmastered", label: "Not mastered" },
+                                    ] as ReadonlyArray<{ value: CodexMasteryFilter; label: string }>
+                                ).map((opt) => (
+                                    <FilterChoicePill
+                                        key={opt.value}
+                                        label={opt.label}
+                                        active={queryState.mastery === opt.value}
+                                        onClick={() =>
+                                            applyQueryState((prev) => ({ ...prev, mastery: opt.value }), "push")
+                                        }
+                                    />
+                                ))}
+                            </div>
+                        </div>
+
+                        <div className="space-y-1.5 border-t border-[color:var(--wf-border-subtle)] pt-2.5">
+                            <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-muted)]">
+                                Prime &amp; Availability
+                            </div>
+                            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Prime availability filter">
+                                {(
+                                    [
+                                        { value: "all", label: "All" },
+                                        { value: "prime_available", label: "Prime (Available)" },
+                                        { value: "prime_vaulted", label: "Prime (Vaulted)" },
+                                        { value: "non_prime", label: "Non-Prime" },
+                                    ] as ReadonlyArray<{ value: CodexAvailabilityFilter; label: string }>
+                                ).map((opt) => (
+                                    <FilterChoicePill
+                                        key={opt.value}
+                                        label={opt.label}
+                                        active={queryState.availability === opt.value}
+                                        onClick={() =>
+                                            applyQueryState((prev) => ({ ...prev, availability: opt.value }), "push")
+                                        }
+                                    />
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="space-y-3 rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3 lg:col-span-2 xl:col-span-1">
+                        <div className="space-y-1.5">
+                            <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-muted)]">
+                                Release Verification
+                            </div>
+                            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Release verification filter">
+                                {(
+                                    [
+                                        { value: "all", label: "All" },
+                                        { value: "verified", label: "Verified release" },
+                                        { value: "interval", label: "Bounded interval" },
+                                        { value: "unverified", label: "Release unverified" },
+                                    ] as ReadonlyArray<{ value: CodexReleaseStatusFilter; label: string }>
+                                ).map((opt) => (
+                                    <FilterChoicePill
+                                        key={opt.value}
+                                        label={opt.label}
+                                        active={queryState.releaseStatus === opt.value}
+                                        onClick={() =>
+                                            applyQueryState((prev) => ({ ...prev, releaseStatus: opt.value }), "push")
+                                        }
+                                    />
+                                ))}
+                            </div>
+                        </div>
+
+                        <div className="space-y-1.5 border-t border-[color:var(--wf-border-subtle)] pt-2.5">
+                            <div className="flex items-center justify-between gap-2">
+                                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-muted)]">
+                                    Family Grouping
+                                </span>
+                                <FilterChoicePill
+                                    label="Group related items"
+                                    active={queryState.groupRelated}
+                                    onClick={() =>
+                                        applyQueryState(
+                                            (prev) => ({ ...prev, groupRelated: !prev.groupRelated }),
+                                            "push",
+                                        )
+                                    }
+                                />
+                            </div>
+                            <p className="text-[11px] text-[color:var(--wf-text-muted)]">
+                                Groups variants, blueprints, and parts under their parent family. Context-only parents never inflate result counts.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="mt-3 rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3">
+                    <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-muted)]">
+                            Category Include / Exclude Controls
+                        </span>
+                        <span className="text-[11px] text-[color:var(--wf-text-dim)]">
+                            Included categories combine with OR; excluded categories are removed.
+                        </span>
+                    </div>
+                    <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 lg:grid-cols-4">
+                        {CODEX_CATEGORIES.map((cat) => {
+                            const isInc = queryState.includeCategories.includes(cat.key);
+                            const isExc = queryState.excludeCategories.includes(cat.key);
+                            const avail = result?.categoryCounts[cat.key]?.availableCount ?? 0;
+                            return (
+                                <div
+                                    key={cat.key}
+                                    className="flex items-center justify-between gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1.5"
+                                >
+                                    <div className="min-w-0">
+                                        <div className="truncate text-xs font-medium text-[color:var(--wf-text-strong)]">
+                                            {cat.shortLabel}
+                                        </div>
+                                        <div className="font-mono text-[10px] tabular-nums text-[color:var(--wf-text-dim)]">
+                                            {avail.toLocaleString()} available
+                                        </div>
+                                    </div>
+                                    <div className="flex shrink-0 items-center gap-1" role="group" aria-label={`${cat.label} filter mode`}>
+                                        <button
+                                            type="button"
+                                            aria-pressed={isInc}
+                                            aria-label={`Include ${cat.label}`}
+                                            onClick={() => setCategoryExplicitMode(cat.key, isInc ? "neutral" : "include")}
+                                            className={[
+                                                "min-h-11 min-w-11 sm:min-h-7 sm:min-w-7 rounded-lg border px-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
+                                                isInc
+                                                    ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                                                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]",
+                                            ].join(" ")}
+                                        >
+                                            +
+                                        </button>
+                                        <button
+                                            type="button"
+                                            aria-pressed={isExc}
+                                            aria-label={`Exclude ${cat.label}`}
+                                            onClick={() => setCategoryExplicitMode(cat.key, isExc ? "neutral" : "exclude")}
+                                            className={[
+                                                "min-h-11 min-w-11 sm:min-h-7 sm:min-w-7 rounded-lg border px-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
+                                                isExc
+                                                    ? "border-[color:var(--wf-danger)]/50 bg-[color:var(--wf-danger-soft)] text-[color:var(--wf-danger)]"
+                                                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]",
+                                            ].join(" ")}
+                                        >
+                                            −
+                                        </button>
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
+            </section>
+
+            {showOwnershipSummary && result ? (
+                <section
+                    aria-label="Collection ownership summary"
+                    className="border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3.5 py-2.5"
+                >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-2 text-xs">
+                            <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-muted)]">
+                                {isReleaseFilterActive ? `${resolvedRelease.chipLabel} Progress` : "Filtered Collection Breakdown"}
+                            </span>
+                            <span className="rounded-lg border border-[color:var(--wf-success)]/35 bg-[color:var(--wf-success-soft)] px-2 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-[color:var(--wf-success)]">
+                                {result.ownershipCounts.owned.toLocaleString()} Owned
+                            </span>
+                            <span className="rounded-lg border border-[color:var(--wf-warning)]/35 bg-[color:var(--wf-warning-soft)] px-2 py-0.5 font-mono text-[11px] font-medium tabular-nums text-[color:var(--wf-warning)]">
+                                {result.ownershipCounts.missing.toLocaleString()} Confirmed Missing
+                            </span>
+                            {result.ownershipCounts.unknown > 0 ? (
+                                <span className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
+                                    {result.ownershipCounts.unknown.toLocaleString()} Unknown Ownership
+                                </span>
+                            ) : null}
+                            {result.ownershipCounts.untracked > 0 ? (
+                                <span className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 font-mono text-[11px] tabular-nums text-[color:var(--wf-text-dim)]">
+                                    {result.ownershipCounts.untracked.toLocaleString()} Untracked Cosmetics
+                                </span>
+                            ) : null}
+                        </div>
+
+                        <div className="text-xs text-[color:var(--wf-text-muted)]">
+                            {result.ownershipCounts.durableCompletionPercent !== null ? (
+                                <span>
+                                    <strong className="font-semibold text-[color:var(--wf-text-strong)]">
+                                        Equipment, Mods &amp; Arcanes:
+                                    </strong>{" "}
+                                    <span className="font-mono tabular-nums text-[color:var(--wf-accent-text)]">
+                                        {result.ownershipCounts.durableOwned.toLocaleString()}/
+                                        {result.ownershipCounts.durableDenominator.toLocaleString()} (
+                                        {result.ownershipCounts.durableCompletionPercent}%)
+                                    </span>{" "}
+                                    <span className="text-[11px] text-[color:var(--wf-text-dim)]">
+                                        (excludes resources, blueprints &amp; cosmetics)
+                                    </span>
+                                </span>
+                            ) : (
+                                <span className="text-[11px] text-[color:var(--wf-text-dim)]">
+                                    Equipment, Mods &amp; Arcanes completion % requires confirmed ownership data in view
+                                </span>
+                            )}
+                        </div>
+                    </div>
+
+                    <div className="mt-1.5 flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:mt-2 sm:flex-wrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                        {CODEX_CATEGORIES.filter((c) => (result.categoryCounts[c.key]?.matchedCount ?? 0) > 0).map((cat) => {
+                            const bucket = result.categoryCounts[cat.key]!;
+                            const durable = isDurableCollectionCategory(cat.key);
+                            const knownDenom = bucket.owned + bucket.missing;
+                            const isInc = queryState.includeCategories.includes(cat.key);
+                            return (
+                                <button
+                                    key={cat.key}
+                                    type="button"
+                                    onClick={() => toggleCategoryPill(cat.key, false)}
+                                    className={[
+                                        "inline-flex min-h-9 sm:min-h-7 items-center gap-1.5 rounded-lg border px-2 py-0.5 text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
+                                        isInc
+                                            ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                                            : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-strong)]",
+                                    ].join(" ")}
+                                >
+                                    <span className="font-medium">{cat.shortLabel}</span>
+                                    <span className="font-mono tabular-nums text-[color:var(--wf-text-muted)]">
+                                        {durable && knownDenom > 0
+                                            ? `${bucket.owned}/${knownDenom}`
+                                            : bucket.matchedCount.toLocaleString()}
+                                    </span>
+                                </button>
+                            );
+                        })}
+                    </div>
+                </section>
+            ) : null}
+        </>
+    );
+
+    return (
+        <section aria-labelledby="codex-page-title" className="flex min-h-0 flex-1 flex-col gap-2 lg:h-full">
+            <WorkspaceCommandBar className="shrink-0 space-y-2 p-2 sm:p-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+                    <div className="flex min-w-0 items-baseline gap-2.5">
+                        <h1
+                            id="codex-page-title"
+                            className="text-lg font-semibold tracking-tight text-[color:var(--wf-text-strong)] sm:text-xl"
+                        >
+                            Codex
+                        </h1>
+                        <span
+                            aria-live="polite"
+                            className="truncate rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-0.5 text-xs tabular-nums text-[color:var(--wf-text-muted)]"
+                        >
+                            {result ? (
+                                <>
+                                    {result.totalMatchingCount.toLocaleString()}{" "}
+                                    {result.totalMatchingCount === 1 ? "collectible" : "collectibles"}
+                                    {(result.effectiveSort === "newest" || result.effectiveSort === "oldest") &&
+                                    result.unverifiedChronologyCount > 0
+                                        ? ` · ${result.verifiedChronologyCount.toLocaleString()} exact · ${result.unverifiedChronologyCount.toLocaleString()} ${result.precisionCounts.interval > 0 ? "bounded/unverified" : "release-unverified"} at end`
+                                        : ""}
+                                </>
+                            ) : (
+                                "Loading…"
+                            )}
+                            {isRefreshing ? " · updating…" : ""}
+                        </span>
+                    </div>
+
+                    <button
+                        type="button"
+                        aria-expanded={mobileWorkspacesOpen}
+                        onClick={() => setMobileWorkspacesOpen((v) => !v)}
+                        className="inline-flex min-h-11 items-center gap-1 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-xs font-medium text-[color:var(--wf-text)] sm:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                    >
+                        <span>Workspaces</span>
+                        <span aria-hidden="true" className="text-[10px] text-[color:var(--wf-text-dim)]">
+                            {mobileWorkspacesOpen ? "▴" : "▾"}
+                        </span>
+                    </button>
+
+                    <nav
+                        aria-label="Specialist catalog workspaces"
+                        className={[
+                            "max-w-full items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+                            mobileWorkspacesOpen ? "flex w-full pt-0.5 sm:w-auto sm:pt-0" : "hidden sm:flex",
+                        ].join(" ")}
+                    >
+                        <span className="shrink-0 text-[11px] font-medium text-[color:var(--wf-text-dim)]">
+                            Open workspace:
+                        </span>
+                        {(
+                            [
+                                { page: "inventory" as PageKey, label: "Inventory" },
+                                { page: "mods" as PageKey, label: "Mods" },
+                                { page: "arcanes" as PageKey, label: "Arcanes" },
+                            ] as const
+                        ).map((ws) => (
+                            <button
+                                key={ws.page}
+                                type="button"
+                                onClick={() => navigateToWorkspace(ws.page)}
+                                className="inline-flex min-h-11 sm:min-h-8 shrink-0 items-center gap-1 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-xs font-medium text-[color:var(--wf-text)] transition-colors hover:border-[color:var(--wf-accent-border)] hover:text-[color:var(--wf-accent-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                            >
+                                <span>{ws.label}</span>
+                                <span aria-hidden="true" className="text-[10px] text-[color:var(--wf-text-dim)]">
+                                    →
+                                </span>
+                            </button>
+                        ))}
+                        <button
+                            type="button"
+                            onClick={() => navigateToWorkspace("starchart")}
+                            title="Open Star Chart mission map & nodes"
+                            className="inline-flex min-h-11 sm:min-h-8 shrink-0 items-center gap-1 rounded-xl border border-dashed border-[color:var(--wf-border-subtle)] bg-transparent px-2.5 py-1 text-xs font-medium text-[color:var(--wf-text-muted)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                        >
+                            <span>Star Chart</span>
+                            <span aria-hidden="true" className="text-[10px] text-[color:var(--wf-text-dim)]">
+                                ↗
+                            </span>
+                        </button>
+                    </nav>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                    <CodexSearchBox
+                        committedQuery={queryState.q}
+                        inputRef={searchInputRef}
+                        onCommitQuery={handleCommitSearchQuery}
+                    />
+
+                    <CodexReleasePicker
+                        value={queryState.releaseFilter}
+                        onChange={(nextFilter) =>
+                            applyQueryState((prev) => ({ ...prev, releaseFilter: nextFilter }), "push")
+                        }
+                    />
+
+                    <button
+                        type="button"
+                        aria-expanded={filtersExpanded}
+                        aria-controls={filtersPanelId}
+                        onClick={() => setFiltersExpanded((open) => !open)}
+                        className={[
+                            "inline-flex min-h-11 sm:min-h-9 items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
+                            filtersExpanded || advancedFilterBadgeCount > 0
+                                ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)]"
+                                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-strong)]",
+                        ].join(" ")}
+                    >
+                        <span>Filters</span>
+                        <span className="rounded-full bg-[color:var(--wf-surface-1)] px-1.5 py-0.5 font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
+                            {advancedFilterBadgeCount}
+                        </span>
+                    </button>
+
+                    {!isReleaseFilterActive ? (
+                        <button
+                            type="button"
+                            aria-pressed={showOwnershipStripManual}
+                            onClick={() => setShowOwnershipStripManual((v) => !v)}
+                            className={[
+                                "inline-flex min-h-11 sm:min-h-9 items-center rounded-xl border px-2.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
+                                showOwnershipStripManual
+                                    ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]",
+                            ].join(" ")}
+                        >
+                            Progress
+                        </button>
+                    ) : null}
+
+                    <label className="inline-flex items-center gap-1.5 text-xs text-[color:var(--wf-text-muted)]">
+                        <span className="sr-only">Sort Codex collectibles</span>
+                        <select
+                            aria-label="Sort Codex collectibles"
+                            value={queryState.sort}
+                            onChange={(e) =>
+                                applyQueryState(
+                                    (prev) => ({ ...prev, sort: e.target.value as CodexSortKey }),
+                                    "push",
+                                )
+                            }
+                            className="min-h-11 sm:min-h-9 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 text-xs font-medium text-[color:var(--wf-text-strong)] focus:border-[color:var(--wf-accent-border)] focus:outline-none focus:ring-2 focus:ring-[color:var(--wf-focus-ring)]"
+                        >
+                            <option value="auto">
+                                Auto ({queryState.q.trim() ? "Best match" : "Newest added"})
+                            </option>
+                            <option value="newest">Newest added</option>
+                            <option value="oldest">Oldest added</option>
+                            <option value="az">Name A–Z</option>
+                            <option value="za">Name Z–A</option>
+                            <option value="relevance">Relevance</option>
+                        </select>
+                    </label>
+
+                    <WorkspaceSegmented className="!p-0.5">
+                        <WorkspaceSegmentedButton
+                            active={queryState.view === "grid"}
+                            onClick={() => handleViewChange("grid")}
+                            className="min-h-10 sm:min-h-8 !px-2.5"
+                        >
+                            Grid
+                        </WorkspaceSegmentedButton>
+                        <WorkspaceSegmentedButton
+                            active={queryState.view === "list"}
+                            onClick={() => handleViewChange("list")}
+                            className="min-h-10 sm:min-h-8 !px-2.5"
+                        >
+                            List
+                        </WorkspaceSegmentedButton>
+                    </WorkspaceSegmented>
+                </div>
+
+                <div
+                    role="group"
+                    aria-label="Filter current Codex results by collectible category"
+                    className="flex items-center gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                >
+                    <button
+                        type="button"
+                        aria-pressed={
+                            queryState.includeCategories.length === 0 &&
+                            queryState.excludeCategories.length === 0
+                        }
+                        onClick={() =>
+                            applyQueryState(
+                                (prev) => ({ ...prev, includeCategories: [], excludeCategories: [] }),
+                                "push",
+                            )
+                        }
+                        className={[
+                            "inline-flex min-h-11 sm:min-h-8 shrink-0 items-center rounded-xl border px-3 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
+                            queryState.includeCategories.length === 0 &&
+                            queryState.excludeCategories.length === 0
+                                ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-strong)]",
+                        ].join(" ")}
+                    >
+                        All types
+                    </button>
+
+                    {CODEX_CATEGORIES.map((cat) => {
+                        const isIncluded = queryState.includeCategories.includes(cat.key);
+                        const isExcluded = queryState.excludeCategories.includes(cat.key);
+                        const availCount = result?.categoryCounts[cat.key]?.availableCount ?? 0;
+                        const isZeroDimmed = result !== null && availCount === 0 && !isIncluded && !isExcluded;
+
+                        const handleClick = (e: ReactMouseEvent<HTMLButtonElement>) => {
+                            toggleCategoryPill(cat.key, e.shiftKey);
+                        };
+                        const handleContextMenu = (e: ReactMouseEvent<HTMLButtonElement>) => {
+                            e.preventDefault();
+                            toggleCategoryPill(cat.key, true);
+                        };
+
+                        const ariaLabel = isIncluded
+                            ? `${cat.label}: ${availCount} available, included. Click to clear.`
+                            : isExcluded
+                                ? `${cat.label}: excluded. Click to remove exclusion.`
+                                : `${cat.label}: ${availCount} available. Click to include, Shift-click to exclude.`;
+
+                        return (
+                            <button
+                                key={cat.key}
+                                type="button"
+                                aria-pressed={isIncluded ? true : isExcluded ? "mixed" : false}
+                                aria-label={ariaLabel}
+                                title="Click to include · Shift+Click (or right-click / Filters panel) to exclude"
+                                onClick={handleClick}
+                                onContextMenu={handleContextMenu}
+                                className={[
+                                    "inline-flex min-h-11 sm:min-h-8 shrink-0 items-center gap-1.5 rounded-xl border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
+                                    isIncluded
+                                        ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                                        : isExcluded
+                                            ? "border-[color:var(--wf-danger)]/45 bg-[color:var(--wf-danger-soft)] text-[color:var(--wf-danger)]"
+                                            : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-strong)]",
+                                    isZeroDimmed ? "opacity-50" : "",
+                                ].join(" ")}
+                            >
+                                {isIncluded ? (
+                                    <span aria-hidden="true" className="font-bold">
+                                        +
+                                    </span>
+                                ) : isExcluded ? (
+                                    <span aria-hidden="true" className="font-bold">
+                                        −
+                                    </span>
+                                ) : null}
+                                <span className={isExcluded ? "line-through" : ""}>{cat.shortLabel}</span>
+                                <span className="rounded-md bg-[color:var(--wf-surface-1)]/80 px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-[color:var(--wf-text-muted)]">
+                                    {result ? availCount.toLocaleString() : "·"}
+                                </span>
+                            </button>
+                        );
+                    })}
+                </div>
+
+                {(activeFilterChips.length > 0 ||
+                    effectiveSelectedCids.size > 0 ||
+                    allMatchingMissingCount > 0 ||
+                    visibleMissingCids.length > 0) && (
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[color:var(--wf-border-subtle)] pt-1.5">
+                        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
+                            {activeFilterChips.map((chip) => (
+                                <span
+                                    key={chip.id}
+                                    className={[
+                                        "inline-flex items-center gap-1 rounded-full border py-0.5 pl-2.5 pr-1 text-xs",
+                                        chip.tone === "exclude"
+                                            ? "border-[color:var(--wf-danger)]/40 bg-[color:var(--wf-danger-soft)] text-[color:var(--wf-danger)]"
+                                            : chip.tone === "release"
+                                                ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)]"
+                                                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)]",
+                                    ].join(" ")}
+                                >
+                                    <span className="max-w-[16rem] truncate">{chip.label}</span>
+                                    <button
+                                        type="button"
+                                        aria-label={`Remove ${chip.label} filter`}
+                                        onClick={chip.onRemove}
+                                        className="inline-flex h-6 w-6 items-center justify-center rounded-full text-xs hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                    >
+                                        ✕
+                                    </button>
+                                </span>
+                            ))}
+                            {activeFilterChips.length > 0 ? (
+                                <button
+                                    type="button"
+                                    onClick={clearAllFilters}
+                                    className="min-h-9 sm:min-h-7 rounded-lg px-2 py-0.5 text-xs font-semibold text-[color:var(--wf-text-muted)] underline decoration-[color:var(--wf-border-subtle)] underline-offset-2 hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                >
+                                    Clear all
+                                </button>
+                            ) : null}
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-1.5">
+                            {visibleMissingCids.length > 0 ? (
+                                <button
+                                    type="button"
+                                    onClick={selectVisibleMissing}
+                                    className="min-h-11 sm:min-h-8 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-xs font-medium text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                >
+                                    Select visible missing ({visibleMissingCids.length})
+                                </button>
+                            ) : null}
+
+                            {effectiveSelectedCids.size > 0 ? (
+                                <>
+                                    <button
+                                        type="button"
+                                        onClick={clearSelection}
+                                        className="min-h-11 sm:min-h-8 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-xs font-medium text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                    >
+                                        Clear selection
+                                    </button>
+                                    <button
+                                        type="button"
+                                        disabled={bulkPreviewState.loading}
+                                        onClick={() => void openBulkGoalsPreview("selected")}
+                                        className="min-h-11 sm:min-h-8 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] px-3 py-1 text-xs font-semibold text-[color:var(--wf-selection-text)] hover:border-[color:var(--wf-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                    >
+                                        Preview Goals for Selected ({effectiveSelectedCids.size.toLocaleString()})
+                                    </button>
+                                </>
+                            ) : null}
+
+                            {allMatchingMissingCount > 0 ? (
+                                <button
+                                    type="button"
+                                    disabled={bulkPreviewState.loading}
+                                    onClick={() => void openBulkGoalsPreview("all_matching_missing")}
+                                    className="min-h-11 sm:min-h-8 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 py-1 text-xs font-semibold text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-selection)] hover:text-[color:var(--wf-selection-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                >
+                                    Preview Goals for All Matching Missing ({allMatchingMissingCount.toLocaleString()})
+                                </button>
+                            ) : null}
+                        </div>
+                    </div>
+                )}
+            </WorkspaceCommandBar>
+
+            <div className={COLLECTION_LEDGER_SHELL_CLASS}>
+                <CodexResultViews
+                    ref={resultViewsRef}
+                    rows={result?.rows ?? []}
+                    viewMode={queryState.view}
+                    verifiedChronologyCount={result?.verifiedChronologyCount ?? 0}
+                    unverifiedChronologyCount={result?.unverifiedChronologyCount ?? 0}
+                    selectedCids={effectiveSelectedCids}
+                    onToggleSelectCid={onToggleSelectCid}
+                    onInspectEntry={handleInspectEntry}
+                    onAddGoal={handleAddSingleGoal}
+                    onScrollPositionChange={handleScrollPositionChange}
+                    onVisibleMissingCidsChange={setVisibleMissingCids}
+                    topContent={scrollSurfaceTopContent}
+                    emptyOrStatusContent={emptyOrStatusContent}
+                />
+            </div>
+
+            <CodexBulkGoalsModal
+                open={bulkPreviewState.open}
+                preview={liveBulkPreview}
+                contextLabel={isReleaseFilterActive ? resolvedRelease.chipLabel : "Filtered Codex"}
+                onCancel={() =>
+                    setBulkPreviewState((prev) => ({
+                        ...prev,
+                        open: false,
+                    }))
+                }
+                onConfirm={handleConfirmBulkGoals}
+            />
+        </section>
+    );
+}

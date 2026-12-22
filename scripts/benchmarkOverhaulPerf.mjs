@@ -31,6 +31,7 @@ const ROUTE_BENCHMARK_TARGETS = [
   { id: "challenges", hash: "#/challenges", routeKey: "challenges", isArsenal: false },
   { id: "account-profile", hash: "#/account-profile", routeKey: "account_profile", isArsenal: false },
   { id: "handbook", hash: "#/handbook", routeKey: "handbook", isArsenal: false },
+  { id: "codex", hash: "#/codex", routeKey: "codex", isArsenal: true },
   { id: "inventory", hash: "#/inventory", routeKey: "inventory", isArsenal: true },
   { id: "mods", hash: "#/mods", routeKey: "mods", isArsenal: true },
   { id: "arcanes", hash: "#/arcanes", routeKey: "arcanes", isArsenal: true },
@@ -46,6 +47,12 @@ const ROUTE_BENCHMARK_TARGETS = [
 ];
 
 const SEARCH_SURFACES = [
+  {
+    id: "codex",
+    hash: "#/codex",
+    routeId: "codex",
+    queries: ["Voruna", "Follie", "Atramentum", "Serration", "Energize", "Lavos"],
+  },
   {
     id: "inventory",
     hash: "#/inventory",
@@ -723,6 +730,7 @@ const BROWSER_PERF_HELPERS_SOURCE = `
       challenges: "challenges",
       "account-profile": "account_profile",
       handbook: "handbook",
+      codex: "codex",
       inventory: "inventory",
       mods: "mods",
       arcanes: "arcanes",
@@ -760,6 +768,13 @@ const BROWSER_PERF_HELPERS_SOURCE = `
           /Sortie|Fissures|Invasions|Baro|Plains of Eidolon|Today/i.test(text) &&
           text.length > 220
         );
+      case "codex": {
+        const input = main.querySelector('input[aria-label="Search all Codex collectibles"]');
+        const scrollport = main.querySelector("[data-collection-scrollport]");
+        if (!input || !scrollport) return false;
+        const cards = scrollport.querySelectorAll("[data-codex-cid], article, [role='row']");
+        return cards.length >= 3 && (scrollport.innerText || "").trim().length > 80;
+      }
       case "inventory": {
         const input = main.querySelector('input[aria-label="Search inventory items"]');
         const scrollport = main.querySelector("[data-collection-scrollport]");
@@ -1332,7 +1347,7 @@ async function runSingleSurfaceSearchBenchmark(page, surface, runs) {
     }
   }
 
-  const isLedgerSurface = surface.id === "inventory" || surface.id === "mods" || surface.id === "arcanes";
+  const isLedgerSurface = surface.id === "codex" || surface.id === "inventory" || surface.id === "mods" || surface.id === "arcanes";
 
   const visibleCatalogSearchCount =
     surface.id === "catalogSearchPalette"
@@ -1341,6 +1356,9 @@ async function runSingleSurfaceSearchBenchmark(page, surface, runs) {
   const useDomInputSetter = surface.id === "catalogSearchPalette" && visibleCatalogSearchCount === 0;
 
   const getInputLocator = () => {
+    if (surface.id === "codex") {
+      return page.locator('main input[aria-label="Search all Codex collectibles"]:visible').first();
+    }
     if (surface.id === "inventory") {
       return page.locator('main input[aria-label="Search inventory items"]:visible').first();
     }
@@ -1390,6 +1408,11 @@ async function runSingleSurfaceSearchBenchmark(page, surface, runs) {
       if (surfId === "starChart") {
         return document.querySelectorAll('main [role="progressbar"]').length;
       }
+      if (surfId === "codex") {
+        const txt = document.querySelector("main")?.innerText || "";
+        const m = txt.match(/([0-9][0-9,]*)\s+collectibles?/i);
+        return m ? Number.parseInt(m[1].replace(/,/g, ""), 10) || 0 : 0;
+      }
       const badge = document.querySelector('main span[aria-label$=" catalog rows"], main span[aria-label$=" inventory rows"]');
       if (!badge) return 0;
       const raw = badge.getAttribute("aria-label") || "";
@@ -1403,13 +1426,15 @@ async function runSingleSurfaceSearchBenchmark(page, surface, runs) {
     await page.waitForFunction(
       (surfId) => {
         const sel =
-          surfId === "inventory"
-            ? 'main input[aria-label="Search inventory items"]'
-            : surfId === "mods"
-              ? 'main input[aria-label="Search mod catalog"]'
-              : surfId === "arcanes"
-                ? 'main input[aria-label="Search arcane catalog"]'
-                : 'main input[placeholder*="Search planets, nodes"]';
+          surfId === "codex"
+            ? 'main input[aria-label="Search all Codex collectibles"]'
+            : surfId === "inventory"
+              ? 'main input[aria-label="Search inventory items"]'
+              : surfId === "mods"
+                ? 'main input[aria-label="Search mod catalog"]'
+                : surfId === "arcanes"
+                  ? 'main input[aria-label="Search arcane catalog"]'
+                  : 'main input[placeholder*="Search planets, nodes"]';
         const inp = document.querySelector(sel);
         return Boolean(inp && inp.value === "");
       },
@@ -1464,24 +1489,29 @@ async function runSingleSurfaceSearchBenchmark(page, surface, runs) {
       await page.waitForFunction(
         ({ surfId, baseline }) => {
           const sel =
-            surfId === "inventory"
-              ? 'main input[aria-label="Search inventory items"]'
-              : surfId === "mods"
-                ? 'main input[aria-label="Search mod catalog"]'
-                : surfId === "arcanes"
-                  ? 'main input[aria-label="Search arcane catalog"]'
-                  : 'main input[placeholder*="Search planets, nodes"]';
+            surfId === "codex"
+              ? 'main input[aria-label="Search all Codex collectibles"]'
+              : surfId === "inventory"
+                ? 'main input[aria-label="Search inventory items"]'
+                : surfId === "mods"
+                  ? 'main input[aria-label="Search mod catalog"]'
+                  : surfId === "arcanes"
+                    ? 'main input[aria-label="Search arcane catalog"]'
+                    : 'main input[placeholder*="Search planets, nodes"]';
           const inp = document.querySelector(sel);
+          const codexMatch = surfId === "codex" ? (document.querySelector("main")?.innerText || "").match(/([0-9][0-9,]*)\s+collectibles?/i) : null;
           const count =
             surfId === "starChart"
               ? document.querySelectorAll('main [role="progressbar"]').length
-              : Number.parseInt(
-                  (document.querySelector('main span[aria-label$=" catalog rows"], main span[aria-label$=" inventory rows"]')?.getAttribute("aria-label") || "").replace(
-                    /[^0-9]/g,
-                    "",
-                  ),
-                  10,
-                ) || 0;
+              : surfId === "codex"
+                ? (codexMatch ? Number.parseInt(codexMatch[1].replace(/,/g, ""), 10) || 0 : 0)
+                : Number.parseInt(
+                    (document.querySelector('main span[aria-label$=" catalog rows"], main span[aria-label$=" inventory rows"]')?.getAttribute("aria-label") || "").replace(
+                      /[^0-9]/g,
+                      "",
+                    ),
+                    10,
+                  ) || 0;
           return Boolean(inp && inp.value === "" && count === baseline);
         },
         { surfId: surface.id, baseline: unfilteredRowCount },
@@ -1507,6 +1537,9 @@ async function runSingleSurfaceSearchBenchmark(page, surface, runs) {
       ({ surfId, expectedQuery, baselineRows, timeoutMs }) => {
         window.__routeLongTasks = [];
         const findVisibleInput = () => {
+          if (surfId === "codex") {
+            return document.querySelector('main input[aria-label="Search all Codex collectibles"]');
+          }
           if (surfId === "inventory") {
             return document.querySelector('main input[aria-label="Search inventory items"]');
           }
@@ -1542,6 +1575,14 @@ async function runSingleSurfaceSearchBenchmark(page, surface, runs) {
 
         const isSettled = () => {
           if (input.value !== expectedQuery) return false;
+          if (surfId === "codex") {
+            const m = (document.querySelector("main")?.innerText || "").match(/([0-9][0-9,]*)\s+collectibles?/i);
+            const count = m ? Number.parseInt(m[1].replace(/,/g, ""), 10) || 0 : 0;
+            if (count <= 0 || count >= baselineRows) return false;
+            const scrollport = document.querySelector("main [data-collection-scrollport]") || document.querySelector("main");
+            const text = (scrollport?.innerText || "").toLowerCase();
+            return text.includes(queryLower);
+          }
           if (surfId === "inventory" || surfId === "mods" || surfId === "arcanes") {
             const badge = document.querySelector('main span[aria-label$=" catalog rows"], main span[aria-label$=" inventory rows"]');
             const count = Number.parseInt((badge?.getAttribute("aria-label") || "").replace(/[^0-9]/g, ""), 10) || 0;
@@ -2444,7 +2485,47 @@ async function main() {
 
     let pairedBaseline = null;
     if (args.baselineReportPath && fs.existsSync(args.baselineReportPath)) {
-      const baseRaw = JSON.parse(fs.readFileSync(args.baselineReportPath, "utf8"));
+      const loadedBase = JSON.parse(fs.readFileSync(args.baselineReportPath, "utf8"));
+      if (loadedBase.pairedBaseline?.machineProfile && loadedBase.pairedBaseline?.summary) {
+        const bs = loadedBase.pairedBaseline.summary;
+        pairedBaseline = {
+          machineProfile: loadedBase.pairedBaseline.machineProfile,
+          summary: bs,
+          deltasMsOrBytes: {
+            initialLoadMobileColdUsableP95DeltaMs: roundTo(
+              results.initialLoad.mobile.cold.usableMs.p95 - (bs.initialLoadMobileColdUsableP95Ms ?? 0),
+              2,
+            ),
+            initialLoadMobileJsBytesDelta:
+              results.initialLoad.mobile.cold.transferBytesAvg.jsBytes - (bs.initialLoadMobileJsBytesAvg ?? 0),
+            routeSwitchDesktopColdP95DeltaMs: roundTo(
+              results.routeSwitching.desktop.cold.p95 - (bs.routeSwitchDesktopCold?.p95 ?? 0),
+              2,
+            ),
+            routeSwitchDesktopWarmP95DeltaMs: roundTo(
+              results.routeSwitching.desktop.warm.p95 - (bs.routeSwitchDesktopWarm?.p95 ?? 0),
+              2,
+            ),
+            routeSwitchMobileColdP95DeltaMs: roundTo(
+              results.routeSwitching.mobile.cold.p95 - (bs.routeSwitchMobileCold?.p95 ?? 0),
+              2,
+            ),
+            routeSwitchMobileWarmP95DeltaMs: roundTo(
+              results.routeSwitching.mobile.warm.p95 - (bs.routeSwitchMobileWarm?.p95 ?? 0),
+              2,
+            ),
+            searchDesktopWorstSettleP95DeltaMs: roundTo(
+              results.searchAndFilter.desktop.worstSurfaceSettleP95Ms - (bs.searchDesktopWorstSettleP95Ms ?? 0),
+              2,
+            ),
+            searchMobileWorstSettleP95DeltaMs: roundTo(
+              results.searchAndFilter.mobile.worstSurfaceSettleP95Ms - (bs.searchMobileWorstSettleP95Ms ?? 0),
+              2,
+            ),
+          },
+        };
+      } else {
+      const baseRaw = loadedBase;
       pairedBaseline = {
         machineProfile: baseRaw.machineProfile,
         summary: {
@@ -2506,6 +2587,7 @@ async function main() {
           ),
         },
       };
+      }
     }
 
     const budgets = evaluateBudgets(results, errorBag);

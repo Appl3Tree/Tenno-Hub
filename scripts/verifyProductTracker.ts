@@ -62,6 +62,7 @@ const ALL_PAGE_KEYS_FOR_RECONCILIATION: readonly PageKey[] = [
     "imports",
     "settings",
     "diagnostics",
+    "codex",
     "inventory",
     "starchart",
     "mods",
@@ -107,6 +108,9 @@ export const EXPECTED_FEATURE_IDS = [
     "FEAT-ADD-NIGHTWAVE-PLANNER",
     "FEAT-ADD-SP-CALENDAR",
     "FEAT-ADD-SESSION-PLAN",
+    "FEAT-CODEX-RELEASE-DATA",
+    "FEAT-CODEX-UNIFIED",
+    "FEAT-CODEX-SPECIALIST-SYNC",
 ] as const;
 
 export const EXPECTED_FEATURE_CONTROLS: Readonly<Record<string, readonly string[]>> = {
@@ -162,6 +166,27 @@ export const EXPECTED_FEATURE_CONTROLS: Readonly<Record<string, readonly string[
         "Add Goal Popover Trigger",
         "Goal Priority Move Up/Down",
         "Remove Goal With Undo",
+    ],
+    "FEAT-CODEX-RELEASE-DATA": [
+        "Refresh & stale-evidence audit",
+        "Precision & unverified review filter",
+    ],
+    "FEAT-CODEX-UNIFIED": [
+        "Codex search input",
+        "Added in release selector & advanced range controls",
+        "Category include/exclude pills",
+        "Ownership/Goals/Mastery/Availability filters",
+        "Group related items toggle",
+        "Sort & Grid/List view toggle",
+        "Clear all & removable filter chips",
+        "Bulk Goal preview, cancel, confirm & undo",
+    ],
+    "FEAT-CODEX-SPECIALIST-SYNC": [
+        "Shared Added in picker",
+        "Before/After date filter fix",
+        "Return to Codex context bar",
+        "See all results in Codex action",
+        "Browse this update Dossier link",
     ],
 };
 
@@ -985,7 +1010,9 @@ const MILESTONE_TITLES: Record<MilestoneId, string> = {
 
 export function renderStatusMarkdown(snapshot: ProductTrackerSnapshot): string {
     const { counts } = snapshot;
-    const activeFeatures = snapshot.features.filter((f) => f.status === "active");
+    const activeFeatures = snapshot.features.filter(
+        (f) => f.status === "active" || f.status === "implemented" || f.status === "reopened",
+    );
     const p0OpenDefects = snapshot.defects.filter(
         (d) =>
             d.severity === "P0" &&
@@ -993,10 +1020,7 @@ export function renderStatusMarkdown(snapshot: ProductTrackerSnapshot): string {
             d.status !== "released" &&
             d.confidence !== "disproved",
     );
-    const nextM1QaCases = snapshot.qaCases.filter((q) => {
-        const owner = snapshot.features.find((f) => f.id === q.featureId);
-        return q.status !== "passed" && (owner?.milestone === "M0" || owner?.milestone === "M1");
-    });
+    const nextQaCases = snapshot.qaCases.filter((q) => q.status !== "passed");
 
     const milestoneRows = MILESTONE_ORDER.map((milestone) => {
         const mFeatures = snapshot.features.filter((f) => f.milestone === milestone);
@@ -1016,7 +1040,14 @@ export function renderStatusMarkdown(snapshot: ProductTrackerSnapshot): string {
             mFeatures.length > 0
                 ? mVerified === mFeatures.length && mDefects === 0 && mGatesPass === mGates.length
                     ? "Verified"
-                    : mFeatures.some((f) => f.status === "active") || mVerified > 0 || mGatesPass > 0
+                    : mFeatures.some(
+                            (f) =>
+                                f.status === "active" ||
+                                f.status === "implemented" ||
+                                f.status === "reopened",
+                        ) ||
+                        mVerified > 0 ||
+                        mGatesPass > 0
                       ? "Active"
                       : "Planned"
                 : mDefects === 0 && mGates.length > 0 && mGatesPass === mGates.length
@@ -1039,8 +1070,8 @@ export function renderStatusMarkdown(snapshot: ProductTrackerSnapshot): string {
 - **Pinned Baseline SHA:** \`${snapshot.baselineSha}\`
 - **Tracker Schema:** \`v${snapshot.schemaVersion}\` (\`${snapshot.generatedFromShards.join(", ")}\`)
 - **Active Batch:** \`${
-        counts.releaseGatesPassing === counts.releaseGatesTotal && counts.openDefects === 0
-            ? "M5 Release Complete — All 13 Gates Passing & Live Verified"
+        counts.releaseGatesPassing === counts.releaseGatesTotal && counts.openDefects === 0 && counts.qaUncovered === 0
+            ? `M5 Release Complete — All ${counts.releaseGatesTotal} Gates Passing & Live Verified`
             : counts.openDefects === 0 && counts.qaUncovered === 0
               ? "M4/M5 Release Candidate — All Pre-Release Gates Passing"
               : "Active Overhaul Implementation"
@@ -1075,11 +1106,11 @@ ${milestoneRows}
 
 ## Active Features Underway
 
-${activeFeatures.length > 0 ? activeFeatures.map((f) => `- \`${f.id}\` (\`${f.milestone}\`, \`${f.routeSlug}\`, owner \`${f.owner}\`) — ${f.nextAction}`).join("\n") : "_None — all 31 tracked features verified._"}
+${activeFeatures.length > 0 ? activeFeatures.map((f) => `- \`${f.id}\` (\`${f.milestone}\`, \`${f.routeSlug}\`, status \`${f.status}\`, owner \`${f.owner}\`) — ${f.nextAction}`).join("\n") : `_None — all ${counts.totalFeatures} tracked features verified._`}
 
-## Next Unverified M0 / M1 QA Obligations
+## Next Unverified QA Obligations
 
-${nextM1QaCases.length > 0 ? nextM1QaCases.map((q) => `- \`${q.id}\` (\`${q.featureId}\` @ \`${q.routeSlug}\`, \`${q.inputMode}\`, status \`${q.status}\`) — ${q.control}`).join("\n") : "_None — all 33 QA obligations passed._"}
+${nextQaCases.length > 0 ? nextQaCases.map((q) => `- \`${q.id}\` (\`${q.featureId}\` @ \`${q.routeSlug}\`, \`${q.inputMode}\`, status \`${q.status}\`) — ${q.control}`).join("\n") : `_None — all ${counts.qaExpected} QA obligations passed._`}
 
 ## Open P0 Defects (${p0OpenDefects.length})
 
@@ -1173,7 +1204,7 @@ Generated deterministically from \`src/dev/tracker/shards/*.json\` against basel
 - **Research & Decisions:** ${counts.researchRecords} primary citations, ${snapshot.decisions.length} architectural decisions
 - **Release Gates:** ${counts.releaseGatesPassing} / ${counts.releaseGatesTotal} passing
 
-## Canonical Route & Overlay Coverage (22 Canonical Slugs + \`#search-detail\`)
+## Canonical Route & Overlay Coverage (${EXPECTED_CANONICAL_ROUTE_SLUGS.length} Canonical Slugs + \`#search-detail\`)
 
 | Route / Surface | Features | Linked Defects | QA Cases |
 |---|---|---:|---:|

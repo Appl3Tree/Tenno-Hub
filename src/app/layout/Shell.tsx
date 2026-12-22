@@ -11,6 +11,7 @@ export default function Shell(props: { children: React.ReactNode }) {
     const activeRoute = getRouteByKey(activePage);
     const isHandbookMode = activeRoute.key === "handbook";
     const isViewportLedgerMode =
+        activeRoute.key === "codex" ||
         activeRoute.key === "inventory" ||
         activeRoute.key === "mods" ||
         activeRoute.key === "arcanes";

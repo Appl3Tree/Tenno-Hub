@@ -398,7 +398,7 @@ export default function Topbar() {
                     {!isBelowXl && (
                         <div className="flex min-w-[220px] flex-1 justify-center px-2">
                             <div className="w-full max-w-[420px]">
-                                <CatalogSearchPalette />
+                                <CatalogSearchPalette compactOnCodex={activePage === "codex"} />
                             </div>
                         </div>
                     )}
@@ -496,10 +496,13 @@ export default function Topbar() {
                     </div>
                 </div>
 
-                {isBelowXl && (
+                {isBelowXl && activePage !== "codex" && (
                     <div className="border-t border-[color:var(--wf-border-subtle)] px-3 py-2 md:px-4">
                         <CatalogSearchPalette />
                     </div>
+                )}
+                {isBelowXl && activePage === "codex" && (
+                    <CatalogSearchPalette compactOnCodex hiddenInlineTrigger />
                 )}
             </div>
 

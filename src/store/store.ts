@@ -123,6 +123,10 @@ export interface TrackerStore {
     getTodayTasks: () => DailyTask[];
 
     addGoalCatalog: (catalogId: string, qty?: number, goalType?: "item" | "mod" | "arcane") => void;
+    addBulkCatalogGoals: (
+        entries: ReadonlyArray<{ catalogId: string; qty?: number; goalType?: "item" | "mod" | "arcane" }>,
+    ) => UserGoalV1[];
+    restoreGoalsSnapshot: (snapshot: ReadonlyArray<UserGoalV1>) => void;
     addGoalItem: (catalogId: string, qty?: number) => void;
     removeGoal: (goalId: string) => void;
     restoreRemovedGoal: (goal: UserGoalV1, index: number) => void;
@@ -1043,6 +1047,78 @@ export const useTrackerStore = create<TrackerStore>()(
                         return;
                     }
                     s.state.goals = normalizeGoalPrioritiesIfNeeded(s.state.goals);
+                    s.state.meta.updatedAtIso = nowIso();
+                });
+            },
+
+            addBulkCatalogGoals: (entries) => {
+                const priorSnapshot: UserGoalV1[] = (get().state.goals ?? []).map((g) => ({
+                    ...g,
+                    completedComponents: g.completedComponents ? { ...g.completedComponents } : undefined,
+                }));
+                const validEntries = entries
+                    .map((e) => ({
+                        cid: String(e.catalogId ?? "").trim(),
+                        qty: Number.isFinite(Number(e.qty)) ? Math.max(1, Math.floor(Number(e.qty))) : 1,
+                        goalType: (e.goalType ?? "item") as "item" | "mod" | "arcane",
+                    }))
+                    .filter((e) => e.cid.length > 0);
+                if (validEntries.length === 0) return priorSnapshot;
+
+                set((s) => {
+                    ensureGoalsArray(s.state);
+                    ensureUiExpansion(s.state);
+                    ensureResetChecklistState(s.state);
+                    const iso = nowIso();
+                    const hasExplicitPriority = s.state.goals.some((g) => g && typeof g.priority === "number");
+                    let workingGoals = normalizeGoalPrioritiesIfNeeded(s.state.goals);
+
+                    for (const item of validEntries) {
+                        const existing = workingGoals.find((g) => g.type === item.goalType && g.catalogId === item.cid);
+                        if (existing) {
+                            if (existing.isActive === false) {
+                                existing.isActive = true;
+                            } else {
+                                existing.qty = Math.max(1, existing.qty + item.qty);
+                            }
+                            existing.updatedAtIso = iso;
+                        } else {
+                            workingGoals = [
+                                ...workingGoals,
+                                {
+                                    id: uid("goal"),
+                                    type: item.goalType,
+                                    catalogId: item.cid,
+                                    qty: item.qty,
+                                    isActive: true,
+                                    createdAtIso: iso,
+                                    updatedAtIso: iso,
+                                },
+                            ];
+                        }
+                    }
+
+                    s.state.goals = hasExplicitPriority
+                        ? workingGoals.map((entry, idx) => ({
+                              ...entry,
+                              priority: workingGoals.length - idx,
+                          }))
+                        : normalizeGoalPrioritiesIfNeeded(workingGoals);
+                    s.state.meta.updatedAtIso = iso;
+                });
+
+                return priorSnapshot;
+            },
+
+            restoreGoalsSnapshot: (snapshot) => {
+                set((s) => {
+                    ensureGoalsArray(s.state);
+                    ensureUiExpansion(s.state);
+                    ensureResetChecklistState(s.state);
+                    s.state.goals = snapshot.map((g) => ({
+                        ...g,
+                        completedComponents: g.completedComponents ? { ...g.completedComponents } : undefined,
+                    }));
                     s.state.meta.updatedAtIso = nowIso();
                 });
             },

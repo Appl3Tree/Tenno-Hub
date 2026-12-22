@@ -139,7 +139,7 @@ describe("forward and rollback save-data compatibility", () => {
                 masteryRank: 25,
                 accountId: "51c925bd1a4d80502e000099",
             },
-            ui: { activePage: "world_state" },
+            ui: { activePage: "codex" },
             prereqs: { completed: { awakening: true } },
             inventory: {
                 credits: 2_500_000,

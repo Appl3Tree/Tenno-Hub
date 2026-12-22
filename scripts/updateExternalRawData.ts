@@ -13,6 +13,7 @@ import {
     replaceDirectoriesAtomically,
     validateDropDataJsonStructure,
     validateDropDataAggregateMatches,
+    validatePatchlogsJson,
     validatePublicExportJson,
     type DiscoveredJsonFile,
     type GitTreeResponse,
@@ -30,7 +31,7 @@ const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(SCRIPT_DIR, "..");
 const EXTERNAL_ROOT = path.join(ROOT, "external");
 
-type DatasetKey = "warframe-items" | "warframe-drop-data" | "warframe-public-export-plus";
+type DatasetKey = "warframe-items" | "warframe-drop-data" | "warframe-public-export-plus" | "warframe-patchlogs";
 type DatasetSelection = DatasetKey | "all";
 
 interface DatasetConfig {
@@ -139,6 +140,20 @@ const DATASETS: Record<DatasetKey, DatasetConfig> = {
             "ExportWeapons.json",
         ],
     },
+    "warframe-patchlogs": {
+        key: "warframe-patchlogs",
+        label: "WFCD warframe-patchlogs",
+        targetDir: path.join(EXTERNAL_ROOT, "warframe-patchlogs", "raw"),
+        dataPath: "data",
+        treeUrl: "https://api.github.com/repos/WFCD/warframe-patchlogs/git/trees/master?recursive=1",
+        commitUrl: "https://api.github.com/repos/WFCD/warframe-patchlogs/commits/master",
+        rawCommitRoot: "https://raw.githubusercontent.com/WFCD/warframe-patchlogs",
+        rawBaseEnv: "WARFRAME_PATCHLOGS_RAW_BASE",
+        treeUrlEnv: "WARFRAME_PATCHLOGS_TREE_URL",
+        commitUrlEnv: "WARFRAME_PATCHLOGS_COMMIT_URL",
+        requiredFiles: ["patchlogs.json"],
+        allowedFiles: ["patchlogs.json"],
+    },
 };
 
 interface Args {
@@ -158,8 +173,14 @@ interface PreparedDataset {
 
 function parseArgs(argv: string[]): Args {
     const selection = argv.find((arg) => !arg.startsWith("--")) ?? "all";
-    if (selection !== "all" && selection !== "warframe-items" && selection !== "warframe-drop-data" && selection !== "warframe-public-export-plus") {
-        throw new Error(`Unknown dataset "${selection}". Use all, warframe-items, warframe-drop-data, or warframe-public-export-plus.`);
+    if (
+        selection !== "all" &&
+        selection !== "warframe-items" &&
+        selection !== "warframe-drop-data" &&
+        selection !== "warframe-public-export-plus" &&
+        selection !== "warframe-patchlogs"
+    ) {
+        throw new Error(`Unknown dataset "${selection}". Use all, warframe-items, warframe-drop-data, warframe-public-export-plus, or warframe-patchlogs.`);
     }
     const unknownFlags = argv.filter((arg) => arg.startsWith("--") && arg !== "--dry-run");
     if (unknownFlags.length > 0) throw new Error(`Unknown option(s): ${unknownFlags.join(", ")}`);
@@ -292,6 +313,8 @@ async function downloadInventory(
                     parseWarframeItemCategory(file.name, info.value);
                 } else if (config.key === "warframe-drop-data") {
                     validateDropDataJsonStructure(file.name, info.value);
+                } else if (config.key === "warframe-patchlogs") {
+                    validatePatchlogsJson(file.name, info.value);
                 } else {
                     validatePublicExportJson(file.name, info.value);
                 }
@@ -477,7 +500,7 @@ async function stageDataset(config: DatasetConfig): Promise<PreparedDataset> {
 async function run(): Promise<void> {
     const args = parseArgs(process.argv.slice(2));
     const selected: DatasetKey[] = args.dataset === "all"
-        ? ["warframe-items", "warframe-drop-data", "warframe-public-export-plus"]
+        ? ["warframe-items", "warframe-drop-data", "warframe-public-export-plus", "warframe-patchlogs"]
         : [args.dataset];
     const prepared: PreparedDataset[] = [];
     try {

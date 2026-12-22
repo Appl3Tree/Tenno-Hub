@@ -62,8 +62,17 @@ function getEntityKind(entry: SearchEntityRecord): SearchEntityKind {
     return "item";
 }
 
+const ALLOWED_UTILITY_UNLOCKER_PATHS = new Set<string>([
+    "/Lotus/Types/Items/MiscItems/UtilityUnlocker",
+    "/Lotus/Types/Recipes/Components/UtilityUnlockerBlueprint",
+    "/Lotus/Types/Items/MiscItems/WeaponUtilityUnlocker",
+    "/Lotus/Types/Recipes/Components/WeaponUtilityUnlockerBlueprint",
+]);
+
 function isNonPlayerInternalPath(path: string, displayName?: string | null, categories?: readonly string[]): boolean {
-    if (path.startsWith("/Lotus/StoreItems/") || /(?:utilityunlocker|debug|placeholder|testitem)/i.test(path)) return true;
+    if (path.startsWith("/Lotus/StoreItems/")) return true;
+    if (/(?:debug|placeholder|testitem)/i.test(path)) return true;
+    if (/utilityunlocker/i.test(path) && !ALLOWED_UTILITY_UNLOCKER_PATHS.has(path)) return true;
     if (/\/ZanukaPet[ABC]PowerSuit$/i.test(path)) return false;
     const itemId = `items:${path}`;
     const record = FULL_CATALOG.recordsById[itemId as CatalogId];

@@ -41,7 +41,7 @@ export default function MobileBottomNav({
     });
 
     const todayActive = activePage === "dashboard" || activePage === "world_state";
-    const arsenalActive = activePage === "inventory" || activePage === "mods" || activePage === "arcanes";
+    const codexActive = activePage === "codex" || activePage === "inventory" || activePage === "mods" || activePage === "arcanes";
     const farmActive =
         activePage === "requirements" ||
         activePage === "relic_planner" ||
@@ -84,17 +84,17 @@ export default function MobileBottomNav({
 
                     <button
                         type="button"
-                        onClick={() => navigate("inventory")}
-                        aria-current={arsenalActive ? "page" : undefined}
+                        onClick={() => navigate("codex")}
+                        aria-current={codexActive ? "page" : undefined}
                         className={[
                             "flex h-14 min-h-11 flex-col items-center justify-center gap-1 px-1 py-1.5 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[color:var(--wf-focus-ring)]",
-                            arsenalActive
+                            codexActive
                                 ? "text-[color:var(--wf-accent-text)]"
                                 : "text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]",
                         ].join(" ")}
                     >
-                        <NavRouteIcon pageKey="inventory" className="h-5 w-5" />
-                        <span>Arsenal</span>
+                        <NavRouteIcon pageKey="codex" className="h-5 w-5" />
+                        <span>Codex</span>
                     </button>
 
                     <button

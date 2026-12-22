@@ -488,3 +488,25 @@ export function validatePublicExportJson(fileName: string, value: unknown): void
         }
     }
 }
+
+export function validatePatchlogsJson(fileName: string, value: unknown): void {
+    if (!Array.isArray(value) || value.length < 500) {
+        throw new Error(`${fileName}: expected a non-empty patchlog array (>= 500 entries)`);
+    }
+    for (let i = 0; i < value.length; i += 1) {
+        const entry = value[i];
+        if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
+            throw new Error(`${fileName}[${i}]: expected an object`);
+        }
+        const rec = entry as Record<string, unknown>;
+        if (typeof rec.name !== "string" || !rec.name.trim()) {
+            throw new Error(`${fileName}[${i}]: missing patchlog name`);
+        }
+        if (typeof rec.date !== "string" || Number.isNaN(Date.parse(rec.date))) {
+            throw new Error(`${fileName}[${i}]: invalid ISO date`);
+        }
+        if (typeof rec.url !== "string" || !rec.url.startsWith("http")) {
+            throw new Error(`${fileName}[${i}]: invalid patchlog URL`);
+        }
+    }
+}

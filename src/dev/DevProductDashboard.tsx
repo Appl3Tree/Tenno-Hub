@@ -8,6 +8,8 @@ import {
     type KeyboardEvent as ReactKeyboardEvent,
     type RefObject,
 } from "react";
+import codexIndexMeta from "../data/_generated/codex-index.v1.meta.json";
+import { CODEX_CATEGORIES } from "../domain/codex/codexTypes";
 import { loadProductTracker } from "./tracker/loadProductTracker";
 import type {
     ApiSourceFieldSummary,
@@ -151,6 +153,211 @@ function formatLabel(value: string): string {
 function formatMetric(value: number | null, unit: PerformanceBudgetRecord["unit"]): string {
     if (value === null) return "—";
     return `${value} ${unit}`;
+}
+
+function formatPercent(part: number, total: number): string {
+    if (total <= 0) return "0.0%";
+    return `${((part / total) * 100).toFixed(1)}%`;
+}
+
+const CODEX_PRECISION_ROWS: ReadonlyArray<{
+    key: keyof typeof codexIndexMeta.countsByPrecision;
+    label: string;
+    detail: string;
+    tone: string;
+}> = [
+    {
+        key: "exact",
+        label: "Exact patch",
+        detail: "Proven releaseId & patch notes / Wiki / export diff",
+        tone: "verified",
+    },
+    {
+        key: "family",
+        label: "Major family",
+        detail: "Proven major cycle without hotfix",
+        tone: "verified",
+    },
+    {
+        key: "interval",
+        label: "Supported interval",
+        detail: "Bounded [minOrder, maxOrder] introduction window",
+        tone: "candidate",
+    },
+    {
+        key: "date_only",
+        label: "Date only",
+        detail: "Verified calendar date without numeric release tuple",
+        tone: "candidate",
+    },
+    {
+        key: "unverified",
+        label: "Unverified / TBA",
+        detail: "Excluded from chronological claims; inspectable in review filter",
+        tone: codexIndexMeta.countsByPrecision.unverified > 0 ? "partial" : "verified",
+    },
+];
+
+function CodexReleaseCoveragePanel(props: {
+    onJumpToRecord: (tab: DevDashboardTabId, recordId: string) => void;
+}) {
+    const timelineCount = codexIndexMeta.releaseCount;
+    const collectibleCount = codexIndexMeta.collectibleCount;
+    const excludedCount = codexIndexMeta.excludedCount;
+    const countsByPrecision = codexIndexMeta.countsByPrecision;
+    const countsByCategory = codexIndexMeta.countsByCategory as Record<string, number>;
+    const payloadMb = (codexIndexMeta.indexUncompressedBytes / (1024 * 1024)).toFixed(2);
+
+    return (
+        <section
+            aria-label="Codex and release coverage summary"
+            className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-4"
+        >
+            <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                        <h2 className="text-sm font-semibold text-[color:var(--wf-text-strong)]">
+                            Codex & Release Coverage
+                        </h2>
+                        <Badge label={`Index v${codexIndexMeta.schemaVersion}`} />
+                        <Badge label={`${payloadMb} MB raw`} />
+                        <Badge label={`SHA ${codexIndexMeta.indexSha256.slice(0, 8)}`} />
+                    </div>
+                    <p className="mt-0.5 text-xs text-[color:var(--wf-text-muted)]">
+                        Live build-time metrics from <code className="font-mono text-[11px] text-[color:var(--wf-text)]">codex-index.v1.meta.json</code> across Vanilla 0.0 through Update 45
+                    </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5">
+                    {(["FEAT-CODEX-RELEASE-DATA", "FEAT-CODEX-UNIFIED", "FEAT-CODEX-SPECIALIST-SYNC"] as const).map(
+                        (featureId) => (
+                            <button
+                                key={featureId}
+                                type="button"
+                                onClick={() => props.onJumpToRecord("features", featureId)}
+                                className="inline-flex min-h-11 items-center rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2.5 font-mono text-xs font-medium text-[color:var(--wf-accent-text)] transition-colors hover:bg-[color:var(--wf-selection)] hover:text-[color:var(--wf-selection-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)] sm:min-h-9"
+                            >
+                                {featureId}
+                            </button>
+                        ),
+                    )}
+                </div>
+            </div>
+
+            <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3.5 py-2.5">
+                    <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">
+                        Ordered Warframe Releases
+                    </div>
+                    <div className="mt-1 font-mono text-lg font-semibold tabular-nums text-[color:var(--wf-accent-text)]">
+                        {timelineCount.toLocaleString()}
+                    </div>
+                    <div className="mt-0.5 text-[11px] text-[color:var(--wf-text-muted)]">
+                        timelineCount (<code className="font-mono">releaseCount</code>)
+                    </div>
+                </div>
+
+                <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3.5 py-2.5">
+                    <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">
+                        Reconciled Collectibles
+                    </div>
+                    <div className="mt-1 font-mono text-lg font-semibold tabular-nums text-[color:var(--wf-success)]">
+                        {collectibleCount.toLocaleString()}
+                    </div>
+                    <div className="mt-0.5 text-[11px] text-[color:var(--wf-text-muted)]">
+                        collectibleCount across {CODEX_CATEGORIES.length} categories
+                    </div>
+                </div>
+
+                <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3.5 py-2.5">
+                    <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">
+                        Non-Collectible Exclusions
+                    </div>
+                    <div className="mt-1 font-mono text-lg font-semibold tabular-nums text-[color:var(--wf-text-strong)]">
+                        {excludedCount.toLocaleString()}
+                    </div>
+                    <div className="mt-0.5 text-[11px] text-[color:var(--wf-text-muted)]">
+                        excludedCount (nodes, enemies, quests, internal mirrors)
+                    </div>
+                </div>
+            </div>
+
+            <div className="mt-3.5 grid grid-cols-1 gap-3 xl:grid-cols-12">
+                <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 xl:col-span-5">
+                    <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[color:var(--wf-text-dim)]">
+                        Release Precision Breakdown
+                    </div>
+                    <div className="mt-2 space-y-1.5">
+                        {CODEX_PRECISION_ROWS.map((row) => {
+                            const count = countsByPrecision[row.key] ?? 0;
+                            return (
+                                <div
+                                    key={row.key}
+                                    className="flex items-center justify-between gap-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 py-1.5 text-xs"
+                                >
+                                    <div className="min-w-0">
+                                        <div className="flex flex-wrap items-center gap-1.5">
+                                            <span className="font-semibold text-[color:var(--wf-text-strong)]">
+                                                {row.label}
+                                            </span>
+                                            <code className="font-mono text-[10px] text-[color:var(--wf-text-dim)]">
+                                                {row.key}
+                                            </code>
+                                        </div>
+                                        <div className="truncate text-[11px] text-[color:var(--wf-text-muted)]">
+                                            {row.detail}
+                                        </div>
+                                    </div>
+                                    <div className="flex shrink-0 items-center gap-1.5">
+                                        <span className="font-mono text-xs font-semibold tabular-nums text-[color:var(--wf-text-strong)]">
+                                            {count.toLocaleString()}
+                                        </span>
+                                        <Badge
+                                            label={formatPercent(count, collectibleCount)}
+                                            className={statusToneClass(row.tone)}
+                                        />
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
+
+                <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 xl:col-span-7">
+                    <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[color:var(--wf-text-dim)]">
+                        Category Breakdown ({CODEX_CATEGORIES.length} Categories)
+                    </div>
+                    <div className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-2 lg:grid-cols-4">
+                        {CODEX_CATEGORIES.map((category) => {
+                            const count = countsByCategory[category.key] ?? 0;
+                            return (
+                                <div
+                                    key={category.key}
+                                    className="flex flex-col justify-between rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 py-2 text-xs"
+                                >
+                                    <div className="flex items-center justify-between gap-1.5">
+                                        <span className="truncate font-medium text-[color:var(--wf-text-strong)]">
+                                            {category.shortLabel}
+                                        </span>
+                                        <span className="font-mono text-[10px] text-[color:var(--wf-text-dim)]">
+                                            {formatPercent(count, collectibleCount)}
+                                        </span>
+                                    </div>
+                                    <div className="mt-1 flex items-baseline justify-between gap-1">
+                                        <code className="truncate font-mono text-[10px] text-[color:var(--wf-text-muted)]">
+                                            {category.key}
+                                        </code>
+                                        <span className="font-mono text-sm font-semibold tabular-nums text-[color:var(--wf-accent-text)]">
+                                            {count.toLocaleString()}
+                                        </span>
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
 }
 
 function statusToneClass(status: string): string {
@@ -1433,6 +1640,10 @@ function OverviewTab(props: {
 
     return (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <div className="lg:col-span-2">
+                <CodexReleaseCoveragePanel onJumpToRecord={props.onJumpToRecord} />
+            </div>
+
             <section className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
@@ -2421,7 +2632,10 @@ function ResearchAndDecisionsTab(props: {
     }
 
     return (
-        <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+        <div className="space-y-4">
+            <CodexReleaseCoveragePanel onJumpToRecord={props.onJumpToRecord} />
+
+            <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
             <section className="space-y-2.5">
                 <h2 className="text-sm font-semibold text-[color:var(--wf-text-strong)]">
                     Cited Online Research ({props.research.length})
@@ -2555,6 +2769,7 @@ function ResearchAndDecisionsTab(props: {
                     ))
                 )}
             </section>
+            </div>
         </div>
     );
 }

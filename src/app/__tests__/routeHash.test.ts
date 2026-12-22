@@ -30,6 +30,9 @@ describe("routeHash", () => {
         expect(parseRouteHash("#/relics")?.page).toBe("relic_planner");
         expect(parseRouteHash("#/requirements")?.page).toBe("requirements");
         expect(parseRouteHash("#/farming")?.page).toBe("requirements");
+        expect(parseRouteHash("#/codex")?.page).toBe("codex");
+        expect(parseRouteHash("#/codex?update=42&cat=warframes")?.page).toBe("codex");
+        expect(parseRouteHash("#/codex?update=42&cat=warframes")?.params.get("update")).toBe("42");
         expect(parseRouteHash("#/star-chart")?.page).toBe("starchart");
         expect(parseRouteHash("#/mastery")?.page).toBe("mastery");
 

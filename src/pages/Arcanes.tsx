@@ -34,6 +34,9 @@ import { useCollectionVirtualWindow } from "../components/collection/useCollecti
 import { useIsMobileViewport } from "../lib/useIsMobileViewport";
 import { CatalogThumb } from "../components/media/CatalogThumb";
 import { buildArcaneBrowseEntries, type ArcaneBrowseEntry as ModEntry } from "../domain/catalog/arcaneBrowseCatalog";
+import { CodexReleasePicker } from "../components/codex/CodexReleasePicker";
+import { useSpecialistCodexReleaseFilter } from "../domain/codex/specialistReleaseSync";
+import type { CodexReleaseFilter } from "../domain/codex/releaseVersion";
 
 type TagFilterState = "include" | "exclude";
 type OwnershipFilter = "all" | "owned" | "unowned";
@@ -315,6 +318,11 @@ function OwnershipPill({ label, active, onClick }: { label: string; active: bool
 function CatalogControlBand({
   query,
   onQueryChange,
+  releaseFilter,
+  onReleaseFilterChange,
+  isLoadingReleaseDataset,
+  releaseDatasetError,
+  onRetryReleaseDataset,
   sortValue,
   onSortChange,
   onClearDetail,
@@ -326,6 +334,11 @@ function CatalogControlBand({
 }: {
   query: string;
   onQueryChange: (value: string) => void;
+  releaseFilter: CodexReleaseFilter;
+  onReleaseFilterChange: (next: CodexReleaseFilter) => void;
+  isLoadingReleaseDataset: boolean;
+  releaseDatasetError: string | null;
+  onRetryReleaseDataset: () => void;
   sortValue: string;
   onSortChange: (value: string) => void;
   onClearDetail: () => void;
@@ -336,7 +349,7 @@ function CatalogControlBand({
   onToggleFilters: () => void;
 }) {
   return (
-    <WorkspaceCommandBar className="rounded-none border-0 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] shadow-none">
+    <WorkspaceCommandBar className="relative z-30 rounded-t-2xl rounded-b-none border-0 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] shadow-none">
       <div className="flex flex-wrap items-center gap-2">
         <BufferedSearchInput
           type="search"
@@ -346,6 +359,24 @@ function CatalogControlBand({
           onValueChange={onQueryChange}
           placeholder="Search arcanes..."
         />
+        <CodexReleasePicker
+          value={releaseFilter}
+          onChange={onReleaseFilterChange}
+          compact
+        />
+        {isLoadingReleaseDataset ? (
+          <span role="status" className="text-xs text-[color:var(--wf-text-muted)]">
+            Loading update index…
+          </span>
+        ) : releaseDatasetError ? (
+          <button
+            type="button"
+            onClick={onRetryReleaseDataset}
+            className="min-h-11 sm:min-h-9 rounded-lg border border-[color:var(--wf-danger)]/40 bg-[color:var(--wf-danger)]/10 px-2.5 py-1 text-xs font-medium text-[color:var(--wf-danger)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+          >
+            Update index error · Retry
+          </button>
+        ) : null}
         <select
           aria-label="Sort arcane catalog"
           className="min-h-10 max-w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2.5 py-2 text-xs text-[color:var(--wf-text-strong)]"
@@ -393,6 +424,14 @@ export default function ArcanesPage() {
   const isMobileViewport = useIsMobileViewport();
   const [categoryFilters, setCategoryFilters] = useState<Partial<Record<ArcaneFilterCategory, TagFilterState>>>({});
   const [query, setQuery] = useState("");
+  const codexRelease = useSpecialistCodexReleaseFilter("arcanes", {
+    onInitialQuery: setQuery,
+  });
+  const {
+    releaseFilter: codexReleaseFilter,
+    resolvedRange: codexResolvedRange,
+    matchesPath: matchesCodexPath,
+  } = codexRelease;
   const [sortKey, setSortKey] = useState<ModSortKey>("az");
   const [ownershipFilter, setOwnershipFilter] = useState<OwnershipFilter>("all");
   const [filtersExpanded, setFiltersExpanded] = useState(false);
@@ -403,8 +442,15 @@ export default function ArcanesPage() {
   );
 
   const filteredArcanes = useMemo(() => {
+    if (codexReleaseFilter.mode !== "any" && !codexResolvedRange.valid) {
+      return [];
+    }
+
     const q = normalize(query.trim());
     let list = ARCANE_ENTRIES.filter((entry) => {
+      if (codexReleaseFilter.mode !== "any" && !matchesCodexPath(entry.path)) {
+        return false;
+      }
       const category = classifyArcaneCategory(entry);
       if (includedCategories.length > 0 && (!category || !includedCategories.includes(category))) return false;
       if (category && excludedCategories.includes(category)) return false;
@@ -429,8 +475,10 @@ export default function ArcanesPage() {
         return sortKey === "az" ? nameOrder : -nameOrder;
       }
       if (sortKey === "release-newest" || sortKey === "release-oldest") {
-        const leftRelease = getSortableReleaseDate(ALL_ARCANES_BY_NAME[left.name]?.releaseDate, sortKey === "release-oldest" ? "oldest" : "newest");
-        const rightRelease = getSortableReleaseDate(ALL_ARCANES_BY_NAME[right.name]?.releaseDate, sortKey === "release-oldest" ? "oldest" : "newest");
+        const leftDate = (ALL_ARCANES_BY_PATH[left.path] ?? ALL_ARCANES_BY_NAME[left.name])?.releaseDate;
+        const rightDate = (ALL_ARCANES_BY_PATH[right.path] ?? ALL_ARCANES_BY_NAME[right.name])?.releaseDate;
+        const leftRelease = getSortableReleaseDate(leftDate, sortKey === "release-oldest" ? "oldest" : "newest");
+        const rightRelease = getSortableReleaseDate(rightDate, sortKey === "release-oldest" ? "oldest" : "newest");
         if (leftRelease !== rightRelease) {
           return sortKey === "release-newest" ? (rightRelease > leftRelease ? 1 : -1) : (leftRelease > rightRelease ? 1 : -1);
         }
@@ -462,7 +510,19 @@ export default function ArcanesPage() {
     });
 
     return list;
-  }, [arcaneRanksMap, arcaneUnknownRankCountsMap, counts, excludedCategories, includedCategories, ownershipFilter, query, sortKey]);
+  }, [
+    arcaneRanksMap,
+    arcaneUnknownRankCountsMap,
+    codexReleaseFilter.mode,
+    codexResolvedRange.valid,
+    counts,
+    matchesCodexPath,
+    excludedCategories,
+    includedCategories,
+    ownershipFilter,
+    query,
+    sortKey,
+  ]);
 
   const {
     scrollportRef,
@@ -473,12 +533,15 @@ export default function ArcanesPage() {
     resetScroll,
   } = useCollectionVirtualWindow(filteredArcanes.length, LEDGER_ROW_HEIGHT, LEDGER_OVERSCAN);
   const mobileFilterKey = useMemo(
-    () => `${query}|${sortKey}|${ownershipFilter}|${JSON.stringify(categoryFilters)}`,
-    [categoryFilters, ownershipFilter, query, sortKey],
+    () => `${query}|${sortKey}|${ownershipFilter}|${JSON.stringify(codexRelease.releaseFilter)}|${JSON.stringify(categoryFilters)}`,
+    [categoryFilters, codexRelease.releaseFilter, ownershipFilter, query, sortKey],
   );
   const [mobilePagination, setMobilePagination] = useState<{ key: string; count: number }>({ key: "", count: 60 });
   const mobileVisibleCount = mobilePagination.key === mobileFilterKey ? mobilePagination.count : 60;
-  const activeFilterCount = countTriStateFilters(categoryFilters) + (ownershipFilter !== "all" ? 1 : 0);
+  const activeFilterCount =
+    countTriStateFilters(categoryFilters) +
+    (ownershipFilter !== "all" ? 1 : 0) +
+    (codexRelease.releaseFilter.mode !== "any" ? 1 : 0);
   const arcaneBrowseGridClasses = "grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)_84px] xl:grid-cols-[minmax(0,1.8fr)_92px_minmax(0,1fr)_84px]";
   const toggleArcaneSort = (ascending: ModSortKey, descending: ModSortKey, initial: "ascending" | "descending" = "ascending") => {
     setSortKey((current) => {
@@ -490,13 +553,21 @@ export default function ArcanesPage() {
   const clearFilters = () => {
     setCategoryFilters({});
     setOwnershipFilter("all");
+    codexRelease.setReleaseFilter({ mode: "any" });
   };
 
   useEffect(() => {
     resetScroll();
-  }, [categoryFilters, ownershipFilter, query, sortKey, resetScroll]);
+  }, [categoryFilters, codexRelease.releaseFilter, ownershipFilter, query, sortKey, resetScroll]);
 
   const activeFilters: CollectionActiveFilter[] = [];
+  if (codexRelease.releaseFilter.mode !== "any") {
+    activeFilters.push({
+      id: "codex-release",
+      label: `Added in: ${codexRelease.resolvedRange.chipLabel}`,
+      onRemove: () => codexRelease.setReleaseFilter({ mode: "any" }),
+    });
+  }
   for (const [key, state] of Object.entries(categoryFilters) as Array<[ArcaneFilterCategory, TagFilterState]>) {
     const label = ARCANE_CATEGORIES.find((entry) => entry.key === key)?.label ?? key;
     activeFilters.push({
@@ -530,6 +601,19 @@ export default function ArcanesPage() {
         titleId="arcanes-page-title"
         description="Track owned Arcane rank stacks, R0 copy requirements to max, and verified drop or vendor routes."
         className="shrink-0"
+        actions={(
+          <button
+            type="button"
+            onClick={() =>
+              codexRelease.handoffContext
+                ? codexRelease.returnToCodex(query)
+                : codexRelease.browseInCodex(query)
+            }
+            className="inline-flex min-h-11 sm:min-h-9 items-center gap-1.5 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-xs font-medium text-[color:var(--wf-accent-text)] transition-colors hover:border-[color:var(--wf-accent-border)] hover:bg-[color:var(--wf-accent-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+          >
+            {codexRelease.handoffContext ? "← Return to Codex" : "Browse in Codex"}
+          </button>
+        )}
         stats={(
           <>
             <WorkspaceStat label="Catalog" value={ARCANE_ENTRIES.length.toLocaleString()} />
@@ -540,20 +624,25 @@ export default function ArcanesPage() {
 
       <section
         aria-labelledby="arcanes-page-title"
-        className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] shadow-[var(--wf-shadow-panel)]"
+        className="flex min-h-0 flex-1 flex-col rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] shadow-[var(--wf-shadow-panel)]"
       >
         <CatalogControlBand
           query={query}
           onQueryChange={(value) => setQuery(value)}
+          releaseFilter={codexRelease.releaseFilter}
+          onReleaseFilterChange={codexRelease.setReleaseFilter}
+          isLoadingReleaseDataset={codexRelease.isLoadingDataset}
+          releaseDatasetError={codexRelease.datasetError}
+          onRetryReleaseDataset={codexRelease.retryLoadDataset}
           sortValue={sortKey}
           onSortChange={(value) => setSortKey(value as ModSortKey)}
           onClearDetail={() => {}}
           hasSelection={false}
-              rowCount={filteredArcanes.length}
-              activeFilterCount={activeFilterCount}
-              filtersExpanded={filtersExpanded}
-              onToggleFilters={() => setFiltersExpanded((open) => !open)}
-            />
+          rowCount={filteredArcanes.length}
+          activeFilterCount={activeFilterCount}
+          filtersExpanded={filtersExpanded}
+          onToggleFilters={() => setFiltersExpanded((open) => !open)}
+        />
 
             <CollectionRefineBand title="Arcane categories" className="shrink-0 border-b border-[color:var(--wf-border-subtle)]">
               <CollectionChipRail>
@@ -598,9 +687,23 @@ export default function ArcanesPage() {
               contentRef={contentRef}
               onScroll={recompute}
               ariaLabel="Arcanes catalog and results"
-              className="bg-[color:var(--wf-bg-canvas)]"
+              className="rounded-b-2xl bg-[color:var(--wf-bg-canvas)]"
             >
-              {filteredArcanes.length === 0 ? (
+              {codexRelease.isLoadingDataset ? (
+                <WorkspaceEmptyState
+                  title="Loading Warframe update index…"
+                  description="Matching arcanes against the selected Warframe update cycle."
+                  className="m-4"
+                />
+              ) : codexRelease.datasetError ? (
+                <WorkspaceEmptyState
+                  title="Could not load Warframe update index"
+                  description={codexRelease.datasetError}
+                  actionLabel="Retry"
+                  onAction={codexRelease.retryLoadDataset}
+                  className="m-4"
+                />
+              ) : filteredArcanes.length === 0 ? (
                 <WorkspaceEmptyState
                   title="No arcanes match the current filters"
                   description="Try clearing search text or active category and ownership filters."

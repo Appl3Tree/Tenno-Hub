@@ -40,6 +40,9 @@ import { CatalogThumb } from "../components/media/CatalogThumb";
 import ModRankInventoryEditor from "../components/ModRankInventoryEditor";
 import { getModRankInventorySnapshot } from "../domain/logic/modInventory";
 import { InfoHint } from "../ui/components/InfoHint";
+import { CodexReleasePicker } from "../components/codex/CodexReleasePicker";
+import { useSpecialistCodexReleaseFilter } from "../domain/codex/specialistReleaseSync";
+import type { CodexReleaseFilter } from "../domain/codex/releaseVersion";
 
 const EMPTY_CUSTOM_RIVENS: CustomRivenInventoryRecord[] = [];
 const RIVEN_TEMPLATE_CATALOG = (() => {
@@ -1026,6 +1029,11 @@ function CatalogControlBand({
   query,
   onQueryChange,
   queryPlaceholder,
+  releaseFilter,
+  onReleaseFilterChange,
+  isLoadingReleaseDataset,
+  releaseDatasetError,
+  onRetryReleaseDataset,
   sortValue,
   onSortChange,
   sortOptions,
@@ -1041,6 +1049,11 @@ function CatalogControlBand({
   query: string;
   onQueryChange: (value: string) => void;
   queryPlaceholder: string;
+  releaseFilter: CodexReleaseFilter;
+  onReleaseFilterChange: (next: CodexReleaseFilter) => void;
+  isLoadingReleaseDataset: boolean;
+  releaseDatasetError: string | null;
+  onRetryReleaseDataset: () => void;
   sortValue: string;
   onSortChange: (value: string) => void;
   sortOptions: Array<{ value: string; label: string }>;
@@ -1054,7 +1067,7 @@ function CatalogControlBand({
   filterPanelId: string;
 }) {
   return (
-    <WorkspaceCommandBar className="rounded-none border-0 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] shadow-none">
+    <WorkspaceCommandBar className="relative z-30 rounded-t-2xl rounded-b-none border-0 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] shadow-none">
       <div className="flex flex-wrap items-center gap-2">
         <BufferedSearchInput
           type="search"
@@ -1064,6 +1077,24 @@ function CatalogControlBand({
           onValueChange={onQueryChange}
           placeholder={queryPlaceholder}
         />
+        <CodexReleasePicker
+          value={releaseFilter}
+          onChange={onReleaseFilterChange}
+          compact
+        />
+        {isLoadingReleaseDataset ? (
+          <span role="status" className="text-xs text-[color:var(--wf-text-muted)]">
+            Loading update index…
+          </span>
+        ) : releaseDatasetError ? (
+          <button
+            type="button"
+            onClick={onRetryReleaseDataset}
+            className="min-h-11 sm:min-h-9 rounded-lg border border-[color:var(--wf-danger)]/40 bg-[color:var(--wf-danger)]/10 px-2.5 py-1 text-xs font-medium text-[color:var(--wf-danger)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+          >
+            Update index error · Retry
+          </button>
+        ) : null}
         <select
           aria-label="Sort mod catalog"
           className="min-h-10 max-w-full rounded-xl border border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] px-2.5 py-2 text-xs text-[color:var(--wf-text-strong)]"
@@ -1141,6 +1172,14 @@ function ModsPage() {
   const [modPolarityFilters, setModPolarityFilters] = useState<Partial<Record<Polarity, TagFilterState>>>({});
   const [parazonFilters, setParazonFilters] = useState<Partial<Record<ParazonFilter, TagFilterState>>>({});
   const [query, setQuery] = useState("");
+  const codexRelease = useSpecialistCodexReleaseFilter("mods", {
+    onInitialQuery: setQuery,
+  });
+  const {
+    releaseFilter: codexReleaseFilter,
+    resolvedRange: codexResolvedRange,
+    matchesPath: matchesCodexPath,
+  } = codexRelease;
   const [sortKey, setSortKey] = useState<ModSortKey>("az");
   const [ownershipFilter, setOwnershipFilter] = useState<OwnershipFilter>("all");
   const [filtersExpanded, setFiltersExpanded] = useState(false);
@@ -1166,6 +1205,7 @@ function ModsPage() {
   );
 
   const filteredCustomRivens = useMemo(() => {
+    if (codexReleaseFilter.mode !== "any") return [];
     const q = normalize(query.trim());
     let list = [...customRivens];
     if (q) {
@@ -1182,17 +1222,29 @@ function ModsPage() {
     if (ownershipFilter === "unowned") return [];
     list.sort((a, b) => a.name.localeCompare(b.name));
     return list;
-  }, [customRivens, excludedPolarities, includedPolarities, ownershipFilter, query]);
+  }, [codexReleaseFilter.mode, customRivens, excludedPolarities, includedPolarities, ownershipFilter, query]);
 
   const filteredRivenStacks = useMemo(() => {
     if (ownershipFilter === "unowned" || includedPolarities.length > 0) return [];
+    if (codexReleaseFilter.mode !== "any" && !codexResolvedRange.valid) return [];
     const q = normalize(query.trim());
     return RIVEN_TEMPLATE_CATALOG
       .map((record) => ({ ...record, quantity: counts[record.catalogId] ?? 0 }))
-      .filter((record) => record.quantity > 0 &&
-        (!q || normalize(`${record.name} ${record.path}`).includes(q)))
+      .filter((record) =>
+        record.quantity > 0 &&
+        (codexReleaseFilter.mode === "any" || matchesCodexPath(record.path)) &&
+        (!q || normalize(`${record.name} ${record.path}`).includes(q)),
+      )
       .sort((left, right) => left.name.localeCompare(right.name));
-  }, [counts, includedPolarities.length, ownershipFilter, query]);
+  }, [
+    codexReleaseFilter.mode,
+    codexResolvedRange.valid,
+    counts,
+    includedPolarities.length,
+    matchesCodexPath,
+    ownershipFilter,
+    query,
+  ]);
 
   const availableModSubtypeOptions = useMemo<Array<Exclude<ModSubtype, "all">>>(() => {
     const orderedSubtypes = MOD_GROUP_SUBTYPES[modGroup];
@@ -1219,13 +1271,21 @@ function ModsPage() {
     const q = normalize(query.trim());
     if (modGroup === "rivens") return [];
 
+    if (codexReleaseFilter.mode !== "any" && !codexResolvedRange.valid) {
+      return [];
+    }
+
     const hasNoTaxonomyFilters =
       modGroup === "all" &&
       includedModSubtypes.length === 0 &&
       excludedModSubtypes.length === 0 &&
       includedModFlags.length === 0 &&
       excludedModFlags.length === 0;
-    const isDefaultUnfilteredAll = hasNoTaxonomyFilters && !q && ownershipFilter === "all";
+    const isDefaultUnfilteredAll =
+      hasNoTaxonomyFilters &&
+      !q &&
+      ownershipFilter === "all" &&
+      codexReleaseFilter.mode === "any";
 
     if (isDefaultUnfilteredAll && sortKey === "az") {
       return getDefaultSortedMods();
@@ -1282,6 +1342,10 @@ function ModsPage() {
     }
 
     if (!isDefaultUnfilteredAll) {
+      if (codexReleaseFilter.mode !== "any") {
+        list = list.filter((entry) => matchesCodexPath(entry.path));
+      }
+
       if (q) {
         list = list.filter((entry) => getModSearchBlob(entry).includes(q));
       }
@@ -1368,6 +1432,9 @@ function ModsPage() {
     ownershipFilter,
     query,
     sortKey,
+    matchesCodexPath,
+    codexReleaseFilter.mode,
+    codexResolvedRange.valid,
   ]);
 
   const {
@@ -1391,11 +1458,12 @@ function ModsPage() {
     countTriStateFilters(modSpecialFlagFilters) +
     countTriStateFilters(modPolarityFilters) +
     countTriStateFilters(parazonFilters) +
-    (ownershipFilter !== "all" ? 1 : 0);
+    (ownershipFilter !== "all" ? 1 : 0) +
+    (codexRelease.releaseFilter.mode !== "any" ? 1 : 0);
   const mobileFilterKey = useMemo(
     () =>
-      `${modGroup}|${query}|${sortKey}|${ownershipFilter}|${JSON.stringify(modSubtypeFilters)}|${JSON.stringify(modSpecialFlagFilters)}|${JSON.stringify(modPolarityFilters)}|${JSON.stringify(parazonFilters)}`,
-    [modGroup, modPolarityFilters, modSpecialFlagFilters, modSubtypeFilters, ownershipFilter, parazonFilters, query, sortKey],
+      `${modGroup}|${query}|${sortKey}|${ownershipFilter}|${JSON.stringify(codexRelease.releaseFilter)}|${JSON.stringify(modSubtypeFilters)}|${JSON.stringify(modSpecialFlagFilters)}|${JSON.stringify(modPolarityFilters)}|${JSON.stringify(parazonFilters)}`,
+    [codexRelease.releaseFilter, modGroup, modPolarityFilters, modSpecialFlagFilters, modSubtypeFilters, ownershipFilter, parazonFilters, query, sortKey],
   );
   const [mobilePagination, setMobilePagination] = useState<{ key: string; count: number }>({ key: "", count: 20 });
   const mobileVisibleCount = mobilePagination.key === mobileFilterKey ? mobilePagination.count : 20;
@@ -1415,6 +1483,7 @@ function ModsPage() {
     setModPolarityFilters({});
     setParazonFilters({});
     setOwnershipFilter("all");
+    codexRelease.setReleaseFilter({ mode: "any" });
   };
 
   const selectModGroup = (group: ModGroup) => {
@@ -1434,6 +1503,7 @@ function ModsPage() {
     modPolarityFilters,
     parazonFilters,
     ownershipFilter,
+    codexRelease.releaseFilter,
     query,
     sortKey,
     resetScroll,
@@ -1468,6 +1538,13 @@ function ModsPage() {
   for (const [key, state] of Object.entries(parazonFilters) as Array<[ParazonFilter, TagFilterState]>) {
     const label = key === "requiem" ? "Requiem" : "Antivirus";
     activeFilters.push({ id: `parazon-${key}`, label: `Parazon: ${label} ${state === "include" ? "included" : "excluded"}`, onRemove: () => removeTag(setParazonFilters, key) });
+  }
+  if (codexRelease.releaseFilter.mode !== "any") {
+    activeFilters.push({
+      id: "codex-release",
+      label: `Added in: ${codexRelease.resolvedRange.chipLabel}`,
+      onRemove: () => codexRelease.setReleaseFilter({ mode: "any" }),
+    });
   }
   if (ownershipFilter !== "all") {
     activeFilters.push({ id: "ownership", label: ownershipFilter === "owned" ? "Owned" : "Unowned", onRemove: () => setOwnershipFilter("all") });
@@ -1505,6 +1582,19 @@ function ModsPage() {
         titleId="mods-page-title"
         description="Track owned mod ranks, Endo fusion costs, custom Rivens, and verified drop or vendor routes."
         className="shrink-0"
+        actions={(
+          <button
+            type="button"
+            onClick={() =>
+              codexRelease.handoffContext
+                ? codexRelease.returnToCodex(query)
+                : codexRelease.browseInCodex(query)
+            }
+            className="inline-flex min-h-11 sm:min-h-9 items-center gap-1.5 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-xs font-medium text-[color:var(--wf-accent-text)] transition-colors hover:border-[color:var(--wf-accent-border)] hover:bg-[color:var(--wf-accent-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+          >
+            {codexRelease.handoffContext ? "← Return to Codex" : "Browse in Codex"}
+          </button>
+        )}
         stats={(
           <>
             <WorkspaceStat label="Catalog" value={MOD_ENTRIES.length.toLocaleString()} />
@@ -1516,37 +1606,42 @@ function ModsPage() {
 
       <section
         aria-labelledby="mods-page-title"
-        className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] shadow-[var(--wf-shadow-panel)]"
+        className="flex min-h-0 flex-1 flex-col rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] shadow-[var(--wf-shadow-panel)]"
       >
         <CatalogControlBand
           query={query}
           onQueryChange={(value) => setQuery(value)}
           queryPlaceholder="Search mods, sets, or weapon families..."
+          releaseFilter={codexRelease.releaseFilter}
+          onReleaseFilterChange={codexRelease.setReleaseFilter}
+          isLoadingReleaseDataset={codexRelease.isLoadingDataset}
+          releaseDatasetError={codexRelease.datasetError}
+          onRetryReleaseDataset={codexRelease.retryLoadDataset}
           sortValue={sortKey}
           onSortChange={(value) => setSortKey(value as ModSortKey)}
           sortOptions={MOD_SORT_OPTIONS}
           onClearDetail={() => {}}
           hasSelection={false}
-              rowCount={shownRowCount}
-              activeFilterCount={activeFilterCount}
-              filtersExpanded={filtersExpanded}
-              onToggleFilters={() => setFiltersExpanded((open) => !open)}
-              filterPanelId="mods-advanced-filters"
-              extraAction={
-                modGroup === "rivens" ? (
-                  <WorkspaceAction
-                    variant="gold"
-                    onClick={() => {
-                      setEditingRiven(null);
-                      setRivenModalOpen(true);
-                    }}
-                    className="min-h-10 px-3 py-1.5 text-xs"
-                  >
-                    Add Riven
-                  </WorkspaceAction>
-                ) : undefined
-              }
-            />
+          rowCount={shownRowCount}
+          activeFilterCount={activeFilterCount}
+          filtersExpanded={filtersExpanded}
+          onToggleFilters={() => setFiltersExpanded((open) => !open)}
+          filterPanelId="mods-advanced-filters"
+          extraAction={
+            modGroup === "rivens" ? (
+              <WorkspaceAction
+                variant="gold"
+                onClick={() => {
+                  setEditingRiven(null);
+                  setRivenModalOpen(true);
+                }}
+                className="min-h-10 px-3 py-1.5 text-xs"
+              >
+                Add Riven
+              </WorkspaceAction>
+            ) : undefined
+          }
+        />
             <CollectionModeBand className="shrink-0 overflow-x-auto" segmentedClassName="!w-max !min-w-full !flex-nowrap">
               <div className="contents">
                 {MOD_GROUPS.map((group) => (
@@ -1707,7 +1802,7 @@ function ModsPage() {
               contentRef={contentRef}
               onScroll={recompute}
               ariaLabel="Mods catalog and results"
-              className="bg-[color:var(--wf-bg-canvas)]"
+              className="rounded-b-2xl bg-[color:var(--wf-bg-canvas)]"
             >
               {modGroup === "rivens" ? (
                 filteredCustomRivens.length === 0 && filteredRivenStacks.length === 0 ? (
@@ -1790,6 +1885,20 @@ function ModsPage() {
                     ) : null}
                   </div>
                 )
+              ) : codexRelease.isLoadingDataset ? (
+                <WorkspaceEmptyState
+                  title="Loading Warframe update index…"
+                  description="Matching mods against the selected Warframe update cycle."
+                  className="m-4"
+                />
+              ) : codexRelease.datasetError ? (
+                <WorkspaceEmptyState
+                  title="Could not load Warframe update index"
+                  description={codexRelease.datasetError}
+                  actionLabel="Retry"
+                  onAction={codexRelease.retryLoadDataset}
+                  className="m-4"
+                />
               ) : filteredMods.length === 0 ? (
                 <WorkspaceEmptyState
                   title="No mods match the current filters"
