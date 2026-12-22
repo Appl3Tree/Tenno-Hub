@@ -172,7 +172,7 @@
     {
       "source": "wfcd",
       "dataset": "external/warframe-items/raw/All.json",
-      "sha256": "c5ddb7c95bd6f5d29d47f68b010a3712350a5cf435a0e628790ca324120a863d",
+      "sha256": "afabf8200cb77ddb8d356cbe61bf84401f3230d1cf8a26dd35d74e0bef63d855",
       "observedDate": "2026-12-13",
       "sourceUrl": "https://github.com/WFCD/warframe-items",
       "licenseDisposition": "permitted"

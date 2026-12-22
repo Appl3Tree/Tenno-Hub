@@ -3,7 +3,7 @@
   "methodology": "Displayable catalog IDs; direct means a normalized noncrafting route, including paid and unknown availability routes. Exalted weapons are inherent to their Warframe. Craftable only is indirect. Legacy hints are unverified and are not equivalent to direct routes. Categories may overlap; source counts are distinct items per kind.",
   "totals": {
     "displayable": 6866,
-    "legacyItemsWithHints": 4992,
+    "legacyItemsWithHints": 4970,
     "direct": 4452,
     "craftableOnly": 954,
     "internal": 951,
@@ -26812,7 +26812,7 @@
       "craftable": false,
       "usedInRecipe": true,
       "legacyHints": [
-        "data:lich/tenet"
+        "data:blueprint/unclassified"
       ]
     },
     {
@@ -26827,7 +26827,7 @@
       "craftable": false,
       "usedInRecipe": true,
       "legacyHints": [
-        "data:lich/tenet"
+        "data:blueprint/unclassified"
       ]
     },
     {
@@ -26842,7 +26842,7 @@
       "craftable": false,
       "usedInRecipe": true,
       "legacyHints": [
-        "data:lich/tenet"
+        "data:blueprint/unclassified"
       ]
     },
     {
@@ -27186,7 +27186,7 @@
       "craftable": false,
       "usedInRecipe": true,
       "legacyHints": [
-        "data:lich/tenet"
+        "data:blueprint/unclassified"
       ]
     },
     {
@@ -27201,7 +27201,7 @@
       "craftable": false,
       "usedInRecipe": true,
       "legacyHints": [
-        "data:lich/tenet"
+        "data:blueprint/unclassified"
       ]
     },
     {
@@ -27216,7 +27216,7 @@
       "craftable": false,
       "usedInRecipe": true,
       "legacyHints": [
-        "data:lich/tenet"
+        "data:blueprint/unclassified"
       ]
     },
     {
@@ -27231,7 +27231,7 @@
       "craftable": false,
       "usedInRecipe": true,
       "legacyHints": [
-        "data:lich/tenet"
+        "data:blueprint/unclassified"
       ]
     },
     {
@@ -27246,7 +27246,7 @@
       "craftable": false,
       "usedInRecipe": true,
       "legacyHints": [
-        "data:lich/tenet"
+        "data:blueprint/unclassified"
       ]
     },
     {
@@ -27261,7 +27261,7 @@
       "craftable": false,
       "usedInRecipe": true,
       "legacyHints": [
-        "data:lich/tenet"
+        "data:blueprint/unclassified"
       ]
     },
     {
@@ -27276,7 +27276,7 @@
       "craftable": false,
       "usedInRecipe": true,
       "legacyHints": [
-        "data:lich/tenet"
+        "data:blueprint/unclassified"
       ]
     },
     {
@@ -27291,7 +27291,7 @@
       "craftable": false,
       "usedInRecipe": true,
       "legacyHints": [
-        "data:lich/tenet"
+        "data:blueprint/unclassified"
       ]
     },
     {
@@ -27306,7 +27306,7 @@
       "craftable": false,
       "usedInRecipe": true,
       "legacyHints": [
-        "data:lich/tenet"
+        "data:blueprint/unclassified"
       ]
     },
     {
@@ -27321,7 +27321,7 @@
       "craftable": false,
       "usedInRecipe": true,
       "legacyHints": [
-        "data:lich/tenet"
+        "data:blueprint/unclassified"
       ]
     },
     {
@@ -27336,7 +27336,7 @@
       "craftable": false,
       "usedInRecipe": true,
       "legacyHints": [
-        "data:lich/tenet"
+        "data:blueprint/unclassified"
       ]
     },
     {
@@ -27351,7 +27351,7 @@
       "craftable": false,
       "usedInRecipe": true,
       "legacyHints": [
-        "data:lich/tenet"
+        "data:blueprint/unclassified"
       ]
     },
     {
@@ -27366,7 +27366,7 @@
       "craftable": false,
       "usedInRecipe": true,
       "legacyHints": [
-        "data:lich/tenet"
+        "data:blueprint/unclassified"
       ]
     },
     {
