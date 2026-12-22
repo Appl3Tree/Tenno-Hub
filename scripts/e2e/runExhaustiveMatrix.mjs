@@ -36,6 +36,7 @@ const FULL_ROUTE_MATRIX = [
   { slug: "challenges", hash: "#/challenges", routeKey: "challenges", heading: /^Challenges$/i },
   { slug: "account-profile", hash: "#/account-profile", routeKey: "account_profile", heading: /Account profile/i },
   { slug: "handbook", hash: "#/handbook", routeKey: "handbook", heading: /Quick Start|Tenno's Handbook|Myths|Tips & Tricks|Progression/i },
+  { slug: "codex", hash: "#/codex", routeKey: "codex", heading: /^Codex$/i },
   { slug: "inventory", hash: "#/inventory", routeKey: "inventory", heading: /^Inventory$/i },
   { slug: "mods", hash: "#/mods", routeKey: "mods", heading: /^Mods$/i },
   { slug: "arcanes", hash: "#/arcanes", routeKey: "arcanes", heading: /^Arcanes$/i },
@@ -73,6 +74,7 @@ const KEY_SCREENSHOT_SLUGS = new Set([
   "syndicates",
   "account-profile",
   "handbook",
+  "codex",
   "inventory",
   "star-chart",
   "farming",
@@ -807,6 +809,14 @@ function buildExpectedCases(opts) {
           viewport: vp,
           theme,
         });
+
+        cases.push({
+          id: `codex:codex:${vp.id}:${browser}:${theme}:u42_u43_dossier_specialist_and_bulk_goals`,
+          kind: "unified_codex_acceptance",
+          browser,
+          viewport: vp,
+          theme,
+        });
       }
     }
 
@@ -1112,7 +1122,7 @@ async function runMobileTouchTabsCase(browserInstance, baseUrl, localOrigins, ne
     await bottomNav.waitFor({ state: "visible", timeout: 10_000 });
 
     const tabs = [
-      { label: "Arsenal", routeDef: FULL_ROUTE_MATRIX.find((r) => r.slug === "inventory") },
+      { label: "Codex", routeDef: FULL_ROUTE_MATRIX.find((r) => r.slug === "codex") },
       { label: "Farm", routeDef: FULL_ROUTE_MATRIX.find((r) => r.slug === "farming") },
       { label: "Star Chart", routeDef: FULL_ROUTE_MATRIX.find((r) => r.slug === "star-chart") },
       { label: "Today", routeDef: FULL_ROUTE_MATRIX.find((r) => r.slug === "dashboard") },
@@ -1952,7 +1962,7 @@ async function runStatisticalPerfBenchmark(browserInstance, baseUrl, localOrigin
   const warmLongTaskBudgetMs = isMobileProfile ? 200 : 120;
   const searchP95BudgetMs = isMobileProfile ? 300 : 200;
 
-  const coldRoutes = ["inventory", "mods", "arcanes", "star-chart", "farming", "build-planner"];
+  const coldRoutes = ["codex", "inventory", "mods", "arcanes", "star-chart", "farming", "build-planner"];
   const coldResults = {};
 
   for (const slug of coldRoutes) {
@@ -2043,7 +2053,7 @@ async function runStatisticalPerfBenchmark(browserInstance, baseUrl, localOrigin
     });
 
     const warmWorkloads = {};
-    for (const slug of ["inventory", "mods", "arcanes"]) {
+    for (const slug of ["codex", "inventory", "mods", "arcanes"]) {
       const routeDef = FULL_ROUTE_MATRIX.find((r) => r.slug === slug);
       await page.evaluate((h) => { window.location.hash = h; }, routeDef.hash);
       await page.waitForSelector(`main[data-active-route="${routeDef.routeKey}"] h1, main[data-active-route="${routeDef.routeKey}"] h2`);
@@ -2154,14 +2164,470 @@ async function runStatisticalPerfBenchmark(browserInstance, baseUrl, localOrigin
       );
     }
 
+    await page.evaluate(() => { window.location.hash = "#/codex"; });
+    await page.waitForSelector('input[aria-label="Search all Codex collectibles"]', { timeout: DEFAULT_TIMEOUT_MS });
+    await page.waitForFunction(
+      () => /(?:1[89]|20),\d{3}\s+collectibles/i.test(document.querySelector("main")?.innerText ?? ""),
+      undefined,
+      { timeout: DEFAULT_TIMEOUT_MS },
+    );
+    const codexQueries = ["Voruna Prime", "Follie", "Atramentum", "Styanax Prime", "Serration", "Lavos"];
+    const codexSearchSamples = [];
+
+    for (let i = 0; i < runCount; i += 1) {
+      const q = codexQueries[i % codexQueries.length];
+      const elapsed = await page.evaluate(async (queryText) => {
+        const input = document.querySelector('input[aria-label="Search all Codex collectibles"]');
+        if (!(input instanceof HTMLInputElement)) throw new Error("Missing Codex search input");
+        const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
+        const t0 = performance.now();
+        setter?.call(input, queryText);
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        await new Promise((resolve, reject) => {
+          const deadline = performance.now() + 5_000;
+          const check = () => {
+            const text = document.querySelector("main")?.innerText ?? "";
+            if (text.toLowerCase().includes(queryText.toLowerCase())) {
+              resolve();
+              return;
+            }
+            if (performance.now() > deadline) {
+              reject(new Error(`Codex search timeout for "${queryText}"`));
+              return;
+            }
+            requestAnimationFrame(check);
+          };
+          check();
+        });
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+        return Math.round(performance.now() - t0);
+      }, q);
+      codexSearchSamples.push(elapsed);
+    }
+
+    const codexSearchStats = summarizeSamples(codexSearchSamples);
+    if (codexSearchStats.p95 > searchP95BudgetMs) {
+      throw new Error(
+        `Codex local search p95=${codexSearchStats.p95}ms exceeded ${searchP95BudgetMs}ms (${isMobileProfile ? "mobile" : "desktop"})`,
+      );
+    }
+
     return {
       profile: isMobileProfile ? "constrained-mobile-390x844" : "desktop-1440x900",
       coldSwitchMs: coldResults,
       warmSwitch30Runs: warmWorkloads,
       inventoryLocalSearch30Runs: searchStats,
+      codexLocalSearch30Runs: codexSearchStats,
     };
   } finally {
     await warmCtx.close();
+  }
+}
+
+async function runUnifiedCodexAcceptanceCase(
+  browserInstance,
+  baseUrl,
+  localOrigins,
+  networkStats,
+  spec,
+  screenshotsDir,
+  screenshots,
+) {
+  const ctx = await browserInstance.newContext({
+    viewport: { width: spec.viewport.width, height: spec.viewport.height },
+    ...(spec.viewport.mobile ? { hasTouch: true, isMobile: true } : {}),
+  });
+  const hygiene = createRuntimeHygieneBucket();
+  let dashboardCodexRequests = 0;
+  await installDeterministicNetwork(ctx, localOrigins, networkStats);
+
+  try {
+    const page = await ctx.newPage();
+    page.setDefaultTimeout(DEFAULT_TIMEOUT_MS);
+    attachPageHygieneListeners(page, localOrigins, hygiene);
+    page.on("request", (req) => {
+      if (
+        req.url().includes("codex-index.v1.auto.json.gz") &&
+        page.url().includes("#/dashboard")
+      ) {
+        dashboardCodexRequests += 1;
+      }
+    });
+
+    // 1. Open app on Dashboard -> navigate to Codex via Desktop button or Mobile bottom tab
+    await page.goto(`${baseUrl}#/dashboard`, { waitUntil: "domcontentloaded" });
+    await page.evaluate(
+      (t) => document.documentElement.classList.toggle("theme-light", t === "light"),
+      spec.theme,
+    );
+    await auditRouteHealthAndWcag(page, FULL_ROUTE_MATRIX[0]);
+    if (dashboardCodexRequests !== 0) {
+      throw new Error(`Dashboard eagerly fetched codex-index (${dashboardCodexRequests} requests)`);
+    }
+
+    if (spec.viewport.mobile) {
+      const bottomNav = page.locator('nav[aria-label="Mobile navigation"]');
+      const codexTab = bottomNav.getByRole("button", { name: /^Codex$/i });
+      await codexTab.tap();
+      // Ensure Star Chart and Codex are never highlighted simultaneously
+      const activeTabs = await bottomNav.locator('button[aria-current="page"]').count();
+      if (activeTabs !== 1) {
+        throw new Error(`Expected exactly 1 active mobile bottom tab on Codex, got ${activeTabs}`);
+      }
+    } else {
+      // Transfer via Global Quick Search Palette "See all results in Codex" first, then clear
+      const paletteInput = page.locator('input[aria-label="Catalog search"]');
+      await paletteInput.click();
+      await paletteInput.fill("Prime");
+      const seeAll = page.locator("#wf-catalog-see-all-codex");
+      await seeAll.waitFor({ state: "visible", timeout: 10_000 });
+      await seeAll.click();
+      await page.waitForFunction(
+        () => window.location.hash.startsWith("#/codex") && window.location.hash.includes("Prime"),
+        undefined,
+        { timeout: 10_000 },
+      );
+      await page.locator('button[aria-label="Clear search query"]').click();
+    }
+
+    await auditRouteHealthAndWcag(page, FULL_ROUTE_MATRIX.find((r) => r.slug === "codex"));
+    await page.waitForFunction(
+      () => /(?:1[89]|20),\d{3}\s+collectibles/i.test(document.querySelector("main")?.innerText ?? ""),
+      undefined,
+      { timeout: DEFAULT_TIMEOUT_MS },
+    );
+
+    const vpLabel = spec.viewport.mobile ? "mobile" : "desktop";
+    if (spec.browser === "chromium") {
+      await saveDeterministicScreenshot(
+        page,
+        screenshotsDir,
+        `codex-default-browse-${vpLabel}-${spec.theme}.png`,
+        screenshots,
+      );
+    }
+
+    // 2. Select Update 42 with blank search -> verify Follie, Atramentum, Voruna Prime; zero 43.x or patched older items
+    const pickerBtn = page.locator("button", { hasText: /Added in:/i }).first();
+    if (spec.viewport.mobile) await pickerBtn.tap();
+    else await pickerBtn.click();
+
+    const relDialog = page.locator('[role="dialog"][aria-label="Filter by Warframe update or patch"]');
+    await relDialog.waitFor({ state: "visible", timeout: 5_000 });
+    const relInput = relDialog.locator('input[aria-label="Search Warframe updates and patches"]');
+    await relInput.fill("42");
+    const u42Option = relDialog.getByRole("option", { name: /Update 42/i }).first();
+    if (spec.viewport.mobile) await u42Option.tap();
+    else await u42Option.click();
+
+    await page.waitForFunction(
+      () => window.location.hash.includes("update=42") && /Update 42 · all 42\.x/i.test(document.querySelector("main")?.innerText ?? ""),
+      undefined,
+      { timeout: 10_000 },
+    );
+
+    if (spec.browser === "chromium") {
+      await saveDeterministicScreenshot(
+        page,
+        screenshotsDir,
+        `codex-update-42-${vpLabel}-${spec.theme}.png`,
+        screenshots,
+      );
+    }
+
+    // 3. Choose multiple categories (Warframes + Resources), verify Atramentum + Follie + Voruna Prime, then type Prime -> inspect Voruna Prime -> return
+    const catGroup = page.locator('[role="group"][aria-label="Filter current Codex results by collectible category"]');
+    const wfCatBtn = catGroup.getByRole("button", { name: /^Warframes:/i });
+    const resCatBtn = catGroup.getByRole("button", { name: /^Resources & Fish:/i });
+    if (spec.viewport.mobile) {
+      await wfCatBtn.scrollIntoViewIfNeeded();
+      await wfCatBtn.tap();
+      await resCatBtn.scrollIntoViewIfNeeded();
+      await resCatBtn.tap();
+    } else {
+      await wfCatBtn.click();
+      await resCatBtn.click();
+    }
+    await page.waitForFunction(
+      () => {
+        const t = document.querySelector("main")?.innerText ?? "";
+        return /4\s+collectibles/i.test(t) && /Voruna Prime/i.test(t) && !/Styanax Prime/i.test(t) && !/Arcane Battery/i.test(t);
+      },
+      undefined,
+      { timeout: 10_000 },
+    );
+    // Scroll down on 1-col mobile so items 3 & 4 (Follie & Atramentum) mount in virtualizer, then scroll back up
+    if (spec.viewport.mobile) {
+      await page.evaluate(() => {
+        const main = document.querySelector("main");
+        const sp = document.querySelector("[data-collection-scrollport]");
+        if (sp && sp.scrollHeight > sp.clientHeight) sp.scrollTop = 640;
+        if (main && main.scrollHeight > main.clientHeight) main.scrollTop = 640;
+      });
+    }
+    await page.waitForFunction(
+      () => {
+        const t = document.querySelector("main")?.innerText ?? "";
+        return /Follie/i.test(t) && /Atramentum/i.test(t);
+      },
+      undefined,
+      { timeout: 10_000 },
+    );
+    if (spec.viewport.mobile) {
+      await page.evaluate(() => {
+        const main = document.querySelector("main");
+        const sp = document.querySelector("[data-collection-scrollport]");
+        if (sp) sp.scrollTop = 0;
+        if (main) main.scrollTop = 0;
+      });
+    }
+
+    const codexSearch = page.locator('input[aria-label="Search all Codex collectibles"]');
+    await codexSearch.fill("Prime");
+    await page.waitForFunction(
+      () => {
+        const t = document.querySelector("main")?.innerText ?? "";
+        return /Voruna Prime/i.test(t) && !/Follie/i.test(t);
+      },
+      undefined,
+      { timeout: 10_000 },
+    );
+
+    const vorunaInspect = page.locator('[data-codex-cid="items:/Lotus/Powersuits/Werewolf/VorunaPrime"]').first();
+    await vorunaInspect.scrollIntoViewIfNeeded();
+    if (spec.viewport.mobile) await vorunaInspect.tap();
+    else await vorunaInspect.click();
+
+    const dossier = page.locator('[role="dialog"][aria-labelledby="search-detail-title"]');
+    await dossier.waitFor({ state: "visible", timeout: 10_000 });
+    await page.waitForFunction(
+      () => {
+        const d = document.querySelector('[role="dialog"][aria-labelledby="search-detail-title"]')?.innerText ?? "";
+        return /Release & Update History/i.test(d) && /42\.0\.6/i.test(d) && /Browse Update 42 in Codex/i.test(d);
+      },
+      undefined,
+      { timeout: 10_000 },
+    );
+
+    if (spec.browser === "chromium" && !spec.viewport.mobile && spec.theme === "dark") {
+      await saveDeterministicScreenshot(
+        page,
+        screenshotsDir,
+        "codex-dossier-voruna-prime-dark.png",
+        screenshots,
+      );
+    }
+
+    const closeDossier = page.getByRole("button", { name: /Close catalog inspector/i });
+    if (spec.viewport.mobile) await closeDossier.tap();
+    else await closeDossier.click();
+    await dossier.waitFor({ state: "detached", timeout: 5_000 });
+
+    // Verify exact filters survive Dossier round-trip, then remove only the query
+    await page.waitForFunction(
+      () => {
+        const decoded = decodeURIComponent(window.location.hash);
+        return decoded.includes("update=42") && decoded.includes("cat=warframes,resources");
+      },
+      undefined,
+      { timeout: 5_000 },
+    );
+    const clearQueryBtn = page.locator('button[aria-label="Clear search query"]');
+    if (spec.viewport.mobile) await clearQueryBtn.tap();
+    else await clearQueryBtn.click();
+    await page.waitForFunction(
+      () => !window.location.hash.includes("q=") && window.location.hash.includes("update=42") && /Follie/i.test(document.querySelector("main")?.innerText ?? ""),
+      undefined,
+      { timeout: 5_000 },
+    );
+
+    // Switch to exact hotfix 42.0.6 and return to full Update 42 cycle
+    await page.evaluate(() => {
+      window.location.hash = "#/codex?op=exact&patch=u42.0.6&cat=warframes,mods";
+    });
+    await page.waitForFunction(
+      () => {
+        const t = document.querySelector("main")?.innerText ?? "";
+        return /3\s+collectibles/i.test(t) && /Voruna Prime/i.test(t) && !/Follie/i.test(t);
+      },
+      undefined,
+      { timeout: 10_000 },
+    );
+
+    if (spec.browser === "chromium" && !spec.viewport.mobile && spec.theme === "dark") {
+      await pickerBtn.click();
+      await relDialog.waitFor({ state: "visible", timeout: 5_000 });
+      await saveDeterministicScreenshot(
+        page,
+        screenshotsDir,
+        "codex-hotfix-picker-desktop-dark.png",
+        screenshots,
+      );
+      await relDialog.getByRole("button", { name: /Full Update 42 cycle/i }).click();
+      await relDialog.getByRole("button", { name: /^Done$/i }).click();
+      await page.evaluate(() => {
+        window.location.hash = "#/codex?update=42&cat=warframes";
+      });
+    } else {
+      await page.evaluate(() => {
+        window.location.hash = "#/codex?update=42&cat=warframes";
+      });
+    }
+    await page.waitForFunction(
+      () => /Follie/i.test(document.querySelector("main")?.innerText ?? "") && /Voruna Prime/i.test(document.querySelector("main")?.innerText ?? ""),
+      undefined,
+      { timeout: 10_000 },
+    );
+
+    // 4. Verify Update 43 family includes both 43.0 (Styanax Prime, Arcane Sculptor) and 43.5 (Prototype Shock Coils), then isolate 43.5
+    await page.evaluate(() => {
+      window.location.hash = "#/codex?update=43&cat=warframes,mods";
+    });
+    await page.waitForFunction(
+      () => /Prototype Shock Coils/i.test(document.querySelector("main")?.innerText ?? ""),
+      undefined,
+      { timeout: 10_000 },
+    );
+    if (spec.viewport.mobile) {
+      await page.evaluate(() => {
+        const main = document.querySelector("main");
+        const sp = document.querySelector("[data-collection-scrollport]");
+        if (sp && sp.scrollHeight > sp.clientHeight) sp.scrollTop = sp.scrollHeight;
+        if (main && main.scrollHeight > main.clientHeight) main.scrollTop = main.scrollHeight;
+      });
+    }
+    await page.waitForFunction(
+      () => /Styanax Prime/i.test(document.querySelector("main")?.innerText ?? ""),
+      undefined,
+      { timeout: 10_000 },
+    );
+    if (spec.viewport.mobile) {
+      await page.evaluate(() => {
+        const main = document.querySelector("main");
+        const sp = document.querySelector("[data-collection-scrollport]");
+        if (sp) sp.scrollTop = 0;
+        if (main) main.scrollTop = 0;
+      });
+    }
+    await page.evaluate(() => {
+      window.location.hash = "#/codex?op=exact&patch=u43.5&cat=warframes,arcanes,mods";
+    });
+    await page.waitForFunction(
+      () => {
+        const t = document.querySelector("main")?.innerText ?? "";
+        return /Prototype Shock Coils/i.test(t) && !/Styanax Prime/i.test(t);
+      },
+      undefined,
+      { timeout: 10_000 },
+    );
+
+    // 5. Real UI ownership action (Unknown -> Confirmed Missing on Voruna Prime, Unknown -> Owned on Follie) -> Bulk Goals Preview -> Cancel (0 writes) -> Confirm -> Undo
+    await page.evaluate(() => {
+      window.location.hash = "#/codex?update=42&cat=warframes";
+    });
+    const vorunaRowInspect = page.locator('[data-codex-cid="items:/Lotus/Powersuits/Werewolf/VorunaPrime"]').first();
+    await vorunaRowInspect.waitFor({ state: "visible", timeout: 10_000 });
+    await vorunaRowInspect.scrollIntoViewIfNeeded();
+    if (spec.viewport.mobile) await vorunaRowInspect.tap();
+    else await vorunaRowInspect.click();
+    await dossier.waitFor({ state: "visible", timeout: 10_000 });
+
+    const incOwnedBtn = dossier.getByRole("button", { name: /Increase owned count/i });
+    const decOwnedBtn = dossier.getByRole("button", { name: /Decrease owned count/i });
+    await incOwnedBtn.scrollIntoViewIfNeeded();
+    if (spec.viewport.mobile) {
+      await incOwnedBtn.tap();
+      await page.waitForFunction(
+        () => !document.querySelector('[role="dialog"][aria-labelledby="search-detail-title"] button[aria-label="Decrease owned count"]')?.hasAttribute("disabled"),
+        undefined,
+        { timeout: 5_000 },
+      );
+      await decOwnedBtn.tap();
+      await closeDossier.scrollIntoViewIfNeeded();
+      await closeDossier.tap();
+    } else {
+      await incOwnedBtn.click();
+      await decOwnedBtn.click();
+      await closeDossier.click();
+    }
+    await dossier.waitFor({ state: "detached", timeout: 5_000 });
+
+    const follieInspect = page.locator('[data-codex-cid="items:/Lotus/Powersuits/Inkblot/Inkblot"]').first();
+    await follieInspect.waitFor({ state: "visible", timeout: 10_000 });
+    await follieInspect.scrollIntoViewIfNeeded();
+    if (spec.viewport.mobile) await follieInspect.tap();
+    else await follieInspect.click();
+    await dossier.waitFor({ state: "visible", timeout: 10_000 });
+
+    await incOwnedBtn.scrollIntoViewIfNeeded();
+    if (spec.viewport.mobile) {
+      await incOwnedBtn.tap();
+      await closeDossier.scrollIntoViewIfNeeded();
+      await closeDossier.tap();
+    } else {
+      await incOwnedBtn.click();
+      await closeDossier.click();
+    }
+    await dossier.waitFor({ state: "detached", timeout: 5_000 });
+
+    await page.waitForFunction(
+      () => /1 Owned/i.test(document.querySelector("main")?.innerText ?? "") && /1 Confirmed Missing/i.test(document.querySelector("main")?.innerText ?? ""),
+      undefined,
+      { timeout: 10_000 },
+    );
+
+    const previewAllBtn = page.getByRole("button", { name: /Preview Goals for All Matching Missing/i });
+    if (spec.viewport.mobile) await previewAllBtn.tap();
+    else await previewAllBtn.click();
+
+    const bulkDialog = page.getByRole("dialog", { name: /Review Bulk Goals Addition/i });
+    await bulkDialog.waitFor({ state: "visible", timeout: 10_000 });
+
+    if (spec.browser === "chromium" && !spec.viewport.mobile && spec.theme === "dark") {
+      await saveDeterministicScreenshot(
+        page,
+        screenshotsDir,
+        "codex-bulk-goals-modal-dark.png",
+        screenshots,
+      );
+    }
+
+    const cancelBulkBtn = bulkDialog.getByRole("button", { name: /^Cancel$/i });
+    if (spec.viewport.mobile) await cancelBulkBtn.tap();
+    else await cancelBulkBtn.click();
+    await bulkDialog.waitFor({ state: "detached", timeout: 5_000 });
+
+    if (spec.viewport.mobile) await previewAllBtn.tap();
+    else await previewAllBtn.click();
+    await bulkDialog.waitFor({ state: "visible", timeout: 10_000 });
+    const addGoalBtn = bulkDialog.getByRole("button", { name: /^Add 1 Goal$/i });
+    if (spec.viewport.mobile) await addGoalBtn.tap();
+    else await addGoalBtn.click();
+    await bulkDialog.waitFor({ state: "detached", timeout: 5_000 });
+
+    const undoBulkBtn = page.getByRole("button", { name: /^Undo$/i });
+    await undoBulkBtn.waitFor({ state: "visible", timeout: 5_000 });
+    if (spec.viewport.mobile) await undoBulkBtn.tap();
+    else await undoBulkBtn.click();
+    await page.waitForFunction(
+      () => /Restored your previous Goals snapshot|Preview Goals for All Matching Missing \(1\)/i.test(document.querySelector("main")?.innerText ?? ""),
+      undefined,
+      { timeout: 5_000 },
+    );
+
+    assertNoNewHygieneErrors(
+      hygiene,
+      { consoleErrors: 0, pageErrors: 0, localHttpErrors: 0, externalNetworkEscapes: 0 },
+      spec.id,
+    );
+    return {
+      u42Verified: true,
+      u43And435Verified: true,
+      dossierProvenanceVerified: true,
+      bulkGoalsCancelConfirmUndoVerified: true,
+    };
+  } finally {
+    await ctx.close();
   }
 }
 
@@ -2914,6 +3380,17 @@ async function run() {
             );
             performanceBenchmarks.mobile = detail;
             break;
+          case "unified_codex_acceptance":
+            detail = await runUnifiedCodexAcceptanceCase(
+              browser,
+              previewBaseUrl,
+              localOrigins,
+              networkStats,
+              c,
+              opts.screenshotsDir,
+              screenshots,
+            );
+            break;
           case "veteran_additions":
             detail = await runVeteranAdditionsCase(
               browser,
@@ -2945,7 +3422,12 @@ async function run() {
         failedMap.delete(c.id);
       } catch (err) {
         timingsMs[c.id] = Math.round(performance.now() - t0);
-        failedMap.set(c.id, err instanceof Error ? err.message : String(err));
+        failedMap.set(
+          c.id,
+          err instanceof Error
+            ? (err.stack ? err.stack.split("\n").slice(0, 4).join(" | ") : err.message)
+            : String(err),
+        );
       } finally {
         persistShardProgress();
       }

@@ -21,6 +21,7 @@ export type PageKey =
     | "imports"
     | "settings"
     | "diagnostics"
+    | "codex"
     | "inventory"
     | "starchart"
     | "mods"

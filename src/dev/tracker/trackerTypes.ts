@@ -13,6 +13,7 @@ export const EXPECTED_CANONICAL_ROUTE_SLUGS = [
     "challenges",
     "account-profile",
     "handbook",
+    "codex",
     "inventory",
     "mods",
     "arcanes",

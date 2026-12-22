@@ -53,7 +53,20 @@ import {
     type SearchDetailRef,
     type SearchEntityRecord,
 } from "../domain/search/globalSearch";
-import { buildRouteHash } from "../app/routeHash";
+import { buildRouteHash, parseRouteHash } from "../app/routeHash";
+import {
+    clearCodexReturnRestorePending,
+    parseCodexReleaseFilterFromParams,
+    saveCodexHandoffContext,
+} from "../domain/codex/codexTypes";
+import {
+    getCodexReleaseRegistry,
+    getLoadedCodexDataset,
+    loadCodexDataset,
+    loadCodexProvenance,
+} from "../domain/codex/codexDataLoader";
+import type { CodexIndexEntry, CodexProvenanceEntry } from "../domain/codex/codexTypes";
+import type { CodexReleasePrecision, CodexReleaseRecord, CodexReleaseRegistry } from "../domain/codex/releaseVersion";
 import { getLoadedInventoryMeta } from "../domain/catalog/inventoryMetaLoader";
 import { loadEntityDetail, type EntityDetail } from "../domain/catalog/entityDetailsLoader";
 import { classifyFromRecord, isMasterableItem, type FullCatalogRecord } from "./inventory/inventoryClassification";
@@ -213,8 +226,273 @@ function formatBool(value: boolean | null | undefined): string {
     return value ? "Yes" : "No";
 }
 
-function formatDate(value: unknown): string {
-    return typeof value === "string" && value.trim().length > 0 ? value.trim() : "—";
+function sanitizeReleaseDate(value: unknown): string | null {
+    if (typeof value !== "string") return null;
+    const trimmed = value.trim();
+    if (!trimmed) return null;
+    const lower = trimmed.toLowerCase();
+    if (lower === "tba" || lower === "0000-00-00" || lower === "unknown" || lower === "unverified" || lower === "n/a" || lower === "none" || trimmed === "—" || trimmed === "-") {
+        return null;
+    }
+    return trimmed;
+}
+
+function sanitizeReleaseLabel(value: unknown): string | null {
+    if (typeof value !== "string") return null;
+    const trimmed = value.trim();
+    if (!trimmed) return null;
+    const lower = trimmed.toLowerCase();
+    if (
+        lower === "tba" ||
+        lower === "0000-00-00" ||
+        lower === "unknown" ||
+        lower === "n/a" ||
+        lower === "none" ||
+        trimmed === "—" ||
+        trimmed === "-" ||
+        trimmed.startsWith("/Lotus/") ||
+        trimmed.startsWith("items:") ||
+        trimmed.startsWith("mods:") ||
+        /^[a-z]+_[a-z0-9_]+$/.test(trimmed) ||
+        /^u\d+(?:\.[a-z0-9]+)+$/i.test(trimmed)
+    ) {
+        return null;
+    }
+    return trimmed;
+}
+
+function isSafeHttpUrl(value: unknown): value is string {
+    return typeof value === "string" && (value.startsWith("https://") || value.startsWith("http://"));
+}
+
+function formatPrecisionLabel(precision: CodexReleasePrecision): string {
+    switch (precision) {
+        case "exact":
+            return "Exact patch";
+        case "family":
+            return "Update cycle";
+        case "interval":
+            return "Bounded interval";
+        case "date_only":
+            return "Release date";
+        default:
+            return "Release unverified";
+    }
+}
+
+function getPrecisionBadgeTone(precision: CodexReleasePrecision): string {
+    switch (precision) {
+        case "exact":
+            return "border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]";
+        case "family":
+            return "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)]";
+        case "interval":
+        case "date_only":
+            return "border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)] text-[color:var(--wf-info)]";
+        default:
+            return "border-[color:var(--wf-warning)]/40 bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-warning)]";
+    }
+}
+
+function formatEvidenceLinkLabel(url: string, authority?: CodexProvenanceEntry["sourceAuthority"]): string {
+    const lower = url.toLowerCase();
+    if (lower.includes("warframe.com")) {
+        return lower.includes("patch-notes") ? "Official Patch Notes ↗" : "Official Warframe News ↗";
+    }
+    if (lower.includes("wiki.warframe.com")) return "Warframe Wiki ↗";
+    if (lower.includes("warframe-public-export")) return "DE Public Export Archive ↗";
+    if (authority === "digital_extremes") return "Official Patch Notes ↗";
+    if (authority === "warframe_wiki") return "Warframe Wiki ↗";
+    if (authority === "public_export") return "DE Public Export ↗";
+    return "Release Evidence ↗";
+}
+
+function formatIntroducedDisplay(
+    releaseRecord: CodexReleaseRecord | null,
+    precision: CodexReleasePrecision,
+    rawLabel: string | null,
+    releaseDate: string | null,
+): string {
+    if (releaseRecord) {
+        if (releaseRecord.id === "u0.0" || /^vanilla$/i.test(releaseRecord.officialName)) {
+            return "Closed Beta / Vanilla";
+        }
+        if (releaseRecord.isNamedMidCycle && releaseRecord.updateTitle) {
+            return `${releaseRecord.officialName}: ${releaseRecord.updateTitle}`;
+        }
+        return releaseRecord.officialName;
+    }
+    const clean = sanitizeReleaseLabel(rawLabel);
+    if (clean) {
+        if (/^vanilla$/i.test(clean)) return "Closed Beta / Vanilla";
+        if (/^unreleased\s*\/\s*unverified$/i.test(clean)) return "Release unverified";
+        return clean;
+    }
+    if (precision === "date_only" && releaseDate) return releaseDate;
+    return "Release unverified";
+}
+
+type ReleasePresentation = {
+    introducedLabel: string;
+    headerBadgeLabel: string;
+    metadataReleaseValue: string;
+    precision: CodexReleasePrecision;
+    precisionLabel: string;
+    precisionTone: string;
+    releaseDateDisplay: string;
+    updateCycleDisplay: string;
+    evidenceLinks: Array<{ label: string; url: string }>;
+    sourceSection: string | null;
+    platformNote: string | null;
+    conflictNote: string | null;
+    primaryBrowse: { label: string; hash: string } | null;
+    secondaryBrowse: { label: string; hash: string } | null;
+};
+
+function buildReleasePresentation(args: {
+    provenance: CodexProvenanceEntry | null;
+    codexEntry: CodexIndexEntry | null;
+    registry: CodexReleaseRegistry;
+    fallbackReleaseDate: unknown;
+    wikiUrl: string | null;
+}): ReleasePresentation {
+    const { provenance, codexEntry, registry, fallbackReleaseDate, wikiUrl } = args;
+    const rawFallbackDate = sanitizeReleaseDate(fallbackReleaseDate);
+    const precision: CodexReleasePrecision =
+        provenance?.precision ??
+        codexEntry?.prec ??
+        (rawFallbackDate ? "date_only" : "unverified");
+
+    const releaseId = provenance?.releaseId ?? codexEntry?.relId ?? null;
+    const releaseRecord = releaseId ? (registry.byId.get(releaseId) ?? null) : null;
+    const majorFamily = provenance?.majorFamily ?? codexEntry?.major ?? releaseRecord?.majorFamily ?? null;
+    const familySummary = majorFamily !== null ? (registry.familyByMajor.get(majorFamily) ?? null) : null;
+
+    const releaseDate =
+        sanitizeReleaseDate(provenance?.releaseDate) ??
+        sanitizeReleaseDate(codexEntry?.relDate) ??
+        sanitizeReleaseDate(releaseRecord?.date) ??
+        rawFallbackDate;
+
+    const introducedLabel = formatIntroducedDisplay(
+        releaseRecord,
+        precision,
+        provenance?.releaseLabel ?? codexEntry?.relLabel ?? null,
+        releaseDate,
+    );
+
+    const headerBadgeLabel = releaseRecord
+        ? releaseRecord.id === "u0.0"
+            ? "Vanilla"
+            : releaseRecord.officialName
+        : introducedLabel;
+
+    const updateCycleDisplay = familySummary
+        ? familySummary.majorFamily === 0
+            ? "Closed Beta / Vanilla (0.x)"
+            : familySummary.title
+                ? `${familySummary.label}: ${familySummary.title}`
+                : familySummary.label
+        : majorFamily !== null
+            ? majorFamily === 0
+                ? "Closed Beta / Vanilla"
+                : `Update ${majorFamily}`
+            : precision === "interval"
+                ? introducedLabel
+                : precision === "date_only"
+                    ? "Date-only record"
+                    : "Unverified";
+
+    const evidenceLinks: Array<{ label: string; url: string }> = [];
+    const seenUrls = new Set<string>();
+    const addLink = (url: unknown, label?: string) => {
+        if (!isSafeHttpUrl(url)) return;
+        const normalized = url.trim();
+        if (seenUrls.has(normalized)) return;
+        seenUrls.add(normalized);
+        evidenceLinks.push({
+            label: label ?? formatEvidenceLinkLabel(normalized, provenance?.sourceAuthority),
+            url: normalized,
+        });
+    };
+
+    if (provenance && isSafeHttpUrl(provenance.evidenceUrl)) {
+        addLink(provenance.evidenceUrl, formatEvidenceLinkLabel(provenance.evidenceUrl, provenance.sourceAuthority));
+    }
+    if (releaseRecord?.patchNotesUrl) {
+        addLink(releaseRecord.patchNotesUrl, "Official Patch Notes ↗");
+    } else if (familySummary?.patchNotesUrl) {
+        addLink(familySummary.patchNotesUrl, "Official Patch Notes ↗");
+    }
+    if (releaseRecord?.wikiUrl) {
+        addLink(releaseRecord.wikiUrl, "Warframe Wiki ↗");
+    } else if (familySummary?.wikiUrl) {
+        addLink(familySummary.wikiUrl, "Warframe Wiki ↗");
+    } else if (evidenceLinks.length === 0 && wikiUrl) {
+        addLink(wikiUrl, "Warframe Wiki ↗");
+    }
+
+    const rawSourceSection = provenance?.sourceSection?.trim() ?? null;
+    const sourceSection = rawSourceSection && !rawSourceSection.startsWith("/Lotus/")
+        ? rawSourceSection
+        : null;
+
+    const platformScope = releaseRecord?.platformScope?.trim() ?? "";
+    const platformNote = platformScope && platformScope !== "PC"
+        ? `Platform track: ${platformScope}`
+        : null;
+
+    const conflictNote =
+        provenance?.conflictResolution?.trim() ||
+        (precision !== "exact" && precision !== "family" ? provenance?.investigationNote?.trim() || null : null);
+
+    let primaryBrowse: { label: string; hash: string } | null = null;
+    let secondaryBrowse: { label: string; hash: string } | null = null;
+
+    if (majorFamily !== null) {
+        primaryBrowse = {
+            label: majorFamily === 0 ? "Browse Vanilla in Codex" : `Browse Update ${majorFamily} in Codex`,
+            hash: buildRouteHash("codex", { update: String(majorFamily) }),
+        };
+        const isSubPatch =
+            precision === "exact" &&
+            releaseId !== null &&
+            releaseRecord !== null &&
+            !releaseRecord.isMajorLaunch;
+        if (isSubPatch) {
+            secondaryBrowse = {
+                label: `Only ${releaseRecord.officialName}`,
+                hash: buildRouteHash("codex", { op: "exact", patch: releaseId }),
+            };
+        }
+    } else if (precision === "interval") {
+        primaryBrowse = {
+            label: "Browse bounded releases in Codex",
+            hash: buildRouteHash("codex", { rel: "interval" }),
+        };
+    } else {
+        primaryBrowse = {
+            label: "Browse unverified releases in Codex",
+            hash: buildRouteHash("codex", { rel: "unverified" }),
+        };
+    }
+
+    return {
+        introducedLabel,
+        headerBadgeLabel,
+        metadataReleaseValue: precision === "unverified" ? "Release unverified" : headerBadgeLabel,
+        precision,
+        precisionLabel: formatPrecisionLabel(precision),
+        precisionTone: getPrecisionBadgeTone(precision),
+        releaseDateDisplay: releaseDate ?? "Unverified",
+        updateCycleDisplay,
+        evidenceLinks,
+        sourceSection,
+        platformNote,
+        conflictNote,
+        primaryBrowse,
+        secondaryBrowse,
+    };
 }
 
 function formatDropPercent(value: number): string {
@@ -653,6 +931,7 @@ function buildOverviewStats(args: {
     kind: SearchDetailRef["kind"];
     entitySubtitle: string;
     entry: SearchEntityRecord;
+    releaseDisplayValue?: string | null;
 }): DetailMetaStat[] {
     const subtitleParts = splitCatalogSubtitle(args.entitySubtitle);
     const category = subtitleParts[0] ?? "Item";
@@ -661,13 +940,14 @@ function buildOverviewStats(args: {
     const compatibility = typeof args.entry.compatName === "string" && args.entry.compatName.trim() ? compactLabel(args.entry.compatName) : "—";
     const modSet = typeof args.entry.modSet === "string" && args.entry.modSet.trim() ? compactLabel(args.entry.modSet) : "—";
     const ducats = typeof args.entry.ducats === "number" ? formatNumber(args.entry.ducats) : "—";
+    const releaseValue = sanitizeReleaseLabel(args.releaseDisplayValue) ?? sanitizeReleaseDate(args.entry.releaseDate) ?? "—";
 
     return [
         { label: "Category", value: category },
         ...(specialization ? [{ label: "Profile", value: specialization }] : []),
         ...(args.kind !== "item" && compatibility !== "—" ? [{ label: "Compatibility", value: compatibility }] : []),
         ...(rarity !== "—" ? [{ label: "Rarity", value: rarity }] : []),
-        { label: "Release", value: formatDate(args.entry.releaseDate) },
+        { label: "Release", value: releaseValue },
         { label: "Tradable", value: formatBool(typeof args.entry.tradable === "boolean" ? args.entry.tradable : null) },
         { label: "Mastery Req", value: formatNumber(typeof args.entry.masteryReq === "number" ? args.entry.masteryReq : null) },
         { label: "Polarity", value: formatPolarity(args.entry.polarity) },
@@ -1200,6 +1480,85 @@ function SearchDetailContent(props: SearchDetailProps) {
     const catalogId = useMemo(() => (detailRef ? getCatalogIdForPath(detailRef.id) : null), [detailRef]);
     const catalogRecord = catalogId ? FULL_CATALOG.recordsById[catalogId] ?? null : null;
     const isAppliedEffect = isTimedBoosterEffectId(catalogId);
+
+    const codexCid = useMemo(() => {
+        if (!detailRef || isAppliedEffect || (detailRef.kind as string) === "applied_effect") return null;
+        if (detailRef.kind === "mod") {
+            return detailRef.id.startsWith("mods:") ? detailRef.id : `mods:${detailRef.id}`;
+        }
+        return detailRef.id.startsWith("items:") ? detailRef.id : `items:${detailRef.id}`;
+    }, [detailRef, isAppliedEffect]);
+
+    const codexRawPath = useMemo(() => {
+        if (!detailRef || isAppliedEffect) return null;
+        return detailRef.id.replace(/^(?:items|mods):/, "");
+    }, [detailRef, isAppliedEffect]);
+
+    const codexRegistry = useMemo(() => getCodexReleaseRegistry(), []);
+    const cachedCodexEntry = useMemo(() => {
+        if (!codexCid) return null;
+        const cached = getLoadedCodexDataset();
+        if (!cached) return null;
+        return cached.byCid.get(codexCid) ?? (codexRawPath ? cached.byPath.get(codexRawPath) ?? null : null);
+    }, [codexCid, codexRawPath]);
+
+    const [asyncCodexRelease, setAsyncCodexRelease] = useState<{
+        cid: string;
+        entry: CodexIndexEntry | null;
+        provenance: CodexProvenanceEntry | null;
+        provenanceSettled: boolean;
+    } | null>(null);
+
+    useEffect(() => {
+        if (!codexCid) return;
+        let cancelled = false;
+
+        void loadCodexProvenance(codexCid)
+            .then(async (prov) => {
+                if (prov) return prov;
+                const altCid = codexCid.startsWith("items:")
+                    ? `mods:${codexCid.slice("items:".length)}`
+                    : `items:${codexCid.slice("mods:".length)}`;
+                return loadCodexProvenance(altCid);
+            })
+            .catch(() => null)
+            .then((prov) => {
+                if (cancelled) return;
+                setAsyncCodexRelease((prev) => ({
+                    cid: codexCid,
+                    entry: prev?.cid === codexCid ? prev.entry : null,
+                    provenance: prov,
+                    provenanceSettled: true,
+                }));
+            });
+
+        void loadCodexDataset()
+            .then(async (ds) => {
+                if (cancelled) return;
+                const found = ds.byCid.get(codexCid) ?? (codexRawPath ? ds.byPath.get(codexRawPath) ?? null : null);
+                if (!found) return;
+                const matchedProv = found.cid !== codexCid
+                    ? await loadCodexProvenance(found.cid).catch(() => null)
+                    : null;
+                if (cancelled) return;
+                setAsyncCodexRelease((prev) => ({
+                    cid: codexCid,
+                    entry: found,
+                    provenance: matchedProv ?? (prev?.cid === codexCid ? prev.provenance : null),
+                    provenanceSettled: matchedProv ? true : (prev?.cid === codexCid ? prev.provenanceSettled : false),
+                }));
+            })
+            .catch(() => undefined);
+
+        return () => {
+            cancelled = true;
+        };
+    }, [codexCid, codexRawPath]);
+
+    const codexEntry = (asyncCodexRelease?.cid === codexCid ? asyncCodexRelease.entry : null) ?? cachedCodexEntry;
+    const codexProvenance = asyncCodexRelease?.cid === codexCid ? asyncCodexRelease.provenance : null;
+    const codexReleaseLoading = Boolean(codexCid) && !(asyncCodexRelease?.cid === codexCid && asyncCodexRelease.provenanceSettled);
+
     const adversaryWrapper = useMemo(() => (catalogId ? getAdversaryBlueprintWrapperInfo(catalogId) : null), [catalogId]);
     const acquisition = useMemo(() => (catalogId ? getAcquisitionByCatalogId(catalogId) : null), [catalogId]);
     const drops = useMemo(() => asDrops(entry?.drops), [entry]);
@@ -1243,12 +1602,32 @@ function SearchDetailContent(props: SearchDetailProps) {
         });
     }, [acquisition?.sources, drops, entry, rawLotusData]);
 
+    const wikiUrl = getSearchEntityWikiUrl(entry, entity?.name);
+    const isCheckingReleaseHistory = Boolean(codexCid) && codexReleaseLoading && !codexProvenance && !codexEntry;
+    const releasePresentation = useMemo(
+        () => (!codexCid
+            ? null
+            : buildReleasePresentation({
+                provenance: codexProvenance,
+                codexEntry,
+                registry: codexRegistry,
+                fallbackReleaseDate: entry?.releaseDate,
+                wikiUrl,
+            })),
+        [codexCid, codexEntry, codexProvenance, codexRegistry, entry?.releaseDate, wikiUrl],
+    );
+
     const rankEffects = useMemo(() => statLinesByRank(entry), [entry]);
     const weaponStats = useMemo(() => (weapon ? getWeaponStatRows(weapon) : []), [weapon]);
     const weaponDamageRows = useMemo(() => (weapon ? getWeaponDamageRows(weapon.damage) : []), [weapon]);
     const overviewStats = useMemo(
-        () => buildOverviewStats({ kind: detailRef?.kind ?? "item", entitySubtitle: entity?.subtitle ?? "", entry: entry ?? {} }),
-        [detailRef?.kind, entity?.subtitle, entry],
+        () => buildOverviewStats({
+            kind: detailRef?.kind ?? "item",
+            entitySubtitle: entity?.subtitle ?? "",
+            entry: entry ?? {},
+            releaseDisplayValue: isCheckingReleaseHistory ? null : (releasePresentation?.metadataReleaseValue ?? null),
+        }),
+        [detailRef?.kind, entity?.subtitle, entry, isCheckingReleaseHistory, releasePresentation?.metadataReleaseValue],
     );
     const realCodexDescription = useMemo(() => getRealCodexDescription(entry?.description), [entry?.description]);
     const descriptionNode = useMemo(
@@ -1296,7 +1675,6 @@ function SearchDetailContent(props: SearchDetailProps) {
         () => getBlueprintOverlayImage(entity?.name ?? null, effectiveImageUrl),
         [entity?.name, effectiveImageUrl],
     );
-    const wikiUrl = getSearchEntityWikiUrl(entry, entity?.name);
     const countKey = detailRef?.kind === "item" ? catalogId : detailRef?.kind === "mod" ? `mods:${detailRef.id}` : null;
 
     const maxRank = useMemo(() => {
@@ -1447,6 +1825,25 @@ function SearchDetailContent(props: SearchDetailProps) {
     function clearDetailAndGo(page: "dashboard" | "inventory" | "mods" | "arcanes" | "build_planner") {
         setActivePage(page);
         navigateToPageHash(page);
+    }
+
+    function browseInCodex(targetHash: string) {
+        clearCodexReturnRestorePending();
+        const parsedTarget = parseRouteHash(targetHash);
+        const targetParams = new URLSearchParams(parsedTarget?.params ?? "");
+        saveCodexHandoffContext({
+            codexHash: targetHash,
+            summaryLabel: "Codex",
+            query: targetParams.get("q") ?? "",
+            releaseFilter: parseCodexReleaseFilterFromParams(targetParams),
+        });
+        const oldURL = window.location.href;
+        const nextUrl = `${window.location.pathname}${window.location.search}${targetHash}`;
+        const nextState = { tennoHubRoute: "codex" as const };
+        window.history.pushState(nextState, "", nextUrl);
+        useTrackerStore.getState().setActivePage("codex");
+        window.dispatchEvent(new HashChangeEvent("hashchange", { oldURL, newURL: window.location.href }));
+        window.dispatchEvent(new PopStateEvent("popstate", { state: nextState }));
     }
 
     function openCatalogDetail(nextCatalogId: string) {
@@ -1625,6 +2022,18 @@ function SearchDetailContent(props: SearchDetailProps) {
 
                             {/* Warframe-Pro Contextual Badges */}
                             <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px]">
+                                {releasePresentation && !isCheckingReleaseHistory ? (
+                                    <span
+                                        title={`Introduced: ${releasePresentation.introducedLabel} (${releasePresentation.precisionLabel})`}
+                                        className={[
+                                            "inline-flex items-center rounded-full border px-2 py-0.5 font-semibold",
+                                            releasePresentation.precisionTone,
+                                        ].join(" ")}
+                                    >
+                                        {releasePresentation.headerBadgeLabel}
+                                    </span>
+                                ) : null}
+
                                 {masteryReq !== null ? (
                                     <span
                                         className={[
@@ -2004,6 +2413,110 @@ function SearchDetailContent(props: SearchDetailProps) {
                                         </button>
                                     ) : null}
                                 </div>
+                            ) : null}
+
+                            {releasePresentation ? (
+                                <WorkspaceSection
+                                    title="Release & Update History"
+                                    subtitle="Verified introduction patch, update cycle, and primary source evidence."
+                                    actions={
+                                        <span
+                                            className={[
+                                                "inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold",
+                                                isCheckingReleaseHistory
+                                                    ? "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)]"
+                                                    : releasePresentation.precisionTone,
+                                            ].join(" ")}
+                                        >
+                                            {isCheckingReleaseHistory ? "Checking history…" : releasePresentation.precisionLabel}
+                                        </span>
+                                    }
+                                >
+                                    <div className="space-y-3">
+                                        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                                            <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3.5 py-2.5">
+                                                <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Introduced</div>
+                                                <div className="mt-1 text-sm font-semibold text-[color:var(--wf-text-strong)]">
+                                                    {isCheckingReleaseHistory ? "Checking…" : releasePresentation.introducedLabel}
+                                                </div>
+                                            </div>
+                                            <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3.5 py-2.5">
+                                                <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Release Date</div>
+                                                <div className="mt-1 font-mono text-sm font-medium text-[color:var(--wf-text-strong)]">
+                                                    {isCheckingReleaseHistory ? "Checking…" : releasePresentation.releaseDateDisplay}
+                                                </div>
+                                            </div>
+                                            <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3.5 py-2.5 sm:col-span-2">
+                                                <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Update Cycle</div>
+                                                <div className="mt-1 text-sm font-medium text-[color:var(--wf-text-strong)]">
+                                                    {isCheckingReleaseHistory ? "Checking…" : releasePresentation.updateCycleDisplay}
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        {(releasePresentation.evidenceLinks.length > 0 || releasePresentation.sourceSection) ? (
+                                            <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3.5 py-3">
+                                                <div className="text-[11px] uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Primary Evidence</div>
+                                                {releasePresentation.evidenceLinks.length > 0 ? (
+                                                    <div className="mt-2 flex flex-wrap items-center gap-2">
+                                                        {releasePresentation.evidenceLinks.map((link) => (
+                                                            <a
+                                                                key={link.url}
+                                                                href={link.url}
+                                                                target="_blank"
+                                                                rel="noopener noreferrer"
+                                                                className={`inline-flex min-h-11 items-center gap-1 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-1.5 text-xs font-semibold text-[color:var(--wf-accent-text)] transition hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] sm:min-h-[34px] ${FOCUS_RING}`}
+                                                            >
+                                                                {link.label}
+                                                            </a>
+                                                        ))}
+                                                    </div>
+                                                ) : null}
+                                                {releasePresentation.sourceSection ? (
+                                                    <p className="mt-2 text-xs leading-5 text-[color:var(--wf-text-muted)]">
+                                                        {releasePresentation.sourceSection}
+                                                    </p>
+                                                ) : null}
+                                            </div>
+                                        ) : null}
+
+                                        {releasePresentation.platformNote ? (
+                                            <div className="rounded-xl border border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)] px-3.5 py-2.5 text-xs leading-5 text-[color:var(--wf-text)]">
+                                                {releasePresentation.platformNote}
+                                            </div>
+                                        ) : null}
+
+                                        {releasePresentation.conflictNote ? (
+                                            <div className="rounded-xl border border-[color:var(--wf-warning)]/40 bg-[color:var(--wf-warning-soft)] px-3.5 py-2.5 text-xs leading-5 text-[color:var(--wf-text)]">
+                                                {releasePresentation.conflictNote}
+                                            </div>
+                                        ) : null}
+
+                                        {!isCheckingReleaseHistory && (releasePresentation.primaryBrowse || releasePresentation.secondaryBrowse) ? (
+                                            <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                                                {releasePresentation.primaryBrowse ? (
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => browseInCodex(releasePresentation.primaryBrowse!.hash)}
+                                                        className={`inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3.5 py-2 text-xs font-semibold text-[color:var(--wf-accent-text)] transition hover:brightness-105 sm:min-h-9 ${FOCUS_RING}`}
+                                                    >
+                                                        <span>{releasePresentation.primaryBrowse.label}</span>
+                                                        <span aria-hidden="true">→</span>
+                                                    </button>
+                                                ) : null}
+                                                {releasePresentation.secondaryBrowse ? (
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => browseInCodex(releasePresentation.secondaryBrowse!.hash)}
+                                                        className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-1.5 text-xs font-semibold text-[color:var(--wf-text-strong)] transition hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] sm:min-h-9 ${FOCUS_RING}`}
+                                                    >
+                                                        <span>{releasePresentation.secondaryBrowse.label}</span>
+                                                    </button>
+                                                ) : null}
+                                            </div>
+                                        ) : null}
+                                    </div>
+                                </WorkspaceSection>
                             ) : null}
 
                             {descriptionNode ? (

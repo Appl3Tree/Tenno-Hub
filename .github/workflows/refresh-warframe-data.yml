@@ -50,7 +50,11 @@ jobs:
           echo "Starting from last known-good main $base_sha."
 
       - name: Refresh upstream and generated data
-        run: npm run refresh:data
+        run: |
+          npm run refresh:data
+          npm run generate:catalog-search
+          npm run generate:codex-releases
+          npm run audit:codex-releases
 
       - name: Verify approved AlecaFrame input was preserved
         run: |
@@ -92,6 +96,7 @@ jobs:
           git add -- \
             external/warframe-drop-data/raw \
             external/warframe-items/raw \
+            external/warframe-patchlogs/raw \
             external/warframe-public-export-plus/raw \
             scripts/data/official-drop-rows.v1.json.gz \
             scripts/data/official-drop-rows.current.v1.json.gz \

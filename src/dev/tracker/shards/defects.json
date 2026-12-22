@@ -1295,5 +1295,130 @@
       "src/pages/Requirements.tsx:990-1030"
     ],
     "isRegression": false
+  },
+  {
+    "id": "DEF-INVENTORY-UNDATED-DATE-FILTER",
+    "title": "Inventory Release Before/After Filter Admits Every Undated Item",
+    "featureId": "FEAT-CODEX-SPECIALIST-SYNC",
+    "routeSlug": "inventory",
+    "milestone": "M2",
+    "owner": "ux-qa",
+    "severity": "P1",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Before/After release filters include only items proven to satisfy the selected date/release bound and keep unverified/undated items out of chronological claims.",
+    "actualBehavior": "Inventory.tsx:1118 returns true whenever !r.releaseDate, admitting thousands of undated items into before/after filtered results.",
+    "reproductionSteps": [
+      "Open #/inventory, open Filters -> Release Date, select After 2026-01-01",
+      "Observe undated components, resources, and parts appear in the filtered list"
+    ],
+    "environment": "All browsers, baseline da369ca1",
+    "playerImpact": "Players filtering Inventory by release period see thousands of unrelated undated records.",
+    "observation": "src/pages/Inventory.tsx:1118 executes `if (!r.releaseDate || !tableReleaseFilterValue) return true;`.",
+    "suspectedCause": "Permissive fallback written for missing upstream releaseDate.",
+    "verifiedRootCause": "Inventory.tsx:1118 treats missing releaseDate as matching both before and after predicates.",
+    "fixSummary": "Enforced strict chronological proof on specialist before/after date filters and shared release-range evaluation in src/domain/codex/releaseVersion.ts so undated and unverified items are excluded from before/after claims; verified across desktop and mobile E2E suites.",
+    "retestIds": [
+      "QA-CODEX-SPECIALIST-SYNC"
+    ],
+    "fileAnchors": [
+      "src/pages/Inventory.tsx:1116-1122",
+      "src/domain/codex/releaseVersion.ts"
+    ]
+  },
+  {
+    "id": "DEF-SEARCH-EXILUS-EXCLUDED",
+    "title": "Global Search Regex /utilityunlocker/i Excludes Real Exilus Warframe & Weapon Adapter Items and Blueprints",
+    "featureId": "FEAT-CODEX-RELEASE-DATA",
+    "routeSlug": "codex",
+    "milestone": "M1",
+    "owner": "data-pipeline",
+    "severity": "P1",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Exilus Warframe Adapter, Exilus Warframe Adapter Blueprint, Exilus Weapon Adapter, and Exilus Weapon Adapter Blueprint are searchable and present in Codex.",
+    "actualBehavior": "globalSearch.ts:62 blocks all 4 paths because /(?:utilityunlocker|debug|placeholder|testitem)/i matches UtilityUnlocker*.",
+    "reproductionSteps": [
+      "Type 'Exilus Weapon Adapter' in Global Search",
+      "Observe both the built adapter and blueprint are absent despite being real Inventory items"
+    ],
+    "environment": "All browsers, baseline da369ca1",
+    "playerImpact": "Players cannot find Exilus Warframe/Weapon Adapters or their Blueprints in search or Codex.",
+    "observation": "Audit between FULL_CATALOG.displayableInventoryItemIds and getCatalogSearchEntries() flagged all 4 UtilityUnlocker paths.",
+    "suspectedCause": "Overbroad internal-path regex in globalSearch.ts:62.",
+    "verifiedRootCause": "globalSearch.ts:62 matches substring `utilityunlocker` without allowing the 4 real player UtilityUnlocker item/blueprint paths.",
+    "fixSummary": "Allowlisted the 4 player Exilus Warframe/Weapon Adapter item and blueprint paths in src/domain/search/globalSearch.ts and verified bidirectional inclusion in scripts/auditCodexReleases.ts and multi-browser E2E.",
+    "retestIds": [
+      "QA-CODEX-IDENTITY-RECONCILIATION"
+    ],
+    "fileAnchors": [
+      "src/domain/search/globalSearch.ts",
+      "scripts/auditCodexReleases.ts"
+    ]
+  },
+  {
+    "id": "DEF-MOD-TBA-0000-DATE",
+    "title": "Primed Electrified Barrel Carries Upstream Placeholder TBA / 0000-00-00 Release Metadata",
+    "featureId": "FEAT-CODEX-RELEASE-DATA",
+    "routeSlug": "mods",
+    "milestone": "M1",
+    "owner": "data-pipeline",
+    "severity": "P2",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Placeholder TBA / 0000-00-00 upstream metadata is researched against official sources and never treated as Update 0 / oldest release.",
+    "actualBehavior": "external/warframe-items/raw/All.json assigns Primed Electrified Barrel parent '0.0' and date '0000-00-00' with introduced.name 'TBA'.",
+    "reproductionSteps": [
+      "Inspect All.json entry /Lotus/Upgrades/Mods/Archwing/Rifle/Expert/ArchwingWeaponElectricityDamageModExpert"
+    ],
+    "environment": "Build-time data pipeline, baseline da369ca1",
+    "playerImpact": "Naive parent '0.0' or string date sorting places TBA items into Vanilla / Update 0 or oldest sort positions.",
+    "observation": "All.json has 1 entry with introduced.name === 'TBA' and date === '0000-00-00'.",
+    "suspectedCause": "Upstream Wiki Module:Mods/data placeholder entry for unreleased/unverified Primed Arch-gun mod.",
+    "verifiedRootCause": "WFCD scraper emits parent '0.0' and date '0000-00-00' when Introduced is 'TBA'.",
+    "fixSummary": "Normalized TBA / 0000-00-00 metadata in scripts/generate/generateCodexReleaseIndex.ts so Primed Electrified Barrel is classified as precision 'unverified' (relId: null, major: null) and guarded by scripts/auditCodexReleases.ts and multi-browser E2E.",
+    "retestIds": [
+      "QA-CODEX-U42-AND-BOUNDARIES"
+    ],
+    "fileAnchors": [
+      "external/warframe-items/raw/All.json",
+      "scripts/generate/generateCodexReleaseIndex.ts",
+      "scripts/auditCodexReleases.ts"
+    ]
+  },
+  {
+    "id": "DEF-RAW-RELEASE-COVERAGE-GAPS",
+    "title": "18,051 Raw Catalog Entries Lack Upstream Introduced Metadata Across Resources, Relics, Components, Skins, Glyphs, Sigils, Gear & Mods",
+    "featureId": "FEAT-CODEX-RELEASE-DATA",
+    "routeSlug": "codex",
+    "milestone": "M1",
+    "owner": "data-pipeline",
+    "severity": "P0",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Every in-scope collectible across Warframe history has an evidence-backed introduction (exact patch, family, supported interval, or explicit unverified status) so update filtering covers Resources (e.g. Atramentum), Relics, Blueprints, Components, Mods, Arcanes, Equipment, and Cosmetics.",
+    "actualBehavior": "Raw WFCD lacks introduced on 257/257 Resources, 3,368/3,368 Relics, 2,258/2,258 Components, 6,879/6,879 Skins, 1,741/1,741 Glyphs, 343/343 Sigils, 244/244 Honoria, 184/184 Gear, 143/143 Railjack, 126/126 Fish, 1,280/1,320 Misc, and 183/1,839 Mods.",
+    "reproductionSteps": [
+      "Audit external/warframe-items/raw/*.json for introduced.name and releaseDate"
+    ],
+    "environment": "Build-time catalog pipeline, baseline da369ca1",
+    "playerImpact": "Update filtering cannot show added Resources, Relics, Blueprints, Components, Cosmetics, or missing Mods/Companions without a dedicated historical release pipeline.",
+    "observation": "Only 2,692 of 20,743 All.json entries carry upstream introduced metadata.",
+    "suspectedCause": "WFCD WikiaDataScraper only scrapes 10 equipment/mod/arcane Lua modules and omits Resources, Void Relics, Cosmetics, Glyphs, Sigils, Gear, and Components.",
+    "verifiedRootCause": "Absence of upstream scraper coverage for non-equipment categories in WFCD warframe-items.",
+    "fixSummary": "Implemented 4-layer release registry and exact-identity introduction index in scripts/generate/generateCodexReleaseIndex.ts reconciling 1,016 Warframe releases and 19,719 collectibles (12,694 exact + 7,021 interval + 4 explicit unverified; 4,684 non-collectibles excluded) in src/data/_generated/codex-index.v1.meta.json, verified by scripts/auditCodexReleases.ts and scripts/verifyCodexExhaustiveRecords.ts.",
+    "retestIds": [
+      "QA-CODEX-U42-AND-BOUNDARIES",
+      "QA-CODEX-IDENTITY-RECONCILIATION"
+    ],
+    "fileAnchors": [
+      "scripts/generate/generateCodexReleaseIndex.ts",
+      "src/data/_generated/codex-index.v1.meta.json",
+      "scripts/auditCodexReleases.ts"
+    ]
   }
 ]

@@ -115,6 +115,8 @@ import {
   loadInventoryHeavyCatalogModules,
   type InventoryHeavyCatalogModules,
 } from "./inventory/inventoryHeavyModules";
+import { CodexReleasePicker } from "../components/codex/CodexReleasePicker";
+import { useSpecialistCodexReleaseFilter } from "../domain/codex/specialistReleaseSync";
 
 const INVENTORY_LABEL_COLLATOR = new Intl.Collator();
 
@@ -456,6 +458,14 @@ export default function Inventory() {
   }, [sharedGoalPlan]);
 
   const [query, setQuery] = useState("");
+  const codexRelease = useSpecialistCodexReleaseFilter("inventory", {
+    onInitialQuery: setQuery,
+  });
+  const {
+    releaseFilter: codexReleaseFilter,
+    resolvedRange: codexResolvedRange,
+    matchesCid: matchesCodexCid,
+  } = codexRelease;
   const [sortKey, setSortKey] = useState<SortKey>("az");
   const [filtersExpanded, setFiltersExpanded] = useState(false);
 
@@ -1114,12 +1124,19 @@ export default function Inventory() {
 
     if (tableReleaseFilterMode !== "all") {
       result = result.filter((r) => {
-        if (tableReleaseFilterMode === "exists") return Boolean(r.releaseDate);
-        if (!r.releaseDate || !tableReleaseFilterValue) return true;
+        const hasValidDate = Boolean(r.releaseDate && r.releaseDate !== "0000-00-00");
+        if (tableReleaseFilterMode === "exists") return hasValidDate;
+        if (!tableReleaseFilterValue) return true;
+        if (!hasValidDate || !r.releaseDate) return false;
         if (tableReleaseFilterMode === "before") return r.releaseDate < tableReleaseFilterValue;
         if (tableReleaseFilterMode === "after") return r.releaseDate > tableReleaseFilterValue;
         return true;
       });
+    }
+
+    if (codexReleaseFilter.mode !== "any") {
+      if (!codexResolvedRange.valid) return [];
+      result = result.filter((r) => matchesCodexCid(String(r.id)));
     }
 
     return result;
@@ -1145,6 +1162,9 @@ export default function Inventory() {
     tableMasteredFilter,
     tableReleaseFilterMode,
     tableReleaseFilterValue,
+    codexReleaseFilter.mode,
+    codexResolvedRange.valid,
+    matchesCodexCid,
   ]);
 
   const visibleTableColumns = useMemo(() => {
@@ -1214,6 +1234,7 @@ export default function Inventory() {
     setSafeToSellProtections(DEFAULT_SAFE_TO_SELL_PROTECTIONS);
     setSafeToSellViewMode("all");
     setSafeToSellOwnedOnly(false);
+    codexRelease.setReleaseFilter({ mode: "any" });
     resetColumnFilters();
   }
 
@@ -1346,6 +1367,7 @@ export default function Inventory() {
     tableMasteredFilter,
     tableReleaseFilterMode,
     tableReleaseFilterValue,
+    codexRelease.releaseFilter,
     sortKey,
     resetCollectionScroll,
   ]);
@@ -1420,6 +1442,13 @@ export default function Inventory() {
     const masteredLabel = tableMasteredFilter === "mastered" ? "Mastered" : tableMasteredFilter === "unmastered" ? "Not mastered" : "Mastery N/A";
     activeFilters.push({ id: "table-mastered", label: masteredLabel, onRemove: () => setTableMasteredFilter("all") });
   }
+  if (codexRelease.releaseFilter.mode !== "any") {
+    activeFilters.push({
+      id: "codex-release",
+      label: `Added in: ${codexRelease.resolvedRange.chipLabel}`,
+      onRemove: () => codexRelease.setReleaseFilter({ mode: "any" }),
+    });
+  }
   if (tableReleaseFilterMode !== "all") {
     const releaseLabel = tableReleaseFilterMode === "exists" ? "Release date exists" : `${tableReleaseFilterMode === "before" ? "Release before" : "Release after"} ${tableReleaseFilterValue || "unknown date"}`;
     activeFilters.push({ id: "table-release", label: releaseLabel, onRemove: () => { setTableReleaseFilterMode("all"); setTableReleaseFilterValue(""); } });
@@ -1445,11 +1474,24 @@ export default function Inventory() {
 
   return (
     <section aria-labelledby="inventory-page-title" className="flex min-h-0 flex-1 flex-col gap-2 lg:h-full">
-      <WorkspaceCommandBar className="shrink-0 space-y-2 p-2 sm:p-2.5">
+      <WorkspaceCommandBar className="relative z-30 shrink-0 space-y-2 p-2 sm:p-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-          <div className="flex items-baseline gap-2.5">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-accent-primary)]">Inventory &amp; Catalog</span>
-            <h1 id="inventory-page-title" className="text-lg font-semibold tracking-tight text-[color:var(--wf-text-strong)] sm:text-xl">Inventory</h1>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex items-baseline gap-2.5">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[color:var(--wf-accent-primary)]">Inventory &amp; Catalog</span>
+              <h1 id="inventory-page-title" className="text-lg font-semibold tracking-tight text-[color:var(--wf-text-strong)] sm:text-xl">Inventory</h1>
+            </div>
+            <button
+              type="button"
+              onClick={() =>
+                codexRelease.handoffContext
+                  ? codexRelease.returnToCodex(query)
+                  : codexRelease.browseInCodex(query)
+              }
+              className="inline-flex min-h-11 sm:min-h-8 items-center gap-1.5 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-xs font-medium text-[color:var(--wf-accent-text)] transition-colors hover:border-[color:var(--wf-accent-border)] hover:bg-[color:var(--wf-accent-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+            >
+              {codexRelease.handoffContext ? "← Back to Codex" : "← Full Codex"}
+            </button>
           </div>
           <span
             aria-label={`${finalFiltered.length.toLocaleString()} inventory rows`}
@@ -1534,17 +1576,37 @@ export default function Inventory() {
           />
         </CollectionModeBand>
 
-        {primaryTab !== "safeToSell" && (
-          <div className="flex items-center gap-1.5 overflow-x-auto px-1 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Quick</span>
-            <PillButton label="Owned" active={ownershipFilter === "owned"} onClick={() => setOwnershipFilter(ownershipFilter === "owned" ? "all" : "owned")} />
-            <PillButton label="Unowned" active={ownershipFilter === "unowned"} onClick={() => setOwnershipFilter(ownershipFilter === "unowned" ? "all" : "unowned")} />
-            <PillButton label="Unmastered" active={tableMasteredFilter === "unmastered"} onClick={() => setTableMasteredFilter(tableMasteredFilter === "unmastered" ? "all" : "unmastered")} />
-            <PillButton label="In Goals" active={goalsOnly} onClick={() => setGoalsOnly((v) => !v)} />
-            <FilterTagButton label="Prime" state={variantFilters.prime} title="Toggle Prime items" onClick={() => toggleVariantFilter("prime")} />
-            <FilterTagButton label="Vaulted" state={variantFilters.vaulted} title="Toggle Vaulted items" onClick={() => toggleVariantFilter("vaulted")} />
-          </div>
-        )}
+        <div className="flex flex-wrap items-center gap-2 px-1 pb-0.5">
+          <CodexReleasePicker
+            value={codexRelease.releaseFilter}
+            onChange={codexRelease.setReleaseFilter}
+            compact
+          />
+          {codexRelease.isLoadingDataset ? (
+            <span role="status" className="text-xs text-[color:var(--wf-text-muted)]">
+              Loading update index…
+            </span>
+          ) : codexRelease.datasetError ? (
+            <button
+              type="button"
+              onClick={codexRelease.retryLoadDataset}
+              className="min-h-11 sm:min-h-8 rounded-lg border border-[color:var(--wf-danger)]/40 bg-[color:var(--wf-danger)]/10 px-2.5 py-1 text-xs font-medium text-[color:var(--wf-danger)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+            >
+              Update index error · Retry
+            </button>
+          ) : null}
+          {primaryTab !== "safeToSell" && (
+            <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">Quick</span>
+              <PillButton label="Owned" active={ownershipFilter === "owned"} onClick={() => setOwnershipFilter(ownershipFilter === "owned" ? "all" : "owned")} />
+              <PillButton label="Unowned" active={ownershipFilter === "unowned"} onClick={() => setOwnershipFilter(ownershipFilter === "unowned" ? "all" : "unowned")} />
+              <PillButton label="Unmastered" active={tableMasteredFilter === "unmastered"} onClick={() => setTableMasteredFilter(tableMasteredFilter === "unmastered" ? "all" : "unmastered")} />
+              <PillButton label="In Goals" active={goalsOnly} onClick={() => setGoalsOnly((v) => !v)} />
+              <FilterTagButton label="Prime" state={variantFilters.prime} title="Toggle Prime items" onClick={() => toggleVariantFilter("prime")} />
+              <FilterTagButton label="Vaulted" state={variantFilters.vaulted} title="Toggle Vaulted items" onClick={() => toggleVariantFilter("vaulted")} />
+            </div>
+          )}
+        </div>
       </WorkspaceCommandBar>
 
       <div className={COLLECTION_LEDGER_SHELL_CLASS}>

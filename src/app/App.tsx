@@ -10,12 +10,18 @@ import { appendSearchDetailRef, searchDetailRefsEqual, syncSearchDetailStack } f
 import { buildRouteHash, normalizePageKey, parseRouteHash } from "./routeHash";
 import { PAGE_LOADERS, scheduleIdlePagePreload } from "./pagePreload";
 import { useAccessibleDialog } from "../ui/hooks/useAccessibleDialog";
+import {
+    clearCodexReturnRestorePending,
+    isCodexReturnRestorePending,
+    readCodexHandoffContext,
+} from "../domain/codex/codexTypes";
 
 const Dashboard = lazy(PAGE_LOADERS.dashboard);
 const AccountProfile = lazy(PAGE_LOADERS.account_profile);
 const Mastery = lazy(PAGE_LOADERS.mastery);
 const WorldState = lazy(PAGE_LOADERS.world_state);
 const SearchDetail = lazy(PAGE_LOADERS.search_detail);
+const Codex = lazy(PAGE_LOADERS.codex);
 const Inventory = lazy(PAGE_LOADERS.inventory);
 const Arcanes = lazy(PAGE_LOADERS.arcanes);
 const StarChart = lazy(PAGE_LOADERS.starchart);
@@ -42,6 +48,7 @@ const PAGE_COMPONENTS: Record<PageKey, React.ComponentType> = {
     account_profile: AccountProfile,
     world_state: WorldState,
     search_detail: Dashboard,
+    codex: Codex,
     inventory: Inventory,
     arcanes: Arcanes,
     starchart: StarChart,
@@ -127,12 +134,15 @@ function useSearchDetailState(activePage: PageKey) {
         if (historyState?.tennoHubSearchDetail) {
             window.history.go(-Math.max(stack.length, 1));
         } else {
-            const fallbackHash = buildRouteHash(activePage);
+            const codexSavedHash = activePage === "codex" ? readCodexHandoffContext()?.codexHash : null;
+            const fallbackHash = codexSavedHash ?? buildRouteHash(activePage);
+            const nextState = { tennoHubRoute: normalizePageKey(activePage) };
             window.history.replaceState(
-                { tennoHubRoute: normalizePageKey(activePage) },
+                nextState,
                 "",
                 `${window.location.pathname}${window.location.search}${fallbackHash}`,
             );
+            window.dispatchEvent(new PopStateEvent("popstate", { state: nextState }));
         }
         setStack([]);
     }
@@ -230,6 +240,19 @@ function SearchDetailPanel(props: {
                 aria-modal="true"
                 aria-labelledby="search-detail-title"
                 tabIndex={-1}
+                onClick={(event) => {
+                    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+                        return;
+                    }
+                    const target = event.target instanceof Element ? event.target.closest('a[href^="#search-detail"]') : null;
+                    if (!target) return;
+                    const href = target.getAttribute("href");
+                    if (!href) return;
+                    const ref = parseSearchDetailHash(href);
+                    if (!ref) return;
+                    event.preventDefault();
+                    props.onNavigate(ref);
+                }}
                 onKeyDown={(event) => {
                     if (!event.defaultPrevented && event.altKey && event.key === "ArrowLeft" && props.canGoBack) {
                         event.preventDefault();
@@ -348,7 +371,15 @@ function useRouteHashSync(activePage: PageKey, setActivePage: (page: PageKey) =>
             initializedRef.current = true;
             return;
         }
-        const nextUrl = `${window.location.pathname}${window.location.search}${buildRouteHash(normalized)}`;
+        let targetRouteHash = buildRouteHash(normalized);
+        if (normalized === "codex" && isCodexReturnRestorePending()) {
+            clearCodexReturnRestorePending();
+            const savedCodexHash = readCodexHandoffContext()?.codexHash;
+            if (savedCodexHash && savedCodexHash.startsWith("#/codex")) {
+                targetRouteHash = savedCodexHash;
+            }
+        }
+        const nextUrl = `${window.location.pathname}${window.location.search}${targetRouteHash}`;
         if (!initializedRef.current) {
             initializedRef.current = true;
             window.history.replaceState({ tennoHubRoute: normalized }, "", nextUrl);

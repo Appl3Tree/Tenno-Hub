@@ -3,7 +3,7 @@ import type { PageKey } from "../../domain/models/userState";
 import { getRouteByKey, type NavRoute } from "../routes";
 import { preloadPage } from "../pagePreload";
 
-export type NavGroupKey = "live" | "progression" | "arsenal" | "plan" | "tools" | "system";
+export type NavGroupKey = "live" | "progression" | "codex" | "plan" | "tools" | "system";
 
 export interface NavGroupDef {
     key: NavGroupKey;
@@ -24,9 +24,9 @@ export const TOP_NAV_GROUPS: NavGroupDef[] = [
         pageKeys: ["goals", "mastery", "prereqs", "syndicates", "intrinsics", "challenges", "account_profile"],
     },
     {
-        key: "arsenal",
-        label: "Arsenal",
-        pageKeys: ["inventory", "mods", "arcanes", "starchart"],
+        key: "codex",
+        label: "Codex",
+        pageKeys: ["codex", "inventory", "mods", "arcanes", "starchart"],
     },
     {
         key: "plan",
@@ -118,6 +118,14 @@ export function NavRouteIcon({ pageKey, className = "h-4 w-4" }: { pageKey: Page
                 <svg {...common}>
                     <circle cx="12" cy="8" r="4" />
                     <path d="M4 20a8 8 0 0 1 16 0" />
+                </svg>
+            );
+        case "codex":
+            return (
+                <svg {...common}>
+                    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5z" />
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H19" />
+                    <path d="M8.5 7.5h7M8.5 11.5h5" />
                 </svg>
             );
         case "inventory":
@@ -239,37 +247,90 @@ export default function TopNavMenus({
 
                 return (
                     <div key={group.key} className="relative">
-                        <button
-                            type="button"
-                            onMouseEnter={() => {
-                                for (const pageKey of group.pageKeys) preloadPage(pageKey);
-                            }}
-                            onClick={() => setOpenGroup((prev) => (prev === group.key ? null : group.key))}
-                            aria-expanded={isOpen}
-                            aria-haspopup="menu"
-                            className={[
-                                "flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap",
-                                isGroupActive
-                                    ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
-                                    : isOpen
-                                        ? "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-hover)] text-[color:var(--wf-text-strong)]"
-                                        : "border-transparent text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]",
-                            ].join(" ")}
-                        >
-                            <span>{group.label}</span>
-                            <svg
-                                className={["h-3.5 w-3.5 opacity-70 transition-transform", isOpen ? "rotate-180" : ""].join(" ")}
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                aria-hidden="true"
+                        {group.key === "codex" ? (
+                            <div
+                                onMouseEnter={() => {
+                                    for (const pageKey of group.pageKeys) preloadPage(pageKey);
+                                }}
+                                className={[
+                                    "inline-flex items-center rounded-lg border transition-colors whitespace-nowrap",
+                                    isGroupActive
+                                        ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                                        : isOpen
+                                            ? "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-hover)] text-[color:var(--wf-text-strong)]"
+                                            : "border-transparent text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]",
+                                ].join(" ")}
                             >
-                                <path d="m6 9 6 6 6-6" />
-                            </svg>
-                        </button>
+                                <button
+                                    type="button"
+                                    aria-current={activePage === "codex" ? "page" : undefined}
+                                    onFocus={() => preloadPage("codex")}
+                                    onClick={() => {
+                                        preloadPage("codex");
+                                        setOpenGroup(null);
+                                        startTransition(() => {
+                                            onSelectPage("codex");
+                                        });
+                                    }}
+                                    className="rounded-l-lg pl-2.5 pr-1.5 py-1.5 text-xs font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                >
+                                    {group.label}
+                                </button>
+                                <button
+                                    type="button"
+                                    aria-label="Codex menu"
+                                    aria-expanded={isOpen}
+                                    aria-haspopup="menu"
+                                    onClick={() => setOpenGroup((prev) => (prev === group.key ? null : group.key))}
+                                    className="rounded-r-lg border-l border-[color:var(--wf-border-subtle)]/60 px-1.5 py-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                >
+                                    <svg
+                                        className={["h-3.5 w-3.5 opacity-75 transition-transform", isOpen ? "rotate-180" : ""].join(" ")}
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        strokeWidth="2"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        aria-hidden="true"
+                                    >
+                                        <path d="m6 9 6 6 6-6" />
+                                    </svg>
+                                </button>
+                            </div>
+                        ) : (
+                            <button
+                                type="button"
+                                onMouseEnter={() => {
+                                    for (const pageKey of group.pageKeys) preloadPage(pageKey);
+                                }}
+                                onClick={() => setOpenGroup((prev) => (prev === group.key ? null : group.key))}
+                                aria-expanded={isOpen}
+                                aria-haspopup="menu"
+                                className={[
+                                    "flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap",
+                                    isGroupActive
+                                        ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                                        : isOpen
+                                            ? "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-hover)] text-[color:var(--wf-text-strong)]"
+                                            : "border-transparent text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]",
+                                ].join(" ")}
+                            >
+                                <span>{group.label}</span>
+                                <svg
+                                    className={["h-3.5 w-3.5 opacity-70 transition-transform", isOpen ? "rotate-180" : ""].join(" ")}
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <path d="m6 9 6 6 6-6" />
+                                </svg>
+                            </button>
+                        )}
 
                         {isOpen && (
                             <div

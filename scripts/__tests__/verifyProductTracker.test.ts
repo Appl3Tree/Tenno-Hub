@@ -32,19 +32,58 @@ describe("verifyProductTracker", () => {
 
         const runtimeSnapshot = loadProductTracker();
         expect(result.snapshot?.counts).toEqual(runtimeSnapshot.counts);
-        expect(runtimeSnapshot.features.length).toBeGreaterThanOrEqual(28);
-        expect(runtimeSnapshot.defects.length).toBeGreaterThanOrEqual(30);
+        expect(EXPECTED_CANONICAL_ROUTE_SLUGS).toHaveLength(23);
+        expect(EXPECTED_CANONICAL_ROUTE_SLUGS).toContain("codex");
+        expect(runtimeSnapshot.features.length).toBeGreaterThanOrEqual(34);
+        expect(runtimeSnapshot.defects.length).toBeGreaterThanOrEqual(34);
 
         const coveredSlugs = new Set(runtimeSnapshot.features.map((f) => f.routeSlug));
+        const coveredQaSlugs = new Set(runtimeSnapshot.qaCases.map((q) => q.routeSlug));
         for (const slug of EXPECTED_CANONICAL_ROUTE_SLUGS) {
             expect(coveredSlugs.has(slug)).toBe(true);
+            expect(coveredQaSlugs.has(slug)).toBe(true);
         }
         expect(coveredSlugs.has("#search-detail")).toBe(true);
+        expect(coveredQaSlugs.has("#search-detail")).toBe(true);
 
         const statusMd = renderStatusMarkdown(runtimeSnapshot);
         const summaryMd = renderTrackerSummaryMarkdown(runtimeSnapshot);
         expect(statusMd).toContain(BASELINE_COMMIT_SHA);
+        expect(summaryMd).toContain("23 Canonical Slugs");
+        expect(summaryMd).toContain("FEAT-CODEX-UNIFIED");
         expect(summaryMd).toContain("WS-DESC-DETAIL");
+    });
+
+    it("fails closed when the codex route or expected Codex controls are omitted", () => {
+        const bundles = cloneValidBundles();
+        bundles.features = bundles.features.map((feature) =>
+            feature.id === "FEAT-CODEX-UNIFIED"
+                ? {
+                      ...feature,
+                      routeSlug: "inventory",
+                      controls: feature.controls.filter(
+                          (control) => control !== "Added in release selector & advanced range controls",
+                      ),
+                  }
+                : feature.id === "FEAT-CODEX-RELEASE-DATA"
+                  ? { ...feature, routeSlug: "inventory" }
+                  : feature,
+        );
+        bundles.qaCases = bundles.qaCases.map((qa) =>
+            qa.routeSlug === "codex" ? { ...qa, routeSlug: "inventory" } : qa,
+        );
+
+        const result = verifyTrackerBundles(bundles, BASELINE_COMMIT_SHA);
+        expect(result.ok).toBe(false);
+        expect(result.errors.some((e) => e.includes("Missing expected route slug 'codex' in features.json"))).toBe(true);
+        expect(result.errors.some((e) => e.includes("Missing expected route slug 'codex' in qa-cases.json"))).toBe(true);
+        expect(
+            result.errors.some(
+                (e) =>
+                    e.includes("Added in release selector & advanced range controls") &&
+                    e.includes("FEAT-CODEX-UNIFIED"),
+            ),
+        ).toBe(true);
     });
 
     it("(a) fails closed when an expected feature / canonical route row is omitted", () => {

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "releaseCount": 1016,
+  "collectibleCount": 19719,
+  "excludedCount": 4684,
+  "countsByPrecision": {
+    "exact": 12694,
+    "family": 0,
+    "interval": 7021,
+    "date_only": 0,
+    "unverified": 4
+  },
+  "countsByCategory": {
+    "warframes": 123,
+    "weapons": 713,
+    "companions": 84,
+    "vehicles": 17,
+    "mods": 1620,
+    "arcanes": 207,
+    "blueprints": 1951,
+    "components": 1468,
+    "relics": 3362,
+    "resources": 448,
+    "gear": 186,
+    "railjack": 156,
+    "skins": 4995,
+    "glyphs_sigils": 2216,
+    "decorations": 1929,
+    "honoria": 244
+  },
+  "familyOnlyCountsByMajor": {},
+  "displayAliasById": {
+    "items:/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionBase": "items:/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionA",
+    "items:/Lotus/StoreItems/Types/Items/MiscItems/Forma": "items:/Lotus/Types/Items/MiscItems/Forma"
+  },
+  "indexUncompressedBytes": 13427527,
+  "indexSha256": "ebe15003613efc24cb2f122067c293fd6abd79a7124d0afb99cc4578dfaa2886"
+}

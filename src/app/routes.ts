@@ -26,6 +26,7 @@ export const NAV_ROUTES: NavRoute[] = [
     { key: "account_profile", label: "Account Profile", desc: "Review imported account statistics and progression.", mode: "progression" },
     { key: "handbook", label: "Tenno's Handbook", shortLabel: "Handbook", desc: "Quest order, mechanics, and system reference.", mode: "progression", hiddenInSidebar: true },
 
+    { key: "codex", label: "Codex", shortLabel: "Codex", desc: "Unified catalog across all items, mods, arcanes, relics, and updates.", mode: "collection" },
     { key: "inventory", label: "Inventory", desc: "Full catalog by category with filters.", mode: "collection" },
     { key: "mods", label: "Mods", shortLabel: "Mods", desc: "Browse mods, rivens, and drop locations.", mode: "collection" },
     { key: "arcanes", label: "Arcanes", shortLabel: "Arcanes", desc: "Track arcane ownership, ranks, and acquisition.", mode: "collection" },
@@ -89,7 +90,7 @@ export const WORK_MODE_ORDER: WorkModeKey[] = ["command", "progression", "collec
 const WORK_MODE_DEFAULT_ROUTES: Record<WorkModeKey, PageKey> = {
     command: "dashboard",
     progression: "goals",
-    collection: "inventory",
+    collection: "codex",
     planning: "requirements",
     mini_games: "portau_solver",
     system: "settings",

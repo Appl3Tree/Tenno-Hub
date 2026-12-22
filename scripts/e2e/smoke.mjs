@@ -36,6 +36,7 @@ const FULL_ROUTE_MATRIX = [
   { hash: "#/challenges", routeKey: "challenges", heading: /^Challenges$/i },
   { hash: "#/account-profile", routeKey: "account_profile", heading: /Account profile/i },
   { hash: "#/handbook", routeKey: "handbook", heading: /Quick Start|Tenno's Handbook|Myths/i },
+  { hash: "#/codex", routeKey: "codex", heading: /^Codex$/i },
   { hash: "#/inventory", routeKey: "inventory", heading: /^Inventory$/i },
   { hash: "#/mods", routeKey: "mods", heading: /^Mods$/i },
   { hash: "#/arcanes", routeKey: "arcanes", heading: /^Arcanes$/i },
@@ -493,7 +494,16 @@ async function assertPageHealthy(page, expectedHeadingRegex) {
 
 async function navigateDesktop(page, groupLabel, routeLabel) {
   const topbar = page.locator(".wf-topbar");
-  const groupButton = topbar.getByRole("button", { name: new RegExp(`^${escapeRegExp(groupLabel)}(?: menu)?$`, "i") }).first();
+  if (/^codex$/i.test(groupLabel) && /^codex$/i.test(routeLabel)) {
+    const directButton = topbar.getByRole("button", { name: /^Codex$/i }).first();
+    await directButton.waitFor({ state: "visible", timeout: 5_000 });
+    await directButton.click();
+    return;
+  }
+  const menuTriggerPattern = /^codex$/i.test(groupLabel)
+    ? /^Codex menu$/i
+    : new RegExp(`^${escapeRegExp(groupLabel)}(?: menu)?$`, "i");
+  const groupButton = topbar.getByRole("button", { name: menuTriggerPattern }).first();
   await groupButton.waitFor({ state: "visible", timeout: 5_000 });
   await groupButton.click();
   const menu = page.locator('[role="menu"]:visible');
@@ -661,10 +671,11 @@ async function run() {
       { mode: "Progression", route: "Intrinsics", heading: /^Intrinsics$/i, expectedHash: "#/intrinsics" },
       { mode: "Progression", route: "Challenges", heading: /Challenges/i, expectedHash: "#/challenges" },
       { mode: "Progression", route: "Account Profile", heading: /Account profile/i, expectedHash: "#/account-profile" },
-      { mode: "Arsenal", route: "Inventory", heading: /Inventory/i, expectedHash: "#/inventory" },
-      { mode: "Arsenal", route: "Mods", heading: /Mods/i, expectedHash: "#/mods" },
-      { mode: "Arsenal", route: "Arcanes", heading: /Arcanes/i, expectedHash: "#/arcanes" },
-      { mode: "Arsenal", route: "Star Chart", heading: /Star Chart/i, expectedHash: "#/star-chart" },
+      { mode: "Codex", route: "Codex", heading: /^Codex$/i, expectedHash: "#/codex" },
+      { mode: "Codex", route: "Inventory", heading: /Inventory/i, expectedHash: "#/inventory" },
+      { mode: "Codex", route: "Mods", heading: /Mods/i, expectedHash: "#/mods" },
+      { mode: "Codex", route: "Arcanes", heading: /Arcanes/i, expectedHash: "#/arcanes" },
+      { mode: "Codex", route: "Star Chart", heading: /Star Chart/i, expectedHash: "#/star-chart" },
       { mode: "Farm & Plan", route: "Farming", heading: /Farming/i, expectedHash: "#/farming" },
       { mode: "Farm & Plan", route: "Relic Planner", heading: /Relic/i, expectedHash: "#/relic-planner" },
       { mode: "Farm & Plan", route: "Build Planner", heading: /Build Planner|Mod Builder/i, expectedHash: "#/build-planner" },
@@ -751,8 +762,8 @@ async function run() {
       );
       await page.locator(".wf-topbar").waitFor({ state: "visible", timeout: 5_000 });
       const checkedCount = FULL_ROUTE_MATRIX.length * 2;
-      if (checkedCount !== 44) {
-        throw new Error(`Expected 44 Desktop route-theme cells (22 routes x 2 themes), got ${checkedCount}`);
+      if (checkedCount !== 46) {
+        throw new Error(`Expected 46 Desktop route-theme cells (23 routes x 2 themes), got ${checkedCount}`);
       }
       return {
         routes: FULL_ROUTE_MATRIX.length,
@@ -843,7 +854,7 @@ async function run() {
     });
 
     await recordCheck("lazy_bundle.entity_details", async () => {
-      await navigateDesktop(page, "Arsenal", "Inventory");
+      await navigateDesktop(page, "Codex", "Inventory");
       await assertPageHealthy(page, /Inventory/i);
 
       const firstItemBtn = page.locator('button[title="Click for details"]').first();
@@ -977,7 +988,7 @@ async function run() {
       const dashMetrics = await assertPageHealthy(page, /Dashboard|Today/i);
       await navigateDesktop(page, "Progression", "Mastery");
       const masteryMetrics = await assertPageHealthy(page, /Mastery/i);
-      await navigateDesktop(page, "Arsenal", "Inventory");
+      await navigateDesktop(page, "Codex", "Inventory");
       const invMetrics = await assertPageHealthy(page, /Inventory/i);
 
       return {
@@ -1229,7 +1240,7 @@ async function run() {
       await bottomNav.waitFor({ state: "visible", timeout: 5_000 });
 
       const tabTargets = [
-        { label: "Arsenal", routeKey: "inventory", heading: /^Inventory$/i },
+        { label: "Codex", routeKey: "codex", heading: /^Codex$/i },
         { label: "Farm", routeKey: "requirements", heading: /Farming Planner/i },
         { label: "Star Chart", routeKey: "starchart", heading: /Star Chart/i },
         { label: "Today", routeKey: "dashboard", heading: /Dashboard|Orbiter|Today/i },
@@ -1262,7 +1273,7 @@ async function run() {
     });
 
     const mobileChecks = [
-      { mode: "Arsenal", route: "Inventory", heading: /Inventory/i },
+      { mode: "Codex", route: "Inventory", heading: /Inventory/i },
       { mode: "Progression", route: "Syndicates", heading: /Syndicates/i },
       { mode: "Progression", route: "Challenges", heading: /Challenges/i },
     ];
@@ -1316,8 +1327,8 @@ async function run() {
       }
       await mobilePage.evaluate(() => document.documentElement.classList.remove("theme-light"));
       const checkedCount = FULL_ROUTE_MATRIX.length * 2;
-      if (checkedCount !== 44) {
-        throw new Error(`Expected 44 Mobile route-theme cells (22 routes x 2 themes), got ${checkedCount}`);
+      if (checkedCount !== 46) {
+        throw new Error(`Expected 46 Mobile route-theme cells (23 routes x 2 themes), got ${checkedCount}`);
       }
       return {
         routes: FULL_ROUTE_MATRIX.length,
@@ -1648,8 +1659,8 @@ async function run() {
           const metrics = await assertPageHealthy(qaPage, entry.heading);
           overflows[entry.hash] = metrics.overflowX;
         }
-        if (FULL_ROUTE_MATRIX.length !== 22) {
-          throw new Error(`Expected 22 canonical routes at 1920x1080, got ${FULL_ROUTE_MATRIX.length}`);
+        if (FULL_ROUTE_MATRIX.length !== 23) {
+          throw new Error(`Expected 23 canonical routes at 1920x1080, got ${FULL_ROUTE_MATRIX.length}`);
         }
         return { viewport: "1920x1080", checked: FULL_ROUTE_MATRIX.length, maxOverflow: Math.max(...Object.values(overflows)) };
       });
@@ -1899,7 +1910,7 @@ async function run() {
 
       await recordCheck("qa.arsenal_route_switch_latency", async () => {
         const results = {};
-        for (const route of ["inventory", "mods", "arcanes"]) {
+        for (const route of ["codex", "inventory", "mods", "arcanes"]) {
           const perfCtx = await browser.newContext({ viewport: { width: 1920, height: 1080 } });
           await stubExternalEndpoints(perfCtx);
           const perfPage = await perfCtx.newPage();
@@ -1982,6 +1993,179 @@ async function run() {
           }
         }
         return results;
+      });
+
+      await recordCheck("qa.unified_codex_u42_dossier_specialist_and_bulk_goals", async () => {
+        const codexCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+        await stubExternalEndpoints(codexCtx);
+        const codexRequests = [];
+        const cPage = await codexCtx.newPage();
+        cPage.setDefaultTimeout(DEFAULT_TIMEOUT_MS);
+        attachNetworkAndErrorListeners(cPage, localOrigin);
+        cPage.on("request", (req) => {
+          if (req.url().includes("codex-index.v1.auto.json.gz")) {
+            codexRequests.push(req.url());
+          }
+        });
+
+        try {
+          // 1. Dashboard & default Inventory do NOT eagerly fetch Codex index
+          await cPage.goto(`${baseUrl}#/dashboard`, { waitUntil: "domcontentloaded" });
+          await assertPageHealthy(cPage, /Dashboard|Orbiter|Today/i);
+          if (codexRequests.length !== 0) {
+            throw new Error(`Dashboard eagerly fetched Codex index: ${codexRequests.join(", ")}`);
+          }
+
+          // 2. Global quick search palette transfers query via "See all results in Codex"
+          const paletteInput = cPage.locator('input[aria-label="Catalog search"]');
+          await paletteInput.click();
+          await paletteInput.fill("Voruna Prime");
+          const seeAllBtn = cPage.locator("#wf-catalog-see-all-codex");
+          await seeAllBtn.waitFor({ state: "visible", timeout: 10_000 });
+          await seeAllBtn.click();
+
+          await cPage.waitForFunction(
+            () => window.location.hash.startsWith("#/codex") && window.location.hash.includes("Voruna"),
+            undefined,
+            { timeout: 10_000 },
+          );
+          await assertPageHealthy(cPage, /^Codex$/i);
+
+          // Verify no duplicate full search box in Topbar on #/codex
+          const visibleCatalogInputs = await cPage.locator('input[aria-label="Catalog search"]:visible').count();
+          if (visibleCatalogInputs !== 0) {
+            throw new Error(`Expected compact Quick Dossier Jump on #/codex instead of duplicate search input (found ${visibleCatalogInputs})`);
+          }
+
+          // Clear search text and verify full default browse (18k+ with spoiler protection, 20k+ total)
+          await cPage.locator('button[aria-label="Clear search query"]').click();
+          await cPage.waitForFunction(
+            () => /(?:1[89]|20),\d{3}\s+collectibles/i.test(document.querySelector("main")?.innerText ?? ""),
+            undefined,
+            { timeout: 10_000 },
+          );
+
+          // 3. Select Added in -> Update 42 (The Shadowgrapher)
+          await cPage.locator("button", { hasText: /Added in:/i }).first().click();
+          const relDialog = cPage.locator('[role="dialog"][aria-label="Filter by Warframe update or patch"]');
+          await relDialog.waitFor({ state: "visible", timeout: 5_000 });
+          const relSearch = relDialog.locator('input[aria-label="Search Warframe updates and patches"]');
+          await relSearch.fill("The Shadowgrapher");
+          await relDialog.getByRole("option", { name: /Update 42/i }).first().click();
+
+          await cPage.waitForFunction(
+            () => window.location.hash.includes("update=42") && /Update 42 · all 42\.x/i.test(document.querySelector("main")?.innerText ?? ""),
+            undefined,
+            { timeout: 10_000 },
+          );
+
+          // Multi-category filter: Warframes + Resources proves undated-upstream Atramentum appears alongside Follie
+          const catGroup = cPage.locator('[role="group"][aria-label="Filter current Codex results by collectible category"]');
+          await catGroup.getByRole("button", { name: /^Warframes:/i }).click();
+          await catGroup.getByRole("button", { name: /^Resources & Fish:/i }).click();
+          await cPage.waitForFunction(
+            () => {
+              const t = document.querySelector("main")?.innerText ?? "";
+              return /Follie/i.test(t) && /Atramentum/i.test(t) && /Voruna Prime/i.test(t) && !/Styanax Prime/i.test(t);
+            },
+            undefined,
+            { timeout: 10_000 },
+          );
+
+          // Inspect Voruna Prime Dossier -> verify Release & Update History + Browse Update 42
+          const vorunaInspect = cPage.locator('[data-codex-cid="items:/Lotus/Powersuits/Werewolf/VorunaPrime"]').first();
+          await vorunaInspect.click();
+          const dossier = cPage.locator('[role="dialog"][aria-labelledby="search-detail-title"]');
+          await dossier.waitFor({ state: "visible", timeout: 10_000 });
+          await cPage.waitForFunction(
+            () => {
+              const d = document.querySelector('[role="dialog"][aria-labelledby="search-detail-title"]')?.innerText ?? "";
+              return /Release & Update History/i.test(d) && /42\.0\.6/i.test(d) && /Browse Update 42 in Codex/i.test(d);
+            },
+            undefined,
+            { timeout: 10_000 },
+          );
+          await cPage.getByRole("button", { name: /Close catalog inspector/i }).click();
+          await dossier.waitFor({ state: "detached", timeout: 5_000 });
+          // Exact filters survive Dossier round-trip
+          const postDossierHash = await cPage.evaluate(() => window.location.hash);
+          if (!postDossierHash.includes("update=42")) {
+            throw new Error(`Expected #/codex?update=42... to survive Dossier close, got ${postDossierHash}`);
+          }
+
+          // 4. Real UI ownership change (Unknown -> Confirmed Missing on Voruna Prime, Unknown -> Owned on Follie) -> Bulk Goals Preview -> Cancel (0 writes) -> Confirm -> Undo
+          await cPage.evaluate(() => {
+            window.location.hash = "#/codex?update=42&cat=warframes";
+          });
+          const vorunaRowInspect = cPage.locator('[data-codex-cid="items:/Lotus/Powersuits/Werewolf/VorunaPrime"]').first();
+          await vorunaRowInspect.waitFor({ state: "visible", timeout: 10_000 });
+          await vorunaRowInspect.click();
+          await dossier.waitFor({ state: "visible", timeout: 10_000 });
+          await dossier.getByRole("button", { name: /Increase owned count/i }).click();
+          await dossier.getByRole("button", { name: /Decrease owned count/i }).click();
+          await cPage.getByRole("button", { name: /Close catalog inspector/i }).click();
+          await dossier.waitFor({ state: "detached", timeout: 5_000 });
+
+          const follieInspect = cPage.locator('[data-codex-cid="items:/Lotus/Powersuits/Inkblot/Inkblot"]').first();
+          await follieInspect.waitFor({ state: "visible", timeout: 10_000 });
+          await follieInspect.click();
+          await dossier.waitFor({ state: "visible", timeout: 10_000 });
+          await dossier.getByRole("button", { name: /Increase owned count/i }).click();
+          await cPage.getByRole("button", { name: /Close catalog inspector/i }).click();
+          await dossier.waitFor({ state: "detached", timeout: 5_000 });
+          await cPage.waitForFunction(
+            () => /1 Owned/i.test(document.querySelector("main")?.innerText ?? "") && /1 Confirmed Missing/i.test(document.querySelector("main")?.innerText ?? ""),
+            undefined,
+            { timeout: 10_000 },
+          );
+
+          const previewMissingBtn = cPage.getByRole("button", { name: /Preview Goals for All Matching Missing/i });
+          await previewMissingBtn.click();
+          const bulkDialog = cPage.getByRole("dialog", { name: /Review Bulk Goals Addition/i });
+          await bulkDialog.waitFor({ state: "visible", timeout: 10_000 });
+          await bulkDialog.getByRole("button", { name: /^Cancel$/i }).click();
+          await bulkDialog.waitFor({ state: "detached", timeout: 5_000 });
+
+          await previewMissingBtn.click();
+          await bulkDialog.waitFor({ state: "visible", timeout: 10_000 });
+          await bulkDialog.getByRole("button", { name: /^Add 1 Goal$/i }).click();
+          await bulkDialog.waitFor({ state: "detached", timeout: 5_000 });
+
+          const undoBtn = cPage.getByRole("button", { name: /^Undo$/i });
+          await undoBtn.waitFor({ state: "visible", timeout: 5_000 });
+          await undoBtn.click();
+          await cPage.waitForFunction(
+            () => /Restored your previous Goals snapshot|Preview Goals for All Matching Missing \(1\)/i.test(document.querySelector("main")?.innerText ?? ""),
+            undefined,
+            { timeout: 5_000 },
+          );
+
+          // 5. Specialist Inventory undated date filter fix verification
+          await cPage.goto(`${baseUrl}#/inventory`, { waitUntil: "domcontentloaded" });
+          await assertPageHealthy(cPage, /^Inventory$/i);
+          const filtersToggle = cPage.getByRole("button", { name: /Filters/i }).first();
+          await filtersToggle.click();
+          const relSelect = cPage.locator("label", { hasText: /^Release/ }).locator("select");
+          await relSelect.selectOption("after");
+          const dateInput = cPage.locator('input[aria-label="Release date"]');
+          await dateInput.fill("2099-01-01");
+          await cPage.waitForFunction(
+            () => /No inventory items match|0 items/i.test(document.querySelector("main")?.innerText ?? ""),
+            undefined,
+            { timeout: 10_000 },
+          );
+
+          return {
+            dashboardZeroCodexFetch: true,
+            paletteTransferVerified: true,
+            u42FollieAtramentumVorunaVerified: true,
+            dossierProvenanceVerified: true,
+            bulkGoalsCancelConfirmUndoVerified: true,
+            inventoryUndatedFilterFixed: true,
+          };
+        } finally {
+          await codexCtx.close();
+        }
       });
 
       await recordCheck("qa.settings_confirm_modal_no_native_dialog", async () => {

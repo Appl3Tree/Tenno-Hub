@@ -7,6 +7,7 @@ import {
     inspectJsonText,
     validateDropDataAggregateMatches,
     validateDropDataJsonFile,
+    validatePatchlogsJson,
 } from "./lib/externalDataPipeline";
 import {
     buildResolvedWarframeItemsAll,
@@ -18,6 +19,7 @@ const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(SCRIPT_DIR, "..");
 const ITEMS_DIR = path.join(ROOT, "external/warframe-items/raw");
 const DROP_DIR = path.join(ROOT, "external/warframe-drop-data/raw");
+const PATCHLOGS_FILE = path.join(ROOT, "external/warframe-patchlogs/raw/patchlogs.json");
 
 async function main(): Promise<void> {
     const allowKnownUpstreamDefects = process.argv.includes("--allow-known-upstream-defects");
@@ -88,8 +90,19 @@ async function main(): Promise<void> {
         }
     }
 
+    let patchlogCount = 0;
+    try {
+        const rawPatchlogs = await readFile(PATCHLOGS_FILE, "utf8");
+        const info = inspectJsonText("patchlogs.json", rawPatchlogs);
+        validatePatchlogsJson("patchlogs.json", info.value);
+        patchlogCount = (info.value as unknown[]).length;
+    } catch (error) {
+        errors.push(`warframe-patchlogs: ${(error as Error).message}`);
+    }
+
     console.log(`WFCD item coverage: ${itemCount} unique aggregate items across ${itemFileCount} category files.`);
     console.log(`WFCD drop-data coverage: ${dropFileCount}/${dropNames.length} JSON files passed schema and integrity checks.`);
+    console.log(`WFCD patchlogs coverage: ${patchlogCount} patchlog entries passed schema checks.`);
     if (errors.length > 0) {
         for (const error of errors) console.error(`  [integrity failure] ${error}`);
         process.exitCode = 1;

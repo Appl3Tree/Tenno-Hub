@@ -25,8 +25,10 @@ jobs:
           node-version: "24.24.0"
           cache: npm
       - run: npm ci
-      - name: Verify product tracker schema and cross-references
-        run: npm run verify:tracker
+      - name: Verify product tracker schema and Codex release history integrity
+        run: |
+          npm run verify:tracker
+          npm run audit:codex-releases
       - name: Build production application and verify zero dev bundle leakage
         run: |
           npm run build

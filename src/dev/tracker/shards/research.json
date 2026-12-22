@@ -279,5 +279,93 @@
       "SET-TOGGLES-AND-LABELS-A11Y"
     ],
     "summary": "Defines normative Level AA criteria requiring keyboard-operable alternatives to pointer dragging (Portau/Komi), focus containment in modal dialogs, visible focus rings, valid ARIA roles, and touch-friendly target sizing."
+  },
+  {
+    "id": "RES-DE-U42-SHADOWGRAPHER",
+    "topic": "Update 42: The Shadowgrapher — Launch Additions, Atramentum Resource & Arcane Battery Fix",
+    "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/42-0-0",
+    "sourceAuthority": "digital_extremes",
+    "sectionOrRow": "Update 42: The Shadowgrapher Additions & Fixes; Official Launch Announcement",
+    "patchVersion": "42.0.0",
+    "scope": "Follie Warframe, Enkaus, Coda Bubonico, Kuva Ghoulsaw, Tenet Quanta, Truth's Flame, Atramentum resource, launch cosmetics; Arcane Battery bug fix does not reset introduction",
+    "platform": "PC / Cross-Platform",
+    "effectiveDate": "2026-03-25",
+    "retrievalDate": "2026-12-21",
+    "inputFingerprint": "de-patch-notes-pc-42-0-0-shadowgrapher",
+    "coveredEntityIds": [
+      "FEAT-CODEX-RELEASE-DATA",
+      "FEAT-CODEX-UNIFIED"
+    ],
+    "summary": "Establishes Update 42.0.0 launch membership (including Follie and Atramentum resource despite date display differences between announcement and PC patch notes) and confirms Arcane Battery was only fixed, remaining introduced in Update 36.0."
+  },
+  {
+    "id": "RES-DE-HOTFIX-42-0-5-ATRAMENTUM",
+    "topic": "The Shadowgrapher: Hotfix 42.0.5 — Operation: Atramentum Public Launch",
+    "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/42-0-5",
+    "sourceAuthority": "digital_extremes",
+    "sectionOrRow": "Operation: Atramentum — starts later today!",
+    "patchVersion": "42.0.5",
+    "scope": "First public availability of Operation: Atramentum event items and Chromatic Atramentum vs 42.0.0 asset preload",
+    "platform": "PC / Cross-Platform",
+    "effectiveDate": "2026-04-02",
+    "retrievalDate": "2026-12-21",
+    "inputFingerprint": "de-patch-notes-pc-42-0-5-operation-atramentum",
+    "coveredEntityIds": [
+      "FEAT-CODEX-RELEASE-DATA"
+    ],
+    "summary": "Confirms Operation: Atramentum launched publicly on 2026-04-02 with Hotfix 42.0.5 even though event badge/resource paths were preloaded in 42.0.0 game files."
+  },
+  {
+    "id": "RES-DE-HOTFIX-42-0-6-VORUNA-PRIME",
+    "topic": "Voruna Prime: Hotfix 42.0.6 + 42.0.6.1 — Same-Page Hotfix Split, Relics, Augments & Vaulting",
+    "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/42-0-6",
+    "sourceAuthority": "digital_extremes",
+    "sectionOrRow": "Voruna Prime Access, Nightwave Augments, Relic Additions & Hotfix 42.0.6.1 Fixes",
+    "patchVersion": "42.0.6",
+    "scope": "Voruna Prime, Perigale Prime, Sarofang Prime, Voruna Prime Relics, Velox Conclusion, Sentient Incision in 42.0.6; zero new items in 42.0.6.1; vaulted items retain original introductions",
+    "platform": "PC / Cross-Platform",
+    "effectiveDate": "2026-04-08",
+    "retrievalDate": "2026-12-21",
+    "inputFingerprint": "de-patch-notes-pc-42-0-6-voruna-prime",
+    "coveredEntityIds": [
+      "FEAT-CODEX-RELEASE-DATA",
+      "FEAT-CODEX-UNIFIED"
+    ],
+    "summary": "Separates Hotfix 42.0.6 introductions from Hotfix 42.0.6.1 bug fixes on the combined patch-notes page and verifies vaulting announcements do not create new introductions."
+  },
+  {
+    "id": "RES-DE-HOTFIX-42-0-10-SECURA-LECTA",
+    "topic": "Voruna Prime: Hotfix 42.0.10 — Numeric Segment Ordering (42.0.10 > 42.0.9) & Secura Lecta Change",
+    "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/42-0-10",
+    "sourceAuthority": "digital_extremes",
+    "sectionOrRow": "Changes & Fixes — Secura Lecta",
+    "patchVersion": "42.0.10",
+    "scope": "Multi-digit hotfix ordering after 42.0.9 and non-introduction rule for modified existing weapons",
+    "platform": "PC / Cross-Platform",
+    "effectiveDate": "2026-05-06",
+    "retrievalDate": "2026-12-21",
+    "inputFingerprint": "de-patch-notes-pc-42-0-10",
+    "coveredEntityIds": [
+      "FEAT-CODEX-RELEASE-DATA"
+    ],
+    "summary": "Confirms Hotfix 42.0.10 orders after 42.0.9 and that changes to Secura Lecta do not reclassify Secura Lecta (introduced in The Silver Grove Update 3 / 2016-09-16) as a 42.0.10 addition."
+  },
+  {
+    "id": "RES-DE-U43-CONSTELLATIONS",
+    "topic": "Update 43.0 & Update 43.5: Amir's Shockwave — Cycle Boundary & Mixed New/Returning Rewards",
+    "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/43-5-0",
+    "sourceAuthority": "digital_extremes",
+    "sectionOrRow": "Update 43.0 (Styanax Prime, Arcane Sculptor) & Update 43.5 (Prototype Shock Coils, Returning Nightwave Rewards)",
+    "patchVersion": "43.5.0",
+    "scope": "Strict Update 42 < Update 43 boundary, 43.5 inclusion in Update 43 family, and separation of new augments from returning Nightwave Landing Craft rewards",
+    "platform": "PC / Cross-Platform",
+    "effectiveDate": "2026-08-12",
+    "retrievalDate": "2026-12-21",
+    "inputFingerprint": "de-patch-notes-pc-43-0-0-and-43-5-0",
+    "coveredEntityIds": [
+      "FEAT-CODEX-RELEASE-DATA",
+      "FEAT-CODEX-UNIFIED"
+    ],
+    "summary": "Verifies Styanax Prime and Arcane Sculptor belong to Update 43.0 (outside Update 42), Prototype Shock Coils belongs to Update 43.5 inside family 43, and returning Nightwave Landing Craft rewards keep their original historical introduction."
   }
 ]

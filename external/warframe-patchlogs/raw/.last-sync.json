@@ -1,0 +1,13 @@
+{
+  "dataset": "warframe-patchlogs",
+  "syncedAt": "2026-12-22T05:01:05.749Z",
+  "sourceCommitSha": "1891f661d65adba61d5f8bf9d15bdc2bec0ce183",
+  "sourceTreeUrl": "https://api.github.com/repos/WFCD/warframe-patchlogs/git/trees/1891f661d65adba61d5f8bf9d15bdc2bec0ce183?recursive=1",
+  "sourceBaseUrl": "https://raw.githubusercontent.com/WFCD/warframe-patchlogs/<commit-sha>/data",
+  "upstreamFiles": [
+    "patchlogs.json"
+  ],
+  "changedFiles": [
+    "patchlogs.json"
+  ]
+}

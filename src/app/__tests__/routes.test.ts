@@ -10,7 +10,8 @@ describe("workspace navigation routes", () => {
         }
     });
 
-    it("lands the app and data workspace on Settings", () => {
+    it("lands the collection workspace on Unified Codex and app/data workspace on Settings", () => {
+        expect(getDefaultRouteForMode("collection").key).toBe("codex");
         expect(getDefaultRouteForMode("system").key).toBe("settings");
     });
 
