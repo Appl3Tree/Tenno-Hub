@@ -180,7 +180,7 @@ function shallowBoolRecordEqual(a: Record<string, boolean>, b: Record<string, bo
     const keysB = Object.keys(b);
     if (keysA.length !== keysB.length) return false;
     for (const k of keysA) {
-        if (Boolean(a[k]) !== Boolean(b[k])) return false;
+        if (!Object.prototype.hasOwnProperty.call(b, k) || a[k] !== b[k]) return false;
     }
     return true;
 }

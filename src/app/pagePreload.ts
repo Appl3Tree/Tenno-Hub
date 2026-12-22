@@ -98,9 +98,8 @@ export function isSaveDataConnection(nav: unknown = typeof navigator !== "undefi
     );
 }
 
-export function shouldSuppressIdlePreload(
+export function isConstrainedNetworkConnection(
     nav: unknown = typeof navigator !== "undefined" ? navigator : undefined,
-    win: Pick<Window, "matchMedia"> | undefined = typeof window !== "undefined" ? window : undefined,
 ): boolean {
     if (isSaveDataConnection(nav)) return true;
     if (nav && typeof nav === "object" && "connection" in nav) {
@@ -110,6 +109,14 @@ export function shouldSuppressIdlePreload(
             return true;
         }
     }
+    return false;
+}
+
+export function shouldSuppressIdlePreload(
+    nav: unknown = typeof navigator !== "undefined" ? navigator : undefined,
+    win: Pick<Window, "matchMedia"> | undefined = typeof window !== "undefined" ? window : undefined,
+): boolean {
+    if (isConstrainedNetworkConnection(nav)) return true;
     try {
         if (win && typeof win.matchMedia === "function") {
             if (win.matchMedia("(max-width: 767px), (pointer: coarse)").matches) {

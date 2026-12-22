@@ -858,15 +858,6 @@ export function applyGeneratedItemOverrides(base: FullCatalog, rawOverrides: unk
     return rebuildFullCatalogFromRecords(records);
 }
 
-function buildDefaultFullCatalogWithOverrides(): FullCatalog {
-    const base = buildFullCatalog();
-    const doc = farmingItemOverrides as unknown as { overrides?: unknown[] };
-    if (Array.isArray(doc?.overrides) && doc.overrides.length === 0) {
-        return base;
-    }
-    return applyGeneratedItemOverrides(base, farmingItemOverrides);
-}
-
-export const FULL_CATALOG: FullCatalog = buildDefaultFullCatalogWithOverrides();
-export const FULL_CATALOG_BASE: FullCatalog = FULL_CATALOG;
+export const FULL_CATALOG_BASE: FullCatalog = buildFullCatalog();
+export const FULL_CATALOG: FullCatalog = applyGeneratedItemOverrides(FULL_CATALOG_BASE, farmingItemOverrides);
 

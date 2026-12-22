@@ -15,7 +15,7 @@ for (const src of CATALOG_SOURCES) {
           const w = {};
           for (const [wk, wv] of Object.entries(copy.rawWfcd)) {
             if (wk === "wfcdFile" || wk === "source") continue;
-            if (wv === null || wv === undefined || wv === false) continue;
+            if (wv === null || wv === undefined) continue;
             if (Array.isArray(wv) && wv.length === 0) continue;
             if (wk === "name" && wv === rec.displayName) continue;
             w[wk] = wv;
@@ -28,7 +28,7 @@ for (const src of CATALOG_SOURCES) {
             if (lk === "texture" || lk === "texture_new") continue;
             if (lk === "path" && lv === rec.path) continue;
             if (lk === "name" && lv === rec.displayName) continue;
-            if (lv === null || lv === undefined || lv === false) continue;
+            if (lv === null || lv === undefined) continue;
             if (Array.isArray(lv) && lv.length === 0) continue;
             l[lk] = lv;
           }
@@ -49,7 +49,7 @@ for (const src of CATALOG_SOURCES) {
         const m = {};
         for (const [mk, mv] of Object.entries(copy)) {
           if (mk === "drops" || mk === "imageName" || mk === "wikiaThumbnail" || mk === "wikiaUrl" || mk === "introduced") continue;
-          if (mv === null || mv === undefined || mv === false) continue;
+          if (mv === null || mv === undefined) continue;
           if (Array.isArray(mv) && mv.length === 0) continue;
           m[mk] = mv;
         }

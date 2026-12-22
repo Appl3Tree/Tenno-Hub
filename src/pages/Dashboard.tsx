@@ -1,5 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useState } from "react";
-import { shouldSuppressIdlePreload } from "../app/pagePreload";
+import { isConstrainedNetworkConnection } from "../app/pagePreload";
 import DashboardOnboardingCard from "../components/DashboardOnboardingCard";
 import CommandDeck from "./dashboard/CommandDeck";
 import LiveActivitiesCard from "./dashboard/LiveActivitiesCard";
@@ -23,10 +23,22 @@ export default function Dashboard() {
     useEffect(() => {
         if (shouldHydrateCatalog) return;
         if (!shellData.activeGoalCount && !shellData.hasImportedProfile) return;
-        if (shouldSuppressIdlePreload()) return;
+        if (isConstrainedNetworkConnection()) return;
 
         let idleId: number | null = null;
-        const timerId = window.setTimeout(() => {
+        let retryTimerId: number | null = null;
+        const scheduleHydration = () => {
+            const active = typeof document !== "undefined" ? document.activeElement : null;
+            const isTyping = Boolean(
+                active &&
+                (active.tagName === "INPUT" ||
+                    active.tagName === "TEXTAREA" ||
+                    (active as HTMLElement).isContentEditable),
+            );
+            if (isTyping) {
+                retryTimerId = window.setTimeout(scheduleHydration, 2500);
+                return;
+            }
             if (typeof window.requestIdleCallback === "function") {
                 idleId = window.requestIdleCallback(
                     () => {
@@ -37,10 +49,13 @@ export default function Dashboard() {
             } else {
                 setShouldHydrateCatalog(true);
             }
-        }, 5500);
+        };
+
+        const timerId = window.setTimeout(scheduleHydration, 5500);
 
         return () => {
             window.clearTimeout(timerId);
+            if (retryTimerId !== null) window.clearTimeout(retryTimerId);
             if (idleId !== null && typeof window.cancelIdleCallback === "function") {
                 window.cancelIdleCallback(idleId);
             }

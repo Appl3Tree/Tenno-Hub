@@ -45,6 +45,7 @@ const FAST_JSON_SUFFIX = ".fastjson.js";
 function largeJsonFastParse(minBytes = 65_536): Plugin {
     return {
         name: "large-json-fast-parse",
+        apply: "build",
         enforce: "pre",
         async resolveId(source, importer, options) {
             if (!source.endsWith(".json") || source.includes("?")) return null;
@@ -62,44 +63,7 @@ function largeJsonFastParse(minBytes = 65_536): Plugin {
             if (!id.startsWith(FAST_JSON_PREFIX) || !id.endsWith(FAST_JSON_SUFFIX)) return null;
             const realPath = id.slice(FAST_JSON_PREFIX.length, -FAST_JSON_SUFFIX.length);
             const raw = readFileSync(realPath, "utf8");
-            let parsed = JSON.parse(raw) as unknown;
-            if (realPath.endsWith("prime-availability.auto.json") && parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
-                const full = parsed as Record<string, { name?: string; vaulted?: boolean; isPrime?: boolean; components?: string[] }>;
-                const keepPaths = new Set<string>();
-                const visit = (p: string) => {
-                    if (!p || keepPaths.has(p)) return;
-                    const entry = full[p];
-                    if (!entry) return;
-                    keepPaths.add(p);
-                    if (Array.isArray(entry.components)) {
-                        for (const comp of entry.components) visit(String(comp ?? ""));
-                    }
-                };
-                for (const [p, entry] of Object.entries(full)) {
-                    if (
-                        entry.isPrime ||
-                        entry.vaulted ||
-                        p.includes("/Projections/") ||
-                        /Prime|Umbra|Aya/i.test(p) ||
-                        /Prime|Forma|Relic|Aya/i.test(String(entry.name ?? ""))
-                    ) {
-                        visit(p);
-                    }
-                }
-                const compact: Record<string, unknown> = {};
-                for (const p of keepPaths) compact[p] = full[p];
-                parsed = compact;
-            } else if (
-                realPath.endsWith("farming-source-catalog.v1.auto.json") &&
-                parsed &&
-                typeof parsed === "object" &&
-                !Array.isArray(parsed) &&
-                "byId" in parsed
-            ) {
-                const doc = parsed as { byId?: Record<string, unknown> };
-                parsed = { byId: doc.byId ?? {} };
-            }
-            const minified = JSON.stringify(parsed);
+            const minified = JSON.stringify(JSON.parse(raw));
             return {
                 code: `export default /* @__PURE__ */ JSON.parse(${JSON.stringify(minified)});`,
                 map: null,
