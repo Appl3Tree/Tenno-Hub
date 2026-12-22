@@ -21,7 +21,7 @@ import {
     type RefinementTier,
     type RelicRarity,
 } from "../domain/logic/relicEfficiency";
-import { getSearchDetailRefForCatalogId } from "../domain/search/globalSearch";
+import { getSearchDetailRefForCatalogId } from "../domain/search/catalogDetailRef";
 import { buildSearchDetailHash } from "../domain/search/searchDetailHash";
 import { useVaultTraderData } from "../lib/useVaultTraderData";
 import { useWorldStateData } from "../lib/useWorldStateData";
@@ -45,6 +45,34 @@ const VoidTraceCalc = lazy(() => import("./relics/VoidTraceCalc"));
 const EMPTY_BOOLEAN_RECORD: Record<string, boolean> = {};
 const EMPTY_NUMBER_RECORD: Record<string, number> = {};
 const EMPTY_LIST: never[] = [];
+const RELIC_NAME_COLLATOR = new Intl.Collator();
+const RELIC_VISIBLE_PAGE_SIZE = 36;
+
+let cachedSortedAllRelics: RelicEntry[] | null = null;
+function getSortedAllRelics(): RelicEntry[] {
+    if (!cachedSortedAllRelics) {
+        cachedSortedAllRelics = getAllRelics()
+            .slice()
+            .sort((a, b) => RELIC_NAME_COLLATOR.compare(a.displayName, b.displayName));
+    }
+    return cachedSortedAllRelics;
+}
+
+let cachedAvailabilityTraderRef: VaultTrader | null | undefined = undefined;
+let cachedAvailabilityMap: Map<string, RelicAvailabilityStatus> | null = null;
+function getCachedAvailabilityByKey(
+    allRelics: RelicEntry[],
+    vaultTrader: VaultTrader | null | undefined,
+): Map<string, RelicAvailabilityStatus> {
+    if (cachedAvailabilityMap && cachedAvailabilityTraderRef === vaultTrader) {
+        return cachedAvailabilityMap;
+    }
+    cachedAvailabilityTraderRef = vaultTrader;
+    cachedAvailabilityMap = new Map(
+        allRelics.map((relic) => [relic.key, getReconciledRelicAvailabilityStatus(relic.key, vaultTrader)] as const),
+    );
+    return cachedAvailabilityMap;
+}
 const ERA_FILTERS = ["all", "lith", "meso", "neo", "axi", "requiem"] as const;
 type EraFilter = typeof ERA_FILTERS[number];
 type PlannerTab = "goals" | "farming" | "traces";
@@ -504,23 +532,21 @@ export default function RelicPlanner() {
         [effectiveCompletedPrereqs, goals, inventory],
     );
 
-    const allRelics = useMemo(
-        () => getAllRelics().slice().sort((a, b) => a.displayName.localeCompare(b.displayName)),
-        [],
-    );
+    const allRelics = useMemo(() => getSortedAllRelics(), []);
     const scoredByKey = useMemo(
         () => new Map(scoreRelicsForItems(goalItemIds).map((entry) => [entry.relic.key, entry] as const)),
         [goalItemIds],
     );
     const goalKeys = useMemo(() => new Set(scoredByKey.keys()), [scoredByKey]);
     const availabilityByKey = useMemo(
-        () => new Map(allRelics.map((relic) => [relic.key, getReconciledRelicAvailabilityStatus(relic.key, vaultTrader)] as const)),
+        () => getCachedAvailabilityByKey(allRelics, vaultTrader),
         [allRelics, vaultTrader],
     );
     const ownedByKey = useMemo(
         () => new Map(allRelics.map((relic) => [relic.key, getOwnedRelicCount(relic.key, inventory.counts ?? EMPTY_NUMBER_RECORD)] as const)),
         [allRelics, inventory.counts],
     );
+    const [visibleLimit, setVisibleLimit] = useState(RELIC_VISIBLE_PAGE_SIZE);
 
     const [tab, setTab] = useState<PlannerTab>("goals");
     const [farmingSelectedKeys, setFarmingSelectedKeys] = useState<Set<string>>(new Set());
@@ -532,10 +558,16 @@ export default function RelicPlanner() {
     const [expandAllRewards, setExpandAllRewards] = useState(false);
     const [fissureDifficulty, setFissureDifficulty] = useState<FissureDifficultyFilter>("all");
 
-    const orderedRelics = useMemo(
-        () => allRelics.slice().sort((a, b) => (scoredByKey.get(b.key)?.score ?? 0) - (scoredByKey.get(a.key)?.score ?? 0) || a.displayName.localeCompare(b.displayName)),
-        [allRelics, scoredByKey],
-    );
+    const orderedRelics = useMemo(() => {
+        if (scoredByKey.size === 0) return allRelics;
+        return allRelics
+            .slice()
+            .sort(
+                (a, b) =>
+                    (scoredByKey.get(b.key)?.score ?? 0) - (scoredByKey.get(a.key)?.score ?? 0) ||
+                    RELIC_NAME_COLLATOR.compare(a.displayName, b.displayName),
+            );
+    }, [allRelics, scoredByKey]);
 
     const filteredRelics = useMemo(() => {
         const query = search.trim().toLowerCase();
@@ -756,7 +788,7 @@ export default function RelicPlanner() {
                                 ) : null}
                             </div>
                             <div className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-2 2xl:grid-cols-3">
-                                {filteredRelics.map((relic) => (
+                                {filteredRelics.slice(0, visibleLimit).map((relic) => (
                                     <RelicCard
                                         key={relic.key}
                                         relic={relic}
@@ -779,6 +811,17 @@ export default function RelicPlanner() {
                                     />
                                 ))}
                             </div>
+                            {filteredRelics.length > visibleLimit ? (
+                                <div className="flex justify-center pt-2">
+                                    <button
+                                        type="button"
+                                        onClick={() => setVisibleLimit((limit) => limit + RELIC_VISIBLE_PAGE_SIZE)}
+                                        className="min-h-10 rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-4 py-2 text-xs font-semibold text-[color:var(--wf-text-strong)] hover:bg-[color:var(--wf-hover)]"
+                                    >
+                                        Show more relics ({Math.min(visibleLimit, filteredRelics.length)} of {filteredRelics.length} shown)
+                                    </button>
+                                </div>
+                            ) : null}
                         </div>
                     )}
                 </div>

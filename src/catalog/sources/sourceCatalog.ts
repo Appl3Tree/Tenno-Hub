@@ -7,8 +7,10 @@ import { normalizeSourceId, type SourceId } from "../../domain/ids/sourceIds";
 
 export type Source = { id: SourceId; label: string; type: "drop" | "crafting" | "vendor" | "other"; prereqIds?: string[] };
 export type RawSource = { id: string; label: string; type?: Source["type"]; prereqIds?: string[] };
-export const SOURCE_CATALOG: RawSource[] = compiledSources.catalog as RawSource[];
 export const SOURCE_INDEX_BASE = compiledSources.byId as Record<SourceId, Source>;
+export const SOURCE_CATALOG: RawSource[] = Array.isArray((compiledSources as { catalog?: unknown }).catalog)
+    ? ((compiledSources as { catalog: RawSource[] }).catalog)
+    : (Object.values(SOURCE_INDEX_BASE) as RawSource[]);
 type GeneratedSourceOverride = {
     id: string;
     operation: "add" | "remove" | "replace";

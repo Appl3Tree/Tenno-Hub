@@ -9,7 +9,7 @@ import { FULL_CATALOG } from "../domain/catalog/loadFullCatalog";
 import { getAcquisitionByCatalogId } from "../catalog/items/itemAcquisition";
 import { SOURCE_INDEX } from "../catalog/sources/sourceCatalog";
 import type { SourceId } from "../domain/ids/sourceIds";
-import { deriveDropDataAcquisitionByCatalogId, type AcquisitionDef as DropAcquisitionDef } from "../catalog/items/acquisitionFromDropData";
+import type { AcquisitionDef as DropAcquisitionDef } from "../catalog/items/acquisitionFromDropData";
 import {
     getAcquisitionCoverageSummary,
     getDefectSummary,
@@ -21,7 +21,7 @@ import {
 } from "../domain/logic/defectRegistry";
 import { STAR_CHART_DATA } from "../domain/catalog/starChart";
 import { getDropSourcesForStarChartNode } from "../domain/catalog/starChart/nodeDropSourceMap";
-import { getLootForStarChartNode } from "../domain/logic/nodeLootIndex";
+import type { NodeLootItem } from "../domain/logic/nodeLootIndex";
 import { WorkspaceSection, WorkspaceSegmented, WorkspaceSegmentedButton } from "../components/workspace/WorkspaceChrome";
 import {
     QUARANTINE_REASON_LABELS,
@@ -186,6 +186,23 @@ export default function Diagnostics() {
 
     const needsPlannerSnapshots = activeSection === "all" || activeSection === "progress" || activeSection === "exports" || activeSection === "debug";
     const needsDropCrossChecks = activeSection === "all" || activeSection === "exports";
+    const [dropMapOverride, setDropMapOverride] = useState<DropMap | null>(null);
+
+    useEffect(() => {
+        if (!needsDropCrossChecks || dropMapOverride !== null) return;
+        let active = true;
+        void import("../catalog/items/acquisitionFromDropData")
+            .then((mod) => {
+                if (!active) return;
+                setDropMapOverride(mod.deriveDropDataAcquisitionByCatalogId());
+            })
+            .catch(() => {
+                if (active) setDropMapOverride({});
+            });
+        return () => {
+            active = false;
+        };
+    }, [dropMapOverride, needsDropCrossChecks]);
 
     const computePlannerPair = useCallback(() => {
         const req = buildRequirementsSnapshot({
@@ -229,12 +246,7 @@ export default function Diagnostics() {
             .filter((h) => h?.reason === "unknown-acquisition")
             .filter((h) => !isRecipeKey(String(h?.key ?? "")));
 
-        let dropMap: DropMap = {};
-        try {
-            dropMap = deriveDropDataAcquisitionByCatalogId();
-        } catch {
-            dropMap = {};
-        }
+        const dropMap: DropMap = dropMapOverride ?? {};
 
         const withDropData: Array<{ catalogId: string; name: string; dropSources: string[] }> = [];
         const withoutDropData: Array<{ catalogId: string; name: string }> = [];
@@ -263,7 +275,7 @@ export default function Diagnostics() {
             withDropData,
             withoutDropData
         };
-    }, [farming, needsDropCrossChecks]);
+    }, [dropMapOverride, farming, needsDropCrossChecks]);
 
     // Cross-check: items flagged unknown-recipe-acquisition vs derived drop-data acquisition map (by catalogId)
     // This is intentionally recipe-only (so you can see whether drop-data has anything for these blueprint/part recipes).
@@ -274,12 +286,7 @@ export default function Diagnostics() {
         const hidden = Array.isArray(farming?.hidden) ? farming.hidden : [];
         const unknown = hidden.filter((h) => h?.reason === "unknown-recipe-acquisition");
 
-        let dropMap: DropMap = {};
-        try {
-            dropMap = deriveDropDataAcquisitionByCatalogId();
-        } catch {
-            dropMap = {};
-        }
+        const dropMap: DropMap = dropMapOverride ?? {};
 
         const withDropData: Array<{ catalogId: string; name: string; dropSources: string[] }> = [];
         const withoutDropData: Array<{ catalogId: string; name: string }> = [];
@@ -308,7 +315,7 @@ export default function Diagnostics() {
             withDropData,
             withoutDropData
         };
-    }, [farming, needsDropCrossChecks]);
+    }, [dropMapOverride, farming, needsDropCrossChecks]);
 
     const blocking = useMemo(() => {
         const rows = new Map<
@@ -407,27 +414,17 @@ export default function Diagnostics() {
     }, [defectRevision]);
     
     const dropAcqMapStats = useMemo(() => {
-        if (!needsDropCrossChecks) return { catalogIdsWithSources: 0 };
-        try {
-            const m = deriveDropDataAcquisitionByCatalogId();
-            return {
-                catalogIdsWithSources: Object.keys(m).length
-            };
-        } catch {
-            return { catalogIdsWithSources: 0 };
-        }
-    }, [needsDropCrossChecks]);
+        if (!needsDropCrossChecks || !dropMapOverride) return { catalogIdsWithSources: 0 };
+        return {
+            catalogIdsWithSources: Object.keys(dropMapOverride).length,
+        };
+    }, [dropMapOverride, needsDropCrossChecks]);
 
     const dropMapSanity = useMemo(() => {
         if (!needsDropCrossChecks) {
             return { debugCatalogIds: DEBUG_CATALOG_IDS, derivedDropMapKeys: 0, rows: [] };
         }
-        let dropMap: DropMap = {};
-        try {
-            dropMap = deriveDropDataAcquisitionByCatalogId();
-        } catch {
-            dropMap = {};
-        }
+        const dropMap: DropMap = dropMapOverride ?? {};
 
         const rows = Object.entries(DEBUG_CATALOG_IDS).map(([k, catalogId]) => {
             const drop = dropMap[catalogId] ?? null;
@@ -465,7 +462,7 @@ export default function Diagnostics() {
             derivedDropMapKeys: Object.keys(dropMap).length,
             rows
         };
-    }, [needsDropCrossChecks]);
+    }, [dropMapOverride, needsDropCrossChecks]);
 
     const priceCoverage = useMemo(() => {
         const ids = FULL_CATALOG.displayableInventoryItemIds;
@@ -880,8 +877,9 @@ export default function Diagnostics() {
                     <button
                         className="rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-sm text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]"
                         onClick={() => {
-                            const m = deriveDropDataAcquisitionByCatalogId();
-                            downloadJson("drop-data-acquisition-map.json", m);
+                            void import("../catalog/items/acquisitionFromDropData").then((mod) => {
+                                downloadJson("drop-data-acquisition-map.json", mod.deriveDropDataAcquisitionByCatalogId());
+                            });
                         }}
                     >
                         Download drop-data acquisition map (JSON)
@@ -1271,10 +1269,30 @@ function StarChartBrowser() {
     const planetName = useMemo(() => planets.find((p) => p.id === planetId)?.name ?? planetId, [planets, planetId]);
 
     const dropSourceIds = useMemo(() => (validNodeId ? getDropSourcesForStarChartNode(validNodeId) : []), [validNodeId]);
-    const loot = useMemo(() => {
-        if (!validNodeId) return [];
-        try { return getLootForStarChartNode(validNodeId); } catch { return []; }
+    const [lootState, setLootState] = useState<{ nodeId: string; rows: NodeLootItem[] }>({
+        nodeId: "",
+        rows: [],
+    });
+    useEffect(() => {
+        if (!validNodeId) return;
+        let active = true;
+        void import("../domain/logic/nodeLootIndex")
+            .then((mod) => {
+                if (!active) return;
+                try {
+                    setLootState({ nodeId: validNodeId, rows: mod.getLootForStarChartNode(validNodeId) });
+                } catch {
+                    setLootState({ nodeId: validNodeId, rows: [] });
+                }
+            })
+            .catch(() => {
+                if (active) setLootState({ nodeId: validNodeId, rows: [] });
+            });
+        return () => {
+            active = false;
+        };
     }, [validNodeId]);
+    const loot = lootState.nodeId === validNodeId ? lootState.rows : [];
 
     return (
         <Section

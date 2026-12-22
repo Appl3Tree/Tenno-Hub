@@ -1230,5 +1230,70 @@
       "src/app/pagePreload.ts:164-177"
     ],
     "isRegression": true
+  },
+  {
+    "id": "PERF-STARTUP-PRELOAD-38MB",
+    "title": "Eager Startup Route-Chunk Preloading Transferred 40.0 MB of JS on Initial Load & Pushed Constrained Mobile LCP to 6.79s",
+    "featureId": "FEAT-DASHBOARD",
+    "routeSlug": "dashboard",
+    "milestone": "M5",
+    "owner": "ShellAndSearchTeam",
+    "severity": "P0",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Initial document load fetches only the shell and active route chunk (~1.69 MB JS), keeping Desktop LCP <=2.5s and 4x-CPU-throttled Mobile LCP <=2.5s while preserving hover/intent route prefetch.",
+    "actualBehavior": "At baseline f277f0b6, pagePreload.ts scheduled background imports of lazy workspace chunks during startup, transferring 39,983,086 JS bytes on 4x-CPU mobile, saturating V8 parse/compile threads, and pushing mobile LCP p75 to 6,788 ms (3,012 ms on desktop).",
+    "reproductionSteps": [
+      "Run node scripts/benchmarkOverhaulPerf.mjs --repo-dir=/tmp/tenno-hub-baseline-f277f0b6 --runs=30 --cold-runs=30 --worker-runs=30 --report-only",
+      "Inspect initialLoad.mobile.cold.transferBytesAvg.jsBytes (39,983,086 B) and lcpMobileCombined.p75 (6,788 ms)"
+    ],
+    "environment": "Baseline f277f0b6 vs Candidate 2b1b232c6a, Chromium 161.0.8219.4 (Desktop + 390x844 4x CPU)",
+    "playerImpact": "Opening Tenno-Hub on mobile or metered connections downloaded ~40 MB of JavaScript upfront and froze initial load / search responsiveness.",
+    "observation": "Paired 30-run benchmark measured 39,983,086 B -> 1,686,002 B (-38.30 MB, -95.8%) and mobile LCP p75 6,788 ms -> 940 ms.",
+    "suspectedCause": "Automatic startup background chunk preloading in src/app/pagePreload.ts plus monolithic static catalog imports.",
+    "verifiedRootCause": "src/app/pagePreload.ts eagerly prefetched non-active route bundles after mount while loadFullCatalog.ts materialized all 24,555 catalog records eagerly.",
+    "fixSummary": "Removed automatic startup chunk preloading in src/app/pagePreload.ts (retaining explicit hover/focus/intent prefetchPage), added build-time compact catalog serialization with lazy Proxy record hydration in scripts/build/emitPrebuiltFullCatalog.mjs and vite.config.ts, and split heavy cold-mount imports across Dashboard, WorldState, Goals, Requirements, Relics, Syndicates, Challenges, Mods, Arcanes, Imports, and Diagnostics.",
+    "retestIds": [
+      "QA-DASHBOARD-PRIORITIES"
+    ],
+    "fileAnchors": [
+      "src/app/pagePreload.ts:1-95",
+      "scripts/build/emitPrebuiltFullCatalog.mjs:1-185",
+      "vite.config.ts:10-65"
+    ],
+    "isRegression": false
+  },
+  {
+    "id": "PERF-PLANNER-6500-ITEM-SCAN",
+    "title": "buildSharedRequirementInput Evaluated Source Access Across All 6,500+ Craftable Items Instead of Active Goal Closure",
+    "featureId": "FEAT-FARMING",
+    "routeSlug": "farming",
+    "milestone": "M5",
+    "owner": "FarmingPlannerTeam",
+    "severity": "P1",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "buildCatalogSharedRequirementPlan expands only the exact transitive dependency closure reachable from active goals and pending crafts (recipes, acquisition inputs, relic refinement inputs), keeping cold 4x-CPU mobile switches to #/goals and #/farming well under 2,000 ms.",
+    "actualBehavior": "buildSharedRequirementInput initialized itemIds from index.itemIds (all 6,500+ recipe items in Warframe) and ran sourceOptionsForCatalogId on every item even for a 4-goal profile (~28 reachable items), pushing 4x-CPU mobile cold route switch on #/farming above 2,087 ms.",
+    "reproductionSteps": [
+      "Seed 4 active goals and profile #/farming cold route switch under 4x CPU throttling in Chromium",
+      "Observe ~900 ms spent inside buildSharedRequirementInput iterating all 6,500+ recipe items"
+    ],
+    "environment": "Chromium 161.0.8219.4 (390x844, 4x CPU throttle)",
+    "playerImpact": "Cold navigation to Goals and Farming Planner on constrained mobile devices suffered nearly a full second of unnecessary main-thread blocking.",
+    "observation": "Caught by 22-route 4x-CPU mobile cold route-switch budget check (2,087.9 ms -> 1,757 ms worst route, 1,671.4 ms aggregate p95; 25-goal benchmark 3.92 ms median with identical SHA-256 output).",
+    "suspectedCause": "Unscoped iteration over buildCatalogRecipeIndex().itemIds in src/domain/logic/sharedRequirementCatalog.ts.",
+    "verifiedRootCause": "src/domain/logic/sharedRequirementCatalog.ts initialized itemIds with every recipe item and acquisitionInputId globally instead of traversing from args.goals and args.pendingCrafts.",
+    "fixSummary": "Replaced global itemIds iteration in buildSharedRequirementInput (src/domain/logic/sharedRequirementCatalog.ts:602-653) with an exact BFS closure over recipesByOutput and option.inputOptions for both raw and canonical item IDs; verified identical SHA-256 outputs in validate:farming-production and benchmark:farming-planner.",
+    "retestIds": [
+      "QA-FARMING-OVERLAP-EXPAND"
+    ],
+    "fileAnchors": [
+      "src/domain/logic/sharedRequirementCatalog.ts:602-653",
+      "src/pages/Requirements.tsx:990-1030"
+    ],
+    "isRegression": false
   }
 ]

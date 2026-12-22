@@ -367,7 +367,7 @@ export function InventoryTableSection({
   return (
     <div
       className="contents"
-      aria-busy={isBadgesPending || isSafeToSellPending || undefined}
+      aria-busy={isSafeToSellPending || undefined}
       data-inventory-badges-pending={isBadgesPending ? "true" : undefined}
     >
           <span

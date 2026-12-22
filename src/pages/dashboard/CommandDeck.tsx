@@ -375,8 +375,21 @@ function SessionPlannerPanel({ data }: { data: DashboardData }) {
     );
 }
 
-export default function CommandDeck({ data }: { data: DashboardData }) {
+export default function CommandDeck({
+    data,
+    onRequestCatalogEnrichment,
+}: {
+    data: DashboardData;
+    onRequestCatalogEnrichment?: () => void;
+}) {
     const [tab, setTab] = useState<DeckTabKey>("resets");
+
+    function selectTab(nextTab: DeckTabKey) {
+        setTab(nextTab);
+        if (nextTab === "mastery" || nextTab === "progression") {
+            onRequestCatalogEnrichment?.();
+        }
+    }
 
     const tabBadges: Record<DeckTabKey, string> = {
         resets:
@@ -402,7 +415,7 @@ export default function CommandDeck({ data }: { data: DashboardData }) {
 
         event.preventDefault();
         const nextKey = DECK_TABS[nextIndex].key;
-        setTab(nextKey);
+        selectTab(nextKey);
         document.getElementById(`dashboard-tab-${nextKey}`)?.focus();
     }
 
@@ -430,7 +443,7 @@ export default function CommandDeck({ data }: { data: DashboardData }) {
                                 aria-selected={active}
                                 aria-controls={`dashboard-panel-${item.key}`}
                                 tabIndex={active ? 0 : -1}
-                                onClick={() => setTab(item.key)}
+                                onClick={() => selectTab(item.key)}
                                 onKeyDown={(event) => handleTabKeyDown(event, index)}
                                 className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors ${
                                     active

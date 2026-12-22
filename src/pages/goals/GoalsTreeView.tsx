@@ -13,7 +13,7 @@ import {
 } from "./goalsUtils";
 import { useTrackerStore } from "../../store/store";
 import { buildSearchDetailHash } from "../../domain/search/searchDetailHash";
-import { getSearchDetailRefForCatalogId } from "../../domain/search/globalSearch";
+import { getSearchDetailRefForCatalogId } from "../../domain/search/catalogDetailRef";
 import { getAcquisitionByCatalogId } from "../../catalog/items/itemAcquisition";
 import { SOURCE_INDEX } from "../../catalog/sources/sourceCatalog";
 import { ItemAcquisitionMethods } from "../../components/acquisition/ItemAcquisitionMethods";
@@ -990,6 +990,8 @@ export function CraftingTreeModal({ title, subtitle, root, onClose }: { title: s
     const closeAll = useCallback(() => setExpandedPaths(new Set()), []);
 
     return (
+        <>
+        <TreeStyles />
         <div
             className="fixed inset-0 z-[65] flex items-center justify-center p-2 sm:p-4 lg:p-6"
             role="presentation"
@@ -1140,6 +1142,7 @@ export function CraftingTreeModal({ title, subtitle, root, onClose }: { title: s
                 </div>
             </section>
         </div>
+        </>
     );
 }
 export function GoalTreeInspector({ root }: { root: RequirementPlanNode }) {

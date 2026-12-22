@@ -12,7 +12,7 @@ import {
   WorkspacePillButton,
   WorkspaceStat,
 } from "../components/workspace/WorkspaceChrome";
-import { buildSearchDetailHash } from "../domain/search/globalSearch";
+import { buildSearchDetailHash } from "../domain/search/searchDetailHash";
 import {
   getHighestOwnedArcaneRank,
   getHighestOwnedArcaneRankWithFallback,

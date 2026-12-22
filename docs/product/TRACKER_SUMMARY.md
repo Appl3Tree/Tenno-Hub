@@ -7,13 +7,13 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 - **API Fields:** 30 tracked (27 integrated, 0 upgrade planned)
 - **QA Expectation Cases:** 33 expected (33 passed, 0 failed, 0 uncovered)
 - **Research & Decisions:** 14 primary citations, 6 architectural decisions
-- **Release Gates:** 13 / 13 passing
+- **Release Gates:** 12 / 13 passing
 
 ## Canonical Route & Overlay Coverage (22 Canonical Slugs + `#search-detail`)
 
 | Route / Surface | Features | Linked Defects | QA Cases |
 |---|---|---:|---:|
-| `dashboard` | `FEAT-SHELL-NAV`, `FEAT-DASHBOARD`, `FEAT-ADD-SESSION-PLAN` | 5 | 4 |
+| `dashboard` | `FEAT-SHELL-NAV`, `FEAT-DASHBOARD`, `FEAT-ADD-SESSION-PLAN` | 6 | 4 |
 | `world-state` | `FEAT-WS-DESCENDIA`, `FEAT-WORLD-STATE`, `FEAT-ADD-NIGHTWAVE-PLANNER`, `FEAT-ADD-SP-CALENDAR` | 4 | 5 |
 | `goals` | `FEAT-MEDIA-CATALOG-THUMB`, `FEAT-GOALS` | 2 | 2 |
 | `mastery` | `FEAT-MASTERY` | 0 | 1 |
@@ -27,7 +27,7 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `mods` | `FEAT-MODS` | 0 | 1 |
 | `arcanes` | `FEAT-ARCANES` | 0 | 1 |
 | `star-chart` | `FEAT-STAR-CHART` | 4 | 1 |
-| `farming` | `FEAT-FARMING` | 3 | 1 |
+| `farming` | `FEAT-FARMING` | 4 | 1 |
 | `relic-planner` | `FEAT-RELIC-PLANNER` | 2 | 1 |
 | `build-planner` | `FEAT-BUILD-PLANNER`, `FEAT-BUILD-SHARE` | 3 | 2 |
 | `portau-solver` | `FEAT-PORTAU-SOLVER` | 1 | 1 |
@@ -46,7 +46,7 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `FEAT-MEDIA-CATALOG-THUMB` | `M1` | `goals` | `P0` | `verified` | `independently_verified` | 2 | 1 | core |
 | `FEAT-SHELL-NAV` | `M2` | `dashboard` | `P0` | `verified` | `independently_verified` | 3 | 2 | core |
 | `FEAT-SEARCH-DETAIL` | `M2` | `#search-detail` | `P0` | `verified` | `independently_verified` | 1 | 1 | core |
-| `FEAT-DASHBOARD` | `M3` | `dashboard` | `P1` | `verified` | `independently_verified` | 1 | 1 | core |
+| `FEAT-DASHBOARD` | `M3` | `dashboard` | `P1` | `verified` | `independently_verified` | 2 | 1 | core |
 | `FEAT-WORLD-STATE` | `M2` | `world-state` | `P0` | `verified` | `independently_verified` | 3 | 1 | core |
 | `FEAT-GOALS` | `M3` | `goals` | `P0` | `verified` | `independently_verified` | 1 | 1 | core |
 | `FEAT-MASTERY` | `M3` | `mastery` | `P1` | `verified` | `independently_verified` | 0 | 1 | core |
@@ -60,7 +60,7 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `FEAT-MODS` | `M3` | `mods` | `P1` | `verified` | `independently_verified` | 0 | 1 | core |
 | `FEAT-ARCANES` | `M3` | `arcanes` | `P1` | `verified` | `independently_verified` | 0 | 1 | core |
 | `FEAT-STAR-CHART` | `M2` | `star-chart` | `P0` | `verified` | `independently_verified` | 4 | 1 | historical |
-| `FEAT-FARMING` | `M2` | `farming` | `P0` | `verified` | `independently_verified` | 2 | 1 | core |
+| `FEAT-FARMING` | `M2` | `farming` | `P0` | `verified` | `independently_verified` | 3 | 1 | core |
 | `FEAT-RELIC-PLANNER` | `M2` | `relic-planner` | `P0` | `verified` | `independently_verified` | 2 | 1 | core |
 | `FEAT-BUILD-PLANNER` | `M3` | `build-planner` | `P0` | `verified` | `independently_verified` | 3 | 1 | historical |
 | `FEAT-BUILD-SHARE` | `M3` | `build-planner` | `P1` | `verified` | `independently_verified` | 0 | 1 | core |
@@ -73,7 +73,7 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `FEAT-ADD-SP-CALENDAR` | `M3` | `world-state` | `P1` | `verified` | `independently_verified` | 0 | 1 | proposed |
 | `FEAT-ADD-SESSION-PLAN` | `M3` | `dashboard` | `P2` | `verified` | `independently_verified` | 0 | 1 | proposed |
 
-## Verified Baseline Defect Ledger (37)
+## Verified Baseline Defect Ledger (39)
 
 | ID | Sev | Milestone | Feature | Status | Regression | Primary Anchor | Title |
 |---|---|---|---|---|---|---|---|
@@ -114,6 +114,8 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `SET-WORLD-EVENTS-STALE-SELECTOR` | `P1` | `M4` | `FEAT-SETTINGS` | `verified` | `no` | `src/pages/Settings.tsx:336-340` | Settings World Event Category Switches Subscribe Only to Static Getter Function and Never Visually Toggle on Click |
 | `INV-ASYNC-FALSE-AVAILABLE-SAFE` | `P0` | `M5` | `FEAT-INVENTORY` | `verified` | `yes` | `src/pages/Inventory.tsx:118-168` | Deferred Inventory Module Load Briefly Returned False 'Available' & False 'SAFE TO SELL' Verdicts and Lacked Retry Recovery |
 | `DASH-1HZ-SEARCH-TRANSITION-STARVATION` | `P1` | `M5` | `FEAT-SEARCH-DETAIL` | `verified` | `yes` | `src/components/search/CatalogSearchPalette.tsx:47-191` | 1Hz Full-Tree Clocks in Dashboard, WarframeResetTracker & Closed NotificationBell Starved React 19 Transitions and Spiked Mobile Search Feedback |
+| `PERF-STARTUP-PRELOAD-38MB` | `P0` | `M5` | `FEAT-DASHBOARD` | `verified` | `no` | `src/app/pagePreload.ts:1-95` | Eager Startup Route-Chunk Preloading Transferred 40.0 MB of JS on Initial Load & Pushed Constrained Mobile LCP to 6.79s |
+| `PERF-PLANNER-6500-ITEM-SCAN` | `P1` | `M5` | `FEAT-FARMING` | `verified` | `no` | `src/domain/logic/sharedRequirementCatalog.ts:602-653` | buildSharedRequirementInput Evaluated Source Access Across All 6,500+ Craftable Items Instead of Active Goal Closure |
 
 ## API Source Field Accountability (30)
 
@@ -206,11 +208,11 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `GATE-LINT` | `M0` | `passing` | `yes` | `npm run lint` |
 | `GATE-DEV-PROD-EXCLUSION` | `M0` | `passing` | `yes` | `npm run build && node -e "const fs=require('fs'),path=require('path');for(const f of fs.readdirSync('dist/assets')){if(f.endsWith('.js')&&fs.readFileSync(path.join('dist/assets',f),'utf8').includes('FEAT-DEV-TRACKER'))process.exit(1)}"` |
 | `GATE-UNIT-TESTS` | `M1` | `passing` | `yes` | `npm test` |
-| `GATE-DATA-SNAPSHOTS` | `M2` | `passing` | `yes` | `npm run test:data-refresh && npm run validate:external-data && npm run validate:data-snapshot && npm run validate:sources` |
+| `GATE-DATA-SNAPSHOTS` | `M2` | `passing` | `yes` | `npm run test:data-refresh && npm run validate:external-data:refresh && npm run validate:data-snapshot && npm run validate:sources` |
 | `GATE-CATALOG-PREREQ-AUDITS` | `M2` | `passing` | `yes` | `npm run audit:catalog-search && npm run audit:unknown-sources && npm run audit:prerequisites && npm run audit:acquisition-validation` |
 | `GATE-FARMING-AND-SYNDICATES` | `M2` | `passing` | `yes` | `npm run test:farming-data && npm run test:farming-shards && npm run audit:farming-availability && npm run audit:farming-obtainability && npm run validate:farming-production && npm run validate:farming-recommendations && npm run audit:syndicate-integration` |
 | `GATE-OPTIMIZER-EXHAUSTIVE` | `M3` | `passing` | `yes` | `npm run test:optimizer-exhaustive && npm run audit:incarnon-path-search && npm run audit:mod-effect-coverage && npm run benchmark:build-planner` |
 | `GATE-FARMING-BENCHMARK` | `M3` | `passing` | `yes` | `npm run benchmark:farming-planner` |
-| `GATE-FIREBASE-EMULATORS` | `M4` | `passing` | `yes` | `npm run test:firebase-emulators` |
+| `GATE-FIREBASE-EMULATORS` | `M4` | `passing` | `yes` | `npx --yes firebase-tools@13 emulators:exec --project demo-tenno-hub --only auth,firestore "node scripts/testFirestoreRulesEmulator.mjs"` |
 | `GATE-E2E-FULL-MATRIX` | `M4` | `passing` | `yes` | `npm run test:e2e:smoke` |
-| `GATE-INDEPENDENT-REVIEW-AND-ROLLBACK` | `M5` | `passing` | `yes` | `git diff origin/main...HEAD && npx tsx scripts/verifyProductTracker.ts` |
+| `GATE-INDEPENDENT-REVIEW-AND-ROLLBACK` | `M5` | `pending` | `yes` | `git diff origin/main...HEAD && npx tsx scripts/verifyProductTracker.ts` |

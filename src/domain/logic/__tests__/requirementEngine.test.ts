@@ -220,4 +220,36 @@ describe("shared Farming Planner integration", () => {
             vi.unstubAllGlobals();
         }
     });
+
+    it("does not collide cached snapshots when distinct explicit false prerequisites have equal key counts", () => {
+        const goals = [
+            {
+                id: "goal-lavos-cache-test",
+                type: "item" as const,
+                catalogId: "items:/Lotus/Powersuits/Alchemist/Alchemist",
+                qty: 1,
+                isActive: true,
+            },
+        ];
+
+        const snapLockedHeart = buildRequirementsSnapshot({
+            syndicates: [],
+            goals,
+            completedPrereqs: {},
+            explicitCompletedPrereqs: { quest_heart_of_deimos: false },
+            inventory: { counts: {}, credits: 0 },
+            spoilerProtection: false,
+        });
+
+        const snapOtherFalse = buildRequirementsSnapshot({
+            syndicates: [],
+            goals,
+            completedPrereqs: {},
+            explicitCompletedPrereqs: { quest_vors_prize: false },
+            inventory: { counts: {}, credits: 0 },
+            spoilerProtection: false,
+        });
+
+        expect(snapOtherFalse).not.toBe(snapLockedHeart);
+    });
 });

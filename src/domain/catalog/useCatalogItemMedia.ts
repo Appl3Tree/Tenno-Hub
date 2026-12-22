@@ -421,7 +421,24 @@ export function useCatalogMediaReady(enabled = true): number {
 
     useEffect(() => {
         if (!enabled) return;
-        requestCatalogMediaLoad();
+        if (staticIndexBuilt && getLoadedInventoryMeta() !== null) return;
+        let idleId: number | null = null;
+        const timerId = window.setTimeout(() => {
+            if (typeof window.requestIdleCallback === "function") {
+                idleId = window.requestIdleCallback(() => {
+                    idleId = null;
+                    requestCatalogMediaLoad();
+                }, { timeout: 1500 });
+            } else {
+                requestCatalogMediaLoad();
+            }
+        }, 450);
+        return () => {
+            window.clearTimeout(timerId);
+            if (idleId !== null && typeof window.cancelIdleCallback === "function") {
+                window.cancelIdleCallback(idleId);
+            }
+        };
     }, [enabled]);
 
     return generation;

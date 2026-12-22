@@ -12,11 +12,10 @@ import { PR } from "../../domain/ids/prereqIds";
 import { deriveCompletedMap } from "../../domain/logic/syndicatePrereqs";
 import {
     buildSearchDetailHash,
-    getSearchDetailRefForCatalogId,
     parseSearchDetailHash,
-    searchCatalogEntities,
     type SearchDetailRef,
-} from "../../domain/search/globalSearch";
+} from "../../domain/search/searchDetailHash";
+import { getSearchDetailRefForCatalogId } from "../../domain/search/catalogDetailRef";
 import type { SyndicateState } from "../../domain/types";
 import {
     DESCENDIA_EVIDENCE_SOURCES,
@@ -112,20 +111,27 @@ function resolveCatalogDetailRef(query: string): SearchDetailRef | null {
         }
     }
 
-    const searchMatches = searchCatalogEntities(trimmed, 6);
-    const exactMatch = searchMatches.find((entry) => entry.name.toLowerCase() === lower) ?? searchMatches[0];
-    if (exactMatch) {
-        const ref: SearchDetailRef = { kind: exactMatch.kind, id: exactMatch.id };
-        resolvedRewardRefCache.set(trimmed, ref);
-        return ref;
-    }
-
     if (lower.endsWith(" blueprint")) {
         const baseName = trimmed.slice(0, -" blueprint".length).trim();
         const fallbackRef = resolveCatalogDetailRef(baseName);
         if (fallbackRef) {
             resolvedRewardRefCache.set(trimmed, fallbackRef);
             return fallbackRef;
+        }
+    }
+
+    for (const [nameKey, ids] of Object.entries(FULL_CATALOG.nameIndex)) {
+        if (!nameKey.includes(lower) || ids.length === 0) continue;
+        const preferred =
+            ids.find((id) => !id.includes("/Lotus/StoreItems/") && id.startsWith("items:"))
+            ?? ids.find((id) => !id.includes("/Lotus/StoreItems/"))
+            ?? ids[0];
+        if (preferred) {
+            const ref = getSearchDetailRefForCatalogId(preferred as CatalogId);
+            if (ref) {
+                resolvedRewardRefCache.set(trimmed, ref);
+                return ref;
+            }
         }
     }
 

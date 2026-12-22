@@ -8,20 +8,19 @@ import {
     IDLE_PRELOAD_ORDER,
     IDLE_PRELOAD_STEP_GAP_MS,
     isSaveDataConnection,
+    shouldSuppressIdlePreload,
     startIdlePagePreloadSequence,
 } from "../pagePreload";
 
 describe("pagePreload & BufferedSearchInput performance invariants", () => {
-    it("prioritizes high-traffic workspace routes and starts staggered idle preload on first idle callback", async () => {
-        expect(IDLE_PRELOAD_INITIAL_DELAY_MS).toBe(0);
-        expect(IDLE_PRELOAD_STEP_GAP_MS).toBe(80);
-        expect(IDLE_PRELOAD_ORDER.slice(0, 6)).toEqual([
+    it("defers background preload past initial load and limits automatic preload to lightweight shell chunks", async () => {
+        expect(IDLE_PRELOAD_INITIAL_DELAY_MS).toBe(5000);
+        expect(IDLE_PRELOAD_STEP_GAP_MS).toBe(600);
+        expect(IDLE_PRELOAD_ORDER).toEqual([
+            "world_state",
             "inventory",
             "mods",
             "arcanes",
-            "starchart",
-            "requirements",
-            "build_planner",
         ]);
 
         vi.useFakeTimers();
@@ -30,7 +29,7 @@ describe("pagePreload & BufferedSearchInput performance invariants", () => {
             const idleCallbacks: Array<() => void> = [];
 
             startIdlePagePreloadSequence({
-                pages: ["inventory", "mods", "arcanes"],
+                pages: ["world_state", "inventory", "mods"],
                 setTimeout: (cb, ms) => setTimeout(cb, ms),
                 requestIdleCallback: (cb) => {
                     idleCallbacks.push(cb);
@@ -41,32 +40,53 @@ describe("pagePreload & BufferedSearchInput performance invariants", () => {
                 },
             });
 
-            // Queues first idle callback immediately without blocking initial paint
-            expect(idleCallbacks).toHaveLength(1);
+            // Zero background preloads during initial 5,000 ms load & LCP window
+            vi.advanceTimersByTime(4999);
+            expect(idleCallbacks).toHaveLength(0);
             expect(loaded).toEqual([]);
+
+            vi.advanceTimersByTime(1);
+            expect(idleCallbacks).toHaveLength(1);
             idleCallbacks.shift()!();
             await Promise.resolve();
             await Promise.resolve();
-            expect(loaded).toEqual(["inventory"]);
+            expect(loaded).toEqual(["world_state"]);
 
-            // Next chunk waits 80 ms gap before queueing idle callback
-            vi.advanceTimersByTime(79);
+            // Next chunk waits 600 ms gap before queueing idle callback
+            vi.advanceTimersByTime(599);
             expect(idleCallbacks).toHaveLength(0);
             vi.advanceTimersByTime(1);
             expect(idleCallbacks).toHaveLength(1);
             idleCallbacks.shift()!();
             await Promise.resolve();
             await Promise.resolve();
-            expect(loaded).toEqual(["inventory", "mods"]);
+            expect(loaded).toEqual(["world_state", "inventory"]);
         } finally {
             vi.useRealTimers();
         }
     });
 
-    it("suppresses and halts idle preloading when Data Saver (connection.saveData) is enabled", async () => {
+    it("suppresses and halts idle preloading on Data Saver, slow networks, and mobile/touch viewports", async () => {
         expect(isSaveDataConnection({ connection: { saveData: true } })).toBe(true);
         expect(isSaveDataConnection({ connection: { saveData: false } })).toBe(false);
         expect(isSaveDataConnection({})).toBe(false);
+        expect(shouldSuppressIdlePreload({ connection: { effectiveType: "3g" } })).toBe(true);
+        expect(
+            shouldSuppressIdlePreload(
+                {},
+                {
+                    matchMedia: () => ({ matches: true } as MediaQueryList),
+                },
+            ),
+        ).toBe(true);
+        expect(
+            shouldSuppressIdlePreload(
+                { connection: { effectiveType: "4g", saveData: false } },
+                {
+                    matchMedia: () => ({ matches: false } as MediaQueryList),
+                },
+            ),
+        ).toBe(false);
 
         vi.useFakeTimers();
         try {
@@ -81,7 +101,7 @@ describe("pagePreload & BufferedSearchInput performance invariants", () => {
                 },
             });
 
-            vi.advanceTimersByTime(5000);
+            vi.advanceTimersByTime(6000);
             expect(loaded).toEqual([]);
 
             // Also halts mid-sequence if saveData turns on after starting
@@ -95,10 +115,10 @@ describe("pagePreload & BufferedSearchInput performance invariants", () => {
                     saveData = true;
                 },
             });
-            vi.advanceTimersByTime(1200);
+            vi.advanceTimersByTime(5200);
             await Promise.resolve();
             await Promise.resolve();
-            vi.advanceTimersByTime(500);
+            vi.advanceTimersByTime(1000);
             expect(loaded).toEqual(["inventory"]);
         } finally {
             vi.useRealTimers();

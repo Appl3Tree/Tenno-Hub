@@ -14,14 +14,12 @@ import { buildRequirementsSnapshot, type ItemRequirementLine, type SyndicateScop
 import type { UserGoalV1 } from "../domain/models/userState";
 import { useWorldStateData } from "../lib/useWorldStateData";
 import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
-import { getItemRequirements } from "../catalog/items/itemRequirements";
 import { FULL_CATALOG, type CatalogId } from "../domain/catalog/loadFullCatalog";
 import { EMPTY_OBJ, EMPTY_ARR, type GoalRow, type GoalsTab, safeInt } from "./goals/goalsUtils";
 import { GoalCard } from "./goals/GoalCard";
-import { TreeStyles } from "./goals/GoalsTreeView";
 import { WorkspaceAction, WorkspaceCommandBar, WorkspaceFilterBar, WorkspaceFilterGroup, WorkspaceHero, WorkspacePillButton, WorkspaceSection, WorkspaceSegmented, WorkspaceSegmentedButton, WorkspaceStat } from "../components/workspace/WorkspaceChrome";
 import { buildSearchDetailHash } from "../domain/search/searchDetailHash";
-import { getSearchDetailRefForCatalogId } from "../domain/search/globalSearch";
+import { getSearchDetailRefForCatalogId } from "../domain/search/catalogDetailRef";
 import { getGoalCatalogKindForCatalogId, getOwnedCountForCatalogId } from "../domain/goals/catalogGoals";
 import { buildCatalogSharedRequirementPlan, type SharedCatalogGoal } from "../domain/logic/sharedRequirementCatalog";
 import type { RequirementPlanNode } from "../domain/logic/sharedRequirementEngine";
@@ -94,17 +92,34 @@ function InlineCountEditor(props: { catalogId: string; itemName: string; have: n
 function ReqItemRow(props: { catalogId: CatalogId; name: string; totalNeed: number; have: number; remaining: number; syndicateLabel?: string }) {
     const { catalogId, name, totalNeed, have, remaining, syndicateLabel } = props;
     const [expanded, setExpanded] = useState(false);
+    const [ingredients, setIngredients] = useState<Array<{ catalogId: CatalogId; name: string; count: number }>>([]);
 
-    const ingredients = useMemo(() => {
-        const comps = getItemRequirements(catalogId);
-        if (!Array.isArray(comps) || comps.length === 0) return [];
-        return comps
-            .filter((c) => c?.catalogId && safeInt(c.count ?? 0, 0) > 0)
-            .map((c) => {
-                const cid = c.catalogId as CatalogId;
-                const dispName = FULL_CATALOG.recordsById[cid]?.displayName ?? String(cid);
-                return { catalogId: cid, name: dispName, count: safeInt(c.count ?? 0, 0) };
+    useEffect(() => {
+        let cancelled = false;
+        void import("../catalog/items/itemRequirements")
+            .then((mod) => {
+                if (cancelled) return;
+                const comps = mod.getItemRequirements(catalogId);
+                if (!Array.isArray(comps) || comps.length === 0) {
+                    setIngredients([]);
+                    return;
+                }
+                setIngredients(
+                    comps
+                        .filter((c) => c?.catalogId && safeInt(c.count ?? 0, 0) > 0)
+                        .map((c) => {
+                            const cid = c.catalogId as CatalogId;
+                            const dispName = FULL_CATALOG.recordsById[cid]?.displayName ?? String(cid);
+                            return { catalogId: cid, name: dispName, count: safeInt(c.count ?? 0, 0) };
+                        }),
+                );
+            })
+            .catch(() => {
+                if (!cancelled) setIngredients([]);
             });
+        return () => {
+            cancelled = true;
+        };
     }, [catalogId]);
 
     const pct = totalNeed > 0 ? Math.min(100, Math.round((have / totalNeed) * 100)) : 0;
@@ -490,7 +505,6 @@ export default function Goals() {
 
     return (
         <div className="mx-auto flex w-full max-w-[1760px] min-w-0 flex-col gap-3">
-            <TreeStyles />
 
             <WorkspaceHero
                 eyebrow="Progression Workspace"

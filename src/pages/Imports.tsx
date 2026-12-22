@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from "react";
 import ExportImport from "../components/ExportImport";
 import { useTrackerStore } from "../store/store";
 import { computeProfileImportDiff, formatSyncAge, type ProfileImportDiff } from "../utils/profileImportDiff";
-import AlecaFrameImport from "../components/AlecaFrameImport";
+
+const AlecaFrameImport = lazy(() => import("../components/AlecaFrameImport"));
 import {
     WorkspaceAction,
     WorkspaceCommandBar,
@@ -678,7 +679,17 @@ export default function Imports() {
                     </WorkspaceSection>
                 )}
 
-                {activeSource === "alecaframe" && <AlecaFrameImport />}
+                {activeSource === "alecaframe" && (
+                    <Suspense
+                        fallback={
+                            <WorkspacePanel className="p-6 text-sm text-[color:var(--wf-text-muted)]">
+                                Loading AlecaFrame importer…
+                            </WorkspacePanel>
+                        }
+                    >
+                        <AlecaFrameImport />
+                    </Suspense>
+                )}
 
                 {activeSource === "backup" && <ExportImport />}
             </div>

@@ -1,8 +1,76 @@
 import { defineConfig, type Plugin } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
-import { execSync } from "node:child_process";
+import { execFileSync, execSync } from "node:child_process";
+import { readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
+
+const PREBUILT_FULL_CATALOG_TARGET = resolve("src/domain/catalog/loadFullCatalog.ts");
+
+function prebuildFullCatalog(): Plugin {
+    let cachedModuleCode: string | null = null;
+    return {
+        name: "prebuild-full-catalog",
+        apply: "build",
+        enforce: "pre",
+        load(id) {
+            if (id !== PREBUILT_FULL_CATALOG_TARGET) return null;
+            if (cachedModuleCode === null) {
+                cachedModuleCode = execFileSync(
+                    process.execPath,
+                    ["--import", "tsx/esm", resolve("scripts/build/emitPrebuiltFullCatalog.mjs")],
+                    {
+                        cwd: process.cwd(),
+                        encoding: "utf8",
+                        maxBuffer: 128 * 1024 * 1024,
+                    },
+                );
+            }
+            return {
+                code: cachedModuleCode,
+                map: null,
+            };
+        },
+    };
+}
+
+/**
+ * Emit large data JSON modules (>64 KB) as `JSON.parse("...")` instead of raw JS object
+ * literals so V8 uses its SIMD JSON parser (~6x faster parse & smaller parse-time AST
+ * on constrained mobile CPUs).
+ */
+const FAST_JSON_PREFIX = "\0fastjson:";
+const FAST_JSON_SUFFIX = ".fastjson.js";
+
+function largeJsonFastParse(minBytes = 65_536): Plugin {
+    return {
+        name: "large-json-fast-parse",
+        apply: "build",
+        enforce: "pre",
+        async resolveId(source, importer, options) {
+            if (!source.endsWith(".json") || source.includes("?")) return null;
+            const resolved = await this.resolve(source, importer, { ...options, skipSelf: true });
+            if (!resolved || resolved.external || resolved.id.includes("/node_modules/")) return null;
+            if (!resolved.id.endsWith(".json") || resolved.id.includes("?")) return null;
+            try {
+                if (statSync(resolved.id).size < minBytes) return null;
+                return `${FAST_JSON_PREFIX}${resolved.id}${FAST_JSON_SUFFIX}`;
+            } catch {
+                return null;
+            }
+        },
+        load(id) {
+            if (!id.startsWith(FAST_JSON_PREFIX) || !id.endsWith(FAST_JSON_SUFFIX)) return null;
+            const realPath = id.slice(FAST_JSON_PREFIX.length, -FAST_JSON_SUFFIX.length);
+            const raw = readFileSync(realPath, "utf8");
+            const minified = JSON.stringify(JSON.parse(raw));
+            return {
+                code: `export default /* @__PURE__ */ JSON.parse(${JSON.stringify(minified)});`,
+                map: null,
+            };
+        },
+    };
+}
 
 function getBuildId(): string {
     try {
@@ -61,6 +129,8 @@ export default defineConfig({
         },
     },
     plugins: [
+        prebuildFullCatalog(),
+        largeJsonFastParse(),
         injectBuildId(buildId),
         tailwindcss(),
         react()

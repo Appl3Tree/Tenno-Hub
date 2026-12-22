@@ -160,6 +160,31 @@ function lookupCatalogIdByDisplayName(displayName: string): CatalogId | null {
  * It must NOT filter based on acquisition knowledge.
  * Actionability is handled by buildFarmingSnapshot().
  */
+const REQUIREMENTS_SNAPSHOT_CACHE_MAX = 8;
+const requirementsSnapshotCache: Array<{
+    syndicates: Array<{ id?: unknown; name?: unknown; rank?: unknown }>;
+    goals: GoalLike[];
+    completedPrereqs: Record<string, boolean>;
+    explicitCompletedPrereqs: Record<string, boolean>;
+    inventory: InventoryLike;
+    syndicateScope: SyndicateScopeMode;
+    accessibilityMode: FarmingAccessibilityMode;
+    spoilerProtection: boolean;
+    vaultTrader: VaultTrader | null | undefined;
+    result: RequirementsResult;
+}> = [];
+
+function shallowBoolRecordEqual(a: Record<string, boolean>, b: Record<string, boolean>): boolean {
+    if (a === b) return true;
+    const keysA = Object.keys(a);
+    const keysB = Object.keys(b);
+    if (keysA.length !== keysB.length) return false;
+    for (const k of keysA) {
+        if (!Object.prototype.hasOwnProperty.call(b, k) || a[k] !== b[k]) return false;
+    }
+    return true;
+}
+
 export function buildRequirementsSnapshot(args: {
     syndicates: Array<{ id?: unknown; name?: unknown; rank?: unknown }>;
     goals: GoalLike[];
@@ -172,6 +197,26 @@ export function buildRequirementsSnapshot(args: {
     vaultTrader?: VaultTrader | null;
 }): RequirementsResult {
     const { syndicates, goals, inventory } = args;
+    const scopeKey: SyndicateScopeMode = args.syndicateScope ?? "nextOnly";
+    const accessKey: FarmingAccessibilityMode = args.accessibilityMode ?? "accessible-only";
+    const spoilerKey = args.spoilerProtection !== false;
+    const explicitKey = args.explicitCompletedPrereqs ?? args.completedPrereqs ?? {};
+    for (let i = requirementsSnapshotCache.length - 1; i >= 0; i -= 1) {
+        const entry = requirementsSnapshotCache[i]!;
+        if (
+            entry.syndicates === syndicates &&
+            entry.goals === goals &&
+            entry.inventory === inventory &&
+            entry.syndicateScope === scopeKey &&
+            entry.accessibilityMode === accessKey &&
+            entry.spoilerProtection === spoilerKey &&
+            entry.vaultTrader === args.vaultTrader &&
+            shallowBoolRecordEqual(entry.completedPrereqs, args.completedPrereqs) &&
+            shallowBoolRecordEqual(entry.explicitCompletedPrereqs, explicitKey)
+        ) {
+            return entry.result;
+        }
+    }
     const syndicateScope: SyndicateScopeMode = args.syndicateScope ?? "nextOnly";
     const explicitCompletedPrereqs = args.explicitCompletedPrereqs ?? args.completedPrereqs ?? {};
     const spoilerProtection = args.spoilerProtection !== false;
@@ -411,7 +456,7 @@ export function buildRequirementsSnapshot(args: {
     const totalRemainingCredits = currencyLines.find((x) => x.key === "credits")?.remaining ?? 0;
     const totalRemainingPlatinum = currencyLines.find((x) => x.key === "platinum")?.remaining ?? 0;
 
-    return {
+    const snapshotResult: RequirementsResult = {
         itemLines,
         currencyLines,
         stats: {
@@ -423,6 +468,22 @@ export function buildRequirementsSnapshot(args: {
         },
         sharedPlan,
     };
+    requirementsSnapshotCache.push({
+        syndicates,
+        goals,
+        completedPrereqs: args.completedPrereqs,
+        explicitCompletedPrereqs: explicitKey,
+        inventory,
+        syndicateScope: scopeKey,
+        accessibilityMode: accessKey,
+        spoilerProtection: spoilerKey,
+        vaultTrader: args.vaultTrader,
+        result: snapshotResult,
+    });
+    if (requirementsSnapshotCache.length > REQUIREMENTS_SNAPSHOT_CACHE_MAX) {
+        requirementsSnapshotCache.shift();
+    }
+    return snapshotResult;
 }
 
 // ---------------- Farming (acquisition-based) ----------------
@@ -964,6 +1025,17 @@ export function isUsefulUnverifiedFarmingSource(sourceId: string, sourceLabel = 
         && sid !== "data:blueprint/unclassified" && sid !== "data:crafting";
 }
 
+const farmingSnapshotCacheByRequirements = new WeakMap<
+    RequirementsResult,
+    Array<{
+        completedPrereqs: Record<string, boolean>;
+        explicitCompletedPrereqs: Record<string, boolean>;
+        accessibilityMode: FarmingAccessibilityMode;
+        spoilerProtection: boolean;
+        result: FarmingSnapshot;
+    }>
+>();
+
 export function buildFarmingSnapshot(args: {
     requirements: RequirementsResult;
     completedPrereqs: Record<string, boolean>;
@@ -975,6 +1047,20 @@ export function buildFarmingSnapshot(args: {
     const accessibilityMode = args.accessibilityMode ?? "accessible-only";
     const spoilerProtection = args.spoilerProtection !== false;
     const explicitCompletedPrereqs = args.explicitCompletedPrereqs ?? completedPrereqs;
+
+    const bucket = farmingSnapshotCacheByRequirements.get(requirements);
+    if (bucket) {
+        for (const entry of bucket) {
+            if (
+                entry.accessibilityMode === accessibilityMode &&
+                entry.spoilerProtection === spoilerProtection &&
+                shallowBoolRecordEqual(entry.completedPrereqs, completedPrereqs) &&
+                shallowBoolRecordEqual(entry.explicitCompletedPrereqs, explicitCompletedPrereqs)
+            ) {
+                return entry.result;
+            }
+        }
+    }
 
     const targeted: FarmingItemLine[] = [];
     const hidden: HiddenFarmingItem[] = [];
@@ -1229,7 +1315,7 @@ export function buildFarmingSnapshot(args: {
     const hiddenForMissingPrereqs = hidden.filter((h) => h.reason === "missing-prereqs").length;
     const hiddenForNoAccessibleSources = hidden.filter((h) => h.reason === "no-accessible-sources").length;
 
-    return {
+    const farmingResult: FarmingSnapshot = {
         targeted,
         overlap,
         hidden,
@@ -1245,4 +1331,15 @@ export function buildFarmingSnapshot(args: {
             overlapSourceCount: overlap.length
         }
     };
+    const nextBucket = bucket ?? [];
+    nextBucket.push({
+        completedPrereqs,
+        explicitCompletedPrereqs,
+        accessibilityMode,
+        spoilerProtection,
+        result: farmingResult,
+    });
+    if (nextBucket.length > 6) nextBucket.shift();
+    farmingSnapshotCacheByRequirements.set(requirements, nextBucket);
+    return farmingResult;
 }

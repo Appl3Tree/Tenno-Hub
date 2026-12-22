@@ -1,7 +1,7 @@
 {
   "baselineSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
-  "candidateSha": "0d4f2bebb623630f8c7852f585672afeea8ca0d5",
-  "generatedAt": "2026-12-21T16:30:11.991Z",
+  "candidateSha": "1d2b71cc226fd099d2e6df2e450499fcfbca2d6b",
+  "generatedAt": "2026-12-22T03:52:38.007Z",
   "browserVersions": {
     "chromium": "161.0.8219.4",
     "webkit": "27.2",
