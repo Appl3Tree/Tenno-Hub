@@ -464,6 +464,26 @@ export function validatePublicExportJson(fileName: string, value: unknown): void
         }
         return;
     }
+    if (fileName === "ExportImages.json") {
+        for (const [iconPath, entry] of Object.entries(records)) {
+            if (!/^\/(Lotus|EE)\//.test(iconPath) || !entry || typeof entry !== "object" || Array.isArray(entry)) {
+                throw new Error(`${fileName}: invalid icon entry ${iconPath}`);
+            }
+            const rec = entry as Record<string, unknown>;
+            if (typeof rec.contentHash !== "string" && typeof rec.forumName !== "string") {
+                throw new Error(`${fileName}: missing contentHash/forumName for ${iconPath}`);
+            }
+        }
+        return;
+    }
+    if (fileName === "ExportTextIcons.json") {
+        for (const [token, entry] of Object.entries(records)) {
+            if (!token || !entry || typeof entry !== "object" || Array.isArray(entry)) {
+                throw new Error(`${fileName}: invalid text icon entry ${token}`);
+            }
+        }
+        return;
+    }
     if (fileName === "ExportRegions.json") {
         for (const [tag, entry] of Object.entries(records)) {
             if (!tag || !entry || typeof entry !== "object" || Array.isArray(entry)) {

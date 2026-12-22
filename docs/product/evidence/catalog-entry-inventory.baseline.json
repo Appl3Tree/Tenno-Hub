@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-22T17:00:00.000Z",
+  "baselineCommitSha": "0552192621f053bcdec10bbf5691245371027041",
+  "deployedPagesBuildId": "ad15602a",
+  "upstreamCommits": {
+    "warframeItems": "a4ee6215fd471469ecf33df14d62a720bea37d61",
+    "publicExportPlus": "8ca032d0c3379476c8623d7361ad057a569d0ecc"
+  },
+  "fullInventoryArchive": "scripts/data/catalog-media/baseline-entry-inventory.v1.json.gz",
+  "totalExpectedCanonicalEntries": 27794,
+  "totalReverseAliases": 2037,
+  "totalAuditedExclusions": 118,
+  "byEntityKind": {
+    "ability": 296,
+    "challenge": 219,
+    "currency": 7,
+    "relic_base": 840,
+    "enemy": 638,
+    "focus_school": 5,
+    "item": 20259,
+    "arcane": 217,
+    "mod": 1891,
+    "modset": 20,
+    "quest": 50,
+    "riven_template": 15,
+    "codex_scan": 3267,
+    "star_chart_body": 46,
+    "syndicate": 24
+  },
+  "byBaselineState": {
+    "dedicated_wfcd_art": 17869,
+    "local_bundled_art": 257,
+    "missing_no_image_field": 5242,
+    "dead_upstream_filename": 2117,
+    "generic_shared_component": 955,
+    "generic_blank_blueprint": 1354
+  },
+  "byKindAndState": {
+    "ability": {
+      "dedicated_wfcd_art": 296
+    },
+    "challenge": {
+      "local_bundled_art": 219
+    },
+    "currency": {
+      "missing_no_image_field": 7
+    },
+    "relic_base": {
+      "dead_upstream_filename": 840
+    },
+    "enemy": {
+      "dead_upstream_filename": 638
+    },
+    "focus_school": {
+      "local_bundled_art": 5
+    },
+    "item": {
+      "dedicated_wfcd_art": 15464,
+      "missing_no_image_field": 1847,
+      "dead_upstream_filename": 639,
+      "generic_shared_component": 955,
+      "generic_blank_blueprint": 1354
+    },
+    "arcane": {
+      "dedicated_wfcd_art": 189,
+      "missing_no_image_field": 28
+    },
+    "mod": {
+      "missing_no_image_field": 56,
+      "dedicated_wfcd_art": 1835
+    },
+    "modset": {
+      "dedicated_wfcd_art": 20
+    },
+    "quest": {
+      "dedicated_wfcd_art": 50
+    },
+    "riven_template": {
+      "dedicated_wfcd_art": 15
+    },
+    "codex_scan": {
+      "missing_no_image_field": 3267
+    },
+    "star_chart_body": {
+      "missing_no_image_field": 13,
+      "local_bundled_art": 33
+    },
+    "syndicate": {
+      "missing_no_image_field": 24
+    }
+  }
+}
