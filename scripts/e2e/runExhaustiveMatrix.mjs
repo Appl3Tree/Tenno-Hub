@@ -1285,9 +1285,13 @@ async function runAliasesAndSharedBuildCase(browserInstance, baseUrl, localOrigi
       obj: "burst",
     });
 
-    await page.goto(`${baseUrl}?cb=1#/build-planner?b=${encodeURIComponent(sharedCode)}`, { waitUntil: "domcontentloaded" });
-    await auditRouteHealthAndWcag(page, FULL_ROUTE_MATRIX.find((r) => r.slug === "build-planner"));
-    await page.waitForFunction(
+    const sharedPage = await ctx.newPage();
+    sharedPage.setDefaultTimeout(DEFAULT_TIMEOUT_MS);
+    attachPageHygieneListeners(sharedPage, localOrigins, hygiene);
+
+    await sharedPage.goto(`${baseUrl}?cb=1#/build-planner?b=${encodeURIComponent(sharedCode)}`, { waitUntil: "domcontentloaded" });
+    await auditRouteHealthAndWcag(sharedPage, FULL_ROUTE_MATRIX.find((r) => r.slug === "build-planner"));
+    await sharedPage.waitForFunction(
       () => {
         const text = document.querySelector("main")?.textContent ?? "";
         return /Braton Prime/i.test(text) && /Serration/i.test(text) && /Split Chamber/i.test(text);
@@ -1296,8 +1300,12 @@ async function runAliasesAndSharedBuildCase(browserInstance, baseUrl, localOrigi
       { timeout: DEFAULT_TIMEOUT_MS },
     );
 
-    await page.goto(`${baseUrl}?cb=2#/build-planner?b=u1.%%%invalid%%%`, { waitUntil: "domcontentloaded" });
-    await auditRouteHealthAndWcag(page, FULL_ROUTE_MATRIX.find((r) => r.slug === "build-planner"));
+    const invalidPage = await ctx.newPage();
+    invalidPage.setDefaultTimeout(DEFAULT_TIMEOUT_MS);
+    attachPageHygieneListeners(invalidPage, localOrigins, hygiene);
+
+    await invalidPage.goto(`${baseUrl}?cb=2#/build-planner?b=u1.%%%invalid%%%`, { waitUntil: "domcontentloaded" });
+    await auditRouteHealthAndWcag(invalidPage, FULL_ROUTE_MATRIX.find((r) => r.slug === "build-planner"));
 
     assertNoNewHygieneErrors(hygiene, { consoleErrors: 0, pageErrors: 0, localHttpErrors: 0, externalNetworkEscapes: 0 }, spec.id);
     return { aliasesVerified: NON_CANONICAL_HASH_ALIASES.length, sharedBuildHydrated: true };

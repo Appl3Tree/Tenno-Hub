@@ -2,7 +2,7 @@
 
 - **Repository:** `Appl3Tree/Tenno-Hub`
 - **Target Release Branch:** `main` (protected PR workflow; intermediate work kept off `main`)
-- **Tested Candidate Runtime SHA:** `2b1b232c6afd63cd43e6dfce8f95d48347dab065`
+- **Tested Candidate Runtime SHA:** `1d2b71cc226fd099d2e6df2e450499fcfbca2d6b`
 - **Pinned Baseline SHA:** `f277f0b6a2c2b42d4821ab76ac6c581103292abf`
 - **Tracker Schema:** `v1` (`features.json, defects.json, research.json, decisions.json, api-fields.json, qa-cases.json, performance-and-gates.json`)
 - **Active Batch:** `M4/M5 Release Candidate — All Pre-Release Gates Passing`
