@@ -3,7 +3,6 @@ import { buildRouteHash } from "../../app/routeHash";
 import { clearCodexReturnRestorePending, saveCodexHandoffContext } from "../../domain/codex/codexTypes";
 import { useTrackerStore } from "../../store/store";
 import { CatalogThumb } from "../media/CatalogThumb";
-import { resolveCatalogMedia, useCatalogMediaReady } from "../../domain/catalog/useCatalogItemMedia";
 import { buildSearchDetailHash } from "../../domain/search/searchDetailHash";
 import { createCatalogSearchClient } from "../../domain/search/catalogSearchClient";
 import type { SearchEntityResult } from "../../domain/search/globalSearch";
@@ -36,8 +35,6 @@ export default function CatalogSearchPalette({
         query: "",
         results: [],
     });
-    const [mediaReadyEnabled, setMediaReadyEnabled] = useState(false);
-    useCatalogMediaReady(mediaReadyEnabled);
 
     const containerRef = useRef<HTMLDivElement | null>(null);
     const inputRef = useRef<HTMLInputElement | null>(null);
@@ -62,14 +59,6 @@ export default function CatalogSearchPalette({
                 ? `wf-catalog-${selectedResult.kind}-${selectedResult.id}`
                 : undefined
         : undefined;
-
-    useEffect(() => {
-        if (!open || results.length === 0 || mediaReadyEnabled) return;
-        const timerId = window.setTimeout(() => {
-            setMediaReadyEnabled(true);
-        }, 200);
-        return () => window.clearTimeout(timerId);
-    }, [mediaReadyEnabled, open, results.length]);
 
     const warmSearchWorker = useCallback(() => {
         const client = (searchClient.current ??= createCatalogSearchClient());
@@ -439,7 +428,6 @@ export default function CatalogSearchPalette({
                             results.map((result, index) => {
                                 const isHighlighted = index === effectiveHighlightedIndex;
                                 const prefixedId = result.kind === "mod" ? `mods:${result.id}` : `items:${result.id}`;
-                                const media = resolveCatalogMedia(prefixedId, result.name);
                                 return (
                                     <button
                                         key={`${result.kind}:${result.id}`}
@@ -460,10 +448,11 @@ export default function CatalogSearchPalette({
                                     >
                                         <span className="flex min-w-0 flex-1 items-start gap-2.5">
                                             <CatalogThumb
+                                                catalogId={prefixedId}
+                                                entityKind={result.kind}
                                                 name={result.name}
-                                                imageName={media.imageName}
-                                                wikiaThumbnail={media.wikiaThumbnail}
-                                                size="xs"
+                                                size="sm"
+                                                eager
                                                 className="mt-0.5 shrink-0"
                                             />
                                             <span className="min-w-0 flex-1">

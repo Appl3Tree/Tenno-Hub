@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { CatalogThumb } from "../../components/media/CatalogThumb";
 import { WorkspaceAction, WorkspacePanel, WorkspaceStat } from "../../components/workspace/WorkspaceChrome";
 import type { ArcaneEntry } from "../../domain/catalog/arcaneCatalog";
 import { emptyEffect, type ModEffect, type ModEntry } from "../../domain/catalog/modCatalog";
@@ -54,6 +55,10 @@ export interface ModBuilderCompareSlotItem {
     key: string;
     name: string;
     rank: number;
+    catalogId?: string;
+    entityKind: "mod" | "arcane";
+    customWeaponId?: string;
+    customWeaponName?: string;
 }
 
 export interface ModBuilderCompareSnapshot {
@@ -283,18 +288,44 @@ export function computeCompareSnapshot(
         fiveSecondAverageDps = Number.isFinite(windowScore) ? windowScore : null;
     }
 
+    const weaponCatalogId = `items:${weapon.sourceUniqueName ?? weapon.uniqueName}`;
+    const toModCompareItem = (mod: ModEntry, rank: number): ModBuilderCompareSlotItem =>
+        mod.compatBucket === "Riven"
+            ? {
+                key: mod.uniqueName,
+                name: getBuilderDisplayModName(mod),
+                rank,
+                catalogId: mod.path.startsWith("__riven_") ? undefined : `rivens:${mod.path}`,
+                entityKind: "mod",
+                customWeaponId: weaponCatalogId,
+                customWeaponName: weapon.name,
+            }
+            : {
+                key: mod.uniqueName,
+                name: getBuilderDisplayModName(mod),
+                rank,
+                catalogId: `mods:${mod.path}`,
+                entityKind: "mod",
+            };
+
     const items: ModBuilderCompareSlotItem[] = [];
     if (includesStance && snapshot.stanceMod) {
-        items.push({ key: snapshot.stanceMod.uniqueName, name: getBuilderDisplayModName(snapshot.stanceMod), rank: snapshot.stanceRank });
+        items.push(toModCompareItem(snapshot.stanceMod, snapshot.stanceRank));
     }
     snapshot.slots.forEach((mod, idx) => {
-        if (mod) items.push({ key: mod.uniqueName, name: getBuilderDisplayModName(mod), rank: snapshot.ranks[idx] ?? mod.fusionLimit });
+        if (mod) items.push(toModCompareItem(mod, snapshot.ranks[idx] ?? mod.fusionLimit));
     });
     if (snapshot.hasExilus && snapshot.exilusMod) {
-        items.push({ key: snapshot.exilusMod.uniqueName, name: getBuilderDisplayModName(snapshot.exilusMod), rank: snapshot.exilusRank });
+        items.push(toModCompareItem(snapshot.exilusMod, snapshot.exilusRank));
     }
     if (snapshot.arcane1) {
-        items.push({ key: snapshot.arcane1.uniqueName, name: snapshot.arcane1.name, rank: snapshot.arcane1Rank });
+        items.push({
+            key: snapshot.arcane1.uniqueName,
+            name: snapshot.arcane1.name,
+            rank: snapshot.arcane1Rank,
+            catalogId: `items:${snapshot.arcane1.uniqueName}`,
+            entityKind: "arcane",
+        });
     }
 
     return {
@@ -350,19 +381,19 @@ function computeSlotDiffs(a: ModBuilderCompareSnapshot, b: ModBuilderCompareSnap
         if (!existing || item.rank > existing.rank) mapB.set(item.key, item);
     }
 
-    const chips: Array<{ id: string; text: string; tone: "added" | "removed" | "rank" }> = [];
+    const chips: Array<{ id: string; text: string; tone: "added" | "removed" | "rank"; item: ModBuilderCompareSlotItem }> = [];
     for (const [key, itemB] of mapB) {
         const itemA = mapA.get(key);
         if (!itemA) {
-            chips.push({ id: `add:${key}`, text: `+${itemB.name} R${itemB.rank}`, tone: "added" });
+            chips.push({ id: `add:${key}`, text: `+${itemB.name} R${itemB.rank}`, tone: "added", item: itemB });
         } else if (itemB.rank !== itemA.rank) {
             const rankDelta = itemB.rank - itemA.rank;
-            chips.push({ id: `rank:${key}`, text: `${itemB.name} ${rankDelta > 0 ? "+" : ""}${rankDelta} Rank`, tone: "rank" });
+            chips.push({ id: `rank:${key}`, text: `${itemB.name} ${rankDelta > 0 ? "+" : ""}${rankDelta} Rank`, tone: "rank", item: itemB });
         }
     }
     for (const [key, itemA] of mapA) {
         if (!mapB.has(key)) {
-            chips.push({ id: `rem:${key}`, text: `-${itemA.name}`, tone: "removed" });
+            chips.push({ id: `rem:${key}`, text: `-${itemA.name}`, tone: "removed", item: itemA });
         }
     }
     return chips;
@@ -520,7 +551,7 @@ export function ModBuilderComparePanel({
                                     <span
                                         key={diff.id}
                                         className={[
-                                            "rounded-full border px-2.5 py-1 text-xs font-medium",
+                                            "inline-flex items-center gap-1.5 rounded-full border py-0.5 pl-1 pr-2.5 text-xs font-medium",
                                             diff.tone === "added"
                                                 ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-500"
                                                 : diff.tone === "removed"
@@ -528,7 +559,15 @@ export function ModBuilderComparePanel({
                                                     : "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]",
                                         ].join(" ")}
                                     >
-                                        {diff.text}
+                                        <CatalogThumb
+                                            catalogId={diff.item.catalogId}
+                                            entityKind={diff.item.entityKind}
+                                            customWeaponId={diff.item.customWeaponId}
+                                            customWeaponName={diff.item.customWeaponName}
+                                            name={diff.item.name}
+                                            size="xs"
+                                        />
+                                        <span>{diff.text}</span>
                                     </span>
                                 ))}
                             </div>

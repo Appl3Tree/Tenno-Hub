@@ -1,11 +1,10 @@
 // Shared data model for the production Orbital Command dashboard.
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { getDailyAllowanceProgress, type DailyAllowanceProgress } from "../../domain/account/dailyAllowances";
 import { getCanonicalCatalogId } from "../../domain/catalog/catalogIdentity";
 import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
-import { getLoadedInventoryMeta, loadInventoryMeta } from "../../domain/catalog/inventoryMetaLoader";
 import { getOwnedCountForGoal } from "../../domain/goals/catalogGoals";
 import { buildLiveOpportunities, type LiveOpportunity } from "../../domain/logic/liveOpportunities";
 import { formatMasteryRankLabel } from "../../domain/logic/masteryEngine";
@@ -27,7 +26,6 @@ import {
     type WsEvent,
 } from "../../lib/worldStateCache";
 import { useTrackerStore } from "../../store/store";
-import { getEntityImageUrl } from "../../utils/entityImage";
 import {
     fmtMs,
     getBaroStatus,
@@ -45,7 +43,6 @@ export interface DashboardFeaturedItem {
     masteryReq: number;
     statusLabel: "Level Up" | "Craft Ready" | "1 Piece Left" | "Preview";
     detailText: string;
-    imageUrl: string | null;
     isPreview: boolean;
     isGoalPinned: boolean;
 }
@@ -164,15 +161,11 @@ const SAMPLE_PREVIEW_SPECS: ReadonlyArray<{
     { fallbackName: "Glaive Prime", category: "Melee", xp: 3000, masteryReq: 10, detailText: "Sample preview · Prime Resurgence" },
 ];
 
-function buildSamplePreviewItems(
-    imageByUniqueName: Map<string, string>,
-    goalIds: Set<string>,
-): DashboardFeaturedItem[] {
+function buildSamplePreviewItems(goalIds: Set<string>): DashboardFeaturedItem[] {
     return SAMPLE_PREVIEW_SPECS.map((spec) => {
         const candidateIds = FULL_CATALOG.nameIndex[spec.fallbackName.toLowerCase()] ?? [];
         const catalogId = candidateIds.find((id) => id.startsWith("items:")) ?? candidateIds[0] ?? `preview:${spec.fallbackName}`;
         const record = FULL_CATALOG.recordsById[catalogId as CatalogId];
-        const imageUrl = record ? imageByUniqueName.get(record.path) ?? null : null;
         return {
             catalogId,
             name: record?.displayName ?? spec.fallbackName,
@@ -181,7 +174,6 @@ function buildSamplePreviewItems(
             masteryReq: spec.masteryReq,
             statusLabel: "Preview",
             detailText: spec.detailText,
-            imageUrl,
             isPreview: true,
             isGoalPinned: goalIds.has(catalogId),
         };
@@ -192,11 +184,8 @@ function toFeaturedItem(
     item: MasteryPlannerItem,
     statusLabel: DashboardFeaturedItem["statusLabel"],
     detailText: string,
-    imageByUniqueName: Map<string, string>,
     goalIds: Set<string>,
 ): DashboardFeaturedItem {
-    const record = FULL_CATALOG.recordsById[item.catalogId as CatalogId];
-    const imageUrl = record ? imageByUniqueName.get(record.path) ?? null : null;
     return {
         catalogId: item.catalogId,
         name: item.name,
@@ -205,7 +194,6 @@ function toFeaturedItem(
         masteryReq: item.masteryReq,
         statusLabel,
         detailText,
-        imageUrl,
         isPreview: false,
         isGoalPinned: goalIds.has(item.catalogId),
     };
@@ -249,33 +237,6 @@ export function useDashboardData(): DashboardData {
     const now = useWorldStateNow(60_000);
     const activitySummary = useVisibleWorldActivitySummary(worldData, now);
 
-    const [metaLoadedTick, setMetaLoadedTick] = useState(0);
-    useEffect(() => {
-        if (getLoadedInventoryMeta()) return;
-        let cancelled = false;
-        void loadInventoryMeta().then((loaded) => {
-            if (!cancelled && loaded) setMetaLoadedTick((v) => v + 1);
-        });
-        return () => {
-            cancelled = true;
-        };
-    }, []);
-
-    const imageByUniqueName = useMemo(() => {
-        void metaLoadedTick;
-        const map = new Map<string, string>();
-        const meta = getLoadedInventoryMeta();
-        if (!meta) return map;
-        for (const entry of meta) {
-            if (typeof entry.uniqueName !== "string" || !entry.uniqueName) continue;
-            const url = getEntityImageUrl({
-                wikiaThumbnail: entry.wikiaThumbnail,
-                imageName: entry.imageName,
-            });
-            if (url) map.set(entry.uniqueName, url);
-        }
-        return map;
-    }, [metaLoadedTick]);
 
     const masterySummary = useMemo(
         () =>
@@ -336,7 +297,6 @@ export function useDashboardData(): DashboardData {
                     item,
                     "Level Up",
                     `Owned · +${item.xp.toLocaleString()} XP`,
-                    imageByUniqueName,
                     goalIds,
                 ),
             );
@@ -350,7 +310,6 @@ export function useDashboardData(): DashboardData {
                     item,
                     "Craft Ready",
                     `All parts ready · +${item.xp.toLocaleString()} XP`,
-                    imageByUniqueName,
                     goalIds,
                 ),
             );
@@ -365,19 +324,18 @@ export function useDashboardData(): DashboardData {
                     item,
                     "1 Piece Left",
                     `Needs ${missingName}`,
-                    imageByUniqueName,
                     goalIds,
                 ),
             );
         }
 
         return list;
-    }, [goalIds, imageByUniqueName, masterySummary.almostReady, masterySummary.craftRightNow, masterySummary.levelUpNow]);
+    }, [goalIds, masterySummary.almostReady, masterySummary.craftRightNow, masterySummary.levelUpNow]);
 
     const isSampleMasteryPreview = featuredItems.length === 0;
     const resolvedFeaturedItems = useMemo(
-        () => (featuredItems.length > 0 ? featuredItems : buildSamplePreviewItems(imageByUniqueName, goalIds)),
-        [featuredItems, goalIds, imageByUniqueName],
+        () => (featuredItems.length > 0 ? featuredItems : buildSamplePreviewItems(goalIds)),
+        [featuredItems, goalIds],
     );
 
     const mergedPrereqs = useMemo(

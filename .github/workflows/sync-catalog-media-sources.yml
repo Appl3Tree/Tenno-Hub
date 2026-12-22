@@ -1,0 +1,39 @@
+name: Sync Catalog Media Supplement Icons
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fetch-public-export-supplements:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24.24.0"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Fetch and sharp-validate Public Export icons
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PE_SUPPLEMENT_OUT_DIR: /tmp/pe-icon-supplements
+        run: node scripts/fetchPublicExportSupplementIcons.mjs
+
+      - name: Upload verified Public Export icon supplement archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-export-icon-supplements
+          path: |
+            /tmp/pe-icon-supplements/public-export-icon-supplements.v1.tar.gz
+            /tmp/pe-icon-supplements/public-export-icon-supplements.v1.manifest.json
+          retention-days: 30

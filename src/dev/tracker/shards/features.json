@@ -2298,5 +2298,167 @@
     "commitSha": "a241f2bfb2f08ba61f1f3762f5278d9c72099856",
     "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #491, merged main SHA 466fed6be63f6a3c9aefd4f0bd1761cd93bf0382, runtime SHA a241f2bfb2f08ba61f1f3762f5278d9c72099856).",
     "isProposedAddition": true
+  },
+  {
+    "id": "FEAT-CATALOG-MEDIA-SAME-ORIGIN",
+    "title": "Same-Origin Content-Hashed Catalog Artwork Pipeline, Provenance Ledger & Durable Release Pack",
+    "area": "Media & Asset Infrastructure",
+    "routeSlug": "#search-detail",
+    "pageKey": "codex",
+    "milestone": "M1",
+    "owner": "media-pipeline",
+    "priority": "P0",
+    "risk": "high",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Load accurate, sharp, verified artwork for every Warframe catalog entry directly from Tenno-Hub with zero live third-party image lookups.",
+    "priorBehavior": "Four competing pipelines probed external CDNs (cdn.warframestat.us, mutable GitHub master, wiki.warframe.com), delayed startup by 450ms+1500ms, left 100x Cipher/Squad Restore BPs as '10' monograms, rendered blank blueprint.png on 1,354 blueprints, and failed on 638 dead Enemy filenames and 840 broken Relic fallback names.",
+    "currentEvidence": "scripts/encodeWfcdMediaAssets.mjs, scripts/fetchPublicExportSupplementIcons.mjs, scripts/generate/generateCatalogMediaManifest.ts, scripts/manageCatalogMediaPack.mjs, and scripts/validateCatalogMediaAssets.ts reconcile all 27,794 baseline entries (25,774 resolved player entries, 2,020 audited internal exclusions, 0 unresolved) into 19,000 sharp-verified WebP files (161.52 MiB, merkle 012fab825b76c517) packed into immutable GitHub Release catalog-media-pack-v1.",
+    "entryPaths": [
+      "#/codex",
+      "#/inventory",
+      "#search-detail"
+    ],
+    "panels": [
+      "Same-Origin Media Manifest Loader",
+      "Dev-Only Catalog Image Review Tab"
+    ],
+    "controls": [
+      "CatalogThumb same-origin WebP renderer",
+      "CatalogHeroArt high-resolution detail renderer",
+      "Dev Dashboard Image Review filters & Jump to Screen"
+    ],
+    "states": [
+      "cold_same_origin",
+      "warm_browser_cache",
+      "external_origins_blocked",
+      "spoiler_concealed_and_revealed"
+    ],
+    "dataDependencies": [
+      "public/data/catalog-media.v1.auto.json.gz",
+      "scripts/data/catalog-media/pack-lock.v1.json",
+      "scripts/data/catalog-media/provenance-ledger.v1.json.gz"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-CATALOG-MEDIA-UI-ROLLOUT",
+      "FEAT-CODEX-UNIFIED",
+      "FEAT-INVENTORY",
+      "FEAT-DEV-TRACKER"
+    ],
+    "dependencies": [
+      "FEAT-CODEX-RELEASE-DATA"
+    ],
+    "designDecision": "DEC-SAME-ORIGIN-MEDIA-PACK",
+    "acceptanceCriteria": [
+      "Every expected canonical entry resolves to a verified same-origin WebP asset or explicit documented treatment with zero unresolved IDs",
+      "All 19,000 WebP assets pass sharp decode, non-empty alpha, zero-orphan, and 7 negative-control mutation trap checks",
+      "Published dist/ stays under 450 MiB ceiling with >570 MiB GitHub Pages headroom and zero external image requests during normal browsing"
+    ],
+    "testIds": [
+      "QA-CATALOG-MEDIA-CROSS-SURFACE-AND-FAILURE"
+    ],
+    "defectIds": [
+      "DEF-GENERIC-BLANK-BLUEPRINT-OVERWRITE",
+      "DEF-DEAD-ENEMY-AND-RELIC-FILENAMES"
+    ],
+    "evidenceRefs": [
+      "RES-DE-CONTENT-POLICY-AND-PUBLIC-EXPORT-IMAGES",
+      "docs/product/CATALOG_IMAGES_PLAN.md",
+      "docs/product/evidence/catalog-entry-inventory.baseline.json",
+      "src/data/_generated/catalog-media.v1.meta.json"
+    ],
+    "commitSha": null,
+    "nextAction": "Verified across 19,000 WebP assets, 70 dark/light contact sheets, 12/12 Chromium/WebKit/Firefox desktop & touch-mobile runs, and 37/37 performance budgets; ready for PR CI, merge, and live GitHub Pages verification.",
+    "isProposedAddition": true
+  },
+  {
+    "id": "FEAT-CATALOG-MEDIA-UI-ROLLOUT",
+    "title": "Unified Catalog Artwork, Blueprint Composition, Relic Refinements, Rivens & Spoiler Concealment Across All Surfaces",
+    "area": "UI & Visual Recognition",
+    "routeSlug": "inventory",
+    "pageKey": "inventory",
+    "milestone": "M2",
+    "owner": "frontend-ux",
+    "priority": "P0",
+    "risk": "high",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Recognize every Warframe item, blueprint, part, mod, Riven, arcane, relic refinement, reward, vendor offering, enemy, scan, ability, and quest immediately on every route and overlay.",
+    "priorBehavior": "Inventory bypassed recipe outputs, SearchDetail double-stamped Blueprint.webp, WorldState, BuildPlanner, NotificationBell, AccountProfile, Goals trees, RelicFarming/VoidTraceCalc, Prerequisites, and Acquisition routes rendered text-only.",
+    "currentEvidence": "Unified memoized CatalogThumb and CatalogHeroArt rolled out across all 26 Display Surface Inventory groups with obsidian specimen wells, inverted Focus polarity SVGs, spoilerRevealed support, and 0 external image requests verified in docs/product/evidence/catalog-media-e2e-verification.json.",
+    "entryPaths": [
+      "#/codex",
+      "#/inventory",
+      "#/mods",
+      "#/arcanes",
+      "#/world-state",
+      "#/goals",
+      "#/farming",
+      "#/relic-planner",
+      "#/build-planner",
+      "#/account-profile",
+      "#/syndicates",
+      "#/prereqs",
+      "#/star-chart",
+      "#/dashboard",
+      "#search-detail"
+    ],
+    "panels": [
+      "Codex Grid & List",
+      "Inventory Desktop & Mobile & Detail",
+      "Codex Dossier Hero & Crafting Tree",
+      "World State Vendors & Rotations & Descendia",
+      "Build Planner Slots & Pickers",
+      "Relic Planner Goals & Farming & Trace Calc",
+      "Account Profile Stats & Scans"
+    ],
+    "controls": [
+      "CatalogThumb",
+      "CatalogHeroArt",
+      "Relic refinement selector art sync",
+      "Spoiler protection toggle art concealment"
+    ],
+    "states": [
+      "signed_out",
+      "seeded_profile",
+      "spoiler_locked",
+      "spoiler_revealed",
+      "offline_recovery"
+    ],
+    "dataDependencies": [
+      "public/data/catalog-media.v1.auto.json.gz",
+      "public/media/v1/*"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-CATALOG-MEDIA-SAME-ORIGIN",
+      "FEAT-WORLD-STATE",
+      "FEAT-BUILD-PLANNER",
+      "FEAT-RELIC-PLANNER",
+      "FEAT-GOALS",
+      "FEAT-ACCOUNT-PROFILE"
+    ],
+    "dependencies": [
+      "FEAT-CATALOG-MEDIA-SAME-ORIGIN"
+    ],
+    "designDecision": "DEC-SAME-ORIGIN-MEDIA-PACK",
+    "acceptanceCriteria": [
+      "100x Cipher Blueprint and all four 100x Squad Restore Blueprints display product + blueprint schematic + 100x badge identically across Inventory, Codex, Search Palette, Dossier, and Goals",
+      "Brysko Blueprint and Dabormu Blueprint show distinct product illustrations over unclipped blueprint schematics",
+      "All 25 active catalog display surface groups render verified artwork with zero external image requests and full WCAG 2.2 AA compliance"
+    ],
+    "testIds": [
+      "QA-CATALOG-MEDIA-BLUEPRINTS-AND-VARIANTS"
+    ],
+    "defectIds": [
+      "DEF-INVENTORY-BATCH-BP-MONOGRAM"
+    ],
+    "evidenceRefs": [
+      "docs/product/evidence/catalog-display-inventory.baseline.json",
+      "src/components/media/CatalogThumb.tsx",
+      "src/domain/catalog/catalogMedia.ts"
+    ],
+    "commitSha": null,
+    "nextAction": "Verified across Chromium, WebKit, and Firefox desktop (1440x900) and touch-mobile (390x844), dark & light themes, 320px..1920px responsive widths, and 30-run cold/warm thumb benchmarks.",
+    "isProposedAddition": true
   }
 ]

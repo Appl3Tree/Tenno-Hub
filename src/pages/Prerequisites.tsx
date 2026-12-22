@@ -23,6 +23,8 @@ import type { PageKey, UserStateV2 } from "../domain/models/userState";
 import { useFarmingPlannerPreferences } from "../lib/farmingPlannerPreferences";
 import { useTrackerStore } from "../store/store";
 import { TAU_PROLOGUE_PREREQUISITES } from "./starChart/starChartAccess";
+import { CatalogThumb } from "../components/media/CatalogThumb";
+import QUEST_PROFILE_MAP from "../data/_generated/quest-profile-map.auto.json";
 
 type PrereqScope = "quests_key" | "all_gates" | "ready_now";
 type StatusFilter = "all" | "incomplete" | "complete";
@@ -39,6 +41,139 @@ const EMPTY_COMPLETED_MAP: Record<string, boolean> = {};
 const EMPTY_INVENTORY_COUNTS: Record<string, number> = {};
 const EMPTY_INTRINSICS: Record<string, number> = {};
 const EMPTY_SYNDICATES: UserStateV2["syndicates"] = [];
+
+const QUEST_CATALOG_ID_BY_PREREQ_ID: Readonly<Record<string, string>> = (() => {
+    const map: Record<string, string> = {};
+    for (const [questPath, prereqId] of Object.entries(QUEST_PROFILE_MAP as Record<string, string>)) {
+        if (!map[prereqId]) {
+            map[prereqId] = `quest:${questPath}`;
+        }
+    }
+    return map;
+})();
+
+const PREREQ_MEDIA_ID_BY_ID: Partial<Record<PrereqId, string>> = {
+    [PR.PRELUDE_TO_WAR]: "quest:/Lotus/Types/Keys/NewWarIntroQuest/NewWarIntroKeyChain",
+    [PR.THE_HEX_FINALE]: "quest:/Lotus/Types/Keys/1999Quest/1999QuestGoodEndKeyChain",
+    [PR.HUB_CETUS]: "starchart:hub:cetus",
+    [PR.HUB_FORTUNA]: "starchart:hub:fortuna",
+    [PR.HUB_NECRALISK]: "starchart:hub:necralisk",
+    [PR.HUB_ZARIMAN]: "starchart:hub:chrysalith",
+    [PR.HUB_SANCTUM]: "starchart:hub:sanctum_anatomica",
+    [PR.HUB_HOLLVANIA]: "starchart:region:hollvania",
+    [PR.HUB_RELAY]: "starchart:hub:relay_larunda",
+    [PR.CLAN_DOJO]: "quest:/Lotus/Types/Keys/DojoKey",
+    [PR.JUNCTION_MERCURY_VENUS]: "starchart:planet:mercury",
+    [PR.JUNCTION_VENUS_EARTH]: "starchart:planet:venus",
+    [PR.JUNCTION_EARTH_MARS]: "starchart:planet:mars",
+    [PR.JUNCTION_MARS_PHOBOS]: "starchart:planet:phobos",
+    [PR.JUNCTION_MARS_CERES]: "starchart:planet:ceres",
+    [PR.DEIMOS_ACCESS]: "starchart:planet:deimos",
+    [PR.JUNCTION_CERES_JUPITER]: "starchart:planet:jupiter",
+    [PR.JUNCTION_JUPITER_EUROPA]: "starchart:planet:europa",
+    [PR.JUNCTION_EUROPA_SATURN]: "starchart:planet:saturn",
+    [PR.JUNCTION_SATURN_URANUS]: "starchart:planet:uranus",
+    [PR.JUNCTION_URANUS_NEPTUNE]: "starchart:planet:neptune",
+    [PR.JUNCTION_NEPTUNE_PLUTO]: "starchart:planet:pluto",
+    [PR.JUNCTION_PLUTO_SEDNA]: "starchart:planet:eris",
+    [PR.JUNCTION_SEDNA_ERIS]: "starchart:planet:sedna",
+    [PR.JUNCTION_EARTH_LUA]: "starchart:region:lua",
+    [PR.KUVA_FORTRESS_ACCESS]: "starchart:region:kuva_fortress",
+    [PR.SYSTEM_URANUS_PROXIMA]: "starchart:region:uranus_proxima",
+    [PR.SYSTEM_PROXIMA_SATURN_ACCESS]: "starchart:region:saturn_proxima",
+    [PR.SYSTEM_PROXIMA_NEPTUNE_ACCESS]: "starchart:region:neptune_proxima",
+    [PR.SYSTEM_PROXIMA_PLUTO_ACCESS]: "starchart:region:pluto_proxima",
+    [PR.SYSTEM_PROXIMA_VEIL_ACCESS]: "starchart:region:veil_proxima",
+    [PR.ACTIVITY_NIGHTWAVE]: "syndicate:syndicate_nightwave",
+    [PR.SYSTEM_ONKKO_VISITED]: "syndicate:syndicate_quills",
+    [PR.SYSTEM_HEX_ALL_LIKED]: "syndicate:syndicate_hex_1999",
+    [PR.ACTIVITY_CETUS_BOUNTY_COMPLETED]: "starchart:hub:cetus",
+    [PR.ACTIVITY_NETRACELLS]: "starchart:hub:sanctum_anatomica",
+    [PR.ACTIVITY_CIRCUIT]: "starchart:region:duviri",
+    [PR.ACTIVITY_CIRCUIT_STEEL_PATH]: "starchart:region:duviri",
+    [PR.ACTIVITY_DUVIRI_STEEL_PATH]: "starchart:region:duviri",
+    [PR.ACTIVITY_DUVIRI_EXPERIENCE_COMPLETED]: "starchart:region:duviri",
+    [PR.ACTIVITY_DUVIRI_LONE_STORY_COMPLETED]: "starchart:region:duviri",
+    [PR.ACTIVITY_CIRCUIT_COMPLETED]: "starchart:region:duviri",
+    [PR.SEGMENT_PERSONAL_QUARTERS]: "items:/Lotus/Types/Items/ShipFeatureItems/PersonalQuartersFeatureItem",
+    [PR.SEGMENT_VOID_RELIC]: "items:/Lotus/Types/Items/ShipFeatureItems/VoidProjectionFeatureItem",
+    [PR.SEGMENT_INCUBATOR]: "items:/Lotus/Types/Items/ShipFeatureItems/GeneticFoundryFeatureItem",
+    [PR.SEGMENT_MELEE_UPGRADE]: "items:/Lotus/Types/Items/ShipFeatureItems/ArsenalMeleeFeatureItem",
+    [PR.SEGMENT_HELMINTH]: "items:/Lotus/Types/Items/ShipFeatureItems/InfestedFoundryItem",
+    [PR.SEGMENT_HELMINTH_SON_ACCESS]: "items:/Lotus/Types/Items/ShipFeatureItems/InfestedFoundryItem",
+    [PR.HELMINTH_MARKET_BUNDLE]: "items:/Lotus/Types/Items/ShipFeatureItems/InfestedFoundryItem",
+    [PR.SEGMENT_HELMINTH_INVIGORATION]: "items:/Lotus/Types/Items/ShipFeatureItems/InfestedFoundryUpgradeFeatureItem",
+    [PR.SEGMENT_HELMINTH_INVIGORATION_SON_ACCESS]: "items:/Lotus/Types/Items/ShipFeatureItems/InfestedFoundryUpgradeFeatureItem",
+    [PR.SEGMENT_HELMINTH_ARCHON_SHARD]: "items:/Lotus/Types/Items/ShipFeatureItems/InfestedFoundryArchonShardFeatureItem",
+    [PR.SEGMENT_HELMINTH_COALESCENT]: "items:/Lotus/Types/Items/ShipFeatureItems/InfestedFoundryArchonShardUpgradeFeatureItem",
+    [PR.NECRAMECH_UNLOCKED]: "items:/Lotus/Powersuits/EntratiMech/NechroTech",
+    [PR.NECRAMECH_VOIDRIG]: "items:/Lotus/Powersuits/EntratiMech/NechroTech",
+    [PR.NECRAMECH_MARKET]: "items:/Lotus/Powersuits/EntratiMech/NechroTech",
+    [PR.NECRAMECH_BONEWIDOW]: "items:/Lotus/Powersuits/EntratiMech/ThanoTech",
+    [PR.AMP_MOTE]: "items:/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpBlueprint",
+    [PR.SYSTEM_OPERATOR_AMP]: "items:/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpBlueprint",
+};
+
+function resolvePrereqThumbProps(def: PrereqDef): { catalogId: string; entityKind?: string } | null {
+    const questId = QUEST_CATALOG_ID_BY_PREREQ_ID[def.id];
+    if (questId) {
+        return { catalogId: questId, entityKind: "quest" };
+    }
+    const directId = PREREQ_MEDIA_ID_BY_ID[def.id];
+    if (directId) {
+        return {
+            catalogId: directId,
+            entityKind: directId.startsWith("quest:") ? "quest" : directId.startsWith("syndicate:") ? "syndicate" : undefined,
+        };
+    }
+    if (def.conditions) {
+        for (const cond of def.conditions) {
+            if (cond.type === "item_owned") {
+                return { catalogId: cond.catalogId };
+            }
+            if (cond.type === "item_owned_any" && cond.catalogIds.length > 0) {
+                return { catalogId: cond.catalogIds[0] };
+            }
+        }
+    }
+    if (def.category === "Quests" || def.category === "SideQuests") {
+        return { catalogId: def.id, entityKind: "quest" };
+    }
+    if (def.category === "Railjack") {
+        return { catalogId: "items:/Lotus/Types/Game/CrewShip/Ships/RailJack" };
+    }
+    if (def.category === "Hubs" || def.category === "Segments" || def.category === "Necramech") {
+        return { catalogId: def.id };
+    }
+    return null;
+}
+
+function SpoilerLockedThumb({ className = "" }: { className?: string }) {
+    return (
+        <span
+            data-catalog-thumb=""
+            data-media-status="spoiler_concealed"
+            data-media-treatment="spoiler_concealed"
+            aria-hidden="true"
+            className={[
+                "relative inline-flex h-7 w-7 aspect-square shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-2)] select-none",
+                className,
+            ].join(" ")}
+        >
+            <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                className="h-1/2 w-1/2 text-[color:var(--wf-text-dim)]"
+            >
+                <rect x="5" y="11" width="14" height="9" rx="2" />
+                <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+            </svg>
+        </span>
+    );
+}
 
 const CATEGORY_LABELS: Record<string, string> = {
     Quests: "Main Story Quests",
@@ -715,21 +850,36 @@ export default function Prerequisites() {
                         <div className="grid gap-2.5 lg:grid-cols-2">
                             {readyToUnlock.map(({ status, definition, downstreamIds }) => {
                                 const veiled = isSpoilerVeiled(status.id);
+                                const thumb = resolvePrereqThumbProps(definition);
                                 return (
                                     <div
                                         key={status.id}
                                         className="rounded-xl border border-[color:var(--wf-accent-gold)]/35 bg-[color:var(--wf-warning-soft)] p-3.5"
                                     >
                                         <div className="flex flex-wrap items-start justify-between gap-2">
-                                            <div className="min-w-0 flex-1">
-                                                <div className="font-semibold text-[color:var(--wf-text-strong)]">
-                                                    {veiled
-                                                        ? `Redacted ${SPOILER_ERA_BY_ID[status.id as PrereqId] ?? "Story Quest"}`
-                                                        : definition.label}
-                                                </div>
-                                                <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
-                                                    {CATEGORY_LABELS[definition.category] ?? definition.category} · all
-                                                    prerequisites satisfied
+                                            <div className="flex min-w-0 flex-1 items-start gap-2.5">
+                                                {veiled ? (
+                                                    <SpoilerLockedThumb className="mt-0.5" />
+                                                ) : thumb ? (
+                                                    <CatalogThumb
+                                                        catalogId={thumb.catalogId}
+                                                        entityKind={thumb.entityKind}
+                                                        name={definition.label}
+                                                        spoilerRevealed={revealSpoilers}
+                                                        size="sm"
+                                                        className="mt-0.5"
+                                                    />
+                                                ) : null}
+                                                <div className="min-w-0 flex-1">
+                                                    <div className="font-semibold text-[color:var(--wf-text-strong)]">
+                                                        {veiled
+                                                            ? `Redacted ${SPOILER_ERA_BY_ID[status.id as PrereqId] ?? "Story Quest"}`
+                                                            : definition.label}
+                                                    </div>
+                                                    <div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">
+                                                        {CATEGORY_LABELS[definition.category] ?? definition.category} · all
+                                                        prerequisites satisfied
+                                                    </div>
                                                 </div>
                                             </div>
                                             {veiled ? (
@@ -865,7 +1015,9 @@ export default function Prerequisites() {
                                                 tabIndex={-1}
                                                 className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3.5 py-2.5 outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                                             >
-                                                <div className="min-w-0 flex-1">
+                                                <div className="flex min-w-0 flex-1 items-center gap-2.5">
+                                                    <SpoilerLockedThumb />
+                                                    <div className="min-w-0 flex-1">
                                                     <div className="flex flex-wrap items-center gap-2">
                                                         <span className="text-sm font-medium text-[color:var(--wf-text-muted)]">
                                                             Redacted · {SPOILER_ERA_BY_ID[d.id] ?? "Late-Game Milestone"}
@@ -879,6 +1031,7 @@ export default function Prerequisites() {
                                                     <p className="mt-0.5 text-xs text-[color:var(--wf-text-dim)]">
                                                         Veiled by Spoiler Protection until completed or revealed.
                                                     </p>
+                                                    </div>
                                                 </div>
                                                 <button
                                                     type="button"
@@ -905,6 +1058,7 @@ export default function Prerequisites() {
 
                                     const downstreamIds = downstreamIdsById[d.id] ?? [];
                                     const autoBadgeText = autoProvenanceLabel(d);
+                                    const thumb = resolvePrereqThumbProps(d);
 
                                     return (
                                         <div
@@ -953,6 +1107,17 @@ export default function Prerequisites() {
                                                         </label>
                                                     )}
                                                 </div>
+
+                                                {thumb ? (
+                                                    <CatalogThumb
+                                                        catalogId={thumb.catalogId}
+                                                        entityKind={thumb.entityKind}
+                                                        name={d.label}
+                                                        spoilerRevealed={revealSpoilers || st.completed}
+                                                        size="sm"
+                                                        className="mt-2"
+                                                    />
+                                                ) : null}
 
                                                 <div className="min-w-0 flex-1">
                                                     <div className="flex flex-wrap items-center justify-between gap-2">

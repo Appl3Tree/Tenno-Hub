@@ -1,0 +1,175 @@
+{
+  "ok": true,
+  "generatedAt": "2026-12-22T20:21:17.561Z",
+  "matrixPassed": 12,
+  "matrixResults": [
+    {
+      "tag": "chromium-desktop-1440x900-dark",
+      "engine": "chromium",
+      "viewport": "1440x900",
+      "touch": false,
+      "theme": "dark",
+      "externalImageRequests": 0,
+      "cipherMatchesHero": true,
+      "bryskoVsDabormuDistinct": true,
+      "routesVerified": 11
+    },
+    {
+      "tag": "chromium-desktop-1440x900-light",
+      "engine": "chromium",
+      "viewport": "1440x900",
+      "touch": false,
+      "theme": "light",
+      "externalImageRequests": 0,
+      "cipherMatchesHero": true,
+      "bryskoVsDabormuDistinct": true,
+      "routesVerified": 11
+    },
+    {
+      "tag": "chromium-mobile-390x844-dark",
+      "engine": "chromium",
+      "viewport": "390x844",
+      "touch": true,
+      "theme": "dark",
+      "externalImageRequests": 0,
+      "cipherMatchesHero": true,
+      "bryskoVsDabormuDistinct": true,
+      "routesVerified": 11
+    },
+    {
+      "tag": "chromium-mobile-390x844-light",
+      "engine": "chromium",
+      "viewport": "390x844",
+      "touch": true,
+      "theme": "light",
+      "externalImageRequests": 0,
+      "cipherMatchesHero": true,
+      "bryskoVsDabormuDistinct": true,
+      "routesVerified": 11
+    },
+    {
+      "tag": "webkit-desktop-1440x900-dark",
+      "engine": "webkit",
+      "viewport": "1440x900",
+      "touch": false,
+      "theme": "dark",
+      "externalImageRequests": 0,
+      "cipherMatchesHero": true,
+      "bryskoVsDabormuDistinct": true,
+      "routesVerified": 11
+    },
+    {
+      "tag": "webkit-desktop-1440x900-light",
+      "engine": "webkit",
+      "viewport": "1440x900",
+      "touch": false,
+      "theme": "light",
+      "externalImageRequests": 0,
+      "cipherMatchesHero": true,
+      "bryskoVsDabormuDistinct": true,
+      "routesVerified": 11
+    },
+    {
+      "tag": "webkit-mobile-390x844-dark",
+      "engine": "webkit",
+      "viewport": "390x844",
+      "touch": true,
+      "theme": "dark",
+      "externalImageRequests": 0,
+      "cipherMatchesHero": true,
+      "bryskoVsDabormuDistinct": true,
+      "routesVerified": 11
+    },
+    {
+      "tag": "webkit-mobile-390x844-light",
+      "engine": "webkit",
+      "viewport": "390x844",
+      "touch": true,
+      "theme": "light",
+      "externalImageRequests": 0,
+      "cipherMatchesHero": true,
+      "bryskoVsDabormuDistinct": true,
+      "routesVerified": 11
+    },
+    {
+      "tag": "firefox-desktop-1440x900-dark",
+      "engine": "firefox",
+      "viewport": "1440x900",
+      "touch": false,
+      "theme": "dark",
+      "externalImageRequests": 0,
+      "cipherMatchesHero": true,
+      "bryskoVsDabormuDistinct": true,
+      "routesVerified": 11
+    },
+    {
+      "tag": "firefox-desktop-1440x900-light",
+      "engine": "firefox",
+      "viewport": "1440x900",
+      "touch": false,
+      "theme": "light",
+      "externalImageRequests": 0,
+      "cipherMatchesHero": true,
+      "bryskoVsDabormuDistinct": true,
+      "routesVerified": 11
+    },
+    {
+      "tag": "firefox-mobile-390x844-dark",
+      "engine": "firefox",
+      "viewport": "390x844",
+      "touch": true,
+      "theme": "dark",
+      "externalImageRequests": 0,
+      "cipherMatchesHero": true,
+      "bryskoVsDabormuDistinct": true,
+      "routesVerified": 11
+    },
+    {
+      "tag": "firefox-mobile-390x844-light",
+      "engine": "firefox",
+      "viewport": "390x844",
+      "touch": true,
+      "theme": "light",
+      "externalImageRequests": 0,
+      "cipherMatchesHero": true,
+      "bryskoVsDabormuDistinct": true,
+      "routesVerified": 11
+    }
+  ],
+  "recovery": {
+    "transient503AutoRecovered": true,
+    "testedAssetKey": "75fafc6b978293b5"
+  },
+  "firstViewportThumbBenchmarks": {
+    "desktop": {
+      "runs": 30,
+      "cold": {
+        "p50": 24.8,
+        "p75": 29,
+        "p95": 35.6,
+        "max": 41.3
+      },
+      "warm": {
+        "p50": 20.5,
+        "p75": 22.7,
+        "p95": 30.8,
+        "max": 31
+      }
+    },
+    "mobile4x": {
+      "runs": 30,
+      "cold": {
+        "p50": 36.6,
+        "p75": 39,
+        "p95": 49.4,
+        "max": 55.3
+      },
+      "warm": {
+        "p50": 44.1,
+        "p75": 47,
+        "p95": 54,
+        "max": 56
+      }
+    }
+  }
+}

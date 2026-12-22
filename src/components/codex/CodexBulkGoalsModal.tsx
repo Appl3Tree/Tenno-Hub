@@ -1,5 +1,4 @@
 import { useId, useMemo, useRef, useState } from "react";
-import { resolveCatalogMedia, useCatalogMediaReady } from "../../domain/catalog/useCatalogItemMedia";
 import type { BulkGoalPreviewItem, BulkGoalPreviewSummary } from "../../domain/codex/codexOwnership";
 import { CODEX_CATEGORIES, type CodexCategoryKey } from "../../domain/codex/codexTypes";
 import { useAccessibleDialog } from "../../ui/hooks/useAccessibleDialog";
@@ -42,8 +41,6 @@ export function CodexBulkGoalsModal({
     onCancel,
     onConfirm,
 }: CodexBulkGoalsModalProps) {
-    useCatalogMediaReady(open);
-
     const titleId = useId();
     const descId = useId();
     const dialogRef = useRef<HTMLDivElement | null>(null);
@@ -214,7 +211,6 @@ export function CodexBulkGoalsModal({
                         ) : (
                             <div className="space-y-1.5">
                                 {displayedAddable.map((item) => {
-                                    const media = resolveCatalogMedia(item.cid, item.name);
                                     const catLabel = CATEGORY_LABEL_BY_KEY.get(item.category) ?? item.category;
                                     return (
                                         <div
@@ -223,9 +219,8 @@ export function CodexBulkGoalsModal({
                                         >
                                             <div className="flex min-w-0 items-center gap-2.5">
                                                 <CatalogThumb
+                                                    catalogId={item.cid}
                                                     name={item.name}
-                                                    imageName={media.imageName}
-                                                    wikiaThumbnail={media.wikiaThumbnail}
                                                     size="sm"
                                                 />
                                                 <div className="min-w-0">
@@ -306,8 +301,15 @@ export function CodexBulkGoalsModal({
                                                         key={item.cid}
                                                         className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[color:var(--wf-surface-1)] px-2.5 py-1.5 text-xs"
                                                     >
-                                                        <span className="font-medium text-[color:var(--wf-text)]">
-                                                            {item.name}
+                                                        <span className="flex min-w-0 items-center gap-2">
+                                                            <CatalogThumb
+                                                                catalogId={item.cid}
+                                                                name={item.name}
+                                                                size="xs"
+                                                            />
+                                                            <span className="truncate font-medium text-[color:var(--wf-text)]">
+                                                                {item.name}
+                                                            </span>
                                                         </span>
                                                         <span className="text-[11px] text-[color:var(--wf-text-muted)]">
                                                             {item.reasonLabel}

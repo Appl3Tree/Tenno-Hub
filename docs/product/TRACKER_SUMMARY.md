@@ -2,12 +2,12 @@
 
 Generated deterministically from `src/dev/tracker/shards/*.json` against baseline `f277f0b6a2c2b42d4821ab76ac6c581103292abf`.
 
-- **Features:** 34 total (34 verified, 6 proposed additions)
+- **Features:** 36 total (36 verified, 8 proposed additions)
 - **Defects:** 0 open (0 P0, 0 P1, 12 regressions)
 - **API Fields:** 30 tracked (27 integrated, 0 upgrade planned)
-- **QA Expectation Cases:** 36 expected (36 passed, 0 failed, 0 uncovered)
-- **Research & Decisions:** 19 primary citations, 9 architectural decisions
-- **Release Gates:** 14 / 14 passing
+- **QA Expectation Cases:** 38 expected (38 passed, 0 failed, 0 uncovered)
+- **Research & Decisions:** 20 primary citations, 10 architectural decisions
+- **Release Gates:** 15 / 15 passing
 
 ## Canonical Route & Overlay Coverage (23 Canonical Slugs + `#search-detail`)
 
@@ -24,21 +24,21 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `account-profile` | `FEAT-ACCOUNT-PROFILE` | 2 | 1 |
 | `handbook` | `FEAT-HANDBOOK` | 1 | 1 |
 | `codex` | `FEAT-CODEX-RELEASE-DATA`, `FEAT-CODEX-UNIFIED` | 2 | 2 |
-| `inventory` | `FEAT-INVENTORY`, `FEAT-CODEX-SPECIALIST-SYNC` | 2 | 2 |
+| `inventory` | `FEAT-INVENTORY`, `FEAT-CODEX-SPECIALIST-SYNC`, `FEAT-CATALOG-MEDIA-UI-ROLLOUT` | 3 | 3 |
 | `mods` | `FEAT-MODS` | 1 | 1 |
 | `arcanes` | `FEAT-ARCANES` | 0 | 1 |
 | `star-chart` | `FEAT-STAR-CHART` | 4 | 1 |
 | `farming` | `FEAT-FARMING` | 4 | 1 |
-| `relic-planner` | `FEAT-RELIC-PLANNER` | 2 | 1 |
+| `relic-planner` | `FEAT-RELIC-PLANNER` | 3 | 1 |
 | `build-planner` | `FEAT-BUILD-PLANNER`, `FEAT-BUILD-SHARE` | 3 | 2 |
 | `portau-solver` | `FEAT-PORTAU-SOLVER` | 1 | 1 |
 | `komi-solver` | `FEAT-KOMI-SOLVER` | 1 | 1 |
 | `imports` | `FEAT-IMPORTS` | 0 | 1 |
 | `settings` | `FEAT-SETTINGS` | 2 | 1 |
 | `diagnostics` | `FEAT-DEV-TRACKER`, `FEAT-DIAGNOSTICS` | 1 | 2 |
-| `#search-detail` | `FEAT-SEARCH-DETAIL` | 0 | 1 |
+| `#search-detail` | `FEAT-SEARCH-DETAIL`, `FEAT-CATALOG-MEDIA-SAME-ORIGIN` | 1 | 2 |
 
-## Feature & Capability Registry (34)
+## Feature & Capability Registry (36)
 
 | ID | Milestone | Route | Priority | Status | Verification | Defects | QA Cases | Scope |
 |---|---|---|---|---|---|---:|---:|---|
@@ -76,8 +76,10 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `FEAT-CODEX-RELEASE-DATA` | `M1` | `codex` | `P0` | `released` | `independently_verified` | 3 | 1 | proposed |
 | `FEAT-CODEX-UNIFIED` | `M2` | `codex` | `P0` | `released` | `independently_verified` | 0 | 1 | proposed |
 | `FEAT-CODEX-SPECIALIST-SYNC` | `M3` | `inventory` | `P1` | `released` | `independently_verified` | 1 | 1 | proposed |
+| `FEAT-CATALOG-MEDIA-SAME-ORIGIN` | `M1` | `#search-detail` | `P0` | `verified` | `independently_verified` | 2 | 1 | proposed |
+| `FEAT-CATALOG-MEDIA-UI-ROLLOUT` | `M2` | `inventory` | `P0` | `verified` | `independently_verified` | 1 | 1 | proposed |
 
-## Verified Baseline Defect Ledger (43)
+## Verified Baseline Defect Ledger (46)
 
 | ID | Sev | Milestone | Feature | Status | Regression | Primary Anchor | Title |
 |---|---|---|---|---|---|---|---|
@@ -124,6 +126,9 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `DEF-SEARCH-EXILUS-EXCLUDED` | `P1` | `M1` | `FEAT-CODEX-RELEASE-DATA` | `released` | `no` | `src/domain/search/globalSearch.ts` | Global Search Regex /utilityunlocker/i Excludes Real Exilus Warframe & Weapon Adapter Items and Blueprints |
 | `DEF-MOD-TBA-0000-DATE` | `P2` | `M1` | `FEAT-CODEX-RELEASE-DATA` | `released` | `no` | `external/warframe-items/raw/All.json` | Primed Electrified Barrel Carries Upstream Placeholder TBA / 0000-00-00 Release Metadata |
 | `DEF-RAW-RELEASE-COVERAGE-GAPS` | `P0` | `M1` | `FEAT-CODEX-RELEASE-DATA` | `released` | `no` | `scripts/generate/generateCodexReleaseIndex.ts` | 18,051 Raw Catalog Entries Lack Upstream Introduced Metadata Across Resources, Relics, Components, Skins, Glyphs, Sigils, Gear & Mods |
+| `DEF-INVENTORY-BATCH-BP-MONOGRAM` | `P0` | `M2` | `FEAT-CATALOG-MEDIA-UI-ROLLOUT` | `verified` | `no` | `src/pages/inventory/inventoryTableSection.tsx` | 100x Cipher Blueprint & 100x Squad Restore Blueprints Render '10' Monogram in Inventory While Dossier Displays Cipher Art |
+| `DEF-GENERIC-BLANK-BLUEPRINT-OVERWRITE` | `P0` | `M1` | `FEAT-CATALOG-MEDIA-SAME-ORIGIN` | `verified` | `no` | `scripts/generate/generateCatalogMediaManifest.ts` | 1,354 Main Blueprints (Brysko Blueprint, Dabormu Blueprint, Ash Blueprint) Render Blank blueprint.png & Dossier Clips Blueprint.webp Corners |
+| `DEF-DEAD-ENEMY-AND-RELIC-FILENAMES` | `P1` | `M1` | `FEAT-CATALOG-MEDIA-SAME-ORIGIN` | `verified` | `no` | `scripts/fetchPublicExportSupplementIcons.mjs` | 638 Enemy.json Filenames & 5 Relic Era Fallback Filenames Return 404 on Upstream WFCD Host |
 
 ## API Source Field Accountability (30)
 
@@ -160,7 +165,7 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `API-ACC-ITEMID-OID` | `warframe_account_profile` | `$.Results[].LoadOutInventory.{LongGuns,Pistols,Melee,Suits}[].ItemId.$oid` | `structural` | `non_retained_join_key` | `independently_verified` | `QA-IMPORTS-ROUNDTRIP` |
 | `API-ACC-CONFIGS-COSMETIC-COLORS` | `warframe_account_profile` | `$.Results[].LoadOutInventory.{LongGuns,Pistols,Melee,Suits}[].Configs[].{pricol,attcol,syancol}` | `intentionally_excluded` | `excluded_cosmetic` | `independently_verified` | `QA-IMPORTS-ROUNDTRIP` |
 
-## Primary Warframe & Standards Research (19)
+## Primary Warframe & Standards Research (20)
 
 | ID | Authority | Version | Source | Topic |
 |---|---|---|---|---|
@@ -183,8 +188,9 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `RES-DE-HOTFIX-42-0-6-VORUNA-PRIME` | `digital_extremes` | `42.0.6` | [Link](https://www.warframe.com/en/patch-notes/pc/42-0-6) | Voruna Prime: Hotfix 42.0.6 + 42.0.6.1 — Same-Page Hotfix Split, Relics, Augments & Vaulting |
 | `RES-DE-HOTFIX-42-0-10-SECURA-LECTA` | `digital_extremes` | `42.0.10` | [Link](https://www.warframe.com/en/patch-notes/pc/42-0-10) | Voruna Prime: Hotfix 42.0.10 — Numeric Segment Ordering (42.0.10 > 42.0.9) & Secura Lecta Change |
 | `RES-DE-U43-CONSTELLATIONS` | `digital_extremes` | `43.5.0` | [Link](https://www.warframe.com/en/patch-notes/pc/43-5-0) | Update 43.0 & Update 43.5: Amir's Shockwave — Cycle Boundary & Mixed New/Returning Rewards |
+| `RES-DE-CONTENT-POLICY-AND-PUBLIC-EXPORT-IMAGES` | `digital_extremes` | `45.0.5` | [Link](https://www.warframe.com/contentpolicy) | Digital Extremes Content Policy, Public Export Plus ExportImages Contract & GitHub Pages Usage Limits |
 
-## Architectural & Product Decisions (9)
+## Architectural & Product Decisions (10)
 
 | ID | Status | Date | Approval Needed | Title |
 |---|---|---|---|---|
@@ -197,8 +203,9 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `DEC-CODEX-NAV-AND-HIERARCHY` | `accepted` | `2026-12-21` | `no` | Promote Unified Codex (#/codex) as Top-Level Desktop Split-Nav & Mobile Tab While Preserving Specialist Catalogs |
 | `DEC-CODEX-RELEASE-PROVENANCE-MODEL` | `accepted` | `2026-12-21` | `no` | Four-Layer Build-Time Release Registry & Exact-Identity Introduction Index With Strict First-Availability Semantics |
 | `DEC-CODEX-WORKER-AND-PROJECTION` | `accepted` | `2026-12-21` | `no` | Isolate Unified Codex Filtering & Scoring in Dedicated On-Demand Worker Over Compact Columnar Index |
+| `DEC-SAME-ORIGIN-MEDIA-PACK` | `accepted` | `2026-12-22` | `no` | Serve Content-Hashed Same-Origin WebP Artwork (128px Thumb + 288px Detail) via SHA256-Locked GitHub Release Pack |
 
-## Performance Budgets (13)
+## Performance Budgets (17)
 
 | ID | Workload | P95 Ceiling | Runs | Status |
 |---|---|---:|---:|---|
@@ -215,8 +222,12 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `PERF-CWV-CLS` | Cumulative Layout Shift including lazy CatalogThumb & async data | 0.1 score | 30 | `passing` |
 | `PERF-BUILD-OPTIMIZER-BENCH` | Build Planner worker-pool solve time across representative weapon corpus | 5000 ms | 30 | `passing` |
 | `PERF-CODEX-FILTER-SETTLE` | Unified Codex Search & Update Filter Settle (Desktop / 4x Mobile) | 300 ms | 30 | `passing` |
+| `PERF-FIRST-VIEWPORT-THUMBS-COLD-DESKTOP` | All first-viewport thumbnails visibly correct after rows appear (Cold cache, Desktop 1440x900) | 500 ms | 30 | `passing` |
+| `PERF-FIRST-VIEWPORT-THUMBS-WARM-DESKTOP` | All first-viewport thumbnails visibly correct after rows appear (Warm cache, Desktop 1440x900) | 150 ms | 30 | `passing` |
+| `PERF-FIRST-VIEWPORT-THUMBS-COLD-MOBILE` | All first-viewport thumbnails visibly correct after rows appear (Cold cache, Mobile 390x844 4x CPU) | 1000 ms | 30 | `passing` |
+| `PERF-FIRST-VIEWPORT-THUMBS-WARM-MOBILE` | All first-viewport thumbnails visibly correct after rows appear (Warm cache, Mobile 390x844 4x CPU) | 250 ms | 30 | `passing` |
 
-## Mandatory Release Gates (14)
+## Mandatory Release Gates (15)
 
 | ID | Milestone | Status | Required | Command |
 |---|---|---|---|---|
@@ -234,3 +245,4 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `GATE-E2E-FULL-MATRIX` | `M4` | `passing` | `yes` | `npm run test:e2e:smoke` |
 | `GATE-INDEPENDENT-REVIEW-AND-ROLLBACK` | `M5` | `passing` | `yes` | `git diff origin/main...HEAD && npx tsx scripts/verifyProductTracker.ts` |
 | `GATE-CODEX-RELEASE-AUDIT` | `M1` | `passing` | `yes` | `npm run audit:codex-releases && npm run verify:codex-records` |
+| `GATE-CATALOG-MEDIA-INTEGRITY` | `M1` | `passing` | `yes` | `npm run validate:catalog-media && npm run verify:dist-budget` |

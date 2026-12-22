@@ -2,12 +2,7 @@ import { isTimedBoosterEffectId } from "../domain/items/timedBoosterEffects";
 import { startTransition, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { ItemAcquisitionMethods } from "../components/acquisition/ItemAcquisitionMethods";
-import { CatalogThumb, type CatalogThumbSize } from "../components/media/CatalogThumb";
-import { resolveCatalogMedia, useCatalogMediaReady } from "../domain/catalog/useCatalogItemMedia";
-import blueprintTemplateUrl from "../assets/templates/Blueprint.webp";
-import blueprintChassisUrl from "../assets/templates/240px-Chassis.png";
-import blueprintNeuropticsUrl from "../assets/templates/240px-Neuroptics.png";
-import blueprintSystemsUrl from "../assets/templates/240px-Systems.png";
+import { CatalogHeroArt, CatalogThumb, type CatalogThumbSize } from "../components/media/CatalogThumb";
 import { WorkspaceAction, WorkspaceHero, WorkspaceSection } from "../components/workspace/WorkspaceChrome";
 import { GroupedSourceList } from "../components/sources/GroupedSourceList";
 import {
@@ -48,7 +43,6 @@ import {
     getSearchDetailRefForCatalogId,
     getSearchEntity,
     getSearchEntityData,
-    getSearchEntityImageUrl,
     getSearchEntityWikiUrl,
     type SearchDetailRef,
     type SearchEntityRecord,
@@ -593,15 +587,6 @@ function isBlueprintName(name: string | null | undefined): boolean {
     return typeof name === "string" && name.trim().toLowerCase().endsWith(" blueprint");
 }
 
-function getBlueprintOverlayImage(name: string | null | undefined, fallbackImageUrl: string | null): string | null {
-    const normalized = typeof name === "string" ? name.trim().toLowerCase() : "";
-    if (!normalized) return fallbackImageUrl;
-    if (normalized.includes("chassis blueprint")) return blueprintChassisUrl;
-    if (normalized.includes("systems blueprint")) return blueprintSystemsUrl;
-    if (normalized.includes("neuroptics blueprint")) return blueprintNeuropticsUrl;
-    return fallbackImageUrl;
-}
-
 function stripVariantAffixes(name: string): string {
     let base = name.trim();
     const prefixRe = /^(?:mk1-|kuva\s+|tenet\s+|dual\s+coda\s+|coda\s+|dex\s+|umbra\s+|amalgam\s+|primed\s+|archon\s+|galvanized\s+|prisma\s+|flawed\s+)/i;
@@ -689,62 +674,10 @@ function DossierCatalogThumb(props: {
     size: CatalogThumbSize;
     className?: string;
 }) {
-    useCatalogMediaReady();
-    const media = resolveCatalogMedia(props.catalogId, props.name);
-    const isBp = isBlueprintName(props.name) || props.catalogId.toLowerCase().endsWith("blueprint");
-    if (isBp) {
-        const fallbackOverlay = !media.imageName && !media.wikiaThumbnail
-            ? getBlueprintOverlayImage(props.name, null)
-            : null;
-        const frameSizeClass = props.size === "xs"
-            ? "h-6 w-6 rounded-md"
-            : props.size === "sm"
-                ? "h-7 w-7 rounded-lg"
-                : props.size === "md"
-                    ? "h-9 w-9 rounded-lg"
-                    : "h-12 w-12 rounded-xl";
-        return (
-            <span
-                className={[
-                    "relative inline-flex shrink-0 items-center justify-center overflow-hidden border border-[color:var(--wf-info)]/45 bg-[color:var(--wf-info-soft)]",
-                    frameSizeClass,
-                    props.className,
-                ].filter(Boolean).join(" ")}
-                title={`${props.name} (Blueprint)`}
-            >
-                <img
-                    src={blueprintTemplateUrl}
-                    alt=""
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-85"
-                    loading="lazy"
-                />
-                {fallbackOverlay ? (
-                    <img
-                        src={fallbackOverlay}
-                        alt=""
-                        aria-hidden="true"
-                        className="relative z-[1] h-full w-full object-contain p-0.5"
-                        loading="lazy"
-                    />
-                ) : (
-                    <CatalogThumb
-                        name={props.name}
-                        imageName={media.imageName}
-                        wikiaThumbnail={media.wikiaThumbnail}
-                        size={props.size}
-                        className="relative z-[1] !border-0 !bg-transparent"
-                    />
-                )}
-            </span>
-        );
-    }
-
     return (
         <CatalogThumb
+            catalogId={props.catalogId}
             name={props.name}
-            imageName={media.imageName}
-            wikiaThumbnail={media.wikiaThumbnail}
             size={props.size}
             className={props.className}
         />
@@ -1363,7 +1296,6 @@ type SearchDetailProps = {
 };
 
 export default function SearchDetail(props: SearchDetailProps) {
-    useCatalogMediaReady();
     const itemKey = props.detailRef ? `${props.detailRef.kind}:${props.detailRef.id}` : "none";
     return <SearchDetailContent key={itemKey} {...props} />;
 }
@@ -1667,14 +1599,7 @@ function SearchDetailContent(props: SearchDetailProps) {
         if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
     }, []);
 
-    const [imageFailed, setImageFailed] = useState(false);
-    const imageUrl = getSearchEntityImageUrl(entry);
-    const effectiveImageUrl = imageFailed ? null : imageUrl;
     const isBlueprint = isBlueprintName(entity?.name ?? null) || (catalogId ? String(catalogId).toLowerCase().endsWith("blueprint") : false);
-    const blueprintOverlayUrl = useMemo(
-        () => getBlueprintOverlayImage(entity?.name ?? null, effectiveImageUrl),
-        [entity?.name, effectiveImageUrl],
-    );
     const countKey = detailRef?.kind === "item" ? catalogId : detailRef?.kind === "mod" ? `mods:${detailRef.id}` : null;
 
     const maxRank = useMemo(() => {
@@ -1974,38 +1899,13 @@ function SearchDetailContent(props: SearchDetailProps) {
                 <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
                     {/* Left: Thumbnail + Title + Pro Badges */}
                     <div className="flex min-w-0 items-start gap-3">
-                        <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] sm:h-16 sm:w-16">
-                            {isBlueprint ? (
-                                <>
-                                    <img
-                                        src={blueprintTemplateUrl}
-                                        alt=""
-                                        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-90"
-                                        loading="lazy"
-                                    />
-                                    {blueprintOverlayUrl ? (
-                                        <img
-                                            src={blueprintOverlayUrl}
-                                            alt={entity.name}
-                                            className="relative z-[1] h-full w-full object-contain p-1.5"
-                                            loading="lazy"
-                                        />
-                                    ) : null}
-                                </>
-                            ) : effectiveImageUrl ? (
-                                <img
-                                    src={effectiveImageUrl}
-                                    alt={entity.name}
-                                    onError={() => setImageFailed(true)}
-                                    className="h-full w-full object-contain p-1.5"
-                                    loading="lazy"
-                                />
-                            ) : (
-                                <div className="flex h-full w-full items-center justify-center text-sm font-bold uppercase text-[color:var(--wf-text-dim)]">
-                                    {entity.name.slice(0, 2)}
-                                </div>
-                            )}
-                        </div>
+                        <CatalogThumb
+                            catalogId={catalogId ?? entity.id}
+                            entityKind={detailRef?.kind}
+                            name={entity.name}
+                            size="xl"
+                            eager
+                        />
 
                         <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
@@ -2240,14 +2140,15 @@ function SearchDetailContent(props: SearchDetailProps) {
                                 disabled={variant.isCurrent}
                                 onClick={() => openCatalogDetail(variant.catalogId)}
                                 className={[
-                                    "inline-flex min-h-11 items-center rounded-full border px-2.5 text-xs font-medium transition sm:min-h-[28px]",
+                                    "inline-flex min-h-11 items-center gap-1.5 rounded-full border pl-1 pr-2.5 text-xs font-medium transition sm:min-h-[28px]",
                                     FOCUS_RING,
                                     variant.isCurrent
                                         ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)]"
                                         : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)]",
                                 ].join(" ")}
                             >
-                                {variant.name}
+                                <CatalogThumb catalogId={variant.catalogId} name={variant.name} size="xs" />
+                                <span>{variant.name}</span>
                             </button>
                         ))}
                         {variantSiblings.length > INITIAL_VARIANT_CAP ? (
@@ -2314,43 +2215,12 @@ function SearchDetailContent(props: SearchDetailProps) {
                     <div className="grid gap-5 lg:grid-cols-[300px_minmax(0,1fr)] lg:items-start">
                         {/* Left Column: Artwork + Metadata + Quick Links */}
                         <div className="min-w-0 space-y-4">
-                            <div className="overflow-hidden rounded-[24px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)]">
-                                {isBlueprint ? (
-                                    <div className="relative flex min-h-[200px] items-center justify-center overflow-hidden px-5 py-5">
-                                        <img
-                                            src={blueprintTemplateUrl}
-                                            alt="Blueprint template"
-                                            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-95"
-                                            loading="lazy"
-                                        />
-                                        <div className="pointer-events-none absolute inset-0 bg-[color:var(--wf-hover)]" />
-                                        {blueprintOverlayUrl ? (
-                                            <img
-                                                src={blueprintOverlayUrl}
-                                                alt={entity.name}
-                                                className="relative z-[1] h-full max-h-[170px] w-full max-w-[240px] object-contain drop-shadow-[0_22px_36px_rgba(2,6,23,0.55)]"
-                                                loading="lazy"
-                                            />
-                                        ) : (
-                                            <div className="relative z-[1] rounded-full border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] px-4 py-2 text-xs font-medium uppercase tracking-[0.18em] text-[color:var(--wf-text-strong)]">
-                                                Blueprint
-                                            </div>
-                                        )}
-                                    </div>
-                                ) : effectiveImageUrl ? (
-                                    <img
-                                        src={effectiveImageUrl}
-                                        alt={entity.name}
-                                        onError={() => setImageFailed(true)}
-                                        className="h-full min-h-[190px] max-h-[240px] w-full object-contain p-4"
-                                        loading="lazy"
-                                    />
-                                ) : (
-                                    <div className="flex min-h-[170px] items-center justify-center bg-[color:var(--wf-surface-2)] px-6 text-center text-sm text-[color:var(--wf-text-dim)]">
-                                        No artwork available for this entry.
-                                    </div>
-                                )}
-                            </div>
+                            <CatalogHeroArt
+                                catalogId={catalogId ?? entity.id}
+                                entityKind={detailRef?.kind}
+                                name={entity.name}
+                                className="rounded-[24px]"
+                            />
 
                             <WorkspaceSection title="Catalog Metadata" subtitle="Core catalog attributes.">
                                 <div className="grid grid-cols-2 gap-2.5">

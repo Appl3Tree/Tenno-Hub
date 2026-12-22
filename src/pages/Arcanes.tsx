@@ -737,7 +737,7 @@ export default function ArcanesPage() {
                           ].join(" ")}
                         >
                           <div className="flex min-w-0 items-start gap-2.5">
-                            <CatalogThumb name={entry.name} imageName={ALL_ARCANES_BY_NAME[entry.name]?.imageName} wikiaThumbnail={ALL_ARCANES_BY_NAME[entry.name]?.wikiaThumbnail} size="md" />
+                            <CatalogThumb catalogId={`items:${entry.path}`} entityKind="arcane" name={entry.name} size="md" />
                             <button
                               type="button"
                               className="flex min-w-0 flex-1 items-start justify-between gap-3 text-left"
@@ -871,7 +871,7 @@ export default function ArcanesPage() {
                                   ].join(" ")}
                                   onClick={() => openArcaneDossier(entry)}
                                 >
-                                  <CatalogThumb name={entry.name} imageName={ALL_ARCANES_BY_NAME[entry.name]?.imageName} wikiaThumbnail={ALL_ARCANES_BY_NAME[entry.name]?.wikiaThumbnail} size="xs" />
+                                  <CatalogThumb catalogId={`items:${entry.path}`} entityKind="arcane" name={entry.name} size="xs" />
                                   <span className="truncate font-medium">{entry.name}</span>
                                   {highestOwnedRank !== null || unknownRankCopies > 0 ? (
                                     <span

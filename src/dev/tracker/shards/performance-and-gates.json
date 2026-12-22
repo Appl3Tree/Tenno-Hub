@@ -181,6 +181,62 @@
       "ceilingP95": 300,
       "runsRequired": 30,
       "status": "passing"
+    },
+    {
+      "id": "PERF-FIRST-VIEWPORT-THUMBS-COLD-DESKTOP",
+      "workload": "All first-viewport thumbnails visibly correct after rows appear (Cold cache, Desktop 1440x900)",
+      "routeOrSurface": "#/codex & #/inventory (1440x900 cold cache)",
+      "metric": "p95 first-viewport visible-correct thumbnails",
+      "unit": "ms",
+      "baselineP50": null,
+      "baselineP95": null,
+      "candidateP50": 26.1,
+      "candidateP95": 37.3,
+      "ceilingP95": 500,
+      "runsRequired": 30,
+      "status": "passing"
+    },
+    {
+      "id": "PERF-FIRST-VIEWPORT-THUMBS-WARM-DESKTOP",
+      "workload": "All first-viewport thumbnails visibly correct after rows appear (Warm cache, Desktop 1440x900)",
+      "routeOrSurface": "#/codex & #/inventory (1440x900 warm cache)",
+      "metric": "p95 first-viewport visible-correct thumbnails",
+      "unit": "ms",
+      "baselineP50": null,
+      "baselineP95": null,
+      "candidateP50": 22.2,
+      "candidateP95": 30.3,
+      "ceilingP95": 150,
+      "runsRequired": 30,
+      "status": "passing"
+    },
+    {
+      "id": "PERF-FIRST-VIEWPORT-THUMBS-COLD-MOBILE",
+      "workload": "All first-viewport thumbnails visibly correct after rows appear (Cold cache, Mobile 390x844 4x CPU)",
+      "routeOrSurface": "#/codex & #/inventory (390x844 4x CPU cold cache)",
+      "metric": "p95 first-viewport visible-correct thumbnails",
+      "unit": "ms",
+      "baselineP50": null,
+      "baselineP95": null,
+      "candidateP50": 38.7,
+      "candidateP95": 46.2,
+      "ceilingP95": 1000,
+      "runsRequired": 30,
+      "status": "passing"
+    },
+    {
+      "id": "PERF-FIRST-VIEWPORT-THUMBS-WARM-MOBILE",
+      "workload": "All first-viewport thumbnails visibly correct after rows appear (Warm cache, Mobile 390x844 4x CPU)",
+      "routeOrSurface": "#/codex & #/inventory (390x844 4x CPU warm cache)",
+      "metric": "p95 first-viewport visible-correct thumbnails",
+      "unit": "ms",
+      "baselineP50": null,
+      "baselineP95": null,
+      "candidateP50": 47.2,
+      "candidateP95": 65.9,
+      "ceilingP95": 250,
+      "runsRequired": 30,
+      "status": "passing"
     }
   ],
   "releaseGates": [
@@ -323,6 +379,16 @@
       "status": "passing",
       "lastRunSha": "a241f2bfb2f08ba61f1f3762f5278d9c72099856",
       "summary": "Verified 1,016 ordered Warframe releases, 19,719 reconciled collectibles (4,684 explicit non-collectible exclusions), 28 primary Update 42/43.5/historical regression assertions, 2 mutation-injection traps, and 19,719/19,719 record & control assertions."
+    },
+    {
+      "id": "GATE-CATALOG-MEDIA-INTEGRITY",
+      "milestone": "M1",
+      "title": "Same-Origin Catalog Media Asset Decode, Provenance Parity, Dist Size Budget & 7 Negative-Control Traps",
+      "command": "npm run validate:catalog-media && npm run verify:dist-budget",
+      "requiredForRelease": true,
+      "status": "passing",
+      "lastRunSha": "a751eb19139463c92df4b49428b30a45ec1b715b",
+      "summary": "Verified 25,774 resolved player entries, 19,000 decoded WebP files (161.52 MiB, merkle 012fab825b76c517), 0 orphans, 7 negative-control mutation traps, and dist/ 257.17 MiB <= 450 MiB ceiling (>766 MiB GitHub Pages headroom)."
     }
   ]
 }

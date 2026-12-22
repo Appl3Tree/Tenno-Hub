@@ -6,6 +6,7 @@
 //   GoalsModal.tsx      — full-screen overlay tree modal
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { CatalogThumb } from "../components/media/CatalogThumb";
 import { ItemAcquisitionMethods } from "../components/acquisition/ItemAcquisitionMethods";
 import type { ReactNode } from "react";
 import { useTrackerStore } from "../store/store";
@@ -131,6 +132,7 @@ function ReqItemRow(props: { catalogId: CatalogId; name: string; totalNeed: numb
             <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
+                        <CatalogThumb catalogId={String(catalogId)} name={name} size="sm" />
                         {detailRef ? (
                             <button
                                 type="button"
@@ -179,7 +181,10 @@ function ReqItemRow(props: { catalogId: CatalogId; name: string; totalNeed: numb
                 <div className="mt-2 ml-4 space-y-1 border-l-2 border-[color:var(--wf-border-subtle)] pl-3">
                     {ingredients.map((ing) => (
                         <div key={String(ing.catalogId)} className="flex items-center justify-between gap-2 text-xs text-[color:var(--wf-text)]">
-                            <span className="truncate">{ing.name}</span>
+                            <div className="flex min-w-0 items-center gap-2">
+                                <CatalogThumb catalogId={String(ing.catalogId)} name={ing.name} size="xs" />
+                                <span className="truncate">{ing.name}</span>
+                            </div>
                             <span className="font-mono text-[color:var(--wf-text-muted)] shrink-0">×{ing.count.toLocaleString()}</span>
                         </div>
                     ))}
@@ -607,7 +612,10 @@ export default function Goals() {
                                                                     closeGoalPicker(true);
                                                                 }}
                                                             >
-                                                                <span className="min-w-0 truncate font-medium">{record.displayName}</span>
+                                                                <span className="flex min-w-0 items-center gap-2">
+                                                                    <CatalogThumb catalogId={String(record.id)} entityKind={kind} name={record.displayName} size="xs" />
+                                                                    <span className="min-w-0 truncate font-medium">{record.displayName}</span>
+                                                                </span>
                                                                 <span className="shrink-0 text-[10px] text-[color:var(--wf-text-dim)]">{kindBadge}</span>
                                                             </button>
                                                         );
@@ -855,35 +863,41 @@ export default function Goals() {
                                             key={String(r.catalogId)}
                                             type="button"
                                             onClick={() => { window.location.hash = buildSearchDetailHash(detailRef); }}
-                                            className="min-h-11 w-full min-w-0 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-left transition-colors hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                            className="flex min-h-11 w-full min-w-0 items-start gap-2.5 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-left transition-colors hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                                         >
-                                            <div className="flex items-center justify-between gap-2">
-                                                <span className="min-w-0 truncate text-sm font-semibold text-[color:var(--wf-accent-text)]">{r.name}</span>
-                                                <span className="shrink-0 font-mono text-xs font-semibold tabular-nums text-[color:var(--wf-warning)]">
-                                                    {r.remaining.toLocaleString()} left
-                                                </span>
-                                            </div>
-                                            <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
-                                                <span>Personal {r.personalNeed.toLocaleString()}</span>
-                                                <span>Req {r.requirementsNeed.toLocaleString()}</span>
-                                                <span>Have {r.have.toLocaleString()} / {r.totalNeed.toLocaleString()}</span>
+                                            <CatalogThumb catalogId={String(r.catalogId)} name={r.name} size="md" className="mt-0.5" />
+                                            <div className="min-w-0 flex-1">
+                                                <div className="flex items-center justify-between gap-2">
+                                                    <span className="min-w-0 truncate text-sm font-semibold text-[color:var(--wf-accent-text)]">{r.name}</span>
+                                                    <span className="shrink-0 font-mono text-xs font-semibold tabular-nums text-[color:var(--wf-warning)]">
+                                                        {r.remaining.toLocaleString()} left
+                                                    </span>
+                                                </div>
+                                                <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
+                                                    <span>Personal {r.personalNeed.toLocaleString()}</span>
+                                                    <span>Req {r.requirementsNeed.toLocaleString()}</span>
+                                                    <span>Have {r.have.toLocaleString()} / {r.totalNeed.toLocaleString()}</span>
+                                                </div>
                                             </div>
                                         </button>
                                     ) : (
                                         <div
                                             key={String(r.catalogId)}
-                                            className="w-full min-w-0 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"
+                                            className="flex w-full min-w-0 items-start gap-2.5 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"
                                         >
-                                            <div className="flex items-center justify-between gap-2">
-                                                <span className="min-w-0 truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">{r.name}</span>
-                                                <span className="shrink-0 font-mono text-xs font-semibold tabular-nums text-[color:var(--wf-warning)]">
-                                                    {r.remaining.toLocaleString()} left
-                                                </span>
-                                            </div>
-                                            <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
-                                                <span>Personal {r.personalNeed.toLocaleString()}</span>
-                                                <span>Req {r.requirementsNeed.toLocaleString()}</span>
-                                                <span>Have {r.have.toLocaleString()} / {r.totalNeed.toLocaleString()}</span>
+                                            <CatalogThumb catalogId={String(r.catalogId)} name={r.name} size="md" className="mt-0.5" />
+                                            <div className="min-w-0 flex-1">
+                                                <div className="flex items-center justify-between gap-2">
+                                                    <span className="min-w-0 truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">{r.name}</span>
+                                                    <span className="shrink-0 font-mono text-xs font-semibold tabular-nums text-[color:var(--wf-warning)]">
+                                                        {r.remaining.toLocaleString()} left
+                                                    </span>
+                                                </div>
+                                                <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
+                                                    <span>Personal {r.personalNeed.toLocaleString()}</span>
+                                                    <span>Req {r.requirementsNeed.toLocaleString()}</span>
+                                                    <span>Have {r.have.toLocaleString()} / {r.totalNeed.toLocaleString()}</span>
+                                                </div>
                                             </div>
                                         </div>
                                     );
@@ -911,17 +925,20 @@ export default function Goals() {
                                                     className="border-b border-[color:var(--wf-border-subtle)]/70 transition-colors hover:bg-[color:var(--wf-hover)]"
                                                 >
                                                     <td className="px-3 py-2">
-                                                        {detailRef ? (
-                                                            <button
-                                                                type="button"
-                                                                onClick={() => { window.location.hash = buildSearchDetailHash(detailRef); }}
-                                                                className="min-h-10 rounded-md px-1 text-left font-semibold text-[color:var(--wf-accent-text)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
-                                                            >
-                                                                {r.name}
-                                                            </button>
-                                                        ) : (
-                                                            <span className="font-semibold text-[color:var(--wf-text-strong)]">{r.name}</span>
-                                                        )}
+                                                        <div className="flex min-w-0 items-center gap-2">
+                                                            <CatalogThumb catalogId={String(r.catalogId)} name={r.name} size="sm" />
+                                                            {detailRef ? (
+                                                                <button
+                                                                    type="button"
+                                                                    onClick={() => { window.location.hash = buildSearchDetailHash(detailRef); }}
+                                                                    className="min-h-10 rounded-md px-1 text-left font-semibold text-[color:var(--wf-accent-text)] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                                                >
+                                                                    {r.name}
+                                                                </button>
+                                                            ) : (
+                                                                <span className="font-semibold text-[color:var(--wf-text-strong)]">{r.name}</span>
+                                                            )}
+                                                        </div>
                                                     </td>
                                                     <td className="px-3 py-2 text-right font-mono tabular-nums text-[color:var(--wf-text)]">{r.personalNeed.toLocaleString()}</td>
                                                     <td className="px-3 py-2 text-right font-mono tabular-nums text-[color:var(--wf-text)]">{r.requirementsNeed.toLocaleString()}</td>

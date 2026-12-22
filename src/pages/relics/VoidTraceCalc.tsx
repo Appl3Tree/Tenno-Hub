@@ -1,4 +1,5 @@
 import { useId, useMemo, useState } from "react";
+import { CatalogThumb } from "../../components/media/CatalogThumb";
 import { useTrackerStore } from "../../store/store";
 import { getAllRelics } from "../../domain/catalog/relicCatalog";
 import { VOID_TRACES_ID } from "../../domain/items/relicRefinementInputs";
@@ -50,6 +51,11 @@ export default function VoidTraceCalc({ selectedRelicKey, compact = false }: Voi
         () => (selectedRelicId ? allRelics.find((relic) => relic.key === selectedRelicId) ?? null : null),
         [allRelics, selectedRelicId],
     );
+    const selectedRelicCatalogId = useMemo(() => {
+        if (!selectedRelic) return "data:relic/lith";
+        const [tier, code] = selectedRelic.key.trim().toLowerCase().split(/\s+/);
+        return tier && code ? `data:relic/${tier}/${code}` : selectedRelic.key;
+    }, [selectedRelic]);
     const targetLevel = REFINEMENT_DEFINITIONS.find((entry) => entry.tier === target) ?? REFINEMENT_DEFINITIONS[0];
     const canRefine = targetLevel.traces > 0 ? Math.floor(traces / targetLevel.traces) : Infinity;
     const recommendation = recommendRefinement(rarity);
@@ -173,20 +179,49 @@ export default function VoidTraceCalc({ selectedRelicKey, compact = false }: Voi
             </WorkspacePanel>
 
             <WorkspacePanel className={compact ? "p-3" : "p-4"}>
-                <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                     <label htmlFor={ducatRelicSelectId} className={compact ? "text-sm font-semibold text-[color:var(--wf-text-strong)]" : "text-lg font-semibold text-[color:var(--wf-text-strong)]"}>Best Ducat Value</label>
-                    <select
-                        id={ducatRelicSelectId}
-                        value={selectedRelicId}
-                        onChange={(event) => setOverrideRelicId(event.target.value)}
-                        className="min-h-11 max-w-full rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-2.5 py-1.5 text-xs text-[color:var(--wf-text-strong)] focus:border-[color:var(--wf-accent-border)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
-                    >
-                        <option value="">Synthetic 6-slot fallback</option>
-                        {allRelics.map((relic) => <option key={relic.key} value={relic.key}>{relic.displayName}</option>)}
-                    </select>
+                    <div className="flex max-w-full items-center gap-2">
+                        <CatalogThumb
+                            catalogId={selectedRelicCatalogId}
+                            name={selectedRelic?.displayName ?? "Relic"}
+                            refinement={target}
+                            size="md"
+                        />
+                        <select
+                            id={ducatRelicSelectId}
+                            value={selectedRelicId}
+                            onChange={(event) => setOverrideRelicId(event.target.value)}
+                            className="min-h-11 min-w-0 max-w-full rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-2.5 py-1.5 text-xs text-[color:var(--wf-text-strong)] focus:border-[color:var(--wf-accent-border)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                        >
+                            <option value="">Synthetic 6-slot fallback</option>
+                            {allRelics.map((relic) => <option key={relic.key} value={relic.key}>{relic.displayName}</option>)}
+                        </select>
+                    </div>
                 </div>
-                <p className={compact ? "mb-3 text-xs text-[color:var(--wf-text-muted)]" : "mb-3 text-sm text-[color:var(--wf-text-muted)]"}>{selectedRelic ? `Expected Ducat returns for ${selectedRelic.displayName}'s real six-slot reward table.` : "Expected Ducat returns for the synthetic six-slot fallback."}</p>
+                <p className={compact ? "mb-3 text-xs text-[color:var(--wf-text-muted)]" : "mb-3 text-sm text-[color:var(--wf-text-muted)]"}>{selectedRelic ? `Expected Ducat returns and ${target} drop chances for ${selectedRelic.displayName}.` : "Expected Ducat returns for the synthetic six-slot fallback."}</p>
                 <div className="grid grid-cols-2 gap-2"><div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"><div className="text-[11px] text-[color:var(--wf-text-muted)]">Intact</div><div className="mt-1 font-mono text-lg tabular-nums text-[color:var(--wf-text-strong)]">{ducatValue.intact.toFixed(1)}</div></div><div className="rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] p-3"><div className="text-[11px] text-[color:var(--wf-accent-text)]">Radiant</div><div className="mt-1 font-mono text-lg tabular-nums text-[color:var(--wf-text-strong)]">{ducatValue.radiant.toFixed(1)}</div></div></div>
+                {selectedRelic ? (
+                    <div className="mt-3 space-y-1">
+                        {selectedRelic.rewards.map((r, index) => {
+                            const rate = targetLevel.rates[r.rarity as RelicRarity] * 100;
+                            return (
+                                <div
+                                    key={`${r.itemName}-${index}`}
+                                    className="flex min-w-0 items-center justify-between gap-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1.5 text-xs"
+                                >
+                                    <span className="flex min-w-0 items-center gap-2">
+                                        <CatalogThumb catalogId={r.catalogId} name={r.itemName} batchCount={r.quantity} size="xs" />
+                                        <span className="min-w-0 truncate font-medium text-[color:var(--wf-text)]">{r.itemName}</span>
+                                    </span>
+                                    <span className="shrink-0 font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
+                                        {r.rarity} · {rate.toFixed(2)}%
+                                    </span>
+                                </div>
+                            );
+                        })}
+                    </div>
+                ) : null}
             </WorkspacePanel>
 
             <WorkspacePanel className={compact ? "p-3" : "p-4 lg:col-span-2"}>

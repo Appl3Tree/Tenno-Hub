@@ -2,7 +2,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { CatalogThumb } from "../components/media/CatalogThumb";
 import { ItemAcquisitionMethods } from "../components/acquisition/ItemAcquisitionMethods";
-import { resolveCatalogMedia, useCatalogMediaReady } from "../domain/catalog/useCatalogItemMedia";
 import type { ReactNode } from "react";
 import { useTrackerStore } from "../store/store";
 import { useShallow } from "zustand/react/shallow";
@@ -259,21 +258,46 @@ function formatRouteContext(route: AcquisitionRoute): string[] {
 }
 
 
+function resolveRelicSourceCatalogId(sourceId: string, sourceLabel: string): string | null {
+    const rawId = String(sourceId ?? "").trim();
+    if (rawId.startsWith("data:relic/")) return rawId;
+    const match = /\b(lith|meso|neo|axi|vanguard|requiem)\s+([a-z0-9]+)\b/i.exec(`${rawId} ${sourceLabel}`);
+    return match ? `data:relic/${match[1].toLowerCase()}/${match[2].toLowerCase()}` : null;
+}
+
 function TargetedRoutePill(props: {
     source: { sourceId: string; sourceLabel: string; progressionLocked?: boolean; missingPrereqs?: string[]; availability?: string; bestChance?: number | null };
     onStarChart: (nodeId: string) => void;
     onPage: (page: "relic_planner" | "prereqs" | "syndicates") => void;
 }) {
     const { source } = props;
-    const nodeId = sourceIdToStarChartNodeId(String(source.sourceId));
-    const navigationTarget = getSourceNavigationTarget(String(source.sourceId), source.sourceLabel);
+    const sourceIdStr = String(source.sourceId);
+    const nodeId = sourceIdToStarChartNodeId(sourceIdStr);
+    const navigationTarget = getSourceNavigationTarget(sourceIdStr, source.sourceLabel);
+    const mayBeRelic =
+        sourceIdStr.includes("relic") ||
+        /\b(?:lith|meso|neo|axi|vanguard|requiem)\b/i.test(source.sourceLabel);
+    const relicId =
+        mayBeRelic && getFarmingRouteFamily(sourceIdStr, source.sourceLabel) === "relic"
+            ? resolveRelicSourceCatalogId(sourceIdStr, source.sourceLabel)
+            : null;
     const lockSummary = source.progressionLocked ? getSourceLockSummary(source.missingPrereqs) : "";
     const availabilityLabel = source.availability && source.availability !== "permanent" ? ` · ${source.availability.replaceAll("-", " ")}` : "";
     const chanceLabel = source.bestChance !== undefined && source.bestChance !== null && source.bestChance >= 0
         ? ` · ${(source.bestChance * 100).toLocaleString(undefined, { maximumFractionDigits: 2 })}%`
         : "";
-    const className = "text-[10px] rounded-full border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[color:var(--wf-text)] hover:border-[color:var(--wf-accent-border)] hover:text-[color:var(--wf-accent-text)] transition-colors";
-    const content = <span className="inline-flex items-center gap-1">{formatSourceDisplayLabel(source.sourceLabel || String(source.sourceId))}{chanceLabel}{availabilityLabel}{source.progressionLocked ? " · Locked" : <JumpArrowIcon />}</span>;
+    const displayLabel = formatSourceDisplayLabel(source.sourceLabel || sourceIdStr);
+    const className = [
+        "inline-flex items-center rounded-full border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] text-[10px] text-[color:var(--wf-text)] hover:border-[color:var(--wf-accent-border)] hover:text-[color:var(--wf-accent-text)] transition-colors",
+        relicId ? "py-0.5 pl-1 pr-2" : "px-2 py-0.5",
+    ].join(" ");
+    const content = (
+        <span className="inline-flex items-center gap-1.5">
+            {relicId ? <CatalogThumb catalogId={relicId} name={displayLabel} size="xs" /> : null}
+            <span>{displayLabel}{chanceLabel}{availabilityLabel}{source.progressionLocked ? " · Locked" : ""}</span>
+            {!source.progressionLocked ? <JumpArrowIcon /> : null}
+        </span>
+    );
     if (nodeId) return <button type="button" className={className} title={lockSummary || "Open in Star Chart"} onClick={() => props.onStarChart(nodeId)}>{content}</button>;
     if (navigationTarget) return <button type="button" className={className} title={lockSummary || `Open ${navigationTarget === "relic_planner" ? "Relic Planner" : navigationTarget === "prereqs" ? "Prerequisites" : "Syndicates"}`} onClick={() => props.onPage(navigationTarget)}>{content}</button>;
     return <span className={className} title={lockSummary || undefined}>{content}</span>;
@@ -615,6 +639,7 @@ function CurrencyCostChip(props: { line: CurrencyRequirementLine }) {
     const remaining = cl.remaining ?? cl.totalNeed;
     const isMet = remaining <= 0;
     const isPlatinum = cl.key === "platinum";
+    const currencyId = `currency:${cl.key}`;
 
     return (
         <div className={[
@@ -625,7 +650,7 @@ function CurrencyCostChip(props: { line: CurrencyRequirementLine }) {
                     ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)]"
                     : "border-[color:var(--wf-warning)]/40 bg-[color:var(--wf-warning-soft)]"
         ].join(" ")}>
-            <div className="text-2xl">{isPlatinum ? "◈" : "🪙"}</div>
+            <CatalogThumb catalogId={currencyId} name={cl.name} size="sm" />
             <div>
                 <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">{cl.name}</div>
                 <div className={["text-xs font-mono", isMet ? "text-[color:var(--wf-success)]" : "text-[color:var(--wf-text)]"].join(" ")}>
@@ -658,6 +683,47 @@ function JumpArrowIcon() {
             <path d="M5 11L11 5M6 5h5v5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
     );
+}
+
+function getFarmRightNowMediaProps(match: FarmRightNowMatch): { catalogId?: string; name: string } {
+    if (match.kind === "fissure") {
+        const eraMatch = /\b(lith|meso|neo|axi|vanguard|requiem|omnia)\b/i.exec(`${match.badge} ${match.title}`);
+        const era = eraMatch?.[1]?.toLowerCase() ?? "lith";
+        const capEra = era.charAt(0).toUpperCase() + era.slice(1);
+        return { catalogId: `data:relic/${era}`, name: `${capEra} Relic` };
+    }
+    if (match.kind === "invasion" || match.kind === "alert") {
+        const reward = match.why.replace(/^Drops\s+/i, "").trim();
+        return { name: reward || match.title };
+    }
+    if (match.kind === "bounty") {
+        const reward = match.why.replace(/^Matches\s+/i, "").trim();
+        return { name: reward || match.title };
+    }
+    if (match.kind === "circuit") {
+        const specific = /^Weekly pool includes\s+(.+)$/i.exec(match.why)?.[1]?.trim();
+        const firstChoice = /^Weekly pool:\s*([^,]+)/i.exec(match.why)?.[1]?.trim();
+        return { name: specific || firstChoice || "Braton" };
+    }
+    if (match.kind === "baro") {
+        const sold = /^Sells\s+(.+)$/i.exec(match.why)?.[1]?.trim();
+        return sold
+            ? { name: sold }
+            : { catalogId: "items:/Lotus/Types/Items/MiscItems/PrimeBucks", name: "Orokin Ducats" };
+    }
+    if (match.kind === "varzia") {
+        const offered = /^Offers\s+(.+)$/i.exec(match.why)?.[1]?.trim();
+        return offered
+            ? { name: offered }
+            : { catalogId: "items:/Lotus/Types/Items/MiscItems/SchismKey", name: "Aya" };
+    }
+    if (match.kind === "arbitration") {
+        return { catalogId: "items:/Lotus/Types/Items/MiscItems/Elitium", name: "Vitus Essence" };
+    }
+    if (match.kind === "sortie") {
+        return { catalogId: "items:/Lotus/Types/Items/FusionTreasures/OroFusexF", name: "Ayatan Anasa Sculpture" };
+    }
+    return { name: match.title };
 }
 
 function FarmRightNowPanel(props: {
@@ -717,8 +783,11 @@ function FarmRightNowPanel(props: {
                 </div>
             </div>
             <div className="mt-2.5 space-y-1.5">
-                {visibleMatches.map((match) => (
+                {visibleMatches.map((match) => {
+                    const mediaProps = getFarmRightNowMediaProps(match);
+                    return (
                     <div key={match.id} className="flex flex-wrap items-center gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2">
+                        <CatalogThumb catalogId={mediaProps.catalogId} name={mediaProps.name} size="xs" />
                         <span className="rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-0.5 text-[10px] font-semibold text-[color:var(--wf-accent-text)]">
                             {match.badge}
                         </span>
@@ -745,7 +814,8 @@ function FarmRightNowPanel(props: {
                             </button>
                         )}
                     </div>
-                ))}
+                    );
+                })}
             </div>
         </WorkspacePanel>
     );
@@ -784,15 +854,13 @@ function PlannerSummaryRail(props: PlannerSummaryRailProps) {
                 ) : props.craftableNow.map((task) => {
                     const catalogId = String(task.key);
                     const owned = props.counts[catalogId] ?? 0;
-                    const media = resolveCatalogMedia(catalogId, task.name);
                     return (
                         <div key={`${task.goalId}:${catalogId}`} className="rounded-xl border border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] px-3 py-2">
                             <div className="flex min-w-0 items-start justify-between gap-2">
                                 <div className="flex min-w-0 items-start gap-2.5">
                                     <CatalogThumb
+                                        catalogId={catalogId}
                                         name={task.name}
-                                        imageName={media.imageName}
-                                        wikiaThumbnail={media.wikiaThumbnail}
                                         size="sm"
                                         className="mt-0.5 shrink-0"
                                     />
@@ -832,14 +900,12 @@ function PlannerSummaryRail(props: PlannerSummaryRailProps) {
                     <WorkspaceEmptyState title="Foundry queue is clear" description="Pending crafts will show here when reported by your profile." className="px-4 py-6" />
                 ) : props.pending.map((task) => {
                     const catalogId = String(task.key);
-                    const media = resolveCatalogMedia(catalogId, task.name);
                     return (
                         <div key={`${task.goalId}:${catalogId}`} className="rounded-xl border border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)] px-3 py-2">
                             <div className="flex min-w-0 items-start gap-2.5">
                                 <CatalogThumb
+                                    catalogId={catalogId}
                                     name={task.name}
-                                    imageName={media.imageName}
-                                    wikiaThumbnail={media.wikiaThumbnail}
                                     size="sm"
                                     className="mt-0.5 shrink-0"
                                 />
@@ -907,7 +973,6 @@ function PlannerSummaryRail(props: PlannerSummaryRailProps) {
 }
 
 export default function Requirements() {
-    useCatalogMediaReady();
     const setActivePage = useTrackerStore((s) => s.setActivePage);
     const { accessibilityMode, spoilerProtection } = useFarmingPlannerPreferences();
 
@@ -1605,7 +1670,6 @@ export default function Requirements() {
                                 const totalNeed = detail?.totalNeed ?? l.remaining;
                                 const pct = totalNeed > 0 ? Math.min(100, Math.round((have / totalNeed) * 100)) : 0;
                                 const catalogId = String(l.key);
-                                const media = resolveCatalogMedia(catalogId, l.name);
                                 const primeAvailability = getPrimeAvailabilityStatus(catalogId, worldState);
                                 const beneficiaryGoalNames = (l.goalIds ?? [])
                                     .map((goalId) => visibleGoalLabelsById.get(goalId))
@@ -1617,9 +1681,8 @@ export default function Requirements() {
                                             <div className="min-w-0 flex-1">
                                                 <div className="flex flex-wrap items-center gap-2">
                                                     <CatalogThumb
+                                                        catalogId={catalogId}
                                                         name={l.name}
-                                                        imageName={media.imageName}
-                                                        wikiaThumbnail={media.wikiaThumbnail}
                                                         size="sm"
                                                         className="shrink-0"
                                                     />
@@ -1832,7 +1895,6 @@ export default function Requirements() {
                                             const have = detail?.have ?? 0;
                                             const totalNeed = detail?.totalNeed ?? it.remaining;
                                             const itemCatalogId = String(it.key);
-                                            const itemMedia = resolveCatalogMedia(itemCatalogId, it.name);
                                             const beneficiaryGoalNames = (it.goalIds ?? [])
                                                 .map((goalId) => visibleGoalLabelsById.get(goalId))
                                                 .filter((name): name is string => Boolean(name));
@@ -1843,9 +1905,8 @@ export default function Requirements() {
                                                     className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1.5 flex items-center justify-between gap-2"
                                                 >
                                                     <CatalogThumb
+                                                        catalogId={itemCatalogId}
                                                         name={it.name}
-                                                        imageName={itemMedia.imageName}
-                                                        wikiaThumbnail={itemMedia.wikiaThumbnail}
                                                         size="xs"
                                                         className="shrink-0"
                                                     />

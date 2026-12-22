@@ -1,4 +1,5 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from "react";
+import { CatalogThumb } from "../../components/media/CatalogThumb";
 import {
     WorkspaceAction,
     WorkspacePanel,
@@ -136,6 +137,28 @@ function resolveCatalogDetailRef(query: string): SearchDetailRef | null {
     }
 
     return null;
+}
+
+function resolveDescendiaRewardCatalogId(
+    catalogQuery: string,
+    detailRef: SearchDetailRef | null,
+): string | undefined {
+    const lowerQuery = catalogQuery.trim().toLowerCase();
+    if (/\brifle riven/i.test(lowerQuery)) {
+        return "rivens:/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare";
+    }
+    if (/\bmelee riven/i.test(lowerQuery)) {
+        return "rivens:/Lotus/Upgrades/Mods/Randomized/PlayerMeleeWeaponRandomModRare";
+    }
+    if (!detailRef) return undefined;
+    const prefix = detailRef.kind === "mod" ? "mods" : "items";
+    let path = detailRef.id;
+    if (lowerQuery.endsWith(" blueprint") && !/Blueprint$/i.test(path)) {
+        path = /Component$/i.test(path)
+            ? path.replace(/Component$/i, "Blueprint")
+            : `${path}Blueprint`;
+    }
+    return `${prefix}:${path}`;
 }
 
 function readSessionUiState(): DescendiaSessionUiState {
@@ -784,8 +807,9 @@ export function WorldStateDescendiaSection(props: WorldStateDescendiaSectionProp
     };
 
     const difficultyTitle = difficulty === "sp" ? "Steel Path (Lv 165–186)" : "Normal (Lv 65–86)";
+    const spoilerLocked = isSpoilerGated && !spoilerRevealed;
 
-    if (isSpoilerGated && !spoilerRevealed) {
+    if (spoilerLocked) {
         return (
             <div ref={rootRef} className="space-y-4">
                 <WorkspacePanel className="p-5 sm:p-6" aria-labelledby={sectionTitleId}>
@@ -1459,13 +1483,26 @@ export function WorldStateDescendiaSection(props: WorldStateDescendiaSectionProp
                                                                     </div>
                                                                     <div className="flex flex-wrap gap-2">
                                                                         {floor.rewardTier.notableItems.map((item) => {
-                                                                            const detailRef = resolveCatalogDetailRef(item.catalogQuery);
+                                                                            const detailRef = spoilerLocked
+                                                                                ? null
+                                                                                : resolveCatalogDetailRef(item.catalogQuery);
+                                                                            const thumbCatalogId = spoilerLocked
+                                                                                ? undefined
+                                                                                : resolveDescendiaRewardCatalogId(item.catalogQuery, detailRef);
                                                                             if (!detailRef) {
                                                                                 return (
                                                                                     <span
                                                                                         key={`${item.name}:${item.chanceLabel}`}
                                                                                         className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 py-1 text-xs text-[color:var(--wf-text)] sm:min-h-8"
                                                                                     >
+                                                                                        {!spoilerLocked ? (
+                                                                                            <CatalogThumb
+                                                                                                size="xs"
+                                                                                                catalogId={thumbCatalogId}
+                                                                                                name={item.name}
+                                                                                                spoilerRevealed
+                                                                                            />
+                                                                                        ) : null}
                                                                                         <span>{item.name}</span>
                                                                                         <span className="font-mono text-[11px] text-[color:var(--wf-text-dim)]">
                                                                                             {item.chanceLabel}
@@ -1480,6 +1517,14 @@ export function WorldStateDescendiaSection(props: WorldStateDescendiaSectionProp
                                                                                     onClick={(e) => handleOpenRewardDetail(e, detailRef, floor.index)}
                                                                                     className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-[color:var(--wf-accent-border)]/70 bg-[color:var(--wf-surface-1)] px-2.5 py-1 text-xs font-medium text-[color:var(--wf-accent-text)] transition-colors hover:bg-[color:var(--wf-selection)] hover:text-[color:var(--wf-selection-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)] sm:min-h-8"
                                                                                 >
+                                                                                    {!spoilerLocked ? (
+                                                                                        <CatalogThumb
+                                                                                            size="xs"
+                                                                                            catalogId={thumbCatalogId}
+                                                                                            name={item.name}
+                                                                                            spoilerRevealed
+                                                                                        />
+                                                                                    ) : null}
                                                                                     <span className="underline underline-offset-2">{item.name}</span>
                                                                                     <span className="font-mono text-[11px] text-[color:var(--wf-text-muted)]">
                                                                                         {item.chanceLabel}
@@ -1514,8 +1559,10 @@ export function WorldStateDescendiaSection(props: WorldStateDescendiaSectionProp
                                                                     ...BASE_FLOOR_SPOILS,
                                                                     ...(nextCadenceReward ? nextCadenceReward.tier.notableItems.slice(0, 3) : []),
                                                                 ].map((item) => {
+                                                                    if (spoilerLocked) return null;
                                                                     const detailRef = resolveCatalogDetailRef(item.catalogQuery);
                                                                     if (!detailRef) return null;
+                                                                    const thumbCatalogId = resolveDescendiaRewardCatalogId(item.catalogQuery, detailRef);
                                                                     return (
                                                                         <a
                                                                             key={`${floor.index}:${item.name}:${item.chanceLabel}`}
@@ -1523,6 +1570,12 @@ export function WorldStateDescendiaSection(props: WorldStateDescendiaSectionProp
                                                                             onClick={(e) => handleOpenRewardDetail(e, detailRef, floor.index)}
                                                                             className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 py-1 text-xs font-medium text-[color:var(--wf-accent-text)] transition-colors hover:border-[color:var(--wf-accent-border)] hover:bg-[color:var(--wf-selection)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)] sm:min-h-8"
                                                                         >
+                                                                            <CatalogThumb
+                                                                                size="xs"
+                                                                                catalogId={thumbCatalogId}
+                                                                                name={item.name}
+                                                                                spoilerRevealed
+                                                                            />
                                                                             <span className="underline underline-offset-2">{item.name}</span>
                                                                             <span className="font-mono text-[11px] text-[color:var(--wf-text-dim)]">
                                                                                 {item.chanceLabel}

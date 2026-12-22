@@ -2,8 +2,9 @@ import { defineConfig, type Plugin } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { execFileSync, execSync } from "node:child_process";
-import { readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { resolve } from "node:path";
+import { gunzipSync } from "node:zlib";
 
 const PREBUILT_FULL_CATALOG_TARGET = resolve("src/domain/catalog/loadFullCatalog.ts");
 
@@ -91,6 +92,27 @@ function injectBuildId(buildId: string): Plugin {
     };
 }
 
+function devCatalogMediaProvenanceEndpoint(): Plugin {
+    return {
+        name: "dev-catalog-media-provenance",
+        configureServer(server) {
+            server.middlewares.use("/Tenno-Hub/__dev/catalog-media-provenance.json", (_req, res) => {
+                const gzPath = resolve("scripts/data/catalog-media/provenance-ledger.v1.json.gz");
+                const surfPath = resolve("docs/product/evidence/catalog-display-inventory.baseline.json");
+                if (!existsSync(gzPath)) {
+                    res.statusCode = 404;
+                    res.end("{}");
+                    return;
+                }
+                const ledger = JSON.parse(gunzipSync(readFileSync(gzPath)).toString("utf8"));
+                const surfaces = existsSync(surfPath) ? JSON.parse(readFileSync(surfPath, "utf8")) : null;
+                res.setHeader("Content-Type", "application/json; charset=utf-8");
+                res.end(JSON.stringify({ ledger, surfaces }));
+            });
+        },
+    };
+}
+
 const buildId = getBuildId();
 
 export default defineConfig({
@@ -132,6 +154,7 @@ export default defineConfig({
         prebuildFullCatalog(),
         largeJsonFastParse(),
         injectBuildId(buildId),
+        devCatalogMediaProvenanceEndpoint(),
         tailwindcss(),
         react()
     ],

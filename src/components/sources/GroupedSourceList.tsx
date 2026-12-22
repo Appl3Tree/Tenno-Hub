@@ -1,8 +1,70 @@
 import { useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { dedupeGroupedSourceEntries, type GroupedSourceEntry, type SourceFamily } from "./groupedSourceHelpers";
+import { CatalogThumb } from "../media/CatalogThumb";
+import type { RelicRefinementTier } from "../../domain/catalog/catalogMedia";
 
 export { type GroupedSourceEntry, type SourceFamily } from "./groupedSourceHelpers";
+
+function resolveSourceEntryThumbProps(entry: GroupedSourceEntry): {
+    catalogId?: string;
+    entityKind?: string;
+    refinement?: RelicRefinementTier;
+    name: string;
+} | null {
+    const title = entry.title.trim();
+    if (!title) return null;
+
+    if (entry.id.startsWith("items:") || entry.id.startsWith("mods:")) {
+        return { catalogId: entry.id, name: title };
+    }
+
+    const relicMatch = /\b(Lith|Meso|Neo|Axi|Vanguard|Requiem|Omnia)\s+([A-Z]+\d+|I{1,3}|IV)\b/i.exec(title);
+    if (entry.family === "relic" || (relicMatch && /\brelic\b/i.test(title))) {
+        const lowerRef = /\b(Intact|Exceptional|Flawless|Radiant)\b/i.exec(title)?.[1]?.toLowerCase();
+        const refinement: RelicRefinementTier | undefined =
+            lowerRef === "intact"
+                ? "Intact"
+                : lowerRef === "exceptional"
+                    ? "Exceptional"
+                    : lowerRef === "flawless"
+                        ? "Flawless"
+                        : lowerRef === "radiant"
+                            ? "Radiant"
+                            : undefined;
+        const catalogId = relicMatch
+            ? `data:relic/${relicMatch[1].toLowerCase()}/${relicMatch[2].toLowerCase()}`
+            : undefined;
+        const cleanRelicName = relicMatch ? `${relicMatch[1]} ${relicMatch[2]} Relic` : title;
+        return { catalogId, name: cleanRelicName, refinement };
+    }
+
+    if (entry.family === "vendor") {
+        const vendorName = title.replace(/^syndicate vendor:\s*/i, "").split(",")[0]?.trim() || title;
+        return { name: vendorName, entityKind: "syndicate" };
+    }
+
+    if (entry.family === "quest") {
+        const cleanQuest = title.replace(/^quest:\s*/i, "").trim();
+        return { name: cleanQuest || title, entityKind: "quest" };
+    }
+
+    if (entry.family === "market") {
+        if (/platinum/i.test(entry.id) || /platinum/i.test(title) || /platinum/i.test(entry.meta ?? "")) {
+            return { catalogId: "currency:platinum", name: "Platinum" };
+        }
+        return { catalogId: "currency:credits", name: "Credits" };
+    }
+
+    if (entry.family === "enemy") {
+        const cleanEnemy = title
+            .replace(/^(?:resource drop \(avatar\)|additional (?:item )?drop \(avatar\)|enemy (?:item |mod )?drop|blueprint\/item drop|enemy):\s*/i, "")
+            .trim();
+        return { name: cleanEnemy || title, entityKind: "enemy" };
+    }
+
+    return null;
+}
 
 type SourceFamilyMeta = { label: string; pillActiveClassName: string; pillIdleClassName: string; accentClassName: string; emptyLabel: string };
 const FAMILY_ORDER: SourceFamily[] = ["all", "vendor", "mission", "cache", "relic", "enemy", "activity", "market", "quest", "crafting", "other"];
@@ -130,7 +192,9 @@ export function GroupedSourceList(props: {
                     ) : (
                         <div className={joinClasses(compact ? "" : "overflow-y-auto pr-1", compact ? undefined : maxHeightClassName)}>
                             <div className={joinClasses("flex flex-col", layoutDensity)}>
-                                {renderedEntries.map((entry) => (
+                                {renderedEntries.map((entry) => {
+                                    const thumbProps = resolveSourceEntryThumbProps(entry);
+                                    return (
                                     <div
                                         key={entry.id}
                                         className={joinClasses(
@@ -147,29 +211,32 @@ export function GroupedSourceList(props: {
                                                         {FAMILY_META[entry.family].label}
                                                     </div>
                                                 ) : null}
-                                                <div className="min-w-0">
-                                                    {entry.href ? (
-                                                        <a
-                                                            href={entry.href}
-                                                            target="_blank"
-                                                            rel="noopener noreferrer"
-                                                            className={joinClasses(
-                                                                "block min-w-0 break-words font-medium leading-snug text-[color:var(--wf-text-strong)] transition-colors hover:text-cyan-200 hover:underline",
-                                                                titleClassName,
-                                                            )}
-                                                        >
-                                                            {entry.title}
-                                                        </a>
-                                                    ) : (
-                                                        <div className={joinClasses("min-w-0 break-words font-medium leading-snug text-[color:var(--wf-text-strong)]", titleClassName)}>
-                                                            {entry.title}
-                                                        </div>
-                                                    )}
-                                                    {entry.subtitle ? (
-                                                        <div className="mt-0.5 leading-snug text-[11px] text-[color:var(--wf-text-dim)]">
-                                                            {entry.subtitle}
-                                                        </div>
-                                                    ) : null}
+                                                <div className="flex min-w-0 items-start gap-2">
+                                                    {thumbProps ? <CatalogThumb {...thumbProps} size="xs" className="mt-0.5" /> : null}
+                                                    <div className="min-w-0 flex-1">
+                                                        {entry.href ? (
+                                                            <a
+                                                                href={entry.href}
+                                                                target="_blank"
+                                                                rel="noopener noreferrer"
+                                                                className={joinClasses(
+                                                                    "block min-w-0 break-words font-medium leading-snug text-[color:var(--wf-text-strong)] transition-colors hover:text-cyan-200 hover:underline",
+                                                                    titleClassName,
+                                                                )}
+                                                            >
+                                                                {entry.title}
+                                                            </a>
+                                                        ) : (
+                                                            <div className={joinClasses("min-w-0 break-words font-medium leading-snug text-[color:var(--wf-text-strong)]", titleClassName)}>
+                                                                {entry.title}
+                                                            </div>
+                                                        )}
+                                                        {entry.subtitle ? (
+                                                            <div className="mt-0.5 leading-snug text-[11px] text-[color:var(--wf-text-dim)]">
+                                                                {entry.subtitle}
+                                                            </div>
+                                                        ) : null}
+                                                    </div>
                                                 </div>
                                                 {entry.badges?.length || entry.meta ? (
                                                     <div className="flex flex-wrap items-center gap-1.5">
@@ -201,22 +268,27 @@ export function GroupedSourceList(props: {
                                                             {FAMILY_META[entry.family].label}
                                                         </div>
                                                     ) : null}
-                                                    {entry.href ? (
-                                                        <a
-                                                            href={entry.href}
-                                                            target="_blank"
-                                                            rel="noopener noreferrer"
-                                                            className={joinClasses(
-                                                                "block min-w-0 font-medium text-[color:var(--wf-text-strong)] transition-colors hover:text-cyan-200 hover:underline",
-                                                                titleClassName,
+                                                    <div className="flex min-w-0 items-start gap-2">
+                                                        {thumbProps ? <CatalogThumb {...thumbProps} size="xs" className="mt-0.5" /> : null}
+                                                        <div className="min-w-0 flex-1">
+                                                            {entry.href ? (
+                                                                <a
+                                                                    href={entry.href}
+                                                                    target="_blank"
+                                                                    rel="noopener noreferrer"
+                                                                    className={joinClasses(
+                                                                        "block min-w-0 font-medium text-[color:var(--wf-text-strong)] transition-colors hover:text-cyan-200 hover:underline",
+                                                                        titleClassName,
+                                                                    )}
+                                                                >
+                                                                    {entry.title}
+                                                                </a>
+                                                            ) : (
+                                                                <div className={joinClasses("min-w-0 font-medium text-[color:var(--wf-text-strong)]", titleClassName)}>{entry.title}</div>
                                                             )}
-                                                        >
-                                                            {entry.title}
-                                                        </a>
-                                                    ) : (
-                                                        <div className={joinClasses("min-w-0 font-medium text-[color:var(--wf-text-strong)]", titleClassName)}>{entry.title}</div>
-                                                    )}
-                                                    {entry.subtitle ? <div className={joinClasses("mt-1 max-w-[52ch] leading-relaxed text-[color:var(--wf-text-muted)]", subtitleClassName)}>{entry.subtitle}</div> : null}
+                                                            {entry.subtitle ? <div className={joinClasses("mt-1 max-w-[52ch] leading-relaxed text-[color:var(--wf-text-muted)]", subtitleClassName)}>{entry.subtitle}</div> : null}
+                                                        </div>
+                                                    </div>
                                                 </div>
 
                                                 <div className="flex shrink-0 flex-wrap items-center justify-end gap-1.5">
@@ -241,7 +313,8 @@ export function GroupedSourceList(props: {
                                             </div>
                                         )}
                                     </div>
-                                ))}
+                                    );
+                                })}
                             </div>
                             {compact && visibleEntries.length > compactPreviewCount ? (
                                 <div className="border-t border-[color:var(--wf-border-subtle)] pt-2">

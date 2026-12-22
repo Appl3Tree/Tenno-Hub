@@ -5,6 +5,16 @@ data in `src/data/_generated/`. The workflow requires Node.js 24.12 or
 newer (CI pins 24.24.0; see `package.json` `engines.node`) and does not require
 `curl` or `jq`.
 
+## Same-origin catalog media assets
+
+Tenno Hub serves deduplicated, content-hashed WebP thumbnails (`128px`) and hero renditions (`288px`) from same-origin `public/media/v1/` without committing raw upstream PNG/JPEG originals to Git:
+
+- `npm run media:restore` (run automatically via `predev` and `prebuild`) verifies `public/media/v1/` against `scripts/data/catalog-media/pack-lock.v1.json` and downloads/extracts the immutable release pack (`catalog-media-pack-v1`) when absent.
+- `npm run generate:catalog-media` regenerates `public/data/catalog-media.v1.auto.json.gz`, `src/data/_generated/catalog-media.v1.meta.json`, and `scripts/data/catalog-media/provenance-ledger.v1.json.gz`.
+- `npm run validate:catalog-media` decodes every referenced WebP file via `sharp`, verifies exact baseline reconciliation and provenance parity, checks zero orphaned files, and runs 7 negative-control mutation traps.
+- `npm run verify:dist-budget` enforces the published `dist/` ceiling (`<= 450 MiB`, leaving `> 570 MiB` headroom under GitHub Pages' `1 GiB` limit).
+- `npm run media:sync` (run with `--publish-release` in `refresh-warframe-data.yml`) incrementally encodes any newly added upstream icons, validates the complete set, and publishes a new content-hashed pack while retaining historical packs on `catalog-media-pack-v1` for rollback.
+
 ## Catalog search index
 
 `npm run generate:data` regenerates the compressed catalog search index after

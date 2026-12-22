@@ -1,3 +1,4 @@
+import { CatalogThumb } from "../../components/media/CatalogThumb";
 import { WorkspaceAction, WorkspacePanel } from "../../components/workspace/WorkspaceChrome";
 import type { DashboardData } from "./useDashboardData";
 
@@ -114,10 +115,17 @@ export default function MissionFocus({ data }: { data: DashboardData }) {
                                     {topGoals.map((goal) => (
                                         <div
                                             key={goal.id}
-                                            className="flex items-center justify-between gap-2 text-xs"
+                                            className="flex min-w-0 items-center justify-between gap-2 text-xs"
                                         >
-                                            <span className="truncate font-semibold text-[color:var(--wf-text-strong)]">
-                                                {goal.name}
+                                            <span className="flex min-w-0 items-center gap-2">
+                                                <CatalogThumb
+                                                    catalogId={goal.catalogId}
+                                                    name={goal.name}
+                                                    size="sm"
+                                                />
+                                                <span className="truncate font-semibold text-[color:var(--wf-text-strong)]">
+                                                    {goal.name}
+                                                </span>
                                             </span>
                                             {goal.targetQty > 1 ? (
                                                 <span className="shrink-0 font-mono text-[10px] tabular-nums text-[color:var(--wf-text-muted)]">

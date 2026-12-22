@@ -27,3 +27,5 @@ tmp/
 *.sln
 *.sw?
 .local-data/
+.cache/
+public/media/

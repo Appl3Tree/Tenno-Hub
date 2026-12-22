@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { CatalogThumb } from "../components/media/CatalogThumb";
+import { resolveCatalogMediaEntry, useCatalogMediaManifestReady } from "../domain/catalog/catalogMedia";
 import { InfoHint } from "../ui/components/InfoHint";
 import { useAccessibleDialog } from "../ui/hooks/useAccessibleDialog";
 import { useTrackerStore } from "../store/store";
@@ -171,6 +173,58 @@ function resolveCatalogEntry(itemName: string, uniqueName?: string): { catalogId
         if (ref) return { catalogId: preferred, ref };
     }
     return null;
+}
+
+function resolveWorldStateRewardThumb(
+    rawLabel: string,
+    uniqueName?: string,
+): { name: string; catalogId?: string } | null {
+    const cleanPath = typeof uniqueName === "string" ? uniqueName.trim() : "";
+    const directResolved = resolveCatalogEntry(rawLabel, cleanPath || undefined);
+    if (directResolved) {
+        return { name: rawLabel, catalogId: directResolved.catalogId };
+    }
+    const primary = rawLabel
+        .split(/\s*[+·,/]\s*/)[0]
+        ?.replace(/\s*\([^)]*%\)\s*$/i, "")
+        .replace(/\s*[×x]\s*\d[\d,]*/gi, "")
+        .replace(/^\d[\d,]*\s*[×x]?\s+/i, "")
+        .trim();
+    if (!primary || primary.length < 2) {
+        return cleanPath ? { name: rawLabel, catalogId: cleanPath } : null;
+    }
+    const primaryResolved = resolveCatalogEntry(primary, cleanPath || undefined);
+    if (primaryResolved) {
+        return { name: primary, catalogId: primaryResolved.catalogId };
+    }
+    const lower = primary.toLowerCase();
+    if (/^no item/i.test(lower) || /^battle pay$/i.test(lower)) return null;
+    if (/^riven cipher$/i.test(lower)) {
+        return { name: "Veiled Riven Cipher", catalogId: "items:/Lotus/Types/Items/MiscItems/RivenIdentifier" };
+    }
+    if (/\bshotgun riven/i.test(lower)) return { name: primary, catalogId: "rivens:/Lotus/Upgrades/Mods/Randomized/LotusShotgunRandomModRare" };
+    if (/\brifle riven/i.test(lower)) return { name: primary, catalogId: "rivens:/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare" };
+    if (/\bpistol riven/i.test(lower)) return { name: primary, catalogId: "rivens:/Lotus/Upgrades/Mods/Randomized/LotusPistolRandomModRare" };
+    if (/\bmelee riven/i.test(lower)) return { name: primary, catalogId: "rivens:/Lotus/Upgrades/Mods/Randomized/PlayerMeleeWeaponRandomModRare" };
+    if (/\bzaw riven/i.test(lower)) return { name: primary, catalogId: "rivens:/Lotus/Upgrades/Mods/Randomized/LotusModularMeleeRandomModRare" };
+    if (/\bkitgun riven/i.test(lower)) return { name: primary, catalogId: "rivens:/Lotus/Upgrades/Mods/Randomized/LotusModularPistolRandomModRare" };
+    if (/\barchgun riven/i.test(lower)) return { name: primary, catalogId: "rivens:/Lotus/Upgrades/Mods/Randomized/LotusArchgunRandomModRare" };
+    if (/\b(companion|sentinel).*riven/i.test(lower)) return { name: primary, catalogId: "rivens:/Lotus/Upgrades/Mods/Randomized/RawSentinelWeaponRandomMod" };
+    if (/\briven mod\b/i.test(lower)) return { name: primary, catalogId: "rivens:/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare" };
+    if (/\brelic pack\b/i.test(lower)) {
+        const eraMatch = /\b(lith|meso|neo|axi|requiem|vanguard|omnia)\b/i.exec(primary);
+        return { name: `${eraMatch?.[1] ?? "Axi"} Relic` };
+    }
+    if (/\bcredits?\b/i.test(lower) && !/\bnightwave\b/i.test(lower)) return { name: "Credits", catalogId: "currency:credits" };
+    if (/\bendo\b/i.test(lower)) return { name: "Endo", catalogId: "currency:endo" };
+    if (/\bkuva\b/i.test(lower) && !/\b(lich|weapon|bramma|nukor|hek|zarr|kohmak|tonkor|chakkhurr|karak|seers?|shildeg|ayanga|grattler|hind|drakgoon|kraken|quartakk|stubbas?|sobek|o?gris)\b/i.test(lower)) {
+        return { name: "Kuva", catalogId: "items:/Lotus/Types/Items/MiscItems/Kuva" };
+    }
+    if (/\bsteel essence\b/i.test(lower)) return { name: "Steel Essence", catalogId: "items:/Lotus/Types/Items/MiscItems/SteelEssence" };
+    if (/\bplatinum\b/i.test(lower)) return { name: "Platinum", catalogId: "currency:platinum" };
+    if (/\bregal aya\b/i.test(lower)) return { name: "Regal Aya", catalogId: "currency:regal-aya" };
+    if (/\baya\b/i.test(lower)) return { name: "Aya", catalogId: "items:/Lotus/Types/Items/MiscItems/SchismKey" };
+    return { name: primary, catalogId: cleanPath || undefined };
 }
 
 function isOfferOwned(itemName: string, inventory: LiveOpportunityInventory, uniqueName?: string, catalogId?: CatalogId): boolean {
@@ -441,24 +495,33 @@ function DuviriCircuitPanel({ cycle }: { cycle: DuviriCycle }) {
             {normalGroup && (
                 <div>
                     <div className="text-[10px] text-[color:var(--wf-text-dim)] mb-1">Normal — Warframe picks</div>
-                    <div className="flex flex-wrap gap-1">
-                        {normalGroup.choices.map((name, i) => (
-                            <span key={i} className="rounded-full border border-blue-700/50 bg-blue-950/30 px-2 py-px text-[10px] text-blue-300 font-medium">
-                                {name}
-                            </span>
-                        ))}
+                    <div className="flex flex-wrap gap-1.5">
+                        {normalGroup.choices.map((name, i) => {
+                            const resolved = resolveCatalogEntry(name);
+                            return (
+                                <span key={i} className="inline-flex items-center gap-1 rounded-full border border-blue-700/50 bg-blue-950/30 py-0.5 pl-0.5 pr-2 text-[10px] font-medium text-blue-300">
+                                    <CatalogThumb catalogId={resolved?.catalogId} name={name} entityKind="item" size="xs" />
+                                    <span>{name}</span>
+                                </span>
+                            );
+                        })}
                     </div>
                 </div>
             )}
             {hardGroup && (
                 <div>
                     <div className="text-[10px] text-red-400/70 mb-1">Steel Path — Incarnon picks</div>
-                    <div className="flex flex-wrap gap-1">
-                        {hardGroup.choices.map((name, i) => (
-                            <span key={i} className="rounded-full border border-red-700/50 bg-red-950/20 px-2 py-px text-[10px] text-red-300 font-medium">
-                                {name}
-                            </span>
-                        ))}
+                    <div className="flex flex-wrap gap-1.5">
+                        {hardGroup.choices.map((name, i) => {
+                            const incarnonName = /incarnon/i.test(name) ? name : `${name} Incarnon Genesis`;
+                            const resolved = resolveCatalogEntry(incarnonName) ?? resolveCatalogEntry(name);
+                            return (
+                                <span key={i} className="inline-flex items-center gap-1 rounded-full border border-red-700/50 bg-red-950/20 py-0.5 pl-0.5 pr-2 text-[10px] font-medium text-red-300">
+                                    <CatalogThumb catalogId={resolved?.catalogId} name={incarnonName} entityKind="item" size="xs" />
+                                    <span>{name}</span>
+                                </span>
+                            );
+                        })}
                     </div>
                 </div>
             )}
@@ -506,6 +569,7 @@ function groupCalendarByMonth(days: Calendar["days"]): MonthGroup[] {
 }
 
 function CalEventCard({ ev, done, onToggle }: { ev: CalendarEvent; done: boolean; onToggle: () => void }) {
+    useCatalogMediaManifestReady(Boolean(ev.reward));
     const meta = CAL_META[ev.type];
     if (ev.type === "Birthday") {
         return (
@@ -515,6 +579,14 @@ function CalEventCard({ ev, done, onToggle }: { ev: CalendarEvent; done: boolean
             </div>
         );
     }
+    const rewardThumb = (() => {
+        if (!ev.reward || ev.type === "Override") return null;
+        const candidate = resolveWorldStateRewardThumb(ev.reward);
+        if (!candidate) return null;
+        if (candidate.catalogId) return candidate;
+        const media = resolveCatalogMediaEntry({ name: candidate.name });
+        return media.status === "resolved" || media.status === "spoiler_concealed" ? candidate : null;
+    })();
     return (
         <div className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)]/60 px-3 py-2.5">
             <div className="flex items-center gap-1.5 mb-1.5">
@@ -525,8 +597,11 @@ function CalEventCard({ ev, done, onToggle }: { ev: CalendarEvent; done: boolean
             {ev.description && <div className="text-xs text-[color:var(--wf-text-muted)] mt-1 leading-snug">{ev.description}</div>}
             {ev.reward && (
                 <div className="mt-2 flex items-center gap-1.5">
-                    <span className="text-[10px] text-[color:var(--wf-text-dim)]">Reward:</span>
-                    <span className="text-[10px] text-amber-300 font-medium">{ev.reward}</span>
+                    <span className="shrink-0 text-[10px] text-[color:var(--wf-text-dim)]">Reward:</span>
+                    {rewardThumb ? (
+                        <CatalogThumb catalogId={rewardThumb.catalogId} name={rewardThumb.name} size="xs" />
+                    ) : null}
+                    <span className="min-w-0 break-words text-[10px] font-medium text-amber-300">{ev.reward}</span>
                 </div>
             )}
             {ev.standing && (
@@ -1251,15 +1326,23 @@ function PulseRailContent({
                     {data.steelPath && (data.steelPath.currentReward || data.steelPath.rotation.length > 0 || data.steelPath.evergreens.length > 0) && (!data.steelPath.expiry || isWorldStateEntryActive({ expiry: data.steelPath.expiry }, now)) && (() => {
                         const sp = data.steelPath;
                         const hasCalendarDetails = sp.rotation.length > 0 || sp.evergreens.length > 0;
+                        const currentThumb = sp.currentReward ? resolveWorldStateRewardThumb(sp.currentReward.name) : null;
                         return (
                             <div className="min-w-0 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/35 px-2.5 py-1.5">
                                 <div className="text-[11px] text-[color:var(--wf-text-dim)]">Steel Path Honor</div>
-                                <div className="mt-0.5 truncate text-xs font-semibold text-[color:var(--wf-text-strong)]">
-                                    {sp.currentReward?.name ?? "Weekly Rotation"}
-                                </div>
-                                <div className="mt-0.5 flex items-center justify-between gap-1 text-[11px] text-[color:var(--wf-text-dim)]">
-                                    {sp.currentReward ? <span className="shrink-0">{sp.currentReward.cost} SE</span> : <span />}
-                                    {sp.expiry && <Countdown expiry={sp.expiry} now={now} className="shrink-0 font-mono text-[color:var(--wf-text)]" />}
+                                <div className="mt-1 flex min-w-0 items-center gap-2">
+                                    {currentThumb ? (
+                                        <CatalogThumb catalogId={currentThumb.catalogId} name={currentThumb.name} size="md" />
+                                    ) : null}
+                                    <div className="min-w-0 flex-1">
+                                        <div className="truncate text-xs font-semibold text-[color:var(--wf-text-strong)]">
+                                            {sp.currentReward?.name ?? "Weekly Rotation"}
+                                        </div>
+                                        <div className="mt-0.5 flex items-center justify-between gap-1 text-[11px] text-[color:var(--wf-text-dim)]">
+                                            {sp.currentReward ? <span className="shrink-0">{sp.currentReward.cost} SE</span> : <span />}
+                                            {sp.expiry && <Countdown expiry={sp.expiry} now={now} className="shrink-0 font-mono text-[color:var(--wf-text)]" />}
+                                        </div>
+                                    </div>
                                 </div>
                                 {hasCalendarDetails && (
                                     <button
@@ -1347,6 +1430,7 @@ function PulseRailContent({
                                                     const dateLabel = Number.isFinite(startsMs)
                                                         ? new Date(startsMs).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })
                                                         : null;
+                                                    const rotThumb = resolveWorldStateRewardThumb(entry.name);
                                                     return (
                                                         <li
                                                             key={`${entry.name}:${offset}:${idx}`}
@@ -1357,13 +1441,18 @@ function PulseRailContent({
                                                                     : "border-[color:var(--wf-border-subtle)]/70 bg-[color:var(--wf-surface-1)]/60 text-[color:var(--wf-text)]",
                                                             ].join(" ")}
                                                         >
-                                                            <span className="min-w-0 truncate">
-                                                                {isCurrent
-                                                                    ? "Now · "
-                                                                    : currentIndex >= 0
-                                                                        ? `+${offset}w${dateLabel ? ` (${dateLabel})` : ""} · `
-                                                                        : `W${idx + 1} · `}
-                                                                {entry.name}
+                                                            <span className="flex min-w-0 items-center gap-1.5">
+                                                                {rotThumb ? (
+                                                                    <CatalogThumb catalogId={rotThumb.catalogId} name={rotThumb.name} size="xs" />
+                                                                ) : null}
+                                                                <span className="truncate">
+                                                                    {isCurrent
+                                                                        ? "Now · "
+                                                                        : currentIndex >= 0
+                                                                            ? `+${offset}w${dateLabel ? ` (${dateLabel})` : ""} · `
+                                                                            : `W${idx + 1} · `}
+                                                                    {entry.name}
+                                                                </span>
                                                             </span>
                                                             <span className="shrink-0 font-mono text-[11px] text-[color:var(--wf-text-muted)]">
                                                                 {entry.cost} SE
@@ -1386,15 +1475,23 @@ function PulseRailContent({
                                         </div>
                                         {visibleEvergreens.length > 0 ? (
                                             <div className="grid grid-cols-1 gap-1">
-                                                {visibleEvergreens.map((item, idx) => (
-                                                    <div
-                                                        key={`${item.name}:${idx}`}
-                                                        className="flex items-center justify-between gap-2 rounded border border-[color:var(--wf-border-subtle)]/60 bg-[color:var(--wf-surface-1)]/40 px-2 py-1 text-[11px]"
-                                                    >
-                                                        <span className="truncate text-[color:var(--wf-text)]">{item.name}</span>
-                                                        <span className="shrink-0 font-mono text-[color:var(--wf-text-muted)]">{item.cost} SE</span>
-                                                    </div>
-                                                ))}
+                                                {visibleEvergreens.map((item, idx) => {
+                                                    const evThumb = resolveWorldStateRewardThumb(item.name);
+                                                    return (
+                                                        <div
+                                                            key={`${item.name}:${idx}`}
+                                                            className="flex items-center justify-between gap-2 rounded border border-[color:var(--wf-border-subtle)]/60 bg-[color:var(--wf-surface-1)]/40 px-2 py-1 text-[11px]"
+                                                        >
+                                                            <span className="flex min-w-0 items-center gap-1.5">
+                                                                {evThumb ? (
+                                                                    <CatalogThumb catalogId={evThumb.catalogId} name={evThumb.name} size="xs" />
+                                                                ) : null}
+                                                                <span className="truncate text-[color:var(--wf-text)]">{item.name}</span>
+                                                            </span>
+                                                            <span className="shrink-0 font-mono text-[color:var(--wf-text-muted)]">{item.cost} SE</span>
+                                                        </div>
+                                                    );
+                                                })}
                                             </div>
                                         ) : (
                                             <div className="rounded border border-dashed border-[color:var(--wf-border-subtle)] px-2 py-1.5 text-[11px] text-[color:var(--wf-text-dim)]">
@@ -1420,43 +1517,53 @@ function PulseRailContent({
                                     return (
                                         <div
                                             key={`${deal.uniqueName || deal.item}:${deal.expiry}:${idx}`}
-                                            className={idx > 0 ? "border-t border-[color:var(--wf-border-subtle)]/60 pt-1.5" : undefined}
+                                            className={[
+                                                "flex items-center gap-2.5",
+                                                idx > 0 ? "border-t border-[color:var(--wf-border-subtle)]/60 pt-1.5" : "",
+                                            ].filter(Boolean).join(" ")}
                                         >
-                                            <div className="flex items-center justify-between gap-2">
-                                                <div className="min-w-0 flex flex-wrap items-center gap-1.5">
-                                                    {resolved ? (
-                                                        <a
-                                                            href={buildSearchDetailHash(resolved.ref)}
-                                                            className="truncate text-xs font-semibold text-[color:var(--wf-accent-text)] underline underline-offset-2 hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
-                                                        >
-                                                            {deal.item}
-                                                        </a>
-                                                    ) : (
-                                                        <span className="truncate text-xs font-semibold text-[color:var(--wf-text-strong)]">{deal.item}</span>
-                                                    )}
-                                                    {owned && (
-                                                        <span className="rounded border border-[color:var(--wf-success)]/50 bg-[color:var(--wf-success-soft)] px-1.5 py-px text-[11px] font-semibold text-[color:var(--wf-success)]">
-                                                            Owned
+                                            <CatalogThumb
+                                                catalogId={resolved?.catalogId ?? deal.uniqueName}
+                                                name={deal.item}
+                                                size="md"
+                                            />
+                                            <div className="min-w-0 flex-1">
+                                                <div className="flex items-center justify-between gap-2">
+                                                    <div className="min-w-0 flex flex-wrap items-center gap-1.5">
+                                                        {resolved ? (
+                                                            <a
+                                                                href={buildSearchDetailHash(resolved.ref)}
+                                                                className="truncate text-xs font-semibold text-[color:var(--wf-accent-text)] underline underline-offset-2 hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                                            >
+                                                                {deal.item}
+                                                            </a>
+                                                        ) : (
+                                                            <span className="truncate text-xs font-semibold text-[color:var(--wf-text-strong)]">{deal.item}</span>
+                                                        )}
+                                                        {owned && (
+                                                            <span className="rounded border border-[color:var(--wf-success)]/50 bg-[color:var(--wf-success-soft)] px-1.5 py-px text-[11px] font-semibold text-[color:var(--wf-success)]">
+                                                                Owned
+                                                            </span>
+                                                        )}
+                                                    </div>
+                                                    <div className="shrink-0 flex items-center gap-1.5 text-[11px]">
+                                                        {deal.discount > 0 && (
+                                                            <span className="text-[color:var(--wf-success)] font-semibold">{deal.discount}% off</span>
+                                                        )}
+                                                        {showOriginal && (
+                                                            <span className="font-mono text-[color:var(--wf-text-dim)] line-through">
+                                                                {deal.originalPrice.toLocaleString()}
+                                                            </span>
+                                                        )}
+                                                        <span className="font-mono font-semibold text-[color:var(--wf-warning)]">
+                                                            {deal.salePrice.toLocaleString()} ◈
                                                         </span>
-                                                    )}
+                                                    </div>
                                                 </div>
-                                                <div className="shrink-0 flex items-center gap-1.5 text-[11px]">
-                                                    {deal.discount > 0 && (
-                                                        <span className="text-[color:var(--wf-success)] font-semibold">{deal.discount}% off</span>
-                                                    )}
-                                                    {showOriginal && (
-                                                        <span className="font-mono text-[color:var(--wf-text-dim)] line-through">
-                                                            {deal.originalPrice.toLocaleString()}
-                                                        </span>
-                                                    )}
-                                                    <span className="font-mono font-semibold text-[color:var(--wf-warning)]">
-                                                        {deal.salePrice.toLocaleString()} ◈
-                                                    </span>
+                                                <div className="mt-0.5 flex items-center justify-between gap-2 text-[11px] text-[color:var(--wf-text-dim)]">
+                                                    <span>{deal.sold}/{deal.total} sold</span>
+                                                    <Countdown expiry={deal.expiry} now={now} className="font-mono text-[color:var(--wf-text)]" />
                                                 </div>
-                                            </div>
-                                            <div className="mt-0.5 flex items-center justify-between gap-2 text-[11px] text-[color:var(--wf-text-dim)]">
-                                                <span>{deal.sold}/{deal.total} sold</span>
-                                                <Countdown expiry={deal.expiry} now={now} className="font-mono text-[color:var(--wf-text)]" />
                                             </div>
                                         </div>
                                     );
@@ -1573,13 +1680,23 @@ function PulseRailContent({
                                                 </div>
                                                 {typeof initiative.expiry === "string" && <Countdown expiry={initiative.expiry} now={now} className="font-mono text-[11px] text-[color:var(--wf-text-muted)]" />}
                                             </div>
-                                            <ul className="mt-1.5 space-y-0.5">
-                                                {initiativeRewards.map((reward, index) => (
-                                                    <li key={`${String(reward.PointThreshold ?? index)}:${String(reward.Reward ?? index)}`} className="flex items-center justify-between gap-2 text-[11px]">
-                                                        <span className="text-[color:var(--wf-text-muted)]">{Number(reward.PointThreshold || 0).toLocaleString()} pts</span>
-                                                        <span className="truncate text-right text-[color:var(--wf-text)]">{Number(reward.ItemCount || 1)}× {sourceDisplayName(String(reward.Reward ?? "Reward"))}</span>
-                                                    </li>
-                                                ))}
+                                            <ul className="mt-1.5 space-y-1">
+                                                {initiativeRewards.map((reward, index) => {
+                                                    const rawReward = String(reward.Reward ?? "Reward");
+                                                    const rewardDisplay = sourceDisplayName(rawReward);
+                                                    const thumb = resolveWorldStateRewardThumb(rewardDisplay, rawReward.startsWith("/Lotus/") ? rawReward : undefined);
+                                                    return (
+                                                        <li key={`${String(reward.PointThreshold ?? index)}:${rawReward}`} className="flex items-center justify-between gap-2 text-[11px]">
+                                                            <span className="shrink-0 text-[color:var(--wf-text-muted)]">{Number(reward.PointThreshold || 0).toLocaleString()} pts</span>
+                                                            <span className="flex min-w-0 items-center justify-end gap-1.5 text-right text-[color:var(--wf-text)]">
+                                                                {thumb ? (
+                                                                    <CatalogThumb catalogId={thumb.catalogId} name={thumb.name} size="xs" />
+                                                                ) : null}
+                                                                <span className="truncate">{Number(reward.ItemCount || 1)}× {rewardDisplay}</span>
+                                                            </span>
+                                                        </li>
+                                                    );
+                                                })}
                                             </ul>
                                         </div>
                                     )}
@@ -2158,10 +2275,11 @@ function SyndicateBountiesSection({
                                                             {shownRewards.map((reward, ri) => {
                                                                 const isGoal = matchesActiveGoal(reward);
                                                                 const isAya = /\baya\b/i.test(reward);
+                                                                const thumb = resolveWorldStateRewardThumb(reward);
                                                                 return (
                                                                     <span
                                                                         key={ri}
-                                                                        className={`rounded px-1.5 py-0.5 text-[11px] border ${
+                                                                        className={`inline-flex max-w-full items-center gap-1 rounded px-1.5 py-0.5 text-[11px] border ${
                                                                             isGoal
                                                                                 ? "border-[color:var(--wf-selection-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)] font-semibold"
                                                                                 : isAya
@@ -2169,7 +2287,10 @@ function SyndicateBountiesSection({
                                                                                     : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/50 text-[color:var(--wf-text-muted)]"
                                                                         }`}
                                                                     >
-                                                                        {isGoal ? `★ ${reward}` : reward}
+                                                                        {thumb ? (
+                                                                            <CatalogThumb catalogId={thumb.catalogId} name={thumb.name} size="xs" />
+                                                                        ) : null}
+                                                                        <span className="truncate">{isGoal ? `★ ${reward}` : reward}</span>
                                                                     </span>
                                                                 );
                                                             })}
@@ -2436,9 +2557,18 @@ function ActivitiesTab({ data, opportunityIndex, matchesOnly }: { data: WorldSta
                                         />}
                                     </div>
                                 </div>
-                                {(alert.reward || alert.credits > 0 || alert.items.length > 0) && (
-                                    <div className="mt-1.5 text-[10px] text-amber-300/80">{alert.reward || [...alert.items, ...(alert.credits ? [`${alert.credits.toLocaleString()} Credits`] : [])].join(", ")}</div>
-                                )}
+                                {(alert.reward || alert.credits > 0 || alert.items.length > 0) && (() => {
+                                    const alertRewardLabel = alert.reward || [...alert.items, ...(alert.credits ? [`${alert.credits.toLocaleString()} Credits`] : [])].join(", ");
+                                    const thumb = resolveWorldStateRewardThumb(alert.items[0] || alertRewardLabel);
+                                    return (
+                                        <div className="mt-1.5 flex items-center gap-1.5 text-[10px] text-amber-300/80">
+                                            {thumb ? (
+                                                <CatalogThumb catalogId={thumb.catalogId} name={thumb.name} size="xs" />
+                                            ) : null}
+                                            <span className="min-w-0 break-words">{alertRewardLabel}</span>
+                                        </div>
+                                    );
+                                })()}
                             </article>;
                         })}
                     </div>
@@ -2544,20 +2674,39 @@ function ActivitiesTab({ data, opportunityIndex, matchesOnly }: { data: WorldSta
 
                                     {/* Final rewards */}
                                     {ev.rewards.length > 0 && (
-                                        <div className="text-[10px] text-amber-300/80 leading-snug">
-                                            {ev.rewards.map((r, i) => <span key={i}>{i > 0 ? " · " : ""}{r.asString}</span>)}
+                                        <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-amber-300/80 leading-snug">
+                                            {ev.rewards.map((r, i) => {
+                                                const label = r.asString || r.items.join(", ");
+                                                const thumb = resolveWorldStateRewardThumb(r.items[0] || r.countedItems[0]?.type || label);
+                                                return (
+                                                    <span key={i} className="inline-flex max-w-full items-center gap-1">
+                                                        {i > 0 ? <span className="text-[color:var(--wf-text-dim)]">·</span> : null}
+                                                        {thumb ? (
+                                                            <CatalogThumb catalogId={thumb.catalogId} name={thumb.name} size="xs" />
+                                                        ) : null}
+                                                        <span className="min-w-0 break-words">{label}</span>
+                                                    </span>
+                                                );
+                                            })}
                                         </div>
                                     )}
 
                                     {/* Interim milestone rewards */}
                                     {ev.interimSteps.length > 0 && (
-                                        <div className="mt-1.5 space-y-0.5 border-t border-[color:var(--wf-border-subtle)]/60 pt-1.5">
-                                            {ev.interimSteps.map((step, i) => (
-                                                <div key={i} className="flex items-baseline gap-1.5 text-[10px]">
-                                                    <span className="shrink-0 font-mono text-[color:var(--wf-text-dim)]">@{step.goal}</span>
-                                                    <span className="text-[color:var(--wf-text-muted)]">{step.reward.asString}</span>
-                                                </div>
-                                            ))}
+                                        <div className="mt-1.5 space-y-1 border-t border-[color:var(--wf-border-subtle)]/60 pt-1.5">
+                                            {ev.interimSteps.map((step, i) => {
+                                                const stepLabel = step.reward.asString || step.reward.items.join(", ");
+                                                const thumb = resolveWorldStateRewardThumb(step.reward.items[0] || step.reward.countedItems[0]?.type || stepLabel);
+                                                return (
+                                                    <div key={i} className="flex items-center gap-1.5 text-[10px]">
+                                                        <span className="shrink-0 font-mono text-[color:var(--wf-text-dim)]">@{step.goal}</span>
+                                                        {thumb ? (
+                                                            <CatalogThumb catalogId={thumb.catalogId} name={thumb.name} size="xs" />
+                                                        ) : null}
+                                                        <span className="min-w-0 break-words text-[color:var(--wf-text-muted)]">{stepLabel}</span>
+                                                    </div>
+                                                );
+                                            })}
                                         </div>
                                     )}
                                 </div>
@@ -2647,26 +2796,43 @@ function ActivitiesTab({ data, opportunityIndex, matchesOnly }: { data: WorldSta
                                         </div>
                                         {/* Attacker vs Defender with rewards */}
                                         <div className="mb-1 flex justify-end"><OpportunityBadges badge={opportunityIndex.byInvasionId[inv.id]} /></div>
-                                        <div className="grid grid-cols-[1fr_auto_1fr] items-start gap-1 text-[10px]">
-                                            <div>
+                                        <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-1.5 text-[10px]">
+                                            <div className="min-w-0">
                                                 <div className={["font-semibold flex items-center gap-1", FACTION_COLORS[inv.attackingFaction] ?? "text-[color:var(--wf-text-muted)]"].join(" ")}>
                                                     {inv.isAttackerWinning && <span title="Winning">▲</span>}
-                                                    {inv.attackingFaction}
+                                                    <span className="truncate">{inv.attackingFaction}</span>
                                                 </div>
-                                                {inv.attackerReward?.asString
-                                                    ? <div className="text-amber-300/80 mt-0.5 leading-tight">{inv.attackerReward.asString}</div>
-                                                    : inv.rewardTypes.length > 0 && <div className="text-[color:var(--wf-text-dim)] mt-0.5">{inv.rewardTypes.join(", ")}</div>
-                                                }
+                                                {inv.attackerReward?.asString ? (() => {
+                                                    const atkThumb = resolveWorldStateRewardThumb(inv.attackerReward.items?.[0] || inv.attackerReward.countedItems?.[0]?.type || inv.attackerReward.asString);
+                                                    return (
+                                                        <div className="mt-1 flex items-center gap-1.5 leading-tight text-amber-300/80">
+                                                            {atkThumb ? (
+                                                                <CatalogThumb catalogId={atkThumb.catalogId} name={atkThumb.name} size="xs" />
+                                                            ) : null}
+                                                            <span className="min-w-0 break-words">{inv.attackerReward.asString}</span>
+                                                        </div>
+                                                    );
+                                                })() : inv.rewardTypes.length > 0 && (
+                                                    <div className="mt-0.5 text-[color:var(--wf-text-dim)]">{inv.rewardTypes.join(", ")}</div>
+                                                )}
                                             </div>
-                                            <div className="text-[color:var(--wf-text-disabled)] pt-0.5 text-center">vs</div>
-                                            <div className="text-right">
+                                            <div className="pt-0.5 text-center text-[color:var(--wf-text-disabled)]">vs</div>
+                                            <div className="min-w-0 text-right">
                                                 <div className={["font-semibold flex items-center justify-end gap-1", FACTION_COLORS[inv.defendingFaction] ?? "text-[color:var(--wf-text-muted)]"].join(" ")}>
-                                                    {inv.defendingFaction}
+                                                    <span className="truncate">{inv.defendingFaction}</span>
                                                     {!inv.isAttackerWinning && <span title="Winning">▲</span>}
                                                 </div>
-                                                {inv.defenderReward?.asString && (
-                                                    <div className="text-amber-300/80 mt-0.5 leading-tight">{inv.defenderReward.asString}</div>
-                                                )}
+                                                {inv.defenderReward?.asString && (() => {
+                                                    const defThumb = resolveWorldStateRewardThumb(inv.defenderReward.items?.[0] || inv.defenderReward.countedItems?.[0]?.type || inv.defenderReward.asString);
+                                                    return (
+                                                        <div className="mt-1 flex items-center justify-end gap-1.5 leading-tight text-amber-300/80">
+                                                            <span className="min-w-0 break-words">{inv.defenderReward.asString}</span>
+                                                            {defThumb ? (
+                                                                <CatalogThumb catalogId={defThumb.catalogId} name={defThumb.name} size="xs" />
+                                                            ) : null}
+                                                        </div>
+                                                    );
+                                                })()}
                                             </div>
                                         </div>
                                         {inv.desc && (
@@ -2825,19 +2991,27 @@ function TradersTab({ data, opportunityIndex, matchesOnly }: { data: WorldStateD
                                                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5">
                                                     {filtered.map((item, i) => {
                                                         const free = item.ducats === 0;
+                                                        const resolved = resolveCatalogEntry(item.item);
                                                         return (
                                                             <div key={i} className={[
-                                                                "rounded-xl border px-3 py-2 flex items-center justify-between gap-2",
+                                                                "rounded-xl border px-3 py-2 flex items-center justify-between gap-2.5",
                                                                 free
                                                                     ? "border-[color:var(--wf-success)]/50 bg-[color:var(--wf-success-soft)]"
                                                                     : "border-[color:var(--wf-warning)]/30 bg-[color:var(--wf-warning-soft)]/40",
                                                             ].join(" ")}>
-                                                                <div className="min-w-0 truncate">
-                                                                    <div className={["text-xs truncate", free ? "text-[color:var(--wf-success)] font-medium" : "text-[color:var(--wf-text)]"].join(" ")}>{item.item}</div>
-                                                                    {isOfferOwned(item.item, inventory) && (
-                                                                        <span className="mt-0.5 inline-block rounded border border-[color:var(--wf-success)]/50 bg-[color:var(--wf-success-soft)] px-1 py-px text-[11px] font-semibold text-[color:var(--wf-success)]">Owned</span>
-                                                                    )}
-                                                                    <OpportunityBadges badge={opportunityIndex.byBaroItem[baroBadgeKey(item.item)]} />
+                                                                <div className="flex min-w-0 flex-1 items-center gap-2.5">
+                                                                    <CatalogThumb
+                                                                        catalogId={resolved?.catalogId}
+                                                                        name={item.item}
+                                                                        size="md"
+                                                                    />
+                                                                    <div className="min-w-0 flex-1 truncate">
+                                                                        <div className={["text-xs truncate", free ? "text-[color:var(--wf-success)] font-medium" : "text-[color:var(--wf-text)]"].join(" ")}>{item.item}</div>
+                                                                        {isOfferOwned(item.item, inventory, undefined, resolved?.catalogId) && (
+                                                                            <span className="mt-0.5 inline-block rounded border border-[color:var(--wf-success)]/50 bg-[color:var(--wf-success-soft)] px-1 py-px text-[11px] font-semibold text-[color:var(--wf-success)]">Owned</span>
+                                                                        )}
+                                                                        <OpportunityBadges badge={opportunityIndex.byBaroItem[baroBadgeKey(item.item)]} />
+                                                                    </div>
                                                                 </div>
                                                                 <div className="shrink-0 text-right text-[11px] whitespace-nowrap">
                                                                     {free
@@ -2964,22 +3138,30 @@ function TradersTab({ data, opportunityIndex, matchesOnly }: { data: WorldStateD
                                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5">
                                                 {filtered.map((item, i) => {
                                                     const discounted = (item.discount ?? 0) > 0;
+                                                    const resolved = resolveCatalogEntry(item.item, item.uniqueName);
                                                     return (
                                                         <div
                                                             key={i}
                                                             className={[
-                                                                "rounded-xl border px-3 py-2 flex items-center justify-between gap-2",
+                                                                "rounded-xl border px-3 py-2 flex items-center justify-between gap-2.5",
                                                                 discounted
                                                                         ? "border-cyan-700/50 bg-cyan-950/20"
                                                                         : "border-violet-800/30 bg-violet-950/10",
                                                             ].join(" ")}
                                                         >
-                                                            <div className="min-w-0 truncate">
-                                                                <div className="text-xs truncate text-[color:var(--wf-text)]">{item.item}</div>
-                                                                {isOfferOwned(item.item, inventory, item.uniqueName) && (
-                                                                    <span className="mt-0.5 inline-block rounded border border-emerald-700/50 bg-emerald-950/20 px-1 py-px text-[9px] font-semibold text-emerald-300">Owned</span>
-                                                                )}
-                                                                <OpportunityBadges badge={opportunityIndex.byBaroItem[baroBadgeKey(item.item)]} />
+                                                            <div className="flex min-w-0 flex-1 items-center gap-2.5">
+                                                                    <CatalogThumb
+                                                                        catalogId={resolved?.catalogId ?? item.uniqueName}
+                                                                        name={item.item}
+                                                                        size="md"
+                                                                    />
+                                                                    <div className="min-w-0 flex-1 truncate">
+                                                                        <div className="text-xs truncate text-[color:var(--wf-text)]">{item.item}</div>
+                                                                        {isOfferOwned(item.item, inventory, item.uniqueName, resolved?.catalogId) && (
+                                                                            <span className="mt-0.5 inline-block rounded border border-emerald-700/50 bg-emerald-950/20 px-1 py-px text-[9px] font-semibold text-emerald-300">Owned</span>
+                                                                        )}
+                                                                        <OpportunityBadges badge={opportunityIndex.byBaroItem[baroBadgeKey(item.item)]} />
+                                                                    </div>
                                                             </div>
                                                             <div className="shrink-0 text-right text-[10px] whitespace-nowrap">
                                                                 {(item.ducats ?? 0) > 0 && (
@@ -3051,55 +3233,62 @@ function TradersTab({ data, opportunityIndex, matchesOnly }: { data: WorldStateD
                             const owned = resolved ? isOfferOwned(itemLabel, inventory, uniqueName, resolved.catalogId) : false;
                             return (
                                 <div key={String(sale.id ?? index)} className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-3 py-2.5 flex flex-col justify-between gap-1.5">
-                                    <div>
-                                        <div className="flex flex-wrap items-center gap-1.5">
-                                            {resolved ? (
-                                                <a
-                                                    href={buildSearchDetailHash(resolved.ref)}
-                                                    className="text-xs font-medium text-[color:var(--wf-accent-text)] underline underline-offset-2 hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
-                                                >
-                                                    {itemLabel}
-                                                </a>
-                                            ) : (
-                                                <div className="text-xs font-medium text-[color:var(--wf-text)]">{itemLabel}</div>
-                                            )}
-                                            {owned && (
-                                                <span className="rounded border border-[color:var(--wf-success)]/50 bg-[color:var(--wf-success-soft)] px-1.5 py-px text-[11px] font-semibold text-[color:var(--wf-success)]">
-                                                    Owned
-                                                </span>
-                                            )}
-                                            {discount !== null && (
-                                                <span className="rounded border border-[color:var(--wf-success)]/50 bg-[color:var(--wf-success-soft)] px-1.5 py-px text-[11px] font-semibold text-[color:var(--wf-success)]">
-                                                    -{discount}%
-                                                </span>
-                                            )}
-                                            {isFeatured && (
-                                                <span className="rounded border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-1.5 py-px text-[11px] font-medium text-[color:var(--wf-accent-text)]">
-                                                    Featured
-                                                </span>
-                                            )}
-                                            {isPopular && (
-                                                <span className="rounded border border-[color:var(--wf-warning)]/50 bg-[color:var(--wf-warning-soft)] px-1.5 py-px text-[11px] font-medium text-[color:var(--wf-warning)]">
-                                                    Popular
-                                                </span>
-                                            )}
-                                        </div>
-                                        <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px]">
-                                            {premiumOverride !== null && (
-                                                <span className="font-mono font-semibold text-[color:var(--wf-warning)]">
-                                                    {premiumOverride.toLocaleString()} Platinum
-                                                </span>
-                                            )}
-                                            {regularOverride !== null && (
-                                                <span className="font-mono text-[color:var(--wf-text)]">
-                                                    {regularOverride.toLocaleString()} Credits
-                                                </span>
-                                            )}
-                                            {premiumOverride === null && regularOverride === null && (
-                                                <span className="text-[color:var(--wf-text-dim)]">
-                                                    Limited availability · platform pricing may vary
-                                                </span>
-                                            )}
+                                    <div className="flex items-start gap-2.5">
+                                        <CatalogThumb
+                                            catalogId={resolved?.catalogId ?? uniqueName}
+                                            name={itemLabel}
+                                            size="sm"
+                                        />
+                                        <div className="min-w-0 flex-1">
+                                            <div className="flex flex-wrap items-center gap-1.5">
+                                                {resolved ? (
+                                                    <a
+                                                        href={buildSearchDetailHash(resolved.ref)}
+                                                        className="text-xs font-medium text-[color:var(--wf-accent-text)] underline underline-offset-2 hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                                    >
+                                                        {itemLabel}
+                                                    </a>
+                                                ) : (
+                                                    <div className="text-xs font-medium text-[color:var(--wf-text)]">{itemLabel}</div>
+                                                )}
+                                                {owned && (
+                                                    <span className="rounded border border-[color:var(--wf-success)]/50 bg-[color:var(--wf-success-soft)] px-1.5 py-px text-[11px] font-semibold text-[color:var(--wf-success)]">
+                                                        Owned
+                                                    </span>
+                                                )}
+                                                {discount !== null && (
+                                                    <span className="rounded border border-[color:var(--wf-success)]/50 bg-[color:var(--wf-success-soft)] px-1.5 py-px text-[11px] font-semibold text-[color:var(--wf-success)]">
+                                                        -{discount}%
+                                                    </span>
+                                                )}
+                                                {isFeatured && (
+                                                    <span className="rounded border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-1.5 py-px text-[11px] font-medium text-[color:var(--wf-accent-text)]">
+                                                        Featured
+                                                    </span>
+                                                )}
+                                                {isPopular && (
+                                                    <span className="rounded border border-[color:var(--wf-warning)]/50 bg-[color:var(--wf-warning-soft)] px-1.5 py-px text-[11px] font-medium text-[color:var(--wf-warning)]">
+                                                        Popular
+                                                    </span>
+                                                )}
+                                            </div>
+                                            <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px]">
+                                                {premiumOverride !== null && (
+                                                    <span className="font-mono font-semibold text-[color:var(--wf-warning)]">
+                                                        {premiumOverride.toLocaleString()} Platinum
+                                                    </span>
+                                                )}
+                                                {regularOverride !== null && (
+                                                    <span className="font-mono text-[color:var(--wf-text)]">
+                                                        {regularOverride.toLocaleString()} Credits
+                                                    </span>
+                                                )}
+                                                {premiumOverride === null && regularOverride === null && (
+                                                    <span className="text-[color:var(--wf-text-dim)]">
+                                                        Limited availability · platform pricing may vary
+                                                    </span>
+                                                )}
+                                            </div>
                                         </div>
                                     </div>
                                     {typeof sale.expiry === "string" && sale.expiry && (

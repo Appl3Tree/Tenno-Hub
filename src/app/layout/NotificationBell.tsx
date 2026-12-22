@@ -1,11 +1,12 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
+import { CatalogThumb } from "../../components/media/CatalogThumb";
 import { fmtMs, getNextResets } from "../../components/resetTracker/resetTrackerTime";
 import type {
     buildLiveOpportunities as BuildLiveOpportunitiesFn,
     LiveOpportunity,
 } from "../../domain/logic/liveOpportunities";
-import type { PageKey, WorldStateCategoryKey } from "../../domain/models/userState";
+import type { PageKey, UserGoalV1, WorldStateCategoryKey } from "../../domain/models/userState";
 import { useFarmingPlannerPreferences } from "../../lib/farmingPlannerPreferences";
 import { useVisibleWorldActivitySummary } from "../../lib/useVisibleWorldActivitySummary";
 import { useWorldStateNow, useWorldStateSnapshot } from "../../lib/useWorldStateData";
@@ -17,6 +18,7 @@ import {
     formatBellExpiry,
     getBellBadgeCount,
     type BellFactionTone,
+    type BellGoalSignal,
 } from "./liveBellSummary";
 
 type BellTabId = "urgent" | "alerts" | "invasions" | "nightwave";
@@ -33,6 +35,88 @@ const BELL_TONE_CLASS: Record<BellFactionTone, string> = {
     tenno: "text-[color:var(--wf-accent-teal)]",
     neutral: "text-[color:var(--wf-text-muted)]",
 };
+
+function resolveBellRewardThumb(rawLabel: string): { name: string; catalogId?: string } | null {
+    const primary = rawLabel
+        .split(/\s*[+·,/]\s*/)[0]
+        ?.replace(/\s*\([^)]*%\)\s*$/i, "")
+        .replace(/\s*[×x]\s*\d[\d,]*/gi, "")
+        .replace(/^\d[\d,]*\s*[×x]?\s+/i, "")
+        .trim();
+    if (!primary || primary.length < 2) return null;
+    const lower = primary.toLowerCase();
+    if (/^no item/i.test(lower) || /^battle pay$/i.test(lower)) return null;
+    if (/^riven cipher$/i.test(lower)) {
+        return { name: "Veiled Riven Cipher", catalogId: "items:/Lotus/Types/Items/MiscItems/RivenIdentifier" };
+    }
+    if (/\bshotgun riven/i.test(lower)) return { name: primary, catalogId: "rivens:/Lotus/Upgrades/Mods/Randomized/LotusShotgunRandomModRare" };
+    if (/\brifle riven/i.test(lower)) return { name: primary, catalogId: "rivens:/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare" };
+    if (/\bpistol riven/i.test(lower)) return { name: primary, catalogId: "rivens:/Lotus/Upgrades/Mods/Randomized/LotusPistolRandomModRare" };
+    if (/\bmelee riven/i.test(lower)) return { name: primary, catalogId: "rivens:/Lotus/Upgrades/Mods/Randomized/PlayerMeleeWeaponRandomModRare" };
+    if (/\bzaw riven/i.test(lower)) return { name: primary, catalogId: "rivens:/Lotus/Upgrades/Mods/Randomized/LotusModularMeleeRandomModRare" };
+    if (/\bkitgun riven/i.test(lower)) return { name: primary, catalogId: "rivens:/Lotus/Upgrades/Mods/Randomized/LotusModularPistolRandomModRare" };
+    if (/\barchgun riven/i.test(lower)) return { name: primary, catalogId: "rivens:/Lotus/Upgrades/Mods/Randomized/LotusArchgunRandomModRare" };
+    if (/\b(companion|sentinel).*riven/i.test(lower)) return { name: primary, catalogId: "rivens:/Lotus/Upgrades/Mods/Randomized/RawSentinelWeaponRandomMod" };
+    if (/\briven mod\b/i.test(lower)) return { name: primary, catalogId: "rivens:/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare" };
+    if (/\brelic pack\b/i.test(lower)) {
+        const eraMatch = /\b(lith|meso|neo|axi|requiem|vanguard|omnia)\b/i.exec(primary);
+        return { name: `${eraMatch?.[1] ?? "Axi"} Relic` };
+    }
+    if (/\bcredits?\b/i.test(lower) && !/\bnightwave\b/i.test(lower)) return { name: "Credits", catalogId: "currency:credits" };
+    if (/\bendo\b/i.test(lower)) return { name: "Endo", catalogId: "currency:endo" };
+    if (/\bkuva\b/i.test(lower) && !/\b(lich|weapon|bramma|nukor|hek|zarr|kohmak|tonkor|chakkhurr|karak|seers?|shildeg|ayanga|grattler|hind|drakgoon|kraken|quartakk|stubbas?|sobek|o?gris)\b/i.test(lower)) {
+        return { name: "Kuva", catalogId: "items:/Lotus/Types/Items/MiscItems/Kuva" };
+    }
+    if (/\bsteel essence\b/i.test(lower)) return { name: "Steel Essence", catalogId: "items:/Lotus/Types/Items/MiscItems/SteelEssence" };
+    if (/\bplatinum\b/i.test(lower)) return { name: "Platinum", catalogId: "currency:platinum" };
+    if (/\bregal aya\b/i.test(lower)) return { name: "Regal Aya", catalogId: "currency:regal-aya" };
+    if (/\baya\b/i.test(lower)) return { name: "Aya", catalogId: "items:/Lotus/Types/Items/MiscItems/SchismKey" };
+    return { name: primary };
+}
+
+function resolveGoalSignalThumb(
+    signal: BellGoalSignal,
+    goals: ReadonlyArray<UserGoalV1>,
+): { name: string; catalogId?: string } {
+    if (signal.id.startsWith("varzia:/Lotus/")) {
+        const path = signal.id.slice("varzia:".length);
+        const titleItem = signal.title.split("·").slice(1).join("·").trim() || signal.title;
+        return { catalogId: path, name: titleItem };
+    }
+
+    if (signal.category === "fissure") {
+        const eraMatch = /\b(lith|meso|neo|axi|requiem|vanguard|omnia)\b/i.exec(signal.title);
+        const era = eraMatch?.[1]?.toLowerCase() ?? "lith";
+        const capEra = era.charAt(0).toUpperCase() + era.slice(1);
+        return {
+            catalogId: `data:relic/${era}`,
+            name: `${capEra} Relic`,
+        };
+    }
+
+    const reasonTail = signal.reason.includes("·")
+        ? signal.reason.split("·").pop()?.trim() ?? ""
+        : "";
+    const titleTail = signal.title.includes("·")
+        ? signal.title.split("·").pop()?.trim() ?? ""
+        : "";
+    const candidate = reasonTail || titleTail || signal.title;
+    const resolved = resolveBellRewardThumb(candidate);
+    if (resolved) {
+        const lowerCand = resolved.name.toLowerCase();
+        const matchingGoal = goals.find(
+            (goal) =>
+                goal.isActive !== false &&
+                goal.catalogId &&
+                goal.catalogId.toLowerCase().includes(lowerCand.replace(/\s+/g, "")),
+        );
+        return {
+            catalogId: resolved.catalogId ?? matchingGoal?.catalogId,
+            name: resolved.name,
+        };
+    }
+    return { name: signal.title };
+}
 
 export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (page: PageKey) => void }) {
     const [open, setOpen] = useState(false);
@@ -381,8 +465,17 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                                                 <span className="rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-0.5 text-[10px] font-bold text-[color:var(--wf-accent-gold)]">
                                                                     {item.highlightTag}
                                                                 </span>
+                                                                {(() => {
+                                                                    const leadSource = item.vsInfestation
+                                                                        ? (item.defenderReward || item.rewardSummary)
+                                                                        : (item.attackerReward || item.defenderReward || item.rewardSummary);
+                                                                    const thumb = resolveBellRewardThumb(leadSource);
+                                                                    return thumb ? (
+                                                                        <CatalogThumb catalogId={thumb.catalogId} name={thumb.name} size="xs" />
+                                                                    ) : null;
+                                                                })()}
                                                                 <span
-                                                                    className={`text-xs font-semibold ${
+                                                                    className={`min-w-0 text-xs font-semibold ${
                                                                         item.isDone
                                                                             ? "text-[color:var(--wf-text-disabled)] line-through"
                                                                             : "text-[color:var(--wf-text-strong)]"
@@ -411,29 +504,45 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                                             </div>
                                                             {item.kind === "invasion" && (
                                                                 <div className="flex flex-wrap gap-1.5 pt-0.5 text-[11px]">
-                                                                    {item.vsInfestation ? (
-                                                                        <span className="rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[color:var(--wf-text)]">
-                                                                            Run 3 missions against Infested →{" "}
-                                                                            <strong className="text-[color:var(--wf-text-strong)]">
-                                                                                {item.defenderReward || "Battle Pay"}
-                                                                            </strong>
-                                                                        </span>
-                                                                    ) : (
-                                                                        <>
-                                                                            <span className="rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[color:var(--wf-text)]">
-                                                                                Support {item.attacker} (3 runs) →{" "}
+                                                                    {item.vsInfestation ? (() => {
+                                                                        const defThumb = item.defenderReward ? resolveBellRewardThumb(item.defenderReward) : null;
+                                                                        return (
+                                                                            <span className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[color:var(--wf-text)]">
+                                                                                <span>Run 3 missions against Infested →</span>
+                                                                                {defThumb ? (
+                                                                                    <CatalogThumb catalogId={defThumb.catalogId} name={defThumb.name} size="xs" />
+                                                                                ) : null}
                                                                                 <strong className="text-[color:var(--wf-text-strong)]">
-                                                                                    {item.attackerReward || "No item"}
+                                                                                    {item.defenderReward || "Battle Pay"}
                                                                                 </strong>
                                                                             </span>
-                                                                            <span className="rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[color:var(--wf-text)]">
-                                                                                Support {item.defender} (3 runs) →{" "}
-                                                                                <strong className="text-[color:var(--wf-text-strong)]">
-                                                                                    {item.defenderReward || "No item"}
-                                                                                </strong>
-                                                                            </span>
-                                                                        </>
-                                                                    )}
+                                                                        );
+                                                                    })() : (() => {
+                                                                        const atkThumb = item.attackerReward ? resolveBellRewardThumb(item.attackerReward) : null;
+                                                                        const defThumb = item.defenderReward ? resolveBellRewardThumb(item.defenderReward) : null;
+                                                                        return (
+                                                                            <>
+                                                                                <span className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[color:var(--wf-text)]">
+                                                                                    <span>Support {item.attacker} (3 runs) →</span>
+                                                                                    {atkThumb ? (
+                                                                                        <CatalogThumb catalogId={atkThumb.catalogId} name={atkThumb.name} size="xs" />
+                                                                                    ) : null}
+                                                                                    <strong className="text-[color:var(--wf-text-strong)]">
+                                                                                        {item.attackerReward || "No item"}
+                                                                                    </strong>
+                                                                                </span>
+                                                                                <span className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[color:var(--wf-text)]">
+                                                                                    <span>Support {item.defender} (3 runs) →</span>
+                                                                                    {defThumb ? (
+                                                                                        <CatalogThumb catalogId={defThumb.catalogId} name={defThumb.name} size="xs" />
+                                                                                    ) : null}
+                                                                                    <strong className="text-[color:var(--wf-text-strong)]">
+                                                                                        {item.defenderReward || "No item"}
+                                                                                    </strong>
+                                                                                </span>
+                                                                            </>
+                                                                        );
+                                                                    })()}
                                                                 </div>
                                                             )}
                                                         </div>
@@ -483,7 +592,9 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                             Goal-matched live signals
                                         </div>
                                         <div className="divide-y divide-[color:var(--wf-border-subtle)]">
-                                            {summary.goalSignals.map((signal) => (
+                                            {summary.goalSignals.map((signal) => {
+                                                const signalThumb = resolveGoalSignalThumb(signal, goals);
+                                                return (
                                                 <button
                                                     key={signal.id}
                                                     type="button"
@@ -491,13 +602,18 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                                         setOpen(false);
                                                         onNavigatePage(signal.targetPage);
                                                     }}
-                                                    className="flex min-h-[44px] w-full items-center justify-between gap-2 py-2 text-left text-xs transition-colors hover:text-[color:var(--wf-text-strong)]"
+                                                    className="flex min-h-[44px] w-full items-center justify-between gap-2.5 py-2 text-left text-xs transition-colors hover:text-[color:var(--wf-text-strong)]"
                                                 >
+                                                    <CatalogThumb
+                                                        catalogId={signalThumb.catalogId}
+                                                        name={signalThumb.name}
+                                                        size="xs"
+                                                    />
                                                     <span className="min-w-0 flex-1">
-                                                        <span className="block font-semibold text-[color:var(--wf-text-strong)]">
+                                                        <span className="block truncate font-semibold text-[color:var(--wf-text-strong)]">
                                                             {signal.title}
                                                         </span>
-                                                        <span className="block text-[11px] text-[color:var(--wf-text-muted)]">
+                                                        <span className="block truncate text-[11px] text-[color:var(--wf-text-muted)]">
                                                             {signal.reason} · {signal.subtitle}
                                                         </span>
                                                     </span>
@@ -512,7 +628,8 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                                         <path d="M7 17 17 7M8 7h9v9" />
                                                     </svg>
                                                 </button>
-                                            ))}
+                                                );
+                                            })}
                                         </div>
                                     </section>
                                 )}
@@ -616,11 +733,17 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                                                     ? item.missionType || item.label
                                                                     : item.label}
                                                             </span>
-                                                            {item.reward && (
-                                                                <span className="rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-0.5 text-[10px] font-semibold text-[color:var(--wf-accent-gold)]">
-                                                                    {item.reward}
-                                                                </span>
-                                                            )}
+                                                            {item.reward && (() => {
+                                                                const thumb = resolveBellRewardThumb(item.reward);
+                                                                return (
+                                                                    <span className="inline-flex max-w-full items-center gap-1 rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] py-0.5 pl-0.5 pr-2 text-[10px] font-semibold text-[color:var(--wf-accent-gold)]">
+                                                                        {thumb ? (
+                                                                            <CatalogThumb catalogId={thumb.catalogId} name={thumb.name} size="xs" />
+                                                                        ) : null}
+                                                                        <span className="truncate">{item.reward}</span>
+                                                                    </span>
+                                                                );
+                                                            })()}
                                                         </div>
 
                                                         <div className="text-[11px] text-[color:var(--wf-text-muted)]">
@@ -740,29 +863,45 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                             </div>
 
                                             <div className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
-                                                {inv.vsInfestation ? (
-                                                    <span className="rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-1 text-[color:var(--wf-text)]">
-                                                        Run 3 missions against Infested →{" "}
-                                                        <strong className="text-[color:var(--wf-text-strong)]">
-                                                            {inv.defenderReward || "Battle Pay"}
-                                                        </strong>
-                                                    </span>
-                                                ) : (
-                                                    <>
-                                                        <span className="rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-1 text-[color:var(--wf-text)]">
-                                                            Support {inv.attacker} (3 runs) →{" "}
+                                                {inv.vsInfestation ? (() => {
+                                                    const defThumb = inv.defenderReward ? resolveBellRewardThumb(inv.defenderReward) : null;
+                                                    return (
+                                                        <span className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-1 text-[color:var(--wf-text)]">
+                                                            <span>Run 3 missions against Infested →</span>
+                                                            {defThumb ? (
+                                                                <CatalogThumb catalogId={defThumb.catalogId} name={defThumb.name} size="xs" />
+                                                            ) : null}
                                                             <strong className="text-[color:var(--wf-text-strong)]">
-                                                                {inv.attackerReward || "No item reward"}
+                                                                {inv.defenderReward || "Battle Pay"}
                                                             </strong>
                                                         </span>
-                                                        <span className="rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-1 text-[color:var(--wf-text)]">
-                                                            Support {inv.defender} (3 runs) →{" "}
-                                                            <strong className="text-[color:var(--wf-text-strong)]">
-                                                                {inv.defenderReward || "No item reward"}
-                                                            </strong>
-                                                        </span>
-                                                    </>
-                                                )}
+                                                    );
+                                                })() : (() => {
+                                                    const atkThumb = inv.attackerReward ? resolveBellRewardThumb(inv.attackerReward) : null;
+                                                    const defThumb = inv.defenderReward ? resolveBellRewardThumb(inv.defenderReward) : null;
+                                                    return (
+                                                        <>
+                                                            <span className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-1 text-[color:var(--wf-text)]">
+                                                                <span>Support {inv.attacker} (3 runs) →</span>
+                                                                {atkThumb ? (
+                                                                    <CatalogThumb catalogId={atkThumb.catalogId} name={atkThumb.name} size="xs" />
+                                                                ) : null}
+                                                                <strong className="text-[color:var(--wf-text-strong)]">
+                                                                    {inv.attackerReward || "No item reward"}
+                                                                </strong>
+                                                            </span>
+                                                            <span className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-1 text-[color:var(--wf-text)]">
+                                                                <span>Support {inv.defender} (3 runs) →</span>
+                                                                {defThumb ? (
+                                                                    <CatalogThumb catalogId={defThumb.catalogId} name={defThumb.name} size="xs" />
+                                                                ) : null}
+                                                                <strong className="text-[color:var(--wf-text-strong)]">
+                                                                    {inv.defenderReward || "No item reward"}
+                                                                </strong>
+                                                            </span>
+                                                        </>
+                                                    );
+                                                })()}
                                             </div>
 
                                         </article>

@@ -1,5 +1,6 @@
 import { useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { CatalogThumb } from "../../components/media/CatalogThumb";
 import type { CatalogId } from "../../domain/catalog/loadFullCatalog";
 import type { RelicEntry, RelicRarity, RelicReward } from "../../domain/catalog/relicCatalog";
 import { getSearchDetailRefForCatalogId } from "../../domain/search/catalogDetailRef";
@@ -56,6 +57,8 @@ export function RelicRewardName({ relic, className }: { relic: RelicEntry; class
     const [dismissed, setDismissed] = useState(false);
     const [position, setPosition] = useState<{ left: number; top: number } | null>(null);
     const open = (hovered || focused) && !dismissed;
+    const [tier, code] = relic.key.trim().toLowerCase().split(/\s+/);
+    const relicId = tier && code ? `data:relic/${tier}/${code}` : relic.key;
 
     useLayoutEffect(() => {
         if (!open) return;
@@ -103,11 +106,16 @@ export function RelicRewardName({ relic, className }: { relic: RelicEntry; class
                     ref={tooltipRef}
                     id={id}
                     role="tooltip"
-                    className="pointer-events-none fixed z-[1000] w-72 max-w-[calc(100vw-16px)] rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] p-3 text-xs text-[color:var(--wf-text)] shadow-[var(--wf-shadow-overlay)]"
+                    className="pointer-events-none fixed z-[1000] w-80 max-w-[calc(100vw-16px)] rounded-xl border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-dialog)] p-3 text-xs text-[color:var(--wf-text)] shadow-[var(--wf-shadow-overlay)]"
                     style={{ left: position?.left ?? 0, top: position?.top ?? 0, visibility: position ? "visible" : "hidden" }}
                 >
-                    <div className="font-semibold text-[color:var(--wf-text-strong)]">{relic.displayName}</div>
-                    <div className="mt-0.5 text-[10px] text-[color:var(--wf-text-muted)]">Intact drop chances</div>
+                    <div className="flex items-center gap-2">
+                        <CatalogThumb catalogId={relicId} name={relic.displayName} size="xs" />
+                        <div className="min-w-0">
+                            <div className="truncate font-semibold text-[color:var(--wf-text-strong)]">{relic.displayName}</div>
+                            <div className="text-[10px] text-[color:var(--wf-text-muted)]">Intact drop chances</div>
+                        </div>
+                    </div>
                     <div className="mt-2 space-y-2">
                         {RARITIES.map((rarity) => {
                             const rewards = relic.rewards.filter((reward) => reward.rarity === rarity);
@@ -115,12 +123,17 @@ export function RelicRewardName({ relic, className }: { relic: RelicEntry; class
                             return (
                                 <div key={rarity}>
                                     <div className={`font-semibold ${RARITY_COLORS[rarity]}`}>{rarity}</div>
-                                    {rewards.map((reward, index) => (
-                                        <div key={`${reward.itemName}-${index}`} className="flex justify-between gap-2 pl-2">
-                                            <span>{reward.itemName}</span>
-                                            <span className="shrink-0 font-mono text-[color:var(--wf-text-muted)]">{reward.chance.toFixed(2)}%</span>
-                                        </div>
-                                    ))}
+                                    <div className="mt-1 space-y-1">
+                                        {rewards.map((reward, index) => (
+                                            <div key={`${reward.itemName}-${index}`} className="flex items-center justify-between gap-2 pl-1">
+                                                <span className="flex min-w-0 items-center gap-1.5">
+                                                    <CatalogThumb catalogId={reward.catalogId} name={reward.itemName} batchCount={reward.quantity} size="xs" />
+                                                    <span className="min-w-0 truncate">{reward.itemName}</span>
+                                                </span>
+                                                <span className="shrink-0 font-mono tabular-nums text-[color:var(--wf-text-muted)]">{reward.chance.toFixed(2)}%</span>
+                                            </div>
+                                        ))}
+                                    </div>
                                 </div>
                             );
                         })}

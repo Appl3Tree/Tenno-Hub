@@ -6,6 +6,7 @@ import { expectedDucatsPerRelic } from "../../domain/logic/relicEfficiency";
 import { useWorldStateData } from "../../lib/useWorldStateData";
 import { isWorldStateEntryActive } from "../../lib/worldStateCache";
 import missionRewardsRaw from "../../../external/warframe-drop-data/raw/missionRewards.json";
+import { CatalogThumb } from "../../components/media/CatalogThumb";
 import { InfoHint } from "../../ui/components/InfoHint";
 import {
     WorkspaceAction,
@@ -200,8 +201,11 @@ function NodeCard({
                             <div className="space-y-1">
                                 {rot.relics.map(({ relic, chance }) => {
                                     const avail = availabilityByKey.get(relic.key) ?? "vaulted";
+                                    const [relicTier, relicCode] = relic.key.trim().toLowerCase().split(/\s+/);
+                                    const relicId = relicTier && relicCode ? `data:relic/${relicTier}/${relicCode}` : relic.key;
                                     return (
                                         <div key={relic.key} className="flex min-w-0 items-center gap-2 text-xs">
+                                            <CatalogThumb catalogId={relicId} name={relic.displayName} size="xs" />
                                             <span className={`shrink-0 rounded-md border px-1.5 py-0.5 text-[11px] font-bold uppercase ${tierClass(relic.tier)}`}>
                                                 {relic.tier}
                                             </span>
@@ -455,6 +459,8 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }
                                     {relics.map((relic) => {
                                         const avail = availabilityByKey.get(relic.key) ?? "vaulted";
                                         const checked = selectedKeys.has(relic.key);
+                                        const [relicTier, relicCode] = relic.key.trim().toLowerCase().split(/\s+/);
+                                        const relicId = relicTier && relicCode ? `data:relic/${relicTier}/${relicCode}` : relic.key;
                                         return (
                                             <label
                                                 key={relic.key}
@@ -475,6 +481,7 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }
                                                     })}
                                                     className="h-4 w-4 shrink-0 rounded border-[color:var(--wf-border-input)] bg-[color:var(--wf-surface-input)] accent-[color:var(--wf-accent-primary)] focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                                                 />
+                                                <CatalogThumb catalogId={relicId} name={relic.displayName} size="xs" />
                                                 <RelicRewardName relic={relic} className="min-w-0 flex-1 truncate cursor-help" />
                                                 <span className="shrink-0 font-mono text-[11px] tabular-nums text-[color:var(--wf-accent-gold)]" title="Expected Ducats per intact relic">
                                                     ~{expectedDucatsPerRelic(relic.rewards.map((reward) => ({ rarity: reward.rarity, itemName: reward.itemName }))).toFixed(0)}D

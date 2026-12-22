@@ -167,5 +167,25 @@
       "FEAT-CODEX-UNIFIED",
       "PERF-CODEX-FILTER-SETTLE"
     ]
+  },
+  {
+    "id": "DEC-SAME-ORIGIN-MEDIA-PACK",
+    "title": "Serve Content-Hashed Same-Origin WebP Artwork (128px Thumb + 288px Detail) via SHA256-Locked GitHub Release Pack",
+    "date": "2026-12-22",
+    "status": "accepted",
+    "context": "Live third-party image probing (cdn.warframestat.us, mutable GitHub master, wiki.warframe.com) caused timeouts/ECONNRESET failures, leaked player browsing activity, and required complex Cache Storage + blob URL eviction code. Committing 12,882 raw PNGs (619 MB) directly to Git would bloat repository history.",
+    "optionsConsidered": [
+      "Continue live multi-CDN third-party image probing from the browser",
+      "Single shared 320px WebP for all entries (~255 MB extra, 3.8x heavier mobile thumbnail transfer)",
+      "Same-origin content-hashed 128px alpha-trimmed WebP thumbs + 288px detail renditions (18,998 files = 161.5 MiB) restored from an immutable SHA256-locked GitHub Release pack (catalog-media-pack-v1) during prebuild/deploy"
+    ],
+    "chosenOption": "Adopt same-origin content-hashed WebP delivery (128px thumb + 288px detail for hero families) persisted in immutable GitHub Release catalog-media-pack-v1 and locked by scripts/data/catalog-media/pack-lock.v1.json.",
+    "consequences": "Total published dist/ is ~275 MiB (27% of GitHub Pages' 1 GiB limit, >745 MiB headroom), zero third-party image requests occur during normal browsing, Git repo history stays lean, and historical releases roll back code + data + exact images atomically.",
+    "requiresUserApproval": false,
+    "relatedIds": [
+      "FEAT-CATALOG-MEDIA-SAME-ORIGIN",
+      "FEAT-CATALOG-MEDIA-UI-ROLLOUT",
+      "GATE-CATALOG-MEDIA-INTEGRITY"
+    ]
   }
 ]

@@ -16,6 +16,7 @@ import ALL_RAW from "../../data/_generated/weapons-lean.auto.json";
 import { makeRivenId, POLARITIES, polImg } from "./rivenModalHelpers";
 import { InfoHint } from "../../ui/components/InfoHint";
 import { useAccessibleDialog } from "../../ui/hooks/useAccessibleDialog";
+import { CatalogThumb } from "../../components/media/CatalogThumb";
 
 function getSupplementalRivenWeapons() {
   const out = new Map<string, ReturnType<typeof getWeaponCatalog>[number]>();
@@ -369,7 +370,10 @@ function CustomRivenModalInner({
                               : "text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)]",
                           ].join(" ")}
                         >
-                          <span className="truncate">{weapon.name}</span>
+                          <span className="flex min-w-0 items-center gap-2">
+                            <CatalogThumb catalogId={weapon.uniqueName} name={weapon.name} entityKind="item" size="xs" />
+                            <span className="truncate">{weapon.name}</span>
+                          </span>
                           <span className="shrink-0 text-[11px] text-[color:var(--wf-text-dim)]">Riven</span>
                         </button>
                       ))
@@ -380,8 +384,9 @@ function CustomRivenModalInner({
                 )}
               </div>
               {selectedWeapon && (
-                <div className="mt-1 flex items-center gap-2 text-[11px] text-[color:var(--wf-text-dim)]">
-                  Applies to all variants of {selectedWeapon.name}.
+                <div className="mt-1.5 flex items-center gap-2 text-[11px] text-[color:var(--wf-text-dim)]">
+                  <CatalogThumb catalogId={selectedWeapon.uniqueName} name={selectedWeapon.name} entityKind="item" size="sm" />
+                  <span>Applies to all variants of {selectedWeapon.name}.</span>
                   <InfoHint label="Riven disposition details">Current Riven stat rolls use the weapon's current disposition. Older saved Rivens are normalized from their saved value.</InfoHint>
                 </div>
               )}
@@ -611,8 +616,20 @@ function CustomRivenModalInner({
             </div>
             <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3">
               <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-dim)]">Preview</div>
-              <div className="mt-2 text-sm font-semibold text-[color:var(--wf-text-strong)]">{effectiveName.trim() || "Unnamed Riven"}</div>
-              <div className="mt-1 text-[11px] text-[color:var(--wf-text-dim)]">{selectedWeapon?.name ?? "Select a weapon"}</div>
+              <div className="mt-2 flex items-center gap-2.5">
+                {selectedWeapon ? (
+                  <CatalogThumb
+                    name={effectiveName.trim() || selectedWeapon.name}
+                    customWeaponId={selectedWeapon.uniqueName}
+                    customWeaponName={selectedWeapon.name}
+                    size="sm"
+                  />
+                ) : null}
+                <div className="min-w-0">
+                  <div className="truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">{effectiveName.trim() || "Unnamed Riven"}</div>
+                  <div className="mt-0.5 truncate text-[11px] text-[color:var(--wf-text-dim)]">{selectedWeapon?.name ?? "Select a weapon"}</div>
+                </div>
+              </div>
               {generatedName && generatedName !== effectiveName.trim() && (
                 <div className="mt-1 text-[11px] text-[color:var(--wf-text-dim)]">Suggested: {generatedName}</div>
               )}

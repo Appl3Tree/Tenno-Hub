@@ -2,6 +2,7 @@
 // Extracted from Goals.tsx (Phase 5 decomposition).
 
 import { useEffect, useRef, useState } from "react";
+import { CatalogThumb } from "../../components/media/CatalogThumb";
 import { InfoHint } from "../../ui/components/InfoHint";
 import type { RequirementPlanNode } from "../../domain/logic/sharedRequirementEngine";
 import { ZoomableTreeViewport } from "./GoalsTreeView";
@@ -16,7 +17,10 @@ export function PlannedTreeNode({ node, depth = 0 }: { node: RequirementPlanNode
                     aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? "▾" : "▸"}</button>
                     : <div className="h-7 w-7" />}
                 <div className="wf-tree-node-main">
-                    <div className="wf-tree-node-title">{node.name}</div>
+                    <div className="wf-tree-node-title flex items-center gap-2">
+                        <CatalogThumb catalogId={node.itemId} name={node.name} size={depth === 0 ? "sm" : "xs"} />
+                        <span className="min-w-0 break-words">{node.name}</span>
+                    </div>
                     <div className="wf-tree-node-subtitle">
                         {node.status === "complete" || node.status === "craftable-now"
                             ? "Ready"
@@ -121,9 +125,12 @@ export function TreeModal(props: {
         <div className="wf-tree-overlay" onMouseDown={onClose}>
             <div ref={dialogRef} className="wf-tree-modal" role="dialog" aria-modal="true" aria-labelledby="goal-tree-title" aria-describedby="goal-tree-subtitle" tabIndex={-1} onMouseDown={(e) => e.stopPropagation()}>
                 <div className="wf-tree-modal-header">
-                    <div className="wf-tree-modal-title">
-                        <h2 id="goal-tree-title" className="t1">{title}</h2>
-                        <p id="goal-tree-subtitle" className="t2">{subtitle}</p>
+                    <div className="flex min-w-0 items-center gap-2.5">
+                        <CatalogThumb catalogId={root.itemId} name={title} size="sm" />
+                        <div className="wf-tree-modal-title">
+                            <h2 id="goal-tree-title" className="t1">{title}</h2>
+                            <p id="goal-tree-subtitle" className="t2">{subtitle}</p>
+                        </div>
                     </div>
 
                     <div className="wf-tree-modal-actions">

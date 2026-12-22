@@ -34,6 +34,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Cache verified catalog media pack
+        uses: actions/cache@v4
+        with:
+          path: .cache/catalog-media-packs
+          key: catalog-media-pack-${{ hashFiles('scripts/data/catalog-media/pack-lock.v1.json') }}
+
       - name: Record current main snapshot
         shell: bash
         run: |
@@ -50,11 +56,14 @@ jobs:
           echo "Starting from last known-good main $base_sha."
 
       - name: Refresh upstream and generated data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           npm run refresh:data
           npm run generate:catalog-search
           npm run generate:codex-releases
           npm run audit:codex-releases
+          node scripts/refreshCatalogMediaIncremental.mjs
 
       - name: Verify approved AlecaFrame input was preserved
         run: |
@@ -79,9 +88,13 @@ jobs:
             if [ -z "${!name}" ]; then echo "Missing required Firebase repository secret: $name"; exit 1; fi
           done
           npm run build
+          npm run validate:catalog-media
+          npm run verify:dist-budget
+          npm run verify:prod-no-dev-leak
         env:
           # TypeScript's default heap limit is too small for the current project graph.
           NODE_OPTIONS: --max-old-space-size=6144
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
           VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
           VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
@@ -91,6 +104,8 @@ jobs:
 
       - name: Commit validated snapshot and preserve backup tag
         shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           git add -- \
@@ -102,12 +117,18 @@ jobs:
             scripts/data/official-drop-rows.current.v1.json.gz \
             scripts/data/wiki-circuit-rewards.v1.json \
             scripts/data/acquisition-overhaul \
+            scripts/data/catalog-media \
+            docs/product/evidence/catalog-entry-inventory.baseline.json \
             public/data \
             src/data/_generated
 
           if git diff --cached --quiet; then
             echo "No upstream or generated data changed."
             exit 0
+          fi
+
+          if ! git diff --cached --quiet -- scripts/data/catalog-media/pack-lock.v1.json; then
+            node scripts/manageCatalogMediaPack.mjs publish
           fi
 
           git -c core.whitespace=cr-at-eol diff --cached --check

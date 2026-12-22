@@ -81,7 +81,6 @@ const SHELL_PREVIEW_ITEMS: ReadonlyArray<Omit<DashboardFeaturedItem, "isGoalPinn
         masteryReq: 0,
         statusLabel: "Preview",
         detailText: "Sample preview · 6,000 MR XP",
-        imageUrl: null,
         isPreview: true,
     },
     {
@@ -92,7 +91,6 @@ const SHELL_PREVIEW_ITEMS: ReadonlyArray<Omit<DashboardFeaturedItem, "isGoalPinn
         masteryReq: 0,
         statusLabel: "Preview",
         detailText: "Sample preview · New War reward",
-        imageUrl: null,
         isPreview: true,
     },
     {
@@ -103,7 +101,6 @@ const SHELL_PREVIEW_ITEMS: ReadonlyArray<Omit<DashboardFeaturedItem, "isGoalPinn
         masteryReq: 14,
         statusLabel: "Preview",
         detailText: "Sample preview · Zariman Incarnon",
-        imageUrl: null,
         isPreview: true,
     },
     {
@@ -114,7 +111,6 @@ const SHELL_PREVIEW_ITEMS: ReadonlyArray<Omit<DashboardFeaturedItem, "isGoalPinn
         masteryReq: 10,
         statusLabel: "Preview",
         detailText: "Sample preview · Prime Resurgence",
-        imageUrl: null,
         isPreview: true,
     },
 ];

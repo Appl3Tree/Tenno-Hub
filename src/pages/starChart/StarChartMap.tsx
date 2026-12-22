@@ -19,7 +19,6 @@ import { deriveStarChartNodeLockState } from "../../domain/catalog/starChart/sta
 import { getExportRegionJunctionMeta, PLANET_ENTRY_NODE_IDS } from "../../domain/catalog/starChart/exportRegions";
 import { deriveCompletedMap } from "../../domain/logic/syndicatePrereqs";
 import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
-import { resolveCatalogMedia, useCatalogMediaReady } from "../../domain/catalog/useCatalogItemMedia";
 import { CatalogThumb } from "../../components/media/CatalogThumb";
 import { useTrackerStore } from "../../store/store";
 import { getDropSourcesForStarChartNode } from "../../domain/catalog/starChart/nodeDropSourceMap";
@@ -462,8 +461,6 @@ export default function StarChartMap(props: {
         () => dropMetaLookupProp ?? buildDropMetaLookup(),
         [dropMetaLookupProp],
     );
-
-    useCatalogMediaReady(showDropsPanel);
 
     // 6.5: Build prereq label index for junction inspector
     const prereqLabelIndex = useMemo(() => {
@@ -1962,7 +1959,10 @@ export default function StarChartMap(props: {
     }, [tabsForPanel, rotationItemsByTab, mergedItemsByTabKind]);
 
     return (
-        <div className={["relative w-full", isInModal ? "h-full" : "h-[calc(100dvh-215px)] min-h-[540px]"].join(" ")}>
+        <div
+            data-starchart-canvas-root=""
+            className={["relative w-full", isInModal ? "h-full" : "h-[calc(100dvh-215px)] min-h-[540px]"].join(" ")}
+        >
             {showDropsPanel && (
                 <div className="fixed inset-x-0 bottom-0 z-40 flex max-h-[calc(100dvh-4rem)] flex-col pointer-events-none lg:absolute lg:top-4 lg:bottom-4 lg:left-auto lg:right-4 lg:w-[520px] lg:max-w-[42vw] lg:max-h-none">
                     <div className="pointer-events-auto flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-t-3xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-inspector)] shadow-[var(--wf-shadow-overlay)] backdrop-blur-sm lg:h-full lg:rounded-2xl">
@@ -2146,10 +2146,14 @@ export default function StarChartMap(props: {
                                         {junctionMeta && (junctionMeta.credits > 0 || junctionMeta.masteryExp > 0 || junctionMeta.rewardItems.length > 0) && (
                                             <div>
                                                 <div className="text-[11px] uppercase tracking-wide text-[color:var(--wf-text-muted)] mb-1">Completion Rewards</div>
-                                                <ul className="space-y-1">
+                                                <ul className="space-y-1.5">
                                                     {junctionMeta.credits > 0 && (
-                                                        <li className="text-xs text-[color:var(--wf-text)] flex items-center gap-1.5">
-                                                            <span className="text-amber-300">•</span>
+                                                        <li className="text-xs text-[color:var(--wf-text)] flex items-center gap-2">
+                                                            <CatalogThumb
+                                                                catalogId="currency:credits"
+                                                                name="Credits"
+                                                                size="xs"
+                                                            />
                                                             <span>{junctionMeta.credits.toLocaleString()} Credits</span>
                                                         </li>
                                                     )}
@@ -2159,12 +2163,20 @@ export default function StarChartMap(props: {
                                                             <span>{junctionMeta.masteryExp.toLocaleString()} Mastery XP</span>
                                                         </li>
                                                     )}
-                                                    {junctionMeta.rewardItems.map((reward) => (
-                                                        <li key={reward} className="text-xs text-[color:var(--wf-text)] flex items-center gap-1.5">
-                                                            <span className="text-emerald-300">•</span>
-                                                            <span>{reward}</span>
-                                                        </li>
-                                                    ))}
+                                                    {junctionMeta.rewardItems.map((reward) => {
+                                                        const isQuestReward = /^Quest:\s*/i.test(reward);
+                                                        const rewardName = reward.replace(/^Quest:\s*/i, "");
+                                                        return (
+                                                            <li key={reward} className="text-xs text-[color:var(--wf-text)] flex items-center gap-2">
+                                                                <CatalogThumb
+                                                                    entityKind={isQuestReward ? "quest" : undefined}
+                                                                    name={rewardName}
+                                                                    size="xs"
+                                                                />
+                                                                <span>{reward}</span>
+                                                            </li>
+                                                        );
+                                                    })}
                                                 </ul>
                                             </div>
                                         )}
@@ -2455,13 +2467,11 @@ export default function StarChartMap(props: {
                                                         <ul className="space-y-1 text-sm text-[color:var(--wf-text-strong)]">
                                                             {filteredRotationItems.map((it) => {
                                                                 const owned = it.catalogId ? Number(inventoryCounts[it.catalogId] ?? 0) > 0 : false;
-                                                                const media = resolveCatalogMedia(it.catalogId, it.baseName);
                                                                 return (
                                                                     <li key={it.key} className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-[color:var(--wf-border-subtle)] py-1 last:border-0">
                                                                         <CatalogThumb
-                                                                            name={it.displayName}
-                                                                            imageName={media.imageName}
-                                                                            wikiaThumbnail={media.wikiaThumbnail}
+                                                                            catalogId={it.catalogId}
+                                                                            name={it.baseName || it.displayName}
                                                                             size="xs"
                                                                         />
                                                                         <span className={owned ? "text-[color:var(--wf-text-muted)] line-through" : "font-semibold"}>
@@ -2503,13 +2513,11 @@ export default function StarChartMap(props: {
                                                             const owned = Number(inventoryCounts[it.catalogId] ?? 0) > 0;
                                                             const dropMeta = resolveDropMeta(it, activeTab?.dropSources ?? [], dropMetaLookup);
                                                             const isRegionResource = String(it.catalogId).startsWith("region_resource:");
-                                                            const media = resolveCatalogMedia(isRegionResource ? null : it.catalogId, it.name);
                                                             return (
                                                                 <li key={it.catalogId} className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-[color:var(--wf-border-subtle)] py-1 last:border-0">
                                                                     <CatalogThumb
+                                                                        catalogId={isRegionResource ? undefined : it.catalogId}
                                                                         name={it.name}
-                                                                        imageName={media.imageName}
-                                                                        wikiaThumbnail={media.wikiaThumbnail}
                                                                         size="xs"
                                                                     />
                                                                     <span className={owned ? "text-[color:var(--wf-text-muted)] line-through" : "font-semibold"}>

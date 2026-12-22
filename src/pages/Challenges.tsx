@@ -2,6 +2,7 @@
 import { useMemo, useState } from "react";
 import { InfoHint } from "../ui/components/InfoHint";
 import CHALLENGES_RAW from "../data/_generated/challenges-lean.auto.json";
+import { CatalogThumb } from "../components/media/CatalogThumb";
 import { useTrackerStore } from "../store/store";
 import { isChallengeProgressComplete as isChallengeComplete } from "../domain/account/challengeIdentity";
 import {
@@ -81,22 +82,6 @@ function loc(value: string | undefined): string {
         .replace(/\|COUNT\|/g, "#")
         .replace(/\r?\n/g, " ")
         .trim();
-}
-
-const _imgModules = import.meta.glob<string>(
-    "../assets/challenges/*.png",
-    { eager: true, import: "default" }
-);
-const CHALLENGE_IMAGES: Record<string, string> = {};
-for (const [path, url] of Object.entries(_imgModules)) {
-    const filename = path.split("/").pop()!;
-    CHALLENGE_IMAGES[filename] = url;
-}
-
-function getChallengeImage(entry: ChallengeEntry): string | null {
-    if (!entry.icon) return null;
-    const basename = entry.icon.split("/").pop() ?? "";
-    return CHALLENGE_IMAGES[basename] ?? null;
 }
 
 // Filter: skip hidden, skip entries whose name resolves to empty or raw Lotus path
@@ -323,7 +308,6 @@ export default function Challenges() {
                         const progress = challengeProgress[c.uniqueName];
                         const done = isChallengeComplete(c, challengeProgress, challengeCompleted);
                         const hasRequired = c.requiredCount !== undefined && c.requiredCount > 0;
-                        const imgUrl = getChallengeImage(c);
                         const cat = CHALLENGE_CATEGORY_BY_ID.get(c.uniqueName) ?? "General";
                         const pct = hasRequired && progress !== undefined
                             ? Math.min(100, Math.max(0, Math.round((progress / c.requiredCount!) * 100)))
@@ -340,27 +324,13 @@ export default function Challenges() {
                                 ].join(" ")}
                             >
                                 <div className="flex items-start gap-3">
-                                    <div
-                                        className={[
-                                            "flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]",
-                                            done ? "" : "opacity-75 grayscale",
-                                        ].join(" ")}
-                                    >
-                                        {imgUrl ? (
-                                            <img
-                                                src={imgUrl}
-                                                alt={name}
-                                                loading="lazy"
-                                                decoding="async"
-                                                className="h-11 w-11 object-contain"
-                                            />
-                                        ) : (
-                                            <svg className="h-7 w-7 text-[color:var(--wf-text-dim)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                                                <circle cx="12" cy="12" r="10" />
-                                                <polyline points="12 6 12 12 16 14" />
-                                            </svg>
-                                        )}
-                                    </div>
+                                    <CatalogThumb
+                                        catalogId={`challenge:${c.uniqueName}`}
+                                        entityKind="challenge"
+                                        name={name}
+                                        size="md"
+                                        className={done ? "" : "opacity-75 grayscale"}
+                                    />
 
                                     <div className="min-w-0 flex-1">
                                         <div className="flex items-start justify-between gap-2">

@@ -1856,7 +1856,9 @@ async function run() {
         );
 
         const fornaxMetrics = await qaPage.evaluate(() => {
-          const mapRoot = document.querySelector("main svg")?.parentElement?.parentElement;
+          const mapRoot =
+            document.querySelector("[data-starchart-canvas-root]") ??
+            document.querySelector("main svg")?.parentElement?.parentElement;
           const mapBox = mapRoot?.getBoundingClientRect() ?? null;
 
           const labels = Array.from(

@@ -10,9 +10,10 @@ import { useFarmingPlannerPreferences } from "../../lib/farmingPlannerPreference
 import { useTrackerStore } from "../../store/store";
 import { WorkspaceCommandBar, WorkspaceEmptyState, WorkspacePillButton } from "../workspace/WorkspaceChrome";
 import type { ModalTab } from "./SyndicateDetailsModal";
+import { CatalogThumb } from "../media/CatalogThumb";
 
 const SyndicateDetailsModal = lazy(() => import("./SyndicateDetailsModal"));
-import { CANONICAL_SYNDICATES, syndicateIconUrl, type CanonicalSyndicate } from "./syndicateData";
+import { CANONICAL_SYNDICATES, type CanonicalSyndicate } from "./syndicateData";
 import {
     clamp,
     computeDailyStandingCap,
@@ -139,7 +140,6 @@ function SyndicateCard(props: {
     const range = standingRangeForSyndicate(canon, rank);
     const percent = progressPercent(canon, rank, standingValue);
     const pledged = Boolean(state?.pledged);
-    const icon = syndicateIconUrl(canon.iconFile);
 
     const standingForEstimate = standingKnown && typeof state?.standing === "number" ? state.standing : undefined;
     const standingToMax =
@@ -169,16 +169,13 @@ function SyndicateCard(props: {
                         onClick={() => onOpenTab("offerings")}
                         className="group flex min-h-11 min-w-0 flex-1 items-start gap-3 rounded-xl text-left focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                     >
-                        {icon ? (
-                            <img src={icon} alt="" className="h-11 w-11 shrink-0 object-contain" />
-                        ) : (
-                            <span
-                                aria-hidden="true"
-                                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-xs font-bold text-[color:var(--wf-text-muted)]"
-                            >
-                                {canon.name.slice(0, 2).toUpperCase()}
-                            </span>
-                        )}
+                        <CatalogThumb
+                            catalogId={`syndicate:${canon.id}`}
+                            entityKind="syndicate"
+                            name={canon.name}
+                            spoilerRevealed
+                            size="lg"
+                        />
                         <span className="min-w-0 flex-1">
                             <span className="block truncate font-semibold text-[color:var(--wf-text-strong)] group-hover:text-[color:var(--wf-accent-text)]">
                                 {canon.name}

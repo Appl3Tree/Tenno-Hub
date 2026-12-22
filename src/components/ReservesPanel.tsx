@@ -7,6 +7,7 @@ import {
     computeDerivedReservesFromSyndicates,
 } from "../domain/logic/derivedReserves";
 import { WorkspacePanel } from "./workspace/WorkspaceChrome";
+import { CatalogThumb } from "./media/CatalogThumb";
 import type { SyndicateState } from "../domain/types";
 
 function labelForKey(key: string): string {
@@ -127,13 +128,24 @@ export default function ReservesPanel() {
                                 (inventory.counts?.[r.key] ?? 0);
                             const ok = have >= r.minKeep;
 
+                            const reserveName = labelForKey(r.key);
+                            const reserveCatalogId =
+                                r.key === "credits"
+                                    ? "currency:credits"
+                                    : r.key === "platinum"
+                                        ? "currency:platinum"
+                                        : r.key;
+
                             return (
                                 <div key={r.key} className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3">
                                     <div className="flex items-start justify-between gap-3">
-                                        <div className="min-w-0">
-                                            <div className="font-semibold break-words">{labelForKey(r.key)}</div>
-                                            <div className="text-xs text-[color:var(--wf-text-muted)] break-words mt-1">
-                                                Key: <span className="font-mono">{r.key}</span>
+                                        <div className="flex min-w-0 items-start gap-2.5">
+                                            <CatalogThumb catalogId={reserveCatalogId} name={reserveName} size="xs" className="mt-1" />
+                                            <div className="min-w-0">
+                                                <div className="font-semibold break-words">{reserveName}</div>
+                                                <div className="text-xs text-[color:var(--wf-text-muted)] break-words mt-1">
+                                                    Key: <span className="font-mono">{r.key}</span>
+                                                </div>
                                             </div>
                                         </div>
                                         <div className="text-right">
