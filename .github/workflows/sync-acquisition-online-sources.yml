@@ -1,0 +1,53 @@
+name: Sync Online Acquisition Research Corpus
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feat/verify-all-acquisitions
+    paths:
+      - .github/workflows/sync-acquisition-online-sources.yml
+      - scripts/harvestOnlineAcquisitionSources.mjs
+      - scripts/lib/onlineAcquisitionCorpus.ts
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-acquisition-online-sources
+  cancel-in-progress: false
+
+jobs:
+  harvest-and-publish-corpus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24.24.0"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Harvest online three-source corpus and publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: node scripts/harvestOnlineAcquisitionSources.mjs --source=all --publish-release
+
+      - name: Upload verified online acquisition corpus artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: online-acquisition-corpus-v1
+          path: |
+            .cache/online-acquisition-packs/online-acquisition-corpus-v1-*.tar.gz
+            .cache/online-acquisition-packs/corpus-lock.v1.json
+            .cache/online-acquisition-corpus/corpus-manifest.v1.json
+          if-no-files-found: error
+          retention-days: 30
