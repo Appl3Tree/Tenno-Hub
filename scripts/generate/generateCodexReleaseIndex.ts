@@ -712,6 +712,28 @@ export async function generateCodexReleaseArtifacts(options?: {
         if (/SyndicateMedallion/i.test(pathStr)) {
             return { cat: "resources", subcat: "Syndicate Medallion", detailKind: "item", ownMode: "stock_balance", goalEligible: true };
         }
+        if (pathStr === "/Lotus/Types/Items/MiscItems/VoidTearDrop" || pathStr === "/Lotus/Types/Items/MiscItems/Luminous") {
+            return { cat: "resources", subcat: "Resource", detailKind: "item", ownMode: "stock_balance", goalEligible: false };
+        }
+        if (pathStr.startsWith("/Lotus/Types/Items/ShipFeatureItems/") && !/Blueprint$/i.test(pathStr) && !/Blueprint$/i.test(name)) {
+            const isRetiredNavSegment = /NavigationFeatureItem$/i.test(pathStr);
+            return {
+                cat: "components",
+                subcat: "Orbiter Segment",
+                detailKind: "item",
+                ownMode: isRetiredNavSegment ? "cosmetic_untracked" : "stock_balance",
+                goalEligible: false,
+            };
+        }
+        if (pathStr === "/Lotus/Weapons/Tenno/LotusLongGun") {
+            return {
+                cat: "components",
+                subcat: "Component",
+                detailKind: "item",
+                ownMode: "cosmetic_untracked",
+                goalEligible: false,
+            };
+        }
         if (
             rawCat === "Skins" ||
             rawCat === "WeaponSkins" ||
@@ -1356,6 +1378,12 @@ export async function generateCodexReleaseArtifacts(options?: {
                     name = `${humanized} Blueprint`;
                 }
             }
+        }
+
+        if (/^[A-Z]{3,}(?:\s+[A-Z0-9-]+)+$/.test(name)) {
+            name = name
+                .toLowerCase()
+                .replace(/\b([a-z])/g, (_, ch: string) => ch.toUpperCase());
         }
 
         const catInfo = resolveCollectibleCategory(cid, pathStr, name, rawRow, rec.categories);

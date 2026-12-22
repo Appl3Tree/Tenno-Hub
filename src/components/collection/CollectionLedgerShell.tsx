@@ -7,7 +7,7 @@ function joinClasses(...parts: Array<string | false | null | undefined>) {
 }
 
 export const COLLECTION_LEDGER_SHELL_CLASS =
-  "flex min-h-0 flex-1 flex-col overflow-hidden rounded-[1.6rem] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] shadow-[var(--wf-shadow-panel)]";
+  "flex min-h-0 flex-1 flex-col overflow-clip rounded-[1.6rem] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] shadow-[var(--wf-shadow-panel)]";
 
 export const COLLECTION_SCROLL_CONTENT_CLASS =
   "rounded-[1.6rem] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] shadow-[var(--wf-shadow-panel)]";
@@ -100,7 +100,7 @@ export function CollectionScrollSurface({
       tabIndex={0}
       onKeyDown={handleScrollKeyDown}
       onScroll={onScroll}
-      className={["min-h-0 flex-1 overflow-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[color:var(--wf-accent-primary)]", className].join(" ")}
+      className={["relative min-h-0 flex-1 overflow-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[color:var(--wf-accent-primary)]", className].join(" ")}
     >
       <div ref={contentRef} className="flex min-h-full flex-col">
         {children}

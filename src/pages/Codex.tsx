@@ -38,8 +38,11 @@ import type {
 import {
     buildBulkMissingGoalPreview,
     buildCodexPlayerSignals,
+    computeRangeToggledSelection,
+    isCodexEntryGoalSelectable,
     isDurableCollectionCategory,
     loadBulkGoalRecipes,
+    pruneValidSelectedCids,
     type BulkGoalPreviewItem,
     type BulkGoalPreviewSummary,
     type CodexRecipeTreeMap,
@@ -345,8 +348,10 @@ export default function Codex() {
     const [filtersExpanded, setFiltersExpanded] = useState(false);
     const [mobileWorkspacesOpen, setMobileWorkspacesOpen] = useState(false);
     const [showOwnershipStripManual, setShowOwnershipStripManual] = useState(false);
-    const [rawSelectedCids, setRawSelectedCids] = useState<Set<string>>(() => new Set());
+    const [rawSelectedByCid, setRawSelectedByCid] = useState<ReadonlyMap<string, CodexIndexEntry>>(() => new Map());
     const [visibleMissingCids, setVisibleMissingCids] = useState<string[]>([]);
+    const [visibleSelectableCids, setVisibleSelectableCids] = useState<string[]>([]);
+    const lastSelectionAnchorCidRef = useRef<string | null>(null);
     const [retryNonce, setRetryNonce] = useState(0);
 
     const [queryEnvelope, setQueryEnvelope] = useState<{
@@ -739,61 +744,139 @@ export default function Codex() {
         [queryState.releaseFilter, registry, result?.resolvedRange],
     );
 
-    const validSelectableCidSet = useMemo<ReadonlySet<string>>(() => {
-        if (!result) return new Set();
-        const set = new Set<string>();
+    const currentViewEntryIndex = useMemo(() => {
+        const byCid = new Map<string, CodexIndexEntry>();
+        const orderedSelectableCids: string[] = [];
+        if (!result) return { byCid, orderedSelectableCids };
+
         for (const r of result.rows) {
-            if (!r.isContextOnlyParent && r.entry.goalEligible && r.ownership !== "owned" && !r.inGoals) {
-                set.add(r.entry.cid);
+            if (!r.isContextOnlyParent) {
+                byCid.set(r.entry.cid, r.entry);
+                if (r.entry.goalEligible && r.ownership !== "owned" && r.ownership !== "untracked" && !r.inGoals) {
+                    orderedSelectableCids.push(r.entry.cid);
+                }
             }
             if (r.groupChildren) {
                 for (const child of r.groupChildren) {
-                    if (child.entry.goalEligible && child.ownership !== "owned" && !child.inGoals) {
-                        set.add(child.entry.cid);
+                    byCid.set(child.entry.cid, child.entry);
+                    if (child.entry.goalEligible && child.ownership !== "owned" && child.ownership !== "untracked" && !child.inGoals) {
+                        orderedSelectableCids.push(child.entry.cid);
                     }
                 }
             }
         }
-        return set;
+        return { byCid, orderedSelectableCids };
     }, [result]);
 
     const effectiveSelectedCids = useMemo<ReadonlySet<string>>(() => {
-        if (rawSelectedCids.size === 0 || validSelectableCidSet.size === 0) return new Set();
-        const pruned = new Set<string>();
-        for (const cid of rawSelectedCids) {
-            if (validSelectableCidSet.has(cid)) {
-                pruned.add(cid);
-            }
+        if (rawSelectedByCid.size === 0) return new Set();
+        const rawSet = new Set(rawSelectedByCid.keys());
+        return pruneValidSelectedCids(rawSet, rawSelectedByCid, playerSignals);
+    }, [playerSignals, rawSelectedByCid]);
+
+    const selectedInCurrentViewCount = useMemo(() => {
+        if (effectiveSelectedCids.size === 0) return 0;
+        let count = 0;
+        for (const cid of effectiveSelectedCids) {
+            if (currentViewEntryIndex.byCid.has(cid)) count += 1;
         }
-        return pruned;
-    }, [rawSelectedCids, validSelectableCidSet]);
+        return count;
+    }, [currentViewEntryIndex.byCid, effectiveSelectedCids]);
 
     const onToggleSelectCid = useCallback(
-        (cid: string) => {
-            setRawSelectedCids(() => {
-                const next = new Set(effectiveSelectedCids);
-                if (next.has(cid)) next.delete(cid);
-                else if (validSelectableCidSet.has(cid)) next.add(cid);
-                return next;
+        (cid: string, shiftKey = false) => {
+            const anchorCid = lastSelectionAnchorCidRef.current;
+            lastSelectionAnchorCidRef.current = cid;
+            setRawSelectedByCid((prev) => {
+                const combinedLookup = new Map<string, CodexIndexEntry>(prev);
+                for (const [k, v] of currentViewEntryIndex.byCid) {
+                    if (!combinedLookup.has(k)) combinedLookup.set(k, v);
+                }
+                const currentValid = pruneValidSelectedCids(new Set(prev.keys()), combinedLookup, playerSignals);
+                const nextSet = computeRangeToggledSelection({
+                    currentSelected: currentValid,
+                    targetCid: cid,
+                    anchorCid,
+                    shiftKey,
+                    orderedSelectableCids: currentViewEntryIndex.orderedSelectableCids,
+                    isCidSelectable: (candidateCid) => {
+                        const entry = combinedLookup.get(candidateCid);
+                        return Boolean(entry && isCodexEntryGoalSelectable(entry, playerSignals));
+                    },
+                });
+
+                const nextMap = new Map<string, CodexIndexEntry>();
+                for (const selCid of nextSet) {
+                    const entry = combinedLookup.get(selCid);
+                    if (entry) nextMap.set(selCid, entry);
+                }
+                return nextMap;
             });
         },
-        [effectiveSelectedCids, validSelectableCidSet],
+        [currentViewEntryIndex, playerSignals],
     );
 
-    const selectVisibleMissing = useCallback(() => {
-        if (visibleMissingCids.length === 0) return;
-        setRawSelectedCids(() => {
-            const next = new Set(effectiveSelectedCids);
-            for (const cid of visibleMissingCids) {
-                if (validSelectableCidSet.has(cid)) next.add(cid);
+    const activeVisibleBatchCids = visibleMissingCids.length > 0 ? visibleMissingCids : visibleSelectableCids;
+    const allVisibleBatchSelected =
+        activeVisibleBatchCids.length > 0 &&
+        activeVisibleBatchCids.every((cid) => effectiveSelectedCids.has(cid));
+
+    const toggleSelectVisibleBatch = useCallback(() => {
+        if (activeVisibleBatchCids.length === 0) return;
+        setRawSelectedByCid((prev) => {
+            const combinedLookup = new Map<string, CodexIndexEntry>(prev);
+            for (const [k, v] of currentViewEntryIndex.byCid) {
+                if (!combinedLookup.has(k)) combinedLookup.set(k, v);
             }
-            return next;
+            const nextSet = new Set(pruneValidSelectedCids(new Set(prev.keys()), combinedLookup, playerSignals));
+            const everySelected = activeVisibleBatchCids.every((cid) => nextSet.has(cid));
+
+            for (const cid of activeVisibleBatchCids) {
+                if (everySelected) {
+                    nextSet.delete(cid);
+                } else {
+                    const entry = combinedLookup.get(cid);
+                    if (entry && isCodexEntryGoalSelectable(entry, playerSignals)) {
+                        nextSet.add(cid);
+                    }
+                }
+            }
+
+            const nextMap = new Map<string, CodexIndexEntry>();
+            for (const selCid of nextSet) {
+                const entry = combinedLookup.get(selCid);
+                if (entry) nextMap.set(selCid, entry);
+            }
+            return nextMap;
         });
-    }, [effectiveSelectedCids, validSelectableCidSet, visibleMissingCids]);
+    }, [activeVisibleBatchCids, currentViewEntryIndex.byCid, playerSignals]);
 
     const clearSelection = useCallback(() => {
-        setRawSelectedCids(new Set());
+        lastSelectionAnchorCidRef.current = null;
+        setRawSelectedByCid(new Map());
     }, []);
+
+    useEffect(() => {
+        if (effectiveSelectedCids.size === 0) return;
+        function handleEscapeClearSelection(event: KeyboardEvent) {
+            if (event.key !== "Escape" || event.defaultPrevented) return;
+            if (hasOpenAccessibleDialogs()) return;
+            const target = event.target;
+            if (
+                target instanceof HTMLElement &&
+                (target.tagName === "INPUT" ||
+                    target.tagName === "TEXTAREA" ||
+                    target.tagName === "SELECT" ||
+                    target.isContentEditable) &&
+                (target as HTMLInputElement).type !== "checkbox"
+            ) {
+                return;
+            }
+            clearSelection();
+        }
+        window.addEventListener("keydown", handleEscapeClearSelection);
+        return () => window.removeEventListener("keydown", handleEscapeClearSelection);
+    }, [clearSelection, effectiveSelectedCids.size]);
 
     const persistCodexSnapshot = useCallback(
         (overrideFocusedCid?: string | null) => {
@@ -921,21 +1004,36 @@ export default function Codex() {
             });
 
             try {
-                const [dataset, recipesByOutput] = await Promise.all([
-                    getLoadedCodexDataset() ?? loadCodexDataset(),
-                    loadBulkGoalRecipes(),
-                ]);
-                const candidateEntries: CodexIndexEntry[] = [];
-                for (const cid of targetCids) {
-                    const found = dataset.byCid.get(cid);
-                    if (found) candidateEntries.push(found);
+                if (scope === "selected") {
+                    const recipesByOutput = await loadBulkGoalRecipes();
+                    const candidateEntries: CodexIndexEntry[] = [];
+                    for (const cid of targetCids) {
+                        const found = rawSelectedByCid.get(cid) ?? currentViewEntryIndex.byCid.get(cid);
+                        if (found) candidateEntries.push(found);
+                    }
+                    setBulkPreviewState({
+                        open: true,
+                        loading: false,
+                        error: null,
+                        payload: { scope, candidateEntries, recipesByOutput },
+                    });
+                } else {
+                    const [dataset, recipesByOutput] = await Promise.all([
+                        getLoadedCodexDataset() ?? loadCodexDataset(),
+                        loadBulkGoalRecipes(),
+                    ]);
+                    const candidateEntries: CodexIndexEntry[] = [];
+                    for (const cid of targetCids) {
+                        const found = dataset.byCid.get(cid);
+                        if (found) candidateEntries.push(found);
+                    }
+                    setBulkPreviewState({
+                        open: true,
+                        loading: false,
+                        error: null,
+                        payload: { scope, candidateEntries, recipesByOutput },
+                    });
                 }
-                setBulkPreviewState({
-                    open: true,
-                    loading: false,
-                    error: null,
-                    payload: { scope, candidateEntries, recipesByOutput },
-                });
             } catch (err: unknown) {
                 const msg = err instanceof Error ? err.message : "Unable to prepare bulk goal preview.";
                 setBulkPreviewState({
@@ -946,7 +1044,7 @@ export default function Codex() {
                 });
             }
         },
-        [effectiveSelectedCids, result?.allMatchingMissingGoalEligibleCids],
+        [currentViewEntryIndex.byCid, effectiveSelectedCids, rawSelectedByCid, result?.allMatchingMissingGoalEligibleCids],
     );
 
     const liveBulkPreview = useMemo<BulkGoalPreviewSummary | null>(() => {
@@ -973,7 +1071,15 @@ export default function Codex() {
                     goalType: item.goalType,
                 })),
             );
-            setRawSelectedCids(new Set());
+            const confirmedSet = new Set(items.map((i) => i.cid));
+            setRawSelectedByCid((prev) => {
+                if (prev.size === 0) return prev;
+                const remaining = new Map(prev);
+                for (const cid of confirmedSet) {
+                    remaining.delete(cid);
+                }
+                return remaining;
+            });
             setBulkPreviewState({ open: false, loading: false, error: null, payload: null });
             setBulkUndoNotice({
                 addedCount: items.length,
@@ -992,7 +1098,6 @@ export default function Codex() {
 
     const toggleCategoryPill = useCallback(
         (catKey: CodexCategoryKey, forceExclude: boolean) => {
-            setRawSelectedCids((prev) => (prev.size > 0 ? new Set(effectiveSelectedCids) : prev));
             applyQueryState((prev) => {
                 const isIncluded = prev.includeCategories.includes(catKey);
                 const isExcluded = prev.excludeCategories.includes(catKey);
@@ -1021,7 +1126,7 @@ export default function Codex() {
                 };
             }, "push");
         },
-        [applyQueryState, effectiveSelectedCids],
+        [applyQueryState],
     );
 
     const setCategoryExplicitMode = useCallback(
@@ -1166,7 +1271,6 @@ export default function Codex() {
     }, [queryState]);
 
     const clearAllFilters = useCallback(() => {
-        setRawSelectedCids(new Set());
         applyQueryState((prev) => createDefaultCodexQueryState(prev.view), "push");
     }, [applyQueryState]);
 
@@ -2075,9 +2179,8 @@ export default function Codex() {
                 </div>
 
                 {(activeFilterChips.length > 0 ||
-                    effectiveSelectedCids.size > 0 ||
                     allMatchingMissingCount > 0 ||
-                    visibleMissingCids.length > 0) && (
+                    activeVisibleBatchCids.length > 0) && (
                     <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[color:var(--wf-border-subtle)] pt-1.5">
                         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
                             {activeFilterChips.map((chip) => (
@@ -2115,34 +2218,24 @@ export default function Codex() {
                         </div>
 
                         <div className="flex flex-wrap items-center gap-1.5">
-                            {visibleMissingCids.length > 0 ? (
+                            {activeVisibleBatchCids.length > 0 ? (
                                 <button
                                     type="button"
-                                    onClick={selectVisibleMissing}
-                                    className="min-h-11 sm:min-h-8 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-xs font-medium text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                    aria-pressed={allVisibleBatchSelected}
+                                    onClick={toggleSelectVisibleBatch}
+                                    className={[
+                                        "min-h-11 sm:min-h-8 rounded-xl border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
+                                        allVisibleBatchSelected
+                                            ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)]"
+                                            : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-strong)]",
+                                    ].join(" ")}
                                 >
-                                    Select visible missing ({visibleMissingCids.length})
+                                    {allVisibleBatchSelected
+                                        ? `Deselect visible (${activeVisibleBatchCids.length})`
+                                        : visibleMissingCids.length > 0
+                                            ? `Select visible missing (${visibleMissingCids.length})`
+                                            : `Select visible (${activeVisibleBatchCids.length})`}
                                 </button>
-                            ) : null}
-
-                            {effectiveSelectedCids.size > 0 ? (
-                                <>
-                                    <button
-                                        type="button"
-                                        onClick={clearSelection}
-                                        className="min-h-11 sm:min-h-8 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-xs font-medium text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
-                                    >
-                                        Clear selection
-                                    </button>
-                                    <button
-                                        type="button"
-                                        disabled={bulkPreviewState.loading}
-                                        onClick={() => void openBulkGoalsPreview("selected")}
-                                        className="min-h-11 sm:min-h-8 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] px-3 py-1 text-xs font-semibold text-[color:var(--wf-selection-text)] hover:border-[color:var(--wf-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
-                                    >
-                                        Preview Goals for Selected ({effectiveSelectedCids.size.toLocaleString()})
-                                    </button>
-                                </>
                             ) : null}
 
                             {allMatchingMissingCount > 0 ? (
@@ -2160,7 +2253,7 @@ export default function Codex() {
                 )}
             </WorkspaceCommandBar>
 
-            <div className={COLLECTION_LEDGER_SHELL_CLASS}>
+            <div className={[COLLECTION_LEDGER_SHELL_CLASS, "relative"].join(" ")}>
                 <CodexResultViews
                     ref={resultViewsRef}
                     rows={result?.rows ?? []}
@@ -2168,14 +2261,66 @@ export default function Codex() {
                     verifiedChronologyCount={result?.verifiedChronologyCount ?? 0}
                     unverifiedChronologyCount={result?.unverifiedChronologyCount ?? 0}
                     selectedCids={effectiveSelectedCids}
+                    hasFloatingSelectionBar={effectiveSelectedCids.size > 0}
                     onToggleSelectCid={onToggleSelectCid}
                     onInspectEntry={handleInspectEntry}
                     onAddGoal={handleAddSingleGoal}
                     onScrollPositionChange={handleScrollPositionChange}
                     onVisibleMissingCidsChange={setVisibleMissingCids}
+                    onVisibleSelectableCidsChange={setVisibleSelectableCids}
                     topContent={scrollSurfaceTopContent}
                     emptyOrStatusContent={emptyOrStatusContent}
                 />
+
+                {effectiveSelectedCids.size > 0 ? (
+                    <div
+                        role="region"
+                        aria-label="Selected collectibles actions"
+                        className="pointer-events-none fixed inset-x-3 bottom-[4.5rem] z-30 flex justify-center lg:absolute lg:inset-x-0 lg:bottom-3 lg:px-3"
+                    >
+                        <div className="pointer-events-auto flex max-w-full flex-wrap items-center justify-center gap-2 rounded-2xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-surface-dialog)]/95 px-3.5 py-2 shadow-[var(--wf-shadow-overlay)] backdrop-blur-md">
+                            <span className="inline-flex items-center gap-1.5 rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2.5 py-1 font-mono text-xs font-semibold tabular-nums text-[color:var(--wf-accent-text)]">
+                                <span>{effectiveSelectedCids.size.toLocaleString()} selected</span>
+                                {selectedInCurrentViewCount < effectiveSelectedCids.size ? (
+                                    <span className="font-sans font-normal text-[color:var(--wf-text-muted)]">
+                                        ({selectedInCurrentViewCount.toLocaleString()} in view)
+                                    </span>
+                                ) : null}
+                            </span>
+
+                            {activeVisibleBatchCids.length > 0 ? (
+                                <button
+                                    type="button"
+                                    onClick={toggleSelectVisibleBatch}
+                                    className="min-h-10 sm:min-h-8 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 py-1 text-xs font-medium text-[color:var(--wf-text)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                >
+                                    {allVisibleBatchSelected
+                                        ? `Deselect visible (${activeVisibleBatchCids.length})`
+                                        : `Select visible (${activeVisibleBatchCids.length})`}
+                                </button>
+                            ) : null}
+
+                            <button
+                                type="button"
+                                onClick={clearSelection}
+                                className="min-h-10 sm:min-h-8 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 py-1 text-xs font-medium text-[color:var(--wf-text-muted)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                            >
+                                Clear selection
+                            </button>
+
+                            <button
+                                type="button"
+                                disabled={bulkPreviewState.loading}
+                                onClick={() => void openBulkGoalsPreview("selected")}
+                                className="min-h-10 sm:min-h-8 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] px-3.5 py-1 text-xs font-semibold text-[color:var(--wf-selection-text)] transition-colors hover:border-[color:var(--wf-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                            >
+                                {bulkPreviewState.loading
+                                    ? "Preparing preview…"
+                                    : `Preview Goals for Selected (${effectiveSelectedCids.size.toLocaleString()})`}
+                            </button>
+                        </div>
+                    </div>
+                ) : null}
             </div>
 
             <CodexBulkGoalsModal

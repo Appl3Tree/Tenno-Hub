@@ -11,7 +11,7 @@
   "referencedMediaFiles": 19000,
   "referencedMediaBytes": 169363372,
   "referencedMediaMB": 161.52,
-  "prunedOrphanedFiles": 420,
+  "prunedOrphanedFiles": 0,
   "totalAliases": 318,
   "totalUnambiguousNameKeys": 23940,
   "ambiguousScopedNamesSkipped": 359,

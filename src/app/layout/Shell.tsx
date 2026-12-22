@@ -17,10 +17,10 @@ export default function Shell(props: { children: React.ReactNode }) {
         activeRoute.key === "arcanes";
 
     return (
-        <div className="wf-app-shell h-dvh flex flex-col overflow-hidden text-[color:var(--wf-text)]">
+        <div className="wf-app-shell h-dvh flex flex-col overflow-clip text-[color:var(--wf-text)]">
             <Topbar />
 
-            <div className="flex flex-1 min-h-0 overflow-hidden relative">
+            <div className="flex flex-1 min-h-0 overflow-clip relative">
                 <main
                     data-active-route={activeRoute.key}
                     className={[

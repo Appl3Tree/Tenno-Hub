@@ -1,5 +1,6 @@
 import {
     forwardRef,
+    memo,
     useCallback,
     useEffect,
     useImperativeHandle,
@@ -148,6 +149,7 @@ function EntitySelectionCheckbox({
     inGoals,
     isContextOnlyParent,
     checked,
+    layoutMode = "list",
     onToggle,
 }: {
     entry: CodexIndexEntry;
@@ -155,48 +157,90 @@ function EntitySelectionCheckbox({
     inGoals: boolean;
     isContextOnlyParent?: boolean;
     checked: boolean;
-    onToggle: (cid: string) => void;
+    layoutMode?: "list" | "grid";
+    onToggle: (cid: string, shiftKey: boolean) => void;
 }) {
+    const lastShiftKeyRef = useRef(false);
+
     if (isContextOnlyParent || !entry.goalEligible || ownership === "untracked") {
-        return null;
+        if (layoutMode === "grid") return null;
+        return (
+            <span
+                aria-hidden="true"
+                title="Not tracked as a Farming Goal"
+                className="inline-flex min-h-11 min-w-11 sm:min-h-8 sm:min-w-8 shrink-0 items-center justify-center text-[color:var(--wf-border-strong)] select-none"
+            >
+                <span className="h-1.5 w-1.5 rounded-full bg-current opacity-55" />
+            </span>
+        );
     }
 
-    const disabled = ownership === "owned" || inGoals;
-    const reason = ownership === "owned"
-        ? `${entry.name} is already owned`
-        : inGoals
-            ? `${entry.name} is already in active Goals`
-            : `Select ${entry.name} for bulk goals preview`;
+    if (inGoals) {
+        return (
+            <span
+                aria-hidden="true"
+                title={`${entry.name} is already in active Goals`}
+                className="inline-flex min-h-11 min-w-11 sm:min-h-8 sm:min-w-8 shrink-0 items-center justify-center"
+            >
+                <span className="inline-flex h-4 w-4 items-center justify-center rounded border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)]">
+                    <svg className="h-3 w-3" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.4">
+                        <path d="M3.5 8.5 6.5 11.5 12.5 4.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                </span>
+            </span>
+        );
+    }
 
-    const isChecked = checked && !disabled;
+    if (ownership === "owned") {
+        if (layoutMode === "grid") return null;
+        return (
+            <span
+                aria-hidden="true"
+                title={`${entry.name} is already owned`}
+                className="inline-flex min-h-11 min-w-11 sm:min-h-8 sm:min-w-8 shrink-0 items-center justify-center"
+            >
+                <span className="inline-flex h-4 w-4 items-center justify-center rounded-full border border-[color:var(--wf-success)]/45 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]">
+                    <svg className="h-2.5 w-2.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.5">
+                        <path d="M3.5 8.5 6.5 11.5 12.5 4.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                </span>
+            </span>
+        );
+    }
+
+    const reason = `${checked ? "Deselect" : "Select"} ${entry.name} for bulk goals preview (Shift+Click for range)`;
 
     return (
         <label
             title={reason}
-            className={[
-                "inline-flex min-h-11 min-w-11 sm:min-h-8 sm:min-w-8 shrink-0 items-center justify-center rounded-lg transition-colors",
-                disabled
-                    ? "cursor-not-allowed opacity-35"
-                    : "cursor-pointer hover:bg-[color:var(--wf-hover)]",
-            ].join(" ")}
+            className="relative inline-flex min-h-11 min-w-11 sm:min-h-8 sm:min-w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg transition-colors hover:bg-[color:var(--wf-hover)]"
         >
             <input
                 type="checkbox"
-                checked={isChecked}
-                disabled={disabled}
-                onChange={() => {
-                    if (!disabled) onToggle(entry.cid);
+                checked={checked}
+                onPointerDown={(e) => {
+                    lastShiftKeyRef.current = e.shiftKey;
                 }}
-                aria-label={reason}
-                className="peer sr-only"
+                onKeyDown={(e) => {
+                    if (e.key === " ") {
+                        lastShiftKeyRef.current = e.shiftKey;
+                    }
+                }}
+                onChange={() => {
+                    const shift = lastShiftKeyRef.current;
+                    lastShiftKeyRef.current = false;
+                    onToggle(entry.cid, shift);
+                }}
+                aria-label={`Select ${entry.name} for bulk goals preview`}
+                className="peer absolute inset-0 z-10 m-0 h-full w-full cursor-pointer opacity-0"
             />
             <span
                 aria-hidden="true"
                 className={[
-                    "inline-flex h-4 w-4 items-center justify-center rounded border transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-[color:var(--wf-focus-ring)]",
-                    isChecked
+                    "pointer-events-none inline-flex h-4 w-4 items-center justify-center rounded border transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-[color:var(--wf-focus-ring)]",
+                    checked
                         ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
-                        : "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] text-transparent",
+                        : "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] text-transparent hover:border-[color:var(--wf-accent-border)]",
                 ].join(" ")}
             >
                 <svg className="h-3 w-3" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.4">
@@ -209,21 +253,20 @@ function EntitySelectionCheckbox({
 
 function GroupChildRow({
     child,
-    selectedCids,
+    isChecked,
     onToggleSelectCid,
     onInspectEntry,
     onAddGoal,
     eager = false,
 }: {
     child: CodexGroupChildItem;
-    selectedCids: ReadonlySet<string>;
-    onToggleSelectCid: (cid: string) => void;
+    isChecked: boolean;
+    onToggleSelectCid: (cid: string, shiftKey: boolean) => void;
     onInspectEntry: (entry: CodexIndexEntry) => void;
     onAddGoal: (entry: CodexIndexEntry) => void;
     eager?: boolean;
 }) {
     const { entry, ownership, quantity, isMastered, inGoals } = child;
-    const isChecked = selectedCids.has(entry.cid);
 
     return (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1.5">
@@ -233,6 +276,7 @@ function GroupChildRow({
                     ownership={ownership}
                     inGoals={inGoals}
                     checked={isChecked}
+                    layoutMode="list"
                     onToggle={onToggleSelectCid}
                 />
                 <CatalogThumb
@@ -292,10 +336,11 @@ function GroupChildRow({
     );
 }
 
-function CodexGridCard({
+const CodexGridCard = memo(function CodexGridCard({
     row,
-    selectedCids,
-    expandedGroupKeys,
+    isChecked,
+    isGroupExpanded,
+    selectedChildSignature,
     onToggleExpandGroup,
     onToggleSelectCid,
     onInspectEntry,
@@ -303,21 +348,24 @@ function CodexGridCard({
     eager = false,
 }: {
     row: CodexResultRow;
-    selectedCids: ReadonlySet<string>;
-    expandedGroupKeys: ReadonlySet<string>;
+    isChecked: boolean;
+    isGroupExpanded: boolean;
+    selectedChildSignature: string;
     onToggleExpandGroup: (groupKey: string) => void;
-    onToggleSelectCid: (cid: string) => void;
+    onToggleSelectCid: (cid: string, shiftKey: boolean) => void;
     onInspectEntry: (entry: CodexIndexEntry) => void;
     onAddGoal: (entry: CodexIndexEntry) => void;
     eager?: boolean;
 }) {
     const { entry, ownership, quantity, isMastered, inGoals, isContextOnlyParent, groupChildren } = row;
-    const isChecked = !isContextOnlyParent && selectedCids.has(entry.cid);
     const typeLabel = formatCategoryTypeLabel(entry);
     const childrenList = groupChildren ?? [];
-    const isGroupExpanded = expandedGroupKeys.has(entry.groupKey);
     const shownChildren = isGroupExpanded ? childrenList : childrenList.slice(0, 3);
     const hiddenChildrenCount = Math.max(0, childrenList.length - shownChildren.length);
+    const selectedChildSet = useMemo(
+        () => (selectedChildSignature ? new Set(selectedChildSignature.split("|")) : null),
+        [selectedChildSignature],
+    );
 
     return (
         <article
@@ -390,6 +438,7 @@ function CodexGridCard({
                         inGoals={inGoals}
                         isContextOnlyParent={isContextOnlyParent}
                         checked={isChecked}
+                        layoutMode="grid"
                         onToggle={onToggleSelectCid}
                     />
                 </div>
@@ -420,7 +469,7 @@ function CodexGridCard({
                             <GroupChildRow
                                 key={child.entry.cid}
                                 child={child}
-                                selectedCids={selectedCids}
+                                isChecked={Boolean(selectedChildSet?.has(child.entry.cid))}
                                 onToggleSelectCid={onToggleSelectCid}
                                 onInspectEntry={onInspectEntry}
                                 onAddGoal={onAddGoal}
@@ -470,12 +519,13 @@ function CodexGridCard({
             </div>
         </article>
     );
-}
+});
 
-function CodexListRow({
+const CodexListRow = memo(function CodexListRow({
     row,
-    selectedCids,
-    expandedGroupKeys,
+    isChecked,
+    isGroupExpanded,
+    selectedChildSignature,
     onToggleExpandGroup,
     onToggleSelectCid,
     onInspectEntry,
@@ -483,21 +533,24 @@ function CodexListRow({
     eager = false,
 }: {
     row: CodexResultRow;
-    selectedCids: ReadonlySet<string>;
-    expandedGroupKeys: ReadonlySet<string>;
+    isChecked: boolean;
+    isGroupExpanded: boolean;
+    selectedChildSignature: string;
     onToggleExpandGroup: (groupKey: string) => void;
-    onToggleSelectCid: (cid: string) => void;
+    onToggleSelectCid: (cid: string, shiftKey: boolean) => void;
     onInspectEntry: (entry: CodexIndexEntry) => void;
     onAddGoal: (entry: CodexIndexEntry) => void;
     eager?: boolean;
 }) {
     const { entry, ownership, quantity, isMastered, inGoals, isContextOnlyParent, groupChildren } = row;
-    const isChecked = !isContextOnlyParent && selectedCids.has(entry.cid);
     const typeLabel = formatCategoryTypeLabel(entry);
     const childrenList = groupChildren ?? [];
-    const isGroupExpanded = expandedGroupKeys.has(entry.groupKey);
     const shownChildren = isGroupExpanded ? childrenList : childrenList.slice(0, 3);
     const hiddenChildrenCount = Math.max(0, childrenList.length - shownChildren.length);
+    const selectedChildSet = useMemo(
+        () => (selectedChildSignature ? new Set(selectedChildSignature.split("|")) : null),
+        [selectedChildSignature],
+    );
 
     return (
         <article
@@ -510,7 +563,7 @@ function CodexListRow({
                         : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] hover:border-[color:var(--wf-border-strong)]",
             ].join(" ")}
         >
-            <div className="flex flex-wrap items-center justify-between gap-2 sm:flex-nowrap">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex min-w-0 flex-1 items-center gap-2.5">
                     <EntitySelectionCheckbox
                         entry={entry}
@@ -518,6 +571,7 @@ function CodexListRow({
                         inGoals={inGoals}
                         isContextOnlyParent={isContextOnlyParent}
                         checked={isChecked}
+                        layoutMode="list"
                         onToggle={onToggleSelectCid}
                     />
                     <button
@@ -570,16 +624,19 @@ function CodexListRow({
                     </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-end gap-1.5">
-                    <ReleaseBadge entry={entry} />
+                <div className="flex flex-wrap items-center justify-between gap-1.5 pl-12 sm:justify-end sm:pl-0">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                        <ReleaseBadge entry={entry} />
                     {!isContextOnlyParent ? (
                         <OwnershipBadge ownership={ownership} quantity={quantity} />
                     ) : null}
-                    {isMastered ? (
-                        <span className="inline-flex items-center rounded-md border border-[color:var(--wf-accent-teal)]/35 bg-[color:var(--wf-accent-teal)]/12 px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--wf-accent-teal)]">
-                            Mastered
-                        </span>
-                    ) : null}
+                        {isMastered ? (
+                            <span className="inline-flex items-center rounded-md border border-[color:var(--wf-accent-teal)]/35 bg-[color:var(--wf-accent-teal)]/12 px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--wf-accent-teal)]">
+                                Mastered
+                            </span>
+                        ) : null}
+                    </div>
+                    <div className="flex shrink-0 items-center gap-1.5">
                     {inGoals ? (
                         <span className="inline-flex min-h-11 sm:min-h-8 items-center rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2.5 text-xs font-medium text-[color:var(--wf-accent-text)]">
                             In Goals
@@ -603,6 +660,7 @@ function CodexListRow({
                     >
                         Inspect
                     </button>
+                    </div>
                 </div>
             </div>
 
@@ -615,7 +673,7 @@ function CodexListRow({
                         <GroupChildRow
                             key={child.entry.cid}
                             child={child}
-                            selectedCids={selectedCids}
+                            isChecked={Boolean(selectedChildSet?.has(child.entry.cid))}
                             onToggleSelectCid={onToggleSelectCid}
                             onInspectEntry={onInspectEntry}
                             onAddGoal={onAddGoal}
@@ -642,6 +700,21 @@ function CodexListRow({
             ) : null}
         </article>
     );
+});
+
+function buildSelectedChildSignature(
+    children: readonly CodexGroupChildItem[] | undefined,
+    selectedCids: ReadonlySet<string>,
+): string {
+    if (!children || children.length === 0 || selectedCids.size === 0) return "";
+    let sig = "";
+    for (let i = 0; i < children.length; i += 1) {
+        const cid = children[i]!.entry.cid;
+        if (selectedCids.has(cid)) {
+            sig = sig ? `${sig}|${cid}` : cid;
+        }
+    }
+    return sig;
 }
 
 type VirtualDisplayRow =
@@ -719,11 +792,13 @@ export interface CodexResultViewsProps {
     verifiedChronologyCount: number;
     unverifiedChronologyCount: number;
     selectedCids: ReadonlySet<string>;
-    onToggleSelectCid: (cid: string) => void;
+    hasFloatingSelectionBar?: boolean;
+    onToggleSelectCid: (cid: string, shiftKey: boolean) => void;
     onInspectEntry: (entry: CodexIndexEntry) => void;
     onAddGoal: (entry: CodexIndexEntry) => void;
     onScrollPositionChange?: (scrollTop: number) => void;
     onVisibleMissingCidsChange?: (visibleMissingCids: string[]) => void;
+    onVisibleSelectableCidsChange?: (visibleSelectableCids: string[]) => void;
     topContent?: ReactNode;
     emptyOrStatusContent?: ReactNode;
 }
@@ -739,11 +814,13 @@ export const CodexResultViews = forwardRef<CodexResultViewsHandle, CodexResultVi
             verifiedChronologyCount,
             unverifiedChronologyCount,
             selectedCids,
+            hasFloatingSelectionBar = false,
             onToggleSelectCid,
             onInspectEntry,
             onAddGoal,
             onScrollPositionChange,
             onVisibleMissingCidsChange,
+            onVisibleSelectableCidsChange,
             topContent,
             emptyOrStatusContent,
         },
@@ -1000,23 +1077,31 @@ export const CodexResultViews = forwardRef<CodexResultViewsHandle, CodexResultVi
         );
 
         useEffect(() => {
-            if (!onVisibleMissingCidsChange) return;
+            if (!onVisibleMissingCidsChange && !onVisibleSelectableCidsChange) return;
             if (displayRows.length === 0) {
-                onVisibleMissingCidsChange([]);
+                onVisibleMissingCidsChange?.([]);
+                onVisibleSelectableCidsChange?.([]);
                 return;
             }
-            const cids: string[] = [];
+            const missingCids: string[] = [];
+            const selectableCids: string[] = [];
             const startIdx = Math.max(0, Math.min(displayRows.length, windowSlice.visibleStart));
             const endIdx = Math.max(startIdx, Math.min(displayRows.length, windowSlice.visibleEnd));
 
             const collectFromRow = (r: CodexResultRow) => {
-                if (!r.isContextOnlyParent && r.entry.goalEligible && r.ownership === "missing" && !r.inGoals) {
-                    cids.push(r.entry.cid);
+                if (!r.isContextOnlyParent && r.entry.goalEligible && !r.inGoals && r.ownership !== "owned" && r.ownership !== "untracked") {
+                    selectableCids.push(r.entry.cid);
+                    if (r.ownership === "missing") {
+                        missingCids.push(r.entry.cid);
+                    }
                 }
                 if (r.groupChildren) {
                     for (const child of r.groupChildren) {
-                        if (child.entry.goalEligible && child.ownership === "missing" && !child.inGoals) {
-                            cids.push(child.entry.cid);
+                        if (child.entry.goalEligible && !child.inGoals && child.ownership !== "owned" && child.ownership !== "untracked") {
+                            selectableCids.push(child.entry.cid);
+                            if (child.ownership === "missing") {
+                                missingCids.push(child.entry.cid);
+                            }
                         }
                     }
                 }
@@ -1030,8 +1115,9 @@ export const CodexResultViews = forwardRef<CodexResultViewsHandle, CodexResultVi
                     for (const item of vrow.items) collectFromRow(item);
                 }
             }
-            onVisibleMissingCidsChange(cids);
-        }, [displayRows, onVisibleMissingCidsChange, windowSlice.visibleEnd, windowSlice.visibleStart]);
+            onVisibleMissingCidsChange?.(missingCids);
+            onVisibleSelectableCidsChange?.(selectableCids);
+        }, [displayRows, onVisibleMissingCidsChange, onVisibleSelectableCidsChange, windowSlice.visibleEnd, windowSlice.visibleStart]);
 
         const getScrollTop = useCallback((): number => {
             const scroller = getActiveScroller(scrollportRef.current);
@@ -1143,7 +1229,13 @@ export const CodexResultViews = forwardRef<CodexResultViewsHandle, CodexResultVi
             >
                 {topContent}
 
-                <div ref={rowsAnchorRef} className="min-w-0 flex-1 p-2.5 sm:p-3.5">
+                <div
+                    ref={rowsAnchorRef}
+                    className={[
+                        "min-w-0 flex-1 p-2.5 sm:p-3.5",
+                        hasFloatingSelectionBar ? "pb-24 sm:pb-20" : "",
+                    ].join(" ")}
+                >
                     {emptyOrStatusContent ? (
                         emptyOrStatusContent
                     ) : (
@@ -1179,12 +1271,15 @@ export const CodexResultViews = forwardRef<CodexResultViewsHandle, CodexResultVi
                                 }
 
                                 if (vrow.kind === "list_row") {
+                                    const rowItem = vrow.item;
+                                    const isChecked = !rowItem.isContextOnlyParent && selectedCids.has(rowItem.entry.cid);
                                     return (
                                         <div key={vrow.key} ref={bindMeasuredRowRef(vrow.key)}>
                                             <CodexListRow
-                                                row={vrow.item}
-                                                selectedCids={selectedCids}
-                                                expandedGroupKeys={expandedGroupKeys}
+                                                row={rowItem}
+                                                isChecked={isChecked}
+                                                isGroupExpanded={expandedGroupKeys.has(rowItem.entry.groupKey)}
+                                                selectedChildSignature={buildSelectedChildSignature(rowItem.groupChildren, selectedCids)}
                                                 onToggleExpandGroup={onToggleExpandGroup}
                                                 onToggleSelectCid={onToggleSelectCid}
                                                 onInspectEntry={onInspectEntry}
@@ -1202,19 +1297,23 @@ export const CodexResultViews = forwardRef<CodexResultViewsHandle, CodexResultVi
                                         ref={bindMeasuredRowRef(vrow.key)}
                                         className={["grid gap-2.5", gridColsClass].join(" ")}
                                     >
-                                        {vrow.items.map((item, colOffset) => (
-                                            <CodexGridCard
-                                                key={`${item.isContextOnlyParent ? "ctx:" : ""}${item.entry.cid}`}
-                                                row={item}
-                                                selectedCids={selectedCids}
-                                                expandedGroupKeys={expandedGroupKeys}
-                                                onToggleExpandGroup={onToggleExpandGroup}
-                                                onToggleSelectCid={onToggleSelectCid}
-                                                onInspectEntry={onInspectEntry}
-                                                onAddGoal={onAddGoal}
-                                                eager={eagerRow && virtualIndex * columnCount + colOffset < 18}
-                                            />
-                                        ))}
+                                        {vrow.items.map((item, colOffset) => {
+                                            const isChecked = !item.isContextOnlyParent && selectedCids.has(item.entry.cid);
+                                            return (
+                                                <CodexGridCard
+                                                    key={`${item.isContextOnlyParent ? "ctx:" : ""}${item.entry.cid}`}
+                                                    row={item}
+                                                    isChecked={isChecked}
+                                                    isGroupExpanded={expandedGroupKeys.has(item.entry.groupKey)}
+                                                    selectedChildSignature={buildSelectedChildSignature(item.groupChildren, selectedCids)}
+                                                    onToggleExpandGroup={onToggleExpandGroup}
+                                                    onToggleSelectCid={onToggleSelectCid}
+                                                    onInspectEntry={onInspectEntry}
+                                                    onAddGoal={onAddGoal}
+                                                    eager={eagerRow && virtualIndex * columnCount + colOffset < 18}
+                                                />
+                                            );
+                                        })}
                                     </div>
                                 );
                             })}
