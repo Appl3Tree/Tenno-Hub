@@ -1052,5 +1052,104 @@
       "docs/product/evidence/e2e-matrix-summary.json",
       "docs/product/evidence/performance-30run-paired.json"
     ]
+  },
+  {
+    "id": "QA-CODEX-U42-AND-BOUNDARIES",
+    "featureId": "FEAT-CODEX-RELEASE-DATA",
+    "routeSlug": "codex",
+    "entryPoint": "#/codex & Codex Release Audit",
+    "panel": "Added in Release Selector & Results",
+    "state": "Update 42, 42.0.6 vs 42.0.6.1, 42.0.10, 43.0, 43.5, and operator boundaries",
+    "recordType": "collectible",
+    "canonicalRecordId": "items:/Lotus/Types/Gameplay/Shadowgrapher/Resources/ShadowgrapherResource",
+    "control": "Refresh & stale-evidence audit",
+    "action": "Select Update 42, Exact 42.0.6, Exact 42.0.6.1, Since/Before/After 42, Between 42 and 43, and Update 43.5",
+    "expectedOutcome": "Update 42 includes Follie, Atramentum, Voruna Prime, Perigale Prime, Sarofang Prime, Velox Conclusion, Sentient Incision, Voruna Prime Relics, and 42.x hotfixes; excludes Arcane Battery, Secura Lecta, Styanax Prime, and Arcane Sculptor; 43 includes 43.5 Prototype Shock Coils without misclassifying returning Nightwave rewards.",
+    "fixture": "clean_and_seeded_profiles",
+    "browsers": [
+      "chromium",
+      "webkit",
+      "firefox"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "src/data/_generated/codex-index.v1.meta.json"
+    ]
+  },
+  {
+    "id": "QA-CODEX-IDENTITY-RECONCILIATION",
+    "featureId": "FEAT-CODEX-UNIFIED",
+    "routeSlug": "codex",
+    "entryPoint": "Desktop Codex Nav, Mobile Codex Tab, URL #/codex, and Palette See All Results",
+    "panel": "Unified Codex Mixed Browse, Grouping, Ownership & Bulk Goal Preview",
+    "state": "Default blank browse, multi-category include/exclude, Missing ownership, Group related items, Dossier drilldown & Back/Forward",
+    "recordType": "collectible",
+    "canonicalRecordId": "items:/Lotus/Powersuits/Inkblot/Inkblot",
+    "control": "Added in release selector & advanced range controls",
+    "action": "Open Codex from desktop & mobile nav, filter Update 42 + categories + Missing, preview/cancel/confirm/undo bulk goals, open Dossier & component, and navigate Back",
+    "expectedOutcome": "Exact filters, scroll anchor, and keyboard focus survive navigation; Exilus Adapters are present; mission nodes and internal wrappers are excluded; bulk goals respect dependencies with zero duplicate writes.",
+    "fixture": "synthetic_unknown_missing_owned_account",
+    "browsers": [
+      "chromium",
+      "webkit",
+      "firefox"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "touch",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "src/data/_generated/codex-identity-reconciliation.v1.auto.json"
+    ]
+  },
+  {
+    "id": "QA-CODEX-SPECIALIST-SYNC",
+    "featureId": "FEAT-CODEX-SPECIALIST-SYNC",
+    "routeSlug": "inventory",
+    "entryPoint": "Inventory, Mods, Arcanes Added-in Control & Global Search Palette",
+    "panel": "Shared Added in Release Picker & Return to Codex Context",
+    "state": "Specialist release filtering and undated exclusion",
+    "recordType": "collectible",
+    "canonicalRecordId": "mods:/Lotus/Upgrades/Mods/Pistol/Event/Nightwave/NightwaveVeloxAugmentMod",
+    "control": "Shared Added in picker",
+    "action": "Filter by Update 42 on Inventory, Mods, and Arcanes, test before/after date bounds on undated items, and transfer palette query to Codex",
+    "expectedOutcome": "Undated records never leak into before/after filters; shared Added in picker matches Codex answers on specialist subsets; compatible filters survive specialist transitions.",
+    "fixture": "seeded_profile",
+    "browsers": [
+      "chromium",
+      "webkit",
+      "firefox"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ]
   }
 ]

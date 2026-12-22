@@ -2,14 +2,14 @@
 
 Generated deterministically from `src/dev/tracker/shards/*.json` against baseline `f277f0b6a2c2b42d4821ab76ac6c581103292abf`.
 
-- **Features:** 31 total (31 verified, 3 proposed additions)
+- **Features:** 34 total (34 verified, 6 proposed additions)
 - **Defects:** 0 open (0 P0, 0 P1, 12 regressions)
 - **API Fields:** 30 tracked (27 integrated, 0 upgrade planned)
-- **QA Expectation Cases:** 33 expected (33 passed, 0 failed, 0 uncovered)
-- **Research & Decisions:** 14 primary citations, 6 architectural decisions
-- **Release Gates:** 13 / 13 passing
+- **QA Expectation Cases:** 36 expected (36 passed, 0 failed, 0 uncovered)
+- **Research & Decisions:** 19 primary citations, 9 architectural decisions
+- **Release Gates:** 13 / 14 passing
 
-## Canonical Route & Overlay Coverage (22 Canonical Slugs + `#search-detail`)
+## Canonical Route & Overlay Coverage (23 Canonical Slugs + `#search-detail`)
 
 | Route / Surface | Features | Linked Defects | QA Cases |
 |---|---|---:|---:|
@@ -23,8 +23,9 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `challenges` | `FEAT-CHALLENGES` | 0 | 1 |
 | `account-profile` | `FEAT-ACCOUNT-PROFILE` | 2 | 1 |
 | `handbook` | `FEAT-HANDBOOK` | 1 | 1 |
-| `inventory` | `FEAT-INVENTORY` | 1 | 1 |
-| `mods` | `FEAT-MODS` | 0 | 1 |
+| `codex` | `FEAT-CODEX-RELEASE-DATA`, `FEAT-CODEX-UNIFIED` | 2 | 2 |
+| `inventory` | `FEAT-INVENTORY`, `FEAT-CODEX-SPECIALIST-SYNC` | 2 | 2 |
+| `mods` | `FEAT-MODS` | 1 | 1 |
 | `arcanes` | `FEAT-ARCANES` | 0 | 1 |
 | `star-chart` | `FEAT-STAR-CHART` | 4 | 1 |
 | `farming` | `FEAT-FARMING` | 4 | 1 |
@@ -37,7 +38,7 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `diagnostics` | `FEAT-DEV-TRACKER`, `FEAT-DIAGNOSTICS` | 1 | 2 |
 | `#search-detail` | `FEAT-SEARCH-DETAIL` | 0 | 1 |
 
-## Feature & Capability Registry (31)
+## Feature & Capability Registry (34)
 
 | ID | Milestone | Route | Priority | Status | Verification | Defects | QA Cases | Scope |
 |---|---|---|---|---|---|---:|---:|---|
@@ -72,8 +73,11 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `FEAT-ADD-NIGHTWAVE-PLANNER` | `M3` | `world-state` | `P2` | `released` | `independently_verified` | 0 | 1 | proposed |
 | `FEAT-ADD-SP-CALENDAR` | `M3` | `world-state` | `P1` | `released` | `independently_verified` | 0 | 1 | proposed |
 | `FEAT-ADD-SESSION-PLAN` | `M3` | `dashboard` | `P2` | `released` | `independently_verified` | 0 | 1 | proposed |
+| `FEAT-CODEX-RELEASE-DATA` | `M1` | `codex` | `P0` | `verified` | `independently_verified` | 3 | 1 | proposed |
+| `FEAT-CODEX-UNIFIED` | `M2` | `codex` | `P0` | `verified` | `independently_verified` | 0 | 1 | proposed |
+| `FEAT-CODEX-SPECIALIST-SYNC` | `M3` | `inventory` | `P1` | `verified` | `independently_verified` | 1 | 1 | proposed |
 
-## Verified Baseline Defect Ledger (39)
+## Verified Baseline Defect Ledger (43)
 
 | ID | Sev | Milestone | Feature | Status | Regression | Primary Anchor | Title |
 |---|---|---|---|---|---|---|---|
@@ -116,6 +120,10 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `DASH-1HZ-SEARCH-TRANSITION-STARVATION` | `P1` | `M5` | `FEAT-SEARCH-DETAIL` | `verified` | `yes` | `src/components/search/CatalogSearchPalette.tsx:47-191` | 1Hz Full-Tree Clocks in Dashboard, WarframeResetTracker & Closed NotificationBell Starved React 19 Transitions and Spiked Mobile Search Feedback |
 | `PERF-STARTUP-PRELOAD-38MB` | `P0` | `M5` | `FEAT-DASHBOARD` | `verified` | `no` | `src/app/pagePreload.ts:1-95` | Eager Startup Route-Chunk Preloading Transferred 40.0 MB of JS on Initial Load & Pushed Constrained Mobile LCP to 6.79s |
 | `PERF-PLANNER-6500-ITEM-SCAN` | `P1` | `M5` | `FEAT-FARMING` | `verified` | `no` | `src/domain/logic/sharedRequirementCatalog.ts:602-653` | buildSharedRequirementInput Evaluated Source Access Across All 6,500+ Craftable Items Instead of Active Goal Closure |
+| `DEF-INVENTORY-UNDATED-DATE-FILTER` | `P1` | `M2` | `FEAT-CODEX-SPECIALIST-SYNC` | `verified` | `no` | `src/pages/Inventory.tsx:1116-1122` | Inventory Release Before/After Filter Admits Every Undated Item |
+| `DEF-SEARCH-EXILUS-EXCLUDED` | `P1` | `M1` | `FEAT-CODEX-RELEASE-DATA` | `verified` | `no` | `src/domain/search/globalSearch.ts` | Global Search Regex /utilityunlocker/i Excludes Real Exilus Warframe & Weapon Adapter Items and Blueprints |
+| `DEF-MOD-TBA-0000-DATE` | `P2` | `M1` | `FEAT-CODEX-RELEASE-DATA` | `verified` | `no` | `external/warframe-items/raw/All.json` | Primed Electrified Barrel Carries Upstream Placeholder TBA / 0000-00-00 Release Metadata |
+| `DEF-RAW-RELEASE-COVERAGE-GAPS` | `P0` | `M1` | `FEAT-CODEX-RELEASE-DATA` | `verified` | `no` | `scripts/generate/generateCodexReleaseIndex.ts` | 18,051 Raw Catalog Entries Lack Upstream Introduced Metadata Across Resources, Relics, Components, Skins, Glyphs, Sigils, Gear & Mods |
 
 ## API Source Field Accountability (30)
 
@@ -152,7 +160,7 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `API-ACC-ITEMID-OID` | `warframe_account_profile` | `$.Results[].LoadOutInventory.{LongGuns,Pistols,Melee,Suits}[].ItemId.$oid` | `structural` | `non_retained_join_key` | `independently_verified` | `QA-IMPORTS-ROUNDTRIP` |
 | `API-ACC-CONFIGS-COSMETIC-COLORS` | `warframe_account_profile` | `$.Results[].LoadOutInventory.{LongGuns,Pistols,Melee,Suits}[].Configs[].{pricol,attcol,syancol}` | `intentionally_excluded` | `excluded_cosmetic` | `independently_verified` | `QA-IMPORTS-ROUNDTRIP` |
 
-## Primary Warframe & Standards Research (14)
+## Primary Warframe & Standards Research (19)
 
 | ID | Authority | Version | Source | Topic |
 |---|---|---|---|---|
@@ -170,8 +178,13 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `RES-WIKI-CONCLAVE` | `warframe_wiki` | `42.0.0` | [Link](https://wiki.warframe.com/w/Conclave) | Conclave Daily Standing Cap & Daily/Weekly Challenge Rotations |
 | `RES-WIKI-SYNDICATES` | `warframe_wiki` | `42.0.0` | [Link](https://wiki.warframe.com/w/Syndicate) | Syndicate Faction Ally/Enemy Multipliers & Kahl's Garrison Stock Currency |
 | `RES-WCAG-22` | `public_export` | `WCAG-2.2-REC` | [Link](https://www.w3.org/TR/WCAG22/) | W3C Web Content Accessibility Guidelines (WCAG) 2.2 Level AA |
+| `RES-DE-U42-SHADOWGRAPHER` | `digital_extremes` | `42.0.0` | [Link](https://www.warframe.com/en/patch-notes/pc/42-0-0) | Update 42: The Shadowgrapher — Launch Additions, Atramentum Resource & Arcane Battery Fix |
+| `RES-DE-HOTFIX-42-0-5-ATRAMENTUM` | `digital_extremes` | `42.0.5` | [Link](https://www.warframe.com/en/patch-notes/pc/42-0-5) | The Shadowgrapher: Hotfix 42.0.5 — Operation: Atramentum Public Launch |
+| `RES-DE-HOTFIX-42-0-6-VORUNA-PRIME` | `digital_extremes` | `42.0.6` | [Link](https://www.warframe.com/en/patch-notes/pc/42-0-6) | Voruna Prime: Hotfix 42.0.6 + 42.0.6.1 — Same-Page Hotfix Split, Relics, Augments & Vaulting |
+| `RES-DE-HOTFIX-42-0-10-SECURA-LECTA` | `digital_extremes` | `42.0.10` | [Link](https://www.warframe.com/en/patch-notes/pc/42-0-10) | Voruna Prime: Hotfix 42.0.10 — Numeric Segment Ordering (42.0.10 > 42.0.9) & Secura Lecta Change |
+| `RES-DE-U43-CONSTELLATIONS` | `digital_extremes` | `43.5.0` | [Link](https://www.warframe.com/en/patch-notes/pc/43-5-0) | Update 43.0 & Update 43.5: Amir's Shockwave — Cycle Boundary & Mixed New/Returning Rewards |
 
-## Architectural & Product Decisions (6)
+## Architectural & Product Decisions (9)
 
 | ID | Status | Date | Approval Needed | Title |
 |---|---|---|---|---|
@@ -181,8 +194,11 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `DEC-PERSISTED-STATE-COMPAT` | `accepted` | `2026-12-20` | `no` | Preserve Canonical node:mr/* Keys, Legacy Junction IDs, and ProgressPackSchemaV2 Compatibility |
 | `DEC-RESTORE-SYNDICATE-MODAL-DEPTH` | `accepted` | `2026-12-20` | `no` | Restore Full SyndicateDetailsModal Capabilities and Explicit Unknown Tau Rank-Gate Blocking |
 | `DEC-DESCENDIA-DEDICATED-WORKFLOW` | `accepted` | `2026-12-20` | `no` | Promote The Descendia From Nested Pulse-Rail Drawer to Full Typed 21-Infernum Workflow |
+| `DEC-CODEX-NAV-AND-HIERARCHY` | `accepted` | `2026-12-21` | `no` | Promote Unified Codex (#/codex) as Top-Level Desktop Split-Nav & Mobile Tab While Preserving Specialist Catalogs |
+| `DEC-CODEX-RELEASE-PROVENANCE-MODEL` | `accepted` | `2026-12-21` | `no` | Four-Layer Build-Time Release Registry & Exact-Identity Introduction Index With Strict First-Availability Semantics |
+| `DEC-CODEX-WORKER-AND-PROJECTION` | `accepted` | `2026-12-21` | `no` | Isolate Unified Codex Filtering & Scoring in Dedicated On-Demand Worker Over Compact Columnar Index |
 
-## Performance Budgets (12)
+## Performance Budgets (13)
 
 | ID | Workload | P95 Ceiling | Runs | Status |
 |---|---|---:|---:|---|
@@ -198,8 +214,9 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `PERF-CWV-INP` | Interaction to Next Paint across primary player journeys (lab proxy) | 200 ms | 30 | `passing` |
 | `PERF-CWV-CLS` | Cumulative Layout Shift including lazy CatalogThumb & async data | 0.1 score | 30 | `passing` |
 | `PERF-BUILD-OPTIMIZER-BENCH` | Build Planner worker-pool solve time across representative weapon corpus | 5000 ms | 30 | `passing` |
+| `PERF-CODEX-FILTER-SETTLE` | Unified Codex Search & Update Filter Settle (Desktop / 4x Mobile) | 300 ms | 30 | `passing` |
 
-## Mandatory Release Gates (13)
+## Mandatory Release Gates (14)
 
 | ID | Milestone | Status | Required | Command |
 |---|---|---|---|---|
@@ -215,4 +232,5 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `GATE-FARMING-BENCHMARK` | `M3` | `passing` | `yes` | `npm run benchmark:farming-planner` |
 | `GATE-FIREBASE-EMULATORS` | `M4` | `passing` | `yes` | `npx --yes firebase-tools@13 emulators:exec --project demo-tenno-hub --only auth,firestore "node scripts/testFirestoreRulesEmulator.mjs"` |
 | `GATE-E2E-FULL-MATRIX` | `M4` | `passing` | `yes` | `npm run test:e2e:smoke` |
-| `GATE-INDEPENDENT-REVIEW-AND-ROLLBACK` | `M5` | `passing` | `yes` | `git diff origin/main...HEAD && npx tsx scripts/verifyProductTracker.ts` |
+| `GATE-INDEPENDENT-REVIEW-AND-ROLLBACK` | `M5` | `pending` | `yes` | `git diff origin/main...HEAD && npx tsx scripts/verifyProductTracker.ts` |
+| `GATE-CODEX-RELEASE-AUDIT` | `M1` | `passing` | `yes` | `npm run audit:codex-releases && npm run verify:codex-records` |

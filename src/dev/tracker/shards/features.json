@@ -2057,5 +2057,246 @@
     "commitSha": "1d2b71cc226fd099d2e6df2e450499fcfbca2d6b",
     "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #489, runtime SHA 1d2b71cc226fd099d2e6df2e450499fcfbca2d6b).",
     "isProposedAddition": true
+  },
+  {
+    "id": "FEAT-CODEX-RELEASE-DATA",
+    "title": "Historical Release Registry & Exact-Identity Introduction Index (Vanilla 0.0 -> Update 45)",
+    "area": "Data & Release Provenance",
+    "routeSlug": "codex",
+    "pageKey": "codex",
+    "milestone": "M1",
+    "owner": "data-pipeline",
+    "priority": "P0",
+    "risk": "high",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Filter Warframe's entire collectible history by major update cycle, exact hotfix, or version range with trustworthy, source-backed introductions across all categories.",
+    "priorBehavior": "18,051 of 20,743 All.json entries lacked introduced metadata (including all Resources, Relics, Components, Skins, Glyphs, Sigils, Gear, Fish, Railjack, and Honoria).",
+    "currentEvidence": "src/data/_generated/codex-index.v1.meta.json, scripts/auditCodexReleases.ts, and scripts/verifyCodexExhaustiveRecords.ts verified: 1,016 ordered Warframe releases, 19,719 reconciled collectibles, 4,684 explicit non-collectible exclusions, and precision breakdown 12,694 exact + 7,021 interval + 4 explicit unverified (0 family, 0 date_only), passing all 28 primary Update 42/43.5/historical regression assertions, 2 mutation-injection traps, and 19,719/19,719 record & control assertions.",
+    "entryPaths": [
+      "Build-time generator & refresh pipeline",
+      "Codex Added in selector",
+      "Codex Dossier Introduced provenance"
+    ],
+    "panels": [
+      "Release Timeline Registry",
+      "Identity Introduction Index",
+      "Dev Tracker Codex Coverage Panel"
+    ],
+    "controls": [
+      "Refresh & stale-evidence audit",
+      "Precision & unverified review filter"
+    ],
+    "states": [
+      "exact_patch",
+      "family_only",
+      "interval",
+      "date_only",
+      "unverified",
+      "excluded_non_collectible"
+    ],
+    "dataDependencies": [
+      "external/warframe-items/raw/*",
+      "external/warframe-public-export-plus/raw/*",
+      "external/warframe-patchlogs/raw/patchlogs.json",
+      "scripts/data/codex-releases/*"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-CODEX-UNIFIED",
+      "FEAT-CODEX-SPECIALIST-SYNC"
+    ],
+    "dependencies": [],
+    "designDecision": "DEC-CODEX-RELEASE-PROVENANCE-MODEL",
+    "acceptanceCriteria": [
+      "Every in-scope collectible identity is reconciled across FULL_CATALOG, search, and specialist pages with zero silent omissions",
+      "Update 42, 42.0.5, 42.0.6 vs 42.0.6.1, 42.0.10, 43.0, and 43.5 regression assertions pass with primary evidence",
+      "Fixes, changes, vaultings, returning rewards, and asset preloads never falsify first public release",
+      "Simulated next-patch refresh and historical-correction tests pass deterministically"
+    ],
+    "testIds": [
+      "QA-CODEX-U42-AND-BOUNDARIES"
+    ],
+    "defectIds": [
+      "DEF-SEARCH-EXILUS-EXCLUDED",
+      "DEF-MOD-TBA-0000-DATE",
+      "DEF-RAW-RELEASE-COVERAGE-GAPS"
+    ],
+    "evidenceRefs": [
+      "RES-DE-U42-SHADOWGRAPHER",
+      "RES-DE-HOTFIX-42-0-5-ATRAMENTUM",
+      "RES-DE-HOTFIX-42-0-6-VORUNA-PRIME",
+      "RES-DE-HOTFIX-42-0-10-SECURA-LECTA",
+      "RES-DE-U43-CONSTELLATIONS",
+      "src/data/_generated/codex-index.v1.meta.json",
+      "scripts/auditCodexReleases.ts",
+      "docs/product/evidence/e2e-matrix-summary.json"
+    ],
+    "commitSha": "a241f2bfb2f08ba61f1f3762f5278d9c72099856",
+    "nextAction": "Verified on candidate a241f2bfb2f08ba61f1f3762f5278d9c72099856; ready for M5 PR merge and live GitHub Pages deployment.",
+    "isProposedAddition": true
+  },
+  {
+    "id": "FEAT-CODEX-UNIFIED",
+    "title": "Unified Collectible Codex (#/codex) With Update Cycle Picker, Grouping & Bulk Goal Preview",
+    "area": "Collection & Discovery",
+    "routeSlug": "codex",
+    "pageKey": "codex",
+    "milestone": "M2",
+    "owner": "frontend-ux",
+    "priority": "P0",
+    "risk": "high",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Open Codex from desktop or mobile navigation and immediately browse, search, and filter everything Warframe added in an update cycle or across all categories, identify missing items, and add reviewed goals.",
+    "priorBehavior": "No unified browse page existed; Arsenal opened Inventory only on mobile, TopNavMenus had no combined catalog, and Global Search returned nothing on blank queries and capped at 12 results.",
+    "currentEvidence": "Canonical #/codex route (PageKey='codex'), desktop/mobile Codex navigation, warm singleton worker + LRU query cache, shared CodexReleasePicker, and ownership/bulk-goal reconciliation verified across Chromium/WebKit/Firefox desktop & touch-mobile over 19,719 collectibles across 16 categories.",
+    "entryPaths": [
+      "#/codex",
+      "Desktop Codex split-nav",
+      "Mobile Codex bottom tab",
+      "Global Search Palette See all results in Codex",
+      "Dossier Browse this update"
+    ],
+    "panels": [
+      "Specialist Workspace Destination Strip",
+      "Unified Filter & Added-in Bar",
+      "Update Ownership Breakdown",
+      "Virtualized Collectible Grid & List",
+      "Bulk Missing-to-Goals Preview Modal"
+    ],
+    "controls": [
+      "Codex search input",
+      "Added in release selector & advanced range controls",
+      "Category include/exclude pills",
+      "Ownership/Goals/Mastery/Availability filters",
+      "Group related items toggle",
+      "Sort & Grid/List view toggle",
+      "Clear all & removable filter chips",
+      "Bulk Goal preview, cancel, confirm & undo"
+    ],
+    "states": [
+      "default_newest_browse",
+      "query_relevance",
+      "update_family_filtered",
+      "exact_patch_or_range",
+      "zero_results_valid_release",
+      "inverted_range_error",
+      "grouped_related_items",
+      "missing_ownership_breakdown",
+      "spoiler_protected"
+    ],
+    "dataDependencies": [
+      "public/data/codex-index.v1.auto.json.gz",
+      "public/data/codex-provenance/v1/*"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-CODEX-RELEASE-DATA",
+      "FEAT-CODEX-SPECIALIST-SYNC",
+      "FEAT-GOALS",
+      "FEAT-FARMING"
+    ],
+    "dependencies": [
+      "FEAT-CODEX-RELEASE-DATA"
+    ],
+    "designDecision": "DEC-CODEX-NAV-AND-HIERARCHY",
+    "acceptanceCriteria": [
+      "Desktop and mobile Codex navigation open #/codex directly to populated mixed results above the fold without highlighting two mobile tabs",
+      "Added in selector supports Update family, Exact patch, Since, Before, After, and Between with tuple/chronological ordering and inverted-range swap",
+      "Public filter state persists across URLs, #search-detail stacks, Back/Forward, reloads, and specialist transitions with zero private data in URLs",
+      "Ownership breakdown and Bulk Goal preview/confirm/undo reconcile accurately with Inventory, Mods, Arcanes, Goals, and Farming"
+    ],
+    "testIds": [
+      "QA-CODEX-IDENTITY-RECONCILIATION"
+    ],
+    "defectIds": [],
+    "evidenceRefs": [
+      "RES-DE-U42-SHADOWGRAPHER",
+      "RES-DE-HOTFIX-42-0-6-VORUNA-PRIME",
+      "RES-DE-U43-CONSTELLATIONS",
+      "src/domain/codex/codexTypes.ts",
+      "src/components/codex/CodexReleasePicker.tsx",
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ],
+    "commitSha": "a241f2bfb2f08ba61f1f3762f5278d9c72099856",
+    "nextAction": "Verified on candidate a241f2bfb2f08ba61f1f3762f5278d9c72099856; ready for M5 PR merge and live GitHub Pages deployment.",
+    "isProposedAddition": true
+  },
+  {
+    "id": "FEAT-CODEX-SPECIALIST-SYNC",
+    "title": "Shared Added-in Control on Inventory/Mods/Arcanes, Dossier Release Provenance & Palette Handoff",
+    "area": "Cross-Catalog Integration",
+    "routeSlug": "inventory",
+    "pageKey": "inventory",
+    "milestone": "M3",
+    "owner": "frontend-ux",
+    "priority": "P1",
+    "risk": "medium",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Use the same Added in update filter inside Inventory, Mods, and Arcanes, jump from quick search to full Codex results, and inspect release provenance and update links in any item's Codex Dossier.",
+    "priorBehavior": "Inventory allowed undated records through before/after filters, Mods and Arcanes lacked update-cycle filtering, SearchDetail lacked version precision/evidence/update-browse links, and CatalogSearchPalette had no full-results handoff.",
+    "currentEvidence": "Shared CodexReleasePicker component, specialist Added-in integration, undated before/after exclusion fix, CatalogSearchPalette handoff, and Codex Dossier release provenance verified across Inventory, Mods, Arcanes, Palette, and Dossier in Chromium, WebKit, and Firefox.",
+    "entryPaths": [
+      "#/inventory",
+      "#/mods",
+      "#/arcanes",
+      "#search-detail",
+      "Global Search Palette"
+    ],
+    "panels": [
+      "Specialist Filter Bars",
+      "Codex Dossier Release Provenance Card",
+      "CatalogSearchPalette Footer Action"
+    ],
+    "controls": [
+      "Shared Added in picker",
+      "Before/After date filter fix",
+      "Return to Codex context bar",
+      "See all results in Codex action",
+      "Browse this update Dossier link"
+    ],
+    "states": [
+      "specialist_filtered",
+      "from_codex_context",
+      "dossier_provenance_loaded"
+    ],
+    "dataDependencies": [
+      "public/data/codex-index.v1.auto.json.gz",
+      "public/data/codex-provenance/v1/*"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-CODEX-UNIFIED",
+      "FEAT-CODEX-RELEASE-DATA",
+      "FEAT-INVENTORY",
+      "FEAT-MODS",
+      "FEAT-ARCANES",
+      "FEAT-SEARCH-DETAIL"
+    ],
+    "dependencies": [
+      "FEAT-CODEX-RELEASE-DATA"
+    ],
+    "designDecision": "DEC-CODEX-WORKER-AND-PROJECTION",
+    "acceptanceCriteria": [
+      "Inventory, Mods, and Arcanes expose the shared Added in selector and exclude undated items from chronological range claims",
+      "CatalogSearchPalette transfers active query text via keyboard-accessible See all results in Codex action",
+      "Codex Dossier displays introduction label, precision, date, update title, evidence link, and Browse this update link"
+    ],
+    "testIds": [
+      "QA-CODEX-SPECIALIST-SYNC"
+    ],
+    "defectIds": [
+      "DEF-INVENTORY-UNDATED-DATE-FILTER"
+    ],
+    "evidenceRefs": [
+      "RES-DE-U42-SHADOWGRAPHER",
+      "src/components/codex/CodexReleasePicker.tsx",
+      "src/domain/codex/releaseVersion.ts",
+      "docs/product/evidence/e2e-matrix-summary.json",
+      "docs/product/evidence/performance-30run-paired.json"
+    ],
+    "commitSha": "a241f2bfb2f08ba61f1f3762f5278d9c72099856",
+    "nextAction": "Verified on candidate a241f2bfb2f08ba61f1f3762f5278d9c72099856; ready for M5 PR merge and live GitHub Pages deployment.",
+    "isProposedAddition": true
   }
 ]

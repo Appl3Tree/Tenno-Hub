@@ -111,5 +111,61 @@
       "WS-DESC-DETAIL",
       "WS-DESC-DETAIL-10TH-INFERNUM-4MOD"
     ]
+  },
+  {
+    "id": "DEC-CODEX-NAV-AND-HIERARCHY",
+    "title": "Promote Unified Codex (#/codex) as Top-Level Desktop Split-Nav & Mobile Tab While Preserving Specialist Catalogs",
+    "date": "2026-12-21",
+    "status": "accepted",
+    "context": "Players currently have to visit Inventory, Mods, and Arcanes separately or use a 12-result empty-blocked search palette to discover what an update added across collectible categories.",
+    "optionsConsidered": [
+      "Add Codex as a secondary item inside the Tools dropdown and leave Arsenal pointing to Inventory",
+      "Rename the top-level Arsenal navigation destination to Codex (#/codex) with direct click/keyboard navigation plus a distinct specialist dropdown on desktop, direct Codex tab on mobile (Star Chart kept separate), and a compact workspace destination strip inside Codex"
+    ],
+    "chosenOption": "Create #/codex as a canonical route, rename the top-level Arsenal nav group/tab to Codex with direct navigation and specialist dropdown/strip access to Inventory, Mods, Arcanes, and Star Chart, while keeping Arsenal terminology intact in Warframe loadout/equipment game text.",
+    "consequences": "Players open Codex in one click/tap on desktop and mobile to browse mixed collectibles immediately above the fold, while every specialist page and deep link remains directly reachable.",
+    "requiresUserApproval": false,
+    "relatedIds": [
+      "FEAT-CODEX-UNIFIED",
+      "FEAT-CODEX-SPECIALIST-SYNC",
+      "FEAT-SHELL-NAV"
+    ]
+  },
+  {
+    "id": "DEC-CODEX-RELEASE-PROVENANCE-MODEL",
+    "title": "Four-Layer Build-Time Release Registry & Exact-Identity Introduction Index With Strict First-Availability Semantics",
+    "date": "2026-12-21",
+    "status": "accepted",
+    "context": "18,051 of 20,743 raw WFCD All.json entries lack introduced/releaseDate metadata (including 257/257 Resources such as Atramentum, 6,879/6,879 Skins, and 3,368/3,368 Relics), while patch mentions, fixes, vaultings, and asset preloads can misclassify existing items as newly added.",
+    "optionsConsidered": [
+      "Join items to updates by calendar releaseDate ranges or first-seen git commit timestamps alone",
+      "Build a versioned PC release registry (Vanilla 0.0 through 45.0.5) and exact-identity introduction index backed by official DE patch notes, Warframe Wiki Introduced/Void/Cosmetic records, activation-checked Public Export patch diffs, and explicit precision/unverified states"
+    ],
+    "chosenOption": "Separate synced upstream inputs, versioned PC release timeline, reviewed historical introduction evidence, and compact runtime projection; enforce tuple/chronological ordering and strict first-public-availability rules where fixes, changes, vaultings, returns, and preloads never reset introductions.",
+    "consequences": "Update 42, 43/43.5, and full historical cycles resolve accurately across all collectible categories without fabricating unverified dates or letting undated items leak into before/after queries.",
+    "requiresUserApproval": false,
+    "relatedIds": [
+      "FEAT-CODEX-RELEASE-DATA",
+      "DEF-INVENTORY-UNDATED-DATE-FILTER",
+      "DEF-RAW-RELEASE-COVERAGE-GAPS"
+    ]
+  },
+  {
+    "id": "DEC-CODEX-WORKER-AND-PROJECTION",
+    "title": "Isolate Unified Codex Filtering & Scoring in Dedicated On-Demand Worker Over Compact Columnar Index",
+    "date": "2026-12-21",
+    "status": "accepted",
+    "context": "Mounting Inventory, Mods, and Arcanes catalogs synchronously or copying ~19,800 collectible records across the main thread per keystroke would violate the 100 ms input feedback and 200/300 ms search settle budgets.",
+    "optionsConsidered": [
+      "Import FULL_CATALOG, wfcd-mods-catalog, and arcanes catalog directly into Codex.tsx on the main thread",
+      "Emit a compact gzipped build-time Codex projection plus lazy provenance shards, queried off-thread by codexSearch.worker.ts with synchronous fallback, request cancellation, and virtualized grid/list rendering"
+    ],
+    "chosenOption": "Emit compact public/data/codex-index.v1.auto.json.gz and lazy provenance shards, run full-set filtering/facet-counting/sorting in codexSearch.worker.ts (with fallback), and never load the Codex payload on Dashboard or startup.",
+    "consequences": "Preserves 1.69 MB initial startup JS transfer and sub-100 ms input responsiveness while computing exact full-set facet counts before virtualization.",
+    "requiresUserApproval": false,
+    "relatedIds": [
+      "FEAT-CODEX-UNIFIED",
+      "PERF-CODEX-FILTER-SETTLE"
+    ]
   }
 ]
