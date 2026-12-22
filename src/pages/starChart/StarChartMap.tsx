@@ -1959,7 +1959,10 @@ export default function StarChartMap(props: {
     }, [tabsForPanel, rotationItemsByTab, mergedItemsByTabKind]);
 
     return (
-        <div className={["relative w-full", isInModal ? "h-full" : "h-[calc(100dvh-215px)] min-h-[540px]"].join(" ")}>
+        <div
+            data-starchart-canvas-root=""
+            className={["relative w-full", isInModal ? "h-full" : "h-[calc(100dvh-215px)] min-h-[540px]"].join(" ")}
+        >
             {showDropsPanel && (
                 <div className="fixed inset-x-0 bottom-0 z-40 flex max-h-[calc(100dvh-4rem)] flex-col pointer-events-none lg:absolute lg:top-4 lg:bottom-4 lg:left-auto lg:right-4 lg:w-[520px] lg:max-w-[42vw] lg:max-h-none">
                     <div className="pointer-events-auto flex min-h-0 w-full flex-1 flex-col overflow-hidden rounded-t-3xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-inspector)] shadow-[var(--wf-shadow-overlay)] backdrop-blur-sm lg:h-full lg:rounded-2xl">
