@@ -310,9 +310,9 @@
       "title": "Adversarial Candidate Review, Rehearsed Rollback & Live Pages Verification",
       "command": "git diff origin/main...HEAD && npx tsx scripts/verifyProductTracker.ts",
       "requiredForRelease": true,
-      "status": "pending",
-      "lastRunSha": null,
-      "summary": "Independent adversarial review APPROVED (0 P0/P1/P2) and ProgressPackSchemaV2 rollback verified on candidate a241f2bfb2f08ba61f1f3762f5278d9c72099856; awaiting PR CI, merge to main, and live GitHub Pages verification."
+      "status": "passing",
+      "lastRunSha": "466fed6be63f6a3c9aefd4f0bd1761cd93bf0382",
+      "summary": "Independent adversarial review APPROVED (0 P0/P1/P2), ProgressPackSchemaV2 rollback verified, PR #491 merged to main (466fed6be63f6a3c9aefd4f0bd1761cd93bf0382), and live GitHub Pages build 466fed6 verified across 6 Chromium/WebKit/Firefox desktop & touch-mobile configurations across all 23 routes with 0 errors."
     },
     {
       "id": "GATE-CODEX-RELEASE-AUDIT",

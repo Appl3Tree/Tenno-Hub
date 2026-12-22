@@ -7,7 +7,7 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 - **API Fields:** 30 tracked (27 integrated, 0 upgrade planned)
 - **QA Expectation Cases:** 36 expected (36 passed, 0 failed, 0 uncovered)
 - **Research & Decisions:** 19 primary citations, 9 architectural decisions
-- **Release Gates:** 13 / 14 passing
+- **Release Gates:** 14 / 14 passing
 
 ## Canonical Route & Overlay Coverage (23 Canonical Slugs + `#search-detail`)
 
@@ -73,9 +73,9 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `FEAT-ADD-NIGHTWAVE-PLANNER` | `M3` | `world-state` | `P2` | `released` | `independently_verified` | 0 | 1 | proposed |
 | `FEAT-ADD-SP-CALENDAR` | `M3` | `world-state` | `P1` | `released` | `independently_verified` | 0 | 1 | proposed |
 | `FEAT-ADD-SESSION-PLAN` | `M3` | `dashboard` | `P2` | `released` | `independently_verified` | 0 | 1 | proposed |
-| `FEAT-CODEX-RELEASE-DATA` | `M1` | `codex` | `P0` | `verified` | `independently_verified` | 3 | 1 | proposed |
-| `FEAT-CODEX-UNIFIED` | `M2` | `codex` | `P0` | `verified` | `independently_verified` | 0 | 1 | proposed |
-| `FEAT-CODEX-SPECIALIST-SYNC` | `M3` | `inventory` | `P1` | `verified` | `independently_verified` | 1 | 1 | proposed |
+| `FEAT-CODEX-RELEASE-DATA` | `M1` | `codex` | `P0` | `released` | `independently_verified` | 3 | 1 | proposed |
+| `FEAT-CODEX-UNIFIED` | `M2` | `codex` | `P0` | `released` | `independently_verified` | 0 | 1 | proposed |
+| `FEAT-CODEX-SPECIALIST-SYNC` | `M3` | `inventory` | `P1` | `released` | `independently_verified` | 1 | 1 | proposed |
 
 ## Verified Baseline Defect Ledger (43)
 
@@ -120,10 +120,10 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `DASH-1HZ-SEARCH-TRANSITION-STARVATION` | `P1` | `M5` | `FEAT-SEARCH-DETAIL` | `verified` | `yes` | `src/components/search/CatalogSearchPalette.tsx:47-191` | 1Hz Full-Tree Clocks in Dashboard, WarframeResetTracker & Closed NotificationBell Starved React 19 Transitions and Spiked Mobile Search Feedback |
 | `PERF-STARTUP-PRELOAD-38MB` | `P0` | `M5` | `FEAT-DASHBOARD` | `verified` | `no` | `src/app/pagePreload.ts:1-95` | Eager Startup Route-Chunk Preloading Transferred 40.0 MB of JS on Initial Load & Pushed Constrained Mobile LCP to 6.79s |
 | `PERF-PLANNER-6500-ITEM-SCAN` | `P1` | `M5` | `FEAT-FARMING` | `verified` | `no` | `src/domain/logic/sharedRequirementCatalog.ts:602-653` | buildSharedRequirementInput Evaluated Source Access Across All 6,500+ Craftable Items Instead of Active Goal Closure |
-| `DEF-INVENTORY-UNDATED-DATE-FILTER` | `P1` | `M2` | `FEAT-CODEX-SPECIALIST-SYNC` | `verified` | `no` | `src/pages/Inventory.tsx:1116-1122` | Inventory Release Before/After Filter Admits Every Undated Item |
-| `DEF-SEARCH-EXILUS-EXCLUDED` | `P1` | `M1` | `FEAT-CODEX-RELEASE-DATA` | `verified` | `no` | `src/domain/search/globalSearch.ts` | Global Search Regex /utilityunlocker/i Excludes Real Exilus Warframe & Weapon Adapter Items and Blueprints |
-| `DEF-MOD-TBA-0000-DATE` | `P2` | `M1` | `FEAT-CODEX-RELEASE-DATA` | `verified` | `no` | `external/warframe-items/raw/All.json` | Primed Electrified Barrel Carries Upstream Placeholder TBA / 0000-00-00 Release Metadata |
-| `DEF-RAW-RELEASE-COVERAGE-GAPS` | `P0` | `M1` | `FEAT-CODEX-RELEASE-DATA` | `verified` | `no` | `scripts/generate/generateCodexReleaseIndex.ts` | 18,051 Raw Catalog Entries Lack Upstream Introduced Metadata Across Resources, Relics, Components, Skins, Glyphs, Sigils, Gear & Mods |
+| `DEF-INVENTORY-UNDATED-DATE-FILTER` | `P1` | `M2` | `FEAT-CODEX-SPECIALIST-SYNC` | `released` | `no` | `src/pages/Inventory.tsx:1116-1122` | Inventory Release Before/After Filter Admits Every Undated Item |
+| `DEF-SEARCH-EXILUS-EXCLUDED` | `P1` | `M1` | `FEAT-CODEX-RELEASE-DATA` | `released` | `no` | `src/domain/search/globalSearch.ts` | Global Search Regex /utilityunlocker/i Excludes Real Exilus Warframe & Weapon Adapter Items and Blueprints |
+| `DEF-MOD-TBA-0000-DATE` | `P2` | `M1` | `FEAT-CODEX-RELEASE-DATA` | `released` | `no` | `external/warframe-items/raw/All.json` | Primed Electrified Barrel Carries Upstream Placeholder TBA / 0000-00-00 Release Metadata |
+| `DEF-RAW-RELEASE-COVERAGE-GAPS` | `P0` | `M1` | `FEAT-CODEX-RELEASE-DATA` | `released` | `no` | `scripts/generate/generateCodexReleaseIndex.ts` | 18,051 Raw Catalog Entries Lack Upstream Introduced Metadata Across Resources, Relics, Components, Skins, Glyphs, Sigils, Gear & Mods |
 
 ## API Source Field Accountability (30)
 
@@ -232,5 +232,5 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `GATE-FARMING-BENCHMARK` | `M3` | `passing` | `yes` | `npm run benchmark:farming-planner` |
 | `GATE-FIREBASE-EMULATORS` | `M4` | `passing` | `yes` | `npx --yes firebase-tools@13 emulators:exec --project demo-tenno-hub --only auth,firestore "node scripts/testFirestoreRulesEmulator.mjs"` |
 | `GATE-E2E-FULL-MATRIX` | `M4` | `passing` | `yes` | `npm run test:e2e:smoke` |
-| `GATE-INDEPENDENT-REVIEW-AND-ROLLBACK` | `M5` | `pending` | `yes` | `git diff origin/main...HEAD && npx tsx scripts/verifyProductTracker.ts` |
+| `GATE-INDEPENDENT-REVIEW-AND-ROLLBACK` | `M5` | `passing` | `yes` | `git diff origin/main...HEAD && npx tsx scripts/verifyProductTracker.ts` |
 | `GATE-CODEX-RELEASE-AUDIT` | `M1` | `passing` | `yes` | `npm run audit:codex-releases && npm run verify:codex-records` |

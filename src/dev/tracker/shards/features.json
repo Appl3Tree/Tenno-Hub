@@ -2068,7 +2068,7 @@
     "owner": "data-pipeline",
     "priority": "P0",
     "risk": "high",
-    "status": "verified",
+    "status": "released",
     "verification": "independently_verified",
     "playerTask": "Filter Warframe's entire collectible history by major update cycle, exact hotfix, or version range with trustworthy, source-backed introductions across all categories.",
     "priorBehavior": "18,051 of 20,743 All.json entries lacked introduced metadata (including all Resources, Relics, Components, Skins, Glyphs, Sigils, Gear, Fish, Railjack, and Honoria).",
@@ -2132,7 +2132,7 @@
       "docs/product/evidence/e2e-matrix-summary.json"
     ],
     "commitSha": "a241f2bfb2f08ba61f1f3762f5278d9c72099856",
-    "nextAction": "Verified on candidate a241f2bfb2f08ba61f1f3762f5278d9c72099856; ready for M5 PR merge and live GitHub Pages deployment.",
+    "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #491, merged main SHA 466fed6be63f6a3c9aefd4f0bd1761cd93bf0382, runtime SHA a241f2bfb2f08ba61f1f3762f5278d9c72099856).",
     "isProposedAddition": true
   },
   {
@@ -2145,7 +2145,7 @@
     "owner": "frontend-ux",
     "priority": "P0",
     "risk": "high",
-    "status": "verified",
+    "status": "released",
     "verification": "independently_verified",
     "playerTask": "Open Codex from desktop or mobile navigation and immediately browse, search, and filter everything Warframe added in an update cycle or across all categories, identify missing items, and add reviewed goals.",
     "priorBehavior": "No unified browse page existed; Arsenal opened Inventory only on mobile, TopNavMenus had no combined catalog, and Global Search returned nothing on blank queries and capped at 12 results.",
@@ -2219,7 +2219,7 @@
       "docs/product/evidence/performance-30run-paired.json"
     ],
     "commitSha": "a241f2bfb2f08ba61f1f3762f5278d9c72099856",
-    "nextAction": "Verified on candidate a241f2bfb2f08ba61f1f3762f5278d9c72099856; ready for M5 PR merge and live GitHub Pages deployment.",
+    "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #491, merged main SHA 466fed6be63f6a3c9aefd4f0bd1761cd93bf0382, runtime SHA a241f2bfb2f08ba61f1f3762f5278d9c72099856).",
     "isProposedAddition": true
   },
   {
@@ -2232,7 +2232,7 @@
     "owner": "frontend-ux",
     "priority": "P1",
     "risk": "medium",
-    "status": "verified",
+    "status": "released",
     "verification": "independently_verified",
     "playerTask": "Use the same Added in update filter inside Inventory, Mods, and Arcanes, jump from quick search to full Codex results, and inspect release provenance and update links in any item's Codex Dossier.",
     "priorBehavior": "Inventory allowed undated records through before/after filters, Mods and Arcanes lacked update-cycle filtering, SearchDetail lacked version precision/evidence/update-browse links, and CatalogSearchPalette had no full-results handoff.",
@@ -2296,7 +2296,7 @@
       "docs/product/evidence/performance-30run-paired.json"
     ],
     "commitSha": "a241f2bfb2f08ba61f1f3762f5278d9c72099856",
-    "nextAction": "Verified on candidate a241f2bfb2f08ba61f1f3762f5278d9c72099856; ready for M5 PR merge and live GitHub Pages deployment.",
+    "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #491, merged main SHA 466fed6be63f6a3c9aefd4f0bd1761cd93bf0382, runtime SHA a241f2bfb2f08ba61f1f3762f5278d9c72099856).",
     "isProposedAddition": true
   }
 ]
