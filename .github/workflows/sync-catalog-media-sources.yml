@@ -5,9 +5,6 @@ on:
   push:
     branches:
       - feat/complete-catalog-artwork
-    paths:
-      - scripts/fetchPublicExportSupplementIcons.mjs
-      - .github/workflows/sync-catalog-media-sources.yml
 
 permissions:
   contents: read
