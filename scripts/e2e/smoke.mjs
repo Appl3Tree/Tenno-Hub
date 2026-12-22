@@ -2142,6 +2142,82 @@ async function run() {
             { timeout: 5_000 },
           );
 
+          // 4b. Deep-scroll Codex checkbox click (regression guard for blank-screen focus-scroll teleport), Shift+Click range, and Escape clear
+          await cPage.goto(`${baseUrl}#/codex?view=list&cat=blueprints`, { waitUntil: "domcontentloaded" });
+          await cPage.waitForFunction(() => document.querySelectorAll("article label").length >= 4, undefined, { timeout: 10_000 });
+          await cPage.evaluate(() => {
+            const scroller = document.querySelector('[aria-label="Codex collectibles results"]');
+            if (scroller) scroller.scrollTop = Math.floor(scroller.scrollHeight * 0.85);
+          });
+          await cPage.waitForTimeout(200);
+
+          const deepCheckboxTarget = await cPage.evaluate(() => {
+            const scroller = document.querySelector('[aria-label="Codex collectibles results"]');
+            const labels = [...document.querySelectorAll("article label")].filter((l) => {
+              const r = l.getBoundingClientRect();
+              return r.top > 280 && r.bottom < 720;
+            });
+            const first = labels[0];
+            const second = labels[1];
+            const firstArt = first?.closest("article");
+            const r1 = first?.getBoundingClientRect();
+            const r2 = second?.getBoundingClientRect();
+            return {
+              foundCount: labels.length,
+              scrollBefore: scroller?.scrollTop ?? 0,
+              artTopBefore: firstArt?.getBoundingClientRect().top ?? 0,
+              x1: r1 ? r1.left + r1.width / 2 : 0,
+              y1: r1 ? r1.top + r1.height / 2 : 0,
+              x2: r2 ? r2.left + r2.width / 2 : 0,
+              y2: r2 ? r2.top + r2.height / 2 : 0,
+            };
+          });
+          if (deepCheckboxTarget.foundCount < 1) {
+            throw new Error("Expected at least 1 selectable Codex checkbox in deep-scroll list view");
+          }
+          await cPage.mouse.click(deepCheckboxTarget.x1, deepCheckboxTarget.y1);
+          await cPage.waitForFunction(
+            () => Boolean(document.querySelector('[aria-label="Selected collectibles actions"]')),
+            undefined,
+            { timeout: 5_000 },
+          );
+          if (deepCheckboxTarget.foundCount >= 3) {
+            await cPage.keyboard.down("Shift");
+            await cPage.mouse.click(deepCheckboxTarget.x2, deepCheckboxTarget.y2);
+            await cPage.keyboard.up("Shift");
+            await cPage.waitForFunction(
+              () => /[2-9]\s+selected/i.test(document.querySelector('[aria-label="Selected collectibles actions"]')?.innerText ?? ""),
+              undefined,
+              { timeout: 5_000 },
+            );
+          }
+          const deepAfterClick = await cPage.evaluate(() => {
+            const shellScrolled = [...document.querySelectorAll("div")].some(
+              (el) => el.className.includes("overflow-clip") && el.scrollTop > 0,
+            );
+            const scroller = document.querySelector('[aria-label="Codex collectibles results"]');
+            const firstCheckedArt = document.querySelector("article input:checked")?.closest("article");
+            return {
+              shellScrolled,
+              scrollAfter: scroller?.scrollTop ?? 0,
+              artTopAfter: firstCheckedArt?.getBoundingClientRect().top ?? -9999,
+            };
+          });
+          if (
+            deepAfterClick.shellScrolled ||
+            Math.abs(deepAfterClick.artTopAfter - deepCheckboxTarget.artTopBefore) > 2
+          ) {
+            throw new Error(
+              `Codex deep checkbox click shifted viewport: beforeTop=${deepCheckboxTarget.artTopBefore}, afterTop=${deepAfterClick.artTopAfter}, shellScrolled=${deepAfterClick.shellScrolled}`,
+            );
+          }
+          await cPage.keyboard.press("Escape");
+          await cPage.waitForFunction(
+            () => !document.querySelector('[aria-label="Selected collectibles actions"]'),
+            undefined,
+            { timeout: 5_000 },
+          );
+
           // 5. Specialist Inventory undated date filter fix verification
           await cPage.goto(`${baseUrl}#/inventory`, { waitUntil: "domcontentloaded" });
           await assertPageHealthy(cPage, /^Inventory$/i);

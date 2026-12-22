@@ -128,6 +128,26 @@ const DURABLE_COLLECTION_CATEGORIES = new Set<CodexCategoryKey>([
     "arcanes",
 ]);
 
+const ORBITER_SEGMENT_PREREQ_BY_PATH: Readonly<Record<string, string>> = {
+    "/Lotus/Types/Items/ShipFeatureItems/VoidProjectionFeatureItem": PR.SEGMENT_VOID_RELIC,
+    "/Lotus/Types/Items/ShipFeatureItems/GeneticFoundryFeatureItem": PR.SEGMENT_INCUBATOR,
+    "/Lotus/Types/Items/ShipFeatureItems/PersonalQuartersFeatureItem": PR.SEGMENT_PERSONAL_QUARTERS,
+    "/Lotus/Types/Items/ShipFeatureItems/ArsenalMeleeFeatureItem": PR.SEGMENT_MELEE_UPGRADE,
+    "/Lotus/Types/Items/ShipFeatureItems/InfestedFoundryItem": PR.SEGMENT_HELMINTH,
+    "/Lotus/Types/Items/ShipFeatureItems/InfestedFoundryUpgradeFeatureItem": PR.SEGMENT_HELMINTH_INVIGORATION,
+    "/Lotus/Types/Items/ShipFeatureItems/InfestedFoundryArchonShardFeatureItem": PR.SEGMENT_HELMINTH_ARCHON_SHARD,
+    "/Lotus/Types/Items/ShipFeatureItems/InfestedFoundryArchonShardUpgradeFeatureItem": PR.SEGMENT_HELMINTH_COALESCENT,
+    "/Lotus/Types/Items/ShipFeatureItems/AlertsFeatureItem": PR.VORS_PRIZE,
+    "/Lotus/Types/Items/ShipFeatureItems/ArsenalFeatureItem": PR.VORS_PRIZE,
+    "/Lotus/Types/Items/ShipFeatureItems/ClanFeatureItem": PR.VORS_PRIZE,
+    "/Lotus/Types/Items/ShipFeatureItems/FoundryFeatureItem": PR.VORS_PRIZE,
+    "/Lotus/Types/Items/ShipFeatureItems/ModsFeatureItem": PR.VORS_PRIZE,
+    "/Lotus/Types/Items/ShipFeatureItems/ModsFusionFeatureItem": PR.VORS_PRIZE,
+    "/Lotus/Types/Items/ShipFeatureItems/ModsTransmuteFeatureItem": PR.VORS_PRIZE,
+    "/Lotus/Types/Items/ShipFeatureItems/SocialMenuFeatureItem": PR.VORS_PRIZE,
+    "/Lotus/Types/Items/ShipFeatureItems/SolarChartFeatureItem": PR.VORS_PRIZE,
+};
+
 export function buildCodexPlayerSignals(
     state: UserStateV2,
     effectiveCompletedPrereqs: Readonly<Record<string, boolean>>,
@@ -327,6 +347,11 @@ export function evaluateCodexItemState(
         return { ownership: "unknown", quantity: 0, isMastered, inGoals };
     }
 
+    const segmentPrereqId = ORBITER_SEGMENT_PREREQ_BY_PATH[entry.path];
+    if (segmentPrereqId && signals.completedPrereqs[segmentPrereqId]) {
+        return { ownership: "owned", quantity: Math.max(1, rawQty), isMastered, inGoals };
+    }
+
     // stock_balance (Blueprints, Components, Relics, Resources, Gear, Railjack)
     if (rawQty > 0) {
         return { ownership: "owned", quantity: rawQty, isMastered, inGoals };
@@ -337,6 +362,65 @@ export function evaluateCodexItemState(
         isMastered,
         inGoals,
     };
+}
+
+export function isCodexEntryGoalSelectable(
+    entry: Pick<CodexIndexEntry, "cid" | "path" | "cat" | "ownMode" | "goalEligible">,
+    signals: CodexPlayerSignals,
+): boolean {
+    if (!entry.goalEligible || entry.ownMode === "cosmetic_untracked") return false;
+    const st = evaluateCodexItemState(entry, signals);
+    return st.ownership !== "owned" && st.ownership !== "untracked" && !st.inGoals;
+}
+
+export function pruneValidSelectedCids(
+    rawSelectedCids: ReadonlySet<string>,
+    entriesByCid: ReadonlyMap<string, CodexIndexEntry> | null,
+    signals: CodexPlayerSignals,
+): ReadonlySet<string> {
+    if (rawSelectedCids.size === 0) return new Set();
+    if (!entriesByCid || entriesByCid.size === 0) return rawSelectedCids;
+    const pruned = new Set<string>();
+    for (const cid of rawSelectedCids) {
+        const entry = entriesByCid.get(cid);
+        if (entry && isCodexEntryGoalSelectable(entry, signals)) {
+            pruned.add(cid);
+        }
+    }
+    return pruned;
+}
+
+export function computeRangeToggledSelection(args: {
+    currentSelected: ReadonlySet<string>;
+    targetCid: string;
+    anchorCid: string | null;
+    shiftKey: boolean;
+    orderedSelectableCids: readonly string[];
+    isCidSelectable: (cid: string) => boolean;
+}): Set<string> {
+    const next = new Set(args.currentSelected);
+    if (!args.isCidSelectable(args.targetCid)) return next;
+
+    const shouldSelect = !next.has(args.targetCid);
+    if (args.shiftKey && args.anchorCid && args.anchorCid !== args.targetCid) {
+        const anchorIdx = args.orderedSelectableCids.indexOf(args.anchorCid);
+        const targetIdx = args.orderedSelectableCids.indexOf(args.targetCid);
+        if (anchorIdx >= 0 && targetIdx >= 0) {
+            const lo = Math.min(anchorIdx, targetIdx);
+            const hi = Math.max(anchorIdx, targetIdx);
+            for (let i = lo; i <= hi; i += 1) {
+                const rangeCid = args.orderedSelectableCids[i]!;
+                if (!args.isCidSelectable(rangeCid)) continue;
+                if (shouldSelect) next.add(rangeCid);
+                else next.delete(rangeCid);
+            }
+            return next;
+        }
+    }
+
+    if (shouldSelect) next.add(args.targetCid);
+    else next.delete(args.targetCid);
+    return next;
 }
 
 export function buildBulkMissingGoalPreview(args: {

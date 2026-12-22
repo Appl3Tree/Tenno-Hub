@@ -45,8 +45,27 @@ export function CodexBulkGoalsModal({
     const descId = useId();
     const dialogRef = useRef<HTMLDivElement | null>(null);
     const cancelButtonRef = useRef<HTMLButtonElement | null>(null);
-    const [showAllAddable, setShowAllAddable] = useState(false);
-    const [expandedSkippedGroups, setExpandedSkippedGroups] = useState<Record<string, boolean>>({});
+    const [modalUiState, setModalUiState] = useState<{
+        previewRef: BulkGoalPreviewSummary | null;
+        showAllAddable: boolean;
+        expandedSkippedGroups: Record<string, boolean>;
+        uncheckedCids: Set<string>;
+    }>({
+        previewRef: null,
+        showAllAddable: false,
+        expandedSkippedGroups: {},
+        uncheckedCids: new Set(),
+    });
+
+    const activeUi =
+        modalUiState.previewRef === preview
+            ? modalUiState
+            : {
+                  previewRef: preview,
+                  showAllAddable: false,
+                  expandedSkippedGroups: {},
+                  uncheckedCids: new Set<string>(),
+              };
 
     useAccessibleDialog({
         isOpen: open && preview !== null,
@@ -117,12 +136,36 @@ export function CodexBulkGoalsModal({
     if (!open || !preview) return null;
 
     const addableCount = preview.addableItems.length;
+    const selectedAddableItems = preview.addableItems.filter((item) => !activeUi.uncheckedCids.has(item.cid));
+    const selectedAddableCount = selectedAddableItems.length;
     const totalCandidates = preview.items.length;
     const skippedCount = totalCandidates - addableCount;
-    const displayedAddable = showAllAddable
+    const displayedAddable = activeUi.showAllAddable
         ? preview.addableItems
         : preview.addableItems.slice(0, INITIAL_RENDER_CAP);
     const hiddenAddableCount = Math.max(0, addableCount - displayedAddable.length);
+
+    const toggleModalItem = (cid: string) => {
+        setModalUiState((prev) => {
+            const base = prev.previewRef === preview ? prev : activeUi;
+            const nextUnchecked = new Set(base.uncheckedCids);
+            if (nextUnchecked.has(cid)) nextUnchecked.delete(cid);
+            else nextUnchecked.add(cid);
+            return { ...base, previewRef: preview, uncheckedCids: nextUnchecked };
+        });
+    };
+
+    const toggleAllModalAddable = () => {
+        setModalUiState((prev) => {
+            const base = prev.previewRef === preview ? prev : activeUi;
+            const allChecked = base.uncheckedCids.size === 0;
+            return {
+                ...base,
+                previewRef: preview,
+                uncheckedCids: allChecked ? new Set(preview.addableItems.map((i) => i.cid)) : new Set(),
+            };
+        });
+    };
 
     const scopeBadgeLabel =
         preview.scope === "selected"
@@ -178,7 +221,8 @@ export function CodexBulkGoalsModal({
 
                 <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-2.5 sm:px-5">
                     <span className="rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2.5 py-1 text-xs font-semibold tabular-nums text-[color:var(--wf-accent-text)]">
-                        Will add: {addableCount.toLocaleString()}
+                        Will add: {selectedAddableCount.toLocaleString()}
+                        {selectedAddableCount !== addableCount ? ` of ${addableCount.toLocaleString()}` : ""}
                     </span>
                     <span className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 py-1 text-xs tabular-nums text-[color:var(--wf-text-muted)]">
                         Skipped: {skippedCount.toLocaleString()}
@@ -199,9 +243,21 @@ export function CodexBulkGoalsModal({
                     <section aria-label="Items that will be added to Goals">
                         <div className="mb-2 flex items-center justify-between gap-2">
                             <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-muted)]">
-                                Will Be Added ({addableCount.toLocaleString()})
+                                Will Be Added ({selectedAddableCount.toLocaleString()}
+                                {selectedAddableCount !== addableCount ? ` / ${addableCount.toLocaleString()}` : ""})
                             </h3>
-                            <span className="text-xs text-[color:var(--wf-text-dim)]">1× target goal each</span>
+                            <div className="flex items-center gap-2">
+                                {addableCount > 1 ? (
+                                    <button
+                                        type="button"
+                                        onClick={toggleAllModalAddable}
+                                        className="rounded-lg px-2 py-0.5 text-xs font-medium text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                    >
+                                        {activeUi.uncheckedCids.size === 0 ? "Deselect all" : "Select all"}
+                                    </button>
+                                ) : null}
+                                <span className="text-xs text-[color:var(--wf-text-dim)]">1× target goal each</span>
+                            </div>
                         </div>
 
                         {addableCount === 0 ? (
@@ -212,12 +268,43 @@ export function CodexBulkGoalsModal({
                             <div className="space-y-1.5">
                                 {displayedAddable.map((item) => {
                                     const catLabel = CATEGORY_LABEL_BY_KEY.get(item.category) ?? item.category;
+                                    const itemChecked = !activeUi.uncheckedCids.has(item.cid);
                                     return (
                                         <div
                                             key={item.cid}
-                                            className="flex items-center justify-between gap-3 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-2"
+                                            className={[
+                                                "flex items-center justify-between gap-3 rounded-xl border px-3 py-2 transition-colors",
+                                                itemChecked
+                                                    ? "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)]"
+                                                    : "border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] opacity-65",
+                                            ].join(" ")}
                                         >
                                             <div className="flex min-w-0 items-center gap-2.5">
+                                                <label
+                                                    title={itemChecked ? `Exclude ${item.name} from this batch` : `Include ${item.name} in this batch`}
+                                                    className="relative inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg hover:bg-[color:var(--wf-hover)]"
+                                                >
+                                                    <input
+                                                        type="checkbox"
+                                                        checked={itemChecked}
+                                                        onChange={() => toggleModalItem(item.cid)}
+                                                        aria-label={`Include ${item.name} in Goals addition`}
+                                                        className="peer absolute inset-0 z-10 m-0 h-full w-full cursor-pointer opacity-0"
+                                                    />
+                                                    <span
+                                                        aria-hidden="true"
+                                                        className={[
+                                                            "pointer-events-none inline-flex h-4 w-4 items-center justify-center rounded border transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-[color:var(--wf-focus-ring)]",
+                                                            itemChecked
+                                                                ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                                                                : "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] text-transparent",
+                                                        ].join(" ")}
+                                                    >
+                                                        <svg className="h-3 w-3" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.4">
+                                                            <path d="M3.5 8.5 6.5 11.5 12.5 4.5" strokeLinecap="round" strokeLinejoin="round" />
+                                                        </svg>
+                                                    </span>
+                                                </label>
                                                 <CatalogThumb
                                                     catalogId={item.cid}
                                                     name={item.name}
@@ -247,7 +334,13 @@ export function CodexBulkGoalsModal({
                                 {hiddenAddableCount > 0 ? (
                                     <button
                                         type="button"
-                                        onClick={() => setShowAllAddable(true)}
+                                        onClick={() =>
+                                            setModalUiState((prev) => ({
+                                                ...(prev.previewRef === preview ? prev : activeUi),
+                                                previewRef: preview,
+                                                showAllAddable: true,
+                                            }))
+                                        }
                                         className="min-h-11 sm:min-h-9 w-full rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-xs font-medium text-[color:var(--wf-accent-text)] transition-colors hover:border-[color:var(--wf-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                                     >
                                         Show {hiddenAddableCount.toLocaleString()} more items to add
@@ -264,7 +357,7 @@ export function CodexBulkGoalsModal({
                             </h3>
 
                             {skippedGroups.map((group) => {
-                                const isExpanded = expandedSkippedGroups[group.id] ?? group.items.length <= 5;
+                                const isExpanded = activeUi.expandedSkippedGroups[group.id] ?? group.items.length <= 5;
                                 return (
                                     <div
                                         key={group.id}
@@ -274,10 +367,17 @@ export function CodexBulkGoalsModal({
                                             type="button"
                                             aria-expanded={isExpanded}
                                             onClick={() =>
-                                                setExpandedSkippedGroups((prev) => ({
-                                                    ...prev,
-                                                    [group.id]: !isExpanded,
-                                                }))
+                                                setModalUiState((prev) => {
+                                                    const base = prev.previewRef === preview ? prev : activeUi;
+                                                    return {
+                                                        ...base,
+                                                        previewRef: preview,
+                                                        expandedSkippedGroups: {
+                                                            ...base.expandedSkippedGroups,
+                                                            [group.id]: !isExpanded,
+                                                        },
+                                                    };
+                                                })
                                             }
                                             className="flex min-h-11 sm:min-h-9 w-full items-center justify-between gap-3 px-3 py-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                                         >
@@ -341,18 +441,18 @@ export function CodexBulkGoalsModal({
                     </button>
                     <button
                         type="button"
-                        disabled={addableCount === 0}
-                        onClick={() => onConfirm(preview.addableItems)}
+                        disabled={selectedAddableCount === 0}
+                        onClick={() => onConfirm(selectedAddableItems)}
                         className={[
                             "min-h-11 sm:min-h-9 rounded-xl border px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
-                            addableCount > 0
+                            selectedAddableCount > 0
                                 ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)] hover:border-[color:var(--wf-border-strong)]"
                                 : "cursor-not-allowed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-dim)] opacity-50",
                         ].join(" ")}
                     >
-                        {addableCount === 0
+                        {selectedAddableCount === 0
                             ? "Add 0 Goals"
-                            : `Add ${addableCount.toLocaleString()} ${addableCount === 1 ? "Goal" : "Goals"}`}
+                            : `Add ${selectedAddableCount.toLocaleString()} ${selectedAddableCount === 1 ? "Goal" : "Goals"}`}
                     </button>
                 </div>
             </div>

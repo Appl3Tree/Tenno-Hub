@@ -30,9 +30,9 @@
     "duplicate_arcane_mod_mirror": 185
   },
   "countsByPrecision": {
-    "exact": 12694,
+    "exact": 12695,
     "family": 0,
-    "interval": 7021,
+    "interval": 7020,
     "date_only": 0,
     "unverified": 4
   },
@@ -44,9 +44,9 @@
     "mods": 1620,
     "arcanes": 207,
     "blueprints": 1951,
-    "components": 1468,
+    "components": 1469,
     "relics": 3362,
-    "resources": 448,
+    "resources": 447,
     "gear": 186,
     "railjack": 156,
     "skins": 4995,

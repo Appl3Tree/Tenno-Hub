@@ -4,9 +4,9 @@
   "collectibleCount": 19719,
   "excludedCount": 4684,
   "countsByPrecision": {
-    "exact": 12694,
+    "exact": 12695,
     "family": 0,
-    "interval": 7021,
+    "interval": 7020,
     "date_only": 0,
     "unverified": 4
   },
@@ -18,9 +18,9 @@
     "mods": 1620,
     "arcanes": 207,
     "blueprints": 1951,
-    "components": 1468,
+    "components": 1469,
     "relics": 3362,
-    "resources": 448,
+    "resources": 447,
     "gear": 186,
     "railjack": 156,
     "skins": 4995,
@@ -33,6 +33,6 @@
     "items:/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionBase": "items:/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionA",
     "items:/Lotus/StoreItems/Types/Items/MiscItems/Forma": "items:/Lotus/Types/Items/MiscItems/Forma"
   },
-  "indexUncompressedBytes": 13427612,
-  "indexSha256": "4f36336b5dbdc2bb990f6cfe359a9cf0af3ef42fa98bc415d0c8861bddd5a19f"
+  "indexUncompressedBytes": 13428355,
+  "indexSha256": "74a0a9f85918ac32097d1af84087ca95a6dde97d0719d442fdf4b629567035b3"
 }
