@@ -5,7 +5,7 @@
 - **Tested Candidate Runtime SHA:** `1d2b71cc226fd099d2e6df2e450499fcfbca2d6b`
 - **Pinned Baseline SHA:** `f277f0b6a2c2b42d4821ab76ac6c581103292abf`
 - **Tracker Schema:** `v1` (`features.json, defects.json, research.json, decisions.json, api-fields.json, qa-cases.json, performance-and-gates.json`)
-- **Active Batch:** `M4/M5 Release Candidate — All Pre-Release Gates Passing`
+- **Active Batch:** `M5 Release Complete — All 13 Gates Passing & Live Verified`
 
 ## Milestone Progress
 
@@ -16,7 +16,7 @@
 | `M2` | Shared Data, Star Chart, Relics, Account, Shell A11y & Performance Foundations | Verified | 10 / 10 | 0 | 3 / 3 |
 | `M3` | Complete Product Area Depth Recovery & Approved Additions | Verified | 18 / 18 | 0 | 2 / 2 |
 | `M4` | Integrated Candidate Freeze, Exhaustive Matrix & Emulator Gates | Verified | 0 / 0 | 0 | 2 / 2 |
-| `M5` | Protected PR Release, Rehearsed Rollback & Live Pages Verification | Pending | 0 / 0 | 0 | 0 / 1 |
+| `M5` | Protected PR Release, Rehearsed Rollback & Live Pages Verification | Verified | 0 / 0 | 0 | 1 / 1 |
 
 ## Deterministic Snapshot Counts
 
@@ -37,7 +37,7 @@
 | QA Matrix | `qaPassed` | 33 |
 | QA Matrix | `qaFailed` | 0 |
 | QA Matrix | `qaUncovered` | 0 |
-| Release Gates | `releaseGatesPassing` / `releaseGatesTotal` | 12 / 13 |
+| Release Gates | `releaseGatesPassing` / `releaseGatesTotal` | 13 / 13 |
 
 ## Active Features Underway
 

@@ -9,7 +9,7 @@
     "owner": "Integrator",
     "priority": "P0",
     "risk": "medium",
-    "status": "verified",
+    "status": "released",
     "verification": "independently_verified",
     "playerTask": "Give maintainers a single schema-validated repository source of truth for features, defects, primary Warframe research, API field dispositions, QA cases, performance budgets, and release gates without adding a single byte to player production bundles.",
     "priorBehavior": "Status claims were scattered across CLAUDE.md, archived markdown files, docs/account-api-functional-coverage.md, progress-metrics.v1.json, and defectRegistry.ts with contradicting denominators and manual checkboxes.",
@@ -62,7 +62,7 @@
       "docs/product/STATUS.md"
     ],
     "commitSha": "1d2b71cc226fd099d2e6df2e450499fcfbca2d6b",
-    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+    "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #489, runtime SHA 1d2b71cc226fd099d2e6df2e450499fcfbca2d6b)."
   },
   {
     "id": "FEAT-WS-DESCENDIA",
@@ -74,7 +74,7 @@
     "owner": "DescendiaWorkflow",
     "priority": "P0",
     "risk": "high",
-    "status": "verified",
+    "status": "released",
     "verification": "independently_verified",
     "playerTask": "Inspect this week's 21 Descendia Infernums, understand every floor's mission objective and Penance/Spec modifiers, plan checkpoints at Infernums 7 (Marie), 14 (Lyon), and 21 (Roathe), follow Ignia/Maphica/Uriel/Arcane reward links, and track Normal and Steel Path progress.",
     "priorBehavior": "Buried inside two nested <details> in the 380px Pulse Rail, sliced combined auras/specs at 3 in 9px text, exposed raw tokens (D T_ R A C E, Co H *, Wisp/Harrow/Devil), and had zero Dashboard or Reset Tracker integration.",
@@ -135,7 +135,7 @@
       "docs/product/STATUS.md"
     ],
     "commitSha": "1d2b71cc226fd099d2e6df2e450499fcfbca2d6b",
-    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+    "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #489, runtime SHA 1d2b71cc226fd099d2e6df2e450499fcfbca2d6b)."
   },
   {
     "id": "FEAT-MEDIA-CATALOG-THUMB",
@@ -147,7 +147,7 @@
     "owner": "MediaCatalogThumb",
     "priority": "P0",
     "risk": "medium",
-    "status": "verified",
+    "status": "released",
     "verification": "independently_verified",
     "playerTask": "Visually recognize Warframes, weapons, prime parts, resources, mods, arcanes, and blueprints across Goals, Mastery, Arsenal, Planners, and Codex Dossiers without layout shift or broken icons.",
     "priorBehavior": "5 files imported CatalogThumb directly, 2 of which (GoalCard.tsx:76, Mastery.tsx:164) read undefined from stripped FULL_CATALOG.recordsById[id].raw, while Farming, Relics, and Search palette rendered text-only rows.",
@@ -208,7 +208,7 @@
       "docs/product/STATUS.md"
     ],
     "commitSha": "1d2b71cc226fd099d2e6df2e450499fcfbca2d6b",
-    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+    "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #489, runtime SHA 1d2b71cc226fd099d2e6df2e450499fcfbca2d6b)."
   },
   {
     "id": "FEAT-SHELL-NAV",
@@ -220,7 +220,7 @@
     "owner": "DesignAndA11y",
     "priority": "P0",
     "risk": "high",
-    "status": "verified",
+    "status": "released",
     "verification": "independently_verified",
     "playerTask": "Move effortlessly across all 22 workspaces, overlays, notifications, themes, and breakpoints by pointer, touch, or keyboard without losing focus, scroll, or history.",
     "priorBehavior": "24 PageKeys mapped to 22 canonical slugs, 6 modals lacked focus traps/restoration, Topbar input lacked focus-visible ring, and smoke.mjs skipped 4 canonical routes and mobile touch.",
@@ -283,7 +283,7 @@
       "docs/product/STATUS.md"
     ],
     "commitSha": "1d2b71cc226fd099d2e6df2e450499fcfbca2d6b",
-    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+    "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #489, runtime SHA 1d2b71cc226fd099d2e6df2e450499fcfbca2d6b)."
   },
   {
     "id": "FEAT-SEARCH-DETAIL",
@@ -295,7 +295,7 @@
     "owner": "SearchAndCodex",
     "priority": "P0",
     "risk": "medium",
-    "status": "verified",
+    "status": "released",
     "verification": "independently_verified",
     "playerTask": "Search any Warframe item, mod, or arcane with instant keyboard/touch navigation, inspect stats, rank effects, How to Get routes, and crafting trees, and return cleanly to the underlying workspace.",
     "priorBehavior": "SearchDetailPanel supported breadcrumb stack and focus trap, but mobile Back/Close buttons were <44px and Crafting Tree / Search palette rows lacked item thumbnails.",
@@ -352,7 +352,7 @@
       "docs/product/STATUS.md"
     ],
     "commitSha": "1d2b71cc226fd099d2e6df2e450499fcfbca2d6b",
-    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+    "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #489, runtime SHA 1d2b71cc226fd099d2e6df2e450499fcfbca2d6b)."
   },
   {
     "id": "FEAT-DASHBOARD",
@@ -364,7 +364,7 @@
     "owner": "DashboardTeam",
     "priority": "P1",
     "risk": "medium",
-    "status": "verified",
+    "status": "released",
     "verification": "independently_verified",
     "playerTask": "See immediately on launch what resets soon, which live missions advance active goals, what can be crafted or leveled right now, and check off daily/weekly Warframe tasks with undo.",
     "priorBehavior": "LiveActivitiesCard and resetTrackerWorldStateHints omitted The Descendia despite resetTrackerData defining the_descendia_normal and the_descendia_sp, and several preview lists truncated without inline counts.",
@@ -423,7 +423,7 @@
       "docs/product/STATUS.md"
     ],
     "commitSha": "1d2b71cc226fd099d2e6df2e450499fcfbca2d6b",
-    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+    "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #489, runtime SHA 1d2b71cc226fd099d2e6df2e450499fcfbca2d6b)."
   },
   {
     "id": "FEAT-WORLD-STATE",
@@ -435,7 +435,7 @@
     "owner": "WorldStateFeeds",
     "priority": "P0",
     "risk": "high",
-    "status": "verified",
+    "status": "released",
     "verification": "independently_verified",
     "playerTask": "Check real-time regional cycles, Void Fissures/Storms/Omnia, Invasions, Sortie, Archon Hunt, Archimedeas, Circuit, Nightwave, 1999 Calendar, Baro/Varzia/Darvo/Market offers, Bounties, Conclave, and News with zero silent truncation.",
     "priorBehavior": "Conclave advertised 12 challenges and rendered 4; News (5), Flash Sales (6), Baro schedule (3), Darvo ([0]), and Bounty rewards (6) truncated without expansion; 1999 Calendar modal lacked focus trap and collided across seasons.",
@@ -496,7 +496,7 @@
       "docs/product/STATUS.md"
     ],
     "commitSha": "1d2b71cc226fd099d2e6df2e450499fcfbca2d6b",
-    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+    "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #489, runtime SHA 1d2b71cc226fd099d2e6df2e450499fcfbca2d6b)."
   },
   {
     "id": "FEAT-GOALS",
@@ -508,7 +508,7 @@
     "owner": "GoalsAndFarming",
     "priority": "P0",
     "risk": "medium",
-    "status": "verified",
+    "status": "released",
     "verification": "independently_verified",
     "playerTask": "Create, prioritize, adjust, inspect crafting trees for, and complete Item, Mod, and Arcane goals while accurately allocating shared components across competing goals.",
     "priorBehavior": "GoalCard lacked priority reordering controls, deleted without Undo, read undefined thumbnail metadata, mounted duplicate mobile/desktop Combined tables, and routed picker Mods/Arcanes to addGoalItem.",
@@ -566,7 +566,7 @@
       "docs/product/STATUS.md"
     ],
     "commitSha": "1d2b71cc226fd099d2e6df2e450499fcfbca2d6b",
-    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+    "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #489, runtime SHA 1d2b71cc226fd099d2e6df2e450499fcfbca2d6b)."
   },
   {
     "id": "FEAT-MASTERY",
@@ -578,7 +578,7 @@
     "owner": "ProgressionCore",
     "priority": "P1",
     "risk": "medium",
-    "status": "verified",
+    "status": "released",
     "verification": "independently_verified",
     "playerTask": "Understand exact Mastery XP across equipment, Star Chart (27,569 Normal + 27,569 Steel Path), and Intrinsics, see what is ready to craft or level next, and batch-update mastered items.",
     "priorBehavior": "Mastery cards showed 2-letter monograms due to stripped raw.imageName; Rank-40 weapons did not consume imported Polarized Forma counts.",
@@ -630,7 +630,7 @@
       "docs/product/STATUS.md"
     ],
     "commitSha": "1d2b71cc226fd099d2e6df2e450499fcfbca2d6b",
-    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+    "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #489, runtime SHA 1d2b71cc226fd099d2e6df2e450499fcfbca2d6b)."
   },
   {
     "id": "FEAT-PREREQS",
@@ -643,7 +643,7 @@
     "owner": "ProgressionCore",
     "priority": "P0",
     "risk": "high",
-    "status": "verified",
+    "status": "released",
     "verification": "independently_verified",
     "playerTask": "Follow Warframe's main story and system unlocks in order without spoilers, see whether each requirement is manual or auto-derived from imports/Star Chart/MR, and jump directly to whatever blocks the next unlock.",
     "priorBehavior": "Rendered 138 entries flatly (49 quests + 89 systems/hubs/segments) with zero spoiler veil even when spoilerProtection was enabled, omitted aria-expanded on category accordions, and hid auto-tracked provenance in hover-only titles.",
@@ -700,7 +700,7 @@
       "docs/product/STATUS.md"
     ],
     "commitSha": "1d2b71cc226fd099d2e6df2e450499fcfbca2d6b",
-    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+    "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #489, runtime SHA 1d2b71cc226fd099d2e6df2e450499fcfbca2d6b)."
   },
   {
     "id": "FEAT-SYNDICATES",
@@ -713,7 +713,7 @@
     "owner": "SyndicatesTeam",
     "priority": "P0",
     "risk": "high",
-    "status": "verified",
+    "status": "released",
     "verification": "independently_verified",
     "playerTask": "Manage standing, daily MR caps, days-to-max, negative-rank recovery, 3-vs-4 faction pledges, rank-up sacrifices, and vendor offerings with accurate rank gates and inventory ownership.",
     "priorBehavior": "Orphaned 1,057-line SyndicateDetailsModal lost 6 sorts, 4 access filters, checklists, and days-to-max; leaked Tau syndicates under spoilerProtection; hid 76 unknown Tau rank gates; nested buttons inside role='button'; and misstated Easy-3 Steel Meridian/Red Veil ally math.",
@@ -773,7 +773,7 @@
       "docs/product/STATUS.md"
     ],
     "commitSha": "1d2b71cc226fd099d2e6df2e450499fcfbca2d6b",
-    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+    "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #489, runtime SHA 1d2b71cc226fd099d2e6df2e450499fcfbca2d6b)."
   },
   {
     "id": "FEAT-INTRINSICS",
@@ -785,7 +785,7 @@
     "owner": "ProgressionCore",
     "priority": "P1",
     "risk": "low",
-    "status": "verified",
+    "status": "released",
     "verification": "independently_verified",
     "playerTask": "Track all 5 Railjack and 4 Duviri Intrinsic disciplines (Ranks 0-10), inspect rank perks, cumulative/remaining Intrinsic costs, imported LPP_SPACE/LPP_DRIFTER pools, and 1,500 XP/rank Mastery impact.",
     "priorBehavior": "Intrinsics route was omitted from E2E smoke.mjs, IntrinsicsPanel lacked role='dialog'/Escape/focus trap, and imported LPP_DRIFTER/LPP_SPACE pools were shown only on AccountProfile.",
@@ -834,7 +834,7 @@
       "docs/product/STATUS.md"
     ],
     "commitSha": "1d2b71cc226fd099d2e6df2e450499fcfbca2d6b",
-    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+    "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #489, runtime SHA 1d2b71cc226fd099d2e6df2e450499fcfbca2d6b)."
   },
   {
     "id": "FEAT-CHALLENGES",
@@ -846,7 +846,7 @@
     "owner": "ProgressionCore",
     "priority": "P2",
     "risk": "low",
-    "status": "verified",
+    "status": "released",
     "verification": "independently_verified",
     "playerTask": "Search and filter Warframe challenges with badge art, inspect counter thresholds from imported account observations, and distinguish unearned progress from missing data.",
     "priorBehavior": "Search and filter controls used focus:outline-none with weak focus contrast.",
@@ -891,7 +891,7 @@
       "docs/product/STATUS.md"
     ],
     "commitSha": "1d2b71cc226fd099d2e6df2e450499fcfbca2d6b",
-    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+    "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #489, runtime SHA 1d2b71cc226fd099d2e6df2e450499fcfbca2d6b)."
   },
   {
     "id": "FEAT-ACCOUNT-PROFILE",
@@ -903,7 +903,7 @@
     "owner": "AccountAndImports",
     "priority": "P1",
     "risk": "medium",
-    "status": "verified",
+    "status": "released",
     "verification": "independently_verified",
     "playerTask": "Inspect imported Progression, Totals, Preset Equipment, Enemies, Codex Scans, Abilities, Missions, Conclave, and Races with clean localized names, accurate daily standing caps, and direct handoffs to Build Planner.",
     "priorBehavior": "Applied fake 16k+500*MR cap to Kahl while omitting Simaris/Conclave caps, leaked PvpGamesPendingMask bitmasks, flashed +0 import banners on unrelated edits, put non-tabs inside role='tablist', and mounted duplicate mobile+desktop scan tables.",
@@ -960,7 +960,7 @@
       "docs/product/STATUS.md"
     ],
     "commitSha": "1d2b71cc226fd099d2e6df2e450499fcfbca2d6b",
-    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+    "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #489, runtime SHA 1d2b71cc226fd099d2e6df2e450499fcfbca2d6b)."
   },
   {
     "id": "FEAT-HANDBOOK",
@@ -973,7 +973,7 @@
     "owner": "HandbookTeam",
     "priority": "P1",
     "risk": "medium",
-    "status": "verified",
+    "status": "released",
     "verification": "independently_verified",
     "playerTask": "Read curated quest order, Warframe mechanics, tips, myths, and progression advice without spoilers, jump out to Tenno-Hub planners, and return to the exact reading position.",
     "priorBehavior": "Mobile chapter drawer lacked dialog role/focus trap, bare Escape exited Handbook globally, search sliced at 24 without Show All, and returning from linked tools reset to quick-start-faq at scrollTop 0.",
@@ -1027,7 +1027,7 @@
       "docs/product/STATUS.md"
     ],
     "commitSha": "1d2b71cc226fd099d2e6df2e450499fcfbca2d6b",
-    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+    "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #489, runtime SHA 1d2b71cc226fd099d2e6df2e450499fcfbca2d6b)."
   },
   {
     "id": "FEAT-INVENTORY",
@@ -1039,7 +1039,7 @@
     "owner": "ArsenalTeam",
     "priority": "P1",
     "risk": "medium",
-    "status": "verified",
+    "status": "released",
     "verification": "independently_verified",
     "playerTask": "Browse, search, filter, and update owned quantities across Warframes, weapons, companions, resources, and prime components with fast virtualized scrolling and instant planner sync.",
     "priorBehavior": "Virtualized table and detail panel worked well with inventoryMetaLoader thumbnails; requires exhaustive boundary, filter, and mobile touch verification.",
@@ -1092,7 +1092,7 @@
       "docs/product/STATUS.md"
     ],
     "commitSha": "1d2b71cc226fd099d2e6df2e450499fcfbca2d6b",
-    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+    "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #489, runtime SHA 1d2b71cc226fd099d2e6df2e450499fcfbca2d6b)."
   },
   {
     "id": "FEAT-MODS",
@@ -1104,7 +1104,7 @@
     "owner": "ArsenalTeam",
     "priority": "P1",
     "risk": "medium",
-    "status": "verified",
+    "status": "released",
     "verification": "independently_verified",
     "playerTask": "Track owned mods, maximum owned ranks, polarity/set filters, drop locations, and custom Riven rolls feeding directly into Build Planner.",
     "priorBehavior": "Virtualized Mods list and rank tracking worked, but CustomRivenModal lacked focus trap/restoration and left its Weapon <label> unlinked from <input>.",
@@ -1151,7 +1151,7 @@
       "docs/product/STATUS.md"
     ],
     "commitSha": "1d2b71cc226fd099d2e6df2e450499fcfbca2d6b",
-    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+    "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #489, runtime SHA 1d2b71cc226fd099d2e6df2e450499fcfbca2d6b)."
   },
   {
     "id": "FEAT-ARCANES",
@@ -1163,7 +1163,7 @@
     "owner": "ArsenalTeam",
     "priority": "P1",
     "risk": "low",
-    "status": "verified",
+    "status": "released",
     "verification": "independently_verified",
     "playerTask": "Track Arcane ranks (0-5) and unranked copy counts, compute remaining copies needed for Rank 5, and jump to Descendia/Syndicate/Eidolon acquisition routes.",
     "priorBehavior": "Virtualized Arcanes view rendered thumbnails from Arcanes.json; requires full rank-math, Descendia Arcane cross-link, and touch verification.",
@@ -1210,7 +1210,7 @@
       "docs/product/STATUS.md"
     ],
     "commitSha": "1d2b71cc226fd099d2e6df2e450499fcfbca2d6b",
-    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+    "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #489, runtime SHA 1d2b71cc226fd099d2e6df2e450499fcfbca2d6b)."
   },
   {
     "id": "FEAT-STAR-CHART",
@@ -1223,7 +1223,7 @@
     "owner": "StarChartTeam",
     "priority": "P0",
     "risk": "high",
-    "status": "verified",
+    "status": "released",
     "verification": "independently_verified",
     "playerTask": "Explore every Origin, Proxima, Duviri, and Tau planet and mission node, inspect verified drop tables/rotations and Junction tasks/rewards, and track Normal and Steel Path node completion.",
     "priorBehavior": "Inspector overflowed/broke scroll on mobile & desktop (:1758), Proxima & Tau omitted dropMetaLookup showing All (0), tauVisuals suppressed all Tau node labels (:1300), Duviri wrote to orphaned node:duviri/circuit (:41), and StarChartModal/ListView had dialog and header button a11y gaps.",
@@ -1286,7 +1286,7 @@
       "docs/product/STATUS.md"
     ],
     "commitSha": "1d2b71cc226fd099d2e6df2e450499fcfbca2d6b",
-    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+    "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #489, runtime SHA 1d2b71cc226fd099d2e6df2e450499fcfbca2d6b)."
   },
   {
     "id": "FEAT-FARMING",
@@ -1298,7 +1298,7 @@
     "owner": "GoalsAndFarming",
     "priority": "P0",
     "risk": "high",
-    "status": "verified",
+    "status": "released",
     "verification": "independently_verified",
     "playerTask": "Turn active goals and syndicate sacrifices into ranked Targeted and Overlap mission farms with exact probabilities, expected runs, live fissure/bounty matches, and clear explanations of locked or vaulted alternatives.",
     "priorBehavior": "Hard-truncated routes at 12 without expansion (:525), hid focus rings on search/count inputs (:557, 1374), rendered ~20px route pills, and had unreconciled progress-metrics vs candidate-summary ledgers.",
@@ -1358,7 +1358,7 @@
       "docs/product/STATUS.md"
     ],
     "commitSha": "1d2b71cc226fd099d2e6df2e450499fcfbca2d6b",
-    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+    "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #489, runtime SHA 1d2b71cc226fd099d2e6df2e450499fcfbca2d6b)."
   },
   {
     "id": "FEAT-RELIC-PLANNER",
@@ -1370,7 +1370,7 @@
     "owner": "RelicPlannerTeam",
     "priority": "P0",
     "risk": "medium",
-    "status": "verified",
+    "status": "released",
     "verification": "independently_verified",
     "playerTask": "Distinguish farming unowned relics from cracking owned (including vaulted) relics, match active fissures with exact Omnia rules, and calculate refinement Void Trace runs accurately.",
     "priorBehavior": "Falsely matched Omnia Fissures to Requiem relics, calculated Void Trace runs using minimum 6/run instead of average 18/run, sliced active fissures at 9 without expansion, and left VoidTraceCalc labels unassociated.",
@@ -1427,7 +1427,7 @@
       "docs/product/STATUS.md"
     ],
     "commitSha": "1d2b71cc226fd099d2e6df2e450499fcfbca2d6b",
-    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+    "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #489, runtime SHA 1d2b71cc226fd099d2e6df2e450499fcfbca2d6b)."
   },
   {
     "id": "FEAT-BUILD-PLANNER",
@@ -1440,7 +1440,7 @@
     "owner": "BuildPlannerTeam",
     "priority": "P0",
     "risk": "high",
-    "status": "verified",
+    "status": "released",
     "verification": "independently_verified",
     "playerTask": "Configure, compare, explain, and auto-optimize Warframe weapon builds across Burst, Scaling, Crit, and Status goals respecting owned mod ranks, Rivens, Arcanes, Incarnon evolutions, Valence bonuses, and imported polarities without freezing the browser.",
     "priorBehavior": "Spawned/disposed worker pool on every click, ran Incarnon screening on main thread, lacked worker timeout/progress guards (12/311 exhaustive timeouts), and never wired imported slotPolarities.",
@@ -1501,7 +1501,7 @@
       "docs/product/STATUS.md"
     ],
     "commitSha": "1d2b71cc226fd099d2e6df2e450499fcfbca2d6b",
-    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+    "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #489, runtime SHA 1d2b71cc226fd099d2e6df2e450499fcfbca2d6b)."
   },
   {
     "id": "FEAT-BUILD-SHARE",
@@ -1513,7 +1513,7 @@
     "owner": "BuildPlannerTeam",
     "priority": "P1",
     "risk": "low",
-    "status": "verified",
+    "status": "released",
     "verification": "independently_verified",
     "playerTask": "Copy a compact shareable URL or code for any weapon build and open shared links directly into ModBuilder with full mod, rank, polarity, arcane, valence, Incarnon, and target fidelity.",
     "priorBehavior": "Unit-tested in modBuilderShare.test.ts (z1. deflate-raw and u1. uncompressed codecs) but had zero browser E2E coverage in smoke.mjs.",
@@ -1559,7 +1559,7 @@
       "docs/product/STATUS.md"
     ],
     "commitSha": "1d2b71cc226fd099d2e6df2e450499fcfbca2d6b",
-    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+    "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #489, runtime SHA 1d2b71cc226fd099d2e6df2e450499fcfbca2d6b)."
   },
   {
     "id": "FEAT-PORTAU-SOLVER",
@@ -1571,7 +1571,7 @@
     "owner": "SolversTeam",
     "priority": "P1",
     "risk": "medium",
-    "status": "verified",
+    "status": "released",
     "verification": "independently_verified",
     "playerTask": "Set up or play through Warframe's Portau card game by pointer, touch, or keyboard alone, inspect ranked move probabilities and Joker/trade suggestions, and undo or reset turns cleanly.",
     "priorBehavior": "Completely omitted from smoke.mjs, blocked keyboard users from playing selected cards/Jokers onto board cells (onPointerDown div), lacked Undo, used 7px-9px text, and placed transient status inside <h1>.",
@@ -1622,7 +1622,7 @@
       "docs/product/STATUS.md"
     ],
     "commitSha": "1d2b71cc226fd099d2e6df2e450499fcfbca2d6b",
-    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+    "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #489, runtime SHA 1d2b71cc226fd099d2e6df2e450499fcfbca2d6b)."
   },
   {
     "id": "FEAT-KOMI-SOLVER",
@@ -1634,7 +1634,7 @@
     "owner": "SolversTeam",
     "priority": "P1",
     "risk": "low",
-    "status": "verified",
+    "status": "released",
     "verification": "independently_verified",
     "playerTask": "Practice Duviri Komi or mirror a live match on 9x9 or 5x5 boards without dragging, follow tactical capture suggestions, and undo moves cleanly on desktop and mobile.",
     "priorBehavior": "Omitted from smoke.mjs, rendered nested <main> inside Shell <main>, linked to warframe.fandom.com, put role='img' on live win-chance text, and squeezed 9x9 cells on narrow screens.",
@@ -1684,7 +1684,7 @@
       "docs/product/STATUS.md"
     ],
     "commitSha": "1d2b71cc226fd099d2e6df2e450499fcfbca2d6b",
-    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+    "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #489, runtime SHA 1d2b71cc226fd099d2e6df2e450499fcfbca2d6b)."
   },
   {
     "id": "FEAT-IMPORTS",
@@ -1696,7 +1696,7 @@
     "owner": "AccountAndImports",
     "priority": "P0",
     "risk": "high",
-    "status": "verified",
+    "status": "released",
     "verification": "independently_verified",
     "playerTask": "Import Warframe account progress via account ID, official profile JSON, or AlecaFrame, preview changes before merging, export/restore full Progress Pack v2 backups, and sync safely across devices.",
     "priorBehavior": "Supported confirmation preview, ModBuilder saved-build restore, and Firestore rules, while AlecaFrame skipped EvolutionProgress, focus rings were weak on form inputs, and rollback compatibility needed explicit M4 rehearsal.",
@@ -1753,7 +1753,7 @@
       "docs/product/STATUS.md"
     ],
     "commitSha": "1d2b71cc226fd099d2e6df2e450499fcfbca2d6b",
-    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+    "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #489, runtime SHA 1d2b71cc226fd099d2e6df2e450499fcfbca2d6b)."
   },
   {
     "id": "FEAT-SETTINGS",
@@ -1765,7 +1765,7 @@
     "owner": "DesignAndA11y",
     "priority": "P1",
     "risk": "medium",
-    "status": "verified",
+    "status": "released",
     "verification": "independently_verified",
     "playerTask": "Configure dark/light theme, display timezone, spoiler protection, World State event filters, and safely reset or troubleshoot local/cloud state with clear backup guarantees.",
     "priorBehavior": "World Event switches were 20x36px unlabeled buttons without focus rings, timezone <label> lacked htmlFor, and Reset to Defaults copy gave conflicting local-vs-cloud preservation messages.",
@@ -1819,7 +1819,7 @@
       "docs/product/STATUS.md"
     ],
     "commitSha": "1d2b71cc226fd099d2e6df2e450499fcfbca2d6b",
-    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+    "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #489, runtime SHA 1d2b71cc226fd099d2e6df2e450499fcfbca2d6b)."
   },
   {
     "id": "FEAT-DIAGNOSTICS",
@@ -1832,7 +1832,7 @@
     "owner": "AcquisitionPipeline",
     "priority": "P1",
     "risk": "medium",
-    "status": "verified",
+    "status": "released",
     "verification": "independently_verified",
     "playerTask": "Inspect catalog completeness, acquisition dispositions, quarantined routes, mastery debug totals, and sanitized troubleshooting exports without false-positive legacy warnings.",
     "priorBehavior": "Hidden from nav, omitted from smoke.mjs, buried inside an unlabeled collapsed <details> in Settings.tsx:178-181, duplicated Defect Registry sections, and ran obsolete defectRegistry.ts checks.",
@@ -1883,7 +1883,7 @@
       "docs/product/STATUS.md"
     ],
     "commitSha": "1d2b71cc226fd099d2e6df2e450499fcfbca2d6b",
-    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification."
+    "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #489, runtime SHA 1d2b71cc226fd099d2e6df2e450499fcfbca2d6b)."
   },
   {
     "id": "FEAT-ADD-NIGHTWAVE-PLANNER",
@@ -1895,7 +1895,7 @@
     "owner": "WorldStateFeeds",
     "priority": "P2",
     "risk": "low",
-    "status": "verified",
+    "status": "released",
     "verification": "independently_verified",
     "playerTask": "Identify which active Nightwave daily, weekly, and elite weekly Acts yield target ranks/Creds fastest and overlap into the fewest mission runs.",
     "priorBehavior": "Nightwave listed active Acts flatly without standing-efficiency ranking, overlap grouping, or optional season pool preview.",
@@ -1938,7 +1938,7 @@
       "docs/product/STATUS.md"
     ],
     "commitSha": "1d2b71cc226fd099d2e6df2e450499fcfbca2d6b",
-    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification.",
+    "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #489, runtime SHA 1d2b71cc226fd099d2e6df2e450499fcfbca2d6b).",
     "isProposedAddition": true
   },
   {
@@ -1951,7 +1951,7 @@
     "owner": "WorldStateFeeds",
     "priority": "P1",
     "risk": "low",
-    "status": "verified",
+    "status": "released",
     "verification": "independently_verified",
     "playerTask": "See exact upcoming UTC return windows and Steel Essence costs for Umbra Forma Blueprint, 50,000 Kuva, Shotgun/Rifle/Zaw/Kitgun Rivens, and evergreen Teshin Honors.",
     "priorBehavior": "worldStateCache.ts:1645-1653 normalized steelPath.rotation and evergreens, but WorldState.tsx:1025-1035 rendered only currentReward.",
@@ -1994,7 +1994,7 @@
       "docs/product/STATUS.md"
     ],
     "commitSha": "1d2b71cc226fd099d2e6df2e450499fcfbca2d6b",
-    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification.",
+    "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #489, runtime SHA 1d2b71cc226fd099d2e6df2e450499fcfbca2d6b).",
     "isProposedAddition": true
   },
   {
@@ -2007,7 +2007,7 @@
     "owner": "DashboardTeam",
     "priority": "P2",
     "risk": "medium",
-    "status": "verified",
+    "status": "released",
     "verification": "independently_verified",
     "playerTask": "Pick an available play window (15, 30, or 60 minutes) and get an explainable sequence of accessible activities combining expiring fissures/bounties, daily/weekly resets, and highest-leverage goal farms.",
     "priorBehavior": "Dashboard showed separate reset checklists, live opportunities, and goal cards without synthesizing a time-bounded play plan.",
@@ -2055,7 +2055,7 @@
       "docs/product/STATUS.md"
     ],
     "commitSha": "1d2b71cc226fd099d2e6df2e450499fcfbca2d6b",
-    "nextAction": "Verified on candidate build; ready for PR review, merge, and live Pages deployment verification.",
+    "nextAction": "Released and verified live on https://appl3tree.github.io/Tenno-Hub/ (PR #489, runtime SHA 1d2b71cc226fd099d2e6df2e450499fcfbca2d6b).",
     "isProposedAddition": true
   }
 ]

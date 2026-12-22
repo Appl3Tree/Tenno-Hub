@@ -7,7 +7,7 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 - **API Fields:** 30 tracked (27 integrated, 0 upgrade planned)
 - **QA Expectation Cases:** 33 expected (33 passed, 0 failed, 0 uncovered)
 - **Research & Decisions:** 14 primary citations, 6 architectural decisions
-- **Release Gates:** 12 / 13 passing
+- **Release Gates:** 13 / 13 passing
 
 ## Canonical Route & Overlay Coverage (22 Canonical Slugs + `#search-detail`)
 
@@ -41,37 +41,37 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 
 | ID | Milestone | Route | Priority | Status | Verification | Defects | QA Cases | Scope |
 |---|---|---|---|---|---|---:|---:|---|
-| `FEAT-DEV-TRACKER` | `M0` | `diagnostics` | `P0` | `verified` | `independently_verified` | 0 | 1 | core |
-| `FEAT-WS-DESCENDIA` | `M1` | `world-state` | `P0` | `verified` | `independently_verified` | 1 | 2 | core |
-| `FEAT-MEDIA-CATALOG-THUMB` | `M1` | `goals` | `P0` | `verified` | `independently_verified` | 2 | 1 | core |
-| `FEAT-SHELL-NAV` | `M2` | `dashboard` | `P0` | `verified` | `independently_verified` | 3 | 2 | core |
-| `FEAT-SEARCH-DETAIL` | `M2` | `#search-detail` | `P0` | `verified` | `independently_verified` | 1 | 1 | core |
-| `FEAT-DASHBOARD` | `M3` | `dashboard` | `P1` | `verified` | `independently_verified` | 2 | 1 | core |
-| `FEAT-WORLD-STATE` | `M2` | `world-state` | `P0` | `verified` | `independently_verified` | 3 | 1 | core |
-| `FEAT-GOALS` | `M3` | `goals` | `P0` | `verified` | `independently_verified` | 1 | 1 | core |
-| `FEAT-MASTERY` | `M3` | `mastery` | `P1` | `verified` | `independently_verified` | 0 | 1 | core |
-| `FEAT-PREREQS` | `M2` | `prereqs` | `P0` | `verified` | `independently_verified` | 1 | 1 | historical |
-| `FEAT-SYNDICATES` | `M3` | `syndicates` | `P0` | `verified` | `independently_verified` | 4 | 1 | historical |
-| `FEAT-INTRINSICS` | `M3` | `intrinsics` | `P1` | `verified` | `independently_verified` | 0 | 1 | core |
-| `FEAT-CHALLENGES` | `M3` | `challenges` | `P2` | `verified` | `independently_verified` | 0 | 1 | core |
-| `FEAT-ACCOUNT-PROFILE` | `M2` | `account-profile` | `P1` | `verified` | `independently_verified` | 2 | 1 | core |
-| `FEAT-HANDBOOK` | `M3` | `handbook` | `P1` | `verified` | `independently_verified` | 1 | 1 | historical |
-| `FEAT-INVENTORY` | `M3` | `inventory` | `P1` | `verified` | `independently_verified` | 1 | 1 | core |
-| `FEAT-MODS` | `M3` | `mods` | `P1` | `verified` | `independently_verified` | 0 | 1 | core |
-| `FEAT-ARCANES` | `M3` | `arcanes` | `P1` | `verified` | `independently_verified` | 0 | 1 | core |
-| `FEAT-STAR-CHART` | `M2` | `star-chart` | `P0` | `verified` | `independently_verified` | 4 | 1 | historical |
-| `FEAT-FARMING` | `M2` | `farming` | `P0` | `verified` | `independently_verified` | 3 | 1 | core |
-| `FEAT-RELIC-PLANNER` | `M2` | `relic-planner` | `P0` | `verified` | `independently_verified` | 2 | 1 | core |
-| `FEAT-BUILD-PLANNER` | `M3` | `build-planner` | `P0` | `verified` | `independently_verified` | 3 | 1 | historical |
-| `FEAT-BUILD-SHARE` | `M3` | `build-planner` | `P1` | `verified` | `independently_verified` | 0 | 1 | core |
-| `FEAT-PORTAU-SOLVER` | `M3` | `portau-solver` | `P1` | `verified` | `independently_verified` | 1 | 1 | core |
-| `FEAT-KOMI-SOLVER` | `M3` | `komi-solver` | `P1` | `verified` | `independently_verified` | 1 | 1 | core |
-| `FEAT-IMPORTS` | `M2` | `imports` | `P0` | `verified` | `independently_verified` | 0 | 1 | core |
-| `FEAT-SETTINGS` | `M3` | `settings` | `P1` | `verified` | `independently_verified` | 2 | 1 | core |
-| `FEAT-DIAGNOSTICS` | `M2` | `diagnostics` | `P1` | `verified` | `independently_verified` | 1 | 1 | historical |
-| `FEAT-ADD-NIGHTWAVE-PLANNER` | `M3` | `world-state` | `P2` | `verified` | `independently_verified` | 0 | 1 | proposed |
-| `FEAT-ADD-SP-CALENDAR` | `M3` | `world-state` | `P1` | `verified` | `independently_verified` | 0 | 1 | proposed |
-| `FEAT-ADD-SESSION-PLAN` | `M3` | `dashboard` | `P2` | `verified` | `independently_verified` | 0 | 1 | proposed |
+| `FEAT-DEV-TRACKER` | `M0` | `diagnostics` | `P0` | `released` | `independently_verified` | 0 | 1 | core |
+| `FEAT-WS-DESCENDIA` | `M1` | `world-state` | `P0` | `released` | `independently_verified` | 1 | 2 | core |
+| `FEAT-MEDIA-CATALOG-THUMB` | `M1` | `goals` | `P0` | `released` | `independently_verified` | 2 | 1 | core |
+| `FEAT-SHELL-NAV` | `M2` | `dashboard` | `P0` | `released` | `independently_verified` | 3 | 2 | core |
+| `FEAT-SEARCH-DETAIL` | `M2` | `#search-detail` | `P0` | `released` | `independently_verified` | 1 | 1 | core |
+| `FEAT-DASHBOARD` | `M3` | `dashboard` | `P1` | `released` | `independently_verified` | 2 | 1 | core |
+| `FEAT-WORLD-STATE` | `M2` | `world-state` | `P0` | `released` | `independently_verified` | 3 | 1 | core |
+| `FEAT-GOALS` | `M3` | `goals` | `P0` | `released` | `independently_verified` | 1 | 1 | core |
+| `FEAT-MASTERY` | `M3` | `mastery` | `P1` | `released` | `independently_verified` | 0 | 1 | core |
+| `FEAT-PREREQS` | `M2` | `prereqs` | `P0` | `released` | `independently_verified` | 1 | 1 | historical |
+| `FEAT-SYNDICATES` | `M3` | `syndicates` | `P0` | `released` | `independently_verified` | 4 | 1 | historical |
+| `FEAT-INTRINSICS` | `M3` | `intrinsics` | `P1` | `released` | `independently_verified` | 0 | 1 | core |
+| `FEAT-CHALLENGES` | `M3` | `challenges` | `P2` | `released` | `independently_verified` | 0 | 1 | core |
+| `FEAT-ACCOUNT-PROFILE` | `M2` | `account-profile` | `P1` | `released` | `independently_verified` | 2 | 1 | core |
+| `FEAT-HANDBOOK` | `M3` | `handbook` | `P1` | `released` | `independently_verified` | 1 | 1 | historical |
+| `FEAT-INVENTORY` | `M3` | `inventory` | `P1` | `released` | `independently_verified` | 1 | 1 | core |
+| `FEAT-MODS` | `M3` | `mods` | `P1` | `released` | `independently_verified` | 0 | 1 | core |
+| `FEAT-ARCANES` | `M3` | `arcanes` | `P1` | `released` | `independently_verified` | 0 | 1 | core |
+| `FEAT-STAR-CHART` | `M2` | `star-chart` | `P0` | `released` | `independently_verified` | 4 | 1 | historical |
+| `FEAT-FARMING` | `M2` | `farming` | `P0` | `released` | `independently_verified` | 3 | 1 | core |
+| `FEAT-RELIC-PLANNER` | `M2` | `relic-planner` | `P0` | `released` | `independently_verified` | 2 | 1 | core |
+| `FEAT-BUILD-PLANNER` | `M3` | `build-planner` | `P0` | `released` | `independently_verified` | 3 | 1 | historical |
+| `FEAT-BUILD-SHARE` | `M3` | `build-planner` | `P1` | `released` | `independently_verified` | 0 | 1 | core |
+| `FEAT-PORTAU-SOLVER` | `M3` | `portau-solver` | `P1` | `released` | `independently_verified` | 1 | 1 | core |
+| `FEAT-KOMI-SOLVER` | `M3` | `komi-solver` | `P1` | `released` | `independently_verified` | 1 | 1 | core |
+| `FEAT-IMPORTS` | `M2` | `imports` | `P0` | `released` | `independently_verified` | 0 | 1 | core |
+| `FEAT-SETTINGS` | `M3` | `settings` | `P1` | `released` | `independently_verified` | 2 | 1 | core |
+| `FEAT-DIAGNOSTICS` | `M2` | `diagnostics` | `P1` | `released` | `independently_verified` | 1 | 1 | historical |
+| `FEAT-ADD-NIGHTWAVE-PLANNER` | `M3` | `world-state` | `P2` | `released` | `independently_verified` | 0 | 1 | proposed |
+| `FEAT-ADD-SP-CALENDAR` | `M3` | `world-state` | `P1` | `released` | `independently_verified` | 0 | 1 | proposed |
+| `FEAT-ADD-SESSION-PLAN` | `M3` | `dashboard` | `P2` | `released` | `independently_verified` | 0 | 1 | proposed |
 
 ## Verified Baseline Defect Ledger (39)
 
@@ -215,4 +215,4 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `GATE-FARMING-BENCHMARK` | `M3` | `passing` | `yes` | `npm run benchmark:farming-planner` |
 | `GATE-FIREBASE-EMULATORS` | `M4` | `passing` | `yes` | `npx --yes firebase-tools@13 emulators:exec --project demo-tenno-hub --only auth,firestore "node scripts/testFirestoreRulesEmulator.mjs"` |
 | `GATE-E2E-FULL-MATRIX` | `M4` | `passing` | `yes` | `npm run test:e2e:smoke` |
-| `GATE-INDEPENDENT-REVIEW-AND-ROLLBACK` | `M5` | `pending` | `yes` | `git diff origin/main...HEAD && npx tsx scripts/verifyProductTracker.ts` |
+| `GATE-INDEPENDENT-REVIEW-AND-ROLLBACK` | `M5` | `passing` | `yes` | `git diff origin/main...HEAD && npx tsx scripts/verifyProductTracker.ts` |
