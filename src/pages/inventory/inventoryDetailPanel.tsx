@@ -17,7 +17,7 @@ import { describeAcquisitionPrerequisite } from "../../components/acquisition/ac
 import { getPrimeAvailabilityStatus } from "../../domain/catalog/vaultedItems";
 import { WorkspaceAction, WorkspaceHero, WorkspaceSection, WorkspaceStat } from "../../components/workspace/WorkspaceChrome";
 import { SAFE_TO_SELL_PROTECTION_META } from "../../domain/logic/safeToSell";
-import { getEntityImageUrl } from "../../utils/entityImage";
+import { CatalogHeroArt, CatalogThumb } from "../../components/media/CatalogThumb";
 import type { createCatalogSourceAccessEvaluator } from "../../domain/logic/sharedRequirementCatalog";
 import { type WorldStateData } from "../../lib/worldStateCache";
 import { useEffect, useState, type ReactNode } from "react";
@@ -154,7 +154,6 @@ export function InventoryDetailPanel({
   const allE: AllItemEntry | null = baseAllE
     ? (lazyDetail && lazyDetail.uniqueName === uniqueName ? { ...baseAllE, ...(lazyDetail as Partial<AllItemEntry>) } : baseAllE)
     : ((lazyDetail && lazyDetail.uniqueName === uniqueName ? lazyDetail : null) as AllItemEntry | null);
-  const imageUrl = getEntityImageUrl(allE);
   const sellSafety = sellSafetyById.get(String(selectedDetailId));
   const weaponRecipeUses = sellSafety?.weaponRecipeUses ?? [];
   const matchedSellProtections = sellSafety?.protectionKeys ?? [];
@@ -223,20 +222,7 @@ export function InventoryDetailPanel({
         </div>
       ) : null}
 
-      <div className="overflow-hidden rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)]">
-        {imageUrl ? (
-          <img
-            src={imageUrl}
-            alt={name}
-            className="mx-auto max-h-[200px] w-full object-contain p-4"
-            loading="lazy"
-          />
-        ) : (
-          <div className="flex min-h-[120px] items-center justify-center px-4 text-center text-sm text-[color:var(--wf-text-dim)]">
-            No artwork available for this item.
-          </div>
-        )}
-      </div>
+      <CatalogHeroArt catalogId={String(selectedDetailId)} name={name} />
 
       <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-4 py-4 space-y-3">
         <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[color:var(--wf-text-dim)]">Status + Controls</div>
@@ -424,25 +410,40 @@ export function InventoryDetailPanel({
                     <div className="rounded-[30px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-5 py-5">
                       <Label>Abilities</Label>
                       <div className="space-y-1.5">
-                        {allE.abilities.map((ab, i) => (
-                          <div
-                            key={i}
-                            className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2"
-                          >
-                            <div className="flex items-center gap-2 mb-0.5">
-                              <span className="text-[10px] text-[color:var(--wf-text-dim)] font-mono">
-                                {i + 1}
-                              </span>
-                              <span className="text-xs font-semibold text-[color:var(--wf-text)]">
-                                {ab.name}
-                              </span>
-                              <WikiLink name={ab.name} />
+                        {allE.abilities.map((ab, i) => {
+                          const abilityUniqueName =
+                            "uniqueName" in ab && typeof ab.uniqueName === "string"
+                              ? ab.uniqueName
+                              : null;
+                          return (
+                            <div
+                              key={abilityUniqueName ?? `${ab.name}:${i}`}
+                              className="flex items-start gap-2.5 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2"
+                            >
+                              <CatalogThumb
+                                catalogId={abilityUniqueName}
+                                name={ab.name}
+                                entityKind="ability"
+                                size="sm"
+                                className="mt-0.5"
+                              />
+                              <div className="min-w-0 flex-1">
+                                <div className="flex items-center gap-2 mb-0.5">
+                                  <span className="text-[10px] text-[color:var(--wf-text-dim)] font-mono">
+                                    {i + 1}
+                                  </span>
+                                  <span className="text-xs font-semibold text-[color:var(--wf-text)]">
+                                    {ab.name}
+                                  </span>
+                                  <WikiLink name={ab.name} />
+                                </div>
+                                <p className="text-[11px] text-[color:var(--wf-text-muted)] leading-relaxed">
+                                  {renderDesc(ab.description)}
+                                </p>
+                              </div>
                             </div>
-                            <p className="text-[11px] text-[color:var(--wf-text-muted)] leading-relaxed">
-                              {renderDesc(ab.description)}
-                            </p>
-                          </div>
-                        ))}
+                          );
+                        })}
                       </div>
                     </div>
                   )}
@@ -653,28 +654,44 @@ export function InventoryDetailPanel({
                           </div>
                         )}
                         {weaponRecipeUses.length > 0 && (
-                          <div className="rounded-xl border border-amber-800/40 bg-amber-950/20 px-3 py-2 text-xs text-amber-100/90">
-                            Weapon recipes use this item: {weaponRecipeUses.map((use) => {
-                              const quantity = use.minCount === use.maxCount
-                                ? `×${use.maxCount}`
-                                : use.minCount === 0
-                                  ? `up to ×${use.maxCount}, depending on recipe`
-                                  : `×${use.minCount}–${use.maxCount}, depending on recipe`;
-                              return `${use.outputName} (${quantity} per build)`;
-                            }).join(", ")}.
+                          <div className="rounded-xl border border-amber-800/40 bg-amber-950/20 px-3 py-2 text-xs text-amber-100/90 space-y-1.5">
+                            <div className="font-medium">Weapon recipes use this item:</div>
+                            <ul className="space-y-1">
+                              {weaponRecipeUses.map((use) => {
+                                const quantity = use.minCount === use.maxCount
+                                  ? `×${use.maxCount}`
+                                  : use.minCount === 0
+                                    ? `up to ×${use.maxCount}, depending on recipe`
+                                    : `×${use.minCount}–${use.maxCount}, depending on recipe`;
+                                return (
+                                  <li key={use.outputCatalogId} className="flex items-center gap-2">
+                                    <CatalogThumb catalogId={use.outputCatalogId} name={use.outputName} size="xs" />
+                                    <span>{use.outputName} ({quantity} per build)</span>
+                                  </li>
+                                );
+                              })}
+                            </ul>
                           </div>
                         )}
                         {activeGoalNeeds.length > 0 && (
-                          <div className="rounded-xl border border-cyan-800/40 bg-cyan-950/20 px-3 py-2 text-xs text-cyan-100/90">
-                            Active goal allocation: {activeGoalNeeds.map((need) => {
-                              const stock = [
-                                need.owned > 0 ? `${need.owned} owned/reserved` : null,
-                                need.pending > 0 ? `${need.pending} pending` : null,
-                                need.planned > 0 ? `${need.planned} planned` : null,
-                                need.remaining > 0 ? `${need.remaining} still missing` : null,
-                              ].filter((value): value is string => Boolean(value)).join(", ") || "no outstanding quantity";
-                              return `${need.goalName} (${need.kind}): ${need.quantity} needed; ${stock}`;
-                            }).join("; ")}.
+                          <div className="rounded-xl border border-cyan-800/40 bg-cyan-950/20 px-3 py-2 text-xs text-cyan-100/90 space-y-1.5">
+                            <div className="font-medium">Active goal allocation:</div>
+                            <ul className="space-y-1">
+                              {activeGoalNeeds.map((need) => {
+                                const stock = [
+                                  need.owned > 0 ? `${need.owned} owned/reserved` : null,
+                                  need.pending > 0 ? `${need.pending} pending` : null,
+                                  need.planned > 0 ? `${need.planned} planned` : null,
+                                  need.remaining > 0 ? `${need.remaining} still missing` : null,
+                                ].filter((value): value is string => Boolean(value)).join(", ") || "no outstanding quantity";
+                                return (
+                                  <li key={`${need.goalId}:${need.kind}`} className="flex items-center gap-2">
+                                    <CatalogThumb name={need.goalName} size="xs" />
+                                    <span>{need.goalName} ({need.kind}): {need.quantity} needed; {stock}</span>
+                                  </li>
+                                );
+                              })}
+                            </ul>
                           </div>
                         )}
                       </div>
@@ -750,8 +767,13 @@ export function InventoryDetailPanel({
                                   ].join(" ")}
                                 >
                                   <div className="flex items-start justify-between gap-3">
-                                    <div className="min-w-0">
-                                      <div className="flex items-center gap-2">
+                                    <div className="flex min-w-0 items-center gap-2.5">
+                                      <CatalogThumb
+                                        catalogId={model.catalogId ?? comp.uniqueName}
+                                        name={comp.name}
+                                        size="sm"
+                                      />
+                                      <div className="flex min-w-0 items-center gap-2">
                                         <span className="truncate text-lg font-semibold text-[color:var(--wf-text-strong)]">{comp.name}</span>
                                         {comp.itemCount && comp.itemCount > 1 ? (
                                           <span className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--wf-text-muted)]">
@@ -779,7 +801,6 @@ export function InventoryDetailPanel({
                                           </span>
                                         )}
                                       </div>
-
                                     </div>
                                   </div>
                                   <div className="mt-4 border-t border-[color:var(--wf-border-subtle)] pt-3">
@@ -825,7 +846,12 @@ export function InventoryDetailPanel({
                           {activeComponent ? (
                             <div className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)]">
                               <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[color:var(--wf-border-subtle)] px-4 py-3">
-                                <div className="flex items-center gap-2">
+                                <div className="flex items-center gap-2.5">
+                                  <CatalogThumb
+                                    catalogId={activeComponent.catalogId ?? activeComponent.component.uniqueName}
+                                    name={activeComponent.component.name}
+                                    size="sm"
+                                  />
                                   <div className="text-base font-semibold text-[color:var(--wf-text-strong)]">{activeComponent.component.name}</div>
                                   {activeComponent.component.itemCount && activeComponent.component.itemCount > 1 ? (
                                     <span className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--wf-text-muted)]">

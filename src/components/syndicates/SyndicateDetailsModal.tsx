@@ -8,7 +8,6 @@ import type {
     SyndicateRankUpRequirement,
     SyndicateVendorEntry,
 } from "../../domain/catalog/syndicates/syndicateVendorCatalog";
-import { resolveCatalogMedia, useCatalogMediaReady, type CatalogItemMedia } from "../../domain/catalog/useCatalogItemMedia";
 import { spendableStandingRange } from "../../domain/account/standingReconciliation";
 import { getGoalCatalogKindForCatalogId } from "../../domain/goals/catalogGoals";
 import { SY } from "../../domain/ids/syndicateIds";
@@ -22,7 +21,7 @@ import { useTrackerStore } from "../../store/store";
 import { useAccessibleDialog } from "../../ui/hooks/useAccessibleDialog";
 import { CatalogThumb } from "../media/CatalogThumb";
 import { SynthesisTargetsPanel } from "./SimarisSynthesisModal";
-import { CANONICAL_SYNDICATES, syndicateIconUrl, type CanonicalSyndicate } from "./syndicateData";
+import { CANONICAL_SYNDICATES, type CanonicalSyndicate } from "./syndicateData";
 import {
     computeDailyStandingCap,
     computeNetRatesForPrimary,
@@ -114,29 +113,41 @@ function offeringKey(o: OfferingWithVendor): string {
     return buildVendorOfferingKey(o.vendorId, o.name);
 }
 
-function resolveOfferingThumbMedia(offering: OfferingWithVendor, catalogId?: string): CatalogItemMedia {
-    const direct = resolveCatalogMedia(catalogId ?? offering.catalogId, offering.name);
-    if (direct.imageName || direct.wikiaThumbnail) return direct;
-
-    const ayaMatch = /^\d+\s+Aya\s+bundle$/i.exec(offering.name.trim());
-    if (ayaMatch) return resolveCatalogMedia(undefined, "Aya");
-
-    if (/^[\d,]+\s+Kuva$/i.test(offering.name.trim()) || /^Kuva\s*\(/i.test(offering.name.trim())) {
-        return resolveCatalogMedia(undefined, "Kuva");
+function resolveOfferingThumbProps(
+    offering: OfferingWithVendor,
+    catalogId?: string,
+): { catalogId?: string; name: string } {
+    const resolvedId = catalogId ?? offering.catalogId;
+    if (resolvedId) {
+        return { catalogId: resolvedId, name: offering.name };
     }
 
-    const strippedParens = offering.name.replace(/\s*\([^()]+\)\s*$/, "").trim();
-    if (strippedParens && strippedParens !== offering.name) {
-        const byStripped = resolveCatalogMedia(undefined, strippedParens);
-        if (byStripped.imageName || byStripped.wikiaThumbnail) return byStripped;
+    const trimmed = offering.name.trim();
+    if (/^\d+\s+Aya\s+bundle$/i.test(trimmed)) {
+        return { name: "Aya" };
+    }
+    if (/^[\d,]+\s+Kuva$/i.test(trimmed) || /^Kuva\s*\(/i.test(trimmed)) {
+        return { name: "Kuva" };
     }
 
-    const strippedQty = strippedParens.replace(/^\d+x\s+/i, "").trim();
-    if (strippedQty && strippedQty !== strippedParens) {
-        return resolveCatalogMedia(undefined, strippedQty);
+    const strippedParens = trimmed.replace(/\s*\([^()]+\)\s*$/, "").trim();
+    if (strippedParens && strippedParens !== trimmed) {
+        return { name: strippedParens };
     }
 
-    return direct;
+    return { name: offering.name };
+}
+
+function resolveCurrencyCatalogId(currencyName: string): string | undefined {
+    const norm = currencyName.trim().toLowerCase();
+    if (norm === "credits" || norm === "credit") return "currency:credits";
+    if (norm === "standing") return "currency:standing";
+    if (norm === "endo") return "currency:endo";
+    if (norm === "platinum") return "currency:platinum";
+    if (norm === "regal aya") return "currency:regal-aya";
+    if (norm.includes("nightwave") && norm.includes("cred")) return "currency:nightwave-cred";
+    if (norm === "judgement points") return "currency:judgement-points";
+    return undefined;
 }
 
 function loadInitialRankChecklist(syndicateId: string): ChecklistMap {
@@ -359,7 +370,24 @@ function RankUpTransitionsList(props: {
                                         const k = checklistKeyForCost(toRank, c);
                                         const checked = Boolean(props.checklist[k]);
                                         const invOwned = c.kind === "item" ? lookupOwnedItemQty(c.name, props.inventory) : undefined;
-                                        const itemMedia = c.kind === "item" ? resolveCatalogMedia(undefined, c.name) : undefined;
+                                        const costCatalogId =
+                                            c.kind === "credits"
+                                                ? "currency:credits"
+                                                : c.kind === "standing"
+                                                  ? "currency:standing"
+                                                  : c.kind === "currency"
+                                                    ? resolveCurrencyCatalogId(c.name)
+                                                    : c.kind === "item"
+                                                      ? FULL_CATALOG.nameIndex[c.name.toLowerCase()]?.[0]
+                                                      : undefined;
+                                        const costThumbName =
+                                            c.kind === "credits"
+                                                ? "Credits"
+                                                : c.kind === "standing"
+                                                  ? "Standing"
+                                                  : c.kind === "item" || c.kind === "currency"
+                                                    ? c.name
+                                                    : null;
 
                                         return (
                                             <button
@@ -387,11 +415,10 @@ function RankUpTransitionsList(props: {
                                                         >
                                                             {checked ? "✓" : ""}
                                                         </span>
-                                                        {c.kind === "item" ? (
+                                                        {costThumbName ? (
                                                             <CatalogThumb
-                                                                name={c.name}
-                                                                imageName={itemMedia?.imageName}
-                                                                wikiaThumbnail={itemMedia?.wikiaThumbnail}
+                                                                catalogId={costCatalogId}
+                                                                name={costThumbName}
                                                                 size="xs"
                                                             />
                                                         ) : null}
@@ -450,7 +477,7 @@ function OfferingRow(props: {
     const info = props.ownershipInfo;
     const owned = info.status === "owned";
     const standingCost = countCostLineStanding(o.costs);
-    const media = resolveOfferingThumbMedia(o, info.catalogId);
+    const thumb = resolveOfferingThumbProps(o, info.catalogId);
     const currentQty = info.quantity ?? 0;
     const isRankLocked =
         props.rankGate.kind === "rank" &&
@@ -462,9 +489,8 @@ function OfferingRow(props: {
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div className="flex min-w-0 flex-1 items-start gap-3">
                     <CatalogThumb
-                        name={o.name}
-                        imageName={media.imageName}
-                        wikiaThumbnail={media.wikiaThumbnail}
+                        catalogId={thumb.catalogId}
+                        name={thumb.name}
                         size="md"
                         className="mt-0.5"
                     />
@@ -823,8 +849,6 @@ function SyndicateDetailsDialog(props: SyndicateDetailsModalProps) {
         [propCanon, syndicateId],
     );
 
-    useCatalogMediaReady(true);
-
     useEffect(() => {
         if (!getLoadedInventoryMeta()) {
             void loadInventoryMeta();
@@ -1108,7 +1132,6 @@ function SyndicateDetailsDialog(props: SyndicateDetailsModalProps) {
         setCount(catalogId, safeQty);
     }
 
-    const icon = canon ? syndicateIconUrl(canon.iconFile) : null;
     const estimatedDaysToMax =
         dailyCapInfo.cap > 0 && standingToMaxEstimate > 0
             ? Math.ceil(standingToMaxEstimate / dailyCapInfo.cap)
@@ -1133,8 +1156,14 @@ function SyndicateDetailsDialog(props: SyndicateDetailsModalProps) {
                 <div className="shrink-0 border-b border-[color:var(--wf-border-subtle)] p-4 sm:px-5">
                     <div className="flex items-start justify-between gap-3">
                         <div className="flex min-w-0 items-center gap-3">
-                            {icon ? (
-                                <img src={icon} alt="" className="h-11 w-11 shrink-0 object-contain" />
+                            {canon ? (
+                                <CatalogThumb
+                                    catalogId={`syndicate:${canon.id}`}
+                                    entityKind="syndicate"
+                                    name={canon.name}
+                                    spoilerRevealed
+                                    size="lg"
+                                />
                             ) : null}
                             <div className="min-w-0">
                                 <h2

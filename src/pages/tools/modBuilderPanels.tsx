@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { CatalogThumb } from "../../components/media/CatalogThumb";
 import { WorkspacePanel } from "../../components/workspace/WorkspaceChrome";
 import { type WeaponCategory, type WeaponEntry, getWeaponCatalog, getWeaponDisplayName } from "../../domain/catalog/weaponCatalog";
 import { getArcanesForWeapon, type ArcaneEntry } from "../../domain/catalog/arcaneCatalog";
@@ -158,6 +159,7 @@ export interface SlotProps {
     targetHasOverguard?: boolean;
     targetHasShields?: boolean;
     selectedAttackUsesSlamDamageBonus?: boolean;
+    selectedWeaponId?: string;
     selectedWeaponName?: string;
     selectedAttackHeadshotRate?: number;
     deadlyManeuversShotsRemaining?: number;
@@ -199,7 +201,35 @@ export interface SlotProps {
     onDropSlot?: () => void;
 }
 
-export function ModSlot({ index, label, headIsWeakPoint, selectedAttackName, selectedAttackTrigger, selectedAttackIsAreaDamage, targetFaction, targetHasOverguard, targetHasShields, selectedAttackUsesSlamDamageBonus, selectedWeaponName, selectedAttackHeadshotRate, deadlyManeuversShotsRemaining, criticalPrecisionHeadshotProjectiles, unseenDreadInvisibilityActive, criticalMutationPriorKills, necrophagicVigorHealthDrained, battacorAltFireChargeCount, sentientBarrageNextDischargeReady, strainInfectionCystsAtImpact, selectedSwipeTargetCount, selectedVulcanBlitzEnemyCount, selectedVulcanBlitzAverageDistanceMeters, selectedAcidShellsEnemyCount, selectedAcidShellsAverageDistanceMeters, selectedThermomagneticShellsEnemyCount, selectedThermomagneticShellsAverageDistanceMeters, selectedCombustionBeamEnemyCount, selectedCombustionBeamAverageDistanceMeters, selectedTargetIsSteelPath, selectedTennokaiBlockedHitsBetweenHeavy, selectedGoal, mod, rank, slotPolarity, compatMods, usedGroups,
+function getModThumbProps(
+    mod: ModEntry,
+    selectedWeaponId?: string,
+    selectedWeaponName?: string,
+): {
+    catalogId?: string;
+    entityKind: "mod";
+    customWeaponId?: string;
+    customWeaponName?: string;
+    name: string;
+} {
+    const displayName = getBuilderDisplayModName(mod);
+    if (mod.compatBucket === "Riven") {
+        return {
+            catalogId: mod.path.startsWith("__riven_") ? undefined : `rivens:${mod.path}`,
+            entityKind: "mod",
+            customWeaponId: selectedWeaponId,
+            customWeaponName: selectedWeaponName,
+            name: displayName,
+        };
+    }
+    return {
+        catalogId: `mods:${mod.path}`,
+        entityKind: "mod",
+        name: displayName,
+    };
+}
+
+export function ModSlot({ index, label, headIsWeakPoint, selectedAttackName, selectedAttackTrigger, selectedAttackIsAreaDamage, targetFaction, targetHasOverguard, targetHasShields, selectedAttackUsesSlamDamageBonus, selectedWeaponId, selectedWeaponName, selectedAttackHeadshotRate, deadlyManeuversShotsRemaining, criticalPrecisionHeadshotProjectiles, unseenDreadInvisibilityActive, criticalMutationPriorKills, necrophagicVigorHealthDrained, battacorAltFireChargeCount, sentientBarrageNextDischargeReady, strainInfectionCystsAtImpact, selectedSwipeTargetCount, selectedVulcanBlitzEnemyCount, selectedVulcanBlitzAverageDistanceMeters, selectedAcidShellsEnemyCount, selectedAcidShellsAverageDistanceMeters, selectedThermomagneticShellsEnemyCount, selectedThermomagneticShellsAverageDistanceMeters, selectedCombustionBeamEnemyCount, selectedCombustionBeamAverageDistanceMeters, selectedTargetIsSteelPath, selectedTennokaiBlockedHitsBetweenHeavy, selectedGoal, mod, rank, slotPolarity, compatMods, usedGroups,
     ownedUniqueNames, onlyOwned, isExilusSlot, excluded, onChange, onRankChange, onPolarityChange, onToggleExclude, effDrain, compactEmpty, locked,
     draggable, isDragOver, onDragStartSlot, onDragEndSlot, onDragOverSlot, onDropSlot }: SlotProps) {
     const [open, setOpen] = useState(false);
@@ -275,10 +305,15 @@ export function ModSlot({ index, label, headIsWeakPoint, selectedAttackName, sel
                     onDropSlot();
                 }}>
 
-                <div className={["p-3 flex items-start gap-2 select-none", locked ? "cursor-default" : "cursor-pointer", mod ? "min-h-[112px]" : compactEmpty ? "min-h-[84px]" : "min-h-[112px]"].join(" ")}
+                <div className={["p-2.5 sm:p-3 flex items-start gap-1.5 sm:gap-2 select-none", locked ? "cursor-default" : "cursor-pointer", mod ? "min-h-[112px]" : compactEmpty ? "min-h-[84px]" : "min-h-[112px]"].join(" ")}
                     onClick={() => { if (locked) return; setOpen(x => !x); setQuery(""); }}>
                     {mod ? (
                         <>
+                            <CatalogThumb
+                                {...getModThumbProps(mod, selectedWeaponId, selectedWeaponName)}
+                                size="sm"
+                                className="mt-0.5"
+                            />
                             <div
                                 className="relative flex-1 min-w-0"
                                 onMouseEnter={() => setShowDetails(true)}
@@ -431,6 +466,10 @@ export function ModSlot({ index, label, headIsWeakPoint, selectedAttackName, sel
                                         !owned ? "opacity-50" : ""].join(" ")}
                                     onClick={() => { onChange(index, m); setOpen(false); setQuery(""); }}>
                                     <div className="flex items-center gap-1.5">
+                                        <CatalogThumb
+                                            {...getModThumbProps(m, selectedWeaponId, selectedWeaponName)}
+                                            size="xs"
+                                        />
                                         <span className="shrink-0 w-4">
                                             {m.polarity ? <PolarityIcon polarity={m.polarity} className="w-3.5 h-3.5" /> : <span className="text-[color:var(--wf-text-disabled)] text-xs">○</span>}
                                         </span>
@@ -519,10 +558,17 @@ export function ArcaneSlot({ label, headIsWeakPoint, arcane, rank, onChange, onR
             <div className={["rounded-xl border transition-colors",
                 arcane ? "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] hover:border-[color:var(--wf-border-strong)]"
                        : "border-dashed border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] hover:border-[color:var(--wf-border-strong)]"].join(" ")}>
-                <div className="p-3 flex items-start gap-2 min-h-[84px] cursor-pointer select-none"
+                <div className="p-2.5 sm:p-3 flex items-start gap-2 min-h-[84px] cursor-pointer select-none"
                     onClick={() => { setOpen(x => !x); setQuery(""); }}>
                     {arcane ? (
                         <>
+                            <CatalogThumb
+                                catalogId={`items:${arcane.uniqueName}`}
+                                entityKind="arcane"
+                                name={arcane.name}
+                                size="sm"
+                                className="mt-0.5"
+                            />
                             <div
                                 className="relative flex-1 min-w-0"
                                 onMouseEnter={() => setShowDetails(true)}
@@ -608,7 +654,13 @@ export function ArcaneSlot({ label, headIsWeakPoint, arcane, rank, onChange, onR
                                 className={["w-full px-3 py-2 text-left hover:bg-[color:var(--wf-surface-soft)] transition-colors",
                                     a.name === arcane?.name ? "bg-[color:var(--wf-surface-soft)]" : ""].join(" ")}
                                 onClick={() => { onChange(a); onRankChange(a.maxRank); setOpen(false); setQuery(""); }}>
-                                <div className="flex items-center gap-1.5">
+                                <div className="flex items-center gap-2">
+                                    <CatalogThumb
+                                        catalogId={`items:${a.uniqueName}`}
+                                        entityKind="arcane"
+                                        name={a.name}
+                                        size="xs"
+                                    />
                                     <span className="text-xs font-medium text-[color:var(--wf-text)] flex-1 truncate">{a.name}</span>
                                     <span className="text-[9px] px-1 rounded border border-violet-700/50 bg-violet-950/30 text-violet-400 shrink-0">{a.rarity}</span>
                                 </div>
@@ -704,6 +756,11 @@ export function WeaponSelector({ selected, onSelect }: { selected: WeaponEntry |
                 ].join(" ")}>
                 {selected ? (
                     <div className="flex items-center gap-3">
+                        <CatalogThumb
+                            catalogId={`items:${selected.sourceUniqueName ?? selected.uniqueName}`}
+                            name={getWeaponDisplayName(selected)}
+                            size="md"
+                        />
                         <div className="min-w-0 flex-1">
                             <div className="truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">{getWeaponDisplayName(selected)}</div>
                             <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-[color:var(--wf-text-dim)]">
@@ -761,6 +818,12 @@ export function WeaponSelector({ selected, onSelect }: { selected: WeaponEntry |
                                     w.uniqueName === selected?.uniqueName ? "bg-[color:var(--wf-surface-1)]" : ""].join(" ")}
                                 onClick={() => { onSelect(w); setOpen(false); setQuery(""); triggerRef.current?.focus(); }}>
                                 <div className="flex items-start gap-3">
+                                    <CatalogThumb
+                                        catalogId={`items:${w.sourceUniqueName ?? w.uniqueName}`}
+                                        name={getWeaponDisplayName(w)}
+                                        size="xs"
+                                        className="mt-0.5"
+                                    />
                                     <div className="min-w-0 flex-1">
                                         <div className="flex items-center gap-2">
                                             <span className="truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">{getWeaponDisplayName(w)}</span>
@@ -795,10 +858,11 @@ export function WeaponSelector({ selected, onSelect }: { selected: WeaponEntry |
 
 // ── Exclusion List ────────────────────────────────────────────────────────────
 
-export function ExclusionList({ allMods, excluded, onToggle }: {
-    allMods: ModEntry[]; excluded: Set<string>; onToggle: (uniqueName: string) => void;
+export function ExclusionList({ weapon, allMods, excluded, onToggle }: {
+    weapon?: WeaponEntry | null; allMods: ModEntry[]; excluded: Set<string>; onToggle: (uniqueName: string) => void;
 }) {
     const [query, setQuery] = useState("");
+    const weaponCatalogId = weapon ? `items:${weapon.sourceUniqueName ?? weapon.uniqueName}` : undefined;
     const filteredAll = useMemo(() => {
         const q = query.toLowerCase();
         return allMods.filter(m => !q || getBuilderDisplayModName(m).toLowerCase().includes(q)).slice(0, 60);
@@ -823,8 +887,9 @@ export function ExclusionList({ allMods, excluded, onToggle }: {
                             .filter(mod => !query || getBuilderDisplayModName(mod).toLowerCase().includes(query.toLowerCase()))
                             .map(mod => (
                             <button key={mod.uniqueName} onClick={() => onToggle(mod.uniqueName)}
-                                className="rounded-full px-2.5 py-0.5 text-[10px] border border-red-700/60 bg-red-950/30 text-red-300 hover:bg-red-900/40 transition-colors">
-                                ✕ {getBuilderDisplayModName(mod)}
+                                className="inline-flex items-center gap-1.5 rounded-full py-0.5 pl-1 pr-2.5 text-[10px] border border-red-700/60 bg-red-950/30 text-red-300 hover:bg-red-900/40 transition-colors">
+                                <CatalogThumb {...getModThumbProps(mod, weaponCatalogId, weapon?.name)} size="xs" />
+                                <span>✕ {getBuilderDisplayModName(mod)}</span>
                             </button>
                         ))}
                     </div>
@@ -837,6 +902,7 @@ export function ExclusionList({ allMods, excluded, onToggle }: {
                             className={["w-full flex items-center gap-2 px-3 py-1.5 text-left text-xs transition-colors hover:bg-[color:var(--wf-surface-soft)]",
                                 excluded.has(m.uniqueName) ? "text-red-300 bg-red-950/10" : "text-[color:var(--wf-text)]"].join(" ")}>
                             <span className="w-4 shrink-0 text-center">{excluded.has(m.uniqueName) ? "✕" : "+"}</span>
+                            <CatalogThumb {...getModThumbProps(m, weaponCatalogId, weapon?.name)} size="xs" />
                             {m.polarity && <PolarityIcon polarity={m.polarity} className="w-3 h-3 opacity-50 shrink-0" />}
                             <span className="flex-1 truncate">{getBuilderDisplayModName(m)}</span>
                             <span className="text-[color:var(--wf-text-disabled)] ml-auto shrink-0 truncate max-w-[120px]">{m.statsLabel.slice(0, 24)}</span>
@@ -1146,17 +1212,31 @@ export function SavedBuildsPanel({ weapon, selectedAttackIdx, scoreUnavailable, 
                                 : result;
                             return { result, finiteResult, sentientIncisionUnsupportedTarget };
                         })() : null;
+                        const weaponCatalogId = weapon ? `items:${weapon.sourceUniqueName ?? weapon.uniqueName}` : `items:${b.weaponUniqueName}`;
+                        const savedMods = [
+                            ...(b.stanceModUniqueName ? [b.stanceModUniqueName] : []),
+                            ...b.slotModUniqueNames.filter(Boolean),
+                            ...(b.hasExilus && b.exilusModUniqueName ? [b.exilusModUniqueName] : []),
+                        ]
+                            .map((un) => allMods.find((m) => m.uniqueName === un) ?? null)
+                            .filter((m): m is ModEntry => m !== null);
+                        const savedArcane = b.arcane1UniqueName
+                            ? panelArcanes.find((a) => a.uniqueName === b.arcane1UniqueName) ?? null
+                            : null;
                         return (
                             <div key={b.id} className={["rounded-lg border px-3 py-2",
                                 comparing.has(b.id) ? "border-blue-700/50 bg-blue-950/10" : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)]"].join(" ")}>
                                 <div className="flex items-center justify-between gap-2">
-                                    <div className="min-w-0">
-                                        <div className="text-xs font-semibold text-[color:var(--wf-text)] truncate">{b.name}</div>
-                                        <div className="text-[10px] text-[color:var(--wf-text-dim)]">
-                                            {b.slotModUniqueNames.filter(Boolean).length} mods · Rank {b.weaponRank}
-                                            {b.hasCatalyst ? " · ◈" : ""}
-                                            {b.hasExilus ? " · Exilus" : ""}
-                                            {b.arcane1UniqueName ? " · Arcane" : ""}
+                                    <div className="flex min-w-0 items-center gap-2">
+                                        <CatalogThumb catalogId={weaponCatalogId} name={b.weaponName} size="xs" />
+                                        <div className="min-w-0">
+                                            <div className="text-xs font-semibold text-[color:var(--wf-text)] truncate">{b.name}</div>
+                                            <div className="text-[10px] text-[color:var(--wf-text-dim)]">
+                                                {b.slotModUniqueNames.filter(Boolean).length} mods · Rank {b.weaponRank}
+                                                {b.hasCatalyst ? " · ◈" : ""}
+                                                {b.hasExilus ? " · Exilus" : ""}
+                                                {b.arcane1UniqueName ? " · Arcane" : ""}
+                                            </div>
                                         </div>
                                     </div>
                                     <div className="flex gap-1 shrink-0">
@@ -1174,6 +1254,27 @@ export function SavedBuildsPanel({ weapon, selectedAttackIdx, scoreUnavailable, 
                                         <button onClick={() => deleteBuild(b.id)} className="text-[10px] text-[color:var(--wf-text-disabled)] hover:text-red-400 transition-colors px-1">✕</button>
                                     </div>
                                 </div>
+                                {(savedMods.length > 0 || savedArcane) && (
+                                    <div className="mt-1.5 flex flex-wrap items-center gap-1">
+                                        {savedMods.map((savedMod, idx) => (
+                                            <CatalogThumb
+                                                key={`${savedMod.uniqueName}-${idx}`}
+                                                {...getModThumbProps(savedMod, weaponCatalogId, weapon?.name)}
+                                                alt={getBuilderDisplayModName(savedMod)}
+                                                size="xs"
+                                            />
+                                        ))}
+                                        {savedArcane && (
+                                            <CatalogThumb
+                                                catalogId={`items:${savedArcane.uniqueName}`}
+                                                entityKind="arcane"
+                                                name={savedArcane.name}
+                                                alt={savedArcane.name}
+                                                size="xs"
+                                            />
+                                        )}
+                                    </div>
+                                )}
                                 {comparing.has(b.id) && stats && (
                                     <>
                                         {sentientIncisionModelNote(stats.result, stats.sentientIncisionUnsupportedTarget) && (
@@ -1199,9 +1300,12 @@ export function SavedBuildsPanel({ weapon, selectedAttackIdx, scoreUnavailable, 
                     <div className="text-[10px] text-[color:var(--wf-text-dim)] uppercase tracking-wide">Other weapons</div>
                     {others.map(b => (
                         <div key={b.id} className="flex items-center justify-between gap-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-2">
-                            <div className="min-w-0">
-                                <div className="text-xs font-semibold text-[color:var(--wf-text)] truncate">{b.name}</div>
-                                <div className="text-[10px] text-[color:var(--wf-text-dim)]">{b.weaponName} · {b.slotModUniqueNames.filter(Boolean).length} mods</div>
+                            <div className="flex min-w-0 items-center gap-2">
+                                <CatalogThumb catalogId={`items:${b.weaponUniqueName}`} name={b.weaponName} size="xs" />
+                                <div className="min-w-0">
+                                    <div className="text-xs font-semibold text-[color:var(--wf-text)] truncate">{b.name}</div>
+                                    <div className="text-[10px] text-[color:var(--wf-text-dim)]">{b.weaponName} · {b.slotModUniqueNames.filter(Boolean).length} mods</div>
+                                </div>
                             </div>
                             <button onClick={() => deleteBuild(b.id)} className="text-[10px] text-[color:var(--wf-text-disabled)] hover:text-red-400 transition-colors px-1 shrink-0">✕</button>
                         </div>
@@ -1257,6 +1361,7 @@ export function OwnedModsPanel({ availableMods }: { availableMods: ModEntry[] })
                             <input type="checkbox" checked={ownedCount > 0}
                                 onChange={() => setModCount(m.path, ownedCount > 0 ? 0 : 1, m.fusionLimit)}
                                 className="accent-blue-500 shrink-0" aria-label={`Mark ${getBuilderDisplayModName(m)} owned`} />
+                            <CatalogThumb catalogId={`mods:${m.path}`} entityKind="mod" name={getBuilderDisplayModName(m)} size="xs" />
                             <span className="shrink-0">
                                 {m.polarity ? <PolarityIcon polarity={m.polarity} className="w-3.5 h-3.5 opacity-60" /> : <span className="text-[color:var(--wf-text-disabled)] text-xs">○</span>}
                             </span>
@@ -1310,9 +1415,12 @@ export function OwnedArcanesPanel({ weapon }: { weapon: WeaponEntry | null }) {
                     return (
                         <div key={arcane.uniqueName} className="px-3 py-3 space-y-2">
                             <div className="flex items-start justify-between gap-3">
-                                <div className="min-w-0">
-                                    <div className="text-xs text-[color:var(--wf-text)] truncate">{arcane.name}</div>
-                                    <div className="text-[10px] text-[color:var(--wf-text-dim)]">{highestOwnedRank === null ? "Not owned" : `Highest owned rank: R${highestOwnedRank}`}</div>
+                                <div className="flex min-w-0 items-center gap-2">
+                                    <CatalogThumb catalogId={`items:${arcane.uniqueName}`} entityKind="arcane" name={arcane.name} size="sm" />
+                                    <div className="min-w-0">
+                                        <div className="text-xs text-[color:var(--wf-text)] truncate">{arcane.name}</div>
+                                        <div className="text-[10px] text-[color:var(--wf-text-dim)]">{highestOwnedRank === null ? "Not owned" : `Highest owned rank: R${highestOwnedRank}`}</div>
+                                    </div>
                                 </div>
                                 <div className="shrink-0 text-[10px] text-[color:var(--wf-text-dim)]">{arcane.rarity}</div>
                             </div>

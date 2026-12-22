@@ -8,7 +8,6 @@ import {
     useState,
     type ReactNode,
 } from "react";
-import { resolveCatalogMedia, useCatalogMediaReady } from "../../domain/catalog/useCatalogItemMedia";
 import type { CodexGroupChildItem, CodexResultRow } from "../../domain/codex/codexEngine";
 import {
     CODEX_CATEGORIES,
@@ -214,15 +213,16 @@ function GroupChildRow({
     onToggleSelectCid,
     onInspectEntry,
     onAddGoal,
+    eager = false,
 }: {
     child: CodexGroupChildItem;
     selectedCids: ReadonlySet<string>;
     onToggleSelectCid: (cid: string) => void;
     onInspectEntry: (entry: CodexIndexEntry) => void;
     onAddGoal: (entry: CodexIndexEntry) => void;
+    eager?: boolean;
 }) {
     const { entry, ownership, quantity, isMastered, inGoals } = child;
-    const media = resolveCatalogMedia(entry.cid, entry.name);
     const isChecked = selectedCids.has(entry.cid);
 
     return (
@@ -236,10 +236,10 @@ function GroupChildRow({
                     onToggle={onToggleSelectCid}
                 />
                 <CatalogThumb
+                    catalogId={entry.cid}
                     name={entry.name}
-                    imageName={media.imageName}
-                    wikiaThumbnail={media.wikiaThumbnail}
                     size="xs"
+                    eager={eager}
                 />
                 <div className="min-w-0 flex-1">
                     <button
@@ -300,6 +300,7 @@ function CodexGridCard({
     onToggleSelectCid,
     onInspectEntry,
     onAddGoal,
+    eager = false,
 }: {
     row: CodexResultRow;
     selectedCids: ReadonlySet<string>;
@@ -308,9 +309,9 @@ function CodexGridCard({
     onToggleSelectCid: (cid: string) => void;
     onInspectEntry: (entry: CodexIndexEntry) => void;
     onAddGoal: (entry: CodexIndexEntry) => void;
+    eager?: boolean;
 }) {
     const { entry, ownership, quantity, isMastered, inGoals, isContextOnlyParent, groupChildren } = row;
-    const media = resolveCatalogMedia(entry.cid, entry.name);
     const isChecked = !isContextOnlyParent && selectedCids.has(entry.cid);
     const typeLabel = formatCategoryTypeLabel(entry);
     const childrenList = groupChildren ?? [];
@@ -340,10 +341,10 @@ function CodexGridCard({
                             className="shrink-0 rounded-xl focus:outline-none"
                         >
                             <CatalogThumb
+                                catalogId={entry.cid}
                                 name={entry.name}
-                                imageName={media.imageName}
-                                wikiaThumbnail={media.wikiaThumbnail}
                                 size="lg"
+                                eager={eager}
                             />
                         </button>
                         <div className="min-w-0 flex-1">
@@ -479,6 +480,7 @@ function CodexListRow({
     onToggleSelectCid,
     onInspectEntry,
     onAddGoal,
+    eager = false,
 }: {
     row: CodexResultRow;
     selectedCids: ReadonlySet<string>;
@@ -487,9 +489,9 @@ function CodexListRow({
     onToggleSelectCid: (cid: string) => void;
     onInspectEntry: (entry: CodexIndexEntry) => void;
     onAddGoal: (entry: CodexIndexEntry) => void;
+    eager?: boolean;
 }) {
     const { entry, ownership, quantity, isMastered, inGoals, isContextOnlyParent, groupChildren } = row;
-    const media = resolveCatalogMedia(entry.cid, entry.name);
     const isChecked = !isContextOnlyParent && selectedCids.has(entry.cid);
     const typeLabel = formatCategoryTypeLabel(entry);
     const childrenList = groupChildren ?? [];
@@ -526,10 +528,10 @@ function CodexListRow({
                         className="shrink-0 rounded-lg focus:outline-none"
                     >
                         <CatalogThumb
+                            catalogId={entry.cid}
                             name={entry.name}
-                            imageName={media.imageName}
-                            wikiaThumbnail={media.wikiaThumbnail}
                             size="md"
+                            eager={eager}
                         />
                     </button>
 
@@ -747,8 +749,6 @@ export const CodexResultViews = forwardRef<CodexResultViewsHandle, CodexResultVi
         },
         ref,
     ) {
-        useCatalogMediaReady(true);
-
         const scrollportRef = useRef<HTMLDivElement | null>(null);
         const contentRef = useRef<HTMLDivElement | null>(null);
         const rowsAnchorRef = useRef<HTMLDivElement | null>(null);
@@ -1150,7 +1150,8 @@ export const CodexResultViews = forwardRef<CodexResultViewsHandle, CodexResultVi
                         <div className="flex flex-col" style={{ gap: `${ROW_GAP_PX}px` }}>
                             {topSpacerPx > 0 ? <div aria-hidden="true" style={{ height: `${topSpacerPx}px` }} /> : null}
 
-                            {renderedSlice.map((vrow) => {
+                            {renderedSlice.map((vrow, sliceOffset) => {
+                                const virtualIndex = safeStart + sliceOffset;
                                 if (vrow.kind === "unverified_divider") {
                                     return (
                                         <div
@@ -1188,18 +1189,20 @@ export const CodexResultViews = forwardRef<CodexResultViewsHandle, CodexResultVi
                                                 onToggleSelectCid={onToggleSelectCid}
                                                 onInspectEntry={onInspectEntry}
                                                 onAddGoal={onAddGoal}
+                                                eager={virtualIndex < 18}
                                             />
                                         </div>
                                     );
                                 }
 
+                                const eagerRow = virtualIndex * columnCount < 18;
                                 return (
                                     <div
                                         key={vrow.key}
                                         ref={bindMeasuredRowRef(vrow.key)}
                                         className={["grid gap-2.5", gridColsClass].join(" ")}
                                     >
-                                        {vrow.items.map((item) => (
+                                        {vrow.items.map((item, colOffset) => (
                                             <CodexGridCard
                                                 key={`${item.isContextOnlyParent ? "ctx:" : ""}${item.entry.cid}`}
                                                 row={item}
@@ -1209,6 +1212,7 @@ export const CodexResultViews = forwardRef<CodexResultViewsHandle, CodexResultVi
                                                 onToggleSelectCid={onToggleSelectCid}
                                                 onInspectEntry={onInspectEntry}
                                                 onAddGoal={onAddGoal}
+                                                eager={eagerRow && virtualIndex * columnCount + colOffset < 18}
                                             />
                                         ))}
                                     </div>

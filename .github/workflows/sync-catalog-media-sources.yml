@@ -2,9 +2,6 @@ name: Sync Catalog Media Supplement Icons
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - feat/complete-catalog-artwork
 
 permissions:
   contents: read

@@ -9,6 +9,8 @@ import {
     type RefObject,
 } from "react";
 import codexIndexMeta from "../data/_generated/codex-index.v1.meta.json";
+import catalogMediaMeta from "../data/_generated/catalog-media.v1.meta.json";
+import { CatalogHeroArt, CatalogThumb } from "../components/media/CatalogThumb";
 import { CODEX_CATEGORIES } from "../domain/codex/codexTypes";
 import { loadProductTracker } from "./tracker/loadProductTracker";
 import type {
@@ -29,6 +31,7 @@ export type DevDashboardTabId =
     | "overview"
     | "features"
     | "defects"
+    | "images"
     | "qa"
     | "api"
     | "research"
@@ -68,6 +71,7 @@ const TABS: ReadonlyArray<{ id: DevDashboardTabId; label: string; shortLabel: st
     { id: "overview", label: "Overview & Priorities", shortLabel: "Overview" },
     { id: "features", label: "Features & Capabilities", shortLabel: "Features" },
     { id: "defects", label: "Defects & Regressions", shortLabel: "Defects" },
+    { id: "images", label: "Catalog Image Review", shortLabel: "Image Review" },
     { id: "qa", label: "QA & Control Coverage", shortLabel: "QA Coverage" },
     { id: "api", label: "API Fields & Data", shortLabel: "API Fields" },
     { id: "research", label: "Research & Decisions", shortLabel: "Research & ADRs" },
@@ -1203,6 +1207,7 @@ export function DevProductDashboard(props: DevProductDashboardProps) {
         overview: kpiMetrics.releaseBlockers,
         features: filteredFeatures.length,
         defects: filteredDefects.length,
+        images: catalogMediaMeta.totalResolvedPlayerEntries,
         qa: filteredQaCases.length,
         api: filteredApiFields.length,
         research: filteredResearch.length + filteredDecisions.length,
@@ -1580,6 +1585,10 @@ export function DevProductDashboard(props: DevProductDashboardProps) {
                             />
                         ) : null}
 
+                        {activeTab === "images" ? (
+                            <ImageReviewTab searchTokens={queryTokens} onCloseDashboard={onClose} />
+                        ) : null}
+
                         {activeTab === "qa" ? (
                             <QaCoverageTab
                                 baseCases={baseFilteredQaCases}
@@ -1642,6 +1651,9 @@ function OverviewTab(props: {
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <div className="lg:col-span-2">
                 <CodexReleaseCoveragePanel onJumpToRecord={props.onJumpToRecord} />
+            </div>
+            <div className="lg:col-span-2">
+                <CatalogMediaOverviewPanel onOpenImageReview={() => props.onSwitchTab("images")} />
             </div>
 
             <section className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-4">
@@ -2915,6 +2927,340 @@ function TagListBlock(props: { label: string; items: string[] }) {
                     ))
                 )}
             </div>
+        </div>
+    );
+}
+
+interface DevProvenanceRecord {
+    cid: string;
+    name: string;
+    kind: string;
+    category: string;
+    classification: string;
+    treatment: string;
+    assetKey: string;
+    origin: string;
+    badge?: string;
+    spoilerPrereq?: string;
+    rationale?: string;
+}
+
+interface DevSurfaceRecord {
+    surfaceId: string;
+    routeSlug: string;
+    overlayOrTab: string;
+    entryRole: string;
+    placementDecision: string;
+    sourceFileRef: string;
+}
+
+function CatalogMediaOverviewPanel(props: { onOpenImageReview: () => void }) {
+    const cls = catalogMediaMeta.byClassification;
+    return (
+        <section className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h2 className="text-sm font-semibold text-[color:var(--wf-text-strong)]">
+                        Same-Origin Catalog Artwork Coverage
+                    </h2>
+                    <p className="mt-0.5 text-xs text-[color:var(--wf-text-muted)]">
+                        {catalogMediaMeta.totalResolvedPlayerEntries.toLocaleString()} resolved player entries · {catalogMediaMeta.referencedMediaFiles.toLocaleString()} WebP files ({catalogMediaMeta.referencedMediaMB} MiB) · {catalogMediaMeta.totalUnresolvedPlayerEntries} unresolved
+                    </p>
+                </div>
+                <button
+                    type="button"
+                    onClick={props.onOpenImageReview}
+                    className="inline-flex min-h-9 items-center rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 text-xs font-semibold text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-selection)]"
+                >
+                    Open Image Review →
+                </button>
+            </div>
+            <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] p-2.5 text-xs">
+                    <div className="text-[10px] uppercase tracking-wider text-[color:var(--wf-text-dim)]">Dedicated Official Art</div>
+                    <div className="mt-0.5 font-mono text-sm font-semibold text-[color:var(--wf-text-strong)]">{cls.dedicated_official_art.toLocaleString()}</div>
+                </div>
+                <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] p-2.5 text-xs">
+                    <div className="text-[10px] uppercase tracking-wider text-[color:var(--wf-text-dim)]">Blueprint / Part Composed</div>
+                    <div className="mt-0.5 font-mono text-sm font-semibold text-[color:var(--wf-text-strong)]">{cls.verified_blueprint_or_part_composition.toLocaleString()}</div>
+                </div>
+                <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] p-2.5 text-xs">
+                    <div className="text-[10px] uppercase tracking-wider text-[color:var(--wf-text-dim)]">Documented Shared Art</div>
+                    <div className="mt-0.5 font-mono text-sm font-semibold text-[color:var(--wf-text-strong)]">{cls.documented_shared_game_art.toLocaleString()}</div>
+                </div>
+                <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] p-2.5 text-xs">
+                    <div className="text-[10px] uppercase tracking-wider text-[color:var(--wf-text-dim)]">Bundled Static Art</div>
+                    <div className="mt-0.5 font-mono text-sm font-semibold text-[color:var(--wf-text-strong)]">{cls.local_bundled_official_art.toLocaleString()}</div>
+                </div>
+            </div>
+        </section>
+    );
+}
+
+const CURATED_DEV_REVIEW_SAMPLES: ReadonlyArray<DevProvenanceRecord> = [
+    {
+        cid: "items:/Lotus/Types/StoreItems/Consumables/HundredCipherBlueprint",
+        name: "100x Cipher Blueprint",
+        kind: "item",
+        category: "Recipes",
+        classification: "verified_blueprint_or_part_composition",
+        treatment: "blueprint_product",
+        assetKey: "cipher",
+        origin: "wfcd:Cipher.png",
+        badge: "100×",
+        rationale: "ExportRecipes resultType /Lotus/Types/Restoratives/Cipher with num=100.",
+    },
+    {
+        cid: "items:/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoBlueprint",
+        name: "Brysko Blueprint",
+        kind: "item",
+        category: "Blueprints",
+        classification: "verified_blueprint_or_part_composition",
+        treatment: "blueprint_product",
+        assetKey: "brysko",
+        origin: "wfcd:Brysko.png",
+    },
+    {
+        cid: "items:/Lotus/Types/Recipes/Weapons/SentEntTonfaBlueprint",
+        name: "Dabormu Blueprint",
+        kind: "item",
+        category: "Blueprints",
+        classification: "verified_blueprint_or_part_composition",
+        treatment: "blueprint_product",
+        assetKey: "dabormu",
+        origin: "wfcd:SentEntTonfaWeapon.png",
+    },
+    {
+        cid: "items:/Lotus/Types/Recipes/WarframeRecipes/AshPrimeChassisBlueprint",
+        name: "Ash Prime Chassis Blueprint",
+        kind: "item",
+        category: "Blueprints",
+        classification: "verified_blueprint_or_part_composition",
+        treatment: "blueprint_part",
+        assetKey: "ashprimechassis",
+        origin: "wfcd:GenericWarframePrimeChassis.png",
+    },
+    {
+        cid: "items:/Lotus/Types/Friendly/Pets/BeastWeapons/AdarzaPetWeapon",
+        name: "Adarza Claws",
+        kind: "item",
+        category: "Melee",
+        classification: "documented_shared_game_art",
+        treatment: "beast_claws",
+        assetKey: "adarza",
+        origin: "wfcd:KavatBreedAdarza.png",
+        badge: "CLAWS",
+    },
+    {
+        cid: "data:relic/axi/a1",
+        name: "Axi A1 Relic",
+        kind: "relic_base",
+        category: "Relics",
+        classification: "documented_shared_game_art",
+        treatment: "relic_intact",
+        assetKey: "relicaxia",
+        origin: "wfcd:RelicAxiA.png",
+        badge: "A1",
+    },
+];
+
+function ImageReviewTab(props: { searchTokens: string[]; onCloseDashboard: () => void }) {
+    const [records, setRecords] = useState<ReadonlyArray<DevProvenanceRecord>>(CURATED_DEV_REVIEW_SAMPLES);
+    const [surfaces, setSurfaces] = useState<ReadonlyArray<DevSurfaceRecord>>([]);
+    const [categoryFilter, setCategoryFilter] = useState("all");
+    const [providerFilter, setProviderFilter] = useState("all");
+    const [treatmentFilter, setTreatmentFilter] = useState("all");
+    const [classificationFilter, setClassificationFilter] = useState("all");
+    const [selectedCid, setSelectedCid] = useState<string>(CURATED_DEV_REVIEW_SAMPLES[0].cid);
+
+    useEffect(() => {
+        const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+        let cancelled = false;
+        void fetch(`${base}__dev/catalog-media-provenance.json`)
+            .then(async (r) => (r.ok ? r.json() : null))
+            .then((payload: { ledger?: { provenanceRecords?: Record<string, DevProvenanceRecord> }; surfaces?: { surfaces?: DevSurfaceRecord[] } } | null) => {
+                if (cancelled || !payload?.ledger?.provenanceRecords) return;
+                const list = Object.values(payload.ledger.provenanceRecords);
+                if (list.length > 0) setRecords(list);
+                if (payload.surfaces?.surfaces) setSurfaces(payload.surfaces.surfaces);
+            })
+            .catch(() => {});
+        return () => {
+            cancelled = true;
+        };
+    }, []);
+
+    const categories = useMemo(() => [...new Set(records.map((r) => r.category))].sort(), [records]);
+    const providers = useMemo(() => [...new Set(records.map((r) => r.origin.split(":")[0] || "other"))].sort(), [records]);
+    const treatments = useMemo(() => [...new Set(records.map((r) => r.treatment))].sort(), [records]);
+    const classifications = useMemo(() => [...new Set(records.map((r) => r.classification))].sort(), [records]);
+
+    const filtered = useMemo(
+        () =>
+            records.filter((rec) => {
+                if (categoryFilter !== "all" && rec.category !== categoryFilter) return false;
+                if (providerFilter !== "all" && (rec.origin.split(":")[0] || "other") !== providerFilter) return false;
+                if (treatmentFilter !== "all" && rec.treatment !== treatmentFilter) return false;
+                if (classificationFilter !== "all" && rec.classification !== classificationFilter) return false;
+                return matchesQuery(props.searchTokens, [rec.cid, rec.name, rec.category, rec.origin, rec.treatment, rec.badge, rec.rationale]);
+            }),
+        [records, categoryFilter, providerFilter, treatmentFilter, classificationFilter, props.searchTokens],
+    );
+
+    const selected = useMemo(
+        () => filtered.find((r) => r.cid === selectedCid) ?? filtered[0] ?? null,
+        [filtered, selectedCid],
+    );
+
+    const jumpToEntryScreen = useCallback(
+        (rec: DevProvenanceRecord) => {
+            const barePath = rec.cid.includes(":") ? rec.cid.slice(rec.cid.indexOf(":") + 1) : rec.cid;
+            if (rec.kind === "mod") {
+                window.location.hash = `#search-detail?kind=mod&id=${encodeURIComponent(barePath)}`;
+            } else if (rec.kind === "arcane") {
+                window.location.hash = `#search-detail?kind=arcane&id=${encodeURIComponent(barePath)}`;
+            } else if (barePath.startsWith("/Lotus/")) {
+                window.location.hash = `#search-detail?kind=item&id=${encodeURIComponent(barePath)}`;
+            } else {
+                window.location.hash = `#/codex?q=${encodeURIComponent(rec.name)}`;
+            }
+            props.onCloseDashboard();
+        },
+        [props],
+    );
+
+    return (
+        <div className="space-y-4">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-4">
+                <select
+                    aria-label="Filter image review by category"
+                    value={categoryFilter}
+                    onChange={(e) => setCategoryFilter(e.target.value)}
+                    className="min-h-10 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-3 text-xs text-[color:var(--wf-text)]"
+                >
+                    <option value="all">All Categories ({categories.length})</option>
+                    {categories.map((c) => (
+                        <option key={c} value={c}>{c}</option>
+                    ))}
+                </select>
+                <select
+                    aria-label="Filter image review by provider"
+                    value={providerFilter}
+                    onChange={(e) => setProviderFilter(e.target.value)}
+                    className="min-h-10 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-3 text-xs text-[color:var(--wf-text)]"
+                >
+                    <option value="all">All Providers ({providers.length})</option>
+                    {providers.map((p) => (
+                        <option key={p} value={p}>{p}</option>
+                    ))}
+                </select>
+                <select
+                    aria-label="Filter image review by treatment"
+                    value={treatmentFilter}
+                    onChange={(e) => setTreatmentFilter(e.target.value)}
+                    className="min-h-10 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-3 text-xs text-[color:var(--wf-text)]"
+                >
+                    <option value="all">All Treatments ({treatments.length})</option>
+                    {treatments.map((t) => (
+                        <option key={t} value={t}>{t}</option>
+                    ))}
+                </select>
+                <select
+                    aria-label="Filter image review by artwork classification"
+                    value={classificationFilter}
+                    onChange={(e) => setClassificationFilter(e.target.value)}
+                    className="min-h-10 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)] px-3 text-xs text-[color:var(--wf-text)]"
+                >
+                    <option value="all">All Classifications ({classifications.length})</option>
+                    {classifications.map((c) => (
+                        <option key={c} value={c}>{formatLabel(c)}</option>
+                    ))}
+                </select>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
+                <section className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-4">
+                    <div className="text-xs font-semibold text-[color:var(--wf-text-strong)]">
+                        Matching Entries ({filtered.length.toLocaleString()}, showing first 120)
+                    </div>
+                    <div className="mt-3 grid max-h-[480px] grid-cols-1 gap-2 overflow-y-auto sm:grid-cols-2">
+                        {filtered.slice(0, 120).map((rec) => (
+                            <button
+                                key={rec.cid}
+                                type="button"
+                                onClick={() => setSelectedCid(rec.cid)}
+                                className={joinClasses(
+                                    "flex items-center gap-2.5 rounded-xl border p-2 text-left text-xs transition-colors",
+                                    selected?.cid === rec.cid
+                                        ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)]"
+                                        : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] hover:bg-[color:var(--wf-hover)]",
+                                )}
+                            >
+                                <CatalogThumb catalogId={rec.cid} name={rec.name} size="md" />
+                                <div className="min-w-0 flex-1">
+                                    <div className="truncate font-semibold text-[color:var(--wf-text-strong)]">{rec.name}</div>
+                                    <div className="truncate font-mono text-[10px] text-[color:var(--wf-text-muted)]">{rec.treatment} · {rec.origin}</div>
+                                </div>
+                            </button>
+                        ))}
+                    </div>
+                </section>
+
+                <section className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-4 text-xs">
+                    {selected ? (
+                        <div className="space-y-3">
+                            <div className="flex items-center justify-between gap-2">
+                                <h3 className="text-sm font-semibold text-[color:var(--wf-text-strong)]">{selected.name}</h3>
+                                <button
+                                    type="button"
+                                    onClick={() => jumpToEntryScreen(selected)}
+                                    className="rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2.5 py-1 text-[11px] font-semibold text-[color:var(--wf-accent-text)]"
+                                >
+                                    Jump to Screen →
+                                </button>
+                            </div>
+                            <CatalogHeroArt catalogId={selected.cid} name={selected.name} />
+                            <div className="grid grid-cols-2 gap-2">
+                                <div className="flex items-center justify-center rounded-xl border border-slate-700 bg-slate-950 p-3">
+                                    <CatalogThumb catalogId={selected.cid} name={selected.name} size="lg" />
+                                </div>
+                                <div className="flex items-center justify-center rounded-xl border border-slate-300 bg-slate-100 p-3">
+                                    <CatalogThumb catalogId={selected.cid} name={selected.name} size="lg" />
+                                </div>
+                            </div>
+                            <div className="space-y-1 font-mono text-[11px] text-[color:var(--wf-text-muted)]">
+                                <div className="break-all"><strong className="text-[color:var(--wf-text)]">ID:</strong> {selected.cid}</div>
+                                <div className="break-all"><strong className="text-[color:var(--wf-text)]">Origin:</strong> {selected.origin}</div>
+                                <div><strong className="text-[color:var(--wf-text)]">Asset Key:</strong> {selected.assetKey}</div>
+                                <div><strong className="text-[color:var(--wf-text)]">Treatment:</strong> {selected.treatment}</div>
+                                <div><strong className="text-[color:var(--wf-text)]">Class:</strong> {selected.classification}</div>
+                                {selected.badge ? <div><strong className="text-[color:var(--wf-text)]">Badge:</strong> {selected.badge}</div> : null}
+                                {selected.spoilerPrereq ? <div><strong className="text-[color:var(--wf-text)]">Spoiler Gate:</strong> {selected.spoilerPrereq}</div> : null}
+                                {selected.rationale ? <div className="font-sans text-[color:var(--wf-text)]">{selected.rationale}</div> : null}
+                            </div>
+                        </div>
+                    ) : (
+                        <p className="text-[color:var(--wf-text-muted)]">Select an entry to inspect resolved layers.</p>
+                    )}
+                </section>
+            </div>
+
+            {surfaces.length > 0 ? (
+                <section className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-4 text-xs">
+                    <h3 className="text-sm font-semibold text-[color:var(--wf-text-strong)]">
+                        Display Surface & Renderer Inventory ({surfaces.length})
+                    </h3>
+                    <div className="mt-2 grid max-h-56 grid-cols-1 gap-1.5 overflow-y-auto md:grid-cols-2">
+                        {surfaces.map((s) => (
+                            <div key={s.surfaceId} className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-2.5 py-1.5">
+                                <div className="font-mono text-[10px] text-[color:var(--wf-accent-text)]">{s.surfaceId} · {s.routeSlug}</div>
+                                <div className="font-semibold text-[color:var(--wf-text-strong)]">{s.overlayOrTab}</div>
+                                <div className="font-mono text-[10px] text-[color:var(--wf-text-muted)]">{s.sourceFileRef}</div>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+            ) : null}
         </div>
     );
 }

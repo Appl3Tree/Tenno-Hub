@@ -16,6 +16,7 @@ import { buildSearchDetailHash } from "../../domain/search/searchDetailHash";
 import { getSearchDetailRefForCatalogId } from "../../domain/search/catalogDetailRef";
 import { getAcquisitionByCatalogId } from "../../catalog/items/itemAcquisition";
 import { SOURCE_INDEX } from "../../catalog/sources/sourceCatalog";
+import { CatalogThumb } from "../../components/media/CatalogThumb";
 import { ItemAcquisitionMethods } from "../../components/acquisition/ItemAcquisitionMethods";
 
 export function ZoomableTreeViewport(props: { children: ReactNode }) {
@@ -619,7 +620,10 @@ export const TreeNode = memo(function TreeNode(props: TreeNodeProps) {
                 )}
 
                 <div className="wf-tree-node-main">
-                    <div className="wf-tree-node-title">{name}</div>
+                    <div className="wf-tree-node-title flex items-center gap-2">
+                        <CatalogThumb catalogId={String(nodeCatalogId)} name={name} size={depth === 0 ? "sm" : "xs"} />
+                        <span className="min-w-0 break-words">{name}</span>
+                    </div>
                     <div className="wf-tree-node-subtitle">
                         {canExpand ? "Expandable crafting branch" : "Leaf requirement"}
                     </div>
@@ -778,6 +782,7 @@ function InspectorTreeNode({ node, depth = 0 }: { node: RequirementPlanNode; dep
                     {hasChildren ? (
                         <button type="button" className="min-h-8 min-w-8 shrink-0 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] text-[color:var(--wf-text)]" aria-expanded={expanded} aria-label={`${expanded ? "Collapse" : "Expand"} ${node.name}`} onClick={() => setExpanded((value) => !value)}>{expanded ? "▾" : "▸"}</button>
                     ) : <span className="min-w-8" aria-hidden="true" />}
+                    <CatalogThumb catalogId={node.itemId} name={node.name} size={depth === 0 ? "sm" : "xs"} className="mt-0.5" />
                     <div className="min-w-0 flex-1">
                         <div className="truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">{node.name}</div>
                         <div className="mt-1 flex flex-wrap gap-1.5 text-[10px]"><span className="rounded-full border border-[color:var(--wf-border-subtle)] px-2 py-0.5 text-[color:var(--wf-text-muted)]">{statusLabel}</span><span className="rounded-full border border-[color:var(--wf-border-subtle)] px-2 py-0.5 font-mono tabular-nums text-[color:var(--wf-text-dim)]">Need {fmtI(node.requested)} · Have {fmtI(node.owned)} · Left {fmtI(node.remaining)}</span></div>
@@ -894,6 +899,7 @@ function CraftingTreeRow(props: {
                     ) : (
                         <span className="min-w-10 shrink-0" aria-hidden="true" />
                     )}
+                    <CatalogThumb catalogId={node.itemId} name={node.name} size={depth === 0 ? "sm" : "xs"} className="mt-0.5" />
                     <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center justify-between gap-2">
                             {canOpenDetail ? (
@@ -1006,9 +1012,12 @@ export function CraftingTreeModal({ title, subtitle, root, onClose }: { title: s
                 onClick={(event) => event.stopPropagation()}
             >
                 <header className="flex flex-wrap items-start justify-between gap-3 border-b border-[color:var(--wf-border-subtle)] px-4 py-3 sm:px-5">
-                    <div className="min-w-0 flex-1">
-                        <h2 className="truncate text-base font-semibold text-[color:var(--wf-text-strong)]">{title} · Crafting Tree</h2>
-                        <p className="mt-1 text-xs text-[color:var(--wf-text-muted)]">{subtitle ?? "Plan every component and resource in this build."}</p>
+                    <div className="flex min-w-0 flex-1 items-center gap-3">
+                        <CatalogThumb catalogId={root.itemId} name={title} size="md" />
+                        <div className="min-w-0 flex-1">
+                            <h2 className="truncate text-base font-semibold text-[color:var(--wf-text-strong)]">{title} · Crafting Tree</h2>
+                            <p className="mt-1 text-xs text-[color:var(--wf-text-muted)]">{subtitle ?? "Plan every component and resource in this build."}</p>
+                        </div>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
                         {canOpenRootDetail ? (
@@ -1074,17 +1083,20 @@ export function CraftingTreeModal({ title, subtitle, root, onClose }: { title: s
                                     return (
                                         <div key={entry.itemId} className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3">
                                             <div className="flex items-start justify-between gap-2">
-                                                {canOpenDetail ? (
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => openCatalogDetail(entry.itemId)}
-                                                        className="min-w-0 truncate text-left text-xs font-semibold text-[color:var(--wf-accent-text)] hover:underline"
-                                                    >
-                                                        {entry.name}
-                                                    </button>
-                                                ) : (
-                                                    <span className="min-w-0 truncate text-xs font-semibold text-[color:var(--wf-text-strong)]">{entry.name}</span>
-                                                )}
+                                                <div className="flex min-w-0 items-center gap-2">
+                                                    <CatalogThumb catalogId={entry.itemId} name={entry.name} size="sm" />
+                                                    {canOpenDetail ? (
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => openCatalogDetail(entry.itemId)}
+                                                            className="min-w-0 truncate text-left text-xs font-semibold text-[color:var(--wf-accent-text)] hover:underline"
+                                                        >
+                                                            {entry.name}
+                                                        </button>
+                                                    ) : (
+                                                        <span className="min-w-0 truncate text-xs font-semibold text-[color:var(--wf-text-strong)]">{entry.name}</span>
+                                                    )}
+                                                </div>
                                                 <span className={entry.missing > 0 ? "shrink-0 text-xs font-semibold text-[color:var(--wf-warning)]" : "shrink-0 text-xs font-semibold text-[color:var(--wf-success)]"}>
                                                     {entry.missing > 0 ? `${entry.missing.toLocaleString()} needed` : "Ready to Craft!"}
                                                 </span>
@@ -1147,11 +1159,11 @@ export function CraftingTreeModal({ title, subtitle, root, onClose }: { title: s
 }
 export function GoalTreeInspector({ root }: { root: RequirementPlanNode }) {
     const shared = useMemo(() => {
-        const byId = new Map<string, { name: string; remaining: number }>();
+        const byId = new Map<string, { itemId: string; name: string; remaining: number }>();
         const visit = (node: RequirementPlanNode, isRoot: boolean) => {
             if (!isRoot && node.remaining > 0) {
                 const current = byId.get(node.itemId);
-                byId.set(node.itemId, { name: node.name, remaining: (current?.remaining ?? 0) + node.remaining });
+                byId.set(node.itemId, { itemId: node.itemId, name: node.name, remaining: (current?.remaining ?? 0) + node.remaining });
             }
             node.children.forEach((child) => visit(child, false));
         };
@@ -1160,9 +1172,18 @@ export function GoalTreeInspector({ root }: { root: RequirementPlanNode }) {
     }, [root]);
 
     return <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto p-3 sm:p-4">
-        <section className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"><div className="text-xs font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-accent-primary)]">Dependency tree</div><div className="mt-1 text-sm font-semibold text-[color:var(--wf-text-strong)]">{root.name}</div><div className="mt-1 text-xs text-[color:var(--wf-text-muted)]">{fmtI(root.remaining)} remaining · {root.status === "complete" ? "complete" : "expand branches to inspect inputs"}</div></section>
+        <section className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3">
+            <div className="text-xs font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-accent-primary)]">Dependency tree</div>
+            <div className="mt-1.5 flex items-center gap-2.5">
+                <CatalogThumb catalogId={root.itemId} name={root.name} size="sm" />
+                <div className="min-w-0">
+                    <div className="truncate text-sm font-semibold text-[color:var(--wf-text-strong)]">{root.name}</div>
+                    <div className="mt-0.5 text-xs text-[color:var(--wf-text-muted)]">{fmtI(root.remaining)} remaining · {root.status === "complete" ? "complete" : "expand branches to inspect inputs"}</div>
+                </div>
+            </div>
+        </section>
         <div className="h-[min(48vh,460px)] min-h-[260px] overflow-hidden rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-input)]"><ZoomableTreeViewport><div className="min-w-[270px] p-4"><ul className="space-y-2"><InspectorTreeNode node={root} /></ul></div></ZoomableTreeViewport></div>
-        <section className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3"><h3 className="text-sm font-semibold text-[color:var(--wf-text-strong)]">Shared ingredient pressure</h3>{shared.length > 0 ? <div className="mt-2 space-y-1.5">{shared.map((entry) => <div key={entry.name} className="flex items-center justify-between gap-2 rounded-lg bg-[color:var(--wf-surface-soft)] px-2.5 py-2 text-xs"><span className="min-w-0 truncate text-[color:var(--wf-text)]">{entry.name}</span><span className="shrink-0 font-mono tabular-nums text-[color:var(--wf-warning)]">{fmtI(entry.remaining)} left</span></div>)}</div> : <p className="mt-1 text-xs text-[color:var(--wf-text-muted)]">All tracked inputs are covered by inventory or pending work.</p>}</section>
+        <section className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3"><h3 className="text-sm font-semibold text-[color:var(--wf-text-strong)]">Shared ingredient pressure</h3>{shared.length > 0 ? <div className="mt-2 space-y-1.5">{shared.map((entry) => <div key={entry.itemId} className="flex items-center justify-between gap-2 rounded-lg bg-[color:var(--wf-surface-soft)] px-2.5 py-2 text-xs"><span className="flex min-w-0 items-center gap-2"><CatalogThumb catalogId={entry.itemId} name={entry.name} size="xs" /><span className="min-w-0 truncate text-[color:var(--wf-text)]">{entry.name}</span></span><span className="shrink-0 font-mono tabular-nums text-[color:var(--wf-warning)]">{fmtI(entry.remaining)} left</span></div>)}</div> : <p className="mt-1 text-xs text-[color:var(--wf-text-muted)]">All tracked inputs are covered by inventory or pending work.</p>}</section>
     </div>;
 }
 

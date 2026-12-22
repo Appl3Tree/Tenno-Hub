@@ -1670,7 +1670,7 @@ export async function generateCodexReleaseArtifacts(options?: {
         else if (/EntratiLab/i.test(pathStr)) spoilerPrereq = PR.WHISPERS_WALL;
         else if (/1999Wf|CapturaDates\/Hex|PhotoboothTileDate(?:Amir|Aoi|Arthur|Eleanor|Lettie|Quincy)/i.test(pathStr)) spoilerPrereq = PR.THE_HEX;
         else if (/TauFornax|TauPerita|TauHighMoon/i.test(pathStr)) spoilerPrereq = PR.TAU_QUEST;
-        else if (/Tau\/|CoHResource|PhotoboothTileDate(?:Lyon|Marie|Roathe)/i.test(pathStr)) spoilerPrereq = PR.THE_OLD_PEACE;
+        else if (/Tau\/|CoHResource|PhotoboothTileDate(?:Lyon|Marie|Roathe)|\/Powersuits\/DemonFrame\/|\/Weapons\/Tenno\/Bayonet\/|\/WarframeRecipes\/DemonFrame|\/WeaponParts\/TnBayonet/i.test(pathStr)) spoilerPrereq = PR.THE_OLD_PEACE;
 
         const isPrime = Boolean(rawRow?.isPrime) || /\bPrime\b/.test(name);
         const isVaulted = Boolean(rawRow?.vaulted);

@@ -1,0 +1,2948 @@
+{
+  "schemaVersion": 2,
+  "ok": true,
+  "totalDurationMs": 567788.78,
+  "appUrl": "http://127.0.0.1:35971/Tenno-Hub/",
+  "machineProfile": {
+    "timestampIso": "2026-12-22T19:23:04.698Z",
+    "hostname": "U-3NYHSS6QFAISL",
+    "platform": "linux",
+    "arch": "x64",
+    "osRelease": "7.0.0-1021-aws",
+    "nodeVersion": "v24.24.0",
+    "chromiumVersion": "161.0.8219.4",
+    "commitSha": "a751eb199555cab5e08483e7d0363969c29d8b40",
+    "commitShortSha": "a751eb19",
+    "buildId": "a751eb19",
+    "totalMemBytes": 16464248832,
+    "totalMemGiB": 15.33,
+    "cpus": {
+      "logicalCount": 4,
+      "model": "Intel(R) Xeon(R) 6975P-C",
+      "speedMhz": 0,
+      "cores": [
+        {
+          "model": "Intel(R) Xeon(R) 6975P-C",
+          "speedMhz": 0
+        },
+        {
+          "model": "Intel(R) Xeon(R) 6975P-C",
+          "speedMhz": 0
+        },
+        {
+          "model": "Intel(R) Xeon(R) 6975P-C",
+          "speedMhz": 0
+        },
+        {
+          "model": "Intel(R) Xeon(R) 6975P-C",
+          "speedMhz": 0
+        }
+      ]
+    },
+    "config": {
+      "runs": 30,
+      "coldLoadRuns": 30,
+      "workerRuns": 30,
+      "mobileCpuThrottleRate": 4,
+      "reportOnly": false
+    }
+  },
+  "pairedBaseline": {
+    "machineProfile": {
+      "timestampIso": "2026-12-22T00:27:38.701Z",
+      "hostname": "U-3NYHSS6QFAISL",
+      "platform": "linux",
+      "arch": "x64",
+      "osRelease": "7.0.0-1021-aws",
+      "nodeVersion": "v24.24.0",
+      "chromiumVersion": "161.0.8219.4",
+      "commitSha": "f277f0b6a2c2b42d4821ab76ac6c581103292abf",
+      "commitShortSha": "f277f0b6",
+      "buildId": "f277f0b6",
+      "totalMemBytes": 16464248832,
+      "totalMemGiB": 15.33,
+      "cpus": {
+        "logicalCount": 4,
+        "model": "Intel(R) Xeon(R) 6975P-C",
+        "speedMhz": 0,
+        "cores": [
+          {
+            "model": "Intel(R) Xeon(R) 6975P-C",
+            "speedMhz": 0
+          },
+          {
+            "model": "Intel(R) Xeon(R) 6975P-C",
+            "speedMhz": 0
+          },
+          {
+            "model": "Intel(R) Xeon(R) 6975P-C",
+            "speedMhz": 0
+          },
+          {
+            "model": "Intel(R) Xeon(R) 6975P-C",
+            "speedMhz": 0
+          }
+        ]
+      },
+      "config": {
+        "runs": 30,
+        "coldLoadRuns": 30,
+        "workerRuns": 30,
+        "mobileCpuThrottleRate": 4,
+        "reportOnly": true
+      }
+    },
+    "summary": {
+      "initialLoadDesktopColdUsableP95Ms": 3315.44,
+      "initialLoadMobileColdUsableP95Ms": 10782.7,
+      "initialLoadDesktopJsBytesAvg": 45753628,
+      "initialLoadMobileJsBytesAvg": 39983086,
+      "initialLoadMobileLongTaskP95Ms": 2034,
+      "routeSwitchDesktopCold": {
+        "count": 44,
+        "min": 162.3,
+        "p50": 356.8,
+        "p75": 383,
+        "p95": 495,
+        "max": 2550.1,
+        "mean": 410.89,
+        "longTaskP50Ms": 77,
+        "longTaskP75Ms": 104,
+        "longTaskP95Ms": 257,
+        "longTaskMaxMs": 872
+      },
+      "routeSwitchDesktopWarm": {
+        "count": 44,
+        "min": 45.3,
+        "p50": 65.5,
+        "p75": 131.6,
+        "p95": 179,
+        "max": 1200.1,
+        "mean": 131.75,
+        "longTaskP50Ms": 0,
+        "longTaskP75Ms": 67,
+        "longTaskP95Ms": 151,
+        "longTaskMaxMs": 1109
+      },
+      "routeSwitchMobileCold": {
+        "count": 44,
+        "min": 738.5,
+        "p50": 1216.7,
+        "p75": 1525.1,
+        "p95": 2491.6,
+        "max": 2703.4,
+        "mean": 1307.68,
+        "longTaskP50Ms": 294,
+        "longTaskP75Ms": 324,
+        "longTaskP95Ms": 655,
+        "longTaskMaxMs": 915
+      },
+      "routeSwitchMobileWarm": {
+        "count": 44,
+        "min": 41.1,
+        "p50": 297.6,
+        "p75": 441.4,
+        "p95": 844.2,
+        "max": 4984.8,
+        "mean": 499.06,
+        "longTaskP50Ms": 73,
+        "longTaskP75Ms": 262,
+        "longTaskP95Ms": 544,
+        "longTaskMaxMs": 4683
+      },
+      "searchDesktopWorstFeedbackP95Ms": 91.2,
+      "searchDesktopWorstSettleP95Ms": 135.8,
+      "searchMobileWorstFeedbackP95Ms": 258.2,
+      "searchMobileWorstSettleP95Ms": 339.1,
+      "searchDesktopBySurface": {
+        "inventory": {
+          "runs": 30,
+          "droppedCharFailures": 0,
+          "inputFeedbackMs": {
+            "count": 30,
+            "min": 29.1,
+            "p50": 40.7,
+            "p75": 44.5,
+            "p95": 83.5,
+            "max": 90.1,
+            "mean": 43.95,
+            "longTaskP50Ms": 0,
+            "longTaskP75Ms": 0,
+            "longTaskP95Ms": 73,
+            "longTaskMaxMs": 81
+          },
+          "settleMs": {
+            "count": 30,
+            "min": 15.1,
+            "p50": 24,
+            "p75": 28.9,
+            "p95": 32.4,
+            "max": 32.8,
+            "mean": 23.75,
+            "longTaskP50Ms": 0,
+            "longTaskP75Ms": 0,
+            "longTaskP95Ms": 73,
+            "longTaskMaxMs": 81
+          }
+        },
+        "mods": {
+          "runs": 30,
+          "droppedCharFailures": 0,
+          "inputFeedbackMs": {
+            "count": 30,
+            "min": 28.9,
+            "p50": 36.3,
+            "p75": 44.4,
+            "p95": 91.2,
+            "max": 102.6,
+            "mean": 44.25,
+            "longTaskP50Ms": 0,
+            "longTaskP75Ms": 0,
+            "longTaskP95Ms": 60,
+            "longTaskMaxMs": 79
+          },
+          "settleMs": {
+            "count": 30,
+            "min": 5.1,
+            "p50": 24.2,
+            "p75": 26.8,
+            "p95": 29.6,
+            "max": 91.2,
+            "mean": 25.47,
+            "longTaskP50Ms": 0,
+            "longTaskP75Ms": 0,
+            "longTaskP95Ms": 60,
+            "longTaskMaxMs": 79
+          }
+        },
+        "arcanes": {
+          "runs": 30,
+          "droppedCharFailures": 0,
+          "inputFeedbackMs": {
+            "count": 30,
+            "min": 25.1,
+            "p50": 30.9,
+            "p75": 33.8,
+            "p95": 70,
+            "max": 71.2,
+            "mean": 33.68,
+            "longTaskP50Ms": 0,
+            "longTaskP75Ms": 0,
+            "longTaskP95Ms": 0,
+            "longTaskMaxMs": 53
+          },
+          "settleMs": {
+            "count": 30,
+            "min": 18.4,
+            "p50": 23.7,
+            "p75": 27.1,
+            "p95": 30.7,
+            "max": 58.5,
+            "mean": 24.98,
+            "longTaskP50Ms": 0,
+            "longTaskP75Ms": 0,
+            "longTaskP95Ms": 0,
+            "longTaskMaxMs": 53
+          }
+        },
+        "starChart": {
+          "runs": 30,
+          "droppedCharFailures": 0,
+          "inputFeedbackMs": {
+            "count": 30,
+            "min": 27.6,
+            "p50": 33.1,
+            "p75": 35,
+            "p95": 73.5,
+            "max": 84.5,
+            "mean": 38.24,
+            "longTaskP50Ms": 0,
+            "longTaskP75Ms": 0,
+            "longTaskP95Ms": 56,
+            "longTaskMaxMs": 69
+          },
+          "settleMs": {
+            "count": 30,
+            "min": 12.5,
+            "p50": 22.9,
+            "p75": 27.2,
+            "p95": 32.2,
+            "max": 67.4,
+            "mean": 24.16,
+            "longTaskP50Ms": 0,
+            "longTaskP75Ms": 0,
+            "longTaskP95Ms": 56,
+            "longTaskMaxMs": 69
+          }
+        },
+        "catalogSearchPalette": {
+          "runs": 30,
+          "droppedCharFailures": 0,
+          "inputFeedbackMs": {
+            "count": 30,
+            "min": 30.3,
+            "p50": 33.6,
+            "p75": 36.2,
+            "p95": 79.5,
+            "max": 90.7,
+            "mean": 40.52,
+            "longTaskP50Ms": 0,
+            "longTaskP75Ms": 0,
+            "longTaskP95Ms": 62,
+            "longTaskMaxMs": 68
+          },
+          "settleMs": {
+            "count": 30,
+            "min": 44.4,
+            "p50": 56.4,
+            "p75": 61.3,
+            "p95": 135.8,
+            "max": 156.7,
+            "mean": 63.28,
+            "longTaskP50Ms": 0,
+            "longTaskP75Ms": 0,
+            "longTaskP95Ms": 62,
+            "longTaskMaxMs": 68
+          }
+        }
+      },
+      "searchMobileBySurface": {
+        "inventory": {
+          "runs": 30,
+          "droppedCharFailures": 0,
+          "inputFeedbackMs": {
+            "count": 30,
+            "min": 111.3,
+            "p50": 144.8,
+            "p75": 198.5,
+            "p95": 221.8,
+            "max": 233,
+            "mean": 160.82,
+            "longTaskP50Ms": 0,
+            "longTaskP75Ms": 0,
+            "longTaskP95Ms": 249,
+            "longTaskMaxMs": 251
+          },
+          "settleMs": {
+            "count": 30,
+            "min": 43.9,
+            "p50": 55.5,
+            "p75": 59.7,
+            "p95": 62.7,
+            "max": 63.1,
+            "mean": 55.39,
+            "longTaskP50Ms": 0,
+            "longTaskP75Ms": 0,
+            "longTaskP95Ms": 249,
+            "longTaskMaxMs": 251
+          }
+        },
+        "mods": {
+          "runs": 30,
+          "droppedCharFailures": 0,
+          "inputFeedbackMs": {
+            "count": 30,
+            "min": 89.7,
+            "p50": 152.5,
+            "p75": 166.6,
+            "p95": 246.4,
+            "max": 286.9,
+            "mean": 152.82,
+            "longTaskP50Ms": 77,
+            "longTaskP75Ms": 83,
+            "longTaskP95Ms": 215,
+            "longTaskMaxMs": 223
+          },
+          "settleMs": {
+            "count": 30,
+            "min": 18.1,
+            "p50": 25.6,
+            "p75": 31.6,
+            "p95": 245.3,
+            "max": 286.9,
+            "mean": 56.56,
+            "longTaskP50Ms": 77,
+            "longTaskP75Ms": 83,
+            "longTaskP95Ms": 215,
+            "longTaskMaxMs": 223
+          }
+        },
+        "arcanes": {
+          "runs": 30,
+          "droppedCharFailures": 0,
+          "inputFeedbackMs": {
+            "count": 30,
+            "min": 32,
+            "p50": 42.9,
+            "p75": 63.1,
+            "p95": 230.8,
+            "max": 252.5,
+            "mean": 62.74,
+            "longTaskP50Ms": 0,
+            "longTaskP75Ms": 0,
+            "longTaskP95Ms": 221,
+            "longTaskMaxMs": 221
+          },
+          "settleMs": {
+            "count": 30,
+            "min": 16.9,
+            "p50": 25.4,
+            "p75": 30.5,
+            "p95": 35,
+            "max": 230.8,
+            "mean": 31.04,
+            "longTaskP50Ms": 0,
+            "longTaskP75Ms": 0,
+            "longTaskP95Ms": 221,
+            "longTaskMaxMs": 221
+          }
+        },
+        "starChart": {
+          "runs": 30,
+          "droppedCharFailures": 0,
+          "inputFeedbackMs": {
+            "count": 30,
+            "min": 30.6,
+            "p50": 36.3,
+            "p75": 38.2,
+            "p95": 40.9,
+            "max": 262.5,
+            "mean": 43.32,
+            "longTaskP50Ms": 0,
+            "longTaskP75Ms": 0,
+            "longTaskP95Ms": 251,
+            "longTaskMaxMs": 255
+          },
+          "settleMs": {
+            "count": 30,
+            "min": 17.6,
+            "p50": 26.4,
+            "p75": 28.6,
+            "p95": 30.2,
+            "max": 30.3,
+            "mean": 26.02,
+            "longTaskP50Ms": 0,
+            "longTaskP75Ms": 0,
+            "longTaskP95Ms": 251,
+            "longTaskMaxMs": 255
+          }
+        },
+        "catalogSearchPalette": {
+          "runs": 30,
+          "droppedCharFailures": 0,
+          "inputFeedbackMs": {
+            "count": 30,
+            "min": 28.9,
+            "p50": 57.2,
+            "p75": 243.1,
+            "p95": 258.2,
+            "max": 261.3,
+            "mean": 116.04,
+            "longTaskP50Ms": 0,
+            "longTaskP75Ms": 226,
+            "longTaskP95Ms": 237,
+            "longTaskMaxMs": 243
+          },
+          "settleMs": {
+            "count": 30,
+            "min": 61.9,
+            "p50": 84.3,
+            "p75": 313.3,
+            "p95": 339.1,
+            "max": 352.3,
+            "mean": 186.46,
+            "longTaskP50Ms": 0,
+            "longTaskP75Ms": 226,
+            "longTaskP95Ms": 237,
+            "longTaskMaxMs": 243
+          }
+        }
+      },
+      "buildPlannerWarmFinalResult": {
+        "count": 30,
+        "min": 991.3,
+        "p50": 1092,
+        "p75": 1147.1,
+        "p95": 1202.8,
+        "max": 1223.2,
+        "mean": 1090.51,
+        "longTaskP50Ms": 222,
+        "longTaskP75Ms": 243,
+        "longTaskP95Ms": 264,
+        "longTaskMaxMs": 270
+      },
+      "lcpDesktopCombined": {
+        "count": 60,
+        "min": 1492,
+        "p50": 2776,
+        "p75": 3012,
+        "p95": 3140,
+        "max": 3284,
+        "mean": 2651.73
+      },
+      "lcpMobileCombined": {
+        "count": 60,
+        "min": 4984,
+        "p50": 6104,
+        "p75": 6788,
+        "p95": 7268,
+        "max": 10508,
+        "mean": 6174.2
+      },
+      "clsDesktopCombined": {
+        "count": 60,
+        "min": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "max": 0,
+        "mean": 0
+      },
+      "clsMobileCombined": {
+        "count": 60,
+        "min": 0,
+        "p50": 0,
+        "p75": 0,
+        "p95": 0,
+        "max": 0,
+        "mean": 0
+      }
+    },
+    "deltasMsOrBytes": {
+      "initialLoadMobileColdUsableP95DeltaMs": -8697.32,
+      "initialLoadMobileJsBytesDelta": -30076006,
+      "routeSwitchDesktopColdP95DeltaMs": 236,
+      "routeSwitchDesktopWarmP95DeltaMs": -59,
+      "routeSwitchMobileColdP95DeltaMs": -997.5,
+      "routeSwitchMobileWarmP95DeltaMs": -628.1,
+      "searchDesktopWorstSettleP95DeltaMs": -51.3,
+      "searchMobileWorstSettleP95DeltaMs": -198.1
+    }
+  },
+  "budgets": {
+    "allPassed": true,
+    "passedCount": 37,
+    "failedCount": 0,
+    "checks": [
+      {
+        "id": "desktop.route_switch.cold.p95",
+        "description": "Desktop cold route switch p95 <= 1500 ms",
+        "observed": 865.8,
+        "limit": 1500,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true,
+        "aggregateP95Ms": 731,
+        "worstRouteP95Ms": 865.8
+      },
+      {
+        "id": "desktop.route_switch.warm.p95",
+        "description": "Desktop warm route switch p95 <= 250 ms",
+        "observed": 148.3,
+        "limit": 250,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true,
+        "aggregateP95Ms": 120,
+        "worstRouteP95Ms": 148.3
+      },
+      {
+        "id": "desktop.route_switch.warm.long_task",
+        "description": "Desktop warm route switch long task p95 <= 120 ms",
+        "observed": 0,
+        "limit": 120,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true,
+        "typicalP50Ms": 0,
+        "worstCaseMaxMs": 55
+      },
+      {
+        "id": "mobile.route_switch.cold.p95",
+        "description": "Constrained Mobile (4x CPU) cold route switch p95 <= 2000 ms",
+        "observed": 1748.9,
+        "limit": 2000,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true,
+        "aggregateP95Ms": 1494.1,
+        "worstRouteP95Ms": 1748.9
+      },
+      {
+        "id": "mobile.route_switch.warm.p95",
+        "description": "Constrained Mobile (4x CPU) warm route switch p95 <= 400 ms",
+        "observed": 393,
+        "limit": 400,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true,
+        "aggregateP95Ms": 216.1,
+        "worstRouteP95Ms": 393
+      },
+      {
+        "id": "desktop.search.codex.feedback.p95",
+        "description": "Desktop codex input feedback p95 <= 100 ms",
+        "observed": 45,
+        "limit": 100,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "desktop.search.codex.settle.p95",
+        "description": "Desktop codex search settle p95 <= 200 ms",
+        "observed": 84.5,
+        "limit": 200,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "mobile.search.codex.feedback.p95",
+        "description": "Mobile codex input feedback p95 <= 100 ms",
+        "observed": 39.7,
+        "limit": 100,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "mobile.search.codex.settle.p95",
+        "description": "Mobile codex search settle p95 <= 300 ms",
+        "observed": 141,
+        "limit": 300,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "desktop.search.inventory.feedback.p95",
+        "description": "Desktop inventory input feedback p95 <= 100 ms",
+        "observed": 34.3,
+        "limit": 100,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "desktop.search.inventory.settle.p95",
+        "description": "Desktop inventory search settle p95 <= 200 ms",
+        "observed": 67.9,
+        "limit": 200,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "mobile.search.inventory.feedback.p95",
+        "description": "Mobile inventory input feedback p95 <= 100 ms",
+        "observed": 50.4,
+        "limit": 100,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "mobile.search.inventory.settle.p95",
+        "description": "Mobile inventory search settle p95 <= 300 ms",
+        "observed": 88.2,
+        "limit": 300,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "desktop.search.mods.feedback.p95",
+        "description": "Desktop mods input feedback p95 <= 100 ms",
+        "observed": 33.3,
+        "limit": 100,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "desktop.search.mods.settle.p95",
+        "description": "Desktop mods search settle p95 <= 200 ms",
+        "observed": 54.2,
+        "limit": 200,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "mobile.search.mods.feedback.p95",
+        "description": "Mobile mods input feedback p95 <= 100 ms",
+        "observed": 41.5,
+        "limit": 100,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "mobile.search.mods.settle.p95",
+        "description": "Mobile mods search settle p95 <= 300 ms",
+        "observed": 64.8,
+        "limit": 300,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "desktop.search.arcanes.feedback.p95",
+        "description": "Desktop arcanes input feedback p95 <= 100 ms",
+        "observed": 35.8,
+        "limit": 100,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "desktop.search.arcanes.settle.p95",
+        "description": "Desktop arcanes search settle p95 <= 200 ms",
+        "observed": 57.2,
+        "limit": 200,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "mobile.search.arcanes.feedback.p95",
+        "description": "Mobile arcanes input feedback p95 <= 100 ms",
+        "observed": 46,
+        "limit": 100,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "mobile.search.arcanes.settle.p95",
+        "description": "Mobile arcanes search settle p95 <= 300 ms",
+        "observed": 58.4,
+        "limit": 300,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "desktop.search.starChart.feedback.p95",
+        "description": "Desktop starChart input feedback p95 <= 100 ms",
+        "observed": 32.5,
+        "limit": 100,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "desktop.search.starChart.settle.p95",
+        "description": "Desktop starChart search settle p95 <= 200 ms",
+        "observed": 40.6,
+        "limit": 200,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "mobile.search.starChart.feedback.p95",
+        "description": "Mobile starChart input feedback p95 <= 100 ms",
+        "observed": 45,
+        "limit": 100,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "mobile.search.starChart.settle.p95",
+        "description": "Mobile starChart search settle p95 <= 300 ms",
+        "observed": 60.8,
+        "limit": 300,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "desktop.search.catalogSearchPalette.feedback.p95",
+        "description": "Desktop catalogSearchPalette input feedback p95 <= 100 ms",
+        "observed": 33.9,
+        "limit": 100,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "desktop.search.catalogSearchPalette.settle.p95",
+        "description": "Desktop catalogSearchPalette search settle p95 <= 200 ms",
+        "observed": 54.7,
+        "limit": 200,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "mobile.search.catalogSearchPalette.feedback.p95",
+        "description": "Mobile catalogSearchPalette input feedback p95 <= 100 ms",
+        "observed": 54,
+        "limit": 100,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "mobile.search.catalogSearchPalette.settle.p95",
+        "description": "Mobile catalogSearchPalette search settle p95 <= 300 ms",
+        "observed": 86.8,
+        "limit": 300,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "search.zero_dropped_characters",
+        "description": "Zero dropped characters across all Desktop and Mobile search runs",
+        "observed": 0,
+        "limit": 0,
+        "comparator": "eq",
+        "unit": "count",
+        "passed": true
+      },
+      {
+        "id": "web_vitals.desktop.lcp.p75",
+        "description": "Desktop lab LCP p75 <= 2500 ms",
+        "observed": 896,
+        "limit": 2500,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "web_vitals.mobile.lcp.p75",
+        "description": "Constrained Mobile lab LCP p75 <= 2500 ms",
+        "observed": 1976,
+        "limit": 2500,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true
+      },
+      {
+        "id": "web_vitals.desktop.cls.p75",
+        "description": "Desktop lab CLS p75 <= 0.1",
+        "observed": 0,
+        "limit": 0.1,
+        "comparator": "lte",
+        "unit": "score",
+        "passed": true
+      },
+      {
+        "id": "web_vitals.mobile.cls.p75",
+        "description": "Constrained Mobile lab CLS p75 <= 0.1",
+        "observed": 0,
+        "limit": 0.1,
+        "comparator": "lte",
+        "unit": "score",
+        "passed": true
+      },
+      {
+        "id": "build_planner.warm_faster_than_cold",
+        "description": "Build Planner warm worker pool mean solve faster than cold worker start",
+        "observed": 1086.37,
+        "limit": 1336.49,
+        "comparator": "lt",
+        "unit": "ms",
+        "passed": true,
+        "coldMeanMs": 1336.49,
+        "warmMeanMs": 1086.37
+      },
+      {
+        "id": "build_planner.main_thread_unblocked",
+        "description": "Build Planner warm worker solve keeps UI main thread long tasks p95 <= 120 ms",
+        "observed": 66,
+        "limit": 120,
+        "comparator": "lte",
+        "unit": "ms",
+        "passed": true,
+        "worstCaseLongTaskMs": 76
+      },
+      {
+        "id": "hygiene.zero_runtime_errors",
+        "description": "Zero console, page, or local HTTP errors during benchmark suite",
+        "observed": 0,
+        "limit": 0,
+        "comparator": "eq",
+        "unit": "count",
+        "passed": true
+      }
+    ]
+  },
+  "results": {
+    "initialLoad": {
+      "desktop": {
+        "cold": {
+          "usableMs": {
+            "count": 30,
+            "min": 900.14,
+            "p50": 933.54,
+            "p75": 947.95,
+            "p95": 959.68,
+            "max": 966.19,
+            "mean": 934.73,
+            "longTaskP50Ms": 101,
+            "longTaskP75Ms": 107,
+            "longTaskP95Ms": 117,
+            "longTaskMaxMs": 119
+          },
+          "lcpMs": {
+            "count": 30,
+            "min": 856,
+            "p50": 888,
+            "p75": 904,
+            "p95": 916,
+            "max": 920,
+            "mean": 890.53
+          },
+          "cls": {
+            "count": 30,
+            "min": 0,
+            "p50": 0,
+            "p75": 0,
+            "p95": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "transferBytesAvg": {
+            "jsBytes": 9907080,
+            "cssBytes": 233458,
+            "dataBytes": 630642,
+            "otherBytes": 155825,
+            "totalBytes": 10927005,
+            "responseCount": 14
+          }
+        },
+        "warm": {
+          "usableMs": {
+            "count": 30,
+            "min": 900.89,
+            "p50": 935.12,
+            "p75": 941.83,
+            "p95": 965.94,
+            "max": 973.9,
+            "mean": 932.45,
+            "longTaskP50Ms": 100,
+            "longTaskP75Ms": 103,
+            "longTaskP95Ms": 120,
+            "longTaskMaxMs": 122
+          },
+          "lcpMs": {
+            "count": 30,
+            "min": 856,
+            "p50": 892,
+            "p75": 896,
+            "p95": 920,
+            "max": 928,
+            "mean": 888
+          },
+          "cls": {
+            "count": 30,
+            "min": 0,
+            "p50": 0,
+            "p75": 0,
+            "p95": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "transferBytesAvg": {
+            "jsBytes": 9907080,
+            "cssBytes": 233458,
+            "dataBytes": 630642,
+            "otherBytes": 155825,
+            "totalBytes": 10927005,
+            "responseCount": 14
+          }
+        },
+        "combined": {
+          "lcpMs": {
+            "count": 60,
+            "min": 856,
+            "p50": 892,
+            "p75": 896,
+            "p95": 916,
+            "max": 928,
+            "mean": 889.27
+          },
+          "cls": {
+            "count": 60,
+            "min": 0,
+            "p50": 0,
+            "p75": 0,
+            "p95": 0,
+            "max": 0,
+            "mean": 0
+          }
+        }
+      },
+      "mobile": {
+        "cold": {
+          "usableMs": {
+            "count": 30,
+            "min": 1924.99,
+            "p50": 2019.2,
+            "p75": 2042.96,
+            "p95": 2085.38,
+            "max": 2122.23,
+            "mean": 2024.26,
+            "longTaskP50Ms": 397,
+            "longTaskP75Ms": 412,
+            "longTaskP95Ms": 435,
+            "longTaskMaxMs": 453
+          },
+          "lcpMs": {
+            "count": 30,
+            "min": 1856,
+            "p50": 1952,
+            "p75": 1976,
+            "p95": 2020,
+            "max": 2056,
+            "mean": 1956.27
+          },
+          "cls": {
+            "count": 30,
+            "min": 0,
+            "p50": 0,
+            "p75": 0,
+            "p95": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "transferBytesAvg": {
+            "jsBytes": 9907080,
+            "cssBytes": 233458,
+            "dataBytes": 630642,
+            "otherBytes": 155825,
+            "totalBytes": 10927005,
+            "responseCount": 14
+          }
+        },
+        "warm": {
+          "usableMs": {
+            "count": 30,
+            "min": 1953.07,
+            "p50": 2019.65,
+            "p75": 2043.02,
+            "p95": 2106.28,
+            "max": 2167.68,
+            "mean": 2023.18,
+            "longTaskP50Ms": 401,
+            "longTaskP75Ms": 412,
+            "longTaskP95Ms": 439,
+            "longTaskMaxMs": 443
+          },
+          "lcpMs": {
+            "count": 30,
+            "min": 1892,
+            "p50": 1952,
+            "p75": 1976,
+            "p95": 2040,
+            "max": 2100,
+            "mean": 1959.87
+          },
+          "cls": {
+            "count": 30,
+            "min": 0,
+            "p50": 0,
+            "p75": 0,
+            "p95": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "transferBytesAvg": {
+            "jsBytes": 9907080,
+            "cssBytes": 233458,
+            "dataBytes": 630642,
+            "otherBytes": 155825,
+            "totalBytes": 10927005,
+            "responseCount": 14
+          }
+        },
+        "combined": {
+          "lcpMs": {
+            "count": 60,
+            "min": 1856,
+            "p50": 1952,
+            "p75": 1976,
+            "p95": 2024,
+            "max": 2100,
+            "mean": 1958.07
+          },
+          "cls": {
+            "count": 60,
+            "min": 0,
+            "p50": 0,
+            "p75": 0,
+            "p95": 0,
+            "max": 0,
+            "mean": 0
+          }
+        }
+      }
+    },
+    "routeSwitching": {
+      "desktop": {
+        "pairCount": 46,
+        "cold": {
+          "count": 46,
+          "min": 74.1,
+          "p50": 351.4,
+          "p75": 526.8,
+          "p95": 731,
+          "max": 865.8,
+          "mean": 429.21,
+          "longTaskP50Ms": 0,
+          "longTaskP75Ms": 151,
+          "longTaskP95Ms": 244,
+          "longTaskMaxMs": 265
+        },
+        "warm": {
+          "count": 46,
+          "min": 40.6,
+          "p50": 50.6,
+          "p75": 67.1,
+          "p95": 120,
+          "max": 148.3,
+          "mean": 60.88,
+          "longTaskP50Ms": 0,
+          "longTaskP75Ms": 0,
+          "longTaskP95Ms": 0,
+          "longTaskMaxMs": 55
+        },
+        "arsenal": {
+          "cold": {
+            "count": 8,
+            "min": 355.9,
+            "p50": 378.7,
+            "p75": 388.9,
+            "p95": 865.8,
+            "max": 865.8,
+            "mean": 491.13,
+            "longTaskP50Ms": 0,
+            "longTaskP75Ms": 94,
+            "longTaskP95Ms": 99,
+            "longTaskMaxMs": 99
+          },
+          "warm": {
+            "count": 8,
+            "min": 48.8,
+            "p50": 72.8,
+            "p75": 86.4,
+            "p95": 121.8,
+            "max": 121.8,
+            "mean": 82.15,
+            "longTaskP50Ms": 0,
+            "longTaskP75Ms": 0,
+            "longTaskP95Ms": 0,
+            "longTaskMaxMs": 0
+          }
+        },
+        "byRoute": {
+          "dashboard": {
+            "cold": {
+              "count": 2,
+              "min": 74.1,
+              "p50": 74.1,
+              "p75": 85.5,
+              "p95": 85.5,
+              "max": 85.5,
+              "mean": 79.8,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            },
+            "warm": {
+              "count": 2,
+              "min": 49.1,
+              "p50": 49.1,
+              "p75": 50,
+              "p95": 50,
+              "max": 50,
+              "mean": 49.55,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "world-state": {
+            "cold": {
+              "count": 2,
+              "min": 409.2,
+              "p50": 409.2,
+              "p75": 499.6,
+              "p95": 499.6,
+              "max": 499.6,
+              "mean": 454.4,
+              "longTaskP50Ms": 127,
+              "longTaskP75Ms": 143,
+              "longTaskP95Ms": 143,
+              "longTaskMaxMs": 143
+            },
+            "warm": {
+              "count": 2,
+              "min": 43.7,
+              "p50": 43.7,
+              "p75": 48.6,
+              "p95": 48.6,
+              "max": 48.6,
+              "mean": 46.15,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "goals": {
+            "cold": {
+              "count": 2,
+              "min": 616.6,
+              "p50": 616.6,
+              "p75": 731,
+              "p95": 731,
+              "max": 731,
+              "mean": 673.8,
+              "longTaskP50Ms": 243,
+              "longTaskP75Ms": 257,
+              "longTaskP95Ms": 257,
+              "longTaskMaxMs": 257
+            },
+            "warm": {
+              "count": 2,
+              "min": 64.6,
+              "p50": 64.6,
+              "p75": 67.1,
+              "p95": 67.1,
+              "max": 67.1,
+              "mean": 65.85,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "mastery": {
+            "cold": {
+              "count": 2,
+              "min": 462.6,
+              "p50": 462.6,
+              "p75": 515.5,
+              "p95": 515.5,
+              "max": 515.5,
+              "mean": 489.05,
+              "longTaskP50Ms": 168,
+              "longTaskP75Ms": 178,
+              "longTaskP95Ms": 178,
+              "longTaskMaxMs": 178
+            },
+            "warm": {
+              "count": 2,
+              "min": 50,
+              "p50": 50,
+              "p75": 62.5,
+              "p95": 62.5,
+              "max": 62.5,
+              "mean": 56.25,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "prereqs": {
+            "cold": {
+              "count": 2,
+              "min": 345,
+              "p50": 345,
+              "p75": 350.3,
+              "p95": 350.3,
+              "max": 350.3,
+              "mean": 347.65,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            },
+            "warm": {
+              "count": 2,
+              "min": 49.8,
+              "p50": 49.8,
+              "p75": 50.6,
+              "p95": 50.6,
+              "max": 50.6,
+              "mean": 50.2,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "syndicates": {
+            "cold": {
+              "count": 2,
+              "min": 340.8,
+              "p50": 340.8,
+              "p75": 340.9,
+              "p95": 340.9,
+              "max": 340.9,
+              "mean": 340.85,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            },
+            "warm": {
+              "count": 2,
+              "min": 45.5,
+              "p50": 45.5,
+              "p75": 49.4,
+              "p95": 49.4,
+              "max": 49.4,
+              "mean": 47.45,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "intrinsics": {
+            "cold": {
+              "count": 2,
+              "min": 341.3,
+              "p50": 341.3,
+              "p75": 351.4,
+              "p95": 351.4,
+              "max": 351.4,
+              "mean": 346.35,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            },
+            "warm": {
+              "count": 2,
+              "min": 66.4,
+              "p50": 66.4,
+              "p75": 67.3,
+              "p95": 67.3,
+              "max": 67.3,
+              "mean": 66.85,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "challenges": {
+            "cold": {
+              "count": 2,
+              "min": 343.3,
+              "p50": 343.3,
+              "p75": 350.7,
+              "p95": 350.7,
+              "max": 350.7,
+              "mean": 347,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            },
+            "warm": {
+              "count": 2,
+              "min": 44.9,
+              "p50": 44.9,
+              "p75": 53.9,
+              "p95": 53.9,
+              "max": 53.9,
+              "mean": 49.4,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "account-profile": {
+            "cold": {
+              "count": 2,
+              "min": 346,
+              "p50": 346,
+              "p75": 350.7,
+              "p95": 350.7,
+              "max": 350.7,
+              "mean": 348.35,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            },
+            "warm": {
+              "count": 2,
+              "min": 42.3,
+              "p50": 42.3,
+              "p75": 48.6,
+              "p95": 48.6,
+              "max": 48.6,
+              "mean": 45.45,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "handbook": {
+            "cold": {
+              "count": 2,
+              "min": 340.8,
+              "p50": 340.8,
+              "p75": 349,
+              "p95": 349,
+              "max": 349,
+              "mean": 344.9,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            },
+            "warm": {
+              "count": 2,
+              "min": 40.6,
+              "p50": 40.6,
+              "p75": 46,
+              "p95": 46,
+              "max": 46,
+              "mean": 43.3,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "codex": {
+            "cold": {
+              "count": 2,
+              "min": 831.3,
+              "p50": 831.3,
+              "p75": 865.8,
+              "p95": 865.8,
+              "max": 865.8,
+              "mean": 848.55,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            },
+            "warm": {
+              "count": 2,
+              "min": 120,
+              "p50": 120,
+              "p75": 121.8,
+              "p95": 121.8,
+              "max": 121.8,
+              "mean": 120.9,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "inventory": {
+            "cold": {
+              "count": 2,
+              "min": 355.9,
+              "p50": 355.9,
+              "p75": 378.7,
+              "p95": 378.7,
+              "max": 378.7,
+              "mean": 367.3,
+              "longTaskP50Ms": 68,
+              "longTaskP75Ms": 99,
+              "longTaskP95Ms": 99,
+              "longTaskMaxMs": 99
+            },
+            "warm": {
+              "count": 2,
+              "min": 67.6,
+              "p50": 67.6,
+              "p75": 86.4,
+              "p95": 86.4,
+              "max": 86.4,
+              "mean": 77,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "mods": {
+            "cold": {
+              "count": 2,
+              "min": 385.9,
+              "p50": 385.9,
+              "p75": 388.9,
+              "p95": 388.9,
+              "max": 388.9,
+              "mean": 387.4,
+              "longTaskP50Ms": 94,
+              "longTaskP75Ms": 96,
+              "longTaskP95Ms": 96,
+              "longTaskMaxMs": 96
+            },
+            "warm": {
+              "count": 2,
+              "min": 64.8,
+              "p50": 64.8,
+              "p75": 75,
+              "p95": 75,
+              "max": 75,
+              "mean": 69.9,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "arcanes": {
+            "cold": {
+              "count": 2,
+              "min": 359.8,
+              "p50": 359.8,
+              "p75": 362.7,
+              "p95": 362.7,
+              "max": 362.7,
+              "mean": 361.25,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            },
+            "warm": {
+              "count": 2,
+              "min": 48.8,
+              "p50": 48.8,
+              "p75": 72.8,
+              "p95": 72.8,
+              "max": 72.8,
+              "mean": 60.8,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "star-chart": {
+            "cold": {
+              "count": 2,
+              "min": 539.2,
+              "p50": 539.2,
+              "p75": 614.3,
+              "p95": 614.3,
+              "max": 614.3,
+              "mean": 576.75,
+              "longTaskP50Ms": 178,
+              "longTaskP75Ms": 210,
+              "longTaskP95Ms": 210,
+              "longTaskMaxMs": 210
+            },
+            "warm": {
+              "count": 2,
+              "min": 53.1,
+              "p50": 53.1,
+              "p75": 55.4,
+              "p95": 55.4,
+              "max": 55.4,
+              "mean": 54.25,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "farming": {
+            "cold": {
+              "count": 2,
+              "min": 667.7,
+              "p50": 667.7,
+              "p75": 686.2,
+              "p95": 686.2,
+              "max": 686.2,
+              "mean": 676.95,
+              "longTaskP50Ms": 222,
+              "longTaskP75Ms": 240,
+              "longTaskP95Ms": 240,
+              "longTaskMaxMs": 240
+            },
+            "warm": {
+              "count": 2,
+              "min": 115.5,
+              "p50": 115.5,
+              "p75": 148.3,
+              "p95": 148.3,
+              "max": 148.3,
+              "mean": 131.9,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 55,
+              "longTaskP95Ms": 55,
+              "longTaskMaxMs": 55
+            }
+          },
+          "relic-planner": {
+            "cold": {
+              "count": 2,
+              "min": 526.8,
+              "p50": 526.8,
+              "p75": 535.7,
+              "p95": 535.7,
+              "max": 535.7,
+              "mean": 531.25,
+              "longTaskP50Ms": 151,
+              "longTaskP75Ms": 152,
+              "longTaskP95Ms": 152,
+              "longTaskMaxMs": 152
+            },
+            "warm": {
+              "count": 2,
+              "min": 42,
+              "p50": 42,
+              "p75": 50.7,
+              "p95": 50.7,
+              "max": 50.7,
+              "mean": 46.35,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "build-planner": {
+            "cold": {
+              "count": 2,
+              "min": 326.9,
+              "p50": 326.9,
+              "p75": 343.5,
+              "p95": 343.5,
+              "max": 343.5,
+              "mean": 335.2,
+              "longTaskP50Ms": 61,
+              "longTaskP75Ms": 76,
+              "longTaskP95Ms": 76,
+              "longTaskMaxMs": 76
+            },
+            "warm": {
+              "count": 2,
+              "min": 48.5,
+              "p50": 48.5,
+              "p75": 48.9,
+              "p95": 48.9,
+              "max": 48.9,
+              "mean": 48.7,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "portau-solver": {
+            "cold": {
+              "count": 2,
+              "min": 342.1,
+              "p50": 342.1,
+              "p75": 346.8,
+              "p95": 346.8,
+              "max": 346.8,
+              "mean": 344.45,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            },
+            "warm": {
+              "count": 2,
+              "min": 54.7,
+              "p50": 54.7,
+              "p75": 60.2,
+              "p95": 60.2,
+              "max": 60.2,
+              "mean": 57.45,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "komi-solver": {
+            "cold": {
+              "count": 2,
+              "min": 346.8,
+              "p50": 346.8,
+              "p75": 353.5,
+              "p95": 353.5,
+              "max": 353.5,
+              "mean": 350.15,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            },
+            "warm": {
+              "count": 2,
+              "min": 45.8,
+              "p50": 45.8,
+              "p75": 54.7,
+              "p95": 54.7,
+              "max": 54.7,
+              "mean": 50.25,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "imports": {
+            "cold": {
+              "count": 2,
+              "min": 342.4,
+              "p50": 342.4,
+              "p75": 348.5,
+              "p95": 348.5,
+              "max": 348.5,
+              "mean": 345.45,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            },
+            "warm": {
+              "count": 2,
+              "min": 41.1,
+              "p50": 41.1,
+              "p75": 48.8,
+              "p95": 48.8,
+              "max": 48.8,
+              "mean": 44.95,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "settings": {
+            "cold": {
+              "count": 2,
+              "min": 340.7,
+              "p50": 340.7,
+              "p75": 342.7,
+              "p95": 342.7,
+              "max": 342.7,
+              "mean": 341.7,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            },
+            "warm": {
+              "count": 2,
+              "min": 44.4,
+              "p50": 44.4,
+              "p75": 47.9,
+              "p95": 47.9,
+              "max": 47.9,
+              "mean": 46.15,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "diagnostics": {
+            "cold": {
+              "count": 2,
+              "min": 555.3,
+              "p50": 555.3,
+              "p75": 711.1,
+              "p95": 711.1,
+              "max": 711.1,
+              "mean": 633.2,
+              "longTaskP50Ms": 244,
+              "longTaskP75Ms": 265,
+              "longTaskP95Ms": 265,
+              "longTaskMaxMs": 265
+            },
+            "warm": {
+              "count": 2,
+              "min": 68.7,
+              "p50": 68.7,
+              "p75": 73.5,
+              "p95": 73.5,
+              "max": 73.5,
+              "mean": 71.1,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          }
+        }
+      },
+      "mobile": {
+        "pairCount": 46,
+        "cold": {
+          "count": 46,
+          "min": 240.6,
+          "p50": 438.7,
+          "p75": 1075.4,
+          "p95": 1494.1,
+          "max": 1748.9,
+          "mean": 710.17,
+          "longTaskP50Ms": 142,
+          "longTaskP75Ms": 561,
+          "longTaskP95Ms": 836,
+          "longTaskMaxMs": 995
+        },
+        "warm": {
+          "count": 46,
+          "min": 43.2,
+          "p50": 98.1,
+          "p75": 129.6,
+          "p95": 216.1,
+          "max": 393,
+          "mean": 112.09,
+          "longTaskP50Ms": 0,
+          "longTaskP75Ms": 74,
+          "longTaskP95Ms": 115,
+          "longTaskMaxMs": 176
+        },
+        "arsenal": {
+          "cold": {
+            "count": 8,
+            "min": 421.4,
+            "p50": 617.5,
+            "p75": 752.3,
+            "p95": 965.4,
+            "max": 965.4,
+            "mean": 680.84,
+            "longTaskP50Ms": 110,
+            "longTaskP75Ms": 282,
+            "longTaskP95Ms": 324,
+            "longTaskMaxMs": 324
+          },
+          "warm": {
+            "count": 8,
+            "min": 106.3,
+            "p50": 125.6,
+            "p75": 176.7,
+            "p95": 216.1,
+            "max": 216.1,
+            "mean": 152.89,
+            "longTaskP50Ms": 80,
+            "longTaskP75Ms": 98,
+            "longTaskP95Ms": 115,
+            "longTaskMaxMs": 115
+          }
+        },
+        "byRoute": {
+          "dashboard": {
+            "cold": {
+              "count": 2,
+              "min": 240.6,
+              "p50": 240.6,
+              "p75": 247.9,
+              "p95": 247.9,
+              "max": 247.9,
+              "mean": 244.25,
+              "longTaskP50Ms": 132,
+              "longTaskP75Ms": 145,
+              "longTaskP95Ms": 145,
+              "longTaskMaxMs": 145
+            },
+            "warm": {
+              "count": 2,
+              "min": 96.4,
+              "p50": 96.4,
+              "p75": 97.4,
+              "p95": 97.4,
+              "max": 97.4,
+              "mean": 96.9,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "world-state": {
+            "cold": {
+              "count": 2,
+              "min": 1084.4,
+              "p50": 1084.4,
+              "p75": 1129.5,
+              "p95": 1129.5,
+              "max": 1129.5,
+              "mean": 1106.95,
+              "longTaskP50Ms": 595,
+              "longTaskP75Ms": 611,
+              "longTaskP95Ms": 611,
+              "longTaskMaxMs": 611
+            },
+            "warm": {
+              "count": 2,
+              "min": 53.8,
+              "p50": 53.8,
+              "p75": 63.7,
+              "p95": 63.7,
+              "max": 63.7,
+              "mean": 58.75,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "goals": {
+            "cold": {
+              "count": 2,
+              "min": 1332.2,
+              "p50": 1332.2,
+              "p75": 1391.5,
+              "p95": 1391.5,
+              "max": 1391.5,
+              "mean": 1361.85,
+              "longTaskP50Ms": 779,
+              "longTaskP75Ms": 836,
+              "longTaskP95Ms": 836,
+              "longTaskMaxMs": 836
+            },
+            "warm": {
+              "count": 2,
+              "min": 68.8,
+              "p50": 68.8,
+              "p75": 80.2,
+              "p95": 80.2,
+              "max": 80.2,
+              "mean": 74.5,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "mastery": {
+            "cold": {
+              "count": 2,
+              "min": 953.4,
+              "p50": 953.4,
+              "p75": 978,
+              "p95": 978,
+              "max": 978,
+              "mean": 965.7,
+              "longTaskP50Ms": 569,
+              "longTaskP75Ms": 601,
+              "longTaskP95Ms": 601,
+              "longTaskMaxMs": 601
+            },
+            "warm": {
+              "count": 2,
+              "min": 96.6,
+              "p50": 96.6,
+              "p75": 96.8,
+              "p95": 96.8,
+              "max": 96.8,
+              "mean": 96.7,
+              "longTaskP50Ms": 69,
+              "longTaskP75Ms": 70,
+              "longTaskP95Ms": 70,
+              "longTaskMaxMs": 70
+            }
+          },
+          "prereqs": {
+            "cold": {
+              "count": 2,
+              "min": 436.3,
+              "p50": 436.3,
+              "p75": 456.3,
+              "p95": 456.3,
+              "max": 456.3,
+              "mean": 446.3,
+              "longTaskP50Ms": 82,
+              "longTaskP75Ms": 105,
+              "longTaskP95Ms": 105,
+              "longTaskMaxMs": 105
+            },
+            "warm": {
+              "count": 2,
+              "min": 121.7,
+              "p50": 121.7,
+              "p75": 129.6,
+              "p95": 129.6,
+              "max": 129.6,
+              "mean": 125.65,
+              "longTaskP50Ms": 62,
+              "longTaskP75Ms": 64,
+              "longTaskP95Ms": 64,
+              "longTaskMaxMs": 64
+            }
+          },
+          "syndicates": {
+            "cold": {
+              "count": 2,
+              "min": 391,
+              "p50": 391,
+              "p75": 399.7,
+              "p95": 399.7,
+              "max": 399.7,
+              "mean": 395.35,
+              "longTaskP50Ms": 75,
+              "longTaskP75Ms": 77,
+              "longTaskP95Ms": 77,
+              "longTaskMaxMs": 77
+            },
+            "warm": {
+              "count": 2,
+              "min": 99.1,
+              "p50": 99.1,
+              "p75": 113.5,
+              "p95": 113.5,
+              "max": 113.5,
+              "mean": 106.3,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "intrinsics": {
+            "cold": {
+              "count": 2,
+              "min": 432,
+              "p50": 432,
+              "p75": 438.7,
+              "p95": 438.7,
+              "max": 438.7,
+              "mean": 435.35,
+              "longTaskP50Ms": 99,
+              "longTaskP75Ms": 101,
+              "longTaskP95Ms": 101,
+              "longTaskMaxMs": 101
+            },
+            "warm": {
+              "count": 2,
+              "min": 130,
+              "p50": 130,
+              "p75": 130.1,
+              "p95": 130.1,
+              "max": 130.1,
+              "mean": 130.05,
+              "longTaskP50Ms": 78,
+              "longTaskP75Ms": 83,
+              "longTaskP95Ms": 83,
+              "longTaskMaxMs": 83
+            }
+          },
+          "challenges": {
+            "cold": {
+              "count": 2,
+              "min": 381.5,
+              "p50": 381.5,
+              "p75": 381.6,
+              "p95": 381.6,
+              "max": 381.6,
+              "mean": 381.55,
+              "longTaskP50Ms": 78,
+              "longTaskP75Ms": 103,
+              "longTaskP95Ms": 103,
+              "longTaskMaxMs": 103
+            },
+            "warm": {
+              "count": 2,
+              "min": 104,
+              "p50": 104,
+              "p75": 125.9,
+              "p95": 125.9,
+              "max": 125.9,
+              "mean": 114.95,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "account-profile": {
+            "cold": {
+              "count": 2,
+              "min": 357.1,
+              "p50": 357.1,
+              "p75": 365.2,
+              "p95": 365.2,
+              "max": 365.2,
+              "mean": 361.15,
+              "longTaskP50Ms": 78,
+              "longTaskP75Ms": 101,
+              "longTaskP95Ms": 101,
+              "longTaskMaxMs": 101
+            },
+            "warm": {
+              "count": 2,
+              "min": 46.1,
+              "p50": 46.1,
+              "p75": 46.4,
+              "p95": 46.4,
+              "max": 46.4,
+              "mean": 46.25,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "handbook": {
+            "cold": {
+              "count": 2,
+              "min": 358.9,
+              "p50": 358.9,
+              "p75": 363.8,
+              "p95": 363.8,
+              "max": 363.8,
+              "mean": 361.35,
+              "longTaskP50Ms": 77,
+              "longTaskP75Ms": 98,
+              "longTaskP95Ms": 98,
+              "longTaskMaxMs": 98
+            },
+            "warm": {
+              "count": 2,
+              "min": 46.6,
+              "p50": 46.6,
+              "p75": 63.5,
+              "p95": 63.5,
+              "max": 63.5,
+              "mean": 55.05,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "codex": {
+            "cold": {
+              "count": 2,
+              "min": 922.7,
+              "p50": 922.7,
+              "p75": 965.4,
+              "p95": 965.4,
+              "max": 965.4,
+              "mean": 944.05,
+              "longTaskP50Ms": 99,
+              "longTaskP75Ms": 110,
+              "longTaskP95Ms": 110,
+              "longTaskMaxMs": 110
+            },
+            "warm": {
+              "count": 2,
+              "min": 191.9,
+              "p50": 191.9,
+              "p75": 216.1,
+              "p95": 216.1,
+              "max": 216.1,
+              "mean": 204,
+              "longTaskP50Ms": 105,
+              "longTaskP75Ms": 115,
+              "longTaskP95Ms": 115,
+              "longTaskMaxMs": 115
+            }
+          },
+          "inventory": {
+            "cold": {
+              "count": 2,
+              "min": 583.9,
+              "p50": 583.9,
+              "p75": 617.5,
+              "p95": 617.5,
+              "max": 617.5,
+              "mean": 600.7,
+              "longTaskP50Ms": 264,
+              "longTaskP75Ms": 282,
+              "longTaskP95Ms": 282,
+              "longTaskMaxMs": 282
+            },
+            "warm": {
+              "count": 2,
+              "min": 106.3,
+              "p50": 106.3,
+              "p75": 125.6,
+              "p95": 125.6,
+              "max": 125.6,
+              "mean": 115.95,
+              "longTaskP50Ms": 69,
+              "longTaskP75Ms": 80,
+              "longTaskP95Ms": 80,
+              "longTaskMaxMs": 80
+            }
+          },
+          "mods": {
+            "cold": {
+              "count": 2,
+              "min": 749.4,
+              "p50": 749.4,
+              "p75": 752.3,
+              "p95": 752.3,
+              "max": 752.3,
+              "mean": 750.85,
+              "longTaskP50Ms": 322,
+              "longTaskP75Ms": 324,
+              "longTaskP95Ms": 324,
+              "longTaskMaxMs": 324
+            },
+            "warm": {
+              "count": 2,
+              "min": 113.7,
+              "p50": 113.7,
+              "p75": 119.5,
+              "p95": 119.5,
+              "max": 119.5,
+              "mean": 116.6,
+              "longTaskP50Ms": 52,
+              "longTaskP75Ms": 68,
+              "longTaskP95Ms": 68,
+              "longTaskMaxMs": 68
+            }
+          },
+          "arcanes": {
+            "cold": {
+              "count": 2,
+              "min": 421.4,
+              "p50": 421.4,
+              "p75": 434.1,
+              "p95": 434.1,
+              "max": 434.1,
+              "mean": 427.75,
+              "longTaskP50Ms": 76,
+              "longTaskP75Ms": 98,
+              "longTaskP95Ms": 98,
+              "longTaskMaxMs": 98
+            },
+            "warm": {
+              "count": 2,
+              "min": 173.3,
+              "p50": 173.3,
+              "p75": 176.7,
+              "p95": 176.7,
+              "max": 176.7,
+              "mean": 175,
+              "longTaskP50Ms": 94,
+              "longTaskP75Ms": 98,
+              "longTaskP95Ms": 98,
+              "longTaskMaxMs": 98
+            }
+          },
+          "star-chart": {
+            "cold": {
+              "count": 2,
+              "min": 1188.5,
+              "p50": 1188.5,
+              "p75": 1189.1,
+              "p95": 1189.1,
+              "max": 1189.1,
+              "mean": 1188.8,
+              "longTaskP50Ms": 554,
+              "longTaskP75Ms": 593,
+              "longTaskP95Ms": 593,
+              "longTaskMaxMs": 593
+            },
+            "warm": {
+              "count": 2,
+              "min": 127.4,
+              "p50": 127.4,
+              "p75": 133.4,
+              "p95": 133.4,
+              "max": 133.4,
+              "mean": 130.4,
+              "longTaskP50Ms": 65,
+              "longTaskP75Ms": 74,
+              "longTaskP95Ms": 74,
+              "longTaskMaxMs": 74
+            }
+          },
+          "farming": {
+            "cold": {
+              "count": 2,
+              "min": 1741.3,
+              "p50": 1741.3,
+              "p75": 1748.9,
+              "p95": 1748.9,
+              "max": 1748.9,
+              "mean": 1745.1,
+              "longTaskP50Ms": 774,
+              "longTaskP75Ms": 780,
+              "longTaskP95Ms": 780,
+              "longTaskMaxMs": 780
+            },
+            "warm": {
+              "count": 2,
+              "min": 373,
+              "p50": 373,
+              "p75": 393,
+              "p95": 393,
+              "max": 393,
+              "mean": 383,
+              "longTaskP50Ms": 160,
+              "longTaskP75Ms": 176,
+              "longTaskP95Ms": 176,
+              "longTaskMaxMs": 176
+            }
+          },
+          "relic-planner": {
+            "cold": {
+              "count": 2,
+              "min": 1075.4,
+              "p50": 1075.4,
+              "p75": 1143.6,
+              "p95": 1143.6,
+              "max": 1143.6,
+              "mean": 1109.5,
+              "longTaskP50Ms": 555,
+              "longTaskP75Ms": 561,
+              "longTaskP95Ms": 561,
+              "longTaskMaxMs": 561
+            },
+            "warm": {
+              "count": 2,
+              "min": 98.1,
+              "p50": 98.1,
+              "p75": 104.3,
+              "p95": 104.3,
+              "max": 104.3,
+              "mean": 101.2,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "build-planner": {
+            "cold": {
+              "count": 2,
+              "min": 516.5,
+              "p50": 516.5,
+              "p75": 548.3,
+              "p95": 548.3,
+              "max": 548.3,
+              "mean": 532.4,
+              "longTaskP50Ms": 185,
+              "longTaskP75Ms": 186,
+              "longTaskP95Ms": 186,
+              "longTaskMaxMs": 186
+            },
+            "warm": {
+              "count": 2,
+              "min": 43.2,
+              "p50": 43.2,
+              "p75": 47,
+              "p95": 47,
+              "max": 47,
+              "mean": 45.1,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "portau-solver": {
+            "cold": {
+              "count": 2,
+              "min": 388.6,
+              "p50": 388.6,
+              "p75": 398.1,
+              "p95": 398.1,
+              "max": 398.1,
+              "mean": 393.35,
+              "longTaskP50Ms": 75,
+              "longTaskP75Ms": 79,
+              "longTaskP95Ms": 79,
+              "longTaskMaxMs": 79
+            },
+            "warm": {
+              "count": 2,
+              "min": 63.6,
+              "p50": 63.6,
+              "p75": 65.5,
+              "p95": 65.5,
+              "max": 65.5,
+              "mean": 64.55,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "komi-solver": {
+            "cold": {
+              "count": 2,
+              "min": 375.5,
+              "p50": 375.5,
+              "p75": 389.4,
+              "p95": 389.4,
+              "max": 389.4,
+              "mean": 382.45,
+              "longTaskP50Ms": 75,
+              "longTaskP75Ms": 77,
+              "longTaskP95Ms": 77,
+              "longTaskMaxMs": 77
+            },
+            "warm": {
+              "count": 2,
+              "min": 49.6,
+              "p50": 49.6,
+              "p75": 61.1,
+              "p95": 61.1,
+              "max": 61.1,
+              "mean": 55.35,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "imports": {
+            "cold": {
+              "count": 2,
+              "min": 360.1,
+              "p50": 360.1,
+              "p75": 362.4,
+              "p95": 362.4,
+              "max": 362.4,
+              "mean": 361.25,
+              "longTaskP50Ms": 142,
+              "longTaskP75Ms": 152,
+              "longTaskP95Ms": 152,
+              "longTaskMaxMs": 152
+            },
+            "warm": {
+              "count": 2,
+              "min": 45.6,
+              "p50": 45.6,
+              "p75": 46.7,
+              "p95": 46.7,
+              "max": 46.7,
+              "mean": 46.15,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "settings": {
+            "cold": {
+              "count": 2,
+              "min": 365.4,
+              "p50": 365.4,
+              "p75": 368.7,
+              "p95": 368.7,
+              "max": 368.7,
+              "mean": 367.05,
+              "longTaskP50Ms": 78,
+              "longTaskP75Ms": 150,
+              "longTaskP95Ms": 150,
+              "longTaskMaxMs": 150
+            },
+            "warm": {
+              "count": 2,
+              "min": 46.7,
+              "p50": 46.7,
+              "p75": 47.5,
+              "p95": 47.5,
+              "max": 47.5,
+              "mean": 47.1,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "diagnostics": {
+            "cold": {
+              "count": 2,
+              "min": 1447.8,
+              "p50": 1447.8,
+              "p75": 1494.1,
+              "p95": 1494.1,
+              "max": 1494.1,
+              "mean": 1470.95,
+              "longTaskP50Ms": 977,
+              "longTaskP75Ms": 995,
+              "longTaskP95Ms": 995,
+              "longTaskMaxMs": 995
+            },
+            "warm": {
+              "count": 2,
+              "min": 180.8,
+              "p50": 180.8,
+              "p75": 196.2,
+              "p95": 196.2,
+              "max": 196.2,
+              "mean": 188.5,
+              "longTaskP50Ms": 91,
+              "longTaskP75Ms": 94,
+              "longTaskP95Ms": 94,
+              "longTaskMaxMs": 94
+            }
+          }
+        }
+      }
+    },
+    "searchAndFilter": {
+      "desktop": {
+        "droppedCharFailures": 0,
+        "worstSurfaceFeedbackP95Ms": 45,
+        "worstSurfaceSettleP95Ms": 84.5,
+        "longTaskMaxMs": 0,
+        "bySurface": {
+          "codex": {
+            "runs": 30,
+            "droppedCharFailures": 0,
+            "inputFeedbackMs": {
+              "count": 30,
+              "min": 29.1,
+              "p50": 31.7,
+              "p75": 32.6,
+              "p95": 45,
+              "max": 46.6,
+              "mean": 33.27,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            },
+            "settleMs": {
+              "count": 30,
+              "min": 40.6,
+              "p50": 53.7,
+              "p75": 57.2,
+              "p95": 84.5,
+              "max": 123.5,
+              "mean": 56.04,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "inventory": {
+            "runs": 30,
+            "droppedCharFailures": 0,
+            "inputFeedbackMs": {
+              "count": 30,
+              "min": 24.7,
+              "p50": 30.7,
+              "p75": 31.2,
+              "p95": 34.3,
+              "max": 37.1,
+              "mean": 30.19,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            },
+            "settleMs": {
+              "count": 30,
+              "min": 17.2,
+              "p50": 47.3,
+              "p75": 57.1,
+              "p95": 67.9,
+              "max": 133.8,
+              "mean": 49.29,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "mods": {
+            "runs": 30,
+            "droppedCharFailures": 0,
+            "inputFeedbackMs": {
+              "count": 30,
+              "min": 28.9,
+              "p50": 31.3,
+              "p75": 32.5,
+              "p95": 33.3,
+              "max": 34.1,
+              "mean": 31.32,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            },
+            "settleMs": {
+              "count": 30,
+              "min": 17,
+              "p50": 29.6,
+              "p75": 47.8,
+              "p95": 54.2,
+              "max": 60.1,
+              "mean": 33.93,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "arcanes": {
+            "runs": 30,
+            "droppedCharFailures": 0,
+            "inputFeedbackMs": {
+              "count": 30,
+              "min": 22.1,
+              "p50": 30.5,
+              "p75": 32.1,
+              "p95": 35.8,
+              "max": 37.6,
+              "mean": 31.03,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            },
+            "settleMs": {
+              "count": 30,
+              "min": 11,
+              "p50": 31.6,
+              "p75": 47.5,
+              "p95": 57.2,
+              "max": 60.3,
+              "mean": 36.5,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "starChart": {
+            "runs": 30,
+            "droppedCharFailures": 0,
+            "inputFeedbackMs": {
+              "count": 30,
+              "min": 28.8,
+              "p50": 32,
+              "p75": 32.2,
+              "p95": 32.5,
+              "max": 37.9,
+              "mean": 31.87,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            },
+            "settleMs": {
+              "count": 30,
+              "min": 16.8,
+              "p50": 25.9,
+              "p75": 28.9,
+              "p95": 40.6,
+              "max": 41.1,
+              "mean": 25.11,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "catalogSearchPalette": {
+            "runs": 30,
+            "droppedCharFailures": 0,
+            "inputFeedbackMs": {
+              "count": 30,
+              "min": 30.1,
+              "p50": 32.1,
+              "p75": 33.1,
+              "p95": 33.9,
+              "max": 34.8,
+              "mean": 32.24,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            },
+            "settleMs": {
+              "count": 30,
+              "min": 38.9,
+              "p50": 46.9,
+              "p75": 52.8,
+              "p95": 54.7,
+              "max": 54.8,
+              "mean": 46.91,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          }
+        }
+      },
+      "mobile": {
+        "droppedCharFailures": 0,
+        "worstSurfaceFeedbackP95Ms": 54,
+        "worstSurfaceSettleP95Ms": 141,
+        "longTaskMaxMs": 371,
+        "bySurface": {
+          "codex": {
+            "runs": 30,
+            "droppedCharFailures": 0,
+            "inputFeedbackMs": {
+              "count": 30,
+              "min": 24,
+              "p50": 33.8,
+              "p75": 36.1,
+              "p95": 39.7,
+              "max": 57.9,
+              "mean": 34.36,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            },
+            "settleMs": {
+              "count": 30,
+              "min": 44.1,
+              "p50": 79.8,
+              "p75": 97.8,
+              "p95": 141,
+              "max": 163.5,
+              "mean": 86,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "inventory": {
+            "runs": 30,
+            "droppedCharFailures": 0,
+            "inputFeedbackMs": {
+              "count": 30,
+              "min": 28.1,
+              "p50": 31.7,
+              "p75": 38.1,
+              "p95": 50.4,
+              "max": 51.9,
+              "mean": 35.22,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 371
+            },
+            "settleMs": {
+              "count": 30,
+              "min": 46.5,
+              "p50": 66,
+              "p75": 70.6,
+              "p95": 88.2,
+              "max": 645.3,
+              "mean": 84.2,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 371
+            }
+          },
+          "mods": {
+            "runs": 30,
+            "droppedCharFailures": 0,
+            "inputFeedbackMs": {
+              "count": 30,
+              "min": 30.2,
+              "p50": 35.1,
+              "p75": 37.6,
+              "p95": 41.5,
+              "max": 45.5,
+              "mean": 35.27,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            },
+            "settleMs": {
+              "count": 30,
+              "min": 41.6,
+              "p50": 49.9,
+              "p75": 56.3,
+              "p95": 64.8,
+              "max": 71.9,
+              "mean": 52.34,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "arcanes": {
+            "runs": 30,
+            "droppedCharFailures": 0,
+            "inputFeedbackMs": {
+              "count": 30,
+              "min": 26.1,
+              "p50": 31,
+              "p75": 32.2,
+              "p95": 46,
+              "max": 46.1,
+              "mean": 32.48,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            },
+            "settleMs": {
+              "count": 30,
+              "min": 18,
+              "p50": 50.4,
+              "p75": 53.9,
+              "p95": 58.4,
+              "max": 75.3,
+              "mean": 47.96,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          },
+          "starChart": {
+            "runs": 30,
+            "droppedCharFailures": 0,
+            "inputFeedbackMs": {
+              "count": 30,
+              "min": 28.8,
+              "p50": 32.9,
+              "p75": 36.5,
+              "p95": 45,
+              "max": 124.2,
+              "mean": 37.04,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 94
+            },
+            "settleMs": {
+              "count": 30,
+              "min": 20.7,
+              "p50": 59.4,
+              "p75": 60.3,
+              "p95": 60.8,
+              "max": 61.5,
+              "mean": 56.33,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 94
+            }
+          },
+          "catalogSearchPalette": {
+            "runs": 30,
+            "droppedCharFailures": 0,
+            "inputFeedbackMs": {
+              "count": 30,
+              "min": 30.2,
+              "p50": 31.9,
+              "p75": 40.1,
+              "p95": 54,
+              "max": 54.8,
+              "mean": 36.34,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            },
+            "settleMs": {
+              "count": 30,
+              "min": 48.8,
+              "p50": 67.8,
+              "p75": 72.4,
+              "p95": 86.8,
+              "max": 93.2,
+              "mean": 67.22,
+              "longTaskP50Ms": 0,
+              "longTaskP75Ms": 0,
+              "longTaskP95Ms": 0,
+              "longTaskMaxMs": 0
+            }
+          }
+        }
+      }
+    },
+    "buildPlannerWorker": {
+      "runs": 30,
+      "coldWorker": {
+        "firstFeedbackMs": {
+          "count": 30,
+          "min": 38.2,
+          "p50": 46.7,
+          "p75": 49.9,
+          "p95": 66.6,
+          "max": 67.1,
+          "mean": 48.39
+        },
+        "finalResultMs": {
+          "count": 30,
+          "min": 1123.5,
+          "p50": 1319.7,
+          "p75": 1450.7,
+          "p95": 1586.9,
+          "max": 1595.1,
+          "mean": 1336.49,
+          "longTaskP50Ms": 0,
+          "longTaskP75Ms": 0,
+          "longTaskP95Ms": 0,
+          "longTaskMaxMs": 0
+        },
+        "maxFrameGapMs": {
+          "count": 30,
+          "min": 38.2,
+          "p50": 46.7,
+          "p75": 49.9,
+          "p95": 66.6,
+          "max": 67.1,
+          "mean": 48.39
+        }
+      },
+      "warmWorker": {
+        "firstFeedbackMs": {
+          "count": 30,
+          "min": 4.8,
+          "p50": 36.6,
+          "p75": 46.6,
+          "p95": 72.5,
+          "max": 85.4,
+          "mean": 31.8
+        },
+        "finalResultMs": {
+          "count": 30,
+          "min": 871.2,
+          "p50": 1080.9,
+          "p75": 1176.5,
+          "p95": 1313.7,
+          "max": 1317.6,
+          "mean": 1086.37,
+          "longTaskP50Ms": 0,
+          "longTaskP75Ms": 0,
+          "longTaskP95Ms": 66,
+          "longTaskMaxMs": 76
+        },
+        "maxFrameGapMs": {
+          "count": 30,
+          "min": 33.1,
+          "p50": 44.3,
+          "p75": 52.2,
+          "p95": 85.4,
+          "max": 87,
+          "mean": 49.25
+        }
+      },
+      "warmSpeedupMs": 250.12
+    }
+  },
+  "runtimeHygiene": {
+    "consoleErrors": [],
+    "pageErrors": [],
+    "localHttpErrors": []
+  }
+}

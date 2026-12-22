@@ -1819,6 +1819,12 @@ function ModsPage() {
                       <div className="space-y-2">
                         {filteredCustomRivens.map((riven) => (
                           <div key={riven.id} className="flex flex-wrap items-center gap-3 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-3">
+                            <CatalogThumb
+                              name={riven.name}
+                              customWeaponId={riven.sourceWeaponUniqueName}
+                              customWeaponName={riven.sourceWeaponName}
+                              size="sm"
+                            />
                             <div className="min-w-0 flex-1">
                               <div className="flex items-center gap-2">
                                 <span className="truncate text-sm font-medium text-[color:var(--wf-text-strong)]">{riven.name}</span>
@@ -1876,7 +1882,15 @@ function ModsPage() {
                         <div className="mt-3 space-y-2">
                           {filteredRivenStacks.map((record) => (
                             <div key={record.catalogId} className="flex items-center justify-between gap-3 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3 py-2">
-                              <span className="min-w-0 truncate text-sm font-medium text-[color:var(--wf-text)]">{record.name}</span>
+                              <span className="flex min-w-0 items-center gap-2.5">
+                                <CatalogThumb
+                                  catalogId={record.path}
+                                  name={record.name}
+                                  entityKind="mod"
+                                  size="sm"
+                                />
+                                <span className="min-w-0 truncate text-sm font-medium text-[color:var(--wf-text)]">{record.name}</span>
+                              </span>
                               <span className="shrink-0 text-xs text-[color:var(--wf-text-muted)]">× {record.quantity.toLocaleString()}</span>
                             </div>
                           ))}
@@ -1939,7 +1953,7 @@ function ModsPage() {
                           ].join(" ")}
                         >
                           <div className="flex min-w-0 items-start gap-2.5">
-                            <CatalogThumb name={getDisplayModName(entry)} imageName={allEntry?.imageName} wikiaThumbnail={allEntry?.wikiaThumbnail} size="md" />
+                            <CatalogThumb catalogId={`mods:${entry.path}`} entityKind="mod" name={getDisplayModName(entry)} size="md" />
                             <button
                               type="button"
                               className="flex min-w-0 flex-1 items-start justify-between gap-3 text-left"
@@ -2123,7 +2137,7 @@ function ModsPage() {
                                   ].join(" ")}
                                   onClick={() => openModDossier(entry)}
                                 >
-                                  <CatalogThumb name={getDisplayModName(entry)} imageName={allEntry?.imageName} wikiaThumbnail={allEntry?.wikiaThumbnail} size="xs" />
+                                  <CatalogThumb catalogId={`mods:${entry.path}`} entityKind="mod" name={getDisplayModName(entry)} size="xs" />
                                   <span className="truncate font-medium">{getDisplayModName(entry)}</span>
                                 </button>
                               </div>

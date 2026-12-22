@@ -115,6 +115,7 @@ function itemName(id: string): string {
     return FULL_CATALOG.recordsById[id as CatalogId]?.displayName ?? id.split("/").at(-1) ?? id;
 }
 function categoryFor(record: CatalogRecordBase): MasteryPlannerCategory | null {
+    if (/^\/Lotus\/Types\/Keys\//i.test(record.path)) return null;
     const values = [...record.categories, text(rawValue(record, "category")), text(rawValue(record, "productCategory")), record.path].join(" ").toLowerCase();
     if (/(?:blueprint|component|recipe|weaponparts|warframerecipes)/i.test(values)) return null;
     if (values.includes("arch-gun") || values.includes("archgun")) return "Arch-Gun";

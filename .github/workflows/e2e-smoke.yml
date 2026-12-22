@@ -25,16 +25,24 @@ jobs:
           node-version: "24.24.0"
           cache: npm
       - run: npm ci
+      - name: Cache verified catalog media pack
+        uses: actions/cache@v4
+        with:
+          path: .cache/catalog-media-packs
+          key: catalog-media-pack-${{ hashFiles('scripts/data/catalog-media/pack-lock.v1.json') }}
       - name: Verify product tracker schema and Codex release history integrity
         run: |
           npm run verify:tracker
           npm run audit:codex-releases
-      - name: Build production application and verify zero dev bundle leakage
+      - name: Build production application and verify media & zero dev bundle leakage
         run: |
           npm run build
+          npm run validate:catalog-media
+          npm run verify:dist-budget
           npm run verify:prod-no-dev-leak
         env:
           NODE_OPTIONS: --max-old-space-size=6144
+          GH_TOKEN: ${{ github.token }}
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
       - name: Run headless browser E2E smoke suite

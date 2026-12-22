@@ -1420,5 +1420,102 @@
       "src/data/_generated/codex-index.v1.meta.json",
       "scripts/auditCodexReleases.ts"
     ]
+  },
+  {
+    "id": "DEF-INVENTORY-BATCH-BP-MONOGRAM",
+    "title": "100x Cipher Blueprint & 100x Squad Restore Blueprints Render '10' Monogram in Inventory While Dossier Displays Cipher Art",
+    "featureId": "FEAT-CATALOG-MEDIA-UI-ROLLOUT",
+    "routeSlug": "inventory",
+    "milestone": "M2",
+    "owner": "frontend-ux",
+    "severity": "P0",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "100x Cipher Blueprint and all four 100x Squad Restore Blueprints display their exact crafted consumable over a blueprint schematic with a legible 100x batch badge across Inventory desktop/mobile, Codex, Search Palette, Dossier, and Goals.",
+    "actualBehavior": "inventoryTableSection.tsx:468,931 reads ALL_BY_UNIQUE[r.path]?.imageName which is undefined for ExportRecipes-sourced batch blueprints, rendering '10' monograms even after opening and closing the Codex Dossier.",
+    "reproductionSteps": [
+      "Open Inventory sorted Item A->Z in a signed-out desktop session",
+      "Observe '10' monogram on 100x Cipher Blueprint and all four 100x Squad Restore (Large) Blueprints",
+      "Open 100x Cipher Blueprint dossier, close it, and observe Inventory row still displays '10'"
+    ],
+    "environment": "Live Pages build ad15602a & local baseline 0552192621f",
+    "playerImpact": "Players cannot visually recognize batch consumable blueprints in Inventory and get contradictory visuals between list and dossier.",
+    "observation": "Reproduced on both live ad15602a and local 0552192621f in /tmp/tenno-images-baseline/reproduction-report.json.",
+    "suspectedCause": "inventoryTableSection.tsx bypasses ExportRecipes resultType lookup and blueprint composition.",
+    "verifiedRootCause": "ALL_BY_UNIQUE[r.path] has no record for HundredCipherBlueprint or ClanTech LargeHundredTeam*Blueprint; globalSearch.ts resolved resultItemPath only for SearchDetail.",
+    "fixSummary": "Resolved ExportRecipes resultType and num batch count at build time in generateCatalogMediaManifest.ts and wired catalogId into CatalogThumb across Inventory, Codex, Search Palette, Dossier, and Goals.",
+    "retestIds": [
+      "QA-CATALOG-MEDIA-BLUEPRINTS-AND-VARIANTS"
+    ],
+    "fileAnchors": [
+      "src/pages/inventory/inventoryTableSection.tsx",
+      "src/domain/catalog/catalogMedia.ts",
+      "scripts/generate/generateCatalogMediaManifest.ts"
+    ]
+  },
+  {
+    "id": "DEF-GENERIC-BLANK-BLUEPRINT-OVERWRITE",
+    "title": "1,354 Main Blueprints (Brysko Blueprint, Dabormu Blueprint, Ash Blueprint) Render Blank blueprint.png & Dossier Clips Blueprint.webp Corners",
+    "featureId": "FEAT-CATALOG-MEDIA-SAME-ORIGIN",
+    "routeSlug": "#search-detail",
+    "milestone": "M1",
+    "owner": "media-pipeline",
+    "severity": "P0",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Every main equipment blueprint composes its distinct crafted product over an unclipped schematic backdrop; every component blueprint composes its specific Prime/Standard part icon over a blueprint backdrop distinct from the crafted part.",
+    "actualBehavior": "Components.json assigns generic blueprint.png to 1,357 rows, hiding Brysko, Dabormu, Ash, and Ash Prime identity; DossierCatalogThumb double-stamps blueprint.png over Blueprint.webp; Blueprint.webp clips corner lettering.",
+    "reproductionSteps": [
+      "Search 'Brysko Blueprint' and 'Dabormu Blueprint' in Codex Grid",
+      "Observe indistinguishable faint blueprint.png grids with no product layer"
+    ],
+    "environment": "Live Pages build ad15602a & local baseline 0552192621f",
+    "playerImpact": "Over 1,350 blueprints appear identical in Codex and Inventory grids.",
+    "observation": "Captured in baseline screenshots local-05521926-3-codex-brysko-bp.png and local-05521926-4-codex-dabormu-bp.png.",
+    "suspectedCause": "useCatalogItemMedia indexed raw Components.json imageName: 'blueprint.png' directly instead of resolving the crafted product or part icon.",
+    "verifiedRootCause": "generateRuntimeCatalogProjections.ts stripped component imageName while metaById accepted generic blueprint.png as valid art; SearchDetail overlaid low-res 150x124 Blueprint.webp with object-cover.",
+    "fixSummary": "Filtered generic blueprint.png out of direct resolution in generateCatalogMediaManifest.ts, resolved 1,563 blueprint_product and 481 blueprint_part compositions, and replaced Blueprint.webp with crisp ID-free vector BlueprintBackdropSvg.",
+    "retestIds": [
+      "QA-CATALOG-MEDIA-CROSS-SURFACE-AND-FAILURE"
+    ],
+    "fileAnchors": [
+      "scripts/generate/generateCatalogMediaManifest.ts",
+      "src/components/media/CatalogThumb.tsx",
+      "src/pages/SearchDetail.tsx"
+    ]
+  },
+  {
+    "id": "DEF-DEAD-ENEMY-AND-RELIC-FILENAMES",
+    "title": "638 Enemy.json Filenames & 5 Relic Era Fallback Filenames Return 404 on Upstream WFCD Host",
+    "featureId": "FEAT-CATALOG-MEDIA-SAME-ORIGIN",
+    "routeSlug": "relic-planner",
+    "milestone": "M1",
+    "owner": "media-pipeline",
+    "severity": "P1",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Every Enemy, Codex Scan, and Void Relic (Intact/Exceptional/Flawless/Radiant) resolves to a real, sharp-verified same-origin WebP asset.",
+    "actualBehavior": "All 638 WFCD Enemy.json rows reference nonexistent slug PNGs (e.g. alad-v.png) and RELIC_ERA_FALLBACK_IMAGES references nonexistent lith-intact.png..requiem-intact.png while ignoring refinement state.",
+    "reproductionSteps": [
+      "Check All.json imageName values against WFCD/warframe-items data/img Git tree",
+      "Check RELIC_ERA_FALLBACK_IMAGES in useCatalogItemMedia.ts:24-30"
+    ],
+    "environment": "Baseline 0552192621f",
+    "playerImpact": "Enemies in Search/Account Profile and unhydrated Relics fail image fetches and display broken/monogram states.",
+    "observation": "Verified 638/638 Enemy.json imageNames and 5/5 RELIC_ERA_FALLBACK_IMAGES absent from WFCD data/img tree.",
+    "suspectedCause": "WFCD scraper emits slugified placeholder names for Enemy.json; RELIC_ERA_FALLBACK_IMAGES used outdated pre-rename filenames.",
+    "verifiedRootCause": "WFCD data/img stores RelicLithA..D.png..RelicImmortalA..D.png and omits Enemy portraits (which live in DE Public Export ExportEnemies.json / ExportAnimals.json / ExportCodex.json).",
+    "fixSummary": "Synced 1,284 verified DE Public Export icons (covering Enemies, Scans, Boosters, Animals, Peely Pix, Syndicates, Keys) and wired dynamic Era x Refinement RelicLithA..D/RelicImmortalA..D lookup in catalogMedia.ts.",
+    "retestIds": [
+      "QA-CATALOG-MEDIA-CROSS-SURFACE-AND-FAILURE"
+    ],
+    "fileAnchors": [
+      "scripts/fetchPublicExportSupplementIcons.mjs",
+      "src/domain/catalog/catalogMedia.ts",
+      "src/components/media/CatalogThumb.tsx"
+    ]
   }
 ]

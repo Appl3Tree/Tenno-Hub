@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "repository": "Appl3Tree/Tenno-Hub",
+  "releaseTag": "catalog-media-pack-v1",
+  "packFileName": "catalog-media-v1-012fab825b76c517.tar.gz",
+  "downloadUrl": "https://github.com/Appl3Tree/Tenno-Hub/releases/download/catalog-media-pack-v1/catalog-media-v1-012fab825b76c517.tar.gz",
+  "packSha256": "d933aab0eb45625acb7693c63bea06a243c714577ba3654d9b05230e968683cc",
+  "packBytes": 169817201,
+  "fileCount": 19000,
+  "uncompressedBytes": 169363372,
+  "merkleSha256": "012fab825b76c51705bd6621f956d6fc0d81a77f874648720495bf717282f84a",
+  "manifestSha256": "4f7fce584634138f07f9a6987efd6e1ba550d34cf342db4f9b303f4a70192286"
+}

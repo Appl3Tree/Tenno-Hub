@@ -4,10 +4,20 @@ import { VOID_SURPLUS_SOURCE } from "../../domain/items/voidSurplus";
 import { groupAcquisitionRoutes, groupRewardQuantityRoutes, isRewardQuantityGroup } from "./groupAcquisitionRoutes";
 import { useMemo, useState } from "react";
 import { InfoHint } from "../../ui/components/InfoHint";
+import { CatalogThumb } from "../media/CatalogThumb";
+import type { RelicRefinementTier } from "../../domain/catalog/catalogMedia";
 
 import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
 import { acquisitionRouteGroup, describeAcquisitionSource, describeAcquisitionRouteTitle, describeAcquisitionContext, describeAcquisitionChance, describeAcquisitionCurrency, describeAcquisitionPrerequisite } from "./acquisitionPresentation";
 import type { AcquisitionRoute } from "../../domain/items/normalizedFarmingData";
+
+function toRefinementTier(raw: AcquisitionRoute["context"]["refinement"]): RelicRefinementTier | null {
+    if (raw === "intact") return "Intact";
+    if (raw === "exceptional") return "Exceptional";
+    if (raw === "flawless") return "Flawless";
+    if (raw === "radiant") return "Radiant";
+    return null;
+}
 
 const methodNames: Record<AcquisitionRoute["sourceKind"], string> = {
     mission: "Missions", enemy: "Enemies and containers", relic: "Relics", vendor: "Vendors", quest: "Quests", clan: "Clan research",
@@ -165,8 +175,27 @@ function SalvageRegionalLocations({ route }: { route: AcquisitionRoute }) {
 function RouteCard({ route }: { route: AcquisitionRoute }) {
     const label = describeAcquisitionRouteTitle(route);
     const context = describeAcquisitionContext(route.context).filter(part => part !== label).join(" · ");
+    const routeRefinement = toRefinementTier(route.context.refinement);
+    const routeThumbProps =
+        route.sourceKind === "relic" && (route.context.baseRelicId || /\brelic\b/i.test(label))
+            ? { catalogId: route.context.baseRelicId ?? null, name: label, refinement: routeRefinement }
+            : route.sourceKind === "enemy"
+                ? { catalogId: route.context.enemyId ?? null, name: label, entityKind: "enemy" }
+                : route.sourceKind === "quest"
+                    ? { catalogId: null, name: label, entityKind: "quest" }
+                    : route.sourceKind === "vendor"
+                        ? { catalogId: null, name: label, entityKind: "syndicate" }
+                        : route.sourceKind === "market"
+                            ? {
+                                catalogId: route.costs[0]?.currencyId ?? (route.sourceId.includes("platinum") ? "currency:platinum" : "currency:credits"),
+                                name: itemName(route.costs[0]?.currencyId ?? (route.sourceId.includes("platinum") ? "currency:platinum" : "currency:credits")),
+                            }
+                            : null;
     return <article className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface)] p-3 text-xs text-[color:var(--wf-text-muted)]">
-        <div className="font-semibold text-[color:var(--wf-text-strong)]">{label}</div>
+        <div className="flex items-center gap-2 font-semibold text-[color:var(--wf-text-strong)]">
+            {routeThumbProps ? <CatalogThumb {...routeThumbProps} size="xs" /> : null}
+            <span className="min-w-0 truncate">{label}</span>
+        </div>
         {context && <div className="mt-1">{context}</div>}
         <div className="mt-1 flex flex-wrap gap-1.5"><span className="rounded-full border border-[color:var(--wf-border-subtle)] px-2 py-0.5">{describeAcquisitionChance(route.chance)}</span></div>
         <SalvageRegionalLocations route={route} />
@@ -175,9 +204,24 @@ function RouteCard({ route }: { route: AcquisitionRoute }) {
             ? (route.rewardDurationSeconds / 3600).toLocaleString() + " hours"
             : route.rewardDurationSeconds.toLocaleString() + " seconds"}</div>}
         {route.sourceKind === "relic" && <span className="inline-flex rounded-full border border-[color:var(--wf-border-subtle)] px-2 py-0.5">{route.refinementCostFromIntact != null ? `Radiant · ${route.refinementCostFromIntact.toLocaleString()} Traces` : "Relic opening"}</span>}
-        {route.inputs.map((input, index) => <div key={`input-${index}`}>Requires {input.count.toLocaleString()} × {itemName(input.itemId)}</div>)}
-        {route.costs.map((cost, index) => cost.amount !== null ? <div key={index} className="text-right">Cost {cost.amount.toLocaleString()} · {itemName(cost.currencyId)}</div> : null)}
-        {route.prerequisites.map((gate, index) => <div key={index}>Requires {gate.id.startsWith("items:") ? itemName(gate.id) : describeAcquisitionPrerequisite(gate.id)}{gate.minimum != null ? " · minimum " + gate.minimum.toLocaleString() : ""}</div>)}
+        {route.inputs.map((input, index) => (
+            <div key={`input-${index}`} className="mt-1 flex items-center gap-1.5">
+                <CatalogThumb catalogId={input.itemId} name={itemName(input.itemId)} size="xs" />
+                <span>Requires {input.count.toLocaleString()} × {itemName(input.itemId)}</span>
+            </div>
+        ))}
+        {route.costs.map((cost, index) => cost.amount !== null ? (
+            <div key={index} className="mt-1 flex items-center justify-end gap-1.5">
+                {cost.currencyId ? <CatalogThumb catalogId={cost.currencyId} name={itemName(cost.currencyId)} size="xs" /> : null}
+                <span>Cost {cost.amount.toLocaleString()} · {itemName(cost.currencyId)}</span>
+            </div>
+        ) : null)}
+        {route.prerequisites.map((gate, index) => (
+            <div key={index} className="mt-1 flex items-center gap-1.5">
+                {gate.id.startsWith("items:") ? <CatalogThumb catalogId={gate.id} name={itemName(gate.id)} size="xs" /> : null}
+                <span>Requires {gate.id.startsWith("items:") ? itemName(gate.id) : describeAcquisitionPrerequisite(gate.id)}{gate.minimum != null ? " · minimum " + gate.minimum.toLocaleString() : ""}</span>
+            </div>
+        ))}
         {route.sourceId === VOID_SURPLUS_SOURCE && <VoidSurplusRewards />}
         {route.evidence.find((e) => e.sourceUrl)?.sourceUrl ? <a className="mt-2 inline-block underline" href={route.evidence.find((e) => e.sourceUrl)!.sourceUrl!} target="_blank" rel="noreferrer">Wiki</a> : null}
     </article>;

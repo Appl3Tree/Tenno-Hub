@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "manifestSha256": "4f7fce584634138f07f9a6987efd6e1ba550d34cf342db4f9b303f4a70192286",
+  "manifestGzipBytes": 630927,
+  "totalBaselineEntries": 27794,
+  "totalResolvedPlayerEntries": 25774,
+  "totalAuditedInternalExclusions": 2020,
+  "totalUnresolvedPlayerEntries": 0,
+  "reconciliationCheck": true,
+  "uniqueAssetKeys": 13879,
+  "referencedMediaFiles": 19000,
+  "referencedMediaBytes": 169363372,
+  "referencedMediaMB": 161.52,
+  "prunedOrphanedFiles": 420,
+  "totalAliases": 318,
+  "totalUnambiguousNameKeys": 23940,
+  "ambiguousScopedNamesSkipped": 359,
+  "byClassification": {
+    "dedicated_official_art": 17619,
+    "local_bundled_official_art": 291,
+    "documented_shared_game_art": 5820,
+    "verified_blueprint_or_part_composition": 2044
+  },
+  "byTreatment": {
+    "direct": 18781,
+    "relic_intact": 1679,
+    "shared_badged": 551,
+    "svg_builtin": 51,
+    "beast_claws": 17,
+    "blueprint_product": 1563,
+    "relic_flawless": 839,
+    "relic_radiant": 839,
+    "relic_exceptional": 839,
+    "blueprint_part": 481,
+    "flawed_mod": 104,
+    "riven_card": 30
+  }
+}

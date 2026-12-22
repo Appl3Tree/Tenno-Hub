@@ -7,12 +7,13 @@ import { computeMasteryPlannerSummary } from "../masteryPlanner";
 const firstWarframe = FULL_CATALOG.displayableInventoryItemIds.find((id) => FULL_CATALOG.recordsById[id]?.categories.some((category) => /warframe/i.test(category)));
 
 describe("mastery planner", () => {
-    it("returns a stable category breakdown and manual-rank fallback", () => {
+    it("returns a stable category breakdown and manual-rank fallback without quest stage keys", () => {
         const summary = computeMasteryPlannerSummary({ player: { masteryRank: 14 }, mastery: { mastered: {}, xpByItem: {} }, inventory: { counts: {} }, goals: [] });
         expect(summary.mastery.effectiveMr).toBe(14);
         expect(summary.masteryRankLabel).toBe("MR 14");
         expect(summary.categories).toHaveLength(10);
         expect(summary.categories.every((category) => category.totalMasterableCount >= 0)).toBe(true);
+        expect(summary.allUnmastered.some((item) => item.catalogId.includes("/Lotus/Types/Keys/"))).toBe(false);
     });
 
     it("counts a catalog item as mastered and awards its category XP", () => {

@@ -38,6 +38,7 @@ import { useWorldStateData } from "../lib/useWorldStateData";
 import { useFarmingPlannerPreferences } from "../lib/farmingPlannerPreferences";
 import { useIsMobileViewport } from "../lib/useIsMobileViewport";
 import { computeProfileImportDiff, formatSyncAge, type ProfileImportDiff } from "../utils/profileImportDiff";
+import { CatalogThumb } from "../components/media/CatalogThumb";
 
 type Section = "progress" | "totals" | "equipment" | "enemies" | "scans" | "abilities" | "missions" | "pvp" | "races";
 const sections: Section[] = ["progress", "totals", "equipment", "enemies", "scans", "abilities", "missions", "pvp", "races"];
@@ -247,6 +248,17 @@ export default function AccountProfile() {
 
     const fields = useMemo(() => [...new Set(rows.flatMap(r => Object.keys(r.values)))].sort(), [rows]);
 
+    const isEntitySection =
+        section === "equipment" || section === "enemies" || section === "scans" || section === "abilities";
+    const sectionEntityKind =
+        section === "enemies"
+            ? "enemy"
+            : section === "scans"
+              ? "scan"
+              : section === "abilities"
+                ? "ability"
+                : undefined;
+
     const filtered = useMemo(() => rows.filter(r =>
         (r.type + " " + statisticName(r.type, section)).toLowerCase().includes(query.trim().toLowerCase()))
         .sort((a, b) => sort ? (b.values[sort] ?? -Infinity) - (a.values[sort] ?? -Infinity)
@@ -434,8 +446,23 @@ export default function AccountProfile() {
                         <div className="flex flex-wrap items-center justify-between gap-3">
                             <div className="flex flex-wrap items-center gap-2">
                                 {honoriaTitle && (
-                                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[color:var(--wf-accent-gold)]/50 bg-[color:var(--wf-warning-soft)] px-3 py-1 text-xs font-semibold text-[color:var(--wf-text-strong)]">
-                                        Honoria · {honoriaTitle}
+                                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[color:var(--wf-accent-gold)]/50 bg-[color:var(--wf-warning-soft)] px-2.5 py-1 text-xs font-semibold text-[color:var(--wf-text-strong)]">
+                                        <CatalogThumb
+                                            catalogId={snapshot.metadata?.titleType}
+                                            name={honoriaTitle}
+                                            size="xs"
+                                        />
+                                        <span>Honoria · {honoriaTitle}</span>
+                                    </span>
+                                )}
+                                {snapshot.focusSchool && (
+                                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-xs font-medium text-[color:var(--wf-text-strong)]">
+                                        <CatalogThumb
+                                            catalogId={`focus:${snapshot.focusSchool}`}
+                                            name={activeFocusLabel}
+                                            size="xs"
+                                        />
+                                        <span>Focus · {activeFocusLabel}</span>
                                     </span>
                                 )}
                                 {snapshot.metadata?.unlockedOperator !== undefined && (
@@ -453,15 +480,27 @@ export default function AccountProfile() {
                                 {(snapshot.metadata?.deathMarks || snapshot.metadata?.deathSquadable !== undefined) && (
                                     <>
                                         {snapshot.metadata.deathMarks?.length ? (
-                                            snapshot.metadata.deathMarks.map((mark) => (
-                                                <span
-                                                    key={mark}
-                                                    title={mark}
-                                                    className="inline-flex items-center rounded-full border border-[color:var(--wf-danger)]/40 bg-[color:var(--wf-danger-soft)] px-3 py-1 text-xs font-medium text-[color:var(--wf-danger)]"
-                                                >
-                                                    Marked by {formatDeathMarkLabel(mark)}
-                                                </span>
-                                            ))
+                                            snapshot.metadata.deathMarks.map((mark) => {
+                                                const deathMarkLabel = formatDeathMarkLabel(mark);
+                                                const deathMarkEnemyId = /grustrag/i.test(deathMarkLabel)
+                                                    ? "enemy:/Lotus/Types/Enemies/Grineer/DeathSquad/Avatars/DeathSquadAvatarA"
+                                                    : undefined;
+                                                return (
+                                                    <span
+                                                        key={mark}
+                                                        title={mark}
+                                                        className="inline-flex items-center gap-1.5 rounded-full border border-[color:var(--wf-danger)]/40 bg-[color:var(--wf-danger-soft)] px-2.5 py-1 text-xs font-medium text-[color:var(--wf-danger)]"
+                                                    >
+                                                        <CatalogThumb
+                                                            catalogId={deathMarkEnemyId}
+                                                            entityKind="enemy"
+                                                            name={deathMarkLabel}
+                                                            size="xs"
+                                                        />
+                                                        <span>Marked by {deathMarkLabel}</span>
+                                                    </span>
+                                                );
+                                            })
                                         ) : (
                                             <span className="inline-flex items-center rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-1 text-xs text-[color:var(--wf-text-muted)]">
                                                 Assassin Marks · None
@@ -917,8 +956,15 @@ export default function AccountProfile() {
                                                                 </span>
                                                             )}
                                                         </div>
-                                                        <div className="mt-1 font-medium text-sm text-[color:var(--wf-text-strong)] break-words">
-                                                            {name}
+                                                        <div className="mt-1.5 flex items-center gap-2.5">
+                                                            <CatalogThumb
+                                                                catalogId={row.itemType}
+                                                                name={name}
+                                                                size="sm"
+                                                            />
+                                                            <div className="min-w-0 font-medium text-sm text-[color:var(--wf-text-strong)] break-words">
+                                                                {name}
+                                                            </div>
                                                         </div>
                                                         <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-[color:var(--wf-text-muted)] tabular-nums">
                                                             {row.xp !== undefined && <span>XP {row.xp.toLocaleString()}</span>}
@@ -1062,13 +1108,25 @@ export default function AccountProfile() {
                                         />
                                     ) : isMobileViewport ? (
                                         <div className="space-y-2">
-                                            {filtered.slice(0, limit).map((row, i) => (
+                                            {filtered.slice(0, limit).map((row, i) => {
+                                                const friendlyLabel = statisticName(row.type, section);
+                                                return (
                                                 <div
                                                     key={row.type + i}
                                                     className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3 text-sm"
                                                 >
-                                                    <div className="break-words font-semibold text-[color:var(--wf-text-strong)]">
-                                                        {statisticName(row.type, section)}
+                                                    <div className="flex items-center gap-2.5">
+                                                        {isEntitySection ? (
+                                                            <CatalogThumb
+                                                                catalogId={row.type}
+                                                                entityKind={sectionEntityKind}
+                                                                name={friendlyLabel}
+                                                                size="sm"
+                                                            />
+                                                        ) : null}
+                                                        <div className="min-w-0 break-words font-semibold text-[color:var(--wf-text-strong)]">
+                                                            {friendlyLabel}
+                                                        </div>
                                                     </div>
                                                     <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-xs">
                                                         {Object.entries(row.values).map(([k, v]) => (
@@ -1103,7 +1161,8 @@ export default function AccountProfile() {
                                                         );
                                                     })()}
                                                 </div>
-                                            ))}
+                                                );
+                                            })}
                                         </div>
                                     ) : (
                                         <div className="overflow-x-auto rounded-xl border border-[color:var(--wf-border-subtle)]">
@@ -1122,10 +1181,22 @@ export default function AccountProfile() {
                                                     </tr>
                                                 </thead>
                                                 <tbody className="divide-y divide-[color:var(--wf-border-subtle)]">
-                                                    {filtered.slice(0, limit).map((row, i) => (
+                                                    {filtered.slice(0, limit).map((row, i) => {
+                                                        const friendlyLabel = statisticName(row.type, section);
+                                                        return (
                                                         <tr key={row.type + i} className="hover:bg-[color:var(--wf-hover)]">
                                                             <td className="px-3 py-2.5 font-medium text-[color:var(--wf-text-strong)] break-words">
-                                                                {statisticName(row.type, section)}
+                                                                <div className="flex items-center gap-2">
+                                                                    {isEntitySection ? (
+                                                                        <CatalogThumb
+                                                                            catalogId={row.type}
+                                                                            entityKind={sectionEntityKind}
+                                                                            name={friendlyLabel}
+                                                                            size="xs"
+                                                                        />
+                                                                    ) : null}
+                                                                    <span className="min-w-0">{friendlyLabel}</span>
+                                                                </div>
                                                             </td>
                                                             {fields.map(f => (
                                                                 <td key={f} className="px-3 py-2.5 text-right font-mono text-xs text-[color:var(--wf-text)] tabular-nums whitespace-nowrap">
@@ -1155,7 +1226,8 @@ export default function AccountProfile() {
                                                                 );
                                                             })()}
                                                         </tr>
-                                                    ))}
+                                                        );
+                                                    })}
                                                 </tbody>
                                             </table>
                                         </div>

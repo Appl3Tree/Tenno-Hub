@@ -1,3 +1,4 @@
+import { CatalogThumb } from "../../components/media/CatalogThumb";
 import type { ArcaneEntry } from "../../domain/catalog/arcaneCatalog";
 import type { ModEntry } from "../../domain/catalog/modCatalog";
 import { supportsStanceLikeMods, type WeaponEntry } from "../../domain/catalog/weaponCatalog";
@@ -148,7 +149,8 @@ export function ModBuilderSlotsSection({
         targetHasOverguard: activeTargetAssumptions.overguard > 0,
         targetHasShields: activeTargetAssumptions.shields > 0,
         selectedAttackUsesSlamDamageBonus: activeCalcWeapon?.selectedAttackUsesSlamDamageBonus === true,
-        selectedWeaponName: activeCalcWeapon?.name,
+        selectedWeaponId: `items:${weapon.sourceUniqueName ?? weapon.uniqueName}`,
+        selectedWeaponName: activeCalcWeapon?.name ?? weapon.name,
         selectedAttackHeadshotRate: activeTargetAssumptions.headshotHitRate,
         deadlyManeuversShotsRemaining,
         criticalPrecisionHeadshotProjectiles,
@@ -344,9 +346,29 @@ export function ModBuilderSlotsSection({
                     </div>
                 )}
 
-                <div className="text-[10px] text-[color:var(--wf-text-dim)]">
-                    Rivens are configured by selecting a Riven from any standard mod slot.
-                </div>
+                {(() => {
+                    const equippedRiven = slots.find((m) => m?.compatBucket === "Riven") ?? null;
+                    return (
+                        <div className="flex flex-wrap items-center gap-2 text-[10px] text-[color:var(--wf-text-dim)]">
+                            {equippedRiven ? (
+                                <>
+                                    <CatalogThumb
+                                        customWeaponId={`items:${weapon.sourceUniqueName ?? weapon.uniqueName}`}
+                                        customWeaponName={weapon.name}
+                                        entityKind="mod"
+                                        name={equippedRiven.name}
+                                        size="xs"
+                                    />
+                                    <span className="text-[color:var(--wf-text-muted)]">
+                                        Equipped Riven: <strong className="font-semibold text-[color:var(--wf-text-strong)]">{equippedRiven.name}</strong>
+                                    </span>
+                                </>
+                            ) : (
+                                <span>Rivens are configured by selecting a Riven from any standard mod slot.</span>
+                            )}
+                        </div>
+                    );
+                })()}
             </div>
         </div>
     );

@@ -367,5 +367,23 @@
       "FEAT-CODEX-UNIFIED"
     ],
     "summary": "Verifies Styanax Prime and Arcane Sculptor belong to Update 43.0 (outside Update 42), Prototype Shock Coils belongs to Update 43.5 inside family 43, and returning Nightwave Landing Craft rewards keep their original historical introduction."
+  },
+  {
+    "id": "RES-DE-CONTENT-POLICY-AND-PUBLIC-EXPORT-IMAGES",
+    "topic": "Digital Extremes Content Policy, Public Export Plus ExportImages Contract & GitHub Pages Usage Limits",
+    "sourceUrl": "https://www.warframe.com/contentpolicy",
+    "sourceAuthority": "digital_extremes",
+    "sectionOrRow": "Warframe Content Policy (Non-Commercial Fan Creations), calamity-inc/warframe-public-export-plus#images, docs.github.com/en/pages/github-pages-limits",
+    "patchVersion": "45.0.5",
+    "scope": "Artwork rights, attribution separation from MIT scraper licenses, official DE content.warframe.com/PublicExport hash format, and GitHub Pages 1 GiB / 10-min / 100 GB/mo limits",
+    "platform": "PC / Web",
+    "effectiveDate": "2020-07-16",
+    "retrievalDate": "2026-12-22",
+    "inputFingerprint": "de-content-policy-and-github-pages-limits-2026-12-22",
+    "coveredEntityIds": [
+      "FEAT-CATALOG-MEDIA-SAME-ORIGIN",
+      "FEAT-CATALOG-MEDIA-UI-ROLLOUT"
+    ],
+    "summary": "Confirms non-commercial fan-tool use of official Digital Extremes Warframe assets with attribution, documents ExportImages.json contentHash/forumName URLs, separates MIT data-repo licenses from DE IP rights, and verifies GitHub Pages 1 GiB published ceiling."
   }
 ]

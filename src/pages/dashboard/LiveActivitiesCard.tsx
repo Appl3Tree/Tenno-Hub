@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { CatalogThumb } from "../../components/media/CatalogThumb";
 import { WorkspaceAction, WorkspacePanel } from "../../components/workspace/WorkspaceChrome";
 import { PR } from "../../domain/ids/prereqIds";
 import { deriveCompletedMap } from "../../domain/logic/syndicatePrereqs";
@@ -47,27 +48,80 @@ function formatAlertLevelRange(minLevel?: number, maxLevel?: number): string | n
     return null;
 }
 
-function getArchonShardBadge(boss: string): { label: string; className: string } | null {
+function getArchonShardBadge(boss: string): {
+    label: string;
+    shardName: string;
+    catalogId: string;
+    className: string;
+} | null {
     const normalized = boss.toLowerCase();
     if (normalized.includes("amar")) {
         return {
             label: "Crimson Shard",
+            shardName: "Crimson Archon Shard",
+            catalogId: "items:/Lotus/Types/Gameplay/NarmerSorties/ArchonCrystalAmar",
             className: "border-[color:var(--wf-danger)]/45 bg-[color:var(--wf-danger-soft)] text-[color:var(--wf-danger)]",
         };
     }
     if (normalized.includes("nira")) {
         return {
             label: "Amber Shard",
+            shardName: "Amber Archon Shard",
+            catalogId: "items:/Lotus/Types/Gameplay/NarmerSorties/ArchonCrystalNira",
             className: "border-[color:var(--wf-warning)]/45 bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-warning)]",
         };
     }
     if (normalized.includes("boreal")) {
         return {
             label: "Azure Shard",
+            shardName: "Azure Archon Shard",
+            catalogId: "items:/Lotus/Types/Gameplay/NarmerSorties/ArchonCrystalBoreal",
             className: "border-[color:var(--wf-info)]/45 bg-[color:var(--wf-info-soft)] text-[color:var(--wf-info)]",
         };
     }
     return null;
+}
+
+function resolveLiveRewardThumb(rawLabel: string): { name: string; catalogId?: string } | null {
+    const primary = rawLabel
+        .split(/\s*[+·,/]\s*/)[0]
+        ?.replace(/\s*\([^)]*%\)\s*$/i, "")
+        .replace(/\s*[×x]\s*\d[\d,]*/gi, "")
+        .replace(/^\d[\d,]*\s*[×x]?\s+/i, "")
+        .trim();
+    if (!primary || primary.length < 2) return null;
+    const lower = primary.toLowerCase();
+    if (/^no item/i.test(lower) || /^battle pay$/i.test(lower)) return null;
+    if (/^riven cipher$/i.test(lower)) {
+        return { name: "Veiled Riven Cipher", catalogId: "items:/Lotus/Types/Items/MiscItems/RivenIdentifier" };
+    }
+    if (/\bshotgun riven/i.test(lower)) return { name: primary, catalogId: "rivens:/Lotus/Upgrades/Mods/Randomized/LotusShotgunRandomModRare" };
+    if (/\brifle riven/i.test(lower)) return { name: primary, catalogId: "rivens:/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare" };
+    if (/\bpistol riven/i.test(lower)) return { name: primary, catalogId: "rivens:/Lotus/Upgrades/Mods/Randomized/LotusPistolRandomModRare" };
+    if (/\bmelee riven/i.test(lower)) return { name: primary, catalogId: "rivens:/Lotus/Upgrades/Mods/Randomized/PlayerMeleeWeaponRandomModRare" };
+    if (/\bzaw riven/i.test(lower)) return { name: primary, catalogId: "rivens:/Lotus/Upgrades/Mods/Randomized/LotusModularMeleeRandomModRare" };
+    if (/\bkitgun riven/i.test(lower)) return { name: primary, catalogId: "rivens:/Lotus/Upgrades/Mods/Randomized/LotusModularPistolRandomModRare" };
+    if (/\barchgun riven/i.test(lower)) return { name: primary, catalogId: "rivens:/Lotus/Upgrades/Mods/Randomized/LotusArchgunRandomModRare" };
+    if (/\b(companion|sentinel).*riven/i.test(lower)) return { name: primary, catalogId: "rivens:/Lotus/Upgrades/Mods/Randomized/RawSentinelWeaponRandomMod" };
+    if (/\briven mod\b/i.test(lower)) return { name: primary, catalogId: "rivens:/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare" };
+    if (/\brelic pack\b/i.test(lower)) {
+        const eraMatch = /\b(lith|meso|neo|axi|requiem|vanguard|omnia)\b/i.exec(primary);
+        return { name: `${eraMatch?.[1] ?? "Axi"} Relic` };
+    }
+    if (/\bcredits?\b/i.test(lower) && !/\bnightwave\b/i.test(lower)) return { name: "Credits", catalogId: "currency:credits" };
+    if (/\bendo\b/i.test(lower)) return { name: "Endo", catalogId: "currency:endo" };
+    if (/\bkuva\b/i.test(lower) && !/\b(lich|weapon|bramma|nukor|hek|zarr|kohmak|tonkor|chakkhurr|karak|seers?|shildeg|ayanga|grattler|hind|drakgoon|kraken|quartakk|stubbas?|sobek|o?gris)\b/i.test(lower)) {
+        return { name: "Kuva", catalogId: "items:/Lotus/Types/Items/MiscItems/Kuva" };
+    }
+    if (/\bsteel essence\b/i.test(lower)) return { name: "Steel Essence", catalogId: "items:/Lotus/Types/Items/MiscItems/SteelEssence" };
+    if (/\bplatinum\b/i.test(lower)) return { name: "Platinum", catalogId: "currency:platinum" };
+    if (/\bregal aya\b/i.test(lower)) return { name: "Regal Aya", catalogId: "currency:regal-aya" };
+    if (/\baya\b/i.test(lower)) return { name: "Aya", catalogId: "items:/Lotus/Types/Items/MiscItems/SchismKey" };
+    return { name: primary };
+}
+
+function getCircuitIncarnonName(choice: string): string {
+    return /incarnon/i.test(choice) ? choice : `${choice} Incarnon Genesis`;
 }
 
 export default function LiveActivitiesCard({ data }: { data: DashboardData }) {
@@ -416,8 +470,14 @@ export default function LiveActivitiesCard({ data }: { data: DashboardData }) {
                                                 </span>
                                                 {archonShard ? (
                                                     <span
-                                                        className={`shrink-0 rounded-full border px-2 py-px text-[10px] font-semibold ${archonShard.className}`}
+                                                        className={`inline-flex shrink-0 items-center gap-1 rounded-full border py-px pl-0.5 pr-2 text-[10px] font-semibold ${archonShard.className}`}
                                                     >
+                                                        <CatalogThumb
+                                                            catalogId={archonShard.catalogId}
+                                                            name={archonShard.shardName}
+                                                            size="xs"
+                                                            className="h-4 w-4 rounded-full border-0 bg-transparent"
+                                                        />
                                                         {archonShard.label}
                                                     </span>
                                                 ) : null}
@@ -679,6 +739,16 @@ export default function LiveActivitiesCard({ data }: { data: DashboardData }) {
                                         <span className="w-24 shrink-0 font-semibold text-[color:var(--wf-text-dim)]">
                                             Teshin (SP)
                                         </span>
+                                        {(() => {
+                                            const thumb = resolveLiveRewardThumb(steelPath.currentReward.name);
+                                            return thumb ? (
+                                                <CatalogThumb
+                                                    catalogId={thumb.catalogId}
+                                                    name={thumb.name}
+                                                    size="xs"
+                                                />
+                                            ) : null;
+                                        })()}
                                         <span className="min-w-0 flex-1 truncate">
                                             <span className="font-semibold text-[color:var(--wf-text-strong)]">
                                                 {steelPath.currentReward.name}
@@ -732,6 +802,13 @@ export default function LiveActivitiesCard({ data }: { data: DashboardData }) {
                                         <span className="w-24 shrink-0 font-semibold text-[color:var(--wf-text-dim)]">
                                             Duviri Circuit
                                         </span>
+                                        {(() => {
+                                            const leadChoice = data.circuit.normalChoices[0]
+                                                ?? (data.circuit.hardChoices[0] ? getCircuitIncarnonName(data.circuit.hardChoices[0]) : "");
+                                            return leadChoice ? (
+                                                <CatalogThumb name={leadChoice} entityKind="item" size="xs" />
+                                            ) : null;
+                                        })()}
                                         <span className="min-w-0 flex-1 truncate text-[color:var(--wf-text-strong)]">
                                             {data.circuit.normalChoices.length > 0 ? (
                                                 <span>{data.circuit.normalChoices.join(", ")}</span>
@@ -770,13 +847,14 @@ export default function LiveActivitiesCard({ data }: { data: DashboardData }) {
                                                     <div className="mb-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">
                                                         Normal — Warframes
                                                     </div>
-                                                    <div className="flex flex-wrap gap-1">
+                                                    <div className="flex flex-wrap gap-1.5">
                                                         {data.circuit.normalChoices.map((name) => (
                                                             <span
                                                                 key={name}
-                                                                className="rounded-full border border-[color:var(--wf-info)]/45 bg-[color:var(--wf-info-soft)] px-2 py-px text-[10px] font-medium text-[color:var(--wf-info)]"
+                                                                className="inline-flex items-center gap-1 rounded-full border border-[color:var(--wf-info)]/45 bg-[color:var(--wf-info-soft)] py-0.5 pl-0.5 pr-2 text-[10px] font-medium text-[color:var(--wf-info)]"
                                                             >
-                                                                {name}
+                                                                <CatalogThumb name={name} entityKind="item" size="xs" />
+                                                                <span>{name}</span>
                                                             </span>
                                                         ))}
                                                     </div>
@@ -787,13 +865,18 @@ export default function LiveActivitiesCard({ data }: { data: DashboardData }) {
                                                     <div className="mb-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-dim)]">
                                                         Steel Path — Incarnons
                                                     </div>
-                                                    <div className="flex flex-wrap gap-1">
+                                                    <div className="flex flex-wrap gap-1.5">
                                                         {data.circuit.hardChoices.map((name) => (
                                                             <span
                                                                 key={name}
-                                                                className="rounded-full border border-[color:var(--wf-danger)]/45 bg-[color:var(--wf-danger-soft)] px-2 py-px text-[10px] font-medium text-[color:var(--wf-danger)]"
+                                                                className="inline-flex items-center gap-1 rounded-full border border-[color:var(--wf-danger)]/45 bg-[color:var(--wf-danger-soft)] py-0.5 pl-0.5 pr-2 text-[10px] font-medium text-[color:var(--wf-danger)]"
                                                             >
-                                                                {name}
+                                                                <CatalogThumb
+                                                                    name={getCircuitIncarnonName(name)}
+                                                                    entityKind="item"
+                                                                    size="xs"
+                                                                />
+                                                                <span>{name}</span>
                                                             </span>
                                                         ))}
                                                     </div>
@@ -902,11 +985,17 @@ export default function LiveActivitiesCard({ data }: { data: DashboardData }) {
                                                     <span className={`font-semibold ${done ? "text-[color:var(--wf-text-dim)] line-through" : "text-[color:var(--wf-text-strong)]"}`}>
                                                         {alert.missionType || alert.description || "Alert"}
                                                     </span>
-                                                    {rewardText ? (
-                                                        <span className="rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-0.5 text-[10px] font-semibold text-[color:var(--wf-accent-gold)]">
-                                                            {rewardText}
-                                                        </span>
-                                                    ) : null}
+                                                    {rewardText ? (() => {
+                                                        const thumb = resolveLiveRewardThumb(alert.items[0] || rewardText);
+                                                        return (
+                                                            <span className="inline-flex max-w-full items-center gap-1 rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] py-0.5 pl-0.5 pr-2 text-[10px] font-semibold text-[color:var(--wf-accent-gold)]">
+                                                                {thumb ? (
+                                                                    <CatalogThumb catalogId={thumb.catalogId} name={thumb.name} size="xs" />
+                                                                ) : null}
+                                                                <span className="truncate">{rewardText}</span>
+                                                            </span>
+                                                        );
+                                                    })() : null}
                                                 </div>
                                                 {metaLine ? (
                                                     <div className="text-[11px] text-[color:var(--wf-text-muted)]">
@@ -961,11 +1050,18 @@ export default function LiveActivitiesCard({ data }: { data: DashboardData }) {
                                                     <span className={`font-semibold ${done ? "text-[color:var(--wf-text-dim)] line-through" : "text-[color:var(--wf-text-strong)]"}`}>
                                                         {event.description || event.tooltip || "World Event"}
                                                     </span>
-                                                    {rewardText ? (
-                                                        <span className="rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-0.5 text-[10px] font-semibold text-[color:var(--wf-accent-gold)]">
-                                                            {rewardText}
-                                                        </span>
-                                                    ) : null}
+                                                    {rewardText ? (() => {
+                                                        const primaryReward = event.rewards[0]?.items?.[0] || event.rewards[0]?.asString || rewardText;
+                                                        const thumb = resolveLiveRewardThumb(primaryReward);
+                                                        return (
+                                                            <span className="inline-flex max-w-full items-center gap-1 rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] py-0.5 pl-0.5 pr-2 text-[10px] font-semibold text-[color:var(--wf-accent-gold)]">
+                                                                {thumb ? (
+                                                                    <CatalogThumb catalogId={thumb.catalogId} name={thumb.name} size="xs" />
+                                                                ) : null}
+                                                                <span className="truncate">{rewardText}</span>
+                                                            </span>
+                                                        );
+                                                    })() : null}
                                                 </div>
                                                 <div className="text-[11px] text-[color:var(--wf-text-muted)]">
                                                     {[location, event.affiliatedWith, fmtRemaining(event.expiry, now)]
@@ -1050,29 +1146,45 @@ export default function LiveActivitiesCard({ data }: { data: DashboardData }) {
                                         </div>
 
                                         <div className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
-                                            {inv.vsInfestation ? (
-                                                <span className="rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1 text-[color:var(--wf-text)]">
-                                                    Infested Outbreak · Run 3 missions →{" "}
-                                                    <strong className="text-[color:var(--wf-text-strong)]">
-                                                        {defenderReward || "Battle Pay"}
-                                                    </strong>
-                                                </span>
-                                            ) : (
-                                                <>
-                                                    <span className="rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1 text-[color:var(--wf-text)]">
-                                                        Support {inv.attackingFaction} (3 runs) →{" "}
+                                            {inv.vsInfestation ? (() => {
+                                                const defThumb = defenderReward ? resolveLiveRewardThumb(defenderReward) : null;
+                                                return (
+                                                    <span className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1 text-[color:var(--wf-text)]">
+                                                        <span>Infested Outbreak · Run 3 missions →</span>
+                                                        {defThumb ? (
+                                                            <CatalogThumb catalogId={defThumb.catalogId} name={defThumb.name} size="xs" />
+                                                        ) : null}
                                                         <strong className="text-[color:var(--wf-text-strong)]">
-                                                            {attackerReward || "No item reward"}
+                                                            {defenderReward || "Battle Pay"}
                                                         </strong>
                                                     </span>
-                                                    <span className="rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1 text-[color:var(--wf-text)]">
-                                                        Support {inv.defendingFaction} (3 runs) →{" "}
-                                                        <strong className="text-[color:var(--wf-text-strong)]">
-                                                            {defenderReward || "No item reward"}
-                                                        </strong>
-                                                    </span>
-                                                </>
-                                            )}
+                                                );
+                                            })() : (() => {
+                                                const atkThumb = attackerReward ? resolveLiveRewardThumb(attackerReward) : null;
+                                                const defThumb = defenderReward ? resolveLiveRewardThumb(defenderReward) : null;
+                                                return (
+                                                    <>
+                                                        <span className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1 text-[color:var(--wf-text)]">
+                                                            <span>Support {inv.attackingFaction} (3 runs) →</span>
+                                                            {atkThumb ? (
+                                                                <CatalogThumb catalogId={atkThumb.catalogId} name={atkThumb.name} size="xs" />
+                                                            ) : null}
+                                                            <strong className="text-[color:var(--wf-text-strong)]">
+                                                                {attackerReward || "No item reward"}
+                                                            </strong>
+                                                        </span>
+                                                        <span className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1 text-[color:var(--wf-text)]">
+                                                            <span>Support {inv.defendingFaction} (3 runs) →</span>
+                                                            {defThumb ? (
+                                                                <CatalogThumb catalogId={defThumb.catalogId} name={defThumb.name} size="xs" />
+                                                            ) : null}
+                                                            <strong className="text-[color:var(--wf-text-strong)]">
+                                                                {defenderReward || "No item reward"}
+                                                            </strong>
+                                                        </span>
+                                                    </>
+                                                );
+                                            })()}
                                         </div>
                                     </div>
                                 );

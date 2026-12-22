@@ -7,7 +7,9 @@
     "node": ">=24.12.0"
   },
   "scripts": {
+    "predev": "npm run media:restore",
     "dev": "vite --host=0.0.0.0 --port=80",
+    "prebuild": "npm run media:restore",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
@@ -62,6 +64,7 @@
     "test:data-refresh": "vitest run scripts/__tests__",
     "test:firebase-emulators": "firebase emulators:exec --project demo-tenno-hub --only auth,firestore \"node scripts/testFirestoreRulesEmulator.mjs\"",
     "test:e2e:smoke": "node scripts/e2e/smoke.mjs",
+    "test:e2e:catalog-media": "node scripts/e2e/verifyCatalogImagesExhaustive.mjs",
     "test:watch": "vitest",
     "benchmark:build-planner": "tsx scripts/benchmarkBuildOptimizer.ts",
     "benchmark:farming-planner": "tsx scripts/benchmarkFarmingPlanner.ts",
@@ -73,6 +76,12 @@
     "generate:codex-scan-identities": "tsx scripts/generate/generateCodexScanIdentities.ts",
     "generate:account-statistic-identities": "node scripts/generate/generateAccountStatisticIdentities.mjs",
     "audit:syndicate-integration": "tsx scripts/auditSyndicateIntegration.ts",
+    "media:restore": "node scripts/manageCatalogMediaPack.mjs restore",
+    "media:pack": "node scripts/manageCatalogMediaPack.mjs pack",
+    "media:sync": "node scripts/refreshCatalogMediaIncremental.mjs",
+    "generate:catalog-media": "tsx scripts/generate/generateCatalogMediaManifest.ts",
+    "validate:catalog-media": "tsx scripts/validateCatalogMediaAssets.ts",
+    "verify:dist-budget": "node scripts/verifyDistSizeBudget.mjs",
     "verify:tracker": "tsx scripts/verifyProductTracker.ts",
     "verify:tracker:docs": "tsx scripts/verifyProductTracker.ts --write-docs",
     "verify:prod-no-dev-leak": "node scripts/verifyProdNoDevLeak.mjs"

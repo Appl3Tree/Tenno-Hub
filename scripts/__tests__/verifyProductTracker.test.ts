@@ -65,7 +65,7 @@ describe("verifyProductTracker", () => {
                           (control) => control !== "Added in release selector & advanced range controls",
                       ),
                   }
-                : feature.id === "FEAT-CODEX-RELEASE-DATA"
+                : feature.routeSlug === "codex"
                   ? { ...feature, routeSlug: "inventory" }
                   : feature,
         );

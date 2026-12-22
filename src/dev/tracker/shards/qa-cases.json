@@ -1151,5 +1151,74 @@
       "docs/product/evidence/e2e-matrix-summary.json",
       "docs/product/evidence/performance-30run-paired.json"
     ]
+  },
+  {
+    "id": "QA-CATALOG-MEDIA-BLUEPRINTS-AND-VARIANTS",
+    "featureId": "FEAT-CATALOG-MEDIA-UI-ROLLOUT",
+    "routeSlug": "inventory",
+    "entryPoint": "Inventory, Codex, Search Palette, Dossier & Goals",
+    "panel": "100x Cipher/Squad Restore Blueprints, Brysko vs Dabormu Blueprints, Ash vs Ash Prime & Component Blueprints",
+    "state": "Cold cache, warm cache, direct dossier deep link & post-close consistency",
+    "recordType": "collectible",
+    "canonicalRecordId": "items:/Lotus/Types/StoreItems/Consumables/HundredCipherBlueprint",
+    "control": "CatalogThumb",
+    "action": "Verify 100x Cipher BP & 4x 100x Squad Restore BPs, Brysko vs Dabormu BP, Ash vs Ash Prime & Ash Prime Chassis vs Chassis BP across Inventory desktop/mobile, Codex grid/list, Search Palette, and Dossier",
+    "expectedOutcome": "All 5 batch blueprints show product + blueprint schematic + 100x badge identically in every view with zero '10' monograms; Brysko & Dabormu BPs show distinct products; Ash & Ash Prime show distinct portraits; zero external image requests.",
+    "fixture": "signed_out",
+    "browsers": [
+      "chromium",
+      "webkit",
+      "firefox"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/catalog-entry-inventory.baseline.json",
+      "docs/product/evidence/catalog-display-inventory.baseline.json",
+      "docs/product/evidence/catalog-media-e2e-verification.json"
+    ]
+  },
+  {
+    "id": "QA-CATALOG-MEDIA-CROSS-SURFACE-AND-FAILURE",
+    "featureId": "FEAT-CATALOG-MEDIA-SAME-ORIGIN",
+    "routeSlug": "#search-detail",
+    "entryPoint": "All 23 Routes, World State, Build Planner, Relic Planner, Account Profile, Syndicates & Notifications",
+    "panel": "Same-Origin Artwork Traversal, Blocked External Hosts, Spoiler Concealment & Offline Recovery",
+    "state": "Blocked third-party origins, spoiler-locked vs revealed, transient failure & recovery",
+    "recordType": "collectible",
+    "canonicalRecordId": "data:relic/axi/a1",
+    "control": "CatalogThumb same-origin WebP renderer",
+    "action": "Traverse all catalog surfaces with external image hosts aborted, toggle Relic refinement, toggle Spoiler Protection, and simulate transient error + reconnect recovery",
+    "expectedOutcome": "100% first-viewport thumbnails decode from same-origin /Tenno-Hub/media/v1/*.webp with naturalWidth > 0 and 0 external image requests; spoiler art makes zero network requests until revealed; legacy tenno-hub-catalog-img-v1 cache is cleaned up safely.",
+    "fixture": "seeded_profile",
+    "browsers": [
+      "chromium",
+      "webkit",
+      "firefox"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "touch",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "src/data/_generated/catalog-media.v1.meta.json",
+      "scripts/data/catalog-media/pack-lock.v1.json",
+      "docs/product/evidence/catalog-media-e2e-verification.json",
+      "docs/product/evidence/catalog-media-performance-30run.json"
+    ]
   }
 ]

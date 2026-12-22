@@ -159,6 +159,14 @@ async function main() {
     const filesDir = path.join(OUT_DIR, "icons");
     fs.mkdirSync(filesDir, { recursive: true });
 
+    const encodedGzPath = path.join(ROOT, "scripts/data/catalog-media/encoded-asset-index.v1.json.gz");
+    let alreadyEncodedIcons = {};
+    if (fs.existsSync(encodedGzPath)) {
+        const zlibMod = await import("node:zlib");
+        const parsed = JSON.parse(zlibMod.gunzipSync(fs.readFileSync(encodedGzPath)).toString("utf8"));
+        alreadyEncodedIcons = parsed.publicExportIcons || {};
+    }
+
     const manifestEntries = {};
     const unresolvedIcons = [];
     let cursor = 0;
@@ -169,6 +177,10 @@ async function main() {
             cursor += 1;
             if (idx >= neededIcons.length) return;
             const iconPath = neededIcons[idx];
+            const prevEnc = alreadyEncodedIcons[iconPath];
+            if (prevEnc && fs.existsSync(path.join(ROOT, "public/media/v1", prevEnc.thumbFile))) {
+                continue;
+            }
             const meta = expImgs[iconPath];
             const candidates = [];
             if (meta?.contentHash) {

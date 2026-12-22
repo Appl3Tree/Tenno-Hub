@@ -156,10 +156,14 @@ async function main() {
     fs.mkdirSync(CACHE_DIR, { recursive: true });
     fs.mkdirSync(MEDIA_OUT_DIR, { recursive: true });
 
+    const zlibMod = await import("node:zlib");
     const indexPath = path.join(CACHE_DIR, "wfcd-encoded-index.json");
+    const committedGzPath = path.join(ROOT, "scripts/data/catalog-media/encoded-asset-index.v1.json.gz");
     const state = fs.existsSync(indexPath)
         ? JSON.parse(fs.readFileSync(indexPath, "utf8"))
-        : { byGitBlobSha: {}, wfcdFileToGitSha: {}, genesisAssets: {}, localAssets: {} };
+        : fs.existsSync(committedGzPath)
+            ? JSON.parse(zlibMod.gunzipSync(fs.readFileSync(committedGzPath)).toString("utf8"))
+            : { byGitBlobSha: {}, wfcdFileToGitSha: {}, genesisAssets: {}, localAssets: {} };
 
     const wfcdSync = JSON.parse(fs.readFileSync(path.join(ROOT, "external/warframe-items/raw/.last-sync.json"), "utf8"));
     const allRaw = JSON.parse(fs.readFileSync(path.join(ROOT, "external/warframe-items/raw/All.json"), "utf8"));
@@ -249,10 +253,11 @@ async function main() {
     }
 
     await Promise.all(Array.from({ length: CONCURRENCY }, () => worker()));
+    fs.writeFileSync(indexPath, JSON.stringify(state));
 
     // Also fetch verified currency icons from WFCD/genesis-assets pinned commit
-    const genCommitRes = await fetch("https://api.github.com/repos/WFCD/genesis-assets/commits/master");
-    const genCommitSha = (await genCommitRes.json()).sha;
+    const genCommitBuf = await fetchWithRetry("https://api.github.com/repos/WFCD/genesis-assets/commits/master");
+    const genCommitSha = genCommitBuf ? JSON.parse(genCommitBuf.toString("utf8")).sha : "HEAD";
     for (const emojiFile of ["credits.png", "platinum.png", "endo.png", "ducats.png"]) {
         const url = `https://raw.githubusercontent.com/WFCD/genesis-assets/${genCommitSha}/emoji/${emojiFile}`;
         const buf = await fetchWithRetry(url);
@@ -278,6 +283,8 @@ async function main() {
     }
 
     fs.writeFileSync(indexPath, JSON.stringify(state, null, 2));
+    fs.mkdirSync(path.dirname(committedGzPath), { recursive: true });
+    fs.writeFileSync(committedGzPath, zlibMod.gzipSync(Buffer.from(JSON.stringify(state)), { level: 9 }));
     const mediaFiles = fs.readdirSync(MEDIA_OUT_DIR);
     let totalBytes = 0;
     for (const fn of mediaFiles) {

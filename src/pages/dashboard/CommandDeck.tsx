@@ -2,13 +2,14 @@ import { lazy, Suspense, useMemo, useState, type KeyboardEvent } from "react";
 import DashboardWeeklyInitiative from "../../components/DashboardWeeklyInitiative";
 import DailyChecklist from "../../components/DailyChecklist";
 import WarframeResetTracker from "../../components/WarframeResetTracker";
+import { CatalogThumb } from "../../components/media/CatalogThumb";
 import { WorkspaceAction } from "../../components/workspace/WorkspaceChrome";
 import {
     buildExplainableSessionPlan,
     type SessionWindowMinutes,
 } from "../../domain/logic/sessionPlanner";
 import { InfoHint } from "../../ui/components/InfoHint";
-import type { DashboardData, DashboardFeaturedItem } from "./useDashboardData";
+import type { DashboardData } from "./useDashboardData";
 
 const DashboardProgressionSection = lazy(() => import("../../components/DashboardProgressionSection"));
 const DashboardMasteryStrip = lazy(() => import("../../components/DashboardMasteryStrip"));
@@ -23,25 +24,6 @@ const DECK_TABS: ReadonlyArray<{ key: DeckTabKey; label: string }> = [
     { key: "checklist", label: "Today" },
 ];
 
-function ItemThumb({ item }: { item: DashboardFeaturedItem }) {
-    const [failed, setFailed] = useState(false);
-
-    return (
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-xs font-semibold text-[color:var(--wf-accent-gold)]">
-            {item.imageUrl && !failed ? (
-                <img
-                    src={item.imageUrl}
-                    alt=""
-                    loading="lazy"
-                    onError={() => setFailed(true)}
-                    className="h-full w-full object-cover"
-                />
-            ) : (
-                item.category.slice(0, 1).toUpperCase()
-            )}
-        </span>
-    );
-}
 
 function UnlockSpotlight({ data }: { data: DashboardData }) {
     const step = data.actionableSteps[0] ?? data.progressionSteps[0];
@@ -197,7 +179,7 @@ function CraftAndMasteryPanel({ data }: { data: DashboardData }) {
                                 key={item.catalogId}
                                 className="flex flex-wrap items-center gap-3 py-2.5 text-xs"
                             >
-                                <ItemThumb item={item} />
+                                <CatalogThumb catalogId={item.catalogId} name={item.name} size="md" />
                                 <div className="min-w-0 flex-1">
                                     <div className="truncate font-semibold text-[color:var(--wf-text-strong)]">
                                         {item.name}

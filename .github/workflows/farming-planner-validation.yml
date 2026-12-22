@@ -25,6 +25,11 @@ jobs:
           node-version: "24.24.0"
           cache: npm
       - run: npm ci
+      - name: Cache verified catalog media pack
+        uses: actions/cache@v4
+        with:
+          path: .cache/catalog-media-packs
+          key: catalog-media-pack-${{ hashFiles('scripts/data/catalog-media/pack-lock.v1.json') }}
       - name: Regenerate from approved checked-in sources
         run: |
           npx tsx scripts/generate/generateQuestProfileMap.ts
@@ -44,3 +49,4 @@ jobs:
         run: npm run build
         env:
           NODE_OPTIONS: --max-old-space-size=6144
+          GH_TOKEN: ${{ github.token }}

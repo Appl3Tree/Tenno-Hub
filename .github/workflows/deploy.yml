@@ -41,16 +41,25 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Cache verified catalog media pack
+        uses: actions/cache@v4
+        with:
+          path: .cache/catalog-media-packs
+          key: catalog-media-pack-${{ hashFiles('scripts/data/catalog-media/pack-lock.v1.json') }}
+
       - name: Build
         run: |
           for name in VITE_FIREBASE_API_KEY VITE_FIREBASE_AUTH_DOMAIN VITE_FIREBASE_PROJECT_ID VITE_FIREBASE_APP_ID; do
             if [ -z "${!name}" ]; then echo "Missing required Firebase repository secret: $name"; exit 1; fi
           done
           npm run build
+          npm run validate:catalog-media
+          npm run verify:dist-budget
           npm run verify:prod-no-dev-leak
         env:
           # TypeScript's default heap limit is too small for the current project graph.
           NODE_OPTIONS: --max-old-space-size=6144
+          GH_TOKEN: ${{ github.token }}
           # Repository variable — safe to expose, not a secret.
           # See the comment at the top of the file for setup instructions.
           VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}

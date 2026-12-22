@@ -4,7 +4,6 @@ import IconCommon from "../assets/rarity/IconCommon.png";
 import IconRare from "../assets/rarity/IconRare.png";
 import IconUncommon from "../assets/rarity/IconUncommon.png";
 import { CatalogThumb } from "../components/media/CatalogThumb";
-import { resolveCatalogMedia, useCatalogMediaReady } from "../domain/catalog/useCatalogItemMedia";
 import { useTrackerStore } from "../store/store";
 import { getAllRelics, scoreRelicsForItems, type RelicEntry, type RelicReward } from "../domain/catalog/relicCatalog";
 import type { RelicAvailabilityStatus } from "../domain/catalog/relicAvailability";
@@ -146,7 +145,6 @@ function RewardRow({
     search: string;
 }) {
     const rate = getRefinementDefinition(refinement).rates[reward.rarity] * 100;
-    const rewardMedia = resolveCatalogMedia(reward.catalogId, reward.itemName);
     return (
         <div
             className={`flex min-w-0 items-center gap-2 rounded-xl border px-2.5 py-1 text-xs ${
@@ -157,9 +155,9 @@ function RewardRow({
         >
             <img src={RARITY_ICONS[reward.rarity]} alt={`${reward.rarity} rarity`} className="h-4 w-4 shrink-0" />
             <CatalogThumb
+                catalogId={reward.catalogId}
                 name={reward.itemName}
-                imageName={rewardMedia.imageName}
-                wikiaThumbnail={rewardMedia.wikiaThumbnail}
+                batchCount={reward.quantity}
                 size="xs"
             />
             <div className="min-w-0 flex-1">
@@ -223,7 +221,8 @@ function RelicCard({
     const [refinement, setRefinement] = useState<RefinementTier>("Intact");
     const refinementIds = getRefinementInventoryIds(relic.key);
     const activeId = refinementIds.find((entry) => entry.tier === refinement)?.id ?? refinementIds.find((entry) => entry.id)?.id;
-    const relicMedia = resolveCatalogMedia(activeId ?? relic.key, relic.displayName);
+    const [relicTier, relicCode] = relic.key.trim().toLowerCase().split(/\s+/);
+    const fallbackRelicId = relicTier && relicCode ? `data:relic/${relicTier}/${relicCode}` : relic.key;
     const decrementTarget = (() => {
         if (activeId && Math.max(0, Math.floor(Number(inventoryCounts[activeId] ?? 0))) > 0) return activeId;
         return refinementIds.find((entry) => entry.id && Math.max(0, Math.floor(Number(inventoryCounts[entry.id] ?? 0))) > 0)?.id;
@@ -271,9 +270,9 @@ function RelicCard({
         >
             <header className="flex min-w-0 flex-wrap items-center gap-2">
                 <CatalogThumb
+                    catalogId={activeId ?? fallbackRelicId}
                     name={relic.displayName}
-                    imageName={relicMedia.imageName}
-                    wikiaThumbnail={relicMedia.wikiaThumbnail}
+                    refinement={refinement}
                     size="sm"
                 />
                 <span className={`shrink-0 rounded-md border px-2 py-1 text-[10px] font-bold uppercase ${tierClass(relic.tier)}`}>
@@ -496,7 +495,6 @@ function MatchingFissuresBanner({
 }
 
 export default function RelicPlanner() {
-    useCatalogMediaReady();
     const vaultTrader = useVaultTraderData();
     const worldState = useWorldStateData();
     const [now, setNow] = useState(() => Date.now());
