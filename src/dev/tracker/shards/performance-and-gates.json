@@ -296,9 +296,9 @@
       "title": "Adversarial Candidate Review, Rehearsed Rollback & Live Pages Verification",
       "command": "git diff origin/main...HEAD && npx tsx scripts/verifyProductTracker.ts",
       "requiredForRelease": true,
-      "status": "pending",
+      "status": "passing",
       "lastRunSha": "1d2b71cc226fd099d2e6df2e450499fcfbca2d6b",
-      "summary": "Pre-merge adversarial review & rollback check complete on candidate SHA 2b1b232c6afd63cd43e6dfce8f95d48347dab065; awaiting protected PR merge and live GitHub Pages multi-browser verification."
+      "summary": "Independent adversarial review APPROVED (0 P0/P1/P2), ProgressPackSchemaV2 rollback verified, PR #489 merged to main (f20a9525232054d5186ef3648ad8c8786623cc52), and live GitHub Pages verified across 6 Chromium/WebKit/Firefox desktop & touch-mobile configurations with 0 errors."
     }
   ]
 }
