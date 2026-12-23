@@ -413,8 +413,17 @@ async function main() {
                 if (blankEval.ownership !== "unknown") {
                     throw new Error(`Blank account marked ${cid} as ${blankEval.ownership} instead of unknown`);
                 }
-                if (actual.goalEligible !== true) {
-                    throw new Error(`Trackable collectible ${cid} should be goalEligible`);
+                const isNonGoalTrackable =
+                    exp.rawId === "/Lotus/Types/Items/MiscItems/VoidTearDrop" ||
+                    exp.rawId === "/Lotus/Types/Items/MiscItems/Luminous" ||
+                    (exp.rawId.startsWith("/Lotus/Types/Items/ShipFeatureItems/") &&
+                        !/Blueprint$/i.test(exp.rawId) &&
+                        !/Blueprint$/i.test(exp.name));
+                const expectedGoalEligible = !isNonGoalTrackable;
+                if (actual.goalEligible !== expectedGoalEligible) {
+                    throw new Error(
+                        `Trackable collectible ${cid} expected goalEligible=${String(expectedGoalEligible)}, got ${String(actual.goalEligible)}`,
+                    );
                 }
             }
 
