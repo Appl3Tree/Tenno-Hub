@@ -19,7 +19,7 @@ export function buildRelicRefinementRoutes(bytes: Buffer, catalog: Readonly<Reco
     if (!Array.isArray(raw) || !catalog[VOID_TRACES_ID]) throw new Error("Missing relic definitions or Void Traces.");
     const groups = new Map<string, Map<Quality, Definition>>();
     for (const row of raw as Definition[]) {
-        const match = row.name?.match(/^((?:Lith|Meso|Neo|Axi|Requiem) [a-z0-9]+) (Intact|Exceptional|Flawless|Radiant)$/i);
+        const match = row.name?.match(/^((?:Lith|Meso|Neo|Axi|Requiem|Vanguard) [a-z0-9]+) (Intact|Exceptional|Flawless|Radiant)$/i);
         if (!match) continue;
         const family = match[1]!, quality = match[2]!.toLowerCase() as Quality;
         const group = groups.get(family) ?? new Map<Quality, Definition>();

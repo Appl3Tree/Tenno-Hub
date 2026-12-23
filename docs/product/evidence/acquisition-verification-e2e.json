@@ -1,0 +1,481 @@
+{
+  "schemaVersion": 1,
+  "generatedAtUtc": "2026-12-23T10:14:01.251Z",
+  "totalConfigurations": 10,
+  "passedConfigurations": 10,
+  "screenshotsDir": "/tmp/tenno-acq-e2e-shots",
+  "results": [
+    {
+      "tag": "chromium-desktop-1440x900-dark",
+      "engine": "chromium",
+      "viewport": "desktop-1440x900",
+      "theme": "dark",
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "unexpectedExternalRequests": 0,
+      "checks": [
+        {
+          "id": "judgement_points",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "citrine_blueprint",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "citrine_finished",
+          "ok": true
+        },
+        {
+          "id": "belric_crystal_fragment",
+          "ok": true
+        },
+        {
+          "id": "long_list_expansion",
+          "ok": true
+        },
+        {
+          "id": "partial_failure_retry_recovery",
+          "ok": true
+        },
+        {
+          "id": "cross_page_surfaces",
+          "ok": true
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "tag": "chromium-desktop-1440x900-light",
+      "engine": "chromium",
+      "viewport": "desktop-1440x900",
+      "theme": "light",
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "unexpectedExternalRequests": 0,
+      "checks": [
+        {
+          "id": "judgement_points",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "citrine_blueprint",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "citrine_finished",
+          "ok": true
+        },
+        {
+          "id": "belric_crystal_fragment",
+          "ok": true
+        },
+        {
+          "id": "long_list_expansion",
+          "ok": true
+        },
+        {
+          "id": "partial_failure_retry_recovery",
+          "ok": true
+        },
+        {
+          "id": "cross_page_surfaces",
+          "ok": true
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "tag": "chromium-mobile-390x844-dark",
+      "engine": "chromium",
+      "viewport": "mobile-390x844",
+      "theme": "dark",
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "unexpectedExternalRequests": 0,
+      "checks": [
+        {
+          "id": "judgement_points",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "citrine_blueprint",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "citrine_finished",
+          "ok": true
+        },
+        {
+          "id": "belric_crystal_fragment",
+          "ok": true
+        },
+        {
+          "id": "long_list_expansion",
+          "ok": true
+        },
+        {
+          "id": "partial_failure_retry_recovery",
+          "ok": true
+        },
+        {
+          "id": "reflow_320px",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "cross_page_surfaces",
+          "ok": true
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "tag": "chromium-mobile-390x844-light",
+      "engine": "chromium",
+      "viewport": "mobile-390x844",
+      "theme": "light",
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "unexpectedExternalRequests": 0,
+      "checks": [
+        {
+          "id": "judgement_points",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "citrine_blueprint",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "citrine_finished",
+          "ok": true
+        },
+        {
+          "id": "belric_crystal_fragment",
+          "ok": true
+        },
+        {
+          "id": "long_list_expansion",
+          "ok": true
+        },
+        {
+          "id": "partial_failure_retry_recovery",
+          "ok": true
+        },
+        {
+          "id": "reflow_320px",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "cross_page_surfaces",
+          "ok": true
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "tag": "webkit-desktop-1440x900-dark",
+      "engine": "webkit",
+      "viewport": "desktop-1440x900",
+      "theme": "dark",
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "unexpectedExternalRequests": 0,
+      "checks": [
+        {
+          "id": "judgement_points",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "citrine_blueprint",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "citrine_finished",
+          "ok": true
+        },
+        {
+          "id": "belric_crystal_fragment",
+          "ok": true
+        },
+        {
+          "id": "long_list_expansion",
+          "ok": true
+        },
+        {
+          "id": "cross_page_surfaces",
+          "ok": true
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "tag": "webkit-desktop-1440x900-light",
+      "engine": "webkit",
+      "viewport": "desktop-1440x900",
+      "theme": "light",
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "unexpectedExternalRequests": 0,
+      "checks": [
+        {
+          "id": "judgement_points",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "citrine_blueprint",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "citrine_finished",
+          "ok": true
+        },
+        {
+          "id": "belric_crystal_fragment",
+          "ok": true
+        },
+        {
+          "id": "long_list_expansion",
+          "ok": true
+        },
+        {
+          "id": "cross_page_surfaces",
+          "ok": true
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "tag": "webkit-mobile-390x844-dark",
+      "engine": "webkit",
+      "viewport": "mobile-390x844",
+      "theme": "dark",
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "unexpectedExternalRequests": 0,
+      "checks": [
+        {
+          "id": "judgement_points",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "citrine_blueprint",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "citrine_finished",
+          "ok": true
+        },
+        {
+          "id": "belric_crystal_fragment",
+          "ok": true
+        },
+        {
+          "id": "long_list_expansion",
+          "ok": true
+        },
+        {
+          "id": "cross_page_surfaces",
+          "ok": true
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "tag": "webkit-mobile-390x844-light",
+      "engine": "webkit",
+      "viewport": "mobile-390x844",
+      "theme": "light",
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "unexpectedExternalRequests": 0,
+      "checks": [
+        {
+          "id": "judgement_points",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "citrine_blueprint",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "citrine_finished",
+          "ok": true
+        },
+        {
+          "id": "belric_crystal_fragment",
+          "ok": true
+        },
+        {
+          "id": "long_list_expansion",
+          "ok": true
+        },
+        {
+          "id": "cross_page_surfaces",
+          "ok": true
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "tag": "firefox-desktop-1440x900-dark",
+      "engine": "firefox",
+      "viewport": "desktop-1440x900",
+      "theme": "dark",
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "unexpectedExternalRequests": 0,
+      "checks": [
+        {
+          "id": "judgement_points",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "citrine_blueprint",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "citrine_finished",
+          "ok": true
+        },
+        {
+          "id": "belric_crystal_fragment",
+          "ok": true
+        },
+        {
+          "id": "long_list_expansion",
+          "ok": true
+        },
+        {
+          "id": "cross_page_surfaces",
+          "ok": true
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "tag": "firefox-desktop-1440x900-light",
+      "engine": "firefox",
+      "viewport": "desktop-1440x900",
+      "theme": "light",
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "unexpectedExternalRequests": 0,
+      "checks": [
+        {
+          "id": "judgement_points",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "citrine_blueprint",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "citrine_finished",
+          "ok": true
+        },
+        {
+          "id": "belric_crystal_fragment",
+          "ok": true
+        },
+        {
+          "id": "long_list_expansion",
+          "ok": true
+        },
+        {
+          "id": "cross_page_surfaces",
+          "ok": true
+        }
+      ],
+      "status": "passed"
+    }
+  ]
+}

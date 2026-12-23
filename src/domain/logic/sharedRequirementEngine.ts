@@ -2,7 +2,12 @@ import type { FarmingAccessibilityMode } from "../../lib/farmingPlannerPreferenc
 import type { AcquisitionAvailability } from "../items/routeAvailabilityClassification";
 
 export type RequirementAcquisitionState = "available" | "progression-locked" | "unavailable" | "unknown";
-export type AcquisitionInputOption = { outputQuantity: number | null; inputs: RequirementComponent[] };
+export type BalanceRequirement = { itemId: string; minimum: number };
+export type AcquisitionInputOption = {
+    outputQuantity: number | null;
+    inputs: RequirementComponent[];
+    balanceRequirements?: BalanceRequirement[];
+};
 export type RequirementStatus =
     | "complete"
     | "craftable-now"
@@ -24,6 +29,7 @@ export type RequirementAcquisitionOption = {
     ownedRelic?: boolean;
     missingPrereqs?: string[];
     unconfirmedPrereqs?: string[];
+    balanceRequirements?: BalanceRequirement[];
     inputOptions?: AcquisitionInputOption[];
 };
 
@@ -67,9 +73,10 @@ export type SharedRequirementInput = {
     items: Record<string, RequirementItemDefinition>;
     recipesByOutput: Record<string, RequirementRecipe[]>;
     inventory?: {
-        /** Sparse exact catalog quantities. A missing key is unrecorded, not zero. */
+        /** Sparse exact catalog quantities. A missing key is unrecorded, not zero, unless hasInventorySnapshot is true. */
         counts?: Record<string, number>;
         credits?: number | null;
+        hasInventorySnapshot?: boolean;
     };
     pendingCrafts?: PendingCraft[];
     planPreferenceByItem?: Record<string, "acquire" | "craft">;
@@ -175,7 +182,9 @@ type AcquisitionNeedAccumulator = {
 type State = {
     ownedRemaining: Map<string, number>;
     ownedInitial: Map<string, number>;
+    heldBalance: Map<string, number>;
     inventoryRecorded: Set<string>;
+    hasInventorySnapshot: boolean;
     pendingRemaining: Map<string, number>;
     plannedRemaining: Map<string, number>;
     reusableBlueprintNeeds: Map<string, number>;
@@ -225,10 +234,18 @@ function createState(input: SharedRequirementInput): State {
     }
     const credits = input.inventory?.credits;
     const parsedCredits = typeof credits === "number" && Number.isFinite(credits) ? Math.max(0, Math.floor(credits)) : 0;
+    const hasInventorySnapshot = Boolean(input.inventory?.hasInventorySnapshot);
+    if (hasInventorySnapshot) {
+        for (const itemId of Object.keys(input.items ?? {})) {
+            recorded.add(itemId);
+        }
+    }
     return {
         ownedRemaining: new Map(counts),
         ownedInitial: new Map(counts),
+        heldBalance: new Map(counts),
         inventoryRecorded: recorded,
+        hasInventorySnapshot,
         pendingRemaining,
         plannedRemaining: new Map(),
         reusableBlueprintNeeds: new Map(),
@@ -247,7 +264,9 @@ function cloneState(state: State): State {
     return {
         ownedRemaining: new Map(state.ownedRemaining),
         ownedInitial: new Map(state.ownedInitial),
+        heldBalance: new Map(state.heldBalance),
         inventoryRecorded: new Set(state.inventoryRecorded),
+        hasInventorySnapshot: state.hasInventorySnapshot,
         pendingRemaining: new Map(state.pendingRemaining),
         plannedRemaining: new Map(state.plannedRemaining),
         reusableBlueprintNeeds: new Map(state.reusableBlueprintNeeds),
@@ -337,16 +356,86 @@ export function isActionableAcquisitionSource(source: RequirementAcquisitionOpti
     return true;
 }
 
+function isItemBalanceRecorded(state: State, itemId: string): boolean {
+    return state.hasInventorySnapshot || state.inventoryRecorded.has(itemId);
+}
+
+function currentHeldBalance(state: State, itemId: string): number {
+    return Math.max(
+        state.heldBalance.get(itemId) ?? 0,
+        (state.ownedRemaining.get(itemId) ?? 0)
+            + (state.pendingRemaining.get(itemId) ?? 0)
+            + (state.plannedRemaining.get(itemId) ?? 0),
+    );
+}
+
+function evaluateSourceBalanceGate(
+    source: RequirementAcquisitionOption,
+    state: State | undefined,
+): { status: "satisfied" | "locked" | "unknown"; missingGateIds: string[]; unconfirmedGateIds: string[] } {
+    const reqs = source.balanceRequirements;
+    if (!state || !reqs?.length) {
+        return { status: "satisfied", missingGateIds: [], unconfirmedGateIds: [] };
+    }
+    const missingGateIds: string[] = [];
+    const unconfirmedGateIds: string[] = [];
+    for (const req of reqs) {
+        if (req.minimum <= 0) continue;
+        const gateId = `item-balance:${req.itemId}:${req.minimum}`;
+        if (!isItemBalanceRecorded(state, req.itemId)) {
+            unconfirmedGateIds.push(gateId);
+        } else if (currentHeldBalance(state, req.itemId) < req.minimum) {
+            missingGateIds.push(gateId);
+        }
+    }
+    if (missingGateIds.length > 0) return { status: "locked", missingGateIds, unconfirmedGateIds };
+    if (unconfirmedGateIds.length > 0) return { status: "unknown", missingGateIds: [], unconfirmedGateIds };
+    return { status: "satisfied", missingGateIds: [], unconfirmedGateIds: [] };
+}
+
+function effectiveSourceState(source: RequirementAcquisitionOption, state: State | undefined): RequirementAcquisitionState {
+    if (source.state === "unavailable" || source.state === "progression-locked" || source.state === "unknown") {
+        return source.state;
+    }
+    const balanceEval = evaluateSourceBalanceGate(source, state);
+    if (balanceEval.status === "locked") return "progression-locked";
+    if (balanceEval.status === "unknown") return "unknown";
+    return source.state;
+}
+
 function selectableAcquisitions(
     item: RequirementItemDefinition | undefined,
     input: SharedRequirementInput,
+    state?: State,
+    ancestry?: ReadonlySet<string>,
 ): RequirementAcquisitionOption[] {
-    return (item?.acquisitions ?? []).filter(source =>
-        isActionableAcquisitionSource(source, input.accessibilityMode === "ignore-prerequisites"));
+    const ignorePrerequisites = input.accessibilityMode === "ignore-prerequisites";
+    const candidates = (item?.acquisitions ?? []).filter((source) => {
+        if (!isActionableAcquisitionSource(source, ignorePrerequisites)) return false;
+        const balanceEval = evaluateSourceBalanceGate(source, state);
+        if (balanceEval.status === "unknown") return false;
+        if (balanceEval.status === "locked" && !ignorePrerequisites) return false;
+        return true;
+    });
+    if (!ignorePrerequisites || !state || candidates.length <= 1) return candidates;
+    // When ignoring prerequisites, never choose a self/ancestry-locked balance route (e.g. Yam/Vodyanoi when starting
+    // Judgement Points from 0) if a non-circular entry route (e.g. Nakki at 0 minimum) is available.
+    const selfItems = new Set<string>(ancestry ? [...ancestry] : []);
+    if (item?.itemId) selfItems.add(item.itemId);
+    const nonCircular = candidates.filter((source) =>
+        !(source.balanceRequirements ?? []).some(
+            (req) => req.minimum > 0 && selfItems.has(req.itemId) && currentHeldBalance(state, req.itemId) < req.minimum,
+        ),
+    );
+    return nonCircular.length > 0 ? nonCircular : candidates;
 }
 
-function acquisitionFallbackStatus(item: RequirementItemDefinition | undefined, input: SharedRequirementInput): RequirementStatus {
-    const states = new Set((item?.acquisitions ?? []).map((source) => source.state));
+function acquisitionFallbackStatus(
+    item: RequirementItemDefinition | undefined,
+    input: SharedRequirementInput,
+    state?: State,
+): RequirementStatus {
+    const states = new Set((item?.acquisitions ?? []).map((source) => effectiveSourceState(source, state)));
     if (input.accessibilityMode === "ignore-prerequisites" && states.has("progression-locked")) return "missing-inputs";
     if (states.size === 0 || states.has("unknown")) return "acquisition-unknown";
     if (states.has("progression-locked")) return "progression-locked";
@@ -400,7 +489,7 @@ function classifyLeaf(args: {
     const { input, state, goalId, itemId, quantity, owned, pending, planned } = args;
     const remaining = Math.max(0, quantity - owned - pending - planned);
     const item = input.items[itemId];
-    const knownSources = selectableAcquisitions(item, input);
+    const knownSources = selectableAcquisitions(item, input, state);
 
     if (remaining === 0) {
         const status: RequirementStatus = owned >= quantity ? "complete" : pending > 0 ? "pending" : planned > 0 ? "craftable-now" : "complete";
@@ -415,7 +504,7 @@ function classifyLeaf(args: {
                 pending,
                 remaining: Math.max(0, quantity - owned),
                 remainingToPlan: 0,
-                inventoryRecorded: state.inventoryRecorded.has(itemId),
+                inventoryRecorded: isItemBalanceRecorded(state, itemId),
                 status,
                 action: planned > 0 ? "craft" : "none",
                 sources: knownSources,
@@ -425,10 +514,28 @@ function classifyLeaf(args: {
         };
     }
 
-    const fallbackStatus = acquisitionFallbackStatus(item, input);
-    const locked = (item?.acquisitions ?? []).filter((source) => source.state === "progression-locked");
+    const fallbackStatus = acquisitionFallbackStatus(item, input, state);
+    const rawSources = item?.acquisitions ?? [];
+    const sources = rawSources.map((source) => {
+        const balanceEval = evaluateSourceBalanceGate(source, state);
+        if (source.state === "available" && balanceEval.status === "locked") {
+            return {
+                ...source,
+                state: "progression-locked" as const,
+                missingPrereqs: [...new Set([...(source.missingPrereqs ?? []), ...balanceEval.missingGateIds])],
+            };
+        }
+        if (source.state === "available" && balanceEval.status === "unknown") {
+            return {
+                ...source,
+                state: "unknown" as const,
+                unconfirmedPrereqs: [...new Set([...(source.unconfirmedPrereqs ?? []), ...balanceEval.unconfirmedGateIds])],
+            };
+        }
+        return source;
+    });
+    const locked = sources.filter((source) => source.state === "progression-locked");
     const missingPrereqs = Array.from(new Set(locked.flatMap((source) => source.missingPrereqs ?? []))).sort();
-    const sources = item?.acquisitions ?? [];
     if (knownSources.length > 0) {
         addAcquisitionNeed({ state, input, goalId, itemId, quantity: remaining, sources: knownSources });
     }
@@ -444,7 +551,7 @@ function classifyLeaf(args: {
         sources,
         missingPrereqs,
     });
-    node.inventoryRecorded = state.inventoryRecorded.has(itemId);
+    node.inventoryRecorded = isItemBalanceRecorded(state, itemId);
     node.action = knownSources.length > 0 ? "acquire" : "blocked";
     return { state, node };
 }
@@ -536,7 +643,7 @@ function planReusableBlueprint(args: {
     const remaining = Math.max(0, needed - alreadyAvailable);
     const item = input.items[itemId];
     const sources = item?.acquisitions ?? [];
-    const accessible = selectableAcquisitions(item, input);
+    const accessible = selectableAcquisitions(item, input, state, ancestry);
 
     if (additionalNeeded === 0) {
         state.acquisitionNeeds.get(itemId)?.goalIds.add(goalId);
@@ -546,7 +653,7 @@ function planReusableBlueprint(args: {
                 ? "pending"
                 : accessible.length > 0
                     ? "missing-inputs"
-                : acquisitionFallbackStatus(item, input);
+                : acquisitionFallbackStatus(item, input, state);
         return {
             state,
             node: makeNode({
@@ -556,7 +663,7 @@ function planReusableBlueprint(args: {
                 owned: Math.min(needed, owned),
                 planned: Math.min(needed, planned),
                 pending: Math.min(Math.max(0, needed - Math.min(needed, owned)), pending),
-                inventoryRecorded: state.inventoryRecorded.has(itemId),
+                inventoryRecorded: isItemBalanceRecorded(state, itemId),
                 status,
                 action: status === "missing-inputs" && accessible.length > 0 ? "acquire" : "none",
                 sources,
@@ -567,23 +674,24 @@ function planReusableBlueprint(args: {
     state.reusableBlueprintNeeds.set(itemId, needed);
     let node: RequirementPlanNode;
     if (owned >= needed) {
-        node = makeNode({ input, itemId, requested: needed, owned: needed, planned: 0, pending: 0, inventoryRecorded: state.inventoryRecorded.has(itemId), status: "complete", action: "none", sources });
+        node = makeNode({ input, itemId, requested: needed, owned: needed, planned: 0, pending: 0, inventoryRecorded: isItemBalanceRecorded(state, itemId), status: "complete", action: "none", sources });
     } else if (owned + pending >= needed) {
-        node = makeNode({ input, itemId, requested: needed, owned, planned: 0, pending: needed - owned, inventoryRecorded: state.inventoryRecorded.has(itemId), status: "pending", action: "none", sources });
+        node = makeNode({ input, itemId, requested: needed, owned, planned: 0, pending: needed - owned, inventoryRecorded: isItemBalanceRecorded(state, itemId), status: "pending", action: "none", sources });
     } else if (accessible.length > 0) {
         const acquisitionQuantity = Math.max(0, remaining);
         const nextAncestry = new Set(ancestry); nextAncestry.add(itemId);
         const acquisition = planAcquisitionInputs({ input, state, budget, goalId, itemId, quantity: acquisitionQuantity,
             sources: accessible, ancestry: nextAncestry, depth });
-        const missingPrereqs = Array.from(new Set(accessible.flatMap((source) => source.missingPrereqs ?? []))).sort();
-        addAcquisitionNeed({ state, input, goalId, itemId, quantity: acquisitionQuantity, sources: accessible });
-        node = makeNode({ input, itemId, requested: needed, owned: Math.min(needed, owned), planned: Math.min(needed - owned, planned), pending: Math.min(needed - owned, pending), inventoryRecorded: state.inventoryRecorded.has(itemId),
+        const selectedSources = acquisition.selectedSourceId ? accessible.filter((source) => source.sourceId === acquisition.selectedSourceId) : accessible;
+        const missingPrereqs = Array.from(new Set(selectedSources.flatMap((source) => source.missingPrereqs ?? []))).sort();
+        addAcquisitionNeed({ state, input, goalId, itemId, quantity: acquisitionQuantity, sources: selectedSources });
+        node = makeNode({ input, itemId, requested: needed, owned: Math.min(needed, owned), planned: Math.min(needed - owned, planned), pending: Math.min(needed - owned, pending), inventoryRecorded: isItemBalanceRecorded(state, itemId),
             status: acquisition.uncertainties.length ? "acquisition-unknown" : acquisition.children.find((child) =>
-                ["cycle", "work-limit", "internal", "acquisition-unknown", "unavailable", "progression-locked"].includes(child.status))?.status ?? "missing-inputs",
+                BLOCKED_CHILD_STATUS[child.status])?.status ?? "missing-inputs",
             action: "acquire", sources: accessible, children: acquisition.children, uncertainties: acquisition.uncertainties, missingPrereqs });
     } else {
-        node = blockedNode({ input, itemId, requested: needed, owned: Math.min(needed, owned), pending: Math.min(needed - Math.min(needed, owned), pending), status: acquisitionFallbackStatus(item, input), sources });
-        node.inventoryRecorded = state.inventoryRecorded.has(itemId);
+        node = blockedNode({ input, itemId, requested: needed, owned: Math.min(needed, owned), pending: Math.min(needed - Math.min(needed, owned), pending), status: acquisitionFallbackStatus(item, input, state), sources });
+        node.inventoryRecorded = isItemBalanceRecorded(state, itemId);
     }
 
     recordDemand({
@@ -752,36 +860,241 @@ function planRecipe(args: {
     };
 }
 
-/** Expand the inputs of the selected acquisition method using the same inventory allocation. */
+const BLOCKED_CHILD_STATUS: Partial<Record<RequirementStatus, true>> = {
+    cycle: true,
+    "work-limit": true,
+    internal: true,
+    "acquisition-unknown": true,
+    unavailable: true,
+    "progression-locked": true,
+};
+
+/** Expand the inputs and non-consumed balance thresholds of the selected acquisition method using shared allocation. */
 function planAcquisitionInputs(args: {
     input: SharedRequirementInput; state: State; budget: Budget; goalId: string; itemId: string; quantity: number;
     sources: RequirementAcquisitionOption[]; ancestry: Set<string>; depth: number;
 }): { children: RequirementPlanNode[]; uncertainties: string[]; selectedSourceId?: string } {
     const { input, state, budget, goalId, itemId, quantity, sources, ancestry, depth } = args;
-    const options = sources.flatMap((source) => (source.inputOptions ?? [{ outputQuantity: 1, inputs: [] }])
-        .map((option) => ({ sourceId: source.sourceId, ...option })));
+    const options = sources.flatMap((source) =>
+        (source.inputOptions ?? [{ outputQuantity: 1, inputs: [] }]).map((option) => {
+            const consumedByItem = new Map<string, number>();
+            for (const part of option.inputs) {
+                if (part.count > 0) consumedByItem.set(part.itemId, (consumedByItem.get(part.itemId) ?? 0) + part.count);
+            }
+            const balanceByItem = new Map<string, number>();
+            for (const req of [...(source.balanceRequirements ?? []), ...(option.balanceRequirements ?? [])]) {
+                if (req.minimum > 0) {
+                    balanceByItem.set(req.itemId, Math.max(balanceByItem.get(req.itemId) ?? 0, req.minimum));
+                }
+            }
+            const allPartIds = [...new Set([...consumedByItem.keys(), ...balanceByItem.keys()])].sort();
+            return {
+                sourceId: source.sourceId,
+                outputQuantity: option.outputQuantity,
+                inputs: option.inputs,
+                consumedByItem,
+                balanceByItem,
+                allPartIds,
+            };
+        }),
+    );
     if (!options.length) return { children: [], uncertainties: [] };
-    const ranked = options.filter((option) => !option.inputs.length || (option.outputQuantity ?? 0) > 0).map((option) => {
-        const runs = Math.ceil(quantity / (option.outputQuantity ?? 1));
-        const missing = option.inputs.reduce((sum, part) => sum + Math.max(0, part.count * runs - (state.ownedRemaining.get(part.itemId) ?? 0)), 0);
-        return { ...option, runs, missing };
-    }).sort((a, b) => a.missing - b.missing || a.runs - b.runs || a.inputs.length - b.inputs.length || a.sourceId.localeCompare(b.sourceId));
+
+    const ranked = options
+        .filter((option) => {
+            if ((option.outputQuantity ?? 0) > 0) return true;
+            if (option.inputs.length > 0) return false;
+            return [...option.balanceByItem.entries()].every(([id, min]) => currentHeldBalance(state, id) >= min);
+        })
+        .map((option) => {
+            const runs = Math.ceil(quantity / (option.outputQuantity ?? 1));
+            let missing = 0;
+            let selfCycle = 0;
+            for (const partId of option.allPartIds) {
+                const perRunConsumed = option.consumedByItem.get(partId) ?? 0;
+                const minBalance = option.balanceByItem.get(partId) ?? 0;
+                const consumed = perRunConsumed * runs;
+                const peak = minBalance > 0
+                    ? perRunConsumed * (runs - 1) + Math.max(perRunConsumed, minBalance)
+                    : consumed;
+                const stockAvail = (state.ownedRemaining.get(partId) ?? 0)
+                    + (state.pendingRemaining.get(partId) ?? 0)
+                    + (state.plannedRemaining.get(partId) ?? 0);
+                const avail = consumed === 0 ? Math.max(stockAvail, currentHeldBalance(state, partId)) : stockAvail;
+                const partMissing = Math.max(0, peak - avail);
+                missing += partMissing;
+                if (ancestry.has(partId) && (consumed > 0 || partMissing > 0)) {
+                    selfCycle = 1;
+                }
+            }
+            return { ...option, runs, missing, selfCycle };
+        })
+        .sort((a, b) =>
+            a.selfCycle - b.selfCycle
+            || a.missing - b.missing
+            || a.runs - b.runs
+            || a.inputs.length - b.inputs.length
+            || a.sourceId.localeCompare(b.sourceId),
+        );
+
     const chosen = ranked[0];
     if (!chosen) return { children: [], uncertainties: ["The acquisition output quantity is unknown."] };
+
     const children: RequirementPlanNode[] = [];
-    for (const part of chosen.inputs) {
-        const result = planItem({ input, state, budget, goalId, itemId: part.itemId, quantity: part.count * chosen.runs,
-            ancestry, depth: depth + 1, usage: "ingredient" });
-        children.push(result.node); Object.assign(state, result.state);
+    for (const partId of chosen.allPartIds) {
+        const perRunConsumed = chosen.consumedByItem.get(partId) ?? 0;
+        const minBalance = chosen.balanceByItem.get(partId) ?? 0;
+        if (minBalance <= 0) {
+            const result = planItem({
+                input,
+                state,
+                budget,
+                goalId,
+                itemId: partId,
+                quantity: perRunConsumed * chosen.runs,
+                ancestry,
+                depth: depth + 1,
+                usage: "ingredient",
+            });
+            children.push(result.node);
+            Object.assign(state, result.state);
+            continue;
+        }
+
+        const consumed = perRunConsumed * chosen.runs;
+        const peakNeeded = perRunConsumed * (chosen.runs - 1) + Math.max(perRunConsumed, minBalance);
+        const ownedAvail = state.ownedRemaining.get(partId) ?? 0;
+        const pendingAvail = state.pendingRemaining.get(partId) ?? 0;
+        const plannedAvail = state.plannedRemaining.get(partId) ?? 0;
+        const stockAvail = ownedAvail + pendingAvail + plannedAvail;
+        const effectiveAvail = consumed === 0 ? Math.max(stockAvail, currentHeldBalance(state, partId)) : stockAvail;
+        const newNeeded = Math.max(0, peakNeeded - effectiveAvail);
+
+        // Non-consumed balance requirement already satisfied by held balance: neither spend ownedRemaining nor add demand.
+        if (consumed === 0 && newNeeded === 0) {
+            continue;
+        }
+
+        const ownedConsumed = Math.min(consumed, ownedAvail);
+        const afterOwned = consumed - ownedConsumed;
+        const pendingConsumed = Math.min(afterOwned, pendingAvail);
+        const afterPending = afterOwned - pendingConsumed;
+        const plannedConsumed = Math.min(afterPending, plannedAvail);
+        const consumedFromExisting = ownedConsumed + pendingConsumed + plannedConsumed;
+        const consumedFromNew = Math.max(0, consumed - stockAvail);
+        const retainedFromNew = Math.max(0, newNeeded - consumedFromNew);
+
+        if (newNeeded === 0) {
+            state.ownedRemaining.set(partId, Math.max(0, ownedAvail - ownedConsumed));
+            state.pendingRemaining.set(partId, Math.max(0, pendingAvail - pendingConsumed));
+            state.plannedRemaining.set(partId, Math.max(0, plannedAvail - plannedConsumed));
+            state.heldBalance.set(partId, Math.max(0, (state.heldBalance.get(partId) ?? 0) - ownedConsumed));
+            const status: RequirementStatus = ownedConsumed >= consumed
+                ? "complete"
+                : pendingConsumed > 0
+                    ? "pending"
+                    : "craftable-now";
+            recordDemand({
+                state,
+                input,
+                goalId,
+                itemId: partId,
+                requested: consumed,
+                owned: ownedConsumed,
+                planned: plannedConsumed,
+                pending: pendingConsumed,
+                remainingToPlan: 0,
+            });
+            children.push(makeNode({
+                input,
+                itemId: partId,
+                requested: consumed,
+                owned: ownedConsumed,
+                planned: plannedConsumed,
+                pending: pendingConsumed,
+                inventoryRecorded: isItemBalanceRecorded(state, partId),
+                status,
+                action: "none",
+            }));
+            continue;
+        }
+
+        // Hold unconsumed buffer stock aside while planning the shortfall so existing buffer units are not double-counted.
+        const savedOwned = Math.max(0, ownedAvail - ownedConsumed);
+        const savedPending = Math.max(0, pendingAvail - pendingConsumed);
+        const savedPlanned = Math.max(0, plannedAvail - plannedConsumed);
+        state.ownedRemaining.set(partId, 0);
+        state.pendingRemaining.set(partId, 0);
+        state.plannedRemaining.set(partId, 0);
+
+        const result = planItem({
+            input,
+            state,
+            budget,
+            goalId,
+            itemId: partId,
+            quantity: newNeeded,
+            ancestry,
+            depth: depth + 1,
+            usage: "ingredient",
+        });
+        Object.assign(state, result.state);
+
+        state.ownedRemaining.set(partId, (state.ownedRemaining.get(partId) ?? 0) + savedOwned);
+        state.pendingRemaining.set(partId, (state.pendingRemaining.get(partId) ?? 0) + savedPending);
+        const childBlocked = Boolean(BLOCKED_CHILD_STATUS[result.node.status]);
+        state.plannedRemaining.set(
+            partId,
+            (state.plannedRemaining.get(partId) ?? 0) + savedPlanned + (childBlocked ? 0 : retainedFromNew),
+        );
+        state.heldBalance.set(
+            partId,
+            Math.max(0, (state.heldBalance.get(partId) ?? 0) - ownedConsumed) + (childBlocked ? 0 : retainedFromNew),
+        );
+
+        if (consumedFromExisting > 0) {
+            recordDemand({
+                state,
+                input,
+                goalId,
+                itemId: partId,
+                requested: consumedFromExisting,
+                owned: ownedConsumed,
+                planned: plannedConsumed,
+                pending: pendingConsumed,
+                remainingToPlan: 0,
+            });
+            const totalRequested = result.node.requested + consumedFromExisting;
+            const totalOwned = result.node.owned + ownedConsumed;
+            const totalPending = result.node.pending + pendingConsumed;
+            const totalPlanned = result.node.planned + plannedConsumed;
+            children.push({
+                ...result.node,
+                requested: totalRequested,
+                owned: totalOwned,
+                pending: totalPending,
+                planned: totalPlanned,
+                remaining: Math.max(0, totalRequested - totalOwned),
+                remainingToPlan: Math.max(0, totalRequested - totalOwned - totalPending - totalPlanned),
+            });
+        } else {
+            children.push(result.node);
+        }
     }
+
     const extra = Math.max(0, chosen.runs * (chosen.outputQuantity ?? 1) - quantity);
-    if (extra > 0 && !children.some((child) => ["cycle", "work-limit", "internal", "acquisition-unknown", "unavailable", "progression-locked"].includes(child.status))) {
+    if (extra > 0 && !children.some((child) => BLOCKED_CHILD_STATUS[child.status])) {
         state.plannedRemaining.set(itemId, (state.plannedRemaining.get(itemId) ?? 0) + extra);
+        state.heldBalance.set(itemId, (state.heldBalance.get(itemId) ?? 0) + extra);
     }
-    // Relic rewards are alternatives for the same outstanding need. Keep them
-    // available to overlap ranking even when one relic is used for the input estimate.
-    return { children, uncertainties: [], ...(chosen.inputs.length && !chosen.sourceId.startsWith("data:relic/")
-        ? { selectedSourceId: chosen.sourceId } : {}) };
+    // Relic rewards and zero-consumption balance-gated arenas remain alternatives for the same outstanding need.
+    return {
+        children,
+        uncertainties: [],
+        ...((chosen.inputs.length > 0 || children.length > 0) && !chosen.sourceId.startsWith("data:relic/")
+            ? { selectedSourceId: chosen.sourceId }
+            : {}),
+    };
 }
 
 function planItem(args: {
@@ -801,7 +1114,7 @@ function planItem(args: {
     budget.work += 1;
 
     const item = input.items[itemId];
-    const inventoryRecorded = state.inventoryRecorded.has(itemId);
+    const inventoryRecorded = isItemBalanceRecorded(state, itemId);
 
     if (usage === "ingredient" && item?.isBlueprint) {
         // A recipe blueprint is never fabricated from its own recipe graph when
@@ -811,6 +1124,9 @@ function planItem(args: {
     const ownedAvailable = state.ownedRemaining.get(itemId) ?? 0;
     const owned = Math.min(quantity, ownedAvailable);
     state.ownedRemaining.set(itemId, Math.max(0, ownedAvailable - owned));
+    if (usage !== "goal" && owned > 0) {
+        state.heldBalance.set(itemId, Math.max(0, (state.heldBalance.get(itemId) ?? 0) - owned));
+    }
 
     const afterOwned = quantity - owned;
     const pendingAvailable = state.pendingRemaining.get(itemId) ?? 0;
@@ -867,7 +1183,7 @@ function planItem(args: {
         };
     }
 
-    const availableSources = selectableAcquisitions(item, input);
+    const availableSources = selectableAcquisitions(item, input, state, ancestry);
     const priorUnknownBlueprintCrafts = item?.isBlueprint ? state.unknownBlueprintCraftRuns.get(itemId) ?? 0 : 0;
     const blueprintGoalHasConsumptionUncertainty = usage === "goal" && priorUnknownBlueprintCrafts > 0;
     const preference = input.planPreferenceByItem?.[itemId] ?? "acquire";
@@ -895,7 +1211,7 @@ function planItem(args: {
                 pending,
                 inventoryRecorded,
                 status: blueprintGoalHasConsumptionUncertainty || acquisition.uncertainties.length ? "acquisition-unknown"
-                    : acquisition.children.find((child) => ["cycle", "work-limit", "internal", "acquisition-unknown", "unavailable", "progression-locked"].includes(child.status))?.status ?? "missing-inputs",
+                    : acquisition.children.find((child) => BLOCKED_CHILD_STATUS[child.status])?.status ?? "missing-inputs",
                 action: "acquire",
                 sources: availableSources,
                 children: acquisition.children,
@@ -957,7 +1273,7 @@ function planItem(args: {
             state,
             node: makeNode({ input, itemId, requested: quantity, owned, planned, pending, inventoryRecorded,
                 status: acquisition.uncertainties.length ? "acquisition-unknown" : acquisition.children.find((child) =>
-                    ["cycle", "work-limit", "internal", "acquisition-unknown", "unavailable", "progression-locked"].includes(child.status))?.status ?? "missing-inputs",
+                    BLOCKED_CHILD_STATUS[child.status])?.status ?? "missing-inputs",
                 action: "acquire", sources: availableSources, children: acquisition.children, uncertainties: acquisition.uncertainties }),
         };
     }

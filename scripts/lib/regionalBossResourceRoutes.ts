@@ -1,8 +1,16 @@
 import { createHash } from "node:crypto";
-import { AcquisitionRouteSchema, type AcquisitionRoute } from "../../src/domain/items/normalizedFarmingData";
+import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
 import pools from "../data/region-resource-pools.v1.json";
 import { PR } from "../../src/domain/ids/prereqIds";
 import type { OfficialRow } from "./officialDropTables";
+import {
+    JUDGEMENT_POINTS_ITEM_ID,
+    JUDGEMENT_POINTS_LOTUS_PATH,
+    MERROW_ENTRY_BALANCE,
+    MERROW_NET_CONSUMED_POINTS,
+    MERROW_STAGE_LABEL,
+    loadVerifiedRathuumCorpusEvidence,
+} from "./judgementPointsAcquisition";
 import { regionalResourceMissionGates } from "./starChartRegionGates";
 import { sourcePrerequisiteGate } from "./inheritFarmingSourcePrerequisites";
 import { researchFingerprint } from "./researchFingerprint";
@@ -60,12 +68,83 @@ export function buildRegionalBossResourceRoutes(rows: OfficialRow[], catalog: Re
             const pool = (pools.pools as Record<string, Array<string | [string, number, number, number]>>)[boss.planet];
             const gates = regionalResourceMissionGates(boss.node);
             if (!pool || !gates) throw new Error("Missing boss region or access: " + row.sourceId);
-            const official = { source: "official" as const, dataset: "Digital Extremes published drop tables",
-                field: "Boss resource table and outer drop chance", sourceUrl: "https://www.warframe.com/droptables", confidence: "verified" as const };
-            const location = { source: "warframe-wiki" as const, dataset: "Warframe Wiki: " + boss.name,
-                field: "Assassination location and resource table", sourceUrl: "https://wiki.warframe.com/w/" + boss.page, confidence: "verified" as const };
-            const regional = { source: "warframe-wiki" as const, dataset: "Warframe Wiki: Region Resource",
-                field: "Calculated regional selection and quantity", sourceUrl: pools.sourceUrl, confidence: "inferred" as const };
+            const rathuumCorpus = boss.judgementPoints ? loadVerifiedRathuumCorpusEvidence() : null;
+            const officialBase: SourceEvidence = {
+                source: "official",
+                dataset: "Digital Extremes published drop tables",
+                field: "Boss resource table and outer drop chance",
+                sourceUrl: "https://www.warframe.com/droptables",
+                ...(rathuumCorpus
+                    ? {
+                          recordKey: rathuumCorpus.deDropTableSha256,
+                          sourceRevision: rathuumCorpus.deDropTableRevision,
+                          retrievedAt: rathuumCorpus.deDropTableRetrievedAt,
+                          authorityLabel: "DE drop table",
+                      }
+                    : {}),
+                confidence: "verified",
+            };
+            const location: SourceEvidence = {
+                source: "warframe-wiki",
+                dataset: "Warframe Wiki: " + boss.name,
+                field: "Assassination location and resource table",
+                sourceUrl: rathuumCorpus ? rathuumCorpus.warframeWikiKela.url : "https://wiki.warframe.com/w/" + boss.page,
+                ...(rathuumCorpus
+                    ? {
+                          sourceRevision: `${rathuumCorpus.warframeWikiKela.revision} (Rathuum ${rathuumCorpus.warframeWikiRathuum.revision})`,
+                          retrievedAt: rathuumCorpus.warframeWikiKela.retrievedAt,
+                          locator: "Kela De Thaym#Judgement_Points & Rathuum#Locations",
+                          authorityLabel: "Warframe Wiki",
+                      }
+                    : {}),
+                confidence: "verified",
+            };
+            const regional: SourceEvidence = {
+                source: "warframe-wiki",
+                dataset: "Warframe Wiki: Region Resource",
+                field: "Calculated regional selection and quantity",
+                sourceUrl: pools.sourceUrl,
+                confidence: "inferred",
+            };
+            const merrowExtraEvidence: SourceEvidence[] = rathuumCorpus
+                ? [
+                      {
+                          source: "fandom-wiki",
+                          dataset: "Warframe Fandom Wiki: Kela De Thaym / Rathuum",
+                          recordPath: JUDGEMENT_POINTS_LOTUS_PATH,
+                          field: "Merrow Assassination requires 25 Judgement Points held to enter and consumes 12 net points on completion (13 refunded)",
+                          sourceUrl: rathuumCorpus.fandomWikiKela.url,
+                          sourceRevision: `${rathuumCorpus.fandomWikiKela.revision} (Rathuum ${rathuumCorpus.fandomWikiRathuum.revision})`,
+                          retrievedAt: rathuumCorpus.fandomWikiKela.retrievedAt,
+                          locator: "Kela De Thaym#Judgement_Points & Rathuum#Locations",
+                          authorityLabel: "Fandom archive",
+                          confidence: "verified",
+                      },
+                      {
+                          source: "official",
+                          dataset: "Warframe: Octavia's Anthem: Update 20",
+                          recordPath: JUDGEMENT_POINTS_LOTUS_PATH,
+                          field: "Merrow Kela De Thaym Assassination reduced to 25 Judgement Points required to enter",
+                          sourceUrl: rathuumCorpus.update20Url,
+                          sourceRevision: rathuumCorpus.update20Revision,
+                          retrievedAt: rathuumCorpus.update20RetrievedAt,
+                          locator: "Warframe: Octavia's Anthem: Update 20 (pc/20-0-0) :: Merrow 25 Judgement Point entry requirement",
+                          authorityLabel: "Update notes",
+                          confidence: "verified",
+                      },
+                      {
+                          source: "public-export",
+                          dataset: "Warframe Public Export: ExportRegions.json",
+                          recordPath: JUDGEMENT_POINTS_LOTUS_PATH,
+                          field: "SolNode193 (Merrow, Sedna) miscItemFee: 25 KelaArenaToken",
+                          sourceRevision: rathuumCorpus.publicExportRevision,
+                          retrievedAt: rathuumCorpus.publicExportRetrievedAt,
+                          locator: "ExportRegions.json#SolNode193.miscItemFee",
+                          authorityLabel: "DE Public Export",
+                          confidence: "verified",
+                      },
+                  ]
+                : [];
             const resources = pool.slice(1);
             if (!resources.some(entry => Array.isArray(entry) && entry[0] === "Cell"))
                 resources.push(["Cell", 1, 1, 0]);
@@ -77,24 +156,35 @@ export function buildRegionalBossResourceRoutes(rows: OfficialRow[], catalog: Re
                 const rewardItemId = "items:/Lotus/Types/" + path;
                 if (!catalog[rewardItemId]) throw new Error("Missing catalog resource: " + rewardItemId);
                 const directChance = key === "Cell" ? direct.chance : 0;
+                const official: SourceEvidence = rathuumCorpus
+                    ? {
+                          ...officialBase,
+                          locator:
+                              key === "Cell"
+                                  ? "Resource Drops by Source :: Kela De Thaym :: row[0..1]"
+                                  : "Resource Drops by Source :: Kela De Thaym :: row[0]",
+                      }
+                    : officialBase;
                 const hash = createHash("sha256").update(row.sourceId + "|" + boss.node + "|" + rewardItemId).digest("hex").slice(0, 24);
                 routes.push(AcquisitionRouteSchema.parse({
                     id: "route:regional-boss-resource/" + hash, rewardItemId, sourceId: row.sourceId, sourceKind: "enemy",
                     rewardAlias: { value: names[key] ?? key, scope: "exact-source", sourceDataset: key === "Cell" ? official.dataset : regional.dataset,
                         rationale: key === "Cell" ? "The direct and regional cell slots share the boss resource roll." : "The boss rolls the resource pool of its documented assassination region.", evidence: key === "Cell" ? official : regional },
                     context: { enemyId: row.sourceId, nodeId: boss.node, locationLabel: String(pool[0]),
-                        stageLabel: boss.judgementPoints ? "25 Judgement Points to enter; 13 refunded on completion" : boss.steelPath ? "Activate the Orokin console" : "Regional resource drop", ...(boss.steelPath ? { difficulty: "Steel Path" } : {}) },
+                        stageLabel: boss.judgementPoints ? MERROW_STAGE_LABEL : boss.steelPath ? "Activate the Orokin console" : "Regional resource drop", ...(boss.steelPath ? { difficulty: "Steel Path" } : {}) },
                     quantityMin: min, quantityMax: max,
                     chance: { kind: "conditional", value: directChance + row.chance * percent / 100, semantics: "table-slot",
                         condition: key === "Cell" ? "Direct Orokin Cell slot plus any regional Orokin Cell slot" : "Boss resource table selection followed by the regional resource selection",
                         trigger: { kind: "known", value: row.trigger, semantics: "independent-roll" } },
-                    inputDisposition: "none", inputs: [],
-                    costsDisposition: boss.judgementPoints ? "known" : "none",
-                    costs: boss.judgementPoints ? [{ currencyId: "currency:judgement-points", amount: 12 }] : [],
-                    prerequisitesDisposition: "partially-known", prerequisites: [...gates.map(sourcePrerequisiteGate),
-                        ...(boss.judgementPoints ? [{ kind: "other" as const, id: "currency:judgement-points", minimum: 25 }] : []),
+                    inputDisposition: boss.judgementPoints ? "known" : "none",
+                    inputs: boss.judgementPoints ? [{ itemId: JUDGEMENT_POINTS_ITEM_ID, count: MERROW_NET_CONSUMED_POINTS }] : [],
+                    costsDisposition: "none",
+                    costs: [],
+                    prerequisitesDisposition: boss.judgementPoints ? "known" : "partially-known",
+                    prerequisites: [...gates.map(sourcePrerequisiteGate),
+                        ...(boss.judgementPoints ? [{ kind: "item-balance" as const, id: JUDGEMENT_POINTS_ITEM_ID, minimum: MERROW_ENTRY_BALANCE }] : []),
                         ...(boss.steelPath ? [{ kind: "steel-path" as const, id: PR.ACTIVITY_STEEL_PATH }] : [])],
-                    availability: "available", evidence: [official, location, regional, ...(key === "Cell" ? [{
+                    availability: "available", evidence: [official, location, regional, ...merrowExtraEvidence, ...(key === "Cell" ? [{
                         source: "warframe-wiki" as const, dataset: "Warframe Wiki: Orokin Cell",
                         field: "Orokin Cell pickup quantity", sourceUrl: "https://wiki.warframe.com/w/Orokin_Cell", confidence: "verified" as const,
                     }] : [])],

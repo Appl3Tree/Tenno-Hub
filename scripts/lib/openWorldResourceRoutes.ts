@@ -157,15 +157,23 @@ export function buildCetusFishProcessingRoutes(catalog: Readonly<Record<string, 
 export function buildFortunaFishProcessingRoutes(catalog: Readonly<Record<string, unknown>>): AcquisitionRoute[] {
     const prefix = "items:/Lotus/Types/Items/Fish/Solaris/";
     const species = [
-        { name: "Scrubber", fish: "SolarisBothCommonFishA", part: "FishParts/CorpusFishExaBrainItem", scrap: [1, 2, 3], source: "data:fishing/fortuna/caves", warm: false },
-        { name: "Mirewinder", fish: "CorpusBothUncommonFishA", part: "FishParts/CorpusFishParralelBiodeItem", scrap: [4, 5, 6], source: "data:fishing/fortuna/caves", warm: false },
-        { name: "Echowinder", fish: "CorpusWarmCommonFishA", part: "FishParts/CorpusFishAnoscopicSensorItem", scrap: [2, 3, 4], source: "data:fishing/fortuna/warm-lakes", warm: true },
-        { name: "Eye-Eye", fish: "CorpusCoolUncommonFishA", part: "FishParts/CorpusFishRotobladeItem", scrap: [3, 4, 5], source: "data:fishing/fortuna/warm-ponds", warm: true },
-        { name: "Kriller", fish: "CorpusWarmUncommonFishA", part: "FishParts/CorpusFishThermalLaserItem", scrap: [1, 2, 3], source: "data:fishing/fortuna/warm-lakes", warm: true },
+        { name: "Scrubber", fish: "SolarisBothCommonFishA", part: "FishParts/CorpusFishExaBrainItem", scrap: [1, 2, 3], source: "data:fishing/fortuna/caves", weather: null as "Warm weather" | "Cold weather" | null },
+        { name: "Mirewinder", fish: "CorpusBothUncommonFishA", part: "FishParts/CorpusFishParralelBiodeItem", scrap: [4, 5, 6], source: "data:fishing/fortuna/caves", weather: null as "Warm weather" | "Cold weather" | null },
+        { name: "Echowinder", fish: "CorpusWarmCommonFishA", part: "FishParts/CorpusFishAnoscopicSensorItem", scrap: [2, 3, 4], source: "data:fishing/fortuna/warm-lakes", weather: "Warm weather" as "Warm weather" | "Cold weather" | null },
+        { name: "Eye-Eye", fish: "CorpusCoolUncommonFishA", part: "FishParts/CorpusFishRotobladeItem", scrap: [3, 4, 5], source: "data:fishing/fortuna/warm-ponds", weather: "Warm weather" as "Warm weather" | "Cold weather" | null },
+        { name: "Kriller", fish: "CorpusWarmUncommonFishA", part: "FishParts/CorpusFishThermalLaserItem", scrap: [1, 2, 3], source: "data:fishing/fortuna/warm-lakes", weather: "Warm weather" as "Warm weather" | "Cold weather" | null },
+        { name: "Charamote", fish: "OrokinBothRareFishA", part: "FishParts/OrokinFishSaganModuleItem", scrap: [4, 5, 6], source: "data:fishing/fortuna/caves", weather: null as "Warm weather" | "Cold weather" | null },
+        { name: "Synathid", fish: "OrokinBothLegendaryFishA", part: "FishParts/OrokinFishEcosynthAnalyzerItem", scrap: [6, 7, 8], source: "data:fishing/fortuna/caves", weather: null as "Warm weather" | "Cold weather" | null },
+        { name: "Tromyzon", fish: "OrokinCoolRareFishA", part: "FishParts/OrokinFishEntroplasmaItem", scrap: [4, 5, 6], source: "data:fishing/fortuna/cold-ponds", weather: "Cold weather" as "Warm weather" | "Cold weather" | null },
+        { name: "Longwinder", fish: "SolarisWarmRareFishA", part: "FishParts/SolarisFishLatheCoogulantItem", scrap: [4, 5, 6], source: "data:fishing/fortuna/warm-lakes", weather: "Warm weather" as "Warm weather" | "Cold weather" | null },
     ];
     const routes: AcquisitionRoute[] = [];
     const evidence = { source: "warframe-wiki" as const, dataset: "Warframe Wiki: Fishing", recordKey: "Orb Vallis fish products",
-        field: "Cave locations and processing yields", sourceUrl: "https://wiki.warframe.com/w/Fishing", confidence: "verified" as const };
+        field: "Orb Vallis locations and The Business dismantling yields", sourceUrl: "https://wiki.warframe.com/w/Fishing?oldid=2822651",
+        sourceRevision: "revid:2822651", retrievedAt: "2026-12-22T23:43:04.759Z", locator: "Fishing#Orb_Vallis_Fish", authorityLabel: "Warframe Wiki", confidence: "verified" as const };
+    const fandomEvidence = { source: "fandom-wiki" as const, dataset: "Warframe Fandom Wiki: Fishing", recordKey: "Orb Vallis fish products",
+        field: "Orb Vallis locations and The Business dismantling yields", sourceUrl: "https://warframe.fandom.com/wiki/Fishing?oldid=2660887",
+        sourceRevision: "revid:2660887", retrievedAt: "2026-12-22T23:44:56.643Z", locator: "Fishing#Orb_Vallis_Fish", authorityLabel: "Fandom archive", confidence: "verified" as const };
     const alias = (value: string) => ({ value, scope: "exact-source" as const, sourceDataset: evidence.dataset,
         rationale: "Exact fish and product identities match the documented processing table.", evidence });
     const routeId = (value: string) => `route:fortuna-fish/${createHash("sha256").update(value).digest("hex").slice(0, 24)}`;
@@ -173,11 +181,11 @@ export function buildFortunaFishProcessingRoutes(catalog: Readonly<Record<string
         const fishId = prefix + entry.fish + suffix;
         if (!catalog[fishId]) continue;
         routes.push(AcquisitionRouteSchema.parse({ id: routeId(fishId), rewardItemId: fishId, rewardAlias: alias(entry.name),
-            sourceId: entry.source, sourceKind: "other", context: { locationLabel: entry.warm ? "Orb Vallis" : "Orb Vallis cave pools", variant: suffix,
-                ...(entry.warm ? { availabilityWindow: "Warm weather" } : {}) },
+            sourceId: entry.source, sourceKind: "other", context: { locationLabel: entry.weather ? "Orb Vallis" : "Orb Vallis cave pools", variant: suffix,
+                ...(entry.weather ? { availabilityWindow: entry.weather } : {}) },
             quantityMin: 1, quantityMax: 1, chance: { kind: "unknown", reason: "Fish spawning and catch probability are not specified." },
             inputDisposition: "none", inputs: [], costsDisposition: "none", costs: [], prerequisitesDisposition: "known",
-            prerequisites: [], availability: "available", evidence: [evidence] }));
+            prerequisites: [], availability: "available", evidence: [evidence, fandomEvidence] }));
         for (const [product, quantity, label] of [["FishParts/GenericFishScrapItem", entry.scrap[index]!, "Scrap"], [entry.part, 1, `${entry.name} part`]] as const) {
             const itemId = prefix + product;
             if (!catalog[itemId]) continue;
@@ -185,7 +193,7 @@ export function buildFortunaFishProcessingRoutes(catalog: Readonly<Record<string
                 sourceId: "data:fishing/fortuna/processing", sourceKind: "other", context: { variant: suffix, stageLabel: `Process ${entry.name} with The Business` },
                 quantityMin: quantity, quantityMax: quantity, chance: { kind: "known", value: 1, semantics: "guaranteed" },
                 inputDisposition: "known", inputs: [{ itemId: fishId, count: 1 }], costsDisposition: "none", costs: [],
-                prerequisitesDisposition: "known", prerequisites: [], availability: "available", evidence: [evidence] }));
+                prerequisitesDisposition: "known", prerequisites: [], availability: "available", evidence: [evidence, fandomEvidence] }));
         }
     }
     return routes;

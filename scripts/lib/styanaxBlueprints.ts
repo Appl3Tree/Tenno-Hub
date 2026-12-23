@@ -8,11 +8,21 @@ export const styanaxBlueprints = [
     { stem: "StyanaxSystems", rank: PR.SYNDICATE_KAHL_RANK2, label: "Encampment", stock: 60 }
 ] as const;
 const official: SourceEvidence = { source: "official", dataset: "Warframe: Veilbreaker Garrison offerings",
-    field: "Styanax blueprint rank unlocks and weekly Garrison progression", sourceUrl: "https://www.warframe.com/en/patch-notes/pc/32-0-3", confidence: "verified" };
+    field: "Styanax blueprint rank unlocks and weekly Garrison progression", sourceUrl: "https://www.warframe.com/en/patch-notes/pc/32-0-3",
+    authorityLabel: "Update notes", confidence: "verified" };
 const wiki: SourceEvidence = { source: "warframe-wiki", dataset: "Warframe Wiki: Styanax acquisition",
-    field: "Chipper Stock prices and rank requirements", sourceUrl: "https://wiki.warframe.com/w/Styanax", confidence: "verified" };
-const crosscheck: SourceEvidence = { source: "maintainer", dataset: "Warplan: Styanax acquisition",
-    field: "Independent crosscheck of Stock prices", sourceUrl: "https://warplantool.com/warframes/styanax", confidence: "inferred" };
+    field: "Chipper Stock prices and rank requirements", sourceUrl: "https://wiki.warframe.com/w/Styanax/Main?oldid=2825892",
+    sourceRevision: "oldid=2825892",
+    retrievedAt: "2026-12-22T23:44:23.323Z",
+    locator: "Styanax/Main#Acquisition",
+    authorityLabel: "Warframe Wiki", confidence: "verified" };
+const crosscheck: SourceEvidence = { source: "fandom-wiki", dataset: "Warframe Fandom Wiki: Styanax acquisition",
+    field: "Independent Fandom archive corroboration of Chipper Stock prices and rank requirements",
+    sourceUrl: "https://warframe.fandom.com/wiki/Styanax/Main?oldid=2658600",
+    sourceRevision: "oldid=2658600",
+    retrievedAt: "2026-12-22T23:45:14.214Z",
+    locator: "Styanax/Main#Acquisition",
+    authorityLabel: "Fandom archive", confidence: "verified" };
 
 export function reconcileStyanaxBlueprints(routes: readonly AcquisitionRoute[], recipes: Buffer) {
     const exported = JSON.parse(recipes.toString("utf8")) as Record<string, {resultType?: string; excludeFromMarket?: boolean}>;
@@ -32,7 +42,7 @@ export function reconcileStyanaxBlueprints(routes: readonly AcquisitionRoute[], 
             chance: { kind: "known", value: 1, semantics: "guaranteed" }, inputDisposition: "none", inputs: [],
             costsDisposition: "known", costs: [{currencyId: "items:/Lotus/Types/Items/MiscItems/KahlCreds", amount: entry.stock}],
             prerequisitesDisposition: "known", prerequisites: [{kind: "syndicate-rank", id: entry.rank}],
-            availability: "available", evidence: [...route.evidence.filter(e => ![official.dataset, wiki.dataset, crosscheck.dataset].includes(e.dataset)), official, wiki, crosscheck] });
+            availability: "available", evidence: [...route.evidence.filter(e => ![official.dataset, wiki.dataset, crosscheck.dataset, "Warplan: Styanax acquisition"].includes(e.dataset)), official, wiki, crosscheck] });
     }
     return routes.map(r => updated.get(r.id) ?? r);
 }

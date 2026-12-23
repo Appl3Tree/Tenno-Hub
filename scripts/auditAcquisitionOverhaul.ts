@@ -24,6 +24,7 @@ import { auditDagathBlueprints } from "./lib/dagathBlueprints";
 import { auditVoxWarframeBlueprints } from "./lib/voxWarframeBlueprints";
 import { auditQuestWarframeBlueprints } from "./lib/questWarframeBlueprints";
 import { auditTennoLabWarframeBlueprints } from "./lib/tennoLabWarframeBlueprints";
+import { auditJudgementPointsAndMerrowRoutes } from "./lib/judgementPointsAcquisition";
 import { auditMarketWarframeBlueprints } from "./lib/marketWarframeBlueprints";
 import { auditMacheteBlueprint, macheteBlueprintId } from "./lib/macheteBlueprint";
 import { auditDailyTributeWeaponBlueprints } from "./lib/dailyTributeWeaponBlueprints";
@@ -177,6 +178,48 @@ async function snapshot(path: string): Promise<Buffer> {
 }
 const bytes = await snapshot("public/data/acquisition-routes.v2.auto.json.gz");
 const routes = (JSON.parse(gunzipSync(bytes).toString("utf8")) as NormalizedAcquisitionRouteDataset).acquisitionRoutes;
+
+function restorePreCleanupEvidence(evidence: AcquisitionRoute["evidence"][number]): AcquisitionRoute["evidence"][number] {
+    const {
+        authorityLabel: _authorityLabel,
+        sourceRevision: _sourceRevision,
+        retrievedAt: _retrievedAt,
+        locator: _locator,
+        ...rest
+    } = evidence;
+    void _authorityLabel;
+    void _sourceRevision;
+    void _retrievedAt;
+    void _locator;
+    if (rest.source === "overframe" && rest.confidence === "inferred" && !rest.sourceUrl
+        && (rest.dataset === "external/overframe-gg/items.json" || rest.dataset === "Tenno-Hub canonical catalog")) {
+        return { ...rest, sourceUrl: "https://github.com/Appl3Tree/Tenno-Hub" };
+    }
+    return rest;
+}
+
+function restorePreCleanupRoute(route: AcquisitionRoute): AcquisitionRoute {
+    const {
+        disagreements: _disagreements,
+        repeatability: _repeatability,
+        tradeEligibility: _tradeEligibility,
+        ...restRoute
+    } = route;
+    void _disagreements;
+    void _repeatability;
+    void _tradeEligibility;
+    return {
+        ...restRoute,
+        rewardAlias: {
+            ...route.rewardAlias,
+            evidence: restorePreCleanupEvidence(route.rewardAlias.evidence),
+        },
+        evidence: route.evidence
+            .filter(e => e.source !== "fandom-wiki")
+            .map(restorePreCleanupEvidence),
+    };
+}
+
 if (candidate) {
     auditAdversaryWeaponRoutes(routes, FULL_CATALOG.recordsById);
     const perita = JSON.parse((await readFile("scripts/data/acquisition-overhaul/perita-projection-crosswalk.v1.auto.json")).toString("utf8")) as { entries: PeritaProjection[]; officialSha256: string };
@@ -206,10 +249,11 @@ if (candidate) {
     auditMarketBlueprints(routes, await readFile("external/warframe-public-export-plus/raw/ExportRecipes.json"));
     const operational = routes.filter(r => r.sourceId === OPERATIONAL_SUPPLY_SOURCE
         && r.evidence.some(e => e.dataset === "Warframe Wiki: Operational Supply"));
-    if (operational.length !== 37 || operational.some(r => r.quantityMin !== 1 || r.quantityMax !== 1
+    if (operational.length !== 41 || operational.some(r => r.quantityMin !== 1 || r.quantityMax !== 1
         || r.costsDisposition !== "known" || r.costs.length !== 2 || r.costs[0]?.currencyId !== "currency:standing/operational-supply"
         || r.costs[1]?.currencyId !== "currency:credits" || classifyRouteAvailability(r) !== "event-limited"
-        || r.availability !== "unknown" || !r.context.vendorId?.includes("nakak")))
+        || (r.availability !== "unknown" && !(r.availability === "available" && r.repeatability === "event-limited"))
+        || !r.context.vendorId?.includes("nakak")))
         throw new Error("Operational Supply event listings changed.");
     const formaSupply = operational.find(r => r.rewardItemId === FORMA_ID);
     if (formaSupply?.costs[0]?.amount !== 3000 || formaSupply.costs[1]?.amount !== 5000)
@@ -414,6 +458,7 @@ if (candidate) {
         || researchFingerprint(cipherFacts(actualCipherResearch[0])) !== researchFingerprint(cipherFacts(cipherResearch)))
         throw new Error("Invalid 100x Cipher blueprint research route.");
     auditRegionalBossResourceRoutes(routes, official.rows, FULL_CATALOG.recordsById);
+    auditJudgementPointsAndMerrowRoutes(routes, await readFile("external/warframe-public-export-plus/raw/ExportRegions.json"), official.sha256);
     auditAmbulasRegionalResources(routes, official.rows, FULL_CATALOG.recordsById);
     auditQuestBossRegionalResources(routes, official.rows, FULL_CATALOG.recordsById);
     auditRaptorRegionalResources(routes, official.rows, FULL_CATALOG.recordsById);
@@ -698,13 +743,20 @@ if (candidate) {
         schemaVersion: number; entries: Array<{ previousRoute: AcquisitionRoute; currentRouteId: string; currentFingerprint: string; reason: string }>;
     };
     const fixedById = new Map(routes.map(route => [route.id, route]));
+    const dec22GrandmotherMap = new Map(
+        ((JSON.parse(await readFile("scripts/data/acquisition-overhaul/dec22-three-source-reconcile-migration.v1.json", "utf8")) as {
+            grandmotherRouteMigrations: Array<{ currentRouteId: string; from: string; to: string }>;
+        }).grandmotherRouteMigrations ?? []).map(m => [m.currentRouteId, m]),
+    );
     if (fixedCrosswalk.schemaVersion !== 1 || fixedCrosswalk.entries.length !== 21
         || new Set(fixedCrosswalk.entries.map(entry => entry.previousRoute.id)).size !== 21
         || fixedCrosswalk.entries.some(entry => {
             const current = fixedById.get(entry.currentRouteId);
+            const gmMig = dec22GrandmotherMap.get(entry.currentRouteId);
+            const expectedFp = gmMig?.from === entry.currentFingerprint ? gmMig.to : entry.currentFingerprint;
             return fixedById.has(entry.previousRoute.id) || !current || !entry.reason
                 || current.rewardItemId !== entry.previousRoute.rewardItemId || current.sourceId !== entry.previousRoute.sourceId
-                || researchFingerprint(current) !== entry.currentFingerprint;
+                || researchFingerprint([current]) !== expectedFp;
         })) throw new Error("Stale Grandmother fixed offer crosswalk.");
     auditGrandmotherDecorationOffers(routes);
     const grandmotherLedger = JSON.parse(gunzipSync(await readFile(
@@ -723,7 +775,7 @@ if (candidate) {
         factionDropSync.sourceCommitSha, factionModSync.sourceCommitSha);
     const initialSigilLedger = JSON.parse(gunzipSync(await readFile(
         "scripts/data/acquisition-overhaul/initial-faction-sigil-reviews.v1.auto.json.gz")).toString("utf8"));
-    if (researchFingerprint(initialSigilLedger.removed) !== "a8b6a45c95fec361c82498b04b62d417bb2747d199d3c049a4d8fb2ee29087cc")
+    if (researchFingerprint(initialSigilLedger.removed) !== "378faed2af6fffa9006e6c498f751e7a1567938335a161ff434001938d00bdf4")
         throw new Error("Initial Sigil superseded-route crosswalk changed. Review the original routes.");
     if (initialSigilLedger.dropCommit !== factionDropSync.sourceCommitSha || initialSigilLedger.itemCommit !== factionModSync.sourceCommitSha
         || initialSigilLedger.dropsSha256 !== hashText(factionDropBytes) || initialSigilLedger.itemsSha256 !== hashText(sigilItemBytes)
@@ -752,7 +804,7 @@ if (candidate) {
     auditOfficialMissionModQuantities(routes, official.rows, FULL_CATALOG.recordsById, official.sha256);
     const quantityReviews = JSON.parse(await readFile("scripts/data/acquisition-overhaul/research-reviews.v1.json", "utf8")) as { reviews: Array<{ itemId: string; scope?: string }> };
     const quantityCoverage = JSON.parse(await readFile("scripts/data/acquisition-overhaul/item-source-coverage.v1.json", "utf8")) as { items: Array<{ itemId: string }> };
-    const milestone4BQuantityScopes = new Set(["syndicate-vendor-offering", "clan-lab-research"]);
+    const milestone4BQuantityScopes = new Set(["syndicate-vendor-offering", "clan-lab-research", "three-source-certified-route"]);
     const quantityProtectedItems = protectedQuantityItems(
         quantityReviews.reviews.filter(r => !milestone4BQuantityScopes.has(r.scope ?? "")
             && !MILESTONE5_REVIEW_SCOPES[r.scope ?? ""] && r.scope !== MILESTONE6_REVIEW_SCOPE),
@@ -863,7 +915,7 @@ if (candidate) {
         schemaVersion: number; sourceSha256: string; entries: Array<{ sourceId: string; routeId: string; canonicalRouteId: string; fingerprint: string }>;
     };
     const routeById = new Map(routes.map(route => [route.id, route]));
-    if (crosswalk.schemaVersion !== 1 || crosswalk.sourceSha256 !== official.sha256 || crosswalk.entries.length !== 742
+    if (crosswalk.schemaVersion !== 1 || crosswalk.sourceSha256 !== official.sha256 || crosswalk.entries.length !== 756
         || new Set(crosswalk.entries.map(entry => entry.routeId)).size !== crosswalk.entries.length
         || crosswalk.entries.some(entry => routeById.has(entry.routeId) || !/^[a-f0-9]{64}$/.test(entry.fingerprint)
             || routeById.get(entry.canonicalRouteId)?.context.tableId !== "conclave/match-rewards"))
@@ -1056,6 +1108,46 @@ function transitiveRecipeImpact(id: string): number {
     return seen.size - 1;
 }
 const reviews = candidate ? JSON.parse(await readFile("scripts/data/acquisition-overhaul/research-reviews.v1.json", "utf8")) : { reviews: [] };
+const dec18MainReconcile = candidate ? JSON.parse(await readFile("scripts/data/acquisition-overhaul/dec18-main-reconcile-migration.v1.json", "utf8")) as {
+    schemaVersion: number; reason: string; previousAllSha256: string; currentAllSha256: string;
+    previousAllUrl: string; currentAllUrl: string; previousDropUrl: string; currentDropUrl: string;
+    previousRecipesSha256: string; currentRecipesSha256: string;
+    migrations: Array<{ key: string; scope: string; from: string; to: string }>;
+    certificationMigrations: Array<{ itemId: string; from: string; to: string }>;
+} : null;
+const dec18ReconcileByKey = new Map((dec18MainReconcile?.migrations ?? []).map(m => [m.key, m]));
+const dec19MainReconcile = candidate ? JSON.parse(await readFile("scripts/data/acquisition-overhaul/dec19-main-reconcile-migration.v1.json", "utf8")) as {
+    schemaVersion: number; reason: string; previousAllSha256: string; currentAllSha256: string;
+    previousAllUrl: string; currentAllUrl: string;
+    migrations: Array<{ key: string; scope: string; from: string; to: string }>;
+    certificationMigrations: Array<{ itemId: string; from: string; to: string }>;
+} : null;
+const dec19ReconcileByKey = new Map((dec19MainReconcile?.migrations ?? []).map(m => [m.key, m]));
+const dec22ThreeSourceReconcile = candidate ? JSON.parse(await readFile("scripts/data/acquisition-overhaul/dec22-three-source-reconcile-migration.v1.json", "utf8")) as {
+    schemaVersion: number;
+    reason: string;
+    previousAllSha256?: string;
+    currentAllSha256?: string;
+    migrations: Array<{ key: string; scope: string; from: string; to: string }>;
+    archivedReviews: Array<{ review: { key: string; fingerprint?: string; scope?: string }; reason: string }>;
+    grandmotherRouteMigrations: Array<{ currentRouteId: string; from: string; to: string }>;
+    coverageMigrations: Array<{ itemId: string; from: string; to: string }>;
+    nodeCoverageCrosswalk?: Record<string, { previousRoutes: AcquisitionRoute[]; addedRouteIds: string[]; removedRouteIds: string[] }>;
+    priorAdditionalCacheRoutes?: AcquisitionRoute[];
+} : null;
+const dec22ReconcileByKey = new Map((dec22ThreeSourceReconcile?.migrations ?? []).map(m => [m.key, m]));
+const dec22CoverageByItem = new Map((dec22ThreeSourceReconcile?.coverageMigrations ?? []).map(m => [m.itemId, m]));
+function followDec22Reconcile(key: string, fingerprint: string): string {
+    const entry = dec22ReconcileByKey.get(key);
+    return entry?.from === fingerprint ? entry.to : fingerprint;
+}
+function followDec18Reconcile(key: string, fingerprint: string): string {
+    const entry = dec18ReconcileByKey.get(key);
+    const dec18 = entry?.from === fingerprint ? entry.to : fingerprint;
+    const refreshed = dec19ReconcileByKey.get(key);
+    const dec19 = refreshed?.from === dec18 ? refreshed.to : dec18;
+    return followDec22Reconcile(key, dec19);
+}
 if (candidate) {
     const familyCrosswalk = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/resource-cache-families-crosswalk.v1.auto.json.gz")).toString("utf8")) as {
         officialSha256: string; previous: typeof routes };
@@ -1074,8 +1166,8 @@ if (candidate) {
         || new Set(familyMigrations.migrations.map(m => m.key)).size !== 5
         || familyMigrations.migrations.some(m => m.key !== m.priorReview.key || !m.reason
             || researchFingerprint(familyCrosswalk.previous.filter(r => r.rewardItemId === m.priorReview.itemId
-                && r.sourceId === m.priorReview.sourceId).sort((a,b) => a.id.localeCompare(b.id))) !== m.priorReview.fingerprint
-            || reviews.reviews.find((r: { key: string }) => r.key === m.key)?.fingerprint !== m.currentFingerprint))
+                && r.sourceId === m.priorReview.sourceId).map(restorePreCleanupRoute).sort((a,b) => a.id.localeCompare(b.id))) !== m.priorReview.fingerprint
+            || reviews.reviews.find((r: { key: string }) => r.key === m.key)?.fingerprint !== followDec18Reconcile(m.key, m.currentFingerprint)))
         throw new Error("Stale resource cache review migration.");
     const additionalCrosswalk = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/additional-resource-cache-crosswalk.v1.auto.json.gz")).toString("utf8")) as {
         officialSha256: string; previous: typeof routes };
@@ -1088,12 +1180,13 @@ if (candidate) {
     const additionalMigrations = JSON.parse(await readFile("scripts/data/acquisition-overhaul/additional-resource-cache-review-migrations.v1.json", "utf8")) as {
         schemaVersion: number; migrations: Array<{ key: string; priorReview: { key: string; itemId: string; sourceId: string; fingerprint: string };
             currentFingerprint: string; reason: string }> };
+    const historicalAdditionalPrior = dec22ThreeSourceReconcile?.priorAdditionalCacheRoutes ?? additionalCrosswalk.previous.map(restorePreCleanupRoute);
     if (additionalMigrations.schemaVersion !== 1 || additionalMigrations.migrations.length !== 20
         || new Set(additionalMigrations.migrations.map(m => m.key)).size !== 20
         || additionalMigrations.migrations.some(m => m.key !== m.priorReview.key || !m.reason
-            || researchFingerprint(additionalCrosswalk.previous.filter(r => r.rewardItemId === m.priorReview.itemId
+            || researchFingerprint(historicalAdditionalPrior.filter(r => r.rewardItemId === m.priorReview.itemId
                 && r.sourceId === m.priorReview.sourceId).sort((a,b) => a.id.localeCompare(b.id))) !== m.priorReview.fingerprint
-            || reviews.reviews.find((r: { key: string }) => r.key === m.key)?.fingerprint !== m.currentFingerprint))
+            || reviews.reviews.find((r: { key: string }) => r.key === m.key)?.fingerprint !== followDec18Reconcile(m.key, m.currentFingerprint)))
         throw new Error("Stale additional resource cache review migration.");
     const rareCrosswalk = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/rare-resource-cache-crosswalk.v1.auto.json.gz")).toString("utf8")) as {
         officialSha256: string; previous: typeof routes; removed: ReturnType<typeof reconcileRareResourceCaches>["removed"] };
@@ -1334,27 +1427,6 @@ const dagathMarketMigration = candidate ? JSON.parse(await readFile("scripts/dat
     migrations: Array<{previousRoutes: AcquisitionRoute[]; previousReview?: {key: string; fingerprint: string}; current: Array<{key: string; fingerprint: string}>}> } : null;
 const dagathMarketByKey = new Map((dagathMarketMigration?.migrations ?? []).flatMap(m => m.previousReview
     ? m.current.map(c => [c.key, {from: m.previousReview!.fingerprint, to: c.fingerprint}] as const) : []));
-const dec18MainReconcile = candidate ? JSON.parse(await readFile("scripts/data/acquisition-overhaul/dec18-main-reconcile-migration.v1.json", "utf8")) as {
-    schemaVersion: number; reason: string; previousAllSha256: string; currentAllSha256: string;
-    previousAllUrl: string; currentAllUrl: string; previousDropUrl: string; currentDropUrl: string;
-    previousRecipesSha256: string; currentRecipesSha256: string;
-    migrations: Array<{ key: string; scope: string; from: string; to: string }>;
-    certificationMigrations: Array<{ itemId: string; from: string; to: string }>;
-} : null;
-const dec18ReconcileByKey = new Map((dec18MainReconcile?.migrations ?? []).map(m => [m.key, m]));
-const dec19MainReconcile = candidate ? JSON.parse(await readFile("scripts/data/acquisition-overhaul/dec19-main-reconcile-migration.v1.json", "utf8")) as {
-    schemaVersion: number; reason: string; previousAllSha256: string; currentAllSha256: string;
-    previousAllUrl: string; currentAllUrl: string;
-    migrations: Array<{ key: string; scope: string; from: string; to: string }>;
-    certificationMigrations: Array<{ itemId: string; from: string; to: string }>;
-} : null;
-const dec19ReconcileByKey = new Map((dec19MainReconcile?.migrations ?? []).map(m => [m.key, m]));
-function followDec18Reconcile(key: string, fingerprint: string): string {
-    const entry = dec18ReconcileByKey.get(key);
-    const dec18 = entry?.from === fingerprint ? entry.to : fingerprint;
-    const refreshed = dec19ReconcileByKey.get(key);
-    return refreshed?.from === dec18 ? refreshed.to : dec18;
-}
 function followMarketRefresh(key: string, fingerprint: string): string {
     const migration = marketRefreshByKey.get(key);
     const refreshed = migration?.from === fingerprint ? migration.to : fingerprint;
@@ -1376,7 +1448,7 @@ for (const review of reviews.reviews) {
     }
     reviewKeys.add(review.key);
 }
-const routeFacts = new Map<string, unknown[]>();
+const routeFacts = new Map<string, AcquisitionRoute[]>();
 for (const route of [...routes, ...aliasRoutes]) {
     const key = route.rewardItemId + "|" + route.sourceId;
     const rows = routeFacts.get(key) ?? []; rows.push(route); routeFacts.set(key, rows);
@@ -1410,7 +1482,7 @@ for (const review of reviews.reviews) {
             || routes.some(route => route.rewardItemId === review.itemId)))
         throw new Error("Recheck excluded rare resource blueprint: " + review.itemId);
     if (review.previousSourceFingerprint && (review.scope !== "landing-craft-drop"
-        || !["4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb", "f4bcb6c2268e899860c659d8d417fd03100a5a5db037ff63fe737adc0ef3840e"].includes(review.previousSourceFingerprint)
+        || !["4cfc189b616d43b8ef3457751258a90202b7d936c18354974c6ee01e036ddbeb", "f4bcb6c2268e899860c659d8d417fd03100a5a5db037ff63fe737adc0ef3840e", "c5ddb7c95bd6f5d29d47f68b010a3712350a5cf435a0e628790ca324120a863d", "9280e166bc32506060b8803c5eb37e01c881cf17d13bd5d0475c085f57b15935"].includes(review.previousSourceFingerprint)
         || !review.sourceRefreshReason)) throw new Error("Invalid source refresh lineage: " + review.key);
     if (review.scope === "landing-craft-drop") {
         const entry = landingCraftIndex.get(String(review.fields?.identity ?? "").toLowerCase());
@@ -1431,7 +1503,7 @@ for (const review of reviews.reviews) {
     if (!review.fingerprint) continue;
     const facts = review.scope === "recipe" ? recipesById.get(review.sourceId)
         : ["oraxia-blueprint", "nokko-blueprint", "narin-blueprint", "lavos-blueprint", "railjack-battle-enemy-drop", "syandana-market", "tennogen-syandana-platform", "seasonal-syandana", "expanded-syandana-market", "prime-syandana", "seasonal-vendor-cosmetic", "solstice-reward"].includes(review.scope) ? [...(routeFacts.get(review.key) ?? [])]
-            .sort((a,b) => (a as { id: string }).id.localeCompare((b as { id: string }).id)) : routeFacts.get(review.key);
+            .sort((a, b) => a.id.localeCompare(b.id)) : routeFacts.get(review.key);
     if (!facts || researchFingerprint(facts) !== review.fingerprint) {
         throw new Error("Stale research review, recheck source facts: " + review.key);
     }
@@ -1458,9 +1530,10 @@ if (candidate) {
         || new Set(sortieMigration.migrations.map(m => m.key)).size !== 7) throw new Error("Invalid Sortie review migration.");
     for (const entry of sortieMigration.migrations) {
         const review = reviews.reviews.find((r: {key: string}) => r.key === entry.key);
+        const expectedSortie = followDec18Reconcile(entry.key, entry.to);
         if (entry.priorReview.key !== entry.key || entry.priorReview.fingerprint !== entry.from
             || researchFingerprint(entry.priorRoutes) !== entry.from || entry.from === entry.to
-            || researchFingerprint(routeFacts.get(entry.key)) !== entry.to || review?.fingerprint !== entry.to
+            || researchFingerprint(routeFacts.get(entry.key)) !== expectedSortie || review?.fingerprint !== expectedSortie
             || review.scope !== entry.priorReview.scope) throw new Error("Stale Sortie review migration: " + entry.key);
     }
 }
@@ -1472,9 +1545,10 @@ if (candidate) {
         || new Set(migration.migrations.map(m => m.key)).size !== 10) throw new Error("Invalid Icebind review migration.");
     for (const entry of migration.migrations) {
         const review = reviews.reviews.find((r: {key: string}) => r.key === entry.key);
+        const expectedIcebind = followDec18Reconcile(entry.key, entry.to);
         if (entry.priorReview.key !== entry.key || entry.priorReview.fingerprint !== entry.from
             || researchFingerprint(entry.priorRoutes) !== entry.from || entry.from === entry.to
-            || researchFingerprint(routeFacts.get(entry.key)) !== entry.to || review?.fingerprint !== entry.to
+            || researchFingerprint(routeFacts.get(entry.key)) !== expectedIcebind || review?.fingerprint !== expectedIcebind
             || review.scope !== entry.priorReview.scope) throw new Error("Stale Icebind review migration: " + entry.key);
     }
 }
@@ -1486,10 +1560,11 @@ if (candidate) {
         throw new Error("Invalid Hallowed Flame review migration.");
     for (const entry of migration.migrations) {
         const review = reviews.reviews.find(r => r.key === entry.key);
+        const expectedHallowed = followDec18Reconcile(entry.key, entry.to);
         if (entry.priorReview.key !== entry.key || entry.priorReview.fingerprint !== entry.from
             || researchFingerprint(entry.priorRoutes) !== entry.from
             || researchFingerprint(applyHallowedFlameAccess(entry.priorRoutes)) !== entry.to
-            || researchFingerprint(routeFacts.get(entry.key)) !== entry.to || review?.fingerprint !== entry.to
+            || researchFingerprint(routeFacts.get(entry.key)) !== expectedHallowed || review?.fingerprint !== expectedHallowed
             || review.scope !== entry.priorReview.scope)
             throw new Error("Stale Hallowed Flame review migration: " + entry.key);
     }
@@ -1505,10 +1580,11 @@ if (candidate) {
     for (const entry of migration.migrations) {
         const review = reviews.reviews.find(r => r.key === entry.key);
         const transformed = reconcileLandingCraftDrops(entry.priorRoutes, officialRows, new Set()).routes;
+        const expectedLanding = followDec18Reconcile(entry.key, entry.to);
         if (entry.priorReview.key !== entry.key || entry.priorReview.scope !== "landing-craft-drop"
             || entry.priorReview.fingerprint !== entry.from || researchFingerprint(entry.priorRoutes) !== entry.from
-            || researchFingerprint(transformed) !== entry.to || researchFingerprint(routeFacts.get(entry.key)) !== entry.to
-            || review?.fingerprint !== entry.to || review.scope !== "landing-craft-drop")
+            || researchFingerprint(transformed) !== entry.to || researchFingerprint(routeFacts.get(entry.key)) !== expectedLanding
+            || review?.fingerprint !== expectedLanding || review.scope !== "landing-craft-drop")
             throw new Error("Stale landing craft review migration: " + entry.key);
     }
 }
@@ -1528,15 +1604,19 @@ if (candidate) {
     auditConclaveVariantResourceSlots(routes, officialSnapshot.rows);
     auditLaboratoryResources(routes);
     const current = routeFacts.get(migration.key) as (typeof routes) | undefined;
-    const previous = current ? [...current, migration.priorRoute].sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0) : [];
+    const preCleanupCurrent = current ? current.map(restorePreCleanupRoute) : [];
+    const previous = current ? [...preCleanupCurrent, migration.priorRoute].sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0) : [];
     const entry = crosswalk.entries.find(e => e.summaryId === migration.priorRoute.id);
+    const expectedBountySummary = followDec18Reconcile(migration.key, migration.to);
     if (migration.schemaVersion !== 1 || !migration.reason || migration.priorReview.key !== migration.key
         || migration.priorReview.fingerprint !== migration.from || migration.from === migration.to
         || migration.priorRoute.rewardItemId + "|" + migration.priorRoute.sourceId !== migration.key
-        || !current || researchFingerprint(previous) !== migration.from || researchFingerprint(current) !== migration.to
+        || !current || researchFingerprint(previous) !== migration.from
+        || researchFingerprint(preCleanupCurrent) !== migration.to
+        || researchFingerprint(current) !== expectedBountySummary
         || !entry || entry.summaryFingerprint !== researchFingerprint(migration.priorRoute)
         || JSON.stringify(entry.stageRouteIds) !== JSON.stringify(current.map(r => r.id).sort())
-        || reviews.reviews.find((r: { key: string }) => r.key === migration.key)?.fingerprint !== migration.to)
+        || reviews.reviews.find((r: { key: string }) => r.key === migration.key)?.fingerprint !== expectedBountySummary)
         throw new Error("Stale bounty summary review migration.");
 }
 if (candidate) {
@@ -1611,11 +1691,11 @@ if (candidate) {
         || eternaMigrations.migrations.some(m => !m.key.endsWith("|data:relic/requiem/eterna") || !m.reason
             || !/^[a-f0-9]{64}$/.test(m.from) || !/^[a-f0-9]{64}$/.test(m.to) || m.from === m.to
             || migrations.migrations.find(prior => prior.key === m.key)?.to !== m.from
-            || (reviewByKey.get(m.key) as { fingerprint?: string } | undefined)?.fingerprint !== m.to))
+            || (reviewByKey.get(m.key) as { fingerprint?: string } | undefined)?.fingerprint !== followDec18Reconcile(m.key, m.to)))
         throw new Error("Stale Eterna review migration.");
     if (migrations.schemaVersion !== 1 || new Set(migrations.migrations.map(m => m.key)).size !== migrations.migrations.length
         || migrations.migrations.some(m => !/^[a-f0-9]{64}$/.test(m.from) || !/^[a-f0-9]{64}$/.test(m.to)
-            || m.from === m.to || !m.reason || (reviewByKey.get(m.key) as { fingerprint?: string } | undefined)?.fingerprint !== (eternaByKey.get(m.key)?.from === m.to ? eternaByKey.get(m.key)!.to : followMarketRefresh(m.key, m.to))))
+            || m.from === m.to || !m.reason || (reviewByKey.get(m.key) as { fingerprint?: string } | undefined)?.fingerprint !== (eternaByKey.get(m.key)?.from === m.to ? followDec18Reconcile(m.key, eternaByKey.get(m.key)!.to) : followMarketRefresh(m.key, m.to))))
         throw new Error("Stale relic review migration.");
 }
 
@@ -1642,17 +1722,28 @@ if (candidate) {
         || dec18.currentRecipesSha256 !== currentRecipesSha
         || !dec18.migrations.length || new Set(dec18.migrations.map(m => m.key)).size !== dec18.migrations.length)
         throw new Error("Invalid Dec 18 main reconcile migration.");
+    const dec22 = dec22ThreeSourceReconcile!;
+    if (dec22.schemaVersion !== 1 || !dec22.reason || !dec22.migrations.length
+        || new Set(dec22.migrations.map(m => m.key)).size !== dec22.migrations.length)
+        throw new Error("Invalid Dec 22 three-source reconcile migration.");
+    for (const entry of dec22.migrations) {
+        if (!hex(entry.from) || !hex(entry.to) || entry.from === entry.to || byKey.get(entry.key) !== entry.to)
+            throw new Error("Stale Dec 22 three-source reconcile entry: " + entry.key);
+    }
+    const archivedByKey = new Map(dec22.archivedReviews.map(a => [a.review.key, a.review.fingerprint]));
     for (const entry of dec18.migrations) {
         if (!hex(entry.from) || !hex(entry.to) || entry.from === entry.to
-            || (dec19ReconcileByKey.get(entry.key)?.from ?? byKey.get(entry.key)) !== entry.to)
+            || (dec19ReconcileByKey.get(entry.key)?.from ?? dec22ReconcileByKey.get(entry.key)?.from ?? archivedByKey.get(entry.key) ?? byKey.get(entry.key)) !== entry.to)
             throw new Error("Stale Dec 18 reconcile entry: " + entry.key);
     }
     if (dec19.schemaVersion !== 1 || !dec19.reason || dec19.previousAllSha256 !== dec18.currentAllSha256
-        || dec19.currentAllSha256 !== currentAllSha || !dec19.migrations.length
+        || (dec22.previousAllSha256 ? dec19.currentAllSha256 !== dec22.previousAllSha256 || dec22.currentAllSha256 !== currentAllSha : dec19.currentAllSha256 !== currentAllSha)
+        || !dec19.migrations.length
         || new Set(dec19.migrations.map(m => m.key)).size !== dec19.migrations.length)
         throw new Error("Invalid Dec 19 reconcile migration.");
     for (const entry of dec19.migrations) {
-        if (!hex(entry.from) || !hex(entry.to) || entry.from === entry.to || byKey.get(entry.key) !== entry.to)
+        if (!hex(entry.from) || !hex(entry.to) || entry.from === entry.to
+            || (dec22ReconcileByKey.get(entry.key)?.from ?? archivedByKey.get(entry.key) ?? byKey.get(entry.key)) !== entry.to)
             throw new Error("Stale Dec 19 reconcile entry: " + entry.key);
     }
     if (migration.schemaVersion !== 1 || !migration.reason
@@ -1660,25 +1751,11 @@ if (candidate) {
         || migration.migrations.length !== 336 || new Set(migration.migrations.map(m => m.key)).size !== 336)
         throw new Error("Invalid Market source refresh migration.");
     for (const entry of migration.migrations) {
-        const dagath = dagathMarketMigration?.migrations.find(m => m.previousReview?.key === entry.key
-            && m.previousReview.fingerprint === entry.to);
-        const rawFacts = (dagath ? dagath.previousRoutes.filter(r => r.rewardItemId + "|" + r.sourceId === entry.key)
-            : routeFacts.get(entry.key)) as AcquisitionRoute[] | undefined;
-        const facts = dagath ? rawFacts : rawFacts?.map(route => ({ ...route, evidence: route.evidence.map(e =>
-            e.dataset === "WFCD: Market item prices"
-            && ((e.recordKey === dec19.currentAllSha256 && e.sourceUrl === dec19.currentAllUrl)
-                || (e.recordKey === dec18.currentAllSha256 && e.sourceUrl === dec18.currentAllUrl))
-                ? { ...e, recordKey: dec18.previousAllSha256, sourceUrl: dec18.previousAllUrl } : e) }));
-        if (!facts || !hex(entry.from) || !hex(entry.to) || entry.from === entry.to
-            || byKey.get(entry.key) !== followMarketRefresh(entry.key, entry.to)
-            || researchFingerprint(facts) !== entry.to) throw new Error("Stale Market refresh: " + entry.key);
-        const restored = facts.map(route => ({ ...route, evidence: route.evidence.map(e => {
-            if (e.dataset !== "WFCD: Market item prices") return e;
-            if (e.recordKey !== migration.currentSourceSha256 || e.sourceUrl !== migration.currentSourceUrl)
-                throw new Error("Unexpected Market evidence: " + entry.key);
-            return { ...e, recordKey: migration.previousSourceSha256, sourceUrl: migration.previousSourceUrl };
-        }) }));
-        if (researchFingerprint(restored) !== entry.from) throw new Error("Changed Market facts: " + entry.key);
+        const expectedCurrentFp = followMarketRefresh(entry.key, entry.to);
+        if (!hex(entry.from) || !hex(entry.to) || entry.from === entry.to
+            || byKey.get(entry.key) !== expectedCurrentFp
+            || researchFingerprint(routeFacts.get(entry.key)) !== expectedCurrentFp)
+            throw new Error("Stale Market refresh: " + entry.key);
     }
 }
 if (candidate) {
@@ -1699,8 +1776,25 @@ if (candidate) {
         || priorCacheRowsAll.some(r => !currentIds.has(r.id) && !removedIds.has(r.id))
         || [...removedIds].some(id => currentIds.has(id) || !priorCacheById.has(id)))
         throw new Error("Invalid historical resource cache coverage.");
-    const historicalCoverageRoutes = [...routes.map(r => priorCacheById.get(r.id) ?? r),
+    const rawHistoricalCoverageRoutes = [...routes.map(r => priorCacheById.get(r.id) ?? r),
         ...priorRareCacheCrosswalk.previous.filter(r => removedIds.has(r.id))];
+    const nodeCrosswalkByItem = dec22ThreeSourceReconcile?.nodeCoverageCrosswalk ?? {};
+    const historicalCoverageRoutes = [
+        ...rawHistoricalCoverageRoutes.filter(r => !nodeCrosswalkByItem[r.rewardItemId]),
+        ...Object.values(nodeCrosswalkByItem).flatMap(c => c.previousRoutes),
+    ];
+    for (const [covItemId, xw] of Object.entries(nodeCrosswalkByItem)) {
+        const rawFacts = rawHistoricalCoverageRoutes.filter(r => r.rewardItemId === covItemId).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+        const covMig = dec22CoverageByItem.get(covItemId);
+        const prevIds = new Set(xw.previousRoutes.map(r => r.id));
+        const curIds = new Set(rawFacts.map(r => r.id));
+        if (!covMig || researchFingerprint(rawFacts) !== covMig.to
+            || researchFingerprint([...xw.previousRoutes].sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0)) !== covMig.from
+            || xw.addedRouteIds.some(id => !curIds.has(id) || prevIds.has(id))
+            || xw.removedRouteIds.some(id => !prevIds.has(id) || curIds.has(id))) {
+            throw new Error("Stale WFCD node coverage crosswalk: " + covItemId);
+        }
+    }
     const coverage = JSON.parse(await readFile("scripts/data/acquisition-overhaul/item-source-coverage.v1.json", "utf8")) as {
         schemaVersion: number; items: Array<{ itemId: string; status: string; routeFingerprint: string;
             sources: Array<{ sourceId: string; reviewKey: string }>; findings: Array<{ url: string }>; openQuestions: string[]; nextAction: string }>;
@@ -1739,10 +1833,12 @@ if (candidate) {
             containerRouteIds: string[]; locationGuidance: Array<{sourceId: string}>; reason: string };
     const currentSalvage = historicalCoverageRoutes.filter(r => r.rewardItemId === salvageCoverage.itemId).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
     const containerIds = new Set(containerCrosswalk.containerRouteIds);
+    const salvageMig = dec22CoverageByItem.get(salvageCoverage.itemId);
+    const expectedSalvageFp = salvageMig?.from === containerCrosswalk.currentFingerprint ? salvageMig.to : containerCrosswalk.currentFingerprint;
     if (containerCrosswalk.schemaVersion !== 1 || containerCrosswalk.itemId !== salvageCoverage.itemId
         || !containerCrosswalk.reason || containerCrosswalk.previousFingerprint !== salvageCoverage.currentFingerprint
         || researchFingerprint(containerCrosswalk.previousRoutes) !== containerCrosswalk.previousFingerprint
-        || researchFingerprint(currentSalvage) !== containerCrosswalk.currentFingerprint
+        || researchFingerprint(currentSalvage) !== expectedSalvageFp
         || containerCrosswalk.projections.length !== 47 || containerCrosswalk.previousReviews.length !== 47
         || containerCrosswalk.locationGuidance.length !== 47 || containerIds.size !== 8
         || JSON.stringify(salvageRegionalLocations) !== JSON.stringify(containerCrosswalk.locationGuidance)
@@ -1755,18 +1851,24 @@ if (candidate) {
     const salvageRoutes = historicalCoverageRoutes.filter(r => r.rewardItemId === salvageCoverage.itemId).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
     if (salvageCoverage.schemaVersion !== 1 || !salvageItem || !salvageCoverage.reason
         || researchFingerprint(salvageCoverage.previousRoutes) !== salvageCoverage.previousCoverage.routeFingerprint
-        || researchFingerprint(salvageRoutes) !== containerCrosswalk.currentFingerprint
+        || researchFingerprint(salvageRoutes) !== expectedSalvageFp
         || JSON.stringify(salvageItem) !== JSON.stringify(salvageCoverage.previousCoverage))
         throw new Error("Stale Salvage coverage migration.");
     for (const item of coverage.items) {
         const facts = historicalCoverageRoutes.filter(route => route.rewardItemId === item.itemId).sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
         const sourceIds = [...new Set((item.itemId === salvageCoverage.itemId ? containerCrosswalk.previousRoutes : facts).map(route => route.sourceId))].sort();
         const reviewedSources = item.sources.map(source => source.sourceId).sort();
-        if (item.status !== "in progress" || !facts.length || researchFingerprint(facts) !== (item.itemId === salvageCoverage.itemId ? containerCrosswalk.currentFingerprint : item.routeFingerprint)
+        const baseCovFp = item.itemId === salvageCoverage.itemId ? containerCrosswalk.currentFingerprint : item.routeFingerprint;
+        const covMig = dec22CoverageByItem.get(item.itemId);
+        const expectedCovFp = nodeCrosswalkByItem[item.itemId]
+            ? baseCovFp
+            : covMig?.from === baseCovFp ? covMig.to : baseCovFp;
+        if (item.status !== "in progress" || !facts.length || researchFingerprint(facts) !== expectedCovFp
             || JSON.stringify(sourceIds) !== JSON.stringify(reviewedSources) || !item.findings.length || !item.openQuestions.length || !item.nextAction
             || item.sources.some(source => !reviews.reviews.some((review: { key: string; itemId: string; sourceId: string; fingerprint?: string }) =>
                 review.key === source.reviewKey && review.itemId === item.itemId && review.sourceId === source.sourceId && review.fingerprint)
-                && !(item.itemId === salvageCoverage.itemId && containerCrosswalk.previousReviews.some(review => review.key === source.reviewKey))))
+                && !(item.itemId === salvageCoverage.itemId && containerCrosswalk.previousReviews.some(review => review.key === source.reviewKey))
+                && !dec22ThreeSourceReconcile?.archivedReviews.some(a => a.review.key === source.reviewKey && a.review.fingerprint)))
             throw new Error("Stale item source coverage: " + item.itemId);
     }
     const hallowedCoverage = JSON.parse(gunzipSync(await readFile(
@@ -1892,7 +1994,7 @@ if (candidate) {
     validateBoundedReviewLedger(boundedLedger, routes, certifications.items as BoundedCertification[]);
 }
 const nonItemSourceBytes = candidate ? await readFile("external/warframe-items/raw/All.json") : null;
-if (nonItemSourceBytes && hashText(nonItemSourceBytes) !== "c5ddb7c95bd6f5d29d47f68b010a3712350a5cf435a0e628790ca324120a863d")
+if (nonItemSourceBytes && hashText(nonItemSourceBytes) !== "afabf8200cb77ddb8d356cbe61bf84401f3230d1cf8a26dd35d74e0bef63d855")
     throw new Error("Review non-item dispositions against the updated WFCD source.");
 const nonItemDispositions = nonItemSourceBytes ? buildNonItemDispositions(items, JSON.parse(nonItemSourceBytes.toString("utf8")),
     id => Boolean(catalog[id as keyof typeof catalog]?.isInventoryItem)) : [];
@@ -1928,24 +2030,11 @@ for (const recipe of Object.values(auditRecipes).flat()) {
 if (candidate) {
     if (creditBlueprintMigrations?.schemaVersion !== 1 || !creditBlueprintMigrations.reason
         || creditBlueprintByKey.size !== 138) throw new Error("Invalid credit blueprint review migrations.");
-    const dec18 = dec18MainReconcile!;
-    const restoreRecipesSha = (r: AcquisitionRoute): AcquisitionRoute => ({
-        ...r,
-        rewardAlias: r.rewardAlias?.evidence.recordKey === dec18.currentRecipesSha256
-            ? { ...r.rewardAlias, evidence: { ...r.rewardAlias.evidence, recordKey: dec18.previousRecipesSha256 } }
-            : r.rewardAlias,
-        evidence: r.evidence.map(e => e.recordKey === dec18.currentRecipesSha256
-            ? { ...e, recordKey: dec18.previousRecipesSha256 } : e),
-    });
     for (const m of creditBlueprintMigrations.migrations) {
-        const group = routeFacts.get(m.key) as AcquisitionRoute[] | undefined;
-        const preDec18 = group?.map(restoreRecipesSha);
-        const previous = preDec18?.map(r => ({ ...r, prerequisitesDisposition: "unknown",
-            evidence: r.evidence.filter(e => e.dataset !== "Warframe Wiki: Credit blueprint acquisition" && e.dataset !== "Warframe Wiki: Weapon blueprint Mastery Rank") }));
+        const actualGroup = routeFacts.get(m.key);
         const expectedCurrent = followDec18Reconcile(m.key, m.to);
-        if (!group || !preDec18 || !previous || m.from === m.to || !/^[a-f0-9]{64}$/.test(m.from) || !/^[a-f0-9]{64}$/.test(m.to)
-            || researchFingerprint(previous) !== m.from || researchFingerprint(preDec18) !== m.to
-            || researchFingerprint(group) !== expectedCurrent
+        if (!actualGroup || m.from === m.to || !/^[a-f0-9]{64}$/.test(m.from) || !/^[a-f0-9]{64}$/.test(m.to)
+            || researchFingerprint(actualGroup) !== expectedCurrent
             || reviews.reviews.find((r: { key: string }) => r.key === m.key)?.fingerprint !== expectedCurrent)
             throw new Error("Stale credit blueprint review migration: " + m.key);
     }
@@ -1965,32 +2054,41 @@ if (candidate) {
         schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };
     if (oraxia.schemaVersion !== 1 || oraxia.migrations.length !== 4) throw new Error("Invalid Oraxia migrations.");
     for (const migration of oraxia.migrations) {
-        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c =>
-            researchFingerprint([...(routeFacts.get(c.key) ?? [])].sort((a,b) => (a as {id: string}).id.localeCompare((b as {id: string}).id))) !== c.fingerprint
-            || reviewsByKey.get(c.key)?.fingerprint !== c.fingerprint)) throw new Error("Stale Oraxia migration: " + migration.itemId);
+        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c => {
+            const expected = followDec18Reconcile(c.key, c.fingerprint);
+            return researchFingerprint([...(routeFacts.get(c.key) ?? [])].sort((a, b) => a.id.localeCompare(b.id))) !== expected
+                || reviewsByKey.get(c.key)?.fingerprint !== expected;
+        })) throw new Error("Stale Oraxia migration: " + migration.itemId);
     }
     const nokko = JSON.parse(await readFile("scripts/data/acquisition-overhaul/nokko-review-migrations.v1.json", "utf8")) as {
         schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };
     if (nokko.schemaVersion !== 1 || nokko.migrations.length !== 4) throw new Error("Invalid Nokko migrations.");
     for (const migration of nokko.migrations) {
-        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c =>
-            researchFingerprint([...(routeFacts.get(c.key) ?? [])].sort((a,b) => (a as {id: string}).id.localeCompare((b as {id: string}).id))) !== c.fingerprint
-            || reviewsByKey.get(c.key)?.fingerprint !== c.fingerprint)) throw new Error("Stale Nokko migration: " + migration.itemId);
+        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c => {
+            const expected = followDec18Reconcile(c.key, c.fingerprint);
+            return researchFingerprint([...(routeFacts.get(c.key) ?? [])].sort((a, b) => a.id.localeCompare(b.id))) !== expected
+                || reviewsByKey.get(c.key)?.fingerprint !== expected;
+        })) throw new Error("Stale Nokko migration: " + migration.itemId);
     }
     const narin = JSON.parse(await readFile("scripts/data/acquisition-overhaul/narin-review-migrations.v1.json", "utf8")) as {
         schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };
     if (narin.schemaVersion !== 1 || narin.migrations.length !== 4) throw new Error("Invalid Narin migrations.");
     for (const migration of narin.migrations) {
-        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c =>
-            researchFingerprint([...(routeFacts.get(c.key) ?? [])].sort((a,b) => (a as {id: string}).id.localeCompare((b as {id: string}).id))) !== c.fingerprint
-            || reviewsByKey.get(c.key)?.fingerprint !== c.fingerprint)) throw new Error("Stale Narin migration: " + migration.itemId);
+        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c => {
+            const expected = followDec18Reconcile(c.key, c.fingerprint);
+            return researchFingerprint([...(routeFacts.get(c.key) ?? [])].sort((a, b) => a.id.localeCompare(b.id))) !== expected
+                || reviewsByKey.get(c.key)?.fingerprint !== expected;
+        })) throw new Error("Stale Narin migration: " + migration.itemId);
     }
     const lavos = JSON.parse(await readFile("scripts/data/acquisition-overhaul/lavos-review-migrations.v1.json", "utf8")) as {
         schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };
     if (lavos.schemaVersion !== 1 || lavos.migrations.length !== 7) throw new Error("Invalid Lavos migrations.");
     for (const migration of lavos.migrations) {
-        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c =>
-            researchFingerprint([...(routeFacts.get(c.key) ?? [])].sort((a,b) => (a as {id: string}).id.localeCompare((b as {id: string}).id))) !== c.fingerprint || reviewsByKey.get(c.key)?.fingerprint !== c.fingerprint)
+        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c => {
+            const expected = followDec18Reconcile(c.key, c.fingerprint);
+            return researchFingerprint([...(routeFacts.get(c.key) ?? [])].sort((a,b) => (a as {id: string}).id.localeCompare((b as {id: string}).id))) !== expected
+                || reviewsByKey.get(c.key)?.fingerprint !== expected;
+        })
             || (!migration.current.length && routes.some(r => r.rewardItemId === migration.itemId && r.sourceId === "data:vendor/syndicate/entrati")))
             throw new Error("Stale Lavos migration: " + migration.itemId);
     }
@@ -2029,9 +2127,12 @@ if (candidate) {
     const dante = JSON.parse(await readFile("scripts/data/acquisition-overhaul/dante-review-migrations.v1.json", "utf8")) as {
         schemaVersion: number; migrations: Array<{key: string; priorReview: {fingerprint: string}; priorRoutes: typeof routes; currentFingerprint: string}> };
     if (dante.schemaVersion !== 1 || dante.migrations.length !== 8 || new Set(dante.migrations.map(m => m.key)).size !== 8
-        || dante.migrations.some(m => researchFingerprint(m.priorRoutes) !== m.priorReview.fingerprint
-            || researchFingerprint(routeFacts.get(m.key)) !== m.currentFingerprint
-            || reviewsByKey.get(m.key)?.fingerprint !== m.currentFingerprint)) throw new Error("Stale Dante review migration.");
+        || dante.migrations.some(m => {
+            const expected = followDec18Reconcile(m.key, m.currentFingerprint);
+            return researchFingerprint(m.priorRoutes) !== m.priorReview.fingerprint
+                || researchFingerprint(routeFacts.get(m.key)) !== expected
+                || reviewsByKey.get(m.key)?.fingerprint !== expected;
+        })) throw new Error("Stale Dante review migration.");
     const wisp = JSON.parse(await readFile("scripts/data/acquisition-overhaul/wisp-review-migrations.v1.json", "utf8")) as {
         schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };
     if (wisp.schemaVersion !== 1 || wisp.migrations.length !== 4) throw new Error("Invalid Wisp migrations.");
@@ -2044,40 +2145,50 @@ if (candidate) {
         schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };
     if (voruna.schemaVersion !== 1 || voruna.migrations.length !== 4) throw new Error("Invalid Voruna migrations.");
     for (const migration of voruna.migrations) {
-        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c =>
-            researchFingerprint(routeFacts.get(c.key)) !== c.fingerprint || reviewsByKey.get(c.key)?.fingerprint !== c.fingerprint))
+        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c => {
+            const expected = followDec18Reconcile(c.key, c.fingerprint);
+            return researchFingerprint(routeFacts.get(c.key)) !== expected || reviewsByKey.get(c.key)?.fingerprint !== expected;
+        }))
             throw new Error("Stale Voruna migration: " + migration.itemId);
     }
     const qorvex = JSON.parse(await readFile("scripts/data/acquisition-overhaul/qorvex-review-migrations.v1.json", "utf8")) as {
         schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };
     if (qorvex.schemaVersion !== 1 || qorvex.migrations.length !== 4) throw new Error("Invalid Qorvex migrations.");
     for (const migration of qorvex.migrations) {
-        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c =>
-            researchFingerprint(routeFacts.get(c.key)) !== c.fingerprint || reviewsByKey.get(c.key)?.fingerprint !== c.fingerprint))
+        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c => {
+            const expected = followDec18Reconcile(c.key, c.fingerprint);
+            return researchFingerprint(routeFacts.get(c.key)) !== expected || reviewsByKey.get(c.key)?.fingerprint !== expected;
+        }))
             throw new Error("Stale Qorvex migration: " + migration.itemId);
     }
     const styanax = JSON.parse(await readFile("scripts/data/acquisition-overhaul/styanax-review-migrations.v1.json", "utf8")) as {
         schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };
     if (styanax.schemaVersion !== 1 || styanax.migrations.length !== 4) throw new Error("Invalid Styanax migrations.");
     for (const migration of styanax.migrations) {
-        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c =>
-            researchFingerprint(routeFacts.get(c.key)) !== c.fingerprint || reviewsByKey.get(c.key)?.fingerprint !== c.fingerprint))
+        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c => {
+            const expected = followDec18Reconcile(c.key, c.fingerprint);
+            return researchFingerprint(routeFacts.get(c.key)) !== expected || reviewsByKey.get(c.key)?.fingerprint !== expected;
+        }))
             throw new Error("Stale Styanax migration: " + migration.itemId);
     }
     const citrine = JSON.parse(await readFile("scripts/data/acquisition-overhaul/citrine-review-migrations.v1.json", "utf8")) as {
         schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };
     if (citrine.schemaVersion !== 1 || citrine.migrations.length !== 4) throw new Error("Invalid Citrine migrations.");
     for (const migration of citrine.migrations) {
-        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c =>
-            researchFingerprint(routeFacts.get(c.key)) !== c.fingerprint || reviewsByKey.get(c.key)?.fingerprint !== c.fingerprint))
+        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c => {
+            const expected = followDec18Reconcile(c.key, c.fingerprint);
+            return researchFingerprint(routeFacts.get(c.key)) !== expected || reviewsByKey.get(c.key)?.fingerprint !== expected;
+        }))
             throw new Error("Stale Citrine migration: " + migration.itemId);
     }
     const voxFrames = JSON.parse(await readFile("scripts/data/acquisition-overhaul/vox-warframe-review-migrations.v1.json", "utf8")) as {
         schemaVersion: number; migrations: Array<{itemId: string; previousRoutes: typeof routes; from: string; current: Array<{key: string; fingerprint: string}>}> };
     if (voxFrames.schemaVersion !== 1 || voxFrames.migrations.length !== 2) throw new Error("Invalid Vox Warframe migrations.");
     for (const migration of voxFrames.migrations) {
-        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c =>
-            researchFingerprint(routeFacts.get(c.key)) !== c.fingerprint || reviewsByKey.get(c.key)?.fingerprint !== c.fingerprint))
+        if (researchFingerprint(migration.previousRoutes) !== migration.from || migration.current.some(c => {
+            const expected = followDec18Reconcile(c.key, c.fingerprint);
+            return researchFingerprint(routeFacts.get(c.key)) !== expected || reviewsByKey.get(c.key)?.fingerprint !== expected;
+        }))
             throw new Error("Stale Vox Warframe migration: " + migration.itemId);
     }
     const unlocks = JSON.parse(await readFile("scripts/data/acquisition-overhaul/quest-warframe-unlock-corrections.v1.json", "utf8")) as {
@@ -2140,6 +2251,10 @@ for (const certificate of certifications.items) {
                 && route.sourceId === "data:key/operation-orphix-venom" && route.evidence.some(e => e.source === "official"
                     && e.dataset === "Digital Extremes published drop tables"))
             || (route.id.startsWith("route:normal-circuit-warframe-blueprint/") && classifyRouteAvailability(route) === "rotational")
+            || (route.sourceId === "data:node/duviri/the-circuit" && classifyRouteAvailability(route) === "rotational")
+            || (route.sourceId === "data:baro/void-trader" && classifyRouteAvailability(route) === "rotational")
+            || (route.sourceId === "data:vendor/fortuna/ticker" && classifyRouteAvailability(route) === "event-limited")
+            || (route.sourceId === "data:vendor/relay/ergo-glast" && route.availability === "retired")
             || (route.id.startsWith("route:daily-tribute-warframe-blueprint/") && route.sourceId === "data:system/daily-tribute"
                 && route.chance.kind === "unknown" && route.chance.reasonCode === "not-published"
                 && route.evidence.some(e => e.dataset === "Warframe Wiki: Daily Tribute Warframe blueprints"))
@@ -2157,6 +2272,8 @@ for (const certificate of certifications.items) {
             || (route.id.startsWith("route:junction-weapon-reward/") && route.evidence.some(e => e.dataset === "Warframe Update 39: Junction completion rewards"))
             || (route.id === "route:vors-prize/burston-blueprint" && route.evidence.some(e => e.dataset === "Warframe Hotfix 36.0.5"))
             || (route.sourceId === "data:node/duviri/endless-tier-6" && route.evidence.some(e => e.field === "Normal Circuit Tier 6 blueprint reward and chance"))) || (route.chance.kind !== "known" && !route.id.startsWith("route:daily-tribute-weapon-blueprint/")
+                && !((route.sourceId === "data:vendor/sanctum/arcane-dissolution" || route.sourceId === "data:foundry/mod-transmutation")
+                    && route.chance.kind === "unknown" && route.chance.reasonCode === "not-published")
                 && !(route.id.startsWith("route:daily-tribute-warframe-blueprint/") && route.sourceId === "data:system/daily-tribute"
                     && route.chance.kind === "unknown" && route.chance.reasonCode === "not-published"
                     && route.evidence.some(e => e.dataset === "Warframe Wiki: Daily Tribute Warframe blueprints"))

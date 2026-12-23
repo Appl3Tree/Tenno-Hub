@@ -207,8 +207,8 @@ const RETIRED_ITEM_WIKI_PAGES: Record<string, string> = {
     "items:/Lotus/Types/Recipes/RailjackResourceRecipes/TrachonsBlueprint": "Trachons",
     "items:/Lotus/Types/Items/Fish/Eidolon/Boosters/SoftTouchBlueprint": "Pharoma",
     "items:/Lotus/Types/Items/Fish/Eidolon/Boosters/AnglerVisionBlueprint": "Luminous_Dye",
-    "items:/Lotus/Types/Items/MiscItems/UmbraEchoes": "Echoes_of_Umbra",
-    "items:/Lotus/Types/Recipes/Components/UmbraEchoesBlueprint": "Echoes_of_Umbra",
+    "items:/Lotus/Types/Items/MiscItems/UmbraEchoes": "Somatic_Fibers",
+    "items:/Lotus/Types/Recipes/Components/UmbraEchoesBlueprint": "Somatic_Fibers",
     "items:/Lotus/Types/Items/MiscItems/FormaOmega": "Forma",
     "items:/Lotus/Types/Recipes/Components/FormaOmegaBlueprint": "Forma",
     "items:/Lotus/Types/Restoratives/Conservation/Deimos/InfestedNexiferaLureGearItem": "Nexifera",
@@ -232,6 +232,245 @@ const RAILJACK_PROXIMA_REWARD_PAGES: Record<string, string> = {
     neptune: "Neptune_Proxima/Rewards",
     pluto: "Pluto_Proxima/Rewards",
     "veil-proxima": "Veil_Proxima/Rewards",
+};
+
+const DE_CORPUS_DROP_TABLES_REVISION = "2026-12-16";
+const DE_CORPUS_DROP_TABLES_RETRIEVED_AT = "2026-12-22T23:42:32.455Z";
+const DE_CORPUS_DROP_TABLES_SHA256 = "2573a0692ff6aea9d800653e4889bf352c11c974c83e6d64948c65711a5f33cb";
+
+type CorroboratedDropSpec = {
+    deSection: string;
+    deSourceHeader: string;
+    deItemName: string;
+    deDetail: string;
+    wikiEvidence: SourceEvidence;
+    fandomEvidence: SourceEvidence;
+};
+
+const RAILJACK_CONTAINER_WIKI_EVIDENCE: SourceEvidence = {
+    source: "warframe-wiki",
+    dataset: "Warframe Wiki: Storage Container/Drops",
+    sourceUrl: "https://wiki.warframe.com/w/Storage_Container/Drops?oldid=2740954",
+    sourceRevision: "oldid=2740954",
+    retrievedAt: "2026-12-22T23:44:23.076Z",
+    locator: "Storage Container/Drops#Empyrean",
+    authorityLabel: "Warframe Wiki",
+    field: "Empyrean multi-roll Grineer/Corpus storage container resource tables (200%/300%/400% trigger)",
+    confidence: "verified",
+};
+
+const RAILJACK_CONTAINER_FANDOM_EVIDENCE: SourceEvidence = {
+    source: "fandom-wiki",
+    dataset: "Warframe Fandom Wiki: Storage Container",
+    sourceUrl: "https://warframe.fandom.com/wiki/Storage_Container?oldid=2657400",
+    sourceRevision: "oldid=2657400",
+    retrievedAt: "2026-12-22T23:45:11.932Z",
+    locator: "Storage Container#Drop Table > Empyrean",
+    authorityLabel: "Fandom archive",
+    field: "Empyrean multi-roll Grineer/Corpus storage container resource tables (200%/300%/400% trigger)",
+    confidence: "verified",
+};
+
+const THUMPER_SERAM_WIKI_EVIDENCE: SourceEvidence = {
+    source: "warframe-wiki",
+    dataset: "Warframe Wiki: Tusk Thumper & Module:DropTables/data",
+    sourceUrl: "https://wiki.warframe.com/w/Tusk_Thumper?oldid=2815864",
+    sourceRevision: "oldid=2815864",
+    retrievedAt: "2026-12-22T23:43:24.078Z",
+    locator: "Tusk Thumper#Notes & Module:DropTables/data?oldid=2834966",
+    authorityLabel: "Warframe Wiki",
+    field: "Bull and Doma Thumper variants drop Seram Beetle Shell (25% on Sigil/rare resource pool)",
+    confidence: "verified",
+};
+
+const THUMPER_SERAM_FANDOM_EVIDENCE: SourceEvidence = {
+    source: "fandom-wiki",
+    dataset: "Warframe Fandom Wiki: Tusk Thumper & Module:DropTables/data",
+    sourceUrl: "https://warframe.fandom.com/wiki/Tusk_Thumper?oldid=2645967",
+    sourceRevision: "oldid=2645967",
+    retrievedAt: "2026-12-22T23:45:16.160Z",
+    locator: "Tusk Thumper#Notes & Module:DropTables/data?oldid=2662072",
+    authorityLabel: "Fandom archive",
+    field: "Bull and Doma Thumper variants drop Seram Beetle Shell (25% on rare resource pool)",
+    confidence: "verified",
+};
+
+const KUAKA_WIKI_EVIDENCE: SourceEvidence = {
+    source: "warframe-wiki",
+    dataset: "Warframe Wiki: Kuaka",
+    sourceUrl: "https://wiki.warframe.com/w/Kuaka?oldid=2820369",
+    sourceRevision: "oldid=2820369",
+    retrievedAt: "2026-12-22T23:43:03.433Z",
+    locator: "Kuaka#Lead & Notes",
+    authorityLabel: "Warframe Wiki",
+    field: "Plains Kuaka (named 'Kuaka' prior to Update 24.6) drops Kuaka Spinal Claw on death/burrow",
+    confidence: "verified",
+};
+
+const KUAKA_FANDOM_EVIDENCE: SourceEvidence = {
+    source: "fandom-wiki",
+    dataset: "Warframe Fandom Wiki: Kuaka",
+    sourceUrl: "https://warframe.fandom.com/wiki/Kuaka?oldid=2236746",
+    sourceRevision: "oldid=2236746",
+    retrievedAt: "2026-12-22T23:44:55.954Z",
+    locator: "Kuaka#Lead & Notes",
+    authorityLabel: "Fandom archive",
+    field: "Plains Kuaka (named 'Kuaka' prior to Update 24.6) drops Kuaka Spinal Claw on death/burrow",
+    confidence: "verified",
+};
+
+/**
+ * Three-source online corroborated routes missed by the single-roll official snapshot:
+ * - 14 Railjack multi-roll (200%/300%/400% trigger) Grineer/Corpus storage container drops
+ * - 4 Tusk/Narmer Thumper Bull/Doma Seram Beetle Shell drops (DE section: Sigil Drops by Source, 25.00%)
+ * - 1 standalone Kuaka -> Kuaka Spinal Claw fallback (deduped to plains-kuaka when present)
+ */
+const THREE_SOURCE_CORROBORATED_SECONDARY_DROPS: Readonly<Record<string, CorroboratedDropSpec>> = {
+    "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem|data:resourcebyavatar/uncommon-grineer-storage-container": {
+        deSection: "Resource Drops by Source", deSourceHeader: "Uncommon Grineer Storage Container", deItemName: "Carbides",
+        deDetail: "Very Common (75.88%), Resource Drop Chance: 200.00% (multi-roll Empyrean container)",
+        wikiEvidence: RAILJACK_CONTAINER_WIKI_EVIDENCE, fandomEvidence: RAILJACK_CONTAINER_FANDOM_EVIDENCE,
+    },
+    "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem|data:resourcebyavatar/uncommon-grineer-storage-container": {
+        deSection: "Resource Drops by Source", deSourceHeader: "Uncommon Grineer Storage Container", deItemName: "Gallos Rods",
+        deDetail: "Uncommon (22.11%), Resource Drop Chance: 200.00% (multi-roll Empyrean container)",
+        wikiEvidence: RAILJACK_CONTAINER_WIKI_EVIDENCE, fandomEvidence: RAILJACK_CONTAINER_FANDOM_EVIDENCE,
+    },
+    "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem|data:resourcebyavatar/uncommon-grineer-storage-container": {
+        deSection: "Resource Drops by Source", deSourceHeader: "Uncommon Grineer Storage Container", deItemName: "Komms",
+        deDetail: "Rare (2.01%), Resource Drop Chance: 200.00% (multi-roll Empyrean container)",
+        wikiEvidence: RAILJACK_CONTAINER_WIKI_EVIDENCE, fandomEvidence: RAILJACK_CONTAINER_FANDOM_EVIDENCE,
+    },
+    "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem|data:resourcebyavatar/rare-grineer-storage-container": {
+        deSection: "Resource Drops by Source", deSourceHeader: "Rare Grineer Storage Container", deItemName: "Carbides",
+        deDetail: "Very Common (75.88%), Resource Drop Chance: 300.00% (multi-roll Empyrean container)",
+        wikiEvidence: RAILJACK_CONTAINER_WIKI_EVIDENCE, fandomEvidence: RAILJACK_CONTAINER_FANDOM_EVIDENCE,
+    },
+    "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem|data:resourcebyavatar/rare-grineer-storage-container": {
+        deSection: "Resource Drops by Source", deSourceHeader: "Rare Grineer Storage Container", deItemName: "Gallos Rods",
+        deDetail: "Uncommon (22.11%), Resource Drop Chance: 300.00% (multi-roll Empyrean container)",
+        wikiEvidence: RAILJACK_CONTAINER_WIKI_EVIDENCE, fandomEvidence: RAILJACK_CONTAINER_FANDOM_EVIDENCE,
+    },
+    "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem|data:resourcebyavatar/rare-grineer-storage-container": {
+        deSection: "Resource Drops by Source", deSourceHeader: "Rare Grineer Storage Container", deItemName: "Komms",
+        deDetail: "Rare (2.01%), Resource Drop Chance: 300.00% (multi-roll Empyrean container)",
+        wikiEvidence: RAILJACK_CONTAINER_WIKI_EVIDENCE, fandomEvidence: RAILJACK_CONTAINER_FANDOM_EVIDENCE,
+    },
+    "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem|data:resourcebyavatar/reinforced-grineer-storage-container": {
+        deSection: "Resource Drops by Source", deSourceHeader: "Reinforced Grineer Storage Container", deItemName: "Carbides",
+        deDetail: "Very Common (75.88%), Resource Drop Chance: 400.00% (multi-roll Empyrean container)",
+        wikiEvidence: RAILJACK_CONTAINER_WIKI_EVIDENCE, fandomEvidence: RAILJACK_CONTAINER_FANDOM_EVIDENCE,
+    },
+    "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem|data:resourcebyavatar/reinforced-grineer-storage-container": {
+        deSection: "Resource Drops by Source", deSourceHeader: "Reinforced Grineer Storage Container", deItemName: "Gallos Rods",
+        deDetail: "Uncommon (22.11%), Resource Drop Chance: 400.00% (multi-roll Empyrean container)",
+        wikiEvidence: RAILJACK_CONTAINER_WIKI_EVIDENCE, fandomEvidence: RAILJACK_CONTAINER_FANDOM_EVIDENCE,
+    },
+    "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem|data:resourcebyavatar/reinforced-grineer-storage-container": {
+        deSection: "Resource Drops by Source", deSourceHeader: "Reinforced Grineer Storage Container", deItemName: "Komms",
+        deDetail: "Rare (2.01%), Resource Drop Chance: 400.00% (multi-roll Empyrean container)",
+        wikiEvidence: RAILJACK_CONTAINER_WIKI_EVIDENCE, fandomEvidence: RAILJACK_CONTAINER_FANDOM_EVIDENCE,
+    },
+    "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem|data:resourcebyavatar/reinforced-grineer-storage-container": {
+        deSection: "Resource Drops by Source", deSourceHeader: "Reinforced Grineer Storage Container", deItemName: "Cubic Diodes",
+        deDetail: "Very Common (75.88%), Resource Drop Chance: 400.00% (multi-roll Empyrean container)",
+        wikiEvidence: RAILJACK_CONTAINER_WIKI_EVIDENCE, fandomEvidence: RAILJACK_CONTAINER_FANDOM_EVIDENCE,
+    },
+    "items:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem|data:resourcebyavatar/reinforced-grineer-storage-container": {
+        deSection: "Resource Drops by Source", deSourceHeader: "Reinforced Grineer Storage Container", deItemName: "Aucrux Capacitors",
+        deDetail: "Rare (2.01%), Resource Drop Chance: 400.00% (multi-roll Empyrean container)",
+        wikiEvidence: RAILJACK_CONTAINER_WIKI_EVIDENCE, fandomEvidence: RAILJACK_CONTAINER_FANDOM_EVIDENCE,
+    },
+    "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem|data:resourcebyavatar/uncommon-corpus-storage-container": {
+        deSection: "Resource Drops by Source", deSourceHeader: "Uncommon Corpus Storage Container", deItemName: "Cubic Diodes",
+        deDetail: "Very Common (77.44%), Resource Drop Chance: 200.00% (multi-roll Empyrean container)",
+        wikiEvidence: RAILJACK_CONTAINER_WIKI_EVIDENCE, fandomEvidence: RAILJACK_CONTAINER_FANDOM_EVIDENCE,
+    },
+    "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem|data:resourcebyavatar/rare-corpus-storage-container": {
+        deSection: "Resource Drops by Source", deSourceHeader: "Rare Corpus Storage Container", deItemName: "Cubic Diodes",
+        deDetail: "Very Common (75.88%), Resource Drop Chance: 300.00% (multi-roll Empyrean container)",
+        wikiEvidence: RAILJACK_CONTAINER_WIKI_EVIDENCE, fandomEvidence: RAILJACK_CONTAINER_FANDOM_EVIDENCE,
+    },
+    "items:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem|data:resourcebyavatar/rare-corpus-storage-container": {
+        deSection: "Resource Drops by Source", deSourceHeader: "Rare Corpus Storage Container", deItemName: "Aucrux Capacitors",
+        deDetail: "Rare (2.01%), Resource Drop Chance: 300.00% (multi-roll Empyrean container)",
+        wikiEvidence: RAILJACK_CONTAINER_WIKI_EVIDENCE, fandomEvidence: RAILJACK_CONTAINER_FANDOM_EVIDENCE,
+    },
+    "items:/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem|data:resourcebyavatar/uncommon-corpus-storage-container": {
+        deSection: "Resource Drops by Source", deSourceHeader: "Uncommon Corpus Storage Container", deItemName: "Isos",
+        deDetail: "Uncommon (22.56%), Resource Drop Chance: 200.00% (multi-roll Empyrean container)",
+        wikiEvidence: RAILJACK_CONTAINER_WIKI_EVIDENCE, fandomEvidence: RAILJACK_CONTAINER_FANDOM_EVIDENCE,
+    },
+    "items:/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem|data:resourcebyavatar/rare-corpus-storage-container": {
+        deSection: "Resource Drops by Source", deSourceHeader: "Rare Corpus Storage Container", deItemName: "Isos",
+        deDetail: "Uncommon (22.11%), Resource Drop Chance: 300.00% (multi-roll Empyrean container)",
+        wikiEvidence: RAILJACK_CONTAINER_WIKI_EVIDENCE, fandomEvidence: RAILJACK_CONTAINER_FANDOM_EVIDENCE,
+    },
+    "items:/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem|data:resourcebyavatar/reinforced-grineer-storage-container": {
+        deSection: "Resource Drops by Source", deSourceHeader: "Reinforced Grineer Storage Container", deItemName: "Isos",
+        deDetail: "Uncommon (22.11%), Resource Drop Chance: 400.00% (multi-roll Empyrean container)",
+        wikiEvidence: RAILJACK_CONTAINER_WIKI_EVIDENCE, fandomEvidence: RAILJACK_CONTAINER_FANDOM_EVIDENCE,
+    },
+    "items:/Lotus/Types/Items/MiscItems/SteelEssence|data:node/duviri/endless-tier-9-hard": {
+        deSection: "Missions", deSourceHeader: "Duviri/Endless: Tier 9 (Hard)", deItemName: "25X Steel Essence",
+        deDetail: "Steel Path Circuit Tier 9 repeatable reward pool (25X Steel Essence)",
+        wikiEvidence: {
+            source: "warframe-wiki",
+            dataset: "Warframe Wiki: The Circuit",
+            sourceUrl: "https://wiki.warframe.com/w/The_Circuit?oldid=2832575",
+            sourceRevision: "oldid=2832575",
+            retrievedAt: "2026-12-22T23:43:07.948Z",
+            locator: "The Circuit#The_Steel_Path_Circuit",
+            authorityLabel: "Warframe Wiki",
+            field: "Steel Path Circuit Tier 9 25x Steel Essence reward",
+            confidence: "verified",
+        },
+        fandomEvidence: {
+            source: "fandom-wiki",
+            dataset: "Warframe Fandom Wiki: The Circuit",
+            sourceUrl: "https://warframe.fandom.com/wiki/The_Circuit?oldid=2661520",
+            sourceRevision: "oldid=2661520",
+            retrievedAt: "2026-12-22T23:44:58.341Z",
+            locator: "The Circuit#The_Steel_Path_Circuit",
+            authorityLabel: "Fandom archive",
+            field: "Steel Path Circuit Tier 9 25x Steel Essence reward",
+            confidence: "verified",
+        },
+    },
+    "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/NightLegendaryFishAPartItem|data:enemydrop/tusk-thumper-bull": {
+        deSection: "Sigil Drops by Source", deSourceHeader: "Tusk Thumper Bull", deItemName: "Seram Beetle Shell",
+        deDetail: "Uncommon (25.00%) in DE Sigil Drops by Source rare-resource pool",
+        wikiEvidence: THUMPER_SERAM_WIKI_EVIDENCE, fandomEvidence: THUMPER_SERAM_FANDOM_EVIDENCE,
+    },
+    "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/NightLegendaryFishAPartItem|data:enemydrop/tusk-thumper-doma": {
+        deSection: "Sigil Drops by Source", deSourceHeader: "Tusk Thumper Doma", deItemName: "Seram Beetle Shell",
+        deDetail: "Uncommon (25.00%) in DE Sigil Drops by Source rare-resource pool",
+        wikiEvidence: THUMPER_SERAM_WIKI_EVIDENCE, fandomEvidence: THUMPER_SERAM_FANDOM_EVIDENCE,
+    },
+    "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/NightLegendaryFishAPartItem|data:enemydrop/narmer-thumper-bull": {
+        deSection: "Sigil Drops by Source", deSourceHeader: "Narmer Thumper Bull", deItemName: "Seram Beetle Shell",
+        deDetail: "Uncommon (25.00%) in DE Sigil Drops by Source rare-resource pool",
+        wikiEvidence: THUMPER_SERAM_WIKI_EVIDENCE, fandomEvidence: THUMPER_SERAM_FANDOM_EVIDENCE,
+    },
+    "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/NightLegendaryFishAPartItem|data:enemydrop/narmer-thumper-doma": {
+        deSection: "Sigil Drops by Source", deSourceHeader: "Narmer Thumper Doma", deItemName: "Seram Beetle Shell",
+        deDetail: "Uncommon (25.00%) in DE Sigil Drops by Source rare-resource pool",
+        wikiEvidence: THUMPER_SERAM_WIKI_EVIDENCE, fandomEvidence: THUMPER_SERAM_FANDOM_EVIDENCE,
+    },
+    "items:/Lotus/Types/Gameplay/Eidolon/Resources/ForestRodentPartItem|data:enemyitem/kuaka": {
+        deSection: "Resource Drops by Source", deSourceHeader: "Plains Kuaka", deItemName: "Kuaka Spinal Claw",
+        deDetail: "Very Common (100.00%), Resource Drop Chance: 100.00% (pre-Update 24.6 name 'Kuaka')",
+        wikiEvidence: KUAKA_WIKI_EVIDENCE, fandomEvidence: KUAKA_FANDOM_EVIDENCE,
+    },
+};
+
+const CONTRADICTED_POE_CIRCUITS_SOURCES: Readonly<Record<string, true>> = {
+    "data:enemyitem/akkalak-turret": true,
+    "data:enemyitem/mordda-turret": true,
+    "data:enemyitem/senta-turret": true,
+    "data:enemyitem/turret": true,
+    "data:enemyitem/tusk-bolkor": true,
+    "data:enemyitem/vruush-turret": true,
 };
 
 export type Wave1ExportData = Record<string, unknown> | ReadonlyMap<string, unknown>;
@@ -679,10 +918,62 @@ export function reconcileWave1SecondaryRoutes(input: {
             continue;
         }
 
+        // Legacy WFCD miscItems.json attributes Circuits (68.02% / 70-100%) to PoE Grineer
+        // turrets and Tusk Bolkors, contradicted by DE drop tables (2026-12-16: no Circuits
+        // rows on Akkalak/Mordda/Senta/Vruush Turret or Tusk Bolkor; Turret drops Region Resource
+        // at 7%), Official Warframe Wiki (Turret?oldid=2698826, Circuits?oldid=2815844,
+        // Module:DropTables/data?oldid=2834966), and Fandom Wiki (Turret?oldid=2657311,
+        // Circuits?oldid=2656749, Module:DropTables/data?oldid=2662072).
+        if (original.rewardItemId === "items:/Lotus/Types/Items/MiscItems/Circuits"
+            && CONTRADICTED_POE_CIRCUITS_SOURCES[original.sourceId] === true) {
+            recordQuarantine(
+                "invalid-source",
+                "Contradicted by DE Official Drop Tables (2026-12-16), Official Warframe Wiki (Turret?oldid=2698826, Circuits?oldid=2815844, Module:DropTables/data?oldid=2834966), and Fandom Wiki (Turret?oldid=2657311, Circuits?oldid=2656749, Module:DropTables/data?oldid=2662072): these Plains of Eidolon turrets/Bolkors have no Circuits drop table (Circuits drop on Venus, Ceres, and Kuva Fortress; generic Turret drops Region Resource at 7%).",
+            );
+            continue;
+        }
+
+        // Pre-Update 24.6 "Kuaka" was renamed to "Plains Kuaka" (verified on Warframe Wiki
+        // Kuaka?oldid=2820369, Fandom Kuaka?oldid=2236746, and DE Resource Drops by Source).
+        // Deduplicate when primary-backed plains-kuaka is present; otherwise promote below.
+        if (original.rewardItemId === "items:/Lotus/Types/Gameplay/Eidolon/Resources/ForestRodentPartItem"
+            && original.sourceId === "data:enemyitem/kuaka"
+            && primaryByPair.has(`${original.rewardItemId}|data:resourcebyavatar/plains-kuaka`)) {
+            recordQuarantine(
+                "duplicate-alias",
+                "Pre-Update 24.6 'Kuaka' is an alias of 'Plains Kuaka' (Warframe Wiki Kuaka?oldid=2820369, Fandom Kuaka?oldid=2236746), already covered by primary DE drop-table route data:resourcebyavatar/plains-kuaka.",
+                "data:resourcebyavatar/plains-kuaka",
+            );
+            continue;
+        }
+
         const official = matchOfficialRow(original, officialIndexes);
         if (official) {
             output.push({ ...original, evidence: [...original.evidence, officialEvidence(official, input.officialSha256)] });
             stats.upgradedOfficial += 1;
+            continue;
+        }
+
+        const corroborated = THREE_SOURCE_CORROBORATED_SECONDARY_DROPS[`${original.rewardItemId}|${original.sourceId}`];
+        if (corroborated) {
+            const deEvidence: SourceEvidence = {
+                source: "official",
+                dataset: "Digital Extremes published drop tables",
+                recordKey: DE_CORPUS_DROP_TABLES_SHA256,
+                sourceRevision: DE_CORPUS_DROP_TABLES_REVISION,
+                retrievedAt: DE_CORPUS_DROP_TABLES_RETRIEVED_AT,
+                locator: `${corroborated.deSection} > ${corroborated.deSourceHeader} > ${corroborated.deItemName}`,
+                authorityLabel: "DE drop table",
+                field: `${corroborated.deSection} | ${corroborated.deSourceHeader} | ${corroborated.deItemName}: ${corroborated.deDetail}`,
+                sourceUrl: OFFICIAL_DROP_TABLE_URL,
+                confidence: "verified",
+            };
+            output.push({
+                ...original,
+                evidence: [...original.evidence, deEvidence, corroborated.wikiEvidence, corroborated.fandomEvidence],
+            });
+            stats.upgradedOfficial += 1;
+            stats.upgradedWiki += 1;
             continue;
         }
 

@@ -40,6 +40,17 @@ jobs:
           path: .cache/catalog-media-packs
           key: catalog-media-pack-${{ hashFiles('scripts/data/catalog-media/pack-lock.v1.json') }}
 
+      - name: Cache verified online acquisition corpus pack
+        uses: actions/cache@v4
+        with:
+          path: .cache/online-acquisition-packs
+          key: online-acquisition-corpus-${{ hashFiles('scripts/data/acquisition-verification-corpus-lock.v1.json') }}
+
+      - name: Restore online acquisition corpus
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run corpus:restore
+
       - name: Record current main snapshot
         shell: bash
         run: |
@@ -77,7 +88,10 @@ jobs:
         run: npm run validate:data-snapshot
 
       - name: Validate acquisition and source references
-        run: npm run validate:sources
+        run: |
+          npm run validate:sources
+          npx tsx scripts/refreshAcquisitionVerificationIncremental.ts --check
+          npm run audit:acquisition-complete
 
       - name: Run focused data pipeline tests
         run: npm run test:data-refresh
@@ -117,6 +131,8 @@ jobs:
             scripts/data/official-drop-rows.current.v1.json.gz \
             scripts/data/wiki-circuit-rewards.v1.json \
             scripts/data/acquisition-overhaul \
+            scripts/data/acquisition-verification \
+            scripts/data/acquisition-verification-corpus-lock.v1.json \
             scripts/data/catalog-media \
             docs/product/evidence/catalog-entry-inventory.baseline.json \
             public/data \

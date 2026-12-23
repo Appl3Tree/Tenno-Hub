@@ -7,6 +7,10 @@ const DIST_DIR = path.resolve(process.cwd(), "dist");
 const FORBIDDEN_PATTERNS = [
     { label: "DevProductDashboard symbol", regex: /DevProductDashboard/g },
     { label: "DevDashboardTrigger symbol", regex: /DevDashboardTrigger/g },
+    { label: "AcquisitionVerificationPanel symbol", regex: /AcquisitionVerificationPanel/g },
+    { label: "acquisitionVerificationModel symbol", regex: /getAcquisitionDashboardBadgeCount/g },
+    { label: "acquisitionVerificationSummary.dev marker", regex: /acquisitionVerificationSummary\.dev/g },
+    { label: "dev-acquisition-verification-panel id", regex: /dev-acquisition-verification-panel/g },
     { label: "dev-product-dashboard-title id", regex: /dev-product-dashboard-title/g },
     { label: "loadProductTracker symbol", regex: /loadProductTracker/g },
     { label: "ProductTrackerSnapshot marker", regex: /EXPECTED_TRACKER_SHARDS/g },
@@ -37,7 +41,14 @@ const violations = [];
 
 for (const file of files) {
     const rel = path.relative(DIST_DIR, file);
-    if (rel.startsWith("dev/") || rel.includes("tracker/shards")) {
+    if (
+        rel.startsWith("dev/") ||
+        rel.includes("tracker/shards") ||
+        rel.includes("AcquisitionVerificationPanel") ||
+        rel.includes("acquisitionVerificationModel") ||
+        rel.includes("acquisitionVerificationSummary.dev") ||
+        rel.includes("acquisition-verification/")
+    ) {
         violations.push(`${rel}: forbidden dev/tracker file emitted into dist/`);
         continue;
     }

@@ -385,5 +385,39 @@
       "FEAT-CATALOG-MEDIA-UI-ROLLOUT"
     ],
     "summary": "Confirms non-commercial fan-tool use of official Digital Extremes Warframe assets with attribution, documents ExportImages.json contentHash/forumName URLs, separates MIT data-repo licenses from DE IP rights, and verifies GitHub Pages 1 GiB published ceiling."
+  },
+  {
+    "id": "RES-DE-OFFICIAL-DROPTABLES-2026-12-16",
+    "topic": "Digital Extremes Official PC Drop Tables (16 December 2026) & Patch Notes (Update 20.0.0, Update 32.3.0)",
+    "sourceUrl": "https://www.warframe.com/droptables",
+    "sourceAuthority": "digital_extremes",
+    "sectionOrRow": "Missions :: Mars/Tyana Pass (Mirror Defense) Rotation C (8.62% / 5.65%), Sedna Rathuum Nodes, Update 20.0.0 & Update 32.3.0",
+    "patchVersion": "45.0.5",
+    "scope": "Primary PC drop-table odds authority (55,282 rows, sha256 2573a069...) and official update rules for Judgement Points and Citrine",
+    "platform": "PC",
+    "effectiveDate": "2026-12-16",
+    "retrievalDate": "2026-12-22",
+    "inputFingerprint": "2573a0692ff6aea9d800653e4889bf352c11c974c83e6d64948c65711a5f33cb",
+    "coveredEntityIds": [
+      "FEAT-ACQUISITION-VERIFICATION"
+    ],
+    "summary": "Establishes current PC published drop odds for Mars/Tyana Pass Rotation C (Citrine Blueprint 8.62%, component blueprints 5.65% each) and confirms Judgement Points arena payouts live in ExportRegions + Update 20.0.0 rather than random drop rows."
+  },
+  {
+    "id": "RES-WW-AND-FANDOM-THREE-SOURCE-CORPUS",
+    "topic": "Warframe Wiki (wiki.warframe.com) & Warframe Fandom Archive (warframe.fandom.com) Live Harvest Corpus",
+    "sourceUrl": "https://warframe.fandom.com/wiki/Rathuum?oldid=2649298",
+    "sourceAuthority": "fandom_wiki",
+    "sectionOrRow": "Rathuum (WW oldid=2697818, FW oldid=2649298), Citrine (WW oldid=2814551, FW oldid=2660101), Crystal Bastion Collection, Module:DropTables/data, Module:Vendors/data",
+    "patchVersion": "45.0.5",
+    "scope": "Independent three-source verification across all 25,479 canonical entries (10,951 Warframe Wiki pages + 139 Lua modules; 8,258 Fandom Wiki pages + 87 Lua modules)",
+    "platform": "PC / Cross-Platform",
+    "effectiveDate": "2026-12-22",
+    "retrievalDate": "2026-12-22",
+    "inputFingerprint": "43f4bd13b0e588b4509a1f7811b1770b4d70e72698e1a258c8a613af85a283f7",
+    "coveredEntityIds": [
+      "FEAT-ACQUISITION-VERIFICATION"
+    ],
+    "summary": "Independently verifies Nakki (0->10), Yam (10->15), Vodyanoi (15->25) non-consumed Judgement Points thresholds, Merrow (25 held / 12 consumed), Citrine Otak costs (1,500 Belric / 1,550 Rania), Crystal Bastion Collection (740p), and 276 cross-provider drop-rate disagreements."
   }
 ]

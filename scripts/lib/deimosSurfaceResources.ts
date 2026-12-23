@@ -11,9 +11,16 @@ export const DEIMOS_SURFACE_RESOURCES = [
 ] as const;
 
 const container = "data:container/deimos/cambion-drift";
-const archive = { source: "maintainer" as const, dataset: "Orokin Archives: Deimos Resources",
-    sourceUrl: "https://www.orokinarchives.com/deimos-resources/", field: "General resources and their surface sources",
-    confidence: "inferred" as const };
+const archive = { source: "warframe-wiki" as const, dataset: "Warframe Wiki: Cambion Drift resources",
+    recordKey: "revision:2825349", sourceRevision: "2825349", authorityLabel: "Warframe Wiki",
+    locator: "Cambion Drift > Resources",
+    sourceUrl: "https://wiki.warframe.com/w/Cambion_Drift?oldid=2825349", field: "General resources and their surface sources",
+    confidence: "verified" as const };
+const fandomArchive = { source: "fandom-wiki" as const, dataset: "Fandom archive: Cambion Drift resources",
+    recordKey: "revision:2641832", sourceRevision: "2641832", authorityLabel: "Fandom archive",
+    locator: "Cambion Drift > Resources",
+    sourceUrl: "https://warframe.fandom.com/wiki/Cambion_Drift?oldid=2641832", field: "General resources and their surface sources",
+    confidence: "verified" as const };
 const access = { source: "official" as const, dataset: "Warframe Update 29: Heart of Deimos",
     sourceUrl: "https://www.warframe.com/en/patch-notes/pc/29-0-0", field: "Cambion Drift access after Heart of Deimos",
     confidence: "verified" as const };
@@ -28,7 +35,7 @@ export function buildDeimosSurfaceResourceRoutes(catalog: Readonly<Record<string
                 sourceUrl: access.sourceUrl, field: "Forbidden Fruit challenge identifies Ganglion from Haptic Fronds",
                 confidence: "verified" as const,
             }] : [];
-            const evidence = [...official, archive, access];
+            const evidence = [...official, archive, fandomArchive, access];
             const key = resource.id + "|" + sourceId;
             return AcquisitionRouteSchema.parse({
                 id: "route:deimos-surface/" + createHash("sha256").update(key).digest("hex").slice(0, 24),

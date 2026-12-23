@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "reviews": [
     {
-      "key": "official-drop-table:017330fafb1925e54b5ec50733bf7f3e760d471e3738d58212547cede61cda22:1",
+      "key": "official-drop-table:3587805cee6c8dad9e16038e27ad541c3b656fafeb0c28d4faad47521a598195:1",
       "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
       "status": "blocked",
       "disposition": "Fish size identity unverified",
@@ -205,7 +205,7 @@
       "nextAction": "Find an authoritative canonical inventory identity for the fragment. The pinned WFCD catalog and Wiki resource record do not supply one."
     },
     {
-      "key": "official-drop-table:a3eddfda07c3dbff6ee6279210c06a29e8c625077d07f763da266a43a21356b9:1",
+      "key": "official-drop-table:50f335c588cc346c6773743a4f9daa584edd634da9e93fcdea3200e2f97b8146:1",
       "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
       "status": "blocked",
       "disposition": "Fish size identity unverified",
@@ -372,23 +372,6 @@
         }
       ],
       "nextAction": "Find an authoritative canonical inventory identity for the fragment. The pinned WFCD catalog and Wiki resource record do not supply one."
-    },
-    {
-      "key": "official-drop-table:269cb9df50bf89be18cecdf5d6e65b0b5500b0aac8510d8cf1275f83b6509b11:1",
-      "snapshotSha256": "310e86fd629fb7341f4ad46e17326dba2486fe3f6113da0b9d7d3b6b416c54a3",
-      "status": "blocked",
-      "disposition": "Exact catalog identity unverified",
-      "evidence": [
-        {
-          "url": "https://www.warframe.com/droptables",
-          "scope": "Published Icebind chest slot: Forma Bundle"
-        },
-        {
-          "url": "https://www.warframe.com/en/patch-notes/pc/44-1-0",
-          "scope": "Icebind chest reward context"
-        }
-      ],
-      "nextAction": "Identify an importable catalog identity for Forma Bundle with the published duration or bundle contents. Do not substitute a generic booster or a single Forma."
     },
     {
       "key": "official-drop-table:2c41ac54a1179f32a61564ef26a61057a48a7c74579ad285c9c17a14a385caac:1",

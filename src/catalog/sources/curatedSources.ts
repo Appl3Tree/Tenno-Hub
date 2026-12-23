@@ -170,6 +170,7 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:nightwave/glassmaker", label: "Legacy Glassmaker / Nihil reward path (no longer generally obtainable)", type: "other" },
     { id: "data:vendor/cetus/nakak/operational-supply", label: "Buy from Nakak (Operational Supply / Plague Star)", type: "vendor", prereqIds: ["hub_cetus"] },
     { id: "data:vendor/cetus/nakak/synthicator-blueprints", label: "Buy Synthicator blueprints from Nakak (Cetus)", type: "vendor", prereqIds: ["hub_cetus"] },
+    { id: "data:vendor/cetus/nakak/dog-days", label: "Buy from Nakak (Dog Days / Cetus)", type: "vendor", prereqIds: ["hub_cetus"] },
 
     // Quests
     { id: "data:quest/the-sacrifice", label: "Earn from completing The Sacrifice quest", type: "other", prereqIds: ["quest_apostasy_prologue"] },
@@ -436,6 +437,12 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:vendor/fortuna/rude-zuud", label: "Buy from Rude Zuud (Fortuna)", type: "vendor", prereqIds: ["hub_fortuna"] },
     { id: "data:vendor/hollvania/the-hex", label: "Buy from The Hex (Höllvania)", type: "vendor", prereqIds: ["hub_hollvania"] },
     { id: "data:vendor/hollvania/flare", label: "Buy from Flare Varleon (Höllvania Central Mall)", type: "vendor", prereqIds: ["quest_the_hex"] },
+    { id: "data:vendor/syndicate/fornax-alliance", label: "Buy from Fornax Alliance vendors (Tau)", type: "vendor", prereqIds: [PR.TAU_QUEST] },
+    { id: "data:vendor/tau/catulast/offerings", label: "Buy from Catulast (World-Seeder Oasis, Perita)", type: "vendor", prereqIds: [PR.TAU_QUEST] },
+    { id: "data:events/belly-of-the-beast", label: "Earn from Operation: Belly of the Beast (Ordis event)", type: "other", prereqIds: ["quest_jade_shadows"] },
+    { id: "data:vendor/sanctum/arcane-dissolution", label: "Buy Arcane Collections with Vosfor from Loid (Sanctum Anatomica)", type: "vendor", prereqIds: ["quest_whispers_in_the_walls"] },
+    { id: "data:foundry/mod-transmutation", label: "Craft via Mod Transmutation at the Orbiter Mod Bench", type: "other" },
+    { id: "data:vendor/hollvania/peely-pak", label: "Buy Peely Paks from Kaya Velasco / Temporal Archimedea (Höllvania)", type: "vendor", prereqIds: ["quest_the_hex"] },
 
     { id: "data:node/deimos/albrechts-laboratories", label: "Node: Deimos - Albrecht’s Laboratories", type: "drop", prereqIds: ["hub_sanctum_anatomica"] },
     { id: "data:node/earth/cetus", label: "Node: Earth - Cetus", type: "drop", prereqIds: ["hub_cetus"] },

@@ -18,6 +18,7 @@ export const FarmingSourceSchema = z.enum([
     "wfcd",
     "public-export",
     "warframe-wiki",
+    "fandom-wiki",
     "overframe",
     "maintainer",
 ]);
@@ -29,6 +30,10 @@ export const SourceEvidenceSchema = z.object({
     recordKey: z.string().min(1).optional(),
     field: z.string().min(1).optional(),
     sourceUrl: z.string().url().optional(),
+    sourceRevision: z.string().min(1).optional(),
+    retrievedAt: z.string().datetime({ offset: true }).optional(),
+    locator: z.string().min(1).optional(),
+    authorityLabel: z.string().min(1).optional(),
     confidence: z.enum(["verified", "inferred", "unknown"]),
 }).strict();
 
@@ -65,7 +70,7 @@ export const BlueprintRequirementSchema = z.object({
 }).strict();
 
 export const CraftingPrerequisiteSchema = z.object({
-    kind: z.enum(["quest", "node", "syndicate-rank", "mastery", "clan-research", "steel-path", "other", "unknown"]),
+    kind: z.enum(["quest", "node", "syndicate-rank", "mastery", "clan-research", "steel-path", "item-balance", "other", "unknown"]),
     id: z.string().min(1),
     minimum: z.number().nonnegative().nullable().optional(),
 }).strict();
@@ -172,6 +177,32 @@ export const ResolvedRewardAliasSchema = z.object({
     evidence: SourceEvidenceSchema,
 }).strict();
 
+export const SourceDisagreementSchema = z.object({
+    field: z.string().min(1),
+    acceptedValue: z.string().min(1),
+    acceptedAuthority: z.string().min(1),
+    competingValue: z.string().min(1),
+    competingSources: z.array(z.string().min(1)).min(1),
+    rationale: z.string().min(1),
+    reviewedDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+}).strict();
+
+export const TradeEligibilitySchema = z.enum([
+    "tradable",
+    "untradable",
+    "part-or-bp-only",
+    "unknown",
+]);
+
+export const RouteRepeatabilitySchema = z.enum([
+    "repeatable",
+    "one-time",
+    "weekly",
+    "daily",
+    "event-limited",
+    "unknown",
+]);
+
 export const AcquisitionRouteSchema = z.object({
     id: z.string().min(1),
     rewardItemId: FarmingCatalogIdSchema,
@@ -191,6 +222,9 @@ export const AcquisitionRouteSchema = z.object({
     prerequisitesDisposition: z.enum(["none", "known", "partially-known", "unknown"]),
     prerequisites: z.array(CraftingPrerequisiteSchema),
     availability: z.enum(["available", "temporarily-unavailable", "retired", "unknown"]),
+    tradeEligibility: TradeEligibilitySchema.optional(),
+    repeatability: RouteRepeatabilitySchema.optional(),
+    disagreements: z.array(SourceDisagreementSchema).optional(),
     evidence: z.array(SourceEvidenceSchema).min(1),
 }).strict().superRefine((route, context) => {
     if (route.refinementCostFromIntact !== undefined) {
@@ -230,7 +264,12 @@ export const NormalizedAcquisitionRoutesSchema = z.object({
 }).strict();
 
 export type FarmingCatalogId = z.infer<typeof FarmingCatalogIdSchema>;
+export type FarmingSource = z.infer<typeof FarmingSourceSchema>;
 export type SourceEvidence = z.infer<typeof SourceEvidenceSchema>;
+export type CraftingPrerequisite = z.infer<typeof CraftingPrerequisiteSchema>;
+export type SourceDisagreement = z.infer<typeof SourceDisagreementSchema>;
+export type TradeEligibility = z.infer<typeof TradeEligibilitySchema>;
+export type RouteRepeatability = z.infer<typeof RouteRepeatabilitySchema>;
 export type CanonicalFarmingItem = z.infer<typeof CanonicalFarmingItemSchema>;
 export type NormalizedRecipe = z.infer<typeof NormalizedRecipeSchema>;
 export type AcquisitionRoute = z.infer<typeof AcquisitionRouteSchema>;

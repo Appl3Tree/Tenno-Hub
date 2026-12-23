@@ -46,6 +46,7 @@ const INTERNAL_ENGINE_STUB_RE = new RegExp(
 
 export function isInternalFarmingRecord(id: string, displayName?: string | null, sources: readonly string[] = []): boolean {
     return INTERNAL_ENGINE_STUB_RE.test(id)
+        || /^(?:items|mods):\/Lotus\/Upgrades\/CosmeticEnhancers\/Utility\/NoCostCastChanceAbility[1-4]Listener$/.test(id)
         || id === "items:/Lotus/Types/Keys/FairyQuest/FairyQuestKeyChain"
         || id === "items:/Lotus/Types/Keys/FairyQuestKeyBlueprint"
         || /^\[HC\]/i.test(displayName?.trim() ?? "")

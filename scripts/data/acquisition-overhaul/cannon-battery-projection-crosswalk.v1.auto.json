@@ -19,7 +19,7 @@
       "removedId": "local-route:b43e79c1cce160c34f3e1532",
       "targetId": "local-route:175859b9046ae1d3ab151b98",
       "itemId": "mods:/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingMeleeCritDamageMod",
-      "fingerprint": "091612115a6178e4e55bc041b8603cdbfba7ad5e30695b4b143023138bc2e113",
+      "fingerprint": "bf1c45dac9ddfdf66546b30d27a643ef80bc959bc1b9604a4e9951c10eb8d5c5",
       "evidence": [
         {
           "source": "alecaframe",
@@ -110,6 +110,7 @@
           "recordPath": "/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingMeleeCritDamageMod",
           "field": "name",
           "sourceUrl": "https://github.com/WFCD/warframe-items",
+          "authorityLabel": "WFCD dataset",
           "confidence": "inferred"
         },
         {
@@ -201,6 +202,7 @@
           "recordPath": "/Lotus/Upgrades/Mods/Archwing/Melee/ArchwingMeleeCritDamageMod",
           "field": "name",
           "sourceUrl": "https://github.com/WFCD/warframe-items",
+          "authorityLabel": "WFCD dataset",
           "confidence": "inferred"
         },
         {
@@ -218,7 +220,7 @@
       "removedId": "local-route:056a40836cb1e6e907a6a1c5",
       "targetId": "local-route:bbf3981c8f4f845b804c2fd1",
       "itemId": "mods:/Lotus/Upgrades/Mods/Archwing/Suit/ArchwingSuitShieldMaxMod",
-      "fingerprint": "bf8124f496cbed2e66e61851fbbf08f1dd8631a8e6d434d5fa527dcf36442b12",
+      "fingerprint": "1101818ab77234a13441ad3aaf188b8e33b59d9fd32c743d595ca0c62e12aeb5",
       "evidence": [
         {
           "source": "alecaframe",
@@ -309,6 +311,7 @@
           "recordPath": "/Lotus/Upgrades/Mods/Archwing/Suit/ArchwingSuitShieldMaxMod",
           "field": "name",
           "sourceUrl": "https://github.com/WFCD/warframe-items",
+          "authorityLabel": "WFCD dataset",
           "confidence": "inferred"
         },
         {
@@ -400,6 +403,7 @@
           "recordPath": "/Lotus/Upgrades/Mods/Archwing/Suit/ArchwingSuitShieldMaxMod",
           "field": "name",
           "sourceUrl": "https://github.com/WFCD/warframe-items",
+          "authorityLabel": "WFCD dataset",
           "confidence": "inferred"
         },
         {
@@ -417,7 +421,7 @@
       "removedId": "local-route:bfb14a21bec843c34e419629",
       "targetId": "local-route:4eb5f6bd4882d335fe0efeda",
       "itemId": "mods:/Lotus/Upgrades/Mods/Archwing/Rifle/ArchwingRifleStatusChanceMod",
-      "fingerprint": "980fb24469ac09661128694f8fe0c4a05dd5e8e4af730eefc73324c0c8d58966",
+      "fingerprint": "6f5bfe807483d3a0aaed9d47534cb928c45649e0ec481381ecaffa4f7f47e4da",
       "evidence": [
         {
           "source": "alecaframe",
@@ -508,6 +512,7 @@
           "recordPath": "/Lotus/Upgrades/Mods/Archwing/Rifle/ArchwingRifleStatusChanceMod",
           "field": "name",
           "sourceUrl": "https://github.com/WFCD/warframe-items",
+          "authorityLabel": "WFCD dataset",
           "confidence": "inferred"
         },
         {
@@ -599,6 +604,7 @@
           "recordPath": "/Lotus/Upgrades/Mods/Archwing/Rifle/ArchwingRifleStatusChanceMod",
           "field": "name",
           "sourceUrl": "https://github.com/WFCD/warframe-items",
+          "authorityLabel": "WFCD dataset",
           "confidence": "inferred"
         },
         {

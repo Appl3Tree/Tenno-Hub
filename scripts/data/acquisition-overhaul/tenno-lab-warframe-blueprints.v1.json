@@ -9,7 +9,7 @@
       "revision": 2760499,
       "result": "/Lotus/Powersuits/Banshee/Banshee",
       "replicationCredits": 35000,
-      "priceEvidence": "https://warplantool.com/warframes/banshee-blueprint"
+      "priceEvidence": "https://warframe.fandom.com/wiki/Banshee?oldid=2659830"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/NezhaBlueprint",
@@ -18,7 +18,7 @@
       "revision": 2795762,
       "result": "/Lotus/Powersuits/Nezha/Nezha",
       "replicationCredits": 35000,
-      "priceEvidence": "https://warplantool.com/warframes/nezha-blueprint"
+      "priceEvidence": "https://warframe.fandom.com/wiki/Nezha?oldid=2661646"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/VOLTBlueprint",
@@ -27,7 +27,7 @@
       "revision": 2760659,
       "result": "/Lotus/Powersuits/Volt/Volt",
       "replicationCredits": 35000,
-      "priceEvidence": "https://warplantool.com/warframes/volt-blueprint"
+      "priceEvidence": "https://warframe.fandom.com/wiki/Volt?oldid=2637182"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/WukongBlueprint",
@@ -36,7 +36,7 @@
       "revision": 2795779,
       "result": "/Lotus/Powersuits/MonkeyKing/MonkeyKing",
       "replicationCredits": 35000,
-      "priceEvidence": "https://warplantool.com/warframes/wukong-blueprint"
+      "priceEvidence": "https://warframe.fandom.com/wiki/Wukong?oldid=2586817"
     },
     {
       "itemId": "items:/Lotus/Types/Recipes/WarframeRecipes/TenguBlueprint",
@@ -45,7 +45,7 @@
       "revision": 2760681,
       "result": "/Lotus/Powersuits/Tengu/Tengu",
       "replicationCredits": 35000,
-      "priceEvidence": "https://warplantool.com/warframes/zephyr-blueprint"
+      "priceEvidence": "https://warframe.fandom.com/wiki/Zephyr?oldid=2586768"
     }
   ]
 }

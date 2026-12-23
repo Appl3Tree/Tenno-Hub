@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "fullCatalogTotal": 24555,
   "fullCatalogDisplayable": 24437,
-  "globalSearchEntries": 21165,
-  "codexCollectibleCount": 19719,
+  "globalSearchEntries": 21161,
+  "codexCollectibleCount": 19715,
   "excludedByReason": {
     "internal_ui_or_mesh_wrapper": 246,
     "internal_engine_base_or_quest_wrapper": 181,
@@ -13,7 +13,7 @@
     "store_wrapper": 16,
     "timed_booster_effect": 5,
     "challenge_record": 226,
-    "internal_farming_record": 101,
+    "internal_farming_record": 109,
     "internal_untranslated": 73,
     "generic_relic_template": 6,
     "internal_dev_resource": 9,
@@ -27,10 +27,10 @@
     "adversary_blueprint_wrapper": 37,
     "internal_focus_or_set_header": 296,
     "internal_training_mod_duplicate": 222,
-    "duplicate_arcane_mod_mirror": 185
+    "duplicate_arcane_mod_mirror": 181
   },
   "countsByPrecision": {
-    "exact": 12695,
+    "exact": 12691,
     "family": 0,
     "interval": 7020,
     "date_only": 0,
@@ -42,7 +42,7 @@
     "companions": 84,
     "vehicles": 17,
     "mods": 1620,
-    "arcanes": 207,
+    "arcanes": 203,
     "blueprints": 1951,
     "components": 1469,
     "relics": 3362,

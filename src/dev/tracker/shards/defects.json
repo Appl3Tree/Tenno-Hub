@@ -1517,5 +1517,70 @@
       "src/domain/catalog/catalogMedia.ts",
       "src/components/media/CatalogThumb.tsx"
     ]
+  },
+  {
+    "id": "DEF-ACQ-JUDGEMENT-POINTS-ARENAS",
+    "title": "Judgement Points Collapsed to 'Special Gameplay' Without Per-Arena Rathuum Routes or Non-Consumed Balance Semantics",
+    "featureId": "FEAT-ACQUISITION-VERIFICATION",
+    "routeSlug": "#search-detail",
+    "milestone": "M2",
+    "owner": "acquisition-pipeline",
+    "severity": "P0",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Judgement Points displays Nakki (0 held -> 10 won), Yam (10 held -> 15 won), and Vodyanoi (15 held -> 25 won) separately with non-consumed item-balance entry thresholds, distinct from Merrow's 25 held / 12 consumed rule.",
+    "actualBehavior": "Live build 5d501c3 rendered 'Special Gameplay' with one generic sentence and no arena routes, while Merrow boss routes recorded a generic 'other' prerequisite and '13 refunded' text.",
+    "reproductionSteps": [
+      "Open #search-detail?kind=item&id=%2FLotus%2FTypes%2FItems%2FMiscItems%2FKelaArenaToken",
+      "Open the How to Get tab and inspect arena breakdown and balance thresholds"
+    ],
+    "environment": "Baseline 5d501c36b8 & deployed build",
+    "playerImpact": "New players with 0 Judgement Points cannot see how to enter Nakki -> Yam -> Vodyanoi without hitting a circular dependency.",
+    "observation": "Reproduced on live build 5d501c3 and confirmed against ExportRegions.json, Update 20.0.0, Warframe Wiki Rathuum?oldid=2697818, and Fandom Rathuum?oldid=2649298.",
+    "suspectedCause": "Official DE PC drop tables list Sedna Rathuum nodes without random Judgement Points rows, so the generator emitted no arena routes.",
+    "verifiedRootCause": "ExportRegions.json missionReward/miscItemFee fields were not projected into per-arena routes, and RoutePrerequisite lacked an item-balance kind.",
+    "fixSummary": "Added kind: 'item-balance' prerequisites, implemented buildJudgementPointsAndMerrowRoutes across Nakki/Yam/Vodyanoi/Merrow with 3-source + ExportRegions + Update 20 citations, and verified 0/9/10/14/15/24/25/unavailable balances.",
+    "retestIds": [
+      "QA-ACQ-WORKED-EXAMPLES-AND-UI"
+    ],
+    "fileAnchors": [
+      "scripts/lib/judgementPointsAcquisition.ts",
+      "scripts/lib/regionalBossResourceRoutes.ts",
+      "src/domain/logic/sharedRequirementEngine.ts"
+    ]
+  },
+  {
+    "id": "DEF-ACQ-CITRINE-CONFLICT-AND-LINKS",
+    "title": "Citrine Blueprint Mislabeled DE Patch Notes & Tenno-Hub GitHub Root as 'Wiki' and Omitted 8.62%/5.65% vs 9.30%/6.10% Conflict & Crystal Bastion Collection",
+    "featureId": "FEAT-ACQUISITION-VERIFICATION",
+    "routeSlug": "#search-detail",
+    "milestone": "M2",
+    "owner": "acquisition-pipeline",
+    "severity": "P0",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Citrine blueprints show DE official 8.62%/5.65% odds with an inspectable conflict disclosure against Warframe Wiki & Fandom 9.30%/6.10%, Otak 1,500 Belric / 1,550 Rania costs, accurate authority labels with locators, Normal/Steel Path Crystal Fragment yields, and finished Citrine's 740p Crystal Bastion Collection.",
+    "actualBehavior": "Live build 5d501c3 rendered 'Wiki' links pointing to DE patch notes and https://github.com/Appl3Tree/Tenno-Hub, lacked conflict disclosures, and omitted the Crystal Bastion Collection bundle and Steel Path rotation fragment routes.",
+    "reproductionSteps": [
+      "Open #search-detail?kind=item&id=%2FLotus%2FTypes%2FRecipes%2FWarframeRecipes%2FGeodeBlueprint",
+      "Inspect the 'Wiki' link destinations and drop-rate notes"
+    ],
+    "environment": "Baseline 5d501c36b8 & deployed build",
+    "playerImpact": "Players clicking evidence links land on the app's repository homepage instead of the authoritative DE drop table or wiki section, and cannot see why wikis show 9.30%/6.10%.",
+    "observation": "Reproduced on live build 5d501c3 and confirmed against DE drop tables (16 December 2026), Update 32.3.0, Warframe Wiki Citrine?oldid=2814551, and Fandom Citrine?oldid=2660101.",
+    "suspectedCause": "sourceEvidence() emitted https://github.com/Appl3Tree/Tenno-Hub for maintainer evidence and AcquisitionRouteList hard-coded the 'Wiki' anchor label.",
+    "verifiedRootCause": "Generator emitted repository root URLs on 39,921 routes, UI collapsed all evidence URLs under 'Wiki', and Citrine lacked structured disagreements and Market bundle emission.",
+    "fixSummary": "Eliminated repository URLs from route evidence, added structured disagreements + multi-authority labels/locators in citrineBlueprints.ts and AcquisitionRouteList.tsx, added Crystal Bastion Collection (740p) and Normal/SP Crystal Fragment routes.",
+    "retestIds": [
+      "QA-ACQ-WORKED-EXAMPLES-AND-UI"
+    ],
+    "fileAnchors": [
+      "scripts/lib/citrineBlueprints.ts",
+      "scripts/lib/identifiedModRewards.ts",
+      "src/components/acquisition/AcquisitionRouteList.tsx",
+      "src/components/acquisition/acquisitionPresentation.ts"
+    ]
   }
 ]

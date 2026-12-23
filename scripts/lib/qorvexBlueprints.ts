@@ -12,9 +12,13 @@ export const qorvexBlueprints = [
 const official: SourceEvidence = {source: "official", dataset: "Warframe: Update 35: Whispers in the Walls",
     field: "Quest reward, Cavia access and Wares & Shiny Treasures offerings", sourceUrl: "https://www.warframe.com/en/patch-notes/pc/35-0-0", confidence: "verified"};
 const wiki: SourceEvidence = {source: "warframe-wiki", dataset: "Warframe Wiki: Qorvex acquisition",
-    field: "Bird 3 Cavia ranks and Standing prices", sourceUrl: "https://wiki.warframe.com/w/Qorvex", confidence: "verified"};
-const crosscheck: SourceEvidence = {source: "maintainer", dataset: "Destructoid: Qorvex acquisition",
-    field: "Quest reward and Bird 3 prices", sourceUrl: "https://www.destructoid.com/how-to-get-qorvex-in-warframe/", confidence: "inferred"};
+    recordKey: "revision:2795767", sourceRevision: "2795767", authorityLabel: "Warframe Wiki",
+    locator: "Qorvex > Acquisition (Bird 3 Cavia offerings)",
+    field: "Bird 3 Cavia ranks and Standing prices", sourceUrl: "https://wiki.warframe.com/w/Qorvex?oldid=2795767", confidence: "verified"};
+const crosscheck: SourceEvidence = {source: "fandom-wiki", dataset: "Fandom archive: Qorvex acquisition",
+    recordKey: "revision:2600461", sourceRevision: "2600461", authorityLabel: "Fandom archive",
+    locator: "Qorvex > Acquisition",
+    field: "Quest reward and Bird 3 prices", sourceUrl: "https://warframe.fandom.com/wiki/Qorvex?oldid=2600461", confidence: "verified"};
 const suffix = (id: string) => createHash("sha256").update(id).digest("hex").slice(0, 24);
 
 export function reconcileQorvexBlueprints(routes: readonly AcquisitionRoute[], recipes: Buffer,

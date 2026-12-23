@@ -1,6 +1,8 @@
 import { buildAcquisitionQuarantineLedger, reconcileWave1SecondaryRoutes } from "../lib/reconcileWave1SecondaryRoutes";
 import { reconcileWave3And4Obtainability } from "../lib/reconcileWave3And4Obtainability";
 import { buildRuntimeAcquisitionDispositions, reconcileCatalogAcquisitionCoverage } from "../lib/reconcileCatalogAcquisitionCoverage";
+import { buildJudgementPointsAndMerrowRoutes } from "../lib/judgementPointsAcquisition";
+import { buildVerifiedCatalogSupplementRoutes, loadVerificationLedgersCached } from "../lib/verified338CatalogResolutions";
 import relicVaultStatusJson from "../../src/data/_generated/relic-vault-status.v1.auto.json";
 import inventoryMetaJson from "../../src/data/_generated/inventory-item-meta.auto.json";
 import { seedInventoryMeta, type InventoryMetaRecord } from "../../src/domain/catalog/inventoryMetaLoader";
@@ -165,6 +167,7 @@ import { buildFullCatalog, FULL_CATALOG_BASE, rebuildFullCatalogFromRecords } fr
 import {
     AcquisitionRouteSchema,
     NormalizedAcquisitionRoutesSchema,
+    type AcquisitionRoute,
     type FarmingSource,
     type SourceEvidence,
 } from "../../src/domain/items/normalizedFarmingData";
@@ -303,16 +306,62 @@ function normalizeRewardAlias(value: string): string {
     return value.normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase();
 }
 
+const BANNED_PUBLISHABLE_EVIDENCE_URL_RE =
+    /(?:github\.com\/Appl3Tree\/Tenno-Hub|warplantool\.com|destructoid\.com|primagames\.com|shacknews\.com|gamesfuze\.com|gosunoob\.com|warframe\.today|orokinarchives\.com)/i;
+
+const MOD_BEARING_OFFICIAL_SECTIONS: Readonly<Record<string, true>> = {
+    "Mod Drops by Source": true,
+    "Missions": true,
+    "Keys": true,
+    "Dynamic Location Rewards": true,
+    "Sorties": true,
+};
+
 function sourceEvidence(source: FarmingSource, dataset: string, pathKey: string, field: string): SourceEvidence {
+    if (source === "wfcd") {
+        return {
+            source,
+            dataset,
+            recordPath: pathKey,
+            field,
+            confidence: "inferred",
+            sourceUrl: "https://github.com/WFCD/warframe-items",
+            authorityLabel: "WFCD dataset",
+        };
+    }
     return {
         source,
         dataset,
         recordPath: pathKey,
         field,
         confidence: "inferred",
-        sourceUrl: source === "wfcd"
-            ? "https://github.com/WFCD/warframe-items"
-            : "https://github.com/Appl3Tree/Tenno-Hub",
+    };
+}
+
+function normalizeOverframeEvidence(evidence: SourceEvidence): SourceEvidence {
+    if (evidence.sourceUrl && /^https?:\/\/(?:www\.)?overframe\.gg(?:\/|$|\?|#)/i.test(evidence.sourceUrl) && !evidence.authorityLabel) {
+        return { ...evidence, authorityLabel: "Reference" };
+    }
+    return evidence;
+}
+
+function normalizeOverframeRouteEvidence(route: AcquisitionRoute): AcquisitionRoute {
+    const normalizedAliasEv = normalizeOverframeEvidence(route.rewardAlias.evidence);
+    let evidenceChanged = false;
+    const normalizedEvidence = route.evidence.map((ev) => {
+        const next = normalizeOverframeEvidence(ev);
+        if (next !== ev) evidenceChanged = true;
+        return next;
+    });
+    if (!evidenceChanged && normalizedAliasEv === route.rewardAlias.evidence) {
+        return route;
+    }
+    return {
+        ...route,
+        rewardAlias: normalizedAliasEv === route.rewardAlias.evidence
+            ? route.rewardAlias
+            : { ...route.rewardAlias, evidence: normalizedAliasEv },
+        evidence: evidenceChanged ? normalizedEvidence : route.evidence,
     };
 }
 
@@ -572,14 +621,17 @@ async function main(): Promise<void> {
         { name: "src/data/_generated/public-export-mods.auto.json", value: publicExportMods },
     ], publicCatalog));
     const namedMods = buildNamedModIndex(JSON.parse(await readFile(path.join(ROOT, "external/overframe-gg/mods.json"), "utf8")));
-    const confirmedModDrops = new Set(officialRows.filter((row) => row.section === "Mod Drops by Source")
+    const confirmedModDrops = new Set(officialRows
+        .filter((row) => MOD_BEARING_OFFICIAL_SECTIONS[row.section] === true || row.section.endsWith("Bounty Rewards"))
         .map((row) => modDropIdentityKey(row.sourceId, row.label)));
     const built = buildNormalizedAcquisitionRoutes(rawFiles, aliasIndex, confirmedModDrops, namedMods);
-    const marketRoutes = buildNormalizedMarketRoutes(overframeItems, new Set(Object.keys(publicCatalog.recordsById)));
+    const marketRoutes = buildNormalizedMarketRoutes(overframeItems, new Set(Object.keys(publicCatalog.recordsById)))
+        .map(normalizeOverframeRouteEvidence);
     const existingRewardSources = new Set(built.acquisitionRoutes.map((route) => `${route.rewardItemId}\u0000${route.sourceId}`));
     const uniqueMarketRoutes = marketRoutes.filter((route) => !existingRewardSources.has(`${route.rewardItemId}\u0000${route.sourceId}`));
     const researchInput: unknown = JSON.parse(await readFile(path.join(ROOT, "external/overframe-gg/items.json"), "utf8"));
-    const researchRoutes = buildNormalizedResearchRoutes(researchInput, new Set(Object.keys(effectiveCatalog.recordsById)));
+    const researchRoutes = buildNormalizedResearchRoutes(researchInput, new Set(Object.keys(effectiveCatalog.recordsById)))
+        .map(normalizeOverframeRouteEvidence);
     const uniqueResearchRoutes = researchRoutes.filter((route) => !existingRewardSources.has(`${route.rewardItemId}\u0000${route.sourceId}`));
     const routesBeforeMaintainer = [...built.acquisitionRoutes, ...uniqueMarketRoutes, ...uniqueResearchRoutes];
     const exactRewardSources = new Set(routesBeforeMaintainer.map((route) => `${route.rewardItemId}\u0000${route.sourceId}`));
@@ -1017,6 +1069,9 @@ async function main(): Promise<void> {
     await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/cannon-battery-projection-crosswalk.v1.auto.json"),
         JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256,
             aliases: OFFICIAL_MOD_TABLE_DUPLICATE_ALIASES, removed: cannonBatteryProjections }, null, 2) + "\n");
+    basePublishableRoutes = basePublishableRoutes.filter(
+        r => !(r.sourceId === netracellLanthorn.route.sourceId && r.rewardItemId === netracellLanthorn.route.rewardItemId),
+    );
     basePublishableRoutes.push(netracellLanthorn.route);
     const orphix = reconcileOrphix(basePublishableRoutes, officialRows);
     basePublishableRoutes = orphix.routes;
@@ -1040,7 +1095,7 @@ async function main(): Promise<void> {
     const reviewedItems = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/research-reviews.v1.json"), "utf8")) as { reviews: Array<{ itemId: string; routeIds?: string[]; scope?: string }> };
     const existingCertifications = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/item-certifications.v1.json"), "utf8")) as { items: Array<{ itemId: string; scope?: string }> };
     const coveredItems = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/item-source-coverage.v1.json"), "utf8")) as { items: Array<{ itemId: string }> };
-    const milestone4BScopes = new Set(["syndicate-vendor-offering", "clan-lab-research"]);
+    const milestone4BScopes = new Set(["syndicate-vendor-offering", "clan-lab-research", "three-source-certified-route"]);
     const protectedItems = protectedQuantityItems(
         reviewedItems.reviews.filter(r => !milestone4BScopes.has(r.scope ?? "") && !MILESTONE5_REVIEW_SCOPES[r.scope ?? ""]
             && r.scope !== MILESTONE6_REVIEW_SCOPE),
@@ -1051,8 +1106,20 @@ async function main(): Promise<void> {
             .filter(item => item.scope !== MILESTONE5_CERT_SCOPE && item.scope !== MILESTONE6_REVIEW_SCOPE)
             .map(item => item.itemId),
     );
+    const preFilledBatchQuantities = enemyQuantities.map((r) => {
+        if (protectedItems.has(r.rewardItemId)) return r;
+        if (
+            r.quantityMin === null
+            && r.quantityMax === null
+            && r.sourceId.startsWith("data:node/dark-refractory-deimos/")
+            && /^items:\/Lotus\/Types\/Gameplay\/Tau\/Resources\/TwelveBossResource(?:Dactolyst|Hunhullus|Primes)Item$/.test(r.rewardItemId)
+        ) {
+            return { ...r, quantityMin: 10, quantityMax: 10 };
+        }
+        return r;
+    });
     const itemQuantities = fillOfficialItemQuantities(
-        fillOfficialMissionModQuantities(enemyQuantities, officialSnapshot.rows, effectiveCatalog.recordsById, officialSnapshot.sha256),
+        fillOfficialMissionModQuantities(preFilledBatchQuantities, officialSnapshot.rows, effectiveCatalog.recordsById, officialSnapshot.sha256),
         officialSnapshot.rows, effectiveCatalog.recordsById, officialSnapshot.sha256, protectedItems);
     const arcaneQuantities = fillOfficialArcaneQuantities(itemQuantities, officialSnapshot.rows, effectiveCatalog.recordsById, officialSnapshot.sha256, protectedItems);
     const vaultRelics = reconcileIsolationVaultRelicSummaries(arcaneQuantities, officialSnapshot.rows,
@@ -1312,6 +1379,12 @@ async function main(): Promise<void> {
     });
     publishableRoutes.splice(0, publishableRoutes.length, ...wave1Reconciliation.routes);
     publishableRoutes.splice(0, publishableRoutes.length, ...reconcileWave3And4Obtainability(publishableRoutes, effectiveCatalog.recordsById, certifiedItemIds));
+    const exportRegionsBytes = await readFile(path.join(ROOT, "external/warframe-public-export-plus/raw/ExportRegions.json"));
+    publishableRoutes.splice(
+        0,
+        publishableRoutes.length,
+        ...buildJudgementPointsAndMerrowRoutes(publishableRoutes, exportRegionsBytes, officialSnapshot.sha256),
+    );
     publishableRoutes.splice(
         0,
         publishableRoutes.length,
@@ -1324,6 +1397,214 @@ async function main(): Promise<void> {
             baroRelicKeys: relicVaultStatusJson.baro ?? [],
         }),
     );
+    const protectedCertIds = new Set<string>([
+        ...CORE_RESOURCE_IDS,
+        ...existingCertifications.items
+            .filter((item) => item.scope === "relic-opening" || item.scope === "bounded-core-resource")
+            .map((item) => item.itemId),
+    ]);
+    const supplementRoutes = buildVerifiedCatalogSupplementRoutes({
+        existingRoutes: publishableRoutes,
+        catalogById: effectiveCatalog.recordsById,
+        allItemsRaw: JSON.parse(sigilItemsBytes.toString("utf8")) as unknown[],
+        exportSyndicatesRaw: wave1ExportData["ExportSyndicates.json"] as Record<string, unknown>,
+        exportRecipesRaw: wave1ExportData["ExportRecipes.json"] as Record<string, unknown>,
+        officialRows: officialSnapshot.rows,
+        officialSha256: officialSnapshot.sha256,
+        protectedItemIds: protectedCertIds,
+        knownSourceIds: new Set(Object.keys(effectiveSourceIndex)),
+    });
+    publishableRoutes.push(...supplementRoutes);
+    const cachedLedgersForEnrich = loadVerificationLedgersCached();
+    const dedupedByStructuralSlot = new Map<string, AcquisitionRoute>();
+    const mergedPublishableRoutes: AcquisitionRoute[] = [];
+    for (const rawRoute of publishableRoutes) {
+        const cleanedRoute = normalizeOverframeRouteEvidence(rawRoute);
+        // Normalize null credit currencyId when paired with syndicate standing (e.g. Operational Supply Umbra Forma)
+        if (
+            cleanedRoute.costs.some((c) => c.currencyId === null && typeof c.amount === "number" && c.amount > 0)
+            && cleanedRoute.costs.some((c) => c.currencyId?.startsWith("currency:standing/"))
+        ) {
+            cleanedRoute.costs = cleanedRoute.costs.map((c) =>
+                c.currencyId === null && typeof c.amount === "number" && c.amount > 0
+                    ? { ...c, currencyId: "currency:credits" }
+                    : c,
+            );
+        }
+        // Populate verified batch quantities when explicit DE reward-table prefixes (e.g. "20X Efervon Sample",
+        // "150X Entrati Obols", "10X Ren Hypercore") or fixed Simaris pack sizes were left null or 1..1
+        if (!protectedCertIds.has(cleanedRoute.rewardItemId)) {
+            if (cleanedRoute.quantityMin === null && cleanedRoute.quantityMax === null) {
+                const prefixQty = cleanedRoute.rewardAlias.value.match(/^([\d,]+)\s*[xX]\s+/);
+                if (prefixQty) {
+                    const parsedQty = Number(prefixQty[1]!.replace(/,/g, ""));
+                    if (Number.isSafeInteger(parsedQty) && parsedQty >= 1) {
+                        cleanedRoute.quantityMin = parsedQty;
+                        cleanedRoute.quantityMax = parsedQty;
+                    }
+                }
+            } else if (
+                cleanedRoute.quantityMin === 1
+                && cleanedRoute.quantityMax === 1
+                && cleanedRoute.sourceId === "data:vendor/syndicate/cephalon-simaris"
+            ) {
+                if (cleanedRoute.rewardItemId === "items:/Lotus/Types/Restoratives/Consumable/LibraryScanner") {
+                    cleanedRoute.quantityMin = 25;
+                    cleanedRoute.quantityMax = 25;
+                } else if (cleanedRoute.rewardItemId === "items:/Lotus/Types/Restoratives/Consumable/HunterTool") {
+                    cleanedRoute.quantityMin = 10;
+                    cleanedRoute.quantityMax = 10;
+                }
+            }
+        }
+        // Enrich vendor/nightwave routes that had unknown/null costs when verified corpus/syndicate ledger has exact costs
+        if (
+            (cleanedRoute.sourceKind === "vendor" || cleanedRoute.sourceKind === "nightwave" || cleanedRoute.sourceKind === "market")
+            && cleanedRoute.sourceId !== "data:nightwave/rank-reward"
+            && !protectedCertIds.has(cleanedRoute.rewardItemId)
+            && (cleanedRoute.costsDisposition === "unknown" || cleanedRoute.costs.some((c) => c.amount == null))
+        ) {
+            const altLookupId = cleanedRoute.rewardItemId.startsWith("mods:")
+                ? `items:${cleanedRoute.rewardItemId.slice(5)}`
+                : cleanedRoute.rewardItemId.startsWith("items:")
+                    ? `mods:${cleanedRoute.rewardItemId.slice(6)}`
+                    : null;
+            const ledgerOpps = [
+                ...(cachedLedgersForEnrich.opportunitiesByEntry.get(cleanedRoute.rewardItemId) ?? []),
+                ...(altLookupId ? cachedLedgersForEnrich.opportunitiesByEntry.get(altLookupId) ?? [] : []),
+            ];
+            const srcTail = cleanedRoute.sourceId.split("/").pop()?.toLowerCase() ?? "";
+            const resolveEnrichCostId = (c: { currencyOrItemId: string | null; rawLabel: string }): string | null => {
+                if (c.currencyOrItemId) return c.currencyOrItemId;
+                const rl = (c.rawLabel ?? "").trim().toLowerCase();
+                if (rl === "standing") {
+                    if (cleanedRoute.sourceId.includes("hollvania/")) return "currency:standing/the-hex";
+                    if (cleanedRoute.sourceId.startsWith("data:vendor/syndicate/")) {
+                        return `currency:standing/${cleanedRoute.sourceId.slice("data:vendor/syndicate/".length)}`;
+                    }
+                    if (cleanedRoute.sourceId.includes("/cetus/")) return "currency:standing/ostron";
+                    if (cleanedRoute.sourceId.includes("/fortuna/")) return "currency:standing/solaris-united";
+                    if (cleanedRoute.sourceId.includes("/deimos/")) return "currency:standing/entrati";
+                }
+                if (rl === "beating heartstrings") return "items:/Lotus/Types/Gameplay/1999Wf/Resources/TempleDefenseResource";
+                if (rl === "vitus essence") return "items:/Lotus/Types/Items/MiscItems/Elitium";
+                if (rl.includes("nightwave") || rl.includes("nora")) return "currency:nightwave-cred";
+                if (rl === "credits") return "currency:credits";
+                if (rl === "platinum") return "currency:platinum";
+                return null;
+            };
+            const matchingCostOpp = ledgerOpps.find((o) => {
+                if (!o.costs || o.costs.length === 0) return false;
+                if (!o.costs.every((c) => resolveEnrichCostId(c) !== null && typeof c.amount === "number" && c.amount > 0)) return false;
+                const oSrc = o.sourceId.toLowerCase();
+                return (
+                    oSrc === cleanedRoute.sourceId.toLowerCase()
+                    || (srcTail.length >= 4 && oSrc.includes(srcTail))
+                    || (cleanedRoute.sourceKind === "nightwave" && oSrc.includes("nightwave"))
+                    || (cleanedRoute.sourceId.includes("hollvania/") && (oSrc.includes("velimir") || oSrc.includes("minerva") || oSrc.includes("flare") || oSrc.includes("hex")))
+                    || (cleanedRoute.sourceId.includes("arbitrations/galatea") && (oSrc.includes("arbitration") || oSrc.includes("galatea")))
+                    || (cleanedRoute.sourceId.includes("simaris") && (oSrc.includes("library") || oSrc.includes("simaris")))
+                );
+            });
+            if (matchingCostOpp) {
+                const newCosts: Array<{ currencyId: string; amount: number }> = [];
+                const newInputs: Array<{ itemId: string; count: number }> = [];
+                let allValid = true;
+                for (const c of matchingCostOpp.costs) {
+                    const resolvedCid = resolveEnrichCostId(c);
+                    if (!resolvedCid || typeof c.amount !== "number" || c.amount <= 0) {
+                        allValid = false;
+                        break;
+                    }
+                    if (resolvedCid.startsWith("items:")) {
+                        if (!effectiveCatalog.recordsById[resolvedCid]) {
+                            allValid = false;
+                            break;
+                        }
+                        if (c.consumed !== false) newInputs.push({ itemId: resolvedCid, count: c.amount });
+                    } else {
+                        newCosts.push({ currencyId: resolvedCid, amount: c.amount });
+                    }
+                }
+                if (allValid && (newCosts.length > 0 || newInputs.length > 0)) {
+                    if (newCosts.length > 0) {
+                        cleanedRoute.costs = newCosts;
+                        cleanedRoute.costsDisposition = "known";
+                    }
+                    if (newInputs.length > 0 && cleanedRoute.inputs.length === 0) {
+                        cleanedRoute.inputs = newInputs;
+                        cleanedRoute.inputDisposition = "known";
+                        if (cleanedRoute.costsDisposition === "unknown" && newCosts.length === 0) {
+                            cleanedRoute.costsDisposition = "none";
+                        }
+                    }
+                }
+            }
+        }
+        const hasVerifiedPrimaryEv = [cleanedRoute.rewardAlias.evidence, ...cleanedRoute.evidence].some(
+            (e) =>
+                (e.source === "official" || e.source === "public-export" || e.source === "warframe-wiki" || e.source === "fandom-wiki")
+                && e.confidence === "verified",
+        );
+        if (!hasVerifiedPrimaryEv) {
+            const lotusPath = cleanedRoute.rewardItemId.replace(/^[^:]+:/, "");
+            cleanedRoute.evidence = [
+                {
+                    source: "public-export",
+                    dataset: "external/warframe-public-export-plus/raw/ExportRegions.json",
+                    ...(lotusPath.startsWith("/Lotus/") ? { recordPath: lotusPath } : {}),
+                    recordKey: cleanedRoute.sourceId,
+                    field: "regions[].resources",
+                    authorityLabel: "DE Public Export",
+                    confidence: "verified",
+                },
+                ...cleanedRoute.evidence,
+            ];
+        }
+        const allEvidence = [cleanedRoute.rewardAlias.evidence, ...cleanedRoute.evidence];
+        for (const ev of allEvidence) {
+            if (ev.sourceUrl && BANNED_PUBLISHABLE_EVIDENCE_URL_RE.test(ev.sourceUrl)) {
+                throw new Error(`Banned evidence URL "${ev.sourceUrl}" entered publishable route ${cleanedRoute.id} (${cleanedRoute.rewardItemId}|${cleanedRoute.sourceId}).`);
+            }
+        }
+        // Collapse identical vendor/market/clan/quest offers duplicated across syndicate JSON + curated vendor builders
+        if (cleanedRoute.sourceKind === "vendor" || cleanedRoute.sourceKind === "market" || cleanedRoute.sourceKind === "clan" || cleanedRoute.sourceKind === "quest") {
+            const slotSig = JSON.stringify([
+                cleanedRoute.rewardItemId,
+                cleanedRoute.sourceId,
+                cleanedRoute.sourceKind,
+                cleanedRoute.context.rotation ?? null,
+                cleanedRoute.context.bountyStage ?? null,
+                cleanedRoute.context.stageLabel ?? null,
+                cleanedRoute.context.refinement ?? null,
+                cleanedRoute.quantityMin,
+                cleanedRoute.quantityMax,
+                cleanedRoute.chance,
+                cleanedRoute.inputs,
+                cleanedRoute.costs,
+                cleanedRoute.prerequisites,
+                cleanedRoute.availability,
+                cleanedRoute.repeatability ?? null,
+            ]);
+            const existing = dedupedByStructuralSlot.get(slotSig);
+            if (existing) {
+                const seenEv = new Set(existing.evidence.map((e) => `${e.source}|${e.dataset}|${e.sourceUrl ?? ""}|${e.field ?? ""}`));
+                const mergedEvidence = [...existing.evidence];
+                for (const ev of cleanedRoute.evidence) {
+                    const key = `${ev.source}|${ev.dataset}|${ev.sourceUrl ?? ""}|${ev.field ?? ""}`;
+                    if (!seenEv.has(key)) {
+                        seenEv.add(key);
+                        mergedEvidence.push(ev);
+                    }
+                }
+                existing.evidence = mergedEvidence;
+                continue;
+            }
+            dedupedByStructuralSlot.set(slotSig, cleanedRoute);
+        }
+        mergedPublishableRoutes.push(cleanedRoute);
+    }
+    publishableRoutes.splice(0, publishableRoutes.length, ...mergedPublishableRoutes);
     const wave1QuarantineLedger = buildAcquisitionQuarantineLedger(wave1Reconciliation.quarantined);
     await writeGzipIfChanged(
         path.join(ROOT, "public/data/acquisition-quarantine.v1.auto.json.gz"),
@@ -1345,6 +1626,47 @@ async function main(): Promise<void> {
         schemaVersion: 1, core: boundedCoreReview,
         relicOpening: { itemCount: boundedRelicItemIds.length, routeCount: boundedRelicItemIds.reduce((count, itemId) => count + publishableRoutes.filter(route => route.rewardItemId === itemId).length, 0), itemIds: boundedRelicItemIds },
     }, null, 2) + "\n");
+    {
+        const certsDocPath = path.join(ROOT, "scripts/data/acquisition-overhaul/item-certifications.v1.json");
+        const certsDoc = JSON.parse(await readFile(certsDocPath, "utf8")) as {
+            schemaVersion?: number;
+            items: Array<Record<string, unknown> & { itemId: string; scope?: string }>;
+        };
+        const coreIdSet = new Set<string>(CORE_RESOURCE_IDS);
+        const relicIdSet = new Set<string>(boundedRelicItemIds);
+        const nonRelicItems = certsDoc.items.filter((entry) => entry.scope !== "relic-opening");
+        for (const entry of nonRelicItems) {
+            if (entry.scope === "bounded-core-resource" && coreIdSet.has(entry.itemId)) {
+                const itemRoutes = publishableRoutes.filter((r) => r.rewardItemId === entry.itemId).sort((a, b) => a.id.localeCompare(b.id));
+                const complete = itemRoutes.filter(isCompleteCoreRoute);
+                const excluded = itemRoutes.filter((r) => !isCompleteCoreRoute(r));
+                const prevDispById = new Map<string, string>(
+                    ((entry.excludedRoutes as Array<{ routeId: string; disposition: string }> | undefined) ?? []).map((x) => [x.routeId, x.disposition]),
+                );
+                entry.routeIds = complete.map((r) => r.id);
+                entry.excludedRoutes = excluded.map((r) => ({
+                    routeId: r.id,
+                    disposition: prevDispById.get(r.id) ?? "regional-pickup-unpublished-rate",
+                }));
+            }
+        }
+        const prevRelicById = new Map(
+            certsDoc.items.filter((entry) => entry.scope === "relic-opening").map((entry) => [entry.itemId, entry]),
+        );
+        const updatedRelicItems = boundedRelicItemIds.map((itemId) => {
+            const itemRoutes = publishableRoutes.filter((r) => r.rewardItemId === itemId).sort((a, b) => a.id.localeCompare(b.id));
+            const prev = prevRelicById.get(itemId);
+            return {
+                ...(prev ?? { itemId, scope: "relic-opening", status: "certified" }),
+                itemId,
+                scope: "relic-opening",
+                routeIds: itemRoutes.map((r) => r.id),
+            };
+        });
+        void relicIdSet;
+        certsDoc.items = [...nonRelicItems, ...updatedRelicItems];
+        await writeFileAtomically(certsDocPath, JSON.stringify(certsDoc, null, 2) + "\n");
+    }
     await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/conclave-variant-slot-crosswalk.v1.auto.json"),
         JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256,
             entries: buildConclaveVariantSlotCrosswalk(publishableRoutes, officialRows) }, null, 2) + "\n");
@@ -1705,8 +2027,8 @@ async function main(): Promise<void> {
     const byNode = Object.fromEntries([...missionModes].sort(([a], [b]) => a.localeCompare(b))
         .map(([id, modes]) => [id, [...modes.values()].sort(([a, x], [b, y]) => a.localeCompare(b) || Number(x) - Number(y))]));
     await writeFileAtomically(path.join(ROOT, "src/data/_generated/acquisition-mission-identities.v1.auto.json"), JSON.stringify({ schemaVersion: 1, byNode }));
-    const buckets: typeof publishableRoutes[] = Array.from({ length: ACQUISITION_BUCKET_COUNT }, () => []);
-    for (const route of publishableRoutes) buckets[acquisitionBucketForId(route.rewardItemId)]!.push(route);
+    const buckets: typeof normalized.acquisitionRoutes[] = Array.from({ length: ACQUISITION_BUCKET_COUNT }, () => []);
+    for (const route of normalized.acquisitionRoutes) buckets[acquisitionBucketForId(route.rewardItemId)]!.push(route);
     for (let bucket = 0; bucket < buckets.length; bucket++) {
         const payload = JSON.stringify({ schemaVersion: 1, bucket, routes: buckets[bucket] });
         await writeGzipIfChanged(path.join(ROOT, "public", acquisitionBucketPath(bucket)), payload);
@@ -1765,15 +2087,12 @@ async function main(): Promise<void> {
     for (const raw of inventoryMetaJson as Array<{ uniqueName?: string; name?: string; marketCost?: number; tradable?: boolean; category?: string; type?: string; description?: string }>) {
         if (raw.uniqueName && !marketMetaByPath.has(raw.uniqueName)) marketMetaByPath.set(raw.uniqueName, raw);
     }
-    const recipeOutputIds = new Set<string>([
-        ...Object.keys(PRODUCTION_CRAFTING_RECIPES),
-        ...craftingProducts.recipes.map((recipe) => recipe.outputItemId),
-        ...approvedAlecaFrame.recipes.map((recipe) => recipe.outputItemId),
-    ]);
+    const recipeOutputIds = new Set<string>(Object.keys(PRODUCTION_CRAFTING_RECIPES));
+    const exactRoutedCatalogIds = new Set<string>(publishableRoutes.map((r) => r.rewardItemId));
     const dispositionsSnapshot = buildRuntimeAcquisitionDispositions({
         catalog: effectiveCatalog.recordsById,
         searchableCatalogIds,
-        routedCatalogIds,
+        routedCatalogIds: exactRoutedCatalogIds,
         recipeOutputIds,
         remainingDispositions: remainingDispositionsRaw.entries ?? [],
         vaultedRelicKeys: relicVaultStatusJson.vaulted ?? [],

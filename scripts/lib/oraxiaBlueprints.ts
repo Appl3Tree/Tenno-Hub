@@ -11,9 +11,13 @@ export const SCUTTLER_HUSK = "items:/Lotus/Types/Gameplay/DuviriMITW/Resources/D
 const official: SourceEvidence = {source: "official", dataset: "Warframe Update 39: Isleweaver",
     field: "The Hex unlocks Isleweaver; final chest and Scuttler Husk exchanges", sourceUrl: "https://www.warframe.com/en/patch-notes/pc/39-0-0", confidence: "verified"};
 const wiki: SourceEvidence = {source: "warframe-wiki", dataset: "Warframe Wiki: Oraxia acquisition",
-    field: "Oraxia blueprint prices and Isleweaver chest rewards", sourceUrl: "https://wiki.warframe.com/w/Oraxia", confidence: "verified"};
-const prices: SourceEvidence = {source: "maintainer", dataset: "Shacknews: Oraxia acquisition",
-    field: "60 Scuttler Husks for the main blueprint, 20 per component blueprint", sourceUrl: "https://www.shacknews.com/article/144868/how-to-get-oraxia-warframe", confidence: "inferred"};
+    recordKey: "revision:2795766", sourceRevision: "2795766", authorityLabel: "Warframe Wiki",
+    locator: "Oraxia > Acquisition (Scuttler Husk exchange)",
+    field: "Oraxia blueprint prices and Isleweaver chest rewards", sourceUrl: "https://wiki.warframe.com/w/Oraxia?oldid=2795766", confidence: "verified"};
+const prices: SourceEvidence = {source: "fandom-wiki", dataset: "Fandom archive: Oraxia acquisition",
+    recordKey: "revision:2660914", sourceRevision: "2660914", authorityLabel: "Fandom archive",
+    locator: "Oraxia > Acquisition",
+    field: "60 Scuttler Husks for the main blueprint, 20 per component blueprint", sourceUrl: "https://warframe.fandom.com/wiki/Oraxia?oldid=2660914", confidence: "verified"};
 const suffix = (id: string) => createHash("sha256").update(id).digest("hex").slice(0, 24);
 export function reconcileOraxiaBlueprints(routes: readonly AcquisitionRoute[], recipes: Buffer, rows: OfficialRow[], officialHash: string) {
     const exported = JSON.parse(recipes.toString("utf8")) as Record<string, {resultType?: string; excludeFromMarket?: boolean}>;

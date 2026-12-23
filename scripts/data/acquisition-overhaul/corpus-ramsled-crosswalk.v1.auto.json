@@ -6,19 +6,19 @@
       "removedId": "route:27a2c78a745bef33a928224c",
       "itemId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
       "targetId": "route:7abd51895357eae1ac351c12",
-      "fingerprint": "2cfc0ea822f074e00f98ff8fe17c80ecf3e918b455d9c6deb604aaea526bce06"
+      "fingerprint": "e095970158c400a8c083f7bda5200a8c2ce46f19e5463f96af0dc8f14ed9ca91"
     },
     {
       "removedId": "route:3d2c3ebba71bccba4fd41c50",
       "itemId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
       "targetId": "route:f785de12597222007da2f0bd",
-      "fingerprint": "9900f4049b44770841b8f303397689f682287aa31888359abd44048c8bc6f548"
+      "fingerprint": "0dc5c10cdd41df05a4bfea2cfe186e3b8989ed9d902bab531d0ac14bed53138d"
     },
     {
       "removedId": "route:b3cceb234c1da92e8d86a186",
       "itemId": "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
       "targetId": "route:2b757150f7f4dbaed4e6ce01",
-      "fingerprint": "88b11ef69a6ba1498e12fad7535f9ba9d5abdbe24a74523afe0f46c71f0a8b12"
+      "fingerprint": "edb426400a29a7bc3fc3f40dd46af3a8f4b0f3bbef11546eee93621dfbd51fd3"
     }
   ]
 }

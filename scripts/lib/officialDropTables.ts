@@ -248,7 +248,7 @@ export function auditHallowedFlameItemSlots(routes: readonly AcquisitionRoute[],
         const label = parsed?.rewardLabel ?? row.label;
         const quantity = parsed?.quantity ?? 1;
         const matches = routes.filter(r => r.sourceId === row.sourceId && r.context.rotation === row.rotation
-            && r.rewardAlias.value.toLowerCase() === label.toLowerCase());
+            && (r.rewardAlias.value.toLowerCase() === label.toLowerCase() || r.rewardAlias.value.toLowerCase() === row.label.toLowerCase()));
         if (matches.length !== 1 || matches[0]!.context.isEvent !== true || matches[0]!.quantityMin !== quantity || matches[0]!.quantityMax !== quantity
             || matches[0]!.chance.kind !== "known" || Math.abs(matches[0]!.chance.value - row.chance) > 1e-8)
             throw new Error("Invalid Hallowed Flame item slots: " + key);

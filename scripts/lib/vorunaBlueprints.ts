@@ -15,9 +15,13 @@ const nodes = [
 const official: SourceEvidence = {source: "official", dataset: "Warframe: Update 32.2: Lua's Prey",
     field: "Conjunction Survival access and Archimedean Yonta exchange", sourceUrl: "https://www.warframe.com/en/patch-notes/pc/32-2-0", confidence: "verified"};
 const wiki: SourceEvidence = {source: "warframe-wiki", dataset: "Warframe Wiki: Voruna acquisition",
-    field: "Yonta prices in Lua Thrax Plasm", sourceUrl: "https://wiki.warframe.com/w/Voruna", confidence: "verified"};
-const crosscheck: SourceEvidence = {source: "maintainer", dataset: "GosuNoob: Voruna acquisition",
-    field: "Yonta blueprint exchange prices", sourceUrl: "https://www.gosunoob.com/guides/get-voruna-warframe/", confidence: "inferred"};
+    recordKey: "revision:2795777", sourceRevision: "2795777", authorityLabel: "Warframe Wiki",
+    locator: "Voruna > Acquisition (Archimedean Yonta)",
+    field: "Yonta prices in Lua Thrax Plasm", sourceUrl: "https://wiki.warframe.com/w/Voruna?oldid=2795777", confidence: "verified"};
+const crosscheck: SourceEvidence = {source: "fandom-wiki", dataset: "Fandom archive: Voruna acquisition",
+    recordKey: "revision:2660227", sourceRevision: "2660227", authorityLabel: "Fandom archive",
+    locator: "Voruna > Acquisition",
+    field: "Yonta blueprint exchange prices", sourceUrl: "https://warframe.fandom.com/wiki/Voruna?oldid=2660227", confidence: "verified"};
 const suffix = (id: string) => createHash("sha256").update(id).digest("hex").slice(0, 24);
 
 export function reconcileVorunaBlueprints(routes: readonly AcquisitionRoute[], recipes: Buffer,

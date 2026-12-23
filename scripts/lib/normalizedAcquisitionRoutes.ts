@@ -105,13 +105,74 @@ const WFCD_REPOSITORY_URL = "https://github.com/WFCD/warframe-drop-data";
 const WARFRAME_WIKI_SYNDICATE_URL = "https://wiki.warframe.com/w/Syndicate";
 const OVERFRAME_ITEMS_URL = "https://overframe.gg";
 const SOURCE_PRIORITY: Record<FarmingSource, number> = {
-    maintainer: 7,
-    official: 6,
-    alecaframe: 5,
-    "warframe-wiki": 4,
+    maintainer: 8,
+    official: 7,
+    alecaframe: 6,
+    "warframe-wiki": 5,
+    "fandom-wiki": 4,
     wfcd: 3,
     "public-export": 2,
     overframe: 1,
+};
+
+const REWARD_TABLE_MOD_DISAMBIGUATION_RE =
+    /\/(?:missionRewards|keyRewards|cetusBountyRewards|solarisBountyRewards|deimosRewards|zarimanRewards|entratiLabRewards|hexRewards|transientRewards|sortieRewards)\.json$/;
+
+const ARCHWING_MISSION_NODE_IDS: Readonly<Record<string, true>> = {
+    "data:node/neptune/salacia": true,
+    "data:node/uranus/caelus": true,
+    "data:node/venus/montes": true,
+    "data:node/earth/erpo": true,
+    "data:node/mars/syrtis": true,
+    "data:node/saturn/pandora": true,
+    "data:node/phobos/kepler": true,
+    "data:node/jupiter/galilea": true,
+};
+
+/**
+ * Verified canonical gameplay Lotus paths for drop-table/syndicate labels that
+ * either collide with tutorial/pack/node wrappers or use display aliases not
+ * indexed under the exact reward label.
+ */
+const CANONICAL_DROP_TABLE_PATHS: Readonly<Record<string, string>> = {
+    "polymer bundle": "/Lotus/Types/Items/MiscItems/PolymerBundle",
+    "salvage": "/Lotus/Types/Items/MiscItems/Salvage",
+    "isos": "/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem",
+    "steel essence": "/Lotus/Types/Items/MiscItems/SteelEssence",
+    "entrati lanthorn": "/Lotus/Types/Gameplay/Zariman/Resources/ZarimanMiscItemB",
+    "fass residue": "/Lotus/Types/Game/FishBait/Infested/InfestedFishBaitA",
+    "kavat genetic code": "/Lotus/Types/Game/CatbrowPet/CatbrowGeneticSignature",
+    "kuva": "/Lotus/Types/Items/MiscItems/Kuva",
+    "melee riven mod": "/Lotus/Upgrades/Mods/Randomized/PlayerMeleeWeaponRandomModRare",
+    "pistol riven mod": "/Lotus/Upgrades/Mods/Randomized/LotusPistolRandomModRare",
+    "rifle riven mod": "/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare",
+    "shotgun riven mod": "/Lotus/Upgrades/Mods/Randomized/LotusShotgunRandomModRare",
+    "kitgun riven mod": "/Lotus/Upgrades/Mods/Randomized/LotusModularPistolRandomModRare",
+    "zaw riven mod": "/Lotus/Upgrades/Mods/Randomized/LotusModularMeleeRandomModRare",
+    "archgun riven mod": "/Lotus/Upgrades/Mods/Randomized/LotusArchgunRandomModRare",
+    "zid-an asheir": "/Lotus/Upgrades/CosmeticEnhancers/Antiques/StatusChanceOnUltimateHit",
+    "zid-an haras": "/Lotus/Upgrades/CosmeticEnhancers/Antiques/AmmoEfficencyDuringUltimate",
+    "zid-an osbok": "/Lotus/Upgrades/CosmeticEnhancers/Antiques/VoidSlingsOverguardStrip",
+    "zid-an sek-eel": "/Lotus/Upgrades/CosmeticEnhancers/Antiques/UltimateInvisibilty",
+    "zid-an uskos": "/Lotus/Upgrades/CosmeticEnhancers/Antiques/HeatStatusProcOnUltimateKill",
+    "clashing forest": "/Lotus/Weapons/Tenno/Melee/MeleeTrees/StaffCmbOneMeleeTree",
+    "blattodea skitter": "/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionC",
+    "mantodea imperatrix": "/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionD",
+    "coleoptera lashalus": "/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionA",
+    "equinox day aspect blueprint": "/Lotus/Types/Recipes/WarframeRecipes/AnimusBlueprint",
+    "equinox night aspect blueprint": "/Lotus/Types/Recipes/WarframeRecipes/AnimaBlueprint",
+    "voidrig necramech blueprint": "/Lotus/Types/Recipes/DeimosRecipes/Mechs/NecromechBlueprint",
+    "mote amp blueprint": "/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpBlueprint",
+    "legendary core": "/Lotus/StoreItems/Upgrades/Mods/Fusers/LegendaryModFuser",
+    "arcane steadfast": "/Lotus/Upgrades/CosmeticEnhancers/Utility/NoCostCastChanceOnCast",
+    "astralbond": "/Lotus/Types/Sentinels/SentinelPrecepts/VoidBond/VoidVinculum",
+};
+
+const CANONICAL_ALIAS_FALLBACKS: Readonly<Record<string, string>> = {
+    "equinox day aspect blueprint": "Day Aspect Blueprint",
+    "equinox night aspect blueprint": "Night Aspect Blueprint",
+    "voidrig necramech blueprint": "Voidrig Blueprint",
+    "astralbond": "Astral Bond",
 };
 
 function isRecord(value: unknown): value is RawRecord {
@@ -427,13 +488,27 @@ function readConditionalChance(
     };
 }
 
+function cleanRewardAnnotations(value: string): string {
+    return value
+        .replace(/\s*\(\s*[xX]\s*\d+\s*\)\s*/g, " ")
+        .replace(/\*+$/, "")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
 function parseRewardName(value: string): { name: string; quantity: number | null } {
     const normalized = value.replace(/\s+/g, " ").trim();
+    const cacheMatch = normalized.match(/^(.+?)\s+Cache\s*\(\s*([\d,]+)\s*[xX]\s*\)$/i);
+    if (cacheMatch) {
+        const quantity = Number(cacheMatch[2]!.replace(/,/g, ""));
+        const name = cleanRewardAnnotations(cacheMatch[1]!);
+        if (Number.isSafeInteger(quantity) && quantity >= 1 && name) return { name, quantity };
+    }
     const match = normalized.match(/^([\d,]+)\s*[xX]\s*(.+)$/);
-    if (!match) return { name: normalized, quantity: null };
+    if (!match) return { name: cleanRewardAnnotations(normalized), quantity: null };
     const quantity = Number(match[1]!.replace(/,/g, ""));
-    const name = match[2]!.trim();
-    if (!Number.isSafeInteger(quantity) || quantity < 1 || !name) return { name: normalized, quantity: null };
+    const name = cleanRewardAnnotations(match[2]!);
+    if (!Number.isSafeInteger(quantity) || quantity < 1 || !name) return { name: cleanRewardAnnotations(normalized), quantity: null };
     return { name, quantity };
 }
 
@@ -448,6 +523,21 @@ function parseRelicLabel(value: string): RelicLabel | null {
     return { tier: match[1]!, name: match[2]!, refinement };
 }
 
+function dedupeSameLotusPath(candidates: CatalogAliasCandidate[]): CatalogAliasCandidate[] {
+    const byPath = new Map<string, CatalogAliasCandidate>();
+    for (const candidate of candidates) {
+        const previous = byPath.get(candidate.lotusPath);
+        const candRank = candidate.catalogId.startsWith("mods:") ? 3 : candidate.catalogId.startsWith("items:") ? 2 : 1;
+        const prevRank = previous
+            ? (previous.catalogId.startsWith("mods:") ? 3 : previous.catalogId.startsWith("items:") ? 2 : 1)
+            : 0;
+        if (candRank > prevRank) {
+            byPath.set(candidate.lotusPath, candidate);
+        }
+    }
+    return [...byPath.values()];
+}
+
 function findSourceCandidate(
     index: ReadonlyMap<string, CatalogAliasCandidate[]>,
     rawName: string,
@@ -456,16 +546,120 @@ function findSourceCandidate(
     const allowed = explicitCandidates ? new Set(explicitCandidates.map((candidate) => candidate.catalogId)) : null;
     const candidates = (index.get(normalizeAlias(rawName)) ?? []).filter((candidate) => !allowed || allowed.has(candidate.catalogId));
     // Store wrappers describe purchase entries, not the dropped object. If the
-    // same alias has a gameplay identity, prefer that identity. The items and
-    // mods catalogs also project the exact same mod Lotus path twice; use the
-    // mods namespace for that exact path. Distinct gameplay paths stay ambiguous.
+    // same alias has a gameplay identity, prefer that identity. Multiple catalog
+    // namespaces (mods/items/rivens) can project the exact same Lotus path;
+    // prefer mods > items > rivens for that exact path. Distinct gameplay paths stay ambiguous.
     const gameplay = candidates.filter((candidate) => !candidate.lotusPath.startsWith("/Lotus/StoreItems/"));
     const scoped = gameplay.length ? gameplay : candidates;
-    const modPaths = new Set(scoped.filter((candidate) => candidate.catalogId.startsWith("mods:")).map((candidate) => candidate.lotusPath));
-    const filtered = scoped.filter((candidate) => !candidate.catalogId.startsWith("items:") || !modPaths.has(candidate.lotusPath));
+    const filtered = dedupeSameLotusPath(scoped);
     if (filtered.length === 1) return { kind: "resolved", candidate: filtered[0]! };
-    if (filtered.length > 1) return { kind: "ambiguous", candidateCount: filtered.length };
+    if (filtered.length > 1) return { kind: "ambiguous", candidateCount: filtered.length, candidateIds: filtered.map((c) => c.catalogId) };
     return { kind: "missing" };
+}
+
+function resolveCanonicalDropTableCandidate(
+    index: ReadonlyMap<string, CatalogAliasCandidate[]>,
+    rawName: string,
+    explicitCandidates?: CatalogAliasCandidate[],
+): AliasResolution | null {
+    const key = normalizeAlias(rawName);
+    const targetPath = CANONICAL_DROP_TABLE_PATHS[key];
+    if (!targetPath) return null;
+    const allowed = explicitCandidates ? new Set(explicitCandidates.map((candidate) => candidate.catalogId)) : null;
+    const lookupKeys = [rawName, targetPath, ...(CANONICAL_ALIAS_FALLBACKS[key] ? [CANONICAL_ALIAS_FALLBACKS[key]!] : [])];
+    let matches: CatalogAliasCandidate[] = [];
+    for (const lookupKey of lookupKeys) {
+        matches = dedupeSameLotusPath(
+            (index.get(normalizeAlias(lookupKey)) ?? [])
+                .filter((candidate) => candidate.lotusPath === targetPath && (!allowed || allowed.has(candidate.catalogId))),
+        );
+        if (matches.length > 0) break;
+    }
+    return matches.length === 1 ? { kind: "resolved", candidate: matches[0]! } : null;
+}
+
+function resolveRewardTableModCandidate(
+    index: ReadonlyMap<string, CatalogAliasCandidate[]>,
+    name: string,
+    seed: RouteSeed,
+    namedMods: NamedModIndex,
+): AliasResolution | null {
+    const allowed = seed.aliasCandidates ? new Set(seed.aliasCandidates.map((entry) => entry.catalogId)) : null;
+    const allCandidates = (index.get(normalizeAlias(name)) ?? [])
+        .filter((entry) => !entry.lotusPath.startsWith("/Lotus/StoreItems/") && (!allowed || allowed.has(entry.catalogId)));
+    const modCandidates = dedupeSameLotusPath(allCandidates.filter((entry) => entry.catalogId.startsWith("mods:")));
+    if (modCandidates.length === 0) return null;
+
+    // Only disambiguate when any non-mod collisions are non-reward catalog records
+    // (enemy avatars, daily challenges, quest keys) rather than another droppable item.
+    const modPaths = new Set(modCandidates.map((entry) => entry.lotusPath));
+    const nonModOther = allCandidates.filter((entry) =>
+        !entry.catalogId.startsWith("mods:")
+        && !modPaths.has(entry.lotusPath)
+        && !/^\/Lotus\/Types\/(?:Enemies|Challenges|Keys)\//.test(entry.lotusPath));
+    if (nonModOther.length > 0) return null;
+
+    const isConclave = seed.context.gameMode?.toLowerCase() === "conclave";
+    const isArchwing = ARCHWING_MISSION_NODE_IDS[seed.sourceId] === true
+        || seed.context.gameMode?.toLowerCase() === "pursuit";
+    const isPrimedLabel = /^primed\s+/i.test(name);
+
+    let scoped = modCandidates.filter((entry) =>
+        isPrimedLabel || !/\/(?:Beginner|Intermediate|Expert)\//.test(entry.lotusPath));
+    if (scoped.length === 0) scoped = modCandidates;
+
+    if (isConclave) {
+        const pvp = scoped.filter((entry) => entry.lotusPath.startsWith("/Lotus/Upgrades/Mods/PvPMods/"));
+        if (pvp.length > 0) scoped = pvp;
+    } else {
+        const nonPvp = scoped.filter((entry) => !entry.lotusPath.startsWith("/Lotus/Upgrades/Mods/PvPMods/"));
+        if (nonPvp.length > 0) scoped = nonPvp;
+    }
+
+    if (isArchwing) {
+        const archwing = scoped.filter((entry) => /\/Archwing\//i.test(entry.lotusPath));
+        if (archwing.length > 0) scoped = archwing;
+    } else {
+        const nonArchwing = scoped.filter((entry) => !/\/Archwing\//i.test(entry.lotusPath));
+        if (nonArchwing.length > 0) scoped = nonArchwing;
+    }
+
+    const nonFocusOrNemesis = scoped.filter((entry) =>
+        !entry.lotusPath.startsWith("/Lotus/Upgrades/Focus/")
+        && !entry.lotusPath.startsWith("/Lotus/Upgrades/Mods/Nemesis/"));
+    if (nonFocusOrNemesis.length > 0) scoped = nonFocusOrNemesis;
+
+    const scopedIds = scoped.map((entry) => entry.catalogId);
+    const verified = resolveNamedModIdentity(name, scopedIds, namedMods)
+        ?? resolveVerifiedStandardModIdentity(name, scopedIds);
+    if (verified) {
+        const candidate = scoped.find((entry) => entry.catalogId === verified.id);
+        if (candidate) return { kind: "resolved", candidate: { ...candidate, evidence: verified.evidence } };
+    }
+
+    if (scoped.length === 1) {
+        return { kind: "resolved", candidate: scoped[0]! };
+    }
+    return null;
+}
+
+function resolveTrophyBlueprintCandidates(
+    index: ReadonlyMap<string, CatalogAliasCandidate[]>,
+    baseName: string,
+    syndicate: string,
+    vendorAnnotation?: string,
+): CatalogAliasCandidate[] | undefined {
+    if (!/\bTrophy Blueprint$/i.test(baseName)) return undefined;
+    const candidates = (index.get(normalizeAlias(baseName)) ?? [])
+        .filter((candidate) => candidate.lotusPath.includes("/TrophyBlueprints/"));
+    if (candidates.length === 1) return candidates;
+    if (candidates.length > 1 && normalizeAlias(baseName) === "boot trophy blueprint") {
+        const isSolaris = syndicate.toLowerCase() === "solaris united" && !vendorAnnotation;
+        const region = isSolaris ? "/Solaris/TrophyBlueprints/" : "/Eidolon/TrophyBlueprints/";
+        const matched = candidates.filter((candidate) => candidate.lotusPath.includes(region));
+        if (matched.length === 1) return matched;
+    }
+    return undefined;
 }
 
 function exactNamespaceCandidates(
@@ -531,6 +725,10 @@ function addSeed(
     const resolutionName = seed.resolutionAlias ?? seed.rewardName;
     const parsed = parseRewardName(resolutionName);
     let resolution = findSourceCandidate(aliasIndex, parsed.name, seed.aliasCandidates);
+    if (resolution.kind !== "resolved") {
+        const canonical = resolveCanonicalDropTableCandidate(aliasIndex, parsed.name, seed.aliasCandidates);
+        if (canonical) resolution = canonical;
+    }
     // Resolve stripped names only when the official enemy table confirms the source.
     if (resolution.kind === "ambiguous" && seed.sourceKind === "enemy"
         && /\/(?:modLocations|enemyModTables)\.json$/.test(seed.dataset)
@@ -542,6 +740,9 @@ function addSeed(
         const verified = resolveNamedModIdentity(parsed.name, ids, namedMods) ?? resolveVerifiedStandardModIdentity(parsed.name, ids);
         const candidate = candidates.find((entry) => entry.catalogId === verified?.id);
         if (verified && candidate) resolution = { kind: "resolved", candidate: { ...candidate, evidence: verified.evidence } };
+    } else if (resolution.kind === "ambiguous" && REWARD_TABLE_MOD_DISAMBIGUATION_RE.test(seed.dataset)) {
+        const resolvedMod = resolveRewardTableModCandidate(aliasIndex, parsed.name, seed, namedMods);
+        if (resolvedMod) resolution = resolvedMod;
     }
     let quantityAlias = parsed.quantity !== null;
     if (resolution.kind === "missing" && parsed.quantity === null) {
@@ -663,10 +864,12 @@ function addRewardRows(
     aliasIndex: ReadonlyMap<string, CatalogAliasCandidate[]>,
     routes: AcquisitionRoute[],
     diagnostics: Record<string, RouteDatasetDiagnostic>,
+    confirmedModDrops: ReadonlySet<string> = new Set(),
+    namedMods: NamedModIndex = new Map(),
 ): void {
     rows.forEach((row, rowIndex) => {
         const seed = makeSeed(row, rowIndex);
-        if (seed) addSeed(seed, aliasIndex, routes, diagnostics);
+        if (seed) addSeed(seed, aliasIndex, routes, diagnostics, confirmedModDrops, namedMods);
     });
 }
 
@@ -704,6 +907,8 @@ function addMissionRoutes(
     aliasIndex: ReadonlyMap<string, CatalogAliasCandidate[]>,
     routes: AcquisitionRoute[],
     diagnostics: Record<string, RouteDatasetDiagnostic>,
+    confirmedModDrops: ReadonlySet<string> = new Set(),
+    namedMods: NamedModIndex = new Map(),
 ): void {
     const dataset = "external/warframe-drop-data/raw/missionRewards.json";
     const root = unwrapTable(raw, "missionRewards");
@@ -743,7 +948,7 @@ function addMissionRoutes(
                         source: "wfcd",
                         sourceUrl: WFCD_REPOSITORY_URL,
                     };
-                }, aliasIndex, routes, diagnostics);
+                }, aliasIndex, routes, diagnostics, confirmedModDrops, namedMods);
             });
         }
     }
@@ -754,6 +959,8 @@ function addTransientRoutes(
     aliasIndex: ReadonlyMap<string, CatalogAliasCandidate[]>,
     routes: AcquisitionRoute[],
     diagnostics: Record<string, RouteDatasetDiagnostic>,
+    confirmedModDrops: ReadonlySet<string> = new Set(),
+    namedMods: NamedModIndex = new Map(),
 ): void {
     const dataset = "external/warframe-drop-data/raw/transientRewards.json";
     const rows = readArray(raw, "transientRewards");
@@ -784,7 +991,7 @@ function addTransientRoutes(
                     source: "wfcd",
                     sourceUrl: WFCD_REPOSITORY_URL,
                 };
-            }, aliasIndex, routes, diagnostics);
+            }, aliasIndex, routes, diagnostics, confirmedModDrops, namedMods);
         });
     });
 }
@@ -796,6 +1003,8 @@ function addBountyRoutes(
     aliasIndex: ReadonlyMap<string, CatalogAliasCandidate[]>,
     routes: AcquisitionRoute[],
     diagnostics: Record<string, RouteDatasetDiagnostic>,
+    confirmedModDrops: ReadonlySet<string> = new Set(),
+    namedMods: NamedModIndex = new Map(),
 ): void {
     const dataset = `external/warframe-drop-data/raw/${key}.json`;
     for (const [parentIndex, row] of readArray(raw, key).entries()) {
@@ -831,7 +1040,7 @@ function addBountyRoutes(
                     source: "wfcd",
                     sourceUrl: WFCD_REPOSITORY_URL,
                 };
-            }, aliasIndex, routes, diagnostics);
+            }, aliasIndex, routes, diagnostics, confirmedModDrops, namedMods);
         });
     }
 }
@@ -842,6 +1051,8 @@ function addKeyAndSortieRoutes(
     aliasIndex: ReadonlyMap<string, CatalogAliasCandidate[]>,
     routes: AcquisitionRoute[],
     diagnostics: Record<string, RouteDatasetDiagnostic>,
+    confirmedModDrops: ReadonlySet<string> = new Set(),
+    namedMods: NamedModIndex = new Map(),
 ): void {
     const keyDataset = "external/warframe-drop-data/raw/keyRewards.json";
     for (const [parentIndex, row] of readArray(rawKeys, "keyRewards").entries()) {
@@ -872,7 +1083,7 @@ function addKeyAndSortieRoutes(
                     source: "wfcd",
                     sourceUrl: WFCD_REPOSITORY_URL,
                 };
-            }, aliasIndex, routes, diagnostics);
+            }, aliasIndex, routes, diagnostics, confirmedModDrops, namedMods);
         });
     }
 
@@ -895,7 +1106,7 @@ function addKeyAndSortieRoutes(
             source: "wfcd",
             sourceUrl: WFCD_REPOSITORY_URL,
         };
-    }, aliasIndex, routes, diagnostics);
+    }, aliasIndex, routes, diagnostics, confirmedModDrops, namedMods);
 }
 
 function addRelicRoutes(
@@ -1039,6 +1250,7 @@ function addEnemyTableRoutes(
         if (key === "modLocations") {
             const modName = safeString(parent.modName);
             if (!modName || !Array.isArray(parent.enemies)) return;
+            const modCandidates = exactNamespaceCandidates(aliasIndex, modName, "mods");
             rewardRows(parent.enemies).forEach((enemy, index) => {
                 const enemyName = safeString(enemy.enemyName);
                 if (!enemyName) return;
@@ -1052,7 +1264,7 @@ function addEnemyTableRoutes(
                     enemy.enemyModDropChance,
                     "enemyModDropChance",
                     "modName",
-                    exactNamespaceCandidates(aliasIndex, modName, "mods"),
+                    modCandidates.length > 0 ? modCandidates : undefined,
                 );
             });
             return;
@@ -1110,13 +1322,41 @@ function addVendorRoutes(
         addRewardRows(rewardRows(rawRows), (row, rowIndex) => {
             const rewardName = safeString(row.item);
             if (!rewardName) return null;
-            const vendorAnnotationMatch = rewardName.match(/^(.*?)\s*\(([^()]*)\)\s*$/);
-            const unannotatedAlias = vendorAnnotationMatch?.[1]?.trim();
-            const canStripVendorAnnotation = Boolean(unannotatedAlias)
-                && resolveExactCatalogAlias(aliasIndex, rewardName).kind === "missing"
-                && resolveExactCatalogAlias(aliasIndex, unannotatedAlias!).kind === "resolved";
-            const resolutionAlias = canStripVendorAnnotation ? unannotatedAlias : undefined;
-            const vendorAnnotation = resolutionAlias ? vendorAnnotationMatch?.[2]?.trim() : undefined;
+            const isCacheQuantityLabel = /^.+?\s+Cache\s*\(\s*[\d,]+\s*[xX]\s*\)$/i.test(rewardName);
+            const vendorAnnotationMatch = !isCacheQuantityLabel
+                ? rewardName.match(/^(.*?)\s*\(([^()]*)\)\s*$/)
+                : null;
+            const rawUnannotated = vendorAnnotationMatch?.[1]?.trim();
+            const rawAnnotation = vendorAnnotationMatch?.[2]?.trim();
+            let resolutionAlias: string | undefined;
+            let vendorAnnotation: string | undefined;
+            let annotationCandidates: CatalogAliasCandidate[] | undefined;
+
+            if (rawUnannotated && resolveExactCatalogAlias(aliasIndex, rewardName).kind === "missing") {
+                const trophyCandidates = resolveTrophyBlueprintCandidates(aliasIndex, rawUnannotated, syndicate, rawAnnotation);
+                if (trophyCandidates) {
+                    resolutionAlias = rawUnannotated;
+                    vendorAnnotation = rawAnnotation;
+                    annotationCandidates = trophyCandidates;
+                } else if (findSourceCandidate(aliasIndex, rawUnannotated).kind === "resolved"
+                    || resolveCanonicalDropTableCandidate(aliasIndex, rawUnannotated) !== null) {
+                    resolutionAlias = rawUnannotated;
+                    vendorAnnotation = rawAnnotation;
+                } else if (rawAnnotation) {
+                    // Warframe augment annotations such as "Surging Dash (Excalibur)" disambiguate
+                    // a syndicate augment from a same-named Focus school node.
+                    const powersuitMatches = dedupeSameLotusPath(
+                        (aliasIndex.get(normalizeAlias(rawUnannotated)) ?? []).filter((candidate) =>
+                            candidate.lotusPath.toLowerCase().includes(`/powersuits/${rawAnnotation.toLowerCase()}/`)),
+                    );
+                    if (powersuitMatches.length === 1) {
+                        resolutionAlias = rawUnannotated;
+                        vendorAnnotation = rawAnnotation;
+                        annotationCandidates = powersuitMatches;
+                    }
+                }
+            }
+
             const costs: AcquisitionRoute["costs"] = [];
             let costsDisposition: AcquisitionRoute["costsDisposition"] = "unknown";
             if (typeof row.standing === "number" && Number.isFinite(row.standing) && row.standing >= 0) {
@@ -1128,7 +1368,9 @@ function addVendorRoutes(
                 costs.push({ currencyId: null, amount });
                 costsDisposition = costsDisposition === "known" ? "partially-known" : "unknown";
             }
-            const aliasCandidates = vendorListingAliasCandidates(aliasIndex, resolutionAlias ?? rewardName);
+            const aliasCandidates = vendorListingAliasCandidates(aliasIndex, resolutionAlias ?? rewardName)
+                ?? annotationCandidates
+                ?? resolveTrophyBlueprintCandidates(aliasIndex, rewardName, syndicate);
             const prerequisites = vendorListingPrerequisites(syndicate, safeString(row.place));
             return {
                 rewardName,
@@ -1166,15 +1408,15 @@ export function buildNormalizedAcquisitionRoutes(
     const diagnosticsByDataset: Record<string, RouteDatasetDiagnostic> = {};
     const file = (name: string): unknown => rawFiles[name];
 
-    addMissionRoutes(file("missionRewards.json"), aliasIndex, routes, diagnosticsByDataset);
-    addTransientRoutes(file("transientRewards.json"), aliasIndex, routes, diagnosticsByDataset);
-    addBountyRoutes(file("cetusBountyRewards.json"), "cetusBountyRewards", "cetus", aliasIndex, routes, diagnosticsByDataset);
-    addBountyRoutes(file("solarisBountyRewards.json"), "solarisBountyRewards", "solaris", aliasIndex, routes, diagnosticsByDataset);
-    addBountyRoutes(file("deimosRewards.json"), "deimosRewards", "deimos", aliasIndex, routes, diagnosticsByDataset);
-    addBountyRoutes(file("entratiLabRewards.json"), "entratiLabRewards", "entrati-lab", aliasIndex, routes, diagnosticsByDataset);
-    addBountyRoutes(file("hexRewards.json"), "hexRewards", "hex", aliasIndex, routes, diagnosticsByDataset);
-    addBountyRoutes(file("zarimanRewards.json"), "zarimanRewards", "zariman", aliasIndex, routes, diagnosticsByDataset);
-    addKeyAndSortieRoutes(file("keyRewards.json"), file("sortieRewards.json"), aliasIndex, routes, diagnosticsByDataset);
+    addMissionRoutes(file("missionRewards.json"), aliasIndex, routes, diagnosticsByDataset, confirmedModDrops, namedMods);
+    addTransientRoutes(file("transientRewards.json"), aliasIndex, routes, diagnosticsByDataset, confirmedModDrops, namedMods);
+    addBountyRoutes(file("cetusBountyRewards.json"), "cetusBountyRewards", "cetus", aliasIndex, routes, diagnosticsByDataset, confirmedModDrops, namedMods);
+    addBountyRoutes(file("solarisBountyRewards.json"), "solarisBountyRewards", "solaris", aliasIndex, routes, diagnosticsByDataset, confirmedModDrops, namedMods);
+    addBountyRoutes(file("deimosRewards.json"), "deimosRewards", "deimos", aliasIndex, routes, diagnosticsByDataset, confirmedModDrops, namedMods);
+    addBountyRoutes(file("entratiLabRewards.json"), "entratiLabRewards", "entrati-lab", aliasIndex, routes, diagnosticsByDataset, confirmedModDrops, namedMods);
+    addBountyRoutes(file("hexRewards.json"), "hexRewards", "hex", aliasIndex, routes, diagnosticsByDataset, confirmedModDrops, namedMods);
+    addBountyRoutes(file("zarimanRewards.json"), "zarimanRewards", "zariman", aliasIndex, routes, diagnosticsByDataset, confirmedModDrops, namedMods);
+    addKeyAndSortieRoutes(file("keyRewards.json"), file("sortieRewards.json"), aliasIndex, routes, diagnosticsByDataset, confirmedModDrops, namedMods);
     addRelicRoutes(file("relics.json"), aliasIndex, routes, diagnosticsByDataset);
     addEnemyTableRoutes(file("miscItems.json"), "miscItems", aliasIndex, routes, diagnosticsByDataset);
     addEnemyTableRoutes(file("resourceByAvatar.json"), "resourceByAvatar", aliasIndex, routes, diagnosticsByDataset);

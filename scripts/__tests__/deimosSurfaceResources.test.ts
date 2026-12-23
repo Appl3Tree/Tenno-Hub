@@ -19,7 +19,8 @@ describe("Deimos surface resources", () => {
                 expect(CURATED_SOURCES.find(s => s.id === route.sourceId)?.prereqIds).toEqual([PR.HUB_NECRALISK]);
                 expect(route).toMatchObject({ quantityMin: null, quantityMax: null, chance: { kind: "unknown", reasonCode: "unresolved" },
                     prerequisites: [{ kind: "quest", id: PR.HEART_OF_DEIMOS }] });
-                expect(route.evidence.some(e => e.sourceUrl === "https://www.orokinarchives.com/deimos-resources/")).toBe(true);
+                expect(route.evidence.some(e => e.sourceUrl === "https://wiki.warframe.com/w/Cambion_Drift?oldid=2825349")).toBe(true);
+                expect(route.evidence.some(e => e.sourceUrl === "https://warframe.fandom.com/wiki/Cambion_Drift?oldid=2641832")).toBe(true);
                 expect(classifyRouteAvailability(route)).toBe("permanent");
                 expect(classifyRouteAvailability({ ...route, rewardItemId: "items:/Lotus/Unrelated" })).toBe("unknown");
             }

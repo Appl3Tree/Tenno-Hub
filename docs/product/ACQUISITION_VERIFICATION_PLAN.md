@@ -1,0 +1,32 @@
+# Tenno-Hub — Complete Catalog Acquisition Verification Plan
+
+## 1. Baseline & Scope Pinning
+
+- **Baseline `main` Revision:** `d95087eb0fe596b542b0086605c6d470623c035f` (builds directly on `5d501c36b819a0ba9426bc15efc4e3cbe83c2cce`, reviewed in the specification).
+- **Working Branch & Isolated Worktree:** `/home/u1512563739157004/Repos/Tenno-Hub-acquisitions` (`feat/verify-all-acquisitions`).
+- **Authoritative Specification:** `docs/product/ACQUISITION_VERIFICATION_MASTER_PROMPT.md` (verbatim copy of `/tmp/TENNO_HUB_ACQUISITION_VERIFICATION_PROMPT.md`).
+- **Reproduced Baseline Observations:**
+  - `src/data/_generated/farming-obtainability-audit.v1.auto.json`: `6,866` rows, including `338` `unknown` items (`160` recent-update, `103` cosmetic, `43` gameplay, `32` event/promo) matching `scripts/data/acquisition-overhaul/remaining-item-dispositions.v1.json`.
+  - `src/data/_generated/acquisition-route-audit.v2.auto.json`: `52,900` routes from `55,846` raw input rows (`4,808` unmatched, `2,768` ambiguous, `512` duplicates) vs stale `scripts/data/acquisition-overhaul/candidate-summary.v1.json` (`52,777` routes from `29b003f1`, prior to `+123` Star Chart `ExportRegions` core-resource mission routes in `f277f0b6`).
+  - `scripts/data/acquisition-overhaul/quarantined-routes.v1.auto.json`: `532` quarantined routes; `item-certifications.v1.json`: `2,430` items (`0` `warframe.fandom.com` citations).
+  - Live `Judgement Points` (`KelaArenaToken`): `0` normalized routes, falling back to `"Special Gameplay"` disposition instead of 3 distinct Sedna Rathuum arenas (Nakki `0→10`, Yam `10→15`, Vodyanoi `15→25`) and separate Merrow `25` entry / `12` consumed semantics.
+  - Live `Citrine` (`Geode*`): Tyana Pass Rotation C first evidence URL pointed to `https://github.com/Appl3Tree/Tenno-Hub` and Otak exchange pointed to DE Update 32.3 patch notes, both mislabeled `"Wiki"` by `AcquisitionRouteList.tsx:226`; `8.62%/5.65%` DE vs `9.30%/6.10%` Wiki/Fandom disagreement unrecorded; `Crystal Bastion Collection` bundle unmodeled; component blueprint consumption marked `"unknown"`.
+
+## 2. Six-Phase Architecture & Execution Sequence
+
+1. **Phase 1 — Independent Scope & Bidirectional Discovery Inventories:**
+   - `scripts/auditCanonicalAcquisitionScope.ts`: Independent Canonical Entry Inventory across Codex (`19,719`), `FULL_CATALOG`, Search, Inventory, Mods, Arcanes, Relics, Crafting Recipes & nested ingredients, Syndicates/Vendors, Prerequisites/Quests, Abilities, Scans, Challenges, Focus, Star Chart, and Currencies (`27,794+` baseline entries), accounting for every raw ID once with explicit crosswalks, aliases, wrapper redirects, and evidence-backed internal exclusions.
+   - `scripts/buildIndependentSourcesToItemsInventory.ts`: Independent Sources-to-Items Opportunity Inventory from official DE drop tables, Public Export (`ExportRegions`, `ExportSyndicates`, `ExportRecipes`, `ExportEnemies`, `ExportRelics`, `ExportCustoms`, `ExportFlavour`, `ExportWeapons`, `ExportWarframes`, `ExportSentinels`, `ExportGear`, `ExportUpgrades`), WFCD raw tables, and Wiki Circuit/Relic/Vendor data without consulting production `acquisition-routes.v2`.
+2. **Phase 2 — Live Three-Source Online Retrieval & Auditable Ledgers:**
+   - `scripts/harvestOnlineAcquisitionSources.mjs` + `.github/workflows/sync-acquisition-online-sources.yml`: Polite batched online retrieval across **all three mandatory source families** — (1) Digital Extremes Official Drop Tables (`https://www.warframe.com/droptables`) + official DE Patch Notes, (2) Official Warframe Wiki (`https://wiki.warframe.com/api.php` `ns=0` articles + `ns=828` `Module:*` data tables + redirects), and (3) Warframe Fandom Wiki (`https://warframe.fandom.com/api.php` `ns=0` articles + `ns=828` `Module:*` data tables + redirects) — recording `url`, `finalUrl`, `revid` / `publicationDate`, UTC `retrievedAt`, `sha256`, and precise locators.
+   - Structured `Entry`, `SourceCheck`, `Opportunity`, `Decision`, and `Verification` ledgers stored outside initial client startup payload, plus extended `normalizedFarmingData.ts` & runtime disposition schemas.
+3. **Phase 3 — Permanent Worked Examples & Core Engine Fixes:**
+   - Section 3A `Judgement Points` (Nakki `0→10`, Yam `10→15`, Vodyanoi `15→25` non-consumed minimum balances; Merrow `25` entry / `12` consumed on Saryn BPs & Kela drops; planner non-consumed balance support tested at `0, 9, 10, 14, 15, 24, 25`, and unavailable state).
+   - Section 3B `Citrine` & `Crystal Fragments` (`Geode` + 4 BPs + 3 built components + `Belric`/`Rania` normal & Steel Path payouts + `Crystal Bastion Collection`; preserved `8.62%/5.65%` DE vs `9.30%/6.10%` Wiki/Fandom conflict decision; `1,500` Belric / `1,550` Rania total reduced by owned BPs; accurate authority link labels).
+   - Fix `itemAcquisition.ts` multi-offer vendor suppression & colliding IDs, `itemAcquisitionMethodsLoader.ts` retryable partial blueprint failures, and `sharedRequirementEngine.ts` minimum-balance / cycle / shared-ingredient / trade-only rules.
+4. **Phase 4 — Full Catalog Bidirectional Reconciliation & Zero-Unknown Closure:**
+   - Reconcile Item-to-Sources ∪ Sources-to-Items across all 9 source families, closing all `338` `remaining-item-dispositions`, reassessing all `532` quarantined routes, resolving all `4,808` unmatched & `2,768` ambiguous labels, and re-verifying all `2,430` prior certifications + every remaining canonical entry against all three online source families (`0` `Special Gameplay` / `verified-unproven` placeholders).
+5. **Phase 5 — How-to-Get UX Overhaul & Dev-Only Acquisition Dashboard:**
+   - Action-grouped `How to Get` destination with reconciled counts, accurate authority badges (`DE drop table`, `Update notes`, `Warframe Wiki`, `Fandom archive`) + exact section/node/rotation/slot locators + conflict disclosures, full non-truncated expansion, responsive `320px..1920px` dark/light WCAG 2.2 AA layouts, cross-page consistency, and a dev-only searchable Acquisition Verification tab in `DevProductDashboard.tsx` (`0` bytes in `dist/`).
+6. **Phase 6 — 8 Fault-Injection Negative Controls, Exhaustive Multi-Browser Matrix, 30-Run Benchmarks & Live Release:**
+   - Executable `scripts/auditCompleteAcquisitionVerification.ts` + all 8 fault-injection suites, Chromium/WebKit/Firefox desktop & touch-mobile traversal, 30-run paired cold/warm benchmarks, adversarial review, rollback rehearsal, PR CI, merge, GitHub Pages deploy, and live verification.

@@ -12,8 +12,15 @@ const parts = ["Chassis", "Helmet", "Systems"] as const;
 const official: SourceEvidence = { source: "official", dataset: "Warframe Update 36: Jade Shadows",
     sourceUrl: "https://www.warframe.com/en/patch-notes/pc/36-0-0",
     field: "Jade acquisition, Ascension access and Ordis exchange", confidence: "verified" };
-const prices: SourceEvidence = { source: "maintainer", dataset: "Prima Games: Jade exchange prices",
-    sourceUrl: "https://primagames.com/tips/how-to-get-jade-in-warframe",
+const prices: SourceEvidence = { source: "warframe-wiki", dataset: "Warframe Wiki: Jade exchange prices",
+    recordKey: "revision:2795757", sourceRevision: "2795757", authorityLabel: "Warframe Wiki",
+    locator: "Jade > Acquisition (Ordis Vestigial Motes)",
+    sourceUrl: "https://wiki.warframe.com/w/Jade?oldid=2795757",
+    field: "Main and component blueprint exchange costs", confidence: "verified" };
+const jadeFandom: SourceEvidence = { source: "fandom-wiki", dataset: "Fandom archive: Jade exchange prices",
+    recordKey: "revision:2632166", sourceRevision: "2632166", authorityLabel: "Fandom archive",
+    locator: "Jade > Acquisition",
+    sourceUrl: "https://warframe.fandom.com/wiki/Jade?oldid=2632166",
     field: "Main and component blueprint exchange costs", confidence: "verified" };
 const drops: SourceEvidence = { source: "official", dataset: "Digital Extremes published drop tables",
     sourceUrl: "https://www.warframe.com/droptables", field: "Brutus Ascension component slots", confidence: "verified" };
@@ -33,7 +40,7 @@ export function buildJadeExchangeRoutes(catalog: Readonly<Record<string, unknown
             quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
             inputDisposition: "none", inputs: [], costsDisposition: "known",
             costs: [{ currencyId: motes, amount: suffix === "Blueprint" ? 450 : 150 }],
-            prerequisitesDisposition: "known", prerequisites: [gate], availability: "available", evidence: [official, prices] });
+            prerequisitesDisposition: "known", prerequisites: [gate], availability: "available", evidence: [official, prices, jadeFandom] });
     });
 }
 
@@ -98,9 +105,9 @@ export function auditJadeAscension(entries: readonly JadeProjection[], routes: r
 }
 
 const weapons = [
-    { name: "Harmony", id: "TnChoirScytheBlueprint", priceUrl: "https://primagames.com/tips/how-to-get-harmony-in-warframe" },
-    { name: "Cantare", id: "TnChoirKunaiBlueprint", priceUrl: "https://primagames.com/tips/how-to-get-cantare-in-warframe" },
-    { name: "Evensong", id: "TnChoirBowBlueprint", priceUrl: "https://primagames.com/tips/how-to-get-evensong-in-warframe" },
+    { name: "Harmony", id: "TnChoirScytheBlueprint", wikiRev: "2789911", fandomRev: "2655760" },
+    { name: "Cantare", id: "TnChoirKunaiBlueprint", wikiRev: "2797776", fandomRev: "2641021" },
+    { name: "Evensong", id: "TnChoirBowBlueprint", wikiRev: "2835001", fandomRev: "2661040" },
 ] as const;
 const weaponId = (id: string) => "items:/Lotus/Types/Recipes/Weapons/" + id;
 
@@ -117,8 +124,19 @@ export function buildJadeWeaponExchanges(catalog: Readonly<Record<string, unknow
             quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
             inputDisposition: "none", inputs: [], costsDisposition: "known", costs: [{ currencyId: motes, amount: 300 }],
             prerequisitesDisposition: "known", prerequisites: [gate], availability: "available",
-            evidence: [official, { source: "maintainer", dataset: "Prima Games: " + w.name + " exchange price",
-                sourceUrl: w.priceUrl, field: "Weapon blueprint exchange cost", confidence: "verified" }] });
+            evidence: [
+                official,
+                { source: "warframe-wiki", dataset: "Warframe Wiki: " + w.name + " exchange price",
+                    recordKey: "revision:" + w.wikiRev, sourceRevision: w.wikiRev, authorityLabel: "Warframe Wiki",
+                    locator: w.name + " > Acquisition (Ordis Vestigial Motes)",
+                    sourceUrl: "https://wiki.warframe.com/w/" + w.name + "?oldid=" + w.wikiRev,
+                    field: "Weapon blueprint exchange cost", confidence: "verified" },
+                { source: "fandom-wiki", dataset: "Fandom archive: " + w.name + " exchange price",
+                    recordKey: "revision:" + w.fandomRev, sourceRevision: w.fandomRev, authorityLabel: "Fandom archive",
+                    locator: w.name + " > Acquisition",
+                    sourceUrl: "https://warframe.fandom.com/wiki/" + w.name + "?oldid=" + w.fandomRev,
+                    field: "Weapon blueprint exchange cost", confidence: "verified" },
+            ] });
     });
 }
 

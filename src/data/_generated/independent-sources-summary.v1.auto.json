@@ -1,0 +1,523 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "scripts/buildIndependentSourcesToItemsInventory.ts",
+  "sourceMetadata": {
+    "officialDropTablesSha256": "2573a0692ff6aea9d800653e4889bf352c11c974c83e6d64948c65711a5f33cb",
+    "publicExportCommitSha": "8ca032d0c3379476c8623d7361ad057a569d0ecc",
+    "wikiCircuitRevision": 2832575,
+    "wikiNormalCircuitRevision": 2832575
+  },
+  "totalOccurrences": 80241,
+  "distinctResolvedExactItems": 9179,
+  "countsByDataset": {
+    "official_drop_tables": 44250,
+    "public_export_regions": 123,
+    "public_export_syndicates": 1933,
+    "public_export_recipes": 2185,
+    "public_export_relics": 20168,
+    "public_export_market": 6577,
+    "wiki_circuit_rewards": 255,
+    "syndicate_vendor_catalog": 4750
+  },
+  "countsBySection": {
+    "AdditionalItemByAvatar": 76,
+    "BlueprintByAvatar": 575,
+    "BoosterPacks": 2538,
+    "CetusBounties": 711,
+    "CircuitIncarnonMarket": 45,
+    "CircuitNormalWarframes": 165,
+    "CircuitSteelPathIncarnons": 45,
+    "ClanDojoBlueprintReplication": 160,
+    "ClanResearchRecipes": 160,
+    "DeimosBounties": 893,
+    "EntratiLabBounties": 41,
+    "FoundryRecipes": 1865,
+    "HexBounties": 59,
+    "JunctionRewards": 42,
+    "Keys": 668,
+    "MarketCredits": 214,
+    "MarketPlatinum": 3064,
+    "Missions": 10560,
+    "ModByAvatar": 7512,
+    "OtakCitrineExchange": 4,
+    "PrimeSellingDucats": 761,
+    "RegionMiscItemFees": 4,
+    "RegionMissionRewards": 77,
+    "RelicManifests": 20168,
+    "Relics": 20048,
+    "ResourceByAvatar": 1711,
+    "SigilByAvatar": 81,
+    "SolarisBounties": 474,
+    "Sorties": 17,
+    "SyndicateFavours": 1931,
+    "SyndicateInitiationRewards": 2,
+    "SyndicateVendorOfferings": 2463,
+    "Transient": 781,
+    "WfcdSyndicates": 2283,
+    "ZarimanBounties": 43
+  },
+  "countsByResolutionStatus": {
+    "resolved_exact": 76177,
+    "resolved_multi_variant_explicit": 30,
+    "ambiguous_candidates": 35,
+    "unmatched_label": 3999
+  },
+  "countsByDatasetAndResolutionStatus": {
+    "official_drop_tables": {
+      "resolved_exact": 40557,
+      "resolved_multi_variant_explicit": 1,
+      "ambiguous_candidates": 13,
+      "unmatched_label": 3679
+    },
+    "public_export_regions": {
+      "resolved_exact": 39,
+      "resolved_multi_variant_explicit": 0,
+      "ambiguous_candidates": 0,
+      "unmatched_label": 84
+    },
+    "public_export_syndicates": {
+      "resolved_exact": 1887,
+      "resolved_multi_variant_explicit": 10,
+      "ambiguous_candidates": 0,
+      "unmatched_label": 36
+    },
+    "public_export_recipes": {
+      "resolved_exact": 2103,
+      "resolved_multi_variant_explicit": 0,
+      "ambiguous_candidates": 0,
+      "unmatched_label": 82
+    },
+    "public_export_relics": {
+      "resolved_exact": 20168,
+      "resolved_multi_variant_explicit": 0,
+      "ambiguous_candidates": 0,
+      "unmatched_label": 0
+    },
+    "public_export_market": {
+      "resolved_exact": 6577,
+      "resolved_multi_variant_explicit": 0,
+      "ambiguous_candidates": 0,
+      "unmatched_label": 0
+    },
+    "wiki_circuit_rewards": {
+      "resolved_exact": 255,
+      "resolved_multi_variant_explicit": 0,
+      "ambiguous_candidates": 0,
+      "unmatched_label": 0
+    },
+    "syndicate_vendor_catalog": {
+      "resolved_exact": 4591,
+      "resolved_multi_variant_explicit": 19,
+      "ambiguous_candidates": 22,
+      "unmatched_label": 118
+    }
+  },
+  "countsByUnmatchedReason": {
+    "currency_endo": 2236,
+    "currency_credits": 510,
+    "currency_standing_or_other": 1,
+    "placeholder_regional_pool": 811,
+    "mission_only_pickup_or_lore": 20,
+    "internal_engine_or_delivery_item": 37,
+    "retired_or_historical_entry": 0,
+    "missing_catalog_entry": 384
+  },
+  "slotMultiplicity": {
+    "totalPools": 12961,
+    "singleSlotOccurrences": 78185,
+    "multiSlotOccurrences": 2056,
+    "multiSlotGroups": 902,
+    "maxSlotCountInSinglePool": 7,
+    "countsBySlotMultiplicity": {
+      "1": 78185,
+      "2": 1490,
+      "3": 330,
+      "4": 76,
+      "5": 45,
+      "6": 108,
+      "7": 7
+    },
+    "sampleMultiSlotPools": [
+      {
+        "dataset": "official_drop_tables",
+        "section": "Missions",
+        "sourceId": "data:node/jupiter/carpo-caches",
+        "rotation": "B",
+        "stage": null,
+        "gameMode": "Caches",
+        "rawReward": "400 Endo",
+        "canonicalId": null,
+        "slotCount": 7,
+        "slotChances": [
+          0.1265,
+          0.1265,
+          0.1265,
+          0.1106,
+          0.1106,
+          0.0101,
+          0.0101
+        ]
+      },
+      {
+        "dataset": "official_drop_tables",
+        "section": "Missions",
+        "sourceId": "data:node/mercury/neruda-caches",
+        "rotation": "B",
+        "stage": null,
+        "gameMode": "Caches",
+        "rawReward": "400 Endo",
+        "canonicalId": null,
+        "slotCount": 6,
+        "slotChances": [
+          0.1265,
+          0.1265,
+          0.1265,
+          0.2211,
+          0.0101,
+          0.0101
+        ]
+      },
+      {
+        "dataset": "official_drop_tables",
+        "section": "Missions",
+        "sourceId": "data:node/mars/gradivus-caches",
+        "rotation": "B",
+        "stage": null,
+        "gameMode": "Caches",
+        "rawReward": "400 Endo",
+        "canonicalId": null,
+        "slotCount": 6,
+        "slotChances": [
+          0.1265,
+          0.1265,
+          0.1265,
+          0.2211,
+          0.0101,
+          0.0101
+        ]
+      },
+      {
+        "dataset": "official_drop_tables",
+        "section": "Missions",
+        "sourceId": "data:node/jupiter/adrastea-caches",
+        "rotation": "B",
+        "stage": null,
+        "gameMode": "Caches",
+        "rawReward": "400 Endo",
+        "canonicalId": null,
+        "slotCount": 6,
+        "slotChances": [
+          0.1265,
+          0.1265,
+          0.1265,
+          0.2211,
+          0.0101,
+          0.0101
+        ]
+      },
+      {
+        "dataset": "official_drop_tables",
+        "section": "Missions",
+        "sourceId": "data:node/saturn/pallene-caches",
+        "rotation": "B",
+        "stage": null,
+        "gameMode": "Caches",
+        "rawReward": "400 Endo",
+        "canonicalId": null,
+        "slotCount": 6,
+        "slotChances": [
+          0.1265,
+          0.1265,
+          0.1265,
+          0.2211,
+          0.0101,
+          0.0101
+        ]
+      },
+      {
+        "dataset": "official_drop_tables",
+        "section": "Missions",
+        "sourceId": "data:node/saturn/calypso-caches",
+        "rotation": "B",
+        "stage": null,
+        "gameMode": "Caches",
+        "rawReward": "400 Endo",
+        "canonicalId": null,
+        "slotCount": 6,
+        "slotChances": [
+          0.1265,
+          0.1265,
+          0.1265,
+          0.2211,
+          0.0101,
+          0.0101
+        ]
+      },
+      {
+        "dataset": "official_drop_tables",
+        "section": "Missions",
+        "sourceId": "data:node/uranus/portia-caches",
+        "rotation": "B",
+        "stage": null,
+        "gameMode": "Caches",
+        "rawReward": "400 Endo",
+        "canonicalId": null,
+        "slotCount": 6,
+        "slotChances": [
+          0.1265,
+          0.1265,
+          0.1265,
+          0.1106,
+          0.1106,
+          0.020099999999999996
+        ]
+      },
+      {
+        "dataset": "official_drop_tables",
+        "section": "Missions",
+        "sourceId": "data:node/neptune/thalassa-caches",
+        "rotation": "B",
+        "stage": null,
+        "gameMode": "Caches",
+        "rawReward": "400 Endo",
+        "canonicalId": null,
+        "slotCount": 6,
+        "slotChances": [
+          0.1265,
+          0.1265,
+          0.1265,
+          0.1106,
+          0.1106,
+          0.020099999999999996
+        ]
+      },
+      {
+        "dataset": "official_drop_tables",
+        "section": "Missions",
+        "sourceId": "data:node/neptune/halimede-caches",
+        "rotation": "B",
+        "stage": null,
+        "gameMode": "Caches",
+        "rawReward": "400 Endo",
+        "canonicalId": null,
+        "slotCount": 6,
+        "slotChances": [
+          0.1265,
+          0.1265,
+          0.1265,
+          0.1106,
+          0.1106,
+          0.020099999999999996
+        ]
+      },
+      {
+        "dataset": "official_drop_tables",
+        "section": "Missions",
+        "sourceId": "data:node/pluto/charon-caches",
+        "rotation": "B",
+        "stage": null,
+        "gameMode": "Caches",
+        "rawReward": "400 Endo",
+        "canonicalId": null,
+        "slotCount": 6,
+        "slotChances": [
+          0.1265,
+          0.1265,
+          0.1265,
+          0.1106,
+          0.1106,
+          0.020099999999999996
+        ]
+      },
+      {
+        "dataset": "official_drop_tables",
+        "section": "Missions",
+        "sourceId": "data:node/pluto/cypress-caches",
+        "rotation": "B",
+        "stage": null,
+        "gameMode": "Caches",
+        "rawReward": "400 Endo",
+        "canonicalId": null,
+        "slotCount": 6,
+        "slotChances": [
+          0.1265,
+          0.1265,
+          0.1265,
+          0.1106,
+          0.1106,
+          0.020099999999999996
+        ]
+      },
+      {
+        "dataset": "official_drop_tables",
+        "section": "Missions",
+        "sourceId": "data:node/ceres/thon-caches",
+        "rotation": "B",
+        "stage": null,
+        "gameMode": "Caches",
+        "rawReward": "400 Endo",
+        "canonicalId": null,
+        "slotCount": 6,
+        "slotChances": [
+          0.1265,
+          0.1265,
+          0.1265,
+          0.2211,
+          0.0101,
+          0.0101
+        ]
+      },
+      {
+        "dataset": "official_drop_tables",
+        "section": "Missions",
+        "sourceId": "data:node/ceres/ker-caches",
+        "rotation": "B",
+        "stage": null,
+        "gameMode": "Caches",
+        "rawReward": "400 Endo",
+        "canonicalId": null,
+        "slotCount": 6,
+        "slotChances": [
+          0.1265,
+          0.1265,
+          0.1265,
+          0.2211,
+          0.0101,
+          0.0101
+        ]
+      },
+      {
+        "dataset": "official_drop_tables",
+        "section": "Missions",
+        "sourceId": "data:node/venus/ishtar-caches",
+        "rotation": "B",
+        "stage": null,
+        "gameMode": "Caches",
+        "rawReward": "400 Endo",
+        "canonicalId": null,
+        "slotCount": 6,
+        "slotChances": [
+          0.1265,
+          0.1265,
+          0.1265,
+          0.2211,
+          0.0101,
+          0.0101
+        ]
+      },
+      {
+        "dataset": "official_drop_tables",
+        "section": "Missions",
+        "sourceId": "data:node/sedna/rusalka-caches",
+        "rotation": "B",
+        "stage": null,
+        "gameMode": "Caches",
+        "rawReward": "400 Endo",
+        "canonicalId": null,
+        "slotCount": 6,
+        "slotChances": [
+          0.1265,
+          0.1265,
+          0.1265,
+          0.1106,
+          0.1106,
+          0.020099999999999996
+        ]
+      },
+      {
+        "dataset": "official_drop_tables",
+        "section": "Missions",
+        "sourceId": "data:node/sedna/phithale-caches",
+        "rotation": "B",
+        "stage": null,
+        "gameMode": "Caches",
+        "rawReward": "400 Endo",
+        "canonicalId": null,
+        "slotCount": 6,
+        "slotChances": [
+          0.1265,
+          0.1265,
+          0.1265,
+          0.1106,
+          0.1106,
+          0.020099999999999996
+        ]
+      },
+      {
+        "dataset": "official_drop_tables",
+        "section": "Missions",
+        "sourceId": "data:node/void/stribog-caches",
+        "rotation": "B",
+        "stage": null,
+        "gameMode": "Caches",
+        "rawReward": "400 Endo",
+        "canonicalId": null,
+        "slotCount": 6,
+        "slotChances": [
+          0.1265,
+          0.1265,
+          0.1265,
+          0.1106,
+          0.1106,
+          0.020099999999999996
+        ]
+      },
+      {
+        "dataset": "official_drop_tables",
+        "section": "Missions",
+        "sourceId": "data:node/kuva-fortress/dakata-caches",
+        "rotation": "B",
+        "stage": null,
+        "gameMode": "Caches",
+        "rawReward": "400 Endo",
+        "canonicalId": null,
+        "slotCount": 6,
+        "slotChances": [
+          0.1265,
+          0.1265,
+          0.1265,
+          0.1106,
+          0.1106,
+          0.020099999999999996
+        ]
+      },
+      {
+        "dataset": "official_drop_tables",
+        "section": "Missions",
+        "sourceId": "data:node/mercury/terminus-caches",
+        "rotation": "B",
+        "stage": null,
+        "gameMode": "Caches",
+        "rawReward": "400 Endo",
+        "canonicalId": null,
+        "slotCount": 6,
+        "slotChances": [
+          0.1265,
+          0.1265,
+          0.1265,
+          0.2211,
+          0.0101,
+          0.0101
+        ]
+      },
+      {
+        "dataset": "official_drop_tables",
+        "section": "Keys",
+        "sourceId": "data:key/help-clem-retrieve-the-relic",
+        "rotation": "A",
+        "stage": null,
+        "gameMode": null,
+        "rawReward": "Clem Clone Blueprint",
+        "canonicalId": "items:/Lotus/Types/Recipes/Components/ClemBallBlueprint",
+        "slotCount": 5,
+        "slotChances": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ]
+  }
+}

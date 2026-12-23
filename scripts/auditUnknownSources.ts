@@ -1,4 +1,4 @@
-import { writeFile } from "fs/promises";
+import { mkdir, writeFile } from "fs/promises";
 import path from "path";
 import { fileURLToPath } from "url";
 
@@ -13,7 +13,7 @@ import syndicatesJson from "../external/warframe-drop-data/raw/syndicates.json";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
-const MARKDOWN_OUTPUT = path.join(ROOT, "UNKNOWN_SOURCE_AUDIT.md");
+const MARKDOWN_OUTPUT = path.join(ROOT, ".cache/unknown-source-audit.md");
 const JSON_OUTPUT = path.join(ROOT, "src/data/_generated/unknown-source-audit.auto.json");
 
 const BLUEPRINT_UNCLASSIFIED = "data:blueprint/unclassified";
@@ -591,6 +591,8 @@ async function main(): Promise<void> {
         coarseManualMappings,
     };
 
+    await mkdir(path.dirname(JSON_OUTPUT), { recursive: true });
+    await mkdir(path.dirname(MARKDOWN_OUTPUT), { recursive: true });
     await writeFile(JSON_OUTPUT, `${JSON.stringify(report, null, 2)}\n`, "utf-8");
     await writeFile(MARKDOWN_OUTPUT, `${renderMarkdown(report)}\n`, "utf-8");
 
