@@ -275,7 +275,7 @@
       "command": "npx tsx scripts/verifyProductTracker.ts",
       "requiredForRelease": true,
       "status": "passing",
-      "lastRunSha": "99a499b071d008a64cbee0289be16c648e31917f",
+      "lastRunSha": "b987ea2b2391e99b23731e60e4fb9f976eb88adf",
       "summary": "Validates all 7 tracker shards, 23 canonical route slugs, expected controls, API field dispositions, counts, and zero premature verified claims."
     },
     {
@@ -285,7 +285,7 @@
       "command": "npx tsc -b && npm run build",
       "requiredForRelease": true,
       "status": "passing",
-      "lastRunSha": "99a499b071d008a64cbee0289be16c648e31917f",
+      "lastRunSha": "b987ea2b2391e99b23731e60e4fb9f976eb88adf",
       "summary": "Verifies zero TypeScript errors across tsconfig.app.json and tsconfig.node.json and builds /Tenno-Hub/ production assets."
     },
     {
@@ -295,7 +295,7 @@
       "command": "npm run lint",
       "requiredForRelease": true,
       "status": "passing",
-      "lastRunSha": "99a499b071d008a64cbee0289be16c648e31917f",
+      "lastRunSha": "b987ea2b2391e99b23731e60e4fb9f976eb88adf",
       "summary": "Verifies ESLint passes across all TypeScript and React files."
     },
     {
@@ -305,7 +305,7 @@
       "command": "npm run build && node -e \"const fs=require('fs'),path=require('path');for(const f of fs.readdirSync('dist/assets')){if(f.endsWith('.js')&&fs.readFileSync(path.join('dist/assets',f),'utf8').includes('FEAT-DEV-TRACKER'))process.exit(1)}\"",
       "requiredForRelease": true,
       "status": "passing",
-      "lastRunSha": "99a499b071d008a64cbee0289be16c648e31917f",
+      "lastRunSha": "b987ea2b2391e99b23731e60e4fb9f976eb88adf",
       "summary": "Proves import.meta.env.DEV tree-shaking excludes all product tracker JSON shards and dev dashboard UI from dist/."
     },
     {
@@ -315,7 +315,7 @@
       "command": "npm test",
       "requiredForRelease": true,
       "status": "passing",
-      "lastRunSha": "99a499b071d008a64cbee0289be16c648e31917f",
+      "lastRunSha": "b987ea2b2391e99b23731e60e4fb9f976eb88adf",
       "summary": "Runs all non-exhaustive Vitest suites including Descendia normalizer, tracker verifier, Star Chart, and progression engines."
     },
     {
@@ -385,7 +385,7 @@
       "command": "npm run test:e2e:smoke",
       "requiredForRelease": true,
       "status": "passing",
-      "lastRunSha": "99a499b071d008a64cbee0289be16c648e31917f",
+      "lastRunSha": "b987ea2b2391e99b23731e60e4fb9f976eb88adf",
       "summary": "Exercises all 23 canonical routes (including #/codex), #search-detail, shared build URLs, Descendia 4-modifier expansion, Chromium/WebKit/Firefox, and 1440x900 + 390x844 touch."
     },
     {
@@ -405,8 +405,8 @@
       "command": "npm run audit:codex-releases && npm run verify:codex-records",
       "requiredForRelease": true,
       "status": "passing",
-      "lastRunSha": "a241f2bfb2f08ba61f1f3762f5278d9c72099856",
-      "summary": "Verified 1,016 ordered Warframe releases, 19,719 reconciled collectibles (4,684 explicit non-collectible exclusions), 28 primary Update 42/43.5/historical regression assertions, 2 mutation-injection traps, and 19,719/19,719 record & control assertions."
+      "lastRunSha": "b987ea2b2391e99b23731e60e4fb9f976eb88adf",
+      "summary": "Verified 1,016 ordered Warframe releases, 19,715 reconciled collectibles (4,688 explicit non-collectible exclusions), 28 primary Update 42/43.5/historical regression assertions, 2 mutation-injection traps, and 19,715/19,715 record & control assertions."
     },
     {
       "id": "GATE-CATALOG-MEDIA-INTEGRITY",
@@ -425,7 +425,7 @@
       "command": "npm run audit:acquisition-complete && npm run audit:acquisition-validation && npm run test:e2e:acquisition-verification && npm run benchmark:acquisition-30run",
       "requiredForRelease": true,
       "status": "passing",
-      "lastRunSha": "99a499b071d008a64cbee0289be16c648e31917f",
+      "lastRunSha": "b987ea2b2391e99b23731e60e4fb9f976eb88adf",
       "summary": "Verified 25,479 canonical entries (24,509 acquisition-bearing, 907 inherent/base, 63 redirected wrappers) across 76,437 live 3-source provider checks (0 missing/failed), 59,104 primary-verified routes (0 forbidden URLs, 0 placeholders), 24,509/24,509 UI cases passed, 0 audit:acquisition-complete violations, 8/8 fault-injection suites, 10/10 Chromium/WebKit/Firefox E2E matrix, 51/51 23-route smoke checks, dist/ 260.24 MiB (0 dev-leak files), and 30-run paired cold/warm benchmarks within all budgets."
     }
   ]
