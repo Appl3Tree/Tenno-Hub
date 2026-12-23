@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "generatedAtUtc": "2026-12-23T18:28:15.000Z",
+  "releasePr": "https://github.com/Appl3Tree/Tenno-Hub/pull/496",
+  "featureCommitShas": [
+    "2d9c9ddd94",
+    "ed42f54d9f"
+  ],
+  "mergedMainSha": "56f4eee315a8e51281c840fd077c85c4c7f49b29",
+  "deployedBuildId": "56f4eee",
+  "deploymentUrl": "https://appl3tree.github.io/Tenno-Hub/",
+  "rollbackBaseline": {
+    "mainSha": "c148aef1cd12df92bb5ed2da58b1e29e86422b8c",
+    "deployPagesRunUrl": "https://github.com/Appl3Tree/Tenno-Hub/actions/runs/51312570501"
+  },
+  "postMergeWorkflowRuns": {
+    "deployPages": "https://github.com/Appl3Tree/Tenno-Hub/actions/runs/51405763088",
+    "e2eSmoke": "https://github.com/Appl3Tree/Tenno-Hub/actions/runs/51405763123",
+    "farmingPlanner": "https://github.com/Appl3Tree/Tenno-Hub/actions/runs/51405763093",
+    "accountIntegration": "https://github.com/Appl3Tree/Tenno-Hub/actions/runs/51405763165"
+  },
+  "verifiedShareableRoutes": [
+    "#/codex?xcat=blueprints",
+    "#/codex?xavail=prime_vaulted",
+    "#/codex?avail=prime_available,prime_vaulted",
+    "#/codex?mr_state=unmastered",
+    "#/codex?update=42&xcat=blueprints&xavail=prime_vaulted&mr_state=hide_mastered"
+  ],
+  "liveMatrix": [
+    {
+      "engine": "chromium",
+      "viewport": "1440x900",
+      "touch": false,
+      "liveVersion": "56f4eee",
+      "freshLoadCount": 18408,
+      "cachedReloadCount": 18408,
+      "combinedU42Count": 337,
+      "modsExcludeAndSingleChipRestoreVerified": true,
+      "appConsoleErrors": 0,
+      "pageErrors": 0,
+      "pagesHttpErrors": 0
+    },
+    {
+      "engine": "chromium",
+      "viewport": "390x844",
+      "touch": true,
+      "liveVersion": "56f4eee",
+      "freshLoadCount": 18408,
+      "cachedReloadCount": 18408,
+      "combinedU42Count": 337,
+      "fixedCoordinateMultiTapVerified": true,
+      "modsExcludeAndSingleChipRestoreVerified": true,
+      "appConsoleErrors": 0,
+      "pageErrors": 0,
+      "pagesHttpErrors": 0
+    },
+    {
+      "engine": "webkit",
+      "viewport": "1440x900",
+      "touch": false,
+      "liveVersion": "56f4eee",
+      "freshLoadCount": 18408,
+      "cachedReloadCount": 18408,
+      "combinedU42Count": 337,
+      "modsExcludeAndSingleChipRestoreVerified": true,
+      "appConsoleErrors": 0,
+      "pageErrors": 0,
+      "pagesHttpErrors": 0
+    },
+    {
+      "engine": "webkit",
+      "viewport": "390x844",
+      "touch": true,
+      "liveVersion": "56f4eee",
+      "freshLoadCount": 18408,
+      "cachedReloadCount": 18408,
+      "combinedU42Count": 337,
+      "fixedCoordinateMultiTapVerified": true,
+      "modsExcludeAndSingleChipRestoreVerified": true,
+      "appConsoleErrors": 0,
+      "pageErrors": 0,
+      "pagesHttpErrors": 0
+    }
+  ],
+  "allPassed": true
+}

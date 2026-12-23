@@ -79,7 +79,7 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `FEAT-CATALOG-MEDIA-SAME-ORIGIN` | `M1` | `#search-detail` | `P0` | `verified` | `independently_verified` | 2 | 1 | proposed |
 | `FEAT-CATALOG-MEDIA-UI-ROLLOUT` | `M2` | `inventory` | `P0` | `verified` | `independently_verified` | 1 | 1 | proposed |
 | `FEAT-ACQUISITION-VERIFICATION` | `M2` | `#search-detail` | `P0` | `verified` | `independently_verified` | 2 | 2 | core |
-| `FEAT-CODEX-INCLUSION-EXCLUSION-FILTERS` | `M3` | `codex` | `P0` | `verified` | `independently_verified` | 3 | 3 | core |
+| `FEAT-CODEX-INCLUSION-EXCLUSION-FILTERS` | `M3` | `codex` | `P0` | `released` | `independently_verified` | 3 | 3 | core |
 
 ## Verified Baseline Defect Ledger (51)
 
@@ -133,9 +133,9 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `DEF-DEAD-ENEMY-AND-RELIC-FILENAMES` | `P1` | `M1` | `FEAT-CATALOG-MEDIA-SAME-ORIGIN` | `verified` | `no` | `scripts/fetchPublicExportSupplementIcons.mjs` | 638 Enemy.json Filenames & 5 Relic Era Fallback Filenames Return 404 on Upstream WFCD Host |
 | `DEF-ACQ-JUDGEMENT-POINTS-ARENAS` | `P0` | `M2` | `FEAT-ACQUISITION-VERIFICATION` | `verified` | `no` | `scripts/lib/judgementPointsAcquisition.ts` | Judgement Points Collapsed to 'Special Gameplay' Without Per-Arena Rathuum Routes or Non-Consumed Balance Semantics |
 | `DEF-ACQ-CITRINE-CONFLICT-AND-LINKS` | `P0` | `M2` | `FEAT-ACQUISITION-VERIFICATION` | `verified` | `no` | `scripts/lib/citrineBlueprints.ts` | Citrine Blueprint Mislabeled DE Patch Notes & Tenno-Hub GitHub Root as 'Wiki' and Omitted 8.62%/5.65% vs 9.30%/6.10% Conflict & Crystal Bastion Collection |
-| `DEF-CODEX-CATEGORY-PRIME-EXCLUSION-UX` | `P0` | `M3` | `FEAT-CODEX-INCLUSION-EXCLUSION-FILTERS` | `verified` | `no` | `src/pages/Codex.tsx` | Codex Category Bubbles Reset on Second Activation Instead of Cycling to Exclude, and Prime & Availability Lacks Multi-Select Exclusion |
-| `DEF-CODEX-NOT-MASTERED-DROPS-NA` | `P0` | `M3` | `FEAT-CODEX-INCLUSION-EXCLUSION-FILTERS` | `verified` | `no` | `src/domain/codex/codexEngine.ts` | Codex 'Not Mastered' Drops All Items Without Mastery (Mods 1,617->0, Arcanes 191->0) and Misclassifies Modular/Exalted Eligibility |
-| `DEF-CODEX-PRIME-CLASSIFICATION-PARITY` | `P0` | `M3` | `FEAT-CODEX-INCLUSION-EXCLUSION-FILTERS` | `verified` | `no` | `scripts/generate/generateCodexReleaseIndex.ts` | Codex Prime Classification Diverges Across 1,474 Entries (70 Primed Mods, 577 Prime-Named Cosmetics/Resources, 777 Prime Blueprints/Parts, Vanguard Relics & Live Resurgence) |
+| `DEF-CODEX-CATEGORY-PRIME-EXCLUSION-UX` | `P0` | `M3` | `FEAT-CODEX-INCLUSION-EXCLUSION-FILTERS` | `released` | `no` | `src/pages/Codex.tsx` | Codex Category Bubbles Reset on Second Activation Instead of Cycling to Exclude, and Prime & Availability Lacks Multi-Select Exclusion |
+| `DEF-CODEX-NOT-MASTERED-DROPS-NA` | `P0` | `M3` | `FEAT-CODEX-INCLUSION-EXCLUSION-FILTERS` | `released` | `no` | `src/domain/codex/codexEngine.ts` | Codex 'Not Mastered' Drops All Items Without Mastery (Mods 1,617->0, Arcanes 191->0) and Misclassifies Modular/Exalted Eligibility |
+| `DEF-CODEX-PRIME-CLASSIFICATION-PARITY` | `P0` | `M3` | `FEAT-CODEX-INCLUSION-EXCLUSION-FILTERS` | `released` | `no` | `scripts/generate/generateCodexReleaseIndex.ts` | Codex Prime Classification Diverges Across 1,474 Entries (70 Primed Mods, 577 Prime-Named Cosmetics/Resources, 777 Prime Blueprints/Parts, Vanguard Relics & Live Resurgence) |
 
 ## API Source Field Accountability (30)
 

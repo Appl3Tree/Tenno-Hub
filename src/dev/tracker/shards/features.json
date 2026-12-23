@@ -2557,7 +2557,7 @@
     "owner": "codex-search",
     "priority": "P0",
     "risk": "high",
-    "status": "verified",
+    "status": "released",
     "verification": "independently_verified",
     "playerTask": "Catch up on an update (e.g. Update 42) while hiding Blueprints, hiding Vaulted Primes, and hiding mastered equipment without losing Mods, Arcanes, Components, Resources, Available/Resurgence Primes, or unmastered gear, and reverse any single filter in one action.",
     "priorBehavior": "Category pills toggled Include -> Neutral without cycling to Exclude; Prime & Availability was single-select only; Not mastered dropped all non-equipment items (Mods/Arcanes -> 0); Prime classification diverged on 1,474 entries and ignored live Prime Resurgence.",
@@ -2623,12 +2623,13 @@
       "docs/product/CODEX_FILTERS_PROMPT.md",
       "docs/product/evidence/codex-filters-e2e-verification.json",
       "docs/product/evidence/codex-filters-performance-30run.json",
+      "docs/product/evidence/codex-filters-live-pages-verification.json",
       "src/domain/filters/triStateFilter.ts",
       "src/domain/codex/codexEngine.ts",
       "src/components/codex/CodexFilterControls.tsx",
       "src/pages/Codex.tsx"
     ],
-    "commitSha": "c148aef1cd12df92bb5ed2da58b1e29e86422b8c",
-    "nextAction": "Merge reviewed PR to main, deploy to GitHub Pages, and verify live production build."
+    "commitSha": "56f4eee315a8e51281c840fd077c85c4c7f49b29",
+    "nextAction": "Released in PR #496 (56f4eee315a8e51281c840fd077c85c4c7f49b29) and verified live on GitHub Pages across Chromium & WebKit desktop and touch-mobile; 0 remaining unverified cases."
   }
 ]
