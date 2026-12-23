@@ -9,12 +9,18 @@ import { MANUAL_RELEASE_DATES_BY_UNIQUE_NAME } from "../../src/catalog/items/man
 import { PR } from "../../src/domain/ids/prereqIds";
 import { isAdversaryBlueprintWrapperId } from "../../src/domain/catalog/adversaryBlueprintWrappers";
 import { seedInventoryMeta, type InventoryMetaRecord } from "../../src/domain/catalog/inventoryMetaLoader";
+import RELICS_RAW from "../../src/data/_generated/relics-lean.auto.json";
+import missionIndexRaw from "../../src/data/_generated/relic-missionRewards-index.auto.json";
 import { FULL_CATALOG, type CatalogId } from "../../src/domain/catalog/loadFullCatalog";
+import { getEquipmentMasteryScale } from "../../src/domain/catalog/masteryEquipment";
+import { getPrimeAvailabilityStatus, isItemPrime } from "../../src/domain/catalog/primeAvailability";
 import { getResourceRewardInventoryId } from "../../src/domain/catalog/resourceRewardRecords";
+import { PRIME_INHERITED_PARENT_PATH_BY_CHILD_PATH } from "../../src/domain/catalog/primeInheritedParents";
 import type {
     CodexCategoryKey,
     CodexIndexEntry,
     CodexOwnershipMode,
+    CodexPrimeStateCode,
     CodexProvenanceEntry,
 } from "../../src/domain/codex/codexTypes";
 import {
@@ -41,6 +47,7 @@ const RAW_PATCHLOGS_FILE = path.join(ROOT, "external/warframe-patchlogs/raw/patc
 const OUT_TIMELINE = path.join(ROOT, "src/data/_generated/codex-release-timeline.v1.auto.json");
 const OUT_RECONCILIATION = path.join(ROOT, "src/data/_generated/codex-identity-reconciliation.v1.auto.json");
 const OUT_META = path.join(ROOT, "src/data/_generated/codex-index.v1.meta.json");
+const OUT_RESURGENCE_INDEX = path.join(ROOT, "src/data/_generated/codex-resurgence-index.v1.auto.json");
 const OUT_INDEX_GZ = path.join(ROOT, "public/data/codex-index.v1.auto.json.gz");
 const OUT_PROVENANCE_DIR = path.join(ROOT, "public/data/codex-provenance/v1");
 const PROVENANCE_BUCKETS = 64;
@@ -761,8 +768,23 @@ export async function generateCodexReleaseArtifacts(options?: {
                                         : "Skin & Cosmetic";
             return { cat: "skins", subcat: sub, detailKind: "item", ownMode: "cosmetic_untracked", goalEligible: false };
         }
+        const isMasterableEquip = getEquipmentMasteryScale(pathStr) !== undefined;
+        const equipOwnMode: CodexOwnershipMode = isMasterableEquip ? "equipment_mastery" : "stock_balance";
+
+        if (pathStr.includes("/AnimalTag")) {
+            return { cat: "resources", subcat: "Conservation Tag", detailKind: "item", ownMode: "stock_balance", goalEligible: true };
+        }
+        if (pathStr === "/Lotus/Types/Items/MiscItems/WeaponAmpArcaneUnlocker") {
+            return { cat: "components", subcat: "Arcane Adapter", detailKind: "item", ownMode: "stock_balance", goalEligible: true };
+        }
+        if (/\/HoverboardParts\/PartComponents\/.*Deck$/i.test(pathStr) && !/Blueprint$/i.test(name)) {
+            return { cat: "vehicles", subcat: "K-Drive", detailKind: "item", ownMode: equipOwnMode, goalEligible: true };
+        }
+        if (/\/OperatorAmplifiers\/(?:Set\d+\/Barrel\/.*BarrelPart|SentTrainingAmplifier\/SentAmpTrainingBarrel)/i.test(pathStr) && !/Blueprint$/i.test(name)) {
+            return { cat: "weapons", subcat: "Amp", detailKind: "item", ownMode: equipOwnMode, goalEligible: true };
+        }
         if (rawCat === "Railjack" || rawCat === "CrewShipWeapons" || pathStr.includes("/CrewShip/")) {
-            return { cat: "railjack", subcat: rawType || "Railjack Equipment", detailKind: "item", ownMode: "stock_balance", goalEligible: true };
+            return { cat: "railjack", subcat: rawType || "Railjack Equipment", detailKind: "item", ownMode: equipOwnMode, goalEligible: true };
         }
         if (rawCat === "Gear" || pathStr.startsWith("/Lotus/Types/Restoratives/") || pathStr.includes("/FishBait/")) {
             return { cat: "gear", subcat: rawType || "Gear", detailKind: "item", ownMode: "stock_balance", goalEligible: true };
@@ -782,12 +804,12 @@ export async function generateCodexReleaseArtifacts(options?: {
             const cls = classifyFromRecord(cid, rec);
             if (cls.groups.has("warframesVehicles")) {
                 if (cls.warframesVehiclesSub.has("archwings")) {
-                    return { cat: "vehicles", subcat: "Archwing", detailKind: "item", ownMode: "equipment_mastery", goalEligible: true };
+                    return { cat: "vehicles", subcat: "Archwing", detailKind: "item", ownMode: equipOwnMode, goalEligible: true };
                 }
                 if (cls.warframesVehiclesSub.has("necramechs")) {
-                    return { cat: "vehicles", subcat: "Necramech", detailKind: "item", ownMode: "equipment_mastery", goalEligible: true };
+                    return { cat: "vehicles", subcat: "Necramech", detailKind: "item", ownMode: equipOwnMode, goalEligible: true };
                 }
-                return { cat: "warframes", subcat: "Warframe", detailKind: "item", ownMode: "equipment_mastery", goalEligible: true };
+                return { cat: "warframes", subcat: "Warframe", detailKind: "item", ownMode: equipOwnMode, goalEligible: true };
             }
             if (cls.groups.has("companions")) {
                 const sub = cls.companionsSub.has("sentinel")
@@ -805,7 +827,7 @@ export async function generateCodexReleaseArtifacts(options?: {
                                         : cls.companionsSub.has("moa")
                                             ? "MOA"
                                             : "Companion";
-                return { cat: "companions", subcat: sub, detailKind: "item", ownMode: "equipment_mastery", goalEligible: true };
+                return { cat: "companions", subcat: sub, detailKind: "item", ownMode: equipOwnMode, goalEligible: true };
             }
             if (cls.groups.has("weapons") || rawCat === "Primary" || rawCat === "Secondary" || rawCat === "Melee" || rawCat === "Arch-Gun" || rawCat === "Arch-Melee" || rawCat === "SentinelWeapons") {
                 const sub = rawCat === "Primary" || cls.weaponClasses.has("primary")
@@ -819,17 +841,17 @@ export async function generateCodexReleaseArtifacts(options?: {
                                 : rawCat === "Arch-Melee"
                                     ? "Arch-Melee"
                                     : "Companion Weapon";
-                return { cat: "weapons", subcat: sub, detailKind: "item", ownMode: "equipment_mastery", goalEligible: true };
+                return { cat: "weapons", subcat: sub, detailKind: "item", ownMode: equipOwnMode, goalEligible: true };
             }
             if (cls.specialSub.has("kdrives") || pathStr.includes("/Items/Ships/")) {
                 const sub = pathStr.includes("/Items/Ships/") ? "Landing Craft" : "K-Drive";
-                return { cat: "vehicles", subcat: sub, detailKind: "item", ownMode: "equipment_mastery", goalEligible: true };
+                return { cat: "vehicles", subcat: sub, detailKind: "item", ownMode: equipOwnMode, goalEligible: true };
             }
             if (cls.specialSub.has("amps")) {
-                return { cat: "weapons", subcat: "Amp", detailKind: "item", ownMode: "equipment_mastery", goalEligible: true };
+                return { cat: "weapons", subcat: "Amp", detailKind: "item", ownMode: equipOwnMode, goalEligible: true };
             }
             if (cls.specialSub.has("companionClaws") || pathStr.includes("/BeastWeapons/")) {
-                return { cat: "weapons", subcat: "Beast Claws", detailKind: "item", ownMode: "equipment_mastery", goalEligible: true };
+                return { cat: "weapons", subcat: "Beast Claws", detailKind: "item", ownMode: equipOwnMode, goalEligible: true };
             }
             if (cls.specialSub.has("archonShards")) {
                 return { cat: "resources", subcat: "Archon Shard", detailKind: "item", ownMode: "stock_balance", goalEligible: true };
@@ -837,24 +859,123 @@ export async function generateCodexReleaseArtifacts(options?: {
         }
 
         if (rawCat === "Warframes" || rawCat === "warframe") {
-            return { cat: "warframes", subcat: "Warframe", detailKind: "item", ownMode: "equipment_mastery", goalEligible: true };
+            return { cat: "warframes", subcat: "Warframe", detailKind: "item", ownMode: equipOwnMode, goalEligible: true };
         }
         if (rawCat === "Archwing") {
-            return { cat: "vehicles", subcat: "Archwing", detailKind: "item", ownMode: "equipment_mastery", goalEligible: true };
+            return { cat: "vehicles", subcat: "Archwing", detailKind: "item", ownMode: equipOwnMode, goalEligible: true };
         }
         if (rawCat === "Sentinels" || rawCat === "Pets" || rawCat === "MoaPets") {
-            return { cat: "companions", subcat: rawCat === "Sentinels" ? "Sentinel" : "Companion", detailKind: "item", ownMode: "equipment_mastery", goalEligible: true };
+            return { cat: "companions", subcat: rawCat === "Sentinels" ? "Sentinel" : "Companion", detailKind: "item", ownMode: equipOwnMode, goalEligible: true };
         }
         if (pathStr.includes("/BeastWeapons/") || pathStr.includes("/Powersuits/Temple/ExaltedGuitar") || rawCat === "DrifterMelee") {
-            return { cat: "weapons", subcat: rawCat === "DrifterMelee" ? "Melee" : "Exalted / Companion Weapon", detailKind: "item", ownMode: "equipment_mastery", goalEligible: true };
+            return { cat: "weapons", subcat: rawCat === "DrifterMelee" ? "Melee" : "Exalted / Companion Weapon", detailKind: "item", ownMode: equipOwnMode, goalEligible: true };
         }
         return {
             cat: "components",
             subcat: pathStr.includes("/IncarnonAdapters/") ? "Incarnon Genesis" : "Component",
             detailKind: "item",
-            ownMode: "stock_balance",
+            ownMode: equipOwnMode,
             goalEligible: true,
         };
+    }
+
+    const activeMissionRelicKeys = new Set<string>(
+        (missionIndexRaw as Array<{ relicKey?: string }>)
+            .map((r) => String(r.relicKey ?? "").trim().toLowerCase())
+            .filter(Boolean),
+    );
+    const relicKeysByRewardName = new Map<string, string[]>();
+    for (const rel of RELICS_RAW as Array<{ tier?: string; relicName?: string; rewards?: Array<{ itemName?: string }> }>) {
+        if (!rel.tier || !rel.relicName) continue;
+        const rk = `${rel.tier.toLowerCase()} ${rel.relicName.toLowerCase()}`;
+        for (const rw of rel.rewards ?? []) {
+            const nm = String(rw.itemName ?? "").trim();
+            if (!nm) continue;
+            let list = relicKeysByRewardName.get(nm);
+            if (!list) {
+                list = [];
+                relicKeysByRewardName.set(nm, list);
+            }
+            if (!list.includes(rk)) list.push(rk);
+        }
+    }
+
+    function resolveCodexPrimeState(
+        cid: string,
+        pathStr: string,
+        name: string,
+        cat: CodexCategoryKey,
+        groupKey: string,
+    ): CodexPrimeStateCode {
+        // Mods (including Baro/Login "Primed ..." Mods), Arcanes, Void Relics, Resources ("Ascaris Prime"),
+        // Gear, Railjack, Honoria, Skins, Glyphs/Sigils, and Decorations/Noggles are Non-Prime.
+        if (
+            cat === "mods" ||
+            cat === "arcanes" ||
+            cat === "relics" ||
+            cat === "resources" ||
+            cat === "gear" ||
+            cat === "railjack" ||
+            cat === "skins" ||
+            cat === "glyphs_sigils" ||
+            cat === "decorations" ||
+            cat === "honoria"
+        ) {
+            return 0;
+        }
+
+        // Cosmetic skin blueprint (sold permanently by Chief Neressh on Tau)
+        if (pathStr === "/Lotus/Types/Recipes/LandingCraftRecipes/GrineerShip/SkautPrimeBlueprint") {
+            return 0;
+        }
+
+        // Prime Exalted Weapons, Venari Prime, Merulina Prime, Sevagoth Prime's Shadow, and Prime Sentinel Weapons
+        // inherit their exact availability from their parent Prime Warframe or Prime Sentinel.
+        const inheritedParentPath = PRIME_INHERITED_PARENT_PATH_BY_CHILD_PATH[pathStr];
+        if (inheritedParentPath) {
+            return getPrimeAvailabilityStatus(inheritedParentPath, null) === "vaulted" ? 2 : 1;
+        }
+
+        // Finished equipment (Warframes, Weapons, Companions, Vehicles)
+        if (cat === "warframes" || cat === "weapons" || cat === "companions" || cat === "vehicles") {
+            if (!isItemPrime(cid)) return 0;
+            return getPrimeAvailabilityStatus(cid, null) === "vaulted" ? 2 : 1;
+        }
+
+        // Blueprints & Components
+        if (!/\bPrime\b/i.test(name)) {
+            return 0;
+        }
+
+        // Dark Refractory (The Perita Rebellion) permanently farmable Prime weapon blueprints & parts
+        if (/^\/Lotus\/Types\/Recipes\/Weapons\/(?:WeaponParts\/)?(?:GalariakPrime|SagekPrime)/i.test(pathStr)) {
+            return 1;
+        }
+
+        // Retired Prime Access / Regal Aya Prime Extractors (+ Blueprints)
+        if (
+            pathStr === "/Lotus/Types/Recipes/Drones/AdvancedResourceDroneBlueprint" ||
+            pathStr === "/Lotus/Types/Recipes/Drones/AdvancedUcResourceDroneBlueprint" ||
+            pathStr === "/Lotus/Types/Ship/AdvancedResourceDrone" ||
+            pathStr === "/Lotus/Types/Ship/AdvancedUcResourceDrone"
+        ) {
+            return 2;
+        }
+
+        // Individual Prime Blueprints & Prime Parts resolve from their own relic reward availability
+        const rks = relicKeysByRewardName.get(name) ?? relicKeysByRewardName.get(`${name} Blueprint`);
+        if (rks && rks.length > 0) {
+            return rks.some((k) => activeMissionRelicKeys.has(k)) ? 1 : 2;
+        }
+
+        if (groupKey.startsWith("equip:")) {
+            const parentPath = groupKey.slice("equip:".length);
+            if (isItemPrime(parentPath)) {
+                return getPrimeAvailabilityStatus(parentPath, null) === "vaulted" ? 2 : 1;
+            }
+        }
+
+        return 3;
     }
 
     function resolveResourceOrGearRule(
@@ -1700,9 +1821,7 @@ export async function generateCodexReleaseArtifacts(options?: {
         else if (/TauFornax|TauPerita|TauHighMoon/i.test(pathStr)) spoilerPrereq = PR.TAU_QUEST;
         else if (/Tau\/|CoHResource|PhotoboothTileDate(?:Lyon|Marie|Roathe)|\/Powersuits\/DemonFrame\/|\/Weapons\/Tenno\/Bayonet\/|\/WarframeRecipes\/DemonFrame|\/WeaponParts\/TnBayonet/i.test(pathStr)) spoilerPrereq = PR.THE_OLD_PEACE;
 
-        const isPrime = Boolean(rawRow?.isPrime) || /\bPrime\b/.test(name);
-        const isVaulted = Boolean(rawRow?.vaulted);
-        const primeState: 0 | 1 | 2 = !isPrime ? 0 : isVaulted ? 2 : 1;
+        const primeState = resolveCodexPrimeState(cid, pathStr, name, catInfo.cat, groupKey);
         const mr = typeof rawRow?.masteryReq === "number" ? rawRow.masteryReq : null;
 
         const subtitle = searchEntry?.subtitle ?? `${catInfo.subcat}${relLabel && precision === "exact" ? "" : ""}`;
@@ -1807,11 +1926,105 @@ export async function generateCodexReleaseArtifacts(options?: {
     };
     const reconciliationText = `${JSON.stringify(reconciliationDoc, null, 2)}\n`;
 
+    // Build compact integer-pooled Prime Resurgence lookup index (~100 KB) so Codex never loads
+    // the 3.8 MB prime-availability.auto.json, 1.45 MB relics-lean.auto.json, or 19,715-entry index on main thread.
+    const primeCandidates = indexEntries.filter((e) => e.primeState === 1 || e.primeState === 2);
+    const resurgenceCidPool: string[] = [];
+    const cidToPoolIdx = new Map<string, number>();
+    const internCid = (cid: string): number => {
+        let idx = cidToPoolIdx.get(cid);
+        if (idx === undefined) {
+            idx = resurgenceCidPool.length;
+            resurgenceCidPool.push(cid);
+            cidToPoolIdx.set(cid, idx);
+        }
+        return idx;
+    };
+
+    const byRelicKey: Record<string, number[]> = {};
+    for (const rel of RELICS_RAW as Array<{ tier?: string; relicName?: string; rewards?: Array<{ itemName?: string }> }>) {
+        if (!rel.tier || !rel.relicName) continue;
+        const rk = `${rel.tier.toLowerCase()} ${rel.relicName.toLowerCase()}`;
+        if (activeMissionRelicKeys.has(rk)) continue;
+        const rewardSet = new Set<string>();
+        for (const rw of rel.rewards ?? []) {
+            const nm = String(rw.itemName ?? "").trim();
+            if (nm) rewardSet.add(nm);
+        }
+        const ws = {
+            vaultTrader: {
+                id: "gen-resurgence",
+                character: "Varzia",
+                location: "Maroo's Bazaar",
+                active: true,
+                inventory: [{ item: `${rel.tier} ${rel.relicName} Relic` }],
+            },
+        };
+        const promoted: number[] = [];
+        for (const e of primeCandidates) {
+            if (e.cat === "blueprints" || e.cat === "components") {
+                const parentPath = PRIME_INHERITED_PARENT_PATH_BY_CHILD_PATH[e.path];
+                if (parentPath) {
+                    if (getPrimeAvailabilityStatus(parentPath, ws) === "prime_resurgence") {
+                        promoted.push(internCid(e.cid));
+                    }
+                    continue;
+                }
+                if (rewardSet.has(e.name) || rewardSet.has(`${e.name} Blueprint`)) {
+                    promoted.push(internCid(e.cid));
+                }
+                continue;
+            }
+            if (
+                e.cat === "warframes" ||
+                e.cat === "weapons" ||
+                e.cat === "companions" ||
+                e.cat === "vehicles"
+            ) {
+                const targetPath = PRIME_INHERITED_PARENT_PATH_BY_CHILD_PATH[e.path] ?? e.path;
+                if (getPrimeAvailabilityStatus(targetPath, ws) === "prime_resurgence") {
+                    promoted.push(internCid(e.cid));
+                }
+            }
+        }
+        if (promoted.length > 0) {
+            byRelicKey[rk] = promoted;
+        }
+    }
+
+    const byDirectPathMap = new Map<string, Set<number>>();
+    const addDirect = (p: string, cid: string) => {
+        let s = byDirectPathMap.get(p);
+        if (!s) {
+            s = new Set<number>();
+            byDirectPathMap.set(p, s);
+        }
+        s.add(internCid(cid));
+    };
+    for (const e of primeCandidates) {
+        addDirect(e.path, e.cid);
+        const inheritedParent = PRIME_INHERITED_PARENT_PATH_BY_CHILD_PATH[e.path];
+        if (inheritedParent) {
+            addDirect(inheritedParent, e.cid);
+        }
+    }
+    const byDirectPath: Record<string, number[]> = {};
+    for (const [k, s] of [...byDirectPathMap.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
+        byDirectPath[k] = [...s].sort((a, b) => a - b);
+    }
+    const resurgenceIndexText = `${JSON.stringify({ schemaVersion: 1, cids: resurgenceCidPool, byRelicKey, byDirectPath })}\n`;
+
     if (options?.checkOnly) {
         const curTimeline = await readFile(OUT_TIMELINE, "utf8");
         const curMeta = await readFile(OUT_META, "utf8");
+        const curResurgence = await readFile(OUT_RESURGENCE_INDEX, "utf8");
         const curIndex = gunzipSync(await readFile(OUT_INDEX_GZ));
-        if (curTimeline !== timelineText || curMeta !== metaText || !curIndex.equals(indexBytes)) {
+        if (
+            curTimeline !== timelineText ||
+            curMeta !== metaText ||
+            curResurgence !== resurgenceIndexText ||
+            !curIndex.equals(indexBytes)
+        ) {
             throw new Error("Codex release index artifacts are stale. Run `npm run generate:codex-releases`.");
         }
     } else {
@@ -1822,6 +2035,7 @@ export async function generateCodexReleaseArtifacts(options?: {
         await writeFile(OUT_TIMELINE, timelineText, "utf8");
         await writeFile(OUT_META, metaText, "utf8");
         await writeFile(OUT_RECONCILIATION, reconciliationText, "utf8");
+        await writeFile(OUT_RESURGENCE_INDEX, resurgenceIndexText, "utf8");
         await writeFile(OUT_INDEX_GZ, gzipSync(indexBytes, { level: 9 }));
 
         const buckets: Array<Record<string, CodexProvenanceEntry>> = Array.from(

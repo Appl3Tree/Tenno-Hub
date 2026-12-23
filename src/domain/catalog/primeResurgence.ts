@@ -5,7 +5,7 @@ interface ProjectionDisplayNameEntry {
     name?: string;
 }
 
-const RELIC_DISPLAY_RE = /^(Lith|Meso|Neo|Axi)\s+([A-Za-z0-9]+)\s+(?:Relic|Intact|Exceptional|Flawless|Radiant)$/i;
+const RELIC_DISPLAY_RE = /^(Lith|Meso|Neo|Axi|Requiem|Vanguard)\s+([A-Za-z0-9]+)\s+(?:Relic|Intact|Exceptional|Flawless|Radiant)$/i;
 
 const _projectionDisplayByPath = new Map<string, string>();
 const _projectionRelicKeyByPath = new Map<string, string>();
@@ -16,7 +16,7 @@ function normalizeProjectionPath(input: string): string {
     const trimmed = String(input ?? "").trim();
     if (!trimmed) return "";
     if (trimmed.startsWith("/")) return trimmed;
-    if (/^T\dVoidProjection/i.test(trimmed)) {
+    if (/^T\d(?:VoidProjection|VanguardVault)/i.test(trimmed)) {
         return `/Lotus/Types/Game/Projections/${trimmed}`;
     }
     return trimmed;

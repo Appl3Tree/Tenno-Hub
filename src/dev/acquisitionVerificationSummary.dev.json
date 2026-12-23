@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "generatedAtUtc": "2026-12-23T09:56:20.113Z",
+  "generatedAtUtc": "2026-12-23T17:36:45.930Z",
   "generatorStage": "three_source_ledger_v1",
   "baselineRevision": "8ca032d0c3379476c8623d7361ad057a569d0ecc",
   "corpusUpdatedAtUtc": "2026-12-22T23:45:22.860Z",
   "deDropTablesPublishedDate": "16 December, 2026",
   "deDropTablesSha256": "2573a0692ff6aea9d800653e4889bf352c11c974c83e6d64948c65711a5f33cb",
   "overall": {
-    "canonicalEntriesTotal": 25479,
+    "canonicalEntriesTotal": 25475,
     "acquisitionBearingTotal": 24509,
     "itemsWithAtLeastOneMethod": 10030,
-    "itemsWithAllMethodsVerified": 21274,
-    "explicitNonCurrentTotal": 8675,
+    "itemsWithAllMethodsVerified": 21270,
+    "explicitNonCurrentTotal": 8671,
     "unknownMechanismsCount": 0,
     "unresolvedConflictsCount": 0,
     "quarantinedUnreviewedCount": 0,
@@ -28,14 +28,14 @@
       "positiveMatches": 6804,
       "researchedAbsences": 1152,
       "historicalOnly": 0,
-      "outsideScope": 17523,
+      "outsideScope": 17519,
       "failedOrBlocked": 0
     },
     "warframe_wiki": {
       "label": "Warframe Wiki (wiki.warframe.com)",
       "retrievedAtUtc": "2026-12-22T23:44:47.286Z",
       "revisionOrDate": "10951 pages · 139 Lua modules (SHA 43f4bd13)",
-      "positiveMatches": 21392,
+      "positiveMatches": 21388,
       "researchedAbsences": 198,
       "historicalOnly": 3889,
       "outsideScope": 0,
@@ -45,7 +45,7 @@
       "label": "Warframe Fandom Archive (warframe.fandom.com)",
       "retrievedAtUtc": "2026-12-22T23:45:22.859Z",
       "revisionOrDate": "8258 pages · 87 Lua modules (SHA 74cad2e3)",
-      "positiveMatches": 21435,
+      "positiveMatches": 21431,
       "researchedAbsences": 1003,
       "historicalOnly": 3040,
       "outsideScope": 1,
@@ -70,33 +70,33 @@
     },
     {
       "category": "Weapons",
-      "canonicalEntriesTotal": 714,
-      "acquisitionBearingTotal": 714,
-      "itemsWithAtLeastOneMethod": 639,
-      "itemsWithAllMethodsVerified": 676,
+      "canonicalEntriesTotal": 721,
+      "acquisitionBearingTotal": 721,
+      "itemsWithAtLeastOneMethod": 645,
+      "itemsWithAllMethodsVerified": 682,
       "explicitNonCurrentTotal": 38,
       "unknownMechanismsCount": 0,
       "unresolvedConflictsCount": 0,
       "quarantinedUnreviewedCount": 0,
-      "sourceSlotsTotal": 990,
-      "sourceSlotsReconciled": 990,
-      "uiCasesPassed": 714,
-      "uiCasesExpected": 714
+      "sourceSlotsTotal": 992,
+      "sourceSlotsReconciled": 992,
+      "uiCasesPassed": 721,
+      "uiCasesExpected": 721
     },
     {
       "category": "Blueprints & Components",
-      "canonicalEntriesTotal": 3502,
-      "acquisitionBearingTotal": 3437,
-      "itemsWithAtLeastOneMethod": 2750,
-      "itemsWithAllMethodsVerified": 3017,
+      "canonicalEntriesTotal": 3439,
+      "acquisitionBearingTotal": 3374,
+      "itemsWithAtLeastOneMethod": 2739,
+      "itemsWithAllMethodsVerified": 3006,
       "explicitNonCurrentTotal": 197,
       "unknownMechanismsCount": 0,
       "unresolvedConflictsCount": 0,
       "quarantinedUnreviewedCount": 0,
-      "sourceSlotsTotal": 25925,
-      "sourceSlotsReconciled": 25925,
-      "uiCasesPassed": 3437,
-      "uiCasesExpected": 3437
+      "sourceSlotsTotal": 25918,
+      "sourceSlotsReconciled": 25918,
+      "uiCasesPassed": 3374,
+      "uiCasesExpected": 3374
     },
     {
       "category": "Mods & Mod Sets",
@@ -115,11 +115,11 @@
     },
     {
       "category": "Arcanes",
-      "canonicalEntriesTotal": 212,
+      "canonicalEntriesTotal": 208,
       "acquisitionBearingTotal": 208,
       "itemsWithAtLeastOneMethod": 175,
-      "itemsWithAllMethodsVerified": 212,
-      "explicitNonCurrentTotal": 204,
+      "itemsWithAllMethodsVerified": 208,
+      "explicitNonCurrentTotal": 200,
       "unknownMechanismsCount": 0,
       "unresolvedConflictsCount": 0,
       "quarantinedUnreviewedCount": 0,
@@ -145,8 +145,8 @@
     },
     {
       "category": "Resources & Currencies",
-      "canonicalEntriesTotal": 454,
-      "acquisitionBearingTotal": 454,
+      "canonicalEntriesTotal": 508,
+      "acquisitionBearingTotal": 508,
       "itemsWithAtLeastOneMethod": 191,
       "itemsWithAllMethodsVerified": 261,
       "explicitNonCurrentTotal": 71,
@@ -155,8 +155,8 @@
       "quarantinedUnreviewedCount": 0,
       "sourceSlotsTotal": 1350,
       "sourceSlotsReconciled": 1350,
-      "uiCasesPassed": 454,
-      "uiCasesExpected": 454
+      "uiCasesPassed": 508,
+      "uiCasesExpected": 508
     },
     {
       "category": "Cosmetics, Skins & Decorations",
@@ -175,18 +175,18 @@
     },
     {
       "category": "Companions, Vehicles & Railjack",
-      "canonicalEntriesTotal": 492,
-      "acquisitionBearingTotal": 491,
-      "itemsWithAtLeastOneMethod": 342,
-      "itemsWithAllMethodsVerified": 388,
+      "canonicalEntriesTotal": 494,
+      "acquisitionBearingTotal": 493,
+      "itemsWithAtLeastOneMethod": 347,
+      "itemsWithAllMethodsVerified": 393,
       "explicitNonCurrentTotal": 55,
       "unknownMechanismsCount": 0,
       "unresolvedConflictsCount": 0,
       "quarantinedUnreviewedCount": 0,
-      "sourceSlotsTotal": 916,
-      "sourceSlotsReconciled": 916,
-      "uiCasesPassed": 491,
-      "uiCasesExpected": 491
+      "sourceSlotsTotal": 921,
+      "sourceSlotsReconciled": 921,
+      "uiCasesPassed": 493,
+      "uiCasesExpected": 493
     },
     {
       "category": "Quests, Progression & Codex",
@@ -354,11 +354,11 @@
     {
       "provider": "de_official",
       "label": "DE Official Drop Tables & Patch Notes",
-      "canonicalEntriesTotal": 25479,
+      "canonicalEntriesTotal": 25475,
       "acquisitionBearingTotal": 24509,
       "itemsWithAtLeastOneMethod": 6804,
-      "itemsWithAllMethodsVerified": 25479,
-      "explicitNonCurrentTotal": 17523,
+      "itemsWithAllMethodsVerified": 25475,
+      "explicitNonCurrentTotal": 17519,
       "unknownMechanismsCount": 0,
       "unresolvedConflictsCount": 0,
       "quarantinedUnreviewedCount": 0,
@@ -370,10 +370,10 @@
     {
       "provider": "warframe_wiki",
       "label": "Warframe Wiki (wiki.warframe.com)",
-      "canonicalEntriesTotal": 25479,
+      "canonicalEntriesTotal": 25475,
       "acquisitionBearingTotal": 24509,
-      "itemsWithAtLeastOneMethod": 25281,
-      "itemsWithAllMethodsVerified": 25479,
+      "itemsWithAtLeastOneMethod": 25277,
+      "itemsWithAllMethodsVerified": 25475,
       "explicitNonCurrentTotal": 3889,
       "unknownMechanismsCount": 0,
       "unresolvedConflictsCount": 0,
@@ -386,10 +386,10 @@
     {
       "provider": "fandom_wiki",
       "label": "Warframe Fandom Archive (warframe.fandom.com)",
-      "canonicalEntriesTotal": 25479,
+      "canonicalEntriesTotal": 25475,
       "acquisitionBearingTotal": 24509,
-      "itemsWithAtLeastOneMethod": 24475,
-      "itemsWithAllMethodsVerified": 25479,
+      "itemsWithAtLeastOneMethod": 24471,
+      "itemsWithAllMethodsVerified": 25475,
       "explicitNonCurrentTotal": 3041,
       "unknownMechanismsCount": 0,
       "unresolvedConflictsCount": 0,
@@ -453,7 +453,7 @@
           "locator": "Citrine/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -508,7 +508,7 @@
           "locator": "Captura#Advanced_Features:table[0].row[0](Camera)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -563,7 +563,7 @@
           "locator": "Captura#Advanced_Features:table[0].row[0](Camera)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -618,7 +618,7 @@
           "locator": "Entrati Lanthorn#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -673,7 +673,7 @@
           "locator": "Jade Shadows#Notes:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -728,7 +728,7 @@
           "locator": "Module:Resources/data#Resources[Orokin Monitor]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -783,7 +783,7 @@
           "locator": "Module:Resources/data#Resources[Frostcap]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -838,7 +838,7 @@
           "locator": "Fass Residue#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -893,7 +893,7 @@
           "locator": "Warframe Cosmetics#Idle_Animations:table[0].row[0](Default)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -948,7 +948,7 @@
           "locator": "fandom_wiki:ns0_universe_checked(11318_titles)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -1003,7 +1003,7 @@
           "locator": "fandom_wiki:ns0_universe_checked(11318_titles)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -1058,7 +1058,7 @@
           "locator": "Operation Sling-Stone#Intel:table[0].row[0](Our top code hackers have already deciphered the)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -1113,7 +1113,7 @@
           "locator": "The Archwing#Lead"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -1168,7 +1168,7 @@
           "locator": "Operation Sling-Stone#Intel:table[0].row[0](Our top code hackers have already deciphered the)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -1223,7 +1223,7 @@
           "locator": "Kela De Thaym#Judgement_Points:table[0].row[0](Nakki)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -1278,7 +1278,7 @@
           "locator": "fandom_wiki:ns0_universe_checked(11318_titles)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -1333,7 +1333,7 @@
           "locator": "Captura#Advanced_Features:table[0].row[0](Camera)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -1388,7 +1388,7 @@
           "locator": "Captura#Advanced_Features:table[0].row[0](Camera)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -1443,7 +1443,7 @@
           "locator": "Captura#Advanced_Features:table[0].row[0](Camera)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -1498,7 +1498,7 @@
           "locator": "Captura#Advanced_Features:table[0].row[0](Camera)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -1553,7 +1553,7 @@
           "locator": "Captura#Advanced_Features:table[0].row[0](Camera)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -1608,7 +1608,7 @@
           "locator": "Captura#Advanced_Features:table[0].row[0](Camera)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -1663,7 +1663,7 @@
           "locator": "Captura#Advanced_Features:table[0].row[0](Camera)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -1718,7 +1718,7 @@
           "locator": "Captura#Advanced_Features:table[0].row[0](Camera)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -1773,7 +1773,7 @@
           "locator": "Captura#Advanced_Features:table[0].row[0](Camera)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -1828,7 +1828,7 @@
           "locator": "Captura#Advanced_Features:table[0].row[0](Camera)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -1883,7 +1883,7 @@
           "locator": "Captura#Advanced_Features:table[0].row[0](Camera)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -1938,7 +1938,7 @@
           "locator": "Captura#Advanced_Features:table[0].row[0](Camera)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -1993,7 +1993,7 @@
           "locator": "Captura#Advanced_Features:table[0].row[0](Camera)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -2048,7 +2048,7 @@
           "locator": "Captura#Advanced_Features:table[0].row[0](Camera)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -2103,7 +2103,7 @@
           "locator": "Captura#Advanced_Features:table[0].row[0](Camera)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -2158,7 +2158,7 @@
           "locator": "Captura#Advanced_Features:table[0].row[0](Camera)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -2213,7 +2213,7 @@
           "locator": "Captura#Advanced_Features:table[0].row[0](Camera)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -2268,7 +2268,7 @@
           "locator": "Captura#Advanced_Features:table[0].row[0](Camera)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -2323,7 +2323,7 @@
           "locator": "Captura#Advanced_Features:table[0].row[0](Camera)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -2378,7 +2378,7 @@
           "locator": "Captura#Advanced_Features:table[0].row[0](Camera)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -2433,7 +2433,7 @@
           "locator": "Captura#Advanced_Features:table[0].row[0](Camera)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -2488,7 +2488,7 @@
           "locator": "Captura#Advanced_Features:table[0].row[0](Camera)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -2543,7 +2543,7 @@
           "locator": "Polymer Bundle#Blueprints_Requiring_Polymer_Bundle:table[0].row[0](Ack  Brunt)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -2598,7 +2598,7 @@
           "locator": "Polymer Bundle#Blueprints_Requiring_Polymer_Bundle:table[0].row[0](Ack  Brunt)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -2653,7 +2653,7 @@
           "locator": "Salvage#Blueprints_Requiring_Salvage:table[0].row[0](Ack  Brunt)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -2708,7 +2708,7 @@
           "locator": "Salvage#Blueprints_Requiring_Salvage:table[0].row[0](Ack  Brunt)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -2763,7 +2763,7 @@
           "locator": "Salvage#Blueprints_Requiring_Salvage:table[0].row[0](Ack  Brunt)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -2818,7 +2818,7 @@
           "locator": "Salvage#Blueprints_Requiring_Salvage:table[0].row[0](Ack  Brunt)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -2873,7 +2873,7 @@
           "locator": "Operation Sling-Stone#Intel:table[0].row[0](Our top code hackers have already deciphered the)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -2928,7 +2928,7 @@
           "locator": "Steel Essence#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -2983,7 +2983,7 @@
           "locator": "Captura#Advanced_Features:table[0].row[0](Camera)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -3038,7 +3038,7 @@
           "locator": "Captura#Advanced_Features:table[0].row[0](Camera)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -3093,7 +3093,7 @@
           "locator": "Captura#Advanced_Features:table[0].row[0](Camera)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -3148,7 +3148,7 @@
           "locator": "fandom_wiki:ns0_universe_checked(11318_titles)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -3203,7 +3203,7 @@
           "locator": "Orbiter#Comms:table[0].row[0](The Codex panel)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -3258,7 +3258,7 @@
           "locator": "Orbiter#Comms:table[0].row[0](The Codex panel)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -3313,7 +3313,7 @@
           "locator": "fandom_wiki:ns0_universe_checked(11318_titles)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -3368,7 +3368,7 @@
           "locator": "Mutalist Alad V Assassinate#Notes:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -3423,7 +3423,7 @@
           "locator": "Vay Hek Frequency Triangulator#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -3478,7 +3478,7 @@
           "locator": "Control Module#Blueprints_Requiring_Control_Module:table[0].row[0](Amesha Systems)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -3533,7 +3533,7 @@
           "locator": "Gallium#Blueprints_Requiring_Gallium:table[0].row[0](Akstiletto)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -3588,7 +3588,7 @@
           "locator": "Morphics#Blueprints_Requiring_Morphics:table[0].row[0](Air Support Charges x10)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -3643,7 +3643,7 @@
           "locator": "Citrine/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -3698,7 +3698,7 @@
           "locator": "Citrine/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -3753,7 +3753,7 @@
           "locator": "Citrine/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -3808,7 +3808,7 @@
           "locator": "Citrine/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -3863,7 +3863,7 @@
           "locator": "Lato#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -3918,7 +3918,7 @@
           "locator": "Dragon Nikana#Acquisition:template[BuildAutomatic]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -3973,7 +3973,7 @@
           "locator": "fandom_wiki:ns0_universe_checked(11318_titles)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -4028,7 +4028,7 @@
           "locator": "fandom_wiki:ns0_universe_checked(11318_titles)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -4083,7 +4083,7 @@
           "locator": "fandom_wiki:ns0_universe_checked(11318_titles)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -4138,7 +4138,7 @@
           "locator": "Operation Sling-Stone#Intel:table[0].row[0](Our top code hackers have already deciphered the)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -4193,7 +4193,7 @@
           "locator": "fandom_wiki:ns0_universe_checked(11318_titles)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -4248,7 +4248,7 @@
           "locator": "Pistol Ammo Box#Notes:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -4303,7 +4303,7 @@
           "locator": "Rifle Ammo Box#Notes:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -4358,7 +4358,7 @@
           "locator": "fandom_wiki:ns0_universe_checked(11318_titles)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -4413,7 +4413,7 @@
           "locator": "Shotgun Ammo Box#Notes:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -4468,7 +4468,7 @@
           "locator": "Sniper Ammo Box#Notes:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -4523,7 +4523,7 @@
           "locator": "Squad Health Restore#Notes:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -4578,7 +4578,7 @@
           "locator": "Razorback Cipher#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     },
     {
@@ -4633,7 +4633,7 @@
           "locator": "fandom_wiki:ns0_universe_checked(11318_titles)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verify UI rendering & planner eligibility."
     }
   ],
@@ -4656,7 +4656,7 @@
         "272 mission rate disagreement(s) vs Wiki/Fandom preserved with DE precedence."
       ],
       "failedField": "chance",
-      "reason": "55282 drop rows across 21 sections + 17 DE patch notes checked across all 25479 canonical entries.",
+      "reason": "55282 drop rows across 21 sections + 17 DE patch notes checked across all 25475 canonical entries.",
       "supportingLinks": [
         {
           "provider": "de_official",
@@ -4664,7 +4664,7 @@
           "url": "https://warframe-web-assets.nyc3.cdn.digitaloceanspaces.com/uploads/cms/hnfvc0o3jnfvc873njb03enrf56.html"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Re-run verification whenever DE publishes a new drop-table SHA."
     },
     {
@@ -4683,7 +4683,7 @@
       },
       "unresolvedClaims": [],
       "failedField": null,
-      "reason": "Evaluated all 25479 canonical entries against ns=0 pages + 139 ns=828 Lua data modules.",
+      "reason": "Evaluated all 25475 canonical entries against ns=0 pages + 139 ns=828 Lua data modules.",
       "supportingLinks": [
         {
           "provider": "warframe_wiki",
@@ -4691,7 +4691,7 @@
           "url": "https://wiki.warframe.com/w/"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Reconcile remaining missing opportunities against production generator."
     },
     {
@@ -4712,7 +4712,7 @@
         "Closed 2429 legacy item-certifications.v1.json entries that previously lacked warframe.fandom.com checks."
       ],
       "failedField": null,
-      "reason": "Evaluated all 25479 canonical entries independently against Fandom archive pages and Lua modules.",
+      "reason": "Evaluated all 25475 canonical entries independently against Fandom archive pages and Lua modules.",
       "supportingLinks": [
         {
           "provider": "fandom_wiki",
@@ -4720,7 +4720,7 @@
           "url": "https://warframe.fandom.com/wiki/"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve historical archive lineage notes on all routes."
     }
   ],
@@ -4777,7 +4777,7 @@
           "locator": "Citrine/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verified and locked in regression suite."
     },
     {
@@ -4832,7 +4832,7 @@
           "locator": "Kela De Thaym#Judgement_Points:table[0].row[0](Nakki)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verified and locked in regression suite."
     },
     {
@@ -4887,7 +4887,7 @@
           "locator": "Citrine/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verified and locked in regression suite."
     },
     {
@@ -4942,7 +4942,7 @@
           "locator": "Citrine/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verified and locked in regression suite."
     },
     {
@@ -4997,7 +4997,7 @@
           "locator": "Citrine/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verified and locked in regression suite."
     },
     {
@@ -5052,7 +5052,7 @@
           "locator": "Citrine/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Verified and locked in regression suite."
     }
   ],
@@ -5111,7 +5111,7 @@
           "locator": "Shrill Voca#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "9.09%",
@@ -5173,7 +5173,7 @@
           "locator": "Entrati Obols#Uses:table[0].row[0](Cavia Rank 1 - Assistant)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "14.29%",
@@ -5235,7 +5235,7 @@
           "locator": "Entrati Obols#Uses:table[0].row[0](Cavia Rank 1 - Assistant)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "9.09%",
@@ -5297,7 +5297,7 @@
           "locator": "Entrati Obols#Uses:table[0].row[0](Cavia Rank 1 - Assistant)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "14.29%",
@@ -5359,7 +5359,7 @@
           "locator": "Entrati Obols#Uses:table[0].row[0](Cavia Rank 1 - Assistant)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "9.68%",
@@ -5421,7 +5421,7 @@
           "locator": "Entrati Obols#Uses:table[0].row[0](Cavia Rank 1 - Assistant)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "9.09%",
@@ -5483,7 +5483,7 @@
           "locator": "Necracoil#Uses:table[0].row[0](Cavia Rank 2 - Researcher)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "9.52%",
@@ -5545,7 +5545,7 @@
           "locator": "Necracoil#Uses:table[0].row[0](Cavia Rank 2 - Researcher)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.06%",
@@ -5607,7 +5607,7 @@
           "locator": "Necracoil#Uses:table[0].row[0](Cavia Rank 2 - Researcher)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "9.52%",
@@ -5669,7 +5669,7 @@
           "locator": "Necracoil#Uses:table[0].row[0](Cavia Rank 2 - Researcher)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.45%",
@@ -5731,7 +5731,7 @@
           "locator": "Necracoil#Uses:table[0].row[0](Cavia Rank 2 - Researcher)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.06%",
@@ -5793,7 +5793,7 @@
           "locator": "Entrati Lanthorn#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "5.75%",
@@ -5855,7 +5855,7 @@
           "locator": "Entrati Lanthorn#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.89%",
@@ -5917,7 +5917,7 @@
           "locator": "Entrati Lanthorn#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "5.75%",
@@ -5979,7 +5979,7 @@
           "locator": "Entrati Lanthorn#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "5.75%",
@@ -6041,7 +6041,7 @@
           "locator": "Entrati Lanthorn#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.89%",
@@ -6103,7 +6103,7 @@
           "locator": "Voidgel Orb#Blueprints_Requiring_Voidgel_Orbs:table[0].row[0](The Holdfasts Watcher)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.94%",
@@ -6165,7 +6165,7 @@
           "locator": "Voidgel Orb#Blueprints_Requiring_Voidgel_Orbs:table[0].row[0](The Holdfasts Watcher)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.89%",
@@ -6227,7 +6227,7 @@
           "locator": "Voidgel Orb#Blueprints_Requiring_Voidgel_Orbs:table[0].row[0](The Holdfasts Watcher)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.94%",
@@ -6289,7 +6289,7 @@
           "locator": "Voidgel Orb#Blueprints_Requiring_Voidgel_Orbs:table[0].row[0](The Holdfasts Watcher)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.94%",
@@ -6351,7 +6351,7 @@
           "locator": "Voidgel Orb#Blueprints_Requiring_Voidgel_Orbs:table[0].row[0](The Holdfasts Watcher)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.89%",
@@ -6413,7 +6413,7 @@
           "locator": "Entrati Lanthorn#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "5.75%",
@@ -6475,7 +6475,7 @@
           "locator": "Entrati Lanthorn#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.89%",
@@ -6537,7 +6537,7 @@
           "locator": "Entrati Lanthorn#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "5.75%",
@@ -6599,7 +6599,7 @@
           "locator": "Entrati Lanthorn#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "5.75%",
@@ -6661,7 +6661,7 @@
           "locator": "Entrati Lanthorn#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.89%",
@@ -6723,7 +6723,7 @@
           "locator": "Hexenon#Blueprints_Requiring_Hexenon:table[0].row[0](Acceltra)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "28.57%",
@@ -6785,7 +6785,7 @@
           "locator": "Aya#Usage:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.25%",
@@ -6847,7 +6847,7 @@
           "locator": "Aya#Usage:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "5.64%",
@@ -6909,7 +6909,7 @@
           "locator": "Aya#Usage:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.25%",
@@ -6971,7 +6971,7 @@
           "locator": "Aya#Usage:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.78%",
@@ -7033,7 +7033,7 @@
           "locator": "Aya#Usage:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "12.19%",
@@ -7095,7 +7095,7 @@
           "locator": "Aya#Usage:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.25%",
@@ -7157,7 +7157,7 @@
           "locator": "Aya#Usage:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.25%",
@@ -7219,7 +7219,7 @@
           "locator": "Aya#Usage:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "11.76%",
@@ -7281,7 +7281,7 @@
           "locator": "Aya#Usage:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.25%",
@@ -7343,7 +7343,7 @@
           "locator": "Aya#Usage:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "11.76%",
@@ -7405,7 +7405,7 @@
           "locator": "Aya#Usage:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "5.64%",
@@ -7467,7 +7467,7 @@
           "locator": "Aya#Usage:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.67%",
@@ -7529,7 +7529,7 @@
           "locator": "Syndicate Medallions#Types:table[0].row[0](Steel Meridian)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "4.76%",
@@ -7591,7 +7591,7 @@
           "locator": "Syndicate Medallions#Types:table[0].row[0](Steel Meridian)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "4.48%",
@@ -7653,7 +7653,7 @@
           "locator": "Syndicate Medallions#Types:table[0].row[0](Steel Meridian)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "4.63%",
@@ -7715,7 +7715,7 @@
           "locator": "Lua Lens#Lead"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.16%",
@@ -7777,7 +7777,7 @@
           "locator": "Module:Blueprints/data#Suits[Equinox Day Chassis]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "25.81%",
@@ -7839,7 +7839,7 @@
           "locator": "Module:Blueprints/data#Suits[Equinox Day Neuroptics]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "25.81%",
@@ -7901,7 +7901,7 @@
           "locator": "Module:Blueprints/data#Suits[Equinox Day Systems]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "25.81%",
@@ -7963,7 +7963,7 @@
           "locator": "Jade/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "4.63%",
@@ -8025,7 +8025,7 @@
           "locator": "Jade/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "4.63%",
@@ -8087,7 +8087,7 @@
           "locator": "Jade/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "4.63%",
@@ -8149,7 +8149,7 @@
           "locator": "Gauss/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.12%",
@@ -8211,7 +8211,7 @@
           "locator": "Gauss/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.12%",
@@ -8273,7 +8273,7 @@
           "locator": "Gauss/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.12%",
@@ -8335,7 +8335,7 @@
           "locator": "Citrine/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.62%",
@@ -8398,7 +8398,7 @@
           "locator": "Citrine/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "5.65%",
@@ -8461,7 +8461,7 @@
           "locator": "Citrine/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "5.65%",
@@ -8524,7 +8524,7 @@
           "locator": "Citrine/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "5.65%",
@@ -8587,7 +8587,7 @@
           "locator": "Dante/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.82%",
@@ -8649,7 +8649,7 @@
           "locator": "Dante/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "4.55%",
@@ -8711,7 +8711,7 @@
           "locator": "Dante/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "4.55%",
@@ -8773,7 +8773,7 @@
           "locator": "Dante/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "4.55%",
@@ -8835,7 +8835,7 @@
           "locator": "Harrow/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "11.11%",
@@ -8897,7 +8897,7 @@
           "locator": "Harrow/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "5.45%",
@@ -8959,7 +8959,7 @@
           "locator": "Harrow/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "13.64%",
@@ -9021,7 +9021,7 @@
           "locator": "Harrow/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "11.11%",
@@ -9083,7 +9083,7 @@
           "locator": "Ivara/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "22.56%",
@@ -9145,7 +9145,7 @@
           "locator": "Ivara/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "22.56%",
@@ -9207,7 +9207,7 @@
           "locator": "Ivara/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "22.56%",
@@ -9269,7 +9269,7 @@
           "locator": "Voruna/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.12%",
@@ -9331,7 +9331,7 @@
           "locator": "Voruna/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "11.54%",
@@ -9393,7 +9393,7 @@
           "locator": "Voruna/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "4.08%",
@@ -9455,7 +9455,7 @@
           "locator": "Voruna/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.69%",
@@ -9517,7 +9517,7 @@
           "locator": "Voruna/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "4.08%",
@@ -9579,7 +9579,7 @@
           "locator": "Voruna/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.69%",
@@ -9641,7 +9641,7 @@
           "locator": "Voruna/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "4.08%",
@@ -9703,7 +9703,7 @@
           "locator": "Voruna/Main#Acquisition:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.69%",
@@ -9765,7 +9765,7 @@
           "locator": "Evensong#Characteristics:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "4.63%",
@@ -9827,7 +9827,7 @@
           "locator": "Cantare#Characteristics:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "4.63%",
@@ -9889,7 +9889,7 @@
           "locator": "Harmony#Characteristics:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "4.63%",
@@ -9951,7 +9951,7 @@
           "locator": "Hespar#Characteristics:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.33%",
@@ -10013,7 +10013,7 @@
           "locator": "Hespar#Characteristics:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.33%",
@@ -10075,7 +10075,7 @@
           "locator": "Aeolak#Characteristics:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.33%",
@@ -10137,7 +10137,7 @@
           "locator": "Aeolak#Characteristics:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.33%",
@@ -10199,7 +10199,7 @@
           "locator": "Aeolak#Characteristics:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.33%",
@@ -10261,7 +10261,7 @@
           "locator": "Arcane Double Back#Effect:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "5.28%",
@@ -10324,7 +10324,7 @@
           "locator": "Arcane Blessing#Effect:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "9.62%",
@@ -10386,7 +10386,7 @@
           "locator": "Primary Frostbite#Effect:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "9.62%",
@@ -10448,7 +10448,7 @@
           "locator": "Secondary Encumber#Effect:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "5.28%",
@@ -10511,7 +10511,7 @@
           "locator": "Arcane Steadfast#Effect:template[Acquisition]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "5.28%",
@@ -10574,7 +10574,7 @@
           "locator": "Focus Lens#Lens_Types_and_Acquisition:table[0].row[0](Regular Lens)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "15.00%",
@@ -10636,7 +10636,7 @@
           "locator": "Focus Lens#Lens_Types_and_Acquisition:table[0].row[0](Regular Lens)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "15.00%",
@@ -10698,7 +10698,7 @@
           "locator": "Focus Lens#Lens_Types_and_Acquisition:table[0].row[0](Regular Lens)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "15.00%",
@@ -10760,7 +10760,7 @@
           "locator": "Focus Lens#Lens_Types_and_Acquisition:table[0].row[0](Regular Lens)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "15.00%",
@@ -10822,7 +10822,7 @@
           "locator": "Focus Lens#Lens_Types_and_Acquisition:table[0].row[0](Regular Lens)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "15.00%",
@@ -10884,7 +10884,7 @@
           "locator": "Focus Lens#Lens_Types_and_Acquisition:table[0].row[0](Regular Lens)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "15.00%",
@@ -10946,7 +10946,7 @@
           "locator": "Focus Lens#Lens_Types_and_Acquisition:table[0].row[0](Regular Lens)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "15.00%",
@@ -11008,7 +11008,7 @@
           "locator": "Focus Lens#Lens_Types_and_Acquisition:table[0].row[0](Regular Lens)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "15.00%",
@@ -11070,7 +11070,7 @@
           "locator": "Focus Lens#Lens_Types_and_Acquisition:table[0].row[0](Regular Lens)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "15.00%",
@@ -11132,7 +11132,7 @@
           "locator": "Focus Lens#Lens_Types_and_Acquisition:table[0].row[0](Regular Lens)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "15.00%",
@@ -11194,7 +11194,7 @@
           "locator": "Focus Lens#Lens_Types_and_Acquisition:table[0].row[0](Regular Lens)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "15.00%",
@@ -11256,7 +11256,7 @@
           "locator": "Focus Lens#Lens_Types_and_Acquisition:table[0].row[0](Regular Lens)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "15.00%",
@@ -11318,7 +11318,7 @@
           "locator": "Focus Lens#Lens_Types_and_Acquisition:table[0].row[0](Regular Lens)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "15.00%",
@@ -11380,7 +11380,7 @@
           "locator": "Focus Lens#Lens_Types_and_Acquisition:table[0].row[0](Regular Lens)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "15.00%",
@@ -11442,7 +11442,7 @@
           "locator": "Focus Lens#Lens_Types_and_Acquisition:table[0].row[0](Regular Lens)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "15.00%",
@@ -11504,7 +11504,7 @@
           "locator": "Warframe Cosmetics#Idle_Animations:table[0].row[0](Default)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.06%",
@@ -11566,7 +11566,7 @@
           "locator": "Warframe Cosmetics#Idle_Animations:table[0].row[0](Default)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.06%",
@@ -11628,7 +11628,7 @@
           "locator": "Warframe Cosmetics#Idle_Animations:table[0].row[0](Default)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.06%",
@@ -11690,7 +11690,7 @@
           "locator": "Warframe Cosmetics#Idle_Animations:table[0].row[0](Default)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.06%",
@@ -11752,7 +11752,7 @@
           "locator": "Warframe Cosmetics#Idle_Animations:table[0].row[0](Default)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.06%",
@@ -11814,7 +11814,7 @@
           "locator": "Warframe Cosmetics#Idle_Animations:table[0].row[0](Default)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.06%",
@@ -11876,7 +11876,7 @@
           "locator": "Warframe Cosmetics#Idle_Animations:table[0].row[0](Default)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.06%",
@@ -11938,7 +11938,7 @@
           "locator": "Warframe Cosmetics#Idle_Animations:table[0].row[0](Default)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.06%",
@@ -12000,7 +12000,7 @@
           "locator": "Warframe Cosmetics#Idle_Animations:table[0].row[0](Default)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.06%",
@@ -12062,7 +12062,7 @@
           "locator": "Warframe Cosmetics#Idle_Animations:table[0].row[0](Default)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.06%",
@@ -12124,7 +12124,7 @@
           "locator": "Warframe Cosmetics#Idle_Animations:table[0].row[0](Default)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.06%",
@@ -12186,7 +12186,7 @@
           "locator": "Warframe Cosmetics#Idle_Animations:table[0].row[0](Default)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.06%",
@@ -12248,7 +12248,7 @@
           "locator": "Warframe Cosmetics#Idle_Animations:table[0].row[0](Default)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.06%",
@@ -12310,7 +12310,7 @@
           "locator": "Warframe Cosmetics#Idle_Animations:table[0].row[0](Default)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.06%",
@@ -12372,7 +12372,7 @@
           "locator": "Warframe Cosmetics#Idle_Animations:table[0].row[0](Default)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.06%",
@@ -12434,7 +12434,7 @@
           "locator": "Warframe Cosmetics#Idle_Animations:table[0].row[0](Default)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.06%",
@@ -12496,7 +12496,7 @@
           "locator": "Tempered Blade#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "4.74%",
@@ -12558,7 +12558,7 @@
           "locator": "Furor#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "4.74%",
@@ -12620,7 +12620,7 @@
           "locator": "Sudden Impact#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "4.74%",
@@ -12682,7 +12682,7 @@
           "locator": "Conductive Blade#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "4.74%",
@@ -12744,7 +12744,7 @@
           "locator": "Glacial Edge#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "4.74%",
@@ -12806,7 +12806,7 @@
           "locator": "Poisonous Sting#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "4.74%",
@@ -12868,7 +12868,7 @@
           "locator": "Auto Breach#Notes:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.60%",
@@ -12930,7 +12930,7 @@
           "locator": "Master Key#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.60%",
@@ -12992,7 +12992,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.69%",
@@ -13054,7 +13054,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.25%",
@@ -13116,7 +13116,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.25%",
@@ -13178,7 +13178,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "5.56%",
@@ -13240,7 +13240,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.60%",
@@ -13302,7 +13302,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.69%",
@@ -13364,7 +13364,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.25%",
@@ -13426,7 +13426,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "5.56%",
@@ -13488,7 +13488,7 @@
           "locator": "Life Strike#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "13.64%",
@@ -13550,7 +13550,7 @@
           "locator": "Volcanic Edge#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.60%",
@@ -13612,7 +13612,7 @@
           "locator": "Vicious Frost#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.60%",
@@ -13674,7 +13674,7 @@
           "locator": "Shocking Touch#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.69%",
@@ -13736,7 +13736,7 @@
           "locator": "Shocking Touch#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.25%",
@@ -13798,7 +13798,7 @@
           "locator": "North Wind#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.25%",
@@ -13860,7 +13860,7 @@
           "locator": "North Wind#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "5.56%",
@@ -13922,7 +13922,7 @@
           "locator": "Power Throw#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.60%",
@@ -13984,7 +13984,7 @@
           "locator": "Reflex Coil#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.69%",
@@ -14046,7 +14046,7 @@
           "locator": "Reflex Coil#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.25%",
@@ -14108,7 +14108,7 @@
           "locator": "Reflex Coil#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "5.56%",
@@ -14170,7 +14170,7 @@
           "locator": "Smite Orokin#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.27%",
@@ -14232,7 +14232,7 @@
           "locator": "Covert Lethality#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.60%",
@@ -14294,7 +14294,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "9.09%",
@@ -14356,7 +14356,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "5.56%",
@@ -14418,7 +14418,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "5.56%",
@@ -14480,7 +14480,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -14542,7 +14542,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.25%",
@@ -14604,7 +14604,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -14666,7 +14666,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "5.56%",
@@ -14728,7 +14728,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.60%",
@@ -14790,7 +14790,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -14852,7 +14852,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.90%",
@@ -14914,7 +14914,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.25%",
@@ -14976,7 +14976,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "5.56%",
@@ -15038,7 +15038,7 @@
           "locator": "Scorch#Notes:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.60%",
@@ -15100,7 +15100,7 @@
           "locator": "Frostbite#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.60%",
@@ -15162,7 +15162,7 @@
           "locator": "Trick Mag#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "9.09%",
@@ -15224,7 +15224,7 @@
           "locator": "No Return#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "5.56%",
@@ -15286,7 +15286,7 @@
           "locator": "Target Cracker#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "5.56%",
@@ -15348,7 +15348,7 @@
           "locator": "Hornet Strike#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -15410,7 +15410,7 @@
           "locator": "Hornet Strike#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.25%",
@@ -15472,7 +15472,7 @@
           "locator": "Hornet Strike#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -15534,7 +15534,7 @@
           "locator": "Hornet Strike#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "5.56%",
@@ -15596,7 +15596,7 @@
           "locator": "Hornet Strike#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.60%",
@@ -15658,7 +15658,7 @@
           "locator": "Hornet Strike#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -15720,7 +15720,7 @@
           "locator": "Heated Charge#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.90%",
@@ -15782,7 +15782,7 @@
           "locator": "Deep Freeze#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.25%",
@@ -15844,7 +15844,7 @@
           "locator": "Deep Freeze#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "5.56%",
@@ -15906,7 +15906,7 @@
           "locator": "Pistol Ammo Mutation#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "3.70%",
@@ -15968,7 +15968,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "9.09%",
@@ -16030,7 +16030,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -16092,7 +16092,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -16154,7 +16154,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -16216,7 +16216,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -16278,7 +16278,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -16340,7 +16340,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "5.56%",
@@ -16402,7 +16402,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.60%",
@@ -16464,7 +16464,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -16526,7 +16526,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.90%",
@@ -16588,7 +16588,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "5.56%",
@@ -16650,7 +16650,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.69%",
@@ -16712,7 +16712,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.69%",
@@ -16774,7 +16774,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.60%",
@@ -16836,7 +16836,7 @@
           "locator": "Thermite Rounds#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.60%",
@@ -16898,7 +16898,7 @@
           "locator": "Rime Rounds#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "11.06%",
@@ -16960,7 +16960,7 @@
           "locator": "Rime Rounds#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.74%",
@@ -17022,7 +17022,7 @@
           "locator": "Arrow Mutation#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "3.70%",
@@ -17084,7 +17084,7 @@
           "locator": "Magazine Warp#Normal:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "9.09%",
@@ -17146,7 +17146,7 @@
           "locator": "Vital Sense#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -17208,7 +17208,7 @@
           "locator": "Vital Sense#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -17270,7 +17270,7 @@
           "locator": "Vital Sense#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -17332,7 +17332,7 @@
           "locator": "Serration#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -17394,7 +17394,7 @@
           "locator": "Serration#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -17456,7 +17456,7 @@
           "locator": "Serration#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "5.56%",
@@ -17518,7 +17518,7 @@
           "locator": "Serration#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.60%",
@@ -17580,7 +17580,7 @@
           "locator": "Serration#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -17642,7 +17642,7 @@
           "locator": "Bane of Orokin#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.27%",
@@ -17704,7 +17704,7 @@
           "locator": "Hellfire#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.90%",
@@ -17766,7 +17766,7 @@
           "locator": "Speed Trigger#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "5.56%",
@@ -17828,7 +17828,7 @@
           "locator": "Cryo Rounds#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.69%",
@@ -17890,7 +17890,7 @@
           "locator": "Metal Auger#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.69%",
@@ -17952,7 +17952,7 @@
           "locator": "Metal Auger#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.60%",
@@ -18014,7 +18014,7 @@
           "locator": "Rifle Ammo Mutation#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "3.70%",
@@ -18076,7 +18076,7 @@
           "locator": "Sniper Ammo Mutation#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "3.70%",
@@ -18138,7 +18138,7 @@
           "locator": "Aero Agility#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "9.52%",
@@ -18200,7 +18200,7 @@
           "locator": "Motus Setup#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "9.52%",
@@ -18262,7 +18262,7 @@
           "locator": "Proton Snap#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "9.52%",
@@ -18324,7 +18324,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.69%",
@@ -18386,7 +18386,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -18448,7 +18448,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -18510,7 +18510,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -18572,7 +18572,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.69%",
@@ -18634,7 +18634,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.25%",
@@ -18696,7 +18696,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.60%",
@@ -18758,7 +18758,7 @@
           "locator": "Scattering Inferno#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "11.06%",
@@ -18820,7 +18820,7 @@
           "locator": "Scattering Inferno#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.74%",
@@ -18882,7 +18882,7 @@
           "locator": "Frigid Blast#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.60%",
@@ -18944,7 +18944,7 @@
           "locator": "Ravage#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.69%",
@@ -19006,7 +19006,7 @@
           "locator": "Charged Shell#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -19068,7 +19068,7 @@
           "locator": "Charged Shell#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -19130,7 +19130,7 @@
           "locator": "Charged Shell#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -19192,7 +19192,7 @@
           "locator": "Hell's Chamber#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.69%",
@@ -19254,7 +19254,7 @@
           "locator": "Hell's Chamber#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.25%",
@@ -19316,7 +19316,7 @@
           "locator": "Hell's Chamber#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.60%",
@@ -19378,7 +19378,7 @@
           "locator": "Shotgun Ammo Mutation#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "3.70%",
@@ -19440,7 +19440,7 @@
           "locator": "Cleanse Orokin#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.27%",
@@ -19502,7 +19502,7 @@
           "locator": "Continuity#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.69%",
@@ -19564,7 +19564,7 @@
           "locator": "Streamline#Normal:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.25%",
@@ -19626,7 +19626,7 @@
           "locator": "Stretch#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.60%",
@@ -19688,7 +19688,7 @@
           "locator": "Steel Fiber#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -19750,7 +19750,7 @@
           "locator": "Steel Fiber#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -19812,7 +19812,7 @@
           "locator": "Steel Fiber#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -19874,7 +19874,7 @@
           "locator": "Master Thief#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.69%",
@@ -19936,7 +19936,7 @@
           "locator": "Heavy Impact#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.60%",
@@ -19998,7 +19998,7 @@
           "locator": "Provoked#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -20060,7 +20060,7 @@
           "locator": "Provoked#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -20122,7 +20122,7 @@
           "locator": "Provoked#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -20184,7 +20184,7 @@
           "locator": "Vitality#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "9.09%",
@@ -20246,7 +20246,7 @@
           "locator": "Parry#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.60%",
@@ -20308,7 +20308,7 @@
           "locator": "Reflection#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.60%",
@@ -20370,7 +20370,7 @@
           "locator": "Fast Deflection#Normal:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -20432,7 +20432,7 @@
           "locator": "Fast Deflection#Normal:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -20494,7 +20494,7 @@
           "locator": "Fast Deflection#Normal:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "5.56%",
@@ -20556,7 +20556,7 @@
           "locator": "Fast Deflection#Normal:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -20618,7 +20618,7 @@
           "locator": "Rush#Stats:table[0].row[0](0)"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "5.56%",
@@ -20680,7 +20680,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "7.69%",
@@ -20742,7 +20742,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.25%",
@@ -20804,7 +20804,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.60%",
@@ -20866,7 +20866,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -20928,7 +20928,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -20990,7 +20990,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -21052,7 +21052,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.60%",
@@ -21114,7 +21114,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -21176,7 +21176,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -21238,7 +21238,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -21300,7 +21300,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "9.09%",
@@ -21362,7 +21362,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.60%",
@@ -21424,7 +21424,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.60%",
@@ -21486,7 +21486,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -21548,7 +21548,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -21610,7 +21610,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "5.56%",
@@ -21672,7 +21672,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "6.67%",
@@ -21734,7 +21734,7 @@
           "locator": "Mod#Acquisition:line[0]"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "5.56%",
@@ -21796,7 +21796,7 @@
           "locator": "Galeforce Dawn#Lead"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "4.44%",
@@ -21858,7 +21858,7 @@
           "locator": "Galeforce Dawn#Lead"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "8.33%",
@@ -21920,7 +21920,7 @@
           "locator": "Galeforce Dawn#Lead"
         }
       ],
-      "lastValidatedAt": "2026-12-23T09:56:20.113Z",
+      "lastValidatedAt": "2026-12-23T17:36:45.930Z",
       "nextAction": "Preserve DE official PC odds in shipped route and attach SourceDisagreement disclosure.",
       "competingValues": {
         "de_official": "4.44%",

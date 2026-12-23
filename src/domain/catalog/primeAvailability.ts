@@ -5,6 +5,7 @@
 import ALL_RAW from "../../data/_generated/prime-availability.auto.json";
 import RELICS_RAW from "../../data/_generated/relics-lean.auto.json";
 import missionIndexRaw from "../../data/_generated/relic-missionRewards-index.auto.json";
+import { PRIME_INHERITED_PARENT_PATH_BY_CHILD_PATH } from "./primeInheritedParents";
 import { resolvePrimeResurgenceRelicKey } from "./primeResurgence";
 import type { VaultTrader } from "../../lib/worldStateCache";
 
@@ -29,19 +30,32 @@ interface MissionEntry {
     relicKey?: string;
 }
 
-const RELIC_NAME_RE = /\b(Lith|Meso|Neo|Axi)\s+([A-Za-z0-9]+)\s+Relic\b/i;
+const RELIC_NAME_RE = /\b(Lith|Meso|Neo|Axi|Requiem|Vanguard)\s+([A-Za-z0-9]+)\s+Relic\b/i;
 
 const _allByPath = new Map<string, AllEntry>();
 const _vaultedByPath = new Map<string, boolean>();
 const _isPrimeByPath = new Map<string, boolean>();
 const _nameToPath = new Map<string, string>();
 
+const _primeModPathRe = /^(?:\/Lotus\/Upgrades\/Mods\/|\/Lotus\/Types\/Sentinels\/SentinelPrecepts\/Primed)/i;
+const _permanentNonRelicPrimePaths = new Set<string>([
+    "/Lotus/Weapons/Grineer/Melee/Scythe/GrnDrillScythe/GrnDrillScythe",
+    "/Lotus/Weapons/Grineer/Pistols/GrnOrokinPistol/GrnOrokinPistol",
+    "/Lotus/Weapons/Tenno/Melee/Swords/PrimeWar/PrimeWarWeapon",
+]);
+
 for (const [path, item] of Object.entries(ALL_RAW as Record<string, AllEntry>)) {
     if (!path) continue;
     _allByPath.set(path, item);
     if (item.vaulted) _vaultedByPath.set(path, true);
-    if (item.isPrime) _isPrimeByPath.set(path, true);
+    // Primed Mods (Baro/Login Expert Mods) are NOT Prime equipment/vaulted Primes.
+    if ((item.isPrime && !_primeModPathRe.test(path)) || _permanentNonRelicPrimePaths.has(path)) {
+        _isPrimeByPath.set(path, true);
+    }
     if (item.name) _nameToPath.set(item.name, path);
+}
+for (const childPath of Object.keys(PRIME_INHERITED_PARENT_PATH_BY_CHILD_PATH)) {
+    _isPrimeByPath.set(childPath, true);
 }
 
 // Prime relic rewards name individual blueprints and parts (for example,
@@ -116,22 +130,45 @@ function normalizeVarziaInventoryPath(input: string): string {
     return raw;
 }
 
-function getPrimeResurgenceRelicKeys(worldState?: PrimeAvailabilityWorldState | null): Set<string> {
-    const keys = new Set<string>();
-    if (!worldState?.vaultTrader) return keys;
+export function isVaultTraderRotationActive(
+    vaultTrader?: VaultTrader | null,
+    nowMs = Date.now(),
+): boolean {
+    if (!vaultTrader) return false;
+    if (vaultTrader.active === false) return false;
+    if (vaultTrader.activation) {
+        const actMs = Date.parse(vaultTrader.activation);
+        if (Number.isFinite(actMs) && nowMs < actMs) return false;
+    }
+    if (vaultTrader.expiry) {
+        const expMs = Date.parse(vaultTrader.expiry);
+        if (Number.isFinite(expMs) && nowMs > expMs) return false;
+    }
+    return true;
+}
 
-    for (const item of worldState.vaultTrader.inventory ?? []) {
+function getPrimeResurgenceRelicKeys(
+    worldState?: PrimeAvailabilityWorldState | null,
+    nowMs = Date.now(),
+): Set<string> {
+    const keys = new Set<string>();
+    if (!isVaultTraderRotationActive(worldState?.vaultTrader, nowMs)) return keys;
+
+    for (const item of worldState?.vaultTrader?.inventory ?? []) {
         const key = normalizeRelicKey(item.uniqueName ?? item.item ?? "");
         if (key) keys.add(key);
     }
     return keys;
 }
 
-function getPrimeResurgenceDirectItemPaths(worldState?: PrimeAvailabilityWorldState | null): Set<string> {
+function getPrimeResurgenceDirectItemPaths(
+    worldState?: PrimeAvailabilityWorldState | null,
+    nowMs = Date.now(),
+): Set<string> {
     const paths = new Set<string>();
-    if (!worldState?.vaultTrader) return paths;
+    if (!isVaultTraderRotationActive(worldState?.vaultTrader, nowMs)) return paths;
 
-    for (const item of worldState.vaultTrader.inventory ?? []) {
+    for (const item of worldState?.vaultTrader?.inventory ?? []) {
         const path = normalizeVarziaInventoryPath(item.uniqueName ?? "");
         if (!path) continue;
         if (!_allByPath.has(path)) continue;
@@ -184,6 +221,18 @@ function resolvePathStatus(
         return "prime_resurgence";
     }
 
+    const inheritedParent = PRIME_INHERITED_PARENT_PATH_BY_CHILD_PATH[path];
+    if (inheritedParent && inheritedParent !== path) {
+        const parentStatus = resolvePathStatus(
+            inheritedParent,
+            primeResurgenceRelicKeys,
+            primeResurgenceDirectItemPaths,
+            memo,
+        );
+        memo.set(path, parentStatus);
+        return parentStatus;
+    }
+
     const directStatus = getDirectSourceStatus(path, primeResurgenceRelicKeys);
     if (_update45VaultedPrimePaths.has(path)) {
         const status: PrimeAvailabilityStatus = directStatus === "prime_resurgence" ? "prime_resurgence" : "vaulted";
@@ -228,13 +277,14 @@ function resolvePathStatus(
 
 export function getPrimeAvailabilityStatus(
     catalogId: string,
-    worldState?: PrimeAvailabilityWorldState | null
+    worldState?: PrimeAvailabilityWorldState | null,
+    nowMs = Date.now(),
 ): PrimeAvailabilityStatus {
     const path = catalogId.startsWith("items:") ? catalogId.slice(6) : catalogId;
     return resolvePathStatus(
         path,
-        getPrimeResurgenceRelicKeys(worldState),
-        getPrimeResurgenceDirectItemPaths(worldState),
+        getPrimeResurgenceRelicKeys(worldState, nowMs),
+        getPrimeResurgenceDirectItemPaths(worldState, nowMs),
         new Map()
     );
 }

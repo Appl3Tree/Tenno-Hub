@@ -2063,8 +2063,8 @@ async function run() {
 
           // Multi-category filter: Warframes + Resources proves undated-upstream Atramentum appears alongside Follie
           const catGroup = cPage.locator('[role="group"][aria-label="Filter current Codex results by collectible category"]');
-          await catGroup.getByRole("button", { name: /^Warframes:/i }).click();
-          await catGroup.getByRole("button", { name: /^Resources & Fish:/i }).click();
+          await catGroup.getByRole("button", { name: /^(?:\+ |− )?Warframes,/i }).click();
+          await catGroup.getByRole("button", { name: /^(?:\+ |− )?Resources & Fish,/i }).click();
           await cPage.waitForFunction(
             () => {
               const t = document.querySelector("main")?.innerText ?? "";

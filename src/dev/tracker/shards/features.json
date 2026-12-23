@@ -2546,5 +2546,89 @@
     ],
     "commitSha": "2ff2982e838f62b503e1aaa6814fdb5188cca508",
     "nextAction": "All pre-release verification gates passed; proceed to independent adversarial review, PR merge, and live GitHub Pages verification."
+  },
+  {
+    "id": "FEAT-CODEX-INCLUSION-EXCLUSION-FILTERS",
+    "title": "Codex Three-State Category & Prime Inclusion/Exclusion Filtering, Broad Hide-Mastered Scope & Prime Resurgence Parity",
+    "area": "Unified Codex & Search",
+    "routeSlug": "codex",
+    "pageKey": "codex",
+    "milestone": "M3",
+    "owner": "codex-search",
+    "priority": "P0",
+    "risk": "high",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Catch up on an update (e.g. Update 42) while hiding Blueprints, hiding Vaulted Primes, and hiding mastered equipment without losing Mods, Arcanes, Components, Resources, Available/Resurgence Primes, or unmastered gear, and reverse any single filter in one action.",
+    "priorBehavior": "Category pills toggled Include -> Neutral without cycling to Exclude; Prime & Availability was single-select only; Not mastered dropped all non-equipment items (Mods/Arcanes -> 0); Prime classification diverged on 1,474 entries and ignored live Prime Resurgence.",
+    "currentEvidence": "Implemented shared pure triStateFilter algebra, 3-state cycling + sibling explicit +/- controls across all 16 Categories and 3 Prime options, broad mr_state=hide_mastered + optional mr_state=unmastered equipment-only refinement, canonical Prime & Resurgence parity (194/194 Prime equipment including Balefire Charger Prime / Hildryn Prime & Vanguard relics), compact 165 KB integer-pooled Resurgence index, zero-shift mobile header & coarse-pointer 44x44px hit targets, 56/56 Vitest unit/fixture/combinatorial tests, 19,715-entry membership proof, Chromium + WebKit E2E, and 30-run benchmark (desktop feedback p95 29.8ms, settle p95 38.4ms; mobile feedback p95 25.4ms, settle p95 75.4ms).",
+    "entryPaths": [
+      "#/codex",
+      "#/codex?update=42&xcat=blueprints&xavail=prime_vaulted&mr_state=hide_mastered",
+      "#/codex?mr_state=unmastered"
+    ],
+    "panels": [
+      "Codex Command Bar & 3-State Category Strip",
+      "Advanced Codex Filters (Mastery, Prime & Availability, Category +/- Grid)",
+      "Active Filter Summary Chips & Overflow Disclosure",
+      "Collection Progress Strip & Empty-State Constraint Recovery"
+    ],
+    "controls": [
+      "3-State Category Cycling Bubbles & All Types Reset",
+      "3-State Prime Availability Cycling Bubbles, Sibling +/- Buttons & All Reset",
+      "Mastery Filter (All, Mastered, Not Mastered + Mastery-Eligible Equipment Only Checkbox)",
+      "Active Filter Chip One-Click Clear Buttons & Clear All Filters"
+    ],
+    "states": [
+      "signed_out",
+      "seeded_profile",
+      "prime_resurgence_active",
+      "empty_combination",
+      "legacy_unmastered_url"
+    ],
+    "dataDependencies": [
+      "public/data/codex-index.v1.auto.json.gz",
+      "src/data/_generated/codex-resurgence-index.v1.auto.json",
+      "src/data/_generated/prime-availability.auto.json",
+      "src/data/_generated/inventory-fast-index.v1.auto.json"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-CODEX-UNIFIED",
+      "FEAT-CODEX-RELEASE-DATA",
+      "FEAT-INVENTORY",
+      "FEAT-GOALS"
+    ],
+    "dependencies": [
+      "FEAT-CODEX-UNIFIED",
+      "FEAT-CODEX-RELEASE-DATA"
+    ],
+    "designDecision": "DEC-CODEX-TRI-STATE-AND-MASTERY-FILTERS",
+    "acceptanceCriteria": [
+      "Every Category and Prime option cycles Neutral -> Include -> Exclude -> Neutral on ordinary activation, supports Shift/Right-click shortcuts, exposes explicit +/- controls in Filters, and clears in one action from summary chips",
+      "Selecting Not mastered (mr_state=hide_mastered) hides only confirmed mastered equipment while retaining Mods, Arcanes, Blueprints, Resources, and Cosmetics; checking Mastery-eligible equipment only (and legacy mr_state=unmastered links) narrows to unmastered mastery-eligible gear",
+      "Exact 12-item A..L controlled fixture, all 108 Prime x Mastery combinations, pairwise/multi-category states, and full 19,715-entry canonical ID membership checks pass identically on worker and main-thread fallback",
+      "Desktop and touch-mobile Chromium & WebKit verify zero multi-tap coordinate displacement, >=44x44px touch targets, accessible state/next-action announcements, and <=100ms feedback / <=200ms desktop / <=300ms mobile p95 settle times"
+    ],
+    "testIds": [
+      "QA-CODEX-EXHAUSTIVE-MEMBERSHIP-AND-FIXTURE",
+      "QA-CODEX-TRI-STATE-AND-COMBINED-JOURNEY",
+      "QA-CODEX-TOUCH-STABILITY-AND-A11Y"
+    ],
+    "defectIds": [
+      "DEF-CODEX-CATEGORY-PRIME-EXCLUSION-UX",
+      "DEF-CODEX-NOT-MASTERED-DROPS-NA",
+      "DEF-CODEX-PRIME-CLASSIFICATION-PARITY"
+    ],
+    "evidenceRefs": [
+      "docs/product/CODEX_FILTERS_PROMPT.md",
+      "docs/product/evidence/codex-filters-e2e-verification.json",
+      "docs/product/evidence/codex-filters-performance-30run.json",
+      "src/domain/filters/triStateFilter.ts",
+      "src/domain/codex/codexEngine.ts",
+      "src/components/codex/CodexFilterControls.tsx",
+      "src/pages/Codex.tsx"
+    ],
+    "commitSha": "c148aef1cd12df92bb5ed2da58b1e29e86422b8c",
+    "nextAction": "Merge reviewed PR to main, deploy to GitHub Pages, and verify live production build."
   }
 ]

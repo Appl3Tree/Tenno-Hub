@@ -2337,8 +2337,8 @@ async function runUnifiedCodexAcceptanceCase(
 
     // 3. Choose multiple categories (Warframes + Resources), verify Atramentum + Follie + Voruna Prime, then type Prime -> inspect Voruna Prime -> return
     const catGroup = page.locator('[role="group"][aria-label="Filter current Codex results by collectible category"]');
-    const wfCatBtn = catGroup.getByRole("button", { name: /^Warframes:/i });
-    const resCatBtn = catGroup.getByRole("button", { name: /^Resources & Fish:/i });
+    const wfCatBtn = catGroup.getByRole("button", { name: /^(?:\+ |− )?Warframes,/i });
+    const resCatBtn = catGroup.getByRole("button", { name: /^(?:\+ |− )?Resources & Fish,/i });
     if (spec.viewport.mobile) {
       await wfCatBtn.scrollIntoViewIfNeeded();
       await wfCatBtn.tap();

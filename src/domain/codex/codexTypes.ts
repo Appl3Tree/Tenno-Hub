@@ -1,3 +1,8 @@
+import {
+    normalizeTriStateLists,
+    parseTriStateParam,
+    type TriStateFilterMode,
+} from "../filters/triStateFilter";
 import type {
     CodexReleaseFilter,
     CodexReleaseFilterMode,
@@ -29,6 +34,14 @@ export type CodexOwnershipMode =
     | "stock_balance"
     | "cosmetic_untracked";
 
+/**
+ * 0 = confirmed Non-Prime
+ * 1 = confirmed Available Prime (static drop tables / permanent vendors)
+ * 2 = confirmed Vaulted Prime (static drop tables; promoted dynamically if offered in active Prime Resurgence)
+ * 3 = unresolved Prime classification (survives negative exclusions; requires positive evidence for inclusion)
+ */
+export type CodexPrimeStateCode = 0 | 1 | 2 | 3;
+
 export interface CodexIndexEntry {
     cid: string;
     path: string;
@@ -49,7 +62,7 @@ export interface CodexIndexEntry {
     relLabel: string;
     relDate: string | null;
     mr: number | null;
-    primeState: 0 | 1 | 2;
+    primeState: CodexPrimeStateCode;
     goalEligible: boolean;
     spoilerPrereq: string | null;
     kw: string[];
@@ -100,24 +113,43 @@ export const CODEX_CATEGORIES: readonly CodexCategoryMeta[] = [
     { key: "honoria", label: "Honoria & Titles", shortLabel: "Honoria", group: "cosmetics" },
 ] as const;
 
-export const VALID_CODEX_CATEGORY_KEYS = new Set<CodexCategoryKey>(CODEX_CATEGORIES.map((c) => c.key));
+export const CODEX_CATEGORY_ORDER: readonly CodexCategoryKey[] = CODEX_CATEGORIES.map((c) => c.key);
+export const VALID_CODEX_CATEGORY_KEYS = new Set<CodexCategoryKey>(CODEX_CATEGORY_ORDER);
+
+export type CodexAvailabilityKey = "prime_available" | "prime_vaulted" | "non_prime";
+
+export interface CodexAvailabilityOptionMeta {
+    key: CodexAvailabilityKey;
+    label: string;
+    shortLabel: string;
+}
+
+export const CODEX_AVAILABILITY_OPTIONS: readonly CodexAvailabilityOptionMeta[] = [
+    { key: "prime_available", label: "Available Primes", shortLabel: "Available Primes" },
+    { key: "prime_vaulted", label: "Vaulted Primes", shortLabel: "Vaulted Primes" },
+    { key: "non_prime", label: "Non-Prime", shortLabel: "Non-Prime" },
+] as const;
+
+export const CODEX_AVAILABILITY_ORDER: readonly CodexAvailabilityKey[] = CODEX_AVAILABILITY_OPTIONS.map((o) => o.key);
+export const VALID_CODEX_AVAILABILITY_KEYS = new Set<CodexAvailabilityKey>(CODEX_AVAILABILITY_ORDER);
 
 export type CodexOwnershipFilter = "all" | "owned" | "missing" | "unknown";
-export type CodexMasteryFilter = "all" | "mastered" | "unmastered";
-export type CodexAvailabilityFilter = "all" | "prime_available" | "prime_vaulted" | "non_prime";
+export type CodexMasteryFilter = "all" | "mastered" | "hide_mastered" | "unmastered";
 export type CodexReleaseStatusFilter = "all" | "verified" | "interval" | "unverified";
 export type CodexSortKey = "auto" | "newest" | "oldest" | "az" | "za" | "relevance";
 export type CodexViewMode = "grid" | "list";
+export type { TriStateFilterMode };
 
 export interface CodexQueryState {
     q: string;
     releaseFilter: CodexReleaseFilter;
     includeCategories: CodexCategoryKey[];
     excludeCategories: CodexCategoryKey[];
+    includeAvailability: CodexAvailabilityKey[];
+    excludeAvailability: CodexAvailabilityKey[];
     ownership: CodexOwnershipFilter;
     goalsOnly: boolean;
     mastery: CodexMasteryFilter;
-    availability: CodexAvailabilityFilter;
     groupRelated: boolean;
     releaseStatus: CodexReleaseStatusFilter;
     sort: CodexSortKey;
@@ -217,15 +249,38 @@ export function createDefaultCodexQueryState(preferredView?: CodexViewMode): Cod
         releaseFilter: { mode: "any" },
         includeCategories: [],
         excludeCategories: [],
+        includeAvailability: [],
+        excludeAvailability: [],
         ownership: "all",
         goalsOnly: false,
         mastery: "all",
-        availability: "all",
         groupRelated: false,
         releaseStatus: "all",
         sort: "auto",
         view: preferredView ?? loadPreferredCodexView(),
     };
+}
+
+export function codexQueryStatesEqual(a: CodexQueryState, b: CodexQueryState): boolean {
+    return (
+        a.q === b.q &&
+        a.releaseFilter.mode === b.releaseFilter.mode &&
+        a.releaseFilter.from?.kind === b.releaseFilter.from?.kind &&
+        a.releaseFilter.from?.value === b.releaseFilter.from?.value &&
+        a.releaseFilter.to?.kind === b.releaseFilter.to?.kind &&
+        a.releaseFilter.to?.value === b.releaseFilter.to?.value &&
+        a.includeCategories.join(",") === b.includeCategories.join(",") &&
+        a.excludeCategories.join(",") === b.excludeCategories.join(",") &&
+        a.includeAvailability.join(",") === b.includeAvailability.join(",") &&
+        a.excludeAvailability.join(",") === b.excludeAvailability.join(",") &&
+        a.ownership === b.ownership &&
+        a.goalsOnly === b.goalsOnly &&
+        a.mastery === b.mastery &&
+        a.groupRelated === b.groupRelated &&
+        a.releaseStatus === b.releaseStatus &&
+        a.sort === b.sort &&
+        a.view === b.view
+    );
 }
 
 function normalizeReleaseIdToken(raw: string): string {
@@ -263,13 +318,12 @@ function parseEndpointToken(token: string | null): { kind: CodexReleaseTargetKin
 
 function serializeEndpointToken(ep: { kind: CodexReleaseTargetKind; value: string } | undefined): string | undefined {
     if (!ep || !ep.value.trim()) return undefined;
-    if (ep.kind === "family") return ep.value.trim();
     return ep.value.trim();
 }
 
 export function parseCodexReleaseFilterFromParams(params: URLSearchParams): CodexReleaseFilter {
     const simpleUpdate = params.get("update");
-    const op = params.get("op") as CodexReleaseFilterMode | null;
+    const op = params.get("op")?.trim().toLowerCase() as CodexReleaseFilterMode | undefined;
     const patch = params.get("patch");
     const fromParam = params.get("from");
     const toParam = params.get("to");
@@ -337,65 +391,62 @@ export function serializeCodexReleaseFilterToParams(filter: CodexReleaseFilter):
     return {};
 }
 
-function parseCategoryList(raw: string | null): CodexCategoryKey[] {
-    if (!raw) return [];
-    const seen = new Set<CodexCategoryKey>();
-    for (const part of raw.split(",")) {
-        const k = part.trim() as CodexCategoryKey;
-        if (VALID_CODEX_CATEGORY_KEYS.has(k)) seen.add(k);
-    }
-    return [...seen];
-}
-
 export function parseCodexUrlParams(params: URLSearchParams, preferredView?: CodexViewMode): CodexQueryState {
     const base = createDefaultCodexQueryState(preferredView);
     const q = (params.get("q") ?? "").slice(0, 160);
     const releaseFilter = parseCodexReleaseFilterFromParams(params);
-    const includeCategories = parseCategoryList(params.get("cat"));
-    const excludeCategories = parseCategoryList(params.get("xcat")).filter((k) => !includeCategories.includes(k));
 
-    const ownParam = params.get("own");
+    const normalizedCats = normalizeTriStateLists(
+        parseTriStateParam(params, "cat", VALID_CODEX_CATEGORY_KEYS),
+        parseTriStateParam(params, "xcat", VALID_CODEX_CATEGORY_KEYS),
+        CODEX_CATEGORY_ORDER,
+    );
+
+    const normalizedAvail = normalizeTriStateLists(
+        parseTriStateParam(params, "avail", VALID_CODEX_AVAILABILITY_KEYS),
+        parseTriStateParam(params, "xavail", VALID_CODEX_AVAILABILITY_KEYS),
+        CODEX_AVAILABILITY_ORDER,
+    );
+
+    const ownParam = params.get("own")?.trim().toLowerCase();
     const ownership: CodexOwnershipFilter =
         ownParam === "owned" || ownParam === "missing" || ownParam === "unknown" ? ownParam : "all";
 
-    const goalsOnly = params.get("goals") === "1";
+    const goalsOnly = params.get("goals")?.trim() === "1";
 
-    const masteryParam = params.get("mr_state");
+    const masteryParam = params.get("mr_state")?.trim().toLowerCase();
     const mastery: CodexMasteryFilter =
-        masteryParam === "mastered" || masteryParam === "unmastered" ? masteryParam : "all";
-
-    const availParam = params.get("avail");
-    const availability: CodexAvailabilityFilter =
-        availParam === "prime_available" || availParam === "prime_vaulted" || availParam === "non_prime"
-            ? availParam
+        masteryParam === "mastered" || masteryParam === "hide_mastered" || masteryParam === "unmastered"
+            ? masteryParam
             : "all";
 
-    const groupRelated = params.get("group") === "1";
+    const groupRelated = params.get("group")?.trim() === "1";
 
-    const relStatusParam = params.get("rel");
+    const relStatusParam = params.get("rel")?.trim().toLowerCase();
     const releaseStatus: CodexReleaseStatusFilter =
         relStatusParam === "verified" || relStatusParam === "interval" || relStatusParam === "unverified"
             ? relStatusParam
             : "all";
 
-    const sortParam = params.get("sort");
+    const sortParam = params.get("sort")?.trim().toLowerCase();
     const sort: CodexSortKey =
         sortParam === "newest" || sortParam === "oldest" || sortParam === "az" || sortParam === "za" || sortParam === "relevance"
             ? sortParam
             : "auto";
 
-    const viewParam = params.get("view");
+    const viewParam = params.get("view")?.trim().toLowerCase();
     const view: CodexViewMode = viewParam === "list" || viewParam === "grid" ? viewParam : base.view;
 
     return {
         q,
         releaseFilter,
-        includeCategories,
-        excludeCategories,
+        includeCategories: normalizedCats.include,
+        excludeCategories: normalizedCats.exclude,
+        includeAvailability: normalizedAvail.include,
+        excludeAvailability: normalizedAvail.exclude,
         ownership,
         goalsOnly,
         mastery,
-        availability,
         groupRelated,
         releaseStatus,
         sort,
@@ -403,20 +454,42 @@ export function parseCodexUrlParams(params: URLSearchParams, preferredView?: Cod
     };
 }
 
-export function serializeCodexUrlParams(state: CodexQueryState): Record<string, string | undefined> {
+export function serializeCodexUrlParams(
+    state: CodexQueryState,
+    preferredView?: CodexViewMode,
+): Record<string, string | undefined> {
     const relParams = serializeCodexReleaseFilterToParams(state.releaseFilter);
+    const normalizedCats = normalizeTriStateLists(
+        state.includeCategories,
+        state.excludeCategories,
+        CODEX_CATEGORY_ORDER,
+    );
+    const normalizedAvail = normalizeTriStateLists(
+        state.includeAvailability,
+        state.excludeAvailability,
+        CODEX_AVAILABILITY_ORDER,
+    );
+    const effectivePrefView = preferredView ?? loadPreferredCodexView();
+    const viewParam =
+        state.view === "list"
+            ? "list"
+            : effectivePrefView !== "grid"
+                ? "grid"
+                : undefined;
+
     return {
         q: state.q.trim() || undefined,
         ...relParams,
-        cat: state.includeCategories.length > 0 ? state.includeCategories.join(",") : undefined,
-        xcat: state.excludeCategories.length > 0 ? state.excludeCategories.join(",") : undefined,
+        cat: normalizedCats.include.length > 0 ? normalizedCats.include.join(",") : undefined,
+        xcat: normalizedCats.exclude.length > 0 ? normalizedCats.exclude.join(",") : undefined,
+        avail: normalizedAvail.include.length > 0 ? normalizedAvail.include.join(",") : undefined,
+        xavail: normalizedAvail.exclude.length > 0 ? normalizedAvail.exclude.join(",") : undefined,
         own: state.ownership !== "all" ? state.ownership : undefined,
         goals: state.goalsOnly ? "1" : undefined,
         mr_state: state.mastery !== "all" ? state.mastery : undefined,
-        avail: state.availability !== "all" ? state.availability : undefined,
         group: state.groupRelated ? "1" : undefined,
         rel: state.releaseStatus !== "all" ? state.releaseStatus : undefined,
         sort: state.sort !== "auto" ? state.sort : undefined,
-        view: state.view === "list" ? "list" : undefined,
+        view: viewParam,
     };
 }

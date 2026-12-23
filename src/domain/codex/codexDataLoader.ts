@@ -36,9 +36,14 @@ export function getCodexReleaseRegistry(): CodexReleaseRegistry {
     return cachedRegistry;
 }
 
-export function seedPreparedCodexDataset(entries: readonly CodexIndexEntry[]): PreparedCodexDataset {
-    const timeline = timelineRaw as unknown as CodexReleaseRecord[];
-    const familyCounts = (metaRaw as { familyOnlyCountsByMajor?: Record<number, number> }).familyOnlyCountsByMajor;
+export function seedPreparedCodexDataset(
+    entries: readonly CodexIndexEntry[],
+    timelineOverride?: readonly CodexReleaseRecord[],
+): PreparedCodexDataset {
+    const timeline = timelineOverride ?? (timelineRaw as unknown as CodexReleaseRecord[]);
+    const familyCounts = timelineOverride
+        ? undefined
+        : (metaRaw as { familyOnlyCountsByMajor?: Record<number, number> }).familyOnlyCountsByMajor;
     cachedDataset = prepareCodexDataset(timeline, entries, familyCounts);
     pendingDataset = null;
     return cachedDataset;

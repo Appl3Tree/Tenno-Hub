@@ -207,5 +207,26 @@
       "DEF-ACQ-CITRINE-CONFLICT-AND-LINKS",
       "GATE-ACQUISITION-THREE-SOURCE-VERIFICATION"
     ]
+  },
+  {
+    "id": "DEC-CODEX-TRI-STATE-AND-MASTERY-FILTERS",
+    "title": "Adopt Tri-State Cycling Pills + Sibling +/- Direct Actions + Broad Hide-Mastered Default with Optional Equipment-Only Refinement",
+    "date": "2026-12-23",
+    "status": "accepted",
+    "context": "On baseline c148aef, clicking a Codex category pill toggled Include -> Neutral (hiding Shift+Click exclusion behind an undiscoverable shortcut), Prime & Availability was a single-choice radio preventing 'Exclude Vaulted Primes', 'Not mastered' skipped all non-equipment items (reducing Mods from 1,617 to 0 and Arcanes from 191 to 0), and Codex primeState misclassified 70 Primed Mods, 577 Prime-named cosmetics/resources, and all 777 Prime Blueprints/Parts.",
+    "optionsConsidered": [
+      "Add a global page-wide exclusion mode toggle or duplicate exclusion pill row",
+      "Combine 3-state cycling (Neutral -> Include -> Exclude -> Neutral) on Category and Prime bubbles with sibling explicit +/- buttons in Filters, one-click removal in a stable-height summary bar, and broad mr_state=hide_mastered default plus optional mr_state=unmastered equipment-only refinement"
+    ],
+    "chosenOption": "Use shared pure 3-state transitions (Neutral -> Include -> Exclude -> Neutral) across all 16 categories and 3 Prime options, sibling explicit +/- buttons on desktop and touch, stable fixed-slot button widths + reserved summary/cue strip height for zero multi-tap target shift, canonical shared Prime/Resurgence + Mastery eligibility rules, and mr_state=hide_mastered default with legacy mr_state=unmastered compatibility.",
+    "consequences": "Players can hide Blueprints, Vaulted Primes, and mastered gear together in Update 42 while keeping Mods, Arcanes, Components, Resources, Available/Resurgence Primes, and unmastered gear, and undo any single rule in one action without shifting buttons under the pointer or finger.",
+    "requiresUserApproval": false,
+    "relatedIds": [
+      "FEAT-CODEX-INCLUSION-EXCLUSION-FILTERS",
+      "DEF-CODEX-CATEGORY-PRIME-EXCLUSION-UX",
+      "DEF-CODEX-NOT-MASTERED-DROPS-NA",
+      "DEF-CODEX-PRIME-CLASSIFICATION-PARITY",
+      "GATE-CODEX-FILTER-MATRIX"
+    ]
   }
 ]

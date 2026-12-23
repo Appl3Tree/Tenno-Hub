@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "inventorySha256": "7564277f84ef6ee249a44a84a9eb5a8c53d3d3cc32b236341aa2e4802fa6bea8",
+  "inventorySha256": "2b8e51a26021c02b49278d76aa2f0c7025900456bb7638d4002ab51ba07dc397",
   "upstreamCommits": {
     "warframeItems": "a4ee6215fd471469ecf33df14d62a720bea37d61",
     "publicExportPlus": "8ca032d0c3379476c8623d7361ad057a569d0ecc"
@@ -9,7 +9,7 @@
   "rawInputCountByDataset": {
     "catalog-entry-inventory.baseline": 29947,
     "catalog-search": 21161,
-    "codex-index.v1": 19719,
+    "codex-index.v1": 19715,
     "full-catalog": 24555,
     "prereq-registry": 183,
     "production-crafting-recipes": 4419,
@@ -31,16 +31,16 @@
     "syndicate-vendor-catalog": 2241
   },
   "accounting": {
-    "canonicalEntries": 25479,
-    "aliases": 4992,
-    "excludedInternal": 2245,
+    "canonicalEntries": 25475,
+    "aliases": 4988,
+    "excludedInternal": 2253,
     "totalAccounted": 32716,
     "unaccountedCount": 0,
     "duplicateAccountingCount": 0
   },
   "byEntityKind": {
     "ability": 312,
-    "arcane": 212,
+    "arcane": 208,
     "challenge": 219,
     "codex_scan": 3267,
     "currency": 6,
@@ -58,7 +58,7 @@
   },
   "allRecordsByEntityKind": {
     "ability": 312,
-    "arcane": 212,
+    "arcane": 216,
     "challenge": 219,
     "codex_scan": 3267,
     "currency": 6,
@@ -76,12 +76,12 @@
   },
   "byCategory": {
     "Abilities": 312,
-    "arcanes": 207,
+    "arcanes": 203,
     "blueprints": 1951,
     "Challenges": 219,
     "codex-object": 3267,
     "companions": 84,
-    "components": 1488,
+    "components": 1425,
     "Currencies": 6,
     "decorations": 1930,
     "Enemy": 638,
@@ -102,47 +102,47 @@
     "region": 19,
     "relics": 3358,
     "Relics": 840,
-    "resources": 448,
+    "resources": 502,
     "rivens": 15,
     "Segments": 11,
     "SideQuests": 21,
     "skins": 5004,
     "Syndicates": 63,
     "Systems": 55,
-    "vehicles": 17,
+    "vehicles": 19,
     "warframes": 123,
-    "weapons": 714,
+    "weapons": 721,
     "wrappers": 63
   },
   "byScopeDecision": {
     "acquisition_bearing": 24509,
-    "inherent_or_base": 907,
+    "inherent_or_base": 903,
     "redirected_wrapper": 63,
-    "excluded_internal": 2245
+    "excluded_internal": 2253
   },
   "byTradable": {
-    "tradable": 7177,
+    "tradable": 7173,
     "untradable": 12885,
     "part_or_bp_only": 589,
     "not_applicable": 4828
   },
   "byUiSurface": {
-    "codex": 19714,
+    "codex": 19710,
     "inventory": 5936,
     "mods": 1650,
-    "arcanes": 212,
-    "relics": 5822,
+    "arcanes": 208,
+    "relics": 5752,
     "search": 20342,
-    "dossier": 20523,
-    "goals": 12295,
-    "requirements": 9131,
-    "mastery": 938,
+    "dossier": 20519,
+    "goals": 12291,
+    "requirements": 9127,
+    "mastery": 947,
     "syndicates": 2309,
     "prereqs": 233,
     "starchart": 53,
     "challenges": 219,
-    "profile": 5646,
-    "build_planner": 2575
+    "profile": 5655,
+    "build_planner": 2578
   },
   "byApplicableSourceFamily": {
     "missions": 24325,

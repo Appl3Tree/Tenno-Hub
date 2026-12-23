@@ -427,6 +427,16 @@
       "status": "passing",
       "lastRunSha": "b987ea2b2391e99b23731e60e4fb9f976eb88adf",
       "summary": "Verified 25,479 canonical entries (24,509 acquisition-bearing, 907 inherent/base, 63 redirected wrappers) across 76,437 live 3-source provider checks (0 missing/failed), 59,104 primary-verified routes (0 forbidden URLs, 0 placeholders), 24,509/24,509 UI cases passed, 0 audit:acquisition-complete violations, 8/8 fault-injection suites, 10/10 Chromium/WebKit/Firefox E2E matrix, 51/51 23-route smoke checks, dist/ 260.24 MiB (0 dev-leak files), and 30-run paired cold/warm benchmarks within all budgets."
+    },
+    {
+      "id": "GATE-CODEX-FILTER-MATRIX",
+      "milestone": "M3",
+      "title": "Codex 3-State Inclusion/Exclusion, Mastery N/A Retention, Prime Parity, Multi-Browser Touch E2E & 30-Run Latency Gate",
+      "command": "npm run verify:codex-filters",
+      "requiredForRelease": true,
+      "status": "passing",
+      "lastRunSha": "c148aef1cd12df92bb5ed2da58b1e29e86422b8c",
+      "summary": "Verified 56/56 Vitest unit/fixture/combinatorial assertions, 108 Prime x Mastery combinations, 480 pairwise category combinations, 19,715-entry disjoint/covering proofs, 194/194 Inventory <-> Codex Prime equipment parity, Chromium & WebKit desktop/touch-mobile fixed-coordinate multi-tap E2E across dark/light/320px-1920px/200%-zoom, and 30-run warm benchmark (desktop feedback p95 29.8ms, settle p95 38.4ms; mobile 2x CPU feedback p95 25.4ms, settle p95 75.4ms)."
     }
   ]
 }

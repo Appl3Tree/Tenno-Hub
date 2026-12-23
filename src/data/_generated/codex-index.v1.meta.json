@@ -4,23 +4,23 @@
   "collectibleCount": 19715,
   "excludedCount": 4688,
   "countsByPrecision": {
-    "exact": 12691,
+    "exact": 12724,
     "family": 0,
-    "interval": 7020,
+    "interval": 6987,
     "date_only": 0,
     "unverified": 4
   },
   "countsByCategory": {
     "warframes": 123,
-    "weapons": 713,
+    "weapons": 720,
     "companions": 84,
-    "vehicles": 17,
+    "vehicles": 19,
     "mods": 1620,
     "arcanes": 203,
     "blueprints": 1951,
-    "components": 1469,
+    "components": 1406,
     "relics": 3362,
-    "resources": 447,
+    "resources": 501,
     "gear": 186,
     "railjack": 156,
     "skins": 4995,
@@ -33,6 +33,6 @@
     "items:/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionBase": "items:/Lotus/Types/Gameplay/TauHighMoon/Pickups/HMSyndicateMedallionA",
     "items:/Lotus/StoreItems/Types/Items/MiscItems/Forma": "items:/Lotus/Types/Items/MiscItems/Forma"
   },
-  "indexUncompressedBytes": 13425150,
-  "indexSha256": "c7616846003f698943ee7d55fc154d5904a409c3f914d04c684763c00e76e025"
+  "indexUncompressedBytes": 13424553,
+  "indexSha256": "5a3544b18f778351c260c54af0a47f0fc0df76c466bcc62d16c0da7e2292cdd8"
 }
