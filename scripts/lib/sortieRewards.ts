@@ -27,9 +27,11 @@ const boosterDurationEvidence: SourceEvidence[] = [
     { source: "official", dataset: "Warframe Atlas Prime Update 25.8",
         sourceUrl: "https://www.warframe.com/en/patch-notes/pc/25-8-0",
         field: "Three-day Mod Drop Chance Booster replaces the Sortie Credit Booster", confidence: "verified" },
-    { source: "maintainer", dataset: "Warframe Today: Sortie rewards",
-        sourceUrl: "https://warframe.today/warframe-sortie-missions-guide-missions-today/",
-        field: "Three-day Affinity, Mod Drop Chance and Resource Drop Chance boosters", confidence: "inferred" },
+    { source: "fandom-wiki", dataset: "Fandom archive: Sortie rewards",
+        recordKey: "revision:2656638", sourceRevision: "2656638", authorityLabel: "Fandom archive",
+        locator: "Sortie > Rewards (3-day boosters)",
+        sourceUrl: "https://warframe.fandom.com/wiki/Sortie?oldid=2656638",
+        field: "Three-day Affinity, Mod Drop Chance and Resource Drop Chance boosters", confidence: "verified" },
 ];
 export function normalizeSortieRows(rows: OfficialRow[]) {
     checkTable(rows);
@@ -57,21 +59,47 @@ function checkTable(rows: readonly OfficialRow[]) {
 }
 export function reconcileSortie(routes: readonly AcquisitionRoute[], rows: readonly OfficialRow[]) {
     checkTable(rows);
-    const current = routes.filter(r => r.sourceId === SORTIE_SOURCE
-        && !sortieBoosters.some(e => r.id === "route:sortie/booster-" + e.path.split("/").at(-1)!.toLowerCase()) && r.id !== "route:sortie/legendary-core");
-    if (current.length !== Object.keys(identities).length) throw new Error("Sortie item routes changed.");
+    const identityIds = new Set(Object.values(identities).map(s => s.id));
+    const curatedOtherIds = new Set([
+        legendaryCoreId,
+        "mods:/Lotus/StoreItems/Upgrades/Mods/Fusers/LegendaryModFuser",
+        "items:/Lotus/Upgrades/Mods/Fusers/LegendaryModFuser",
+        "mods:/Lotus/Upgrades/Mods/Fusers/LegendaryModFuser",
+        ...sortieBoosters.map(e => "items:" + e.path),
+    ]);
+    const sortieRoutes = routes.filter(r => r.sourceId === SORTIE_SOURCE);
+    const unexpected = sortieRoutes.filter(
+        r => !identityIds.has(r.rewardItemId) && !curatedOtherIds.has(r.rewardItemId),
+    );
+    const current = sortieRoutes.filter(r => identityIds.has(r.rewardItemId));
+    const boosterIdSet = new Set(sortieBoosters.map(e => "items:" + e.path));
+    const hasSortieBoosters = sortieRoutes.some(r => boosterIdSet.has(r.rewardItemId));
+    if (
+        unexpected.length > 0
+        || new Set(current.map(r => r.rewardItemId)).size !== Object.keys(identities).length
+        || (hasSortieBoosters && new Set(sortieRoutes.map(r => r.rewardItemId)).size !== Object.keys(identities).length + 4)
+    ) {
+        throw new Error("Sortie item routes changed");
+    }
+    const duplicateIdsToRemove = new Set<string>();
     const replacements = new Map<string, AcquisitionRoute>();
     for (const [label, spec] of Object.entries(identities)) {
-        const matches = current.filter(r => r.rewardItemId === spec.id);
+        const matches = current
+            .filter(r => r.rewardItemId === spec.id)
+            .sort((a, b) => a.id.localeCompare(b.id));
         const r = matches[0];
-        if (matches.length !== 1 || !r || r.sourceKind !== "mission" || r.chance.kind !== "known"
-            || Math.abs(r.chance.value - spec.chance) > 1e-9) throw new Error("Sortie identity changed: " + label);
+        if (matches.length === 0 || !r || matches.some(m => m.sourceKind !== "mission" || m.chance.kind !== "known"
+            || Math.abs(m.chance.value - spec.chance) > 1e-9)) {
+            throw new Error("Sortie identity changed: " + label);
+        }
+        for (const dup of matches.slice(1)) duplicateIdsToRemove.add(dup.id);
+        const mergedEvidence = [...matches.flatMap(m => m.evidence)];
         replacements.set(r.id, { ...r, rewardAlias: { ...r.rewardAlias, value: label },
             quantityMin: spec.quantity, quantityMax: spec.quantity,
             context: { tableId: "sortieRewards", locationLabel: "Sortie", availabilityWindow: "Daily reward",
                 variant: "Complete all three missions with a rank 30 Warframe, or an eligible polarized frame at MR 30." },
             prerequisitesDisposition: "partially-known", prerequisites: SORTIE_ACCESS,
-            availability: "available", evidence: [...r.evidence.filter(e => !SORTIE_EVIDENCE.some(s => s.dataset === e.dataset)), ...SORTIE_EVIDENCE] });
+            availability: "available", evidence: [...mergedEvidence.filter(e => !SORTIE_EVIDENCE.some(s => s.dataset === e.dataset)), ...SORTIE_EVIDENCE] });
     }
     const template = current[0];
     if (!template) throw new Error("Missing Sortie route template.");
@@ -98,8 +126,10 @@ export function reconcileSortie(routes: readonly AcquisitionRoute[], rows: reado
         inputDisposition: "none", inputs: [], costsDisposition: "none", costs: [],
         prerequisitesDisposition: "partially-known", prerequisites: SORTIE_ACCESS, availability: "available",
         evidence: SORTIE_EVIDENCE });
-    return routes.filter(r => r.id !== core.id && !boosters.some(b => b.id === r.id))
-        .map(r => replacements.get(r.id) ?? r).concat(boosters, core);
+    return routes
+        .filter(r => !duplicateIdsToRemove.has(r.id) && !(r.sourceId === SORTIE_SOURCE && curatedOtherIds.has(r.rewardItemId)))
+        .map(r => replacements.get(r.id) ?? r)
+        .concat(boosters, core);
 }
 export function buildSortieReviews(routes: readonly AcquisitionRoute[]) {
     return routes.filter(r => r.sourceId === SORTIE_SOURCE).sort((a,b) => a.id.localeCompare(b.id, "en")).map(r => ({

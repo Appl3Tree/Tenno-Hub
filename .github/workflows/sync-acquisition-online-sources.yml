@@ -2,13 +2,6 @@ name: Sync Online Acquisition Research Corpus
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - feat/verify-all-acquisitions
-    paths:
-      - .github/workflows/sync-acquisition-online-sources.yml
-      - scripts/harvestOnlineAcquisitionSources.mjs
-      - scripts/lib/onlineAcquisitionCorpus.ts
 
 permissions:
   contents: write
@@ -40,6 +33,22 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NODE_OPTIONS: --max-old-space-size=6144
         run: node scripts/harvestOnlineAcquisitionSources.mjs --source=all --publish-release
+
+      - name: Commit updated corpus lock file
+        shell: bash
+        env:
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if ! git diff --quiet -- scripts/data/acquisition-verification-corpus-lock.v1.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -- scripts/data/acquisition-verification-corpus-lock.v1.json
+            git commit -m "Update online acquisition corpus lock (automated)"
+            git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+          else
+            echo "No changes to scripts/data/acquisition-verification-corpus-lock.v1.json."
+          fi
 
       - name: Upload verified online acquisition corpus artifact
         uses: actions/upload-artifact@v4

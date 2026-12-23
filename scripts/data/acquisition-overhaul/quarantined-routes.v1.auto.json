@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "generatedBy": "reconcileWave1SecondaryRoutes",
-  "totalQuarantined": 532,
+  "totalQuarantined": 541,
   "countsByReason": {
-    "uncorroborated-secondary": 25,
-    "invalid-source": 74,
+    "uncorroborated-secondary": 0,
+    "invalid-source": 80,
     "retired-replaced": 15,
     "retired-obsolete": 0,
-    "duplicate-alias": 418
+    "duplicate-alias": 446
   },
   "entries": [
     {
@@ -1120,24 +1120,6 @@
       "originalAvailability": "unknown",
       "replacementSourceId": "data:node/neptune/arva-vector-extra",
       "originalTableId": "json/Resources.json"
-    },
-    {
-      "routeId": "local-route:27db285476ce7f74170da0bc",
-      "rewardItemId": "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/NightLegendaryFishAPartItem",
-      "rewardName": "Seram Beetle Shell",
-      "sourceId": "data:enemydrop/narmer-thumper-bull",
-      "sourceKind": "enemy",
-      "reason": "uncorroborated-secondary",
-      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
-      "originalSources": [
-        "alecaframe"
-      ],
-      "originalDatasets": [
-        "custom/basic.json",
-        "json/Misc.json"
-      ],
-      "originalAvailability": "unknown",
-      "originalTableId": "json/Misc.json"
     },
     {
       "routeId": "local-route:281bc8562b8bb43f5c6d6ef5",
@@ -2448,24 +2430,6 @@
       "originalAvailability": "unknown",
       "replacementSourceId": "data:node/veil-proxima/h2-cloud-extra",
       "originalTableId": "json/Resources.json"
-    },
-    {
-      "routeId": "local-route:6012fb3e2832f79dc224871f",
-      "rewardItemId": "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/NightLegendaryFishAPartItem",
-      "rewardName": "Seram Beetle Shell",
-      "sourceId": "data:enemydrop/tusk-thumper-bull",
-      "sourceKind": "enemy",
-      "reason": "uncorroborated-secondary",
-      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
-      "originalSources": [
-        "alecaframe"
-      ],
-      "originalDatasets": [
-        "custom/basic.json",
-        "json/Misc.json"
-      ],
-      "originalAvailability": "unknown",
-      "originalTableId": "json/Misc.json"
     },
     {
       "routeId": "local-route:607b19b6bc3da95abb08c324",
@@ -3869,24 +3833,6 @@
       "originalAvailability": "unknown",
       "replacementSourceId": "data:node/neptune/brom-cluster-extra",
       "originalTableId": "json/Resources.json"
-    },
-    {
-      "routeId": "local-route:9d1992670bcfc1dba6b6ff7c",
-      "rewardItemId": "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/NightLegendaryFishAPartItem",
-      "rewardName": "Seram Beetle Shell",
-      "sourceId": "data:enemydrop/narmer-thumper-doma",
-      "sourceKind": "enemy",
-      "reason": "uncorroborated-secondary",
-      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
-      "originalSources": [
-        "alecaframe"
-      ],
-      "originalDatasets": [
-        "custom/basic.json",
-        "json/Misc.json"
-      ],
-      "originalAvailability": "unknown",
-      "originalTableId": "json/Misc.json"
     },
     {
       "routeId": "local-route:9e1baf15ce6b1912d73b2fa1",
@@ -6063,24 +6009,6 @@
       "originalTableId": "json/Resources.json"
     },
     {
-      "routeId": "local-route:fe408e46a938cd250b595f6d",
-      "rewardItemId": "items:/Lotus/Types/Items/Fish/Eidolon/FishParts/NightLegendaryFishAPartItem",
-      "rewardName": "Seram Beetle Shell",
-      "sourceId": "data:enemydrop/tusk-thumper-doma",
-      "sourceKind": "enemy",
-      "reason": "uncorroborated-secondary",
-      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
-      "originalSources": [
-        "alecaframe"
-      ],
-      "originalDatasets": [
-        "custom/basic.json",
-        "json/Misc.json"
-      ],
-      "originalAvailability": "unknown",
-      "originalTableId": "json/Misc.json"
-    },
-    {
       "routeId": "local-route:fe529973ecaf0b096000e9f3",
       "rewardItemId": "items:/Lotus/Types/Items/RailjackMiscItems/AsteriteRailjackItem",
       "rewardName": "5X Asterite",
@@ -6105,8 +6033,8 @@
       "rewardName": "Circuits",
       "sourceId": "data:enemyitem/mordda-turret",
       "sourceKind": "enemy",
-      "reason": "uncorroborated-secondary",
-      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "reason": "invalid-source",
+      "explanation": "Contradicted by DE Official Drop Tables (2026-12-16), Official Warframe Wiki (Turret?oldid=2698826, Circuits?oldid=2815844, Module:DropTables/data?oldid=2834966), and Fandom Wiki (Turret?oldid=2657311, Circuits?oldid=2656749, Module:DropTables/data?oldid=2662072): these Plains of Eidolon turrets/Bolkors have no Circuits drop table (Circuits drop on Venus, Ceres, and Kuva Fortress; generic Turret drops Region Resource at 7%).",
       "originalSources": [
         "wfcd"
       ],
@@ -6297,6 +6225,24 @@
       "originalTableId": "hexRewards/Level 105 - 110 WF1999 Bounty/9ff9709c54e511c0c34295076feb2465/C"
     },
     {
+      "routeId": "route:0c1e1a56ccba7dd0444a2952",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusShotgunRandomModRare",
+      "rewardName": "Shotgun Riven Mod",
+      "sourceId": "data:key/enter-nihils-oubliette",
+      "sourceKind": "mission",
+      "reason": "duplicate-alias",
+      "explanation": "A primary-backed route already exists for this exact reward and source; the secondary alias is not published.",
+      "originalSources": [
+        "wfcd"
+      ],
+      "originalDatasets": [
+        "external/warframe-drop-data/raw/keyRewards.json",
+        "external/warframe-items/raw/Mods.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "keyRewards/Enter Nihil's Oubliette/ed11701b71383cfb0ad136a51cd79ffc/C"
+    },
+    {
       "routeId": "route:0d0d195904692dc306d727c1",
       "rewardItemId": "items:/Lotus/Types/Gameplay/Eidolon/Resources/QuillsDogTag",
       "rewardName": "Intact Sentient Core",
@@ -6315,31 +6261,13 @@
       "originalTableId": "miscItems/Eidolon Vomvalyst/1a327051185a15df2f6de4267661386c"
     },
     {
-      "routeId": "route:0dcc39840294da2e221aad72",
-      "rewardItemId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-      "rewardName": "Gallos Rods",
-      "sourceId": "data:resourcebyavatar/uncommon-grineer-storage-container",
-      "sourceKind": "enemy",
-      "reason": "uncorroborated-secondary",
-      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
-      "originalSources": [
-        "wfcd"
-      ],
-      "originalDatasets": [
-        "external/warframe-drop-data/raw/resourceByAvatar.json",
-        "external/warframe-items/raw/All.json"
-      ],
-      "originalAvailability": "unknown",
-      "originalTableId": "resourceByAvatar/Uncommon Grineer Storage Container/8770064691fe9fcd4c9c5fb38b2959cd"
-    },
-    {
       "routeId": "route:114cb52801e474e7c5a532ba",
       "rewardItemId": "items:/Lotus/Types/Items/MiscItems/Circuits",
       "rewardName": "Circuits",
       "sourceId": "data:enemyitem/turret",
       "sourceKind": "enemy",
-      "reason": "uncorroborated-secondary",
-      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "reason": "invalid-source",
+      "explanation": "Contradicted by DE Official Drop Tables (2026-12-16), Official Warframe Wiki (Turret?oldid=2698826, Circuits?oldid=2815844, Module:DropTables/data?oldid=2834966), and Fandom Wiki (Turret?oldid=2657311, Circuits?oldid=2656749, Module:DropTables/data?oldid=2662072): these Plains of Eidolon turrets/Bolkors have no Circuits drop table (Circuits drop on Venus, Ceres, and Kuva Fortress; generic Turret drops Region Resource at 7%).",
       "originalSources": [
         "wfcd"
       ],
@@ -6498,24 +6426,6 @@
       "replacementSourceId": "data:vendor/syndicate/ventkids"
     },
     {
-      "routeId": "route:1b7f534cf94143f7ed28d062",
-      "rewardItemId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-      "rewardName": "Carbides",
-      "sourceId": "data:resourcebyavatar/rare-grineer-storage-container",
-      "sourceKind": "enemy",
-      "reason": "uncorroborated-secondary",
-      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
-      "originalSources": [
-        "wfcd"
-      ],
-      "originalDatasets": [
-        "external/warframe-drop-data/raw/resourceByAvatar.json",
-        "external/warframe-items/raw/All.json"
-      ],
-      "originalAvailability": "unknown",
-      "originalTableId": "resourceByAvatar/Rare Grineer Storage Container/0c766145df255577c1f74342fc4c66c0"
-    },
-    {
       "routeId": "route:1c357bc8442920a00947d7c3",
       "rewardItemId": "items:/Lotus/Upgrades/Focus/PowerLensGreater",
       "rewardName": "Greater Zenurik Lens",
@@ -6550,6 +6460,42 @@
       ],
       "originalAvailability": "unknown",
       "originalTableId": "hexRewards/Level 95 - 100 WF1999 Bounty/2c67ecbcb346b6d44c6f8dd3083f7931/C"
+    },
+    {
+      "routeId": "route:1f31404ac43504ff88d09a33",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusPistolRandomModRare",
+      "rewardName": "Pistol Riven Mod",
+      "sourceId": "data:key/enter-nihils-oubliette",
+      "sourceKind": "mission",
+      "reason": "duplicate-alias",
+      "explanation": "A primary-backed route already exists for this exact reward and source; the secondary alias is not published.",
+      "originalSources": [
+        "wfcd"
+      ],
+      "originalDatasets": [
+        "external/warframe-drop-data/raw/keyRewards.json",
+        "external/warframe-items/raw/Mods.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "keyRewards/Enter Nihil's Oubliette/ed11701b71383cfb0ad136a51cd79ffc/C"
+    },
+    {
+      "routeId": "route:20ab22b1593e82c3d8246ea4",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/Zariman/Resources/ZarimanMiscItemB",
+      "rewardName": "3X Entrati Lanthorn",
+      "sourceId": "data:bounty/zariman/level-70-75-zariman-bounty",
+      "sourceKind": "mission",
+      "reason": "duplicate-alias",
+      "explanation": "A primary-backed route already exists for this exact reward and source; the secondary alias is not published.",
+      "originalSources": [
+        "wfcd"
+      ],
+      "originalDatasets": [
+        "external/warframe-drop-data/raw/zarimanRewards.json",
+        "external/warframe-items/raw/All.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "zarimanRewards/Level 70 - 75 Zariman Bounty/67bfd042312e3859f83eabb5b5bf3040/C"
     },
     {
       "routeId": "route:2114c6bd50dce0a84f5f43cc",
@@ -6588,6 +6534,24 @@
       "originalTableId": "entratiLabRewards/Level 115 - 120 Entrati Lab Bounty/c1d6ba2127c65ae5250711d958c1eecd/C"
     },
     {
+      "routeId": "route:21f8ffdd144824b39c242a22",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare",
+      "rewardName": "Rifle Riven Mod",
+      "sourceId": "data:transient/the-descendia-uncommon-rewards-steel-path",
+      "sourceKind": "event",
+      "reason": "duplicate-alias",
+      "explanation": "A primary-backed route already exists for this exact reward and source; the secondary alias is not published.",
+      "originalSources": [
+        "wfcd"
+      ],
+      "originalDatasets": [
+        "external/warframe-drop-data/raw/transientRewards.json",
+        "external/warframe-items/raw/Mods.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "transientRewards/The Descendia: Uncommon Rewards (Steel Path)/flat"
+    },
+    {
       "routeId": "route:22c348b2b6f390e70f51a08b",
       "rewardItemId": "items:/Lotus/Types/Game/Projections/T2VoidProjectionGyrePrimeABronze",
       "rewardName": "Meso V13 Relic",
@@ -6604,6 +6568,24 @@
       ],
       "originalAvailability": "unknown",
       "originalTableId": "missionRewards/Fornax/Lastbloom Lounge To Manifold 90-Bf/B"
+    },
+    {
+      "routeId": "route:23f0b952c58635fd351c94b8",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare",
+      "rewardName": "Rifle Riven Mod",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "sourceKind": "mission",
+      "reason": "duplicate-alias",
+      "explanation": "A primary-backed route already exists for this exact reward and source; the secondary alias is not published.",
+      "originalSources": [
+        "wfcd"
+      ],
+      "originalDatasets": [
+        "external/warframe-drop-data/raw/missionRewards.json",
+        "external/warframe-items/raw/Mods.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "missionRewards/Duviri/Endless: Tier 7/flat"
     },
     {
       "routeId": "route:2431ae0d48a8f8240fda776a",
@@ -6678,24 +6660,6 @@
       "originalTableId": "keyRewards/Baro Void-Signal/66e6336307a3be45d959c5e14d3c7888/C"
     },
     {
-      "routeId": "route:2a46b091fc02c6a71b7d664e",
-      "rewardItemId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-      "rewardName": "Cubic Diodes",
-      "sourceId": "data:resourcebyavatar/rare-corpus-storage-container",
-      "sourceKind": "enemy",
-      "reason": "uncorroborated-secondary",
-      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
-      "originalSources": [
-        "wfcd"
-      ],
-      "originalDatasets": [
-        "external/warframe-drop-data/raw/resourceByAvatar.json",
-        "external/warframe-items/raw/All.json"
-      ],
-      "originalAvailability": "unknown",
-      "originalTableId": "resourceByAvatar/Rare Corpus Storage Container/e6bfa20f481e73a7beaa140e66e194ed"
-    },
-    {
       "routeId": "route:2aedc3e1041c13a7d8928a01",
       "rewardItemId": "mods:/Lotus/Upgrades/Mods/Immortal/AntivirusSixMod",
       "rewardName": "Soft Safe",
@@ -6731,6 +6695,24 @@
       ],
       "originalAvailability": "unknown",
       "originalTableId": "zarimanRewards/Level 110 - 115 Zariman Bounty/d0be9830c4be2504c3fc3d9d7a537ad5/C"
+    },
+    {
+      "routeId": "route:2ea12908a23ee22d50edb403",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusShotgunRandomModRare",
+      "rewardName": "Shotgun Riven Mod",
+      "sourceId": "data:node/duviri/endless-tier-6-hard",
+      "sourceKind": "mission",
+      "reason": "duplicate-alias",
+      "explanation": "A primary-backed route already exists for this exact reward and source; the secondary alias is not published.",
+      "originalSources": [
+        "wfcd"
+      ],
+      "originalDatasets": [
+        "external/warframe-drop-data/raw/missionRewards.json",
+        "external/warframe-items/raw/Mods.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "missionRewards/Duviri/Endless: Tier 6 (Hard)/flat"
     },
     {
       "routeId": "route:3044007c17e20104cd6682a1",
@@ -6860,13 +6842,49 @@
       "originalTableId": "hexRewards/Level 105 - 110 WF1999 Bounty/9ff9709c54e511c0c34295076feb2465/C"
     },
     {
+      "routeId": "route:39119575c40756f5849aa2be",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusModularPistolRandomModRare",
+      "rewardName": "Kitgun Riven Mod",
+      "sourceId": "data:key/enter-nihils-oubliette",
+      "sourceKind": "mission",
+      "reason": "duplicate-alias",
+      "explanation": "A primary-backed route already exists for this exact reward and source; the secondary alias is not published.",
+      "originalSources": [
+        "wfcd"
+      ],
+      "originalDatasets": [
+        "external/warframe-drop-data/raw/keyRewards.json",
+        "external/warframe-items/raw/Mods.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "keyRewards/Enter Nihil's Oubliette/ed11701b71383cfb0ad136a51cd79ffc/C"
+    },
+    {
+      "routeId": "route:39f47f22705e6b08a23d08ab",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare",
+      "rewardName": "Rifle Riven Mod",
+      "sourceId": "data:node/duviri/endless-tier-6-hard",
+      "sourceKind": "mission",
+      "reason": "duplicate-alias",
+      "explanation": "A primary-backed route already exists for this exact reward and source; the secondary alias is not published.",
+      "originalSources": [
+        "wfcd"
+      ],
+      "originalDatasets": [
+        "external/warframe-drop-data/raw/missionRewards.json",
+        "external/warframe-items/raw/Mods.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "missionRewards/Duviri/Endless: Tier 6 (Hard)/flat"
+    },
+    {
       "routeId": "route:3e0a15a4b76b209eeb2ea0e9",
       "rewardItemId": "items:/Lotus/Types/Items/MiscItems/Circuits",
       "rewardName": "Circuits",
       "sourceId": "data:enemyitem/senta-turret",
       "sourceKind": "enemy",
-      "reason": "uncorroborated-secondary",
-      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "reason": "invalid-source",
+      "explanation": "Contradicted by DE Official Drop Tables (2026-12-16), Official Warframe Wiki (Turret?oldid=2698826, Circuits?oldid=2815844, Module:DropTables/data?oldid=2834966), and Fandom Wiki (Turret?oldid=2657311, Circuits?oldid=2656749, Module:DropTables/data?oldid=2662072): these Plains of Eidolon turrets/Bolkors have no Circuits drop table (Circuits drop on Venus, Ceres, and Kuva Fortress; generic Turret drops Region Resource at 7%).",
       "originalSources": [
         "wfcd"
       ],
@@ -6932,6 +6950,24 @@
       ],
       "originalAvailability": "unknown",
       "originalTableId": "miscItems/Zanuka Hunter/027cb83c9d833617d1e6c438c8b65e09"
+    },
+    {
+      "routeId": "route:452ce8dc254417613e0e74b6",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusModularPistolRandomModRare",
+      "rewardName": "Kitgun Riven Mod",
+      "sourceId": "data:node/duviri/endless-tier-6-hard",
+      "sourceKind": "mission",
+      "reason": "duplicate-alias",
+      "explanation": "A primary-backed route already exists for this exact reward and source; the secondary alias is not published.",
+      "originalSources": [
+        "wfcd"
+      ],
+      "originalDatasets": [
+        "external/warframe-drop-data/raw/missionRewards.json",
+        "external/warframe-items/raw/Mods.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "missionRewards/Duviri/Endless: Tier 6 (Hard)/flat"
     },
     {
       "routeId": "route:4693e12593349c86ec6fced3",
@@ -7093,24 +7129,6 @@
       ],
       "originalAvailability": "unknown",
       "originalTableId": "miscItems/Shik Tal/a09beb3e2a5d3ab9a8314998981633ab"
-    },
-    {
-      "routeId": "route:4fa2c869d9511d11f55b500f",
-      "rewardItemId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-      "rewardName": "Cubic Diodes",
-      "sourceId": "data:resourcebyavatar/reinforced-grineer-storage-container",
-      "sourceKind": "enemy",
-      "reason": "uncorroborated-secondary",
-      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
-      "originalSources": [
-        "wfcd"
-      ],
-      "originalDatasets": [
-        "external/warframe-drop-data/raw/resourceByAvatar.json",
-        "external/warframe-items/raw/All.json"
-      ],
-      "originalAvailability": "unknown",
-      "originalTableId": "resourceByAvatar/Reinforced Grineer Storage Container/3905fc0b402d70c887ba998faf590d77"
     },
     {
       "routeId": "route:5125ef635c2a3e905f872043",
@@ -7384,6 +7402,24 @@
       "originalTableId": "missionRewards/Venus/Vesper Relay (Extra)/A"
     },
     {
+      "routeId": "route:6025ec597411e374e05b4e3f",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusModularMeleeRandomModRare",
+      "rewardName": "Zaw Riven Mod",
+      "sourceId": "data:key/enter-nihils-oubliette",
+      "sourceKind": "mission",
+      "reason": "duplicate-alias",
+      "explanation": "A primary-backed route already exists for this exact reward and source; the secondary alias is not published.",
+      "originalSources": [
+        "wfcd"
+      ],
+      "originalDatasets": [
+        "external/warframe-drop-data/raw/keyRewards.json",
+        "external/warframe-items/raw/Mods.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "keyRewards/Enter Nihil's Oubliette/ed11701b71383cfb0ad136a51cd79ffc/C"
+    },
+    {
       "routeId": "route:6297eb8e71709b12678a1565",
       "rewardItemId": "items:/Lotus/Upgrades/Focus/PowerLensGreater",
       "rewardName": "Greater Zenurik Lens",
@@ -7580,6 +7616,24 @@
       "originalTableId": "zarimanRewards/Level 110 - 115 Zariman Bounty/d0be9830c4be2504c3fc3d9d7a537ad5/C"
     },
     {
+      "routeId": "route:6a7dc1600344e5099f0ae99a",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/PlayerMeleeWeaponRandomModRare",
+      "rewardName": "Melee Riven Mod",
+      "sourceId": "data:transient/the-descendia-uncommon-rewards-steel-path",
+      "sourceKind": "event",
+      "reason": "duplicate-alias",
+      "explanation": "A primary-backed route already exists for this exact reward and source; the secondary alias is not published.",
+      "originalSources": [
+        "wfcd"
+      ],
+      "originalDatasets": [
+        "external/warframe-drop-data/raw/transientRewards.json",
+        "external/warframe-items/raw/Mods.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "transientRewards/The Descendia: Uncommon Rewards (Steel Path)/flat"
+    },
+    {
       "routeId": "route:6aa5d5b1fa5cc4be5f42dca6",
       "rewardItemId": "items:/Lotus/Types/Items/MiscItems/SchismKey",
       "rewardName": "Aya",
@@ -7614,24 +7668,6 @@
       ],
       "originalAvailability": "unknown",
       "originalTableId": "missionRewards/Fornax/Lastbloom Lounge To Manifold 90-Bf/C"
-    },
-    {
-      "routeId": "route:6c3a97ded60c7c2df7059d0e",
-      "rewardItemId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-      "rewardName": "Carbides",
-      "sourceId": "data:resourcebyavatar/uncommon-grineer-storage-container",
-      "sourceKind": "enemy",
-      "reason": "uncorroborated-secondary",
-      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
-      "originalSources": [
-        "wfcd"
-      ],
-      "originalDatasets": [
-        "external/warframe-drop-data/raw/resourceByAvatar.json",
-        "external/warframe-items/raw/All.json"
-      ],
-      "originalAvailability": "unknown",
-      "originalTableId": "resourceByAvatar/Uncommon Grineer Storage Container/8770064691fe9fcd4c9c5fb38b2959cd"
     },
     {
       "routeId": "route:6dba91a415af60702bdeec26",
@@ -7799,8 +7835,8 @@
       "rewardName": "Kuaka Spinal Claw",
       "sourceId": "data:enemyitem/kuaka",
       "sourceKind": "enemy",
-      "reason": "uncorroborated-secondary",
-      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "reason": "duplicate-alias",
+      "explanation": "Pre-Update 24.6 'Kuaka' is an alias of 'Plains Kuaka' (Warframe Wiki Kuaka?oldid=2820369, Fandom Kuaka?oldid=2236746), already covered by primary DE drop-table route data:resourcebyavatar/plains-kuaka.",
       "originalSources": [
         "wfcd"
       ],
@@ -7809,6 +7845,7 @@
         "external/warframe-items/raw/All.json"
       ],
       "originalAvailability": "unknown",
+      "replacementSourceId": "data:resourcebyavatar/plains-kuaka",
       "originalTableId": "miscItems/Kuaka/bd89ae35d26c613f23d4a445813ee97d"
     },
     {
@@ -7866,6 +7903,24 @@
       ],
       "originalAvailability": "unknown",
       "originalTableId": "hexRewards/Level 85 - 90 WF1999 Bounty/d4f6476e7affe27521369aeb40629bbc/C"
+    },
+    {
+      "routeId": "route:7c4904f7186fad8f1309dd75",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/Zariman/Resources/ZarimanMiscItemB",
+      "rewardName": "3X Entrati Lanthorn",
+      "sourceId": "data:bounty/zariman/level-60-65-zariman-bounty",
+      "sourceKind": "mission",
+      "reason": "duplicate-alias",
+      "explanation": "A primary-backed route already exists for this exact reward and source; the secondary alias is not published.",
+      "originalSources": [
+        "wfcd"
+      ],
+      "originalDatasets": [
+        "external/warframe-drop-data/raw/zarimanRewards.json",
+        "external/warframe-items/raw/All.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "zarimanRewards/Level 60 - 65 Zariman Bounty/e8ed42b2f118cb00a41595e37e417c7c/C"
     },
     {
       "routeId": "route:7e94d76bd56a534052f657c9",
@@ -7941,13 +7996,31 @@
       "originalTableId": "missionRewards/Fornax/Lastbloom Lounge To Manifold 90-Bf/B"
     },
     {
+      "routeId": "route:82193ce3965fdd313353a2eb",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusShotgunRandomModRare",
+      "rewardName": "Shotgun Riven Mod",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "sourceKind": "mission",
+      "reason": "duplicate-alias",
+      "explanation": "A primary-backed route already exists for this exact reward and source; the secondary alias is not published.",
+      "originalSources": [
+        "wfcd"
+      ],
+      "originalDatasets": [
+        "external/warframe-drop-data/raw/missionRewards.json",
+        "external/warframe-items/raw/Mods.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "missionRewards/Duviri/Endless: Tier 7/flat"
+    },
+    {
       "routeId": "route:82776471fb4df4c263acda7a",
       "rewardItemId": "items:/Lotus/Types/Items/MiscItems/Circuits",
       "rewardName": "Circuits",
       "sourceId": "data:enemyitem/tusk-bolkor",
       "sourceKind": "enemy",
-      "reason": "uncorroborated-secondary",
-      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "reason": "invalid-source",
+      "explanation": "Contradicted by DE Official Drop Tables (2026-12-16), Official Warframe Wiki (Turret?oldid=2698826, Circuits?oldid=2815844, Module:DropTables/data?oldid=2834966), and Fandom Wiki (Turret?oldid=2657311, Circuits?oldid=2656749, Module:DropTables/data?oldid=2662072): these Plains of Eidolon turrets/Bolkors have no Circuits drop table (Circuits drop on Venus, Ceres, and Kuva Fortress; generic Turret drops Region Resource at 7%).",
       "originalSources": [
         "wfcd"
       ],
@@ -8121,6 +8194,24 @@
       "replacementSourceId": "data:vendor/syndicate/entrati"
     },
     {
+      "routeId": "route:8d30ced41ee41d3089b8e073",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/PlayerMeleeWeaponRandomModRare",
+      "rewardName": "Melee Riven Mod",
+      "sourceId": "data:key/enter-nihils-oubliette",
+      "sourceKind": "mission",
+      "reason": "duplicate-alias",
+      "explanation": "A primary-backed route already exists for this exact reward and source; the secondary alias is not published.",
+      "originalSources": [
+        "wfcd"
+      ],
+      "originalDatasets": [
+        "external/warframe-drop-data/raw/keyRewards.json",
+        "external/warframe-items/raw/Mods.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "keyRewards/Enter Nihil's Oubliette/ed11701b71383cfb0ad136a51cd79ffc/C"
+    },
+    {
       "routeId": "route:8d568eb205dfb666c9c717e8",
       "rewardItemId": "items:/Lotus/Upgrades/Focus/TacticLensGreater",
       "rewardName": "Greater Naramon Lens",
@@ -8139,13 +8230,31 @@
       "originalTableId": "zarimanRewards/Level 90 - 95 Zariman Bounty/8d2a1d916b1893b6f120d48034c4eb65/C"
     },
     {
+      "routeId": "route:8f5c608aeaf3937c2bd20f47",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusModularPistolRandomModRare",
+      "rewardName": "Kitgun Riven Mod",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "sourceKind": "mission",
+      "reason": "duplicate-alias",
+      "explanation": "A primary-backed route already exists for this exact reward and source; the secondary alias is not published.",
+      "originalSources": [
+        "wfcd"
+      ],
+      "originalDatasets": [
+        "external/warframe-drop-data/raw/missionRewards.json",
+        "external/warframe-items/raw/Mods.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "missionRewards/Duviri/Endless: Tier 7/flat"
+    },
+    {
       "routeId": "route:8fd0cd9900e4a93cf9732ce1",
       "rewardItemId": "items:/Lotus/Types/Items/MiscItems/Circuits",
       "rewardName": "Circuits",
       "sourceId": "data:enemyitem/vruush-turret",
       "sourceKind": "enemy",
-      "reason": "uncorroborated-secondary",
-      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "reason": "invalid-source",
+      "explanation": "Contradicted by DE Official Drop Tables (2026-12-16), Official Warframe Wiki (Turret?oldid=2698826, Circuits?oldid=2815844, Module:DropTables/data?oldid=2834966), and Fandom Wiki (Turret?oldid=2657311, Circuits?oldid=2656749, Module:DropTables/data?oldid=2662072): these Plains of Eidolon turrets/Bolkors have no Circuits drop table (Circuits drop on Venus, Ceres, and Kuva Fortress; generic Turret drops Region Resource at 7%).",
       "originalSources": [
         "wfcd"
       ],
@@ -8229,6 +8338,24 @@
       "originalTableId": "missionRewards/Venus/Vesper Relay (Extra)/A"
     },
     {
+      "routeId": "route:9fe682254874ec25affc555d",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/PlayerMeleeWeaponRandomModRare",
+      "rewardName": "Melee Riven Mod",
+      "sourceId": "data:node/duviri/endless-tier-6-hard",
+      "sourceKind": "mission",
+      "reason": "duplicate-alias",
+      "explanation": "A primary-backed route already exists for this exact reward and source; the secondary alias is not published.",
+      "originalSources": [
+        "wfcd"
+      ],
+      "originalDatasets": [
+        "external/warframe-drop-data/raw/missionRewards.json",
+        "external/warframe-items/raw/Mods.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "missionRewards/Duviri/Endless: Tier 6 (Hard)/flat"
+    },
+    {
       "routeId": "route:a0575c554219b865f39771eb",
       "rewardItemId": "items:/Lotus/Types/Recipes/Weapons/DuviriHeavyScytheBlueprint",
       "rewardName": "Hespar Blueprint",
@@ -8283,24 +8410,6 @@
       "originalAvailability": "unknown",
       "replacementSourceId": "data:node/uranus/the-kuva-wytch",
       "originalTableId": "missionRewards/Uranus/The Kuva Wytch (Extra)/flat"
-    },
-    {
-      "routeId": "route:a13d1ddbb140d123f1ef550b",
-      "rewardItemId": "items:/Lotus/Types/Items/RailjackMiscItems/CarbidesRailjackItem",
-      "rewardName": "Carbides",
-      "sourceId": "data:resourcebyavatar/reinforced-grineer-storage-container",
-      "sourceKind": "enemy",
-      "reason": "uncorroborated-secondary",
-      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
-      "originalSources": [
-        "wfcd"
-      ],
-      "originalDatasets": [
-        "external/warframe-drop-data/raw/resourceByAvatar.json",
-        "external/warframe-items/raw/All.json"
-      ],
-      "originalAvailability": "unknown",
-      "originalTableId": "resourceByAvatar/Reinforced Grineer Storage Container/3905fc0b402d70c887ba998faf590d77"
     },
     {
       "routeId": "route:a25d9c0d5aa2a53615b95dd4",
@@ -8378,6 +8487,24 @@
       "originalTableId": "zarimanRewards/Level 110 - 115 Zariman Bounty/d0be9830c4be2504c3fc3d9d7a537ad5/C"
     },
     {
+      "routeId": "route:a509fba607ca5ac3133a7ffb",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusModularPistolRandomModRare",
+      "rewardName": "Kitgun Riven Mod",
+      "sourceId": "data:transient/the-descendia-uncommon-rewards-steel-path",
+      "sourceKind": "event",
+      "reason": "duplicate-alias",
+      "explanation": "A primary-backed route already exists for this exact reward and source; the secondary alias is not published.",
+      "originalSources": [
+        "wfcd"
+      ],
+      "originalDatasets": [
+        "external/warframe-drop-data/raw/transientRewards.json",
+        "external/warframe-items/raw/Mods.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "transientRewards/The Descendia: Uncommon Rewards (Steel Path)/flat"
+    },
+    {
       "routeId": "route:a525319635ce3e728d23466b",
       "rewardItemId": "items:/Lotus/Upgrades/Focus/TacticLensGreater",
       "rewardName": "Greater Naramon Lens",
@@ -8432,22 +8559,22 @@
       "originalTableId": "missionRewards/Fornax/Lastbloom Lounge To Manifold 90-Bf/C"
     },
     {
-      "routeId": "route:a5bf855d1b6ceb12477d947d",
-      "rewardItemId": "items:/Lotus/Types/Items/RailjackMiscItems/CubicsRailjackItem",
-      "rewardName": "Cubic Diodes",
-      "sourceId": "data:resourcebyavatar/uncommon-corpus-storage-container",
-      "sourceKind": "enemy",
-      "reason": "uncorroborated-secondary",
-      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "routeId": "route:a56df566e1d19008a847321e",
+      "rewardItemId": "items:/Lotus/Types/Gameplay/Zariman/Resources/ZarimanMiscItemB",
+      "rewardName": "Entrati Lanthorn",
+      "sourceId": "data:bounty/zariman/level-50-55-zariman-bounty",
+      "sourceKind": "mission",
+      "reason": "duplicate-alias",
+      "explanation": "A primary-backed route already exists for this exact reward and source; the secondary alias is not published.",
       "originalSources": [
         "wfcd"
       ],
       "originalDatasets": [
-        "external/warframe-drop-data/raw/resourceByAvatar.json",
+        "external/warframe-drop-data/raw/zarimanRewards.json",
         "external/warframe-items/raw/All.json"
       ],
       "originalAvailability": "unknown",
-      "originalTableId": "resourceByAvatar/Uncommon Corpus Storage Container/5be2dbcbd4b908b2e435c2ea47d044ab"
+      "originalTableId": "zarimanRewards/Level 50 - 55 Zariman Bounty/e3c6cc44595aea5bf0d0920873aca237/C"
     },
     {
       "routeId": "route:a6d9c3fff80036351a1548fb",
@@ -8593,24 +8720,6 @@
       ],
       "originalAvailability": "unknown",
       "originalTableId": "hexRewards/Level 65 - 70 WF1999 Bounty/cc0189feb747c6138dbae45a26a4b0dd/C"
-    },
-    {
-      "routeId": "route:ae4a3ddb8fcb08d5a7cf1b06",
-      "rewardItemId": "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
-      "rewardName": "Komms",
-      "sourceId": "data:resourcebyavatar/rare-grineer-storage-container",
-      "sourceKind": "enemy",
-      "reason": "uncorroborated-secondary",
-      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
-      "originalSources": [
-        "wfcd"
-      ],
-      "originalDatasets": [
-        "external/warframe-drop-data/raw/resourceByAvatar.json",
-        "external/warframe-items/raw/All.json"
-      ],
-      "originalAvailability": "unknown",
-      "originalTableId": "resourceByAvatar/Rare Grineer Storage Container/0c766145df255577c1f74342fc4c66c0"
     },
     {
       "routeId": "route:ae518ef0d6cda0bd1169f249",
@@ -8850,24 +8959,6 @@
       "originalTableId": "zarimanRewards/Level 50 - 55 Zariman Bounty/e3c6cc44595aea5bf0d0920873aca237/C"
     },
     {
-      "routeId": "route:be2e9fe240c6fd8c126e477e",
-      "rewardItemId": "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
-      "rewardName": "Komms",
-      "sourceId": "data:resourcebyavatar/uncommon-grineer-storage-container",
-      "sourceKind": "enemy",
-      "reason": "uncorroborated-secondary",
-      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
-      "originalSources": [
-        "wfcd"
-      ],
-      "originalDatasets": [
-        "external/warframe-drop-data/raw/resourceByAvatar.json",
-        "external/warframe-items/raw/All.json"
-      ],
-      "originalAvailability": "unknown",
-      "originalTableId": "resourceByAvatar/Uncommon Grineer Storage Container/8770064691fe9fcd4c9c5fb38b2959cd"
-    },
-    {
       "routeId": "route:be5ccb77c73e75712a36c780",
       "rewardItemId": "items:/Lotus/Types/Game/Projections/T2VoidProjectionStyanaxPrimeDBronze",
       "rewardName": "Meso A12 Relic",
@@ -8958,40 +9049,22 @@
       "originalTableId": "missionRewards/Fornax/Lastbloom Lounge To Manifold 90-Bf/C"
     },
     {
-      "routeId": "route:c39acef7e10c6106057fb52d",
-      "rewardItemId": "items:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem",
-      "rewardName": "Aucrux Capacitors",
-      "sourceId": "data:resourcebyavatar/reinforced-grineer-storage-container",
-      "sourceKind": "enemy",
-      "reason": "uncorroborated-secondary",
-      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "routeId": "route:c06cf178f360ac3aa7cca3af",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusPistolRandomModRare",
+      "rewardName": "Pistol Riven Mod",
+      "sourceId": "data:transient/the-descendia-uncommon-rewards-steel-path",
+      "sourceKind": "event",
+      "reason": "duplicate-alias",
+      "explanation": "A primary-backed route already exists for this exact reward and source; the secondary alias is not published.",
       "originalSources": [
         "wfcd"
       ],
       "originalDatasets": [
-        "external/warframe-drop-data/raw/resourceByAvatar.json",
-        "external/warframe-items/raw/All.json"
+        "external/warframe-drop-data/raw/transientRewards.json",
+        "external/warframe-items/raw/Mods.json"
       ],
       "originalAvailability": "unknown",
-      "originalTableId": "resourceByAvatar/Reinforced Grineer Storage Container/3905fc0b402d70c887ba998faf590d77"
-    },
-    {
-      "routeId": "route:c49583dc34e1b9d0058e2c66",
-      "rewardItemId": "items:/Lotus/Types/Items/RailjackMiscItems/AucruxRailjackItem",
-      "rewardName": "Aucrux Capacitors",
-      "sourceId": "data:resourcebyavatar/rare-corpus-storage-container",
-      "sourceKind": "enemy",
-      "reason": "uncorroborated-secondary",
-      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
-      "originalSources": [
-        "wfcd"
-      ],
-      "originalDatasets": [
-        "external/warframe-drop-data/raw/resourceByAvatar.json",
-        "external/warframe-items/raw/All.json"
-      ],
-      "originalAvailability": "unknown",
-      "originalTableId": "resourceByAvatar/Rare Corpus Storage Container/e6bfa20f481e73a7beaa140e66e194ed"
+      "originalTableId": "transientRewards/The Descendia: Uncommon Rewards (Steel Path)/flat"
     },
     {
       "routeId": "route:c4ab7326ea9d8f41d888544b",
@@ -9124,8 +9197,8 @@
       "rewardName": "Circuits",
       "sourceId": "data:enemyitem/akkalak-turret",
       "sourceKind": "enemy",
-      "reason": "uncorroborated-secondary",
-      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "reason": "invalid-source",
+      "explanation": "Contradicted by DE Official Drop Tables (2026-12-16), Official Warframe Wiki (Turret?oldid=2698826, Circuits?oldid=2815844, Module:DropTables/data?oldid=2834966), and Fandom Wiki (Turret?oldid=2657311, Circuits?oldid=2656749, Module:DropTables/data?oldid=2662072): these Plains of Eidolon turrets/Bolkors have no Circuits drop table (Circuits drop on Venus, Ceres, and Kuva Fortress; generic Turret drops Region Resource at 7%).",
       "originalSources": [
         "wfcd"
       ],
@@ -9135,6 +9208,24 @@
       ],
       "originalAvailability": "unknown",
       "originalTableId": "miscItems/Akkalak Turret/abce816f002a752c88308d5f6658427c"
+    },
+    {
+      "routeId": "route:ca95f41a4307dba2f7a37e68",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusPistolRandomModRare",
+      "rewardName": "Pistol Riven Mod",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "sourceKind": "mission",
+      "reason": "duplicate-alias",
+      "explanation": "A primary-backed route already exists for this exact reward and source; the secondary alias is not published.",
+      "originalSources": [
+        "wfcd"
+      ],
+      "originalDatasets": [
+        "external/warframe-drop-data/raw/missionRewards.json",
+        "external/warframe-items/raw/Mods.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "missionRewards/Duviri/Endless: Tier 7/flat"
     },
     {
       "routeId": "route:ca9dfe1647750976b039b5ec",
@@ -9284,6 +9375,24 @@
       "originalTableId": "hexRewards/Level 55 - 60 WF1999 Bounty/39cafa9f967cc7398b938655af6bd6cf/C"
     },
     {
+      "routeId": "route:cfc4326fd3b2c672a78ff578",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusModularMeleeRandomModRare",
+      "rewardName": "Zaw Riven Mod",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "sourceKind": "mission",
+      "reason": "duplicate-alias",
+      "explanation": "A primary-backed route already exists for this exact reward and source; the secondary alias is not published.",
+      "originalSources": [
+        "wfcd"
+      ],
+      "originalDatasets": [
+        "external/warframe-drop-data/raw/missionRewards.json",
+        "external/warframe-items/raw/Mods.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "missionRewards/Duviri/Endless: Tier 7/flat"
+    },
+    {
       "routeId": "route:cfca8fdb2e328d8c72ff0942",
       "rewardItemId": "items:/Lotus/Types/Items/MiscItems/SchismKey",
       "rewardName": "Aya",
@@ -9302,24 +9411,6 @@
       "originalTableId": "zarimanRewards/Level 90 - 95 Zariman Bounty/8d2a1d916b1893b6f120d48034c4eb65/C"
     },
     {
-      "routeId": "route:d0bc66ffe402984d16159685",
-      "rewardItemId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-      "rewardName": "Gallos Rods",
-      "sourceId": "data:resourcebyavatar/reinforced-grineer-storage-container",
-      "sourceKind": "enemy",
-      "reason": "uncorroborated-secondary",
-      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
-      "originalSources": [
-        "wfcd"
-      ],
-      "originalDatasets": [
-        "external/warframe-drop-data/raw/resourceByAvatar.json",
-        "external/warframe-items/raw/All.json"
-      ],
-      "originalAvailability": "unknown",
-      "originalTableId": "resourceByAvatar/Reinforced Grineer Storage Container/3905fc0b402d70c887ba998faf590d77"
-    },
-    {
       "routeId": "route:d0f36fa057dc76b8a6076297",
       "rewardItemId": "items:/Lotus/Types/Gameplay/Zariman/Resources/VoidWraithItem",
       "rewardName": "15X Thrax Plasm",
@@ -9336,24 +9427,6 @@
       ],
       "originalAvailability": "unknown",
       "originalTableId": "zarimanRewards/Level 90 - 95 Zariman Bounty/8d2a1d916b1893b6f120d48034c4eb65/C"
-    },
-    {
-      "routeId": "route:d316e00ac6b636bbedf80bb5",
-      "rewardItemId": "items:/Lotus/Types/Items/RailjackMiscItems/GallosRailjackItem",
-      "rewardName": "Gallos Rods",
-      "sourceId": "data:resourcebyavatar/rare-grineer-storage-container",
-      "sourceKind": "enemy",
-      "reason": "uncorroborated-secondary",
-      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
-      "originalSources": [
-        "wfcd"
-      ],
-      "originalDatasets": [
-        "external/warframe-drop-data/raw/resourceByAvatar.json",
-        "external/warframe-items/raw/All.json"
-      ],
-      "originalAvailability": "unknown",
-      "originalTableId": "resourceByAvatar/Rare Grineer Storage Container/0c766145df255577c1f74342fc4c66c0"
     },
     {
       "routeId": "route:d587f92b114949076794c5a1",
@@ -9411,6 +9484,24 @@
       "originalTableId": "zarimanRewards/Level 110 - 115 Zariman Bounty/d0be9830c4be2504c3fc3d9d7a537ad5/C"
     },
     {
+      "routeId": "route:d8c34d6ba93343223994f6d0",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusRifleRandomModRare",
+      "rewardName": "Rifle Riven Mod",
+      "sourceId": "data:key/enter-nihils-oubliette",
+      "sourceKind": "mission",
+      "reason": "duplicate-alias",
+      "explanation": "A primary-backed route already exists for this exact reward and source; the secondary alias is not published.",
+      "originalSources": [
+        "wfcd"
+      ],
+      "originalDatasets": [
+        "external/warframe-drop-data/raw/keyRewards.json",
+        "external/warframe-items/raw/Mods.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "keyRewards/Enter Nihil's Oubliette/ed11701b71383cfb0ad136a51cd79ffc/C"
+    },
+    {
       "routeId": "route:dc66c0cdbdf501cf70aabf30",
       "rewardItemId": "items:/Lotus/Types/Game/Projections/T2VoidProjectionCitrinePrimeDBronze",
       "rewardName": "Meso K9 Relic",
@@ -9429,22 +9520,40 @@
       "originalTableId": "missionRewards/Fornax/Lastbloom Lounge To Manifold 90-Bf/C"
     },
     {
-      "routeId": "route:e01fe4311f6a27778f2146c8",
-      "rewardItemId": "items:/Lotus/Types/Items/RailjackMiscItems/KommsRailjackItem",
-      "rewardName": "Komms",
-      "sourceId": "data:resourcebyavatar/reinforced-grineer-storage-container",
-      "sourceKind": "enemy",
-      "reason": "uncorroborated-secondary",
-      "explanation": "No exact official, source-specific Public Export, or reviewed exact Wiki evidence proves this secondary acquisition claim.",
+      "routeId": "route:dd200e3fd39ce5e30e70d2db",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/PlayerMeleeWeaponRandomModRare",
+      "rewardName": "Melee Riven Mod",
+      "sourceId": "data:node/duviri/endless-tier-7",
+      "sourceKind": "mission",
+      "reason": "duplicate-alias",
+      "explanation": "A primary-backed route already exists for this exact reward and source; the secondary alias is not published.",
       "originalSources": [
         "wfcd"
       ],
       "originalDatasets": [
-        "external/warframe-drop-data/raw/resourceByAvatar.json",
-        "external/warframe-items/raw/All.json"
+        "external/warframe-drop-data/raw/missionRewards.json",
+        "external/warframe-items/raw/Mods.json"
       ],
       "originalAvailability": "unknown",
-      "originalTableId": "resourceByAvatar/Reinforced Grineer Storage Container/3905fc0b402d70c887ba998faf590d77"
+      "originalTableId": "missionRewards/Duviri/Endless: Tier 7/flat"
+    },
+    {
+      "routeId": "route:e041084c07c699e876f3baa8",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusModularMeleeRandomModRare",
+      "rewardName": "Zaw Riven Mod",
+      "sourceId": "data:node/duviri/endless-tier-6-hard",
+      "sourceKind": "mission",
+      "reason": "duplicate-alias",
+      "explanation": "A primary-backed route already exists for this exact reward and source; the secondary alias is not published.",
+      "originalSources": [
+        "wfcd"
+      ],
+      "originalDatasets": [
+        "external/warframe-drop-data/raw/missionRewards.json",
+        "external/warframe-items/raw/Mods.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "missionRewards/Duviri/Endless: Tier 6 (Hard)/flat"
     },
     {
       "routeId": "route:e1c8f40a4dfbeee253195e3a",
@@ -9519,6 +9628,24 @@
       "originalTableId": "zarimanRewards/Level 60 - 65 Zariman Bounty/e8ed42b2f118cb00a41595e37e417c7c/C"
     },
     {
+      "routeId": "route:e6aab33492ebcac4351b7ddd",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusShotgunRandomModRare",
+      "rewardName": "Shotgun Riven Mod",
+      "sourceId": "data:transient/the-descendia-uncommon-rewards-steel-path",
+      "sourceKind": "event",
+      "reason": "duplicate-alias",
+      "explanation": "A primary-backed route already exists for this exact reward and source; the secondary alias is not published.",
+      "originalSources": [
+        "wfcd"
+      ],
+      "originalDatasets": [
+        "external/warframe-drop-data/raw/transientRewards.json",
+        "external/warframe-items/raw/Mods.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "transientRewards/The Descendia: Uncommon Rewards (Steel Path)/flat"
+    },
+    {
       "routeId": "route:e6e4aa4d094d6312893824f6",
       "rewardItemId": "items:/Lotus/Upgrades/Skins/Armor/TnLatronArmor/TnLatronArmArmorElixis",
       "rewardName": "Elixis Latron Shoulder Plate",
@@ -9552,6 +9679,24 @@
       ],
       "originalAvailability": "unknown",
       "replacementSourceId": "data:vendor/syndicate/red-veil"
+    },
+    {
+      "routeId": "route:e8a07398534c9e7165c1f121",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusModularMeleeRandomModRare",
+      "rewardName": "Zaw Riven Mod",
+      "sourceId": "data:transient/the-descendia-uncommon-rewards-steel-path",
+      "sourceKind": "event",
+      "reason": "duplicate-alias",
+      "explanation": "A primary-backed route already exists for this exact reward and source; the secondary alias is not published.",
+      "originalSources": [
+        "wfcd"
+      ],
+      "originalDatasets": [
+        "external/warframe-drop-data/raw/transientRewards.json",
+        "external/warframe-items/raw/Mods.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "transientRewards/The Descendia: Uncommon Rewards (Steel Path)/flat"
     },
     {
       "routeId": "route:e99e8de97143dcdd7dbe8276",
@@ -9733,6 +9878,24 @@
       ],
       "originalAvailability": "unknown",
       "originalTableId": "missionRewards/Fornax/Lastbloom Lounge To Manifold 90-Bf/B"
+    },
+    {
+      "routeId": "route:f8d41e7d4a41bcd3b91d6fbd",
+      "rewardItemId": "mods:/Lotus/Upgrades/Mods/Randomized/LotusPistolRandomModRare",
+      "rewardName": "Pistol Riven Mod",
+      "sourceId": "data:node/duviri/endless-tier-6-hard",
+      "sourceKind": "mission",
+      "reason": "duplicate-alias",
+      "explanation": "A primary-backed route already exists for this exact reward and source; the secondary alias is not published.",
+      "originalSources": [
+        "wfcd"
+      ],
+      "originalDatasets": [
+        "external/warframe-drop-data/raw/missionRewards.json",
+        "external/warframe-items/raw/Mods.json"
+      ],
+      "originalAvailability": "unknown",
+      "originalTableId": "missionRewards/Duviri/Endless: Tier 6 (Hard)/flat"
     },
     {
       "routeId": "route:fb38b09eb46b757b3217c059",

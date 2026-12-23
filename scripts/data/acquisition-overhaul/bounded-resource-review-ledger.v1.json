@@ -3,141 +3,141 @@
   "core": [
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Salvage",
-      "routeFingerprint": "14609002a6eaffc255aea0bfaef50ee22081bcc7291e30caf4013ecd8deefcbe",
-      "completeRouteCount": 72,
-      "excludedRouteCount": 18
+      "routeFingerprint": "a25e9fda38167ba16f2fe209c47403382225256165008d0e2f3475b781982b0a",
+      "completeRouteCount": 69,
+      "excludedRouteCount": 21
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Nanospores",
-      "routeFingerprint": "5963537f41b87854c8bf3542d71fbe4576e8743f62e97a98ff6f0fa71a3a6f1b",
+      "routeFingerprint": "1156db7e15ac822bdf671e7e192fcade42405c13074513d3a2055a4f88b0974c",
       "completeRouteCount": 89,
       "excludedRouteCount": 26
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/AlloyPlate",
-      "routeFingerprint": "5222b4e2071a2ad17f5085b681ee85d7450bff184b5aa834f670cedb4a2933f0",
+      "routeFingerprint": "5d0257870b4baeaa5ec8a8dd65b0c46fe09c9245a91a81c08f0a4fbf0364aae6",
       "completeRouteCount": 157,
       "excludedRouteCount": 34
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Ferrite",
-      "routeFingerprint": "531c32e739b23df40b1d4514fb5950e2268809b1c891e0ef1e37a36d5a8ebccd",
+      "routeFingerprint": "ebd104f9e70d2da8ca4114c948baf8ff6ea8856d2e5bdbe3ec8dd28ceb4689c3",
       "completeRouteCount": 119,
       "excludedRouteCount": 13
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/PolymerBundle",
-      "routeFingerprint": "272650b0b0638660f2750e3b5ef205b60606c01ab274f8669d08b070daffc5ff",
-      "completeRouteCount": 79,
-      "excludedRouteCount": 25
+      "routeFingerprint": "a5373b3d3ba26d51a99920a72c64f69aca83e511fb712b3b3baeaa11b58ba633",
+      "completeRouteCount": 78,
+      "excludedRouteCount": 26
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/OrokinCell",
-      "routeFingerprint": "f02da6220c8a7d3674b33be35e8af21c25a4b0ede4ea4a3f2a31693f23ed2e95",
+      "routeFingerprint": "40c1bfdd2376998bf5185153b82726159e74f2162c168f4cee815094950c990b",
       "completeRouteCount": 115,
       "excludedRouteCount": 97
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Rubedo",
-      "routeFingerprint": "f2be7d98b36a3eec7992895e08a78f5e038e84c64ad682f54e21fa48389ea388",
+      "routeFingerprint": "0a63e9f648721780f652aabc6571f38c6b5fcaf76de0fb9c5fd9c8a0c334a521",
       "completeRouteCount": 186,
       "excludedRouteCount": 33
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Plastids",
-      "routeFingerprint": "5947c0ed49ad0b5896ea63f683e4092a9cbfb6102402d9addabee03f144b0448",
+      "routeFingerprint": "4b3aee54c88a0b0a1f1181fc4356a1f5cae75a985f75afba93ff75c24325ba46",
       "completeRouteCount": 158,
       "excludedRouteCount": 39
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Circuits",
-      "routeFingerprint": "eefef04dcddb3f7f0994b6d4b423b4356779c2cd84b328e5538d2619a00bd09c",
+      "routeFingerprint": "b55c5f32a4da9164215d11948b3c6b069db03ca1d13a278228983ed48c1c1cbc",
       "completeRouteCount": 71,
       "excludedRouteCount": 36
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Morphic",
-      "routeFingerprint": "02edfecdc3d1fc09d9371c8f1acbe3aecec21df143d7e765716cc3ef9542961d",
+      "routeFingerprint": "4ce93dbcb5a0be58fb3b32590b1a9dba11a7ef098650319a6ca5177324a61a47",
       "completeRouteCount": 136,
       "excludedRouteCount": 22
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/NeuralSensor",
-      "routeFingerprint": "c872efcc500d24d71e5eb8731bd1cb3c502c441bc9ce0e8f457aec64e8281ce7",
+      "routeFingerprint": "6d2a580e3561b31a20c35459990c21261b7154d2b91f406057415e7e663bf6a1",
       "completeRouteCount": 63,
       "excludedRouteCount": 15
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Neurode",
-      "routeFingerprint": "5389ddae9c5f4ec268aa02e4262ce68d9171a206d924eebbb1ece1c1869dc0da",
+      "routeFingerprint": "616811cb1a77a119fa1432b3275fadd83914dfa1cecca43e7200adac45cf58a2",
       "completeRouteCount": 106,
       "excludedRouteCount": 66
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/ControlModule",
-      "routeFingerprint": "dcb901264fb1b85d0b51808d44b556771e55b748800f61eeb324572a34c99a5b",
+      "routeFingerprint": "b78147da58d8999fda64101eaccd374aec79fcd00889fde49b128296096383fa",
       "completeRouteCount": 72,
       "excludedRouteCount": 13
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Gallium",
-      "routeFingerprint": "4d3bff4caf8b1a4e93167fd0399f14e99e3d83cf692caaa2a9482d53af141a57",
+      "routeFingerprint": "8439ef1f42fe9b9170fe670b5ca27c28325ebabc8a7583c1975720cb110a78b2",
       "completeRouteCount": 98,
       "excludedRouteCount": 26
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/ArgonCrystal",
-      "routeFingerprint": "7dfbb029e540326840c461930b2d91c17134970dc4b322da6437c1181f91fce2",
+      "routeFingerprint": "50e406faeb63c6003e3a050bd3804be6d7e38a672c1cb1f4a9386ed81299a242",
       "completeRouteCount": 37,
       "excludedRouteCount": 13
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/OxiumAlloy",
-      "routeFingerprint": "b262c6a4846b2d7ba870ae4c6bcdc6529903fbe1dd96259d2c306489539c3c63",
+      "routeFingerprint": "692795247bfedb4f44ad47e0dc936125db560d921b52736514234815b99d4433",
       "completeRouteCount": 1,
       "excludedRouteCount": 32
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Cryotic",
-      "routeFingerprint": "93f341d2aaa1b45a61b8e8ab84a0cf163bf1222cce579b453fe5163157533862",
+      "routeFingerprint": "dc45611404f3692207dc7d040f305b5fff2d1c4133502f24df14fb442448d543",
       "completeRouteCount": 3,
       "excludedRouteCount": 13
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Tellurium",
-      "routeFingerprint": "11ce9a392ae12a928d73feb637f1fa99c8ef8e9e646e3a0ab6ab5466fed0738c",
+      "routeFingerprint": "c03c7e2162fca2dd123a0d3ca0bcf1000cfd830414772a5408e86a1cfbb8ac78",
       "completeRouteCount": 13,
       "excludedRouteCount": 98
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/ConcentratedGas",
-      "routeFingerprint": "f6ed02340719cb35d6465817867308e4b780782075cf7880943891b7f6948bd4",
+      "routeFingerprint": "ff20d0580caffea3db6f2c1034749275592fd0a441c98966cfd28646653de93b",
       "completeRouteCount": 34,
       "excludedRouteCount": 24
     },
     {
       "itemId": "items:/Lotus/Types/Items/Research/BioFragment",
-      "routeFingerprint": "3d996a0fd4edad9e42d95da02ce31070702b942e4156739afd6b05e7a4fe09eb",
+      "routeFingerprint": "e705905a2f6be1a764cbde5db6dce57e02ba179d001cc18efbf2794a65001713",
       "completeRouteCount": 29,
       "excludedRouteCount": 18
     },
     {
       "itemId": "items:/Lotus/Types/Items/Research/EnergyFragment",
-      "routeFingerprint": "c7924f161e9a1dd40a462ff8d11ded426b6cd1f6ed5f7abcd67abca947070c95",
+      "routeFingerprint": "a79ed49c231d0278ea469d0343e1c256102dd2243f3785d73cf19cb0ed29e03c",
       "completeRouteCount": 110,
       "excludedRouteCount": 26
     },
     {
       "itemId": "items:/Lotus/Types/Items/Research/ChemFragment",
-      "routeFingerprint": "75669a892e42dbd921e94de8324d83b55be36a607921db27a972d867686576fd",
+      "routeFingerprint": "3491d7a74a6dc87272a907b49e1cd56e96c672805cbd255db65f3811d30e9c94",
       "completeRouteCount": 241,
       "excludedRouteCount": 18
     },
     {
       "itemId": "items:/Lotus/Types/Items/MiscItems/Kuva",
-      "routeFingerprint": "983c8ae2adda6dc01d6e01bbf22063981af78e563a9a2b984a49c19de3f91d7c",
+      "routeFingerprint": "d80e9b50f5473518dac9f034078a941c5dc1776cfcf3f680cc494c222564c77c",
       "completeRouteCount": 21,
-      "excludedRouteCount": 56
+      "excludedRouteCount": 57
     }
   ],
   "relicOpening": {

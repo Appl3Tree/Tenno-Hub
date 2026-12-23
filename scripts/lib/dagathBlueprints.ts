@@ -10,18 +10,34 @@ const components = [
     { id: base + "DagathSystemsComponent", node: "Elara, Jupiter", window: "2026-02-04 to 2026-02-18" }
 ];
 const wiki: SourceEvidence = { source: "warframe-wiki", dataset: "Warframe Wiki: Dagath's Hollow",
-    recordKey: "revision:2724942", field: "Room construction completes research immediately",
-    sourceUrl: "https://wiki.warframe.com/w/Research/Dagath%27s_Hollow?oldid=2724942", confidence: "verified" };
+    recordKey: "revision:2724942",
+    field: "Room construction completes research immediately",
+    sourceUrl: "https://wiki.warframe.com/w/Research/Dagath%27s_Hollow?oldid=2724942",
+    sourceRevision: "oldid=2724942",
+    retrievedAt: "2026-12-22T23:43:20.827Z",
+    locator: "Research/Dagath's Hollow",
+    authorityLabel: "Warframe Wiki", confidence: "verified" };
 const official: SourceEvidence = { source: "official", dataset: "Warframe: Update 34: Abyss of Dagath",
-    field: "Dagath blueprints are obtained from Dagath's Hollow", sourceUrl: "https://www.warframe.com/en/patch-notes/pc/34-0-0", confidence: "verified" };
-const price: SourceEvidence = { source: "maintainer", dataset: "Dagath blueprint price corroboration",
-    field: "15,000 Credits per blueprint corroborated by the release guide and Warplan",
-    sourceUrl: "https://www.destructoid.com/how-to-get-dagath-in-warframe/", confidence: "inferred" };
-const priceCrosscheck: SourceEvidence = { source: "maintainer", dataset: "Warplan Tool: Dagath blueprint price",
-    field: "15,000 Credits per blueprint", sourceUrl: "https://warplantool.com/warframes/dagath-blueprint", confidence: "inferred" };
+    field: "Dagath blueprints are obtained from Dagath's Hollow", sourceUrl: "https://www.warframe.com/en/patch-notes/pc/34-0-0",
+    authorityLabel: "Update notes", confidence: "verified" };
+const price: SourceEvidence = { source: "warframe-wiki", dataset: "Warframe Wiki: Dagath/Main",
+    field: "Dagath main and component blueprints replicated from Dagath's Hollow",
+    sourceUrl: "https://wiki.warframe.com/w/Dagath/Main?oldid=2820100",
+    sourceRevision: "oldid=2820100",
+    retrievedAt: "2026-12-22T23:43:20.836Z",
+    locator: "Dagath/Main#Acquisition",
+    authorityLabel: "Warframe Wiki", confidence: "verified" };
+const priceCrosscheck: SourceEvidence = { source: "fandom-wiki", dataset: "Warframe Fandom Wiki: Dagath's Hollow",
+    field: "Independent Fandom archive corroboration of Dagath's Hollow blueprint replication",
+    sourceUrl: "https://warframe.fandom.com/wiki/Research/Dagath%27s_Hollow?oldid=2611219",
+    sourceRevision: "oldid=2611219",
+    retrievedAt: "2026-12-22T23:45:12.192Z",
+    locator: "Research/Dagath's Hollow",
+    authorityLabel: "Fandom archive", confidence: "verified" };
 const alert: SourceEvidence = { source: "official", dataset: "Warframe: Dagath Alerts 2026",
     field: "Limited-time Dagath blueprint and built component alerts",
-    sourceUrl: "https://www.warframe.com/en/news/dagath-alerts-2026", confidence: "verified" };
+    sourceUrl: "https://www.warframe.com/en/news/dagath-alerts-2026",
+    authorityLabel: "Update notes", confidence: "verified" };
 const suffix = (id: string) => createHash("sha256").update(id).digest("hex").slice(0, 24);
 
 export function reconcileDagathBlueprints(routes: readonly AcquisitionRoute[], recipes: Buffer, frames: Buffer) {
@@ -66,7 +82,10 @@ export function reconcileDagathBlueprints(routes: readonly AcquisitionRoute[], r
             costsDisposition: "known", costs: [{ currencyId: "currency:credits", amount: 15000 }],
             prerequisitesDisposition: "known", prerequisites: [{ kind: "other", id: "system_clan_dojo_access" },
                 { kind: "other", id: PR.CLAN_DAGATHS_HOLLOW }], availability: "available",
-            evidence: [...primary.evidence.filter(e => ![wiki.dataset, official.dataset, price.dataset, priceCrosscheck.dataset].includes(e.dataset)), wiki, official, price, priceCrosscheck] });
+            evidence: [...primary.evidence.filter(e => ![
+                wiki.dataset, official.dataset, price.dataset, priceCrosscheck.dataset,
+                "Dagath blueprint price corroboration", "Warplan Tool: Dagath blueprint price",
+            ].includes(e.dataset)), wiki, official, price, priceCrosscheck] });
     }
     additions.push(historical(dagathBlueprintIds[0]!, "M Prime, Mercury", "2026-01-14 to 2026-02-18"));
     for (const component of components) {

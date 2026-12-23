@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-21T12:57:37.554Z",
+  "generatedAt": "2026-12-23T09:59:11.096Z",
   "summary": {
     "catalogCount": 24555,
     "displayableCount": 22294,
-    "withAcquisition": 10535,
-    "withoutAcquisition": 14020,
-    "displayableWithoutAcquisition": 13208,
+    "withAcquisition": 14839,
+    "withoutAcquisition": 9716,
+    "displayableWithoutAcquisition": 9036,
     "placeholderBlueprints": 0,
-    "zeroSourceDisplayableRecipes": 630,
+    "zeroSourceDisplayableRecipes": 611,
     "coarseManualMappings": 24
   },
   "placeholderBlueprints": {
@@ -1055,27 +1055,9 @@
       "siblingBlueprintCatalogId": null
     },
     {
-      "catalogId": "items:/Lotus/Types/Recipes/OperatorArmour/HardMode/OperatorTeshinArmsBlueprint",
-      "displayName": "Hawk Bishamo Pauldrons Blueprint",
-      "path": "/Lotus/Types/Recipes/OperatorArmour/HardMode/OperatorTeshinArmsBlueprint",
-      "siblingBlueprintCatalogId": null
-    },
-    {
-      "catalogId": "items:/Lotus/Types/Recipes/OperatorArmour/HardMode/OperatorTeshinBodyBlueprint",
-      "displayName": "Hawk Bishamo Cuirass Blueprint",
-      "path": "/Lotus/Types/Recipes/OperatorArmour/HardMode/OperatorTeshinBodyBlueprint",
-      "siblingBlueprintCatalogId": null
-    },
-    {
       "catalogId": "items:/Lotus/Types/Recipes/OperatorArmour/HardMode/OperatorTeshinHeadBlueprint",
       "displayName": "Hawk Bishamo Helmet Blueprint",
       "path": "/Lotus/Types/Recipes/OperatorArmour/HardMode/OperatorTeshinHeadBlueprint",
-      "siblingBlueprintCatalogId": null
-    },
-    {
-      "catalogId": "items:/Lotus/Types/Recipes/OperatorArmour/HardMode/OperatorTeshinLegsBlueprint",
-      "displayName": "Hawk Bishamo Greaves Blueprint",
-      "path": "/Lotus/Types/Recipes/OperatorArmour/HardMode/OperatorTeshinLegsBlueprint",
       "siblingBlueprintCatalogId": null
     },
     {
@@ -1124,48 +1106,6 @@
       "catalogId": "items:/Lotus/Types/Recipes/SolarisRecipes/Arcanes/EyeInTheSkyBlueprint",
       "displayName": "Pax Soar Blueprint",
       "path": "/Lotus/Types/Recipes/SolarisRecipes/Arcanes/EyeInTheSkyBlueprint",
-      "siblingBlueprintCatalogId": null
-    },
-    {
-      "catalogId": "items:/Lotus/Types/Recipes/SolarisRecipes/Nokko/NokkoMushroomScrawlABlueprint",
-      "displayName": "Deep Roots Cave Art Blueprint",
-      "path": "/Lotus/Types/Recipes/SolarisRecipes/Nokko/NokkoMushroomScrawlABlueprint",
-      "siblingBlueprintCatalogId": null
-    },
-    {
-      "catalogId": "items:/Lotus/Types/Recipes/SolarisRecipes/Nokko/NokkoMushroomScrawlBBlueprint",
-      "displayName": "Fairy Ring Cave Art Blueprint",
-      "path": "/Lotus/Types/Recipes/SolarisRecipes/Nokko/NokkoMushroomScrawlBBlueprint",
-      "siblingBlueprintCatalogId": null
-    },
-    {
-      "catalogId": "items:/Lotus/Types/Recipes/SolarisRecipes/Nokko/NokkoMushroomScrawlCBlueprint",
-      "displayName": "Undermind Whispers Cave Art Blueprint",
-      "path": "/Lotus/Types/Recipes/SolarisRecipes/Nokko/NokkoMushroomScrawlCBlueprint",
-      "siblingBlueprintCatalogId": null
-    },
-    {
-      "catalogId": "items:/Lotus/Types/Recipes/SolarisRecipes/Nokko/NokkoMushroomScrawlDBlueprint",
-      "displayName": "The Prince Cave Art Blueprint",
-      "path": "/Lotus/Types/Recipes/SolarisRecipes/Nokko/NokkoMushroomScrawlDBlueprint",
-      "siblingBlueprintCatalogId": null
-    },
-    {
-      "catalogId": "items:/Lotus/Types/Recipes/SolarisRecipes/Nokko/NokkoMushroomScrawlEBlueprint",
-      "displayName": "Root Maze Cave Art Blueprint",
-      "path": "/Lotus/Types/Recipes/SolarisRecipes/Nokko/NokkoMushroomScrawlEBlueprint",
-      "siblingBlueprintCatalogId": null
-    },
-    {
-      "catalogId": "items:/Lotus/Types/Recipes/SolarisRecipes/Nokko/NokkoMushroomScrawlFBlueprint",
-      "displayName": "Lookout Cave Art Blueprint",
-      "path": "/Lotus/Types/Recipes/SolarisRecipes/Nokko/NokkoMushroomScrawlFBlueprint",
-      "siblingBlueprintCatalogId": null
-    },
-    {
-      "catalogId": "items:/Lotus/Types/Recipes/SolarisRecipes/Nokko/NokkoMushroomScrawlGBlueprint",
-      "displayName": "Adventure Walk Cave Art Blueprint",
-      "path": "/Lotus/Types/Recipes/SolarisRecipes/Nokko/NokkoMushroomScrawlGBlueprint",
       "siblingBlueprintCatalogId": null
     },
     {
@@ -1382,24 +1322,6 @@
       "catalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameSystemsComponent",
       "displayName": "Xaku Systems",
       "path": "/Lotus/Types/Recipes/WarframeRecipes/BrokenFrameSystemsComponent",
-      "siblingBlueprintCatalogId": null
-    },
-    {
-      "catalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoChassisBlueprint",
-      "displayName": "Chassis Blueprint",
-      "path": "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoChassisBlueprint",
-      "siblingBlueprintCatalogId": null
-    },
-    {
-      "catalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoHelmetBlueprint",
-      "displayName": "Neuroptics Blueprint",
-      "path": "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoHelmetBlueprint",
-      "siblingBlueprintCatalogId": null
-    },
-    {
-      "catalogId": "items:/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoSystemsBlueprint",
-      "displayName": "Systems Blueprint",
-      "path": "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoSystemsBlueprint",
       "siblingBlueprintCatalogId": null
     },
     {
@@ -2987,18 +2909,6 @@
       "siblingBlueprintCatalogId": null
     },
     {
-      "catalogId": "items:/Lotus/Types/Recipes/WarframeSkins/AvatarBatBlueprint",
-      "displayName": "Naberus Ephemera Blueprint",
-      "path": "/Lotus/Types/Recipes/WarframeSkins/AvatarBatBlueprint",
-      "siblingBlueprintCatalogId": null
-    },
-    {
-      "catalogId": "items:/Lotus/Types/Recipes/WarframeSkins/AvatarBloodABlueprint",
-      "displayName": "Bleeding Body Ephemera Blueprint",
-      "path": "/Lotus/Types/Recipes/WarframeSkins/AvatarBloodABlueprint",
-      "siblingBlueprintCatalogId": null
-    },
-    {
       "catalogId": "items:/Lotus/Types/Recipes/WarframeSkins/EmberImmortalBlueprint",
       "displayName": "Ember Immortal Skin Blueprint",
       "path": "/Lotus/Types/Recipes/WarframeSkins/EmberImmortalBlueprint",
@@ -3008,12 +2918,6 @@
       "catalogId": "items:/Lotus/Types/Recipes/WarframeSkins/ExcaliburImmortalBlueprint",
       "displayName": "Excalibur Immortal Skin Blueprint",
       "path": "/Lotus/Types/Recipes/WarframeSkins/ExcaliburImmortalBlueprint",
-      "siblingBlueprintCatalogId": null
-    },
-    {
-      "catalogId": "items:/Lotus/Types/Recipes/WarframeSkins/FootstepsPetalsBlueprint",
-      "displayName": "Seeding Step Ephemera Blueprint",
-      "path": "/Lotus/Types/Recipes/WarframeSkins/FootstepsPetalsBlueprint",
       "siblingBlueprintCatalogId": null
     },
     {
@@ -3743,24 +3647,6 @@
       "siblingBlueprintCatalogId": null
     },
     {
-      "catalogId": "items:/Lotus/Types/Recipes/WeaponSkins/HoverboardStickerPromoBBlueprint",
-      "displayName": "Greedy Milk Blueprint",
-      "path": "/Lotus/Types/Recipes/WeaponSkins/HoverboardStickerPromoBBlueprint",
-      "siblingBlueprintCatalogId": null
-    },
-    {
-      "catalogId": "items:/Lotus/Types/Recipes/WeaponSkins/HoverboardStickerPromoCBlueprint",
-      "displayName": "Hang Tenno Blueprint",
-      "path": "/Lotus/Types/Recipes/WeaponSkins/HoverboardStickerPromoCBlueprint",
-      "siblingBlueprintCatalogId": null
-    },
-    {
-      "catalogId": "items:/Lotus/Types/Recipes/WeaponSkins/HoverboardStickerPromoDBlueprint",
-      "displayName": "Puppeteer Blueprint",
-      "path": "/Lotus/Types/Recipes/WeaponSkins/HoverboardStickerPromoDBlueprint",
-      "siblingBlueprintCatalogId": null
-    },
-    {
       "catalogId": "items:/Lotus/Types/Recipes/WeaponSkins/ShockCamoDetronBlueprint",
       "displayName": "Detron Shock-Camo Skin Blueprint",
       "path": "/Lotus/Types/Recipes/WeaponSkins/ShockCamoDetronBlueprint",
@@ -3801,31 +3687,23 @@
     "byPrefix": [
       {
         "prefix": "/Lotus/Types/StoreItems/AvatarImages",
-        "count": 1706
+        "count": 1033
       },
       {
         "prefix": "/Lotus/Types/Items/ShipDecos",
-        "count": 1242
-      },
-      {
-        "prefix": "/Lotus/Types/Game/Projections",
-        "count": 793
+        "count": 796
       },
       {
         "prefix": "/Lotus/Upgrades/Skins/Operator",
-        "count": 769
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Armor",
-        "count": 470
+        "count": 511
       },
       {
         "prefix": "/Lotus/Types/Recipes/WarframeRecipes",
-        "count": 299
+        "count": 296
       },
       {
-        "prefix": "/Lotus/Types/Items/Titles",
-        "count": 234
+        "prefix": "/Lotus/Upgrades/Skins/Armor",
+        "count": 282
       },
       {
         "prefix": "/Lotus/Types/Challenges/Seasons",
@@ -3840,148 +3718,92 @@
         "count": 196
       },
       {
+        "prefix": "/Lotus/Types/Items/Titles",
+        "count": 188
+      },
+      {
         "prefix": "/Lotus/Upgrades/Skins/Sigils",
-        "count": 190
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Clan",
-        "count": 124
-      },
-      {
-        "prefix": "/Lotus/Types/Friendly/Pets",
-        "count": 123
-      },
-      {
-        "prefix": "/Lotus/Types/Items/Emotes",
-        "count": 122
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Sentinels",
-        "count": 121
+        "count": 129
       },
       {
         "prefix": "/Lotus/Types/Game/KubrowPet",
-        "count": 120
+        "count": 119
       },
       {
-        "prefix": "/Lotus/Types/Items/MiscItems",
-        "count": 120
+        "prefix": "/Lotus/Types/Friendly/Pets",
+        "count": 117
       },
       {
         "prefix": "/Lotus/Types/Recipes/Weapons",
         "count": 117
       },
       {
-        "prefix": "/Lotus/Types/Items/Fish",
-        "count": 110
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Scarves",
-        "count": 110
-      },
-      {
-        "prefix": "/Lotus/Weapons/Tenno/Melee",
+        "prefix": "/Lotus/Types/Items/Emotes",
         "count": 104
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Effects",
-        "count": 100
+        "prefix": "/Lotus/Types/Items/Fish",
+        "count": 98
       },
       {
-        "prefix": "/Lotus/Types/Game/CatbrowPet",
+        "prefix": "/Lotus/Weapons/Tenno/Melee",
+        "count": 96
+      },
+      {
+        "prefix": "/Lotus/Upgrades/Skins/Clan",
         "count": 95
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Liset",
-        "count": 82
+        "prefix": "/Lotus/Types/Game/CatbrowPet",
+        "count": 94
+      },
+      {
+        "prefix": "/Lotus/Upgrades/Skins/Scarves",
+        "count": 83
       },
       {
         "prefix": "/Lotus/Types/Recipes/AbilityOverrides",
         "count": 80
       },
       {
+        "prefix": "/Lotus/Upgrades/Skins/Effects",
+        "count": 67
+      },
+      {
         "prefix": "/Lotus/Upgrades/Skins/Promo",
-        "count": 75
-      },
-      {
-        "prefix": "/Lotus/Types/StoreItems/SuitCustomizations",
-        "count": 73
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Mods/Rifle",
-        "count": 73
-      },
-      {
-        "prefix": "/Lotus/Interface/Graphics/CustomUI",
-        "count": 69
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Mods/Warframe",
-        "count": 66
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/SteamWorkshop",
-        "count": 66
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Excalibur",
-        "count": 65
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Weapons",
         "count": 62
       },
       {
-        "prefix": "/Lotus/Upgrades/Mods/Pistol",
-        "count": 61
+        "prefix": "/Lotus/Upgrades/Mods/Warframe",
+        "count": 60
       },
       {
-        "prefix": "/Lotus/Upgrades/Mods/Melee",
-        "count": 58
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/MeleeDangles",
-        "count": 58
+        "prefix": "/Lotus/Upgrades/Skins/Sentinels",
+        "count": 60
       },
       {
         "prefix": "/Lotus/Types/Recipes/Helmets",
         "count": 57
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Halloween",
-        "count": 53
-      },
-      {
         "prefix": "/Lotus/Upgrades/Mods/FusionBundles",
         "count": 52
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Rhino",
-        "count": 50
+        "prefix": "/Lotus/Upgrades/Mods/Rifle",
+        "count": 52
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/TextureOverrides",
-        "count": 50
+        "prefix": "/Lotus/Types/Items/MiscItems",
+        "count": 51
       },
       {
-        "prefix": "/Lotus/Upgrades/Mods/Shotgun",
-        "count": 49
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/HolsterCustomizations",
+        "prefix": "/Lotus/Upgrades/Skins/Halloween",
         "count": 48
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Volt",
+        "prefix": "/Lotus/Interface/Graphics/CustomUI",
         "count": 46
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/AntiMatter",
-        "count": 45
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Frost",
-        "count": 45
       },
       {
         "prefix": "/Lotus/Weapons/Ostron/Melee",
@@ -3992,43 +3814,39 @@
         "count": 44
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Mag",
+        "prefix": "/Lotus/Upgrades/Mods/Melee",
+        "count": 44
+      },
+      {
+        "prefix": "/Lotus/Types/StoreItems/SuitCustomizations",
+        "count": 43
+      },
+      {
+        "prefix": "/Lotus/Upgrades/Skins/Excalibur",
+        "count": 43
+      },
+      {
+        "prefix": "/Lotus/Upgrades/Mods/Pistol",
         "count": 42
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Cowgirl",
-        "count": 40
+        "prefix": "/Lotus/Upgrades/Skins/Liset",
+        "count": 38
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Berserker",
-        "count": 37
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Crowns",
-        "count": 36
+        "prefix": "/Lotus/Upgrades/Skins/Weapons",
+        "count": 38
       },
       {
         "prefix": "/Lotus/Types/Keys/NarmerSorties",
         "count": 35
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Harlequin",
+        "prefix": "/Lotus/Upgrades/Skins/TextureOverrides",
         "count": 35
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Jade",
-        "count": 35
-      },
-      {
-        "prefix": "/Lotus/Types/Restoratives/Consumable",
-        "count": 33
       },
       {
         "prefix": "/Lotus/Upgrades/Mods/Railjack",
-        "count": 33
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Loki",
         "count": 33
       },
       {
@@ -4040,11 +3858,7 @@
         "count": 32
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Ember",
-        "count": 32
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Horse",
+        "prefix": "/Lotus/Upgrades/Mods/Shotgun",
         "count": 32
       },
       {
@@ -4052,75 +3866,39 @@
         "count": 32
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Saryn",
+        "prefix": "/Lotus/Upgrades/Skins/MeleeDangles",
         "count": 32
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Wisp",
+        "prefix": "/Lotus/Upgrades/Skins/Rhino",
         "count": 32
-      },
-      {
-        "prefix": "/Lotus/Weapons/Tenno/LongGuns",
-        "count": 32
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Tengu",
-        "count": 31
       },
       {
         "prefix": "/Lotus/Types/Enemies/SpaceBattles",
         "count": 30
       },
       {
-        "prefix": "/Lotus/Types/Items/PhotoBooth",
+        "prefix": "/Lotus/Weapons/Tenno/LongGuns",
         "count": 30
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Trapper",
-        "count": 30
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Khora",
+        "prefix": "/Lotus/Upgrades/Skins/Volt",
         "count": 29
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Pacifist",
-        "count": 29
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Decree",
+        "prefix": "/Lotus/Upgrades/Skins/Frost",
         "count": 28
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Fairy",
-        "count": 28
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Garuda",
-        "count": 28
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Ninja",
-        "count": 28
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Deluxe",
+        "prefix": "/Lotus/Types/Restoratives/Consumable",
         "count": 27
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Dragon",
-        "count": 27
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Catbrows",
+        "prefix": "/Lotus/Upgrades/Skins/AntiMatter",
         "count": 26
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Kubrows",
-        "count": 26
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Wraith",
+        "prefix": "/Lotus/Upgrades/Skins/Mag",
         "count": 26
       },
       {
@@ -4128,35 +3906,11 @@
         "count": 25
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/MonkeyKing",
-        "count": 25
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Necro",
-        "count": 25
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Paladin",
-        "count": 25
-      },
-      {
-        "prefix": "/Lotus/Weapons/Tenno/Pistols",
+        "prefix": "/Lotus/Upgrades/Skins/Cowgirl",
         "count": 25
       },
       {
         "prefix": "/Lotus/Upgrades/Focus/Ward",
-        "count": 24
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Priest",
-        "count": 24
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Runner",
-        "count": 24
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Trinity",
         "count": 24
       },
       {
@@ -4168,23 +3922,11 @@
         "count": 23
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Bard",
+        "prefix": "/Lotus/Upgrades/Skins/Deluxe",
         "count": 23
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Hoplite",
-        "count": 23
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Infestation",
-        "count": 23
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Magician",
-        "count": 23
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/VoidTrader",
+        "prefix": "/Lotus/Weapons/Tenno/Pistols",
         "count": 23
       },
       {
@@ -4204,11 +3946,7 @@
         "count": 22
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Hoverboard",
-        "count": 22
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Necramech",
+        "prefix": "/Lotus/Upgrades/Skins/HolsterCustomizations",
         "count": 22
       },
       {
@@ -4224,35 +3962,23 @@
         "count": 21
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Odalisk",
+        "prefix": "/Lotus/Upgrades/Skins/Wraith",
         "count": 21
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Anima",
+        "prefix": "/Lotus/Upgrades/Skins/Ember",
         "count": 20
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Archer",
+        "prefix": "/Lotus/Upgrades/Skins/Harlequin",
         "count": 20
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Brawler",
+        "prefix": "/Lotus/Upgrades/Skins/Hoverboard",
         "count": 20
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Nezha",
-        "count": 20
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Ornate",
-        "count": 20
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/RailJack",
-        "count": 20
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Werewolf",
+        "prefix": "/Lotus/Upgrades/Skins/Loki",
         "count": 20
       },
       {
@@ -4268,27 +3994,43 @@
         "count": 19
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Dazzle",
+        "prefix": "/Lotus/Upgrades/Skins/Berserker",
         "count": 19
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Glass",
+        "prefix": "/Lotus/Upgrades/Skins/Garuda",
         "count": 19
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/PaxDuviricus",
+        "prefix": "/Lotus/Upgrades/Skins/Jade",
         "count": 19
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Revenant",
+        "prefix": "/Lotus/Upgrades/Skins/Saryn",
         "count": 19
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/BrokenFrame",
+        "prefix": "/Lotus/Upgrades/Skins/Trapper",
+        "count": 19
+      },
+      {
+        "prefix": "/Lotus/Upgrades/Skins/Fairy",
         "count": 18
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Sandman",
+        "prefix": "/Lotus/Upgrades/Skins/Khora",
+        "count": 18
+      },
+      {
+        "prefix": "/Lotus/Upgrades/Skins/RailJack",
+        "count": 18
+      },
+      {
+        "prefix": "/Lotus/Upgrades/Skins/Tengu",
+        "count": 18
+      },
+      {
+        "prefix": "/Lotus/Upgrades/Skins/Wisp",
         "count": 18
       },
       {
@@ -4296,27 +4038,11 @@
         "count": 17
       },
       {
-        "prefix": "/Lotus/Upgrades/Mods/Sentinel",
+        "prefix": "/Lotus/Upgrades/Skins/Decree",
         "count": 17
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Alchemist",
-        "count": 17
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Devourer",
-        "count": 17
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/GrineerForest",
-        "count": 17
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/IronFrame",
-        "count": 17
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Yareli",
+        "prefix": "/Lotus/Upgrades/Skins/Necramech",
         "count": 17
       },
       {
@@ -4332,7 +4058,11 @@
         "count": 16
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Geode",
+        "prefix": "/Lotus/Upgrades/Skins/Kubrows",
+        "count": 16
+      },
+      {
+        "prefix": "/Lotus/Upgrades/Skins/Pacifist",
         "count": 16
       },
       {
@@ -4348,11 +4078,19 @@
         "count": 15
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Camo",
+        "prefix": "/Lotus/Upgrades/Skins/Dragon",
         "count": 15
       },
       {
         "prefix": "/Lotus/Upgrades/Skins/LunarNewYear",
+        "count": 15
+      },
+      {
+        "prefix": "/Lotus/Upgrades/Skins/MonkeyKing",
+        "count": 15
+      },
+      {
+        "prefix": "/Lotus/Upgrades/Skins/Ninja",
         "count": 15
       },
       {
@@ -4364,23 +4102,19 @@
         "count": 14
       },
       {
-        "prefix": "/Lotus/Types/Sentinels/SentinelPrecepts",
+        "prefix": "/Lotus/Upgrades/Skins/Hoplite",
         "count": 14
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Dagath",
+        "prefix": "/Lotus/Upgrades/Skins/Infestation",
         "count": 14
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Gyre",
+        "prefix": "/Lotus/Upgrades/Skins/Necro",
         "count": 14
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Motorcycle",
-        "count": 14
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Sentient",
+        "prefix": "/Lotus/Upgrades/Skins/Runner",
         "count": 14
       },
       {
@@ -4388,19 +4122,51 @@
         "count": 13
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/WinterSolstice",
+        "prefix": "/Lotus/Upgrades/Skins/Archer",
         "count": 13
       },
       {
-        "prefix": "/Lotus/Types/Recipes/WeaponSkins",
+        "prefix": "/Lotus/Upgrades/Skins/Bard",
+        "count": 13
+      },
+      {
+        "prefix": "/Lotus/Upgrades/Skins/BrokenFrame",
+        "count": 13
+      },
+      {
+        "prefix": "/Lotus/Upgrades/Skins/Catbrows",
+        "count": 13
+      },
+      {
+        "prefix": "/Lotus/Upgrades/Skins/Odalisk",
+        "count": 13
+      },
+      {
+        "prefix": "/Lotus/Upgrades/Skins/Paladin",
+        "count": 13
+      },
+      {
+        "prefix": "/Lotus/Upgrades/Skins/Priest",
+        "count": 13
+      },
+      {
+        "prefix": "/Lotus/Upgrades/Skins/Trinity",
+        "count": 13
+      },
+      {
+        "prefix": "/Lotus/Upgrades/Skins/Werewolf",
+        "count": 13
+      },
+      {
+        "prefix": "/Lotus/Upgrades/Skins/Magician",
         "count": 12
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Hydroid",
+        "prefix": "/Lotus/Upgrades/Skins/Nezha",
         "count": 12
       },
       {
-        "prefix": "/Lotus/Weapons/Tenno/Rifle",
+        "prefix": "/Lotus/Upgrades/Skins/PaxDuviricus",
         "count": 12
       },
       {
@@ -4408,31 +4174,31 @@
         "count": 11
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Choir",
+        "prefix": "/Lotus/Upgrades/Skins/Alchemist",
         "count": 11
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/ConcreteFrame",
+        "prefix": "/Lotus/Upgrades/Skins/Devourer",
         "count": 11
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Koumei",
+        "prefix": "/Lotus/Upgrades/Skins/IronFrame",
         "count": 11
       },
       {
-        "prefix": "/Lotus/Types/Game/ActionFigureDioramas",
-        "count": 10
+        "prefix": "/Lotus/Upgrades/Skins/WinterSolstice",
+        "count": 11
       },
       {
-        "prefix": "/Lotus/Types/Game/NotePacks",
-        "count": 10
+        "prefix": "/Lotus/Upgrades/Skins/Yareli",
+        "count": 11
+      },
+      {
+        "prefix": "/Lotus/Weapons/Tenno/Rifle",
+        "count": 11
       },
       {
         "prefix": "/Lotus/Types/Game/PoseSets",
-        "count": 10
-      },
-      {
-        "prefix": "/Lotus/Types/Items/VideoWallSoundscapes",
         "count": 10
       },
       {
@@ -4448,15 +4214,23 @@
         "count": 10
       },
       {
-        "prefix": "/Lotus/Types/Recipes/SolarisRecipes",
+        "prefix": "/Lotus/Types/Sentinels/SentinelPrecepts",
         "count": 10
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Asp",
+        "prefix": "/Lotus/Upgrades/Skins/Anima",
         "count": 10
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Contests",
+        "prefix": "/Lotus/Upgrades/Skins/Brawler",
+        "count": 10
+      },
+      {
+        "prefix": "/Lotus/Upgrades/Skins/Crowns",
+        "count": 10
+      },
+      {
+        "prefix": "/Lotus/Upgrades/Skins/Glass",
         "count": 10
       },
       {
@@ -4464,11 +4238,11 @@
         "count": 10
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Pagemaster",
+        "prefix": "/Lotus/Upgrades/Skins/Revenant",
         "count": 10
       },
       {
-        "prefix": "/Lotus/Weapons/Tenno/Bows",
+        "prefix": "/Lotus/Upgrades/Skins/Sandman",
         "count": 10
       },
       {
@@ -4488,11 +4262,7 @@
         "count": 9
       },
       {
-        "prefix": "/Lotus/Types/Recipes/OperatorArmour",
-        "count": 9
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Mods/Archwing",
+        "prefix": "/Lotus/Types/Recipes/WeaponSkins",
         "count": 9
       },
       {
@@ -4500,19 +4270,11 @@
         "count": 9
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/DemonFrame",
+        "prefix": "/Lotus/Upgrades/Skins/Geode",
         "count": 9
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Frumentarius",
-        "count": 9
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Lotus",
-        "count": 9
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/SummerSolstice",
+        "prefix": "/Lotus/Upgrades/Skins/Sentient",
         "count": 9
       },
       {
@@ -4528,6 +4290,10 @@
         "count": 9
       },
       {
+        "prefix": "/Lotus/Weapons/Tenno/Bows",
+        "count": 9
+      },
+      {
         "prefix": "/Lotus/Weapons/Tenno/Pistol",
         "count": 9
       },
@@ -4536,15 +4302,7 @@
         "count": 8
       },
       {
-        "prefix": "/Lotus/Types/Game/QuartersWallpapers",
-        "count": 8
-      },
-      {
         "prefix": "/Lotus/Types/Items/ShipFeatureItems",
-        "count": 8
-      },
-      {
-        "prefix": "/Lotus/Types/Keys/InfestedAladVQuest",
         "count": 8
       },
       {
@@ -4556,27 +4314,19 @@
         "count": 8
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Nokko",
+        "prefix": "/Lotus/Upgrades/Skins/Gyre",
         "count": 8
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Oraxia",
+        "prefix": "/Lotus/Upgrades/Skins/Horse",
         "count": 8
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Pirate",
+        "prefix": "/Lotus/Upgrades/Skins/Koumei",
         "count": 8
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Ranger",
-        "count": 8
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/SiriusOrion",
-        "count": 8
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Temple",
+        "prefix": "/Lotus/Upgrades/Skins/SteamWorkshop",
         "count": 8
       },
       {
@@ -4585,6 +4335,10 @@
       },
       {
         "prefix": "/Lotus/Types/Keys/BardQuest",
+        "count": 7
+      },
+      {
+        "prefix": "/Lotus/Types/Keys/InfestedAladVQuest",
         "count": 7
       },
       {
@@ -4612,35 +4366,15 @@
         "count": 7
       },
       {
-        "prefix": "/Lotus/Upgrades/Mods/Randomized",
+        "prefix": "/Lotus/Upgrades/Skins/Dagath",
         "count": 7
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Archwing",
+        "prefix": "/Lotus/Upgrades/Skins/Dazzle",
         "count": 7
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Duelist",
-        "count": 7
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Events",
-        "count": 7
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Inkblot",
-        "count": 7
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Kintsukuroi",
-        "count": 7
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Nightwatch",
-        "count": 7
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Starry",
+        "prefix": "/Lotus/Upgrades/Skins/Hydroid",
         "count": 7
       },
       {
@@ -4653,14 +4387,6 @@
       },
       {
         "prefix": "/Lotus/Types/Friendly/Agents",
-        "count": 6
-      },
-      {
-        "prefix": "/Lotus/Types/Game/ShipScenes",
-        "count": 6
-      },
-      {
-        "prefix": "/Lotus/Types/Items/Ships",
         "count": 6
       },
       {
@@ -4688,7 +4414,7 @@
         "count": 6
       },
       {
-        "prefix": "/Lotus/Types/Recipes/WarframeSkins",
+        "prefix": "/Lotus/Types/Recipes/OperatorArmour",
         "count": 6
       },
       {
@@ -4696,15 +4422,11 @@
         "count": 6
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Dax",
+        "prefix": "/Lotus/Upgrades/Skins/Archwing",
         "count": 6
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Hammer",
-        "count": 6
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/NewPlayerXP",
+        "prefix": "/Lotus/Upgrades/Skins/Choir",
         "count": 6
       },
       {
@@ -4712,7 +4434,7 @@
         "count": 6
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/YinYang",
+        "prefix": "/Lotus/Upgrades/Skins/SiriusOrion",
         "count": 6
       },
       {
@@ -4724,15 +4446,7 @@
         "count": 6
       },
       {
-        "prefix": "/Lotus/Types/Items/DangerRoom",
-        "count": 5
-      },
-      {
         "prefix": "/Lotus/Types/Items/Events",
-        "count": 5
-      },
-      {
-        "prefix": "/Lotus/Types/Items/VideoWallBackdrops",
         "count": 5
       },
       {
@@ -4756,7 +4470,23 @@
         "count": 5
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/MoaPet",
+        "prefix": "/Lotus/Upgrades/Skins/Asp",
+        "count": 5
+      },
+      {
+        "prefix": "/Lotus/Upgrades/Skins/Camo",
+        "count": 5
+      },
+      {
+        "prefix": "/Lotus/Upgrades/Skins/ConcreteFrame",
+        "count": 5
+      },
+      {
+        "prefix": "/Lotus/Upgrades/Skins/DemonFrame",
+        "count": 5
+      },
+      {
+        "prefix": "/Lotus/Upgrades/Skins/Frumentarius",
         "count": 5
       },
       {
@@ -4764,11 +4494,19 @@
         "count": 5
       },
       {
+        "prefix": "/Lotus/Upgrades/Skins/Nokko",
+        "count": 5
+      },
+      {
+        "prefix": "/Lotus/Upgrades/Skins/Pagemaster",
+        "count": 5
+      },
+      {
         "prefix": "/Lotus/Upgrades/Skins/SteamEsteem",
         "count": 5
       },
       {
-        "prefix": "/Lotus/Weapons/Grineer/Melee",
+        "prefix": "/Lotus/Upgrades/Skins/YinYang",
         "count": 5
       },
       {
@@ -4828,7 +4566,7 @@
         "count": 4
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/BrassAndGold",
+        "prefix": "/Lotus/Upgrades/Skins/Duelist",
         "count": 4
       },
       {
@@ -4836,15 +4574,31 @@
         "count": 4
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Harkonar",
+        "prefix": "/Lotus/Upgrades/Skins/Inkblot",
         "count": 4
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Katana",
+        "prefix": "/Lotus/Upgrades/Skins/Motorcycle",
+        "count": 4
+      },
+      {
+        "prefix": "/Lotus/Upgrades/Skins/Oraxia",
+        "count": 4
+      },
+      {
+        "prefix": "/Lotus/Upgrades/Skins/Ranger",
         "count": 4
       },
       {
         "prefix": "/Lotus/Upgrades/Skins/ReferralSeriesTwo",
+        "count": 4
+      },
+      {
+        "prefix": "/Lotus/Upgrades/Skins/Temple",
+        "count": 4
+      },
+      {
+        "prefix": "/Lotus/Weapons/Grineer/Melee",
         "count": 4
       },
       {
@@ -4857,6 +4611,10 @@
       },
       {
         "prefix": "/Lotus/Types/Gameplay/EntratiLab",
+        "count": 3
+      },
+      {
+        "prefix": "/Lotus/Types/Items/PhotoBooth",
         "count": 3
       },
       {
@@ -4876,6 +4634,14 @@
         "count": 3
       },
       {
+        "prefix": "/Lotus/Types/Recipes/SolarisRecipes",
+        "count": 3
+      },
+      {
+        "prefix": "/Lotus/Types/Recipes/WarframeSkins",
+        "count": 3
+      },
+      {
         "prefix": "/Lotus/Types/Restoratives/TitaniaQuest",
         "count": 3
       },
@@ -4888,15 +4654,7 @@
         "count": 3
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Arrows",
-        "count": 3
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Axe",
-        "count": 3
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/CaliberChicks",
+        "prefix": "/Lotus/Upgrades/Mods/Sentinel",
         "count": 3
       },
       {
@@ -4904,35 +4662,23 @@
         "count": 3
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/EliteAlerts",
+        "prefix": "/Lotus/Upgrades/Skins/Events",
         "count": 3
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/GrineerUrban",
+        "prefix": "/Lotus/Upgrades/Skins/Hammer",
         "count": 3
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Parazon",
+        "prefix": "/Lotus/Upgrades/Skins/Ornate",
         "count": 3
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Polearm",
-        "count": 3
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Tennocon2020Skins",
-        "count": 3
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Umbra",
+        "prefix": "/Lotus/Upgrades/Skins/Pirate",
         "count": 3
       },
       {
         "prefix": "/Lotus/Weapons/Archon/Melee",
-        "count": 3
-      },
-      {
-        "prefix": "/Lotus/Weapons/ClanTech/Chemical",
         "count": 3
       },
       {
@@ -4942,10 +4688,6 @@
       {
         "prefix": "/Lotus/Weapons/Tenno/ThrowingWeapons",
         "count": 3
-      },
-      {
-        "prefix": "/Lotus/Characters/Tenno/Accessory",
-        "count": 2
       },
       {
         "prefix": "/Lotus/Powersuits/Archwing/StandardJetPack",
@@ -4960,11 +4702,19 @@
         "count": 2
       },
       {
-        "prefix": "/Lotus/Types/Friendly/PlayerControllable",
+        "prefix": "/Lotus/Types/Game/NotePacks",
         "count": 2
       },
       {
         "prefix": "/Lotus/Types/Game/Pets",
+        "count": 2
+      },
+      {
+        "prefix": "/Lotus/Types/Game/Projections",
+        "count": 2
+      },
+      {
+        "prefix": "/Lotus/Types/Game/ShipScenes",
         "count": 2
       },
       {
@@ -4977,6 +4727,14 @@
       },
       {
         "prefix": "/Lotus/Types/Gameplay/Venus",
+        "count": 2
+      },
+      {
+        "prefix": "/Lotus/Types/Items/Deimos",
+        "count": 2
+      },
+      {
+        "prefix": "/Lotus/Types/Items/Ships",
         "count": 2
       },
       {
@@ -5008,19 +4766,15 @@
         "count": 2
       },
       {
-        "prefix": "/Lotus/Types/StoreItems/Consumables",
-        "count": 2
-      },
-      {
-        "prefix": "/Lotus/Upgrades/CosmeticEnhancers/Peculiars",
-        "count": 2
-      },
-      {
         "prefix": "/Lotus/Upgrades/Mods/Nightwave",
         "count": 2
       },
       {
         "prefix": "/Lotus/Upgrades/Mods/PvPMods",
+        "count": 2
+      },
+      {
+        "prefix": "/Lotus/Upgrades/Skins/Axe",
         "count": 2
       },
       {
@@ -5032,15 +4786,23 @@
         "count": 2
       },
       {
+        "prefix": "/Lotus/Upgrades/Skins/Katana",
+        "count": 2
+      },
+      {
         "prefix": "/Lotus/Upgrades/Skins/KatanaSheaths",
         "count": 2
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Scythes",
+        "prefix": "/Lotus/Upgrades/Skins/Lotus",
         "count": 2
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/Tennogen",
+        "prefix": "/Lotus/Upgrades/Skins/Umbra",
+        "count": 2
+      },
+      {
+        "prefix": "/Lotus/Upgrades/Skins/VoidTrader",
         "count": 2
       },
       {
@@ -5048,7 +4810,7 @@
         "count": 2
       },
       {
-        "prefix": "/Lotus/Weapons/Corpus/Pistols",
+        "prefix": "/Lotus/Weapons/ClanTech/Chemical",
         "count": 2
       },
       {
@@ -5172,7 +4934,7 @@
         "count": 1
       },
       {
-        "prefix": "/Lotus/Objects/Tenno/Props",
+        "prefix": "/Lotus/Characters/Tenno/Accessory",
         "count": 1
       },
       {
@@ -5329,10 +5091,6 @@
       },
       {
         "prefix": "/Lotus/Powersuits/Dragon/DragonBaseSuit",
-        "count": 1
-      },
-      {
-        "prefix": "/Lotus/Powersuits/Duelist/Duelist",
         "count": 1
       },
       {
@@ -5756,19 +5514,11 @@
         "count": 1
       },
       {
-        "prefix": "/Lotus/Powersuits/Runner/RunnerRedlineAugmentCard",
-        "count": 1
-      },
-      {
         "prefix": "/Lotus/Powersuits/Sandman/InarosPrime",
         "count": 1
       },
       {
         "prefix": "/Lotus/Powersuits/Sandman/SandmanBaseSuit",
-        "count": 1
-      },
-      {
-        "prefix": "/Lotus/Powersuits/Sandman/SandmanPassiveAugmentCard",
         "count": 1
       },
       {
@@ -5789,10 +5539,6 @@
       },
       {
         "prefix": "/Lotus/Powersuits/SiriusOrion/OrionSuit",
-        "count": 1
-      },
-      {
-        "prefix": "/Lotus/Powersuits/SiriusOrion/SiriusSuit",
         "count": 1
       },
       {
@@ -5916,6 +5662,10 @@
         "count": 1
       },
       {
+        "prefix": "/Lotus/Types/Friendly/PlayerControllable",
+        "count": 1
+      },
+      {
         "prefix": "/Lotus/Types/Friendly/Rescue",
         "count": 1
       },
@@ -5976,6 +5726,10 @@
         "count": 1
       },
       {
+        "prefix": "/Lotus/Types/Game/QuartersWallpapers",
+        "count": 1
+      },
+      {
         "prefix": "/Lotus/Types/Game/SentinelPowerSuit",
         "count": 1
       },
@@ -5996,10 +5750,6 @@
         "count": 1
       },
       {
-        "prefix": "/Lotus/Types/Gameplay/TauPerita",
-        "count": 1
-      },
-      {
         "prefix": "/Lotus/Types/Gameplay/Zariman",
         "count": 1
       },
@@ -6008,7 +5758,7 @@
         "count": 1
       },
       {
-        "prefix": "/Lotus/Types/Items/Deimos",
+        "prefix": "/Lotus/Types/Items/DangerRoom",
         "count": 1
       },
       {
@@ -6057,10 +5807,6 @@
       },
       {
         "prefix": "/Lotus/Types/Keys/DojoKey",
-        "count": 1
-      },
-      {
-        "prefix": "/Lotus/Types/Keys/DojoKeyBlueprint",
         "count": 1
       },
       {
@@ -6120,10 +5866,6 @@
         "count": 1
       },
       {
-        "prefix": "/Lotus/Types/Keys/GolemQuestKeyBlueprint",
-        "count": 1
-      },
-      {
         "prefix": "/Lotus/Types/Keys/InfestedCorpusHiveEventKey",
         "count": 1
       },
@@ -6152,10 +5894,6 @@
         "count": 1
       },
       {
-        "prefix": "/Lotus/Types/Keys/LimboQuestKeyBlueprint",
-        "count": 1
-      },
-      {
         "prefix": "/Lotus/Types/Keys/MechSurvivalCorpusShip",
         "count": 1
       },
@@ -6173,14 +5911,6 @@
       },
       {
         "prefix": "/Lotus/Types/Keys/MechSurvivalGrineerGalleonEndurance",
-        "count": 1
-      },
-      {
-        "prefix": "/Lotus/Types/Keys/MirageQuestKeyBlueprint",
-        "count": 1
-      },
-      {
-        "prefix": "/Lotus/Types/Keys/MummyQuestKeyBlueprint",
         "count": 1
       },
       {
@@ -6249,10 +5979,6 @@
       },
       {
         "prefix": "/Lotus/Types/Keys/OrokinTowerSurvivalT3Key",
-        "count": 1
-      },
-      {
-        "prefix": "/Lotus/Types/Keys/PatientZeroKeyBlueprint",
         "count": 1
       },
       {
@@ -6816,6 +6542,10 @@
         "count": 1
       },
       {
+        "prefix": "/Lotus/Types/StoreItems/Consumables",
+        "count": 1
+      },
+      {
         "prefix": "/Lotus/Types/TauFornax/Quest",
         "count": 1
       },
@@ -6828,43 +6558,15 @@
         "count": 1
       },
       {
-        "prefix": "/Lotus/Upgrades/Focus/AttackLensLua",
-        "count": 1
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Focus/DefenseLensLua",
-        "count": 1
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Focus/PowerLensLua",
-        "count": 1
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Focus/TacticLensLua",
-        "count": 1
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Focus/WardLensLua",
-        "count": 1
-      },
-      {
         "prefix": "/Lotus/Upgrades/Mods/Antiques",
         "count": 1
       },
       {
-        "prefix": "/Lotus/Upgrades/Mods/Aura",
-        "count": 1
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Mods/Bows",
+        "prefix": "/Lotus/Upgrades/Mods/Archwing",
         "count": 1
       },
       {
         "prefix": "/Lotus/Upgrades/Mods/Hoverboard",
-        "count": 1
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Mods/Immortal",
         "count": 1
       },
       {
@@ -6880,15 +6582,11 @@
         "count": 1
       },
       {
+        "prefix": "/Lotus/Upgrades/Skins/CaliberChicks",
+        "count": 1
+      },
+      {
         "prefix": "/Lotus/Upgrades/Skins/CrpArSniper",
-        "count": 1
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/DualAxe",
-        "count": 1
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Duviri",
         "count": 1
       },
       {
@@ -6900,23 +6598,7 @@
         "count": 1
       },
       {
-        "prefix": "/Lotus/Upgrades/Skins/HeavyAxe",
-        "count": 1
-      },
-      {
         "prefix": "/Lotus/Upgrades/Skins/IAHGames",
-        "count": 1
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Leverian",
-        "count": 1
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Lunaro",
-        "count": 1
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/Miscellaneous",
         "count": 1
       },
       {
@@ -6928,15 +6610,11 @@
         "count": 1
       },
       {
+        "prefix": "/Lotus/Upgrades/Skins/SummerSolstice",
+        "count": 1
+      },
+      {
         "prefix": "/Lotus/Upgrades/Skins/TnHeavyShotgun",
-        "count": 1
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Skins/ValentinesDay",
-        "count": 1
-      },
-      {
-        "prefix": "/Lotus/Upgrades/Tau/HealthPickupGivesArmourMax",
         "count": 1
       },
       {
@@ -6953,6 +6631,10 @@
       },
       {
         "prefix": "/Lotus/Weapons/Corpus/Melee",
+        "count": 1
+      },
+      {
+        "prefix": "/Lotus/Weapons/Corpus/Pistols",
         "count": 1
       },
       {
@@ -6989,14 +6671,6 @@
       },
       {
         "prefix": "/Lotus/Weapons/Sentients/SentEntTonfa",
-        "count": 1
-      },
-      {
-        "prefix": "/Lotus/Weapons/Sentients/SentRifleNewWar",
-        "count": 1
-      },
-      {
-        "prefix": "/Lotus/Weapons/Sentients/Shedu",
         "count": 1
       },
       {
@@ -8320,11 +7994,6 @@
         "path": "/Lotus/Upgrades/Skins/Clan/CY17173MediaBadge"
       },
       {
-        "catalogId": "items:/Lotus/Types/StoreItems/AvatarImages/AvatarImageDrippy",
-        "displayName": "1999 Drippy Glyph",
-        "path": "/Lotus/Types/StoreItems/AvatarImages/AvatarImageDrippy"
-      },
-      {
         "catalogId": "items:/Lotus/Types/StoreItems/AvatarImages/FanChannel/AvatarImage2020ZerO",
         "displayName": "2020zero Glyph",
         "path": "/Lotus/Types/StoreItems/AvatarImages/FanChannel/AvatarImage2020ZerO"
@@ -8385,39 +8054,14 @@
         "path": "/Lotus/Types/Items/ShipDecos/CorpusGreedReliefJ"
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/ShipDecos/Venus/SolarisPosterA",
-        "displayName": "A New Future Poster",
-        "path": "/Lotus/Types/Items/ShipDecos/Venus/SolarisPosterA"
-      },
-      {
         "catalogId": "items:/Lotus/Types/Keys/EntratiLab/EntratiQuestStage9FindVoice",
         "displayName": "A New Voice",
         "path": "/Lotus/Types/Keys/EntratiLab/EntratiQuestStage9FindVoice"
       },
       {
-        "catalogId": "items:/Lotus/Types/Items/ShipDecos/Venus/SolarisPosterD",
-        "displayName": "A New World Poster",
-        "path": "/Lotus/Types/Items/ShipDecos/Venus/SolarisPosterD"
-      },
-      {
         "catalogId": "items:SolNode203",
         "displayName": "Abaddon",
         "path": "SolNode203"
-      },
-      {
-        "catalogId": "items:/Lotus/Types/StoreItems/AvatarImages/AvatarImageAbsoluteCinemaGlyph",
-        "displayName": "Absolute Cinema Glyph",
-        "path": "/Lotus/Types/StoreItems/AvatarImages/AvatarImageAbsoluteCinemaGlyph"
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/Titles/RoatheTitles/TitleDagath",
-        "displayName": "Abyssal Thorn Honoria",
-        "path": "/Lotus/Types/Items/Titles/RoatheTitles/TitleDagath"
-      },
-      {
-        "catalogId": "items:/Lotus/Upgrades/Skins/Operator/Tattoos/TattooDuviriC",
-        "displayName": "Academe Ink",
-        "path": "/Lotus/Upgrades/Skins/Operator/Tattoos/TattooDuviriC"
       },
       {
         "catalogId": "items:/Lotus/Upgrades/Skins/Armor/PrimeSetThree/PrimeSetThreeC",
@@ -8445,29 +8089,14 @@
         "path": "/Lotus/Upgrades/Skins/Runner/DeluxeAcceltraSkin"
       },
       {
-        "catalogId": "items:/Lotus/Upgrades/Skins/Promo/Seasonal/Halloween2023DOTDAcceltraSkin",
-        "displayName": "Acceltra Day Of The Dead Skin",
-        "path": "/Lotus/Upgrades/Skins/Promo/Seasonal/Halloween2023DOTDAcceltraSkin"
-      },
-      {
         "catalogId": "items:/Lotus/Upgrades/Skins/LunarNewYear/Lunar2020AcceltraSkin",
         "displayName": "Acceltra Lunaeus Skin",
         "path": "/Lotus/Upgrades/Skins/LunarNewYear/Lunar2020AcceltraSkin"
       },
       {
-        "catalogId": "items:/Lotus/Upgrades/Skins/Runner/AcceltraDeluxe2Skin",
-        "displayName": "Acceltra Nitros Skin",
-        "path": "/Lotus/Upgrades/Skins/Runner/AcceltraDeluxe2Skin"
-      },
-      {
         "catalogId": "items:/Lotus/Weapons/Tenno/LongGuns/PrimeAcceltra/PrimeAcceltraWeapon",
         "displayName": "Acceltra Prime",
         "path": "/Lotus/Weapons/Tenno/LongGuns/PrimeAcceltra/PrimeAcceltraWeapon"
-      },
-      {
-        "catalogId": "items:/Lotus/Upgrades/Skins/WinterSolstice/SolsticeAcceltraSkin",
-        "displayName": "Acceltra Solstice Skin",
-        "path": "/Lotus/Upgrades/Skins/WinterSolstice/SolsticeAcceltraSkin"
       },
       {
         "catalogId": "items:/Lotus/Types/StoreItems/SuitCustomizations/ColourPickerAccessibilityItemA",
@@ -8485,11 +8114,6 @@
         "path": "SolNode4"
       },
       {
-        "catalogId": "items:/Lotus/Upgrades/Skins/Crowns/SWachetaSignaCrown",
-        "displayName": "Acheta Signa",
-        "path": "/Lotus/Upgrades/Skins/Crowns/SWachetaSignaCrown"
-      },
-      {
         "catalogId": "items:/Lotus/Types/Friendly/Pets/CreaturePets/CreaturePrecepts/InfestedPredatorSpitAcidPrecept",
         "displayName": "Acidic Spittle",
         "path": "/Lotus/Types/Friendly/Pets/CreaturePets/CreaturePrecepts/InfestedPredatorSpitAcidPrecept"
@@ -8498,11 +8122,6 @@
         "catalogId": "items:/Lotus/Upgrades/Skins/Halloween/HalloweenRegorAxeShield",
         "displayName": "Ack & Brunt Day Of The Dead Skin",
         "path": "/Lotus/Upgrades/Skins/Halloween/HalloweenRegorAxeShield"
-      },
-      {
-        "catalogId": "items:/Lotus/Upgrades/Skins/GrineerUrban/AckBruntGrineerUrbanCamo",
-        "displayName": "Ack & Brunt Nightwatch Skin",
-        "path": "/Lotus/Upgrades/Skins/GrineerUrban/AckBruntGrineerUrbanCamo"
       },
       {
         "catalogId": "items:/Lotus/Upgrades/Skins/Clan/ProjectSinisterBadgeItem",
@@ -8558,16 +8177,6 @@
         "catalogId": "items:/Lotus/Types/Game/NotePacks/BardTennoPackA",
         "displayName": "Adau Instruments",
         "path": "/Lotus/Types/Game/NotePacks/BardTennoPackA"
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/CustomizationSlotUnlocker",
-        "displayName": "Additional Appearance Config Slot For This Item",
-        "path": "/Lotus/Types/Items/MiscItems/CustomizationSlotUnlocker"
-      },
-      {
-        "catalogId": "items:/Lotus/Types/Items/MiscItems/ModSlotUnlocker",
-        "displayName": "Additional Mod Config Slot For This Item",
-        "path": "/Lotus/Types/Items/MiscItems/ModSlotUnlocker"
       },
       {
         "catalogId": "items:/Lotus/Types/StoreItems/AvatarImages/FanChannel/AvatarImageAdelfosSelene",
@@ -8750,16 +8359,6 @@
         "path": "/Lotus/Types/Items/ShipDecos/NokkoMushroomScrawlPosterG"
       },
       {
-        "catalogId": "items:/Lotus/Types/Recipes/SolarisRecipes/Nokko/NokkoMushroomScrawlGBlueprint",
-        "displayName": "Adventure Walk Cave Art Blueprint",
-        "path": "/Lotus/Types/Recipes/SolarisRecipes/Nokko/NokkoMushroomScrawlGBlueprint"
-      },
-      {
-        "catalogId": "items:/Lotus/Upgrades/Skins/Horse/ErsatzHorseTailD",
-        "displayName": "Aebolg Tail",
-        "path": "/Lotus/Upgrades/Skins/Horse/ErsatzHorseTailD"
-      },
-      {
         "catalogId": "items:/Lotus/Upgrades/Skins/Kahl/KahlEyepatchA",
         "displayName": "Aegrae Eye-Guard",
         "path": "/Lotus/Upgrades/Skins/Kahl/KahlEyepatchA"
@@ -8798,6 +8397,81 @@
         "catalogId": "items:/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetPrecepts/ZanukaPetPhotonStrikePrecept",
         "displayName": "Aerial Prospectus",
         "path": "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetPrecepts/ZanukaPetPhotonStrikePrecept"
+      },
+      {
+        "catalogId": "items:/Lotus/Upgrades/Skins/Fairy/TitaniaDeluxeIIArchwingPistolsSkin",
+        "displayName": "Aerospri Dex Pixia Skin",
+        "path": "/Lotus/Upgrades/Skins/Fairy/TitaniaDeluxeIIArchwingPistolsSkin"
+      },
+      {
+        "catalogId": "items:/Lotus/Types/StoreItems/AvatarImages/FanChannel/AvatarImageAesopYOLIAN",
+        "displayName": "Aesopyolian Glyph",
+        "path": "/Lotus/Types/StoreItems/AvatarImages/FanChannel/AvatarImageAesopYOLIAN"
+      },
+      {
+        "catalogId": "items:/Lotus/Upgrades/Skins/Horse/ErsatzHorseTailDefaultA",
+        "displayName": "Aetigo Tail",
+        "path": "/Lotus/Upgrades/Skins/Horse/ErsatzHorseTailDefaultA"
+      },
+      {
+        "catalogId": "items:/Lotus/Weapons/Tenno/LongGuns/PrimeAfentis/PrimeAfentisWeapon",
+        "displayName": "Afentis Prime",
+        "path": "/Lotus/Weapons/Tenno/LongGuns/PrimeAfentis/PrimeAfentisWeapon"
+      },
+      {
+        "catalogId": "items:/Lotus/Upgrades/Focus/Tactic/Residual/MeleeXpFocusUpgrade",
+        "displayName": "Affinity Spike",
+        "path": "/Lotus/Upgrades/Focus/Tactic/Residual/MeleeXpFocusUpgrade"
+      },
+      {
+        "catalogId": "items:/Lotus/Types/StoreItems/Boosters/AffinityBoosterStoreItem",
+        "displayName": "Affinityboosterstoreitem",
+        "path": "/Lotus/Types/StoreItems/Boosters/AffinityBoosterStoreItem"
+      },
+      {
+        "catalogId": "items:/Lotus/Powersuits/Archwing/DemolitionJetPack/ExhaustTrailAugmentCard",
+        "displayName": "Afterburner",
+        "path": "/Lotus/Powersuits/Archwing/DemolitionJetPack/ExhaustTrailAugmentCard"
+      },
+      {
+        "catalogId": "items:/Lotus/Weapons/Tenno/Pistols/PrimeAfuris/PrimeAFurisWeapon",
+        "displayName": "Afuris Prime",
+        "path": "/Lotus/Weapons/Tenno/Pistols/PrimeAfuris/PrimeAFurisWeapon"
+      },
+      {
+        "catalogId": "items:/Lotus/Upgrades/Skins/Promo/Twitch/Twitch2021AfurisSkin",
+        "displayName": "Afuris Verv Skin",
+        "path": "/Lotus/Upgrades/Skins/Promo/Twitch/Twitch2021AfurisSkin"
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Challenges/Seasons/Daily/SeasonDailyCompleteMission",
+        "displayName": "Agent",
+        "path": "/Lotus/Types/Challenges/Seasons/Daily/SeasonDailyCompleteMission"
+      },
+      {
+        "catalogId": "items:/Lotus/Types/StoreItems/AvatarImages/AvatarImageCreatorAGGP",
+        "displayName": "Aggp Glyph",
+        "path": "/Lotus/Types/StoreItems/AvatarImages/AvatarImageCreatorAGGP"
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/ShipDecos/Props/LisetPropDUVxRockContainerItem",
+        "displayName": "Aggri Formation Decoration",
+        "path": "/Lotus/Types/Items/ShipDecos/Props/LisetPropDUVxRockContainerItem"
+      },
+      {
+        "catalogId": "items:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModAgility",
+        "displayName": "Agility Drift",
+        "path": "/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModAgility"
+      },
+      {
+        "catalogId": "items:/Lotus/Types/StoreItems/SuitCustomizations/Nemesis/ColourPickerKuvaLichElectric",
+        "displayName": "Agony",
+        "path": "/Lotus/Types/StoreItems/SuitCustomizations/Nemesis/ColourPickerKuvaLichElectric"
+      },
+      {
+        "catalogId": "items:/Lotus/Types/Items/Emotes/AgreeEmote",
+        "displayName": "Agree",
+        "path": "/Lotus/Types/Items/Emotes/AgreeEmote"
       }
     ]
   },

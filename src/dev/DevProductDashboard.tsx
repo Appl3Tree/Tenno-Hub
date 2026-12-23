@@ -12,6 +12,8 @@ import codexIndexMeta from "../data/_generated/codex-index.v1.meta.json";
 import catalogMediaMeta from "../data/_generated/catalog-media.v1.meta.json";
 import { CatalogHeroArt, CatalogThumb } from "../components/media/CatalogThumb";
 import { CODEX_CATEGORIES } from "../domain/codex/codexTypes";
+import { AcquisitionVerificationPanel } from "./AcquisitionVerificationPanel";
+import { getAcquisitionDashboardBadgeCount } from "./acquisitionVerificationModel";
 import { loadProductTracker } from "./tracker/loadProductTracker";
 import type {
     ApiSourceFieldSummary,
@@ -31,6 +33,7 @@ export type DevDashboardTabId =
     | "overview"
     | "features"
     | "defects"
+    | "acquisitions"
     | "images"
     | "qa"
     | "api"
@@ -71,6 +74,7 @@ const TABS: ReadonlyArray<{ id: DevDashboardTabId; label: string; shortLabel: st
     { id: "overview", label: "Overview & Priorities", shortLabel: "Overview" },
     { id: "features", label: "Features & Capabilities", shortLabel: "Features" },
     { id: "defects", label: "Defects & Regressions", shortLabel: "Defects" },
+    { id: "acquisitions", label: "Acquisitions", shortLabel: "Acquisitions" },
     { id: "images", label: "Catalog Image Review", shortLabel: "Image Review" },
     { id: "qa", label: "QA & Control Coverage", shortLabel: "QA Coverage" },
     { id: "api", label: "API Fields & Data", shortLabel: "API Fields" },
@@ -1207,6 +1211,7 @@ export function DevProductDashboard(props: DevProductDashboardProps) {
         overview: kpiMetrics.releaseBlockers,
         features: filteredFeatures.length,
         defects: filteredDefects.length,
+        acquisitions: getAcquisitionDashboardBadgeCount(),
         images: catalogMediaMeta.totalResolvedPlayerEntries,
         qa: filteredQaCases.length,
         api: filteredApiFields.length,
@@ -1582,6 +1587,13 @@ export function DevProductDashboard(props: DevProductDashboardProps) {
                                 onToggleExpand={toggleDefectExpanded}
                                 onJumpToRecord={jumpToRecord}
                                 onResetFilters={hasActiveFilters ? resetFilters : undefined}
+                            />
+                        ) : null}
+
+                        {activeTab === "acquisitions" ? (
+                            <AcquisitionVerificationPanel
+                                parentSearchTokens={queryTokens}
+                                onCloseDashboard={onClose}
                             />
                         ) : null}
 

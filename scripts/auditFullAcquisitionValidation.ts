@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { gunzipSync } from "node:zlib";
 import type { NormalizedAcquisitionRouteDataset } from "../src/domain/items/normalizedFarmingData";
@@ -11,6 +12,7 @@ import inventoryMetaJson from "../src/data/_generated/inventory-item-meta.auto.j
 import { getAcquisitionByCatalogId } from "../src/catalog/items/itemAcquisition";
 import { createCatalogSourceAccessEvaluator } from "../src/domain/logic/sharedRequirementCatalog";
 import { isInternalFarmingRecord, isMissionLaunchDescriptor } from "../src/domain/items/internalFarmingRecord";
+import { seedLoadedItemAcquisitionDispositions, type ItemAcquisitionDisposition } from "../src/domain/items/itemAcquisitionDispositions";
 
 type CandidateSummary = {
     totalRoutes?: number;
@@ -39,23 +41,46 @@ type RemainingDispositionsLedger = {
     entries?: RemainingDispositionEntry[];
 };
 
-const VALID_DISPOSITIONS: Record<string, true> = {
-    "verified-unproven-cosmetic": true,
-    "verified-unproven-recent-update": true,
-    "verified-unproven-event-or-promo": true,
-    "verified-unproven-gameplay": true,
+const RESOLVED_DISPOSITIONS: Readonly<Record<string, true>> = {
+    "vaulted": true,
+    "retired": true,
+    "event-or-promo": true,
+    "market-cosmetic": true,
+    "achievement-title": true,
+    "recent-update": true,
+    "inherent": true,
+    "auto-granted": true,
+    "quest-one-time": true,
+    "trade-only": true,
+    "entitlement": true,
+    "wrapper-redirect": true,
 };
-const VALID_EVIDENCE_URL_RE = /^https:\/\/(?:wiki\.warframe\.com\/w\/.+|www\.warframe\.com\/.+)/;
+const VALID_EVIDENCE_URL_RE = /^https:\/\/(?:wiki\.warframe\.com\/w\/.+|warframe\.fandom\.com\/wiki\/.+|www\.warframe\.com\/.+)/;
 const VALID_REVIEW_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const FORBIDDEN_EVIDENCE_URL_RE =
+    /(?:github\.com\/Appl3Tree\/Tenno-Hub|warplantool\.com|destructoid\.com|primagames\.com|shacknews\.com|gamesfuze\.com|gosunoob\.com|warframe\.today|orokinarchives\.com)/i;
+const FORBIDDEN_PLACEHOLDER_TEXT_RE = /\b(?:Special Gameplay|Special Acquisition)\b/i;
 
-const PRIMARY_SOURCES = new Set(["official", "public-export", "warframe-wiki"]);
+const PRIMARY_SOURCES: Readonly<Record<string, true>> = {
+    "official": true,
+    "public-export": true,
+    "warframe-wiki": true,
+    "fandom-wiki": true,
+};
+
+const JUDGEMENT_POINTS_ITEM_ID = "items:/Lotus/Types/Items/MiscItems/KelaArenaToken";
+const CITRINE_BP_ITEM_ID = "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeBlueprint";
+const BELRIC_CRYSTAL_ITEM_ID = "items:/Lotus/Types/Items/MiscItems/LastWishItems/BlueCrystal";
+const RANIA_CRYSTAL_ITEM_ID = "items:/Lotus/Types/Items/MiscItems/LastWishItems/RedCrystal";
 const ROUTES_PATH = "public/data/acquisition-routes.v2.auto.json.gz";
 const QUARANTINE_PATH = "scripts/data/acquisition-overhaul/quarantined-routes.v1.auto.json";
 const CANDIDATE_PATH = "scripts/data/acquisition-overhaul/candidate-summary.v1.json";
 const OBTAINABILITY_AUDIT_PATH = "src/data/_generated/farming-obtainability-audit.v1.auto.json";
 const REMAINING_DISPOSITIONS_PATH = "scripts/data/acquisition-overhaul/remaining-item-dispositions.v1.json";
 
-const routesData = JSON.parse(gunzipSync(await readFile(ROUTES_PATH)).toString("utf8")) as NormalizedAcquisitionRouteDataset;
+const routesGunzipped = gunzipSync(await readFile(ROUTES_PATH));
+const actualRouteSnapshotSha256 = createHash("sha256").update(routesGunzipped).digest("hex");
+const routesData = JSON.parse(routesGunzipped.toString("utf8")) as NormalizedAcquisitionRouteDataset;
 const quarantine = parseAcquisitionQuarantineLedger(JSON.parse(await readFile(QUARANTINE_PATH, "utf8"))) as AcquisitionQuarantineLedger;
 const candidate = JSON.parse(await readFile(CANDIDATE_PATH, "utf8")) as CandidateSummary;
 const officialSnapshot = JSON.parse(gunzipSync(await readFile("scripts/data/official-drop-rows.v1.json.gz")).toString("utf8")) as {
@@ -76,11 +101,34 @@ const syndicateFavoursSet = new Set(Object.values(exportSyndicates).flatMap((syn
     .filter((item): item is string => typeof item === "string")));
 const officialRowBySourceAndLabel = new Set(officialSnapshot.rows.map((row) => `${row.sourceId}|${row.label}`));
 
-const secondaryOnly = routesData.acquisitionRoutes.filter((route) => !route.evidence.some((evidence) => PRIMARY_SOURCES.has(evidence.source)));
+const secondaryOnly = routesData.acquisitionRoutes.filter((route) => !route.evidence.some((evidence) => PRIMARY_SOURCES[evidence.source] === true));
 const bareWikiUrls = routesData.acquisitionRoutes.filter((route) => route.evidence.some((evidence) =>
     evidence.sourceUrl === "https://wiki.warframe.com/" || evidence.sourceUrl === "https://wiki.warframe.com"));
+const forbiddenEvidenceUrlRoutes: string[] = [];
+const placeholderTextRoutes: string[] = [];
+for (const route of routesData.acquisitionRoutes) {
+    const allEvidence = [route.rewardAlias.evidence, ...route.evidence];
+    for (const ev of allEvidence) {
+        if (ev.sourceUrl && FORBIDDEN_EVIDENCE_URL_RE.test(ev.sourceUrl)) {
+            forbiddenEvidenceUrlRoutes.push(`${route.id} (${route.rewardItemId}: ${ev.sourceUrl})`);
+            break;
+        }
+    }
+    const candidateTexts = [
+        route.rewardAlias.value,
+        route.rewardAlias.rationale,
+        route.context.locationLabel,
+        route.context.stageLabel,
+        route.context.variant,
+        route.context.availabilityWindow,
+        ...allEvidence.flatMap((ev) => [ev.dataset, ev.field, ev.locator, ev.authorityLabel]),
+    ];
+    if (candidateTexts.some((text) => typeof text === "string" && FORBIDDEN_PLACEHOLDER_TEXT_RE.test(text))) {
+        placeholderTextRoutes.push(`${route.id} (${route.rewardItemId})`);
+    }
+}
 const genericExportOnlyRoutes = routesData.acquisitionRoutes.filter((route) => {
-    const primary = route.evidence.filter((evidence) => PRIMARY_SOURCES.has(evidence.source));
+    const primary = route.evidence.filter((evidence) => PRIMARY_SOURCES[evidence.source] === true);
     return primary.length > 0 && primary.every((evidence) =>
         evidence.source === "public-export" && (evidence.field === "name" || evidence.field === "displayName" || evidence.confidence === "inferred"));
 });
@@ -109,6 +157,57 @@ if (secondaryOnly.length > 0) {
 }
 if (bareWikiUrls.length > 0) {
     throw new Error(`Bare Warframe Wiki URLs remain on ${bareWikiUrls.length} routes.`);
+}
+if (forbiddenEvidenceUrlRoutes.length > 0) {
+    throw new Error(`Forbidden mirror/blog/repository evidence URLs remain on ${forbiddenEvidenceUrlRoutes.length} routes: ${forbiddenEvidenceUrlRoutes.slice(0, 10).join(", ")}`);
+}
+if (placeholderTextRoutes.length > 0) {
+    throw new Error(`Forbidden placeholder text ("Special Gameplay" / "Special Acquisition") remains on ${placeholderTextRoutes.length} routes: ${placeholderTextRoutes.slice(0, 10).join(", ")}`);
+}
+
+// Regression gate: Judgement Points (3 Sedna Rathuum arenas with non-consumed item-balance gates)
+const jpRoutes = routesData.acquisitionRoutes.filter((route) => route.rewardItemId === JUDGEMENT_POINTS_ITEM_ID);
+const expectedArenaGates: ReadonlyArray<{ sourceId: string; minBalance: number; earned: number }> = [
+    { sourceId: "data:node/sedna/nakki", minBalance: 0, earned: 10 },
+    { sourceId: "data:node/sedna/yam", minBalance: 10, earned: 15 },
+    { sourceId: "data:node/sedna/vodyanoi", minBalance: 15, earned: 25 },
+];
+if (jpRoutes.length < 3) {
+    throw new Error(`Judgement Points (${JUDGEMENT_POINTS_ITEM_ID}) expected >= 3 Sedna arena routes, found ${jpRoutes.length}.`);
+}
+for (const spec of expectedArenaGates) {
+    const arenaRoute = jpRoutes.find((route) => route.sourceId === spec.sourceId);
+    if (!arenaRoute) {
+        throw new Error(`Judgement Points (${JUDGEMENT_POINTS_ITEM_ID}) missing Sedna arena route ${spec.sourceId}.`);
+    }
+    if (arenaRoute.inputs.length > 0 || arenaRoute.costs.length > 0
+        || arenaRoute.inputDisposition !== "none" || arenaRoute.costsDisposition !== "none"
+        || arenaRoute.quantityMin !== spec.earned || arenaRoute.quantityMax !== spec.earned) {
+        throw new Error(`Judgement Points (${JUDGEMENT_POINTS_ITEM_ID}) invalid payout or charge semantics on ${spec.sourceId}.`);
+    }
+    const balanceGates = arenaRoute.prerequisites.filter((prereq) => prereq.kind === "item-balance");
+    if (spec.minBalance === 0) {
+        if (balanceGates.some((gate) => (gate.minimum ?? 0) > 0)) {
+            throw new Error(`Judgement Points (${JUDGEMENT_POINTS_ITEM_ID}) starting arena ${spec.sourceId} must allow 0-balance entry.`);
+        }
+    } else if (balanceGates.length !== 1 || balanceGates[0]?.id !== JUDGEMENT_POINTS_ITEM_ID || balanceGates[0]?.minimum !== spec.minBalance) {
+        throw new Error(`Judgement Points (${JUDGEMENT_POINTS_ITEM_ID}) arena ${spec.sourceId} missing non-consumed item-balance=${spec.minBalance} prerequisite.`);
+    }
+}
+
+// Regression gate: Citrine Blueprint (Tyana Pass 0.0862 + disagreements AND Otak 500/500)
+const citrineBpRoutes = routesData.acquisitionRoutes.filter((route) => route.rewardItemId === CITRINE_BP_ITEM_ID);
+const citrineTyanaRoute = citrineBpRoutes.find((route) => route.sourceId === "data:node/mars/tyana-pass");
+if (!citrineTyanaRoute || citrineTyanaRoute.chance.kind !== "known"
+    || Math.abs(citrineTyanaRoute.chance.value - 0.0862) > 1e-6
+    || !Array.isArray(citrineTyanaRoute.disagreements) || citrineTyanaRoute.disagreements.length === 0) {
+    throw new Error(`Citrine Blueprint (${CITRINE_BP_ITEM_ID}) missing verified Tyana Pass Rotation C 0.0862 route with recorded source disagreements.`);
+}
+const citrineOtakRoute = citrineBpRoutes.find((route) => route.sourceId === "data:vendor/deimos/otak");
+const citrineBelricCost = citrineOtakRoute?.costs.find((cost) => cost.currencyId === BELRIC_CRYSTAL_ITEM_ID)?.amount;
+const citrineRaniaCost = citrineOtakRoute?.costs.find((cost) => cost.currencyId === RANIA_CRYSTAL_ITEM_ID)?.amount;
+if (!citrineOtakRoute || citrineOtakRoute.costsDisposition !== "known" || citrineBelricCost !== 500 || citrineRaniaCost !== 500) {
+    throw new Error(`Citrine Blueprint (${CITRINE_BP_ITEM_ID}) missing verified Otak exchange route with 500 Belric and 500 Rania Crystal Fragments.`);
 }
 if (invalidOfficialLineage.length > 0) {
     throw new Error(`Official evidence does not match the checked-in DE snapshot on ${invalidOfficialLineage.length} routes.`);
@@ -146,14 +245,24 @@ const seenDispositionIds = new Set<string>();
 const duplicateDispositionIds: string[] = [];
 const staleDispositionIds: string[] = [];
 const invalidDispositionIds: string[] = [];
+const verifiedUnprovenDispositionIds: string[] = [];
 const validDispositionById = new Map<string, RemainingDispositionEntry>();
 for (const entry of ledgerEntries) {
     const itemId = typeof entry.itemId === "string" ? entry.itemId : "";
+    const disposition = typeof entry.disposition === "string" ? entry.disposition : "";
+    const reason = typeof entry.reason === "string" ? entry.reason : "";
+    const evidenceUrl = typeof entry.evidenceUrl === "string" ? entry.evidenceUrl : "";
+    if (/^verified-unproven/i.test(disposition) || /verified-unproven/i.test(reason)) {
+        verifiedUnprovenDispositionIds.push(itemId || "<missing-itemId>");
+        continue;
+    }
     const isValid = itemId.length > 0
         && typeof entry.name === "string" && entry.name.trim().length > 0
-        && typeof entry.disposition === "string" && VALID_DISPOSITIONS[entry.disposition] === true
-        && typeof entry.reason === "string" && entry.reason.trim().length > 0
-        && typeof entry.evidenceUrl === "string" && VALID_EVIDENCE_URL_RE.test(entry.evidenceUrl)
+        && RESOLVED_DISPOSITIONS[disposition] === true
+        && reason.trim().length > 0
+        && !FORBIDDEN_PLACEHOLDER_TEXT_RE.test(reason)
+        && VALID_EVIDENCE_URL_RE.test(evidenceUrl)
+        && !FORBIDDEN_EVIDENCE_URL_RE.test(evidenceUrl)
         && typeof entry.reviewedDate === "string" && VALID_REVIEW_DATE_RE.test(entry.reviewedDate);
     if (!isValid) {
         invalidDispositionIds.push(itemId || "<missing-itemId>");
@@ -191,6 +300,9 @@ const summary = {
     primaryVerifiedPercent: Number(primaryVerifiedPercent.toFixed(1)),
     secondaryOnlyRoutes: secondaryOnly.length,
     bareWikiUrls: bareWikiUrls.length,
+    forbiddenEvidenceUrlRoutes: forbiddenEvidenceUrlRoutes.length,
+    placeholderTextRoutes: placeholderTextRoutes.length,
+    verifiedUnprovenDispositions: verifiedUnprovenDispositionIds.length,
     invalidOfficialLineage: invalidOfficialLineage.length,
     genericExportOnlyRoutes: genericExportOnlyRoutes.length,
     invalidExportLineage: invalidExportLineage.length,
@@ -203,6 +315,7 @@ const summary = {
     cosmeticsByAvailability,
     candidateSummaryRoutes: candidate.totalRoutes ?? null,
     candidateRouteSnapshotSha256: candidate.routeSnapshotSha256 ?? null,
+    actualRouteSnapshotSha256,
     totalDisplayableItems,
     supportedOrAccountedItems,
     remainingUnknownWithExplicitDisposition,
@@ -215,6 +328,22 @@ const summary = {
 
 console.log(JSON.stringify(summary, null, 2));
 
+const candidateObt = (candidate as { plannerObtainability?: { byStatus?: Record<string, number> } }).plannerObtainability;
+if (
+    candidate.totalRoutes !== routesData.acquisitionRoutes.length
+    || candidate.routeSnapshotSha256 !== actualRouteSnapshotSha256
+    || JSON.stringify(candidateObt?.byStatus ?? null) !== JSON.stringify(obtainabilityAudit.byStatus)
+) {
+    throw new Error(
+        `Stale candidate-summary.v1.json: summary has totalRoutes=${candidate.totalRoutes}, sha256=${candidate.routeSnapshotSha256}, `
+        + `obtainability=${JSON.stringify(candidateObt?.byStatus)}; shipped has totalRoutes=${routesData.acquisitionRoutes.length}, `
+        + `sha256=${actualRouteSnapshotSha256}, obtainability=${JSON.stringify(obtainabilityAudit.byStatus)}. `
+        + `Run 'npm run audit:farming-obtainability && npx tsx scripts/auditAcquisitionOverhaul.ts --candidate' to synchronize.`,
+    );
+}
+if (verifiedUnprovenDispositionIds.length > 0) {
+    throw new Error(`Forbidden verified-unproven-* disposition entries remain (${verifiedUnprovenDispositionIds.length}): ${verifiedUnprovenDispositionIds.slice(0, 10).join(", ")}`);
+}
 if (unreviewedUnknownIds.length > 0) {
     throw new Error(`Unreviewed unknown obtainability items remain (${unreviewedUnknownIds.length}): ${unreviewedUnknownIds.slice(0, 10).join(", ")}`);
 }
@@ -232,9 +361,26 @@ if (missingIngredientCount > 0 || missingBlueprintCount > 0) {
 const DISPOSITIONS_PATH = "public/data/acquisition-dispositions.v1.auto.json.gz";
 const dispositionsData = JSON.parse(gunzipSync(await readFile(DISPOSITIONS_PATH)).toString("utf8")) as {
     schemaVersion: number;
-    byCatalogId: Record<string, { status: string; label: string; reason: string; wikiUrl: string }>;
+    byCatalogId: Record<string, ItemAcquisitionDisposition>;
 };
+const invalidRuntimeDispositions: string[] = [];
+for (const [catalogId, disp] of Object.entries(dispositionsData.byCatalogId)) {
+    if (
+        disp.status === "gameplay-unverified"
+        || /^verified-unproven/i.test(disp.status)
+        || FORBIDDEN_PLACEHOLDER_TEXT_RE.test(disp.label)
+        || FORBIDDEN_PLACEHOLDER_TEXT_RE.test(disp.reason)
+        || /verified-unproven/i.test(disp.reason)
+        || FORBIDDEN_EVIDENCE_URL_RE.test(disp.wikiUrl)
+    ) {
+        invalidRuntimeDispositions.push(`${catalogId} (${disp.status}: ${disp.label})`);
+    }
+}
+if (invalidRuntimeDispositions.length > 0) {
+    throw new Error(`Unresolved or placeholder runtime dispositions remain (${invalidRuntimeDispositions.length}): ${invalidRuntimeDispositions.slice(0, 10).join(", ")}`);
+}
 seedInventoryMeta(inventoryMetaJson as InventoryMetaRecord[]);
+seedLoadedItemAcquisitionDispositions(dispositionsData.byCatalogId);
 const routedRewardIds = new Set(routesData.acquisitionRoutes.map((route) => route.rewardItemId));
 const searchableEntries = getCatalogSearchEntries();
 const uncoveredSearchable: string[] = [];
@@ -255,17 +401,36 @@ if (uncoveredSearchable.length > 0) {
     throw new Error(`Uncovered searchable Codex entries remain (${uncoveredSearchable.length}): ${uncoveredSearchable.slice(0, 10).join(", ")}`);
 }
 
-// Hard gate: < 2% of core gameplay Warframes/Weapons/Companions/Arcanes/Mods evaluate to "unknown" in createCatalogSourceAccessEvaluator.
+// Hard gate: exact 0 core gameplay Warframes/Weapons/Companions/Arcanes/Mods may evaluate to unresolved "unknown"
+// in createCatalogSourceAccessEvaluator (while player progression "blocked" / locked states remain distinct).
 const evaluateAccess = createCatalogSourceAccessEvaluator({ completedPrereqs: {}, counts: {} });
-const coreGameplayCategories = new Set(["Warframes", "Primary", "Secondary", "Melee", "Arch-Gun", "Arch-Melee", "Archwing", "Sentinels", "Pets", "Arcanes"]);
+const coreGameplayCategories: Readonly<Record<string, true>> = {
+    "Warframes": true,
+    "Primary": true,
+    "Secondary": true,
+    "Melee": true,
+    "Arch-Gun": true,
+    "Arch-Melee": true,
+    "Archwing": true,
+    "Sentinels": true,
+    "Pets": true,
+    "Arcanes": true,
+};
 let coreGameplayTotal = 0;
 let coreGameplayUnknown = 0;
+const coreGameplayByState: Record<string, number> = {};
+const coreGameplayUnknownIds: string[] = [];
 for (const [catalogId, record] of Object.entries(FULL_CATALOG.recordsById)) {
     if (!record.isDisplayable) continue;
     if (isInternalFarmingRecord(catalogId, record.displayName) || isMissionLaunchDescriptor(catalogId, record.categories)) continue;
-    if (!record.categories.some((cat) => coreGameplayCategories.has(cat))) continue;
+    if (!record.categories.some((cat) => coreGameplayCategories[cat] === true)) continue;
     coreGameplayTotal++;
-    if (evaluateAccess(catalogId).state === "unknown") coreGameplayUnknown++;
+    const accessState = evaluateAccess(catalogId).state;
+    coreGameplayByState[accessState] = (coreGameplayByState[accessState] ?? 0) + 1;
+    if (accessState === "unknown") {
+        coreGameplayUnknown++;
+        coreGameplayUnknownIds.push(`${record.displayName} (${catalogId})`);
+    }
 }
 const coreUnknownPct = coreGameplayTotal === 0 ? 0 : (coreGameplayUnknown / coreGameplayTotal) * 100;
 console.log(JSON.stringify({
@@ -273,9 +438,11 @@ console.log(JSON.stringify({
     uncoveredSearchableCodex: uncoveredSearchable.length,
     runtimeDispositionsCount: Object.keys(dispositionsData.byCatalogId).length,
     coreGameplayTotal,
+    coreGameplayByState,
+    coreGameplayProgressionBlocked: coreGameplayByState.blocked ?? 0,
     coreGameplayUnknown,
     coreGameplayUnknownPct: Number(coreUnknownPct.toFixed(2)),
 }, null, 2));
-if (coreUnknownPct >= 2.0) {
-    throw new Error(`Core gameplay Inventory Access unknown rate is ${coreUnknownPct.toFixed(2)}% (${coreGameplayUnknown}/${coreGameplayTotal}), exceeding 2% threshold.`);
+if (coreGameplayUnknown !== 0) {
+    throw new Error(`Core gameplay Inventory Access has ${coreGameplayUnknown}/${coreGameplayTotal} unresolved "unknown" items (expected exact 0): ${coreGameplayUnknownIds.slice(0, 15).join(", ")}`);
 }

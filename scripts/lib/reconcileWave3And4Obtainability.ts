@@ -54,7 +54,7 @@ function makeRoute(
         chance: { kind: "unknown", reason: "The primary source does not publish a single exact probability or quantity." },
         inputDisposition: "none",
         inputs: [],
-        costsDisposition: "none",
+        costsDisposition: sourceKind === "vendor" || sourceKind === "nightwave" || sourceKind === "market" ? "unknown" : "none",
         costs: [],
         prerequisitesDisposition: "partially-known",
         prerequisites: [],
@@ -446,7 +446,7 @@ export function reconcileWave3And4Obtainability(
         ["items:/Lotus/Types/StoreItems/Consumables/Restoratives/ShieldDebuffKeyBlueprint", "Decaying Dragon Key Blueprint"],
         ["items:/Lotus/Types/StoreItems/Consumables/Restoratives/SpeedDebuffKeyBlueprint", "Hobbled Dragon Key Blueprint"],
     ];
-    for (const [id, alias] of dojoBlueprints) addWikiActivity(id, "data:dojo/orokin-lab", "clan", alias, ["Dragon_Key", "Dojo"], [{ kind: "clan-research", id: "clan_room_orokin_lab" }]);
+    for (const [id, alias] of dojoBlueprints) addWikiActivity(id, "data:dojo/orokin-lab", "clan", alias, ["Research", "Clan"], [{ kind: "clan-research", id: "clan_room_orokin_lab" }]);
     for (const [id, alias] of [
         ["items:/Lotus/Types/Recipes/ZanukaPet/ZanukaPetCompleteHeadABlueprint", "Hound Blueprint"],
         ["items:/Lotus/Types/Recipes/ZanukaPet/ZanukaPetCompleteHeadBBlueprint", "Hound Blueprint"],
@@ -466,8 +466,8 @@ export function reconcileWave3And4Obtainability(
     addWikiActivity("items:/Lotus/Types/Ship/VoidTraderResourceDrone", "data:baro/void-trader", "vendor", "Prisma Niroda Extractor", ["Baro_Ki%27Teer", "Extractor"]);
 
     const retired: Array<[string, string, string]> = [
-        ["items:/Lotus/Types/Restoratives/Consumable/AlphaCorruptor", "Alpha Corruptor", "Operation:_Sling-Stone"],
-        ["items:/Lotus/Types/Restoratives/Consumable/BetaCorruptor", "Beta Corruptor", "Operation:_Sling-Stone"],
+        ["items:/Lotus/Types/Restoratives/Consumable/AlphaCorruptor", "Alpha Corruptor", "Operation_Sling-Stone"],
+        ["items:/Lotus/Types/Restoratives/Consumable/BetaCorruptor", "Beta Corruptor", "Operation_Sling-Stone"],
         ["items:/Lotus/Types/Keys/ColonistRescueBonusKey", "THE PACIFISM DEFECT", "Operation:_The_Pacifism_Defect"],
         ["items:/Lotus/Types/Keys/ColonistRescueEasyKey", "THE PACIFISM DEFECT", "Operation:_The_Pacifism_Defect"],
         ["items:/Lotus/Types/Keys/ColonistRescueHardKey", "THE PACIFISM DEFECT", "Operation:_The_Pacifism_Defect"],
@@ -479,7 +479,7 @@ export function reconcileWave3And4Obtainability(
         ["items:/Lotus/Types/Items/RelayRebuild/PhaseOneFireElement", "Pyrus Essence", "The_Pyrus_Project"],
         ["items:/Lotus/Types/Items/RelayRebuild/PhaseOneClanItemBlueprint", "Relay Strut Component Blueprint", "The_Pyrus_Project"],
         ["items:/Lotus/Types/Items/SyndicateDogTags/KelaEventDogTag", "Rathuum Prisoner Coordinates", "Operation:_Rathuum"],
-        ["items:/Lotus/Types/Game/KubrowPet/KubrowPetFood", "DNA Stabilizers", "DNA_Stabilizers"],
+        ["items:/Lotus/Types/Game/KubrowPet/KubrowPetFood", "DNA Stabilizers", "DNA_Stabilizer"],
         ["items:/Lotus/Types/Recipes/OperatorArmour/Hood/OperatorWolfHoodBlueprint", "Arcane Scorpion Helmet Blueprint", "Arcane_Helmet"],
     ];
     for (const [id, alias, page] of retired) add(id, "data:unobtainable/legacy", "other", alias, [wiki(page, "Retired or historical item; no current acquisition")], { availability: "retired", chance: { kind: "unknown", reason: "Retired item; no current acquisition route." } });

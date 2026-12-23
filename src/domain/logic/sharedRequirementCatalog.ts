@@ -8,6 +8,7 @@ import routeAccessJson from "../../data/_generated/farming-route-access.v2.auto.
 import { getRelicInventoryIds } from "../items/relicInventory";
 import acquisitionInputsJson from "../../data/_generated/farming-acquisition-inputs.v1.auto.json";
 import { getCompactFarmingRouteAccess, type CompactFarmingRouteAccess } from "../items/compactFarmingRouteAccess";
+import type { FarmingRouteAccess } from "../items/routeAvailabilityClassification";
 import { PR } from "../ids/prereqIds";
 import { PERITA_GARNET_PRECEDING_NODES } from "../catalog/starChart/peritaAccess";
 import internalFarmingRecords from "../../data/_generated/internal-farming-exceptions.v1.auto.json";
@@ -19,7 +20,12 @@ import { getPrimeAvailabilityStatus } from "../catalog/vaultedItems";
 import { PRODUCTION_CRAFTING_RECIPES } from "../items/productionFarmingRecipes";
 import { isInternalFarmingRecord, isInherentFarmingRecord, isMissionLaunchDescriptor, isRetiredTowerKey } from "../items/internalFarmingRecord";
 import { getLoadedItemAcquisitionDisposition } from "../items/itemAcquisitionDispositions";
-import { evaluateFarmingRouteAccess, isClaimedOneTimeQuestReward } from "./sourcePrerequisiteAccess";
+import {
+    JUDGEMENT_POINTS_ITEM_ID,
+    evaluateFarmingRouteAccess,
+    isClaimedOneTimeQuestReward,
+    resolveItemBalanceGate,
+} from "./sourcePrerequisiteAccess";
 import { canShowFarmingCatalogItem, canShowFarmingSource } from "./farmingPlannerAccess";
 import type { FarmingAccessibilityMode } from "../../lib/farmingPlannerPreferences";
 import type { VaultTrader } from "../../lib/worldStateCache";
@@ -27,6 +33,8 @@ import { getAcquisitionSourceAvailability, getReconciledRelicAvailabilityStatus,
 import {
     buildSharedRequirementPlan,
     isActionableAcquisitionSource,
+    type AcquisitionInputOption,
+    type BalanceRequirement,
     type PendingCraft,
     type RequirementAcquisitionOption,
     type RequirementItemDefinition,
@@ -48,6 +56,7 @@ export type SharedCatalogInventory = {
     counts?: Record<string, number>;
     credits?: number;
     arcaneRanks?: Record<string, Record<string, number>>;
+    hasInventorySnapshot?: boolean;
 };
 
 export type SharedCatalogPlanArgs = {
@@ -94,6 +103,82 @@ function asCatalogId(value: string): CatalogId {
     return value as CatalogId;
 }
 
+type CachedSourceAccess = Pick<
+    RequirementAcquisitionOption,
+    "state" | "availability" | "missingPrereqs" | "unconfirmedPrereqs" | "balanceRequirements"
+>;
+
+function canonicalizePlannerItemId(rawId: string): string {
+    if (rawId === "currency:judgement-points") return JUDGEMENT_POINTS_ITEM_ID;
+    return getCanonicalCatalogId(rawId);
+}
+
+function canonicalizeInventoryCountsWithCurrencies(rawCounts: Record<string, number> | undefined): Record<string, number> {
+    const counts = canonicalizeCatalogCounts(rawCounts);
+    if (rawCounts && Object.prototype.hasOwnProperty.call(rawCounts, "currency:judgement-points")) {
+        const rawJp = rawCounts["currency:judgement-points"];
+        const jpAmount = typeof rawJp === "number" && Number.isFinite(rawJp) ? Math.max(0, Math.floor(rawJp)) : 0;
+        counts[JUDGEMENT_POINTS_ITEM_ID] = (counts[JUDGEMENT_POINTS_ITEM_ID] ?? 0) + jpAmount;
+    }
+    return counts;
+}
+
+function extractScopedBalanceRequirements(
+    scoped: readonly FarmingRouteAccess[],
+): BalanceRequirement[] | undefined {
+    if (!scoped.length) return undefined;
+    const perRow = scoped.map((row) => {
+        const byItem = new Map<string, number>();
+        for (const gate of row.prerequisites) {
+            const resolved = resolveItemBalanceGate(gate);
+            if (resolved && resolved.minimum > 0) {
+                byItem.set(resolved.itemId, Math.max(byItem.get(resolved.itemId) ?? 0, resolved.minimum));
+            }
+        }
+        return byItem;
+    });
+    const firstRow = perRow[0]!;
+    const shared: BalanceRequirement[] = [];
+    for (const [itemId, firstMin] of firstRow.entries()) {
+        let minAcrossRows = firstMin;
+        let requiredInEveryRow = true;
+        for (let i = 1; i < perRow.length; i += 1) {
+            const otherMin = perRow[i]!.get(itemId);
+            if (otherMin === undefined) {
+                requiredInEveryRow = false;
+                break;
+            }
+            if (otherMin < minAcrossRows) minAcrossRows = otherMin;
+        }
+        if (requiredInEveryRow) {
+            shared.push({ itemId, minimum: minAcrossRows });
+        }
+    }
+    if (!shared.length) return undefined;
+    return shared.sort((a, b) => a.itemId.localeCompare(b.itemId));
+}
+
+function normalizeAcquisitionInputOptions(
+    rawOptions: readonly AcquisitionInputOption[] | undefined,
+): AcquisitionInputOption[] | undefined {
+    if (!rawOptions?.length) return undefined;
+    return rawOptions.map((option) => ({
+        ...option,
+        inputs: option.inputs.map((part) => ({
+            itemId: canonicalizePlannerItemId(part.itemId),
+            count: part.count,
+        })),
+        ...(option.balanceRequirements?.length
+            ? {
+                balanceRequirements: option.balanceRequirements.map((req) => ({
+                    itemId: canonicalizePlannerItemId(req.itemId),
+                    minimum: req.minimum,
+                })),
+            }
+            : {}),
+    }));
+}
+
 function sourceOptionsForCatalogId(
     catalogId: string,
     completedPrereqs: Record<string, boolean>,
@@ -101,8 +186,9 @@ function sourceOptionsForCatalogId(
     spoilerProtection: boolean,
     vaultTrader?: VaultTrader | null,
     counts: Record<string, number> = {},
-    accessCache = new Map<string, Pick<RequirementAcquisitionOption, "state" | "availability" | "missingPrereqs" | "unconfirmedPrereqs">>(),
+    accessCache = new Map<string, CachedSourceAccess>(),
     syndicates?: Record<string, SyndicateState>,
+    hasInventorySnapshot = false,
 ): { options: RequirementAcquisitionOption[]; hiddenBySpoiler: boolean } {
     if (!canShowFarmingCatalogItem(catalogId, explicitCompletedPrereqs, spoilerProtection)) {
         return { options: [], hiddenBySpoiler: true };
@@ -156,7 +242,15 @@ function sourceOptionsForCatalogId(
                 : knownWindows.length && knownWindows.every((value) => value === knownWindows[0]) ? knownWindows[0]!
                 : "unknown");
             const sourceGates = source?.prereqIds ?? (source && scoped.length ? [] : undefined);
-            const access = evaluateFarmingRouteAccess(sourceGates, scoped, completedPrereqs, trackedPrerequisites);
+            const access = evaluateFarmingRouteAccess(
+                sourceGates,
+                scoped,
+                completedPrereqs,
+                trackedPrerequisites,
+                counts,
+                hasInventorySnapshot,
+            );
+            const balanceRequirements = extractScopedBalanceRequirements(scoped);
             const missingPrereqs = [...new Set(access.missing)];
             const ownedRelic = relicIds.some((id) => (counts[id] ?? 0) > 0) ? true
                 : relicIds.length && relicIds.every((id) => Object.prototype.hasOwnProperty.call(counts, id)) ? false : undefined;
@@ -185,15 +279,26 @@ function sourceOptionsForCatalogId(
             }
             if (availability === "unknown" && state === "available" && !(relic && ownedRelic)) state = "unknown";
             const unconfirmedPrereqs = state === "unknown" && availability === "permanent" ? access.unconfirmed : undefined;
-            sourceAccess = { state, availability, ...(missingPrereqs.length ? { missingPrereqs } : {}),
-                ...(unconfirmedPrereqs?.length ? { unconfirmedPrereqs } : {}) };
+            sourceAccess = {
+                state,
+                availability,
+                ...(missingPrereqs.length ? { missingPrereqs } : {}),
+                ...(unconfirmedPrereqs?.length ? { unconfirmedPrereqs } : {}),
+                ...(balanceRequirements?.length ? { balanceRequirements } : {}),
+            };
             accessCache.set(accessKey, sourceAccess);
         }
         const ownedRelicId = relicIds.find((id) => (counts[id] ?? 0) > 0);
+        const rawInputOptions = acquisitionInputs[catalogId]?.[sourceId]
+            ?? (mappedId ? acquisitionInputs[mappedId]?.[sourceId] : undefined)
+            ?? (altId ? acquisitionInputs[altId]?.[sourceId] : undefined)
+            ?? (sourceId === "data:resourcebyavatar/kela-de-thaym"
+                ? [{ outputQuantity: 1, inputs: [{ itemId: JUDGEMENT_POINTS_ITEM_ID, count: 12 }] }]
+                : undefined);
         const inputOptions = sourceId === "data:relic-refinement" ? getRelicRefinementInputOptions(catalogId)
             : relic && relicIds[0]
             ? [{ outputQuantity: 1, inputs: [{ itemId: ownedRelicId ?? relicIds[0], count: 1 }] }]
-            : acquisitionInputs[catalogId]?.[sourceId];
+            : normalizeAcquisitionInputOptions(rawInputOptions);
         output.push({
             sourceId: String(sourceId),
             label,
@@ -245,11 +350,13 @@ const ACCESS_STATE_RANK: Record<CatalogSourceAccessState, number> = {
 export function createCatalogSourceAccessEvaluator(args: {
     completedPrereqs: Record<string, boolean>;
     counts?: Record<string, number>;
+    hasInventorySnapshot?: boolean;
     vaultTrader?: VaultTrader | null;
 }): (id: string) => CatalogSourceAccessSummary {
-    const accessCache = new Map<string, Pick<RequirementAcquisitionOption, "state" | "availability" | "missingPrereqs" | "unconfirmedPrereqs">>();
+    const accessCache = new Map<string, CachedSourceAccess>();
     const summaries = new Map<string, CatalogSourceAccessSummary>();
-    const counts = args.counts ?? {};
+    const counts = canonicalizeInventoryCountsWithCurrencies(args.counts);
+    const hasInventorySnapshot = Boolean(args.hasInventorySnapshot);
     const hasRecordedProgression = Object.keys(args.completedPrereqs).length > 0;
     const junctionEarthMarsBlocked = args.completedPrereqs[PR.JUNCTION_EARTH_MARS] === false;
 
@@ -365,6 +472,8 @@ export function createCatalogSourceAccessEvaluator(args: {
             args.vaultTrader,
             counts,
             accessCache,
+            undefined,
+            hasInventorySnapshot,
         );
         const direct = classifyDirectOptions(options);
         if (direct && (direct.state === "available" || direct.state === "partial")) {
@@ -601,19 +710,27 @@ function buildSharedRequirementInput(args: SharedCatalogPlanArgs): SharedRequire
     const items: Record<string, RequirementItemDefinition> = Object.create(null) as Record<string, RequirementItemDefinition>;
     const spoilerProtection = args.spoilerProtection !== false;
     const explicitCompletedPrereqs = args.explicitCompletedPrereqs ?? args.completedPrereqs;
-    const accessCache = new Map<string, Pick<RequirementAcquisitionOption, "state" | "availability" | "missingPrereqs" | "unconfirmedPrereqs">>();
+    const accessCache = new Map<string, CachedSourceAccess>();
+    const hasInventorySnapshot = Boolean(args.inventory.hasInventorySnapshot);
+    const counts = canonicalizeInventoryCountsWithCurrencies(args.inventory.counts);
+    for (const goal of args.goals) {
+        const canonical = canonicalizePlannerItemId(goal.catalogId);
+        if (inventoryCountWasRecorded(canonical, { ...args.inventory, counts }))
+            counts[canonical] = getOwnedCountForCatalogId(canonical, args.inventory);
+    }
 
     // Expand only the exact transitive dependency closure reachable from the requested
-    // goals and pending crafts (recipes + acquisition inputs + relic refinement inputs).
+    // goals and pending crafts (recipes + acquisition inputs + balance gates + relic refinement inputs).
     const visited = new Set<string>();
     const queue: string[] = [];
     const enqueue = (rawId: string | undefined) => {
         if (!rawId) return;
-        if (!visited.has(rawId)) {
-            visited.add(rawId);
-            queue.push(rawId);
+        const normalizedId = rawId === "currency:judgement-points" ? JUDGEMENT_POINTS_ITEM_ID : rawId;
+        if (!visited.has(normalizedId)) {
+            visited.add(normalizedId);
+            queue.push(normalizedId);
         }
-        const canonical = getCanonicalCatalogId(rawId);
+        const canonical = canonicalizePlannerItemId(normalizedId);
         if (!visited.has(canonical)) {
             visited.add(canonical);
             queue.push(canonical);
@@ -628,7 +745,17 @@ function buildSharedRequirementInput(args: SharedCatalogPlanArgs): SharedRequire
         const record = FULL_CATALOG.recordsById[itemId as CatalogId];
         const isInternal = internalRecordIds.has(itemId) || isInternalFarmingRecord(itemId, record?.displayName) || isInherentFarmingRecord(itemId)
             || isMissionLaunchDescriptor(itemId, record?.categories ?? []);
-        const sourceResolution = sourceOptionsForCatalogId(itemId, args.completedPrereqs, explicitCompletedPrereqs, spoilerProtection, args.vaultTrader, args.inventory.counts, accessCache, args.syndicates);
+        const sourceResolution = sourceOptionsForCatalogId(
+            itemId,
+            args.completedPrereqs,
+            explicitCompletedPrereqs,
+            spoilerProtection,
+            args.vaultTrader,
+            counts,
+            accessCache,
+            args.syndicates,
+            hasInventorySnapshot,
+        );
         items[itemId] = {
             itemId,
             name: sourceResolution.hiddenBySpoiler ? "Spoiler-protected item" : catalogItemName(itemId),
@@ -646,24 +773,19 @@ function buildSharedRequirementInput(args: SharedCatalogPlanArgs): SharedRequire
         }
         if (!isInternal) {
             for (const option of sourceResolution.options) {
+                for (const req of option.balanceRequirements ?? []) enqueue(req.itemId);
                 for (const inputOption of option.inputOptions ?? []) {
                     for (const part of inputOption.inputs) enqueue(part.itemId);
+                    for (const req of inputOption.balanceRequirements ?? []) enqueue(req.itemId);
                 }
             }
         }
     }
 
-    const counts = canonicalizeCatalogCounts(args.inventory.counts);
-    for (const goal of args.goals) {
-        const canonical = getCanonicalCatalogId(goal.catalogId);
-        if (inventoryCountWasRecorded(canonical, { ...args.inventory, counts }))
-            counts[canonical] = getOwnedCountForCatalogId(canonical, args.inventory);
-    }
-
     return {
         goals: args.goals.map((goal) => ({
             id: goal.id,
-            itemId: getCanonicalCatalogId(goal.catalogId),
+            itemId: canonicalizePlannerItemId(goal.catalogId),
             quantity: goal.qty,
             isActive: goal.isActive,
             ...(typeof goal.priority === "number" ? { priority: goal.priority } : {}),
@@ -673,6 +795,7 @@ function buildSharedRequirementInput(args: SharedCatalogPlanArgs): SharedRequire
         inventory: {
             counts,
             credits: args.inventory.credits,
+            ...(hasInventorySnapshot ? { hasInventorySnapshot: true } : {}),
         },
         pendingCrafts: args.pendingCrafts?.map(craft => ({ ...craft, itemId: getCanonicalCatalogId(craft.itemId) })),
         planPreferenceByItem: args.planPreferenceByItem && Object.fromEntries(Object.entries(args.planPreferenceByItem)
@@ -709,7 +832,7 @@ function computeSharedPlanCacheKey(args: SharedCatalogPlanArgs): string {
     const goalsKey = args.goals
         .map((g) => `${g.id}|${g.type}|${g.catalogId}|${g.qty}|${g.isActive ? 1 : 0}|${g.priority ?? ""}`)
         .join(",");
-    const countsKey = stableRecordSignature(args.inventory.counts, true);
+    const countsKey = `${args.inventory.hasInventorySnapshot ? "snap:" : ""}${stableRecordSignature(args.inventory.counts, false)}`;
     const creditsKey = String(args.inventory.credits ?? 0);
     const arcaneKey = stableRecordSignature(args.inventory.arcaneRanks);
     const prereqKey = stableRecordSignature(args.completedPrereqs);

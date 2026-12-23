@@ -1220,5 +1220,76 @@
       "docs/product/evidence/catalog-media-e2e-verification.json",
       "docs/product/evidence/catalog-media-performance-30run.json"
     ]
+  },
+  {
+    "id": "QA-ACQ-WORKED-EXAMPLES-AND-UI",
+    "featureId": "FEAT-ACQUISITION-VERIFICATION",
+    "routeSlug": "#search-detail",
+    "entryPoint": "SearchDetail How to Get Tab, Codex, Inventory, Farming Planner & Relic Planner",
+    "panel": "How to Get Actionable Summary & Grouped Alternatives",
+    "state": "Judgement Points (0..25 & unavailable), Citrine BPs & Finished Warframe, Long Route List & Partial-Load 503 Recovery",
+    "recordType": "item",
+    "canonicalRecordId": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeBlueprint",
+    "control": "How to Get Action-Grouped Summary & Filter Reset",
+    "action": "Inspect Judgement Points 3 arenas, Citrine Blueprint Tyana Pass + Otak + conflict disclosure, finished Citrine 325p + 740p bundle, Belric/Rania Normal & SP, Orokin Cell Show All expansion, 320px reflow, and simulated 503 Retry recovery across Chromium/WebKit/Firefox desktop & touch-mobile",
+    "expectedOutcome": "All worked examples render exact reconciled counts, non-consumed thresholds, accurate authority labels with zero Tenno-Hub/blog URLs, expandable conflict disclosures, working Retry alerts, and zero horizontal overflow.",
+    "fixture": "seeded_profile",
+    "browsers": [
+      "chromium",
+      "webkit",
+      "firefox"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "scripts/__tests__/judgementAndCitrineVerification.test.ts",
+      "src/components/acquisition/__tests__/ItemAcquisitionMethods.test.ts",
+      "scripts/e2e/verifyAcquisitionVerificationMatrix.mjs",
+      "docs/product/evidence/acquisition-verification-e2e.json",
+      "docs/product/evidence/acquisition-verification-performance-30run.json"
+    ]
+  },
+  {
+    "id": "QA-ACQ-FAULT-INJECTION-AND-THREE-SOURCE",
+    "featureId": "FEAT-ACQUISITION-VERIFICATION",
+    "routeSlug": "#search-detail",
+    "entryPoint": "Independent Completeness Verifier, Three-Source Ledgers & Incremental Reopen Pipeline",
+    "panel": "Dev Dashboard Acquisition Verification Tab",
+    "state": "Full 25,479-entry 3-source reconciliation + 8 mandatory fault-injection negative-control suites",
+    "recordType": "collectible",
+    "canonicalRecordId": "items:/Lotus/Types/Items/MiscItems/KelaArenaToken",
+    "control": "Acquisition Verification Dev Dashboard Search & Filters",
+    "action": "Execute buildAcquisitionVerificationLedgers, refreshAcquisitionVerificationIncremental, and all 8 fault-injection suites mutating routes, odds, variants, evidence, recipes, relics, and UI reachability",
+    "expectedOutcome": "All 76,437 provider checks complete with 0 missing/failed pairs; every injected fault fails with the exact affected entityId/routeOrRowId and passes cleanly when restored; production dist/ contains 0 bytes of dev verification artifacts.",
+    "fixture": "signed_out",
+    "browsers": [
+      "chromium",
+      "webkit",
+      "firefox"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "scripts/__tests__/acquisitionFaultInjection.test.ts",
+      "scripts/__tests__/acquisitionVerificationLedgers.test.ts",
+      "scripts/__tests__/refreshAcquisitionVerificationIncremental.test.ts",
+      "scripts/data/acquisition-verification/verification-report.v1.json"
+    ]
   }
 ]

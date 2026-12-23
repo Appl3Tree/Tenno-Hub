@@ -237,6 +237,34 @@
       "ceilingP95": 250,
       "runsRequired": 30,
       "status": "passing"
+    },
+    {
+      "id": "PERF-ACQ-DETAIL-WARM-DESKTOP",
+      "workload": "Warm How to Get detail navigation & route paint (Citrine Blueprint / Judgement Points, Desktop 1440x900)",
+      "routeOrSurface": "#search-detail How to Get (1440x900)",
+      "metric": "warm_acquisition_detail_p95",
+      "unit": "ms",
+      "baselineP50": null,
+      "baselineP95": null,
+      "candidateP50": 53.75,
+      "candidateP95": 192.99,
+      "ceilingP95": 250,
+      "runsRequired": 30,
+      "status": "passing"
+    },
+    {
+      "id": "PERF-ACQ-DETAIL-WARM-MOBILE",
+      "workload": "Warm How to Get detail navigation & route paint (Citrine Blueprint / Judgement Points, Mobile 390x844 4x CPU)",
+      "routeOrSurface": "#search-detail How to Get (390x844 4x CPU)",
+      "metric": "mobile_warm_acquisition_detail_p95",
+      "unit": "ms",
+      "baselineP50": null,
+      "baselineP95": null,
+      "candidateP50": 104.19,
+      "candidateP95": 146.89,
+      "ceilingP95": 400,
+      "runsRequired": 30,
+      "status": "passing"
     }
   ],
   "releaseGates": [
@@ -389,6 +417,16 @@
       "status": "passing",
       "lastRunSha": "a751eb19139463c92df4b49428b30a45ec1b715b",
       "summary": "Verified 25,774 resolved player entries, 19,000 decoded WebP files (161.52 MiB, merkle 012fab825b76c517), 0 orphans, 7 negative-control mutation traps, and dist/ 257.17 MiB <= 450 MiB ceiling (>766 MiB GitHub Pages headroom)."
+    },
+    {
+      "id": "GATE-ACQUISITION-THREE-SOURCE-VERIFICATION",
+      "milestone": "M2",
+      "title": "Independent Bidirectional Three-Source Acquisition Verification, 8 Fault-Injection Suites, Multi-Browser Matrix & 30-Run Benchmark",
+      "command": "npm run audit:acquisition-complete && npm run audit:acquisition-validation && npm run test:e2e:acquisition-verification && npm run benchmark:acquisition-30run",
+      "requiredForRelease": true,
+      "status": "passing",
+      "lastRunSha": "2ff2982e838f62b503e1aaa6814fdb5188cca508",
+      "summary": "Verified 25,479 canonical entries across 76,437 live 3-source provider checks (0 missing/failed), 58,942 primary-verified routes (0 forbidden URLs, 0 placeholders), 0 audit:acquisition-complete violations, 8/8 fault-injection suites, 10/10 Chromium/WebKit/Firefox E2E matrix, 51/51 23-route smoke checks, dist/ 260.01 MiB (0 dev-leak files), and 30-run paired cold/warm benchmarks within all budgets."
     }
   ]
 }

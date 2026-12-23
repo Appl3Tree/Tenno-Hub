@@ -74,7 +74,7 @@ function classifyWave2Family(route: AcquisitionRoute): AcquisitionAvailability |
             || sourceId === "data:eidolon/tridolon") {
             return hasVerifiedPrimary(route) ? "rotational" : undefined;
         }
-        if ((sourceId === "data:orb-vallis/exploiter-deck-12" || sourceId === "data:enemy/tau/hive-drowned")
+        if ((sourceId === "data:orb-vallis/exploiter-deck-12" || sourceId === "data:enemydrop/exploiter-orb" || sourceId === "data:enemy/tau/hive-drowned")
             && hasVerifiedPrimary(route)) {
             return "permanent";
         }
@@ -147,6 +147,9 @@ function classifyWave2Family(route: AcquisitionRoute): AcquisitionAvailability |
         if (sourceId === "data:vendor/syndicate/operational-supply" || sourceId === "data:vendor/cetus/nakak/operational-supply") {
             return hasVerifiedPrimary(route) ? "event-limited" : undefined;
         }
+        if (sourceId === "data:vendor/fortuna/ticker" && hasVerifiedPrimary(route)) {
+            return route.context.isEvent || route.repeatability === "event-limited" ? "event-limited" : "permanent";
+        }
         if (sourceId === "data:vendor/relay/varzia" && hasVerifiedPrimary(route)) return "rotational";
         if (sourceId === "data:vendor/steel-path/teshin" && hasVerifiedPrimary(route)) {
             return route.context.rotation || /Cipher|Umbra/i.test(route.rewardAlias.value) ? "rotational" : "permanent";
@@ -156,9 +159,11 @@ function classifyWave2Family(route: AcquisitionRoute): AcquisitionAvailability |
             "data:vendor/deimos/necraloid", "data:vendor/zariman/cephalon-melica", "data:vendor/syndicate/cephalon-simaris",
             "data:vendor/simaris", "data:vendor/roathe/la-cathedrale", "data:vendor/duviri/teshins-cave",
             "data:vendor/duviri/acrithis", "data:vendor/tau/vyathan", "data:vendor/tau/chief-neressh",
-            "data:vendor/tau/catulast/arcanes", "data:vendor/tau/takkatamma", "data:vendor/tau/praghasa",
-            "data:vendor/hollvania/the-hex", "data:vendor/arbitrations/galatea", "data:vendor/iron-wake/palladino",
-            "data:vendor/cetus/nakak/synthicator-blueprints", "data:vendor/cetus/suumbaat", "data:vendor/cetus/quills",
+            "data:vendor/tau/catulast/arcanes", "data:vendor/tau/catulast/offerings", "data:vendor/tau/takkatamma", "data:vendor/tau/praghasa",
+            "data:vendor/hollvania/the-hex", "data:vendor/hollvania/flare", "data:vendor/hollvania/kaya", "data:vendor/hollvania/peely-pak",
+            "data:vendor/arbitrations/galatea", "data:vendor/iron-wake/palladino",
+            "data:vendor/cetus/nakak/synthicator-blueprints", "data:vendor/cetus/suumbaat", "data:vendor/cetus/quills", "data:vendor/cetus/koumei-shrine",
+            "data:vendor/zariman/yonta", "data:vendor/zariman/archimedean-yonta", "data:vendor/sanctum/arcane-dissolution",
             "data:vendor/sanctum/bird-3/researcher", "data:vendor/uranus-proxima/hunhow",
             "data:vendor/syndicate/the-holdfasts", "data:vendor/syndicate/cephalon-suda", "data:vendor/syndicate/new-loka",
             "data:vendor/syndicate/steel-meridian", "data:vendor/syndicate/arbiters-of-hexis",
@@ -170,6 +175,9 @@ function classifyWave2Family(route: AcquisitionRoute): AcquisitionAvailability |
     }
 
     if (route.sourceKind === "other") {
+        if (sourceId === "data:foundry/mod-transmutation" && hasVerifiedPrimary(route)) {
+            return "permanent";
+        }
         if ([
             "data:duviri/kullervo", "data:eidolon/hunts", "data:eidolon/tridolon",
             "data:openworld/deimos/fass-residue", "data:fishing/deimos/surface",
@@ -369,7 +377,7 @@ export function classifyRouteAvailability(route: AcquisitionRoute): AcquisitionA
         && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 44.1: The Icebind" && e.confidence === "verified"))
         return route.context.stageLabel === "First completion" ? "unknown" : "rotational";
     if (route.sourceKind === "other" && route.availability === "available"
-        && route.evidence.some(e => e.dataset === "Orokin Archives: Deimos Resources" && e.sourceUrl === "https://www.orokinarchives.com/deimos-resources/")
+        && route.evidence.some(e => e.dataset === "Warframe Wiki: Cambion Drift resources" && e.source === "warframe-wiki" && e.confidence === "verified")
         && route.evidence.some(e => e.source === "official" && e.dataset === "Warframe Update 29: Heart of Deimos" && e.confidence === "verified")
         && route.prerequisites.some(p => p.id === "quest_heart_of_deimos")
         && ([

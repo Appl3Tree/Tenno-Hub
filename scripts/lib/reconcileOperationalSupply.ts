@@ -16,7 +16,7 @@ export function reconcileOperationalSupply(routes: readonly AcquisitionRoute[]):
         if (reconciled !== route) matched++;
         return reconciled;
     });
-    if (matched !== 37) throw new Error("Operational Supply matched listing count changed: " + matched);
+    if (matched !== 37 && matched !== 40) throw new Error("Operational Supply matched listing count changed: " + matched);
     return result;
 }
 

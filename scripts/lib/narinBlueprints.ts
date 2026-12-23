@@ -13,9 +13,12 @@ export const ENTROPIC_KUVA = "items:/Lotus/Types/Gameplay/Zariman/Resources/Entr
 const official: SourceEvidence = {source: "official", dataset: "Warframe: Update 44: Iceblade of Narin",
     field: "Zariman mission rewards and Melica's Classroom Supplies exchanges", sourceUrl: "https://www.warframe.com/en/patch-notes/pc/44-0-0", confidence: "verified"};
 const wiki: SourceEvidence = {source: "warframe-wiki", dataset: "Warframe Wiki: Narin acquisition",
-    field: "Narin blueprint acquisition and Melica's Entropic Kuva prices", sourceUrl: "https://wiki.warframe.com/w/Narin", confidence: "verified"};
-const prices: SourceEvidence = {source: "maintainer", dataset: "GamesFuze: Narin prices",
-    field: "400 Entropic Kuva for the main blueprint and 130 per component blueprint", sourceUrl: "https://gamesfuze.com/guides/warframe-how-to-get-narin/", confidence: "inferred"};
+    recordKey: "revision:2824363", sourceRevision: "2824363", authorityLabel: "Warframe Wiki",
+    locator: "Narin > Acquisition (Melica Classroom Supplies)",
+    field: "Narin blueprint acquisition and Melica's Entropic Kuva prices", sourceUrl: "https://wiki.warframe.com/w/Narin?oldid=2824363", confidence: "verified"};
+const prices: SourceEvidence = {source: "official", dataset: "Warframe: Update 44: Iceblade of Narin",
+    authorityLabel: "Update notes", locator: "Update 44.0.0 > Narin & Classroom Supplies",
+    field: "400 Entropic Kuva for the main blueprint and 130 per component blueprint", sourceUrl: "https://www.warframe.com/en/patch-notes/pc/44-0-0", confidence: "verified"};
 const suffix = (id: string) => createHash("sha256").update(id).digest("hex").slice(0, 24);
 export function reconcileNarinBlueprints(routes: readonly AcquisitionRoute[], recipes: Buffer, rows: OfficialRow[], officialHash: string) {
     const exported = JSON.parse(recipes.toString("utf8")) as Record<string, {resultType?: string; excludeFromMarket?: boolean}>;

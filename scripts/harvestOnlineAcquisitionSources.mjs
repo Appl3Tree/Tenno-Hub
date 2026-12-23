@@ -298,6 +298,7 @@ function parseCliArgs(argv) {
         outDir: DEFAULT_CORPUS_OUT_DIR,
         publishRelease: false,
         packOnly: false,
+        writeRepoLock: false,
         help: false,
     };
 
@@ -321,6 +322,8 @@ function parseCliArgs(argv) {
             opts.publishRelease = true;
         } else if (arg === "--pack-only") {
             opts.packOnly = true;
+        } else if (arg === "--write-repo-lock") {
+            opts.writeRepoLock = true;
         } else {
             throw new Error(`Unknown argument: ${arg}`);
         }
@@ -1486,7 +1489,8 @@ async function main() {
                 "  --titles-file=<json path>         Optional candidate Wiki/Fandom titles JSON",
                 "  --out-dir=<path>                  Output corpus dir (default: .cache/online-acquisition-corpus)",
                 "  --pack-only                       Pack deterministic tar.gz + corpus-lock.v1.json locally",
-                "  --publish-release                 Pack & publish to GitHub Release acquisition-research-corpus-v1",
+                "  --write-repo-lock                 Write packed corpus lock to scripts/data/acquisition-verification-corpus-lock.v1.json",
+                "  --publish-release                 Pack & publish to GitHub Release acquisition-research-corpus-v1 (and update repo lock)",
             ].join("\n"),
         );
         return;
@@ -1537,6 +1541,7 @@ async function main() {
     corpusManifest.userAgent = ONLINE_HARVESTER_USER_AGENT;
     writeJsonAtomic(manifestPath, corpusManifest);
 
+    const repoLockPath = path.join(REPO_ROOT, "scripts/data/acquisition-verification-corpus-lock.v1.json");
     if (opts.publishRelease) {
         const requestedStatuses = [
             ...(runDe ? [["de_official", corpusManifest.providers.de_official?.status]] : []),
@@ -1552,13 +1557,17 @@ async function main() {
             );
         }
         const lock = publishCorpusRelease({ outDir: opts.outDir });
+        writeJsonAtomic(repoLockPath, lock);
         console.log(
-            `[release] Published ${lock.packFileName} (sha256=${lock.packSha256}, files=${lock.fileCount}) to ${lock.releaseTag}.`,
+            `[release] Published ${lock.packFileName} (sha256=${lock.packSha256}, files=${lock.fileCount}) to ${lock.releaseTag} and updated ${path.relative(REPO_ROOT, repoLockPath)}.`,
         );
-    } else if (opts.packOnly) {
+    } else if (opts.packOnly || opts.writeRepoLock) {
         const { lock, packPath } = packCorpusArchive({ outDir: opts.outDir });
+        if (opts.writeRepoLock) {
+            writeJsonAtomic(repoLockPath, lock);
+        }
         console.log(
-            `[pack] Wrote ${packPath} (sha256=${lock.packSha256}, files=${lock.fileCount}, bytes=${lock.packBytes}).`,
+            `[pack] Wrote ${packPath} (sha256=${lock.packSha256}, files=${lock.fileCount}, bytes=${lock.packBytes})${opts.writeRepoLock ? ` and updated ${path.relative(REPO_ROOT, repoLockPath)}` : ""}.`,
         );
     }
 

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "repository": "Appl3Tree/Tenno-Hub",
+  "releaseTag": "acquisition-research-corpus-v1",
+  "packFileName": "online-acquisition-corpus-v1-66b88554dcb937df.tar.gz",
+  "downloadUrl": "https://github.com/Appl3Tree/Tenno-Hub/releases/download/acquisition-research-corpus-v1/online-acquisition-corpus-v1-66b88554dcb937df.tar.gz",
+  "packSha256": "a821920d2964a7e883340a127673de366e82231a3d13c83f750bfd1af232446c",
+  "packBytes": 53016981,
+  "fileCount": 52,
+  "uncompressedBytes": 53058644,
+  "merkleSha256": "66b88554dcb937df4388722686bade5bc888f8fd8217bf15b593a146c6f2ceb5",
+  "generatedAtUtc": "2026-12-22T23:45:24.116Z"
+}

@@ -2460,5 +2460,91 @@
     "commitSha": null,
     "nextAction": "Verified across Chromium, WebKit, and Firefox desktop (1440x900) and touch-mobile (390x844), dark & light themes, 320px..1920px responsive widths, and 30-run cold/warm thumb benchmarks.",
     "isProposedAddition": true
+  },
+  {
+    "id": "FEAT-ACQUISITION-VERIFICATION",
+    "title": "Complete Bidirectional Three-Source Acquisition Verification, How-to-Get Overhaul & Dev Verification Dashboard",
+    "area": "Acquisition & Farming",
+    "routeSlug": "#search-detail",
+    "pageKey": "search_detail",
+    "milestone": "M2",
+    "owner": "acquisition-pipeline",
+    "priority": "P0",
+    "risk": "high",
+    "status": "verified",
+    "verification": "independently_verified",
+    "playerTask": "Inspect every verified acquisition method, alternative, cost, probability, non-consumed threshold, conflict disclosure, and authoritative source link for any catalog entry without unknown mechanisms or silent omissions.",
+    "priorBehavior": "Judgement Points showed 'Special Gameplay' with no arena breakdown; Citrine Blueprint showed mislabeled 'Wiki' links to patch notes and Tenno-Hub GitHub root without its 8.62% vs 9.30% disagreement or Crystal Bastion Collection; 338 items carried verified-unproven-* placeholders and 2,430 certifications lacked Fandom checks.",
+    "currentEvidence": "Independent Canonical Entry Inventory (25,479 entries: 24,510 acquisition_bearing, 907 inherent_or_base, 62 redirected_wrapper), Sources-to-Items Inventory (80,241 occurrences across 9,179 distinct items), 76,437 live 3-source SourceCheck records (0 missing/failed pairs), 58,942 primary-verified production routes (100%, 0 forbidden URLs, 0 placeholders), 0 audit:acquisition-complete violations, 374/374 Vitest suites (2,522/2,522 tests + 8 fault-injection suites), 10/10 multi-browser E2E matrix (Chromium/WebKit/Firefox desktop & touch-mobile dark/light + 320px + 503 retry), 51/51 23-route smoke checks, and 30-run paired cold/warm benchmarks (desktop p95 94-193ms, 4x-CPU mobile p95 115-147ms, 0 startup ledger bytes).",
+    "entryPaths": [
+      "#search-detail",
+      "#/codex",
+      "#/inventory",
+      "#/farming",
+      "#/relic-planner"
+    ],
+    "panels": [
+      "How to Get Actionable Summary & Grouped Alternatives",
+      "Multi-Authority Evidence Links & Conflict Disclosure",
+      "Partial-Load Alert & Retry Banner",
+      "Dev Dashboard Acquisition Verification Tab"
+    ],
+    "controls": [
+      "How to Get Action-Grouped Summary & Filter Reset",
+      "Show All Acquisition Methods Toggle",
+      "Source Disagreement Disclosure Details",
+      "Partial Blueprint Load Retry Button",
+      "Acquisition Verification Dev Dashboard Search & Filters"
+    ],
+    "states": [
+      "signed_out",
+      "seeded_profile",
+      "partial_load_error",
+      "conflict_disclosed",
+      "historical_only"
+    ],
+    "dataDependencies": [
+      "public/data/acquisition-routes.v2.auto.json.gz",
+      "public/data/acquisition-dispositions.v1.auto.json.gz",
+      "scripts/data/acquisition-verification/entries.v1.json.gz",
+      "scripts/data/acquisition-verification/source-checks.v1.json.gz",
+      "scripts/data/acquisition-verification/opportunities.v1.json.gz"
+    ],
+    "relatedFeatureIds": [
+      "FEAT-SEARCH-DETAIL",
+      "FEAT-FARMING",
+      "FEAT-CODEX-UNIFIED",
+      "FEAT-DEV-TRACKER"
+    ],
+    "dependencies": [
+      "FEAT-SEARCH-DETAIL",
+      "FEAT-FARMING",
+      "FEAT-DEV-TRACKER"
+    ],
+    "designDecision": "DEC-ACQUISITION-THREE-SOURCE-LEDGERS",
+    "acceptanceCriteria": [
+      "All 25,479 canonical entries complete online checks across DE Official, Warframe Wiki, and Fandom Wiki with zero missing or failed provider pairs",
+      "Judgement Points renders Nakki (0->10), Yam (10->15), and Vodyanoi (15->25) as separate non-consumed balance routes distinct from Merrow (25 held / 12 consumed)",
+      "Citrine Blueprint renders Tyana Pass (8.62% DE with 9.30% wiki conflict disclosure) and Otak (500/500) with accurate authority labels and zero Tenno-Hub repo links; finished Citrine includes 325p standalone and 740p Crystal Bastion Collection",
+      "All 8 mandatory fault-injection negative-control suites fail with exact entity/route diagnostics and pass cleanly when restored"
+    ],
+    "testIds": [
+      "QA-ACQ-WORKED-EXAMPLES-AND-UI",
+      "QA-ACQ-FAULT-INJECTION-AND-THREE-SOURCE"
+    ],
+    "defectIds": [
+      "DEF-ACQ-JUDGEMENT-POINTS-ARENAS",
+      "DEF-ACQ-CITRINE-CONFLICT-AND-LINKS"
+    ],
+    "evidenceRefs": [
+      "docs/product/ACQUISITION_VERIFICATION_MASTER_PROMPT.md",
+      "docs/product/ACQUISITION_VERIFICATION_PLAN.md",
+      "scripts/auditCompleteAcquisitionVerification.ts",
+      "scripts/buildAcquisitionVerificationLedgers.ts",
+      "scripts/refreshAcquisitionVerificationIncremental.ts",
+      "src/dev/AcquisitionVerificationPanel.tsx"
+    ],
+    "commitSha": "2ff2982e838f62b503e1aaa6814fdb5188cca508",
+    "nextAction": "All pre-release verification gates passed; proceed to independent adversarial review, PR merge, and live GitHub Pages verification."
   }
 ]

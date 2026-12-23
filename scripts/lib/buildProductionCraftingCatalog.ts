@@ -13,9 +13,58 @@ import { WfcdCraftingProductsSchema, NormalizedRecipeSchema } from "../../src/do
 import { applyFarmingPlannerOverrides, FarmingPlannerOverrideSetSchema } from "./farmingPlannerOverrides";
 import type { CatalogId } from "../../src/domain/catalog/loadFullCatalog";
 import type { RequirementBlueprint, RequirementRecipe } from "../../src/domain/logic/sharedRequirementEngine";
+export type ExportRecipeConsumptionRecord = {
+    consumeOnUse?: boolean;
+    resultType?: string;
+};
+
+/**
+ * Update 45 (Tau) Warframe and Sentient weapon component blueprints verified
+ * in WFCD All.json, DE official PC drop tables, and Warframe Wiki (Brysko,
+ * Kullervo Prime, Vondar, Rain & Shine, Dabormu), whose Public Export Plus
+ * ExportRecipes.json snapshot at commit 8ca032d0 predates Update 45.
+ * ExportRecipes[path] always takes precedence once synced.
+ */
+const UPDATE_45_CONSUMED_COMPONENT_BLUEPRINT_PATHS: Readonly<Record<string, true>> = {
+    "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoChassisBlueprint": true,
+    "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoHelmetBlueprint": true,
+    "/Lotus/Types/Recipes/WarframeRecipes/Brysko/BryskoSystemsBlueprint": true,
+    "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeChassisBlueprint": true,
+    "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeHelmetBlueprint": true,
+    "/Lotus/Types/Recipes/WarframeRecipes/KullervoPrimeSystemsBlueprint": true,
+    "/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunBarrelBlueprint": true,
+    "/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunReceiverBlueprint": true,
+    "/Lotus/Types/Recipes/Weapons/WeaponParts/SentBryskoShotgunStockBlueprint": true,
+    "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistLeftGauntletBlueprint": true,
+    "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntBryskoFistRightGauntletBlueprint": true,
+    "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaBladeBlueprint": true,
+    "/Lotus/Types/Recipes/Weapons/WeaponParts/SentEntTonfaHandleBlueprint": true,
+};
+
 type CatalogRecipeIndex = { recipesByOutput: Record<string, RequirementRecipe[]>; blueprintIds: Set<string>; itemIds: Set<string>; revision: number };
 const asCatalogId = (value: string) => value as CatalogId;
-export function buildProductionCraftingCatalog(): CatalogRecipeIndex {
+
+export function buildProductionCraftingCatalog(
+    exportRecipes: Readonly<Record<string, ExportRecipeConsumptionRecord>> = {},
+): CatalogRecipeIndex {
+    const hasExportRecipes = Object.keys(exportRecipes).length > 0;
+    const resolveExportBlueprintConsumption = (
+        blueprintItemId: string,
+        outputItemId: string,
+    ): RequirementBlueprint["consumption"] => {
+        const blueprintPath = blueprintItemId.replace(/^(?:items|mods|modsets|rivens):/, "");
+        const outputPath = outputItemId.replace(/^(?:items|mods|modsets|rivens):/, "");
+        const exported = exportRecipes[blueprintPath];
+        if (exported && typeof exported.consumeOnUse === "boolean") {
+            if (exported.resultType === undefined || exported.resultType === outputPath) {
+                return exported.consumeOnUse ? "consumed" : "reusable";
+            }
+        }
+        if (hasExportRecipes && UPDATE_45_CONSUMED_COMPONENT_BLUEPRINT_PATHS[blueprintPath]) {
+            return "consumed";
+        }
+        return "unknown";
+    };
     const overrides = FarmingPlannerOverrideSetSchema.parse(JSON.parse(readFileSync(
         fileURLToPath(new URL("../data/farmingPlannerOverrides.v1.json", import.meta.url)), "utf8",
     )));
@@ -73,7 +122,7 @@ export function buildProductionCraftingCatalog(): CatalogRecipeIndex {
                         ? "reusable"
                         : publicBlueprint === itemId && publicProduct?.blueprintConsumed != null
                             ? publicProduct.blueprintConsumed ? "consumed" : "reusable"
-                            : "unknown",
+                            : resolveExportBlueprintConsumption(itemId, String(recipe.outputItemId)),
             };
         });
         const ingredients = recipe.ingredients.map((ingredient) => {
@@ -108,7 +157,7 @@ export function buildProductionCraftingCatalog(): CatalogRecipeIndex {
                     ? "consumed"
                     : product.blueprintConsumed === false
                         ? "reusable"
-                        : "unknown",
+                        : resolveExportBlueprintConsumption(blueprint.itemId, product.outputItemId),
             });
         }
 
@@ -155,7 +204,11 @@ export function buildProductionCraftingCatalog(): CatalogRecipeIndex {
             outputItemId,
             outputQuantity: 1,
             ingredients: materialRequirements.map((material) => ({ itemId: String(material.catalogId), count: material.count })),
-            blueprints: [{ itemId: blueprintItemId, count: blueprintEdge.count, consumption: "unknown" }],
+            blueprints: [{
+                itemId: blueprintItemId,
+                count: blueprintEdge.count,
+                consumption: resolveExportBlueprintConsumption(blueprintItemId, outputItemId),
+            }],
             buildCredits: metadata?.buildCredits ?? null,
             buildTimeSeconds: metadata?.buildTimeSeconds ?? null,
         };

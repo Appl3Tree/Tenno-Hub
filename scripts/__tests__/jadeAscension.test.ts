@@ -16,7 +16,10 @@ describe("Jade Ascension and Ordis exchanges", () => {
     it("preserves the three mission slots and adds four exact-price exchanges", () => {
         expect(crosswalk.officialSha256).toBe(official.sha256);
         expect(() => auditJadeAscension(crosswalk.entries, routes, official.rows)).not.toThrow();
-        const exchanges = routes.filter(r => r.sourceId === "data:vendor/earth/ordis/vestigial-motes" && r.costs[0]?.amount !== 300);
+        const exchanges = routes.filter(
+            r => r.sourceId === "data:vendor/earth/ordis/vestigial-motes"
+                && r.rewardItemId.startsWith("items:/Lotus/Types/Recipes/WarframeRecipes/"),
+        );
         expect(exchanges.map(r => r.costs[0]?.amount).sort((a, b) => Number(a) - Number(b))).toEqual([150, 150, 150, 450]);
         expect(exchanges.every(r => r.availability === "available" && r.prerequisites.some(p => p.id === "quest_jade_shadows"))).toBe(true);
         const result = reconcileJadeAscension([...routes, ...crosswalk.entries.map(e => e.original)], official.rows);

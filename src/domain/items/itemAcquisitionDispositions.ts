@@ -9,13 +9,25 @@ export type ItemAcquisitionDispositionStatus =
     | "market-cosmetic"
     | "achievement-title"
     | "recent-update"
-    | "gameplay-unverified";
+    | "gameplay-unverified"
+    | "inherent"
+    | "auto-granted"
+    | "quest-one-time"
+    | "trade-only"
+    | "entitlement"
+    | "wrapper-redirect";
 
 export type ItemAcquisitionDisposition = {
     status: ItemAcquisitionDispositionStatus;
     label: string;
     reason: string;
     wikiUrl: string;
+    originalRoute?: string;
+    changedIn?: string;
+    redirectTargetId?: string;
+    tradableNote?: string;
+    evidenceLinks?: Array<{ label: string; url: string; locator?: string; revision?: string }>;
+    threeSourceStatus?: { de: string; wiki: string; fandom: string };
 };
 
 type DispositionsSnapshot = {

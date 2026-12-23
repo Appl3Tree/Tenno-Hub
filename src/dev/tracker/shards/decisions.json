@@ -187,5 +187,25 @@
       "FEAT-CATALOG-MEDIA-UI-ROLLOUT",
       "GATE-CATALOG-MEDIA-INTEGRITY"
     ]
+  },
+  {
+    "id": "DEC-ACQUISITION-THREE-SOURCE-LEDGERS",
+    "title": "Enforce Independent Bidirectional Three-Source Online Verification (DE Official + Warframe Wiki + Fandom Archive) with Auditable Ledgers",
+    "date": "2026-12-22",
+    "status": "accepted",
+    "context": "Prior acquisition audits accepted verified-unproven-* dispositions, 2,430 certifications lacking Fandom checks, 532 quarantined routes, 39,921 routes citing Tenno-Hub/WFCD repository URLs, Judgement Points collapsed to 'Special Gameplay', and Citrine missing its 8.62%/5.65% vs 9.30%/6.10% conflict disclosure and Crystal Bastion Collection bundle.",
+    "optionsConsidered": [
+      "Patch individual missing items manually and keep verified-unproven-* fallbacks and single-source certifications",
+      "Build an independent Canonical Entry Inventory (25,479 entries), independent Sources-to-Items Opportunity Inventory (80,349 occurrences), live 3-source corpus harvester (DE Official + Warframe Wiki + Fandom Wiki), 5 auditable ledgers, How-to-Get UX overhaul, incremental transitive reopen-on-change refresh, and 8 fault-injection negative-control suites"
+    ],
+    "chosenOption": "Adopt independent bidirectional three-source online verification backed by persistent Entry/SourceCheck/Opportunity/Decision/Verification ledgers, non-consumed minimum-balance gates, multi-authority evidence locators, conflict disclosures, and 8 fault-injection traps.",
+    "consequences": "Every canonical entry has 3/3 completed online provider checks (76,437 SourceCheck records), zero unknown acquisition mechanisms or fake repo URLs ship to players, and future data refreshes transitively reopen downstream recipes when upstream sources change.",
+    "requiresUserApproval": false,
+    "relatedIds": [
+      "FEAT-ACQUISITION-VERIFICATION",
+      "DEF-ACQ-JUDGEMENT-POINTS-ARENAS",
+      "DEF-ACQ-CITRINE-CONFLICT-AND-LINKS",
+      "GATE-ACQUISITION-THREE-SOURCE-VERIFICATION"
+    ]
   }
 ]

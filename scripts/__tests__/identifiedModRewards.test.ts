@@ -30,11 +30,16 @@ describe("identified mod reward contexts", () => {
         expect(routes).toHaveLength(7);
         const fragments: AcquisitionRoute[] = readdirSync(dir).filter(f => f.endsWith(".gz"))
             .flatMap(f => readGzip(dir + f).routes).filter((r: AcquisitionRoute) => r.id.startsWith("route:tyana-fragment/"));
-        expect(fragments).toHaveLength(6);
+        expect(fragments).toHaveLength(8);
         expect(() => auditIdentifiedModRewards([...routes, ...fragments], rows)).not.toThrow();
-        expect(buildIdentifiedModReviews([...routes, ...fragments])).toHaveLength(13);
+        expect(buildIdentifiedModReviews([...routes, ...fragments])).toHaveLength(15);
         expect(fragments.every(r => classifyRouteAvailability(r) === "permanent")).toBe(true);
-        expect(fragments.filter(r => r.context.difficulty === "Steel Path").every(r => r.quantityMin === 7)).toBe(true);
+        expect(
+            fragments
+                .filter(r => r.context.difficulty === "Steel Path")
+                .map(r => r.quantityMin)
+                .sort((a, b) => a - b),
+        ).toEqual([7, 7, 15, 15]);
         expect(routes.filter(r => r.sourceKind === "circuit").every(r => classifyRouteAvailability(r) === "rotational")).toBe(true);
         expect(routes.find(r => r.rewardAlias.value === "Arcane Steadfast")?.context.gameMode).toBe("Mirror Defense");
         const exchange = routes.find(r => r.sourceId === "data:vendor/deimos/otak")!;

@@ -283,18 +283,27 @@ describe("source prerequisite access", () => {
             .toBe(true);
     });
 
-    it("reports a blocked single-route component in farming requirements and item access", () => {
+    it("reports blocked single-route and Circuit-alternative components in farming requirements and item access", () => {
+        const wispChassis = "items:/Lotus/Types/Recipes/WarframeRecipes/WispChassisComponent" as CatalogId;
+        const wispBlueprint = getCraftingBlueprintCatalogIdForOutput(wispChassis);
+        expect(wispBlueprint).toBe("items:/Lotus/Types/Recipes/WarframeRecipes/WispChassisBlueprint");
+        expect(getAcquisitionByCatalogId(wispChassis)).toBeNull();
+        expect(getAcquisitionByCatalogId(wispBlueprint!)?.sources).toEqual(["data:node/jupiter/the-ropalolyst"]);
+        expect(canAccessCatalogItem(wispChassis, {}, 30).allowed).toBe(false);
+
         const valkyrChassis = "items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerChassisComponent" as CatalogId;
         const blueprint = getCraftingBlueprintCatalogIdForOutput(valkyrChassis);
         expect(blueprint).toBe("items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerChassisBlueprint");
         expect(getAcquisitionByCatalogId(valkyrChassis)).toBeNull();
-        expect(getAcquisitionByCatalogId(blueprint!)?.sources).toEqual(["data:node/jupiter/themisto"]);
+        expect(getAcquisitionByCatalogId(blueprint!)?.sources).toEqual([
+            "data:node/duviri/the-circuit",
+            "data:node/jupiter/themisto",
+        ]);
 
-        expect(canAccessCatalogItem(valkyrChassis, {}, 30)).toMatchObject({
-            allowed: false,
-            missingPrereqs: [PR.JUNCTION_CERES_JUPITER],
-        });
+        expect(canAccessCatalogItem(valkyrChassis, {}, 30).allowed).toBe(false);
         expect(canAccessCatalogItem(valkyrChassis, { [PR.JUNCTION_CERES_JUPITER]: true }, 30).allowed)
+            .toBe(true);
+        expect(canAccessCatalogItem(valkyrChassis, { [PR.DUVIRI_PARADOX]: true }, 30).allowed)
             .toBe(true);
     });
 

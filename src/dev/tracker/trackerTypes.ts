@@ -133,6 +133,7 @@ export interface ResearchRecord {
     sourceAuthority:
         | "digital_extremes"
         | "warframe_wiki"
+        | "fandom_wiki"
         | "wfcd"
         | "public_export"
         | "alecaframe_approved";
@@ -382,6 +383,7 @@ export const ResearchRecordSchema = z.object({
     sourceAuthority: z.enum([
         "digital_extremes",
         "warframe_wiki",
+        "fandom_wiki",
         "wfcd",
         "public_export",
         "alecaframe_approved",

@@ -115,7 +115,15 @@ export function reconcileOmniFormaSources(routes: readonly AcquisitionRoute[], r
         make("hostile-mergers-retired", OMNI_FORMA_ID, "data:operation/hostile-mergers/mission-3", "event", historical,
             { ...retired, context: { locationLabel: "Operation: Hostile Mergers", isEvent: true, variant: "Mission 3" } }),
     );
-    if (additions.some(a => routes.some(r => r.id === a.id || r.rewardItemId === a.rewardItemId && r.sourceId === a.sourceId)))
+    if (additions.some(a => routes.some(r => r.id === a.id)))
         throw new Error("Duplicate Omni Forma progression source.");
-    return routes.map(r => replacements.get(r.id) ?? r).concat(additions);
+    const activeTargets = new Set(
+        additions
+            .filter(a => a.availability !== "retired")
+            .map(a => `${a.rewardItemId}|${a.sourceId}`),
+    );
+    return routes
+        .filter(r => !activeTargets.has(`${r.rewardItemId}|${r.sourceId}`))
+        .map(r => replacements.get(r.id) ?? r)
+        .concat(additions);
 }

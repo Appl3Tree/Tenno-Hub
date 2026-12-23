@@ -30,10 +30,19 @@ jobs:
         with:
           path: .cache/catalog-media-packs
           key: catalog-media-pack-${{ hashFiles('scripts/data/catalog-media/pack-lock.v1.json') }}
-      - name: Verify product tracker schema and Codex release history integrity
+      - name: Cache verified online acquisition corpus
+        uses: actions/cache@v4
+        with:
+          path: .cache/online-acquisition-packs
+          key: online-acquisition-corpus-${{ hashFiles('scripts/data/acquisition-verification-corpus-lock.v1.json') }}
+      - name: Verify product tracker schema, Codex release history, and acquisition completeness
         run: |
+          npm run corpus:restore
           npm run verify:tracker
           npm run audit:codex-releases
+          npm run audit:acquisition-complete
+        env:
+          GH_TOKEN: ${{ github.token }}
       - name: Build production application and verify media & zero dev bundle leakage
         run: |
           npm run build
@@ -45,5 +54,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
-      - name: Run headless browser E2E smoke suite
-        run: npm run test:e2e:smoke
+      - name: Run headless browser E2E smoke and acquisition verification suites
+        run: |
+          npm run test:e2e:smoke
+          ACQ_E2E_ENGINES=chromium ACQ_E2E_OUT=/tmp/acq-e2e-ci.json npm run test:e2e:acquisition-verification

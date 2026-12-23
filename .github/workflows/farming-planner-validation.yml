@@ -30,6 +30,15 @@ jobs:
         with:
           path: .cache/catalog-media-packs
           key: catalog-media-pack-${{ hashFiles('scripts/data/catalog-media/pack-lock.v1.json') }}
+      - name: Cache verified online acquisition corpus pack
+        uses: actions/cache@v4
+        with:
+          path: .cache/online-acquisition-packs
+          key: online-acquisition-corpus-${{ hashFiles('scripts/data/acquisition-verification-corpus-lock.v1.json') }}
+      - name: Restore online acquisition corpus
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npm run corpus:restore
       - name: Regenerate from approved checked-in sources
         run: |
           npx tsx scripts/generate/generateQuestProfileMap.ts

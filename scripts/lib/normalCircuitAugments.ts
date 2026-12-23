@@ -54,11 +54,20 @@ export function buildNormalCircuitAugments(routes: readonly AcquisitionRoute[], 
             availability: "available", evidence: [patch, evidence],
         }));
         if (reward.itemId !== enduring) continue;
-        if (existing.length) throw new Error("Review existing Enduring Bastille routes.");
+        const expectedVendors = new Set(
+            reward.factions.map(offer => {
+                const faction = FACTION_AUGMENT_RANKS.find(f => f.name === offer.name && f.title === offer.rank);
+                return faction ? "data:vendor/syndicate/" + faction.slug : "";
+            }),
+        );
+        if (existing.some(r => !expectedVendors.has(r.sourceId))) {
+            throw new Error("Review existing Enduring Bastille routes.");
+        }
         for (const offer of reward.factions) {
             const faction = FACTION_AUGMENT_RANKS.find(f => f.name === offer.name && f.title === offer.rank);
             if (!faction) throw new Error("Review augment faction: " + reward.augment + "/" + offer.name);
             const vendor = "data:vendor/syndicate/" + faction.slug;
+            if (existing.some(r => r.sourceId === vendor)) continue;
             const rankEvidence: SourceEvidence = { ...evidence, dataset: "Warframe Wiki: Warframe Augment Mods",
                 field: "Warframe augment purchase rank and Standing" };
             added.push(AcquisitionRouteSchema.parse({

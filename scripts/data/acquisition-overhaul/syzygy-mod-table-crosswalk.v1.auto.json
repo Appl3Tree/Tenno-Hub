@@ -157,11 +157,12 @@
             "recordPath": "/Lotus/Upgrades/Mods/Sentinel/SentinelArmourMod",
             "field": "name",
             "sourceUrl": "https://github.com/WFCD/warframe-items",
+            "authorityLabel": "WFCD dataset",
             "confidence": "inferred"
           }
         ]
       },
-      "fingerprint": "259ed5047b5dad44e903431fc683a0d87db7b9f3162e5a80827b88af66084d3c",
+      "fingerprint": "e1defa47b2130f57b2e7e9365a04f976bb61bf3180602a5849a7f109ceb2a0c5",
       "targetIds": [
         "route:53003ef99da76773ebfc5cba",
         "route:b304993fa8315ca9bfa2f389"
@@ -378,11 +379,12 @@
             "recordPath": "/Lotus/Upgrades/Mods/Melee/WeaponBlockingTauntMod",
             "field": "name",
             "sourceUrl": "https://github.com/WFCD/warframe-items",
+            "authorityLabel": "WFCD dataset",
             "confidence": "inferred"
           }
         ]
       },
-      "fingerprint": "aab785cb7e30d55028b83dfa5c0ec7dd18318950b27191f30b4395e95ffd6afe",
+      "fingerprint": "da976d7497b262420c5b53fbf6387ed803f5124570446b947241ca6eaac6fd88",
       "targetIds": [
         "route:d9bcdf8a9d4315be4f3584a3",
         "route:e24e6e0550e042ea14f8e6e2"
@@ -543,11 +545,12 @@
             "recordPath": "/Lotus/Upgrades/Mods/Warframe/AvatarProcTimeMod",
             "field": "name",
             "sourceUrl": "https://github.com/WFCD/warframe-items",
+            "authorityLabel": "WFCD dataset",
             "confidence": "inferred"
           }
         ]
       },
-      "fingerprint": "102d74d4b0394437f023e89a18db14e5e64c5afe67013b9099b34e2f0195c261",
+      "fingerprint": "06d02fd0e1a5ac8b83e992d06bf56cededc0722da4582645e8fec19f5b640e59",
       "targetIds": [
         "route:f13815057812f61dba74c34e",
         "route:bcdf8c864faf8fdd7896752a"

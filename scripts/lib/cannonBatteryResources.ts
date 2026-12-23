@@ -62,8 +62,11 @@ export function reconcileCannonBatteryResources(routes: AcquisitionRoute[], cata
                 trigger: { kind: "known", value: .8, semantics: "independent-roll" } },
             evidence: [...route.evidence, official, wiki] }));
     }
-    if (find(cannon, "Isos").length) throw new Error("Review existing Cannon Battery Isos route.");
     const isosId = "items:/Lotus/Types/Items/RailjackMiscItems/IsosRailjackItem";
+    const existingIsos = find(cannon, "Isos");
+    if (existingIsos.length > 1 || (existingIsos.length === 1 && existingIsos[0]!.rewardItemId !== isosId)) {
+        throw new Error("Review existing Cannon Battery Isos route.");
+    }
     const template = find(cannon, "Carbides")[0];
     if (!template || catalog[isosId]?.displayName !== "Isos") throw new Error("Cannon Battery Isos identity changed.");
     const id = "official-route:" + createHash("sha256").update(cannon + "/Isos/resource").digest("hex").slice(0, 24);
@@ -74,6 +77,7 @@ export function reconcileCannonBatteryResources(routes: AcquisitionRoute[], cata
         chance: { kind: "conditional", value: .2211, semantics: "table-slot", condition: "Source drop roll",
             trigger: { kind: "known", value: .8, semantics: "independent-roll" } },
         evidence: [official, wiki] });
+    for (const existing of existingIsos) removedIds.add(existing.id);
     return { routes: routes.filter(r => !removedIds.has(r.id)).map(r => replacements.get(r.id) ?? r).concat(newRoute), removed };
 }
 

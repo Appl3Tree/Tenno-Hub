@@ -111,6 +111,7 @@ export const EXPECTED_FEATURE_IDS = [
     "FEAT-CODEX-RELEASE-DATA",
     "FEAT-CODEX-UNIFIED",
     "FEAT-CODEX-SPECIALIST-SYNC",
+    "FEAT-ACQUISITION-VERIFICATION",
 ] as const;
 
 export const EXPECTED_FEATURE_CONTROLS: Readonly<Record<string, readonly string[]>> = {
@@ -187,6 +188,13 @@ export const EXPECTED_FEATURE_CONTROLS: Readonly<Record<string, readonly string[
         "Return to Codex context bar",
         "See all results in Codex action",
         "Browse this update Dossier link",
+    ],
+    "FEAT-ACQUISITION-VERIFICATION": [
+        "How to Get Action-Grouped Summary & Filter Reset",
+        "Show All Acquisition Methods Toggle",
+        "Source Disagreement Disclosure Details",
+        "Partial Blueprint Load Retry Button",
+        "Acquisition Verification Dev Dashboard Search & Filters",
     ],
 };
 

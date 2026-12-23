@@ -40,9 +40,15 @@ describe("documented boss regional resource drops", () => {
         const result = buildRegionalBossResourceRoutes([{ ...row, sourceId: "data:resourcebyavatar/kela-de-thaym" }], catalog);
         expect(result.routes.length).toBeGreaterThan(0);
         for (const route of result.routes) {
-            expect(route.costs).toEqual([{ currencyId: "currency:judgement-points", amount: 12 }]);
-            expect(route.prerequisites).toContainEqual({ kind: "other", id: "currency:judgement-points", minimum: 25 });
-            expect(route.context.stageLabel).toContain("13 refunded");
+            expect(route.costs).toEqual([]);
+            expect(route.inputs).toEqual([{ itemId: "items:/Lotus/Types/Items/MiscItems/KelaArenaToken", count: 12 }]);
+            expect(route.inputDisposition).toBe("known");
+            expect(route.prerequisites).toContainEqual({
+                kind: "item-balance",
+                id: "items:/Lotus/Types/Items/MiscItems/KelaArenaToken",
+                minimum: 25,
+            });
+            expect(route.context.stageLabel).toContain("13 retained");
         }
     });
     it("exposes verified boss routes to shared availability consumers", () => {

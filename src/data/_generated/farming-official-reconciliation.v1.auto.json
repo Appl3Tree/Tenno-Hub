@@ -18,31 +18,31 @@
     "Resource Drops by Source": 1711,
     "Additional Item Drops by Source": 76
   },
-  "matched": 35265,
-  "unchangedRoutes": 33291,
-  "unmatched": 8685,
+  "matched": 37831,
+  "unchangedRoutes": 35743,
+  "unmatched": 6119,
   "ambiguous": 0,
-  "correctedRoutes": 1503,
+  "correctedRoutes": 1576,
   "conflictingOfficialContexts": 16,
   "gapCountsByReason": {
-    "reward-label-not-mapped": 4335,
-    "reward-route-missing": 2874,
-    "context-mismatch": 296,
-    "source-route-missing": 1168,
+    "reward-label-not-mapped": 4340,
+    "context-mismatch": 298,
+    "reward-route-missing": 332,
+    "source-route-missing": 1137,
     "ambiguous-reward-identity": 2,
     "source-identity-unregistered": 10,
     "conflicting-official-rows": 16
   },
   "gapCountsByIdentityResolution": {
-    "canonical-missing": 5029,
-    "canonical-exact": 3557,
-    "source-alias-exact": 112,
-    "canonical-ambiguous": 3
+    "canonical-missing": 5028,
+    "canonical-exact": 991,
+    "source-alias-exact": 114,
+    "canonical-ambiguous": 2
   },
   "bySection": {
     "Missions": {
-      "matched": 5558,
-      "unmatched": 4993,
+      "matched": 7691,
+      "unmatched": 2860,
       "ambiguous": 0
     },
     "Relics": {
@@ -51,33 +51,33 @@
       "ambiguous": 0
     },
     "Keys": {
-      "matched": 258,
-      "unmatched": 299,
+      "matched": 522,
+      "unmatched": 35,
       "ambiguous": 0
     },
     "Dynamic Location Rewards": {
-      "matched": 617,
-      "unmatched": 110,
+      "matched": 634,
+      "unmatched": 93,
       "ambiguous": 0
     },
     "Sorties": {
-      "matched": 5,
-      "unmatched": 8,
+      "matched": 6,
+      "unmatched": 7,
       "ambiguous": 0
     },
     "Cetus Bounty Rewards": {
-      "matched": 523,
-      "unmatched": 188,
+      "matched": 586,
+      "unmatched": 125,
       "ambiguous": 0
     },
     "Orb Vallis Bounty Rewards": {
-      "matched": 329,
-      "unmatched": 145,
+      "matched": 332,
+      "unmatched": 142,
       "ambiguous": 0
     },
     "Cambion Drift Bounty Rewards": {
-      "matched": 785,
-      "unmatched": 108,
+      "matched": 794,
+      "unmatched": 99,
       "ambiguous": 0
     },
     "Zariman Bounty Rewards": {
@@ -96,41 +96,41 @@
       "ambiguous": 0
     },
     "Mod Drops by Source": {
-      "matched": 5735,
-      "unmatched": 1772,
+      "matched": 5736,
+      "unmatched": 1771,
       "ambiguous": 0
     },
     "Blueprint/Item Drops by Source": {
-      "matched": 561,
-      "unmatched": 14,
+      "matched": 562,
+      "unmatched": 13,
       "ambiguous": 0
     },
     "Resource Drops by Source": {
-      "matched": 810,
-      "unmatched": 881,
+      "matched": 881,
+      "unmatched": 810,
       "ambiguous": 0
     },
     "Additional Item Drops by Source": {
-      "matched": 52,
-      "unmatched": 24,
+      "matched": 55,
+      "unmatched": 21,
       "ambiguous": 0
     }
   },
-  "addedRoutes": 3565,
+  "addedRoutes": 1042,
   "additionsWithheldForOfficialConflicts": 0,
-  "rowsResolvedByOfficialAdditions": 3627,
+  "rowsResolvedByOfficialAdditions": 1063,
   "rowsResolvedByRelicReconciliation": 1534,
   "rowsResolvedByCurrencyPayouts": 2649,
   "rowsResolvedByNarmerBounties": 18,
   "rowsResolvedByRegionalBosses": 10,
   "ambiguousRelicLocations": 0,
-  "rowsCoveredByOfficialEvidence": 43103,
-  "unmatchedAfterOfficialAdditions": 847,
+  "rowsCoveredByOfficialEvidence": 43105,
+  "unmatchedAfterOfficialAdditions": 845,
   "unresolvedGapCountsByReason": {
     "ambiguous-reward-identity": 2,
     "conflicting-official-rows": 12,
-    "reward-label-not-mapped": 239,
-    "source-route-missing": 587
+    "reward-label-not-mapped": 245,
+    "source-route-missing": 581
   },
   "limitations": [
     "Only exact reward identities and matching source contexts are verified.",
