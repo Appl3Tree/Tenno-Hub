@@ -419,5 +419,24 @@
       "FEAT-ACQUISITION-VERIFICATION"
     ],
     "summary": "Independently verifies Nakki (0->10), Yam (10->15), Vodyanoi (15->25) non-consumed Judgement Points thresholds, Merrow (25 held / 12 consumed), Citrine Otak costs (1,500 Belric / 1,550 Rania), Crystal Bastion Collection (740p), and 276 cross-provider drop-rate disagreements."
+  },
+  {
+    "id": "RES-WW-PRIME-LEGENDS-AND-MASTERY-ELIGIBILITY",
+    "topic": "Warframe Wiki Prime Vault, Prime Legends (Update 45 Perita), Vanguard Relics & Mastery Rank Eligibility Rules",
+    "sourceUrl": "https://wiki.warframe.com/w/Prime_Legends?oldid=2835000",
+    "sourceAuthority": "warframe_wiki",
+    "sectionOrRow": "Prime Legends (oldid=2835000), Prime Vault (oldid=2832794), Mastery Rank > Mastery Points & Total Mastery, Module:Warframes/data, Module:Weapons/data, DE Drop Tables (16 Dec 2026)",
+    "patchVersion": "45.0.5",
+    "scope": "Canonical Prime vs Non-Prime vs Vaulted vs Prime Resurgence classification across completed gear, blueprints, parts, relics, Primed Mods, and cosmetics, plus exact Mastery XP eligibility across modular & exalted items",
+    "platform": "PC / Cross-Platform",
+    "effectiveDate": "2026-12-16",
+    "retrievalDate": "2026-12-23",
+    "inputFingerprint": "prime-legends-2835000-prime-vault-2832794-mastery-rank-2026-12-23",
+    "coveredEntityIds": [
+      "FEAT-CODEX-INCLUSION-EXCLUSION-FILTERS",
+      "DEF-CODEX-NOT-MASTERED-DROPS-NA",
+      "DEF-CODEX-PRIME-CLASSIFICATION-PARITY"
+    ],
+    "summary": "Verifies Update 45 Prime Legends permanently unvaulted Perita relics alongside Railjack evergreen Primes, retired Vanguard C1/E1/M1/P1 event relics (Protea Prime vaulted), Galariak/Sagek/War Prime permanent availability, Primed Mods & Void Relics & Ascaris Prime & cosmetics as Non-Prime, and exact Mastery eligibility (Kitgun Chambers, Zaw Strikes, Amp Prisms, K-Drive Boards, Venari/Venari Prime, Plexus eligible; Landing Craft, Exalted Weapons, Beast Claws, Laika, Velocipod Tags, and non-strike/chamber modular parts ineligible)."
   }
 ]

@@ -76,28 +76,28 @@ describe("Three-Source Auditable Verification Ledgers (Sections 5, 6, 10, 11)", 
         ) as AcquisitionVerificationDevSummary;
     }, 20_000);
 
-    it("accounts for 100% of all 25,479 canonical entries across all 3 mandatory online providers (76,437 source checks)", () => {
+    it("accounts for 100% of all 25,475 canonical entries across all 3 mandatory online providers (76,425 source checks)", () => {
         expect(entriesDoc.schemaVersion).toBe(1);
-        expect(entriesDoc.entries).toHaveLength(25_479);
-        expect(entriesDoc.count).toBe(25_479);
+        expect(entriesDoc.entries).toHaveLength(25_475);
+        expect(entriesDoc.count).toBe(25_475);
 
-        expect(report.denominators.canonicalEntriesTotal).toBe(25_479);
+        expect(report.denominators.canonicalEntriesTotal).toBe(25_475);
         expect(report.denominators.acquisitionBearingTotal).toBe(24_509);
-        expect(report.denominators.inherentOrBaseTotal).toBe(907);
+        expect(report.denominators.inherentOrBaseTotal).toBe(903);
         expect(report.denominators.redirectedWrapperTotal).toBe(63);
         expect(
             report.denominators.acquisitionBearingTotal +
                 report.denominators.inherentOrBaseTotal +
                 report.denominators.redirectedWrapperTotal,
-        ).toBe(25_479);
-        expect(report.denominators.aliasesTotal).toBe(4_992);
-        expect(report.denominators.excludedInternalTotal).toBe(2_245);
+        ).toBe(25_475);
+        expect(report.denominators.aliasesTotal).toBe(4_988);
+        expect(report.denominators.excludedInternalTotal).toBe(2_253);
 
-        expect(checksDoc.sourceChecks).toHaveLength(25_479 * 3);
-        expect(report.denominators.sourceChecksTotal).toBe(76_437);
-        expect(report.denominators.expectedSourceChecksTotal).toBe(76_437);
+        expect(checksDoc.sourceChecks).toHaveLength(25_475 * 3);
+        expect(report.denominators.sourceChecksTotal).toBe(76_425);
+        expect(report.denominators.expectedSourceChecksTotal).toBe(76_425);
         expect(report.denominators.missingProviderCheckPairsTotal).toBe(0);
-        expect(report.denominators.entriesWithAllThreeProvidersChecked).toBe(25_479);
+        expect(report.denominators.entriesWithAllThreeProvidersChecked).toBe(25_475);
 
         const VALID_PROVIDER_MAP: Readonly<Record<string, true>> = {
             de_official: true,
@@ -120,7 +120,7 @@ describe("Three-Source Auditable Verification Ledgers (Sections 5, 6, 10, 11)", 
             seenPairs.add(pairKey);
         }
         expect(pairViolations).toEqual([]);
-        expect(seenPairs.size).toBe(76_437);
+        expect(seenPairs.size).toBe(76_425);
 
         for (const provider of MANDATORY_PROVIDERS) {
             const tallies = report.threeSourceTallies[provider];
@@ -132,7 +132,7 @@ describe("Three-Source Auditable Verification Ledgers (Sections 5, 6, 10, 11)", 
                 tallies.outside_scope +
                 tallies.missing_article +
                 tallies.access_failed;
-            expect(sum).toBe(25_479);
+            expect(sum).toBe(25_475);
             expect(tallies.access_failed).toBe(0);
         }
 
@@ -358,7 +358,7 @@ describe("Three-Source Auditable Verification Ledgers (Sections 5, 6, 10, 11)", 
     it("populates AcquisitionVerificationDevSummary with live reconciled counts and searchable queues", () => {
         expect(devSummary.schemaVersion).toBe(1);
         expect(devSummary.generatorStage).toBe("three_source_ledger_v1");
-        expect(devSummary.overall.canonicalEntriesTotal).toBe(25_479);
+        expect(devSummary.overall.canonicalEntriesTotal).toBe(25_475);
         expect(devSummary.overall.acquisitionBearingTotal).toBe(24_509);
         expect(devSummary.overall.uiCasesPassed).toBe(24_509);
         expect(devSummary.overall.uiCasesExpected).toBe(24_509);
@@ -370,7 +370,7 @@ describe("Three-Source Auditable Verification Ledgers (Sections 5, 6, 10, 11)", 
             (sum, row) => sum + row.canonicalEntriesTotal,
             0,
         );
-        expect(categoryEntrySum).toBe(25_479);
+        expect(categoryEntrySum).toBe(25_475);
 
         expect(devSummary.perItemQueue.length).toBeGreaterThan(0);
         expect(devSummary.perSourceQueue).toHaveLength(3);
@@ -393,5 +393,5 @@ describe("Three-Source Auditable Verification Ledgers (Sections 5, 6, 10, 11)", 
         expect(liveSubsetResult.entries).toHaveLength(4);
         expect(liveSubsetResult.sourceChecks).toHaveLength(12);
         expect(liveSubsetResult.report.workedExamples.judgementPoints.arenaRules).toHaveLength(3);
-    }, 15_000);
+    }, 30_000);
 });

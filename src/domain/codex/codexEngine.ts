@@ -1,6 +1,8 @@
+import { matchesTriStateFilter } from "../filters/triStateFilter";
 import {
+    CODEX_AVAILABILITY_OPTIONS,
     CODEX_CATEGORIES,
-    type CodexAvailabilityFilter,
+    type CodexAvailabilityKey,
     type CodexCategoryKey,
     type CodexIndexEntry,
     type CodexMasteryFilter,
@@ -58,6 +60,8 @@ export interface CodexWorkerPlayerOverlay {
     /** Completed prerequisite IDs for spoiler protection. */
     completedPrereqIds: string[];
     spoilerProtection: boolean;
+    /** Canonical IDs currently obtainable via active Varzia Prime Resurgence rotation. */
+    resurgenceCids?: string[];
 }
 
 export interface CodexQueryRequestPayload {
@@ -65,10 +69,11 @@ export interface CodexQueryRequestPayload {
     releaseFilter: CodexReleaseFilter;
     includeCategories: CodexCategoryKey[];
     excludeCategories: CodexCategoryKey[];
+    includeAvailability: CodexAvailabilityKey[];
+    excludeAvailability: CodexAvailabilityKey[];
     ownership: CodexOwnershipFilter;
     goalsOnly: boolean;
     mastery: CodexMasteryFilter;
-    availability: CodexAvailabilityFilter;
     groupRelated: boolean;
     releaseStatus: CodexReleaseStatusFilter;
     sort: CodexSortKey;
@@ -81,6 +86,7 @@ export interface CodexGroupChildItem {
     quantity: number;
     isMastered: boolean;
     inGoals: boolean;
+    isPrimeResurgence: boolean;
 }
 
 export interface CodexResultRow {
@@ -89,6 +95,7 @@ export interface CodexResultRow {
     quantity: number;
     isMastered: boolean;
     inGoals: boolean;
+    isPrimeResurgence: boolean;
     /** True when placed in the trailing "Release date unverified / bounded" section of chronological sorts. */
     inUnverifiedChronologySection: boolean;
     /** Present in groupRelated mode when a parent header is shown for context only without matching the active filter itself. */
@@ -99,7 +106,7 @@ export interface CodexResultRow {
 
 export interface CodexCategoryCountItem {
     category: CodexCategoryKey;
-    /** Count of items matching search + release + ownership/other filters (used on category pills). */
+    /** Count of items matching all non-category filters (potential matches shown on category pills). */
     availableCount: number;
     /** Count after category include/exclude is also applied. */
     matchedCount: number;
@@ -107,6 +114,14 @@ export interface CodexCategoryCountItem {
     missing: number;
     unknown: number;
     untracked: number;
+}
+
+export interface CodexAvailabilityCountItem {
+    key: CodexAvailabilityKey;
+    /** Count of items matching all non-availability filters (potential matches shown on Prime controls). */
+    availableCount: number;
+    /** Count after availability include/exclude is also applied. */
+    matchedCount: number;
 }
 
 export interface CodexQueryResult {
@@ -117,6 +132,10 @@ export interface CodexQueryResult {
     verifiedChronologyCount: number;
     unverifiedChronologyCount: number;
     categoryCounts: Record<CodexCategoryKey, CodexCategoryCountItem>;
+    availabilityCounts: Record<CodexAvailabilityKey, CodexAvailabilityCountItem> & {
+        unresolvedAvailableCount: number;
+        unresolvedMatchedCount: number;
+    };
     ownershipCounts: {
         owned: number;
         missing: number;
@@ -135,7 +154,9 @@ export interface CodexQueryResult {
     };
     /** Ordered display rows (flat items, or grouped items when groupRelated === true). */
     rows: CodexResultRow[];
-    /** All matching goal-eligible missing canonical IDs (for "Preview all matching missing" bulk goal action). */
+    /** All matching goal-eligible canonical IDs that can be selected/added (excludes owned, untracked, and already in goals). */
+    allMatchingGoalSelectableCids: string[];
+    /** All matching goal-eligible confirmed-missing canonical IDs (for "Preview all matching missing" bulk goal action). */
     allMatchingMissingGoalEligibleCids: string[];
 }
 
@@ -247,7 +268,7 @@ function evalFastOverlayState(
     goalsSet: ReadonlySet<string>,
 ): { ownership: "owned" | "missing" | "unknown" | "untracked"; quantity: number; isMastered: boolean; inGoals: boolean } {
     const rawQty = ov.ownedCounts[entry.cid] ?? 0;
-    const isMastered = masteredSet.has(entry.cid);
+    const isMastered = entry.ownMode === "equipment_mastery" && masteredSet.has(entry.cid);
     const inGoals = goalsSet.has(entry.cid);
     const isExplicitZero =
         recordedZeroSet.has(entry.cid) ||
@@ -271,8 +292,28 @@ function evalFastOverlayState(
         if (ov.hasEquipmentOrStockData && !isMastered) return { ownership: "missing", quantity: 0, isMastered: false, inGoals };
         return { ownership: "unknown", quantity: 0, isMastered, inGoals };
     }
-    if (rawQty > 0) return { ownership: "owned", quantity: rawQty, isMastered, inGoals };
-    return { ownership: ov.hasStockInventorySnapshot || isExplicitZero ? "missing" : "unknown", quantity: 0, isMastered, inGoals };
+    if (rawQty > 0) return { ownership: "owned", quantity: rawQty, isMastered: false, inGoals };
+    return { ownership: ov.hasStockInventorySnapshot || isExplicitZero ? "missing" : "unknown", quantity: 0, isMastered: false, inGoals };
+}
+
+function resolveEffectiveAvailability(
+    entry: CodexIndexEntry,
+    resurgenceSet: ReadonlySet<string>,
+): { availKey: CodexAvailabilityKey | null; isPrimeResurgence: boolean } {
+    if (entry.primeState === 0) {
+        return { availKey: "non_prime", isPrimeResurgence: false };
+    }
+    if (entry.primeState === 1) {
+        return { availKey: "prime_available", isPrimeResurgence: resurgenceSet.has(entry.cid) };
+    }
+    if (entry.primeState === 2) {
+        if (resurgenceSet.has(entry.cid)) {
+            return { availKey: "prime_available", isPrimeResurgence: true };
+        }
+        return { availKey: "prime_vaulted", isPrimeResurgence: false };
+    }
+    // primeState === 3 (unresolved Prime classification)
+    return { availKey: null, isPrimeResurgence: false };
 }
 
 export function executeCodexQuery(
@@ -285,14 +326,18 @@ export function executeCodexQuery(
     const effectiveSort: Exclude<CodexSortKey, "auto"> =
         req.sort === "auto" ? (queryNorm ? "relevance" : "newest") : req.sort;
 
-    const includeSet = new Set<CodexCategoryKey>(req.includeCategories);
-    const excludeSet = new Set<CodexCategoryKey>(req.excludeCategories);
+    const includeCatSet = new Set<CodexCategoryKey>(req.includeCategories);
+    const excludeCatSet = new Set<CodexCategoryKey>(req.excludeCategories);
+    const includeAvailSet = new Set<CodexAvailabilityKey>(req.includeAvailability ?? []);
+    const excludeAvailSet = new Set<CodexAvailabilityKey>(req.excludeAvailability ?? []);
+
     const ownedModsSet = new Set(req.overlay.ownedModPaths);
     const ownedArcanesSet = new Set(req.overlay.ownedArcanePaths);
     const recordedZeroSet = new Set(req.overlay.recordedZeroCids ?? []);
     const masteredSet = new Set(req.overlay.masteredCids);
     const goalsSet = new Set(req.overlay.activeGoalCids);
     const completedPrereqSet = new Set(req.overlay.completedPrereqIds);
+    const resurgenceSet = new Set(req.overlay.resurgenceCids ?? []);
 
     const categoryCounts = Object.fromEntries(
         CODEX_CATEGORIES.map((c) => [
@@ -308,6 +353,21 @@ export function executeCodexQuery(
             } satisfies CodexCategoryCountItem,
         ]),
     ) as Record<CodexCategoryKey, CodexCategoryCountItem>;
+
+    const availabilityCounts = {
+        ...(Object.fromEntries(
+            CODEX_AVAILABILITY_OPTIONS.map((o) => [
+                o.key,
+                {
+                    key: o.key,
+                    availableCount: 0,
+                    matchedCount: 0,
+                } satisfies CodexAvailabilityCountItem,
+            ]),
+        ) as Record<CodexAvailabilityKey, CodexAvailabilityCountItem>),
+        unresolvedAvailableCount: 0,
+        unresolvedMatchedCount: 0,
+    };
 
     const ownershipCounts = {
         owned: 0,
@@ -334,9 +394,11 @@ export function executeCodexQuery(
             verifiedChronologyCount: 0,
             unverifiedChronologyCount: 0,
             categoryCounts,
+            availabilityCounts,
             ownershipCounts,
             precisionCounts,
             rows: [],
+            allMatchingGoalSelectableCids: [],
             allMatchingMissingGoalEligibleCids: [],
         };
     }
@@ -345,10 +407,12 @@ export function executeCodexQuery(
         entry: CodexIndexEntry;
         score: number;
         state: ReturnType<typeof evalFastOverlayState>;
+        isPrimeResurgence: boolean;
         hasVerifiedChronology: boolean;
     };
 
     const matchedItems: ScoredMatch[] = [];
+    const allMatchingGoalSelectableCids: string[] = [];
     const allMatchingMissingGoalEligibleCids: string[] = [];
 
     for (let i = 0; i < dataset.prepared.length; i += 1) {
@@ -384,24 +448,21 @@ export function executeCodexQuery(
             if (req.releaseStatus === "unverified" && e.prec !== "unverified") continue;
         }
 
-        // 4. Availability filter
-        if (req.availability !== "all") {
-            if (req.availability === "prime_available" && e.primeState !== 1) continue;
-            if (req.availability === "prime_vaulted" && e.primeState !== 2) continue;
-            if (req.availability === "non_prime" && e.primeState !== 0) continue;
-        }
-
-        // 5. Text search
+        // 4. Text search
         const score = queryNorm ? scorePreparedEntry(prep, queryNorm, queryTokens) : 1;
         if (score <= 0) continue;
 
-        // 6. Player state filters (goals, mastery; accumulate stable ownership rollup BEFORE req.ownership so selecting Missing never collapses completion % to 0%)
+        // 5. Player state filters (goals & mastery)
         const st = evalFastOverlayState(e, req.overlay, ownedModsSet, ownedArcanesSet, recordedZeroSet, masteredSet, goalsSet);
         if (req.goalsOnly && !st.inGoals) continue;
         if (req.mastery !== "all") {
-            if (e.ownMode !== "equipment_mastery") continue;
-            if (req.mastery === "mastered" && !st.isMastered) continue;
-            if (req.mastery === "unmastered" && st.isMastered) continue;
+            if (req.mastery === "mastered") {
+                if (e.ownMode !== "equipment_mastery" || !st.isMastered) continue;
+            } else if (req.mastery === "hide_mastered") {
+                if (e.ownMode === "equipment_mastery" && st.isMastered) continue;
+            } else if (req.mastery === "unmastered") {
+                if (e.ownMode !== "equipment_mastery" || st.isMastered) continue;
+            }
         }
 
         const passesOwnershipFilter =
@@ -410,14 +471,23 @@ export function executeCodexQuery(
             (req.ownership === "missing" && st.ownership === "missing") ||
             (req.ownership === "unknown" && st.ownership === "unknown");
 
-        // Available count BEFORE category include/exclude reflects active ownership filter for pills
-        if (passesOwnershipFilter) {
+        const effAvail = resolveEffectiveAvailability(e, resurgenceSet);
+        const passesCategory = matchesTriStateFilter(e.cat, includeCatSet, excludeCatSet);
+        const passesAvailability = matchesTriStateFilter(effAvail.availKey, includeAvailSet, excludeAvailSet);
+
+        // Symmetric facet potential-match counts before each group's own selection
+        if (passesAvailability && passesOwnershipFilter) {
             categoryCounts[e.cat].availableCount += 1;
         }
+        if (passesCategory && passesOwnershipFilter) {
+            if (effAvail.availKey) {
+                availabilityCounts[effAvail.availKey].availableCount += 1;
+            } else {
+                availabilityCounts.unresolvedAvailableCount += 1;
+            }
+        }
 
-        // 7. Category include (OR) and exclude
-        if (excludeSet.has(e.cat)) continue;
-        if (includeSet.size > 0 && !includeSet.has(e.cat)) continue;
+        if (!passesCategory || !passesAvailability) continue;
 
         // Stable update/category ownership breakdown independent of Ownership=Missing toggle
         const catBucket = categoryCounts[e.cat];
@@ -431,14 +501,28 @@ export function executeCodexQuery(
         if (!passesOwnershipFilter) continue;
 
         catBucket.matchedCount += 1;
+        if (effAvail.availKey) {
+            availabilityCounts[effAvail.availKey].matchedCount += 1;
+        } else {
+            availabilityCounts.unresolvedMatchedCount += 1;
+        }
         precisionCounts[e.prec] += 1;
 
-        if (e.goalEligible && st.ownership === "missing" && !st.inGoals) {
-            allMatchingMissingGoalEligibleCids.push(e.cid);
+        if (e.goalEligible && e.ownMode !== "cosmetic_untracked" && !st.inGoals && st.ownership !== "owned" && st.ownership !== "untracked") {
+            allMatchingGoalSelectableCids.push(e.cid);
+            if (st.ownership === "missing") {
+                allMatchingMissingGoalEligibleCids.push(e.cid);
+            }
         }
 
         const hasVerifiedChronology = e.prec === "exact" || e.prec === "family" || e.prec === "date_only";
-        matchedItems.push({ entry: e, score, state: st, hasVerifiedChronology });
+        matchedItems.push({
+            entry: e,
+            score,
+            state: st,
+            isPrimeResurgence: effAvail.isPrimeResurgence,
+            hasVerifiedChronology,
+        });
     }
 
     if (ownershipCounts.durableDenominator > 0) {
@@ -460,7 +544,6 @@ export function executeCodexQuery(
         if (effectiveSort === "za") {
             return b.entry.name.localeCompare(a.entry.name) || a.entry.cid.localeCompare(b.entry.cid);
         }
-        // Chronological sorts ("newest" or "oldest"): keep interval/unverified out of chronological claims in trailing section!
         if (a.hasVerifiedChronology !== b.hasVerifiedChronology) {
             return a.hasVerifiedChronology ? -1 : 1;
         }
@@ -473,7 +556,6 @@ export function executeCodexQuery(
                 if (ordDiff !== 0) return ordDiff;
             }
         } else {
-            // Bounded intervals come before truly unverified entries in the trailing section
             const aUnv = a.entry.prec === "unverified" ? 1 : 0;
             const bUnv = b.entry.prec === "unverified" ? 1 : 0;
             if (aUnv !== bUnv) return aUnv - bUnv;
@@ -499,6 +581,7 @@ export function executeCodexQuery(
             quantity: m.state.quantity,
             isMastered: m.state.isMastered,
             inGoals: m.state.inGoals,
+            isPrimeResurgence: m.isPrimeResurgence,
             inUnverifiedChronologySection: isChronologicalSort && !m.hasVerifiedChronology,
         }));
         return {
@@ -508,15 +591,15 @@ export function executeCodexQuery(
             verifiedChronologyCount,
             unverifiedChronologyCount,
             categoryCounts,
+            availabilityCounts,
             ownershipCounts,
             precisionCounts,
             rows,
+            allMatchingGoalSelectableCids,
             allMatchingMissingGoalEligibleCids,
         };
     }
 
-    // Group related items mode:
-    // Each identity's eligibility was evaluated BEFORE grouping; context-only parents are labeled and never inflate totalMatchingCount!
     const groupedOrder: string[] = [];
     const matchedByGroup = new Map<string, ScoredMatch[]>();
     for (const m of matchedItems) {
@@ -541,6 +624,7 @@ export function executeCodexQuery(
                 quantity: single.state.quantity,
                 isMastered: single.state.isMastered,
                 inGoals: single.state.inGoals,
+                isPrimeResurgence: single.isPrimeResurgence,
                 inUnverifiedChronologySection: isChronologicalSort && !single.hasVerifiedChronology,
             });
             continue;
@@ -557,6 +641,7 @@ export function executeCodexQuery(
                     quantity: c.state.quantity,
                     isMastered: c.state.isMastered,
                     inGoals: c.state.inGoals,
+                    isPrimeResurgence: c.isPrimeResurgence,
                 }));
             groupedRows.push({
                 entry: rootMatch.entry,
@@ -564,11 +649,11 @@ export function executeCodexQuery(
                 quantity: rootMatch.state.quantity,
                 isMastered: rootMatch.state.isMastered,
                 inGoals: rootMatch.state.inGoals,
+                isPrimeResurgence: rootMatch.isPrimeResurgence,
                 inUnverifiedChronologySection: isChronologicalSort && !rootMatch.hasVerifiedChronology,
                 groupChildren: children.length > 0 ? children : undefined,
             });
         } else {
-            // Find canonical root from full dataset for context header (if not spoiler-gated!), without inflating counts
             const allGroupMembers = dataset.byGroupKey.get(gk) ?? [];
             const contextRoot = allGroupMembers.find(
                 (cand) =>
@@ -576,13 +661,13 @@ export function executeCodexQuery(
                     !(req.overlay.spoilerProtection && cand.spoilerPrereq && !completedPrereqSet.has(cand.spoilerPrereq)),
             );
             if (contextRoot) {
-                const rootSt = evalFastOverlayState(contextRoot, req.overlay, ownedModsSet, ownedArcanesSet, recordedZeroSet, masteredSet, goalsSet);
                 groupedRows.push({
                     entry: contextRoot,
-                    ownership: rootSt.ownership,
-                    quantity: rootSt.quantity,
-                    isMastered: rootSt.isMastered,
-                    inGoals: rootSt.inGoals,
+                    ownership: "unknown",
+                    quantity: 0,
+                    isMastered: false,
+                    inGoals: false,
+                    isPrimeResurgence: false,
                     inUnverifiedChronologySection: isChronologicalSort && members.every((m) => !m.hasVerifiedChronology),
                     isContextOnlyParent: true,
                     groupChildren: members.map((c) => ({
@@ -591,6 +676,7 @@ export function executeCodexQuery(
                         quantity: c.state.quantity,
                         isMastered: c.state.isMastered,
                         inGoals: c.state.inGoals,
+                        isPrimeResurgence: c.isPrimeResurgence,
                     })),
                 });
             } else {
@@ -601,14 +687,19 @@ export function executeCodexQuery(
                     quantity: primary.state.quantity,
                     isMastered: primary.state.isMastered,
                     inGoals: primary.state.inGoals,
+                    isPrimeResurgence: primary.isPrimeResurgence,
                     inUnverifiedChronologySection: isChronologicalSort && !primary.hasVerifiedChronology,
-                    groupChildren: members.slice(1).map((c) => ({
-                        entry: c.entry,
-                        ownership: c.state.ownership,
-                        quantity: c.state.quantity,
-                        isMastered: c.state.isMastered,
-                        inGoals: c.state.inGoals,
-                    })),
+                    groupChildren:
+                        members.length > 1
+                            ? members.slice(1).map((c) => ({
+                                  entry: c.entry,
+                                  ownership: c.state.ownership,
+                                  quantity: c.state.quantity,
+                                  isMastered: c.state.isMastered,
+                                  inGoals: c.state.inGoals,
+                                  isPrimeResurgence: c.isPrimeResurgence,
+                              }))
+                            : undefined,
                 });
             }
         }
@@ -621,9 +712,11 @@ export function executeCodexQuery(
         verifiedChronologyCount,
         unverifiedChronologyCount,
         categoryCounts,
+        availabilityCounts,
         ownershipCounts,
         precisionCounts,
         rows: groupedRows,
+        allMatchingGoalSelectableCids,
         allMatchingMissingGoalEligibleCids,
     };
 }

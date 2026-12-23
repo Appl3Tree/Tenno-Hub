@@ -74,6 +74,40 @@ function formatReleaseBadgeLabel(entry: Pick<CodexIndexEntry, "prec" | "relLabel
     return clean || "Release unverified";
 }
 
+function PrimeStatusBadge({
+    entry,
+    isPrimeResurgence,
+}: {
+    entry: Pick<CodexIndexEntry, "primeState">;
+    isPrimeResurgence: boolean;
+}) {
+    if (isPrimeResurgence) {
+        return (
+            <span
+                title="Vaulted Prime currently obtainable through Varzia's active Prime Resurgence"
+                className="rounded-md border border-[color:var(--wf-accent-gold)]/55 bg-[color:var(--wf-warning-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[color:var(--wf-accent-gold)]"
+            >
+                Prime · Resurgence
+            </span>
+        );
+    }
+    if (entry.primeState === 1) {
+        return (
+            <span className="rounded-md border border-[color:var(--wf-accent-gold)]/40 bg-[color:var(--wf-warning-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[color:var(--wf-accent-gold)]">
+                Prime
+            </span>
+        );
+    }
+    if (entry.primeState === 2) {
+        return (
+            <span className="rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--wf-text-muted)]">
+                Vaulted Prime
+            </span>
+        );
+    }
+    return null;
+}
+
 function OwnershipBadge({
     ownership,
     quantity,
@@ -266,7 +300,7 @@ function GroupChildRow({
     onAddGoal: (entry: CodexIndexEntry) => void;
     eager?: boolean;
 }) {
-    const { entry, ownership, quantity, isMastered, inGoals } = child;
+    const { entry, ownership, quantity, isMastered, inGoals, isPrimeResurgence } = child;
 
     return (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1.5">
@@ -294,9 +328,10 @@ function GroupChildRow({
                         {entry.name}
                     </button>
                     <div className="mt-0.5 flex flex-wrap items-center gap-1">
+                        <PrimeStatusBadge entry={entry} isPrimeResurgence={isPrimeResurgence} />
                         <ReleaseBadge entry={entry} />
                         <OwnershipBadge ownership={ownership} quantity={quantity} />
-                        {isMastered ? (
+                        {entry.ownMode === "equipment_mastery" && isMastered ? (
                             <span className="rounded-md border border-[color:var(--wf-accent-teal)]/35 bg-[color:var(--wf-accent-teal)]/12 px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--wf-accent-teal)]">
                                 Mastered
                             </span>
@@ -357,7 +392,16 @@ const CodexGridCard = memo(function CodexGridCard({
     onAddGoal: (entry: CodexIndexEntry) => void;
     eager?: boolean;
 }) {
-    const { entry, ownership, quantity, isMastered, inGoals, isContextOnlyParent, groupChildren } = row;
+    const {
+        entry,
+        ownership,
+        quantity,
+        isMastered,
+        inGoals,
+        isPrimeResurgence,
+        isContextOnlyParent,
+        groupChildren,
+    } = row;
     const typeLabel = formatCategoryTypeLabel(entry);
     const childrenList = groupChildren ?? [];
     const shownChildren = isGroupExpanded ? childrenList : childrenList.slice(0, 3);
@@ -367,15 +411,65 @@ const CodexGridCard = memo(function CodexGridCard({
         [selectedChildSignature],
     );
 
+    if (isContextOnlyParent) {
+        return (
+            <article className="flex min-w-0 flex-col justify-between rounded-2xl border border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)]/80 p-3">
+                <div>
+                    <div className="flex flex-wrap items-center justify-between gap-1.5">
+                        <span className="truncate text-xs font-semibold text-[color:var(--wf-text-muted)]">
+                            {entry.groupLabel || entry.name} family
+                        </span>
+                        <span className="rounded-md border border-dashed border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--wf-text-dim)]">
+                            Parent filtered out
+                        </span>
+                    </div>
+                    {childrenList.length > 0 ? (
+                        <div className="mt-2.5 space-y-1.5">
+                            <div className="text-[11px] font-semibold text-[color:var(--wf-text-muted)]">
+                                Matched related items ({childrenList.length})
+                            </div>
+                            {shownChildren.map((child) => (
+                                <GroupChildRow
+                                    key={child.entry.cid}
+                                    child={child}
+                                    isChecked={Boolean(selectedChildSet?.has(child.entry.cid))}
+                                    onToggleSelectCid={onToggleSelectCid}
+                                    onInspectEntry={onInspectEntry}
+                                    onAddGoal={onAddGoal}
+                                    eager={eager}
+                                />
+                            ))}
+                            {hiddenChildrenCount > 0 ? (
+                                <button
+                                    type="button"
+                                    onClick={() => onToggleExpandGroup(entry.groupKey)}
+                                    className="min-h-11 sm:min-h-7 w-full rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-1 text-xs font-medium text-[color:var(--wf-accent-text)] hover:border-[color:var(--wf-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                >
+                                    Show {hiddenChildrenCount} more related {hiddenChildrenCount === 1 ? "item" : "items"}
+                                </button>
+                            ) : isGroupExpanded && childrenList.length > 3 ? (
+                                <button
+                                    type="button"
+                                    onClick={() => onToggleExpandGroup(entry.groupKey)}
+                                    className="min-h-11 sm:min-h-7 w-full rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-1 text-xs font-medium text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                >
+                                    Collapse related items
+                                </button>
+                            ) : null}
+                        </div>
+                    ) : null}
+                </div>
+            </article>
+        );
+    }
+
     return (
         <article
             className={[
                 "flex min-w-0 flex-col justify-between rounded-2xl border p-3 transition-colors",
                 isChecked
                     ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)]/35"
-                    : isContextOnlyParent
-                        ? "border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)]/80"
-                        : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] hover:border-[color:var(--wf-border-strong)]",
+                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] hover:border-[color:var(--wf-border-strong)]",
             ].join(" ")}
         >
             <div>
@@ -397,20 +491,7 @@ const CodexGridCard = memo(function CodexGridCard({
                         </button>
                         <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-1.5">
-                                {isContextOnlyParent ? (
-                                    <span className="rounded-md border border-dashed border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[color:var(--wf-text-muted)]">
-                                        Context parent
-                                    </span>
-                                ) : null}
-                                {entry.primeState === 1 ? (
-                                    <span className="rounded-md border border-[color:var(--wf-accent-gold)]/40 bg-[color:var(--wf-warning-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[color:var(--wf-accent-gold)]">
-                                        Prime
-                                    </span>
-                                ) : entry.primeState === 2 ? (
-                                    <span className="rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--wf-text-muted)]">
-                                        Vaulted Prime
-                                    </span>
-                                ) : null}
+                                <PrimeStatusBadge entry={entry} isPrimeResurgence={isPrimeResurgence} />
                                 {entry.mr !== null && entry.mr > 0 ? (
                                     <span className="rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-1.5 py-0.5 font-mono text-[10px] text-[color:var(--wf-text-dim)]">
                                         MR {entry.mr}
@@ -436,7 +517,6 @@ const CodexGridCard = memo(function CodexGridCard({
                         entry={entry}
                         ownership={ownership}
                         inGoals={inGoals}
-                        isContextOnlyParent={isContextOnlyParent}
                         checked={isChecked}
                         layoutMode="grid"
                         onToggle={onToggleSelectCid}
@@ -445,10 +525,8 @@ const CodexGridCard = memo(function CodexGridCard({
 
                 <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
                     <ReleaseBadge entry={entry} />
-                    {!isContextOnlyParent ? (
-                        <OwnershipBadge ownership={ownership} quantity={quantity} />
-                    ) : null}
-                    {isMastered ? (
+                    <OwnershipBadge ownership={ownership} quantity={quantity} />
+                    {entry.ownMode === "equipment_mastery" && isMastered ? (
                         <span className="inline-flex items-center rounded-md border border-[color:var(--wf-accent-teal)]/35 bg-[color:var(--wf-accent-teal)]/12 px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--wf-accent-teal)]">
                             Mastered
                         </span>
@@ -479,7 +557,7 @@ const CodexGridCard = memo(function CodexGridCard({
                             <button
                                 type="button"
                                 onClick={() => onToggleExpandGroup(entry.groupKey)}
-                                className="min-h-10 sm:min-h-7 w-full rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-1 text-xs font-medium text-[color:var(--wf-accent-text)] hover:border-[color:var(--wf-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                className="min-h-11 sm:min-h-7 w-full rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-1 text-xs font-medium text-[color:var(--wf-accent-text)] hover:border-[color:var(--wf-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                             >
                                 Show {hiddenChildrenCount} more related {hiddenChildrenCount === 1 ? "item" : "items"}
                             </button>
@@ -487,7 +565,7 @@ const CodexGridCard = memo(function CodexGridCard({
                             <button
                                 type="button"
                                 onClick={() => onToggleExpandGroup(entry.groupKey)}
-                                className="min-h-10 sm:min-h-7 w-full rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-1 text-xs font-medium text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                className="min-h-11 sm:min-h-7 w-full rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-1 text-xs font-medium text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                             >
                                 Collapse related items
                             </button>
@@ -497,7 +575,7 @@ const CodexGridCard = memo(function CodexGridCard({
             </div>
 
             <div className="mt-3 flex items-center justify-end gap-1.5 border-t border-[color:var(--wf-border-subtle)] pt-2.5">
-                {!isContextOnlyParent && entry.goalEligible && !inGoals && ownership !== "owned" ? (
+                {entry.goalEligible && !inGoals && ownership !== "owned" ? (
                     <button
                         type="button"
                         onClick={() => onAddGoal(entry)}
@@ -542,7 +620,16 @@ const CodexListRow = memo(function CodexListRow({
     onAddGoal: (entry: CodexIndexEntry) => void;
     eager?: boolean;
 }) {
-    const { entry, ownership, quantity, isMastered, inGoals, isContextOnlyParent, groupChildren } = row;
+    const {
+        entry,
+        ownership,
+        quantity,
+        isMastered,
+        inGoals,
+        isPrimeResurgence,
+        isContextOnlyParent,
+        groupChildren,
+    } = row;
     const typeLabel = formatCategoryTypeLabel(entry);
     const childrenList = groupChildren ?? [];
     const shownChildren = isGroupExpanded ? childrenList : childrenList.slice(0, 3);
@@ -552,15 +639,60 @@ const CodexListRow = memo(function CodexListRow({
         [selectedChildSignature],
     );
 
+    if (isContextOnlyParent) {
+        return (
+            <article className="rounded-xl border border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)]/80 px-3 py-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="truncate text-xs font-semibold text-[color:var(--wf-text-muted)]">
+                        {entry.groupLabel || entry.name} family
+                    </span>
+                    <span className="rounded-md border border-dashed border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--wf-text-dim)]">
+                        Parent filtered out · {childrenList.length} matched related {childrenList.length === 1 ? "item" : "items"}
+                    </span>
+                </div>
+                {childrenList.length > 0 ? (
+                    <div className="mt-2 space-y-1.5 sm:pl-4">
+                        {shownChildren.map((child) => (
+                            <GroupChildRow
+                                key={child.entry.cid}
+                                child={child}
+                                isChecked={Boolean(selectedChildSet?.has(child.entry.cid))}
+                                onToggleSelectCid={onToggleSelectCid}
+                                onInspectEntry={onInspectEntry}
+                                onAddGoal={onAddGoal}
+                                eager={eager}
+                            />
+                        ))}
+                        {hiddenChildrenCount > 0 ? (
+                            <button
+                                type="button"
+                                onClick={() => onToggleExpandGroup(entry.groupKey)}
+                                className="min-h-11 sm:min-h-7 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-xs font-medium text-[color:var(--wf-accent-text)] hover:border-[color:var(--wf-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                            >
+                                Show {hiddenChildrenCount} more related {hiddenChildrenCount === 1 ? "item" : "items"}
+                            </button>
+                        ) : isGroupExpanded && childrenList.length > 3 ? (
+                            <button
+                                type="button"
+                                onClick={() => onToggleExpandGroup(entry.groupKey)}
+                                className="min-h-11 sm:min-h-7 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-xs font-medium text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                            >
+                                Collapse related items
+                            </button>
+                        ) : null}
+                    </div>
+                ) : null}
+            </article>
+        );
+    }
+
     return (
         <article
             className={[
                 "rounded-xl border px-3 py-2 transition-colors",
                 isChecked
                     ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)]/35"
-                    : isContextOnlyParent
-                        ? "border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)]/80"
-                        : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] hover:border-[color:var(--wf-border-strong)]",
+                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] hover:border-[color:var(--wf-border-strong)]",
             ].join(" ")}
         >
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -569,7 +701,6 @@ const CodexListRow = memo(function CodexListRow({
                         entry={entry}
                         ownership={ownership}
                         inGoals={inGoals}
-                        isContextOnlyParent={isContextOnlyParent}
                         checked={isChecked}
                         layoutMode="list"
                         onToggle={onToggleSelectCid}
@@ -598,20 +729,7 @@ const CodexListRow = memo(function CodexListRow({
                             >
                                 {entry.name}
                             </button>
-                            {isContextOnlyParent ? (
-                                <span className="rounded-md border border-dashed border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[color:var(--wf-text-muted)]">
-                                    Context parent
-                                </span>
-                            ) : null}
-                            {entry.primeState === 1 ? (
-                                <span className="rounded-md border border-[color:var(--wf-accent-gold)]/40 bg-[color:var(--wf-warning-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[color:var(--wf-accent-gold)]">
-                                    Prime
-                                </span>
-                            ) : entry.primeState === 2 ? (
-                                <span className="rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--wf-text-muted)]">
-                                    Vaulted Prime
-                                </span>
-                            ) : null}
+                            <PrimeStatusBadge entry={entry} isPrimeResurgence={isPrimeResurgence} />
                             {entry.mr !== null && entry.mr > 0 ? (
                                 <span className="rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-1.5 py-0.5 font-mono text-[10px] text-[color:var(--wf-text-dim)]">
                                     MR {entry.mr}
@@ -627,39 +745,37 @@ const CodexListRow = memo(function CodexListRow({
                 <div className="flex flex-wrap items-center justify-between gap-1.5 pl-12 sm:justify-end sm:pl-0">
                     <div className="flex flex-wrap items-center gap-1.5">
                         <ReleaseBadge entry={entry} />
-                    {!isContextOnlyParent ? (
                         <OwnershipBadge ownership={ownership} quantity={quantity} />
-                    ) : null}
-                        {isMastered ? (
+                        {entry.ownMode === "equipment_mastery" && isMastered ? (
                             <span className="inline-flex items-center rounded-md border border-[color:var(--wf-accent-teal)]/35 bg-[color:var(--wf-accent-teal)]/12 px-1.5 py-0.5 text-[11px] font-medium text-[color:var(--wf-accent-teal)]">
                                 Mastered
                             </span>
                         ) : null}
                     </div>
                     <div className="flex shrink-0 items-center gap-1.5">
-                    {inGoals ? (
-                        <span className="inline-flex min-h-11 sm:min-h-8 items-center rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2.5 text-xs font-medium text-[color:var(--wf-accent-text)]">
-                            In Goals
-                        </span>
-                    ) : !isContextOnlyParent && entry.goalEligible && ownership !== "owned" ? (
+                        {inGoals ? (
+                            <span className="inline-flex min-h-11 sm:min-h-8 items-center rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2.5 text-xs font-medium text-[color:var(--wf-accent-text)]">
+                                In Goals
+                            </span>
+                        ) : entry.goalEligible && ownership !== "owned" ? (
+                            <button
+                                type="button"
+                                onClick={() => onAddGoal(entry)}
+                                aria-label={`Add ${entry.name} to Goals`}
+                                className="inline-flex min-h-11 sm:min-h-8 items-center rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 text-xs font-medium text-[color:var(--wf-text)] transition-colors hover:border-[color:var(--wf-accent-border)] hover:text-[color:var(--wf-accent-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                            >
+                                + Goal
+                            </button>
+                        ) : null}
                         <button
                             type="button"
-                            onClick={() => onAddGoal(entry)}
-                            aria-label={`Add ${entry.name} to Goals`}
-                            className="inline-flex min-h-11 sm:min-h-8 items-center rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 text-xs font-medium text-[color:var(--wf-text)] transition-colors hover:border-[color:var(--wf-accent-border)] hover:text-[color:var(--wf-accent-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                            data-codex-cid={entry.cid}
+                            onClick={() => onInspectEntry(entry)}
+                            aria-label={`Inspect ${entry.name} in Codex Dossier`}
+                            className="inline-flex min-h-11 sm:min-h-8 items-center rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 text-xs font-semibold text-[color:var(--wf-text-strong)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                         >
-                            + Goal
+                            Inspect
                         </button>
-                    ) : null}
-                    <button
-                        type="button"
-                        data-codex-cid={entry.cid}
-                        onClick={() => onInspectEntry(entry)}
-                        aria-label={`Inspect ${entry.name} in Codex Dossier`}
-                        className="inline-flex min-h-11 sm:min-h-8 items-center rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 text-xs font-semibold text-[color:var(--wf-text-strong)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
-                    >
-                        Inspect
-                    </button>
                     </div>
                 </div>
             </div>
@@ -683,7 +799,7 @@ const CodexListRow = memo(function CodexListRow({
                         <button
                             type="button"
                             onClick={() => onToggleExpandGroup(entry.groupKey)}
-                            className="min-h-10 sm:min-h-7 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-xs font-medium text-[color:var(--wf-accent-text)] hover:border-[color:var(--wf-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                            className="min-h-11 sm:min-h-7 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-xs font-medium text-[color:var(--wf-accent-text)] hover:border-[color:var(--wf-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                         >
                             Show {hiddenChildrenCount} more related {hiddenChildrenCount === 1 ? "item" : "items"}
                         </button>
@@ -691,7 +807,7 @@ const CodexListRow = memo(function CodexListRow({
                         <button
                             type="button"
                             onClick={() => onToggleExpandGroup(entry.groupKey)}
-                            className="min-h-10 sm:min-h-7 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-xs font-medium text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                            className="min-h-11 sm:min-h-7 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-xs font-medium text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                         >
                             Collapse related items
                         </button>
@@ -746,7 +862,7 @@ function estimateDisplayRowHeight(
         const shownCount = expandedGroupKeys.has(vrow.item.entry.groupKey)
             ? children.length
             : Math.min(children.length, 3);
-        const base = columnCount <= 1 ? 104 : 68;
+        const base = vrow.item.isContextOnlyParent ? 44 : columnCount <= 1 ? 104 : 68;
         return children.length === 0 ? base : base + 34 + shownCount * 58;
     }
     let maxChildren = 0;
@@ -1142,13 +1258,13 @@ export const CodexResultViews = forwardRef<CodexResultViewsHandle, CodexResultVi
                         if (vrow.kind === "unverified_divider") return false;
                         if (vrow.kind === "list_row") {
                             return (
-                                vrow.item.entry.cid === focusedCid ||
+                                (!vrow.item.isContextOnlyParent && vrow.item.entry.cid === focusedCid) ||
                                 Boolean(vrow.item.groupChildren?.some((c) => c.entry.cid === focusedCid))
                             );
                         }
                         return vrow.items.some(
                             (it) =>
-                                it.entry.cid === focusedCid ||
+                                (!it.isContextOnlyParent && it.entry.cid === focusedCid) ||
                                 Boolean(it.groupChildren?.some((c) => c.entry.cid === focusedCid)),
                         );
                     };
@@ -1179,7 +1295,14 @@ export const CodexResultViews = forwardRef<CodexResultViewsHandle, CodexResultVi
                         requestAnimationFrame(() => {
                             const root = scrollportRef.current ?? document;
                             const targetBtn = findInspectButtonByCid(root, focusedCid);
-                            targetBtn?.focus({ preventScroll: true });
+                            if (targetBtn) {
+                                targetBtn.focus({ preventScroll: true });
+                            } else {
+                                const fallbackBtn =
+                                    root.querySelector<HTMLElement>("[data-codex-cid]") ??
+                                    document.querySelector<HTMLElement>('[aria-label="Search all Codex collectibles"]');
+                                fallbackBtn?.focus({ preventScroll: true });
+                            }
                         });
                     });
                 }
@@ -1199,130 +1322,106 @@ export const CodexResultViews = forwardRef<CodexResultViewsHandle, CodexResultVi
 
         const safeStart = Math.max(0, Math.min(displayRows.length, windowSlice.start));
         const safeEnd = Math.max(safeStart, Math.min(displayRows.length, windowSlice.end));
-        const renderedSlice = displayRows.slice(safeStart, safeEnd);
-        const topSpacerPx = safeStart > 0 ? Math.max(0, (offsets[safeStart] ?? 0) - ROW_GAP_PX) : 0;
-        const bottomSpacerPx =
-            safeEnd < displayRows.length ? Math.max(0, totalHeight - (offsets[safeEnd] ?? totalHeight)) : 0;
-
-        const gridColsClass =
-            columnCount === 1
-                ? "grid-cols-1"
-                : columnCount === 2
-                    ? "grid-cols-2"
-                    : columnCount === 3
-                        ? "grid-cols-3"
-                        : "grid-cols-4";
+        const topSpacerHeight = offsets[safeStart] ?? 0;
+        const bottomSpacerHeight = Math.max(0, totalHeight - (offsets[safeEnd] ?? totalHeight));
 
         return (
             <CollectionScrollSurface
                 scrollportRef={scrollportRef}
                 contentRef={contentRef}
+                ariaLabel="Codex collectibles results"
                 onScroll={() => {
-                    const scroller = getActiveScroller(scrollportRef.current);
-                    if (scroller && scroller === scrollportRef.current) {
-                        onScrollPositionChange?.(scroller.scrollTop);
+                    const active = getActiveScroller(scrollportRef.current) ?? scrollportRef.current;
+                    if (active) {
+                        onScrollPositionChange?.(active.scrollTop);
                     }
                     recomputeWindow();
                 }}
-                ariaLabel="Codex collectibles results"
-                className="bg-[color:var(--wf-bg-canvas)]"
+                className={hasFloatingSelectionBar ? "pb-24 sm:pb-20" : undefined}
             >
                 {topContent}
 
-                <div
-                    ref={rowsAnchorRef}
-                    className={[
-                        "min-w-0 flex-1 p-2.5 sm:p-3.5",
-                        hasFloatingSelectionBar ? "pb-24 sm:pb-20" : "",
-                    ].join(" ")}
-                >
+                <div ref={rowsAnchorRef} className="p-2.5 sm:p-3.5">
                     {emptyOrStatusContent ? (
                         emptyOrStatusContent
-                    ) : (
-                        <div className="flex flex-col" style={{ gap: `${ROW_GAP_PX}px` }}>
-                            {topSpacerPx > 0 ? <div aria-hidden="true" style={{ height: `${topSpacerPx}px` }} /> : null}
-
-                            {renderedSlice.map((vrow, sliceOffset) => {
-                                const virtualIndex = safeStart + sliceOffset;
-                                if (vrow.kind === "unverified_divider") {
-                                    return (
-                                        <div
-                                            key={vrow.key}
-                                            ref={bindMeasuredRowRef(vrow.key)}
-                                            role="separator"
-                                            aria-label="Release date unverified section"
-                                            className="rounded-xl border border-dashed border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-soft)] px-3.5 py-2.5"
-                                        >
-                                            <div className="flex flex-wrap items-center justify-between gap-2">
-                                                <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[color:var(--wf-text-strong)]">
-                                                    Release date unverified ({vrow.unverifiedCount.toLocaleString()})
-                                                </span>
-                                                <span className="text-[11px] text-[color:var(--wf-text-muted)]">
-                                                    {vrow.verifiedCount > 0
-                                                        ? `Shown after ${vrow.verifiedCount.toLocaleString()} chronologically verified collectibles`
-                                                        : "No chronologically verified entries in current view"}
-                                                </span>
+                    ) : displayRows.length > 0 ? (
+                        <div>
+                            {topSpacerHeight > 0 ? <div style={{ height: topSpacerHeight }} aria-hidden="true" /> : null}
+                            <div className="flex flex-col gap-2.5">
+                                {displayRows.slice(safeStart, safeEnd).map((vrow, localIdx) => {
+                                    const absIdx = safeStart + localIdx;
+                                    const eagerRow = absIdx < 3;
+                                    if (vrow.kind === "unverified_divider") {
+                                        return (
+                                            <div
+                                                key={vrow.key}
+                                                ref={bindMeasuredRowRef(vrow.key)}
+                                                className="rounded-xl border border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3.5 py-2.5 text-xs text-[color:var(--wf-text-muted)]"
+                                            >
+                                                <div className="font-semibold text-[color:var(--wf-text-strong)]">
+                                                    Bounded interval &amp; release-unverified collectibles (
+                                                    {vrow.unverifiedCount.toLocaleString()})
+                                                </div>
+                                                <div className="mt-0.5 text-[11px] text-[color:var(--wf-text-dim)]">
+                                                    Kept separate after the {vrow.verifiedCount.toLocaleString()} exact-dated entries so bounded or undated items never impersonate a specific patch date.
+                                                </div>
                                             </div>
-                                            <p className="mt-0.5 text-xs text-[color:var(--wf-text-muted)]">
-                                                Bounded-interval and unverified entries are kept separate from exact release-order claims and ordered alphabetically below.
-                                            </p>
-                                        </div>
-                                    );
-                                }
-
-                                if (vrow.kind === "list_row") {
-                                    const rowItem = vrow.item;
-                                    const isChecked = !rowItem.isContextOnlyParent && selectedCids.has(rowItem.entry.cid);
-                                    return (
-                                        <div key={vrow.key} ref={bindMeasuredRowRef(vrow.key)}>
-                                            <CodexListRow
-                                                row={rowItem}
-                                                isChecked={isChecked}
-                                                isGroupExpanded={expandedGroupKeys.has(rowItem.entry.groupKey)}
-                                                selectedChildSignature={buildSelectedChildSignature(rowItem.groupChildren, selectedCids)}
-                                                onToggleExpandGroup={onToggleExpandGroup}
-                                                onToggleSelectCid={onToggleSelectCid}
-                                                onInspectEntry={onInspectEntry}
-                                                onAddGoal={onAddGoal}
-                                                eager={virtualIndex < 18}
-                                            />
-                                        </div>
-                                    );
-                                }
-
-                                const eagerRow = virtualIndex * columnCount < 18;
-                                return (
-                                    <div
-                                        key={vrow.key}
-                                        ref={bindMeasuredRowRef(vrow.key)}
-                                        className={["grid gap-2.5", gridColsClass].join(" ")}
-                                    >
-                                        {vrow.items.map((item, colOffset) => {
-                                            const isChecked = !item.isContextOnlyParent && selectedCids.has(item.entry.cid);
-                                            return (
-                                                <CodexGridCard
-                                                    key={`${item.isContextOnlyParent ? "ctx:" : ""}${item.entry.cid}`}
-                                                    row={item}
-                                                    isChecked={isChecked}
-                                                    isGroupExpanded={expandedGroupKeys.has(item.entry.groupKey)}
-                                                    selectedChildSignature={buildSelectedChildSignature(item.groupChildren, selectedCids)}
+                                        );
+                                    }
+                                    if (vrow.kind === "list_row") {
+                                        const r = vrow.item;
+                                        return (
+                                            <div key={vrow.key} ref={bindMeasuredRowRef(vrow.key)}>
+                                                <CodexListRow
+                                                    row={r}
+                                                    isChecked={!r.isContextOnlyParent && selectedCids.has(r.entry.cid)}
+                                                    isGroupExpanded={expandedGroupKeys.has(r.entry.groupKey)}
+                                                    selectedChildSignature={buildSelectedChildSignature(
+                                                        r.groupChildren,
+                                                        selectedCids,
+                                                    )}
                                                     onToggleExpandGroup={onToggleExpandGroup}
                                                     onToggleSelectCid={onToggleSelectCid}
                                                     onInspectEntry={onInspectEntry}
                                                     onAddGoal={onAddGoal}
-                                                    eager={eagerRow && virtualIndex * columnCount + colOffset < 18}
+                                                    eager={eagerRow}
                                                 />
-                                            );
-                                        })}
-                                    </div>
-                                );
-                            })}
-
-                            {bottomSpacerPx > 0 ? (
-                                <div aria-hidden="true" style={{ height: `${bottomSpacerPx}px` }} />
-                            ) : null}
+                                            </div>
+                                        );
+                                    }
+                                    return (
+                                        <div
+                                            key={vrow.key}
+                                            ref={bindMeasuredRowRef(vrow.key)}
+                                            className="grid gap-2.5"
+                                            style={{
+                                                gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))`,
+                                            }}
+                                        >
+                                            {vrow.items.map((r) => (
+                                                <CodexGridCard
+                                                    key={`${r.isContextOnlyParent ? "ctx:" : ""}${r.entry.cid}`}
+                                                    row={r}
+                                                    isChecked={!r.isContextOnlyParent && selectedCids.has(r.entry.cid)}
+                                                    isGroupExpanded={expandedGroupKeys.has(r.entry.groupKey)}
+                                                    selectedChildSignature={buildSelectedChildSignature(
+                                                        r.groupChildren,
+                                                        selectedCids,
+                                                    )}
+                                                    onToggleExpandGroup={onToggleExpandGroup}
+                                                    onToggleSelectCid={onToggleSelectCid}
+                                                    onInspectEntry={onInspectEntry}
+                                                    onAddGoal={onAddGoal}
+                                                    eager={eagerRow}
+                                                />
+                                            ))}
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                            {bottomSpacerHeight > 0 ? <div style={{ height: bottomSpacerHeight }} aria-hidden="true" /> : null}
                         </div>
-                    )}
+                    ) : null}
                 </div>
             </CollectionScrollSurface>
         );

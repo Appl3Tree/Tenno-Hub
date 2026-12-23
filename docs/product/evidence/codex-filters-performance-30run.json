@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "generatedAtUtc": "2026-12-23T17:16:20.053Z",
+  "coldRunsPerProfile": 10,
+  "warmRunsPerAction": 30,
+  "baseProfiles": [
+    {
+      "build": "base-c148aef1",
+      "profile": "desktop-1440x900",
+      "cpuThrottle": 1,
+      "settleBudgetP95Ms": 200,
+      "feedbackBudgetP95Ms": 100,
+      "codexIndexReDownloadsDuring30WarmRuns": 0,
+      "heapMbAfter30Runs": 117.3,
+      "metrics": {
+        "coldCodexLoadMs": {
+          "runs": 10,
+          "min": 1066.85,
+          "p50": 1114.26,
+          "p95": 1159.11,
+          "max": 1159.11,
+          "mean": 1115.69
+        },
+        "warmCategoryVisualFeedbackMs": {
+          "runs": 30,
+          "min": 20.5,
+          "p50": 27.9,
+          "p95": 44.7,
+          "max": 45.7,
+          "mean": 28
+        },
+        "warmCategorySettleMs": {
+          "runs": 30,
+          "min": 20.5,
+          "p50": 27.9,
+          "p95": 45.7,
+          "max": 48,
+          "mean": 28.64
+        }
+      }
+    },
+    {
+      "build": "base-c148aef1",
+      "profile": "mobile-390x844-2xCpu",
+      "cpuThrottle": 2,
+      "settleBudgetP95Ms": 300,
+      "feedbackBudgetP95Ms": 100,
+      "codexIndexReDownloadsDuring30WarmRuns": 0,
+      "heapMbAfter30Runs": 214.58,
+      "metrics": {
+        "coldCodexLoadMs": {
+          "runs": 10,
+          "min": 1229.43,
+          "p50": 1259.78,
+          "p95": 1312.41,
+          "max": 1312.41,
+          "mean": 1270.18
+        },
+        "warmCategoryVisualFeedbackMs": {
+          "runs": 30,
+          "min": 15.5,
+          "p50": 20.4,
+          "p95": 31.1,
+          "max": 35.4,
+          "mean": 21.81
+        },
+        "warmCategorySettleMs": {
+          "runs": 30,
+          "min": 18.6,
+          "p50": 20.7,
+          "p95": 35.4,
+          "max": 43,
+          "mean": 22.76
+        }
+      }
+    }
+  ],
+  "candidateProfiles": [
+    {
+      "build": "candidate-feat-codex-filters-overhaul",
+      "profile": "desktop-1440x900",
+      "cpuThrottle": 1,
+      "settleBudgetP95Ms": 200,
+      "feedbackBudgetP95Ms": 100,
+      "codexIndexReDownloadsDuring30WarmRuns": 0,
+      "heapMbAfter30Runs": 242.23,
+      "metrics": {
+        "coldCodexLoadMs": {
+          "runs": 10,
+          "min": 1069.87,
+          "p50": 1111.71,
+          "p95": 1170.76,
+          "max": 1170.76,
+          "mean": 1116.35
+        },
+        "warmCategoryVisualFeedbackMs": {
+          "runs": 30,
+          "min": 16.8,
+          "p50": 24.9,
+          "p95": 29.8,
+          "max": 32.7,
+          "mean": 25.33
+        },
+        "warmCategorySettleMs": {
+          "runs": 30,
+          "min": 24.6,
+          "p50": 27.7,
+          "p95": 38.4,
+          "max": 135.1,
+          "mean": 32.03
+        },
+        "warmExcludeVaultedPrimeSettleMs": {
+          "runs": 30,
+          "min": 10.2,
+          "p50": 14.1,
+          "p95": 28.1,
+          "max": 107.4,
+          "mean": 18.12
+        },
+        "warmHideMasteredSettleMs": {
+          "runs": 30,
+          "min": 9.5,
+          "p50": 11.6,
+          "p95": 26.3,
+          "max": 122.2,
+          "mean": 16.71
+        },
+        "warmClearAllSettleMs": {
+          "runs": 30,
+          "min": 13,
+          "p50": 15.8,
+          "p95": 22.8,
+          "max": 54.1,
+          "mean": 17.37
+        }
+      }
+    },
+    {
+      "build": "candidate-feat-codex-filters-overhaul",
+      "profile": "mobile-390x844-2xCpu",
+      "cpuThrottle": 2,
+      "settleBudgetP95Ms": 300,
+      "feedbackBudgetP95Ms": 100,
+      "codexIndexReDownloadsDuring30WarmRuns": 0,
+      "heapMbAfter30Runs": 440.6,
+      "metrics": {
+        "coldCodexLoadMs": {
+          "runs": 10,
+          "min": 1391.47,
+          "p50": 1430.95,
+          "p95": 1535.55,
+          "max": 1535.55,
+          "mean": 1443.68
+        },
+        "warmCategoryVisualFeedbackMs": {
+          "runs": 30,
+          "min": 18.5,
+          "p50": 21.7,
+          "p95": 25.4,
+          "max": 32.1,
+          "mean": 22.31
+        },
+        "warmCategorySettleMs": {
+          "runs": 30,
+          "min": 36.7,
+          "p50": 42.9,
+          "p95": 59,
+          "max": 169.9,
+          "mean": 49.02
+        },
+        "warmExcludeVaultedPrimeSettleMs": {
+          "runs": 30,
+          "min": 24.6,
+          "p50": 27.4,
+          "p95": 75.4,
+          "max": 151.1,
+          "mean": 33.4
+        },
+        "warmHideMasteredSettleMs": {
+          "runs": 30,
+          "min": 21.6,
+          "p50": 25.5,
+          "p95": 42.5,
+          "max": 137.5,
+          "mean": 31.39
+        },
+        "warmClearAllSettleMs": {
+          "runs": 30,
+          "min": 25.9,
+          "p50": 32.9,
+          "p95": 51.4,
+          "max": 53.3,
+          "mean": 35.9
+        }
+      }
+    }
+  ],
+  "budgetsAllPassed": true
+}

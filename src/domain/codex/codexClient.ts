@@ -13,7 +13,8 @@ export function createCodexQueryClient(
     forceMainThreadFallback = false,
 ) {
     let worker: WorkerLike | null = null;
-    let workerFailed = forceMainThreadFallback || typeof Worker === "undefined";
+    let workerFailed =
+        forceMainThreadFallback || (makeWorker === createDefaultWorker && typeof Worker === "undefined");
     let disposed = false;
     let nextId = 0;
     let latestQueryId = 0;

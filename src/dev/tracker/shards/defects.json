@@ -1582,5 +1582,106 @@
       "src/components/acquisition/AcquisitionRouteList.tsx",
       "src/components/acquisition/acquisitionPresentation.ts"
     ]
+  },
+  {
+    "id": "DEF-CODEX-CATEGORY-PRIME-EXCLUSION-UX",
+    "title": "Codex Category Bubbles Reset on Second Activation Instead of Cycling to Exclude, and Prime & Availability Lacks Multi-Select Exclusion",
+    "featureId": "FEAT-CODEX-INCLUSION-EXCLUSION-FILTERS",
+    "routeSlug": "codex",
+    "milestone": "M3",
+    "owner": "codex-search",
+    "severity": "P0",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Ordinary activation on any Category or Prime bubble cycles Neutral -> Include -> Exclude -> Neutral with zero button displacement, sibling +/- direct actions in Filters, and one-click clear per summary chip.",
+    "actualBehavior": "Baseline c148aef toggles Blueprints 18,408 -> 1,918 -> 18,408 on ordinary clicks (requiring Shift+Click for 16,490), Prime & Availability is single-choice only, and Progress category pills hide zero-match items mid-cycle.",
+    "reproductionSteps": [
+      "Open #/codex on a clean profile (18,408 visible collectibles with spoiler protection)",
+      "Click Blueprints twice and attempt to exclude Vaulted Primes without excluding Non-Prime or Available Primes"
+    ],
+    "environment": "Baseline c148aef1cd12df92bb5ed2da58b1e29e86422b8c",
+    "playerImpact": "Players on phone or desktop cannot hide Blueprints from the primary category row or hide only Vaulted Primes.",
+    "observation": "Reproduced on c148aef: toggleCategoryPill clears when isIncluded is true, CodexAvailabilityFilter is a single scalar union, and Progress filters by matchedCount > 0.",
+    "suspectedCause": "Binary toggle in toggleCategoryPill and single-select availability scalar in CodexQueryState.",
+    "verifiedRootCause": "toggleCategoryPill branches `if (isIncluded || isExcluded)` to neutral, CodexQueryState lacks includeAvailability/excludeAvailability lists, and Progress pills filter by matchedCount > 0 instead of availableCount > 0 || active.",
+    "fixSummary": "Implemented shared pure 3-state transitions (Neutral -> Include -> Exclude -> Neutral) in src/domain/filters/triStateFilter.ts, wired includeAvailability/excludeAvailability and avail/xavail URL params in codexTypes.ts/codexEngine.ts, added accessible cycling + sibling +/- controls in CodexFilterControls.tsx with zero-shift mobile header and >=44x44px coarse-pointer touch targets, and verified fixed-coordinate multi-tap in Chromium and WebKit.",
+    "retestIds": [
+      "QA-CODEX-TRI-STATE-AND-COMBINED-JOURNEY",
+      "QA-CODEX-TOUCH-STABILITY-AND-A11Y"
+    ],
+    "fileAnchors": [
+      "src/pages/Codex.tsx",
+      "src/domain/codex/codexTypes.ts",
+      "src/domain/codex/codexEngine.ts"
+    ]
+  },
+  {
+    "id": "DEF-CODEX-NOT-MASTERED-DROPS-NA",
+    "title": "Codex 'Not Mastered' Drops All Items Without Mastery (Mods 1,617->0, Arcanes 191->0) and Misclassifies Modular/Exalted Eligibility",
+    "featureId": "FEAT-CODEX-INCLUSION-EXCLUSION-FILTERS",
+    "routeSlug": "codex",
+    "milestone": "M3",
+    "owner": "codex-search",
+    "severity": "P0",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Selecting Not mastered (mr_state=hide_mastered) hides only confirmed mastered equipment while keeping Mods, Arcanes, Blueprints, Components, Relics, Resources, and Cosmetics, with an optional Mastery-eligible equipment only refinement (mr_state=unmastered) using exact Warframe Mastery eligibility and overLevelMastered rules.",
+    "actualBehavior": "Baseline c148aef skips every entry where ownMode !== 'equipment_mastery' before checking st.isMastered (dropping clean-profile total from 18,408 to 907, Mods to 0, Arcanes to 0), ignores standalone overLevelMastered entries, and misclassifies Velocipod Tags, Landing Craft, Exalted Weapons, Beast Claws, and K-Drive Boards.",
+    "reproductionSteps": [
+      "Open #/codex on a clean profile and select Mastery -> Not mastered",
+      "Observe total drops from 18,408 to 907 with 0 Mods and 0 Arcanes"
+    ],
+    "environment": "Baseline c148aef1cd12df92bb5ed2da58b1e29e86422b8c",
+    "playerImpact": "Players catching up on an update cannot hide mastered gear without losing every Mod, Arcane, Blueprint, Resource, and Relic in that update.",
+    "observation": "Reproduced in codexEngine.ts line 397 (`if (e.ownMode !== 'equipment_mastery') continue`), codexOwnership.ts line 250, masteryEquipment.ts line 18, and generateCodexReleaseIndex.ts.",
+    "verifiedRootCause": "codexEngine.ts gated both mastery modes on ownMode === 'equipment_mastery', lacked broad hide_mastered mode, skipped standalone overLevelMastered keys, and misclassified K-Drive Boards vs non-masterable items.",
+    "suspectedCause": "Single unmastered predicate conflating 'not mastered' with 'mastery-eligible equipment only'.",
+    "fixSummary": "Added broad mr_state=hide_mastered default for Not mastered (hiding only confirmed mastered equipment while keeping Mods, Arcanes, Blueprints, Components, Relics, Resources, and Cosmetics), preserved optional Mastery-eligible equipment only checkbox and legacy mr_state=unmastered links, fixed standalone overLevelMastered Rank-40 recognition in codexOwnership.ts, and corrected K-Drive Board / Zaw / Kitgun / Exalted mastery eligibility in masteryEquipment.ts and generateCodexReleaseIndex.ts.",
+    "retestIds": [
+      "QA-CODEX-TRI-STATE-AND-COMBINED-JOURNEY",
+      "QA-CODEX-EXHAUSTIVE-MEMBERSHIP-AND-FIXTURE"
+    ],
+    "fileAnchors": [
+      "src/domain/codex/codexEngine.ts",
+      "src/domain/codex/codexOwnership.ts",
+      "src/domain/catalog/masteryEquipment.ts",
+      "scripts/generate/generateCodexReleaseIndex.ts"
+    ]
+  },
+  {
+    "id": "DEF-CODEX-PRIME-CLASSIFICATION-PARITY",
+    "title": "Codex Prime Classification Diverges Across 1,474 Entries (70 Primed Mods, 577 Prime-Named Cosmetics/Resources, 777 Prime Blueprints/Parts, Vanguard Relics & Live Resurgence)",
+    "featureId": "FEAT-CODEX-INCLUSION-EXCLUSION-FILTERS",
+    "routeSlug": "codex",
+    "milestone": "M3",
+    "owner": "codex-search",
+    "severity": "P0",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Codex and Inventory agree on Prime classification: Primed Mods, Relics, Ascaris Prime, and Cosmetics are Non-Prime; Prime Blueprints, Parts, Sentinel Weapons, and Exalted Weapons reflect actual drop/parent vault status; Protea Prime (Vanguard relics) is Vaulted; active Varzia Prime Resurgence dynamically promotes vaulted Primes/parts to Available Primes with a distinct Resurgence badge.",
+    "actualBehavior": "Baseline c148aef marks 70 Primed Mods, Ascaris Prime, and 576 cosmetics/glyphs/noggles as Available Primes, marks all 335 Prime Blueprints and 442 Prime Components as Available Primes (0 Vaulted), treats Protea Prime as Available due to Vanguard relics failing RELIC_NAME_RE, and ignores live Varzia Prime Resurgence in Codex.",
+    "reproductionSteps": [
+      "Compare codex-index primeState against primeAvailability.ts and Warframe Wiki across all 19,715 Codex entries",
+      "Filter Available Primes or Exclude Vaulted Primes and inspect Primed Continuity, Ascaris Prime, Protea Prime Blueprint, and Varzia Resurgence items"
+    ],
+    "environment": "Baseline c148aef1cd12df92bb5ed2da58b1e29e86422b8c",
+    "playerImpact": "Excluding Vaulted Primes fails to hide 478+ vaulted Prime blueprints/parts and Protea Prime, while Including Available Primes returns Primed Mods, glyphs, noggles, and color palettes.",
+    "observation": "Reproduced across 1,474 canonical IDs in baseline audit.",
+    "suspectedCause": "Naive `/\\bPrime\\b/.test(name)` + `Boolean(rawRow?.vaulted)` in generateCodexReleaseIndex.ts, missing Vanguard tier in RELIC_NAME_RE, and no live vaultTrader overlay in Codex.",
+    "verifiedRootCause": "generateCodexReleaseIndex.ts used regex name matching without category/relic/parent resolution, primeAvailability.ts/inventoryFastIndex.ts/primeResurgence.ts omitted Vanguard/Requiem in relic regexes and rotation timestamp validation, primeInheritedParents.ts had wrong HildrynPrime path and missing _isPrimeByPath registration, and Codex lacked a VaultTrader resurgence overlay.",
+    "fixSummary": "Unified Prime classification across generateCodexReleaseIndex.ts, primeAvailability.ts, inventoryFastIndex.ts, primeResurgence.ts, and primeInheritedParents.ts (194/194 Prime equipment parity including Balefire Charger Prime / Hildryn Prime, 0 Primed Mods/Relics/Cosmetics misclassified, Vanguard relic support, rotation activation/expiry guards), and added compact 165 KB codex-resurgence-index.v1.auto.json live Resurgence overlay + badge.",
+    "retestIds": [
+      "QA-CODEX-EXHAUSTIVE-MEMBERSHIP-AND-FIXTURE",
+      "QA-CODEX-TRI-STATE-AND-COMBINED-JOURNEY"
+    ],
+    "fileAnchors": [
+      "scripts/generate/generateCodexReleaseIndex.ts",
+      "src/domain/catalog/primeAvailability.ts",
+      "src/domain/catalog/inventoryFastIndex.ts",
+      "src/domain/codex/codexEngine.ts"
+    ]
   }
 ]

@@ -1,32 +1,32 @@
 {
   "schemaVersion": 1,
-  "generatedAtUtc": "2026-12-23T09:56:20.113Z",
+  "generatedAtUtc": "2026-12-23T17:36:45.930Z",
   "generator": "scripts/buildAcquisitionVerificationLedgers.ts",
   "fingerprints": {
-    "canonicalInventorySha256": "5bbb3538f9548ba1e41f213c041f79eb4fe165de5a4f534777f904d911f08c6d",
+    "canonicalInventorySha256": "db92e7112f22f44ffcf24fa22807a2e989693bd7bd22dd68c9f8e3e78c7f2159",
     "independentInventorySha256": "006bde82d099a7695ec1bb4a972edf7dbe06c42c58d6b7611dd124bf4e562fe0",
     "deDropTablesSha256": "2573a0692ff6aea9d800653e4889bf352c11c974c83e6d64948c65711a5f33cb",
     "deDropTablesPublishedDate": "16 December, 2026",
     "warframeWikiUniverseSha256": "43f4bd13b0e588b4509a1f7811b1770b4d70e72698e1a258c8a613af85a283f7",
     "fandomWikiUniverseSha256": "74cad2e3269169ce2183637880ed1c658735f3d6267922c564acdf829969f366",
     "productionRoutesSha256": "6cc9e2f792085a280701fc20687eddc0f84937096cfedf2eec8ea866f76c1a40",
-    "productionDispositionsSha256": "b13935778bdce986fbbe097911c67aa442c84ce6aa8b1002554967908ff25c72"
+    "productionDispositionsSha256": "aedca4b6187f265c28dce8bcee1590217d7a91f27f439edbba0d21d9dfe24012"
   },
   "denominators": {
-    "canonicalEntriesTotal": 25479,
+    "canonicalEntriesTotal": 25475,
     "acquisitionBearingTotal": 24509,
-    "inherentOrBaseTotal": 907,
+    "inherentOrBaseTotal": 903,
     "redirectedWrapperTotal": 63,
-    "aliasesTotal": 4992,
-    "excludedInternalTotal": 2245,
-    "sourceChecksTotal": 76437,
-    "expectedSourceChecksTotal": 76437,
+    "aliasesTotal": 4988,
+    "excludedInternalTotal": 2253,
+    "sourceChecksTotal": 76425,
+    "expectedSourceChecksTotal": 76425,
     "missingProviderCheckPairsTotal": 0,
     "independentOpportunitiesTotal": 54193,
     "independentCurrentOpportunities": 52519,
     "independentHistoricalOpportunities": 1674,
     "entriesWithAtLeastOneIndependentOpportunity": 10030,
-    "entriesWithAllThreeProvidersChecked": 25479,
+    "entriesWithAllThreeProvidersChecked": 25475,
     "entriesWithFullThreeSourceCorroboration": 6708,
     "productionRoutesTotal": 59371,
     "productionDispositionsTotal": 15937,
@@ -35,7 +35,7 @@
     "legacyCertificationsTotal": 2429,
     "legacyCertificationsMissingFandom": 2429,
     "researchReviewsTotal": 5864,
-    "decisionsTotal": 37779
+    "decisionsTotal": 37775
   },
   "threeSourceTallies": {
     "de_official": {
@@ -43,12 +43,12 @@
       "contradicts": 0,
       "historical_only": 0,
       "searched_no_match": 1152,
-      "outside_scope": 17523,
+      "outside_scope": 17519,
       "missing_article": 0,
       "access_failed": 0
     },
     "warframe_wiki": {
-      "supports": 21385,
+      "supports": 21381,
       "contradicts": 7,
       "historical_only": 3889,
       "searched_no_match": 1,
@@ -57,7 +57,7 @@
       "access_failed": 0
     },
     "fandom_wiki": {
-      "supports": 21280,
+      "supports": 21276,
       "contradicts": 155,
       "historical_only": 3040,
       "searched_no_match": 5,

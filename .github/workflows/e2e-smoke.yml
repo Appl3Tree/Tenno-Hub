@@ -40,6 +40,7 @@ jobs:
           npm run corpus:restore
           npm run verify:tracker
           npm run audit:codex-releases
+          npx tsx scripts/verifyCodexFilterMatrix.ts
           npm run audit:acquisition-complete
         env:
           GH_TOKEN: ${{ github.token }}
@@ -54,7 +55,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
-      - name: Run headless browser E2E smoke and acquisition verification suites
+      - name: Run headless browser E2E smoke, Codex filter matrix, and acquisition verification suites
         run: |
           npm run test:e2e:smoke
+          CODEX_FILTERS_BROWSERS=chromium CODEX_FILTERS_E2E_OUT=/tmp/codex-filters-e2e-ci.json node scripts/e2e/verifyCodexFiltersE2e.mjs
           ACQ_E2E_ENGINES=chromium ACQ_E2E_OUT=/tmp/acq-e2e-ci.json npm run test:e2e:acquisition-verification

@@ -1291,5 +1291,106 @@
       "scripts/__tests__/refreshAcquisitionVerificationIncremental.test.ts",
       "scripts/data/acquisition-verification/verification-report.v1.json"
     ]
+  },
+  {
+    "id": "QA-CODEX-EXHAUSTIVE-MEMBERSHIP-AND-FIXTURE",
+    "featureId": "FEAT-CODEX-INCLUSION-EXCLUSION-FILTERS",
+    "routeSlug": "codex",
+    "entryPoint": "Codex Query Engine, Worker & Main-Thread Fallback",
+    "panel": "Deterministic A..L Fixture & Full 19,715-Entry Canonical Membership Suite",
+    "state": "12-record A..L controlled fixture + 108 Prime x Mastery combinations + full catalog canonical ID verification + live Varzia Resurgence transitions",
+    "recordType": "collectible",
+    "canonicalRecordId": "items:/Lotus/Powersuits/Werewolf/VorunaPrime",
+    "control": "Mastery Filter (All, Mastered, Not Mastered + Mastery-Eligible Equipment Only Checkbox)",
+    "action": "Execute all 16 controlled A..L fixture queries, Resurgence/mastery state transitions, all 108 Prime x Mastery combinations, pairwise category combinations, URL round-trips, and full-catalog disjoint/covering proofs across worker and fallback",
+    "expectedOutcome": "Exact matching canonical ID sets in every case with 0 missing/extra/duplicate IDs, unresolved entry L preserved under exclusions and omitted under positive selections, Primed Mods/Relics/Ascaris Prime classified Non-Prime, and worker === fallback.",
+    "fixture": "seeded_profile",
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "src/domain/codex/__tests__/codexControlledFixture.test.ts",
+      "src/domain/codex/__tests__/codexFilterOverhaul.test.ts",
+      "src/domain/codex/__tests__/codexFilterRegression.test.ts",
+      "scripts/verifyCodexFilterMatrix.ts"
+    ]
+  },
+  {
+    "id": "QA-CODEX-TRI-STATE-AND-COMBINED-JOURNEY",
+    "featureId": "FEAT-CODEX-INCLUSION-EXCLUSION-FILTERS",
+    "routeSlug": "codex",
+    "entryPoint": "#/codex & Shared URLs",
+    "panel": "Codex Command Bar, Advanced Filters, Summary Chips, Progress & Grouped Results",
+    "state": "Update 42 combined catch-up journey, legacy mr_state=unmastered URL, Back/Forward/Reload, Dossier & Specialist Workspace handoff",
+    "recordType": "collectible",
+    "canonicalRecordId": "items:/Lotus/Powersuits/Inkblot/Inkblot",
+    "control": "3-State Category Cycling Bubbles & All Types Reset",
+    "action": "Select Update 42, cycle Blueprints to Exclude, exclude Vaulted Primes, enable Not mastered, exclude/restore Mods, toggle Mastery-eligible equipment only, clear individual summary chips, traverse history, and verify bulk goal preview excludes hidden items",
+    "expectedOutcome": "Combined result keeps qualifying Mods, Arcanes, Components, Resources, Available/Resurgence Primes, and unmastered gear; each single chip removal reverses only that decision; context-only grouped parents expose zero result actions or selection; hidden items never enter bulk goals.",
+    "fixture": "seeded_profile",
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "scripts/e2e/verifyCodexFiltersE2e.mjs",
+      "docs/product/evidence/codex-filters-e2e-verification.json",
+      "src/domain/codex/__tests__/codexFilterOverhaul.test.ts"
+    ]
+  },
+  {
+    "id": "QA-CODEX-TOUCH-STABILITY-AND-A11Y",
+    "featureId": "FEAT-CODEX-INCLUSION-EXCLUSION-FILTERS",
+    "routeSlug": "codex",
+    "entryPoint": "#/codex Mobile Touch & Keyboard Navigation",
+    "panel": "Category Strip, Prime +/- Controls, Progress Row & Summary Overflow",
+    "state": "320px/390px compact touch viewports, 200% zoom, reduced motion, dark & light themes",
+    "recordType": "collectible",
+    "canonicalRecordId": "items:/Lotus/Types/Recipes/WarframeRecipes/GeodeBlueprint",
+    "control": "3-State Prime Availability Cycling Bubbles, Sibling +/- Buttons & All Reset",
+    "action": "Tap fixed (x,y) coordinates twice/thrice rapidly and separated by delay on Category, Prime, and Progress controls; test horizontal swipe/scroll non-activation; inspect ARIA labels, >=44x44px hit boxes, and 30-run warm p50/p95 latency",
+    "expectedOutcome": "Zero button coordinate shift across Neutral -> Include -> Exclude -> Neutral, swipes never toggle filters, accessible names announce option + state + next action without mixed-pressed ambiguity, zero horizontal page overflow down to 320px, and p95 feedback <=100ms / settle <=200ms desktop & <=300ms mobile.",
+    "fixture": "signed_out",
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "touch",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "scripts/e2e/verifyCodexFiltersE2e.mjs",
+      "scripts/e2e/benchmarkCodexFilters30Run.mjs",
+      "docs/product/evidence/codex-filters-e2e-verification.json",
+      "docs/product/evidence/codex-filters-performance-30run.json"
+    ]
   }
 ]

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "generatedAtUtc": "2026-12-23T17:53:25.690Z",
+  "baseBeforeScreenshots": {
+    "captured": true
+  },
+  "screenshotsDir": "/tmp/codex-filters-screenshots",
+  "screenshotsCount": 18,
+  "screenshots": [
+    "/tmp/codex-filters-screenshots/before-neutral-desktop-dark.png",
+    "/tmp/codex-filters-screenshots/before-blueprints-single-click-only-1918-desktop-dark.png",
+    "/tmp/codex-filters-screenshots/before-not-mastered-wipes-mods-arcanes-desktop-dark.png",
+    "/tmp/codex-filters-screenshots/before-neutral-mobile-390x844-dark.png",
+    "/tmp/codex-filters-screenshots/after-neutral-desktop-dark.png",
+    "/tmp/codex-filters-screenshots/after-include-blueprints-desktop-dark.png",
+    "/tmp/codex-filters-screenshots/after-exclude-blueprints-desktop-dark.png",
+    "/tmp/codex-filters-screenshots/after-combined-u42-filters-open-desktop-dark.png",
+    "/tmp/codex-filters-screenshots/after-combined-u42-filters-closed-desktop-dark.png",
+    "/tmp/codex-filters-screenshots/after-equipment-only-refinement-desktop-dark.png",
+    "/tmp/codex-filters-screenshots/after-empty-state-recovery-desktop-dark.png",
+    "/tmp/codex-filters-screenshots/after-neutral-desktop-light.png",
+    "/tmp/codex-filters-screenshots/after-combined-u42-filters-open-desktop-light.png",
+    "/tmp/codex-filters-screenshots/after-combined-u42-filters-closed-desktop-light.png",
+    "/tmp/codex-filters-screenshots/after-combined-u42-mobile-390x844-dark.png",
+    "/tmp/codex-filters-screenshots/after-combined-u42-filters-open-mobile-390x844-dark.png",
+    "/tmp/codex-filters-screenshots/after-combined-u42-mobile-390x844-light.png",
+    "/tmp/codex-filters-screenshots/after-combined-u42-compact-320x667-dark.png"
+  ],
+  "browsers": [
+    {
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "desktopDarkVerified": true,
+      "desktopLightVerified": true,
+      "mobileTouchFixedCoordsVerified": true,
+      "all16CategoriesAnd3PrimeControlsActivated": true,
+      "responsiveViewportsVerified": [
+        "320x667",
+        "844x390",
+        "768x1024",
+        "1920x1080"
+      ],
+      "zoom200AndReducedMotionVerified": true,
+      "errorAndDebounceRecoveryVerified": true
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "desktopDarkVerified": true,
+      "desktopLightVerified": true,
+      "mobileTouchFixedCoordsVerified": true,
+      "all16CategoriesAnd3PrimeControlsActivated": true,
+      "responsiveViewportsVerified": [
+        "320x667",
+        "844x390",
+        "768x1024",
+        "1920x1080"
+      ],
+      "zoom200AndReducedMotionVerified": true,
+      "errorAndDebounceRecoveryVerified": true
+    }
+  ],
+  "allPassed": true
+}

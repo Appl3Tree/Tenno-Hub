@@ -2,12 +2,12 @@
 
 Generated deterministically from `src/dev/tracker/shards/*.json` against baseline `f277f0b6a2c2b42d4821ab76ac6c581103292abf`.
 
-- **Features:** 37 total (37 verified, 8 proposed additions)
+- **Features:** 38 total (38 verified, 8 proposed additions)
 - **Defects:** 0 open (0 P0, 0 P1, 12 regressions)
 - **API Fields:** 30 tracked (27 integrated, 0 upgrade planned)
-- **QA Expectation Cases:** 40 expected (40 passed, 0 failed, 0 uncovered)
-- **Research & Decisions:** 22 primary citations, 11 architectural decisions
-- **Release Gates:** 16 / 16 passing
+- **QA Expectation Cases:** 43 expected (43 passed, 0 failed, 0 uncovered)
+- **Research & Decisions:** 23 primary citations, 12 architectural decisions
+- **Release Gates:** 17 / 17 passing
 
 ## Canonical Route & Overlay Coverage (23 Canonical Slugs + `#search-detail`)
 
@@ -23,7 +23,7 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `challenges` | `FEAT-CHALLENGES` | 0 | 1 |
 | `account-profile` | `FEAT-ACCOUNT-PROFILE` | 2 | 1 |
 | `handbook` | `FEAT-HANDBOOK` | 1 | 1 |
-| `codex` | `FEAT-CODEX-RELEASE-DATA`, `FEAT-CODEX-UNIFIED` | 2 | 2 |
+| `codex` | `FEAT-CODEX-RELEASE-DATA`, `FEAT-CODEX-UNIFIED`, `FEAT-CODEX-INCLUSION-EXCLUSION-FILTERS` | 5 | 5 |
 | `inventory` | `FEAT-INVENTORY`, `FEAT-CODEX-SPECIALIST-SYNC`, `FEAT-CATALOG-MEDIA-UI-ROLLOUT` | 3 | 3 |
 | `mods` | `FEAT-MODS` | 1 | 1 |
 | `arcanes` | `FEAT-ARCANES` | 0 | 1 |
@@ -38,7 +38,7 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `diagnostics` | `FEAT-DEV-TRACKER`, `FEAT-DIAGNOSTICS` | 1 | 2 |
 | `#search-detail` | `FEAT-SEARCH-DETAIL`, `FEAT-CATALOG-MEDIA-SAME-ORIGIN`, `FEAT-ACQUISITION-VERIFICATION` | 3 | 4 |
 
-## Feature & Capability Registry (37)
+## Feature & Capability Registry (38)
 
 | ID | Milestone | Route | Priority | Status | Verification | Defects | QA Cases | Scope |
 |---|---|---|---|---|---|---:|---:|---|
@@ -79,8 +79,9 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `FEAT-CATALOG-MEDIA-SAME-ORIGIN` | `M1` | `#search-detail` | `P0` | `verified` | `independently_verified` | 2 | 1 | proposed |
 | `FEAT-CATALOG-MEDIA-UI-ROLLOUT` | `M2` | `inventory` | `P0` | `verified` | `independently_verified` | 1 | 1 | proposed |
 | `FEAT-ACQUISITION-VERIFICATION` | `M2` | `#search-detail` | `P0` | `verified` | `independently_verified` | 2 | 2 | core |
+| `FEAT-CODEX-INCLUSION-EXCLUSION-FILTERS` | `M3` | `codex` | `P0` | `verified` | `independently_verified` | 3 | 3 | core |
 
-## Verified Baseline Defect Ledger (48)
+## Verified Baseline Defect Ledger (51)
 
 | ID | Sev | Milestone | Feature | Status | Regression | Primary Anchor | Title |
 |---|---|---|---|---|---|---|---|
@@ -132,6 +133,9 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `DEF-DEAD-ENEMY-AND-RELIC-FILENAMES` | `P1` | `M1` | `FEAT-CATALOG-MEDIA-SAME-ORIGIN` | `verified` | `no` | `scripts/fetchPublicExportSupplementIcons.mjs` | 638 Enemy.json Filenames & 5 Relic Era Fallback Filenames Return 404 on Upstream WFCD Host |
 | `DEF-ACQ-JUDGEMENT-POINTS-ARENAS` | `P0` | `M2` | `FEAT-ACQUISITION-VERIFICATION` | `verified` | `no` | `scripts/lib/judgementPointsAcquisition.ts` | Judgement Points Collapsed to 'Special Gameplay' Without Per-Arena Rathuum Routes or Non-Consumed Balance Semantics |
 | `DEF-ACQ-CITRINE-CONFLICT-AND-LINKS` | `P0` | `M2` | `FEAT-ACQUISITION-VERIFICATION` | `verified` | `no` | `scripts/lib/citrineBlueprints.ts` | Citrine Blueprint Mislabeled DE Patch Notes & Tenno-Hub GitHub Root as 'Wiki' and Omitted 8.62%/5.65% vs 9.30%/6.10% Conflict & Crystal Bastion Collection |
+| `DEF-CODEX-CATEGORY-PRIME-EXCLUSION-UX` | `P0` | `M3` | `FEAT-CODEX-INCLUSION-EXCLUSION-FILTERS` | `verified` | `no` | `src/pages/Codex.tsx` | Codex Category Bubbles Reset on Second Activation Instead of Cycling to Exclude, and Prime & Availability Lacks Multi-Select Exclusion |
+| `DEF-CODEX-NOT-MASTERED-DROPS-NA` | `P0` | `M3` | `FEAT-CODEX-INCLUSION-EXCLUSION-FILTERS` | `verified` | `no` | `src/domain/codex/codexEngine.ts` | Codex 'Not Mastered' Drops All Items Without Mastery (Mods 1,617->0, Arcanes 191->0) and Misclassifies Modular/Exalted Eligibility |
+| `DEF-CODEX-PRIME-CLASSIFICATION-PARITY` | `P0` | `M3` | `FEAT-CODEX-INCLUSION-EXCLUSION-FILTERS` | `verified` | `no` | `scripts/generate/generateCodexReleaseIndex.ts` | Codex Prime Classification Diverges Across 1,474 Entries (70 Primed Mods, 577 Prime-Named Cosmetics/Resources, 777 Prime Blueprints/Parts, Vanguard Relics & Live Resurgence) |
 
 ## API Source Field Accountability (30)
 
@@ -168,7 +172,7 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `API-ACC-ITEMID-OID` | `warframe_account_profile` | `$.Results[].LoadOutInventory.{LongGuns,Pistols,Melee,Suits}[].ItemId.$oid` | `structural` | `non_retained_join_key` | `independently_verified` | `QA-IMPORTS-ROUNDTRIP` |
 | `API-ACC-CONFIGS-COSMETIC-COLORS` | `warframe_account_profile` | `$.Results[].LoadOutInventory.{LongGuns,Pistols,Melee,Suits}[].Configs[].{pricol,attcol,syancol}` | `intentionally_excluded` | `excluded_cosmetic` | `independently_verified` | `QA-IMPORTS-ROUNDTRIP` |
 
-## Primary Warframe & Standards Research (22)
+## Primary Warframe & Standards Research (23)
 
 | ID | Authority | Version | Source | Topic |
 |---|---|---|---|---|
@@ -194,8 +198,9 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `RES-DE-CONTENT-POLICY-AND-PUBLIC-EXPORT-IMAGES` | `digital_extremes` | `45.0.5` | [Link](https://www.warframe.com/contentpolicy) | Digital Extremes Content Policy, Public Export Plus ExportImages Contract & GitHub Pages Usage Limits |
 | `RES-DE-OFFICIAL-DROPTABLES-2026-12-16` | `digital_extremes` | `45.0.5` | [Link](https://www.warframe.com/droptables) | Digital Extremes Official PC Drop Tables (16 December 2026) & Patch Notes (Update 20.0.0, Update 32.3.0) |
 | `RES-WW-AND-FANDOM-THREE-SOURCE-CORPUS` | `fandom_wiki` | `45.0.5` | [Link](https://warframe.fandom.com/wiki/Rathuum?oldid=2649298) | Warframe Wiki (wiki.warframe.com) & Warframe Fandom Archive (warframe.fandom.com) Live Harvest Corpus |
+| `RES-WW-PRIME-LEGENDS-AND-MASTERY-ELIGIBILITY` | `warframe_wiki` | `45.0.5` | [Link](https://wiki.warframe.com/w/Prime_Legends?oldid=2835000) | Warframe Wiki Prime Vault, Prime Legends (Update 45 Perita), Vanguard Relics & Mastery Rank Eligibility Rules |
 
-## Architectural & Product Decisions (11)
+## Architectural & Product Decisions (12)
 
 | ID | Status | Date | Approval Needed | Title |
 |---|---|---|---|---|
@@ -210,6 +215,7 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `DEC-CODEX-WORKER-AND-PROJECTION` | `accepted` | `2026-12-21` | `no` | Isolate Unified Codex Filtering & Scoring in Dedicated On-Demand Worker Over Compact Columnar Index |
 | `DEC-SAME-ORIGIN-MEDIA-PACK` | `accepted` | `2026-12-22` | `no` | Serve Content-Hashed Same-Origin WebP Artwork (128px Thumb + 288px Detail) via SHA256-Locked GitHub Release Pack |
 | `DEC-ACQUISITION-THREE-SOURCE-LEDGERS` | `accepted` | `2026-12-22` | `no` | Enforce Independent Bidirectional Three-Source Online Verification (DE Official + Warframe Wiki + Fandom Archive) with Auditable Ledgers |
+| `DEC-CODEX-TRI-STATE-AND-MASTERY-FILTERS` | `accepted` | `2026-12-23` | `no` | Adopt Tri-State Cycling Pills + Sibling +/- Direct Actions + Broad Hide-Mastered Default with Optional Equipment-Only Refinement |
 
 ## Performance Budgets (19)
 
@@ -235,7 +241,7 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `PERF-ACQ-DETAIL-WARM-DESKTOP` | Warm How to Get detail navigation & route paint (Citrine Blueprint / Judgement Points, Desktop 1440x900) | 250 ms | 30 | `passing` |
 | `PERF-ACQ-DETAIL-WARM-MOBILE` | Warm How to Get detail navigation & route paint (Citrine Blueprint / Judgement Points, Mobile 390x844 4x CPU) | 400 ms | 30 | `passing` |
 
-## Mandatory Release Gates (16)
+## Mandatory Release Gates (17)
 
 | ID | Milestone | Status | Required | Command |
 |---|---|---|---|---|
@@ -255,3 +261,4 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `GATE-CODEX-RELEASE-AUDIT` | `M1` | `passing` | `yes` | `npm run audit:codex-releases && npm run verify:codex-records` |
 | `GATE-CATALOG-MEDIA-INTEGRITY` | `M1` | `passing` | `yes` | `npm run validate:catalog-media && npm run verify:dist-budget` |
 | `GATE-ACQUISITION-THREE-SOURCE-VERIFICATION` | `M2` | `passing` | `yes` | `npm run audit:acquisition-complete && npm run audit:acquisition-validation && npm run test:e2e:acquisition-verification && npm run benchmark:acquisition-30run` |
+| `GATE-CODEX-FILTER-MATRIX` | `M3` | `passing` | `yes` | `npm run verify:codex-filters` |

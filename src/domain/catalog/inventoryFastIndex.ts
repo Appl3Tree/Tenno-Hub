@@ -1,5 +1,6 @@
 import FAST_INDEX_RAW from "../../data/_generated/inventory-fast-index.v1.auto.json";
 import { FULL_CATALOG, type CatalogId } from "./loadFullCatalog";
+import { PRIME_INHERITED_PARENT_PATH_BY_CHILD_PATH } from "./primeInheritedParents";
 import type { PrimeAvailabilityStatus } from "./primeAvailability";
 import type { SafeToSellProtectionKey, WeaponIngredientUse } from "../logic/safeToSell";
 import type {
@@ -107,7 +108,7 @@ export function evaluateFastDefaultSourceAccess(catalogId: CatalogId | string): 
     return summary;
 }
 
-const RELIC_NAME_RE = /\b(Lith|Meso|Neo|Axi)\s+([A-Za-z0-9]+)\s+Relic\b/i;
+const RELIC_NAME_RE = /\b(Lith|Meso|Neo|Axi|Requiem|Vanguard)\s+([A-Za-z0-9]+)\s+Relic\b/i;
 
 const UPDATE_45_VAULTED_PRIME_PATHS = new Set<string>([
     "/Lotus/Powersuits/Alchemist/LavosPrime",
@@ -169,15 +170,32 @@ function isKnownCatalogItemPath(itemPath: string): boolean {
     return Boolean(FULL_CATALOG.recordsById[`items:${itemPath}` as CatalogId]);
 }
 
-function getPrimeResurgenceSets(worldState?: { vaultTrader?: VaultTrader | null } | null): {
+function isFastVaultTraderActive(vaultTrader?: VaultTrader | null, nowMs = Date.now()): boolean {
+    if (!vaultTrader) return false;
+    if (vaultTrader.active === false) return false;
+    if (vaultTrader.activation) {
+        const actMs = Date.parse(vaultTrader.activation);
+        if (Number.isFinite(actMs) && nowMs < actMs) return false;
+    }
+    if (vaultTrader.expiry) {
+        const expMs = Date.parse(vaultTrader.expiry);
+        if (Number.isFinite(expMs) && nowMs > expMs) return false;
+    }
+    return true;
+}
+
+function getPrimeResurgenceSets(
+    worldState?: { vaultTrader?: VaultTrader | null } | null,
+    nowMs = Date.now(),
+): {
     relicKeys: Set<string>;
     directPaths: Set<string>;
 } {
     const relicKeys = new Set<string>();
     const directPaths = new Set<string>();
-    if (!worldState?.vaultTrader) return { relicKeys, directPaths };
+    if (!isFastVaultTraderActive(worldState?.vaultTrader, nowMs)) return { relicKeys, directPaths };
 
-    for (const item of worldState.vaultTrader.inventory ?? []) {
+    for (const item of worldState?.vaultTrader?.inventory ?? []) {
         const key = normalizeFastRelicKey(item.uniqueName ?? item.item ?? "");
         if (key) relicKeys.add(key);
 
@@ -221,6 +239,18 @@ function resolveFastPathStatus(
     if (primeResurgenceDirectPaths.has(itemPath)) {
         memo.set(itemPath, "prime_resurgence");
         return "prime_resurgence";
+    }
+
+    const inheritedParent = PRIME_INHERITED_PARENT_PATH_BY_CHILD_PATH[itemPath];
+    if (inheritedParent && inheritedParent !== itemPath) {
+        const parentStatus = resolveFastPathStatus(
+            inheritedParent,
+            primeResurgenceRelicKeys,
+            primeResurgenceDirectPaths,
+            memo,
+        );
+        memo.set(itemPath, parentStatus);
+        return parentStatus;
     }
 
     const directStatus = getFastDirectSourceStatus(itemPath, primeResurgenceRelicKeys);
@@ -278,9 +308,10 @@ function resolveFastPathStatus(
 export function getFastPrimeAvailabilityStatus(
     catalogId: string,
     worldState?: { vaultTrader?: VaultTrader | null } | null,
+    nowMs = Date.now(),
 ): PrimeAvailabilityStatus {
     const itemPath = catalogId.startsWith("items:") ? catalogId.slice(6) : catalogId;
-    const { relicKeys, directPaths } = getPrimeResurgenceSets(worldState);
+    const { relicKeys, directPaths } = getPrimeResurgenceSets(worldState, nowMs);
     return resolveFastPathStatus(itemPath, relicKeys, directPaths, new Map());
 }
 

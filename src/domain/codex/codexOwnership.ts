@@ -246,12 +246,30 @@ export function buildCodexPlayerSignals(
         hasStockInventorySnapshot ||
         Boolean(state.accountObservations && (ownedModPaths.size > 0 || ownedArcanePaths.size > 0));
 
-    const masteredCids = new Set<string>();
+    const normalizeMasteryItemCid = (rawKey: string): string => {
+        const trimmed = rawKey.trim();
+        if (!trimmed) return "";
+        const prefixed =
+            trimmed.startsWith("items:") || trimmed.startsWith("mods:")
+                ? trimmed
+                : `items:${trimmed}`;
+        return getFastCanonicalCodexId(prefixed);
+    };
+
+    const overLevelConfirmed = new Set<string>();
+    for (const [k, v] of Object.entries(state.mastery.overLevelMastered ?? {})) {
+        if (!v) continue;
+        const can = normalizeMasteryItemCid(k);
+        if (can) overLevelConfirmed.add(can);
+    }
+
+    const masteredCids = new Set<string>(overLevelConfirmed);
     for (const [k, v] of Object.entries(state.mastery.mastered ?? {})) {
         if (!v) continue;
-        const can = getFastCanonicalCodexId(k);
+        const can = normalizeMasteryItemCid(k);
+        if (!can) continue;
         if (isOverLevelWeapon(can.replace(/^items:/, ""))) {
-            if (state.mastery.overLevelMastered?.[can] || state.mastery.overLevelMastered?.[k]) {
+            if (overLevelConfirmed.has(can)) {
                 masteredCids.add(can);
             }
         } else {
@@ -297,7 +315,9 @@ export function evaluateCodexItemState(
 ): EvaluatedCodexItemState {
     const canonicalCid = getFastCanonicalCodexId(entry.cid);
     const rawQty = Math.max(0, Math.floor(Number(signals.canonicalCounts[canonicalCid] ?? signals.canonicalCounts[entry.cid] ?? 0)));
-    const isMastered = signals.masteredCids.has(canonicalCid) || signals.masteredCids.has(entry.cid);
+    const isMastered =
+        entry.ownMode === "equipment_mastery" &&
+        (signals.masteredCids.has(canonicalCid) || signals.masteredCids.has(entry.cid));
     const inGoals = signals.activeGoalCids.has(canonicalCid) || signals.activeGoalCids.has(entry.cid);
 
     if (entry.ownMode === "cosmetic_untracked") {
@@ -349,17 +369,17 @@ export function evaluateCodexItemState(
 
     const segmentPrereqId = ORBITER_SEGMENT_PREREQ_BY_PATH[entry.path];
     if (segmentPrereqId && signals.completedPrereqs[segmentPrereqId]) {
-        return { ownership: "owned", quantity: Math.max(1, rawQty), isMastered, inGoals };
+        return { ownership: "owned", quantity: Math.max(1, rawQty), isMastered: false, inGoals };
     }
 
     // stock_balance (Blueprints, Components, Relics, Resources, Gear, Railjack)
     if (rawQty > 0) {
-        return { ownership: "owned", quantity: rawQty, isMastered, inGoals };
+        return { ownership: "owned", quantity: rawQty, isMastered: false, inGoals };
     }
     return {
         ownership: signals.hasStockInventorySnapshot || isExplicitZero ? "missing" : "unknown",
         quantity: 0,
-        isMastered,
+        isMastered: false,
         inGoals,
     };
 }

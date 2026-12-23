@@ -9433,7 +9433,7 @@
     "isMajorLaunch": true,
     "isNamedMidCycle": false,
     "isHotfix": false,
-    "additionCount": 244
+    "additionCount": 256
   },
   {
     "id": "u22.0.1",
@@ -12324,7 +12324,7 @@
     "isMajorLaunch": true,
     "isNamedMidCycle": false,
     "isHotfix": false,
-    "additionCount": 368
+    "additionCount": 389
   },
   {
     "id": "u24.0.5",

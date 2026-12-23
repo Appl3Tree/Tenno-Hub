@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { gunzipSync } from "node:zlib";
 
 import { FULL_CATALOG, type CatalogId } from "../../src/domain/catalog/loadFullCatalog";
+import { PRIME_INHERITED_PARENT_PATH_BY_CHILD_PATH } from "../../src/domain/catalog/primeInheritedParents";
 import { getAcquisitionByCatalogId } from "../../src/catalog/items/itemAcquisition";
 import {
     createCatalogSourceAccessEvaluator,
@@ -49,8 +50,8 @@ import { resolvePrimeResurgenceRelicKey } from "../../src/domain/catalog/primeRe
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const OUTPUT = path.join(ROOT, "src/data/_generated/inventory-fast-index.v1.auto.json");
 
-const RELIC_NAME_RE = /\b(Lith|Meso|Neo|Axi)\s+([A-Za-z0-9]+)\s+Relic\b/i;
-const RELIC_DISPLAY_RE = /^(Lith|Meso|Neo|Axi)\s+([A-Za-z0-9]+)\s+(?:Relic|Intact|Exceptional|Flawless|Radiant)$/i;
+const RELIC_NAME_RE = /\b(Lith|Meso|Neo|Axi|Requiem|Vanguard)\s+([A-Za-z0-9]+)\s+Relic\b/i;
+const RELIC_DISPLAY_RE = /^(Lith|Meso|Neo|Axi|Requiem|Vanguard)\s+([A-Za-z0-9]+)\s+(?:Relic|Intact|Exceptional|Flawless|Radiant)$/i;
 
 function sortedRecord<T>(entries: Iterable<[string, T]>): Record<string, T> {
     return Object.fromEntries([...entries].sort(([a], [b]) => a.localeCompare(b)));
@@ -96,12 +97,23 @@ async function buildCompactPrimeGraph() {
     const primePaths: string[] = [];
     const nameToPath = new Map<string, string>();
 
+    const primeModPathRe = /^(?:\/Lotus\/Upgrades\/Mods\/|\/Lotus\/Types\/Sentinels\/SentinelPrecepts\/Primed)/i;
+    const permanentNonRelicPrimePaths = new Set<string>([
+        "/Lotus/Weapons/Grineer/Melee/Scythe/GrnDrillScythe/GrnDrillScythe",
+        "/Lotus/Weapons/Grineer/Pistols/GrnOrokinPistol/GrnOrokinPistol",
+        "/Lotus/Weapons/Tenno/Melee/Swords/PrimeWar/PrimeWarWeapon",
+    ]);
     for (const [itemPath, item] of Object.entries(primeRaw)) {
         if (!itemPath) continue;
         allByPath.set(itemPath, item);
         if (item.vaulted) vaultedPaths.push(itemPath);
-        if (item.isPrime) primePaths.push(itemPath);
+        if ((item.isPrime && !primeModPathRe.test(itemPath)) || permanentNonRelicPrimePaths.has(itemPath)) {
+            primePaths.push(itemPath);
+        }
         if (item.name) nameToPath.set(item.name, itemPath);
+    }
+    for (const childPath of Object.keys(PRIME_INHERITED_PARENT_PATH_BY_CHILD_PATH)) {
+        if (!primePaths.includes(childPath)) primePaths.push(childPath);
     }
 
     const isPrimeSet = new Set(primePaths);

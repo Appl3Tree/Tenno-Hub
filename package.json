@@ -38,6 +38,7 @@
     "generate:codex-releases": "tsx scripts/generate/generateCodexReleaseIndex.ts",
     "audit:codex-releases": "tsx scripts/auditCodexReleases.ts",
     "verify:codex-records": "tsx scripts/verifyCodexExhaustiveRecords.ts",
+    "verify:codex-filters": "vitest run src/domain/codex/__tests__ && tsx scripts/verifyCodexFilterMatrix.ts && node scripts/e2e/verifyCodexFiltersE2e.mjs",
     "generate:normalized-acquisition": "tsx scripts/generate/generateNormalizedAcquisitionRoutes.ts && tsx scripts/generate/generateInventoryFastIndex.ts",
     "audit:acquisition-validation": "tsx scripts/auditFullAcquisitionValidation.ts",
     "generate:approved-alecaframe": "tsx scripts/generate/generateApprovedAlecaFrame.ts",

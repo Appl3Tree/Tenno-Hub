@@ -1,5 +1,6 @@
 import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
 import { OVERLEVEL_WEAPON_PATHS } from "../../domain/catalog/overLevelWeapons";
+import { cycleTriStateFilterMode } from "../../domain/filters/triStateFilter";
 import { type TagFilterState } from "./inventoryFormatters";
 import { normalize } from "./inventoryHelpers";
 
@@ -182,9 +183,8 @@ export function getInventoryItemTypeLabel(args: {
 }
 
 export function cycleTagFilterState(current?: TagFilterState): TagFilterState | undefined {
-  if (current === "include") return "exclude";
-  if (current === "exclude") return undefined;
-  return "include";
+  const next = cycleTriStateFilterMode(current ?? "neutral");
+  return next === "neutral" ? undefined : next;
 }
 
 export function splitTagFilterState<T extends string>(filters: Partial<Record<T, TagFilterState>>) {

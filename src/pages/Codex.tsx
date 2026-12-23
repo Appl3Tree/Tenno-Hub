@@ -1,5 +1,4 @@
 import {
-    memo,
     startTransition,
     useCallback,
     useEffect,
@@ -7,11 +6,17 @@ import {
     useMemo,
     useRef,
     useState,
-    type MouseEvent as ReactMouseEvent,
-    type RefObject,
 } from "react";
 import { buildRouteHash, parseRouteHash } from "../app/routeHash";
 import { CodexBulkGoalsModal } from "../components/codex/CodexBulkGoalsModal";
+import {
+    CodexExplicitTriStateRow,
+    CodexSearchBox,
+    CodexSummaryAndCueStrip,
+    CodexTriStateBubble,
+    type ActiveFilterChip,
+    type CodexSearchBoxHandle,
+} from "../components/codex/CodexFilterControls";
 import { CodexReleasePicker } from "../components/codex/CodexReleasePicker";
 import { CodexResultViews, type CodexResultViewsHandle } from "../components/codex/CodexResultViews";
 import { COLLECTION_LEDGER_SHELL_CLASS } from "../components/collection/CollectionLedgerShell";
@@ -47,9 +52,14 @@ import {
     type BulkGoalPreviewSummary,
     type CodexRecipeTreeMap,
 } from "../domain/codex/codexOwnership";
+import { computeCodexPrimeResurgenceCidsFromWorldState } from "../domain/codex/codexPrimeResurgence";
 import {
     clearCodexReturnRestorePending,
+    CODEX_AVAILABILITY_OPTIONS,
+    CODEX_AVAILABILITY_ORDER,
     CODEX_CATEGORIES,
+    CODEX_CATEGORY_ORDER,
+    codexQueryStatesEqual,
     createDefaultCodexQueryState,
     isCodexReturnRestorePending,
     loadPreferredCodexView,
@@ -59,10 +69,9 @@ import {
     saveCodexHandoffContext,
     savePreferredCodexView,
     serializeCodexUrlParams,
-    type CodexAvailabilityFilter,
+    type CodexAvailabilityKey,
     type CodexCategoryKey,
     type CodexIndexEntry,
-    type CodexMasteryFilter,
     type CodexOwnershipFilter,
     type CodexQueryState,
     type CodexReleaseStatusFilter,
@@ -70,14 +79,24 @@ import {
     type CodexViewMode,
 } from "../domain/codex/codexTypes";
 import { resolveCodexReleaseFilter, type CodexReleaseRegistry } from "../domain/codex/releaseVersion";
+import {
+    cycleTriStateFilterMode,
+    getTriStateValueMode,
+    setTriStateValueMode,
+    toggleDirectExcludeMode,
+    toggleExplicitTriStateMode,
+    type TriStateFilterMode,
+} from "../domain/filters/triStateFilter";
 import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
 import type { PageKey, UserGoalV1 } from "../domain/models/userState";
 import { buildSearchDetailHash, parseSearchDetailHash } from "../domain/search/searchDetailHash";
 import { useFarmingPlannerPreferences } from "../lib/farmingPlannerPreferences";
+import { useWorldStateData } from "../lib/useWorldStateData";
 import { useTrackerStore } from "../store/store";
 import { hasOpenAccessibleDialogs } from "../ui/hooks/useAccessibleDialog";
 
 const CODEX_SCROLL_FOCUS_STORAGE_KEY = "tnh.codex.scrollFocusState";
+
 function computeOverlayFingerprint(overlay: CodexWorkerPlayerOverlay): string {
     let h = 0x811c9dc5;
     const feed = (str: string) => {
@@ -103,6 +122,7 @@ function computeOverlayFingerprint(overlay: CodexWorkerPlayerOverlay): string {
     for (const k of [...overlay.masteredCids].sort()) feed(`mr:${k}`);
     for (const k of [...overlay.activeGoalCids].sort()) feed(`g:${k}`);
     for (const k of [...overlay.completedPrereqIds].sort()) feed(`pr:${k}`);
+    for (const k of [...(overlay.resurgenceCids ?? [])].sort()) feed(`rs:${k}`);
     return (h >>> 0).toString(16);
 }
 
@@ -169,27 +189,6 @@ function readInitialCodexQueryState(): CodexQueryState {
     return createDefaultCodexQueryState();
 }
 
-function codexQueryStatesEqual(a: CodexQueryState, b: CodexQueryState): boolean {
-    return (
-        a.q === b.q &&
-        a.releaseFilter.mode === b.releaseFilter.mode &&
-        a.releaseFilter.from?.kind === b.releaseFilter.from?.kind &&
-        a.releaseFilter.from?.value === b.releaseFilter.from?.value &&
-        a.releaseFilter.to?.kind === b.releaseFilter.to?.kind &&
-        a.releaseFilter.to?.value === b.releaseFilter.to?.value &&
-        a.includeCategories.join(",") === b.includeCategories.join(",") &&
-        a.excludeCategories.join(",") === b.excludeCategories.join(",") &&
-        a.ownership === b.ownership &&
-        a.goalsOnly === b.goalsOnly &&
-        a.mastery === b.mastery &&
-        a.availability === b.availability &&
-        a.groupRelated === b.groupRelated &&
-        a.releaseStatus === b.releaseStatus &&
-        a.sort === b.sort &&
-        a.view === b.view
-    );
-}
-
 function buildHandoffSummaryLabel(state: CodexQueryState, registry: CodexReleaseRegistry): string {
     const parts: string[] = ["Codex"];
     if (state.releaseFilter.mode !== "any") {
@@ -204,6 +203,23 @@ function buildHandoffSummaryLabel(state: CodexQueryState, registry: CodexRelease
     } else if (state.includeCategories.length > 1) {
         parts.push(`${state.includeCategories.length} categories`);
     }
+    if (state.excludeCategories.length === 1) {
+        const cat = CODEX_CATEGORIES.find((c) => c.key === state.excludeCategories[0]);
+        if (cat) parts.push(`Exclude ${cat.shortLabel}`);
+    } else if (state.excludeCategories.length > 1) {
+        parts.push(`${state.excludeCategories.length} excluded`);
+    }
+    for (const availKey of state.excludeAvailability) {
+        const opt = CODEX_AVAILABILITY_OPTIONS.find((o) => o.key === availKey);
+        if (opt) parts.push(`Exclude ${opt.label}`);
+    }
+    for (const availKey of state.includeAvailability) {
+        const opt = CODEX_AVAILABILITY_OPTIONS.find((o) => o.key === availKey);
+        if (opt) parts.push(opt.label);
+    }
+    if (state.mastery === "hide_mastered") parts.push("Hide mastered");
+    else if (state.mastery === "unmastered") parts.push("Unmastered gear");
+    else if (state.mastery === "mastered") parts.push("Mastered");
     return parts.join(" · ");
 }
 
@@ -222,7 +238,7 @@ function FilterChoicePill({
             aria-pressed={active}
             onClick={onClick}
             className={[
-                "min-h-11 sm:min-h-8 rounded-xl border px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
+                "touch-manipulation min-h-11 sm:min-h-8 [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 rounded-xl border px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
                 active
                     ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
                     : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)]",
@@ -233,114 +249,11 @@ function FilterChoicePill({
     );
 }
 
-interface ActiveFilterChip {
-    id: string;
-    label: string;
-    tone?: "default" | "exclude" | "release";
-    onRemove: () => void;
-}
-
 interface BulkUndoNotice {
     addedCount: number;
     priorSnapshot: UserGoalV1[];
     undone: boolean;
 }
-
-const CodexSearchBox = memo(function CodexSearchBox({
-    committedQuery,
-    inputRef,
-    onCommitQuery,
-}: {
-    committedQuery: string;
-    inputRef: RefObject<HTMLInputElement | null>;
-    onCommitQuery: (nextQuery: string, historyMode: "push" | "replace") => void;
-}) {
-    const [localDraft, setLocalDraft] = useState<string | null>(null);
-    const timerRef = useRef<number | null>(null);
-    const displayedValue = localDraft ?? committedQuery;
-
-    useEffect(
-        () => () => {
-            if (timerRef.current !== null) {
-                window.clearTimeout(timerRef.current);
-            }
-        },
-        [],
-    );
-
-    const handleChange = (nextVal: string) => {
-        if (timerRef.current !== null) {
-            window.clearTimeout(timerRef.current);
-            timerRef.current = null;
-        }
-        if (nextVal === "") {
-            setLocalDraft(null);
-            onCommitQuery("", "replace");
-            return;
-        }
-        setLocalDraft(nextVal);
-        timerRef.current = window.setTimeout(() => {
-            timerRef.current = null;
-            startTransition(() => {
-                setLocalDraft(null);
-                onCommitQuery(nextVal, "replace");
-            });
-        }, 18);
-    };
-
-    const handleClear = () => {
-        if (timerRef.current !== null) {
-            window.clearTimeout(timerRef.current);
-            timerRef.current = null;
-        }
-        setLocalDraft(null);
-        onCommitQuery("", "push");
-    };
-
-    return (
-        <div className="relative flex min-w-[200px] flex-1 items-center">
-            <svg
-                className="pointer-events-none absolute left-3 h-4 w-4 text-[color:var(--wf-text-dim)]"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                aria-hidden="true"
-            >
-                <circle cx="11" cy="11" r="8" />
-                <path d="m21 21-4.3-4.3" />
-            </svg>
-            <input
-                ref={inputRef}
-                type="search"
-                value={displayedValue}
-                onChange={(e) => handleChange(e.target.value)}
-                onKeyDown={(e) => {
-                    if (e.key === "Enter" && timerRef.current !== null) {
-                        window.clearTimeout(timerRef.current);
-                        timerRef.current = null;
-                        setLocalDraft(null);
-                        onCommitQuery(displayedValue, "replace");
-                    }
-                }}
-                placeholder="Search collectibles by name, type, or keyword… (press /)"
-                aria-label="Search all Codex collectibles"
-                autoComplete="off"
-                className="min-h-11 sm:min-h-9 w-full rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] pl-9 pr-9 text-sm text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus:border-[color:var(--wf-accent-border)] focus:outline-none focus:ring-2 focus:ring-[color:var(--wf-focus-ring)]"
-            />
-            {displayedValue.length > 0 ? (
-                <button
-                    type="button"
-                    aria-label="Clear search query"
-                    onClick={handleClear}
-                    className="absolute right-1 inline-flex h-8 w-8 sm:h-7 sm:w-7 items-center justify-center rounded-lg text-xs text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
-                >
-                    ✕
-                </button>
-            ) : null}
-        </div>
-    );
-});
 
 export default function Codex() {
     const registry = useMemo(() => getCodexReleaseRegistry(), []);
@@ -353,6 +266,8 @@ export default function Codex() {
     const [visibleSelectableCids, setVisibleSelectableCids] = useState<string[]>([]);
     const lastSelectionAnchorCidRef = useRef<string | null>(null);
     const [retryNonce, setRetryNonce] = useState(0);
+
+    const worldState = useWorldStateData();
 
     const [queryEnvelope, setQueryEnvelope] = useState<{
         result: CodexQueryResult | null;
@@ -383,6 +298,7 @@ export default function Codex() {
     const [bulkUndoNotice, setBulkUndoNotice] = useState<BulkUndoNotice | null>(null);
 
     const searchInputRef = useRef<HTMLInputElement | null>(null);
+    const searchBoxRef = useRef<CodexSearchBoxHandle | null>(null);
     const resultViewsRef = useRef<CodexResultViewsHandle | null>(null);
     const filtersPanelId = useId();
 
@@ -438,7 +354,6 @@ export default function Codex() {
 
     const playerSignals = useMemo(
         () => buildCodexPlayerSignals(fullUserState, effectiveCompletedPrereqs, spoilerProtection),
-        // Recompute specifically when collection, mastery, goals, account, or prereq signals change
         // eslint-disable-next-line react-hooks/exhaustive-deps
         [
             inventory,
@@ -450,6 +365,11 @@ export default function Codex() {
             effectiveCompletedPrereqs,
             spoilerProtection,
         ],
+    );
+
+    const resurgenceCids = useMemo(
+        () => computeCodexPrimeResurgenceCidsFromWorldState(worldState?.vaultTrader ?? null),
+        [worldState?.vaultTrader],
     );
 
     const workerOverlay = useMemo<CodexWorkerPlayerOverlay>(() => {
@@ -474,8 +394,9 @@ export default function Codex() {
             activeGoalCids: [...playerSignals.activeGoalCids],
             completedPrereqIds,
             spoilerProtection,
+            resurgenceCids,
         };
-    }, [playerSignals, spoilerProtection]);
+    }, [playerSignals, resurgenceCids, spoilerProtection]);
 
     const currentCodexHash = useMemo(
         () => buildRouteHash("codex", serializeCodexUrlParams(queryState)),
@@ -486,9 +407,16 @@ export default function Codex() {
         [queryState, registry],
     );
 
+    const overlayFingerprint = useMemo(
+        () => computeOverlayFingerprint(workerOverlay),
+        [workerOverlay],
+    );
+
     const latestQueryStateRef = useRef(queryState);
     const currentCodexHashRef = useRef(currentCodexHash);
     const currentSummaryLabelRef = useRef(currentSummaryLabel);
+    const overlayFingerprintRef = useRef(overlayFingerprint);
+    const retryNonceRef = useRef(retryNonce);
     const pendingInitialRestoreRef = useRef<SavedCodexScrollFocusState | null>(readSavedScrollFocusState());
     const wasSearchDetailOpenRef = useRef<boolean>(
         typeof window !== "undefined" ? Boolean(parseSearchDetailHash(window.location.hash)) : false,
@@ -498,6 +426,8 @@ export default function Codex() {
         latestQueryStateRef.current = queryState;
         currentCodexHashRef.current = currentCodexHash;
         currentSummaryLabelRef.current = currentSummaryLabel;
+        overlayFingerprintRef.current = overlayFingerprint;
+        retryNonceRef.current = retryNonce;
         saveCodexHandoffContext({
             codexHash: currentCodexHash,
             summaryLabel: currentSummaryLabel,
@@ -517,46 +447,75 @@ export default function Codex() {
                 }
             }
         }
-    }, [currentCodexHash, currentSummaryLabel, queryState]);
+    }, [currentCodexHash, currentSummaryLabel, overlayFingerprint, queryState, retryNonce]);
 
     const applyQueryState = useCallback(
         (
             updater: CodexQueryState | ((prev: CodexQueryState) => CodexQueryState),
             historyMode: "push" | "replace",
-            options?: { preserveScroll?: boolean },
+            options?: { preserveScroll?: boolean; syncSearchBox?: boolean },
         ) => {
-            setQueryState((prev) => {
-                const next = typeof updater === "function" ? updater(prev) : updater;
-                if (codexQueryStatesEqual(prev, next)) return prev;
-
-                const nextHash = buildRouteHash("codex", serializeCodexUrlParams(next));
-                const nextSummary = buildHandoffSummaryLabel(next, registry);
-                saveCodexHandoffContext({
-                    codexHash: nextHash,
-                    summaryLabel: nextSummary,
-                    query: next.q,
-                    releaseFilter: next.releaseFilter,
-                });
-
-                if (typeof window !== "undefined" && !parseSearchDetailHash(window.location.hash)) {
-                    const nextUrl = `${window.location.pathname}${window.location.search}${nextHash}`;
-                    if (historyMode === "push") {
-                        window.history.pushState({ tennoHubRoute: "codex" }, "", nextUrl);
-                    } else {
-                        window.history.replaceState({ tennoHubRoute: "codex" }, "", nextUrl);
-                    }
+            let basePrev = latestQueryStateRef.current;
+            if (options?.syncSearchBox) {
+                searchBoxRef.current?.cancelPendingAndSync();
+            } else {
+                const flushedDraft = searchBoxRef.current?.consumePendingDraft() ?? null;
+                if (flushedDraft !== null && flushedDraft !== basePrev.q) {
+                    basePrev = { ...basePrev, q: flushedDraft };
                 }
+            }
+            const next = typeof updater === "function" ? updater(basePrev) : updater;
+            if (codexQueryStatesEqual(latestQueryStateRef.current, next)) return;
 
-                if (!options?.preserveScroll) {
-                    pendingInitialRestoreRef.current = null;
-                    requestAnimationFrame(() => {
-                        resultViewsRef.current?.resetScrollTop();
-                    });
-                }
-                return next;
+            latestQueryStateRef.current = next;
+            const nextHash = buildRouteHash("codex", serializeCodexUrlParams(next));
+            const nextSummary = buildHandoffSummaryLabel(next, registry);
+            currentCodexHashRef.current = nextHash;
+            currentSummaryLabelRef.current = nextSummary;
+
+            saveCodexHandoffContext({
+                codexHash: nextHash,
+                summaryLabel: nextSummary,
+                query: next.q,
+                releaseFilter: next.releaseFilter,
             });
+
+            if (typeof window !== "undefined" && !parseSearchDetailHash(window.location.hash)) {
+                const nextUrl = `${window.location.pathname}${window.location.search}${nextHash}`;
+                if (historyMode === "push") {
+                    window.history.pushState({ tennoHubRoute: "codex" }, "", nextUrl);
+                } else {
+                    window.history.replaceState({ tennoHubRoute: "codex" }, "", nextUrl);
+                }
+            }
+
+            if (!options?.preserveScroll) {
+                pendingInitialRestoreRef.current = null;
+                requestAnimationFrame(() => {
+                    resultViewsRef.current?.resetScrollTop();
+                });
+            }
+
+            const warmNext = getCachedCodexQueryResult(
+                `${retryNonce}:${nextHash}:${computeOverlayFingerprint(workerOverlay)}`,
+            );
+            if (warmNext) {
+                const allowed = new Set(warmNext.allMatchingGoalSelectableCids);
+                setRawSelectedByCid((prev) => {
+                    if (prev.size === 0) return prev;
+                    let changed = false;
+                    const kept = new Map<string, CodexIndexEntry>();
+                    for (const [cid, entry] of prev) {
+                        if (allowed.has(cid)) kept.set(cid, entry);
+                        else changed = true;
+                    }
+                    return changed ? kept : prev;
+                });
+            }
+
+            setQueryState(next);
         },
-        [registry],
+        [registry, retryNonce, workerOverlay],
     );
 
     const handleCommitSearchQuery = useCallback(
@@ -565,7 +524,6 @@ export default function Codex() {
         },
         [applyQueryState],
     );
-
 
     useEffect(() => {
         function handleHistoryOrHashChange() {
@@ -578,14 +536,31 @@ export default function Codex() {
 
             const parsed = parseRouteHash(hash);
             if (parsed && parsed.page === "codex") {
+                searchBoxRef.current?.cancelPendingAndSync();
                 const nextFromUrl = parseCodexUrlParams(parsed.params, loadPreferredCodexView());
-                const changed = !codexQueryStatesEqual(latestQueryStateRef.current, nextFromUrl);
-                if (changed) {
-                    setQueryState(nextFromUrl);
-                }
-
                 const saved = readSavedScrollFocusState();
                 const targetHash = buildRouteHash("codex", serializeCodexUrlParams(nextFromUrl));
+                const changed = !codexQueryStatesEqual(latestQueryStateRef.current, nextFromUrl);
+                if (changed) {
+                    latestQueryStateRef.current = nextFromUrl;
+                    const warmNext = getCachedCodexQueryResult(
+                        `${retryNonceRef.current}:${targetHash}:${overlayFingerprintRef.current}`,
+                    );
+                    if (warmNext) {
+                        const allowed = new Set(warmNext.allMatchingGoalSelectableCids);
+                        setRawSelectedByCid((prev) => {
+                            if (prev.size === 0) return prev;
+                            let prunedAny = false;
+                            const kept = new Map<string, CodexIndexEntry>();
+                            for (const [cid, entry] of prev) {
+                                if (allowed.has(cid)) kept.set(cid, entry);
+                                else prunedAny = true;
+                            }
+                            return prunedAny ? kept : prev;
+                        });
+                    }
+                    setQueryState(nextFromUrl);
+                }
                 if (wasDetail && saved && saved.hash === targetHash) {
                     requestAnimationFrame(() => {
                         resultViewsRef.current?.restoreScrollAndFocus(saved.scrollTop, saved.focusedCid);
@@ -632,20 +607,22 @@ export default function Codex() {
             releaseFilter: queryState.releaseFilter,
             includeCategories: queryState.includeCategories,
             excludeCategories: queryState.excludeCategories,
+            includeAvailability: queryState.includeAvailability,
+            excludeAvailability: queryState.excludeAvailability,
             ownership: queryState.ownership,
             goalsOnly: queryState.goalsOnly,
             mastery: queryState.mastery,
-            availability: queryState.availability,
             groupRelated: queryState.groupRelated,
             releaseStatus: queryState.releaseStatus,
             sort: queryState.sort,
             overlay: workerOverlay,
         }),
         [
-            queryState.availability,
+            queryState.excludeAvailability,
             queryState.excludeCategories,
             queryState.goalsOnly,
             queryState.groupRelated,
+            queryState.includeAvailability,
             queryState.includeCategories,
             queryState.mastery,
             queryState.ownership,
@@ -655,11 +632,6 @@ export default function Codex() {
             queryState.sort,
             workerOverlay,
         ],
-    );
-
-    const overlayFingerprint = useMemo(
-        () => computeOverlayFingerprint(workerOverlay),
-        [workerOverlay],
     );
 
     const requestSignature = useMemo(
@@ -697,6 +669,17 @@ export default function Codex() {
             .then((res) => {
                 if (cancelled || res === null) return;
                 setCachedCodexQueryResult(requestSignature, res);
+                const allowed = new Set(res.allMatchingGoalSelectableCids);
+                setRawSelectedByCid((prev) => {
+                    if (prev.size === 0) return prev;
+                    let changed = false;
+                    const kept = new Map<string, CodexIndexEntry>();
+                    for (const [cid, entry] of prev) {
+                        if (allowed.has(cid)) kept.set(cid, entry);
+                        else changed = true;
+                    }
+                    return changed ? kept : prev;
+                });
                 setQueryEnvelope({
                     result: res,
                     error: null,
@@ -768,23 +751,28 @@ export default function Codex() {
         return { byCid, orderedSelectableCids };
     }, [result]);
 
-    const effectiveSelectedCids = useMemo<ReadonlySet<string>>(() => {
-        if (rawSelectedByCid.size === 0) return new Set();
-        const rawSet = new Set(rawSelectedByCid.keys());
-        return pruneValidSelectedCids(rawSet, rawSelectedByCid, playerSignals);
-    }, [playerSignals, rawSelectedByCid]);
+    const eligibleMatchingSet = useMemo<ReadonlySet<string>>(
+        () => new Set(result?.allMatchingGoalSelectableCids ?? []),
+        [result?.allMatchingGoalSelectableCids],
+    );
 
-    const selectedInCurrentViewCount = useMemo(() => {
-        if (effectiveSelectedCids.size === 0) return 0;
-        let count = 0;
-        for (const cid of effectiveSelectedCids) {
-            if (currentViewEntryIndex.byCid.has(cid)) count += 1;
+
+    const effectiveSelectedCids = useMemo<ReadonlySet<string>>(() => {
+        if (rawSelectedByCid.size === 0 || !result) return new Set();
+        const rawSet = new Set(rawSelectedByCid.keys());
+        const pruned = pruneValidSelectedCids(rawSet, rawSelectedByCid, playerSignals);
+        const reconciled = new Set<string>();
+        for (const cid of pruned) {
+            if (eligibleMatchingSet.has(cid)) {
+                reconciled.add(cid);
+            }
         }
-        return count;
-    }, [currentViewEntryIndex.byCid, effectiveSelectedCids]);
+        return reconciled;
+    }, [eligibleMatchingSet, playerSignals, rawSelectedByCid, result]);
 
     const onToggleSelectCid = useCallback(
         (cid: string, shiftKey = false) => {
+            if (!eligibleMatchingSet.has(cid)) return;
             const anchorCid = lastSelectionAnchorCidRef.current;
             lastSelectionAnchorCidRef.current = cid;
             setRawSelectedByCid((prev) => {
@@ -792,7 +780,12 @@ export default function Codex() {
                 for (const [k, v] of currentViewEntryIndex.byCid) {
                     if (!combinedLookup.has(k)) combinedLookup.set(k, v);
                 }
-                const currentValid = pruneValidSelectedCids(new Set(prev.keys()), combinedLookup, playerSignals);
+                const currentValid = new Set<string>();
+                for (const existingCid of pruneValidSelectedCids(new Set(prev.keys()), combinedLookup, playerSignals)) {
+                    if (eligibleMatchingSet.has(existingCid)) {
+                        currentValid.add(existingCid);
+                    }
+                }
                 const nextSet = computeRangeToggledSelection({
                     currentSelected: currentValid,
                     targetCid: cid,
@@ -800,6 +793,7 @@ export default function Codex() {
                     shiftKey,
                     orderedSelectableCids: currentViewEntryIndex.orderedSelectableCids,
                     isCidSelectable: (candidateCid) => {
+                        if (!eligibleMatchingSet.has(candidateCid)) return false;
                         const entry = combinedLookup.get(candidateCid);
                         return Boolean(entry && isCodexEntryGoalSelectable(entry, playerSignals));
                     },
@@ -813,10 +807,19 @@ export default function Codex() {
                 return nextMap;
             });
         },
-        [currentViewEntryIndex, playerSignals],
+        [currentViewEntryIndex, eligibleMatchingSet, playerSignals],
     );
 
-    const activeVisibleBatchCids = visibleMissingCids.length > 0 ? visibleMissingCids : visibleSelectableCids;
+    const activeVisibleBatchCids = useMemo(() => {
+        const rawBatch = visibleMissingCids.length > 0 ? visibleMissingCids : visibleSelectableCids;
+        return rawBatch.filter((cid) => eligibleMatchingSet.has(cid));
+    }, [eligibleMatchingSet, visibleMissingCids, visibleSelectableCids]);
+
+    const visibleMissingEligibleCount = useMemo(
+        () => visibleMissingCids.filter((cid) => eligibleMatchingSet.has(cid)).length,
+        [eligibleMatchingSet, visibleMissingCids],
+    );
+
     const allVisibleBatchSelected =
         activeVisibleBatchCids.length > 0 &&
         activeVisibleBatchCids.every((cid) => effectiveSelectedCids.has(cid));
@@ -828,7 +831,12 @@ export default function Codex() {
             for (const [k, v] of currentViewEntryIndex.byCid) {
                 if (!combinedLookup.has(k)) combinedLookup.set(k, v);
             }
-            const nextSet = new Set(pruneValidSelectedCids(new Set(prev.keys()), combinedLookup, playerSignals));
+            const nextSet = new Set<string>();
+            for (const existingCid of pruneValidSelectedCids(new Set(prev.keys()), combinedLookup, playerSignals)) {
+                if (eligibleMatchingSet.has(existingCid)) {
+                    nextSet.add(existingCid);
+                }
+            }
             const everySelected = activeVisibleBatchCids.every((cid) => nextSet.has(cid));
 
             for (const cid of activeVisibleBatchCids) {
@@ -836,7 +844,7 @@ export default function Codex() {
                     nextSet.delete(cid);
                 } else {
                     const entry = combinedLookup.get(cid);
-                    if (entry && isCodexEntryGoalSelectable(entry, playerSignals)) {
+                    if (entry && eligibleMatchingSet.has(cid) && isCodexEntryGoalSelectable(entry, playerSignals)) {
                         nextSet.add(cid);
                     }
                 }
@@ -849,7 +857,7 @@ export default function Codex() {
             }
             return nextMap;
         });
-    }, [activeVisibleBatchCids, currentViewEntryIndex.byCid, playerSignals]);
+    }, [activeVisibleBatchCids, currentViewEntryIndex.byCid, eligibleMatchingSet, playerSignals]);
 
     const clearSelection = useCallback(() => {
         lastSelectionAnchorCidRef.current = null;
@@ -1004,36 +1012,27 @@ export default function Codex() {
             });
 
             try {
-                if (scope === "selected") {
-                    const recipesByOutput = await loadBulkGoalRecipes();
-                    const candidateEntries: CodexIndexEntry[] = [];
-                    for (const cid of targetCids) {
-                        const found = rawSelectedByCid.get(cid) ?? currentViewEntryIndex.byCid.get(cid);
-                        if (found) candidateEntries.push(found);
+                const [dataset, recipesByOutput] = await Promise.all([
+                    getLoadedCodexDataset() ?? loadCodexDataset(),
+                    loadBulkGoalRecipes(),
+                ]);
+                const candidateEntries: CodexIndexEntry[] = [];
+                for (const cid of targetCids) {
+                    if (!eligibleMatchingSet.has(cid)) continue;
+                    const found =
+                        dataset.byCid.get(cid) ??
+                        rawSelectedByCid.get(cid) ??
+                        currentViewEntryIndex.byCid.get(cid);
+                    if (found && isCodexEntryGoalSelectable(found, playerSignals)) {
+                        candidateEntries.push(found);
                     }
-                    setBulkPreviewState({
-                        open: true,
-                        loading: false,
-                        error: null,
-                        payload: { scope, candidateEntries, recipesByOutput },
-                    });
-                } else {
-                    const [dataset, recipesByOutput] = await Promise.all([
-                        getLoadedCodexDataset() ?? loadCodexDataset(),
-                        loadBulkGoalRecipes(),
-                    ]);
-                    const candidateEntries: CodexIndexEntry[] = [];
-                    for (const cid of targetCids) {
-                        const found = dataset.byCid.get(cid);
-                        if (found) candidateEntries.push(found);
-                    }
-                    setBulkPreviewState({
-                        open: true,
-                        loading: false,
-                        error: null,
-                        payload: { scope, candidateEntries, recipesByOutput },
-                    });
                 }
+                setBulkPreviewState({
+                    open: true,
+                    loading: false,
+                    error: null,
+                    payload: { scope, candidateEntries, recipesByOutput },
+                });
             } catch (err: unknown) {
                 const msg = err instanceof Error ? err.message : "Unable to prepare bulk goal preview.";
                 setBulkPreviewState({
@@ -1044,34 +1043,55 @@ export default function Codex() {
                 });
             }
         },
-        [currentViewEntryIndex.byCid, effectiveSelectedCids, rawSelectedByCid, result?.allMatchingMissingGoalEligibleCids],
+        [
+            currentViewEntryIndex.byCid,
+            effectiveSelectedCids,
+            eligibleMatchingSet,
+            playerSignals,
+            rawSelectedByCid,
+            result?.allMatchingMissingGoalEligibleCids,
+        ],
     );
 
     const liveBulkPreview = useMemo<BulkGoalPreviewSummary | null>(() => {
         if (!bulkPreviewState.open || !bulkPreviewState.payload) return null;
+        const reconciledCandidates = bulkPreviewState.payload.candidateEntries.filter((entry) =>
+            eligibleMatchingSet.has(entry.cid),
+        );
         return buildBulkMissingGoalPreview({
             scope: bulkPreviewState.payload.scope,
-            candidateEntries: bulkPreviewState.payload.candidateEntries,
+            candidateEntries: reconciledCandidates,
             signals: playerSignals,
             existingGoals: goals ?? [],
             recipesByOutput: bulkPreviewState.payload.recipesByOutput,
         });
-    }, [bulkPreviewState.open, bulkPreviewState.payload, goals, playerSignals]);
+    }, [bulkPreviewState.open, bulkPreviewState.payload, eligibleMatchingSet, goals, playerSignals]);
 
     const handleConfirmBulkGoals = useCallback(
         (items: readonly BulkGoalPreviewItem[]) => {
-            if (items.length === 0) {
+            const ds = getLoadedCodexDataset();
+            const verifiedItems = items.filter((item) => {
+                if (item.disposition !== "will_add") return false;
+                if (!eligibleMatchingSet.has(item.cid)) return false;
+                const entry =
+                    ds?.byCid.get(item.cid) ??
+                    rawSelectedByCid.get(item.cid) ??
+                    currentViewEntryIndex.byCid.get(item.cid);
+                return entry ? isCodexEntryGoalSelectable(entry, playerSignals) : false;
+            });
+
+            if (verifiedItems.length === 0) {
                 setBulkPreviewState({ open: false, loading: false, error: null, payload: null });
                 return;
             }
             const priorSnapshot = addBulkCatalogGoals(
-                items.map((item) => ({
+                verifiedItems.map((item) => ({
                     catalogId: item.cid,
                     qty: item.qty,
                     goalType: item.goalType,
                 })),
             );
-            const confirmedSet = new Set(items.map((i) => i.cid));
+            const confirmedSet = new Set(verifiedItems.map((i) => i.cid));
             setRawSelectedByCid((prev) => {
                 if (prev.size === 0) return prev;
                 const remaining = new Map(prev);
@@ -1082,12 +1102,12 @@ export default function Codex() {
             });
             setBulkPreviewState({ open: false, loading: false, error: null, payload: null });
             setBulkUndoNotice({
-                addedCount: items.length,
+                addedCount: verifiedItems.length,
                 priorSnapshot,
                 undone: false,
             });
         },
-        [addBulkCatalogGoals],
+        [addBulkCatalogGoals, currentViewEntryIndex.byCid, eligibleMatchingSet, playerSignals, rawSelectedByCid],
     );
 
     const handleUndoBulkGoals = useCallback(() => {
@@ -1096,50 +1116,48 @@ export default function Codex() {
         setBulkUndoNotice((prev) => (prev ? { ...prev, undone: true } : null));
     }, [bulkUndoNotice, restoreGoalsSnapshot]);
 
-    const toggleCategoryPill = useCallback(
-        (catKey: CodexCategoryKey, forceExclude: boolean) => {
+    const updateCategoryMode = useCallback(
+        (catKey: CodexCategoryKey, computeNext: (cur: TriStateFilterMode) => TriStateFilterMode) => {
             applyQueryState((prev) => {
-                const isIncluded = prev.includeCategories.includes(catKey);
-                const isExcluded = prev.excludeCategories.includes(catKey);
-
-                if (forceExclude) {
-                    return {
-                        ...prev,
-                        includeCategories: prev.includeCategories.filter((k) => k !== catKey),
-                        excludeCategories: isExcluded
-                            ? prev.excludeCategories.filter((k) => k !== catKey)
-                            : [...prev.excludeCategories, catKey],
-                    };
-                }
-
-                if (isIncluded || isExcluded) {
-                    return {
-                        ...prev,
-                        includeCategories: prev.includeCategories.filter((k) => k !== catKey),
-                        excludeCategories: prev.excludeCategories.filter((k) => k !== catKey),
-                    };
-                }
-
+                const cur = getTriStateValueMode(
+                    { include: prev.includeCategories, exclude: prev.excludeCategories },
+                    catKey,
+                );
+                const nextMode = computeNext(cur);
+                const updated = setTriStateValueMode(
+                    { include: prev.includeCategories, exclude: prev.excludeCategories },
+                    catKey,
+                    nextMode,
+                    CODEX_CATEGORY_ORDER,
+                );
                 return {
                     ...prev,
-                    includeCategories: [...prev.includeCategories, catKey],
+                    includeCategories: updated.include,
+                    excludeCategories: updated.exclude,
                 };
             }, "push");
         },
         [applyQueryState],
     );
 
-    const setCategoryExplicitMode = useCallback(
-        (catKey: CodexCategoryKey, mode: "neutral" | "include" | "exclude") => {
+    const updateAvailabilityMode = useCallback(
+        (availKey: CodexAvailabilityKey, computeNext: (cur: TriStateFilterMode) => TriStateFilterMode) => {
             applyQueryState((prev) => {
-                const nextInclude = prev.includeCategories.filter((k) => k !== catKey);
-                const nextExclude = prev.excludeCategories.filter((k) => k !== catKey);
-                if (mode === "include") nextInclude.push(catKey);
-                else if (mode === "exclude") nextExclude.push(catKey);
+                const cur = getTriStateValueMode(
+                    { include: prev.includeAvailability, exclude: prev.excludeAvailability },
+                    availKey,
+                );
+                const nextMode = computeNext(cur);
+                const updated = setTriStateValueMode(
+                    { include: prev.includeAvailability, exclude: prev.excludeAvailability },
+                    availKey,
+                    nextMode,
+                    CODEX_AVAILABILITY_ORDER,
+                );
                 return {
                     ...prev,
-                    includeCategories: nextInclude,
-                    excludeCategories: nextExclude,
+                    includeAvailability: updated.include,
+                    excludeAvailability: updated.exclude,
                 };
             }, "push");
         },
@@ -1148,52 +1166,53 @@ export default function Codex() {
 
     const activeFilterChips = useMemo<ActiveFilterChip[]>(() => {
         const chips: ActiveFilterChip[] = [];
-        const trimmedQ = queryState.q.trim();
-        if (trimmedQ) {
+        // Surface exclusions & Hide mastered first so active exclusions are immediately visible on narrow phones
+        for (const catKey of queryState.excludeCategories) {
+            const cat = CODEX_CATEGORIES.find((c) => c.key === catKey);
             chips.push({
-                id: "q",
-                label: `Search: “${trimmedQ}”`,
-                onRemove: () => applyQueryState((prev) => ({ ...prev, q: "" }), "push"),
-            });
-        }
-        if (queryState.releaseFilter.mode !== "any") {
-            chips.push({
-                id: "release",
-                label: `Added in: ${resolvedRelease.chipLabel}`,
-                tone: "release",
-                onRemove: () => applyQueryState((prev) => ({ ...prev, releaseFilter: { mode: "any" } }), "push"),
+                id: `xcat:${catKey}`,
+                label: `Exclude ${cat?.shortLabel ?? catKey}`,
+                tone: "exclude",
             });
         }
         for (const catKey of queryState.includeCategories) {
             const cat = CODEX_CATEGORIES.find((c) => c.key === catKey);
             chips.push({
                 id: `cat:${catKey}`,
-                label: `+ ${cat?.shortLabel ?? catKey}`,
-                onRemove: () =>
-                    applyQueryState(
-                        (prev) => ({
-                            ...prev,
-                            includeCategories: prev.includeCategories.filter((k) => k !== catKey),
-                        }),
-                        "push",
-                    ),
+                label: `Include ${cat?.shortLabel ?? catKey}`,
             });
         }
-        for (const catKey of queryState.excludeCategories) {
-            const cat = CODEX_CATEGORIES.find((c) => c.key === catKey);
+        for (const availKey of queryState.excludeAvailability) {
+            const opt = CODEX_AVAILABILITY_OPTIONS.find((o) => o.key === availKey);
             chips.push({
-                id: `xcat:${catKey}`,
-                label: `− Exclude ${cat?.shortLabel ?? catKey}`,
+                id: `xavail:${availKey}`,
+                label: `Exclude ${opt?.label ?? availKey}`,
                 tone: "exclude",
-                onRemove: () =>
-                    applyQueryState(
-                        (prev) => ({
-                            ...prev,
-                            excludeCategories: prev.excludeCategories.filter((k) => k !== catKey),
-                        }),
-                        "push",
-                    ),
             });
+        }
+        for (const availKey of queryState.includeAvailability) {
+            const opt = CODEX_AVAILABILITY_OPTIONS.find((o) => o.key === availKey);
+            chips.push({
+                id: `avail:${availKey}`,
+                label: `Include ${opt?.label ?? availKey}`,
+            });
+        }
+        if (queryState.mastery === "mastered") {
+            chips.push({
+                id: "mastery",
+                label: "Mastered",
+            });
+        } else if (queryState.mastery === "hide_mastered" || queryState.mastery === "unmastered") {
+            chips.push({
+                id: "mastery",
+                label: "Hide mastered",
+            });
+            if (queryState.mastery === "unmastered") {
+                chips.push({
+                    id: "mastery_equip_only",
+                    label: "Mastery-eligible equipment only",
+                });
+            }
         }
         if (queryState.ownership !== "all") {
             const ownLabel =
@@ -1205,41 +1224,12 @@ export default function Codex() {
             chips.push({
                 id: "ownership",
                 label: `Ownership: ${ownLabel}`,
-                onRemove: () => applyQueryState((prev) => ({ ...prev, ownership: "all" }), "push"),
             });
         }
         if (queryState.goalsOnly) {
             chips.push({
                 id: "goals",
                 label: "In Goals",
-                onRemove: () => applyQueryState((prev) => ({ ...prev, goalsOnly: false }), "push"),
-            });
-        }
-        if (queryState.mastery !== "all") {
-            chips.push({
-                id: "mastery",
-                label: queryState.mastery === "mastered" ? "Mastered" : "Not mastered",
-                onRemove: () => applyQueryState((prev) => ({ ...prev, mastery: "all" }), "push"),
-            });
-        }
-        if (queryState.availability !== "all") {
-            const availLabel =
-                queryState.availability === "prime_available"
-                    ? "Prime (Available)"
-                    : queryState.availability === "prime_vaulted"
-                        ? "Prime (Vaulted)"
-                        : "Non-Prime";
-            chips.push({
-                id: "availability",
-                label: availLabel,
-                onRemove: () => applyQueryState((prev) => ({ ...prev, availability: "all" }), "push"),
-            });
-        }
-        if (queryState.groupRelated) {
-            chips.push({
-                id: "groupRelated",
-                label: "Grouped related items",
-                onRemove: () => applyQueryState((prev) => ({ ...prev, groupRelated: false }), "push"),
             });
         }
         if (queryState.releaseStatus !== "all") {
@@ -1252,26 +1242,96 @@ export default function Codex() {
             chips.push({
                 id: "releaseStatus",
                 label: `Release: ${relStatusLabel}`,
-                onRemove: () => applyQueryState((prev) => ({ ...prev, releaseStatus: "all" }), "push"),
+            });
+        }
+        const trimmedQ = queryState.q.trim();
+        if (trimmedQ) {
+            chips.push({
+                id: "q",
+                label: `Search: “${trimmedQ}”`,
+            });
+        }
+        if (queryState.releaseFilter.mode !== "any") {
+            chips.push({
+                id: "release",
+                label: `Added in: ${resolvedRelease.chipLabel}`,
+                tone: "release",
             });
         }
         return chips;
-    }, [applyQueryState, queryState, resolvedRelease.chipLabel]);
+    }, [queryState, resolvedRelease.chipLabel]);
 
+    const handleRemoveFilterChip = useCallback(
+        (chipId: string) => {
+            if (chipId === "q") {
+                applyQueryState((prev) => ({ ...prev, q: "" }), "push", { syncSearchBox: true });
+                return;
+            }
+            if (chipId === "release") {
+                applyQueryState((prev) => ({ ...prev, releaseFilter: { mode: "any" } }), "push");
+                return;
+            }
+            if (chipId.startsWith("xcat:")) {
+                updateCategoryMode(chipId.slice(5) as CodexCategoryKey, () => "neutral");
+                return;
+            }
+            if (chipId.startsWith("cat:")) {
+                updateCategoryMode(chipId.slice(4) as CodexCategoryKey, () => "neutral");
+                return;
+            }
+            if (chipId.startsWith("xavail:")) {
+                updateAvailabilityMode(chipId.slice(7) as CodexAvailabilityKey, () => "neutral");
+                return;
+            }
+            if (chipId.startsWith("avail:")) {
+                updateAvailabilityMode(chipId.slice(6) as CodexAvailabilityKey, () => "neutral");
+                return;
+            }
+            if (chipId === "mastery") {
+                applyQueryState((prev) => ({ ...prev, mastery: "all" }), "push");
+                return;
+            }
+            if (chipId === "mastery_equip_only") {
+                applyQueryState((prev) => ({ ...prev, mastery: "hide_mastered" }), "push");
+                return;
+            }
+            if (chipId === "ownership") {
+                applyQueryState((prev) => ({ ...prev, ownership: "all" }), "push");
+                return;
+            }
+            if (chipId === "goals") {
+                applyQueryState((prev) => ({ ...prev, goalsOnly: false }), "push");
+                return;
+            }
+            if (chipId === "releaseStatus") {
+                applyQueryState((prev) => ({ ...prev, releaseStatus: "all" }), "push");
+            }
+        },
+        [applyQueryState, updateAvailabilityMode, updateCategoryMode],
+    );
+
+    /**
+     * Exact count of active filter rules managed inside Filters (counted once across surfaces;
+     * excludes search query, separate update picker, and layout preferences such as groupRelated/view/sort).
+     */
     const advancedFilterBadgeCount = useMemo(() => {
         let count = 0;
+        count += queryState.includeCategories.length;
+        count += queryState.excludeCategories.length;
+        count += queryState.includeAvailability.length;
+        count += queryState.excludeAvailability.length;
         if (queryState.ownership !== "all") count += 1;
         if (queryState.goalsOnly) count += 1;
         if (queryState.mastery !== "all") count += 1;
-        if (queryState.availability !== "all") count += 1;
-        if (queryState.groupRelated) count += 1;
+        if (queryState.mastery === "unmastered") count += 1;
         if (queryState.releaseStatus !== "all") count += 1;
-        count += queryState.excludeCategories.length;
         return count;
     }, [queryState]);
 
     const clearAllFilters = useCallback(() => {
-        applyQueryState((prev) => createDefaultCodexQueryState(prev.view), "push");
+        applyQueryState((prev) => createDefaultCodexQueryState(prev.view), "push", {
+            syncSearchBox: true,
+        });
     }, [applyQueryState]);
 
     const handleViewChange = useCallback(
@@ -1300,10 +1360,11 @@ export default function Codex() {
             queryState.q.trim().length > 0 ||
             queryState.includeCategories.length > 0 ||
             queryState.excludeCategories.length > 0 ||
+            queryState.includeAvailability.length > 0 ||
+            queryState.excludeAvailability.length > 0 ||
             queryState.ownership !== "all" ||
             queryState.goalsOnly ||
             queryState.mastery !== "all" ||
-            queryState.availability !== "all" ||
             queryState.releaseStatus !== "all";
         if (!hasOtherConstraints && (rec.additionCount ?? 0) === 0) {
             return rec;
@@ -1447,7 +1508,15 @@ export default function Codex() {
                 );
             }
 
-            if (queryState.ownership === "missing" && !hasAnyCollectionImport) {
+            // Only suggest importing a profile when entries ACTUALLY exist before ownership=missing filtering;
+            // never suggest an account import for an impossible combination (e.g. Include Mods + Mastery-eligible equipment only).
+            const nonOwnershipPoolTotal =
+                result.ownershipCounts.owned +
+                result.ownershipCounts.missing +
+                result.ownershipCounts.unknown +
+                result.ownershipCounts.untracked;
+
+            if (queryState.ownership === "missing" && !hasAnyCollectionImport && nonOwnershipPoolTotal > 0) {
                 return (
                     <div className="rounded-2xl border border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-5 py-9 text-center">
                         <div className="text-sm font-semibold text-[color:var(--wf-text-strong)]">
@@ -1482,34 +1551,21 @@ export default function Codex() {
                         No collectibles match your current Codex filters
                     </div>
                     <p className="mx-auto mt-1 max-w-lg text-xs leading-5 text-[color:var(--wf-text-muted)]">
-                        {isReleaseFilterActive && queryState.includeCategories.length > 0
-                            ? `Zero collectibles in the selected category were introduced in ${resolvedRelease.chipLabel}.`
-                            : "Try clearing your search text, widening the Added in update filter, or removing restrictive category/ownership filters."}
+                        {activeFilterChips.length > 0
+                            ? `Active constraints (${activeFilterChips.map((c) => c.label).join(" · ")}) returned 0 collectibles. Remove any single rule below or clear all filters.`
+                            : "Try widening your search or filter selections."}
                     </p>
                     <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2">
-                        {queryState.q.trim() ? (
+                        {activeFilterChips.slice(0, 4).map((chip) => (
                             <button
+                                key={chip.id}
                                 type="button"
-                                onClick={() => applyQueryState((prev) => ({ ...prev, q: "" }), "push")}
+                                onClick={() => handleRemoveFilterChip(chip.id)}
                                 className="min-h-11 sm:min-h-9 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3.5 py-1.5 text-xs font-semibold text-[color:var(--wf-text-strong)] hover:border-[color:var(--wf-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                             >
-                                Clear search text
+                                Remove {chip.label}
                             </button>
-                        ) : null}
-                        {queryState.includeCategories.length > 0 || queryState.excludeCategories.length > 0 ? (
-                            <button
-                                type="button"
-                                onClick={() =>
-                                    applyQueryState(
-                                        (prev) => ({ ...prev, includeCategories: [], excludeCategories: [] }),
-                                        "push",
-                                    )
-                                }
-                                className="min-h-11 sm:min-h-9 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-3.5 py-1.5 text-xs font-semibold text-[color:var(--wf-text-strong)] hover:border-[color:var(--wf-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
-                            >
-                                Clear category filters
-                            </button>
-                        ) : null}
+                        ))}
                         <button
                             type="button"
                             onClick={clearAllFilters}
@@ -1524,21 +1580,22 @@ export default function Codex() {
 
         return null;
     }, [
+        activeFilterChips,
         applyQueryState,
         clearAllFilters,
         exactZeroAdditionRelease,
+        handleRemoveFilterChip,
         hasAnyCollectionImport,
         isInitialLoading,
-        isReleaseFilterActive,
         navigateToWorkspace,
         queryError,
-        queryState.excludeCategories.length,
-        queryState.includeCategories.length,
         queryState.ownership,
-        queryState.q,
         resolvedRelease,
         result,
     ]);
+
+    const isNotMasteredSelected =
+        queryState.mastery === "hide_mastered" || queryState.mastery === "unmastered";
 
     const scrollSurfaceTopContent = (
         <>
@@ -1551,7 +1608,7 @@ export default function Codex() {
                     <button
                         type="button"
                         onClick={() => setRetryNonce((n) => n + 1)}
-                        className="min-h-9 rounded-lg border border-[color:var(--wf-danger)]/50 bg-[color:var(--wf-surface-dialog)] px-2.5 py-1 font-semibold text-[color:var(--wf-text-strong)]"
+                        className="min-h-11 sm:min-h-8 rounded-lg border border-[color:var(--wf-danger)]/50 bg-[color:var(--wf-surface-dialog)] px-2.5 py-1 font-semibold text-[color:var(--wf-text-strong)]"
                     >
                         Retry
                     </button>
@@ -1567,7 +1624,7 @@ export default function Codex() {
                     <button
                         type="button"
                         onClick={() => setBulkPreviewState((prev) => ({ ...prev, error: null }))}
-                        className="min-h-9 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-dialog)] px-2.5 py-1 font-semibold text-[color:var(--wf-text-strong)]"
+                        className="min-h-11 sm:min-h-8 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-dialog)] px-2.5 py-1 font-semibold text-[color:var(--wf-text-strong)]"
                     >
                         Dismiss
                     </button>
@@ -1672,50 +1729,144 @@ export default function Codex() {
                     <div className="space-y-3 rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-3">
                         <div className="space-y-1.5">
                             <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-muted)]">
-                                Mastery (Equipment)
+                                Mastery
                             </div>
                             <div className="flex flex-wrap gap-1.5" role="group" aria-label="Mastery filter">
-                                {(
-                                    [
-                                        { value: "all", label: "All" },
-                                        { value: "mastered", label: "Mastered" },
-                                        { value: "unmastered", label: "Not mastered" },
-                                    ] as ReadonlyArray<{ value: CodexMasteryFilter; label: string }>
-                                ).map((opt) => (
-                                    <FilterChoicePill
-                                        key={opt.value}
-                                        label={opt.label}
-                                        active={queryState.mastery === opt.value}
-                                        onClick={() =>
-                                            applyQueryState((prev) => ({ ...prev, mastery: opt.value }), "push")
-                                        }
-                                    />
-                                ))}
+                                <FilterChoicePill
+                                    label="All"
+                                    active={queryState.mastery === "all"}
+                                    onClick={() =>
+                                        applyQueryState((prev) => ({ ...prev, mastery: "all" }), "push")
+                                    }
+                                />
+                                <FilterChoicePill
+                                    label="Mastered"
+                                    active={queryState.mastery === "mastered"}
+                                    onClick={() =>
+                                        applyQueryState((prev) => ({ ...prev, mastery: "mastered" }), "push")
+                                    }
+                                />
+                                <FilterChoicePill
+                                    label="Not mastered"
+                                    active={isNotMasteredSelected}
+                                    onClick={() =>
+                                        applyQueryState(
+                                            (prev) => ({
+                                                ...prev,
+                                                mastery:
+                                                    prev.mastery === "hide_mastered" || prev.mastery === "unmastered"
+                                                        ? prev.mastery
+                                                        : "hide_mastered",
+                                            }),
+                                            "push",
+                                        )
+                                    }
+                                />
                             </div>
+                            <p className="text-[11px] leading-relaxed text-[color:var(--wf-text-muted)]">
+                                Hides mastered gear. Keeps Mods, Arcanes and other items without mastery.
+                            </p>
+                            {isNotMasteredSelected ? (
+                                <label className="touch-manipulation relative mt-1 inline-flex min-h-11 sm:min-h-8 [@media(pointer:coarse)]:min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-xs font-medium text-[color:var(--wf-text-strong)] hover:border-[color:var(--wf-border-strong)]">
+                                    <input
+                                        type="checkbox"
+                                        checked={queryState.mastery === "unmastered"}
+                                        onChange={(e) =>
+                                            applyQueryState(
+                                                (prev) => ({
+                                                    ...prev,
+                                                    mastery: e.target.checked ? "unmastered" : "hide_mastered",
+                                                }),
+                                                "push",
+                                            )
+                                        }
+                                        className="peer absolute inset-0 z-10 m-0 h-full w-full cursor-pointer opacity-0"
+                                    />
+                                    <span
+                                        aria-hidden="true"
+                                        className={[
+                                            "pointer-events-none inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-[color:var(--wf-focus-ring)]",
+                                            queryState.mastery === "unmastered"
+                                                ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                                                : "border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-1)] text-transparent",
+                                        ].join(" ")}
+                                    >
+                                        <svg className="h-3 w-3" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.4">
+                                            <path d="M3.5 8.5 6.5 11.5 12.5 4.5" strokeLinecap="round" strokeLinejoin="round" />
+                                        </svg>
+                                    </span>
+                                    <span>Mastery-eligible equipment only</span>
+                                </label>
+                            ) : null}
                         </div>
 
                         <div className="space-y-1.5 border-t border-[color:var(--wf-border-subtle)] pt-2.5">
-                            <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-muted)]">
-                                Prime &amp; Availability
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[color:var(--wf-text-muted)]">
+                                    Prime &amp; Availability
+                                </span>
+                                <button
+                                    type="button"
+                                    aria-pressed={
+                                        queryState.includeAvailability.length === 0 &&
+                                        queryState.excludeAvailability.length === 0
+                                    }
+                                    onClick={() =>
+                                        applyQueryState(
+                                            (prev) => ({
+                                                ...prev,
+                                                includeAvailability: [],
+                                                excludeAvailability: [],
+                                            }),
+                                            "push",
+                                        )
+                                    }
+                                    className={[
+                                        "touch-manipulation min-h-11 sm:min-h-7 [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 rounded-xl border px-2.5 py-0.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
+                                        queryState.includeAvailability.length === 0 &&
+                                        queryState.excludeAvailability.length === 0
+                                            ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
+                                            : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-strong)]",
+                                    ].join(" ")}
+                                >
+                                    All
+                                </button>
                             </div>
-                            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Prime availability filter">
-                                {(
-                                    [
-                                        { value: "all", label: "All" },
-                                        { value: "prime_available", label: "Prime (Available)" },
-                                        { value: "prime_vaulted", label: "Prime (Vaulted)" },
-                                        { value: "non_prime", label: "Non-Prime" },
-                                    ] as ReadonlyArray<{ value: CodexAvailabilityFilter; label: string }>
-                                ).map((opt) => (
-                                    <FilterChoicePill
-                                        key={opt.value}
-                                        label={opt.label}
-                                        active={queryState.availability === opt.value}
-                                        onClick={() =>
-                                            applyQueryState((prev) => ({ ...prev, availability: opt.value }), "push")
-                                        }
-                                    />
-                                ))}
+                            <div className="space-y-1.5" role="group" aria-label="Prime availability filter">
+                                {CODEX_AVAILABILITY_OPTIONS.map((opt) => {
+                                    const mode = getTriStateValueMode(
+                                        {
+                                            include: queryState.includeAvailability,
+                                            exclude: queryState.excludeAvailability,
+                                        },
+                                        opt.key,
+                                    );
+                                    const count = result?.availabilityCounts[opt.key]?.availableCount ?? 0;
+                                    return (
+                                        <CodexExplicitTriStateRow
+                                            key={opt.key}
+                                            label={opt.shortLabel}
+                                            fullLabel={opt.label}
+                                            groupName="Prime availability filter"
+                                            mode={mode}
+                                            count={count}
+                                            countLoaded={result !== null}
+                                            onCycle={(shiftKey) =>
+                                                updateAvailabilityMode(opt.key, (cur) =>
+                                                    shiftKey ? toggleDirectExcludeMode(cur) : cycleTriStateFilterMode(cur),
+                                                )
+                                            }
+                                            onShortcutExclude={() =>
+                                                updateAvailabilityMode(opt.key, toggleDirectExcludeMode)
+                                            }
+                                            onToggleExplicit={(target) =>
+                                                updateAvailabilityMode(opt.key, (cur) =>
+                                                    toggleExplicitTriStateMode(cur, target),
+                                                )
+                                            }
+                                        />
+                                    );
+                                })}
                             </div>
                         </div>
                     </div>
@@ -1763,7 +1914,7 @@ export default function Codex() {
                                 />
                             </div>
                             <p className="text-[11px] text-[color:var(--wf-text-muted)]">
-                                Groups variants, blueprints, and parts under their parent family. Context-only parents never inflate result counts.
+                                Groups variants, blueprints, and parts under their parent family. Context-only parents never inflate result counts or expose actions.
                             </p>
                         </div>
                     </div>
@@ -1775,58 +1926,42 @@ export default function Codex() {
                             Category Include / Exclude Controls
                         </span>
                         <span className="text-[11px] text-[color:var(--wf-text-dim)]">
-                            Included categories combine with OR; excluded categories are removed.
+                            Included categories combine with OR; excluded categories are subtracted.
                         </span>
                     </div>
                     <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 lg:grid-cols-4">
                         {CODEX_CATEGORIES.map((cat) => {
-                            const isInc = queryState.includeCategories.includes(cat.key);
-                            const isExc = queryState.excludeCategories.includes(cat.key);
+                            const mode = getTriStateValueMode(
+                                {
+                                    include: queryState.includeCategories,
+                                    exclude: queryState.excludeCategories,
+                                },
+                                cat.key,
+                            );
                             const avail = result?.categoryCounts[cat.key]?.availableCount ?? 0;
                             return (
-                                <div
+                                <CodexExplicitTriStateRow
                                     key={cat.key}
-                                    className="flex items-center justify-between gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1.5"
-                                >
-                                    <div className="min-w-0">
-                                        <div className="truncate text-xs font-medium text-[color:var(--wf-text-strong)]">
-                                            {cat.shortLabel}
-                                        </div>
-                                        <div className="font-mono text-[10px] tabular-nums text-[color:var(--wf-text-dim)]">
-                                            {avail.toLocaleString()} available
-                                        </div>
-                                    </div>
-                                    <div className="flex shrink-0 items-center gap-1" role="group" aria-label={`${cat.label} filter mode`}>
-                                        <button
-                                            type="button"
-                                            aria-pressed={isInc}
-                                            aria-label={`Include ${cat.label}`}
-                                            onClick={() => setCategoryExplicitMode(cat.key, isInc ? "neutral" : "include")}
-                                            className={[
-                                                "min-h-11 min-w-11 sm:min-h-7 sm:min-w-7 rounded-lg border px-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
-                                                isInc
-                                                    ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
-                                                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]",
-                                            ].join(" ")}
-                                        >
-                                            +
-                                        </button>
-                                        <button
-                                            type="button"
-                                            aria-pressed={isExc}
-                                            aria-label={`Exclude ${cat.label}`}
-                                            onClick={() => setCategoryExplicitMode(cat.key, isExc ? "neutral" : "exclude")}
-                                            className={[
-                                                "min-h-11 min-w-11 sm:min-h-7 sm:min-w-7 rounded-lg border px-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
-                                                isExc
-                                                    ? "border-[color:var(--wf-danger)]/50 bg-[color:var(--wf-danger-soft)] text-[color:var(--wf-danger)]"
-                                                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]",
-                                            ].join(" ")}
-                                        >
-                                            −
-                                        </button>
-                                    </div>
-                                </div>
+                                    label={cat.shortLabel}
+                                    fullLabel={cat.label}
+                                    groupName="category filter"
+                                    mode={mode}
+                                    count={avail}
+                                    countLoaded={result !== null}
+                                    onCycle={(shiftKey) =>
+                                        updateCategoryMode(cat.key, (cur) =>
+                                            shiftKey ? toggleDirectExcludeMode(cur) : cycleTriStateFilterMode(cur),
+                                        )
+                                    }
+                                    onShortcutExclude={() =>
+                                        updateCategoryMode(cat.key, toggleDirectExcludeMode)
+                                    }
+                                    onToggleExplicit={(target) =>
+                                        updateCategoryMode(cat.key, (cur) =>
+                                            toggleExplicitTriStateMode(cur, target),
+                                        )
+                                    }
+                                />
                             );
                         })}
                     </div>
@@ -1884,31 +2019,46 @@ export default function Codex() {
                         </div>
                     </div>
 
-                    <div className="mt-1.5 flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:mt-2 sm:flex-wrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                        {CODEX_CATEGORIES.filter((c) => (result.categoryCounts[c.key]?.matchedCount ?? 0) > 0).map((cat) => {
+                    <div
+                        role="group"
+                        aria-label="Collection progress category shortcuts"
+                        className="mt-1.5 flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:mt-2 sm:flex-wrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                    >
+                        {CODEX_CATEGORIES.map((cat) => {
                             const bucket = result.categoryCounts[cat.key]!;
                             const durable = isDurableCollectionCategory(cat.key);
                             const knownDenom = bucket.owned + bucket.missing;
-                            const isInc = queryState.includeCategories.includes(cat.key);
+                            const mode = getTriStateValueMode(
+                                {
+                                    include: queryState.includeCategories,
+                                    exclude: queryState.excludeCategories,
+                                },
+                                cat.key,
+                            );
+                            const countText =
+                                durable && knownDenom > 0
+                                    ? `${bucket.owned}/${knownDenom}`
+                                    : bucket.matchedCount.toLocaleString();
                             return (
-                                <button
+                                <CodexTriStateBubble
                                     key={cat.key}
-                                    type="button"
-                                    onClick={() => toggleCategoryPill(cat.key, false)}
-                                    className={[
-                                        "inline-flex min-h-9 sm:min-h-7 items-center gap-1.5 rounded-lg border px-2 py-0.5 text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
-                                        isInc
-                                            ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
-                                            : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-strong)]",
-                                    ].join(" ")}
-                                >
-                                    <span className="font-medium">{cat.shortLabel}</span>
-                                    <span className="font-mono tabular-nums text-[color:var(--wf-text-muted)]">
-                                        {durable && knownDenom > 0
-                                            ? `${bucket.owned}/${knownDenom}`
-                                            : bucket.matchedCount.toLocaleString()}
-                                    </span>
-                                </button>
+                                    label={cat.shortLabel}
+                                    fullLabel={cat.label}
+                                    groupName="progress category shortcut"
+                                    mode={mode}
+                                    countText={countText}
+                                    rawCount={bucket.availableCount}
+                                    isZeroDimmed={bucket.availableCount === 0}
+                                    compact
+                                    onActivate={(shiftKey) =>
+                                        updateCategoryMode(cat.key, (cur) =>
+                                            shiftKey ? toggleDirectExcludeMode(cur) : cycleTriStateFilterMode(cur),
+                                        )
+                                    }
+                                    onShortcutExclude={() =>
+                                        updateCategoryMode(cat.key, toggleDirectExcludeMode)
+                                    }
+                                />
                             );
                         })}
                     </div>
@@ -1920,53 +2070,53 @@ export default function Codex() {
     return (
         <section aria-labelledby="codex-page-title" className="flex min-h-0 flex-1 flex-col gap-2 lg:h-full">
             <WorkspaceCommandBar className="shrink-0 space-y-2 p-2 sm:p-2.5">
-                <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-                    <div className="flex min-w-0 items-baseline gap-2.5">
-                        <h1
-                            id="codex-page-title"
-                            className="text-lg font-semibold tracking-tight text-[color:var(--wf-text-strong)] sm:text-xl"
-                        >
-                            Codex
-                        </h1>
-                        <span
-                            aria-live="polite"
-                            className="truncate rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-0.5 text-xs tabular-nums text-[color:var(--wf-text-muted)]"
-                        >
-                            {result ? (
-                                <>
-                                    {result.totalMatchingCount.toLocaleString()}{" "}
-                                    {result.totalMatchingCount === 1 ? "collectible" : "collectibles"}
-                                    {(result.effectiveSort === "newest" || result.effectiveSort === "oldest") &&
-                                    result.unverifiedChronologyCount > 0
-                                        ? ` · ${result.verifiedChronologyCount.toLocaleString()} exact · ${result.unverifiedChronologyCount.toLocaleString()} ${result.precisionCounts.interval > 0 ? "bounded/unverified" : "release-unverified"} at end`
-                                        : ""}
-                                </>
-                            ) : (
-                                "Loading…"
-                            )}
-                            {isRefreshing ? " · updating…" : ""}
-                        </span>
-                    </div>
+                <div className="space-y-1.5 px-1">
+                    <div className="flex min-h-11 sm:min-h-8 items-center justify-between gap-2">
+                        <div className="flex min-w-0 flex-1 items-center gap-2">
+                            <h1
+                                id="codex-page-title"
+                                className="shrink-0 text-lg font-semibold tracking-tight text-[color:var(--wf-text-strong)] sm:text-xl"
+                            >
+                                Codex
+                            </h1>
+                            <span
+                                role="status"
+                                aria-live="polite"
+                                aria-atomic="true"
+                                className="min-w-0 truncate rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-0.5 text-xs tabular-nums text-[color:var(--wf-text-muted)]"
+                            >
+                                {result ? (
+                                    <>
+                                        {result.totalMatchingCount.toLocaleString()}{" "}
+                                        {result.totalMatchingCount === 1 ? "collectible" : "collectibles"}
+                                        {(result.effectiveSort === "newest" || result.effectiveSort === "oldest") &&
+                                        result.unverifiedChronologyCount > 0
+                                            ? ` · ${result.verifiedChronologyCount.toLocaleString()} exact · ${result.unverifiedChronologyCount.toLocaleString()} ${result.precisionCounts.interval > 0 ? "bounded/unverified" : "release-unverified"} at end`
+                                            : ""}
+                                    </>
+                                ) : (
+                                    "Loading…"
+                                )}
+                                {isRefreshing ? " · updating…" : ""}
+                            </span>
+                        </div>
 
-                    <button
-                        type="button"
-                        aria-expanded={mobileWorkspacesOpen}
-                        onClick={() => setMobileWorkspacesOpen((v) => !v)}
-                        className="inline-flex min-h-11 items-center gap-1 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-xs font-medium text-[color:var(--wf-text)] sm:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
-                    >
-                        <span>Workspaces</span>
-                        <span aria-hidden="true" className="text-[10px] text-[color:var(--wf-text-dim)]">
-                            {mobileWorkspacesOpen ? "▴" : "▾"}
-                        </span>
-                    </button>
+                        <button
+                            type="button"
+                            aria-expanded={mobileWorkspacesOpen}
+                            onClick={() => setMobileWorkspacesOpen((v) => !v)}
+                            className="touch-manipulation inline-flex min-h-11 shrink-0 items-center gap-1 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-xs font-medium text-[color:var(--wf-text)] sm:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                        >
+                            <span>Workspaces</span>
+                            <span aria-hidden="true" className="text-[10px] text-[color:var(--wf-text-dim)]">
+                                {mobileWorkspacesOpen ? "▴" : "▾"}
+                            </span>
+                        </button>
 
-                    <nav
-                        aria-label="Specialist catalog workspaces"
-                        className={[
-                            "max-w-full items-center gap-1.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
-                            mobileWorkspacesOpen ? "flex w-full pt-0.5 sm:w-auto sm:pt-0" : "hidden sm:flex",
-                        ].join(" ")}
-                    >
+                        <nav
+                            aria-label="Specialist catalog workspaces"
+                            className="hidden shrink-0 items-center gap-1.5 sm:flex"
+                        >
                         <span className="shrink-0 text-[11px] font-medium text-[color:var(--wf-text-dim)]">
                             Open workspace:
                         </span>
@@ -2000,11 +2150,54 @@ export default function Codex() {
                                 ↗
                             </span>
                         </button>
-                    </nav>
+                        </nav>
+                    </div>
+
+                    {mobileWorkspacesOpen ? (
+                        <nav
+                            aria-label="Specialist catalog workspaces"
+                            className="flex max-w-full items-center gap-1.5 overflow-x-auto pt-0.5 sm:hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                        >
+                            <span className="shrink-0 text-[11px] font-medium text-[color:var(--wf-text-dim)]">
+                                Open workspace:
+                            </span>
+                            {(
+                                [
+                                    { page: "inventory" as PageKey, label: "Inventory" },
+                                    { page: "mods" as PageKey, label: "Mods" },
+                                    { page: "arcanes" as PageKey, label: "Arcanes" },
+                                ] as const
+                            ).map((ws) => (
+                                <button
+                                    key={ws.page}
+                                    type="button"
+                                    onClick={() => navigateToWorkspace(ws.page)}
+                                    className="touch-manipulation inline-flex min-h-11 shrink-0 items-center gap-1 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 py-1 text-xs font-medium text-[color:var(--wf-text)] transition-colors hover:border-[color:var(--wf-accent-border)] hover:text-[color:var(--wf-accent-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                >
+                                    <span>{ws.label}</span>
+                                    <span aria-hidden="true" className="text-[10px] text-[color:var(--wf-text-dim)]">
+                                        →
+                                    </span>
+                                </button>
+                            ))}
+                            <button
+                                type="button"
+                                onClick={() => navigateToWorkspace("starchart")}
+                                title="Open Star Chart mission map & nodes"
+                                className="touch-manipulation inline-flex min-h-11 shrink-0 items-center gap-1 rounded-xl border border-dashed border-[color:var(--wf-border-subtle)] bg-transparent px-2.5 py-1 text-xs font-medium text-[color:var(--wf-text-muted)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                            >
+                                <span>Star Chart</span>
+                                <span aria-hidden="true" className="text-[10px] text-[color:var(--wf-text-dim)]">
+                                    ↗
+                                </span>
+                            </button>
+                        </nav>
+                    ) : null}
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
                     <CodexSearchBox
+                        ref={searchBoxRef}
                         committedQuery={queryState.q}
                         inputRef={searchInputRef}
                         onCommitQuery={handleCommitSearchQuery}
@@ -2023,7 +2216,7 @@ export default function Codex() {
                         aria-controls={filtersPanelId}
                         onClick={() => setFiltersExpanded((open) => !open)}
                         className={[
-                            "inline-flex min-h-11 sm:min-h-9 items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
+                            "touch-manipulation inline-flex min-h-11 sm:min-h-9 [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
                             filtersExpanded || advancedFilterBadgeCount > 0
                                 ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)]"
                                 : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-strong)]",
@@ -2041,7 +2234,7 @@ export default function Codex() {
                             aria-pressed={showOwnershipStripManual}
                             onClick={() => setShowOwnershipStripManual((v) => !v)}
                             className={[
-                                "inline-flex min-h-11 sm:min-h-9 items-center rounded-xl border px-2.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
+                                "touch-manipulation inline-flex min-h-11 sm:min-h-9 [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 items-center rounded-xl border px-2.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
                                 showOwnershipStripManual
                                     ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
                                     : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]",
@@ -2062,7 +2255,7 @@ export default function Codex() {
                                     "push",
                                 )
                             }
-                            className="min-h-11 sm:min-h-9 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 text-xs font-medium text-[color:var(--wf-text-strong)] focus:border-[color:var(--wf-accent-border)] focus:outline-none focus:ring-2 focus:ring-[color:var(--wf-focus-ring)]"
+                            className="min-h-11 sm:min-h-9 [@media(pointer:coarse)]:min-h-11 max-w-[8.5rem] sm:max-w-none truncate rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 sm:px-2.5 text-xs font-medium text-[color:var(--wf-text-strong)] focus:border-[color:var(--wf-accent-border)] focus:outline-none focus:ring-2 focus:ring-[color:var(--wf-focus-ring)]"
                         >
                             <option value="auto">
                                 Auto ({queryState.q.trim() ? "Best match" : "Newest added"})
@@ -2079,18 +2272,24 @@ export default function Codex() {
                         <WorkspaceSegmentedButton
                             active={queryState.view === "grid"}
                             onClick={() => handleViewChange("grid")}
-                            className="min-h-10 sm:min-h-8 !px-2.5"
+                            className="min-h-11 sm:min-h-8 [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 !px-2.5"
                         >
                             Grid
                         </WorkspaceSegmentedButton>
                         <WorkspaceSegmentedButton
                             active={queryState.view === "list"}
                             onClick={() => handleViewChange("list")}
-                            className="min-h-10 sm:min-h-8 !px-2.5"
+                            className="min-h-11 sm:min-h-8 [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 !px-2.5"
                         >
                             List
                         </WorkspaceSegmentedButton>
                     </WorkspaceSegmented>
+                </div>
+
+                <div className="flex items-center justify-between gap-2 px-0.5 text-[11px] text-[color:var(--wf-text-dim)]">
+                    <span className="min-w-0 truncate">
+                        Tap or press once to include (+), again to exclude (−), once more to clear · Shift+Click excludes directly
+                    </span>
                 </div>
 
                 <div
@@ -2111,7 +2310,7 @@ export default function Codex() {
                             )
                         }
                         className={[
-                            "inline-flex min-h-11 sm:min-h-8 shrink-0 items-center rounded-xl border px-3 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
+                            "touch-manipulation inline-flex min-h-11 sm:min-h-8 [@media(pointer:coarse)]:min-h-11 [@media(pointer:coarse)]:min-w-11 shrink-0 items-center rounded-xl border px-3 py-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
                             queryState.includeCategories.length === 0 &&
                             queryState.excludeCategories.length === 0
                                 ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
@@ -2122,135 +2321,50 @@ export default function Codex() {
                     </button>
 
                     {CODEX_CATEGORIES.map((cat) => {
-                        const isIncluded = queryState.includeCategories.includes(cat.key);
-                        const isExcluded = queryState.excludeCategories.includes(cat.key);
+                        const mode = getTriStateValueMode(
+                            {
+                                include: queryState.includeCategories,
+                                exclude: queryState.excludeCategories,
+                            },
+                            cat.key,
+                        );
                         const availCount = result?.categoryCounts[cat.key]?.availableCount ?? 0;
-                        const isZeroDimmed = result !== null && availCount === 0 && !isIncluded && !isExcluded;
-
-                        const handleClick = (e: ReactMouseEvent<HTMLButtonElement>) => {
-                            toggleCategoryPill(cat.key, e.shiftKey);
-                        };
-                        const handleContextMenu = (e: ReactMouseEvent<HTMLButtonElement>) => {
-                            e.preventDefault();
-                            toggleCategoryPill(cat.key, true);
-                        };
-
-                        const ariaLabel = isIncluded
-                            ? `${cat.label}: ${availCount} available, included. Click to clear.`
-                            : isExcluded
-                                ? `${cat.label}: excluded. Click to remove exclusion.`
-                                : `${cat.label}: ${availCount} available. Click to include, Shift-click to exclude.`;
 
                         return (
-                            <button
+                            <CodexTriStateBubble
                                 key={cat.key}
-                                type="button"
-                                aria-pressed={isIncluded ? true : isExcluded ? "mixed" : false}
-                                aria-label={ariaLabel}
-                                title="Click to include · Shift+Click (or right-click / Filters panel) to exclude"
-                                onClick={handleClick}
-                                onContextMenu={handleContextMenu}
-                                className={[
-                                    "inline-flex min-h-11 sm:min-h-8 shrink-0 items-center gap-1.5 rounded-xl border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
-                                    isIncluded
-                                        ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] text-[color:var(--wf-selection-text)]"
-                                        : isExcluded
-                                            ? "border-[color:var(--wf-danger)]/45 bg-[color:var(--wf-danger-soft)] text-[color:var(--wf-danger)]"
-                                            : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-strong)]",
-                                    isZeroDimmed ? "opacity-50" : "",
-                                ].join(" ")}
-                            >
-                                {isIncluded ? (
-                                    <span aria-hidden="true" className="font-bold">
-                                        +
-                                    </span>
-                                ) : isExcluded ? (
-                                    <span aria-hidden="true" className="font-bold">
-                                        −
-                                    </span>
-                                ) : null}
-                                <span className={isExcluded ? "line-through" : ""}>{cat.shortLabel}</span>
-                                <span className="rounded-md bg-[color:var(--wf-surface-1)]/80 px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-[color:var(--wf-text-muted)]">
-                                    {result ? availCount.toLocaleString() : "·"}
-                                </span>
-                            </button>
+                                label={cat.shortLabel}
+                                fullLabel={cat.label}
+                                groupName="category filter"
+                                mode={mode}
+                                countText={result ? availCount.toLocaleString() : "·"}
+                                rawCount={result ? availCount : null}
+                                isZeroDimmed={result !== null && availCount === 0}
+                                onActivate={(shiftKey) =>
+                                    updateCategoryMode(cat.key, (cur) =>
+                                        shiftKey ? toggleDirectExcludeMode(cur) : cycleTriStateFilterMode(cur),
+                                    )
+                                }
+                                onShortcutExclude={() =>
+                                    updateCategoryMode(cat.key, toggleDirectExcludeMode)
+                                }
+                            />
                         );
                     })}
                 </div>
 
-                {(activeFilterChips.length > 0 ||
-                    allMatchingMissingCount > 0 ||
-                    activeVisibleBatchCids.length > 0) && (
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[color:var(--wf-border-subtle)] pt-1.5">
-                        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
-                            {activeFilterChips.map((chip) => (
-                                <span
-                                    key={chip.id}
-                                    className={[
-                                        "inline-flex items-center gap-1 rounded-full border py-0.5 pl-2.5 pr-1 text-xs",
-                                        chip.tone === "exclude"
-                                            ? "border-[color:var(--wf-danger)]/40 bg-[color:var(--wf-danger-soft)] text-[color:var(--wf-danger)]"
-                                            : chip.tone === "release"
-                                                ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)]"
-                                                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)]",
-                                    ].join(" ")}
-                                >
-                                    <span className="max-w-[16rem] truncate">{chip.label}</span>
-                                    <button
-                                        type="button"
-                                        aria-label={`Remove ${chip.label} filter`}
-                                        onClick={chip.onRemove}
-                                        className="inline-flex h-6 w-6 items-center justify-center rounded-full text-xs hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
-                                    >
-                                        ✕
-                                    </button>
-                                </span>
-                            ))}
-                            {activeFilterChips.length > 0 ? (
-                                <button
-                                    type="button"
-                                    onClick={clearAllFilters}
-                                    className="min-h-9 sm:min-h-7 rounded-lg px-2 py-0.5 text-xs font-semibold text-[color:var(--wf-text-muted)] underline decoration-[color:var(--wf-border-subtle)] underline-offset-2 hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
-                                >
-                                    Clear all
-                                </button>
-                            ) : null}
-                        </div>
-
-                        <div className="flex flex-wrap items-center gap-1.5">
-                            {activeVisibleBatchCids.length > 0 ? (
-                                <button
-                                    type="button"
-                                    aria-pressed={allVisibleBatchSelected}
-                                    onClick={toggleSelectVisibleBatch}
-                                    className={[
-                                        "min-h-11 sm:min-h-8 rounded-xl border px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]",
-                                        allVisibleBatchSelected
-                                            ? "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)]"
-                                            : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text)] hover:border-[color:var(--wf-border-strong)]",
-                                    ].join(" ")}
-                                >
-                                    {allVisibleBatchSelected
-                                        ? `Deselect visible (${activeVisibleBatchCids.length})`
-                                        : visibleMissingCids.length > 0
-                                            ? `Select visible missing (${visibleMissingCids.length})`
-                                            : `Select visible (${activeVisibleBatchCids.length})`}
-                                </button>
-                            ) : null}
-
-                            {allMatchingMissingCount > 0 ? (
-                                <button
-                                    type="button"
-                                    disabled={bulkPreviewState.loading}
-                                    onClick={() => void openBulkGoalsPreview("all_matching_missing")}
-                                    className="min-h-11 sm:min-h-8 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 py-1 text-xs font-semibold text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-selection)] hover:text-[color:var(--wf-selection-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
-                                >
-                                    Preview Goals for All Matching Missing ({allMatchingMissingCount.toLocaleString()})
-                                </button>
-                            ) : null}
-                        </div>
-                    </div>
-                )}
+                <CodexSummaryAndCueStrip
+                    chips={activeFilterChips}
+                    onRemoveChip={handleRemoveFilterChip}
+                    onClearAllFilters={clearAllFilters}
+                    activeVisibleBatchCount={activeVisibleBatchCids.length}
+                    visibleMissingCount={visibleMissingEligibleCount}
+                    allVisibleBatchSelected={allVisibleBatchSelected}
+                    onToggleSelectVisibleBatch={toggleSelectVisibleBatch}
+                    allMatchingMissingCount={allMatchingMissingCount}
+                    bulkLoading={bulkPreviewState.loading}
+                    onOpenAllMatchingMissingPreview={() => void openBulkGoalsPreview("all_matching_missing")}
+                />
             </WorkspaceCommandBar>
 
             <div className={[COLLECTION_LEDGER_SHELL_CLASS, "relative"].join(" ")}>
@@ -2281,18 +2395,13 @@ export default function Codex() {
                         <div className="pointer-events-auto flex max-w-full flex-wrap items-center justify-center gap-2 rounded-2xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-surface-dialog)]/95 px-3.5 py-2 shadow-[var(--wf-shadow-overlay)] backdrop-blur-md">
                             <span className="inline-flex items-center gap-1.5 rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2.5 py-1 font-mono text-xs font-semibold tabular-nums text-[color:var(--wf-accent-text)]">
                                 <span>{effectiveSelectedCids.size.toLocaleString()} selected</span>
-                                {selectedInCurrentViewCount < effectiveSelectedCids.size ? (
-                                    <span className="font-sans font-normal text-[color:var(--wf-text-muted)]">
-                                        ({selectedInCurrentViewCount.toLocaleString()} in view)
-                                    </span>
-                                ) : null}
                             </span>
 
                             {activeVisibleBatchCids.length > 0 ? (
                                 <button
                                     type="button"
                                     onClick={toggleSelectVisibleBatch}
-                                    className="min-h-10 sm:min-h-8 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 py-1 text-xs font-medium text-[color:var(--wf-text)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                    className="min-h-11 sm:min-h-8 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 py-1 text-xs font-medium text-[color:var(--wf-text)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                                 >
                                     {allVisibleBatchSelected
                                         ? `Deselect visible (${activeVisibleBatchCids.length})`
@@ -2303,7 +2412,7 @@ export default function Codex() {
                             <button
                                 type="button"
                                 onClick={clearSelection}
-                                className="min-h-10 sm:min-h-8 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 py-1 text-xs font-medium text-[color:var(--wf-text-muted)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                className="min-h-11 sm:min-h-8 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 py-1 text-xs font-medium text-[color:var(--wf-text-muted)] transition-colors hover:border-[color:var(--wf-border-strong)] hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                             >
                                 Clear selection
                             </button>
@@ -2312,7 +2421,7 @@ export default function Codex() {
                                 type="button"
                                 disabled={bulkPreviewState.loading}
                                 onClick={() => void openBulkGoalsPreview("selected")}
-                                className="min-h-10 sm:min-h-8 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] px-3.5 py-1 text-xs font-semibold text-[color:var(--wf-selection-text)] transition-colors hover:border-[color:var(--wf-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                className="min-h-11 sm:min-h-8 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-selection)] px-3.5 py-1 text-xs font-semibold text-[color:var(--wf-selection-text)] transition-colors hover:border-[color:var(--wf-border-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
                             >
                                 {bulkPreviewState.loading
                                     ? "Preparing preview…"
