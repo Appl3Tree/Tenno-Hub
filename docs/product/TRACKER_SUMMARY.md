@@ -267,5 +267,5 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `GATE-CODEX-RELEASE-AUDIT` | `M1` | `passing` | `yes` | `npm run audit:codex-releases && npm run verify:codex-records` |
 | `GATE-CATALOG-MEDIA-INTEGRITY` | `M1` | `passing` | `yes` | `npm run validate:catalog-media && npm run verify:dist-budget` |
 | `GATE-ACQUISITION-THREE-SOURCE-VERIFICATION` | `M2` | `passing` | `yes` | `npm run audit:acquisition-complete && npm run audit:acquisition-validation && npm run test:e2e:acquisition-verification && npm run benchmark:acquisition-30run` |
-| `GATE-ACQUISITION-REAUDIT` | `M2` | `passing` | `yes` | `npx vitest run scripts/__tests__/acquisitionReauditFaultInjection.test.ts && npm run audit:acquisition-complete && npm run audit:acquisition-validation && npm run test:e2e:acquisition-verification && npm run benchmark:acquisition-30run` |
+| `GATE-ACQUISITION-REAUDIT` | `M2` | `passing` | `yes` | `npx vitest run scripts/__tests__/acquisitionReauditFaultInjection.test.ts && npx tsx scripts/auditAcquisitionOverhaul.ts --candidate && npm run audit:acquisition-complete && npm run audit:acquisition-validation && npm run test:e2e:acquisition-verification && npm run benchmark:acquisition-30run` |
 | `GATE-CODEX-FILTER-MATRIX` | `M3` | `passing` | `yes` | `npm run verify:codex-filters` |

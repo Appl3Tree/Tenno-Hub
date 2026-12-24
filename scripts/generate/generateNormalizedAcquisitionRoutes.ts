@@ -1101,7 +1101,7 @@ async function main(): Promise<void> {
     const reviewedItems = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/research-reviews.v1.json"), "utf8")) as { reviews: Array<{ itemId: string; routeIds?: string[]; scope?: string }> };
     const existingCertifications = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/item-certifications.v1.json"), "utf8")) as { items: Array<{ itemId: string; scope?: string }> };
     const coveredItems = JSON.parse(await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/item-source-coverage.v1.json"), "utf8")) as { items: Array<{ itemId: string }> };
-    const milestone4BScopes = new Set(["syndicate-vendor-offering", "clan-lab-research", "three-source-certified-route"]);
+    const milestone4BScopes = new Set(["syndicate-vendor-offering", "clan-lab-research", "three-source-certified-route", "reaudit-v2-verified-route"]);
     const protectedItems = protectedQuantityItems(
         reviewedItems.reviews.filter(r => !milestone4BScopes.has(r.scope ?? "") && !MILESTONE5_REVIEW_SCOPES[r.scope ?? ""]
             && r.scope !== MILESTONE6_REVIEW_SCOPE),

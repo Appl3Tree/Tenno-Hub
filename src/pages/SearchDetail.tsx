@@ -1689,7 +1689,22 @@ function SearchDetailContent(props: SearchDetailProps) {
     }, [entry?.ducats, rawLotusData?.ducats]);
     const rawTradable = entry?.tradable === true || rawLotusData?.tradable === true;
     const isTradable = !nonPlayableInfo && resolveVerifiedTradability(detailRef?.id ?? catalogId, rawTradable);
-    const isPrimeEquipmentSetLink = Boolean(isPrime && !isTradable && !isBlueprint && detailRef?.kind === "item");
+    const isBuiltPrimeEquipmentPath = Boolean(
+        detailRef?.id
+        && !/\/BeastWeapons\//i.test(detailRef.id)
+        && !/\/SentinelWeapons\//i.test(detailRef.id)
+        && !/\/PhotoBooth\/|PhotoboothTile/i.test(detailRef.id)
+        && !/\/(?:Skins|Glyphs|AvatarImages|Titles|ShipDecos|Sigils|Suits\/.*Helmet)\//i.test(detailRef.id)
+        && !/(?:ExcaliburPrime|SkanaPrime|LatoPrime)$/i.test(detailRef.id)
+        && !(Boolean(weapon) && /^\/Lotus\/Powersuits\//i.test(detailRef.id))
+        && (Boolean(weapon) || Boolean(catalogRecord?.categories.some((c) =>
+            c === "Warframes" || c === "Primary" || c === "Secondary" || c === "Melee"
+            || c === "Archwing" || c === "Arch-Gun" || c === "Arch-Melee" || c === "Sentinels"
+        ))),
+    );
+    const isPrimeEquipmentSetLink = Boolean(
+        isPrime && !isTradable && !isBlueprint && detailRef?.kind === "item" && isBuiltPrimeEquipmentPath,
+    );
     const showMarketLink = Boolean(entity?.name && !nonPlayableInfo && (isTradable || isPrimeEquipmentSetLink));
     const marketUrl = entity?.name && !nonPlayableInfo && (isTradable || isPrimeEquipmentSetLink)
         ? buildWarframeMarketUrl(entity.name, isPrimeEquipmentSetLink)
@@ -2178,11 +2193,11 @@ function SearchDetailContent(props: SearchDetailProps) {
                         data-testid="non-playable-record-banner"
                         className="mt-3 rounded-xl border border-[color:var(--wf-danger)]/40 bg-[color:var(--wf-danger-soft)] px-3.5 py-3 text-xs text-[color:var(--wf-text)] space-y-1.5"
                     >
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="font-semibold text-[color:var(--wf-danger)]">
+                        <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+                            <span className="min-w-0 font-semibold text-[color:var(--wf-danger)]">
                                 {nonPlayableInfo.label} — Excluded from playable collections
                             </span>
-                            <code className="rounded bg-[color:var(--wf-surface-1)] px-1.5 py-0.5 font-mono text-[11px] text-[color:var(--wf-text-muted)]">
+                            <code className="max-w-full break-all rounded bg-[color:var(--wf-surface-1)] px-1.5 py-0.5 font-mono text-[11px] text-[color:var(--wf-text-muted)]">
                                 {catalogId ?? detailRef.id}
                             </code>
                         </div>

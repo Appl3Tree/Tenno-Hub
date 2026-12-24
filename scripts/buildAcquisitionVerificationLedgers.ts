@@ -3995,7 +3995,7 @@ export function buildAcquisitionVerificationLedgers(
             const isPrimeDucatSale = occ.section === "PrimeSellingDucats" || occ.sourceId === "data:kiosk/ducats";
             const isRetiredLegacyPack =
                 occ.section === "BoosterPacks"
-                && /(?:ArtifactPack|Single(?:Common|Rare|SentinelRandom)Artifact|FusionPack|RandomKey|TransmutePack)$/i.test(occ.sourceId)
+                && /(?:ArtifactPack|Single(?:Common|Rare)Artifact|FusionPack|RandomKey)$/i.test(occ.sourceId)
                 && !/Calendar/i.test(occ.sourceId);
             const isCrosswalkedUnsupportedRow =
                 occ.sourceId.includes("cephalon-capture")
@@ -4891,7 +4891,7 @@ export function buildAcquisitionVerificationLedgers(
                 || entry.gamePath.startsWith("/Lotus/Types/StoreItems/Packages/")
                 || entry.gamePath.includes("/Upgrades/Mods/Randomized/")
             ) {
-                const isRetiredPack = /(?:ArtifactPack|FusionPack|RandomKey|TransmutePack)$/i.test(entry.gamePath);
+                const isRetiredPack = /(?:ArtifactPack|Single(?:Common|Rare)Artifact|FusionPack|RandomKey)$/i.test(entry.gamePath);
                 return {
                     acceptedValue: isRetiredPack ? "retired_update_24_5_pack" : "immediate_open_pack_or_veiled_riven_pool",
                     outcome: isRetiredPack ? "accepted_historical" : "rejected_duplicate_or_invalid",

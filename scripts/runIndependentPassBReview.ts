@@ -1630,6 +1630,461 @@ function buildIndependentDeExactNameSet(corpus: OnlineAcquisitionCorpus): Set<st
     return set;
 }
 
+interface HarvestedLuaIntroducedEntry {
+    provider: WikiProviderId;
+    moduleTitle: string;
+    revid: number | null;
+    url: string;
+    permanentUrl: string | null;
+    sha256: string;
+    retrievedAtUtc: string;
+    introduced: string;
+    entityKey: string;
+    internalName: string | null;
+    snippet: string;
+}
+
+interface HarvestedLuaIntroducedIndex {
+    byInternalName: Map<string, HarvestedLuaIntroducedEntry>;
+    byNormAndIntro: Map<string, HarvestedLuaIntroducedEntry>;
+    byNorm: Map<string, HarvestedLuaIntroducedEntry>;
+}
+
+function buildHarvestedLuaIntroducedIndex(corpusDir: string): HarvestedLuaIntroducedIndex {
+    const byInternalName = new Map<string, HarvestedLuaIntroducedEntry>();
+    const byNormAndIntro = new Map<string, HarvestedLuaIntroducedEntry>();
+    const byNorm = new Map<string, HarvestedLuaIntroducedEntry>();
+
+    const providers: WikiProviderId[] = ["warframe_wiki", "fandom_wiki"];
+    for (const provider of providers) {
+        const luaPath = path.join(corpusDir, provider, "lua-modules.v1.json.gz");
+        if (!fs.existsSync(luaPath)) continue;
+        const doc = readGzipJson<{
+            modules: Array<{
+                title: string;
+                resolvedTitle?: string;
+                revid: number | null;
+                url: string;
+                permanentUrl: string | null;
+                sha256: string;
+                retrievedAtUtc: string;
+                content: string;
+            }>;
+        }>(luaPath);
+
+        const NESTED_SUBTABLE_KEYS = /^(?:Attacks|Drops|Stats|Traits|Tags|Components|Parts|Rewards|Locations|Missions|Patchlogs|Overrides|Colors|Polarities|Augments|Normal Attack|Heavy Attack|Charged Shot|Radial Attack|Abilities|Damage|Falloff|Upgrades|Synergies|Costs|Resources|DropsByRotation|RotationA|RotationB|RotationC|Build|Vaulted|Unvaulted|Incarnon|Genesis|Evolutions|Modifiers|Effects|Passives|Conditions|Requirements|Variants|Aliases|Categories|Icons|Images|Sounds|Quotes|Notes|Trivia|History|Sources|Vendors|Offerings|Bounties|Relics|Prime|Conclave|Exilus|Stance|Aura|Health|Shield|Armor|Energy|Sprint|Progenitor|Valence|Default|Primary|Secondary|Melee|Archwing|Companion|Sentinel|Warframe|Operator|Drifter|Necramech|Railjack|KDrive|Plexus|Parazon|General|IgnoreEntry)$/i;
+
+        for (const mod of doc.modules ?? []) {
+            const modTitle = mod.resolvedTitle || mod.title || "";
+            // Never cite personal user Sandbox Lua modules as canonical release evidence
+            if (/^Module:Sandbox\//i.test(modTitle) || /^Module:User:/i.test(modTitle)) continue;
+            const content = mod.content ?? "";
+            if (!content.includes("Introduced")) continue;
+            const lines = content.split("\n");
+            let currentKey: string | null = null;
+            let currentName: string | null = null;
+            let currentInternal: string | null = null;
+            let keyLineIdx = -1;
+            let pendingIntro: string | null = null;
+            let pendingIntroLine = "";
+
+            const flush = () => {
+                if (!pendingIntro || (!currentKey && !currentName && !currentInternal)) {
+                    pendingIntro = null;
+                    pendingIntroLine = "";
+                    return;
+                }
+                if (/^tba$/i.test(pendingIntro.trim())) {
+                    pendingIntro = null;
+                    pendingIntroLine = "";
+                    return;
+                }
+                const entityKey = currentName ?? currentKey ?? currentInternal ?? modTitle;
+                const keyHeader = keyLineIdx >= 0 ? lines[keyLineIdx]!.trim() : "";
+                // Include keyHeader only when it matches currentName (when Name is present) or currentKey (when Name is absent)
+                const keyMatchesEntity = Boolean(
+                    keyHeader
+                    && (currentName
+                        ? keyHeader.toLowerCase().includes(currentName.toLowerCase())
+                        : Boolean(currentKey && keyHeader.includes(currentKey))),
+                );
+                const snippetParts = [
+                    keyMatchesEntity ? keyHeader : "",
+                    currentName ? `Name = "${currentName}"` : "",
+                    currentInternal ? `InternalName = "${currentInternal}"` : "",
+                    pendingIntroLine.trim(),
+                ].filter(Boolean);
+                const rec: HarvestedLuaIntroducedEntry = {
+                    provider,
+                    moduleTitle: modTitle,
+                    revid: mod.revid ?? null,
+                    url: mod.url,
+                    permanentUrl: mod.permanentUrl ?? mod.url,
+                    sha256: mod.sha256,
+                    retrievedAtUtc: mod.retrievedAtUtc,
+                    introduced: pendingIntro.trim(),
+                    entityKey,
+                    internalName: currentInternal,
+                    snippet: `${modTitle}: ${snippetParts.join(" | ")}`.slice(0, 360),
+                };
+                if (currentInternal && !byInternalName.has(currentInternal)) {
+                    byInternalName.set(currentInternal, rec);
+                }
+                for (const label of [currentKey, currentName]) {
+                    if (!label) continue;
+                    const nk = normalizeWikiLookupKey(label);
+                    const composite = `${nk}::${rec.introduced.toLowerCase()}`;
+                    if (!byNormAndIntro.has(composite)) byNormAndIntro.set(composite, rec);
+                    if (!byNorm.has(nk)) byNorm.set(nk, rec);
+                }
+                pendingIntro = null;
+                pendingIntroLine = "";
+            };
+
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i]!;
+                const bracketKeyM = line.match(/^\s*\["([^"]+)"\]\s*=\s*\{/);
+                // Also recognize unquoted Lua identifier keys (e.g. "\tLavos = {", "\t\tJackal = {", "\t\t\tDrifter = {")
+                const bareKeyM = !bracketKeyM ? line.match(/^(?:\t{1,4}| {2,16})([A-Za-z_][A-Za-z0-9_]*)\s*=\s*\{\s*$/) : null;
+                const rawCandidate = (bracketKeyM?.[1] ?? bareKeyM?.[1] ?? "").trim();
+                if (rawCandidate && !NESTED_SUBTABLE_KEYS.test(rawCandidate)) {
+                    flush();
+                    currentKey = rawCandidate;
+                    currentName = null;
+                    currentInternal = null;
+                    keyLineIdx = i;
+                }
+                const nameM = line.match(/\bName\s*=\s*"([^"]+)"/);
+                if (nameM) currentName = nameM[1]!;
+                const intM = line.match(/\bInternalName\s*=\s*"([^"]+)"/);
+                if (intM) currentInternal = intM[1]!;
+                const introM = line.match(/\bIntroduced\s*=\s*"([^"]+)"/);
+                if (introM) {
+                    pendingIntro = introM[1]!;
+                    pendingIntroLine = line;
+                }
+            }
+            flush();
+        }
+    }
+    return { byInternalName, byNormAndIntro, byNorm };
+}
+
+function isLuaModuleCompatibleWithCanonicalId(canonicalId: string, moduleTitle: string): boolean {
+    if (canonicalId.startsWith("challenge:")) {
+        return /^Module:(?:Achievements|Challenges)/i.test(moduleTitle);
+    }
+    if (canonicalId.startsWith("ability:")) {
+        return /^Module:Ability\//i.test(moduleTitle);
+    }
+    if (canonicalId.startsWith("enemy:") || canonicalId.startsWith("scan:")) {
+        return /^Module:Enemies\//i.test(moduleTitle);
+    }
+    if (canonicalId.startsWith("mods:")) {
+        return /^Module:(?:Mods|Avionics|Focus)/i.test(moduleTitle);
+    }
+    if (canonicalId.startsWith("arcanes:")) {
+        return /^Module:Arcane\//i.test(moduleTitle);
+    }
+    if (canonicalId.startsWith("relic:") || canonicalId.startsWith("relics:")) {
+        return /^Module:Void\//i.test(moduleTitle);
+    }
+    return true;
+}
+
+function lookupHarvestedLuaIntroduced(
+    idx: HarvestedLuaIntroducedIndex,
+    canonicalId: string,
+    gamePath: string | null,
+    displayName: string,
+    aliases: readonly string[],
+    expectedUpdate: string,
+): HarvestedLuaIntroducedEntry | null {
+    const expLower = expectedUpdate.trim().toLowerCase();
+    if (gamePath) {
+        const direct = idx.byInternalName.get(gamePath);
+        if (direct && direct.introduced.toLowerCase() === expLower && isLuaModuleCompatibleWithCanonicalId(canonicalId, direct.moduleTitle)) {
+            return direct;
+        }
+    }
+    const candidates = [
+        displayName,
+        ...aliases,
+        displayName.replace(/\s+Blueprint$/i, ""),
+        displayName.replace(/\s*\(Flawed\)$/i, ""),
+    ];
+    for (const c of candidates) {
+        if (!c || c.trim().length === 0) continue;
+        const nk = normalizeWikiLookupKey(c);
+        const exact = idx.byNormAndIntro.get(`${nk}::${expLower}`);
+        if (!exact) continue;
+        // Reject cross-kind Lua module matches and conflicting InternalName paths
+        if (!isLuaModuleCompatibleWithCanonicalId(canonicalId, exact.moduleTitle)) continue;
+        if (gamePath && exact.internalName && exact.internalName !== gamePath) continue;
+        return exact;
+    }
+    if (gamePath) {
+        const direct = idx.byInternalName.get(gamePath);
+        if (direct && isLuaModuleCompatibleWithCanonicalId(canonicalId, direct.moduleTitle)) return direct;
+    }
+    return null;
+}
+
+const RETIRED_WIKI_PAGE_BY_PATH_PATTERN: ReadonlyArray<{
+    test: (canonicalId: string, gamePath: string, displayName: string) => boolean;
+    wikiTitle: string;
+    preferSection?: RegExp;
+    honoriaInternalName?: boolean;
+}> = [
+    {
+        test: (_id, gp) =>
+            /\/BoosterPacks\/(?:Common|Uncommon|Rare|PremiumUncommon|PremiumRare)ArtifactPack$/.test(gp)
+            || /\/BoosterPacks\/Single(?:Common|Rare)Artifact$/.test(gp),
+        wikiTitle: "Mod Pack",
+        preferSection: /Patch_History|Lead/i,
+    },
+    {
+        test: (_id, gp) => /\/BoosterPacks\/(?:Common|Uncommon|Rare|PremiumUncommon|PremiumRare|UltraRare)FusionPack$/.test(gp),
+        wikiTitle: "Fusion Core",
+        preferSection: /Lead/i,
+    },
+    {
+        test: (_id, gp) => gp === "/Lotus/Types/BoosterPacks/RandomKey",
+        wikiTitle: "Void Key Pack",
+        preferSection: /Lead/i,
+    },
+    {
+        test: (_id, gp) => gp.includes("/OrokinTowerKeys/") || /\/Keys\/Orokin(?:Capture|Defense|MobileDefense|TowerSurvivalT3)?Key[A-E]?$/.test(gp),
+        wikiTitle: "Void Keys",
+        preferSection: /Lead/i,
+    },
+    {
+        test: (_id, gp) => gp === "/Lotus/Types/Keys/VeyHekKey",
+        wikiTitle: "Vay Hek Frequency Triangulator",
+        preferSection: /Acquisition|Lead/i,
+    },
+    {
+        test: (_id, gp) => /\/(?:VayHekCoordinateFragment[A-D]|HekNavCode)$/.test(gp),
+        wikiTitle: "Beacons (Prosecutor)",
+        preferSection: /Lead|Notes|Patch/i,
+    },
+    {
+        test: (_id, gp) => /(?:Alpha|Beta|Stable)Corruptor(?:Resource)?$/.test(gp),
+        wikiTitle: "Corruptor",
+        preferSection: /Lead/i,
+    },
+    {
+        test: (_id, gp) => /\/Titles\/(?:AllLegacyTrialsTitle|GrineerTrialsTitle|GrineerNightmareTrialsTitle|GolemTrialsTitle)$/.test(gp),
+        wikiTitle: "Trial",
+        preferSection: /Lead|Rewards/i,
+        honoriaInternalName: true,
+    },
+    { test: (_id, gp) => /\/Restoratives\/SelfHealSmall$/.test(gp), wikiTitle: "Small Health Restore", preferSection: /Lead/i },
+    { test: (_id, gp) => /\/Restoratives\/TeamHeal$/.test(gp), wikiTitle: "Team Heal", preferSection: /Lead/i },
+    { test: (_id, gp) => /\/Restoratives\/SelfShieldHeal$/.test(gp), wikiTitle: "Shield Restore", preferSection: /Lead/i },
+    { test: (_id, gp) => /\/Restoratives\/SelfPistolAmmo$/.test(gp), wikiTitle: "Pistol Ammo Box", preferSection: /Lead/i },
+    { test: (_id, gp) => /\/Restoratives\/SelfRifleAmmo$/.test(gp), wikiTitle: "Rifle Ammo Box", preferSection: /Lead|Notes/i },
+    { test: (_id, gp) => /\/Restoratives\/SelfShotgunAmmo$/.test(gp), wikiTitle: "Shotgun Ammo Box", preferSection: /Lead/i },
+    { test: (_id, gp) => /\/Restoratives\/SelfSniperAmmo$/.test(gp), wikiTitle: "Sniper Ammo Box", preferSection: /Lead/i },
+    { test: (_id, gp) => /\/Sentinels\/SentinelPrecepts\/(?:Striker|BoomStick)$/.test(gp), wikiTitle: "Striker", preferSection: /Lead|Patch/i },
+    { test: (_id, gp) => /\/Sentinels\/SentinelPrecepts\/SwiftDeth$/.test(gp), wikiTitle: "Swift Deth", preferSection: /Lead|Patch/i },
+    { test: (_id, gp) => /\/Sentinels\/SentinelPrecepts\/(?:Retarget|TnCrossAttack)$/.test(gp), wikiTitle: "Retarget", preferSection: /Lead|Patch/i },
+    { test: (_id, gp) => /\/Sentinels\/SentinelPrecepts\/Warrior$/.test(gp), wikiTitle: "Warrior", preferSection: /Lead|Patch/i },
+    { test: (_id, gp) => /\/Kubrow\/ChargerFinisherMod$/.test(gp), wikiTitle: "Helminth Ferocity", preferSection: /Lead|Notes/i },
+    { test: (_id, gp) => /\/Rifle\/Beginner\/WeaponAmmoMaxModBeginner$/.test(gp), wikiTitle: "Flawed Mods", preferSection: /Notes|Patch/i },
+    { test: (id, _gp, name) => id === "relic:meso/v20" || /\bMeso V20\b/i.test(name), wikiTitle: "Meso V20", preferSection: /Patch_History|Lead/i },
+];
+
+const HARVESTED_RET_MARKER_RE = /(\b(retired|removed|discontinued|no longer obtainable|no longer available|permanently removed|ended|replaced|succeededbysince)\b|\{\{\s*(?:Archived|NotAvailable)\b)/i;
+
+function resolveHarvestedRetirementEvidence(
+    corpus: OnlineAcquisitionCorpus,
+    canonicalId: string,
+    gamePath: string,
+    displayName: string,
+    effectiveMatchedEntityName: string,
+): {
+    records: ProviderEvidenceRecord[];
+    retiredUpdate: string;
+    firstDistUpdateName: string;
+    retirementEvidenceIds: string[];
+    firstDistEvidenceIds: string[];
+    wikiArticleAlias: string;
+} {
+    const spec = RETIRED_WIKI_PAGE_BY_PATH_PATTERN.find((s) => s.test(canonicalId, gamePath, displayName));
+    if (!spec) {
+        throw new Error(
+            `No harvested Warframe Wiki retirement page mapping for released_retired record ${canonicalId} (${displayName}). Add a verified harvested page instead of synthesizing evidence.`,
+        );
+    }
+    const page = corpus.getPageObservation("warframe_wiki", spec.wikiTitle);
+    if (!page || page.missing) {
+        throw new Error(
+            `Harvested Warframe Wiki page "${spec.wikiTitle}" is missing from online corpus for released_retired record ${canonicalId} (${displayName}).`,
+        );
+    }
+    const sections = page.fullAcquisitionSections ?? [];
+    const leadSec = sections.find((s) => s.heading === "Lead") ?? sections[0];
+    const patchSec = sections.find((s) => /Patch_History/i.test(s.anchor || s.heading));
+    const notesSec = sections.find((s) => /Notes|Acquisition|Rewards/i.test(s.anchor || s.heading));
+
+    // Build verbatim harvested wikitext excerpt prioritizing retirement & prior-distribution passages
+    let chosenSec = sections.find(
+        (s) => (!spec.preferSection || spec.preferSection.test(s.anchor || s.heading)) && HARVESTED_RET_MARKER_RE.test(s.wikitext || ""),
+    ) ?? sections.find((s) => HARVESTED_RET_MARKER_RE.test(s.wikitext || "")) ?? leadSec;
+
+    let rawExcerpt = "";
+    if (spec.wikiTitle === "Flawed Mods") {
+        // Flawed Ammo Drum: combine verbatim Notes bullet (April Fools 2016) + Patch_History removal
+        const notesWt = (notesSec?.wikitext ?? "").replace(/\s+/g, " ");
+        const ammoIdx = notesWt.toLowerCase().indexOf("flawed ammo drum");
+        const ammoBullet = ammoIdx >= 0 ? notesWt.slice(ammoIdx, ammoIdx + 175) : "";
+        const patchWt = (patchSec?.wikitext ?? "").replace(/\s+/g, " ");
+        const remIdx = patchWt.toLowerCase().indexOf("removed flawed mods");
+        const patchSnippet = remIdx >= 0 ? patchWt.slice(Math.max(0, remIdx - 45), remIdx + 115) : patchWt.slice(0, 140);
+        rawExcerpt = `${ammoBullet} | ${patchSnippet}`.trim();
+        chosenSec = notesSec ?? patchSec ?? leadSec;
+    } else if (spec.wikiTitle === "Mod Pack" && patchSec) {
+        const leadWt = (leadSec?.wikitext ?? "").replace(/\s+/g, " ").slice(0, 140);
+        const patchWt = (patchSec.wikitext ?? "").replace(/\s+/g, " ").slice(0, 210);
+        rawExcerpt = `${leadWt} | ${patchWt}`.trim();
+        chosenSec = patchSec;
+    } else if (spec.wikiTitle === "Corruptor") {
+        // Strip the Stable Corruptor infobox/caption so Alpha/Beta Corruptor receipts do not carry a conflicting variant name
+        const cleanedLead = (leadSec?.wikitext ?? "")
+            .replace(/\{\{ResourceInfobox\|[^}]*\}\}/gi, "")
+            .replace(/\[\[File:[^\]]+\]\]/gi, "")
+            .replace(/\s+/g, " ")
+            .trim();
+        rawExcerpt = cleanedLead;
+        chosenSec = leadSec;
+    } else {
+        rawExcerpt = (chosenSec?.wikitext ?? page.acquisitionExcerpt ?? "").replace(/\s+/g, " ").trim();
+        if (!HARVESTED_RET_MARKER_RE.test(rawExcerpt) && leadSec) {
+            rawExcerpt = `${(leadSec.wikitext ?? "").replace(/\s+/g, " ").slice(0, 160)} | ${rawExcerpt}`.trim();
+        }
+    }
+
+    const normDisplay = displayName.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    const rawHasDisplay = rawExcerpt.slice(0, 360).toLowerCase().replace(/[^a-z0-9]+/g, " ").includes(normDisplay);
+    const prefixedExcerpt = rawHasDisplay ? rawExcerpt : `${displayName} [${page.resolvedTitle}]: ${rawExcerpt}`;
+    const excerpt = prefixedExcerpt.slice(0, 360);
+    if (!HARVESTED_RET_MARKER_RE.test(excerpt)) {
+        throw new Error(
+            `Harvested Warframe Wiki page "${spec.wikiTitle}" excerpt for ${canonicalId} lacks verbatim retirement evidence: ${excerpt}`,
+        );
+    }
+
+    // Extract retiredUpdate and prior-distribution anchor strictly from the verbatim harvested wikitext
+    const succVerM = excerpt.match(/succeededbysince\s*=\s*\{\{ver\|([^}]+)\}\}/i);
+    const verM = excerpt.match(/\{\{ver\|([^}]+)\}\}/i);
+    const updM = excerpt.match(/\b(?:Update\s+[0-9]+(?:\.[0-9]+)*|Hotfix\s+[0-9]+(?:\.[0-9]+)*|Specters of the Rail|The Silver Grove|Operation Sling-Stone|April Fools 2016)\b/i);
+    const introM = excerpt.match(/introduced\s*=\s*\{\{ver\|([^}]+)\}\}/i);
+
+    const retiredUpdate =
+        succVerM?.[1]?.trim()
+        ?? updM?.[0]?.trim()
+        ?? verM?.[1]?.trim()
+        ?? (excerpt.includes("NotAvailable") ? "NotAvailable (Warframe Wiki)" : "Archived (Warframe Wiki)");
+
+    // First-distribution anchor must appear verbatim inside the harvested excerpt
+    const firstDistUpdateName =
+        introM?.[1]?.trim()
+        ?? (excerpt.includes("Operation Sling-Stone") ? "Operation Sling-Stone" : null)
+        ?? (excerpt.includes("April Fools 2016") ? "April Fools 2016" : null)
+        ?? (excerpt.includes("Login Reward") ? "Login Reward" : null)
+        ?? updM?.[0]?.trim()
+        ?? succVerM?.[1]?.trim()
+        ?? verM?.[1]?.trim()
+        ?? (excerpt.includes("Trial") ? "Trial" : null)
+        ?? (excerpt.includes("NotAvailable") ? "NotAvailable" : null)
+        ?? (excerpt.includes("Archived") ? "Archived" : null)
+        ?? page.resolvedTitle;
+
+    const retCheckId = `${canonicalId}::harvested_retirement_wiki`;
+    const records: ProviderEvidenceRecord[] = [
+        {
+            evidenceId: retCheckId,
+            provider: "warframe_wiki",
+            displayLabel: `Warframe Wiki (${page.resolvedTitle})`,
+            url: page.url,
+            finalUrl: page.url,
+            permanentUrl: page.permanentUrl ?? page.url,
+            revision: page.revid !== null ? `revid:${page.revid}` : `sha256:${page.sha256.slice(0, 12)}`,
+            retrievedAtUtc: page.retrievedAtUtc,
+            contentSha256: page.sha256,
+            section: chosenSec?.heading ?? "Lead",
+            locator: chosenSec?.locator ?? `${page.resolvedTitle}#Lead`,
+            exactEntityMatched: true,
+            matchedEntityName: effectiveMatchedEntityName,
+            excerpt,
+            evidenceRole: "historical_only",
+            queryTerms: [displayName, page.resolvedTitle],
+            upstreamLineage: {
+                originFamily: "wiki_community",
+                sharedTemplateId: null,
+                mirroredFrom: null,
+                sharedLineageAcknowledged: false,
+            },
+            limitations: [],
+            httpStatus: 200,
+        },
+    ];
+
+    const firstDistEvidenceIds = [retCheckId];
+    const retirementEvidenceIds = [retCheckId];
+
+    // For legacy Trial Honorias, also attach the exact harvested Module:Honorias/data Lua record proving the item-to-Trial link
+    if (spec.honoriaInternalName) {
+        const honMod = corpus.getLuaModule("warframe_wiki", "Module:Honorias/data");
+        if (honMod && honMod.content.includes(gamePath)) {
+            const idx = honMod.content.indexOf(gamePath);
+            const honSnippet = honMod.content
+                .slice(Math.max(0, idx - 180), Math.min(honMod.content.length, idx + 180))
+                .replace(/\s+/g, " ")
+                .trim()
+                .slice(0, 360);
+            const honCheckId = `${canonicalId}::harvested_honoria_lua`;
+            records.push({
+                evidenceId: honCheckId,
+                provider: "warframe_wiki",
+                displayLabel: "Warframe Wiki (Module:Honorias/data)",
+                url: honMod.url,
+                finalUrl: honMod.url,
+                permanentUrl: honMod.permanentUrl ?? honMod.url,
+                revision: honMod.revid !== null ? `revid:${honMod.revid}` : `sha256:${honMod.sha256.slice(0, 12)}`,
+                retrievedAtUtc: honMod.retrievedAtUtc,
+                contentSha256: honMod.sha256,
+                section: "LuaDataModule",
+                locator: `Module:Honorias/data#${displayName}`,
+                exactEntityMatched: true,
+                matchedEntityName: effectiveMatchedEntityName,
+                excerpt: honSnippet,
+                evidenceRole: "supports_release",
+                queryTerms: [displayName, gamePath],
+                upstreamLineage: {
+                    originFamily: "wiki_community",
+                    sharedTemplateId: "Module:Honorias/data",
+                    mirroredFrom: null,
+                    sharedLineageAcknowledged: false,
+                },
+                limitations: [],
+                httpStatus: 200,
+            });
+            firstDistEvidenceIds.unshift(honCheckId);
+        }
+    }
+
+    return {
+        records,
+        retiredUpdate,
+        firstDistUpdateName,
+        retirementEvidenceIds,
+        firstDistEvidenceIds,
+        wikiArticleAlias: page.resolvedTitle,
+    };
+}
+
 interface LoadedBrowserReceiptEntry {
     canonicalId: string;
     browserEvidenceRef: BrowserEvidenceRef | null;
@@ -1799,6 +2254,7 @@ export function runIndependentPassBReview(
     const fwModsFlags = buildIndependentWikiLuaFlags(corpus, "fandom_wiki");
     const deExactDropNames = buildIndependentDeExactNameSet(corpus);
     const primaryIndex = buildPrimaryCorpusIndex(repoRoot, corpus, publicExportCommitSha);
+    const harvestedLuaIntroIdx = buildHarvestedLuaIntroducedIndex(corpusDir);
 
     // Index shipped routes & dispositions by canonicalId (and alternate items:/mods: prefix)
     const shippedRoutesById = new Map<string, AcquisitionRoute[]>();
@@ -4015,52 +4471,79 @@ export function runIndependentPassBReview(
         let retiredUpdate = finding.passA.endOrReturnDates.retiredUpdate;
         let firstDistUpdateName: string | null = null;
         let firstDistEvidenceIds: string[] = isExcludedNonPlayable ? [] : [primaryEvidenceId];
+
+        // Corroborate Pass A firstDistribution.updateName from real harvested Wiki Lua data modules (never suppress corroborated dates)
+        if (!isExcludedNonPlayable && finding.passA.firstDistribution.updateName) {
+            const luaHit = lookupHarvestedLuaIntroduced(
+                harvestedLuaIntroIdx,
+                canonicalId,
+                finding.gamePath,
+                finding.displayName,
+                cleanAliases,
+                finding.passA.firstDistribution.updateName,
+            );
+            if (luaHit) {
+                const normSnip = luaHit.snippet.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+                const normIntro = luaHit.introduced.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+                const entityMentionedInLua = [finding.displayName, ...cleanAliases].some((nm) => {
+                    const nn = nm.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+                    return nn.length >= 3 && normSnip.includes(nn);
+                });
+                if (entityMentionedInLua && normIntro.length > 0 && normSnip.includes(normIntro)) {
+                    const luaCheckId = `${canonicalId}::harvested_release_lua`;
+                    providerChecks.push({
+                        evidenceId: luaCheckId,
+                        provider: luaHit.provider,
+                        displayLabel: `${luaHit.provider === "warframe_wiki" ? "Warframe Wiki" : "Fandom Wiki"} (${luaHit.moduleTitle})`,
+                        url: luaHit.url,
+                        finalUrl: luaHit.url,
+                        permanentUrl: luaHit.permanentUrl ?? luaHit.url,
+                        revision: luaHit.revid !== null ? `revid:${luaHit.revid}` : `sha256:${luaHit.sha256.slice(0, 12)}`,
+                        retrievedAtUtc: luaHit.retrievedAtUtc,
+                        contentSha256: luaHit.sha256,
+                        section: "LuaDataModule",
+                        locator: `${luaHit.moduleTitle}#${luaHit.entityKey}`,
+                        exactEntityMatched: true,
+                        matchedEntityName: effectiveMatchedEntityName,
+                        excerpt: luaHit.snippet,
+                        evidenceRole: "supports_release",
+                        queryTerms: [finding.displayName, luaHit.entityKey],
+                        upstreamLineage: {
+                            originFamily: "wiki_community",
+                            sharedTemplateId: luaHit.moduleTitle,
+                            mirroredFrom: null,
+                            sharedLineageAcknowledged: false,
+                        },
+                        limitations: [],
+                        httpStatus: 200,
+                    });
+                    firstDistUpdateName = luaHit.introduced;
+                    firstDistEvidenceIds = [luaCheckId, primaryEvidenceId];
+                }
+            }
+        }
+
+        // For released_retired entries, attach ONLY genuine harvested Warframe Wiki retirement passages (never synthesize from shippedDisp)
         if (effectiveReleaseStatus === "released_retired") {
-            const retReason = shippedDisp?.reason ?? finding.passA.firstDistribution.methodSummary ?? "Retired historical Warframe record.";
-            const updMatch = retReason.match(
-                /(?:Update\s+[0-9]+(?:\.[0-9]+)*|Hotfix\s+[0-9]+(?:\.[0-9]+)*|Specters of the Rail|Operation:\s+[A-Za-z0-9 -]+|April Fools\s+2016|Law of Retribution|Jordas Verdict)/i,
+            const harvestedRet = resolveHarvestedRetirementEvidence(
+                corpus,
+                canonicalId,
+                finding.gamePath ?? "",
+                finding.displayName,
+                effectiveMatchedEntityName,
             );
-            retiredUpdate = retiredUpdate ?? updMatch?.[0] ?? "Historical Retirement";
-            firstDistUpdateName = updMatch?.[0] ?? (shippedDisp?.label ?? "Historical Release");
-            const dispLink = shippedDisp?.evidenceLinks?.find(
-                (l) => typeof l.url === "string" && /^https?:\/\//i.test(l.url),
-            );
-            const retUrl = dispLink?.url ?? providerChecks.find((c) => c.evidenceId === primaryEvidenceId)?.url ?? "https://wiki.warframe.com/w/WARFRAME_Wiki";
-            const retProvider: EvidenceProvider = /warframe\.com\/(?:en\/)?patch-notes/i.test(retUrl)
-                ? "de_patch_notes"
-                : /fandom\.com/i.test(retUrl)
-                  ? "fandom_wiki"
-                  : "warframe_wiki";
-            const retCheckId = `${canonicalId}::retirement_evidence`;
-            const retExcerpt = `${effectiveMatchedEntityName} (${firstDistUpdateName}; retired in ${retiredUpdate}): ${retReason}`.slice(0, 360);
-            providerChecks.push({
-                evidenceId: retCheckId,
-                provider: retProvider,
-                displayLabel: dispLink?.label ?? (retProvider === "de_patch_notes" ? "Official DE Update Notes" : "Warframe Wiki"),
-                url: retUrl,
-                finalUrl: retUrl,
-                permanentUrl: retUrl,
-                revision: `historical_retirement:${ensureSha256Hex(null, retUrl).slice(0, 12)}`,
-                retrievedAtUtc: reviewedAtUtc,
-                contentSha256: ensureSha256Hex(null, `${retCheckId}|${retExcerpt}`),
-                section: "Acquisition",
-                locator: `${dispLink?.label ?? "Acquisition"}#HistoricalRetirement`,
-                exactEntityMatched: true,
-                matchedEntityName: effectiveMatchedEntityName,
-                excerpt: retExcerpt,
-                evidenceRole: "historical_only",
-                queryTerms: [effectiveMatchedEntityName],
-                upstreamLineage: {
-                    originFamily: retProvider === "de_patch_notes" ? "de_official_patch_notes" : "wiki_community",
-                    sharedTemplateId: null,
-                    mirroredFrom: null,
-                    sharedLineageAcknowledged: false,
-                },
-                limitations: [],
-                httpStatus: 200,
-            });
-            retirementEvidenceIds = [retCheckId];
-            firstDistEvidenceIds = [retCheckId];
+            // Only add unambiguous single-entity Wiki titles as aliases (never shared grouped article titles across multiple canonicals)
+            for (const rec of harvestedRet.records) {
+                providerChecks.push(rec);
+            }
+            retiredUpdate = harvestedRet.retiredUpdate;
+            retirementEvidenceIds = harvestedRet.retirementEvidenceIds;
+            if (!firstDistUpdateName) {
+                firstDistUpdateName = harvestedRet.firstDistUpdateName;
+                firstDistEvidenceIds = [...harvestedRet.firstDistEvidenceIds, primaryEvidenceId];
+            } else {
+                firstDistEvidenceIds = [...firstDistEvidenceIds, ...harvestedRet.firstDistEvidenceIds];
+            }
         }
 
         const passANormalized = {

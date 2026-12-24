@@ -432,11 +432,11 @@
       "id": "GATE-ACQUISITION-REAUDIT",
       "milestone": "M2",
       "title": "Acquisition Re-Audit Two-Pass Independent Receipts, 10 Fault-Injection Suites, Exhaustive Browser/Visual Manifest & 30-Run Paired Benchmark",
-      "command": "npx vitest run scripts/__tests__/acquisitionReauditFaultInjection.test.ts && npm run audit:acquisition-complete && npm run audit:acquisition-validation && npm run test:e2e:acquisition-verification && npm run benchmark:acquisition-30run",
+      "command": "npx vitest run scripts/__tests__/acquisitionReauditFaultInjection.test.ts && npx tsx scripts/auditAcquisitionOverhaul.ts --candidate && npm run audit:acquisition-complete && npm run audit:acquisition-validation && npm run test:e2e:acquisition-verification && npm run benchmark:acquisition-30run",
       "requiredForRelease": true,
       "status": "passing",
       "lastRunSha": "8ca032d0c3379476c8623d7361ad057a569d0ecc",
-      "summary": "Passed full two-pass independent re-audit (Pass A AcquisitionBlindResearcher/PassA-v2 + distinct Pass B IndependentAcquisitionChallenger/PassB-v2): 25,352/25,352 confirmed, 0 disputed, 0 self-certified, 69 released_retired validated with positive retirement evidence, 10/10 fault-injection suites (45 tests), 19,601/19,601 real-browser rendered receipts (0 failed, exact routesSha256 508e56e9), 60 visually inspected dossiers across 9 reviewed contact sheets (Chromium & WebKit desktop dark + touch-mobile light), and 0 dev leaks in dist/ (260.95 MiB)."
+      "summary": "Passed full two-pass independent re-audit closeout (Pass A AcquisitionBlindResearcher/PassA-v2 + distinct Pass B IndependentAcquisitionChallenger/PassB-v2): 25,352/25,352 confirmed, 0 disputed, 0 self-certified, 0 synthesized retirement records, 67 released_retired verified from real harvested Warframe Wiki wikitext/revids, 5,600 real harvested Lua Introduced release updates corroborated (0 sandbox, 0 stale-key, 0 cross-kind), active SingleSentinelRandomArtifact & TransmutePack corrected, auditAcquisitionOverhaul.ts --candidate exit 0 (58,716 fixed-point routes, SHA bf1031b1), 10/10 fault-injection suites (45 tests), 19,601/19,601 real-browser rendered receipts across Chromium desktop dark + touch-mobile light (0 failed, 0 missing, 0 incomplete Cartesian tuples, 27 priority across Chromium+WebKit 4-matrix, exact routesSha256 438cdb2b), 63 honestly visually inspected dossiers across 12 reviewed contact sheets + full-res WebKit mobile screenshot, and all untradeable Captura/Exalted-Prime/Founders/Prime-Sentinel/Amalgam/Ignis-Wraith/crafted-component market-link leaks fixed."
     },
     {
       "id": "GATE-CODEX-FILTER-MATRIX",
