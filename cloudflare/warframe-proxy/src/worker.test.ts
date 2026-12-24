@@ -1,7 +1,24 @@
 import { describe, expect, it, vi } from "vitest";
-import { handleProxyRequest, isOriginAllowed } from "./worker";
+import { handleProxyRequest, isOriginAllowed, type KvNamespaceLike } from "./worker";
 
 const ORIGIN = "https://appl3tree.github.io";
+
+function createMemoryKv(): KvNamespaceLike {
+    const store = new Map<string, { value: string; metadata: Record<string, string> | null }>();
+    return {
+        async getWithMetadata<M = unknown>(key: string): Promise<{ value: string | null; metadata: M | null }> {
+            const hit = store.get(key);
+            if (!hit) return { value: null, metadata: null };
+            return { value: hit.value, metadata: hit.metadata as M | null };
+        },
+        async put(key: string, value: string, options?: { expirationTtl?: number; metadata?: Record<string, string> }): Promise<void> {
+            store.set(key, { value, metadata: options?.metadata ?? null });
+        },
+        async delete(key: string): Promise<void> {
+            store.delete(key);
+        },
+    };
+}
 
 describe("Cloudflare Worker Warframe API proxy", () => {
     it("allows GitHub Pages and loopback dev ports while rejecting other origins", () => {
@@ -56,6 +73,7 @@ describe("Cloudflare Worker Warframe API proxy", () => {
             ok: true,
             service: "tenno-hub-warframe-proxy",
             routes: ["/worldstate", "/worldstate/official", "/profile"],
+            kvConfigured: false,
         });
     });
 
@@ -165,5 +183,90 @@ describe("Cloudflare Worker Warframe API proxy", () => {
         );
         expect(errRes.status).toBe(503);
         expect(errRes.headers.get("Access-Control-Allow-Origin")).toBe(ORIGIN);
+    });
+
+    it("stores authenticated official profile snapshots in KV, serves them first, and deletes cleanly", async () => {
+        const kv = createMemoryKv();
+        const env = { PROFILE_SNAPSHOTS: kv, PROFILE_INGEST_TOKEN: "super-secret-token" };
+        const payload = JSON.stringify({ Results: [{ DisplayName: "KvTenno", PlayerLevel: 30, Mods: [] }] });
+
+        const unauth = await handleProxyRequest(
+            new Request("https://proxy.workers.dev/profile?platform=pc&playerId=507f1f77bcf86cd799439011", {
+                method: "PUT",
+                headers: { Authorization: "Bearer wrong-token" },
+                body: payload,
+            }),
+            env,
+        );
+        expect(unauth.status).toBe(401);
+
+        const badBody = await handleProxyRequest(
+            new Request("https://proxy.workers.dev/profile?platform=pc&playerId=507f1f77bcf86cd799439011", {
+                method: "PUT",
+                headers: { Authorization: "Bearer super-secret-token" },
+                body: JSON.stringify({ displayName: "not-official" }),
+            }),
+            env,
+        );
+        expect(badBody.status).toBe(400);
+
+        const putRes = await handleProxyRequest(
+            new Request("https://proxy.workers.dev/profile?platform=pc&playerId=507f1f77bcf86cd799439011", {
+                method: "PUT",
+                headers: { Authorization: "Bearer super-secret-token", "Content-Type": "application/json" },
+                body: payload,
+            }),
+            env,
+        );
+        expect(putRes.status).toBe(200);
+        const putJson = await putRes.json() as { ok: boolean; updatedAt: string };
+        expect(putJson.ok).toBe(true);
+
+        const fetchFn = vi.fn();
+        const getRes = await handleProxyRequest(
+            new Request("https://proxy.workers.dev/profile?platform=pc&playerId=507f1f77bcf86cd799439011", {
+                headers: { Origin: ORIGIN },
+            }),
+            env,
+            fetchFn as typeof fetch,
+        );
+        expect(getRes.status).toBe(200);
+        expect(getRes.headers.get("X-Upstream-Source")).toBe("kv-snapshot");
+        expect(getRes.headers.get("X-Snapshot-Updated-At")).toBe(putJson.updatedAt);
+        expect(getRes.headers.get("Access-Control-Expose-Headers")).toContain("X-Upstream-Source");
+        expect(fetchFn).not.toHaveBeenCalled();
+        await expect(getRes.text()).resolves.toBe(payload);
+
+        const delRes = await handleProxyRequest(
+            new Request("https://proxy.workers.dev/profile?platform=pc&playerId=507f1f77bcf86cd799439011", {
+                method: "DELETE",
+                headers: { Authorization: "Bearer super-secret-token" },
+            }),
+            env,
+        );
+        expect(delRes.status).toBe(200);
+    });
+
+    it("falls back to WarframeStatus profile when KV has no snapshot and DE WAF returns 403", async () => {
+        const kv = createMemoryKv();
+        const fetchFn = vi.fn()
+            .mockResolvedValueOnce(new Response("", { status: 403, statusText: "Forbidden" }))
+            .mockResolvedValueOnce(new Response(JSON.stringify({ displayName: "FallbackTenno", masteryRank: 18 }), { status: 200 }));
+
+        const res = await handleProxyRequest(
+            new Request("https://proxy.workers.dev/profile?platform=pc&playerId=507f1f77bcf86cd799439011", {
+                headers: { Origin: ORIGIN },
+            }),
+            { PROFILE_SNAPSHOTS: kv },
+            fetchFn as typeof fetch,
+        );
+        expect(res.status).toBe(200);
+        expect(res.headers.get("X-Upstream-Source")).toBe("warframestat-fallback");
+        expect(res.headers.get("Access-Control-Allow-Origin")).toBe(ORIGIN);
+        expect(fetchFn).toHaveBeenNthCalledWith(
+            2,
+            "https://api.warframestat.us/profile/507f1f77bcf86cd799439011",
+            expect.objectContaining({ method: "GET" }),
+        );
     });
 });

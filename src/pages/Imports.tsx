@@ -15,7 +15,7 @@ import {
     WorkspaceStat,
 } from "../components/workspace/WorkspaceChrome";
 import { fetchWarframeStatProfile, getWarframeStatProfileUrl, type WarframeStatProfile } from "../lib/warframeStatProfile";
-import { fetchOfficialProfileViaProxy } from "../lib/profileApi";
+import { fetchProfileViaProxy } from "../lib/profileApi";
 import { useWarframeProxyUrl } from "../lib/warframeProxy";
 import type { UserStateV2 } from "../domain/models/userState";
 import { parseProfileImportText, parseWarframeStatApiProfile, type ProfileImportResult } from "../utils/profileImport";
@@ -156,6 +156,7 @@ export default function Imports() {
     const [jsonStatus, setJsonStatus] = useState<string | null>(null);
     const [pendingJsonPreview, setPendingJsonPreview] = useState<{
         raw: string;
+        warframeStatFallback?: WarframeStatProfile;
         sourceLabel: string;
         summary: ParsedImportPreviewSummary;
     } | null>(null);
@@ -258,17 +259,31 @@ export default function Imports() {
         setJsonError(null);
         setJsonStatus(null);
         try {
-            const official = await fetchOfficialProfileViaProxy(storedPlatform, id, { proxyBaseUrl: proxyUrl });
-            setJsonText(official.raw);
-            const parsed = parseProfileImportText(official.raw);
-            setPendingJsonPreview({
-                raw: official.raw,
-                sourceLabel: `Official Warframe API (${selectedEndpoint.label}, via proxy)`,
-                summary: summarizeParsedPreview(parsed, accountState),
-            });
+            const fetched = await fetchProfileViaProxy(storedPlatform, id, { proxyBaseUrl: proxyUrl });
+            if (fetched.kind === "official") {
+                setJsonText(fetched.raw);
+                const parsed = parseProfileImportText(fetched.raw);
+                const snapshotNote = fetched.snapshotUpdatedAt
+                    ? `, snapshot ${new Date(fetched.snapshotUpdatedAt).toLocaleString()}`
+                    : "";
+                setPendingJsonPreview({
+                    raw: fetched.raw,
+                    sourceLabel: `Official Warframe profile (${selectedEndpoint.label}${snapshotNote})`,
+                    summary: summarizeParsedPreview(parsed, accountState),
+                });
+            } else {
+                setJsonText("");
+                const parsed = parseWarframeStatApiProfile(fetched.profile);
+                setPendingJsonPreview({
+                    raw: "",
+                    warframeStatFallback: fetched.profile,
+                    sourceLabel: "WarframeStatus fallback (no PC snapshot uploaded yet)",
+                    summary: summarizeParsedPreview(parsed, accountState),
+                });
+            }
         } catch (err: unknown) {
             setPendingJsonPreview(null);
-            setJsonError(err instanceof Error ? err.message : "Could not fetch official profile via proxy.");
+            setJsonError(err instanceof Error ? err.message : "Could not fetch profile via proxy.");
         } finally {
             setJsonBusy(false);
         }
@@ -305,7 +320,9 @@ export default function Imports() {
             if (jsonBackupBeforeImport) {
                 downloadBackupSnapshot(exportProgressPackJson(), "tenno-hub-before-profile-json");
             }
-            const res = await importProfileViewingDataJson(pendingJsonPreview.raw);
+            const res = pendingJsonPreview.warframeStatFallback
+                ? await importProfileFromWarframeStatApi(pendingJsonPreview.warframeStatFallback)
+                : await importProfileViewingDataJson(pendingJsonPreview.raw);
             if (!res.ok) {
                 setJsonError(res.error ?? "Profile JSON import failed.");
             } else {

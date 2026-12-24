@@ -338,16 +338,26 @@ export default function Topbar() {
         setProfileStatus(`Fetching official ${selectedPlatformOption.label} profile via proxy...`);
         try {
             // Lazy-loaded so profileImport and catalog data stay off the initial Topbar bundle.
-            const { fetchOfficialProfileViaProxy } = await import("../../lib/profileApi");
-            const official = await fetchOfficialProfileViaProxy(platform, id, { proxyBaseUrl: proxyUrl });
+            const { fetchProfileViaProxy } = await import("../../lib/profileApi");
+            const fetched = await fetchProfileViaProxy(platform, id, { proxyBaseUrl: proxyUrl });
             setProfileStatus("");
-            setPendingImport({
-                label: `Official Warframe profile (${selectedPlatformOption.label}) - ${official.displayName} (MR ${official.masteryRank})`,
-                execute: () => handleImportResult(importProfileViewingDataJson(official.raw)),
-            });
+            if (fetched.kind === "official") {
+                const updatedLabel = fetched.snapshotUpdatedAt
+                    ? `, snapshot ${new Date(fetched.snapshotUpdatedAt).toLocaleString()}`
+                    : "";
+                setPendingImport({
+                    label: `Official Warframe profile (${selectedPlatformOption.label}${updatedLabel}) - ${fetched.displayName} (MR ${fetched.masteryRank})`,
+                    execute: () => handleImportResult(importProfileViewingDataJson(fetched.raw)),
+                });
+            } else {
+                setPendingImport({
+                    label: `WarframeStatus fallback (no PC snapshot yet) - ${fetched.displayName}`,
+                    execute: () => handleImportResult(importProfileFromWarframeStatApi(fetched.profile)),
+                });
+            }
         } catch (e: unknown) {
             const message = e instanceof Error ? e.message : String(e);
-            setProfileStatus(`Official profile proxy fetch failed: ${message}. You can retry via WarframeStatus or paste JSON manually.`);
+            setProfileStatus(`Profile proxy fetch failed: ${message}. You can retry via WarframeStatus or paste JSON manually.`);
         } finally {
             setOfficialProxyImporting(false);
         }

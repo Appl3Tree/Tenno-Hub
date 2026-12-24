@@ -1,43 +1,43 @@
 # Tenno Hub Warframe API Proxy (Cloudflare Worker)
 
-Minimal, allowlisted CORS proxy so the static GitHub Pages build (`https://appl3tree.github.io/Tenno-Hub/`) can fetch official Digital Extremes endpoints directly without browser CORS errors.
+Minimal, allowlisted CORS proxy on **Cloudflare Workers Free** ($0, hard-capped — no overage charges) so the static GitHub Pages build (`https://appl3tree.github.io/Tenno-Hub/`) can fetch live World State and Profile data without browser CORS errors.
 
 ## Routes
 
-| Route | Upstream | Edge Cache |
+| Route | Upstream / Source | Cache |
 | :--- | :--- | :--- |
-| `GET /health` | Health check JSON | `no-store` |
-| `GET /worldstate?platform=pc&language=en` | `https://api.warframestat.us/<platform>?language=<lang>` | 60s |
-| `GET /worldstate/official?platform=pc` | `https://mobile*.warframe.com/cdn/worldState.php` | 60s |
-| `GET /profile?platform=pc&playerId=<id>` | `https://mobile*.warframe.com/cdn/getProfileViewingData.php?playerId=<id>` | `private, no-store` |
+| `GET /health` | Health check + KV status | `no-store` |
+| `GET /worldstate?platform=pc&language=en` | `https://api.warframestat.us/<platform>?language=<lang>` | 60s edge |
+| `GET /worldstate/official?platform=pc` | `https://mobile*.warframe.com/cdn/worldState.php` → `https://oracle.browse.wf/worldState.min.json` fallback | 60s edge |
+| `GET /profile?platform=pc&playerId=<id>` | **1.** Workers KV snapshot (official DE JSON, incl. `Mods`) → **2.** live `mobile*.warframe.com` → **3.** `api.warframestat.us/profile/<id>` fallback | `private, no-store` |
+| `PUT /profile?platform=pc&playerId=<id>` | Authenticated (`Authorization: Bearer <PROFILE_INGEST_TOKEN>`) upload of official DE JSON to Workers KV (30-day TTL) | `no-store` |
+| `DELETE /profile?platform=pc&playerId=<id>` | Authenticated deletion of a stored KV snapshot | `no-store` |
 
-Only `GET` and `OPTIONS` are accepted, only exact allowlisted browser origins receive CORS headers (`ALLOWED_ORIGINS` in `wrangler.toml`), and no arbitrary URLs can be proxied.
+Only allowlisted browser origins receive CORS headers (`ALLOWED_ORIGINS` in `wrangler.toml`), and no arbitrary URLs can be proxied.
 
-## Deploy (Cloudflare Free Tier)
+## Why Workers KV for `/profile`?
 
-1. Authenticate Wrangler once:
-   ```bash
-   cd cloudflare/warframe-proxy
-   npx wrangler login
-   ```
-2. Deploy the Worker:
-   ```bash
-   npx wrangler deploy
-   ```
-   Wrangler prints the deployed URL, e.g. `https://tenno-hub-warframe-proxy.<your-subdomain>.workers.dev`.
-3. Verify:
-   ```bash
-   curl https://tenno-hub-warframe-proxy.<your-subdomain>.workers.dev/health
-   ```
+Digital Extremes' Akamai WAF returns `403 Forbidden` for Cloudflare Worker egress IPs on `*.warframe.com`, while residential PC IPs pass cleanly on `mobile*.warframe.com`.
 
-## Connect Tenno Hub
+- **When your PC is on:** `scripts/sync-profile.ps1` fetches your official `getProfileViewingData.php` JSON (including `Mods`) and uploads it to your Worker's free **Workers KV** namespace (`PROFILE_SNAPSHOTS`: 1,000 writes/day, 100,000 reads/day, 1 GB — $0 on Workers Free).
+- **When your PC is off or you're on mobile:** `GET /profile` serves your latest official KV snapshot 24/7 from Cloudflare's edge — and if no snapshot exists yet, automatically falls back to `api.warframestat.us/profile/<id>`.
 
-You can configure the Worker URL in either (or both) places:
+## Setup PC Official Profile Sync (Windows)
 
-1. **For everyone on GitHub Pages (build-time):**
-   In GitHub repo **Settings → Secrets and variables → Actions → Variables**, add:
-   - Name: `VITE_WARFRAME_PROXY_URL`
-   - Value: `https://tenno-hub-warframe-proxy.<your-subdomain>.workers.dev`
-   Then re-run or push to trigger **Deploy to GitHub Pages**.
-2. **In your browser immediately (no rebuild needed):**
-   Open Tenno Hub → **Settings → Warframe API Proxy**, paste your Worker URL, click **Save**, and click **Test connection**.
+Config lives outside the repo at `%APPDATA%\TennoHub\proxy-sync.json` (never committed to git).
+
+```powershell
+# 1. One-time sync (saves your Warframe Account ID into %APPDATA%\TennoHub\proxy-sync.json)
+.\cloudflare\warframe-proxy\scripts\sync-profile.ps1 -PlayerId "<your-account-id>" -Platform pc
+
+# 2. Optional: install silent background Scheduled Task (every 30 min while PC is online)
+.\cloudflare\warframe-proxy\scripts\sync-profile.ps1 -InstallTask -IntervalMinutes 30
+```
+
+## Deploy Worker
+
+```powershell
+cd cloudflare/warframe-proxy
+npx wrangler login
+npx wrangler deploy
+```

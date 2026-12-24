@@ -8,7 +8,7 @@ import {
     normalizeWarframeProxyBaseUrl,
     setWarframeProxyUrl,
 } from "../warframeProxy";
-import { fetchOfficialProfileViaProxy } from "../profileApi";
+import { fetchOfficialProfileViaProxy, fetchProfileViaProxy } from "../profileApi";
 
 class MemoryStorage implements Storage {
     private map = new Map<string, string>();
@@ -99,6 +99,48 @@ describe("warframeProxy URL normalization and helpers", () => {
         expect(fetchFn).toHaveBeenCalledTimes(1);
         const calledUrl = String(fetchFn.mock.calls[0]?.[0] ?? "");
         expect(calledUrl).toContain("https://tenno-proxy.example.workers.dev/profile?platform=xb&playerId=507f1f77bcf86cd799439011");
+    });
+
+    it("distinguishes KV official snapshots from WarframeStatus fallback payloads in fetchProfileViaProxy", async () => {
+        const kvFetch = vi.fn(async () => new Response(
+            JSON.stringify({ Results: [{ DisplayName: "KvTenno", PlayerLevel: 30, LoadOutInventory: { XPInfo: [] }, Missions: [] }] }),
+            {
+                status: 200,
+                headers: {
+                    "X-Upstream-Source": "kv-snapshot",
+                    "X-Snapshot-Updated-At": "2026-12-24T18:45:00.000Z",
+                },
+            },
+        ));
+        const kvResult = await fetchProfileViaProxy("PC", "507f1f77bcf86cd799439011", {
+            proxyBaseUrl: "https://tenno-proxy.example.workers.dev",
+            fetchFn: kvFetch as typeof fetch,
+        });
+        expect(kvResult).toMatchObject({
+            kind: "official",
+            source: "kv-snapshot",
+            snapshotUpdatedAt: "2026-12-24T18:45:00.000Z",
+            displayName: "KvTenno",
+            masteryRank: 30,
+        });
+
+        const fallbackFetch = vi.fn(async () => new Response(
+            JSON.stringify({ displayName: "FallbackTenno", masteryRank: 19 }),
+            {
+                status: 200,
+                headers: { "X-Upstream-Source": "warframestat-fallback" },
+            },
+        ));
+        const fallbackResult = await fetchProfileViaProxy("PC", "507f1f77bcf86cd799439011", {
+            proxyBaseUrl: "https://tenno-proxy.example.workers.dev",
+            fetchFn: fallbackFetch as typeof fetch,
+        });
+        expect(fallbackResult).toMatchObject({
+            kind: "warframestat",
+            source: "warframestat-fallback",
+            displayName: "FallbackTenno",
+            masteryRank: 19,
+        });
     });
 
     it("routes worldStateCache through the proxy when configured and falls back cleanly on proxy failure", async () => {
