@@ -87,7 +87,7 @@ describe("Cloudflare Worker Warframe API proxy", () => {
         expect(res.headers.get("Access-Control-Allow-Origin")).toBe(ORIGIN);
         expect(res.headers.get("X-Upstream-Source")).toBe("warframe-official");
         expect(fetchFn).toHaveBeenCalledWith(
-            "https://api-xb1.warframe.com/cdn/worldState.php",
+            "https://mobile-xb1.warframe.com/cdn/worldState.php",
             expect.objectContaining({ method: "GET" }),
         );
     });
@@ -105,8 +105,11 @@ describe("Cloudflare Worker Warframe API proxy", () => {
         expect(okRes.headers.get("Cache-Control")).toBe("private, no-store");
         expect(okRes.headers.get("Access-Control-Allow-Origin")).toBe(ORIGIN);
         expect(fetchFn).toHaveBeenCalledWith(
-            "https://api-and.warframe.com/cdn/getProfileViewingData.php?playerId=507f1f77bcf86cd799439011",
-            expect.objectContaining({ cache: "no-store" }),
+            "https://mobile-and.warframe.com/cdn/getProfileViewingData.php?playerId=507f1f77bcf86cd799439011",
+            expect.objectContaining({
+                method: "GET",
+                cf: { cacheTtl: 0, cacheEverything: false },
+            }),
         );
 
         const badId = await handleProxyRequest(
@@ -129,6 +132,10 @@ describe("Cloudflare Worker Warframe API proxy", () => {
         );
         expect(downRes.status).toBe(502);
         expect(downRes.headers.get("Access-Control-Allow-Origin")).toBe(ORIGIN);
+        await expect(downRes.json()).resolves.toMatchObject({
+            error: "Upstream Warframe API request failed.",
+            detail: "network down",
+        });
 
         const errorFetch = vi.fn(async () => new Response("unavailable", { status: 503, statusText: "Service Unavailable" }));
         const errRes = await handleProxyRequest(

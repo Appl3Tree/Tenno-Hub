@@ -8,8 +8,8 @@ Minimal, allowlisted CORS proxy so the static GitHub Pages build (`https://appl3
 | :--- | :--- | :--- |
 | `GET /health` | Health check JSON | `no-store` |
 | `GET /worldstate?platform=pc&language=en` | `https://api.warframestat.us/<platform>?language=<lang>` | 60s |
-| `GET /worldstate/official?platform=pc` | `https://api*.warframe.com/cdn/worldState.php` | 60s |
-| `GET /profile?platform=pc&playerId=<id>` | `https://api*.warframe.com/cdn/getProfileViewingData.php?playerId=<id>` | `private, no-store` |
+| `GET /worldstate/official?platform=pc` | `https://mobile*.warframe.com/cdn/worldState.php` | 60s |
+| `GET /profile?platform=pc&playerId=<id>` | `https://mobile*.warframe.com/cdn/getProfileViewingData.php?playerId=<id>` | `private, no-store` |
 
 Only `GET` and `OPTIONS` are accepted, only exact allowlisted browser origins receive CORS headers (`ALLOWED_ORIGINS` in `wrangler.toml`), and no arbitrary URLs can be proxied.
 

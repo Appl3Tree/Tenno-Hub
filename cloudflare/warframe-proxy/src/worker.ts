@@ -14,13 +14,16 @@ interface CloudflareRequestInit extends RequestInit {
 
 const DEFAULT_ALLOWED_ORIGINS = "https://appl3tree.github.io,http://localhost,http://127.0.0.1";
 
+// DE's api*.warframe.com hosts sit behind Akamai WAF and return 403 to non-browser /
+// Cloudflare egress IPs. The official mobile*.warframe.com CDN mirrors serve the exact
+// same /cdn/worldState.php and /cdn/getProfileViewingData.php JSON without the WAF block.
 const OFFICIAL_HOSTS: Record<OfficialPlatformKey, string> = {
-    pc: "api.warframe.com",
-    ps: "api-ps4.warframe.com",
-    xb: "api-xb1.warframe.com",
-    swi: "api-swi.warframe.com",
-    mob: "api-mob.warframe.com",
-    and: "api-and.warframe.com",
+    pc: "mobile.warframe.com",
+    ps: "mobile-ps4.warframe.com",
+    xb: "mobile-xb1.warframe.com",
+    swi: "mobile-swi.warframe.com",
+    mob: "mobile-mob.warframe.com",
+    and: "mobile-and.warframe.com",
 };
 
 const WORLD_STATE_CACHE_SECONDS = 60;
@@ -162,16 +165,14 @@ async function proxyJsonUpstream(
             ? { cacheTtl: options.edgeCacheTtlSeconds, cacheEverything: true }
             : { cacheTtl: 0, cacheEverything: false },
     };
-    if (options.edgeCacheTtlSeconds === 0) {
-        init.cache = "no-store";
-    }
 
     let upstream: Response;
     try {
         upstream = await fetchFn(upstreamUrl, init);
-    } catch {
+    } catch (error: unknown) {
+        const detail = error instanceof Error ? error.message : String(error);
         return jsonResponse(
-            { error: "Upstream Warframe API request failed." },
+            { error: "Upstream Warframe API request failed.", detail },
             502,
             origin,
             { "X-Upstream-Source": options.sourceLabel },
