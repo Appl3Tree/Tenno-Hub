@@ -126,7 +126,7 @@ describe("Cloudflare Worker Warframe API proxy", () => {
     it("preserves CORS headers when upstream fails or returns HTTP errors", async () => {
         const failingFetch = vi.fn(async () => { throw new Error("network down"); });
         const downRes = await handleProxyRequest(
-            new Request("https://proxy.workers.dev/worldstate/official", { headers: { Origin: ORIGIN } }),
+            new Request("https://proxy.workers.dev/worldstate/official?platform=ps", { headers: { Origin: ORIGIN } }),
             {},
             failingFetch as typeof fetch,
         );
@@ -135,6 +135,24 @@ describe("Cloudflare Worker Warframe API proxy", () => {
         await expect(downRes.json()).resolves.toMatchObject({
             error: "Upstream Warframe API request failed.",
             detail: "network down",
+        });
+
+        const wafFallbackFetch = vi.fn()
+            .mockResolvedValueOnce(new Response("", { status: 403, statusText: "Forbidden" }))
+            .mockResolvedValueOnce(new Response(JSON.stringify({ Alerts: [{ _id: { $oid: "a1" } }] }), {
+                status: 200,
+                headers: { "Last-Modified": "Thu, 24 Dec 2026 18:43:02 GMT" },
+            }));
+        const fallbackRes = await handleProxyRequest(
+            new Request("https://proxy.workers.dev/worldstate/official?platform=pc", { headers: { Origin: ORIGIN } }),
+            {},
+            wafFallbackFetch as typeof fetch,
+        );
+        expect(fallbackRes.status).toBe(200);
+        expect(fallbackRes.headers.get("X-Upstream-Source")).toBe("browse-wf-oracle");
+        await expect(fallbackRes.json()).resolves.toMatchObject({
+            Time: Math.floor(Date.parse("Thu, 24 Dec 2026 18:43:02 GMT") / 1000),
+            Alerts: [{ _id: { $oid: "a1" } }],
         });
 
         const errorFetch = vi.fn(async () => new Response("unavailable", { status: 503, statusText: "Service Unavailable" }));

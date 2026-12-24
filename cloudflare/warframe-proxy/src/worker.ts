@@ -28,6 +28,7 @@ const OFFICIAL_HOSTS: Record<OfficialPlatformKey, string> = {
 
 const WORLD_STATE_CACHE_SECONDS = 60;
 const WORLD_STATE_CLIENT_MAX_AGE_SECONDS = 30;
+const ORACLE_OFFICIAL_WORLD_STATE_URL = "https://oracle.browse.wf/worldState.min.json";
 const PLAYER_ID_PATTERN = /^[a-zA-Z0-9_-]{4,64}$/;
 const LANGUAGE_PATTERN = /^[a-z]{2}(?:-[a-z]{2})?$/i;
 
@@ -200,6 +201,83 @@ async function proxyJsonUpstream(
     return new Response(body, { status: 200, headers });
 }
 
+async function proxyOracleWorldStateFallback(
+    origin: string | null,
+    fetchFn: typeof fetch,
+): Promise<Response> {
+    const init: CloudflareRequestInit = {
+        method: "GET",
+        headers: {
+            Accept: "application/json",
+            "User-Agent": "Tenno-Hub-Warframe-Proxy/1.0",
+        },
+        cf: { cacheTtl: WORLD_STATE_CACHE_SECONDS, cacheEverything: true },
+    };
+
+    let upstream: Response;
+    try {
+        upstream = await fetchFn(ORACLE_OFFICIAL_WORLD_STATE_URL, init);
+    } catch (error: unknown) {
+        const detail = error instanceof Error ? error.message : String(error);
+        return jsonResponse(
+            { error: "Upstream Warframe API request failed.", detail },
+            502,
+            origin,
+            { "X-Upstream-Source": "browse-wf-oracle" },
+        );
+    }
+
+    if (!upstream.ok) {
+        return jsonResponse(
+            {
+                error: `Upstream returned ${upstream.status} ${upstream.statusText}`.trim(),
+                upstreamStatus: upstream.status,
+            },
+            upstream.status >= 400 ? upstream.status : 502,
+            origin,
+            { "X-Upstream-Source": "browse-wf-oracle" },
+        );
+    }
+
+    let parsed: unknown;
+    try {
+        parsed = await upstream.json();
+    } catch {
+        return jsonResponse(
+            { error: "Official worldState mirror returned invalid JSON." },
+            502,
+            origin,
+            { "X-Upstream-Source": "browse-wf-oracle" },
+        );
+    }
+
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        return jsonResponse(
+            { error: "Official worldState mirror returned unexpected payload." },
+            502,
+            origin,
+            { "X-Upstream-Source": "browse-wf-oracle" },
+        );
+    }
+
+    const record = parsed as Record<string, unknown>;
+    if (typeof record.Time !== "number" || !Number.isFinite(record.Time)) {
+        const headerDate = upstream.headers.get("Last-Modified") ?? upstream.headers.get("Date");
+        const parsedMs = headerDate ? Date.parse(headerDate) : NaN;
+        const epochSeconds = Number.isFinite(parsedMs) ? Math.floor(parsedMs / 1000) : Math.floor(Date.now() / 1000);
+        record.Time = epochSeconds;
+    }
+
+    const headers = buildCorsHeaders(origin);
+    headers.set("Content-Type", "application/json; charset=utf-8");
+    headers.set(
+        "Cache-Control",
+        `public, max-age=${WORLD_STATE_CLIENT_MAX_AGE_SECONDS}, s-maxage=${WORLD_STATE_CACHE_SECONDS}`,
+    );
+    headers.set("X-Upstream-Source", "browse-wf-oracle");
+    return new Response(JSON.stringify(record), { status: 200, headers });
+}
+
 export async function handleProxyRequest(
     request: Request,
     env: ProxyEnv = {},
@@ -267,7 +345,7 @@ export async function handleProxyRequest(
             return jsonResponse({ error: "Unsupported platform. Use pc, ps, xb, swi, mob, or and." }, 400, origin);
         }
         const upstreamUrl = `https://${OFFICIAL_HOSTS[platform]}/cdn/worldState.php`;
-        return proxyJsonUpstream(
+        const primary = await proxyJsonUpstream(
             upstreamUrl,
             origin,
             {
@@ -277,6 +355,10 @@ export async function handleProxyRequest(
             },
             fetchFn,
         );
+        if (primary.ok || platform !== "pc") {
+            return primary;
+        }
+        return proxyOracleWorldStateFallback(origin, fetchFn);
     }
 
     if (pathname === "/profile") {
