@@ -612,8 +612,8 @@ export default function Settings(props: { initialTab?: "preferences" | "troubles
 
                     {/* Warframe API Proxy */}
                     <SettingsSection
-                        title="Warframe API Proxy (Cloudflare Worker)"
-                        description="Optional CORS proxy for official Digital Extremes World State alerts and one-click Official Profile sync from GitHub Pages."
+                        title="Warframe World State Proxy (Cloudflare Worker)"
+                        description="Optional CORS proxy for edge-cached World State and official alert feeds from GitHub Pages."
                     >
                         <div className="space-y-3">
                             <div>
@@ -631,7 +631,7 @@ export default function Settings(props: { initialTab?: "preferences" | "troubles
                                 <div className="mt-1.5 text-xs text-[color:var(--wf-text-muted)]">
                                     {activeProxyUrl
                                         ? <>Active: <span className="font-mono text-[color:var(--wf-text)]">{activeProxyUrl}</span></>
-                                        : "Not configured — using WarframeStatus directly and manual JSON paste for official profiles."}
+                                        : "Not configured — fetching WarframeStatus World State directly."}
                                 </div>
                             </div>
                             <div className="flex flex-wrap gap-2">
