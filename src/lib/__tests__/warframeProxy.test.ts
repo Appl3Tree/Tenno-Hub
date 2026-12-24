@@ -1,11 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
     WARFRAME_PROXY_STORAGE_KEY,
-    checkWarframeProxyHealth,
     getOfficialWorldStateUrl,
     getProxyWorldStateUrl,
     normalizeWarframeProxyBaseUrl,
-    setWarframeProxyUrl,
 } from "../warframeProxy";
 
 class MemoryStorage implements Storage {
@@ -45,33 +43,6 @@ describe("warframeProxy URL normalization and helpers", () => {
         expect(getProxyWorldStateUrl("")).toBe("");
         expect(getOfficialWorldStateUrl(base)).toBe("https://tenno-proxy.example.workers.dev/worldstate/official?platform=pc");
         expect(getOfficialWorldStateUrl("")).toBe("https://api.warframe.com/cdn/worldState.php");
-    });
-
-    it("persists and clears localStorage proxy overrides", () => {
-        const storage = new MemoryStorage();
-        vi.stubGlobal("localStorage", storage);
-
-        expect(setWarframeProxyUrl("http://insecure.example.com")).toMatchObject({ ok: false });
-        expect(storage.getItem(WARFRAME_PROXY_STORAGE_KEY)).toBeNull();
-
-        expect(setWarframeProxyUrl("https://tenno-proxy.example.workers.dev/")).toEqual({
-            ok: true,
-            value: "https://tenno-proxy.example.workers.dev",
-        });
-        expect(storage.getItem(WARFRAME_PROXY_STORAGE_KEY)).toBe("https://tenno-proxy.example.workers.dev");
-
-        expect(setWarframeProxyUrl("")).toEqual({ ok: true, value: "" });
-        expect(storage.getItem(WARFRAME_PROXY_STORAGE_KEY)).toBeNull();
-    });
-
-    it("verifies proxy health via /health", async () => {
-        const okFetch = vi.fn(async () => new Response(JSON.stringify({ ok: true, routes: ["/worldstate", "/profile"] })));
-        await expect(checkWarframeProxyHealth("https://tenno-proxy.example.workers.dev", okFetch as typeof fetch))
-            .resolves.toEqual({ ok: true, routes: ["/worldstate", "/profile"] });
-
-        const failFetch = vi.fn(async () => new Response("", { status: 500, statusText: "Internal Error" }));
-        await expect(checkWarframeProxyHealth("https://tenno-proxy.example.workers.dev", failFetch as typeof fetch))
-            .resolves.toMatchObject({ ok: false });
     });
 
     it("routes worldStateCache through the proxy when configured and falls back cleanly on proxy failure", async () => {

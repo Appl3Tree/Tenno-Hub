@@ -22,5 +22,4 @@ npx wrangler deploy
 
 ## Connect Tenno Hub
 
-- **Build-time (for all GitHub Pages users):** set repository Actions variable `VITE_WARFRAME_PROXY_URL` to your `*.workers.dev` URL.
-- **Runtime (per-browser override):** open **Settings → Warframe API Proxy**, paste your Worker URL, click **Save URL**, and click **Test connection**.
+- Set repository Actions variable `VITE_WARFRAME_PROXY_URL` to your `*.workers.dev` URL so GitHub Pages builds route World State requests through the Worker automatically.
