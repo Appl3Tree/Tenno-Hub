@@ -6,6 +6,8 @@ export const PROFILE_EXTENSION_DOCS_URL =
 export const EXT_AUTOSYNC_ENABLED_KEY = "wft_ext_autosync_enabled_v1";
 export const EXT_AUTOSYNC_LAST_AT_KEY = "wft_ext_autosync_last_at_v1";
 export const EXT_AUTOSYNC_COOLDOWN_MS = 15 * 60 * 1000; // 15 minutes
+export const EXT_AUTOSYNC_FAILURE_RETRY_MS = 60 * 1000; // 1 minute retry backoff on transient error
+const EXT_AUTOSYNC_HEARTBEAT_MS = 60 * 1000; // 1 minute wake/drift check
 
 const EXTENSION_READY_EVENT = "tenno-hub:profile-extension-ready";
 const EXTENSION_PING_TYPE = "tenno-hub:profile-extension-ping";
@@ -29,6 +31,7 @@ let autoSyncStorageAttached = false;
 let cachedAutoSyncEnabled: boolean | undefined;
 let autoSyncInFlight = false;
 let autoDetectAttempted = false;
+let lastAutoSyncFailureAt: number | null = null;
 
 export function isProfileExtensionInstalled(): boolean {
     if (detected) return true;
@@ -159,9 +162,23 @@ export function getLastExtensionAutoSyncAt(): number | null {
 
 export function shouldRunExtensionAutoSync(nowMs = Date.now()): boolean {
     if (!getExtensionAutoSyncEnabled()) return false;
+    if (lastAutoSyncFailureAt !== null && nowMs - lastAutoSyncFailureAt < EXT_AUTOSYNC_FAILURE_RETRY_MS) {
+        return false;
+    }
     const last = getLastExtensionAutoSyncAt();
     if (last === null) return true;
     return nowMs - last >= EXT_AUTOSYNC_COOLDOWN_MS;
+}
+
+export function getNextExtensionAutoSyncDelayMs(nowMs = Date.now()): number {
+    if (lastAutoSyncFailureAt !== null) {
+        const retryRemaining = EXT_AUTOSYNC_FAILURE_RETRY_MS - (nowMs - lastAutoSyncFailureAt);
+        if (retryRemaining > 0) return Math.max(1_000, retryRemaining);
+    }
+    const last = getLastExtensionAutoSyncAt();
+    if (last === null) return EXT_AUTOSYNC_COOLDOWN_MS;
+    const remaining = EXT_AUTOSYNC_COOLDOWN_MS - (nowMs - last);
+    return remaining > 0 ? Math.max(1_000, remaining) : EXT_AUTOSYNC_COOLDOWN_MS;
 }
 
 export function recordExtensionAutoSyncAttempt(nowMs = Date.now()): void {
@@ -179,28 +196,32 @@ export function _resetProfileExtensionDetectionForTests(): void {
     cachedAutoSyncEnabled = undefined;
     autoSyncInFlight = false;
     autoDetectAttempted = false;
+    lastAutoSyncFailureAt = null;
 }
 
 export type ExtensionAutoSyncOutcome =
     | { status: "synced"; timestamp: string; playerId: string }
     | { status: "skipped" }
-    | { status: "failed" };
+    | { status: "failed"; error?: string };
 
-/**
- * Module-scoped singleton auto-sync runner.
- * Survives React StrictMode double-mounts and accountId-update effect cleanups,
- * and only locks the 15-minute DE cooldown immediately before calling DE's API.
- */
-export async function runExtensionAutoSync(params: {
+export interface ExtensionAutoSyncParams {
     accountId: string;
     platform: string;
     setAccountId: (id: string) => boolean;
     fetchOfficialProfile: (platform: string, accountId: string) => Promise<{ raw: string }>;
-    importProfile: (raw: string) => Promise<{ ok: boolean }>;
+    importProfile: (raw: string) => Promise<{ ok: boolean; error?: string }>;
     detectAccountId?: () => Promise<ExtensionAccountIdResult>;
     nowMs?: number;
     onSynced?: (timestamp: string) => void;
-}): Promise<ExtensionAutoSyncOutcome> {
+    onError?: (message: string) => void;
+}
+
+/**
+ * Module-scoped singleton auto-sync runner.
+ * Survives React StrictMode double-mounts and accountId-update effect cleanups.
+ * Locks the 15-minute DE cooldown on successful sync; uses a 60-second backoff on transient errors.
+ */
+export async function runExtensionAutoSync(params: ExtensionAutoSyncParams): Promise<ExtensionAutoSyncOutcome> {
     const nowMs = params.nowMs ?? Date.now();
     if (autoSyncInFlight || !shouldRunExtensionAutoSync(nowMs)) {
         return { status: "skipped" };
@@ -226,14 +247,17 @@ export async function runExtensionAutoSync(params: {
             targetId = detectedId.playerId;
         }
 
-        // Lock the 15-minute DE rate-limit cooldown immediately before querying DE.
-        recordExtensionAutoSyncAttempt(nowMs);
         const official = await params.fetchOfficialProfile(params.platform, targetId);
         const imported = await params.importProfile(official.raw);
         if (!imported.ok) {
-            return { status: "failed" };
+            lastAutoSyncFailureAt = nowMs;
+            const errMsg = imported.error || "Profile import rejected the response.";
+            params.onError?.(errMsg);
+            return { status: "failed", error: errMsg };
         }
 
+        lastAutoSyncFailureAt = null;
+        recordExtensionAutoSyncAttempt(nowMs);
         const ts = new Date(nowMs).toLocaleString();
         if (typeof localStorage !== "undefined") {
             try {
@@ -244,11 +268,85 @@ export async function runExtensionAutoSync(params: {
         }
         params.onSynced?.(ts);
         return { status: "synced", timestamp: ts, playerId: targetId };
-    } catch {
-        return { status: "failed" };
+    } catch (err: unknown) {
+        lastAutoSyncFailureAt = nowMs;
+        const errMsg = err instanceof Error ? err.message : String(err);
+        params.onError?.(errMsg);
+        return { status: "failed", error: errMsg };
     } finally {
         autoSyncInFlight = false;
     }
+}
+
+/**
+ * Starts a recurring 15-minute auto-sync scheduler while the tab stays open.
+ * Triggers immediately if overdue, reschedules for the exact remaining cooldown,
+ * runs a 60s heartbeat to survive OS sleep/timer throttling, and re-checks on
+ * tab visibility, window focus, and network reconnect.
+ */
+export function startExtensionAutoSyncScheduler(
+    getParams: () => Omit<ExtensionAutoSyncParams, "nowMs">,
+): () => void {
+    let stopped = false;
+    let nextTimer: ReturnType<typeof setTimeout> | undefined;
+
+    const scheduleNext = () => {
+        if (stopped) return;
+        clearTimeout(nextTimer);
+        const delay = getNextExtensionAutoSyncDelayMs(Date.now());
+        nextTimer = setTimeout(() => {
+            nextTimer = undefined;
+            void trigger();
+        }, delay);
+    };
+
+    const trigger = async () => {
+        if (stopped) return;
+        const nowMs = Date.now();
+        if (shouldRunExtensionAutoSync(nowMs)) {
+            await runExtensionAutoSync({
+                ...getParams(),
+                nowMs,
+            });
+        }
+        scheduleNext();
+    };
+
+    const onWake = () => {
+        if (stopped) return;
+        if (typeof document !== "undefined" && document.visibilityState === "hidden") return;
+        void trigger();
+    };
+
+    const heartbeat = setInterval(() => {
+        if (stopped) return;
+        if (shouldRunExtensionAutoSync(Date.now())) {
+            void trigger();
+        }
+    }, EXT_AUTOSYNC_HEARTBEAT_MS);
+
+    if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+        document.addEventListener("visibilitychange", onWake);
+    }
+    if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+        window.addEventListener("focus", onWake);
+        window.addEventListener("online", onWake);
+    }
+
+    void trigger();
+
+    return () => {
+        stopped = true;
+        clearTimeout(nextTimer);
+        clearInterval(heartbeat);
+        if (typeof document !== "undefined" && typeof document.removeEventListener === "function") {
+            document.removeEventListener("visibilitychange", onWake);
+        }
+        if (typeof window !== "undefined" && typeof window.removeEventListener === "function") {
+            window.removeEventListener("focus", onWake);
+            window.removeEventListener("online", onWake);
+        }
+    };
 }
 
 function makeRequestId(override?: string): string {

@@ -5,8 +5,8 @@ import { getWarframeStatProfileUrl } from "../../lib/warframeStatProfile";
 import {
     PROFILE_EXTENSION_DOCS_URL,
     detectAccountIdViaExtension,
-    runExtensionAutoSync,
     setExtensionAutoSyncEnabled,
+    startExtensionAutoSyncScheduler,
     useExtensionAutoSyncEnabled,
     useProfileExtensionInstalled,
 } from "../../lib/profileExtension";
@@ -347,8 +347,18 @@ export default function Topbar() {
     function cancel() { setActiveField(null); }
 
     useEffect(() => {
+        function onStorage(event: StorageEvent) {
+            if (event.key === "wft_last_profile_import" && event.newValue) {
+                setLastImportedAt(event.newValue);
+            }
+        }
+        window.addEventListener("storage", onStorage);
+        return () => window.removeEventListener("storage", onStorage);
+    }, []);
+
+    useEffect(() => {
         if (!extensionInstalled || !extensionAutoSyncEnabled) return;
-        void runExtensionAutoSync({
+        return startExtensionAutoSyncScheduler(() => ({
             accountId: String(accountId ?? ""),
             platform,
             setAccountId,
@@ -363,7 +373,11 @@ export default function Topbar() {
                 setLastImportedAt(ts);
                 setProfileStatus(`Auto-synced official profile via extension at ${ts}`);
             },
-        });
+            onError: (message) => {
+                if (!mountedRef.current) return;
+                setProfileStatus(`Extension auto-sync failed (will retry in 1 min): ${message}`);
+            },
+        }));
     }, [accountId, extensionAutoSyncEnabled, extensionInstalled, importProfileViewingDataJson, platform, setAccountId]);
 
     async function handleExtensionOfficialImport() {

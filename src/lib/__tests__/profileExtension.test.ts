@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { fetchOfficialProfileViaExtension } from "../profileApi";
 import {
     EXT_AUTOSYNC_COOLDOWN_MS,
+    EXT_AUTOSYNC_FAILURE_RETRY_MS,
     _resetProfileExtensionDetectionForTests,
     detectAccountIdViaExtension,
     getExtensionAutoSyncEnabled,
@@ -10,6 +11,7 @@ import {
     runExtensionAutoSync,
     setExtensionAutoSyncEnabled,
     shouldRunExtensionAutoSync,
+    startExtensionAutoSyncScheduler,
     subscribeProfileExtensionInstalled,
     type ExtensionAutoSyncOutcome,
 } from "../profileExtension";
@@ -337,5 +339,73 @@ describe("profileExtension browser bridge", () => {
         expect(syncedTimestamps).toHaveLength(1);
         expect(overlappingOutcome).toEqual({ status: "skipped" });
         expect(shouldRunExtensionAutoSync(t0 + 1000 + EXT_AUTOSYNC_COOLDOWN_MS - 1)).toBe(false);
+    });
+
+    it("retries after 60s on transient failure instead of locking out for 15 minutes, and re-runs every 15 minutes while open", async () => {
+        vi.useFakeTimers();
+        const t0 = Date.parse("2026-12-24T20:00:00.000Z");
+        vi.setSystemTime(t0);
+
+        const storage = new MemoryStorage();
+        const { fakeWindow } = createFakeWindow();
+        vi.stubGlobal("window", fakeWindow);
+        vi.stubGlobal("localStorage", storage);
+        vi.stubGlobal("document", {
+            visibilityState: "visible",
+            addEventListener: vi.fn(),
+            removeEventListener: vi.fn(),
+        });
+
+        let attempt = 0;
+        const errors: string[] = [];
+        const synced: string[] = [];
+        const fetchOfficialProfile = vi.fn(async () => {
+            attempt += 1;
+            if (attempt === 1) throw new Error("temporary network hiccup");
+            return { raw: `{"Results":[{"DisplayName":"Tenno","PlayerLevel":30}]}` };
+        });
+        const importProfile = vi.fn(async () => ({ ok: true }));
+
+        const stop = startExtensionAutoSyncScheduler(() => ({
+            accountId: "51c925bd1a4d80502e000046",
+            platform: "pc",
+            setAccountId: () => true,
+            fetchOfficialProfile,
+            importProfile,
+            onSynced: (ts) => synced.push(ts),
+            onError: (msg) => errors.push(msg),
+        }));
+
+        // Initial attempt runs immediately and fails
+        await vi.advanceTimersByTimeAsync(0);
+        expect(fetchOfficialProfile).toHaveBeenCalledTimes(1);
+        expect(errors).toEqual(["temporary network hiccup"]);
+        expect(synced).toHaveLength(0);
+
+        // Retries after 60s backoff and succeeds
+        await vi.advanceTimersByTimeAsync(EXT_AUTOSYNC_FAILURE_RETRY_MS);
+        expect(fetchOfficialProfile).toHaveBeenCalledTimes(2);
+        expect(importProfile).toHaveBeenCalledTimes(1);
+        expect(synced).toHaveLength(1);
+
+        // Does NOT fire again at 14 minutes
+        await vi.advanceTimersByTimeAsync(EXT_AUTOSYNC_COOLDOWN_MS - 60_000);
+        expect(fetchOfficialProfile).toHaveBeenCalledTimes(2);
+
+        // Fires automatically at 15 minutes while the tab stays open!
+        await vi.advanceTimersByTimeAsync(60_000);
+        expect(fetchOfficialProfile).toHaveBeenCalledTimes(3);
+        expect(importProfile).toHaveBeenCalledTimes(2);
+        expect(synced).toHaveLength(2);
+
+        // Fires a third time 15 minutes later
+        await vi.advanceTimersByTimeAsync(EXT_AUTOSYNC_COOLDOWN_MS);
+        expect(fetchOfficialProfile).toHaveBeenCalledTimes(4);
+        expect(synced).toHaveLength(3);
+
+        stop();
+        // Stopped scheduler no longer polls
+        await vi.advanceTimersByTimeAsync(EXT_AUTOSYNC_COOLDOWN_MS * 2);
+        expect(fetchOfficialProfile).toHaveBeenCalledTimes(4);
     });
 });
