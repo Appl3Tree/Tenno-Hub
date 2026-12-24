@@ -5,6 +5,13 @@ import type { CatalogId } from "../../domain/catalog/loadFullCatalog";
 import type { RelicEntry, RelicRarity, RelicReward } from "../../domain/catalog/relicCatalog";
 import { getSearchDetailRefForCatalogId } from "../../domain/search/catalogDetailRef";
 import { buildSearchDetailHash } from "../../domain/search/searchDetailHash";
+import {
+    compareDucatValue,
+    comparePlatValue,
+    resolveRelicRewardDucats,
+    type RelicRewardPriceLookup,
+} from "../../domain/logic/relicEfficiency";
+import { formatPlatPrice, lookupMarketPrice, useMarketPrices } from "../../lib/warframeMarket";
 
 const RARITIES: readonly RelicRarity[] = ["Common", "Uncommon", "Rare"];
 const RARITY_COLORS: Record<RelicRarity, string> = {
@@ -59,6 +66,11 @@ export function RelicRewardName({ relic, className }: { relic: RelicEntry; class
     const open = (hovered || focused) && !dismissed;
     const [tier, code] = relic.key.trim().toLowerCase().split(/\s+/);
     const relicId = tier && code ? `data:relic/${tier}/${code}` : relic.key;
+    const marketIndex = useMarketPrices();
+    const rewardLookup: RelicRewardPriceLookup = (reward) =>
+        lookupMarketPrice(marketIndex, { catalogId: reward.catalogId, name: reward.itemName });
+    const ducatSummary = open ? compareDucatValue(relic.rewards, rewardLookup) : null;
+    const platSummary = open && marketIndex ? comparePlatValue(relic.rewards, rewardLookup) : null;
 
     useLayoutEffect(() => {
         if (!open) return;
@@ -111,9 +123,21 @@ export function RelicRewardName({ relic, className }: { relic: RelicEntry; class
                 >
                     <div className="flex items-center gap-2">
                         <CatalogThumb catalogId={relicId} name={relic.displayName} size="xs" />
-                        <div className="min-w-0">
+                        <div className="min-w-0 flex-1">
                             <div className="truncate font-semibold text-[color:var(--wf-text-strong)]">{relic.displayName}</div>
-                            <div className="text-[10px] text-[color:var(--wf-text-muted)]">Intact drop chances</div>
+                            <div className="flex flex-wrap items-center gap-x-2 text-[10px] text-[color:var(--wf-text-muted)]">
+                                <span>Intact drop chances</span>
+                                {ducatSummary ? (
+                                    <span className="font-mono text-[color:var(--wf-accent-gold)]">
+                                        ~{ducatSummary.intact.toFixed(0)}D / Rad ~{ducatSummary.radiant.toFixed(0)}D
+                                    </span>
+                                ) : null}
+                                {platSummary ? (
+                                    <span className="font-mono text-[color:var(--wf-accent-text)]">
+                                        ~{formatPlatPrice(platSummary.intact)} / Rad ~{formatPlatPrice(platSummary.radiant)}
+                                    </span>
+                                ) : null}
+                            </div>
                         </div>
                     </div>
                     <div className="mt-2 space-y-2">
@@ -124,15 +148,28 @@ export function RelicRewardName({ relic, className }: { relic: RelicEntry; class
                                 <div key={rarity}>
                                     <div className={`font-semibold ${RARITY_COLORS[rarity]}`}>{rarity}</div>
                                     <div className="mt-1 space-y-1">
-                                        {rewards.map((reward, index) => (
-                                            <div key={`${reward.itemName}-${index}`} className="flex items-center justify-between gap-2 pl-1">
-                                                <span className="flex min-w-0 items-center gap-1.5">
-                                                    <CatalogThumb catalogId={reward.catalogId} name={reward.itemName} batchCount={reward.quantity} size="xs" />
-                                                    <span className="min-w-0 truncate">{reward.itemName}</span>
-                                                </span>
-                                                <span className="shrink-0 font-mono tabular-nums text-[color:var(--wf-text-muted)]">{reward.chance.toFixed(2)}%</span>
-                                            </div>
-                                        ))}
+                                        {rewards.map((reward, index) => {
+                                            const isForma = /forma\s+blueprint/i.test(reward.itemName);
+                                            const ducats = isForma ? 0 : resolveRelicRewardDucats(reward, rewardLookup);
+                                            const price = !isForma && marketIndex
+                                                ? lookupMarketPrice(marketIndex, { catalogId: reward.catalogId, name: reward.itemName })
+                                                : null;
+                                            return (
+                                                <div key={`${reward.itemName}-${index}`} className="flex items-center justify-between gap-2 pl-1">
+                                                    <span className="flex min-w-0 items-center gap-1.5">
+                                                        <CatalogThumb catalogId={reward.catalogId} name={reward.itemName} batchCount={reward.quantity} size="xs" />
+                                                        <span className="min-w-0 truncate">{reward.itemName}</span>
+                                                    </span>
+                                                    <span className="flex shrink-0 items-center gap-1.5 font-mono text-[10px] tabular-nums">
+                                                        {ducats > 0 ? <span className="text-[color:var(--wf-accent-gold)]">{ducats}D</span> : null}
+                                                        {price && price.avgPrice !== null ? (
+                                                            <span className="text-[color:var(--wf-accent-text)]">~{formatPlatPrice(price.avgPrice)}</span>
+                                                        ) : null}
+                                                        <span className="text-[color:var(--wf-text-muted)]">{reward.chance.toFixed(2)}%</span>
+                                                    </span>
+                                                </div>
+                                            );
+                                        })}
                                     </div>
                                 </div>
                             );

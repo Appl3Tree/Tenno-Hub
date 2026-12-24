@@ -1,0 +1,81 @@
+name: Refresh Warframe.market Prices
+
+on:
+  schedule:
+    # Daily at 09:30 UTC (separate from refresh-warframe-data.yml so catalog syncs stay fast)
+    - cron: "30 9 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Crawl scope: full (~4,000 items, ~22m) or priority (~650 high-value items, ~4m)"
+        required: false
+        default: "full"
+        type: choice
+        options:
+          - full
+          - priority
+
+permissions:
+  contents: read
+
+concurrency:
+  group: warframe-market-prices-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh-market-prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24.24.0"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Harvest warframe.market catalog prices and exact Ducats
+        run: |
+          if [ "${{ inputs.mode }}" = "priority" ]; then
+            npx tsx scripts/refreshMarketPrices.ts --priority
+          else
+            npx tsx scripts/refreshMarketPrices.ts
+          fi
+
+      - name: Validate snapshot integrity
+        run: |
+          node -e '
+            const fs = require("fs");
+            const data = JSON.parse(fs.readFileSync("public/data/market-prices.v1.json", "utf8"));
+            if (data.schemaVersion !== 1 || !data.items || data.pricedCount < 500) {
+              throw new Error(`Unexpected market snapshot: catalog=${data.catalogCount} priced=${data.pricedCount}`);
+            }
+            console.log(`Validated market-prices.v1.json: ${data.pricedCount}/${data.catalogCount} priced items`);
+          '
+
+      - name: Commit and push updated market snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- public/data/market-prices.v1.json public/data/invasion-market-prices.v1.json; then
+            echo "No market price changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git stash push -- public/data/market-prices.v1.json public/data/invasion-market-prices.v1.json
+          git rebase origin/main
+          git stash pop
+          git add public/data/market-prices.v1.json public/data/invasion-market-prices.v1.json
+          git commit -m "chore(data): refresh warframe.market catalog prices and exact ducats"
+          git push origin main

@@ -32,6 +32,12 @@ import {
 import { BufferedSearchInput } from "../components/collection/BufferedSearchInput";
 import { useCollectionVirtualWindow } from "../components/collection/useCollectionVirtualWindow";
 import { useIsMobileViewport } from "../lib/useIsMobileViewport";
+import {
+  formatMarketPriceTooltip,
+  formatPlatPrice,
+  lookupMarketPrice,
+  useMarketPrices,
+} from "../lib/warframeMarket";
 import { CatalogThumb } from "../components/media/CatalogThumb";
 import { buildArcaneBrowseEntries, type ArcaneBrowseEntry as ModEntry } from "../domain/catalog/arcaneBrowseCatalog";
 import { CodexReleasePicker } from "../components/codex/CodexReleasePicker";
@@ -422,6 +428,7 @@ export default function ArcanesPage() {
   const addGoalCatalog = useTrackerStore((state) => state.addGoalCatalog);
 
   const isMobileViewport = useIsMobileViewport();
+  const marketIndex = useMarketPrices();
   const [categoryFilters, setCategoryFilters] = useState<Partial<Record<ArcaneFilterCategory, TagFilterState>>>({});
   const [query, setQuery] = useState("");
   const codexRelease = useSpecialistCodexReleaseFilter("arcanes", {
@@ -726,6 +733,7 @@ export default function ArcanesPage() {
                         : getHighestOwnedArcaneRankWithFallback(rankCounts, fallbackCount);
                       const rarity = (ALL_ARCANES_BY_NAME[entry.name]?.rarity ?? "").toUpperCase();
                       const category = classifyArcaneCategory(entry);
+                      const marketPrice = lookupMarketPrice(marketIndex, { uniqueName: entry.path, name: entry.name });
                       return (
                         <article
                           key={entry.path}
@@ -757,6 +765,15 @@ export default function ArcanesPage() {
                             <span className="rounded-full border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[color:var(--wf-text-muted)]">
                               Max R{maxRank}
                             </span>
+                            {marketPrice && marketPrice.avgPrice !== null ? (
+                              <span
+                                title={formatMarketPriceTooltip(marketPrice, marketIndex?.generatedAtIso)}
+                                className="rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-0.5 font-mono font-semibold text-[color:var(--wf-accent-text)]"
+                              >
+                                ~{formatPlatPrice(marketPrice.avgPrice)}
+                                {marketPrice.maxRankAvgPrice && marketPrice.maxRank ? ` · R${marketPrice.maxRank} ~${formatPlatPrice(marketPrice.maxRankAvgPrice)}` : ""}
+                              </span>
+                            ) : null}
                             {highestRank !== null || unknownRankCopies > 0 ? (
                               <span className="rounded-full border border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] px-2 py-0.5 font-semibold text-[color:var(--wf-success)]">
                                 {unknownRankCopies > 0 ? highestRank !== null ? `≥R${highestRank}` : "Rank ?" : `R${highestRank}`}
@@ -858,6 +875,7 @@ export default function ArcanesPage() {
                           const highestOwnedRank = unknownRankCopies > 0
                             ? getHighestOwnedArcaneRank(rankCounts)
                             : getHighestOwnedArcaneRankWithFallback(rankCounts, fallbackCount);
+                          const marketPrice = lookupMarketPrice(marketIndex, { uniqueName: entry.path, name: entry.name });
                           return (
                             <div key={entry.path} role="row" className={["mb-1 grid min-h-[52px] items-center gap-2", arcaneBrowseGridClasses].join(" ")}>
                               <div role="cell" className="min-w-0">
@@ -872,7 +890,15 @@ export default function ArcanesPage() {
                                   onClick={() => openArcaneDossier(entry)}
                                 >
                                   <CatalogThumb catalogId={`items:${entry.path}`} entityKind="arcane" name={entry.name} size="xs" />
-                                  <span className="truncate font-medium">{entry.name}</span>
+                                  <span className="min-w-0 flex-1 truncate font-medium">{entry.name}</span>
+                                  {marketPrice && marketPrice.avgPrice !== null ? (
+                                    <span
+                                      title={formatMarketPriceTooltip(marketPrice, marketIndex?.generatedAtIso)}
+                                      className="shrink-0 rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[color:var(--wf-accent-text)]"
+                                    >
+                                      ~{formatPlatPrice(marketPrice.avgPrice)}
+                                    </span>
+                                  ) : null}
                                   {highestOwnedRank !== null || unknownRankCopies > 0 ? (
                                     <span
                                       title={unknownRankCopies > 0 ? "Some copies have unknown rank; displayed rank is the known minimum." : undefined}

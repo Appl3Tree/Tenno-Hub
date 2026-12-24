@@ -31,8 +31,14 @@ export type RelicEfficiencyResult = {
 export type RelicDucatReward = {
     rarity: RelicRarity;
     itemName?: string;
-    ducats?: number;
+    catalogId?: string | null;
+    ducats?: number | null;
 };
+
+export type RelicRewardPriceLookup = (reward: RelicDucatReward) => {
+    avgPrice?: number | null;
+    ducats?: number | null;
+} | null | undefined;
 
 const DEFAULT_DUCATS: Record<RelicRarity, number> = { Common: 15, Uncommon: 45, Rare: 100 };
 const REFINEMENT_BY_TIER: Record<RefinementTier, RefinementDefinition> = Object.fromEntries(
@@ -79,10 +85,18 @@ export function recommendRefinement(rarity: RelicRarity): RefinementRecommendati
     return { tier: "Flawless", reason: "Flawless is the efficient Uncommon midpoint; Radiant trades more traces for higher odds." };
 }
 
-function ducatValue(reward: RelicDucatReward): number {
+export function resolveRelicRewardDucats(
+    reward: RelicDucatReward,
+    lookup?: RelicRewardPriceLookup,
+): number {
     if (/forma\s+blueprint/i.test(reward.itemName ?? "")) return 0;
-    const exact = Number(reward.ducats);
-    if (Number.isFinite(exact) && exact >= 0) return exact;
+    if (typeof reward.ducats === "number" && Number.isFinite(reward.ducats) && reward.ducats >= 0) {
+        return reward.ducats;
+    }
+    const lookedUp = lookup?.(reward)?.ducats;
+    if (typeof lookedUp === "number" && Number.isFinite(lookedUp) && lookedUp >= 0) {
+        return lookedUp;
+    }
     return DEFAULT_DUCATS[reward.rarity];
 }
 
@@ -90,15 +104,74 @@ function ducatValue(reward: RelicDucatReward): number {
 export function expectedDucatsPerRelic(
     rewards: ReadonlyArray<RelicDucatReward>,
     tier: RefinementTier = "Intact",
+    lookup?: RelicRewardPriceLookup,
 ): number {
     const definition = getRefinementDefinition(tier);
-    return rewards.reduce((total, reward) => total + definition.rates[reward.rarity] * ducatValue(reward), 0);
+    return rewards.reduce((total, reward) => total + definition.rates[reward.rarity] * resolveRelicRewardDucats(reward, lookup), 0);
 }
 
-export function compareDucatValue(rewards: ReadonlyArray<RelicDucatReward>): { intact: number; radiant: number; best: RefinementTier } {
-    const intact = expectedDucatsPerRelic(rewards, "Intact");
-    const radiant = expectedDucatsPerRelic(rewards, "Radiant");
+export function compareDucatValue(
+    rewards: ReadonlyArray<RelicDucatReward>,
+    lookup?: RelicRewardPriceLookup,
+): { intact: number; radiant: number; best: RefinementTier } {
+    const intact = expectedDucatsPerRelic(rewards, "Intact", lookup);
+    const radiant = expectedDucatsPerRelic(rewards, "Radiant", lookup);
     return { intact, radiant, best: radiant > intact ? "Radiant" : "Intact" };
+}
+
+/**
+ * Expected Platinum return from opening one relic at the specified refinement tier,
+ * using warframe.market average sales prices for each reward slot (Forma Blueprint = 0p).
+ * Returns null if none of the non-Forma slots have a known market price.
+ */
+export function expectedPlatPerRelic(
+    rewards: ReadonlyArray<RelicDucatReward>,
+    tier: RefinementTier,
+    lookup: RelicRewardPriceLookup,
+): { expectedPlat: number; pricedSlots: number; tradableSlots: number } | null {
+    const definition = getRefinementDefinition(tier);
+    let total = 0;
+    let pricedSlots = 0;
+    let tradableSlots = 0;
+
+    for (const reward of rewards) {
+        if (/forma\s+blueprint/i.test(reward.itemName ?? "")) continue;
+        tradableSlots += 1;
+        const price = lookup(reward)?.avgPrice;
+        if (typeof price === "number" && Number.isFinite(price) && price > 0) {
+            total += definition.rates[reward.rarity] * price;
+            pricedSlots += 1;
+        }
+    }
+
+    if (pricedSlots === 0) return null;
+    return {
+        expectedPlat: Math.round(total * 10) / 10,
+        pricedSlots,
+        tradableSlots,
+    };
+}
+
+export function comparePlatValue(
+    rewards: ReadonlyArray<RelicDucatReward>,
+    lookup: RelicRewardPriceLookup,
+): {
+    intact: number;
+    radiant: number;
+    best: RefinementTier;
+    pricedSlots: number;
+    tradableSlots: number;
+} | null {
+    const intactRes = expectedPlatPerRelic(rewards, "Intact", lookup);
+    const radiantRes = expectedPlatPerRelic(rewards, "Radiant", lookup);
+    if (!intactRes || !radiantRes) return null;
+    return {
+        intact: intactRes.expectedPlat,
+        radiant: radiantRes.expectedPlat,
+        best: radiantRes.expectedPlat > intactRes.expectedPlat ? "Radiant" : "Intact",
+        pricedSlots: intactRes.pricedSlots,
+        tradableSlots: intactRes.tradableSlots,
+    };
 }
 
 export function getVoidTraceCapacity(masteryRank: number | null | undefined): { capacity: number; isDefaultMr0: boolean } {

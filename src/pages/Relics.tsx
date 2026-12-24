@@ -15,11 +15,21 @@ import {
     REFINEMENT_DEFINITIONS,
     calculateRelicEfficiency,
     expectedDucatsPerRelic,
+    expectedPlatPerRelic,
     getRefinementDefinition,
     recommendRefinement,
+    resolveRelicRewardDucats,
     type RefinementTier,
     type RelicRarity,
+    type RelicRewardPriceLookup,
 } from "../domain/logic/relicEfficiency";
+import {
+    formatMarketPriceTooltip,
+    formatPlatPrice,
+    lookupMarketPrice,
+    useMarketPrices,
+    type MarketPriceIndex,
+} from "../lib/warframeMarket";
 import { getSearchDetailRefForCatalogId } from "../domain/search/catalogDetailRef";
 import { buildSearchDetailHash } from "../domain/search/searchDetailHash";
 import { useVaultTraderData } from "../lib/useVaultTraderData";
@@ -138,13 +148,23 @@ function RewardRow({
     refinement,
     goal,
     search,
+    marketIndex,
+    rewardLookup,
 }: {
     reward: RelicReward;
     refinement: RefinementTier;
     goal: boolean;
     search: string;
+    marketIndex: MarketPriceIndex | null;
+    rewardLookup: RelicRewardPriceLookup;
 }) {
     const rate = getRefinementDefinition(refinement).rates[reward.rarity] * 100;
+    const isForma = /forma\s+blueprint/i.test(reward.itemName);
+    const ducats = isForma ? 0 : resolveRelicRewardDucats(reward, rewardLookup);
+    const marketPrice = !isForma && marketIndex
+        ? lookupMarketPrice(marketIndex, { catalogId: reward.catalogId, name: reward.itemName })
+        : null;
+
     return (
         <div
             className={`flex min-w-0 items-center gap-2 rounded-xl border px-2.5 py-1 text-xs ${
@@ -167,9 +187,27 @@ function RewardRow({
                     className={`block w-full font-medium ${goal ? "text-[color:var(--wf-text-strong)]" : "text-[color:var(--wf-text)]"}`}
                 />
             </div>
-            <span className="shrink-0 font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
-                {rate.toFixed(2)}%
-            </span>
+            <div className="flex shrink-0 items-center gap-1.5 font-mono text-[11px] tabular-nums">
+                {ducats > 0 ? (
+                    <span className="text-[color:var(--wf-accent-gold)]" title={`${ducats} Ducats`}>
+                        {ducats}D
+                    </span>
+                ) : null}
+                {marketPrice && marketPrice.avgPrice !== null ? (
+                    <a
+                        href={marketPrice.marketUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        title={formatMarketPriceTooltip(marketPrice, marketIndex?.generatedAtIso)}
+                        className="rounded border border-[color:var(--wf-accent-border)]/60 bg-[color:var(--wf-accent-soft)] px-1 py-px text-[10px] font-semibold text-[color:var(--wf-accent-text)] hover:underline"
+                    >
+                        ~{formatPlatPrice(marketPrice.avgPrice)}
+                    </a>
+                ) : null}
+                <span className="text-[color:var(--wf-text-muted)]">
+                    {rate.toFixed(2)}%
+                </span>
+            </div>
         </div>
     );
 }
@@ -196,6 +234,8 @@ function RelicCard({
     setCount,
     vaultTrader,
     now,
+    marketIndex,
+    rewardLookup,
 }: {
     relic: RelicEntry;
     goalItems: Set<string>;
@@ -209,6 +249,8 @@ function RelicCard({
     setCount: (id: string, count: number) => void;
     vaultTrader: VaultTrader | null;
     now: number;
+    marketIndex: MarketPriceIndex | null;
+    rewardLookup: RelicRewardPriceLookup;
 }) {
     const [trackedGlobalExpand, setTrackedGlobalExpand] = useState(showAllByDefault);
     const [localExpanded, setLocalExpanded] = useState<boolean | null>(null);
@@ -240,8 +282,14 @@ function RelicCard({
     const recommendation = rarestTarget ? recommendRefinement(rarestTarget.rarity) : null;
     const soloEff = rarestTarget ? calculateRelicEfficiency(refinement, rarestTarget.rarity, 1) : null;
     const squadEff = rarestTarget ? calculateRelicEfficiency(refinement, rarestTarget.rarity, 4) : null;
-    const expectedDucats = expectedDucatsPerRelic(relic.rewards, refinement);
-    const intactDucats = refinement === "Intact" ? expectedDucats : expectedDucatsPerRelic(relic.rewards, "Intact");
+    const expectedDucats = expectedDucatsPerRelic(relic.rewards, refinement, rewardLookup);
+    const intactDucats = refinement === "Intact" ? expectedDucats : expectedDucatsPerRelic(relic.rewards, "Intact", rewardLookup);
+    const expectedPlat = marketIndex ? expectedPlatPerRelic(relic.rewards, refinement, rewardLookup) : null;
+    const intactPlat = marketIndex && refinement !== "Intact" ? expectedPlatPerRelic(relic.rewards, "Intact", rewardLookup) : expectedPlat;
+    const relicMarketPrice = marketIndex
+        ? lookupMarketPrice(marketIndex, { name: `${relic.displayName} ${refinement}` })
+          ?? lookupMarketPrice(marketIndex, { name: `${relic.displayName} Intact` })
+        : null;
 
     const resurgenceCountdown = formatCountdown(vaultTrader?.expiry, now);
     const resurgenceOffer = availability === "prime_resurgence" && vaultTrader && isWorldStateEntryActive(vaultTrader, now)
@@ -334,15 +382,41 @@ function RelicCard({
                 {ownedCount > activeOwned ? (
                     <span className="text-[11px] text-[color:var(--wf-text-dim)]">({activeOwned} {refinement})</span>
                 ) : null}
-                <span
-                    className="ml-auto font-mono text-[11px] tabular-nums text-[color:var(--wf-accent-gold)]"
-                    title={`Expected Ducats per ${refinement} relic`}
-                >
-                    ~{expectedDucats.toFixed(1)} Ducats
-                    {refinement !== "Intact" ? (
-                        <span className="ml-1 text-[color:var(--wf-text-dim)]">(Intact ~{intactDucats.toFixed(1)})</span>
+                <div className="ml-auto flex flex-wrap items-center justify-end gap-2 font-mono text-[11px] tabular-nums">
+                    {expectedPlat ? (
+                        <span
+                            className="rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-0.5 font-semibold text-[color:var(--wf-accent-text)]"
+                            title={`Expected Platinum per ${refinement} relic from warframe.market averages (${expectedPlat.pricedSlots}/${expectedPlat.tradableSlots} tradable drops priced)`}
+                        >
+                            ~{formatPlatPrice(expectedPlat.expectedPlat)}/run
+                            {refinement !== "Intact" && intactPlat ? (
+                                <span className="ml-1 font-normal text-[color:var(--wf-text-muted)]">
+                                    (Intact ~{formatPlatPrice(intactPlat.expectedPlat)})
+                                </span>
+                            ) : null}
+                        </span>
                     ) : null}
-                </span>
+                    <span
+                        className="text-[color:var(--wf-accent-gold)]"
+                        title={`Expected Ducats per ${refinement} relic (using exact per-part Ducat values)`}
+                    >
+                        ~{expectedDucats.toFixed(1)}D
+                        {refinement !== "Intact" ? (
+                            <span className="ml-1 text-[color:var(--wf-text-dim)]">(Intact ~{intactDucats.toFixed(1)}D)</span>
+                        ) : null}
+                    </span>
+                    {relicMarketPrice && relicMarketPrice.avgPrice !== null ? (
+                        <a
+                            href={relicMarketPrice.marketUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            title={`Unopened relic price — ${formatMarketPriceTooltip(relicMarketPrice, marketIndex?.generatedAtIso)}`}
+                            className="text-[color:var(--wf-text-muted)] underline-offset-2 hover:text-[color:var(--wf-accent-text)] hover:underline"
+                        >
+                            Relic ~{formatPlatPrice(relicMarketPrice.avgPrice)}
+                        </a>
+                    ) : null}
+                </div>
             </div>
 
             <div className="mt-3 flex flex-wrap items-center gap-1.5">
@@ -383,7 +457,15 @@ function RelicCard({
 
             <div className="mt-3 space-y-1">
                 {goalRewards.map((reward, index) => (
-                    <RewardRow key={`goal-${reward.itemName}-${index}`} reward={reward} refinement={refinement} goal search={search} />
+                    <RewardRow
+                        key={`goal-${reward.itemName}-${index}`}
+                        reward={reward}
+                        refinement={refinement}
+                        goal
+                        search={search}
+                        marketIndex={marketIndex}
+                        rewardLookup={rewardLookup}
+                    />
                 ))}
                 {goalRewards.length === 0 ? (
                     <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-xs text-[color:var(--wf-text-muted)]">
@@ -402,7 +484,15 @@ function RelicCard({
                 {expanded ? (
                     <div className="space-y-1">
                         {otherRewards.map((reward, index) => (
-                            <RewardRow key={`other-${reward.itemName}-${index}`} reward={reward} refinement={refinement} goal={false} search={search} />
+                            <RewardRow
+                                key={`other-${reward.itemName}-${index}`}
+                                reward={reward}
+                                refinement={refinement}
+                                goal={false}
+                                search={search}
+                                marketIndex={marketIndex}
+                                rewardLookup={rewardLookup}
+                            />
                         ))}
                     </div>
                 ) : null}
@@ -497,6 +587,11 @@ function MatchingFissuresBanner({
 export default function RelicPlanner() {
     const vaultTrader = useVaultTraderData();
     const worldState = useWorldStateData();
+    const marketIndex = useMarketPrices();
+    const rewardLookup = useMemo<RelicRewardPriceLookup>(
+        () => (reward) => lookupMarketPrice(marketIndex, { catalogId: reward.catalogId, name: reward.itemName }),
+        [marketIndex],
+    );
     const [now, setNow] = useState(() => Date.now());
     useEffect(() => {
         const timer = window.setInterval(() => setNow(Date.now()), 30_000);
@@ -804,9 +899,11 @@ export default function RelicPlanner() {
                                             return next;
                                         })}
                                         setCount={setCount}
-                                        vaultTrader={vaultTrader}
-                                        now={now}
-                                    />
+                                    vaultTrader={vaultTrader}
+                                    now={now}
+                                    marketIndex={marketIndex}
+                                    rewardLookup={rewardLookup}
+                                />
                                 ))}
                             </div>
                             {filteredRelics.length > visibleLimit ? (

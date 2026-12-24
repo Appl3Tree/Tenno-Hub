@@ -29,6 +29,13 @@ import { getModRankInventorySnapshot } from "../domain/logic/modInventory";
 import { buildCatalogSharedRequirementPlan, getWfcdRequirementRecipes } from "../domain/logic/sharedRequirementCatalog";
 import { useWorldStateData } from "../lib/useWorldStateData";
 import type { VaultTrader } from "../lib/worldStateCache";
+import {
+    computePlatPer100Ducats,
+    formatMarketPriceTooltip,
+    formatPlatPrice,
+    lookupMarketPrice,
+    useMarketPrices,
+} from "../lib/warframeMarket";
 import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
 import type {
     RequirementItemNeed,
@@ -1323,6 +1330,7 @@ export default function SearchDetail(props: SearchDetailProps) {
 
 function SearchDetailContent(props: SearchDetailProps) {
     const worldState = useWorldStateData();
+    const marketIndex = useMarketPrices();
     const rootRef = useRef<HTMLDivElement | null>(null);
     const tabBodyRef = useRef<HTMLDivElement | null>(null);
     const setActivePage = useTrackerStore((s) => s.setActivePage);
@@ -1689,10 +1697,6 @@ function SearchDetailContent(props: SearchDetailProps) {
     const isPrime = catalogId ? isItemPrime(catalogId) : false;
     const primeStatus = catalogId && isPrime ? getPrimeAvailabilityStatus(catalogId, worldState) : null;
     const isBaroItem = Boolean(acquisition?.sources.some((s) => s.startsWith("data:vendor/baro-ki-teer")));
-    const ducats = useMemo(() => {
-        const val = typeof entry?.ducats === "number" ? entry.ducats : Number(rawLotusData?.ducats ?? 0);
-        return Number.isFinite(val) && val > 0 ? val : null;
-    }, [entry?.ducats, rawLotusData?.ducats]);
     const isBuiltPrimeEquipmentPath = Boolean(
         detailRef?.id
         && !/\/BeastWeapons\//i.test(detailRef.id)
@@ -1709,9 +1713,28 @@ function SearchDetailContent(props: SearchDetailProps) {
     const isPrimeEquipmentSetLink = Boolean(
         isPrime && !isTradable && !isBlueprint && detailRef?.kind === "item" && isBuiltPrimeEquipmentPath,
     );
-    const showMarketLink = Boolean(entity?.name && !nonPlayableInfo && (isTradable || isPrimeEquipmentSetLink));
-    const marketUrl = entity?.name && !nonPlayableInfo && (isTradable || isPrimeEquipmentSetLink)
-        ? buildWarframeMarketUrl(entity.name, isPrimeEquipmentSetLink)
+    const marketPrice = useMemo(() => {
+        if (!marketIndex || nonPlayableInfo || !entity?.name) return null;
+        return lookupMarketPrice(marketIndex, {
+            catalogId,
+            uniqueName: detailRef?.id,
+            name: entity.name,
+            allowPrimeSetFallback: isPrimeEquipmentSetLink || (isPrime && !isBlueprint),
+        });
+    }, [catalogId, detailRef?.id, entity?.name, isBlueprint, isPrime, isPrimeEquipmentSetLink, marketIndex, nonPlayableInfo]);
+    const ducats = useMemo(() => {
+        const val = typeof entry?.ducats === "number" ? entry.ducats : Number(rawLotusData?.ducats ?? 0);
+        if (Number.isFinite(val) && val > 0) return val;
+        if (marketPrice?.ducats && marketPrice.ducats > 0) return marketPrice.ducats;
+        return null;
+    }, [entry?.ducats, marketPrice?.ducats, rawLotusData?.ducats]);
+    const platPer100Ducats = useMemo(
+        () => computePlatPer100Ducats(marketPrice?.avgPrice, ducats),
+        [ducats, marketPrice?.avgPrice],
+    );
+    const showMarketLink = Boolean(entity?.name && !nonPlayableInfo && (isTradable || isPrimeEquipmentSetLink || marketPrice !== null));
+    const marketUrl = showMarketLink && entity?.name
+        ? (marketPrice?.marketUrl ?? buildWarframeMarketUrl(entity.name, isPrimeEquipmentSetLink))
         : null;
 
     const rivenDispo = useMemo(() => {
@@ -2056,7 +2079,37 @@ function SearchDetailContent(props: SearchDetailProps) {
                                     </span>
                                 ) : null}
 
-                                {showMarketLink && marketUrl ? (
+                                {marketPrice && marketPrice.avgPrice !== null ? (
+                                    <a
+                                        href={marketPrice.marketUrl}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        title={formatMarketPriceTooltip(marketPrice, marketIndex?.generatedAtIso)}
+                                        className={`inline-flex min-h-11 items-center gap-1 rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2.5 py-0.5 font-mono font-semibold text-[color:var(--wf-accent-text)] transition hover:border-[color:var(--wf-border-strong)] sm:min-h-[26px] ${FOCUS_RING}`}
+                                    >
+                                        <span>
+                                            {isPrimeEquipmentSetLink && !isTradable ? "Set " : ""}
+                                            ~{formatPlatPrice(marketPrice.avgPrice)}
+                                            {marketPrice.maxRankAvgPrice && marketPrice.maxRank ? (
+                                                <span className="ml-1 font-normal text-[color:var(--wf-text-muted)]">
+                                                    (R{marketPrice.maxRank} ~{formatPlatPrice(marketPrice.maxRankAvgPrice)})
+                                                </span>
+                                            ) : null}
+                                        </span>
+                                        <span aria-hidden="true">↗</span>
+                                    </a>
+                                ) : null}
+
+                                {platPer100Ducats !== null ? (
+                                    <span
+                                        title={`Platinum value per 100 Ducats (~${formatPlatPrice(marketPrice!.avgPrice!)} / ${ducats} Ducats). Higher = better to sell for Plat; lower = better to melt for Ducats.`}
+                                        className="inline-flex items-center rounded-full border border-[color:var(--wf-warning)]/35 bg-[color:var(--wf-surface-soft)] px-2 py-0.5 font-mono font-semibold text-[color:var(--wf-warning)]"
+                                    >
+                                        {formatPlatPrice(platPer100Ducats)}/100D
+                                    </span>
+                                ) : null}
+
+                                {showMarketLink && marketUrl && (!marketPrice || marketPrice.avgPrice === null) ? (
                                     <a
                                         href={marketUrl}
                                         target="_blank"

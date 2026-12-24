@@ -2,7 +2,12 @@ import { useEffect, useMemo, useState } from "react";
 import { getAllRelics, getRelicByKey, type RelicEntry } from "../../domain/catalog/relicCatalog";
 import { getReconciledRelicAvailabilityStatus } from "../../domain/logic/acquisitionAvailability";
 import type { RelicAvailabilityStatus } from "../../domain/catalog/relicAvailability";
-import { expectedDucatsPerRelic } from "../../domain/logic/relicEfficiency";
+import {
+    expectedDucatsPerRelic,
+    expectedPlatPerRelic,
+    type RelicRewardPriceLookup,
+} from "../../domain/logic/relicEfficiency";
+import { formatPlatPrice, lookupMarketPrice, useMarketPrices } from "../../lib/warframeMarket";
 import { useWorldStateData } from "../../lib/useWorldStateData";
 import { isWorldStateEntryActive } from "../../lib/worldStateCache";
 import missionRewardsRaw from "../../../external/warframe-drop-data/raw/missionRewards.json";
@@ -235,6 +240,11 @@ function NodeCard({
 
 export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }: RelicFarmingProps) {
     const worldState = useWorldStateData();
+    const marketIndex = useMarketPrices();
+    const rewardLookup = useMemo<RelicRewardPriceLookup>(
+        () => (reward) => lookupMarketPrice(marketIndex, { catalogId: reward.catalogId, name: reward.itemName }),
+        [marketIndex],
+    );
     const vaultTrader = worldState?.vaultTrader ?? null;
     const [now, setNow] = useState(() => Date.now());
     useEffect(() => {
@@ -483,8 +493,16 @@ export default function RelicFarming({ selectedKeys, setSelectedKeys, goalKeys }
                                                 />
                                                 <CatalogThumb catalogId={relicId} name={relic.displayName} size="xs" />
                                                 <RelicRewardName relic={relic} className="min-w-0 flex-1 truncate cursor-help" />
-                                                <span className="shrink-0 font-mono text-[11px] tabular-nums text-[color:var(--wf-accent-gold)]" title="Expected Ducats per intact relic">
-                                                    ~{expectedDucatsPerRelic(relic.rewards.map((reward) => ({ rarity: reward.rarity, itemName: reward.itemName }))).toFixed(0)}D
+                                                {(() => {
+                                                    const expPlat = marketIndex ? expectedPlatPerRelic(relic.rewards, "Intact", rewardLookup) : null;
+                                                    return expPlat ? (
+                                                        <span className="shrink-0 font-mono text-[11px] tabular-nums text-[color:var(--wf-accent-text)]" title="Expected Platinum per intact relic (warframe.market)">
+                                                            ~{formatPlatPrice(expPlat.expectedPlat)}
+                                                        </span>
+                                                    ) : null;
+                                                })()}
+                                                <span className="shrink-0 font-mono text-[11px] tabular-nums text-[color:var(--wf-accent-gold)]" title="Expected Ducats per intact relic (exact part Ducat values)">
+                                                    ~{expectedDucatsPerRelic(relic.rewards, "Intact", rewardLookup).toFixed(0)}D
                                                 </span>
                                                 <AvailBadge avail={avail} />
                                             </label>

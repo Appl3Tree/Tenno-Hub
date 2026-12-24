@@ -3,6 +3,12 @@ import React, { Suspense, useMemo, useState, useEffect } from "react";
 import type { ReactNode } from "react";
 import { useTrackerStore } from "../store/store";
 import { useIsMobileViewport } from "../lib/useIsMobileViewport";
+import {
+  formatMarketPriceTooltip,
+  formatPlatPrice,
+  lookupMarketPrice,
+  useMarketPrices,
+} from "../lib/warframeMarket";
 import { isHiddenModPath } from "../domain/catalog/modCatalog";
 import { POLARITIES, polImg, type Polarity } from "./mods/rivenModalHelpers";
 
@@ -1156,6 +1162,7 @@ function countTriStateFilters<T extends string>(filters: Partial<Record<T, TagFi
 
 function ModsPage() {
   const isMobileViewport = useIsMobileViewport();
+  const marketIndex = useMarketPrices();
   const counts = useTrackerStore((s) => s.state.inventory.counts ?? EMPTY_COUNTS);
   const modRanksMap = useTrackerStore((s) => s.state.inventory.modRanks ?? EMPTY_MOD_RANKS);
   const modRankCountsMap = useTrackerStore((s) => s.state.inventory.modRankCounts ?? EMPTY_MOD_RANK_COUNTS);
@@ -1942,6 +1949,7 @@ function ModsPage() {
                       );
                       const ownedRank = rankInventory.highestOwnedRank ?? 0;
                       const polarityIcon = polarity ? polImg(polarity) : null;
+                      const marketPrice = lookupMarketPrice(marketIndex, { uniqueName: entry.path, name: entry.name });
                       return (
                         <article
                           key={entry.path}
@@ -1975,6 +1983,14 @@ function ModsPage() {
                             {ownedCount > 0 ? (
                               <span className="rounded-full border border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] px-2 py-0.5 font-semibold text-[color:var(--wf-success)]">
                                 Owned R{ownedRank}
+                              </span>
+                            ) : null}
+                            {marketPrice && marketPrice.avgPrice !== null ? (
+                              <span
+                                title={formatMarketPriceTooltip(marketPrice, marketIndex?.generatedAtIso)}
+                                className="rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-0.5 font-mono font-semibold text-[color:var(--wf-accent-text)]"
+                              >
+                                ~{formatPlatPrice(marketPrice.avgPrice)}
                               </span>
                             ) : null}
                           </div>
@@ -2124,6 +2140,7 @@ function ModsPage() {
                           );
                           const ownedRank = rankInventory.highestOwnedRank ?? 0;
                           const rankDistribution = formatModRankCounts(rankInventory.rankCounts, rankInventory.unknownCount);
+                          const marketPrice = lookupMarketPrice(marketIndex, { uniqueName: entry.path, name: entry.name });
                           return (
                             <div key={entry.path} role="row" className={["mb-1 grid min-h-[52px] items-center gap-2", modBrowseGridClasses].join(" ")}>
                               <div role="cell" className="min-w-0">
@@ -2138,7 +2155,15 @@ function ModsPage() {
                                   onClick={() => openModDossier(entry)}
                                 >
                                   <CatalogThumb catalogId={`mods:${entry.path}`} entityKind="mod" name={getDisplayModName(entry)} size="xs" />
-                                  <span className="truncate font-medium">{getDisplayModName(entry)}</span>
+                                  <span className="min-w-0 flex-1 truncate font-medium">{getDisplayModName(entry)}</span>
+                                  {marketPrice && marketPrice.avgPrice !== null ? (
+                                    <span
+                                      title={formatMarketPriceTooltip(marketPrice, marketIndex?.generatedAtIso)}
+                                      className="shrink-0 rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[color:var(--wf-accent-text)]"
+                                    >
+                                      ~{formatPlatPrice(marketPrice.avgPrice)}
+                                    </span>
+                                  ) : null}
                                 </button>
                               </div>
                               <div role="cell" className="hidden px-2 text-xs text-[color:var(--wf-text-muted)] xl:block">

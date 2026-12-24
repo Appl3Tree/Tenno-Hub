@@ -34,9 +34,12 @@ import type { UserGoalV1, WorldStateCategoryKey } from "../domain/models/userSta
 import { useVisibleWorldActivitySummary } from "../lib/useVisibleWorldActivitySummary";
 import {
     compareInvasionRewardPrices,
+    computePlatPer100Ducats,
     formatMarketPriceTooltip,
     formatPlatPrice,
+    lookupMarketPrice,
     useInvasionMarketPrices,
+    useMarketPrices,
 } from "../lib/warframeMarket";
 import { useFarmingPlannerPreferences } from "../lib/farmingPlannerPreferences";
 import { consumePendingWorldStateTarget } from "../lib/worldStateNavigation";
@@ -2963,6 +2966,7 @@ function ActivitiesTab({ data, opportunityIndex, matchesOnly }: { data: WorldSta
 
 function TradersTab({ data, opportunityIndex, matchesOnly }: { data: WorldStateData; opportunityIndex: WorldStateOpportunityIndex; matchesOnly: boolean }) {
     const now = useWorldStateNow();
+    const marketIndex = useMarketPrices();
     const [baroSearchByKey, setBaroSearchByKey] = useState<Record<string, string>>({});
     const [expandedSchedules, setExpandedSchedules] = useState<Record<string, boolean>>({});
     const [varziaSearch, setVarziaSearch] = useState("");
@@ -3049,6 +3053,11 @@ function TradersTab({ data, opportunityIndex, matchesOnly }: { data: WorldStateD
                                                     {filtered.map((item, i) => {
                                                         const free = item.ducats === 0;
                                                         const resolved = resolveCatalogEntry(item.item);
+                                                        const marketPrice = lookupMarketPrice(marketIndex, {
+                                                            catalogId: resolved?.catalogId,
+                                                            name: item.item,
+                                                        });
+                                                        const ppd = computePlatPer100Ducats(marketPrice?.avgPrice, item.ducats);
                                                         return (
                                                             <div key={i} className={[
                                                                 "rounded-xl border px-3 py-2 flex items-center justify-between gap-2.5",
@@ -3064,9 +3073,23 @@ function TradersTab({ data, opportunityIndex, matchesOnly }: { data: WorldStateD
                                                                     />
                                                                     <div className="min-w-0 flex-1 truncate">
                                                                         <div className={["text-xs truncate", free ? "text-[color:var(--wf-success)] font-medium" : "text-[color:var(--wf-text)]"].join(" ")}>{item.item}</div>
-                                                                        {isOfferOwned(item.item, inventory, undefined, resolved?.catalogId) && (
-                                                                            <span className="mt-0.5 inline-block rounded border border-[color:var(--wf-success)]/50 bg-[color:var(--wf-success-soft)] px-1 py-px text-[11px] font-semibold text-[color:var(--wf-success)]">Owned</span>
-                                                                        )}
+                                                                        <div className="mt-0.5 flex flex-wrap items-center gap-1">
+                                                                            {isOfferOwned(item.item, inventory, undefined, resolved?.catalogId) && (
+                                                                                <span className="inline-block rounded border border-[color:var(--wf-success)]/50 bg-[color:var(--wf-success-soft)] px-1 py-px text-[11px] font-semibold text-[color:var(--wf-success)]">Owned</span>
+                                                                            )}
+                                                                            {marketPrice && marketPrice.avgPrice !== null ? (
+                                                                                <a
+                                                                                    href={marketPrice.marketUrl}
+                                                                                    target="_blank"
+                                                                                    rel="noreferrer"
+                                                                                    title={formatMarketPriceTooltip(marketPrice, marketIndex?.generatedAtIso)}
+                                                                                    className="inline-flex items-center gap-0.5 rounded border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-1 py-px font-mono text-[10px] font-semibold text-[color:var(--wf-accent-text)] hover:underline"
+                                                                                >
+                                                                                    ~{formatPlatPrice(marketPrice.avgPrice)}
+                                                                                    {ppd !== null ? <span className="font-normal text-[color:var(--wf-text-muted)]">({formatPlatPrice(ppd)}/100D)</span> : null}
+                                                                                </a>
+                                                                            ) : null}
+                                                                        </div>
                                                                         <OpportunityBadges badge={opportunityIndex.byBaroItem[baroBadgeKey(item.item)]} />
                                                                     </div>
                                                                 </div>

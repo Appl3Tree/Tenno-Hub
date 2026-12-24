@@ -9,6 +9,13 @@ import type {
     SyndicateVendorEntry,
 } from "../../domain/catalog/syndicates/syndicateVendorCatalog";
 import { spendableStandingRange } from "../../domain/account/standingReconciliation";
+import {
+    computePlatPer10kStanding,
+    formatMarketPriceTooltip,
+    formatPlatPrice,
+    lookupMarketPrice,
+    useMarketPrices,
+} from "../../lib/warframeMarket";
 import { getGoalCatalogKindForCatalogId } from "../../domain/goals/catalogGoals";
 import { SY } from "../../domain/ids/syndicateIds";
 import { buildSearchDetailHash } from "../../domain/search/searchDetailHash";
@@ -477,6 +484,12 @@ function OfferingRow(props: {
     const info = props.ownershipInfo;
     const owned = info.status === "owned";
     const standingCost = countCostLineStanding(o.costs);
+    const marketIndex = useMarketPrices();
+    const marketPrice = lookupMarketPrice(marketIndex, {
+        catalogId: info.catalogId ?? o.catalogId,
+        name: o.name,
+    });
+    const platPer10kStanding = computePlatPer10kStanding(marketPrice?.avgPrice, standingCost);
     const thumb = resolveOfferingThumbProps(o, info.catalogId);
     const currentQty = info.quantity ?? 0;
     const isRankLocked =
@@ -521,6 +534,23 @@ function OfferingRow(props: {
                                 <span className="rounded-full border border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] px-2 py-0.5 text-[11px] font-semibold text-[color:var(--wf-success)]">
                                     Owned{info.quantity !== undefined && info.quantity > 0 ? ` ×${info.quantity.toLocaleString()}` : ""}
                                 </span>
+                            ) : null}
+
+                            {marketPrice && marketPrice.avgPrice !== null ? (
+                                <a
+                                    href={marketPrice.marketUrl}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    title={formatMarketPriceTooltip(marketPrice, marketIndex?.generatedAtIso)}
+                                    className="inline-flex items-center gap-1 rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-0.5 font-mono text-[11px] font-semibold text-[color:var(--wf-accent-text)] hover:underline"
+                                >
+                                    ~{formatPlatPrice(marketPrice.avgPrice)}
+                                    {platPer10kStanding !== null ? (
+                                        <span className="font-normal text-[color:var(--wf-text-muted)]">
+                                            ({formatPlatPrice(platPer10kStanding)}/10k)
+                                        </span>
+                                    ) : null}
+                                </a>
                             ) : null}
 
                             {props.isGoal ? (

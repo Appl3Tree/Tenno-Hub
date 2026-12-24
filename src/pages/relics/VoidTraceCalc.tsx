@@ -9,11 +9,20 @@ import {
     REFINEMENT_DEFINITIONS,
     calculateRelicEfficiency,
     compareDucatValue,
+    comparePlatValue,
     getVoidTraceCapacity,
     recommendRefinement,
+    resolveRelicRewardDucats,
     type RelicRarity,
+    type RelicRewardPriceLookup,
     type RefinementTier,
 } from "../../domain/logic/relicEfficiency";
+import {
+    formatMarketPriceTooltip,
+    formatPlatPrice,
+    lookupMarketPrice,
+    useMarketPrices,
+} from "../../lib/warframeMarket";
 
 const REFINEMENT_TIERS: RefinementTier[] = ["Intact", "Exceptional", "Flawless", "Radiant"];
 const RARITIES: RelicRarity[] = ["Rare", "Uncommon", "Common"];
@@ -47,6 +56,11 @@ export default function VoidTraceCalc({ selectedRelicKey, compact = false }: Voi
     const masteryRank = useTrackerStore((state) => state.state.player?.masteryRank);
     const { capacity: traceCapacity, isDefaultMr0 } = getVoidTraceCapacity(masteryRank);
     const allRelics = useMemo(() => getAllRelics(), []);
+    const marketIndex = useMarketPrices();
+    const rewardLookup = useMemo<RelicRewardPriceLookup>(
+        () => (reward) => lookupMarketPrice(marketIndex, { catalogId: reward.catalogId, name: reward.itemName }),
+        [marketIndex],
+    );
     const selectedRelic = useMemo(
         () => (selectedRelicId ? allRelics.find((relic) => relic.key === selectedRelicId) ?? null : null),
         [allRelics, selectedRelicId],
@@ -77,12 +91,7 @@ export default function VoidTraceCalc({ selectedRelicKey, compact = false }: Voi
         : null;
     const ducatValue = useMemo(() => {
         if (selectedRelic) {
-            return compareDucatValue(
-                selectedRelic.rewards.map((reward) => ({
-                    rarity: reward.rarity as RelicRarity,
-                    itemName: reward.itemName,
-                })),
-            );
+            return compareDucatValue(selectedRelic.rewards, rewardLookup);
         }
         return compareDucatValue([
             { rarity: "Common", itemName: "Common slot" },
@@ -92,7 +101,11 @@ export default function VoidTraceCalc({ selectedRelicKey, compact = false }: Voi
             { rarity: "Uncommon", itemName: "Uncommon slot" },
             { rarity: "Rare", itemName: "Rare slot" },
         ]);
-    }, [selectedRelic]);
+    }, [rewardLookup, selectedRelic]);
+    const platValue = useMemo(() => {
+        if (!selectedRelic || !marketIndex) return null;
+        return comparePlatValue(selectedRelic.rewards, rewardLookup);
+    }, [marketIndex, rewardLookup, selectedRelic]);
 
     return (
         <div className={compact ? "space-y-3" : "grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-2"}>
@@ -180,7 +193,7 @@ export default function VoidTraceCalc({ selectedRelicKey, compact = false }: Voi
 
             <WorkspacePanel className={compact ? "p-3" : "p-4"}>
                 <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                    <label htmlFor={ducatRelicSelectId} className={compact ? "text-sm font-semibold text-[color:var(--wf-text-strong)]" : "text-lg font-semibold text-[color:var(--wf-text-strong)]"}>Best Ducat Value</label>
+                    <label htmlFor={ducatRelicSelectId} className={compact ? "text-sm font-semibold text-[color:var(--wf-text-strong)]" : "text-lg font-semibold text-[color:var(--wf-text-strong)]"}>Relic Value (Ducats &amp; Plat)</label>
                     <div className="flex max-w-full items-center gap-2">
                         <CatalogThumb
                             catalogId={selectedRelicCatalogId}
@@ -199,12 +212,36 @@ export default function VoidTraceCalc({ selectedRelicKey, compact = false }: Voi
                         </select>
                     </div>
                 </div>
-                <p className={compact ? "mb-3 text-xs text-[color:var(--wf-text-muted)]" : "mb-3 text-sm text-[color:var(--wf-text-muted)]"}>{selectedRelic ? `Expected Ducat returns and ${target} drop chances for ${selectedRelic.displayName}.` : "Expected Ducat returns for the synthetic six-slot fallback."}</p>
-                <div className="grid grid-cols-2 gap-2"><div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3"><div className="text-[11px] text-[color:var(--wf-text-muted)]">Intact</div><div className="mt-1 font-mono text-lg tabular-nums text-[color:var(--wf-text-strong)]">{ducatValue.intact.toFixed(1)}</div></div><div className="rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] p-3"><div className="text-[11px] text-[color:var(--wf-accent-text)]">Radiant</div><div className="mt-1 font-mono text-lg tabular-nums text-[color:var(--wf-text-strong)]">{ducatValue.radiant.toFixed(1)}</div></div></div>
+                <p className={compact ? "mb-3 text-xs text-[color:var(--wf-text-muted)]" : "mb-3 text-sm text-[color:var(--wf-text-muted)]"}>{selectedRelic ? `Expected Ducat & Platinum returns and ${target} drop chances for ${selectedRelic.displayName}.` : "Expected Ducat returns for the synthetic six-slot fallback."}</p>
+                <div className="grid grid-cols-2 gap-2">
+                    <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] p-3">
+                        <div className="text-[11px] text-[color:var(--wf-text-muted)]">Intact</div>
+                        <div className="mt-1 flex items-baseline gap-2 font-mono tabular-nums">
+                            <span className="text-lg font-semibold text-[color:var(--wf-accent-gold)]">{ducatValue.intact.toFixed(1)}D</span>
+                            {platValue ? (
+                                <span className="text-sm font-semibold text-[color:var(--wf-accent-text)]">~{formatPlatPrice(platValue.intact)}</span>
+                            ) : null}
+                        </div>
+                    </div>
+                    <div className="rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] p-3">
+                        <div className="text-[11px] text-[color:var(--wf-accent-text)]">Radiant</div>
+                        <div className="mt-1 flex items-baseline gap-2 font-mono tabular-nums">
+                            <span className="text-lg font-semibold text-[color:var(--wf-accent-gold)]">{ducatValue.radiant.toFixed(1)}D</span>
+                            {platValue ? (
+                                <span className="text-sm font-semibold text-[color:var(--wf-accent-text)]">~{formatPlatPrice(platValue.radiant)}</span>
+                            ) : null}
+                        </div>
+                    </div>
+                </div>
                 {selectedRelic ? (
                     <div className="mt-3 space-y-1">
                         {selectedRelic.rewards.map((r, index) => {
                             const rate = targetLevel.rates[r.rarity as RelicRarity] * 100;
+                            const isForma = /forma\s+blueprint/i.test(r.itemName);
+                            const ducats = isForma ? 0 : resolveRelicRewardDucats(r, rewardLookup);
+                            const price = !isForma && marketIndex
+                                ? lookupMarketPrice(marketIndex, { catalogId: r.catalogId, name: r.itemName })
+                                : null;
                             return (
                                 <div
                                     key={`${r.itemName}-${index}`}
@@ -214,8 +251,22 @@ export default function VoidTraceCalc({ selectedRelicKey, compact = false }: Voi
                                         <CatalogThumb catalogId={r.catalogId} name={r.itemName} batchCount={r.quantity} size="xs" />
                                         <span className="min-w-0 truncate font-medium text-[color:var(--wf-text)]">{r.itemName}</span>
                                     </span>
-                                    <span className="shrink-0 font-mono text-[11px] tabular-nums text-[color:var(--wf-text-muted)]">
-                                        {r.rarity} · {rate.toFixed(2)}%
+                                    <span className="flex shrink-0 items-center gap-1.5 font-mono text-[11px] tabular-nums">
+                                        {ducats > 0 ? <span className="text-[color:var(--wf-accent-gold)]">{ducats}D</span> : null}
+                                        {price && price.avgPrice !== null ? (
+                                            <a
+                                                href={price.marketUrl}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                                title={formatMarketPriceTooltip(price, marketIndex?.generatedAtIso)}
+                                                className="rounded border border-[color:var(--wf-accent-border)]/60 bg-[color:var(--wf-accent-soft)] px-1 py-px text-[10px] font-semibold text-[color:var(--wf-accent-text)] hover:underline"
+                                            >
+                                                ~{formatPlatPrice(price.avgPrice)}
+                                            </a>
+                                        ) : null}
+                                        <span className="text-[color:var(--wf-text-muted)]">
+                                            {r.rarity} · {rate.toFixed(2)}%
+                                        </span>
                                     </span>
                                 </div>
                             );

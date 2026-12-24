@@ -56,6 +56,8 @@
     "refresh:official": "tsx scripts/refreshOfficialDropTables.ts",
     "refresh:wiki-circuit": "tsx scripts/refreshWikiCircuitRewards.ts",
     "refresh:invasion-prices": "tsx scripts/refreshInvasionMarketPrices.ts",
+    "refresh:market-prices": "tsx scripts/refreshMarketPrices.ts",
+    "refresh:market-prices:priority": "tsx scripts/refreshMarketPrices.ts --priority",
     "refresh:alecaframe": "tsx scripts/refreshAlecaFrameData.ts",
     "test": "vitest run --tags-filter=\"!exhaustive\"",
     "test:optimizer-exhaustive": "vitest run --tags-filter=\"exhaustive\" --reporter=verbose",

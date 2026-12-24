@@ -1,5 +1,11 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { useIsMobileViewport } from "../../lib/useIsMobileViewport";
+import {
+  formatMarketPriceTooltip,
+  formatPlatPrice,
+  lookupMarketPrice,
+  useMarketPrices,
+} from "../../lib/warframeMarket";
 import { type CatalogId } from "../../domain/catalog/loadFullCatalog";
 import type { getPrimeAvailabilityStatus as GetPrimeAvailabilityStatusFn } from "../../domain/catalog/vaultedItems";
 import { SAFE_TO_SELL_PROTECTION_META, type SafeToSellProtectionKey } from "../../domain/logic/safeToSell";
@@ -362,6 +368,7 @@ export function InventoryTableSection({
   }, [allRows, mobileLimit]);
 
   const isMobileViewport = useIsMobileViewport();
+  const marketIndex = useMarketPrices();
   const mobileRows = isMobileViewport ? allRows.slice(0, mobileLimit) : [];
 
   return (
@@ -443,6 +450,13 @@ export function InventoryTableSection({
                   : availabilityMeta.label;
               const primeAvailability = getPrimeAvailabilityStatus(String(r.id), worldState);
               const isVaulted = primeAvailability === "vaulted";
+              const rowMarketPrice = lookupMarketPrice(marketIndex, {
+                catalogId: String(r.id),
+                uniqueName: r.path,
+                name: r.label,
+                allowPrimeSetFallback: r.isPrime && !/blueprint/i.test(r.label),
+              });
+              const rowDucats = typeof rowMarketPrice?.ducats === "number" && rowMarketPrice.ducats > 0 ? rowMarketPrice.ducats : null;
               const isPrimeResurgence = primeAvailability === "prime_resurgence";
               const hasVaultedParts =
                 !isVaulted &&
@@ -486,6 +500,22 @@ export function InventoryTableSection({
                         {r.itemType ? <span>{r.itemType}</span> : null}
                         {r.masteryReq > 0 ? <span>· MR {r.masteryReq}</span> : null}
                         {goal ? <span className="rounded border border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] px-1.5 py-0.5 text-[10px] font-semibold text-[color:var(--wf-success)]">GOAL ×{safeInt(goal.qty ?? 1, 1)}</span> : null}
+                        {rowMarketPrice && rowMarketPrice.avgPrice !== null ? (
+                          <span
+                            title={formatMarketPriceTooltip(rowMarketPrice, marketIndex?.generatedAtIso)}
+                            className="rounded border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[color:var(--wf-accent-text)]"
+                          >
+                            ~{formatPlatPrice(rowMarketPrice.avgPrice)}
+                          </span>
+                        ) : null}
+                        {rowDucats ? (
+                          <span
+                            title={`${rowDucats} Ducats`}
+                            className="rounded border border-[color:var(--wf-warning)]/40 bg-[color:var(--wf-warning-soft)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[color:var(--wf-warning)]"
+                          >
+                            {rowDucats}D
+                          </span>
+                        ) : null}
                         {r.isOverLevel && (
                           <span className="rounded border border-violet-700/50 bg-violet-950/30 px-1.5 py-0.5 text-[10px] font-semibold text-violet-300">R40</span>
                         )}
@@ -952,6 +982,35 @@ export function InventoryTableSection({
                                   >
                                     {r.label}
                                   </button>
+                                  {(() => {
+                                    const desktopMarket = lookupMarketPrice(marketIndex, {
+                                      catalogId: String(r.id),
+                                      uniqueName: r.path,
+                                      name: r.label,
+                                      allowPrimeSetFallback: r.isPrime && !/blueprint/i.test(r.label),
+                                    });
+                                    const desktopDucats = typeof desktopMarket?.ducats === "number" && desktopMarket.ducats > 0 ? desktopMarket.ducats : null;
+                                    return (
+                                      <>
+                                        {desktopMarket && desktopMarket.avgPrice !== null ? (
+                                          <span
+                                            title={formatMarketPriceTooltip(desktopMarket, marketIndex?.generatedAtIso)}
+                                            className="shrink-0 rounded border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[color:var(--wf-accent-text)]"
+                                          >
+                                            ~{formatPlatPrice(desktopMarket.avgPrice)}
+                                          </span>
+                                        ) : null}
+                                        {desktopDucats ? (
+                                          <span
+                                            title={`${desktopDucats} Ducats`}
+                                            className="shrink-0 rounded border border-[color:var(--wf-warning)]/40 bg-[color:var(--wf-warning-soft)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[color:var(--wf-warning)]"
+                                          >
+                                            {desktopDucats}D
+                                          </span>
+                                        ) : null}
+                                      </>
+                                    );
+                                  })()}
                                   {r.isOverLevel && (
                                     <span
                                       className="shrink-0 rounded border border-violet-700/50 bg-violet-950/30 px-1.5 py-0.5 text-[10px] font-semibold text-violet-300"

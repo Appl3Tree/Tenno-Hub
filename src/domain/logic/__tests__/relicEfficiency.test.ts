@@ -3,10 +3,14 @@ import { getAllRelics } from "../../catalog/relicCatalog";
 import {
     calculateRelicEfficiency,
     compareDucatValue,
+    comparePlatValue,
     expectedDucatsPerRelic,
+    expectedPlatPerRelic,
     getVoidTraceCapacity,
     recommendRefinement,
+    resolveRelicRewardDucats,
     squadHitProbability,
+    type RelicRewardPriceLookup,
 } from "../relicEfficiency";
 
 describe("relic efficiency", () => {
@@ -64,5 +68,47 @@ describe("relic efficiency", () => {
         const comparison = compareDucatValue(rewards);
         expect(comparison.intact).toBeGreaterThan(0);
         expect(comparison.radiant).toBeGreaterThan(comparison.intact);
+    });
+
+    it("resolves exact per-part Ducats (including 25D/65D) via lookup and computes Intact vs Radiant expected Platinum", () => {
+        const rewards = [
+            { rarity: "Common" as const, itemName: "Forma Blueprint" },
+            { rarity: "Common" as const, itemName: "Frost Prime Chassis Blueprint" },
+            { rarity: "Common" as const, itemName: "Braton Prime Stock" },
+            { rarity: "Uncommon" as const, itemName: "Loki Prime Chassis Blueprint" },
+            { rarity: "Uncommon" as const, itemName: "Glaive Prime Disc" },
+            { rarity: "Rare" as const, itemName: "Glaive Prime Blueprint" },
+        ];
+        const priceTable: Record<string, { avgPrice: number; ducats: number }> = {
+            "Frost Prime Chassis Blueprint": { avgPrice: 5, ducats: 25 },
+            "Braton Prime Stock": { avgPrice: 2, ducats: 15 },
+            "Loki Prime Chassis Blueprint": { avgPrice: 12, ducats: 45 },
+            "Glaive Prime Disc": { avgPrice: 20, ducats: 65 },
+            "Glaive Prime Blueprint": { avgPrice: 140, ducats: 100 },
+        };
+        const lookup: RelicRewardPriceLookup = (reward) => (reward.itemName ? priceTable[reward.itemName] : null);
+
+        expect(resolveRelicRewardDucats(rewards[0], lookup)).toBe(0);
+        expect(resolveRelicRewardDucats(rewards[1], lookup)).toBe(25);
+        expect(resolveRelicRewardDucats(rewards[4], lookup)).toBe(65);
+
+        const expectedIntactDucats = 0.2533 * 25 + 0.2533 * 15 + 0.11 * 45 + 0.11 * 65 + 0.02 * 100;
+        expect(expectedDucatsPerRelic(rewards, "Intact", lookup)).toBeCloseTo(expectedIntactDucats, 10);
+
+        const intactPlat = expectedPlatPerRelic(rewards, "Intact", lookup);
+        const radiantPlat = expectedPlatPerRelic(rewards, "Radiant", lookup);
+        expect(intactPlat).not.toBeNull();
+        expect(radiantPlat).not.toBeNull();
+        expect(intactPlat!.pricedSlots).toBe(5);
+        expect(intactPlat!.tradableSlots).toBe(5);
+        expect(intactPlat!.expectedPlat).toBeCloseTo(
+            Math.round((0.2533 * 5 + 0.2533 * 2 + 0.11 * 12 + 0.11 * 20 + 0.02 * 140) * 10) / 10,
+            10,
+        );
+        expect(radiantPlat!.expectedPlat).toBeGreaterThan(intactPlat!.expectedPlat);
+
+        const cmp = comparePlatValue(rewards, lookup);
+        expect(cmp?.best).toBe("Radiant");
+        expect(comparePlatValue(rewards, () => null)).toBeNull();
     });
 });
