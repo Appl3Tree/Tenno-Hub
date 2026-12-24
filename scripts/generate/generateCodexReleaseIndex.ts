@@ -16,6 +16,7 @@ import { getEquipmentMasteryScale } from "../../src/domain/catalog/masteryEquipm
 import { getPrimeAvailabilityStatus, isItemPrime } from "../../src/domain/catalog/primeAvailability";
 import { getResourceRewardInventoryId } from "../../src/domain/catalog/resourceRewardRecords";
 import { PRIME_INHERITED_PARENT_PATH_BY_CHILD_PATH } from "../../src/domain/catalog/primeInheritedParents";
+import { getNonPlayableRecordInfo, isNonPlayableCatalogRecord } from "../../src/domain/catalog/unreleasedCatalogRecords";
 import type {
     CodexCategoryKey,
     CodexIndexEntry,
@@ -258,6 +259,27 @@ function isHistoricalOrokinVoidKey(pathStr: string): boolean {
     return /^\/Lotus\/Types\/Keys\/(?:Orokin(?:Capture|Defense|MobileDefense|TowerSurvival)?Key[A-E]|OrokinTowerKeys\/OrokinTower[A-Za-z]+Tier[1-4]Key|OrokinTowerSurvivalT3Key)$/.test(pathStr);
 }
 
+let cachedStandardModNamesLower: Set<string> | null = null;
+
+function getStandardNonExpertModNamesLower(): ReadonlySet<string> {
+    if (cachedStandardModNamesLower) return cachedStandardModNamesLower;
+    const names = new Set<string>();
+    for (const rec of Object.values(FULL_CATALOG.recordsById)) {
+        if (rec.source !== "mods" || !rec.isDisplayable) continue;
+        const p = rec.path;
+        if (
+            /\/(?:beginner|intermediate|expert)\//i.test(p)
+            || /(?:Beginner|Intermediate|Expert)$/i.test(p)
+        ) {
+            continue;
+        }
+        const trimmed = rec.displayName?.trim().toLowerCase();
+        if (trimmed) names.add(trimmed);
+    }
+    cachedStandardModNamesLower = names;
+    return names;
+}
+
 export function classifyExclusionReason(
     cid: string,
     pathStr: string,
@@ -267,6 +289,14 @@ export function classifyExclusionReason(
 ): string | null {
     const rec = FULL_CATALOG.recordsById[cid as CatalogId];
     if (rec?.displayAliasOf) return "display_alias_duplicate";
+    const nonPlayable = getNonPlayableRecordInfo(pathStr);
+    if (nonPlayable) {
+        return nonPlayable.status === "retrieved_unobtainable"
+            ? "retrieved_unobtainable"
+            : nonPlayable.status === "internal_engine_record"
+                ? "internal_engine_record"
+                : "unreleased_non_playable";
+    }
     if (!name || name === "[" || name === "????" || /^Untranslated/i.test(name)) return "internal_untranslated";
     if (pathStr.startsWith("/Lotus/Types/Recipes/AbilityOverrides/")) return "helminth_ability_override_script";
     if (ALLOWED_COLLECTIBLE_KEY_AND_EXALTED_PATHS.has(pathStr) || isHistoricalOrokinVoidKey(pathStr)) return null;
@@ -294,12 +324,19 @@ export function classifyExclusionReason(
     ) {
         return "internal_focus_or_set_header";
     }
-    // Exclude non-Primed internal Intermediate/Expert training mod duplicate paths (keep Beginner Flawed mods and real Primed/TBA mods)
-    if (
-        (cid.startsWith("mods:") || rawCategory === "Mods") &&
-        (/\/intermediate\//i.test(pathStr) || /Intermediate$/i.test(pathStr) || ((/\/expert\//i.test(pathStr) || /Expert$/i.test(pathStr)) && !/^Primed\b/i.test(name)))
-    ) {
-        return "internal_training_mod_duplicate";
+    // Exclude internal Intermediate training mods and unused /Expert/ duplicates that share the exact display name
+    // of a standard non-expert mod (e.g. Sundering Strike Expert vs Sundering Strike), while preserving released
+    // Primed mods and Update 37 Melee Galvanized mods (Galvanized Steel, Galvanized Reflex, Galvanized Elementalist).
+    if (cid.startsWith("mods:") || rawCategory === "Mods") {
+        if (/\/intermediate\//i.test(pathStr) || /Intermediate$/i.test(pathStr)) {
+            return "internal_training_mod_duplicate";
+        }
+        if (/\/expert\//i.test(pathStr) || /Expert$/i.test(pathStr)) {
+            const normName = name.trim().toLowerCase();
+            if (normName && getStandardNonExpertModNamesLower().has(normName)) {
+                return "internal_training_mod_duplicate";
+            }
+        }
     }
     if (/PvPVariantTip/i.test(pathStr) || /LotusGild.*Blueprint$/i.test(pathStr)) return "internal_gild_or_pvp_wrapper";
     if (
@@ -320,7 +357,7 @@ export function classifyExclusionReason(
     // Internal DE inheritance base classes, China-build exclusives, and quest/breeding script wrappers
     if (
         /(?:BaseSuit|BasePowerSuit|BaseInfestedCatbrowPetPowerSuit|BasePredatorKubrowPetPowerSuit|BaseCatbrowPetPowerSuit|BaseClaws|PistolsBase|SniperBase|BookBase|BowBase|GuitarBase|DaggerBase|ShotgunBase|WeaponBase|BaseStaff|BaseTennoSniperRifle|CardBase|BaseMod|BaseDamageBias(?:Melee|Pistol|Rifle|Shotgun)Mod|LotusSpeargunRifle|DefaultUpgrade|InnateUpdate)$/i.test(pathStr) ||
-        /\/(?:DarkExcalibur|DoomSwordCYUmbra|VorBoltRemoverFakeItem|LotusMeleeWeapon|LotusWeapon|PetPowerSuit|RoboticPetPowerSuit|CatbrowPetPowerSuit|StandardCatbrowPetPowerSuit|VariantCatbrowPetPowerSuit|MoaPetPowerSuit|ZanukaPetPowerSuit|BeastPetMeleeWeaponBase|CatbrowPetMeleeWeapon|KubrowPetMeleeWeapon|ZanukaPetMeleeWeapon|LotusArtifactUpgrade|RawRandomizedArtifactUpgrade|AvatarAbilityEfficiencyModExpert|KubrowPoisonMod)$/i.test(pathStr) ||
+        /\/(?:DarkExcalibur|DoomSwordCYUmbra|VorBoltRemoverFakeItem|LotusMeleeWeapon|LotusWeapon|PetPowerSuit|RoboticPetPowerSuit|CatbrowPetPowerSuit|StandardCatbrowPetPowerSuit|VariantCatbrowPetPowerSuit|MoaPetPowerSuit|ZanukaPetPowerSuit|BeastPetMeleeWeaponBase|CatbrowPetMeleeWeapon|KubrowPetMeleeWeapon|ZanukaPetMeleeWeapon|LotusArtifactUpgrade|RawRandomizedArtifactUpgrade|KubrowPoisonMod)$/i.test(pathStr) ||
         /^\/Lotus\/Weapons\/(?:Tenno|ClanTech|Ostron|Sentients)\/(?:Melee|Bows|Rifle|Pistol|Archwing\/Melee|OperatorAmplifiers)\/(?:Lotus[A-Z][A-Za-z]+|HeavyScytheWeapon|PlayerMeleeWeapon|OperatorAmpWeapon|ArchMeleeWeapon)$/.test(pathStr) ||
         /^\/Lotus\/Types\/Game\/(?:CatbrowPet|KubrowPet)\/(?:Catbrow|Kubrow)(?:Pet|QuestPet)?(?:Upgraded)?Recipe$/.test(pathStr) ||
         /^\/Lotus\/Types\/Recipes\/AbilityOverrides\/Helminth.*Blueprint$/i.test(pathStr) ||
@@ -1706,8 +1743,8 @@ export async function generateCodexReleaseArtifacts(options?: {
             }
         }
 
-        // Priority 7: manualReleaseDates fallback mapped to exact release
-        if (!hasExplicitOverride && precision === "unverified") {
+        // Priority 7: manualReleaseDates fallback mapped to exact release (NEVER verify non-playable/unreleased records!)
+        if (!hasExplicitOverride && precision === "unverified" && !isNonPlayableCatalogRecord(pathStr)) {
             const manualDate = MANUAL_RELEASE_DATES_BY_UNIQUE_NAME[pathStr]
                 ?? (typeof rawRow?.releaseDate === "string" && rawRow.releaseDate !== "0000-00-00" ? rawRow.releaseDate : undefined);
             if (manualDate) {
@@ -1741,7 +1778,7 @@ export async function generateCodexReleaseArtifacts(options?: {
         }
 
         // Priority 8: DE Official Patchlog Additions Match (strictly <= 35.0.7, word-boundary guarded)
-        if (!hasExplicitOverride && !isPreloadedFutureItem && precision === "unverified" && name.length >= 6) {
+        if (!hasExplicitOverride && !isPreloadedFutureItem && !isNonPlayableCatalogRecord(pathStr) && precision === "unverified" && name.length >= 6) {
             const nameLower = name.toLowerCase();
             const wordRe = new RegExp(`(?<![a-z0-9])${escapeRegExp(nameLower)}(?![a-z0-9])`);
             const plHit = additionPatchlogs.find((pl) => pl.textLower.includes(nameLower) && wordRe.test(pl.textLower));

@@ -17,8 +17,8 @@ describe("Solstice cosmetics", () => {
         expect(routes.filter(r => classifyRouteAvailability(r) === "retired")).toHaveLength(5);
         const ticker = routes.find(r => r.sourceId === "data:vendor/fortuna/ticker");
         expect(ticker && classifyRouteAvailability(ticker)).toBe("event-limited");
-        expect(ticker?.costs[0]?.amount).toBe(4);
-        expect(ticker?.evidence.some(e => e.field?.includes("earlier dates list 5"))).toBe(true);
+        expect(ticker?.costs[0]?.amount).toBe(5);
+        expect(ticker?.evidence.some(e => e.field?.includes("5 Medical Debt-Bonds"))).toBe(true);
         expect(buildSolsticeRewardReviews(routes)).toHaveLength(6);
     });
     it("keeps Tennobaum purchases and bundles conditional", () => {

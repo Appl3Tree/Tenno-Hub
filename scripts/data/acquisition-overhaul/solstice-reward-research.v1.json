@@ -4,8 +4,8 @@
   "starDaysRevision": 2827181,
   "officialBroca": "https://www.warframe.com/en/news/tennobaum-2025-ozeti",
   "medicalDebtBond": "items:/Lotus/Types/Items/Solaris/DebtTokenC",
-  "currentBondCost": 4,
-  "conflict": "The item page and previous Star Days dates list 5 bonds; the current Star Days Affections table lists 4.",
+  "currentBondCost": 5,
+  "conflict": "Module:Vendors/data[Star Days], Kuva Solstice Cloak, and Star Days previous dates all list 5 Medical Debt-Bonds.",
   "entries": [
     {
       "itemId": "items:/Lotus/Upgrades/Skins/Scarves/TnLargeCapeWSolstice",

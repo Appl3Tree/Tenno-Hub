@@ -452,10 +452,36 @@ export function reconcileWave3And4Obtainability(
         ["items:/Lotus/Types/Recipes/ZanukaPet/ZanukaPetCompleteHeadBBlueprint", "Hound Blueprint"],
         ["items:/Lotus/Types/Recipes/ZanukaPet/ZanukaPetCompleteHeadCBlueprint", "Hound Blueprint"],
     ] as const) addWikiActivity(id, "data:lich/tenet", "other", alias, ["Hound_(Companion)", "Sister_of_Parvos"], [{ kind: "other", id: "activity_sister_of_parvos" }]);
-    for (const [id, alias] of [
-        ["items:/Lotus/Types/Items/FusionTreasures/OroFusexH", "Ayatan Zambuka Sculpture"],
-        ["items:/Lotus/Types/Items/FusionTreasures/OroFusexJ", "Ayatan Hemakara Sculpture"],
-    ] as const) addWikiActivity(id, "data:transient/arbitrations", "mission", alias, ["Ayatan_Treasures", "Arbitrations"]);
+    add(
+        "items:/Lotus/Types/Items/FusionTreasures/OroFusexH",
+        "data:vendor/arbitrations/galatea",
+        "vendor",
+        "Ayatan Zambuka Sculpture",
+        [wiki("Ayatan_Treasures", "Sold exclusively by Arbitration Honors for 50 Vitus Essence")],
+        {
+            context: { vendorId: "data:vendor/arbitrations/galatea", locationLabel: "Arbitration Honors, Relay" },
+            quantityMin: 1,
+            quantityMax: 1,
+            chance: { kind: "known", value: 1, semantics: "guaranteed" },
+            costsDisposition: "known",
+            costs: [{ currencyId: "items:/Lotus/Types/Items/MiscItems/Elitium", amount: 50 }],
+            prerequisitesDisposition: "known",
+            prerequisites: [{ kind: "other", id: "activity_arbitrations" }],
+        },
+    );
+    add(
+        "items:/Lotus/Types/Items/FusionTreasures/OroFusexJ",
+        "data:nightwave/rank-reward",
+        "nightwave",
+        "Ayatan Hemakara Sculpture",
+        [wiki("Ayatan_Treasures", "Operation: Orphix Venom (1,000 points) and Nightwave Intermission III Rank 22 reward")],
+        {
+            context: { locationLabel: "Nightwave", availabilityWindow: "Operation: Orphix Venom / Nightwave Intermission III Rank 22" },
+            costsDisposition: "none",
+            costs: [],
+            availability: "temporarily-unavailable",
+        },
+    );
     for (const [id, alias] of Object.entries(catalog)) {
         if (id.startsWith("items:/Lotus/Types/Gameplay/1999Wf/Gifts/")) addWikiActivity(id, "data:1999/resources", "other", displayName(catalog[id], alias), ["Kinemantik_Instant_Messenger"]);
         else if (id.startsWith("items:/Lotus/Types/Items/SongItems/")) addWikiActivity(id, "data:system/daily-tribute", "other", displayName(catalog[id], alias), ["Somachord", "Daily_Tribute"]);

@@ -3287,16 +3287,8 @@
       ],
       "excludedRoutes": [
         {
-          "routeId": "conclave-resource:43e85815908e74ec75e162c1",
-          "disposition": "Route fields are incomplete or source-specific facts remain unresolved."
-        },
-        {
-          "routeId": "local-route:009d1852c9340ee789a25c84",
-          "disposition": "Route fields are incomplete or source-specific facts remain unresolved."
-        },
-        {
           "routeId": "local-route:33c3bc5b19edb8e6799f3617",
-          "disposition": "Route fields are incomplete or source-specific facts remain unresolved."
+          "disposition": "regional-pickup-unpublished-rate"
         },
         {
           "routeId": "local-route:34ed1a84fb26bce0db1168c2",
@@ -3519,10 +3511,6 @@
       ],
       "excludedRoutes": [
         {
-          "routeId": "conclave-match:3d7501411c333bec5376af5d",
-          "disposition": "Route fields are incomplete or source-specific facts remain unresolved."
-        },
-        {
           "routeId": "local-route:78e83e4eb9523a2dad0f5f20",
           "disposition": "Current availability is event-limited, rotational, retired, or unresolved."
         },
@@ -3666,10 +3654,6 @@
       ],
       "excludedRoutes": [
         {
-          "routeId": "conclave-resource:dc6e4a4e372801f8e2af308d",
-          "disposition": "Route fields are incomplete or source-specific facts remain unresolved."
-        },
-        {
           "routeId": "local-route:23bc545acf134c2824da2abe",
           "disposition": "Current availability is event-limited, rotational, retired, or unresolved."
         },
@@ -3688,14 +3672,6 @@
         {
           "routeId": "local-route:8bc2f6b6896896bd1a10db97",
           "disposition": "Current availability is event-limited, rotational, retired, or unresolved."
-        },
-        {
-          "routeId": "local-route:bb6060828be4a534020a347b",
-          "disposition": "Route fields are incomplete or source-specific facts remain unresolved."
-        },
-        {
-          "routeId": "local-route:bc3e3b493a6e273526868100",
-          "disposition": "Route fields are incomplete or source-specific facts remain unresolved."
         },
         {
           "routeId": "local-route:e45a706eb6843f698759a36d",
@@ -4060,10 +4036,6 @@
       ],
       "excludedRoutes": [
         {
-          "routeId": "conclave-match:f669a91938b4c10e3e6d4c0c",
-          "disposition": "Route fields are incomplete or source-specific facts remain unresolved."
-        },
-        {
           "routeId": "route:012d8620ae33356a358e8928",
           "disposition": "Current availability is event-limited, rotational, retired, or unresolved."
         },
@@ -4134,9 +4106,7 @@
       ],
       "fingerprint": "6fd2217fb50dbd386addba8795b7982c6818306ad9f649bcc5100c7493b21709",
       "routeIds": [
-        "conclave-resource:63a3f8fda36fa8412fd81ae7",
-        "local-route:3238ccec7a50c7957f3e90a9",
-        "local-route:ca1a412b1f7055c069a19b7b"
+        "local-route:3238ccec7a50c7957f3e90a9"
       ],
       "excludedRoutes": [
         {
@@ -4365,10 +4335,6 @@
       ],
       "excludedRoutes": [
         {
-          "routeId": "conclave-resource:56e672d621414bb9ee384a8b",
-          "disposition": "Route fields are incomplete or source-specific facts remain unresolved."
-        },
-        {
           "routeId": "route:08df2a0b8baddd19e85851fd",
           "disposition": "Chance or yield unpublished; retained outside permanent complete scope."
         },
@@ -4538,10 +4504,6 @@
         "route:regional-enemy-resource/f5a602850d00475c52983f3d"
       ],
       "excludedRoutes": [
-        {
-          "routeId": "conclave-match:2aae01f8884011e43351ed75",
-          "disposition": "Route fields are incomplete or source-specific facts remain unresolved."
-        },
         {
           "routeId": "official-route:01a60907928362d67b76fda8",
           "disposition": "Current availability is event-limited, rotational, retired, or unresolved."
@@ -5217,10 +5179,6 @@
       ],
       "excludedRoutes": [
         {
-          "routeId": "conclave-match:57cffaf4ad4d652f92cbab1f",
-          "disposition": "Route fields are incomplete or source-specific facts remain unresolved."
-        },
-        {
           "routeId": "official-route:cec5a13da7d24881d36cdce1",
           "disposition": "Current availability is event-limited, rotational, retired, or unresolved."
         },
@@ -5419,10 +5377,6 @@
       ],
       "excludedRoutes": [
         {
-          "routeId": "conclave-resource:a77288b71539e261b2a16ec9",
-          "disposition": "Route fields are incomplete or source-specific facts remain unresolved."
-        },
-        {
           "routeId": "local-route:24bc09d59624681b39aa582a",
           "disposition": "Current availability is event-limited, rotational, retired, or unresolved."
         },
@@ -5610,10 +5564,6 @@
       ],
       "excludedRoutes": [
         {
-          "routeId": "conclave-match:e3b25d672748caa3874c5596",
-          "disposition": "Route fields are incomplete or source-specific facts remain unresolved."
-        },
-        {
           "routeId": "official-route:103f6219189f16c87b8d9bdb",
           "disposition": "Current availability is event-limited, rotational, retired, or unresolved."
         },
@@ -5800,10 +5750,6 @@
         "route:regional-enemy-resource/ed9a62dafb817fecd7b1412d"
       ],
       "excludedRoutes": [
-        {
-          "routeId": "conclave-match:d252e8d2fc7ad0cbfe80f66e",
-          "disposition": "Route fields are incomplete or source-specific facts remain unresolved."
-        },
         {
           "routeId": "official-route:0d0850ffa5ee40388d9b846b",
           "disposition": "Current availability is event-limited, rotational, retired, or unresolved."
@@ -6204,10 +6150,6 @@
         "route:regional-enemy-resource/f5aa5ace53d66d89832a2be9"
       ],
       "excludedRoutes": [
-        {
-          "routeId": "conclave-match:03e3f5dd8e2ca922a342684e",
-          "disposition": "Route fields are incomplete or source-specific facts remain unresolved."
-        },
         {
           "routeId": "local-route:6afae3a4e65d919c65a59dde",
           "disposition": "Current availability is event-limited, rotational, retired, or unresolved."
@@ -7934,20 +7876,8 @@
       ],
       "excludedRoutes": [
         {
-          "routeId": "conclave-resource:76fe2bfb06aa004157cd10f0",
-          "disposition": "Route fields are incomplete or source-specific facts remain unresolved."
-        },
-        {
           "routeId": "local-route:0cbbe13bcd00b85637728f25",
           "disposition": "Current availability is event-limited, rotational, retired, or unresolved."
-        },
-        {
-          "routeId": "local-route:27ff3f9ea321962a39cbe8de",
-          "disposition": "Route fields are incomplete or source-specific facts remain unresolved."
-        },
-        {
-          "routeId": "local-route:3183f312ce80f4f3cbb16633",
-          "disposition": "Route fields are incomplete or source-specific facts remain unresolved."
         },
         {
           "routeId": "local-route:5c0128a4f184ad5bd256c4a3",
@@ -8191,10 +8121,6 @@
         "route:regional-enemy-resource/fb5da4c45ac3a1d88949b413"
       ],
       "excludedRoutes": [
-        {
-          "routeId": "conclave-resource:c193c5c7582c068d76473687",
-          "disposition": "regional-pickup-unpublished-rate"
-        },
         {
           "routeId": "route:0a030a43ae9f725725540a68",
           "disposition": "Chance or yield unpublished; retained outside permanent complete scope."
@@ -8506,12 +8432,8 @@
       ],
       "excludedRoutes": [
         {
-          "routeId": "conclave-resource:b5d6fdf25cc3c62e728a65ef",
-          "disposition": "Route fields are incomplete or source-specific facts remain unresolved."
-        },
-        {
           "routeId": "local-route:07db563bb97de70014ac97b9",
-          "disposition": "Route fields are incomplete or source-specific facts remain unresolved."
+          "disposition": "regional-pickup-unpublished-rate"
         },
         {
           "routeId": "local-route:0e381a05a660701b00a0df20",
@@ -8528,10 +8450,6 @@
         {
           "routeId": "local-route:8a30602fbaf4d26c3a0c448c",
           "disposition": "Current availability is event-limited, rotational, retired, or unresolved."
-        },
-        {
-          "routeId": "local-route:a852292f394ddeb0de5a097d",
-          "disposition": "Route fields are incomplete or source-specific facts remain unresolved."
         },
         {
           "routeId": "local-route:cac1103de8d95c28d2e344c8",
@@ -8731,10 +8649,6 @@
       ],
       "excludedRoutes": [
         {
-          "routeId": "conclave-resource:3e9cff3ab3bd29dec7e596c3",
-          "disposition": "regional-pickup-unpublished-rate"
-        },
-        {
           "routeId": "route:04d86b389315ffbd7c7827da",
           "disposition": "Chance or yield unpublished; retained outside permanent complete scope."
         },
@@ -8783,10 +8697,6 @@
           "disposition": "Route fields are incomplete or source-specific facts remain unresolved."
         },
         {
-          "routeId": "route:bb837e51dd3f0a40e2bb43db",
-          "disposition": "regional-pickup-unpublished-rate"
-        },
-        {
           "routeId": "route:c32fea63dc93e99611218faf",
           "disposition": "Route access prerequisites remain unresolved."
         },
@@ -8797,10 +8707,6 @@
         {
           "routeId": "route:d0d6259dc0d7252511689cc7",
           "disposition": "Chance or yield unpublished; retained outside permanent complete scope."
-        },
-        {
-          "routeId": "route:d4ceec3cf7b60755cc38b5f2",
-          "disposition": "regional-pickup-unpublished-rate"
         },
         {
           "routeId": "route:df329529f7497aa58a234903",

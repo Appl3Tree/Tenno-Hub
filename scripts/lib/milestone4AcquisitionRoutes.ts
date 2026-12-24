@@ -253,7 +253,7 @@ export function buildMilestone4AcquisitionRoutes(catalog: Catalog, officialRows:
         alias: "Grimoire Blueprint",
         sourceId: "data:quest/whispers-in-the-walls",
         sourceKind: "quest",
-        evidence: [wiki("Grimoire", "Whispers in the Walls quest reward and Cephalon Simaris offering")],
+        evidence: [wiki("Grimoire", "Whispers in the Walls quest reward and Cavia Bird 3 offering")],
         extra: {
             context: { locationLabel: "Whispers in the Walls", availabilityWindow: "One-time quest completion" },
             prerequisites: [{ kind: "quest", id: PR.WHISPERS_WALL }],
@@ -263,13 +263,13 @@ export function buildMilestone4AcquisitionRoutes(catalog: Catalog, officialRows:
     add({
         path: "/Lotus/Types/Recipes/Weapons/GrimoireBlueprint",
         alias: "Grimoire Blueprint",
-        sourceId: "data:vendor/syndicate/cephalon-simaris",
+        sourceId: "data:vendor/syndicate/cavia",
         sourceKind: "vendor",
-        evidence: [wiki("Grimoire", "Cephalon Simaris replacement offering after Whispers in the Walls")],
+        evidence: [wiki("Bird_3", "Bird 3 (Cavia Rank 4 Scholar) offering for 50,000 Cavia Standing")],
         extra: {
-            context: { vendorId: "data:vendor/syndicate/cephalon-simaris", locationLabel: "Cephalon Simaris, Relay" },
-            costsDisposition: "known", costs: [{ currencyId: "currency:standing/cephalon-simaris", amount: 50000 }],
-            prerequisites: [{ kind: "quest", id: PR.WHISPERS_WALL }],
+            context: { vendorId: "data:vendor/syndicate/cavia", locationLabel: "Bird 3, Sanctum Anatomica" },
+            costsDisposition: "known", costs: [{ currencyId: "currency:standing/cavia", amount: 50000 }],
+            prerequisites: [{ kind: "quest", id: PR.WHISPERS_WALL }, { kind: "syndicate-rank", id: "syndicate_cavia_rank4" }],
             quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
         },
     });
@@ -278,10 +278,10 @@ export function buildMilestone4AcquisitionRoutes(catalog: Catalog, officialRows:
         alias: "Basmu Blueprint",
         sourceId: "data:vendor/deimos/daughter",
         sourceKind: "vendor",
-        evidence: [wiki("Basmu", "Sold by Daughter during Nights of Naberus for 15 Mother Tokens")],
+        evidence: [wiki("Basmu", "Sold by Daughter during Nights of Naberus for 125 Mother Tokens")],
         extra: {
             context: { vendorId: "daughter", locationLabel: "Daughter, Necralisk", isEvent: true, availabilityWindow: "Nights of Naberus" },
-            costsDisposition: "known", costs: [{ currencyId: MOTHER_TOKEN_ID, amount: 15 }],
+            costsDisposition: "known", costs: [{ currencyId: MOTHER_TOKEN_ID, amount: 125 }],
             prerequisites: [{ kind: "other", id: PR.HUB_NECRALISK }],
             quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
         },
@@ -431,7 +431,15 @@ export function buildMilestone4AcquisitionRoutes(catalog: Catalog, officialRows:
             quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
         },
     });
-    const stimEvidence = [wiki("Stims", "Researched in Clan Dojo Tenno Lab; replicated for 500 Credits")];
+    const stimEvidence: SourceEvidence[] = [{
+        source: "warframe-wiki",
+        dataset: "Warframe Wiki: Module:Research/data",
+        sourceUrl: "https://wiki.warframe.com/w/Module:Research/data?oldid=2707762",
+        recordKey: "revision:2707762",
+        locator: "Module:Research/data#Tenno_Lab",
+        field: "Researched in Clan Dojo Tenno Lab; replicated for 500 Credits",
+        confidence: "verified",
+    }];
     for (const [part, name] of [
         ["ArmorBuffSpeedDebuffBlueprint", "Calcifin Stim Blueprint"],
         ["CloakingBuffBlueprint", "Refract Stim Blueprint"],
@@ -527,14 +535,14 @@ export function buildMilestone4AcquisitionRoutes(catalog: Catalog, officialRows:
     add({
         path: "/Lotus/Types/Recipes/WarframeSkins/FootstepsEidolonBlueprint",
         alias: "Eidolon Ephemera Blueprint",
-        sourceId: "data:nightwave/cred-offerings",
+        sourceId: "data:nightwave/rank-reward",
         sourceKind: "nightwave",
-        evidence: [wiki("Eidolon_Ephemera", "Rotating Nightwave Cred Offering for 50 Cred")],
+        evidence: [wiki("Eidolon_Ephemera", "Nightwave rank reward (Intermission I/II Rank 15, Nora's Mix Vol. 5 Rank 17)")],
         extra: {
-            context: { vendorId: "data:nightwave/cred-offerings", locationLabel: "Nightwave Cred Offerings", rotation: "Nightwave Cred Offerings",
-                availabilityWindow: "Weekly store rotation" },
-            costsDisposition: "known", costs: [{ currencyId: "currency:nightwave-cred", amount: 50 }],
+            context: { locationLabel: "Nightwave", availabilityWindow: "Nightwave rank reward (Intermission I/II Rank 15, Nora's Mix Vol. 5 Rank 17)" },
+            costsDisposition: "none", costs: [],
             prerequisites: [{ kind: "other", id: PR.ACTIVITY_NIGHTWAVE }],
+            availability: "temporarily-unavailable",
             quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
         },
     });
@@ -568,21 +576,20 @@ export function buildMilestone4AcquisitionRoutes(catalog: Catalog, officialRows:
         });
     }
 
-    // 11. Baro Ki'Teer exclusive Void Relics (Axi A2, Axi A5, Axi M5, Axi V8, Neo O1)
-    const baroRelicEvidence = [wiki("Baro_Ki%27Teer", "Baro Ki'Teer rotating Void Relic offering for 125 Ducats and 55,000 Credits")];
-    for (const [path, name] of [
-        ["/Lotus/Types/Game/Projections/T3VoidProjectionVoltOdonataPrimeBronze", "Neo O1 Intact"],
-        ["/Lotus/Types/Game/Projections/T4VoidProjectionPBronze", "Axi A2 Intact"],
-        ["/Lotus/Types/Game/Projections/T4VoidProjectionBaroAkmagnusPrimeBronze", "Axi M5 Intact"],
-        ["/Lotus/Types/Game/Projections/T4VoidProjectionMagNovaVaultBBronze", "Axi A5 Intact"],
-        ["/Lotus/Types/Game/Projections/T4VoidProjectionVoltOdonataPrimeBronze", "Axi V8 Intact"],
+    // 11. Baro Ki'Teer exclusive Void Relics (Axi A2 = 50 Ducats / 45,000 Credits; Axi A5/M5/V8 & Neo O1 = 125 Ducats / 55,000 Credits per Module:Baro/data)
+    for (const [path, name, ducats, credits] of [
+        ["/Lotus/Types/Game/Projections/T3VoidProjectionVoltOdonataPrimeBronze", "Neo O1 Intact", 125, 55000],
+        ["/Lotus/Types/Game/Projections/T4VoidProjectionPBronze", "Axi A2 Intact", 50, 45000],
+        ["/Lotus/Types/Game/Projections/T4VoidProjectionBaroAkmagnusPrimeBronze", "Axi M5 Intact", 125, 55000],
+        ["/Lotus/Types/Game/Projections/T4VoidProjectionMagNovaVaultBBronze", "Axi A5 Intact", 125, 55000],
+        ["/Lotus/Types/Game/Projections/T4VoidProjectionVoltOdonataPrimeBronze", "Axi V8 Intact", 125, 55000],
     ] as const) {
         add({
             path, alias: name, sourceId: "data:baro/void-trader", sourceKind: "vendor",
-            evidence: baroRelicEvidence,
+            evidence: [wiki("Baro_Ki%27Teer", `Baro Ki'Teer rotating Void Relic offering for ${ducats} Ducats and ${credits.toLocaleString("en-US")} Credits`)],
             extra: {
                 context: { vendorId: "data:baro/void-trader", locationLabel: "Baro Ki’Teer, Relay", availabilityWindow: "When stocked by Baro Ki’Teer" },
-                costsDisposition: "known", costs: [{ currencyId: DUCATS_ID, amount: 125 }, { currencyId: "currency:credits", amount: 55000 }],
+                costsDisposition: "known", costs: [{ currencyId: DUCATS_ID, amount: ducats }, { currencyId: "currency:credits", amount: credits }],
                 prerequisites: [{ kind: "other", id: PR.HUB_RELAY }],
                 quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
             },

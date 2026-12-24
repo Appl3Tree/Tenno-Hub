@@ -1,3 +1,5 @@
+import { isNonPlayableCatalogRecord } from "./unreleasedCatalogRecords";
+
 export type ArcaneBrowseCategory = "warframe" | "operator" | "amps" | "tektolyst" | "primary" | "secondary" | "melee" | "kitguns" | "zaws";
 
 export interface ArcaneBrowseEntry {
@@ -60,6 +62,7 @@ export function buildArcaneBrowseEntries(
   const entries = new Map<string, ArcaneBrowseEntry>();
   for (const [path, value] of Object.entries(legacy)) {
     if (!value || typeof value !== "object" || Array.isArray(value)) continue;
+    if (isNonPlayableCatalogRecord(path)) continue;
     const entry = { ...value, path } as ArcaneBrowseEntry;
     if (typeof entry.name !== "string" || !entry.name) continue;
     if (entry.categories?.[0] === "arcane" ||
@@ -70,6 +73,7 @@ export function buildArcaneBrowseEntries(
   for (const source of wfcd) {
     if (!isBrowsableWfcdArcane(source)) continue;
     const path = source.uniqueName as string;
+    if (isNonPlayableCatalogRecord(path)) continue;
     const type = typeof source.type === "string" ? source.type.trim().toLowerCase() : "";
     const legacyEntry = entries.get(path);
     entries.set(path, {

@@ -12,6 +12,7 @@ import { seedInventoryMeta, type InventoryMetaRecord } from "../src/domain/catal
 import { FULL_CATALOG, type CatalogId, type CatalogRecordBase } from "../src/domain/catalog/loadFullCatalog";
 import { getResourceRewardInventoryId } from "../src/domain/catalog/resourceRewardRecords";
 import { SYNDICATE_VENDOR_CATALOG } from "../src/domain/catalog/syndicates/syndicateVendorCatalog";
+import { getNonPlayableRecordInfo } from "../src/domain/catalog/unreleasedCatalogRecords";
 import type { CodexIndexEntry } from "../src/domain/codex/codexTypes";
 import { getSyndicateDisplayName } from "../src/domain/ids/syndicateIds";
 import {
@@ -440,9 +441,21 @@ const EXCLUSION_RULE_DESCRIPTIONS: Readonly<Record<string, { pathOrFlagRule: str
         pathOrFlagRule: "path starts with /Lotus/Upgrades/Focus/ or matches /\\/Sets\\/.*SetMod$|CosmeticEnhancer$|PvPVariantTip/",
         explanation: "Focus node upgrade script or mod-set header stub (Focus schools and modsets have dedicated canonical IDs).",
     },
+    unreleased_non_playable: {
+        pathOrFlagRule: "getNonPlayableRecordInfo(path).status === 'unreleased_unverified'",
+        explanation: "Confirmed unreleased / no-public-release-verified catalog record excluded from playable acquisition scope.",
+    },
+    retrieved_unobtainable: {
+        pathOrFlagRule: "getNonPlayableRecordInfo(path).status === 'retrieved_unobtainable'",
+        explanation: "Historically leaked and retrieved unobtainable mod excluded from playable acquisition scope.",
+    },
+    internal_engine_record: {
+        pathOrFlagRule: "getNonPlayableRecordInfo(path).status === 'internal_engine_record'",
+        explanation: "Internal Warframe engine template, animation tree, or duplicate path excluded from playable acquisition scope.",
+    },
     internal_training_mod_duplicate: {
-        pathOrFlagRule: "Mod path matches /\\/intermediate\\/|Intermediate$|\\/expert\\/|Expert$/i (excluding Primed mods)",
-        explanation: "Unused internal Intermediate/Expert training-tier duplicate mod record.",
+        pathOrFlagRule: "Mod path matches /\\/intermediate\\/|Intermediate$/i or /\\/expert\\/|Expert$/i with an exact same-name standard mod counterpart (preserving released Primed and Galvanized mods)",
+        explanation: "Unused internal Intermediate/Expert training-tier duplicate mod record sharing the exact name of a standard mod.",
     },
     internal_gild_or_pvp_wrapper: {
         pathOrFlagRule: "path matches /PvPVariantTip|LotusGild.*Blueprint$/i",
@@ -1440,6 +1453,7 @@ export function buildCanonicalAcquisitionScopeInventory(): CanonicalAcquisitionS
         entityKind: CanonicalEntityKind,
         category: string,
         ruleId: string,
+        customExplanation?: string,
     ): void => {
         const meta = EXCLUSION_RULE_DESCRIPTIONS[ruleId] ?? EXCLUSION_RULE_DESCRIPTIONS.internal_farming_record!;
         const ds = [...(rawDatasetsById.get(id) ?? ["derived"])].sort();
@@ -1453,7 +1467,7 @@ export function buildCanonicalAcquisitionScopeInventory(): CanonicalAcquisitionS
             exclusionEvidence: {
                 ruleId,
                 pathOrFlagRule: meta.pathOrFlagRule,
-                explanation: meta.explanation,
+                explanation: customExplanation ?? meta.explanation,
                 sourceDatasets: ds,
             },
         });
@@ -2157,6 +2171,42 @@ export function buildCanonicalAcquisitionScopeInventory(): CanonicalAcquisitionS
             rec.source === "items" &&
             /^\/Lotus\/Upgrades\/Focus\/(?:Attack|Defense|Power|Tactic|Ward)Lens(?:Greater|Ostron|Lua)?$/.test(pathStr);
 
+        // 6b. Confirmed non-playable / unreleased / retrieved / internal engine records ALWAYS excluded with explicit evidence
+        const nonPlayableInfo = getNonPlayableRecordInfo(pathStr);
+        if (nonPlayableInfo) {
+            const nonPlayableRuleId =
+                nonPlayableInfo.status === "retrieved_unobtainable"
+                    ? "retrieved_unobtainable"
+                    : nonPlayableInfo.status === "internal_engine_record"
+                        ? "internal_engine_record"
+                        : "unreleased_non_playable";
+            registerExclusion(
+                id,
+                pathStr,
+                rec.displayName,
+                entityKind,
+                rec.categories[0] ?? "Internal",
+                nonPlayableRuleId,
+                `${nonPlayableInfo.reason} (${nonPlayableInfo.evidenceLabel}: ${nonPlayableInfo.evidenceUrl})`,
+            );
+            continue;
+        }
+
+        // 6c. Unreferenced Tau placeholder mod record with unresolved |ARMOUR|/|STACKS|/|DURATION| tokens
+        //     (distinct from Cephalon Simaris's released Health Conversion at /Lotus/Upgrades/Mods/Warframe/HealthPickupGivesArmourMod)
+        if (pathStr === "/Lotus/Upgrades/Tau/HealthPickupGivesArmourMax") {
+            registerExclusion(
+                id,
+                pathStr,
+                rec.displayName,
+                entityKind,
+                rec.categories[0] ?? "Mods",
+                "internal_engine_record",
+                "Unreferenced Tau placeholder copy of Health Conversion with unresolved |ARMOUR|/|STACKS|/|DURATION| localization tokens and Unairu polarity in ExportUpgrades.json; distinct from released Health Conversion (/Lotus/Upgrades/Mods/Warframe/HealthPickupGivesArmourMod).",
+            );
+            continue;
+        }
+
         // 7. Non-displayable or internal engine exclusions (only when NOT in Codex, NOT TimedBooster, NOT SlotUnlocker, NOT FocusLens, NOT LegendaryCore, NOT Riven/Modset)
         if (
             !codexByCid.has(id) &&
@@ -2205,13 +2255,22 @@ export function buildCanonicalAcquisitionScopeInventory(): CanonicalAcquisitionS
         const isDefaultInnateCosmetic =
             peCustom?.alwaysAvailable === true && peCustom?.excludeFromMarket === true;
         const isInternalArcaneListener = /\/CosmeticEnhancers\/.*Listener$/i.test(pathStr);
-        const isInherent = isInherentFarmingRecord(id) || isDefaultInnateCosmetic || isInternalArcaneListener;
+        const isExplicitStarterOrAltForm =
+            pathStr === "/Lotus/Powersuits/SiriusOrion/OrionSuit"
+            || pathStr === "/Lotus/Types/Items/Ships/DefaultShip"
+            || pathStr === "/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/SentAmpTrainingChassis"
+            || pathStr === "/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/SentAmpTrainingGrip";
+        const isInherent =
+            isInherentFarmingRecord(id)
+            || isExplicitStarterOrAltForm
+            || isDefaultInnateCosmetic
+            || isInternalArcaneListener;
         const scopeDecision: Exclude<CanonicalScopeDecision, "excluded_internal"> = isInherent
             ? "inherent_or_base"
             : "acquisition_bearing";
 
         const customUnlockReq = typeof peCustom?.requirement === "string" ? peCustom.requirement.trim() : "";
-        const inherentRationale = isInherentFarmingRecord(id)
+        const inherentRationale = (isInherentFarmingRecord(id) || isExplicitStarterOrAltForm)
             ? "Inherent starter item or alternate Warframe form automatically available with account or parent Warframe."
             : isInternalArcaneListener
                 ? "Internal runtime ability-trigger listener script attached when its parent Arcane activates; not an obtainable item."
@@ -2453,8 +2512,8 @@ export function buildCanonicalAcquisitionScopeInventory(): CanonicalAcquisitionS
             const boosterPack = exportBoosterPacks[pathStr];
             if (boosterPack) {
                 const packName = resolveLocalizedString(boosterPack.name, dictEn) ?? humanizeLeaf(pathStr);
-                // Internal fixed/free auto-open script variants of Peely Pak or ModFuserResult
-                if (/Fixed$|Free$|ModFuserResult$/.test(pathStr)) {
+                // Internal fixed/free auto-open script variants of Peely Pak, ModFuserResult, or Daily Tribute random relic roll container
+                if (/Fixed$|Free$|ModFuserResult$|LoginRewardRandomProjection$/.test(pathStr)) {
                     registerExclusion(
                         rawId,
                         pathStr,
@@ -2636,12 +2695,21 @@ export function buildCanonicalAcquisitionScopeInventory(): CanonicalAcquisitionS
                 exportSentinels[pathStr] ??
                 exportRecipes[pathStr];
             const fallbackLabel = resolveLocalizedString(peAny?.name, dictEn) ?? humanizeLeaf(pathStr);
+            const fallbackNonPlayable = getNonPlayableRecordInfo(pathStr);
             const rawFallbackExcl =
                 getAbilityOverrideResult(rawId, { data: { ProductCategory: "Recipes", resultItemType: peAny?.resultType } })
                     ? "helminth_ability_override_script"
                     : classifyExclusionReason(rawId, pathStr, fallbackLabel, undefined, []) ?? "internal_engine_base_or_quest_wrapper";
             const fallbackExcl = rawFallbackExcl === "store_wrapper" ? "store_wrapper_unmapped" : rawFallbackExcl;
-            registerExclusion(rawId, pathStr, fallbackLabel, "item", "Internal", fallbackExcl);
+            registerExclusion(
+                rawId,
+                pathStr,
+                fallbackLabel,
+                "item",
+                "Internal",
+                fallbackExcl,
+                fallbackNonPlayable ? `${fallbackNonPlayable.reason} (${fallbackNonPlayable.evidenceLabel}: ${fallbackNonPlayable.evidenceUrl})` : undefined,
+            );
             continue;
         }
 
@@ -2659,8 +2727,17 @@ export function buildCanonicalAcquisitionScopeInventory(): CanonicalAcquisitionS
             }
             const upg = exportUpgrades[pathStr] ?? exportAvionics[pathStr];
             const upgName = resolveLocalizedString(upg?.name, dictEn) ?? humanizeLeaf(pathStr);
+            const modNonPlayable = getNonPlayableRecordInfo(pathStr);
             const excl = classifyExclusionReason(rawId, pathStr, upgName, "Mods", ["Mods"]) ?? "internal_untranslated";
-            registerExclusion(rawId, pathStr, upgName, "mod", "Mods", excl);
+            registerExclusion(
+                rawId,
+                pathStr,
+                upgName,
+                "mod",
+                "Mods",
+                excl,
+                modNonPlayable ? `${modNonPlayable.reason} (${modNonPlayable.evidenceLabel}: ${modNonPlayable.evidenceUrl})` : undefined,
+            );
             continue;
         }
 

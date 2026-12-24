@@ -15,7 +15,9 @@ export type ItemAcquisitionDispositionStatus =
     | "quest-one-time"
     | "trade-only"
     | "entitlement"
-    | "wrapper-redirect";
+    | "wrapper-redirect"
+    | "unreleased"
+    | "unresolved";
 
 export type ItemAcquisitionDisposition = {
     status: ItemAcquisitionDispositionStatus;

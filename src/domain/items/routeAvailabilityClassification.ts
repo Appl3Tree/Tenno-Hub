@@ -74,8 +74,10 @@ function classifyWave2Family(route: AcquisitionRoute): AcquisitionAvailability |
             || sourceId === "data:eidolon/tridolon") {
             return hasVerifiedPrimary(route) ? "rotational" : undefined;
         }
-        if ((sourceId === "data:orb-vallis/exploiter-deck-12" || sourceId === "data:enemydrop/exploiter-orb" || sourceId === "data:enemy/tau/hive-drowned")
-            && hasVerifiedPrimary(route)) {
+        if ([
+            "data:orb-vallis/exploiter-deck-12", "data:enemydrop/exploiter-orb", "data:enemy/tau/hive-drowned",
+            "data:enemy/domestik-drone", "data:enemy/archwing-eximus",
+        ].includes(sourceId) && hasVerifiedPrimary(route)) {
             return "permanent";
         }
         if (/^data:(?:enemydrop|enemymod)\//.test(sourceId)
@@ -128,6 +130,7 @@ function classifyWave2Family(route: AcquisitionRoute): AcquisitionAvailability |
         if ((/^data:grendel\//.test(sourceId) || [
             "data:railjack/proxima", "data:activity/tau/fornax-resources", "data:activity/cetus/shrine-defense",
             "data:activity/deimos/k-drive-races", "data:activity/the-descendia/oblivion-on-infernium-21",
+            "data:lua/challenge-room",
         ].includes(sourceId)) && hasVerifiedPrimary(route)) {
             return "permanent";
         }
@@ -161,13 +164,17 @@ function classifyWave2Family(route: AcquisitionRoute): AcquisitionAvailability |
             "data:vendor/duviri/acrithis", "data:vendor/tau/vyathan", "data:vendor/tau/chief-neressh",
             "data:vendor/tau/catulast/arcanes", "data:vendor/tau/catulast/offerings", "data:vendor/tau/takkatamma", "data:vendor/tau/praghasa",
             "data:vendor/hollvania/the-hex", "data:vendor/hollvania/flare", "data:vendor/hollvania/kaya", "data:vendor/hollvania/peely-pak",
-            "data:vendor/arbitrations/galatea", "data:vendor/iron-wake/palladino",
+            "data:vendor/arbitrations/galatea", "data:vendor/iron-wake/palladino", "data:vendor/iron-wake/steel-meridian-surplus",
+            "data:vendor/relay/aspirant-zorba", "data:vendor/cetus/teasonai", "data:vendor/fortuna/business",
             "data:vendor/cetus/nakak/synthicator-blueprints", "data:vendor/cetus/suumbaat", "data:vendor/cetus/quills", "data:vendor/cetus/koumei-shrine",
             "data:vendor/zariman/yonta", "data:vendor/zariman/archimedean-yonta", "data:vendor/sanctum/arcane-dissolution",
             "data:vendor/sanctum/bird-3/researcher", "data:vendor/uranus-proxima/hunhow",
             "data:vendor/syndicate/the-holdfasts", "data:vendor/syndicate/cephalon-suda", "data:vendor/syndicate/new-loka",
             "data:vendor/syndicate/steel-meridian", "data:vendor/syndicate/arbiters-of-hexis",
             "data:vendor/syndicate/the-perrin-sequence", "data:vendor/syndicate/red-veil", "data:vendor/syndicate/the-quills",
+            "data:vendor/syndicate/ostron", "data:vendor/syndicate/solaris-united", "data:vendor/syndicate/entrati",
+            "data:vendor/syndicate/cavia", "data:vendor/syndicate/ventkids", "data:vendor/syndicate/vox-solaris",
+            "data:vendor/syndicate/conclave", "data:vendor/syndicate/necraloid", "data:vendor/syndicate/the-hex",
         ].includes(sourceId) && hasVerifiedPrimary(route)) {
             return "permanent";
         }
@@ -199,6 +206,7 @@ function classifyWave2Family(route: AcquisitionRoute): AcquisitionAvailability |
             "data:foundry/air-support-blueprint", "data:fishing/deimos/processing", "data:1999/resources",
             "data:deepmines/gathering", "data:zariman/dormant-void-angel", "data:heist/profit-taker",
             "data:enemy-item/prosecutors", "data:companions/precept-tau-pet",
+            "data:system/daily-tribute", "data:junction/venus-mercury", "data:fishing/cetus/processing",
         ].includes(sourceId) || /^data:(?:companions\/hound-|landing-craft\/(?!nightwave)|railjack\/intrinsics\/|duviri\/intrinsics\/|warframe\/khora)/.test(sourceId))
             && hasVerifiedPrimary(route)) {
             return "permanent";
@@ -216,7 +224,7 @@ function classifyWave2Family(route: AcquisitionRoute): AcquisitionAvailability |
         return "permanent";
     }
     if (route.sourceKind === "clan"
-        && /^data:(?:clan|dojo)\/(?:tenno-lab|chem-lab|energy-lab|bio-lab|orokin-lab|ventkids-bash-lab|dagaths-hollow|research)$/.test(sourceId)
+        && /^data:(?:clan|dojo)\/(?:tenno-lab|chem-lab|energy-lab|bio-lab|orokin-lab|ventkids-bash-lab|bash-lab|dagaths-hollow|research)$/.test(sourceId)
         && hasVerifiedPrimary(route)) {
         return "permanent";
     }

@@ -210,12 +210,28 @@ export const REQUIRED_PRIMARY_ASSERTIONS: ReadonlyArray<{
         reason: "Path namespace sits under Zariman, but Entropic Kuva launched in Update 44.0",
     },
     {
-        cid: "mods:/Lotus/Upgrades/Mods/Archwing/Rifle/Expert/ArchwingWeaponElectricityDamageModExpert",
-        expectedName: "Primed Electrified Barrel",
-        expectedPrecision: "unverified",
-        expectedReleaseId: null,
-        expectedMajor: null,
-        reason: "Unreleased TBA mod must remain unverified and never sort as Vanilla 0.0",
+        cid: "mods:/Lotus/Upgrades/Mods/Melee/Expert/WeaponCritChanceSPMod",
+        expectedName: "Galvanized Steel",
+        expectedPrecision: "exact",
+        expectedReleaseId: "u37.0",
+        expectedMajor: 37,
+        reason: "Update 37.0 Arbitrations melee Galvanized mod under /Expert/ must never be excluded as a training duplicate",
+    },
+    {
+        cid: "mods:/Lotus/Upgrades/Mods/Melee/Expert/WeaponHeavyAttackEfficiencySPMod",
+        expectedName: "Galvanized Reflex",
+        expectedPrecision: "exact",
+        expectedReleaseId: "u37.0",
+        expectedMajor: 37,
+        reason: "Update 37.0 Arbitrations melee Galvanized mod under /Expert/ must never be excluded as a training duplicate",
+    },
+    {
+        cid: "mods:/Lotus/Upgrades/Mods/Melee/Expert/WeaponMeleeStatusChanceSPMod",
+        expectedName: "Galvanized Elementalist",
+        expectedPrecision: "exact",
+        expectedReleaseId: "u37.0",
+        expectedMajor: 37,
+        reason: "Update 37.0 Arbitrations melee Galvanized mod under /Expert/ must never be excluded as a training duplicate",
     },
     {
         cid: "items:/Lotus/Types/Recipes/WarframeRecipes/ExcaliburBlueprint",
@@ -404,6 +420,21 @@ export function auditCodexDataset(
             message: `Found ${focusLeaks.length} Operator Focus tree nodes leaked into Codex.`,
             remediation: "Keep /Lotus/Upgrades/Focus/ excluded in classifyExclusionReason.",
         });
+    }
+    const REQUIRED_EXCLUDED_NON_PLAYABLE = [
+        "mods:/Lotus/Upgrades/Mods/Shotgun/Expert/WeaponCritChanceModExpert",
+        "mods:/Lotus/Upgrades/Mods/Archwing/Rifle/Expert/ArchwingWeaponElectricityDamageModExpert",
+        "mods:/Lotus/Upgrades/Mods/Warframe/Expert/AvatarAbilityEfficiencyModExpert",
+        "mods:/Lotus/Upgrades/Mods/Warframe/Expert/AvatarSprintSpeedModExpert",
+    ];
+    for (const forbiddenCid of REQUIRED_EXCLUDED_NON_PLAYABLE) {
+        if (entryByCid.has(forbiddenCid)) {
+            failures.push({
+                code: "NON_PLAYABLE_CODEX_LEAK",
+                message: `Unreleased/non-playable record '${forbiddenCid}' leaked into playable Codex index.`,
+                remediation: "Keep isNonPlayableCatalogRecord excluded in classifyExclusionReason.",
+            });
+        }
     }
     const unverifiedEntries = entries.filter((e) => e.prec === "unverified");
     if (unverifiedEntries.length > 10) {

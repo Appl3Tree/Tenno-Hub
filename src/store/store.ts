@@ -29,6 +29,7 @@ import { applyProfileQuantities, markQuantitySource, setManualQuantity } from ".
 import { reconcileSyndicatePatch, validSyndicateRank } from "../domain/account/standingReconciliation";
 
 import { SY } from "../domain/ids/syndicateIds";
+import { isNonPlayableCatalogRecord } from "../domain/catalog/unreleasedCatalogRecords";
 import { getModRankInventorySnapshot } from "../domain/logic/modInventory";
 import { PERSIST_KEY, PERSIST_VERSION } from "./persistence";
 import { resetFarmingPlannerPreferences } from "../lib/farmingPlannerPreferences";
@@ -1007,7 +1008,7 @@ export const useTrackerStore = create<TrackerStore>()(
 
             addGoalCatalog: (catalogId, qty, goalType = "item") => {
                 const cid = String(catalogId ?? "").trim();
-                if (!cid) return;
+                if (!cid || isNonPlayableCatalogRecord(cid)) return;
 
                 const q = Number.isFinite(Number(qty)) ? Math.max(1, Math.floor(Number(qty))) : 1;
 

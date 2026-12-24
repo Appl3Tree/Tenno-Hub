@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
   "methodology": "Counts each production route. Uses explicit route availability before unanimous source or relic availability. Prerequisite counts include tracked route and inherited source gates; inherited gates do not establish completeness. Live World State is excluded.",
-  "routesWithInheritedGates": 10508,
-  "routeCount": 59371,
+  "routesWithInheritedGates": 10051,
+  "routeCount": 58716,
   "byAvailability": {
-    "currently-inaccessible": 56,
-    "event-limited": 1804,
-    "permanent": 51784,
-    "retired": 1241,
-    "rotational": 3082,
-    "unknown": 1404
+    "currently-inaccessible": 58,
+    "event-limited": 1824,
+    "permanent": 51865,
+    "retired": 939,
+    "rotational": 2978,
+    "unknown": 1052
   },
   "byPrerequisites": {
-    "known": 22827,
-    "partially-known": 7974,
+    "known": 22249,
+    "partially-known": 7897,
     "unknown": 28570
   },
   "bySourceKind": {
@@ -25,7 +25,7 @@
       "rotational": 266
     },
     "clan": {
-      "permanent": 227,
+      "permanent": 225,
       "unknown": 1
     },
     "crafting": {
@@ -33,15 +33,15 @@
     },
     "enemy": {
       "event-limited": 93,
-      "permanent": 8111,
+      "permanent": 8115,
       "retired": 1,
-      "rotational": 591,
-      "unknown": 216
+      "rotational": 584,
+      "unknown": 217
     },
     "event": {
       "currently-inaccessible": 55,
       "event-limited": 120,
-      "retired": 180,
+      "retired": 34,
       "unknown": 1
     },
     "invasion": {
@@ -55,50 +55,42 @@
     },
     "mission": {
       "event-limited": 1519,
-      "permanent": 10644,
+      "permanent": 10548,
       "retired": 10,
       "rotational": 295,
-      "unknown": 526
+      "unknown": 508
     },
     "nightwave": {
+      "currently-inaccessible": 2,
       "permanent": 6,
       "retired": 26,
-      "rotational": 325
+      "rotational": 263
     },
     "other": {
       "event-limited": 2,
-      "permanent": 1022,
+      "permanent": 941,
       "retired": 827,
       "rotational": 120,
-      "unknown": 281
+      "unknown": 52
     },
     "quest": {
-      "permanent": 96,
+      "permanent": 102,
       "unknown": 1
     },
     "relic": {
       "permanent": 20144
     },
     "vendor": {
-      "event-limited": 56,
-      "permanent": 3155,
-      "retired": 156,
-      "rotational": 1435,
-      "unknown": 165
+      "event-limited": 76,
+      "permanent": 3405,
+      "rotational": 1400,
+      "unknown": 59
     }
   },
   "unknownSources": [
     {
-      "sourceId": "data:system/daily-tribute",
-      "routes": 214
-    },
-    {
       "sourceId": "data:market/tennogen-non-pc",
       "routes": 141
-    },
-    {
-      "sourceId": "data:vendor/syndicate/fornax-alliance",
-      "routes": 73
     },
     {
       "sourceId": "data:market/tennogen-steam",
@@ -137,28 +129,20 @@
       "routes": 62
     },
     {
-      "sourceId": "data:vendor/relay/aspirant-zorba",
-      "routes": 35
-    },
-    {
       "sourceId": "data:vendor/cetus/nakak/dog-days",
       "routes": 19
-    },
-    {
-      "sourceId": "data:activity/1999-calendar",
-      "routes": 15
     },
     {
       "sourceId": "data:resourcebyavatar/tusk-thumper",
       "routes": 11
     },
     {
-      "sourceId": "data:enemymod/coolant-raknoid",
-      "routes": 9
+      "sourceId": "data:vendor/fortuna/smokefinger",
+      "routes": 11
     },
     {
-      "sourceId": "data:conclave",
-      "routes": 8
+      "sourceId": "data:enemymod/coolant-raknoid",
+      "routes": 9
     },
     {
       "sourceId": "data:enemymod/tusk-thumper",
@@ -174,10 +158,6 @@
     },
     {
       "sourceId": "data:vendor/deimos/grandmother",
-      "routes": 8
-    },
-    {
-      "sourceId": "data:vendor/syndicate/cavia",
       "routes": 8
     },
     {
@@ -205,11 +185,11 @@
       "routes": 6
     },
     {
-      "sourceId": "data:enemymod/test-moa",
-      "routes": 5
+      "sourceId": "data:vendor/sanctum/cavia",
+      "routes": 6
     },
     {
-      "sourceId": "data:missionreward/lua/apollo/rotationc",
+      "sourceId": "data:enemymod/test-moa",
       "routes": 5
     },
     {
@@ -242,14 +222,6 @@
     },
     {
       "sourceId": "data:resourcebyavatar/jordas-golem",
-      "routes": 4
-    },
-    {
-      "sourceId": "data:transient/arbitrations",
-      "routes": 4
-    },
-    {
-      "sourceId": "data:vendor/syndicate/necraloid",
       "routes": 4
     },
     {
@@ -286,6 +258,34 @@
     },
     {
       "sourceId": "data:enemydrop/vem-tabook",
+      "routes": 2
+    },
+    {
+      "sourceId": "data:enemydrop/zanuka-hunter",
+      "routes": 2
+    },
+    {
+      "sourceId": "data:enemymod/asteroid-raknoid",
+      "routes": 2
+    },
+    {
+      "sourceId": "data:enemymod/bloodfrenzy-dreg",
+      "routes": 2
+    },
+    {
+      "sourceId": "data:enemymod/bloodfrenzy-elite-outrider",
+      "routes": 2
+    },
+    {
+      "sourceId": "data:enemymod/bloodfrenzy-exo-cutter",
+      "routes": 2
+    },
+    {
+      "sourceId": "data:enemymod/bloodfrenzy-gox",
+      "routes": 2
+    },
+    {
+      "sourceId": "data:enemymod/bloodfrenzy-harpi",
       "routes": 2
     }
   ]

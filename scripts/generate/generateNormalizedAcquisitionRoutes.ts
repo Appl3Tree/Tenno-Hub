@@ -2,7 +2,12 @@ import { buildAcquisitionQuarantineLedger, reconcileWave1SecondaryRoutes } from 
 import { reconcileWave3And4Obtainability } from "../lib/reconcileWave3And4Obtainability";
 import { buildRuntimeAcquisitionDispositions, reconcileCatalogAcquisitionCoverage } from "../lib/reconcileCatalogAcquisitionCoverage";
 import { buildJudgementPointsAndMerrowRoutes } from "../lib/judgementPointsAcquisition";
-import { buildVerifiedCatalogSupplementRoutes, loadVerificationLedgersCached } from "../lib/verified338CatalogResolutions";
+import {
+    buildVerifiedCatalogSupplementRoutes,
+    enrichPrimaryVendorAndBaroRouteCosts,
+} from "../lib/verified338CatalogResolutions";
+import { buildVerifiedReauditAcquisitionRoutes } from "../lib/verifiedReauditAcquisitionRoutes";
+import { isNonPlayableCatalogRecord } from "../../src/domain/catalog/unreleasedCatalogRecords";
 import relicVaultStatusJson from "../../src/data/_generated/relic-vault-status.v1.auto.json";
 import inventoryMetaJson from "../../src/data/_generated/inventory-item-meta.auto.json";
 import { seedInventoryMeta, type InventoryMetaRecord } from "../../src/domain/catalog/inventoryMetaLoader";
@@ -159,6 +164,7 @@ import { currencyRewardBucket, currencyRewardBucketPath, CURRENCY_REWARD_BUCKET_
 import { linkOfficialModTables, OFFICIAL_MOD_TABLE_DUPLICATE_ALIASES, removeCannonBatteryDuplicateProjections } from "../lib/officialModTableCrosswalk";
 import { reconcileEnemyResourceCrosswalk } from "../lib/enemyResourceCrosswalk";
 import { buildRareResourceExtractorRoutes } from "../lib/rareResourceExtractorRoutes";
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { gunzipSync, gzipSync } from "node:zlib";
 import path from "node:path";
@@ -1397,12 +1403,27 @@ async function main(): Promise<void> {
             baroRelicKeys: relicVaultStatusJson.baro ?? [],
         }),
     );
+    const verifiedReauditRoutes = buildVerifiedReauditAcquisitionRoutes({
+        existingRoutes: publishableRoutes,
+        catalog: effectiveCatalog.recordsById,
+        sourceIndex: effectiveSourceIndex,
+        certifiedItems: certifiedItemIds,
+    });
+    publishableRoutes.push(...verifiedReauditRoutes);
     const protectedCertIds = new Set<string>([
         ...CORE_RESOURCE_IDS,
         ...existingCertifications.items
             .filter((item) => item.scope === "relic-opening" || item.scope === "bounded-core-resource")
             .map((item) => item.itemId),
     ]);
+    // Enrich existing unknown-cost vendor/baro/nightwave/market routes from primary corpus BEFORE
+    // running supplement route generation so deduplication sees their exact costs and never emits duplicates.
+    enrichPrimaryVendorAndBaroRouteCosts(
+        publishableRoutes,
+        effectiveCatalog.recordsById,
+        wave1ExportData["ExportRecipes.json"] as Record<string, unknown>,
+        protectedCertIds,
+    );
     const supplementRoutes = buildVerifiedCatalogSupplementRoutes({
         existingRoutes: publishableRoutes,
         catalogById: effectiveCatalog.recordsById,
@@ -1415,10 +1436,42 @@ async function main(): Promise<void> {
         knownSourceIds: new Set(Object.keys(effectiveSourceIndex)),
     });
     publishableRoutes.push(...supplementRoutes);
-    const cachedLedgersForEnrich = loadVerificationLedgersCached();
+
+    // Record forensic Conclave variant-slot crosswalk from pre-publish ingested tables before stripping PvP resource leaks
+    const conclaveVariantSlotCrosswalkEntries = buildConclaveVariantSlotCrosswalk(publishableRoutes, officialRows);
+    const officialConclaveVariantRouteIds = new Set(conclaveVariantSlotCrosswalkEntries.map((entry) => entry.routeId));
+
+    const isConclavePvpMissionSource = (route: AcquisitionRoute): boolean =>
+        route.sourceId === "data:conclave"
+        || route.sourceId === "data:node/saturn/variant-team-annihilation"
+        || /^data:node\/(?:saturn|neptune)\/(?:.*annihilation|cephalon-capture|lunaro)/i.test(route.sourceId)
+        || (route.sourceKind === "mission" && route.context.gameMode === "Conclave");
+
     const dedupedByStructuralSlot = new Map<string, AcquisitionRoute>();
     const mergedPublishableRoutes: AcquisitionRoute[] = [];
     for (const rawRoute of publishableRoutes) {
+        if (isNonPlayableCatalogRecord(rawRoute.rewardItemId)) continue;
+        // Publish-boundary guard: Conclave PvP nodes NEVER emit unverified open-world or planetary resource/part leaks
+        // (e.g. Condroc Wing, Eidolon fish/gems/ores, Zaw blueprints), preserving only the 3 DE-official published
+        // Variant Team Annihilation Rotation B slots (10X Alloy Plate, 10X Cryotic, 10X Rubedo).
+        if (
+            isConclavePvpMissionSource(rawRoute)
+            && !rawRoute.rewardItemId.startsWith("mods:")
+            && !officialConclaveVariantRouteIds.has(rawRoute.id)
+        ) {
+            continue;
+        }
+        // Publish-boundary guard: WFCD missionRewards.json accidentally concatenated Recall: Ten-Zero Week 1-5
+        // rows (Ayatan Sculptures/Stars, Primary/Secondary Arcane Adapters, Kuva, Rivens) onto
+        // Duviri/Endless: Repeated Rewards (Hard). Per official DE PC drop tables, that table contains ONLY
+        // 9 Duviri Arcanes, Endo, and Credits Cache (11 x 9.09%).
+        if (
+            rawRoute.sourceId === "data:node/duviri/endless-repeated-rewards-hard"
+            && (rawRoute.rewardItemId.includes("/FusionTreasures/")
+                || rawRoute.rewardItemId.includes("ArcaneUnlocker"))
+        ) {
+            continue;
+        }
         const cleanedRoute = normalizeOverframeRouteEvidence(rawRoute);
         // Normalize null credit currencyId when paired with syndicate standing (e.g. Operational Supply Umbra Forma)
         if (
@@ -1454,90 +1507,6 @@ async function main(): Promise<void> {
                 } else if (cleanedRoute.rewardItemId === "items:/Lotus/Types/Restoratives/Consumable/HunterTool") {
                     cleanedRoute.quantityMin = 10;
                     cleanedRoute.quantityMax = 10;
-                }
-            }
-        }
-        // Enrich vendor/nightwave routes that had unknown/null costs when verified corpus/syndicate ledger has exact costs
-        if (
-            (cleanedRoute.sourceKind === "vendor" || cleanedRoute.sourceKind === "nightwave" || cleanedRoute.sourceKind === "market")
-            && cleanedRoute.sourceId !== "data:nightwave/rank-reward"
-            && !protectedCertIds.has(cleanedRoute.rewardItemId)
-            && (cleanedRoute.costsDisposition === "unknown" || cleanedRoute.costs.some((c) => c.amount == null))
-        ) {
-            const altLookupId = cleanedRoute.rewardItemId.startsWith("mods:")
-                ? `items:${cleanedRoute.rewardItemId.slice(5)}`
-                : cleanedRoute.rewardItemId.startsWith("items:")
-                    ? `mods:${cleanedRoute.rewardItemId.slice(6)}`
-                    : null;
-            const ledgerOpps = [
-                ...(cachedLedgersForEnrich.opportunitiesByEntry.get(cleanedRoute.rewardItemId) ?? []),
-                ...(altLookupId ? cachedLedgersForEnrich.opportunitiesByEntry.get(altLookupId) ?? [] : []),
-            ];
-            const srcTail = cleanedRoute.sourceId.split("/").pop()?.toLowerCase() ?? "";
-            const resolveEnrichCostId = (c: { currencyOrItemId: string | null; rawLabel: string }): string | null => {
-                if (c.currencyOrItemId) return c.currencyOrItemId;
-                const rl = (c.rawLabel ?? "").trim().toLowerCase();
-                if (rl === "standing") {
-                    if (cleanedRoute.sourceId.includes("hollvania/")) return "currency:standing/the-hex";
-                    if (cleanedRoute.sourceId.startsWith("data:vendor/syndicate/")) {
-                        return `currency:standing/${cleanedRoute.sourceId.slice("data:vendor/syndicate/".length)}`;
-                    }
-                    if (cleanedRoute.sourceId.includes("/cetus/")) return "currency:standing/ostron";
-                    if (cleanedRoute.sourceId.includes("/fortuna/")) return "currency:standing/solaris-united";
-                    if (cleanedRoute.sourceId.includes("/deimos/")) return "currency:standing/entrati";
-                }
-                if (rl === "beating heartstrings") return "items:/Lotus/Types/Gameplay/1999Wf/Resources/TempleDefenseResource";
-                if (rl === "vitus essence") return "items:/Lotus/Types/Items/MiscItems/Elitium";
-                if (rl.includes("nightwave") || rl.includes("nora")) return "currency:nightwave-cred";
-                if (rl === "credits") return "currency:credits";
-                if (rl === "platinum") return "currency:platinum";
-                return null;
-            };
-            const matchingCostOpp = ledgerOpps.find((o) => {
-                if (!o.costs || o.costs.length === 0) return false;
-                if (!o.costs.every((c) => resolveEnrichCostId(c) !== null && typeof c.amount === "number" && c.amount > 0)) return false;
-                const oSrc = o.sourceId.toLowerCase();
-                return (
-                    oSrc === cleanedRoute.sourceId.toLowerCase()
-                    || (srcTail.length >= 4 && oSrc.includes(srcTail))
-                    || (cleanedRoute.sourceKind === "nightwave" && oSrc.includes("nightwave"))
-                    || (cleanedRoute.sourceId.includes("hollvania/") && (oSrc.includes("velimir") || oSrc.includes("minerva") || oSrc.includes("flare") || oSrc.includes("hex")))
-                    || (cleanedRoute.sourceId.includes("arbitrations/galatea") && (oSrc.includes("arbitration") || oSrc.includes("galatea")))
-                    || (cleanedRoute.sourceId.includes("simaris") && (oSrc.includes("library") || oSrc.includes("simaris")))
-                );
-            });
-            if (matchingCostOpp) {
-                const newCosts: Array<{ currencyId: string; amount: number }> = [];
-                const newInputs: Array<{ itemId: string; count: number }> = [];
-                let allValid = true;
-                for (const c of matchingCostOpp.costs) {
-                    const resolvedCid = resolveEnrichCostId(c);
-                    if (!resolvedCid || typeof c.amount !== "number" || c.amount <= 0) {
-                        allValid = false;
-                        break;
-                    }
-                    if (resolvedCid.startsWith("items:")) {
-                        if (!effectiveCatalog.recordsById[resolvedCid]) {
-                            allValid = false;
-                            break;
-                        }
-                        if (c.consumed !== false) newInputs.push({ itemId: resolvedCid, count: c.amount });
-                    } else {
-                        newCosts.push({ currencyId: resolvedCid, amount: c.amount });
-                    }
-                }
-                if (allValid && (newCosts.length > 0 || newInputs.length > 0)) {
-                    if (newCosts.length > 0) {
-                        cleanedRoute.costs = newCosts;
-                        cleanedRoute.costsDisposition = "known";
-                    }
-                    if (newInputs.length > 0 && cleanedRoute.inputs.length === 0) {
-                        cleanedRoute.inputs = newInputs;
-                        cleanedRoute.inputDisposition = "known";
-                        if (cleanedRoute.costsDisposition === "unknown" && newCosts.length === 0) {
-                            cleanedRoute.costsDisposition = "none";
-                        }
-                    }
                 }
             }
         }
@@ -1669,7 +1638,7 @@ async function main(): Promise<void> {
     }
     await writeFileAtomically(path.join(ROOT, "scripts/data/acquisition-overhaul/conclave-variant-slot-crosswalk.v1.auto.json"),
         JSON.stringify({ schemaVersion: 1, officialSha256: officialSnapshot.sha256,
-            entries: buildConclaveVariantSlotCrosswalk(publishableRoutes, officialRows) }, null, 2) + "\n");
+            entries: conclaveVariantSlotCrosswalkEntries }, null, 2) + "\n");
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/weekly-track-booster-reviews.v1.auto.json.gz"),
         JSON.stringify({ schemaVersion: 1, reviews: buildWeeklyTrackBoosterReviews(publishableRoutes) }), 9);
     await writeGzipIfChanged(path.join(ROOT, "scripts/data/acquisition-overhaul/conflicting-table-reviews.v1.auto.json.gz"),
@@ -2069,11 +2038,27 @@ async function main(): Promise<void> {
     // Generate compact gzipped runtime dispositions asset for searchable items without direct routes or recipes.
     seedInventoryMeta(inventoryMetaJson as InventoryMetaRecord[]);
     const searchableEntries = getCatalogSearchEntries();
-    const searchableCatalogIds = searchableEntries.map((entry) =>
-        entry.kind === "mod" || entry.kind === "arcane"
-            ? (effectiveCatalog.recordsById[`mods:${entry.id}`] ? `mods:${entry.id}` : `items:${entry.id}`)
-            : `items:${entry.id}`,
+    const searchableCatalogIdSet = new Set<string>(
+        searchableEntries.map((entry) =>
+            entry.kind === "mod" || entry.kind === "arcane"
+                ? (effectiveCatalog.recordsById[`mods:${entry.id}`] ? `mods:${entry.id}` : `items:${entry.id}`)
+                : `items:${entry.id}`,
+        ),
     );
+    // Union pure upstream canonical scope inventory IDs (non-item canonical prefixes + pack/blessing/package records;
+    // ZERO verification ledger data — purely the scope inventory produced by auditCanonicalAcquisitionScope.ts).
+    const canonicalInventoryPath = path.join(ROOT, "scripts/data/acquisition-verification/canonical-entry-inventory.v1.json.gz");
+    if (existsSync(canonicalInventoryPath)) {
+        const canonicalInventoryRaw = JSON.parse(
+            gunzipSync(await readFile(canonicalInventoryPath)).toString("utf8"),
+        ) as { canonicalEntries?: Array<{ canonicalId?: string }> };
+        for (const entry of canonicalInventoryRaw.canonicalEntries ?? []) {
+            if (typeof entry?.canonicalId === "string" && entry.canonicalId.length > 0) {
+                searchableCatalogIdSet.add(entry.canonicalId);
+            }
+        }
+    }
+    const searchableCatalogIds = [...searchableCatalogIdSet];
     const remainingDispositionsRaw = JSON.parse(
         await readFile(path.join(ROOT, "scripts/data/acquisition-overhaul/remaining-item-dispositions.v1.json"), "utf8"),
     ) as { entries?: Array<{ itemId: string; name: string; disposition: string; reason: string; evidenceUrl: string }> };

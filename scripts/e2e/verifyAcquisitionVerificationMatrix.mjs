@@ -154,10 +154,13 @@ async function inspectLinks(page, label) {
     );
     const badRepoLinks = links.filter((l) => /github\.com\/Appl3Tree\/Tenno-Hub/i.test(l.href) && !/settings/i.test(window.location.hash));
     const mislabeledPatchNotes = links.filter((l) => /warframe\.com\/.*patch-notes/i.test(l.href) && /^Wiki$/i.test(l.text));
+    const mislabeledWikiAsOfficial = links.filter(
+        (l) => /(?:wiki\.warframe\.com|warframe\.fandom\.com)/i.test(l.href) && /Official (?:Warframe News|Patch Notes)/i.test(l.text),
+    );
     const blogLinks = links.filter((l) => /warplantool\.com|destructoid\.com|primagames\.com|shacknews\.com|gamesfuze\.com|gosunoob\.com|warframe\.today|orokinarchives\.com/i.test(l.href));
-    if (badRepoLinks.length || mislabeledPatchNotes.length || blogLinks.length) {
+    if (badRepoLinks.length || mislabeledPatchNotes.length || mislabeledWikiAsOfficial.length || blogLinks.length) {
         throw new Error(
-            `[${label}] Invalid evidence links detected: badRepo=${JSON.stringify(badRepoLinks)} mislabeled=${JSON.stringify(mislabeledPatchNotes)} blogs=${JSON.stringify(blogLinks)}`,
+            `[${label}] Invalid evidence links detected: badRepo=${JSON.stringify(badRepoLinks)} mislabeledPatch=${JSON.stringify(mislabeledPatchNotes)} mislabeledWiki=${JSON.stringify(mislabeledWikiAsOfficial)} blogs=${JSON.stringify(blogLinks)}`,
         );
     }
     return links;
@@ -412,7 +415,210 @@ async function runConfig(engineName, launcher, base, port, vp, theme, captureSho
             checks.push({ id: "reflow_320px", ok: true, dims: narrowDims });
         }
 
-        // 8. Cross-page surfaces (Codex, Inventory, Farming Planner, Relic Planner)
+        // 8. All 16 live re-audit failure examples + rescued Update 37 Melee Galvanized mods
+        const liveReauditExamples = [
+            {
+                id: "primed_blunderbuss",
+                kind: "mod",
+                path: "/Lotus/Upgrades/Mods/Shotgun/Expert/WeaponCritChanceModExpert",
+                title: "Primed Blunderbuss",
+                mustMatch: [/No Public Release Verified/i, /Excluded from playable collections/i],
+                mustNotMatch: [/Iron Wake/i, /Flawed Mod Variant/i, /2012-10-25/i, /warframe\.market/i, /\+ Pin Goal/i],
+            },
+            {
+                id: "primed_fury",
+                kind: "mod",
+                path: "/Lotus/Upgrades/Mods/Melee/Expert/WeaponFireRateModExpert",
+                title: "Primed Fury",
+                mustMatch: [/Daily Tribute/i, /200/],
+                mustNotMatch: [/Iron Wake/i, /Flawed Mod Variant/i, /warframe\.market/i],
+            },
+            {
+                id: "primed_vigor",
+                kind: "mod",
+                path: "/Lotus/Upgrades/Mods/Warframe/Expert/VigorModExpert",
+                title: "Primed Vigor",
+                mustMatch: [/Daily Tribute/i, /200/],
+                mustNotMatch: [/Iron Wake/i, /Flawed Mod Variant/i, /warframe\.market/i],
+            },
+            {
+                id: "primed_sure_footed",
+                kind: "mod",
+                path: "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarKnockdownResistanceModExpert",
+                title: "Primed Sure Footed",
+                mustMatch: [/Daily Tribute/i, /400/],
+                mustNotMatch: [/Iron Wake/i, /Flawed Mod Variant/i, /warframe\.market/i],
+            },
+            {
+                id: "primed_charged_chamber",
+                kind: "mod",
+                path: "/Lotus/Upgrades/Mods/Rifle/Expert/SniperReloadDamageModExpert",
+                title: "Primed Charged Chamber",
+                mustMatch: [/No Global Release Verified/i, /Primed Chamber/i],
+                mustNotMatch: [/Iron Wake/i, /Flawed Mod Variant/i, /warframe\.market/i],
+            },
+            {
+                id: "primed_fast_deflection",
+                kind: "mod",
+                path: "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarShieldRechargeRateModExpert",
+                title: "Primed Fast Deflection",
+                mustMatch: [/No Public Release Verified/i],
+                mustNotMatch: [/Iron Wake/i, /Flawed Mod Variant/i, /warframe\.market/i],
+            },
+            {
+                id: "primed_electrified_barrel",
+                kind: "mod",
+                path: "/Lotus/Upgrades/Mods/Archwing/Rifle/Expert/ArchwingWeaponElectricityDamageModExpert",
+                title: "Primed Electrified Barrel",
+                mustMatch: [/No Public Release Verified/i],
+                mustNotMatch: [/Iron Wake/i, /Flawed Mod Variant/i, /warframe\.market/i],
+            },
+            {
+                id: "magnetic_might",
+                kind: "mod",
+                path: "/Lotus/Upgrades/Mods/Pistol/DualStat/MagneticCritDamagePistolMod",
+                title: "Magnetic Might",
+                mustMatch: [/The Hex/i, /inbox/i],
+                mustNotMatch: [/Retired \/ Trade-Only/i, /player-to-player trading/i, /warframe\.market/i],
+            },
+            {
+                id: "agility_drift",
+                kind: "mod",
+                path: "/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModAgility",
+                title: "Agility Drift",
+                mustMatch: [/Agility Test/i, /Lua/i],
+                mustNotMatch: [/Retired \/ Trade-Only/i],
+            },
+            {
+                id: "coaction_drift",
+                kind: "mod",
+                path: "/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModCollaboration",
+                title: "Coaction Drift",
+                mustMatch: [/Collaboration Test/i, /Lua/i],
+                mustNotMatch: [/Retired \/ Trade-Only/i],
+            },
+            {
+                id: "cunning_drift",
+                kind: "mod",
+                path: "/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModCunning",
+                title: "Cunning Drift",
+                mustMatch: [/Cunning Test/i, /Lua/i],
+                mustNotMatch: [/Retired \/ Trade-Only/i],
+            },
+            {
+                id: "endurance_drift",
+                kind: "mod",
+                path: "/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModEndurance",
+                title: "Endurance Drift",
+                mustMatch: [/Endurance Test/i, /Lua/i],
+                mustNotMatch: [/Retired \/ Trade-Only/i],
+            },
+            {
+                id: "power_drift",
+                kind: "mod",
+                path: "/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModPower",
+                title: "Power Drift",
+                mustMatch: [/Power Test/i, /Lua/i],
+                mustNotMatch: [/Retired \/ Trade-Only/i],
+            },
+            {
+                id: "speed_drift",
+                kind: "mod",
+                path: "/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModSpeed",
+                title: "Speed Drift",
+                mustMatch: [/Speed Test/i, /Lua/i],
+                mustNotMatch: [/Retired \/ Trade-Only/i],
+            },
+            {
+                id: "stealth_drift",
+                kind: "mod",
+                path: "/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModStealth",
+                title: "Stealth Drift",
+                mustMatch: [/Stealth Test/i, /Lua/i],
+                mustNotMatch: [/Retired \/ Trade-Only/i],
+            },
+            {
+                id: "adarza_claws",
+                kind: "item",
+                path: "/Lotus/Types/Friendly/Pets/BeastWeapons/AdarzaPetWeapon",
+                title: "Adarza Claws",
+                mustMatch: [/Adarza Kavat/i, /Beast/i],
+                mustNotMatch: [/Companion Precept/i, /precept mod/i, /warframe\.market/i],
+            },
+            {
+                id: "galvanized_steel",
+                kind: "mod",
+                path: "/Lotus/Upgrades/Mods/Melee/Expert/WeaponCritChanceSPMod",
+                title: "Galvanized Steel",
+                mustMatch: [/Vitus Essence/i, /20/],
+                mustNotMatch: [/Iron Wake/i, /No Public Release/i],
+            },
+        ];
+
+        for (const ex of liveReauditExamples) {
+            const targetHash = `#search-detail?kind=${ex.kind}&id=${encodeURIComponent(ex.path)}`;
+            if (page.url().startsWith(base)) {
+                await page.evaluate((h) => {
+                    window.location.hash = h;
+                }, targetHash);
+            } else {
+                await page.goto(`${base}${targetHash}`, {
+                    waitUntil: "domcontentloaded",
+                });
+            }
+            if (theme === "light") {
+                await page.evaluate(() => document.documentElement.classList.add("theme-light"));
+            }
+            await openHowToGetTab(page, vp.mobile, ex.title);
+            const { text, hrefs } = await page.evaluate(() => {
+                const root = document.querySelector('[role="dialog"]') || document.body;
+                return {
+                    text: root.innerText || "",
+                    hrefs: [...root.querySelectorAll("a[href]")].map((a) => a.getAttribute("href") || ""),
+                };
+            });
+            for (const re of ex.mustMatch) {
+                if (!re.test(text)) {
+                    throw new Error(`[${tag}:${ex.id}] Expected rendered dossier to match ${re} but text was: ${text.slice(0, 600)}`);
+                }
+            }
+            for (const re of ex.mustNotMatch) {
+                if (re.test(text) || hrefs.some((h) => re.test(h))) {
+                    throw new Error(`[${tag}:${ex.id}] Forbidden stale text/link matched ${re} in rendered dossier.`);
+                }
+            }
+            await inspectLinks(page, `${tag}:${ex.id}`);
+            const dims = await checkNoHorizontalOverflow(page, `${tag}:${ex.id}`);
+            if (captureShots && ["primed_blunderbuss", "primed_fury", "magnetic_might", "coaction_drift", "adarza_claws", "galvanized_steel"].includes(ex.id)) {
+                await page.screenshot({ path: path.join(SHOTS_DIR, `${tag}-${ex.id}.png`), fullPage: false });
+            }
+            checks.push({ id: `reaudit_${ex.id}`, ok: true, dims });
+        }
+
+        // 9. Codex negative check: Primed Blunderbuss excluded from Codex search; Galvanized Steel present
+        await page.goto(`${base}#/codex?q=Primed%20Blunderbuss`, { waitUntil: "domcontentloaded" });
+        if (theme === "light") {
+            await page.evaluate(() => document.documentElement.classList.add("theme-light"));
+        }
+        await page.waitForFunction(
+            () => {
+                const txt = document.querySelector("h1#codex-page-title + span")?.textContent || "";
+                return /0 collectibles|0 \/|No matching/i.test(txt) || /No matching collectibles/i.test(document.body.innerText || "");
+            },
+            undefined,
+            { timeout: 15000 },
+        );
+        checks.push({ id: "codex_excludes_primed_blunderbuss", ok: true });
+
+        await page.goto(`${base}#/codex?q=Galvanized%20Steel`, { waitUntil: "domcontentloaded" });
+        await page.waitForFunction(
+            () => /Galvanized Steel/i.test(document.querySelector("main")?.innerText || "") && !/0 collectibles/i.test(document.querySelector("h1#codex-page-title + span")?.textContent || ""),
+            undefined,
+            { timeout: 15000 },
+        );
+        checks.push({ id: "codex_includes_galvanized_steel", ok: true });
+
+        // 10. Cross-page surfaces (Codex, Inventory, Farming Planner, Relic Planner)
         for (const routeHash of ["#/codex", "#/inventory", "#/farming", "#/relic-planner"]) {
             await page.goto(`${base}${routeHash}`, { waitUntil: "domcontentloaded" });
             await page.waitForFunction(() => (document.querySelector("main")?.innerText || "").length > 40, undefined, { timeout: 15000 });

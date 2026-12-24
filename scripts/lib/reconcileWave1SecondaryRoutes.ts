@@ -1,9 +1,7 @@
-import { createHash } from "node:crypto";
 import type { OfficialRow } from "./officialDropTables";
-import {
-    AcquisitionRouteSchema,
-    type AcquisitionRoute,
-    type SourceEvidence,
+import type {
+    AcquisitionRoute,
+    SourceEvidence,
 } from "../../src/domain/items/normalizedFarmingData";
 import type {
     AcquisitionQuarantineLedger,
@@ -737,29 +735,6 @@ function createEmptyCounts(): Record<QuarantineReason, number> {
     };
 }
 
-function buildIronWakeReplacementRoute(route: AcquisitionRoute, sourceId: string): AcquisitionRoute {
-    const evidence = wikiEvidence({ ...route, sourceId });
-    if (!evidence) throw new Error(`Missing reviewed Wiki evidence for Iron Wake replacement: ${route.rewardItemId}`);
-    const digest = createHash("sha256").update(`${route.rewardItemId}|${sourceId}`).digest("hex").slice(0, 24);
-    return AcquisitionRouteSchema.parse({
-        ...route,
-        id: `route:wave1-replacement/${digest}`,
-        sourceId,
-        sourceKind: "vendor",
-        context: { vendorId: sourceId, locationLabel: "Iron Wake Dumpster" },
-        quantityMin: 1,
-        quantityMax: 1,
-        chance: { kind: "unknown", reason: "Iron Wake Dumpster stock is purchased directly for Credits rather than rolled on a drop table." },
-        inputDisposition: "none",
-        inputs: [],
-        costsDisposition: "unknown",
-        costs: [],
-        prerequisitesDisposition: "partially-known",
-        prerequisites: [{ kind: "quest", id: "quest_chains_of_harrow" }],
-        availability: "available",
-        evidence: [evidence],
-    });
-}
 
 export function buildAcquisitionQuarantineLedger(entries: readonly QuarantinedAcquisitionRoute[]): AcquisitionQuarantineLedger {
     const sorted = [...entries].sort((a, b) => a.routeId.localeCompare(b.routeId) || a.reason.localeCompare(b.reason));
@@ -781,7 +756,6 @@ export function reconcileWave1SecondaryRoutes(input: {
     const exportIndexes = buildExportIndexes(input.exportData);
     const quarantined: QuarantinedAcquisitionRoute[] = [];
     const output: AcquisitionRoute[] = [];
-    const seenReplacementIds = new Set<string>();
     const stats: Wave1ReconciliationStats = {
         totalRoutes: input.routes.length,
         secondaryOnlyRoutes: 0,
@@ -820,14 +794,7 @@ export function reconcileWave1SecondaryRoutes(input: {
         };
 
         if (original.rewardItemId.startsWith("mods:") && /(?:^|\/)Beginner(?:\/|$)/i.test(original.rewardItemId.slice(5))) {
-            recordQuarantine("retired-replaced", "Flawed/Beginner mod mission and enemy drop projections were retired; Flawed Mods are now purchased from the Iron Wake Dumpster.", "data:vendor/iron-wake/dumpster");
-            if (input.catalogById[original.rewardItemId]) {
-                const replacement = buildIronWakeReplacementRoute(original, "data:vendor/iron-wake/palladino");
-                if (!seenReplacementIds.has(replacement.id)) {
-                    seenReplacementIds.add(replacement.id);
-                    output.push(replacement);
-                }
-            }
+            recordQuarantine("retired-replaced", "Flawed/Beginner mod mission and enemy drop projections were retired; Flawed Mods are now purchased from Steel Meridian Surplus at Iron Wake.", "data:vendor/iron-wake/steel-meridian-surplus");
             continue;
         }
 

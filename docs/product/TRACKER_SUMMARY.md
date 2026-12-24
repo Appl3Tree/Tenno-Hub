@@ -5,9 +5,9 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 - **Features:** 38 total (38 verified, 8 proposed additions)
 - **Defects:** 0 open (0 P0, 0 P1, 12 regressions)
 - **API Fields:** 30 tracked (27 integrated, 0 upgrade planned)
-- **QA Expectation Cases:** 43 expected (43 passed, 0 failed, 0 uncovered)
-- **Research & Decisions:** 23 primary citations, 12 architectural decisions
-- **Release Gates:** 17 / 17 passing
+- **QA Expectation Cases:** 45 expected (45 passed, 0 failed, 0 uncovered)
+- **Research & Decisions:** 23 primary citations, 13 architectural decisions
+- **Release Gates:** 18 / 18 passing
 
 ## Canonical Route & Overlay Coverage (23 Canonical Slugs + `#search-detail`)
 
@@ -23,7 +23,7 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `challenges` | `FEAT-CHALLENGES` | 0 | 1 |
 | `account-profile` | `FEAT-ACCOUNT-PROFILE` | 2 | 1 |
 | `handbook` | `FEAT-HANDBOOK` | 1 | 1 |
-| `codex` | `FEAT-CODEX-RELEASE-DATA`, `FEAT-CODEX-UNIFIED`, `FEAT-CODEX-INCLUSION-EXCLUSION-FILTERS` | 5 | 5 |
+| `codex` | `FEAT-CODEX-RELEASE-DATA`, `FEAT-CODEX-UNIFIED`, `FEAT-CODEX-INCLUSION-EXCLUSION-FILTERS` | 6 | 5 |
 | `inventory` | `FEAT-INVENTORY`, `FEAT-CODEX-SPECIALIST-SYNC`, `FEAT-CATALOG-MEDIA-UI-ROLLOUT` | 3 | 3 |
 | `mods` | `FEAT-MODS` | 1 | 1 |
 | `arcanes` | `FEAT-ARCANES` | 0 | 1 |
@@ -36,7 +36,7 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `imports` | `FEAT-IMPORTS` | 0 | 1 |
 | `settings` | `FEAT-SETTINGS` | 2 | 1 |
 | `diagnostics` | `FEAT-DEV-TRACKER`, `FEAT-DIAGNOSTICS` | 1 | 2 |
-| `#search-detail` | `FEAT-SEARCH-DETAIL`, `FEAT-CATALOG-MEDIA-SAME-ORIGIN`, `FEAT-ACQUISITION-VERIFICATION` | 3 | 4 |
+| `#search-detail` | `FEAT-SEARCH-DETAIL`, `FEAT-CATALOG-MEDIA-SAME-ORIGIN`, `FEAT-ACQUISITION-VERIFICATION` | 7 | 6 |
 
 ## Feature & Capability Registry (38)
 
@@ -78,10 +78,10 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `FEAT-CODEX-SPECIALIST-SYNC` | `M3` | `inventory` | `P1` | `released` | `independently_verified` | 1 | 1 | proposed |
 | `FEAT-CATALOG-MEDIA-SAME-ORIGIN` | `M1` | `#search-detail` | `P0` | `verified` | `independently_verified` | 2 | 1 | proposed |
 | `FEAT-CATALOG-MEDIA-UI-ROLLOUT` | `M2` | `inventory` | `P0` | `verified` | `independently_verified` | 1 | 1 | proposed |
-| `FEAT-ACQUISITION-VERIFICATION` | `M2` | `#search-detail` | `P0` | `verified` | `independently_verified` | 2 | 2 | core |
+| `FEAT-ACQUISITION-VERIFICATION` | `M2` | `#search-detail` | `P0` | `verified` | `independently_verified` | 7 | 4 | core |
 | `FEAT-CODEX-INCLUSION-EXCLUSION-FILTERS` | `M3` | `codex` | `P0` | `released` | `independently_verified` | 3 | 3 | core |
 
-## Verified Baseline Defect Ledger (51)
+## Verified Baseline Defect Ledger (56)
 
 | ID | Sev | Milestone | Feature | Status | Regression | Primary Anchor | Title |
 |---|---|---|---|---|---|---|---|
@@ -136,6 +136,11 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `DEF-CODEX-CATEGORY-PRIME-EXCLUSION-UX` | `P0` | `M3` | `FEAT-CODEX-INCLUSION-EXCLUSION-FILTERS` | `released` | `no` | `src/pages/Codex.tsx` | Codex Category Bubbles Reset on Second Activation Instead of Cycling to Exclude, and Prime & Availability Lacks Multi-Select Exclusion |
 | `DEF-CODEX-NOT-MASTERED-DROPS-NA` | `P0` | `M3` | `FEAT-CODEX-INCLUSION-EXCLUSION-FILTERS` | `released` | `no` | `src/domain/codex/codexEngine.ts` | Codex 'Not Mastered' Drops All Items Without Mastery (Mods 1,617->0, Arcanes 191->0) and Misclassifies Modular/Exalted Eligibility |
 | `DEF-CODEX-PRIME-CLASSIFICATION-PARITY` | `P0` | `M3` | `FEAT-CODEX-INCLUSION-EXCLUSION-FILTERS` | `released` | `no` | `scripts/generate/generateCodexReleaseIndex.ts` | Codex Prime Classification Diverges Across 1,474 Entries (70 Primed Mods, 577 Prime-Named Cosmetics/Resources, 777 Prime Blueprints/Parts, Vanguard Relics & Live Resurgence) |
+| `DEF-ACQ-REAUDIT-PRIMED-BLUNDERBUSS-IRON-WAKE` | `P0` | `M2` | `FEAT-ACQUISITION-VERIFICATION` | `verified` | `no` | `scripts/lib/reconcileCatalogAcquisitionCoverage.ts` | Iron Wake Path Regex Fabricates Flawed Mod Acquisitions for Unreleased Primed Blunderbuss & Expert Mods and Mislabels Daily Tribute Primed Mods |
+| `DEF-ACQ-REAUDIT-TRADE-ONLY-AND-RETIRED-FALLBACKS` | `P0` | `M2` | `FEAT-ACQUISITION-VERIFICATION` | `verified` | `no` | `scripts/lib/reconcileCatalogAcquisitionCoverage.ts` | Catch-All Trade-Only and Archived-Game-Record Fallbacks Fabricate Retirement for Magnetic Might, All 7 Lua Drift Mods, Truth's Flame, Mentor's Legacy & Kinbound Mods |
+| `DEF-ACQ-REAUDIT-COMPANION-PRECEPT-REGEX` | `P0` | `M2` | `FEAT-ACQUISITION-VERIFICATION` | `verified` | `no` | `scripts/lib/reconcileCatalogAcquisitionCoverage.ts` | Broad /Pet|Sentinel|Beast/i Regex Misclassifies All 17 Beast Claw Weapons, 3 Loid Sentinel Blueprints & 3 Snipetron Parts as Tradable Companion Precept Mods |
+| `DEF-ACQ-REAUDIT-GALVANIZED-MELEE-FALSE-EXCLUSION` | `P0` | `M2` | `FEAT-ACQUISITION-VERIFICATION` | `verified` | `no` | `scripts/generate/generateCodexReleaseIndex.ts` | Name-Based /expert/ Exclusion Filter Falsely Excludes Released Update 37 Melee Galvanized Mods (Galvanized Steel, Reflex, Elementalist) from Codex & Acquisition Scope |
+| `DEF-ACQ-REAUDIT-SELF-CERTIFICATION-AND-EVIDENCE` | `P0` | `M2` | `FEAT-ACQUISITION-VERIFICATION` | `verified` | `no` | `scripts/buildAcquisitionVerificationLedgers.ts` | Automated Self-Certification, Stats/Generic Wiki Citation Bypass, Ignored Extra Routes, Mislabelled Wiki Links, Untradable Market Links & Artifact Hash/Quest Status Drift |
 
 ## API Source Field Accountability (30)
 
@@ -200,7 +205,7 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `RES-WW-AND-FANDOM-THREE-SOURCE-CORPUS` | `fandom_wiki` | `45.0.5` | [Link](https://warframe.fandom.com/wiki/Rathuum?oldid=2649298) | Warframe Wiki (wiki.warframe.com) & Warframe Fandom Archive (warframe.fandom.com) Live Harvest Corpus |
 | `RES-WW-PRIME-LEGENDS-AND-MASTERY-ELIGIBILITY` | `warframe_wiki` | `45.0.5` | [Link](https://wiki.warframe.com/w/Prime_Legends?oldid=2835000) | Warframe Wiki Prime Vault, Prime Legends (Update 45 Perita), Vanguard Relics & Mastery Rank Eligibility Rules |
 
-## Architectural & Product Decisions (12)
+## Architectural & Product Decisions (13)
 
 | ID | Status | Date | Approval Needed | Title |
 |---|---|---|---|---|
@@ -216,6 +221,7 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `DEC-SAME-ORIGIN-MEDIA-PACK` | `accepted` | `2026-12-22` | `no` | Serve Content-Hashed Same-Origin WebP Artwork (128px Thumb + 288px Detail) via SHA256-Locked GitHub Release Pack |
 | `DEC-ACQUISITION-THREE-SOURCE-LEDGERS` | `accepted` | `2026-12-22` | `no` | Enforce Independent Bidirectional Three-Source Online Verification (DE Official + Warframe Wiki + Fandom Archive) with Auditable Ledgers |
 | `DEC-CODEX-TRI-STATE-AND-MASTERY-FILTERS` | `accepted` | `2026-12-23` | `no` | Adopt Tri-State Cycling Pills + Sibling +/- Direct Actions + Broad Hide-Mastered Default with Optional Equipment-Only Refinement |
+| `DEC-ACQUISITION-REAUDIT-TWO-PASS-RECEIPTS` | `accepted` | `2026-12-23` | `no` | Invalidate Automated Self-Certification and Require Distinct Pass A Blind Research + Pass B Independent Review Receipts with Passage-Level Claim Proof |
 
 ## Performance Budgets (19)
 
@@ -241,7 +247,7 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `PERF-ACQ-DETAIL-WARM-DESKTOP` | Warm How to Get detail navigation & route paint (Citrine Blueprint / Judgement Points, Desktop 1440x900) | 250 ms | 30 | `passing` |
 | `PERF-ACQ-DETAIL-WARM-MOBILE` | Warm How to Get detail navigation & route paint (Citrine Blueprint / Judgement Points, Mobile 390x844 4x CPU) | 400 ms | 30 | `passing` |
 
-## Mandatory Release Gates (17)
+## Mandatory Release Gates (18)
 
 | ID | Milestone | Status | Required | Command |
 |---|---|---|---|---|
@@ -261,4 +267,5 @@ Generated deterministically from `src/dev/tracker/shards/*.json` against baselin
 | `GATE-CODEX-RELEASE-AUDIT` | `M1` | `passing` | `yes` | `npm run audit:codex-releases && npm run verify:codex-records` |
 | `GATE-CATALOG-MEDIA-INTEGRITY` | `M1` | `passing` | `yes` | `npm run validate:catalog-media && npm run verify:dist-budget` |
 | `GATE-ACQUISITION-THREE-SOURCE-VERIFICATION` | `M2` | `passing` | `yes` | `npm run audit:acquisition-complete && npm run audit:acquisition-validation && npm run test:e2e:acquisition-verification && npm run benchmark:acquisition-30run` |
+| `GATE-ACQUISITION-REAUDIT` | `M2` | `passing` | `yes` | `npx vitest run scripts/__tests__/acquisitionReauditFaultInjection.test.ts && npm run audit:acquisition-complete && npm run audit:acquisition-validation && npm run test:e2e:acquisition-verification && npm run benchmark:acquisition-30run` |
 | `GATE-CODEX-FILTER-MATRIX` | `M3` | `passing` | `yes` | `npm run verify:codex-filters` |

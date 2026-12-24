@@ -1,68 +1,69 @@
 {
   "schemaVersion": 1,
-  "generatedAtUtc": "2026-12-23T17:36:45.930Z",
+  "generatedAtUtc": "2026-12-24T07:17:50.570Z",
   "generator": "scripts/buildAcquisitionVerificationLedgers.ts",
   "fingerprints": {
-    "canonicalInventorySha256": "db92e7112f22f44ffcf24fa22807a2e989693bd7bd22dd68c9f8e3e78c7f2159",
-    "independentInventorySha256": "006bde82d099a7695ec1bb4a972edf7dbe06c42c58d6b7611dd124bf4e562fe0",
+    "canonicalInventorySha256": "0609275141e4eab37cbc9244a2ac4de6941befe20649b061e00a8e1e790661c8",
+    "independentInventorySha256": "bde7490e0e30c45cdf65888f5245c8bc00567ccf7ed2d412026e08669df09bd7",
     "deDropTablesSha256": "2573a0692ff6aea9d800653e4889bf352c11c974c83e6d64948c65711a5f33cb",
     "deDropTablesPublishedDate": "16 December, 2026",
     "warframeWikiUniverseSha256": "43f4bd13b0e588b4509a1f7811b1770b4d70e72698e1a258c8a613af85a283f7",
     "fandomWikiUniverseSha256": "74cad2e3269169ce2183637880ed1c658735f3d6267922c564acdf829969f366",
-    "productionRoutesSha256": "6cc9e2f792085a280701fc20687eddc0f84937096cfedf2eec8ea866f76c1a40",
-    "productionDispositionsSha256": "aedca4b6187f265c28dce8bcee1590217d7a91f27f439edbba0d21d9dfe24012"
+    "productionRoutesSha256": "508e56e988182438680f4dfe9e711f3acb436b71252532826b047c8ca1224247",
+    "productionDispositionsSha256": "615c98e7ce713defed4f89997eb03d5e13131f70f7cee9525876690d52373dea",
+    "productionDispositionsUncompressedSha256": "48cbfa1d03eea386789ed65d5450c3c3a86223ca2cb1f47a6ca5b334cdf7877a"
   },
   "denominators": {
-    "canonicalEntriesTotal": 25475,
-    "acquisitionBearingTotal": 24509,
+    "canonicalEntriesTotal": 25352,
+    "acquisitionBearingTotal": 24386,
     "inherentOrBaseTotal": 903,
     "redirectedWrapperTotal": 63,
-    "aliasesTotal": 4988,
-    "excludedInternalTotal": 2253,
-    "sourceChecksTotal": 76425,
-    "expectedSourceChecksTotal": 76425,
+    "aliasesTotal": 4927,
+    "excludedInternalTotal": 2437,
+    "sourceChecksTotal": 76056,
+    "expectedSourceChecksTotal": 76056,
     "missingProviderCheckPairsTotal": 0,
-    "independentOpportunitiesTotal": 54193,
-    "independentCurrentOpportunities": 52519,
-    "independentHistoricalOpportunities": 1674,
-    "entriesWithAtLeastOneIndependentOpportunity": 10030,
-    "entriesWithAllThreeProvidersChecked": 25475,
-    "entriesWithFullThreeSourceCorroboration": 6708,
-    "productionRoutesTotal": 59371,
-    "productionDispositionsTotal": 15937,
+    "independentOpportunitiesTotal": 55757,
+    "independentCurrentOpportunities": 53762,
+    "independentHistoricalOpportunities": 1995,
+    "entriesWithAtLeastOneIndependentOpportunity": 12244,
+    "entriesWithAllThreeProvidersChecked": 25352,
+    "entriesWithFullThreeSourceCorroboration": 3015,
+    "productionRoutesTotal": 58716,
+    "productionDispositionsTotal": 15954,
     "quarantinedRoutesTotal": 541,
-    "legacyRemainingDispositionsTotal": 81,
+    "legacyRemainingDispositionsTotal": 178,
     "legacyCertificationsTotal": 2429,
     "legacyCertificationsMissingFandom": 2429,
     "researchReviewsTotal": 5864,
-    "decisionsTotal": 37775
+    "decisionsTotal": 37853
   },
   "threeSourceTallies": {
     "de_official": {
-      "supports": 6804,
+      "supports": 3598,
       "contradicts": 0,
       "historical_only": 0,
-      "searched_no_match": 1152,
-      "outside_scope": 17519,
+      "searched_no_match": 956,
+      "outside_scope": 20798,
       "missing_article": 0,
       "access_failed": 0
     },
     "warframe_wiki": {
-      "supports": 21381,
-      "contradicts": 7,
+      "supports": 16619,
+      "contradicts": 72,
       "historical_only": 3889,
-      "searched_no_match": 1,
-      "outside_scope": 0,
-      "missing_article": 197,
+      "searched_no_match": 4530,
+      "outside_scope": 57,
+      "missing_article": 185,
       "access_failed": 0
     },
     "fandom_wiki": {
-      "supports": 21276,
-      "contradicts": 155,
-      "historical_only": 3040,
-      "searched_no_match": 5,
-      "outside_scope": 1,
-      "missing_article": 998,
+      "supports": 9193,
+      "contradicts": 182,
+      "historical_only": 3043,
+      "searched_no_match": 11403,
+      "outside_scope": 562,
+      "missing_article": 969,
       "access_failed": 0
     }
   },
@@ -72,7 +73,7 @@
   },
   "comparisonCounts": {
     "missingOpportunitiesCount": 0,
-    "extraProductionRoutesCount": 11238,
+    "extraProductionRoutesCount": 6212,
     "duplicateSlotMismatchesCount": 0,
     "fieldMismatchesCount": 0,
     "sourceConflictsCount": 272,
@@ -5303,6 +5304,69 @@
   "sampleMissingOpportunities": [],
   "sampleExtraProductionRoutes": [
     {
+      "entryId": "enemy:/Lotus/Types/Enemies/Grineer/GhostTower/GhostAvatar",
+      "entryName": "Kuva",
+      "category": "Quests, Progression & Codex",
+      "productionRouteId": "route:verified-primary-vendor/250c201c30d6b196cae17a5e",
+      "sourceId": "data:vendor/duviri/acrithis",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/duviri/acrithis) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "enemy:/Lotus/Types/Enemies/Grineer/GhostTower/GhostAvatar",
+      "entryName": "Kuva",
+      "category": "Quests, Progression & Codex",
+      "productionRouteId": "route:verified-primary-vendor/5ede464f8e5728f3be1ce4f8",
+      "sourceId": "data:vendor/arbitrations/galatea",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/arbitrations/galatea) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "enemy:/Lotus/Types/Enemies/Grineer/GhostTower/GhostAvatar",
+      "entryName": "Kuva",
+      "category": "Quests, Progression & Codex",
+      "productionRouteId": "route:verified-primary-vendor/26e8e984217618604c77733c",
+      "sourceId": "data:vendor/zariman/yonta",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/zariman/yonta) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "enemy:/Lotus/Types/Enemies/Grineer/GhostTower/GhostAvatar",
+      "entryName": "Kuva",
+      "category": "Quests, Progression & Codex",
+      "productionRouteId": "route:verified-primary-vendor/73558da73adc2884c7cd78aa",
+      "sourceId": "data:vendor/hollvania/flare",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/hollvania/flare) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "enemy:/Lotus/Types/Enemies/Grineer/GhostTower/GhostAvatar",
+      "entryName": "Kuva",
+      "category": "Quests, Progression & Codex",
+      "productionRouteId": "route:verified-primary-vendor/bb8fe0ab74249b757e895db4",
+      "sourceId": "data:nightwave/cred-offerings",
+      "sourceKind": "nightwave",
+      "reason": "Shipped production route (nightwave / data:nightwave/cred-offerings) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "enemy:/Lotus/Types/Enemies/Grineer/GhostTower/GhostAvatar",
+      "entryName": "Kuva",
+      "category": "Quests, Progression & Codex",
+      "productionRouteId": "route:verified-primary-vendor/5acbe3c2b3158f145e3dfe24",
+      "sourceId": "data:vendor/iron-wake/palladino",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/iron-wake/palladino) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "enemy:/Lotus/Types/Enemies/Grineer/GhostTower/GhostAvatar",
+      "entryName": "Kuva",
+      "category": "Quests, Progression & Codex",
+      "productionRouteId": "route:verified-primary-vendor/471055f9e046833770a1f91d",
+      "sourceId": "data:vendor/steel-path/teshin",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/steel-path/teshin) has no corresponding independent discovery record."
+    },
+    {
       "entryId": "items:/Lotus/Characters/Tenno/Accessory/Scarves/PrimeScarfD/Cloth/PrimeScarfDItem",
       "entryName": "Cycuta Prime Syandana",
       "category": "Cosmetics, Skins & Decorations",
@@ -5924,51 +5988,6 @@
       "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
     },
     {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAGold",
-      "entryName": "Lith S1 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/053da3aa16f6bf058d0945ec",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAGold",
-      "entryName": "Lith S1 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/6f9ebce331574007eb4f7ed9",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAPlatinum",
-      "entryName": "Lith S1 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/1b797708ec367a4765042e7c",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAPlatinum",
-      "entryName": "Lith S1 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/519a7b346c274c6b68ec7225",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAPlatinum",
-      "entryName": "Lith S1 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/8118ba3e79932413abca763b",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
       "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAshVaubanVaultABronze",
       "entryName": "Lith V7 Intact",
       "category": "Relics",
@@ -5985,60 +6004,6 @@
       "sourceId": "data:vendor/relay/varzia",
       "sourceKind": "vendor",
       "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAshVaubanVaultAGold",
-      "entryName": "Lith V7 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/0a4b65638eef328f55c5c3b9",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAshVaubanVaultAGold",
-      "entryName": "Lith V7 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/3562e6a9e1c05789e60ac02c",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAshVaubanVaultAPlatinum",
-      "entryName": "Lith V7 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/13166b6fef52c5ff555fc368",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAshVaubanVaultAPlatinum",
-      "entryName": "Lith V7 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/30ed5808ee8c3724996a7229",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAshVaubanVaultAPlatinum",
-      "entryName": "Lith V7 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/d09278037ec4f5bdf0fac345",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAshVaubanVaultASilver",
-      "entryName": "Lith V7 Exceptional",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/b324cc0d537af4ea33af234d",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
     },
     {
       "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAshVaubanVaultBBronze",
@@ -6059,69 +6024,6 @@
       "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
     },
     {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAshVaubanVaultBGold",
-      "entryName": "Lith V8 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/6de4fd259c3a19fa81afd88b",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAshVaubanVaultBGold",
-      "entryName": "Lith V8 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/ce7545d4d75a53738b1f41d8",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAshVaubanVaultBPlatinum",
-      "entryName": "Lith V8 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/26713cb3fbf3026fea067118",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAshVaubanVaultBPlatinum",
-      "entryName": "Lith V8 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/4a6c2e681decc14e5b7a9239",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAshVaubanVaultBPlatinum",
-      "entryName": "Lith V8 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/c9fe92dd05c88ce313781992",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAshVaubanVaultBSilver",
-      "entryName": "Lith V8 Exceptional",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/dca056b3d110860060245e47",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionASilver",
-      "entryName": "Lith S1 Exceptional",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/2fffc3a76dc3ce6b7cfcc433",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
       "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasPrimeABronze",
       "entryName": "Lith S8 Intact",
       "category": "Relics",
@@ -6138,60 +6040,6 @@
       "sourceId": "data:vendor/relay/varzia",
       "sourceKind": "vendor",
       "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasPrimeAGold",
-      "entryName": "Lith S8 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/b03a5751d07e4b264981d79f",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasPrimeAGold",
-      "entryName": "Lith S8 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/cb6cfea3dddf5ff959a5799a",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasPrimeAPlatinum",
-      "entryName": "Lith S8 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/2ec034b5e9d4b4621f77a53f",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasPrimeAPlatinum",
-      "entryName": "Lith S8 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/320d1860bc4a1b5782b1a72e",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasPrimeAPlatinum",
-      "entryName": "Lith S8 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/69b0702c2e1594d73b5581ee",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasPrimeASilver",
-      "entryName": "Lith S8 Exceptional",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/bcf85fc97118dc02ca97a79c",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
     },
     {
       "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasPrimeBBronze",
@@ -6212,60 +6060,6 @@
       "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
     },
     {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasPrimeBGold",
-      "entryName": "Lith L2 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/3d5ce580f06ff2417ff525cc",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasPrimeBGold",
-      "entryName": "Lith L2 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/c6d1701d3bbe64460764b27e",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasPrimeBPlatinum",
-      "entryName": "Lith L2 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/474267dcd1abd3dd09fb145f",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasPrimeBPlatinum",
-      "entryName": "Lith L2 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/5637c9266a31893e702b4dcc",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasPrimeBPlatinum",
-      "entryName": "Lith L2 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/cf4b689fbae08804ace21bb7",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasPrimeBSilver",
-      "entryName": "Lith L2 Exceptional",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/12a3444cc9292f1bde1a705a",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
       "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasPrimeCBronze",
       "entryName": "Lith D1 Intact",
       "category": "Relics",
@@ -6282,60 +6076,6 @@
       "sourceId": "data:vendor/relay/varzia",
       "sourceKind": "vendor",
       "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasPrimeCGold",
-      "entryName": "Lith D1 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/bc5bcf6ae65fa867cf962ce6",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasPrimeCGold",
-      "entryName": "Lith D1 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/eb76d52835f736db06014a62",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasPrimeCPlatinum",
-      "entryName": "Lith D1 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/c7d2d16a55517d041f84b5c6",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasPrimeCPlatinum",
-      "entryName": "Lith D1 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/db95b05337f7c1a1c773e2d5",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasPrimeCPlatinum",
-      "entryName": "Lith D1 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/f0956fa995839778b03461cd",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasPrimeCSilver",
-      "entryName": "Lith D1 Exceptional",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/52d72ffaf72dcd8c71d409d8",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
     },
     {
       "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasPrimeDBronze",
@@ -6356,60 +6096,6 @@
       "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
     },
     {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasPrimeDGold",
-      "entryName": "Lith K3 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/57b69604b7c5e744454ebfcb",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasPrimeDGold",
-      "entryName": "Lith K3 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/ccadc67dd2b201cf18615416",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasPrimeDPlatinum",
-      "entryName": "Lith K3 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/22ddde1f95c786ef56adcb9e",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasPrimeDPlatinum",
-      "entryName": "Lith K3 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/9586bddb36d17ffac470d994",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasPrimeDPlatinum",
-      "entryName": "Lith K3 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/97a687d59045838ea3ba685f",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasPrimeDSilver",
-      "entryName": "Lith K3 Exceptional",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/03d6905542bedf214a4c1a5e",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
       "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasVaubanVaultABronze",
       "entryName": "Lith A5 Intact",
       "category": "Relics",
@@ -6426,60 +6112,6 @@
       "sourceId": "data:vendor/relay/varzia",
       "sourceKind": "vendor",
       "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasVaubanVaultAGold",
-      "entryName": "Lith A5 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/135a9f803c202d42991143b8",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasVaubanVaultAGold",
-      "entryName": "Lith A5 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/72b6f12d7342c427d08a1375",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasVaubanVaultAPlatinum",
-      "entryName": "Lith A5 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/6bca0d5b4eb89ce639ce430a",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasVaubanVaultAPlatinum",
-      "entryName": "Lith A5 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/7bf3ccea24b73c09756b8256",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasVaubanVaultAPlatinum",
-      "entryName": "Lith A5 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/a15ededaf8f122e3d2909055",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasVaubanVaultASilver",
-      "entryName": "Lith A5 Exceptional",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/3d22bd823040e7ff3a315e4b",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
     },
     {
       "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasVaubanVaultBBronze",
@@ -6500,60 +6132,6 @@
       "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
     },
     {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasVaubanVaultBGold",
-      "entryName": "Lith V9 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/1c974dd130cca809b46850ec",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasVaubanVaultBGold",
-      "entryName": "Lith V9 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/53dcfdf3cc0419d41112f182",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasVaubanVaultBPlatinum",
-      "entryName": "Lith V9 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/a62cc4818be133da34ac2554",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasVaubanVaultBPlatinum",
-      "entryName": "Lith V9 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/e07d8b720477d0afaffd2987",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasVaubanVaultBPlatinum",
-      "entryName": "Lith V9 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/e72a70fe1995e1c88e246286",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionAtlasVaubanVaultBSilver",
-      "entryName": "Lith V9 Exceptional",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/227df9c5e923988bf67df36a",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
       "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBansheeMirageVaultABronze",
       "entryName": "Lith K5 Intact",
       "category": "Relics",
@@ -6570,60 +6148,6 @@
       "sourceId": "data:vendor/relay/varzia",
       "sourceKind": "vendor",
       "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBansheeMirageVaultAGold",
-      "entryName": "Lith K5 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/8f14f06d41961a4b9c371acb",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBansheeMirageVaultAGold",
-      "entryName": "Lith K5 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/9337ac521caa231187bc0c70",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBansheeMirageVaultAPlatinum",
-      "entryName": "Lith K5 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/9fb4fc318b96e587857b89ce",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBansheeMirageVaultAPlatinum",
-      "entryName": "Lith K5 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/a686265b01bbf68cd5e7f976",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBansheeMirageVaultAPlatinum",
-      "entryName": "Lith K5 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/abb5f5cc509ba84446b24e2c",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBansheeMirageVaultASilver",
-      "entryName": "Lith K5 Exceptional",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/25008212a72dbd5b46ec6d3a",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
     },
     {
       "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBansheeMirageVaultBBronze",
@@ -6644,60 +6168,6 @@
       "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
     },
     {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBansheeMirageVaultBGold",
-      "entryName": "Lith M7 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/5a040cd9a147572840d8f4af",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBansheeMirageVaultBGold",
-      "entryName": "Lith M7 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/6d9c32a94d54603bd24f147d",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBansheeMirageVaultBPlatinum",
-      "entryName": "Lith M7 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/4af60fa9fce173056be005f6",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBansheeMirageVaultBPlatinum",
-      "entryName": "Lith M7 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/73c39995ffa33738a1834edd",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBansheeMirageVaultBPlatinum",
-      "entryName": "Lith M7 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/d445708530c68a942bf2cb7d",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBansheeMirageVaultBSilver",
-      "entryName": "Lith M7 Exceptional",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/4daef236340650086516b146",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
       "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBaruukPrimeABronze",
       "entryName": "Lith G6 Intact",
       "category": "Relics",
@@ -6714,60 +6184,6 @@
       "sourceId": "data:vendor/relay/varzia",
       "sourceKind": "vendor",
       "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBaruukPrimeAGold",
-      "entryName": "Lith G6 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/85dc57034be7610b1f63886f",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBaruukPrimeAGold",
-      "entryName": "Lith G6 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/ddfde9342c34e8d9d6bce9ba",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBaruukPrimeAPlatinum",
-      "entryName": "Lith G6 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/7b096ec4aea031a6b52f7111",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBaruukPrimeAPlatinum",
-      "entryName": "Lith G6 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/b6f4b506d59f8872d3bc684b",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBaruukPrimeAPlatinum",
-      "entryName": "Lith G6 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/cc2716003f89a2e4c57b8981",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBaruukPrimeASilver",
-      "entryName": "Lith G6 Exceptional",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/15cc6664f4c74151220e5823",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
     },
     {
       "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBaruukPrimeBBronze",
@@ -6788,60 +6204,6 @@
       "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
     },
     {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBaruukPrimeBGold",
-      "entryName": "Lith H7 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/721a038a0abab231dd3f14c1",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBaruukPrimeBGold",
-      "entryName": "Lith H7 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/facafdf59ceea7bcc0eda294",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBaruukPrimeBPlatinum",
-      "entryName": "Lith H7 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/071328a3356b25e76f1065c3",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBaruukPrimeBPlatinum",
-      "entryName": "Lith H7 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/42938813e561665e131d51f5",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBaruukPrimeBPlatinum",
-      "entryName": "Lith H7 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/c599c67f8a1a6a7a255a111a",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBaruukPrimeBSilver",
-      "entryName": "Lith H7 Exceptional",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/9047771165ac1a03d2ba9614",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
       "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBaruukPrimeCBronze",
       "entryName": "Lith B10 Intact",
       "category": "Relics",
@@ -6858,60 +6220,6 @@
       "sourceId": "data:vendor/relay/varzia",
       "sourceKind": "vendor",
       "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBaruukPrimeCGold",
-      "entryName": "Lith B10 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/18daed83656b265c211a1381",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBaruukPrimeCGold",
-      "entryName": "Lith B10 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/4180080b3c849831087fa40d",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBaruukPrimeCPlatinum",
-      "entryName": "Lith B10 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/599b139688803996b4e22625",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBaruukPrimeCPlatinum",
-      "entryName": "Lith B10 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/7c78179a8ce973574b6f5d1a",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBaruukPrimeCPlatinum",
-      "entryName": "Lith B10 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/f6774eafcfabb5ebf22ff9cd",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBaruukPrimeCSilver",
-      "entryName": "Lith B10 Exceptional",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/273a7e9a4b6e99150e9e62a2",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
     },
     {
       "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBBronze",
@@ -6932,60 +6240,6 @@
       "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
     },
     {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBGold",
-      "entryName": "Lith S2 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/52d76299b30da8d987f84e63",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBGold",
-      "entryName": "Lith S2 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/73c20a4489d14ec1912e1444",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBPlatinum",
-      "entryName": "Lith S2 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/3266609e15198df4c1b45a25",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBPlatinum",
-      "entryName": "Lith S2 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/c2d9d3087a7666d6a96b8b7a",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBPlatinum",
-      "entryName": "Lith S2 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/d853b325b8a7ad3d5e492edd",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionBSilver",
-      "entryName": "Lith S2 Exceptional",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/6749abf24ac7e6926c75b1f2",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
       "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeABronze",
       "entryName": "Lith C13 Intact",
       "category": "Relics",
@@ -7002,60 +6256,6 @@
       "sourceId": "data:vendor/relay/varzia",
       "sourceKind": "vendor",
       "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeAGold",
-      "entryName": "Lith C13 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/59fe8f77171449f1938c7f3f",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeAGold",
-      "entryName": "Lith C13 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/888dde1007490aa584c238e0",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeAPlatinum",
-      "entryName": "Lith C13 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/219b83a41f460a09a600e982",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeAPlatinum",
-      "entryName": "Lith C13 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/d74eefbccac608258893b890",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeAPlatinum",
-      "entryName": "Lith C13 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/ea47affa167c0f02fc79b4fc",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeASilver",
-      "entryName": "Lith C13 Exceptional",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/4d5b07a6bdf93205bb11782a",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
     },
     {
       "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeBBronze",
@@ -7076,60 +6276,6 @@
       "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
     },
     {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeBGold",
-      "entryName": "Lith N17 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/83c8dda70a66cb6f1187c65c",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeBGold",
-      "entryName": "Lith N17 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/9305eaf4faa35d715334e036",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeBPlatinum",
-      "entryName": "Lith N17 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/27e5dd7f04cf90f29715d148",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeBPlatinum",
-      "entryName": "Lith N17 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/35c4ad604a8ae4263cce6667",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeBPlatinum",
-      "entryName": "Lith N17 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/bf944313d5aae438c45c1cb8",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeBSilver",
-      "entryName": "Lith N17 Exceptional",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/2cc46983a7e535edc4b502d9",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
       "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeCBronze",
       "entryName": "Lith O4 Intact",
       "category": "Relics",
@@ -7146,60 +6292,6 @@
       "sourceId": "data:vendor/relay/varzia",
       "sourceKind": "vendor",
       "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeCGold",
-      "entryName": "Lith O4 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/0964e77b15c0c74ad1cea248",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeCGold",
-      "entryName": "Lith O4 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/3249f8b3300af6be8ec953af",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeCPlatinum",
-      "entryName": "Lith O4 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/0a613336efeccacb2d98370c",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeCPlatinum",
-      "entryName": "Lith O4 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/1e2fe1e72c8e1ad9bc711f9b",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeCPlatinum",
-      "entryName": "Lith O4 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/f5b18c6e0f8c7c5b18881fe4",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeCSilver",
-      "entryName": "Lith O4 Exceptional",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/42279bf1e16ef2f337439ee2",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
     },
     {
       "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeDBronze",
@@ -7220,60 +6312,6 @@
       "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
     },
     {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeDGold",
-      "entryName": "Lith E2 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/9ef5e8a3f56b9bcb80c068c5",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeDGold",
-      "entryName": "Lith E2 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/d049cc8142fb5a5439841a80",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeDPlatinum",
-      "entryName": "Lith E2 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/1369f7b2066217d263e9290f",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeDPlatinum",
-      "entryName": "Lith E2 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/316d892ddc67a89e175c5f6f",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeDPlatinum",
-      "entryName": "Lith E2 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/714572136687044c84de5936",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeDSilver",
-      "entryName": "Lith E2 Exceptional",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/37cb041aa76e4ffdfedb2206",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
       "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeEBronze",
       "entryName": "Lith A10 Intact",
       "category": "Relics",
@@ -7290,60 +6328,6 @@
       "sourceId": "data:vendor/relay/varzia",
       "sourceKind": "vendor",
       "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeEGold",
-      "entryName": "Lith A10 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/60fa14962751840115a79080",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeEGold",
-      "entryName": "Lith A10 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/6f6ea458b7441f5124978f46",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeEPlatinum",
-      "entryName": "Lith A10 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/37a28c75d8f2943055b5e0e9",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeEPlatinum",
-      "entryName": "Lith A10 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/8361eeb877576b75a72a319f",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeEPlatinum",
-      "entryName": "Lith A10 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/bc34d42ce33c7ab6ddbd35c7",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeESilver",
-      "entryName": "Lith A10 Exceptional",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/06ebcc5e907e1c4f56dacb65",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
     },
     {
       "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeFBronze",
@@ -7364,60 +6348,6 @@
       "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
     },
     {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeFGold",
-      "entryName": "Lith K12 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/d265aaa715cfa68c455cfce7",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeFGold",
-      "entryName": "Lith K12 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/ea89b44e66dc0ac6c065d6c0",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeFPlatinum",
-      "entryName": "Lith K12 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/b5549bdb85796b201f598501",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeFPlatinum",
-      "entryName": "Lith K12 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/cbd6116f932fa590bfab174a",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeFPlatinum",
-      "entryName": "Lith K12 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/d465961b41abdab8d3ee4240",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCalibanPrimeFSilver",
-      "entryName": "Lith K12 Exceptional",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/931f0c1dbbfe96de22d17bd3",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
       "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCBronze",
       "entryName": "Lith F1 Intact",
       "category": "Relics",
@@ -7434,24 +6364,6 @@
       "sourceId": "data:vendor/relay/varzia",
       "sourceKind": "vendor",
       "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCGold",
-      "entryName": "Lith F1 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/d96e7b5eda0e399d210f572f",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCGold",
-      "entryName": "Lith F1 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/f7fe0311614b5737f1cfb815",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
     },
     {
       "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionChromaPrimeABronze",
@@ -7472,60 +6384,6 @@
       "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
     },
     {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionChromaPrimeAGold",
-      "entryName": "Lith O1 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/1dd567b9d887cf7fb43f14fb",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionChromaPrimeAGold",
-      "entryName": "Lith O1 Flawless",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/6dc9b331bd4b6c867b5b8421",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionChromaPrimeAPlatinum",
-      "entryName": "Lith O1 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/48aa875609322dcf78cd6c5f",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionChromaPrimeAPlatinum",
-      "entryName": "Lith O1 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/6d4b77463571568909c8010e",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionChromaPrimeAPlatinum",
-      "entryName": "Lith O1 Radiant",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/83c4570e26b5ce7053124620",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionChromaPrimeASilver",
-      "entryName": "Lith O1 Exceptional",
-      "category": "Relics",
-      "productionRouteId": "route:relic-refinement/065788fc0b682189ba4682ad",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
-    },
-    {
       "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionChromaPrimeBBronze",
       "entryName": "Lith Z2 Intact",
       "category": "Relics",
@@ -7544,13 +6402,1156 @@
       "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
     },
     {
-      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionChromaPrimeBGold",
-      "entryName": "Lith Z2 Flawless",
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionChromaPrimeCBronze",
+      "entryName": "Lith C3 Intact",
       "category": "Relics",
-      "productionRouteId": "route:relic-refinement/704863450f95ce20a496a816",
-      "sourceId": "data:relic-refinement",
-      "sourceKind": "crafting",
-      "reason": "Shipped production route (crafting / data:relic-refinement) has no corresponding independent discovery record."
+      "productionRouteId": "route:verified-relic/4ae8ea826bc427db60f034fd",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionChromaPrimeCBronze",
+      "entryName": "Lith C3 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/cf122fef1d1df78c86f1eee5",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionChromaPrimeDBronze",
+      "entryName": "Lith B5 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/bb56bc906525f1891b1b670f",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionChromaPrimeDBronze",
+      "entryName": "Lith B5 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/6dda353f53fe93c8c7339c12",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionChromaZephyrVaultABronze",
+      "entryName": "Lith C8 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/9212669887d24140c743c0b4",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionChromaZephyrVaultABronze",
+      "entryName": "Lith C8 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/de63c5bfe930b1617ca4e3f3",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionChromaZephyrVaultBBronze",
+      "entryName": "Lith T6 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/fa837c5526a4ebc16d374333",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionChromaZephyrVaultBBronze",
+      "entryName": "Lith T6 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/6dbf423603761e35bdf25e40",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCitrinePrimeABronze",
+      "entryName": "Lith A13 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/e3031dba62f0389468bb27ee",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCitrinePrimeABronze",
+      "entryName": "Lith A13 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/94d5c1a1849c0646b7daa7d4",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCitrinePrimeBBronze",
+      "entryName": "Lith L8 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/844aeb7e2431c4b78044a810",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCitrinePrimeBBronze",
+      "entryName": "Lith L8 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/9624393149d93cb52969368d",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCitrinePrimeDBronze",
+      "entryName": "Lith C15 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/e70c887aa2eaae2699fe6c94",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionCitrinePrimeDBronze",
+      "entryName": "Lith C15 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/a30582792aa0194107b75b81",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionDBronze",
+      "entryName": "Lith V1 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/16a0e5bcf24a91b540f7c102",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionDBronze",
+      "entryName": "Lith V1 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/03490e321f2f79464aceca61",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionEBronze",
+      "entryName": "Lith F2 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/030e9feef39ae21fbae918f3",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionEBronze",
+      "entryName": "Lith F2 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/bf5addae85fbd5aa38ddeaaf",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionELFVaultABronze",
+      "entryName": "Lith G2 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/4d8d3b521e554481ddfde725",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionELFVaultABronze",
+      "entryName": "Lith G2 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/1a274a0afcefb75d06bc3351",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionEmberRhinoVaultABronze",
+      "entryName": "Lith E1 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/d07032c071d9beff7108bc2b",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionEmberRhinoVaultABronze",
+      "entryName": "Lith E1 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/40c18a9a16349f90e39d8ace",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionEquinoxPrimeABronze",
+      "entryName": "Lith M4 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/d0cd5b1bf446045bee942303",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionEquinoxPrimeABronze",
+      "entryName": "Lith M4 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/1babf022652e24ae1a51ec86",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionEquinoxPrimeBBronze",
+      "entryName": "Lith A3 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/972a03fb6251e09766d50fa0",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionEquinoxPrimeBBronze",
+      "entryName": "Lith A3 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/edfa9cd8173fe9904ad2c4b6",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionEquinoxPrimeCBronze",
+      "entryName": "Lith P2 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/17738adc0becfb0bd498ab36",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionEquinoxPrimeCBronze",
+      "entryName": "Lith P2 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/ca866b5d3455498fbca58946",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionFBronze",
+      "entryName": "Lith M1 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/54dba1e437b3c5b68e52dea1",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionFBronze",
+      "entryName": "Lith M1 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/de44607c145691dbfdeb0945",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionFrostMagVaultABronze",
+      "entryName": "Lith M8 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/e4e07dc76fc9af075eb40dbd",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionFrostMagVaultABronze",
+      "entryName": "Lith M8 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/e229242fa0bbd2c536ee3267",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionFrostMagVaultBBronze",
+      "entryName": "Lith L4 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/55c5c6557ce532f7bc6eb6f9",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionFrostMagVaultBBronze",
+      "entryName": "Lith L4 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/3e450f0e31ae45ccd52bfc5c",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGaraPrimeABronze",
+      "entryName": "Lith G4 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/f992e7beab248962d6a39457",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGaraPrimeABronze",
+      "entryName": "Lith G4 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/ff8889c8adaa7c7c369780ec",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGaraPrimeBBronze",
+      "entryName": "Lith K6 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/4febb959401d2fc9e670fdac",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGaraPrimeBBronze",
+      "entryName": "Lith K6 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/680842215e91396f705d910b",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGaraPrimeCBronze",
+      "entryName": "Lith A4 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/163ce7988ddbabfb061beb9d",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGaraPrimeCBronze",
+      "entryName": "Lith A4 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/80b2ec66f196142b5a88fdfd",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGarudaKhoraVaultABronze",
+      "entryName": "Lith D6 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/5fe8b62cecbd656734e618bc",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGarudaKhoraVaultABronze",
+      "entryName": "Lith D6 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/9f3aff369e6dc5fc5f4f1739",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGarudaPrimeABronze",
+      "entryName": "Lith G5 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/c7e2ad05186c8c81395625aa",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGarudaPrimeABronze",
+      "entryName": "Lith G5 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/b48b292ab11d812390cf98f3",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGarudaPrimeBBronze",
+      "entryName": "Lith H4 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/c4c5851f98748cf9e558aace",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGarudaPrimeBBronze",
+      "entryName": "Lith H4 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/44e45f8312eefa87784add4e",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGarudaPrimeCBronze",
+      "entryName": "Lith Z3 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/4974afd0eeb0850f028a60c1",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGarudaPrimeCBronze",
+      "entryName": "Lith Z3 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/13a249aefd42e9fa554e2dd3",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGarudaPrimeDBronze",
+      "entryName": "Lith N11 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/7448d1f868a433ab209f585b",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGarudaPrimeDBronze",
+      "entryName": "Lith N11 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/ae94177f35357b63aa906dd2",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGarudaPrimeEBronze",
+      "entryName": "Lith S12 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/6d051134e86002cae97163d1",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGarudaPrimeEBronze",
+      "entryName": "Lith S12 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/2d8fb75cf44ce404e8891001",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGarudaPrimeFBronze",
+      "entryName": "Lith N12 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/b5c15f0e06d65bbd731f03db",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGarudaPrimeFBronze",
+      "entryName": "Lith N12 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/65204d058cb84b0373096258",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGaussGrendelVaultABronze",
+      "entryName": "Lith A11 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/b13e20542aca8c6bd23d8902",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGaussGrendelVaultABronze",
+      "entryName": "Lith A11 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/25c618f98d445dd3db3723a1",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGaussPrimeABronze",
+      "entryName": "Lith C11 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/a9e21eb32abd3d165680cd9d",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGaussPrimeABronze",
+      "entryName": "Lith C11 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/e1361c65613745f3da77b2ae",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGaussPrimeBBronze",
+      "entryName": "Lith A6 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/0831b394ffed413e4b23ef6f",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGaussPrimeBBronze",
+      "entryName": "Lith A6 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/0ea1313702be4ee1417b71a2",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGaussPrimeCBronze",
+      "entryName": "Lith R5 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/5d24038d8abebfdb6456d605",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGaussPrimeCBronze",
+      "entryName": "Lith R5 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/640bd40099728e2d20eb92f2",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGaussPrimeDBronze",
+      "entryName": "Lith G9 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/083ca0384123acf932ba52a8",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGaussPrimeDBronze",
+      "entryName": "Lith G9 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/fc1efc236e556a741396984b",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGaussPrimeEBronze",
+      "entryName": "Lith P8 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/bd7c8e7acba5cfc94597372b",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGaussPrimeEBronze",
+      "entryName": "Lith P8 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/0460fe7b4ebe2f8a64aac1c3",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGaussPrimeFBronze",
+      "entryName": "Lith G10 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/e2a4b276204f5e28873a23fc",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGaussPrimeFBronze",
+      "entryName": "Lith G10 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/df45e3967859a410a5ee4039",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGBronze",
+      "entryName": "Lith A1 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/30df37d7c2214b1ecdb420c1",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGBronze",
+      "entryName": "Lith A1 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/4818e88be1e4ec1be67c1036",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGrendelPrimeABronze",
+      "entryName": "Lith G8 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/5f4c6488350e894f71a8cec4",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGrendelPrimeABronze",
+      "entryName": "Lith G8 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/243fee7c94e7930f75ac3743",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGrendelPrimeBBronze",
+      "entryName": "Lith R4 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/d693f1d4a11b30069bcee5df",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGrendelPrimeBBronze",
+      "entryName": "Lith R4 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/7391e748d1d6e05e290c7640",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGrendelPrimeCBronze",
+      "entryName": "Lith C10 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/cae0fad400632b05cf2ecad3",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGrendelPrimeCBronze",
+      "entryName": "Lith C10 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/12e20d18a9634f7949d07228",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGrendelPrimeDBronze",
+      "entryName": "Lith T10 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/c439fedd0ce8b8310d93d673",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGrendelPrimeDBronze",
+      "entryName": "Lith T10 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/873d1e7e83731cd630891d21",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGrendelPrimeEBronze",
+      "entryName": "Lith N14 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/47dbe235377786533d451659",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGrendelPrimeEBronze",
+      "entryName": "Lith N14 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/faf71e4dc1cede694efae5ec",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGyrePrimeABronze",
+      "entryName": "Lith D7 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/5f13b03936e817b9b11ba8e2",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGyrePrimeABronze",
+      "entryName": "Lith D7 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/a96206b7f30797127efb97c9",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGyrePrimeBBronze",
+      "entryName": "Lith L7 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/e3179d65a026b0660421fa78",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGyrePrimeBBronze",
+      "entryName": "Lith L7 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/ea87577463f51a284942e7e2",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGyrePrimeCBronze",
+      "entryName": "Lith N18 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/6f5e5d9ca4e7a09078fc914e",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGyrePrimeCBronze",
+      "entryName": "Lith N18 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/bac72351f1b94e2468723b67",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGyrePrimeDBronze",
+      "entryName": "Lith G14 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/b37150ae7cd41ba47707d8c1",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionGyrePrimeDBronze",
+      "entryName": "Lith G14 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/fe414864e332d6dd49ccfde3",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionHarrowNekrosVaultABronze",
+      "entryName": "Lith K11 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/5cf8b2f03a9b7c0386938bcb",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionHarrowNekrosVaultABronze",
+      "entryName": "Lith K11 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/5dcb49bc41c250eab1a4196f",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionHarrowNekrosVaultBBronze",
+      "entryName": "Lith H10 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/f62f7430296146d6b78141da",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionHarrowNekrosVaultBBronze",
+      "entryName": "Lith H10 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/e7914038fff24774bdd0aa75",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionHarrowPrimeABronze",
+      "entryName": "Lith T8 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/50b1920429824d7613f831f8",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionHarrowPrimeABronze",
+      "entryName": "Lith T8 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/b07168a089f513d42239ebde",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionHarrowPrimeBBronze",
+      "entryName": "Lith H3 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/6edb9993d67962434f5fe8bc",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionHarrowPrimeBBronze",
+      "entryName": "Lith H3 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/a1c34fb24f3676c35faf00f1",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionHarrowPrimeCBronze",
+      "entryName": "Lith C9 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/5804d42c51f6c316c6948d5b",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionHarrowPrimeCBronze",
+      "entryName": "Lith C9 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/d5a42089c917cd9daa1d79f9",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionHarrowPrimeDBronze",
+      "entryName": "Lith T9 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/49636f453f30dc5fa7806244",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionHarrowPrimeDBronze",
+      "entryName": "Lith T9 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/c2ffabba80cbb264a841d68d",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionHarrowPrimeEBronze",
+      "entryName": "Lith S11 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/8dbbc649a8fb1c4fd2980a2e",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionHarrowPrimeEBronze",
+      "entryName": "Lith S11 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/09f6cace2db46ca6325cf1f7",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionHarrowPrimeFBronze",
+      "entryName": "Lith N10 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/172553894e32b83b93d87e2e",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionHarrowPrimeFBronze",
+      "entryName": "Lith N10 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/8809ef90c128e8b2d939e064",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionHildrynPrimeABronze",
+      "entryName": "Lith H8 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/c0c4d9b4d3e41cd45ec7330e",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionHildrynPrimeABronze",
+      "entryName": "Lith H8 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/7ccd766195a36d78081558cf",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionHildrynPrimeBBronze",
+      "entryName": "Lith S15 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/7e012eb084c9d36442b7df17",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionHildrynPrimeBBronze",
+      "entryName": "Lith S15 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/8065952b96f2d76d76f13f4a",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionHildrynPrimeCBronze",
+      "entryName": "Lith B11 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/67b422189b7e899d506aefec",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionHildrynPrimeCBronze",
+      "entryName": "Lith B11 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/ba51f40bfc2532b6959d50e4",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionHildrynPrimeDBronze",
+      "entryName": "Lith K10 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/930e528d6b8aabbe97e35917",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionHildrynPrimeDBronze",
+      "entryName": "Lith K10 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/82e860e44fe0035713187770",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionHildrynPrimeEBronze",
+      "entryName": "Lith R3 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/290db94e0a0cb554f10a3e79",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionHildrynPrimeEBronze",
+      "entryName": "Lith R3 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/5c1cecf3836ae72112082f57",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionHydroidPrimeABronze",
+      "entryName": "Lith T1 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/d8ebbe3f86d3cdf5091a9548",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionHydroidPrimeABronze",
+      "entryName": "Lith T1 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/80b3800da6e6dd884a16a44f",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionHydroidPrimeBBronze",
+      "entryName": "Lith B2 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/88030cc835ed6cb0219e0cb7",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionHydroidPrimeBBronze",
+      "entryName": "Lith B2 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/8ae3b4d82ff9d213b8e5ce36",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionHydroidPrimeCBronze",
+      "entryName": "Lith H1 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/4608370ffea84f4c407dc753",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionHydroidPrimeCBronze",
+      "entryName": "Lith H1 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/99c54b0279cd6c47239849c4",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionIBronze",
+      "entryName": "Lith S3 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/debdf4ae5fa5e6103d76e099",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionIBronze",
+      "entryName": "Lith S3 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/9f55113909fb852c7ccef598",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionInarosAshVaultABronze",
+      "entryName": "Lith V10 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/dad9dca4a80c5b672a72a751",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionInarosAshVaultABronze",
+      "entryName": "Lith V10 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/8ab5e5536add3a9e57d05b04",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionInarosPrimeABronze",
+      "entryName": "Lith M6 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/fbde761a7c23545fa30c09a5",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionInarosPrimeABronze",
+      "entryName": "Lith M6 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/d9af41c2f41a71f7e7fb626f",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionInarosPrimeBBronze",
+      "entryName": "Lith D2 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/6059dc601c3f3f3dcefc8b0d",
+      "sourceId": "data:activity/void-fissure",
+      "sourceKind": "other",
+      "reason": "Shipped production route (other / data:activity/void-fissure) has no corresponding independent discovery record."
+    },
+    {
+      "entryId": "items:/Lotus/Types/Game/Projections/T1VoidProjectionInarosPrimeBBronze",
+      "entryName": "Lith D2 Intact",
+      "category": "Relics",
+      "productionRouteId": "route:verified-relic/8e4e51843afa53d7df745ceb",
+      "sourceId": "data:vendor/relay/varzia",
+      "sourceKind": "vendor",
+      "reason": "Shipped production route (vendor / data:vendor/relay/varzia) has no corresponding independent discovery record."
     }
   ],
   "sampleDuplicateSlotMismatches": [],

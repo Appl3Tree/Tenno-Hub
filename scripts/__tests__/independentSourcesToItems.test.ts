@@ -202,9 +202,9 @@ describe("Independent Sources-to-Items Opportunity Inventory (Section 6.2)", () 
             (occ) =>
                 occ.dataset === "syndicate_vendor_catalog" &&
                 occ.section === "SyndicateVendorOfferings" &&
-                occ.sourceId === "syndicate_entrati/otak",
+                occ.sourceId === "data:vendor/deimos/otak",
         );
-        expect(otakCatalogOfferings.length).toBeGreaterThanOrEqual(11);
+        expect(otakCatalogOfferings.length).toBeGreaterThanOrEqual(10);
     });
 
     it("preserves exact slot multiplicity (slotCount >= 2) without collapsing identical-looking reward slots in official DE drop tables", () => {

@@ -13,7 +13,7 @@ const id = (item: string, offer: string) => "route:solstice-reward/" + createHas
 
 export function buildSolsticeRewards(existing: readonly AcquisitionRoute[],
     catalog: Readonly<Record<string, { displayName?: string | null }>>, research: SolsticeRewards): AcquisitionRoute[] {
-    if (research.schemaVersion !== 1 || research.entries.length !== 5 || research.currentBondCost !== 4 || !research.conflict)
+    if (research.schemaVersion !== 1 || research.entries.length !== 5 || research.currentBondCost !== 5 || !research.conflict)
         throw new Error("Review Solstice reward evidence.");
     const occupied = new Set(existing.map(r => r.rewardItemId)), routes: AcquisitionRoute[] = [];
     for (const e of research.entries) {
@@ -37,7 +37,7 @@ export function buildSolsticeRewards(existing: readonly AcquisitionRoute[],
             context: { isEvent: true, availabilityWindow: "Star Days", locationLabel: "Ticker, Fortuna" },
             availability: "available", costsDisposition: "known", costs: [{ currencyId: research.medicalDebtBond, amount: research.currentBondCost }],
             prerequisites: [{ kind: "other", id: PR.HUB_FORTUNA }],
-            evidence: [evidence, wiki(research.starDaysRevision, "Current Star Days table: 4 bonds; earlier dates list 5")] }));
+            evidence: [evidence, wiki(research.starDaysRevision, "Star Days offering: 5 Medical Debt-Bonds")] }));
     }
     return routes;
 }

@@ -14,6 +14,7 @@ export type AcquisitionQueueState =
     | "blocked"
     | "disputed"
     | "corrected"
+    | "pass_a_researched"
     | "independently_reviewed"
     | "tested"
     | "released";
@@ -24,6 +25,7 @@ export const ACQUISITION_QUEUE_STATES: ReadonlyArray<AcquisitionQueueState> = [
     "blocked",
     "disputed",
     "corrected",
+    "pass_a_researched",
     "independently_reviewed",
     "tested",
     "released",
@@ -62,6 +64,30 @@ export interface SupportingEvidenceLink {
 
 export type SupportingLinkEntry = string | SupportingEvidenceLink;
 
+export interface ReauditStageCountersSummary {
+    collected: number;
+    parsed: number;
+    exactIdentityMatched: number;
+    claimSubstantiated: number;
+    independentlyChecked: number;
+    disputed: number;
+    fixed: number;
+    rendered: number;
+    visuallyInspected: number;
+    released: number;
+}
+
+export interface ReauditDenominatorsSummary {
+    rawRecords: number;
+    aliases: number;
+    canonicalEntities: number;
+    releasedCollectibles: number;
+    unreleasedExcluded: number;
+    internalExcluded: number;
+    methods: number;
+    claims: number;
+}
+
 export interface AcquisitionScopeMetrics {
     canonicalEntriesTotal: number;
     acquisitionBearingTotal: number;
@@ -75,6 +101,9 @@ export interface AcquisitionScopeMetrics {
     sourceSlotsReconciled: number;
     uiCasesPassed: number;
     uiCasesExpected: number;
+    structuralUiChecksPassed?: number;
+    browserRenderedPassed?: number;
+    visualInspectedPassed?: number;
 }
 
 export interface OnlineProviderCheckTotals {
@@ -132,6 +161,9 @@ export interface AcquisitionVerificationDevSummary {
     deDropTablesPublishedDate: string;
     deDropTablesSha256: string;
     overall: AcquisitionScopeMetrics;
+    reauditStageCounters?: ReauditStageCountersSummary;
+    reauditDenominators?: ReauditDenominatorsSummary;
+    priorAuditInvalidatedNote?: string;
     threeSourceTotals: Record<OnlineVerificationProviderId, OnlineProviderCheckTotals>;
     byCategory: AcquisitionCategoryMetrics[];
     bySourceFamily: AcquisitionSourceFamilyMetrics[];

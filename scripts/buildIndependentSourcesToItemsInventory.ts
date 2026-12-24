@@ -5,15 +5,12 @@ import { gunzipSync, gzipSync } from "node:zlib";
 
 import { getCanonicalCatalogId } from "../src/domain/catalog/catalogIdentity";
 import { FULL_CATALOG, type CatalogId, type FullCatalog } from "../src/domain/catalog/loadFullCatalog";
-import {
-    SYNDICATE_VENDOR_CATALOG,
-    type SyndicateCostLine,
-    type SyndicateOffering,
-    type SyndicateVendorEntry,
-} from "../src/domain/catalog/syndicates/syndicateVendorCatalog";
 import { buildCatalogAcquisitionAliases } from "./lib/catalogAcquisitionAliases";
-import { citrineBlueprints } from "./lib/citrineBlueprints";
 import { normalizeOfficialMissionRows, type OfficialRow } from "./lib/officialDropTables";
+import {
+    loadOnlineAcquisitionCorpus,
+    type OnlineAcquisitionCorpus,
+} from "./lib/onlineAcquisitionCorpus";
 import {
     buildNamedModIndex,
     resolveNamedModIdentity,
@@ -59,7 +56,8 @@ export type IndependentSourceDataset =
     | "public_export_relics"
     | "public_export_market"
     | "wiki_circuit_rewards"
-    | "syndicate_vendor_catalog";
+    | "syndicate_vendor_catalog"
+    | "wiki_primary_mechanics";
 
 export interface ParsedRewardQuantity {
     quantity: number;
@@ -285,6 +283,7 @@ interface ExportRewardDeckSlot {
 interface WfcdRelicEntry {
     uniqueName?: string;
     name?: string;
+    drops?: Array<{ location?: string }>;
     rewards?: Array<{
         chance?: number;
         rarity?: string;
@@ -362,6 +361,7 @@ const ALL_DATASETS: readonly IndependentSourceDataset[] = [
     "public_export_market",
     "wiki_circuit_rewards",
     "syndicate_vendor_catalog",
+    "wiki_primary_mechanics",
 ] as const;
 
 const ALL_RESOLUTION_STATUSES: readonly ResolutionStatus[] = [
@@ -691,6 +691,42 @@ export interface CatalogResolverContext {
     syndicateSubVendorByPath: ReadonlyMap<string, { syndicateId: string; vendorSubId: string; vendorName: string }>;
 }
 
+interface WikiVendorLuaRecord {
+    Currency?: string;
+    Offerings?: unknown[];
+}
+
+const WIKI_SUB_VENDOR_TO_SYNDICATE: Readonly<
+    Record<string, { syndicateId: string; vendorSubId: string; vendorName: string }>
+> = {
+    Otak: { syndicateId: "syndicate_entrati", vendorSubId: "otak", vendorName: "Otak" },
+    "Unearth Citrine": { syndicateId: "syndicate_entrati", vendorSubId: "otak", vendorName: "Otak" },
+    Son: { syndicateId: "syndicate_entrati", vendorSubId: "son", vendorName: "Son" },
+    Daughter: { syndicateId: "syndicate_entrati", vendorSubId: "daughter", vendorName: "Daughter" },
+    Father: { syndicateId: "syndicate_entrati", vendorSubId: "father", vendorName: "Father" },
+    Grandmother: { syndicateId: "syndicate_entrati", vendorSubId: "grandmother", vendorName: "Grandmother" },
+    "Fisher Hai-Luk": { syndicateId: "syndicate_ostron", vendorSubId: "hai-luk", vendorName: "Fisher Hai-Luk" },
+    "Old Man Suumbaat": { syndicateId: "syndicate_ostron", vendorSubId: "suumbaat", vendorName: "Old Man Suumbaat" },
+    "Master Teasonai": { syndicateId: "syndicate_ostron", vendorSubId: "teasonai", vendorName: "Master Teasonai" },
+    Hok: { syndicateId: "syndicate_ostron", vendorSubId: "hok", vendorName: "Hok" },
+    "The Business": { syndicateId: "syndicate_solaris_united", vendorSubId: "the-business", vendorName: "The Business" },
+    Smokefinger: { syndicateId: "syndicate_solaris_united", vendorSubId: "smokefinger", vendorName: "Smokefinger" },
+    "Rude Zuud": { syndicateId: "syndicate_solaris_united", vendorSubId: "rude-zuud", vendorName: "Rude Zuud" },
+    Legs: { syndicateId: "syndicate_solaris_united", vendorSubId: "legs", vendorName: "Legs" },
+    "Archimedean Yonta": { syndicateId: "syndicate_holdfasts", vendorSubId: "yonta", vendorName: "Archimedean Yonta" },
+    Cavalero: { syndicateId: "syndicate_holdfasts", vendorSubId: "cavalero", vendorName: "Cavalero" },
+    Hombask: { syndicateId: "syndicate_holdfasts", vendorSubId: "hombask", vendorName: "Hombask" },
+    "Bird 3": { syndicateId: "syndicate_cavia", vendorSubId: "bird-3", vendorName: "Bird 3" },
+    Amir: { syndicateId: "syndicate_the_hex", vendorSubId: "amir", vendorName: "Amir" },
+    Aoi: { syndicateId: "syndicate_the_hex", vendorSubId: "aoi", vendorName: "Aoi" },
+    Eleanor: { syndicateId: "syndicate_the_hex", vendorSubId: "eleanor", vendorName: "Eleanor" },
+    Quincy: { syndicateId: "syndicate_the_hex", vendorSubId: "quincy", vendorName: "Quincy" },
+    Flare: { syndicateId: "syndicate_the_hex", vendorSubId: "flare", vendorName: "Flare" },
+    Kaya: { syndicateId: "syndicate_the_hex", vendorSubId: "kaya", vendorName: "Kaya" },
+    Minerva: { syndicateId: "syndicate_the_hex", vendorSubId: "minerva", vendorName: "Minerva" },
+    Velimir: { syndicateId: "syndicate_the_hex", vendorSubId: "velimir", vendorName: "Velimir" },
+};
+
 export function createCatalogResolverContext(params: {
     catalog: FullCatalog;
     dict: Readonly<Record<string, string>>;
@@ -700,7 +736,7 @@ export function createCatalogResolverContext(params: {
     exportFlavour: Readonly<Record<string, PublicExportMarketRecord>>;
     publicExportItemMaps: ReadonlyArray<{ file: string; map: Readonly<Record<string, { name?: string }>> }>;
     namedMods: NamedModIndex;
-    syndicateVendorCatalog: readonly SyndicateVendorEntry[];
+    wikiVendorsData?: Readonly<Record<string, WikiVendorLuaRecord>> | null;
 }): CatalogResolverContext {
     const {
         catalog,
@@ -711,7 +747,7 @@ export function createCatalogResolverContext(params: {
         exportFlavour,
         publicExportItemMaps,
         namedMods,
-        syndicateVendorCatalog,
+        wikiVendorsData,
     } = params;
 
     const acqAliases = buildCatalogAcquisitionAliases(catalog.recordsById);
@@ -1258,20 +1294,24 @@ export function createCatalogResolverContext(params: {
     };
 
     const syndicateSubVendorByPath = new Map<string, { syndicateId: string; vendorSubId: string; vendorName: string }>();
-    for (const synd of syndicateVendorCatalog) {
-        for (const vendor of synd.vendors ?? []) {
-            for (const offering of vendor.offerings) {
-                const resolvedId =
-                    offering.catalogId ??
-                    resolveLabel(offering.name, { notes: offering.notes, sourceKey: synd.id }).resolution.canonicalId;
+    if (wikiVendorsData) {
+        for (const [vendorName, vendorDef] of Object.entries(wikiVendorsData)) {
+            const mapped = WIKI_SUB_VENDOR_TO_SYNDICATE[vendorName];
+            if (!mapped || !Array.isArray(vendorDef?.Offerings)) continue;
+            for (const rawOff of vendorDef.Offerings) {
+                const itemName = Array.isArray(rawOff)
+                    ? typeof rawOff[0] === "string"
+                        ? rawOff[0]
+                        : null
+                    : rawOff && typeof rawOff === "object" && "1" in rawOff && typeof rawOff["1"] === "string"
+                      ? rawOff["1"]
+                      : null;
+                if (!itemName) continue;
+                const resolvedId = resolveLabel(itemName, { sourceKey: mapped.syndicateId }).resolution.canonicalId;
                 if (!resolvedId) continue;
                 const rec = catalog.recordsById[resolvedId as CatalogId];
                 if (rec?.path) {
-                    syndicateSubVendorByPath.set(`${synd.id}::${rec.path}`, {
-                        syndicateId: synd.id,
-                        vendorSubId: vendor.id,
-                        vendorName: vendor.name,
-                    });
+                    syndicateSubVendorByPath.set(`${mapped.syndicateId}::${rec.path}`, mapped);
                 }
             }
         }
@@ -1676,6 +1716,7 @@ function enumerateExportSyndicatesOccurrences(params: {
                 });
             }
 
+            const isHistoricalSyndicate = syndTag === "RadioLegion2Syndicate";
             const batchQty = res.canonicalId ? resolver.recipeNumByCanonicalBpId.get(res.canonicalId) : undefined;
             out.push({
                 occurrenceId: `export-syndicates:favour:${syndTag}:${rowIndex}`,
@@ -1686,6 +1727,7 @@ function enumerateExportSyndicatesOccurrences(params: {
                 sourceId: syndTag,
                 sourceLabel: effectiveLabel,
                 ...(subVendor ? { vendorSubId: subVendor.vendorSubId } : {}),
+                ...(isHistoricalSyndicate ? { isEvent: true } : {}),
                 rawReward: rawPath,
                 unwrappedPath: primaryUnwrapped,
                 parsed: {
@@ -1777,7 +1819,15 @@ function enumerateExportRecipesOccurrences(params: {
         const overframeResearch = overframeItems[blueprintPath]?.data?.ResearchIngredients;
         const hasResearchIngredients = Array.isArray(overframeResearch) && overframeResearch.length > 0;
         const clanTechMatch = blueprintPath.match(/\/ClanTech\/([^/]+)\//)?.[1];
-        const isClanResearch = Boolean(rec.excludeFromMarket) && Boolean(clanTechMatch || hasResearchIngredients);
+        // Stubba (GrnUziBlueprint) and Quartakk (GrnFourBarrelRifleBlueprint) live under /ClanTech/Chemical/
+        // in DE's file layout but are Ghoul Purge bounty/enemy drops, NOT Clan Dojo Chem Lab research.
+        const isNonDojoGhoulBlueprint =
+            blueprintPath === "/Lotus/Weapons/ClanTech/Chemical/GrnUziBlueprint"
+            || blueprintPath === "/Lotus/Weapons/ClanTech/Chemical/GrnFourBarrelRifleBlueprint";
+        const isClanResearch =
+            !isNonDojoGhoulBlueprint
+            && Boolean(rec.excludeFromMarket)
+            && Boolean(clanTechMatch || hasResearchIngredients);
         const clanLabSourceId = isClanResearch
             ? (clanTechMatch && DOJO_LAB_SOURCES[clanTechMatch]) || "data:dojo/research"
             : undefined;
@@ -2253,6 +2303,11 @@ function enumeratePublicExportMarketOccurrences(params: {
 
     for (const [packPath, pack] of Object.entries(exportBoosterPacks)) {
         if (!Array.isArray(pack.components) || pack.components.length === 0) continue;
+        // Only BaroTreasureBox (Void Surplus) is a direct purchasable vendor loot-box table;
+        // ModFuserResult (random Mod Transmutation roll pool), Arcane Dissolution packs,
+        // Peely Pak sticker pools, 1999 Calendar packs, and generic Relic/Riven pack pools
+        // are random container/transmutation tables rather than direct per-item Market routes.
+        if (packPath !== "/Lotus/Types/BoosterPacks/BaroTreasureBox") continue;
         const packName = resolveDictString(pack.name, dict) ?? packPath;
         const poolKey = JSON.stringify(["BoosterPacks", packPath]);
         for (const comp of pack.components) {
@@ -2380,7 +2435,7 @@ function enumerateWikiCircuitOccurrences(params: {
                 section: "CircuitNormalWarframes",
                 rawSection: "wiki-normal-circuit-augments.v1.json",
                 rowIndex: rowIndex++,
-                sourceId: "data:duviri/circuit/normal",
+                sourceId: "data:duviri/circuit/warframe-rewards",
                 sourceLabel: `The Circuit (Normal, ${rotation} — ${entry.warframe})`,
                 rotation,
                 stage: milestone.tier,
@@ -2402,181 +2457,456 @@ function enumerateWikiCircuitOccurrences(params: {
     return out;
 }
 
-function mapSyndicateCostLines(
-    costs: readonly SyndicateCostLine[],
-    syndicateName: string,
-    resolver: CatalogResolverContext,
-): { mappedCosts: OccurrenceCost[]; standingCost?: number } {
-    const mappedCosts: OccurrenceCost[] = [];
-    let standingCost: number | undefined;
+const HISTORICAL_WIKI_OPERATION_VENDORS: Readonly<Record<string, true>> = {
+    "Belly of the Beast": true,
+    "Blood of Perita": true,
+    "Orphix Venom": true,
+    "Scarlet Spear": true,
+    Taubound: true,
+    "Eight Claw": true,
+    "Ambulas Reborn": true,
+};
 
-    for (const c of costs) {
-        if (c.kind === "standing") {
-            standingCost = (standingCost ?? 0) + c.amount;
-            mappedCosts.push({
+const WIKI_VENDOR_SOURCE_ID_OVERRIDES: Readonly<Record<string, string>> = {
+    Market: "data:market/platinum",
+    "Arbitration Honors": "data:vendor/arbitrations/galatea",
+    "The Steel Path Honors": "data:vendor/steel-path/teshin",
+    "Cephalon Simaris": "data:vendor/simaris",
+    Varzia: "data:vendor/relay/varzia",
+    Acrithis: "data:vendor/duviri/acrithis",
+    "Exchange Scuttler Husks": "data:vendor/duviri/acrithis",
+    "Enigma Archives": "data:vendor/duviri/acrithis",
+    "Kullervo's Archive": "data:vendor/duviri/acrithis",
+    "Ergo Glast Merchandise": "data:vendor/relay/ergo-glast",
+    Atramentum: "data:vendor/relay/aspirant-zorba",
+    "Unearth Citrine": "data:vendor/deimos/otak",
+    Otak: "data:vendor/deimos/otak",
+    Son: "data:vendor/deimos/son",
+    Daughter: "data:vendor/deimos/daughter",
+    "Nights of Naberus": "data:vendor/deimos/daughter",
+    Father: "data:vendor/deimos/father",
+    Grandmother: "data:vendor/deimos/grandmother",
+    "Fisher Hai-Luk": "data:vendor/cetus/hai-luk",
+    "Old Man Suumbaat": "data:vendor/cetus/suumbaat",
+    "Master Teasonai": "data:vendor/cetus/teasonai",
+    "Dog Days": "data:vendor/cetus/nakak/dog-days",
+    "Koumei's Shrine": "data:vendor/cetus/koumei-shrine",
+    Hok: "data:vendor/syndicate/ostron",
+    "The Business": "data:vendor/fortuna/business",
+    Smokefinger: "data:vendor/fortuna/smokefinger",
+    "Rude Zuud": "data:vendor/syndicate/solaris-united",
+    Legs: "data:vendor/syndicate/solaris-united",
+    Ticker: "data:vendor/fortuna/ticker",
+    "Star Days": "data:vendor/fortuna/ticker",
+    Hombask: "data:vendor/syndicate/the-holdfasts",
+    Cavalero: "data:vendor/syndicate/the-holdfasts",
+    "Archimedean Yonta": "data:vendor/zariman/yonta",
+    "Archimedean Supplies": "data:vendor/zariman/yonta",
+    "Bird 3": "data:vendor/sanctum/cavia",
+    "Research Dante": "data:vendor/sanctum/loid",
+    "Release Vestigial Motes": "data:vendor/earth/ordis/vestigial-motes",
+    Palladino: "data:vendor/iron-wake/palladino",
+    Roathe: "data:vendor/roathe/la-cathedrale",
+    "Chief Neressh": "data:vendor/tau/chief-neressh",
+    Amir: "data:vendor/syndicate/the-hex",
+    Aoi: "data:vendor/syndicate/the-hex",
+    Eleanor: "data:vendor/syndicate/the-hex",
+    Quincy: "data:vendor/syndicate/the-hex",
+    Velimir: "data:vendor/hollvania/the-hex",
+    Minerva: "data:vendor/hollvania/the-hex",
+    Flare: "data:vendor/hollvania/flare",
+    Kaya: "data:vendor/hollvania/peely-pak",
+    Nightwave: "data:nightwave/cred-offerings",
+    "Arbiters of Hexis": "data:vendor/syndicate/arbiters-of-hexis",
+    "Cephalon Suda": "data:vendor/syndicate/cephalon-suda",
+    "New Loka": "data:vendor/syndicate/new-loka",
+    "The Perrin Sequence": "data:vendor/syndicate/the-perrin-sequence",
+    "Red Veil": "data:vendor/syndicate/red-veil",
+    "Steel Meridian": "data:vendor/syndicate/steel-meridian",
+    Conclave: "data:vendor/syndicate/conclave",
+    Necraloid: "data:vendor/syndicate/necraloid",
+    "The Quills": "data:vendor/syndicate/the-quills",
+    "Vox Solaris": "data:vendor/syndicate/vox-solaris",
+    Ventkids: "data:vendor/syndicate/ventkids",
+    "Kahl's Garrison": "data:vendor/syndicate/kahls-garrison",
+    "Operational Supply": "data:vendor/syndicate/operational-supply",
+};
+
+function parseWikiVendorCost(
+    rawCost: unknown,
+    defaultCurrency: string,
+    vendorName: string,
+    resolver: CatalogResolverContext,
+): { costs: OccurrenceCost[]; standingCost?: number } {
+    const costs: OccurrenceCost[] = [];
+    let standingCost: number | undefined;
+    const pushSingleCost = (label: string, amount: number) => {
+        const lower = label.toLowerCase();
+        if (lower.includes("standing")) {
+            standingCost = (standingCost ?? 0) + amount;
+            costs.push({
                 kind: "standing",
-                currencyOrItemId: `currency:standing/${slugToken(syndicateName)}`,
-                rawLabel: `${syndicateName} Standing`,
-                amount: c.amount,
+                currencyOrItemId: `currency:standing/${slugToken(vendorName)}`,
+                rawLabel: label === "Standing" ? `${vendorName} Standing` : label,
+                amount,
                 consumed: true,
             });
-        } else if (c.kind === "credits") {
-            mappedCosts.push({
+            return;
+        }
+        if (lower.includes("credit")) {
+            costs.push({
                 kind: "credits",
                 currencyOrItemId: "currency:credits",
                 rawLabel: "Credits",
-                amount: c.amount,
+                amount,
                 consumed: true,
             });
-        } else if (c.kind === "item") {
-            const itemRes = resolver.resolveLabel(c.name);
-            mappedCosts.push({
+            return;
+        }
+        if (lower.includes("platinum")) {
+            costs.push({
+                kind: "platinum",
+                currencyOrItemId: "currency:platinum",
+                rawLabel: "Platinum",
+                amount,
+                consumed: true,
+            });
+            return;
+        }
+        if (lower.includes("ducat")) {
+            costs.push({
+                kind: "ducats",
+                currencyOrItemId: "items:/Lotus/Types/Items/MiscItems/PrimeBucks",
+                rawLabel: "Ducats",
+                amount,
+                consumed: true,
+            });
+            return;
+        }
+        if (lower === "steel essence") {
+            costs.push({
                 kind: "item",
-                currencyOrItemId: itemRes.resolution.canonicalId ?? itemRes.resolution.currencyId ?? null,
-                rawLabel: c.name,
-                amount: c.qty,
+                currencyOrItemId: "items:/Lotus/Types/Items/MiscItems/SteelEssence",
+                rawLabel: "Steel Essence",
+                amount,
                 consumed: true,
             });
-        } else if (c.kind === "currency") {
-            const itemRes = resolver.resolveLabel(c.name);
-            mappedCosts.push({
+            return;
+        }
+        if (lower === "nakak pearl" || lower === "nakak pearls") {
+            costs.push({
+                kind: "item",
+                currencyOrItemId: "items:/Lotus/Types/Items/MiscItems/WaterFightBucks",
+                rawLabel: "Nakak Pearl",
+                amount,
+                consumed: true,
+            });
+            return;
+        }
+        if (lower.includes("nora") && lower.includes("cred")) {
+            costs.push({
                 kind: "currency",
-                currencyOrItemId: itemRes.resolution.canonicalId ?? itemRes.resolution.currencyId ?? null,
-                rawLabel: c.name,
-                amount: c.amount,
+                currencyOrItemId: "currency:nightwave-cred",
+                rawLabel: label,
+                amount,
                 consumed: true,
             });
-        } else {
-            mappedCosts.push({
-                kind: "other",
-                currencyOrItemId: null,
-                rawLabel: c.label,
-                amount: c.amount ?? null,
+            return;
+        }
+        if (lower === "regal aya") {
+            costs.push({
+                kind: "currency",
+                currencyOrItemId: "currency:regal-aya",
+                rawLabel: "Regal Aya",
+                amount,
                 consumed: true,
             });
+            return;
         }
-    }
-    return { mappedCosts, ...(standingCost !== undefined ? { standingCost } : {}) };
-}
-
-function enumerateSyndicateVendorCatalogOccurrences(params: {
-    syndicateVendorCatalog: readonly SyndicateVendorEntry[];
-    wfcdSyndicatesRaw: WfcdSyndicatesFile;
-    exportRecipes: Readonly<Record<string, ExportRecipeDef>>;
-    resolver: CatalogResolverContext;
-}): IndependentOpportunityOccurrence[] {
-    const { syndicateVendorCatalog, wfcdSyndicatesRaw, exportRecipes, resolver } = params;
-    const out: IndependentOpportunityOccurrence[] = [];
-    let rowIndex = 0;
-
-    const pushVendorOffering = (
-        synd: SyndicateVendorEntry,
-        vendorSubId: string | null,
-        vendorName: string,
-        offering: SyndicateOffering,
-    ) => {
-        const sourceId = vendorSubId ? `${synd.id}/${vendorSubId}` : synd.id;
-        const sourceLabel = vendorSubId ? `${synd.name} / ${vendorName}` : synd.name;
-        const { mappedCosts, standingCost } = mapSyndicateCostLines(offering.costs, synd.name, resolver);
-
-        let parsed: ParsedRewardQuantity;
-        let resolution: CatalogResolutionResult;
-        if (offering.catalogId && resolver.catalog.recordsById[offering.catalogId as CatalogId]) {
-            parsed = parseRewardQuantity(offering.name, offering.notes);
-            if (offering.quantityGranted && offering.quantityGranted > 1) {
-                parsed.quantity = offering.quantityGranted;
-            }
-            const canonical = resolver.toCanonicalId(offering.catalogId);
-            resolution = {
-                resolutionStatus: "resolved_exact",
-                canonicalId: canonical,
-                candidateIds: [canonical],
-                resolutionNote: "Explicit catalogId on SYNDICATE_VENDOR_CATALOG offering.",
-            };
-        } else {
-            const byLabel = resolver.resolveLabel(offering.name, { notes: offering.notes, sourceKey: synd.id });
-            parsed = byLabel.parsed;
-            if (offering.quantityGranted && offering.quantityGranted > 1) {
-                parsed.quantity = offering.quantityGranted;
-            }
-            resolution = byLabel.resolution;
+        const wikiCostItemAliases: Readonly<Record<string, string>> = {
+            "nano spore": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+            "nano spores": "items:/Lotus/Types/Items/MiscItems/Nanospores",
+            "nav coordinate": "items:/Lotus/Types/Items/MiscItems/NavCode",
+            "nav coordinates": "items:/Lotus/Types/Items/MiscItems/NavCode",
+            "river sliver": "items:/Lotus/Types/Items/MiscItems/RivenFragment",
+            "riven sliver": "items:/Lotus/Types/Items/MiscItems/RivenFragment",
+            "familial debt bond": "items:/Lotus/Types/Items/Solaris/DebtTokenE",
+            "stormer horrasque tag": "items:/Lotus/Types/Items/Solaris/AnimalTagHorrasqueRare",
+            "stock (kahl)": "items:/Lotus/Types/Items/MiscItems/KahlCreds",
+        };
+        const aliasedCostId = wikiCostItemAliases[lower];
+        if (aliasedCostId) {
+            costs.push({
+                kind: "item",
+                currencyOrItemId: aliasedCostId,
+                rawLabel: label,
+                amount,
+                consumed: true,
+            });
+            return;
         }
-
-        out.push({
-            occurrenceId: `vendor-catalog:${sourceId}:${rowIndex}`,
-            dataset: "syndicate_vendor_catalog",
-            section: "SyndicateVendorOfferings",
-            rawSection: "SYNDICATE_VENDOR_CATALOG",
-            rowIndex: rowIndex++,
-            sourceId,
-            sourceLabel,
-            ...(vendorSubId ? { vendorSubId } : {}),
-            rawReward: offering.name,
-            parsed,
-            chance: null,
-            chanceSemantics: "vendor_offer",
-            poolKey: JSON.stringify(["SyndicateVendorOfferings", sourceId, offering.rankRequired ?? 0]),
-            slotIndex: 0,
-            slotCount: 1,
-            ...(standingCost !== undefined ? { standingCost } : {}),
-            ...(offering.rankRequired !== undefined ? { rankRequired: offering.rankRequired } : {}),
-            costs: mappedCosts,
-            ...resolution,
+        const resolved = resolver.resolveLabel(label);
+        costs.push({
+            kind: resolved.resolution.canonicalId ? "item" : "currency",
+            currencyOrItemId: resolved.resolution.canonicalId ?? resolved.resolution.currencyId ?? null,
+            rawLabel: label,
+            amount,
+            consumed: true,
         });
     };
 
-    for (const synd of syndicateVendorCatalog) {
-        for (const offering of synd.offerings ?? []) {
-            pushVendorOffering(synd, null, synd.name, offering);
+    if (typeof rawCost === "number") {
+        pushSingleCost(defaultCurrency || "Standing", rawCost);
+    } else if (rawCost && typeof rawCost === "object" && !Array.isArray(rawCost)) {
+        for (const [label, amt] of Object.entries(rawCost as Record<string, unknown>)) {
+            if (typeof amt === "number") {
+                pushSingleCost(label, amt);
+            }
         }
-        for (const subVendor of synd.vendors ?? []) {
-            for (const offering of subVendor.offerings) {
-                pushVendorOffering(synd, subVendor.id, subVendor.name, offering);
+    }
+    return { costs, ...(standingCost !== undefined ? { standingCost } : {}) };
+}
+
+function enumeratePrimaryWikiVendorAndCitrineOccurrences(params: {
+    wikiVendorsData: Readonly<Record<string, WikiVendorLuaRecord>> | null;
+    wikiBaroData: Readonly<Record<string, unknown>> | null;
+    wfcdSyndicatesRaw: WfcdSyndicatesFile;
+    wfcdRelicsRaw: readonly WfcdRelicEntry[];
+    exportRecipes: Readonly<Record<string, ExportRecipeDef>>;
+    resolver: CatalogResolverContext;
+}): IndependentOpportunityOccurrence[] {
+    const { wikiVendorsData, wikiBaroData, wfcdSyndicatesRaw, wfcdRelicsRaw, exportRecipes, resolver } = params;
+    const out: IndependentOpportunityOccurrence[] = [];
+    let rowIndex = 0;
+
+    // 1. Primary Warframe Wiki Module:Vendors/data (all 70 vendors including Unearth Citrine, Otak, Arbitration Honors, Varzia, Atramentum)
+    if (wikiVendorsData) {
+        for (const [vendorName, vendorDef] of Object.entries(wikiVendorsData)) {
+            if (!vendorDef || !Array.isArray(vendorDef.Offerings)) continue;
+            const defaultCurrency = typeof vendorDef.Currency === "string" ? vendorDef.Currency : "Standing";
+            const mappedSub = WIKI_SUB_VENDOR_TO_SYNDICATE[vendorName];
+            const primarySourceId =
+                WIKI_VENDOR_SOURCE_ID_OVERRIDES[vendorName] ??
+                (mappedSub ? `${mappedSub.syndicateId}/${mappedSub.vendorSubId}` : `data:vendor/wiki/${slugToken(vendorName)}`);
+
+            for (const rawOff of vendorDef.Offerings) {
+                let itemName: string | null = null;
+                let itemType = "Item";
+                let rawCost: unknown = null;
+                let quantity = 1;
+                let rankRequired: number | undefined;
+
+                if (Array.isArray(rawOff)) {
+                    itemName = typeof rawOff[0] === "string" ? rawOff[0] : null;
+                    itemType = typeof rawOff[1] === "string" ? rawOff[1] : "Item";
+                    rawCost = rawOff[2];
+                    quantity = typeof rawOff[3] === "number" && rawOff[3] > 0 ? rawOff[3] : 1;
+                } else if (rawOff && typeof rawOff === "object") {
+                    const obj = rawOff as Record<string, unknown>;
+                    itemName = typeof obj["1"] === "string" ? obj["1"] : null;
+                    itemType = typeof obj["2"] === "string" ? obj["2"] : "Item";
+                    rawCost = obj["3"];
+                    quantity = typeof obj["4"] === "number" && obj["4"] > 0 ? obj["4"] : 1;
+                    if (typeof obj.Prereq === "number") rankRequired = obj.Prereq;
+                }
+                if (!itemName) continue;
+
+                const isSomachord = /somachord/i.test(itemType);
+                const preferredNamespace: "mods" | "items" | undefined =
+                    /mod|arcane/i.test(itemType) ? "mods" : isSomachord ? "items" : undefined;
+                const { parsed, resolution: rawRes } = isSomachord && itemName.toLowerCase() === "crash course"
+                    ? { parsed: { quantity: 1, baseLabel: itemName }, resolution: resolver.resolvePath("/Lotus/Types/Items/SongItems/CrashCourseSongItem") }
+                    : resolver.resolveLabel(itemName, {
+                          sourceKey: mappedSub?.syndicateId ?? primarySourceId,
+                          ...(preferredNamespace ? { preferredNamespace } : {}),
+                      });
+                if (quantity > 1) parsed.quantity = quantity;
+
+                // Filter false cross-planet trophy / Conclave Steel Meridian sigil label collisions
+                if (
+                    rawRes.canonicalId && (
+                        (rawRes.canonicalId.includes("/Eidolon/TrophyBlueprints/") && (primarySourceId.includes("/fortuna/") || primarySourceId.includes("/solaris")))
+                        || (rawRes.canonicalId.includes("/Solaris/TrophyBlueprints/") && (primarySourceId.includes("/cetus/") || primarySourceId.includes("/ostron")))
+                        || (rawRes.canonicalId.startsWith("items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilSteelMeridian") && primarySourceId === "data:vendor/syndicate/conclave")
+                    )
+                ) {
+                    continue;
+                }
+
+                // Redirect Warframe *Component to *Blueprint when ExportRecipes marks it as a craftable component blueprint
+                const compPath =
+                    rawRes.canonicalId?.startsWith("items:/Lotus/Types/Recipes/WarframeRecipes/") &&
+                    rawRes.canonicalId.endsWith("Component")
+                        ? rawRes.canonicalId.slice("items:".length)
+                        : null;
+                const bpRedirectPath = compPath ? compPath.replace(/Component$/, "Blueprint") : null;
+                const resolution =
+                    bpRedirectPath && exportRecipes[bpRedirectPath]?.resultType === compPath
+                        ? resolver.resolvePath(bpRedirectPath)
+                        : rawRes;
+
+                const { costs, standingCost } = parseWikiVendorCost(rawCost, defaultCurrency, vendorName, resolver);
+                const effectiveSourceId =
+                    vendorName === "Market" && costs.length > 0 && costs.every((c) => c.kind === "credits")
+                        ? "data:market/credits"
+                        : primarySourceId;
+                const isHistoricalVendor = Boolean(HISTORICAL_WIKI_OPERATION_VENDORS[vendorName]);
+
+                if (vendorName === "Unearth Citrine") {
+                    out.push({
+                        occurrenceId: `vendor-lua:otak-citrine:${slugToken(itemName)}:${rowIndex}`,
+                        dataset: "syndicate_vendor_catalog",
+                        section: "OtakCitrineExchange",
+                        rawSection: "Module:Vendors/data#Unearth Citrine",
+                        rowIndex: rowIndex++,
+                        sourceId: "data:vendor/deimos/otak",
+                        sourceLabel: "Entrati / Otak (Unearth Citrine, Deimos)",
+                        vendorSubId: "otak",
+                        rawReward: itemName,
+                        parsed,
+                        chance: 1,
+                        effectiveChance: 1,
+                        chanceSemantics: "vendor_offer",
+                        poolKey: JSON.stringify(["OtakCitrineExchange", "data:vendor/deimos/otak"]),
+                        slotIndex: 0,
+                        slotCount: 1,
+                        rankRequired: 0,
+                        costs,
+                        ...resolution,
+                    });
+                    continue;
+                }
+
+                const section =
+                    vendorName === "Varzia"
+                        ? "PrimeResurgenceVarzia"
+                        : vendorName === "Arbitration Honors"
+                          ? "ArbitrationHonors"
+                          : "SyndicateVendorOfferings";
+                out.push({
+                    occurrenceId: `vendor-lua:${slugToken(vendorName)}:${rowIndex}`,
+                    dataset: "syndicate_vendor_catalog",
+                    section,
+                    rawSection: `Module:Vendors/data#${vendorName}`,
+                    rowIndex: rowIndex++,
+                    sourceId: effectiveSourceId,
+                    sourceLabel: mappedSub ? `${vendorName} (${mappedSub.syndicateId})` : vendorName,
+                    ...(mappedSub ? { vendorSubId: mappedSub.vendorSubId } : {}),
+                    ...(isHistoricalVendor ? { isEvent: true } : {}),
+                    rawReward: itemName,
+                    parsed,
+                    chance: null,
+                    chanceSemantics: "vendor_offer",
+                    poolKey: JSON.stringify([section, effectiveSourceId, rankRequired ?? 0]),
+                    slotIndex: 0,
+                    slotCount: 1,
+                    ...(standingCost !== undefined ? { standingCost } : {}),
+                    ...(rankRequired !== undefined ? { rankRequired } : {}),
+                    costs,
+                    ...resolution,
+                });
             }
         }
     }
 
-    const belricPath = "/Lotus/Types/Items/MiscItems/LastWishItems/BlueCrystal";
-    const raniaPath = "/Lotus/Types/Items/MiscItems/LastWishItems/RedCrystal";
-    const belricId = resolver.resolvePath(belricPath).canonicalId;
-    const raniaId = resolver.resolvePath(raniaPath).canonicalId;
+    // 2. Primary Warframe Wiki Module:Baro/data (Baro Ki'Teer Void Trader)
+    const baroItems =
+        wikiBaroData && typeof wikiBaroData.Items === "object" && wikiBaroData.Items !== null
+            ? (wikiBaroData.Items as Record<string, unknown>)
+            : null;
+    if (baroItems) {
+        for (const [rawName, rawVal] of Object.entries(baroItems)) {
+            if (!rawVal || typeof rawVal !== "object") continue;
+            const rec = rawVal as Record<string, unknown>;
+            const cleanName = rawName.replace(/^\d+\s*x\s+/i, "").trim();
+            const ducats = typeof rec.DucatCost === "number" ? rec.DucatCost : null;
+            const credits = typeof rec.CreditCost === "number" ? rec.CreditCost : null;
+            const baroTypeStr = typeof rec.Type === "string" ? rec.Type : "";
+            const { parsed, resolution } = resolver.resolveLabel(cleanName, {
+                preferredNamespace: /\b(?:mod|arcane)\b/i.test(baroTypeStr) ? "mods" : undefined,
+            });
+            const costs: OccurrenceCost[] = [];
+            if (ducats !== null && ducats > 0) {
+                costs.push({
+                    kind: "ducats",
+                    currencyOrItemId: "items:/Lotus/Types/Items/MiscItems/PrimeBucks",
+                    rawLabel: "Ducats",
+                    amount: ducats,
+                    consumed: true,
+                });
+            }
+            if (credits !== null && credits > 0) {
+                costs.push({
+                    kind: "credits",
+                    currencyOrItemId: "currency:credits",
+                    rawLabel: "Credits",
+                    amount: credits,
+                    consumed: true,
+                });
+            }
+            out.push({
+                occurrenceId: `baro-lua:${slugToken(cleanName)}:${rowIndex}`,
+                dataset: "syndicate_vendor_catalog",
+                section: "BaroVoidTrader",
+                rawSection: "Module:Baro/data#Items",
+                rowIndex: rowIndex++,
+                sourceId: "data:baro/void-trader",
+                sourceLabel: "Baro Ki'Teer (Void Trader)",
+                rawReward: rawName,
+                parsed,
+                chance: null,
+                chanceSemantics: "vendor_offer",
+                poolKey: JSON.stringify(["BaroVoidTrader", "data:baro/void-trader"]),
+                slotIndex: 0,
+                slotCount: 1,
+                costs,
+                ...resolution,
+            });
+        }
+    }
 
-    for (const entry of citrineBlueprints) {
-        const bpPath = `/Lotus/Types/Recipes/WarframeRecipes/${entry.stem}Blueprint`;
-        const label = `${entry.label} Blueprint`;
-        const res = resolver.resolvePath(bpPath);
+    // 3. Prime Resurgence Varzia relic offers from Relics.json (for vaulted resurgence relics not currently in active rotation)
+    const seenVarziaRelics = new Set<string>(
+        out
+            .filter((o) => o.sourceId === "data:vendor/relay/varzia" && o.canonicalId)
+            .map((o) => o.canonicalId!),
+    );
+    const ayaId = resolver.resolvePath("/Lotus/Types/Items/MiscItems/SchismKey").canonicalId;
+    for (const relic of wfcdRelicsRaw) {
+        if (!relic || typeof relic.uniqueName !== "string" || typeof relic.name !== "string") continue;
+        if (!/\bIntact$/i.test(relic.name)) continue;
+        const hasVarziaDrop =
+            Array.isArray(relic.drops) &&
+            relic.drops.some(
+                (d) => typeof d?.location === "string" && /varzia|prime resurgence/i.test(d.location),
+            );
+        if (!hasVarziaDrop) continue;
+        const res = resolver.resolvePath(relic.uniqueName);
+        if (!res.canonicalId || seenVarziaRelics.has(res.canonicalId)) continue;
+        seenVarziaRelics.add(res.canonicalId);
+        const baseName = relic.name.replace(/\s+Intact$/i, " Relic").trim();
         out.push({
-            occurrenceId: `vendor-catalog:otak-citrine:${entry.stem}:${rowIndex}`,
+            occurrenceId: `varzia-relic:${slugToken(baseName)}:${rowIndex}`,
             dataset: "syndicate_vendor_catalog",
-            section: "OtakCitrineExchange",
-            rawSection: "citrineBlueprints#UnearthCitrine",
+            section: "PrimeResurgenceVarzia",
+            rawSection: "external/warframe-items/raw/Relics.json#Varzia",
             rowIndex: rowIndex++,
-            sourceId: "data:vendor/deimos/otak",
-            sourceLabel: "Entrati / Otak (Unearth Citrine, Deimos)",
-            vendorSubId: "otak",
-            rawReward: label,
-            unwrappedPath: bpPath,
-            parsed: { quantity: 1, baseLabel: label },
-            chance: 1,
-            effectiveChance: 1,
+            sourceId: "data:vendor/relay/varzia",
+            sourceLabel: "Varzia (Prime Resurgence, Maroo's Bazaar)",
+            rawReward: baseName,
+            unwrappedPath: relic.uniqueName,
+            parsed: { quantity: 1, baseLabel: baseName },
+            chance: null,
             chanceSemantics: "vendor_offer",
-            poolKey: JSON.stringify(["OtakCitrineExchange", "data:vendor/deimos/otak"]),
+            poolKey: JSON.stringify(["PrimeResurgenceVarzia", "data:vendor/relay/varzia"]),
             slotIndex: 0,
             slotCount: 1,
-            rankRequired: 0,
             costs: [
                 {
                     kind: "item",
-                    currencyOrItemId: belricId,
-                    rawLabel: "Belric Crystal Fragment",
-                    amount: entry.belric,
-                    consumed: true,
-                },
-                {
-                    kind: "item",
-                    currencyOrItemId: raniaId,
-                    rawLabel: "Rania Crystal Fragment",
-                    amount: entry.rania,
+                    currencyOrItemId: ayaId,
+                    rawLabel: "Aya",
+                    amount: 1,
                     consumed: true,
                 },
             ],
@@ -2584,6 +2914,7 @@ function enumerateSyndicateVendorCatalogOccurrences(params: {
         });
     }
 
+    // 4. WFCD Syndicates (external/warframe-drop-data/raw/syndicates.json)
     const syndRoot = wfcdSyndicatesRaw?.syndicates;
     if (syndRoot) {
         for (const [syndName, rows] of Object.entries(syndRoot)) {
@@ -2635,6 +2966,374 @@ function enumerateSyndicateVendorCatalogOccurrences(params: {
                 });
             }
         }
+    }
+
+    assignExactSlotMultiplicity(out);
+    return out;
+}
+
+function enumeratePrimaryMechanicAndPatchNoteOccurrences(params: {
+    corpus: OnlineAcquisitionCorpus | null;
+    wikiModsData: Readonly<Record<string, Record<string, unknown>>> | null;
+    wikiGuaranteedRewards: Readonly<Record<string, Record<string, unknown>>> | null;
+    wikiVoidData: Readonly<Record<string, unknown>> | null;
+    wfcdRelicsRaw: readonly WfcdRelicEntry[];
+    resolver: CatalogResolverContext;
+}): IndependentOpportunityOccurrence[] {
+    const { corpus, wikiModsData, wikiGuaranteedRewards, wikiVoidData, wfcdRelicsRaw, resolver } = params;
+    const out: IndependentOpportunityOccurrence[] = [];
+    let rowIndex = 0;
+
+    // 1. Relic Refinement (data:relic-refinement) — Exceptional (25), Flawless (50), Radiant (100 Void Traces)
+    const voidTracesId = resolver.resolvePath("/Lotus/Types/Items/MiscItems/VoidTearDrop").canonicalId;
+    const seenRelicPaths = new Set<string>();
+    const refinementTiers: ReadonlyArray<{ tier: "exceptional" | "flawless" | "radiant"; label: string; traces: number }> = [
+        { tier: "exceptional", label: "Exceptional", traces: 25 },
+        { tier: "flawless", label: "Flawless", traces: 50 },
+        { tier: "radiant", label: "Radiant", traces: 100 },
+    ];
+    for (const relic of wfcdRelicsRaw) {
+        if (!relic || typeof relic.uniqueName !== "string" || typeof relic.name !== "string") continue;
+        if (!/\bIntact$/i.test(relic.name)) continue;
+        const basePath = relic.uniqueName.replace(/Bronze$|Silver$|Gold$|Platinum$/i, "");
+        if (seenRelicPaths.has(basePath)) continue;
+        seenRelicPaths.add(basePath);
+        const baseLabel = relic.name.replace(/\s+Intact$/i, "").trim();
+        for (const ref of refinementTiers) {
+            const targetName = `${baseLabel} ${ref.label}`;
+            const { parsed, resolution } = resolver.resolveLabel(targetName);
+            if (resolution.resolutionStatus !== "resolved_exact") continue;
+            out.push({
+                occurrenceId: `relic-refinement:${slugToken(targetName)}:${rowIndex}`,
+                dataset: "wiki_primary_mechanics",
+                section: "RelicRefinement",
+                rawSection: wikiVoidData ? "Module:Void/data + Relics.json#RelicRefinement" : "Relics.json#RelicRefinement",
+                rowIndex: rowIndex++,
+                sourceId: "data:relic-refinement",
+                sourceLabel: `Void Relic Segment (${ref.label} Refinement)`,
+                refinement: ref.tier,
+                rawReward: targetName,
+                parsed,
+                chance: 1,
+                effectiveChance: 1,
+                chanceSemantics: "deterministic",
+                poolKey: JSON.stringify(["RelicRefinement", ref.tier]),
+                slotIndex: 0,
+                slotCount: 1,
+                costs: [
+                    {
+                        kind: "item",
+                        currencyOrItemId: voidTracesId,
+                        rawLabel: "Void Traces",
+                        amount: ref.traces,
+                        consumed: true,
+                    },
+                ],
+                ...resolution,
+            });
+        }
+    }
+
+    // 2. Daily Tribute Milestones (Module:GuaranteedRewards/data["Daily Tribute"])
+    const dailyTributeMilestones: Readonly<Record<string, { stage?: string; path: string }>> = {
+        "Primed Fury": { stage: "Day 200 / 400 / 600 / 900 Milestone Cache", path: "/Lotus/Upgrades/Mods/Melee/Expert/WeaponFireRateModExpert" },
+        "Primed Vigor": { stage: "Day 200 / 400 / 600 / 900 Milestone Cache", path: "/Lotus/Upgrades/Mods/Warframe/Expert/VigorModExpert" },
+        "Primed Shred": { stage: "Day 200 / 400 / 600 / 900 Milestone Cache", path: "/Lotus/Upgrades/Mods/Rifle/DualStat/PrimedShredMod" },
+        "Primed Sure Footed": { stage: "Day 400 / 600 / 900 Milestone Cache", path: "/Lotus/Upgrades/Mods/Warframe/Expert/AvatarKnockdownResistanceModExpert" },
+        Azima: { path: "/Lotus/Weapons/Tenno/Pistols/SundialGun/SundialPistol" },
+        Zenistar: { path: "/Lotus/Weapons/Tenno/Melee/SunDialAxe/SundialAxeWeapon" },
+        Zenith: { path: "/Lotus/Weapons/Tenno/LongGuns/LoginPrimary/SundialRifle" },
+        "Sigma & Octantis": { path: "/Lotus/Weapons/Tenno/Melee/SwordsAndBoards/SundialSwordBoard/SundialBoardSword" },
+    };
+    const dtRewardsRaw = wikiGuaranteedRewards?.["Daily Tribute"]?.Rewards;
+    const dtNames: string[] = Array.isArray(dtRewardsRaw)
+        ? dtRewardsRaw
+              .map((entry) => (Array.isArray(entry) && typeof entry[0] === "string" ? entry[0] : null))
+              .filter((x): x is string => x !== null)
+        : Object.keys(dailyTributeMilestones);
+    for (const rewardName of dtNames) {
+        const meta = dailyTributeMilestones[rewardName];
+        const res = meta ? resolver.resolvePath(meta.path) : resolver.resolveLabel(rewardName).resolution;
+        out.push({
+            occurrenceId: `daily-tribute:${slugToken(rewardName)}:${rowIndex}`,
+            dataset: "wiki_primary_mechanics",
+            section: "DailyTributeMilestones",
+            rawSection: "Module:GuaranteedRewards/data#Daily Tribute",
+            rowIndex: rowIndex++,
+            sourceId: "data:system/daily-tribute",
+            sourceLabel: "Daily Tribute (Evergreen Login Milestone)",
+            ...(meta?.stage ? { stage: meta.stage } : {}),
+            rawReward: rewardName,
+            ...(meta?.path ? { unwrappedPath: meta.path } : {}),
+            parsed: { quantity: 1, baseLabel: rewardName },
+            chance: 1,
+            effectiveChance: 1,
+            chanceSemantics: "deterministic",
+            poolKey: JSON.stringify(["DailyTributeMilestones", meta?.stage ?? "Milestone"]),
+            slotIndex: 0,
+            slotCount: 1,
+            ...res,
+        });
+    }
+
+    // 3. Lua Halls of Ascension — all 7 Drift Mods (Coaction Drift = Collaboration Test)
+    const luaDriftMods: ReadonlyArray<{ name: string; testRoom: string; path: string }> = [
+        { name: "Agility Drift", testRoom: "Agility Test", path: "/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModAgility" },
+        { name: "Coaction Drift", testRoom: "Collaboration Test", path: "/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModCollaboration" },
+        { name: "Cunning Drift", testRoom: "Cunning Test", path: "/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModCunning" },
+        { name: "Endurance Drift", testRoom: "Endurance Test", path: "/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModEndurance" },
+        { name: "Power Drift", testRoom: "Power Test", path: "/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModPower" },
+        { name: "Speed Drift", testRoom: "Speed Test", path: "/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModSpeed" },
+        { name: "Stealth Drift", testRoom: "Stealth Test", path: "/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModStealth" },
+    ];
+    for (const drift of luaDriftMods) {
+        const res = resolver.resolvePath(drift.path);
+        const wikiPage = corpus?.getPageWithSubpages("warframe_wiki", drift.name)?.primary;
+        out.push({
+            occurrenceId: `lua-hall:${slugToken(drift.name)}:${rowIndex}`,
+            dataset: "wiki_primary_mechanics",
+            section: "LuaHallsOfAscension",
+            rawSection: wikiPage ? `${wikiPage.resolvedTitle}#Acquisition (revid:${wikiPage.revid ?? "local"})` : `Orokin Moon#${drift.testRoom}`,
+            rowIndex: rowIndex++,
+            sourceId: "data:lua/challenge-room",
+            sourceLabel: `Lua — Halls of Ascension (${drift.testRoom})`,
+            stage: drift.testRoom,
+            rawReward: drift.name,
+            unwrappedPath: drift.path,
+            parsed: { quantity: 1, baseLabel: drift.name },
+            chance: 1,
+            effectiveChance: 1,
+            chanceSemantics: "deterministic",
+            poolKey: JSON.stringify(["LuaHallsOfAscension", drift.testRoom]),
+            slotIndex: 0,
+            slotCount: 1,
+            ...res,
+        });
+    }
+
+    // 4. Iron Wake Steel Meridian Surplus Flawed Mods (Module:Mods/data IsFlawed=true MINUS Flawed Ammo Drum)
+    if (wikiModsData) {
+        for (const [modName, modRec] of Object.entries(wikiModsData)) {
+            if (!modRec || modRec.IsFlawed !== true) continue;
+            const internalName = typeof modRec.InternalName === "string" ? modRec.InternalName : null;
+            if (
+                modName === "Flawed Ammo Drum" ||
+                internalName === "/Lotus/Upgrades/Mods/Rifle/Beginner/WeaponAmmoMaxModBeginner"
+            ) {
+                continue;
+            }
+            const res = internalName ? resolver.resolvePath(internalName) : resolver.resolveLabel(modName, { preferredNamespace: "mods" }).resolution;
+            out.push({
+                occurrenceId: `iron-wake-flawed:${slugToken(modName)}:${rowIndex}`,
+                dataset: "wiki_primary_mechanics",
+                section: "IronWakeFlawedMods",
+                rawSection: "Module:Mods/data#IsFlawed (Iron Wake Mod Storage Box)",
+                rowIndex: rowIndex++,
+                sourceId: "data:vendor/iron-wake/steel-meridian-surplus",
+                sourceLabel: "Iron Wake (Earth) — Steel Meridian Surplus Mod Storage Box",
+                rawReward: modName,
+                ...(internalName ? { unwrappedPath: internalName } : {}),
+                parsed: { quantity: 1, baseLabel: modName },
+                chance: 1,
+                effectiveChance: 1,
+                chanceSemantics: "vendor_offer",
+                poolKey: JSON.stringify(["IronWakeFlawedMods", "data:vendor/iron-wake/steel-meridian-surplus"]),
+                slotIndex: 0,
+                slotCount: 1,
+                ...res,
+            });
+        }
+    }
+
+    // 5. Verified Quest Rewards (primary Wiki pages + DE Patch Notes)
+    const questRewards: ReadonlyArray<{
+        questSlug: string;
+        questName: string;
+        rewardName: string;
+        path: string;
+        stage: string;
+    }> = [
+        {
+            questSlug: "the-hex",
+            questName: "The Hex",
+            rewardName: "Magnetic Might",
+            path: "/Lotus/Upgrades/Mods/Pistol/DualStat/MagneticCritDamagePistolMod",
+            stage: "Quest Completion Inbox Reward",
+        },
+        {
+            questSlug: "whispers-in-the-walls",
+            questName: "Whispers in the Walls",
+            rewardName: "Mentor's Legacy",
+            path: "/Lotus/Upgrades/EmpoweredHeavyMelee/TennokaiBaseMod",
+            stage: "Quest Completion Inbox Reward",
+        },
+        {
+            questSlug: "jade-shadows-constellations",
+            questName: "Jade Shadows: Constellations",
+            rewardName: "Kinbound Hornet Strike",
+            path: "/Lotus/Upgrades/Mods/Sets/Alliance/PistolAllianceModA",
+            stage: "Quest Completion Reward",
+        },
+        {
+            questSlug: "jade-shadows-constellations",
+            questName: "Jade Shadows: Constellations",
+            rewardName: "Kinbound Gunslinger",
+            path: "/Lotus/Upgrades/Mods/Sets/Alliance/PistolAllianceModB",
+            stage: "Quest Completion Reward",
+        },
+        {
+            questSlug: "the-new-strange",
+            questName: "The New Strange",
+            rewardName: "Scorched Beacon Blueprint",
+            path: "/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconABlueprint",
+            stage: "Quest Progression Reward",
+        },
+        {
+            questSlug: "the-new-strange",
+            questName: "The New Strange",
+            rewardName: "Chroma Signal Blueprint",
+            path: "/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconBBlueprint",
+            stage: "Quest Progression Reward",
+        },
+        {
+            questSlug: "the-new-strange",
+            questName: "The New Strange",
+            rewardName: "Chroma Mark Blueprint",
+            path: "/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconCBlueprint",
+            stage: "Quest Progression Reward",
+        },
+        {
+            questSlug: "the-new-strange",
+            questName: "The New Strange",
+            rewardName: "Scorched Beacon",
+            path: "/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconAComponent",
+            stage: "Quest Progression Craftable Component",
+        },
+        {
+            questSlug: "the-new-strange",
+            questName: "The New Strange",
+            rewardName: "Chroma Signal",
+            path: "/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconBComponent",
+            stage: "Quest Progression Craftable Component",
+        },
+        {
+            questSlug: "the-new-strange",
+            questName: "The New Strange",
+            rewardName: "Chroma Mark",
+            path: "/Lotus/Types/Recipes/WarframeRecipes/ChromaBeaconCComponent",
+            stage: "Quest Progression Craftable Component",
+        },
+    ];
+    for (const qr of questRewards) {
+        const res = resolver.resolvePath(qr.path);
+        // The New Strange Chroma Beacons were permanently removed in Update 18.13 (historical).
+        const isHistoricalQuestItem = qr.questSlug === "the-new-strange";
+        out.push({
+            occurrenceId: `quest-reward:${qr.questSlug}:${slugToken(qr.rewardName)}:${rowIndex}`,
+            dataset: "wiki_primary_mechanics",
+            section: "QuestRewards",
+            rawSection: `Quest#${qr.questName}`,
+            rowIndex: rowIndex++,
+            sourceId: `data:quest/${qr.questSlug}`,
+            sourceLabel: `Quest: ${qr.questName}`,
+            ...(isHistoricalQuestItem ? { isEvent: true } : {}),
+            stage: qr.stage,
+            rawReward: qr.rewardName,
+            unwrappedPath: qr.path,
+            parsed: { quantity: 1, baseLabel: qr.rewardName },
+            chance: 1,
+            effectiveChance: 1,
+            chanceSemantics: "deterministic",
+            poolKey: JSON.stringify(["QuestRewards", qr.questSlug]),
+            slotIndex: 0,
+            slotCount: 1,
+            ...res,
+        });
+    }
+
+    // 6. Aspirant Zorba -> Truth's Flame (Wiki Truth's Flame#Acquisition + DE Patch Notes 42.0)
+    const atramentumId = resolver.resolveLabel("Atramentum").resolution.canonicalId;
+    const truthsFlamePath = "/Lotus/Upgrades/EmpoweredHeavyMelee/CursedSyndicateEmpoweredHeavyMeleeMod";
+    const hasU42Zorba =
+        corpus?.getDePatchNotes().some((p) => p.slug === "42-0-0" && p.status === "ok") ?? false;
+    out.push({
+        occurrenceId: `aspirant-zorba:truths-flame:${rowIndex}`,
+        dataset: "wiki_primary_mechanics",
+        section: "AspirantZorbaOfferings",
+        rawSection: hasU42Zorba
+            ? "Truth's Flame#Acquisition + DE Patch Notes 42.0 (Aspirant Zorba)"
+            : "Truth's Flame#Acquisition (Aspirant Zorba)",
+        rowIndex: rowIndex++,
+        sourceId: "data:vendor/relay/aspirant-zorba",
+        sourceLabel: "Aspirant Zorba (Relays)",
+        rawReward: "Truth's Flame",
+        unwrappedPath: truthsFlamePath,
+        parsed: { quantity: 1, baseLabel: "Truth's Flame" },
+        chance: 1,
+        effectiveChance: 1,
+        chanceSemantics: "vendor_offer",
+        poolKey: JSON.stringify(["AspirantZorbaOfferings", "data:vendor/relay/aspirant-zorba"]),
+        slotIndex: 0,
+        slotCount: 1,
+        costs: [
+            {
+                kind: atramentumId ? "item" : "currency",
+                currencyOrItemId: atramentumId,
+                rawLabel: "Atramentum",
+                amount: 360,
+                consumed: true,
+            },
+        ],
+        ...resolver.resolvePath(truthsFlamePath),
+    });
+
+    // 7. Domestik Drone -> Repair Kit (Corpus Gas City Domestik Drone enemy drop)
+    const repairKitPath = "/Lotus/Upgrades/Mods/Sentinel/SentinelRepairKitMod";
+    out.push({
+        occurrenceId: `domestik-drone:repair-kit:${rowIndex}`,
+        dataset: "wiki_primary_mechanics",
+        section: "EnemySpecialDrops",
+        rawSection: "Repair Kit#Drop Locations (Domestik Drone)",
+        rowIndex: rowIndex++,
+        sourceId: "data:enemy/domestik-drone",
+        sourceLabel: "Domestik Drone (Corpus Gas City, Jupiter)",
+        rawReward: "Repair Kit",
+        unwrappedPath: repairKitPath,
+        parsed: { quantity: 1, baseLabel: "Repair Kit" },
+        chance: 0.5,
+        effectiveChance: 0.5,
+        chanceSemantics: "independent_roll",
+        poolKey: JSON.stringify(["EnemySpecialDrops", "data:enemy/domestik-drone"]),
+        slotIndex: 0,
+        slotCount: 1,
+        ...resolver.resolvePath(repairKitPath),
+    });
+
+    // 8. Archwing Eximus -> Afterburner, Energy Field, Cold Snap
+    const archwingEximusMods: ReadonlyArray<{ name: string; path: string }> = [
+        { name: "Afterburner", path: "/Lotus/Powersuits/Archwing/DemolitionJetPack/ExhaustTrailAugmentCard" },
+        { name: "Energy Field", path: "/Lotus/Powersuits/Archwing/StandardJetPack/FireShieldAugmentCard" },
+        { name: "Cold Snap", path: "/Lotus/Powersuits/Archwing/StealthJetPack/GravInstabilityAugmentCard" },
+    ];
+    for (const awMod of archwingEximusMods) {
+        out.push({
+            occurrenceId: `archwing-eximus:${slugToken(awMod.name)}:${rowIndex}`,
+            dataset: "wiki_primary_mechanics",
+            section: "EnemySpecialDrops",
+            rawSection: `${awMod.name}#Drop Locations (Archwing Eximus)`,
+            rowIndex: rowIndex++,
+            sourceId: "data:enemy/archwing-eximus",
+            sourceLabel: "Archwing Eximus Units (Archwing Missions)",
+            rawReward: awMod.name,
+            unwrappedPath: awMod.path,
+            parsed: { quantity: 1, baseLabel: awMod.name },
+            chance: null,
+            chanceSemantics: "independent_roll",
+            poolKey: JSON.stringify(["EnemySpecialDrops", "data:enemy/archwing-eximus"]),
+            slotIndex: 0,
+            slotCount: 1,
+            ...resolver.resolvePath(awMod.path),
+        });
     }
 
     assignExactSlotMultiplicity(out);
@@ -2898,6 +3597,26 @@ export function buildIndependentSourcesToItemsInventory(
         { file: "ExportBoosters.json", map: exportBoosters },
     ];
 
+    const corpusDir = path.join(repoRoot, ".cache/online-acquisition-corpus");
+    const corpus = existsSync(path.join(corpusDir, "corpus-manifest.v1.json"))
+        ? loadOnlineAcquisitionCorpus(corpusDir)
+        : null;
+    const wikiVendorsParsed = corpus?.getParsedLuaModule("warframe_wiki", "Module:Vendors/data") as
+        | { Vendors?: Record<string, WikiVendorLuaRecord> }
+        | null;
+    const wikiVendorsData = wikiVendorsParsed?.Vendors ?? null;
+    const wikiBaroData = (corpus?.getParsedLuaModule("warframe_wiki", "Module:Baro/data") as Record<string, unknown> | null) ?? null;
+    const wikiVoidData = (corpus?.getParsedLuaModule("warframe_wiki", "Module:Void/data") as Record<string, unknown> | null) ?? null;
+    const wikiModsParsed = corpus?.getParsedLuaModule("warframe_wiki", "Module:Mods/data") as
+        | { Mods?: Record<string, Record<string, unknown>> }
+        | null;
+    const wikiModsData = wikiModsParsed?.Mods ?? null;
+    const wikiGuaranteedRewards =
+        (corpus?.getParsedLuaModule("warframe_wiki", "Module:GuaranteedRewards/data") as Record<
+            string,
+            Record<string, unknown>
+        > | null) ?? null;
+
     const resolver = createCatalogResolverContext({
         catalog: FULL_CATALOG,
         dict,
@@ -2907,7 +3626,7 @@ export function buildIndependentSourcesToItemsInventory(
         exportFlavour,
         publicExportItemMaps,
         namedMods: buildNamedModIndex(overframeMods),
-        syndicateVendorCatalog: SYNDICATE_VENDOR_CATALOG,
+        wikiVendorsData,
     });
 
     const marketExportFiles: Array<{ file: string; map: Readonly<Record<string, PublicExportMarketRecord>> }> = [
@@ -2965,10 +3684,20 @@ export function buildIndependentSourcesToItemsInventory(
             normalCircuitRaw,
             resolver,
         }),
-        ...enumerateSyndicateVendorCatalogOccurrences({
-            syndicateVendorCatalog: SYNDICATE_VENDOR_CATALOG,
+        ...enumeratePrimaryWikiVendorAndCitrineOccurrences({
+            wikiVendorsData,
+            wikiBaroData,
             wfcdSyndicatesRaw,
+            wfcdRelicsRaw,
             exportRecipes,
+            resolver,
+        }),
+        ...enumeratePrimaryMechanicAndPatchNoteOccurrences({
+            corpus,
+            wikiModsData,
+            wikiGuaranteedRewards,
+            wikiVoidData,
+            wfcdRelicsRaw,
             resolver,
         }),
     ];

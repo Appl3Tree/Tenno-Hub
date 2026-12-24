@@ -425,8 +425,18 @@
       "command": "npm run audit:acquisition-complete && npm run audit:acquisition-validation && npm run test:e2e:acquisition-verification && npm run benchmark:acquisition-30run",
       "requiredForRelease": true,
       "status": "passing",
-      "lastRunSha": "56f4eee315a8e51281c840fd077c85c4c7f49b29",
-      "summary": "Verified 25,479 canonical entries (24,509 acquisition-bearing, 907 inherent/base, 63 redirected wrappers) across 76,437 live 3-source provider checks (0 missing/failed), 59,104 primary-verified routes (0 forbidden URLs, 0 placeholders), 24,509/24,509 UI cases passed, 0 audit:acquisition-complete violations, 8/8 fault-injection suites, 10/10 Chromium/WebKit/Firefox E2E matrix, 51/51 23-route smoke checks, dist/ 260.24 MiB (0 dev-leak files), and 30-run paired cold/warm benchmarks within all budgets."
+      "lastRunSha": "8ca032d0c3379476c8623d7361ad057a569d0ecc",
+      "summary": "Re-verified after full two-pass acquisition re-audit: 25,352 canonical entries (76,056 provider checks, 0 failed/missing), 58,716 primary-verified routes (0 bare/forbidden URLs, 0 uncovered Codex, 0% core gameplay unknown), audit:acquisition-complete ok=true (0 violations), 10/10 multi-browser E2E matrix (Chromium/WebKit/Firefox), and 30-run paired benchmark passing all ceilings (cold p95 713.91ms, warm Judgement Points p95 115.86ms, startupDownloadedLedger=false)."
+    },
+    {
+      "id": "GATE-ACQUISITION-REAUDIT",
+      "milestone": "M2",
+      "title": "Acquisition Re-Audit Two-Pass Independent Receipts, 10 Fault-Injection Suites, Exhaustive Browser/Visual Manifest & 30-Run Paired Benchmark",
+      "command": "npx vitest run scripts/__tests__/acquisitionReauditFaultInjection.test.ts && npm run audit:acquisition-complete && npm run audit:acquisition-validation && npm run test:e2e:acquisition-verification && npm run benchmark:acquisition-30run",
+      "requiredForRelease": true,
+      "status": "passing",
+      "lastRunSha": "8ca032d0c3379476c8623d7361ad057a569d0ecc",
+      "summary": "Passed full two-pass independent re-audit (Pass A AcquisitionBlindResearcher/PassA-v2 + distinct Pass B IndependentAcquisitionChallenger/PassB-v2): 25,352/25,352 confirmed, 0 disputed, 0 self-certified, 69 released_retired validated with positive retirement evidence, 10/10 fault-injection suites (45 tests), 19,601/19,601 real-browser rendered receipts (0 failed, exact routesSha256 508e56e9), 60 visually inspected dossiers across 9 reviewed contact sheets (Chromium & WebKit desktop dark + touch-mobile light), and 0 dev leaks in dist/ (260.95 MiB)."
     },
     {
       "id": "GATE-CODEX-FILTER-MATRIX",

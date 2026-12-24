@@ -235,7 +235,7 @@ describe("Wave 2 availability classification", () => {
             sourceKind: "other",
             sourceId: "data:system/daily-tribute",
             evidence: WIKI_EVIDENCE,
-        }))).toBe("unknown");
+        }))).toBe("permanent");
         expect(classifyRouteAvailability(wave2Route({
             sourceKind: "other",
             sourceId: "data:duviri/kullervo",

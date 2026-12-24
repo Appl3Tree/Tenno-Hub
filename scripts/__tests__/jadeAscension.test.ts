@@ -36,7 +36,11 @@ describe("Jade Ascension and Ordis exchanges", () => {
 describe("Jade weapon blueprints", () => {
     it("preserves published mission rewards and adds three priced exchanges", () => {
         expect(() => auditJadeWeapons(routes, official.rows)).not.toThrow();
-        const exchanges = routes.filter(r => r.sourceId === "data:vendor/earth/ordis/vestigial-motes" && r.costs[0]?.amount === 300);
+        const exchanges = routes.filter(
+            r => r.sourceId === "data:vendor/earth/ordis/vestigial-motes"
+                && r.rewardItemId.startsWith("items:/Lotus/Types/Recipes/Weapons/")
+                && r.costs[0]?.amount === 150,
+        );
         expect(exchanges.map(r => r.rewardAlias.value).sort()).toEqual(["Cantare Blueprint", "Evensong Blueprint", "Harmony Blueprint"]);
     });
     it("rejects changed published weapon slots", () => {

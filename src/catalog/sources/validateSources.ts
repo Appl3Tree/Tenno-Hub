@@ -5,6 +5,7 @@ import { FULL_CATALOG } from "../../domain/catalog/loadFullCatalog";
 import { getAcquisitionByCatalogId } from "../items/itemAcquisition";
 import { normalizeSourceId } from "../../domain/ids/sourceIds";
 import legacySourceHints from "../../data/_generated/item-acquisition.byCatalogId.auto.json";
+import normalizedRouteSources from "../../data/_generated/acquisition-route-sources.v2.auto.json";
 
 type ValidationIssue = {
     code: string;
@@ -113,6 +114,9 @@ function isExpectedUnusedCuratedLeaf(sourceId: string): boolean {
         sourceId === "data:vendor/relay/varzia" ||
         sourceId === "data:vendor/relay/legs" ||
         sourceId === "data:vendor/marie-leroux/la-cathedrale" ||
+        sourceId === "data:vendor/tau/catulast/offerings" ||
+        sourceId === "data:events/belly-of-the-beast" ||
+        sourceId === "data:vendor/sanctum/arcane-dissolution" ||
         sourceId.startsWith("data:duviri/endless/tier-")
     );
 }
@@ -191,8 +195,10 @@ export function validateSources(): { issues: ValidationIssue[] } {
         });
     }
 
-    // Legacy hints still reference taxonomy during generation. Count those
-    // references for registry usage only, never as actionable routes.
+    // Count normalized v2 acquisition route sources and legacy hints for registry usage.
+    for (const id of normalizedRouteSources.sourcePool) {
+        if (id) used.set(id, (used.get(id) ?? 0) + 1);
+    }
     for (const indices of Object.values(legacySourceHints.byCatalogId)) {
         for (const index of indices) {
             const id = legacySourceHints.sourcePool[index];

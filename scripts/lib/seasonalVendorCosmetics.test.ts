@@ -10,7 +10,7 @@ describe("seasonal cosmetic vendors", () => {
     it("separates the retired rank, weekly Cred, Naberus and Baro offers", () => {
         const routes = buildSeasonalVendorCosmetics([], catalog, research);
         expect(routes.map(classifyRouteAvailability).sort()).toEqual(["event-limited", "retired", "rotational", "rotational"]);
-        expect(routes.find(r => r.context.rotation === "Nightwave Cred Offerings")?.costs[0]?.amount).toBe(75);
+        expect(routes.find(r => r.context.rotation === "Nightwave Cred Offerings")?.costsDisposition).toBe("unknown");
         expect(routes.find(r => r.sourceId === "data:vendor/deimos/daughter")?.costs[0]?.amount).toBe(125);
         expect(routes.find(r => r.sourceId === "data:baro/void-trader")?.costs.map(c => c.amount)).toEqual([200000, 425]);
         expect(buildSeasonalVendorCosmeticReviews(routes)).toHaveLength(4);

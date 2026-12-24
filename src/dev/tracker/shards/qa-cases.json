@@ -1263,12 +1263,12 @@
     "routeSlug": "#search-detail",
     "entryPoint": "Independent Completeness Verifier, Three-Source Ledgers & Incremental Reopen Pipeline",
     "panel": "Dev Dashboard Acquisition Verification Tab",
-    "state": "Full 25,479-entry 3-source reconciliation + 8 mandatory fault-injection negative-control suites",
+    "state": "Full 25,352-entry 3-source reconciliation + 10 mandatory fault-injection negative-control suites",
     "recordType": "collectible",
     "canonicalRecordId": "items:/Lotus/Types/Items/MiscItems/KelaArenaToken",
     "control": "Acquisition Verification Dev Dashboard Search & Filters",
-    "action": "Execute buildAcquisitionVerificationLedgers, refreshAcquisitionVerificationIncremental, and all 8 fault-injection suites mutating routes, odds, variants, evidence, recipes, relics, and UI reachability",
-    "expectedOutcome": "All 76,437 provider checks complete with 0 missing/failed pairs; every injected fault fails with the exact affected entityId/routeOrRowId and passes cleanly when restored; production dist/ contains 0 bytes of dev verification artifacts.",
+    "action": "Execute buildAcquisitionVerificationLedgers, runIndependentPassBReview, refreshAcquisitionVerificationIncremental, and all fault-injection suites mutating routes, odds, variants, evidence, recipes, relics, and UI reachability",
+    "expectedOutcome": "All 76,056 provider checks complete with 0 missing/failed pairs; every injected fault fails with the exact affected entityId/routeOrRowId and passes cleanly when restored; production dist/ contains 0 bytes of dev verification artifacts.",
     "fixture": "signed_out",
     "browsers": [
       "chromium",
@@ -1391,6 +1391,74 @@
       "scripts/e2e/benchmarkCodexFilters30Run.mjs",
       "docs/product/evidence/codex-filters-e2e-verification.json",
       "docs/product/evidence/codex-filters-performance-30run.json"
+    ]
+  },
+  {
+    "id": "QA-ACQ-REAUDIT-16-LIVE-AND-FAULT-INJECTION",
+    "featureId": "FEAT-ACQUISITION-VERIFICATION",
+    "routeSlug": "#search-detail",
+    "entryPoint": "Acquisition Re-Audit Validator & 10 Fault-Injection Negative Controls",
+    "panel": "Re-Audit Receipts, Release Status Gating & Claim Reconciliation",
+    "state": "isolated fault-injected fixtures and clean verified candidate",
+    "recordType": "collectible",
+    "canonicalRecordId": "mods:/Lotus/Upgrades/Mods/Shotgun/Expert/WeaponCritChanceModExpert",
+    "control": "Strict v2 Receipt Validator & 10 Mandatory Fault-Injection Suites",
+    "action": "Inject all 10 corrupted fixture classes from Section 7 (Iron Wake on Primed Blunderbuss, unsupported replacements + hypothetical future release, Expert deletion/sibling data transfer, stats/generic citation swap & wrong field values, Magnetic Might/Drift/Adarza Claws errors, missing/extra/duplicated/collapsed routes, bad release date/mislabeled wiki URL/bad trade badge, missing/duplicated/self-signed/stale receipts, DOM/goal/optimizer leakage, artifact hash/aggregate mismatch) and verify every bad fixture fails and clean candidate passes",
+    "expectedOutcome": "10/10 fault-injection suites reject their exact corrupted IDs and claims, hypothetical future Primed Blunderbuss release fixture passes without code changes, and clean verified candidate passes with 0 unresolved entries.",
+    "fixture": "signed_out",
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "pointer_keyboard",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/baseline-87132c2-forensic-snapshot.json",
+      "scripts/__tests__/acquisitionReauditFaultInjection.test.ts",
+      "scripts/data/acquisition-reaudit/reaudit-report.v2.json",
+      "src/domain/catalog/__tests__/unreleasedCatalogRecords.test.ts"
+    ]
+  },
+  {
+    "id": "QA-ACQ-REAUDIT-EXHAUSTIVE-BROWSER-VISUAL",
+    "featureId": "FEAT-ACQUISITION-VERIFICATION",
+    "routeSlug": "#search-detail",
+    "entryPoint": "Production Dossier, Codex, Inventory, Mods, Arcanes, Goals, Farming & Build Planner",
+    "panel": "How to Get, Evidence Citations, Non-Playable Deep-Link Banner & Contact-Sheet Visual QA",
+    "state": "production build across Chromium & WebKit desktop + touch mobile, dark & light, 320px..1920px, 200% zoom, offline/retry",
+    "recordType": "collectible",
+    "canonicalRecordId": "mods:/Lotus/Upgrades/Mods/Pistol/DualStat/MagneticCritDamagePistolMod",
+    "control": "All Applicable Dossier How-to-Get Panels, Evidence Links, Exclusions & 30-Run Performance Benchmark",
+    "action": "Execute resumable exhaustive browser verification manifest against production dist/, verify rendered claims, evidence labels, negative exclusion cases (Primed Blunderbuss deep-link), visual contact sheets/full-res inspection, and 30-run paired cold/warm benchmarks",
+    "expectedOutcome": "100% of applicable browser manifest records pass across Chromium & WebKit desktop and touch mobile in dark & light themes with zero mislabeled wiki URLs, zero false acquisitions, reviewed visual evidence, and within latency/bundle budgets.",
+    "fixture": "signed_out",
+    "browsers": [
+      "chromium",
+      "webkit"
+    ],
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "inputMode": "touch",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "status": "passed",
+    "artifactRefs": [
+      "docs/product/evidence/acquisition-reaudit-browser-receipts.v2.json",
+      "docs/product/evidence/acquisition-verification-e2e.json",
+      "docs/product/evidence/acquisition-verification-performance-30run.json",
+      "scripts/e2e/verifyAcquisitionReauditExhaustiveManifest.mjs"
     ]
   }
 ]

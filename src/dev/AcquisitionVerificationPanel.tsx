@@ -16,6 +16,8 @@ import {
     type OnlineVerificationProviderId,
     type QueueSourceCheckDetail,
     type QueueSourceCheckValue,
+    type ReauditDenominatorsSummary,
+    type ReauditStageCountersSummary,
     type SupportingEvidenceLink,
     type SupportingLinkEntry,
     type ThreeSourceCheckMap,
@@ -35,6 +37,8 @@ export type {
     OnlineVerificationProviderId,
     QueueSourceCheckDetail,
     QueueSourceCheckValue,
+    ReauditDenominatorsSummary,
+    ReauditStageCountersSummary,
     SupportingEvidenceLink,
     SupportingLinkEntry,
     ThreeSourceCheckMap,
@@ -135,6 +139,7 @@ function queueStateToneClass(state: AcquisitionQueueState): string {
         case "independently_reviewed":
             return "border-[color:var(--wf-success)]/45 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]";
         case "corrected":
+        case "pass_a_researched":
             return "border-[color:var(--wf-info)]/45 bg-[color:var(--wf-info-soft)] text-[color:var(--wf-info)]";
         case "active":
         case "pending":
@@ -355,6 +360,7 @@ export function AcquisitionVerificationPanel(props: AcquisitionVerificationPanel
             blocked: 0,
             disputed: 0,
             corrected: 0,
+            pass_a_researched: 0,
             independently_reviewed: 0,
             tested: 0,
             released: 0,
@@ -562,17 +568,135 @@ export function AcquisitionVerificationPanel(props: AcquisitionVerificationPanel
 
                     <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3.5 py-2.5">
                         <div className="text-[10px] font-semibold uppercase tracking-[0.13em] text-[color:var(--wf-text-dim)]">
-                            Source Slots &amp; UI Cases
+                            Source Slots &amp; Structural UI
                         </div>
                         <div className="mt-1 font-mono text-lg font-semibold tabular-nums text-[color:var(--wf-text-strong)]">
                             {ov.sourceSlotsReconciled.toLocaleString()} / {ov.sourceSlotsTotal.toLocaleString()}
                         </div>
                         <div className="mt-0.5 text-[11px] text-[color:var(--wf-text-muted)]">
-                            {formatPct(ov.sourceSlotsReconciled, ov.sourceSlotsTotal)} slots · UI {ov.uiCasesPassed.toLocaleString()}/{ov.uiCasesExpected.toLocaleString()} ({formatPct(ov.uiCasesPassed, ov.uiCasesExpected)})
+                            {formatPct(ov.sourceSlotsReconciled, ov.sourceSlotsTotal)} slots · Structural{" "}
+                            {(ov.structuralUiChecksPassed ?? ov.uiCasesPassed).toLocaleString()}/{ov.uiCasesExpected.toLocaleString()} (programmatic only)
                         </div>
                     </div>
                 </div>
+
+                {summary.priorAuditInvalidatedNote ? (
+                    <div
+                        role="note"
+                        className="mt-3 rounded-xl border border-[color:var(--wf-warning)]/45 bg-[color:var(--wf-warning-soft)] px-3.5 py-2 text-xs text-[color:var(--wf-text)]"
+                    >
+                        <strong className="text-[color:var(--wf-warning)]">Prior Audit Invalidated:</strong>{" "}
+                        {summary.priorAuditInvalidatedNote}
+                    </div>
+                ) : null}
             </section>
+
+            {/* Section 1B: Separated Verification Stages (never conflates structural, Pass A, Pass B, browser, or visual stages) */}
+            {summary.reauditStageCounters ? (
+                <section
+                    aria-label="Separated verification stages"
+                    className="rounded-2xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-4"
+                >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h2 className="text-sm font-semibold text-[color:var(--wf-text-strong)]">
+                                Separated Verification Stages
+                            </h2>
+                            <p className="mt-0.5 text-xs text-[color:var(--wf-text-muted)]">
+                                Distinct non-conflated counters across automated structural validation, Pass A factual research, Pass B independent challenge, rendered browser evidence, and visual inspection
+                            </p>
+                        </div>
+                        <PillBadge
+                            label="Zero Self-Certification"
+                            className="border-[color:var(--wf-info)]/45 bg-[color:var(--wf-info-soft)] text-[color:var(--wf-info)]"
+                        />
+                    </div>
+
+                    <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+                        <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3.5 py-2.5">
+                            <div className="text-[10px] font-semibold uppercase tracking-[0.13em] text-[color:var(--wf-text-dim)]">
+                                1. Automated Structural Validation
+                            </div>
+                            <div className="mt-1 font-mono text-base font-semibold tabular-nums text-[color:var(--wf-text-strong)]">
+                                {summary.reauditStageCounters.parsed.toLocaleString()} / {summary.reauditStageCounters.collected.toLocaleString()}
+                            </div>
+                            <div className="mt-0.5 text-[11px] text-[color:var(--wf-text-muted)]">
+                                Collected &amp; schema-parsed · Structural UI {(ov.structuralUiChecksPassed ?? ov.uiCasesPassed).toLocaleString()}/{ov.uiCasesExpected.toLocaleString()}
+                            </div>
+                        </div>
+
+                        <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3.5 py-2.5">
+                            <div className="text-[10px] font-semibold uppercase tracking-[0.13em] text-[color:var(--wf-text-dim)]">
+                                2. Factual Verification (Pass A)
+                            </div>
+                            <div className="mt-1 font-mono text-base font-semibold tabular-nums text-[color:var(--wf-info)]">
+                                {summary.reauditStageCounters.claimSubstantiated.toLocaleString()} substantiated
+                            </div>
+                            <div className="mt-0.5 text-[11px] text-[color:var(--wf-text-muted)]">
+                                Exact identity matched: {summary.reauditStageCounters.exactIdentityMatched.toLocaleString()}
+                            </div>
+                        </div>
+
+                        <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3.5 py-2.5">
+                            <div className="text-[10px] font-semibold uppercase tracking-[0.13em] text-[color:var(--wf-text-dim)]">
+                                3. Independent Review (Pass B)
+                            </div>
+                            <div className="mt-1 font-mono text-base font-semibold tabular-nums text-[color:var(--wf-success)]">
+                                {summary.reauditStageCounters.independentlyChecked.toLocaleString()} confirmed
+                            </div>
+                            <div className="mt-0.5 text-[11px] text-[color:var(--wf-text-muted)]">
+                                <span
+                                    className={
+                                        summary.reauditStageCounters.disputed > 0
+                                            ? "font-semibold text-[color:var(--wf-danger)]"
+                                            : "text-[color:var(--wf-success)]"
+                                    }
+                                >
+                                    {summary.reauditStageCounters.disputed.toLocaleString()} disputed
+                                </span>{" "}
+                                · {summary.reauditStageCounters.fixed.toLocaleString()} fixed vs baseline
+                            </div>
+                        </div>
+
+                        <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3.5 py-2.5">
+                            <div className="text-[10px] font-semibold uppercase tracking-[0.13em] text-[color:var(--wf-text-dim)]">
+                                4. Rendered Browser Testing
+                            </div>
+                            <div className="mt-1 font-mono text-base font-semibold tabular-nums text-[color:var(--wf-text-strong)]">
+                                {summary.reauditStageCounters.rendered.toLocaleString()} rendered
+                            </div>
+                            <div className="mt-0.5 text-[11px] text-[color:var(--wf-text-muted)]">
+                                Real browser DOM receipts (separate from programmatic UI checks)
+                            </div>
+                        </div>
+
+                        <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3.5 py-2.5">
+                            <div className="text-[10px] font-semibold uppercase tracking-[0.13em] text-[color:var(--wf-text-dim)]">
+                                5. Reviewed Visual Inspection
+                            </div>
+                            <div className="mt-1 font-mono text-base font-semibold tabular-nums text-[color:var(--wf-text-strong)]">
+                                {summary.reauditStageCounters.visuallyInspected.toLocaleString()} inspected
+                            </div>
+                            <div className="mt-0.5 text-[11px] text-[color:var(--wf-text-muted)]">
+                                Released collectibles: {summary.reauditStageCounters.released.toLocaleString()}
+                            </div>
+                        </div>
+                    </div>
+
+                    {summary.reauditDenominators ? (
+                        <div className="mt-2.5 flex flex-wrap gap-1.5 text-[11px]">
+                            <PillBadge label={`Raw records: ${summary.reauditDenominators.rawRecords.toLocaleString()}`} />
+                            <PillBadge label={`Aliases: ${summary.reauditDenominators.aliases.toLocaleString()}`} />
+                            <PillBadge label={`Canonical entities: ${summary.reauditDenominators.canonicalEntities.toLocaleString()}`} />
+                            <PillBadge label={`Released collectibles: ${summary.reauditDenominators.releasedCollectibles.toLocaleString()}`} />
+                            <PillBadge label={`Unreleased excluded: ${summary.reauditDenominators.unreleasedExcluded.toLocaleString()}`} />
+                            <PillBadge label={`Internal excluded: ${summary.reauditDenominators.internalExcluded.toLocaleString()}`} />
+                            <PillBadge label={`Methods: ${summary.reauditDenominators.methods.toLocaleString()}`} />
+                            <PillBadge label={`Claims: ${summary.reauditDenominators.claims.toLocaleString()}`} />
+                        </div>
+                    ) : null}
+                </section>
+            ) : null}
 
             {/* Section 2: Mandatory Three-Source Online Verification Totals */}
             <section

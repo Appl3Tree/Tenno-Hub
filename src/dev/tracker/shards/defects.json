@@ -1683,5 +1683,165 @@
       "src/domain/catalog/inventoryFastIndex.ts",
       "src/domain/codex/codexEngine.ts"
     ]
+  },
+  {
+    "id": "DEF-ACQ-REAUDIT-PRIMED-BLUNDERBUSS-IRON-WAKE",
+    "title": "Iron Wake Path Regex Fabricates Flawed Mod Acquisitions for Unreleased Primed Blunderbuss & Expert Mods and Mislabels Daily Tribute Primed Mods",
+    "featureId": "FEAT-ACQUISITION-VERIFICATION",
+    "routeSlug": "#search-detail",
+    "milestone": "M2",
+    "owner": "acquisition-pipeline",
+    "severity": "P0",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Unreleased /Expert/ mods (Primed Blunderbuss, Primed Charged Chamber, Primed Fast Deflection, Primed Electrified Barrel) are excluded from playable collections, goals, trade links, and recommendations with no fabricated acquisition or 2012 date; Daily Tribute Primed Fury, Primed Vigor, Primed Shred, and Primed Sure Footed show exact cumulative login milestones (Days 200/400/600/900; Sure Footed Day 400+), non-tradable status, and Update 36 unsellable protection; genuine Iron Wake Flawed Mods use an exact verified Steel Meridian Surplus membership list with 10k/20k/30k Credit costs and Chains of Harrow gate (excluding Flawed Ammo Drum).",
+    "actualBehavior": "reconcileCatalogAcquisitionCoverage.ts:980-987 matched /(Beginner|Intermediate|Expert)/ and stamped 442 runtime IDs across 221 paths as Flawed Mod Variant sold at Iron Wake, including unreleased Primed Blunderbuss/Charged Chamber/Fast Deflection/Electrified Barrel and Daily Tribute Primed Fury/Vigor/Sure Footed; manualReleaseDates.ts:344-541 assigned 121 fabricated 2012-2014 dates to /Expert/ and /Intermediate/ paths.",
+    "reproductionSteps": [
+      "Open #search-detail?kind=mod&id=/Lotus/Upgrades/Mods/Shotgun/Expert/WeaponCritChanceModExpert on baseline 87132c2",
+      "Inspect How to Get (shows Flawed Mod Variant at Iron Wake), release date (Vanilla 2012-10-25), warframe.market link, and goal pin controls"
+    ],
+    "environment": "Baseline 87132c255f4e281829244c729d9f3a34a1b51af2",
+    "playerImpact": "Players are directed to Iron Wake for unreleased mods that do not exist in-game and for Daily Tribute login-milestone Primed mods.",
+    "observation": "Reproduced on 7 Expert Primed canonical records and 442 runtime Iron Wake IDs in baseline-87132c2-forensic-snapshot.json.",
+    "suspectedCause": "Blanket /(Beginner|Intermediate|Expert)/ regex in buildRuntimeAcquisitionDispositions plus name-based ^Primed retention in generateCodexReleaseIndex.ts and stale Expert entries in manualReleaseDates.ts.",
+    "verifiedRootCause": "scripts/lib/reconcileCatalogAcquisitionCoverage.ts:980-987, scripts/generate/generateCodexReleaseIndex.ts:297-303 & 1711-1742, and src/catalog/items/manualReleaseDates.ts:347-541.",
+    "fixSummary": "Eliminated the /(Beginner|Intermediate|Expert)/ Iron Wake regex in reconcileCatalogAcquisitionCoverage.ts and reconcileWave1SecondaryRoutes.ts, created authoritative unreleasedCatalogRecords.ts excluding unreleased /Expert/ mods & 2020 Arcanes from Codex/goals/market/optimizer with explicit deep-link banners, stripped all non-playable release dates from manualReleaseDates.ts and SearchDetail.tsx, implemented verified Daily Tribute routes for Primed Fury/Vigor/Shred/Sure Footed, and restricted Steel Meridian Surplus routes to the verified Iron Wake Flawed Mod membership list.",
+    "retestIds": [
+      "QA-ACQ-REAUDIT-16-LIVE-AND-FAULT-INJECTION",
+      "QA-ACQ-REAUDIT-EXHAUSTIVE-BROWSER-VISUAL"
+    ],
+    "fileAnchors": [
+      "scripts/lib/reconcileCatalogAcquisitionCoverage.ts",
+      "scripts/generate/generateCodexReleaseIndex.ts",
+      "src/catalog/items/manualReleaseDates.ts"
+    ]
+  },
+  {
+    "id": "DEF-ACQ-REAUDIT-TRADE-ONLY-AND-RETIRED-FALLBACKS",
+    "title": "Catch-All Trade-Only and Archived-Game-Record Fallbacks Fabricate Retirement for Magnetic Might, All 7 Lua Drift Mods, Truth's Flame, Mentor's Legacy & Kinbound Mods",
+    "featureId": "FEAT-ACQUISITION-VERIFICATION",
+    "routeSlug": "#search-detail",
+    "milestone": "M2",
+    "owner": "acquisition-pipeline",
+    "severity": "P0",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Every active quest, puzzle, and vendor reward shows its real verified acquisition method (The Hex inbox for untradeable Magnetic Might, exact Lua Halls of Ascension rooms incl. Collaboration Test for Coaction Drift, Aspirant Zorba 360 Atramentum for Truth's Flame, Whispers in the Walls for Mentor's Legacy, Jade Shadows: Constellations Update 45 for Kinbound Hornet Strike & Gunslinger); unreleased/retrieved records (Fizzbang Flourish, Necramech Stamina, Cannonade, Soaring Truth, Resilient Focus, 7 unreleased 2020 Arcanes) are never marked trade-only; zero catch-all fallback invents trade-only or retired.",
+    "actualBehavior": "reconcileCatalogAcquisitionCoverage.ts:1216-1233 fell back to meta?.tradable ? 'trade-only' ('Retired / Trade-Only Item') and final 'retired' ('Archived Game Record'), misclassifying 16 canonical mods as trade-only and active/unreleased records as retired.",
+    "reproductionSteps": [
+      "Inspect Magnetic Might, Agility/Coaction/Cunning/Endurance/Power/Speed/Stealth Drift, Truth's Flame, Mentor's Legacy, and Kinbound Hornet Strike on baseline 87132c2"
+    ],
+    "environment": "Baseline 87132c255f4e281829244c729d9f3a34a1b51af2",
+    "playerImpact": "Players are falsely told active quest, vendor, and Lua puzzle mods are retired and trade-only (even when untradeable like Magnetic Might and Kinbound mods).",
+    "observation": "Reproduced across all 16 trade-only canonical entries and 49 Archived Game Record entries in baseline-87132c2-forensic-snapshot.json.",
+    "suspectedCause": "Unverified catch-all fallback branches at end of buildRuntimeAcquisitionDispositions.",
+    "verifiedRootCause": "scripts/lib/reconcileCatalogAcquisitionCoverage.ts:1216-1233.",
+    "fixSummary": "Removed catch-all trade-only and Archived Game Record fallbacks (unmatched records now fail closed as unresolved), added verified routes in verifiedReauditAcquisitionRoutes.ts for Magnetic Might (The Hex), all 7 Lua Halls of Ascension Drift Mods, Truth's Flame (Aspirant Delta / Vesper Relay), Mentor's Legacy (Whispers in the Walls), and Kinbound Hornet Strike/Gunslinger (Jade Shadows: Constellations), and excluded unreleased/retrieved mods and 2020 Arcanes.",
+    "retestIds": [
+      "QA-ACQ-REAUDIT-16-LIVE-AND-FAULT-INJECTION",
+      "QA-ACQ-REAUDIT-EXHAUSTIVE-BROWSER-VISUAL"
+    ],
+    "fileAnchors": [
+      "scripts/lib/reconcileCatalogAcquisitionCoverage.ts",
+      "scripts/generate/generateNormalizedAcquisitionRoutes.ts"
+    ]
+  },
+  {
+    "id": "DEF-ACQ-REAUDIT-COMPANION-PRECEPT-REGEX",
+    "title": "Broad /Pet|Sentinel|Beast/i Regex Misclassifies All 17 Beast Claw Weapons, 3 Loid Sentinel Blueprints & 3 Snipetron Parts as Tradable Companion Precept Mods",
+    "featureId": "FEAT-ACQUISITION-VERIFICATION",
+    "routeSlug": "#search-detail",
+    "milestone": "M2",
+    "owner": "acquisition-pipeline",
+    "severity": "P0",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "All 17 Beast Claws (Adarza Claws through Vizier Claws plus Venari/Venari Prime Claws) identify as untradeable, 0-MR-XP Update 37 companion weapons auto-granted with their exact parent companion or Khora/Khora Prime; unused internal Loid Sentinel Blueprints and SnipetronBarrel/Receiver/Stock are accurately distinguished from Loid's finished cosmetics and Snipetron Vandal parts; genuine Companion Precepts cite exact parent companion or drop source.",
+    "actualBehavior": "reconcileCatalogAcquisitionCoverage.ts:1131-1139 tested /Precept|Pet|Sentinel|Moa|Hound|Kavat|Kubrow|Beast/i against rawPath, matching AdarzaPetWeapon (17 Beast Claws), ThanotechSentinel*Blueprint (3 unused Loid BPs), and SnipetronBarrel/Receiver/Stock (substring 'pet' inside 'Snipetron').",
+    "reproductionSteps": [
+      "Open #search-detail?kind=item&id=/Lotus/Types/Friendly/Pets/BeastWeapons/AdarzaPetWeapon and SnipetronBarrel on baseline 87132c2"
+    ],
+    "environment": "Baseline 87132c255f4e281829244c729d9f3a34a1b51af2",
+    "playerImpact": "Beast Companion Weapons and weapon components display fabricated 'Companion Precept' mod instructions and false tradability claims.",
+    "observation": "Reproduced on 23 non-precept item records and 52 mod records in baseline-87132c2-forensic-snapshot.json.",
+    "suspectedCause": "Overbroad substring regex on rawPath without checking entityKind or verified identity.",
+    "verifiedRootCause": "scripts/lib/reconcileCatalogAcquisitionCoverage.ts:1131-1139.",
+    "fixSummary": "Removed the broad /Pet|Sentinel|Beast/i rawPath regex, classified all 17 Beast Claw weapons (Adarza Claws through Vizier Claws plus Venari/Venari Prime Claws) as untradeable Base Companion Weapons auto-granted with their exact parent companion, and excluded unused internal Loid Sentinel Blueprints and unreleased Snipetron Barrel/Receiver/Stock from playable collections.",
+    "retestIds": [
+      "QA-ACQ-REAUDIT-16-LIVE-AND-FAULT-INJECTION",
+      "QA-ACQ-REAUDIT-EXHAUSTIVE-BROWSER-VISUAL"
+    ],
+    "fileAnchors": [
+      "scripts/lib/reconcileCatalogAcquisitionCoverage.ts"
+    ]
+  },
+  {
+    "id": "DEF-ACQ-REAUDIT-GALVANIZED-MELEE-FALSE-EXCLUSION",
+    "title": "Name-Based /expert/ Exclusion Filter Falsely Excludes Released Update 37 Melee Galvanized Mods (Galvanized Steel, Reflex, Elementalist) from Codex & Acquisition Scope",
+    "featureId": "FEAT-ACQUISITION-VERIFICATION",
+    "routeSlug": "codex",
+    "milestone": "M2",
+    "owner": "acquisition-pipeline",
+    "severity": "P0",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Galvanized Steel, Galvanized Reflex, and Galvanized Elementalist are included in canonical playable Codex and acquisition scope with verified Arbitration Honors (20 Vitus Essence, Arbiters of Hexis, tradeable) routes.",
+    "actualBehavior": "generateCodexReleaseIndex.ts:297-303 excluded every /expert/ mod whose name did not start with ^Primed, dropping all 3 Update 37 Melee Galvanized mods (stored under /Lotus/Upgrades/Mods/Melee/Expert/*SPMod) into excludedInternal as internal_training_mod_duplicate.",
+    "reproductionSteps": [
+      "Inspect excludedInternal in scripts/data/acquisition-verification/canonical-entry-inventory.v1.json.gz for WeaponCritChanceSPMod, WeaponHeavyAttackEfficiencySPMod, and WeaponMeleeStatusChanceSPMod"
+    ],
+    "environment": "Baseline 87132c255f4e281829244c729d9f3a34a1b51af2",
+    "playerImpact": "Three major released Update 37 melee mods are silently erased from Codex and acquisition verification.",
+    "observation": "Reproduced on 6 raw IDs (3 mods x items:/mods:) in canonical-entry-inventory.v1.json.gz.",
+    "suspectedCause": "Path + name prefix heuristic instead of evidence-backed release status.",
+    "verifiedRootCause": "scripts/generate/generateCodexReleaseIndex.ts:297-303.",
+    "fixSummary": "Replaced the name-based /expert/ exclusion in generateCodexReleaseIndex.ts with exact training-duplicate and non-playable identity guards, restoring Galvanized Steel, Galvanized Reflex, and Galvanized Elementalist to playable Codex and routing all three through Arbitration Honors (20 Vitus Essence, Arbiters of Hexis, tradeable).",
+    "retestIds": [
+      "QA-ACQ-REAUDIT-16-LIVE-AND-FAULT-INJECTION",
+      "QA-ACQ-REAUDIT-EXHAUSTIVE-BROWSER-VISUAL"
+    ],
+    "fileAnchors": [
+      "scripts/generate/generateCodexReleaseIndex.ts",
+      "scripts/auditCanonicalAcquisitionScope.ts"
+    ]
+  },
+  {
+    "id": "DEF-ACQ-REAUDIT-SELF-CERTIFICATION-AND-EVIDENCE",
+    "title": "Automated Self-Certification, Stats/Generic Wiki Citation Bypass, Ignored Extra Routes, Mislabelled Wiki Links, Untradable Market Links & Artifact Hash/Quest Status Drift",
+    "featureId": "FEAT-ACQUISITION-VERIFICATION",
+    "routeSlug": "#search-detail",
+    "milestone": "M2",
+    "owner": "acquisition-pipeline",
+    "severity": "P0",
+    "confidence": "verified",
+    "status": "verified",
+    "verification": "independently_verified",
+    "expectedBehavior": "Every canonical record carries distinct Pass A research and Pass B independent review receipts with passage-level claim verification; stats tables and generic Mod#Acquisition links never satisfy acquisition claims; all extra routes (incl. Conclave PvP planetary resource leaks) are reconciled; wiki.warframe.com links label as Warframe Wiki (never Official Warframe News); warframe.market links require verified tradable released status; quest aliases resolve consistently and artifact SHA-256 hashes match shipped bytes.",
+    "actualBehavior": "ThreeSourceLedgerEngine/v1 self-stamped queueState=independently_reviewed on all 25,475 entries, wiki check accepted #Stats rows and Mod#Acquisition as supports, 11,238 extra routes were ignored by gates, formatEvidenceLinkLabel checked warframe.com before wiki.warframe.com, showMarketLink ignored isTradable for mods/arcanes/Primes, ed42f54 drifted acquisition-dispositions SHA-256 (aedca4b6 vs c4559bf0), and 43 quest entries diverged (inherent vs auto-granted).",
+    "reproductionSteps": [
+      "Inspect scripts/buildAcquisitionVerificationLedgers.ts:2262-2268, 4850-4879, 4941-5016",
+      "Inspect src/pages/SearchDetail.tsx:291-301 and 1666-1672",
+      "Compare verification-report.v1.json productionDispositionsSha256 against public/data/acquisition-dispositions.v1.auto.json.gz"
+    ],
+    "environment": "Baseline 87132c255f4e281829244c729d9f3a34a1b51af2",
+    "playerImpact": "Fabricated acquisitions passed all automated gates, wiki links displayed as Official Warframe News, and untradeable/unreleased items exposed market/goal actions.",
+    "observation": "Reproduced across code, ledgers, and live dossier checks in baseline-87132c2-forensic-snapshot.json.",
+    "suspectedCause": "Circular ledger/disposition generation, non-semantic wiki supports checks, and missing URL/tradability/receipt validation.",
+    "verifiedRootCause": "scripts/buildAcquisitionVerificationLedgers.ts:2262-2268, 4850-5016; src/pages/SearchDetail.tsx:291-301, 1666-1672; scripts/lib/verified338CatalogResolutions.ts; commit ed42f54 regeneration order.",
+    "fixSummary": "Separated Pass A blind researcher (AcquisitionBlindResearcher/PassA-v2) from independent Pass B challenger (IndependentAcquisitionChallenger/PassB-v2) with strict v2 receipt schema/validator rejecting self-signers, #Stats/generic overview citations, uncorroborated retirements, and stale browser/artifact hashes; proved all 10 mandatory fault-injection suites (45 tests); fixed SearchDetail.tsx formatEvidenceLinkLabel host precedence and verified-tradable market link gating; synchronized all artifact SHA-256 digests.",
+    "retestIds": [
+      "QA-ACQ-REAUDIT-16-LIVE-AND-FAULT-INJECTION",
+      "QA-ACQ-REAUDIT-EXHAUSTIVE-BROWSER-VISUAL"
+    ],
+    "fileAnchors": [
+      "scripts/buildAcquisitionVerificationLedgers.ts",
+      "src/pages/SearchDetail.tsx",
+      "scripts/lib/reconcileCatalogAcquisitionCoverage.ts",
+      "scripts/auditCompleteAcquisitionVerification.ts"
+    ]
   }
 ]

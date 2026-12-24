@@ -5,7 +5,7 @@
 - **Tested Candidate Runtime SHA:** `56f4eee315a8e51281c840fd077c85c4c7f49b29`
 - **Pinned Baseline SHA:** `f277f0b6a2c2b42d4821ab76ac6c581103292abf`
 - **Tracker Schema:** `v1` (`features.json, defects.json, research.json, decisions.json, api-fields.json, qa-cases.json, performance-and-gates.json`)
-- **Active Batch:** `M5 Release Complete — All 17 Gates Passing & Live Verified`
+- **Active Batch:** `M5 Release Complete — All 18 Gates Passing & Live Verified`
 
 ## Milestone Progress
 
@@ -13,7 +13,7 @@
 |---|---|---|---:|---:|---:|
 | `M0` | Baseline Reconciliation, Schema-Validated Tracker & Dev Dashboard | Verified | 1 / 1 | 0 | 4 / 4 |
 | `M1` | Descendia 21-Infernum Workflow & Unified CatalogThumb Proof | Verified | 4 / 4 | 0 | 3 / 3 |
-| `M2` | Shared Data, Star Chart, Relics, Account, Shell A11y & Performance Foundations | Verified | 13 / 13 | 0 | 4 / 4 |
+| `M2` | Shared Data, Star Chart, Relics, Account, Shell A11y & Performance Foundations | Verified | 13 / 13 | 0 | 5 / 5 |
 | `M3` | Complete Product Area Depth Recovery & Approved Additions | Verified | 20 / 20 | 0 | 3 / 3 |
 | `M4` | Integrated Candidate Freeze, Exhaustive Matrix & Emulator Gates | Verified | 0 / 0 | 0 | 2 / 2 |
 | `M5` | Protected PR Release, Rehearsed Rollback & Live Pages Verification | Verified | 0 / 0 | 0 | 1 / 1 |
@@ -33,11 +33,11 @@
 | API Accountability | `apiFieldsTotal` | 30 |
 | API Accountability | `apiFieldsIntegrated` | 27 |
 | API Accountability | `apiFieldsUpgradePlanned` | 0 |
-| QA Matrix | `qaExpected` | 43 |
-| QA Matrix | `qaPassed` | 43 |
+| QA Matrix | `qaExpected` | 45 |
+| QA Matrix | `qaPassed` | 45 |
 | QA Matrix | `qaFailed` | 0 |
 | QA Matrix | `qaUncovered` | 0 |
-| Release Gates | `releaseGatesPassing` / `releaseGatesTotal` | 17 / 17 |
+| Release Gates | `releaseGatesPassing` / `releaseGatesTotal` | 18 / 18 |
 
 ## Active Features Underway
 
@@ -45,7 +45,7 @@ _None — all 38 tracked features verified._
 
 ## Next Unverified QA Obligations
 
-_None — all 43 QA obligations passed._
+_None — all 45 QA obligations passed._
 
 ## Open P0 Defects (0)
 
