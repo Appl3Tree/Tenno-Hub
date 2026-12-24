@@ -2,7 +2,6 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { fetchOfficialProfileViaExtension } from "../profileApi";
 import {
     EXT_AUTOSYNC_COOLDOWN_MS,
-    EXT_AUTOSYNC_FAILURE_RETRY_MS,
     _resetProfileExtensionDetectionForTests,
     detectAccountIdViaExtension,
     getExtensionAutoSyncEnabled,
@@ -341,7 +340,7 @@ describe("profileExtension browser bridge", () => {
         expect(shouldRunExtensionAutoSync(t0 + 1000 + EXT_AUTOSYNC_COOLDOWN_MS - 1)).toBe(false);
     });
 
-    it("retries after 60s on transient failure instead of locking out for 15 minutes, and re-runs every 15 minutes while open", async () => {
+    it("reserves the shared 15-minute DE cooldown before fetching, keeps Last imported success-only, and re-runs every 15 minutes while open", async () => {
         vi.useFakeTimers();
         const t0 = Date.parse("2026-12-24T20:00:00.000Z");
         vi.setSystemTime(t0);
@@ -357,11 +356,16 @@ describe("profileExtension browser bridge", () => {
         });
 
         let attempt = 0;
+        let secondTabAllowedMidFetch: boolean | null = null;
         const errors: string[] = [];
         const synced: string[] = [];
         const fetchOfficialProfile = vi.fn(async () => {
             attempt += 1;
-            if (attempt === 1) throw new Error("temporary network hiccup");
+            if (attempt === 1) {
+                // Reservation must already be in localStorage before the fetch completes so another tab cannot double-fetch
+                secondTabAllowedMidFetch = shouldRunExtensionAutoSync(Date.now());
+                throw new Error("HTTP 429 Too Many Requests");
+            }
             return { raw: `{"Results":[{"DisplayName":"Tenno","PlayerLevel":30}]}` };
         });
         const importProfile = vi.fn(async () => ({ ok: true }));
@@ -376,36 +380,35 @@ describe("profileExtension browser bridge", () => {
             onError: (msg) => errors.push(msg),
         }));
 
-        // Initial attempt runs immediately and fails
+        // Initial attempt runs immediately, reserves cooldown before fetch, and fails with 429
         await vi.advanceTimersByTimeAsync(0);
         expect(fetchOfficialProfile).toHaveBeenCalledTimes(1);
-        expect(errors).toEqual(["temporary network hiccup"]);
+        expect(secondTabAllowedMidFetch).toBe(false);
+        expect(errors).toEqual(["HTTP 429 Too Many Requests"]);
         expect(synced).toHaveLength(0);
+        // "Last imported" stays untouched on failed sync
+        expect(storage.getItem("wft_last_profile_import")).toBeNull();
 
-        // Retries after 60s backoff and succeeds
-        await vi.advanceTimersByTimeAsync(EXT_AUTOSYNC_FAILURE_RETRY_MS);
+        // Must NOT retry early at 1 minute or 14 minutes after a 429
+        await vi.advanceTimersByTimeAsync(EXT_AUTOSYNC_COOLDOWN_MS - 60_000);
+        expect(fetchOfficialProfile).toHaveBeenCalledTimes(1);
+
+        // Retries automatically once the full 15-minute DE window elapses and succeeds
+        await vi.advanceTimersByTimeAsync(60_000);
         expect(fetchOfficialProfile).toHaveBeenCalledTimes(2);
         expect(importProfile).toHaveBeenCalledTimes(1);
         expect(synced).toHaveLength(1);
+        expect(storage.getItem("wft_last_profile_import")).toBe(synced[0]);
 
-        // Does NOT fire again at 14 minutes
-        await vi.advanceTimersByTimeAsync(EXT_AUTOSYNC_COOLDOWN_MS - 60_000);
-        expect(fetchOfficialProfile).toHaveBeenCalledTimes(2);
-
-        // Fires automatically at 15 minutes while the tab stays open!
-        await vi.advanceTimersByTimeAsync(60_000);
+        // Fires automatically again 15 minutes later while the tab stays open
+        await vi.advanceTimersByTimeAsync(EXT_AUTOSYNC_COOLDOWN_MS);
         expect(fetchOfficialProfile).toHaveBeenCalledTimes(3);
         expect(importProfile).toHaveBeenCalledTimes(2);
         expect(synced).toHaveLength(2);
 
-        // Fires a third time 15 minutes later
-        await vi.advanceTimersByTimeAsync(EXT_AUTOSYNC_COOLDOWN_MS);
-        expect(fetchOfficialProfile).toHaveBeenCalledTimes(4);
-        expect(synced).toHaveLength(3);
-
         stop();
         // Stopped scheduler no longer polls
         await vi.advanceTimersByTimeAsync(EXT_AUTOSYNC_COOLDOWN_MS * 2);
-        expect(fetchOfficialProfile).toHaveBeenCalledTimes(4);
+        expect(fetchOfficialProfile).toHaveBeenCalledTimes(3);
     });
 });

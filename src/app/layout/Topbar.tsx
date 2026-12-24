@@ -375,7 +375,7 @@ export default function Topbar() {
             },
             onError: (message) => {
                 if (!mountedRef.current) return;
-                setProfileStatus(`Extension auto-sync failed (will retry in 1 min): ${message}`);
+                setProfileStatus(`Extension auto-sync failed (next attempt in 15 min): ${message}`);
             },
         }));
     }, [accountId, extensionAutoSyncEnabled, extensionInstalled, importProfileViewingDataJson, platform, setAccountId]);

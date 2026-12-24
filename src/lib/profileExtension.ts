@@ -6,7 +6,6 @@ export const PROFILE_EXTENSION_DOCS_URL =
 export const EXT_AUTOSYNC_ENABLED_KEY = "wft_ext_autosync_enabled_v1";
 export const EXT_AUTOSYNC_LAST_AT_KEY = "wft_ext_autosync_last_at_v1";
 export const EXT_AUTOSYNC_COOLDOWN_MS = 15 * 60 * 1000; // 15 minutes
-export const EXT_AUTOSYNC_FAILURE_RETRY_MS = 60 * 1000; // 1 minute retry backoff on transient error
 const EXT_AUTOSYNC_HEARTBEAT_MS = 60 * 1000; // 1 minute wake/drift check
 
 const EXTENSION_READY_EVENT = "tenno-hub:profile-extension-ready";
@@ -31,7 +30,6 @@ let autoSyncStorageAttached = false;
 let cachedAutoSyncEnabled: boolean | undefined;
 let autoSyncInFlight = false;
 let autoDetectAttempted = false;
-let lastAutoSyncFailureAt: number | null = null;
 
 export function isProfileExtensionInstalled(): boolean {
     if (detected) return true;
@@ -162,19 +160,12 @@ export function getLastExtensionAutoSyncAt(): number | null {
 
 export function shouldRunExtensionAutoSync(nowMs = Date.now()): boolean {
     if (!getExtensionAutoSyncEnabled()) return false;
-    if (lastAutoSyncFailureAt !== null && nowMs - lastAutoSyncFailureAt < EXT_AUTOSYNC_FAILURE_RETRY_MS) {
-        return false;
-    }
     const last = getLastExtensionAutoSyncAt();
     if (last === null) return true;
     return nowMs - last >= EXT_AUTOSYNC_COOLDOWN_MS;
 }
 
 export function getNextExtensionAutoSyncDelayMs(nowMs = Date.now()): number {
-    if (lastAutoSyncFailureAt !== null) {
-        const retryRemaining = EXT_AUTOSYNC_FAILURE_RETRY_MS - (nowMs - lastAutoSyncFailureAt);
-        if (retryRemaining > 0) return Math.max(1_000, retryRemaining);
-    }
     const last = getLastExtensionAutoSyncAt();
     if (last === null) return EXT_AUTOSYNC_COOLDOWN_MS;
     const remaining = EXT_AUTOSYNC_COOLDOWN_MS - (nowMs - last);
@@ -196,7 +187,6 @@ export function _resetProfileExtensionDetectionForTests(): void {
     cachedAutoSyncEnabled = undefined;
     autoSyncInFlight = false;
     autoDetectAttempted = false;
-    lastAutoSyncFailureAt = null;
 }
 
 export type ExtensionAutoSyncOutcome =
@@ -219,7 +209,9 @@ export interface ExtensionAutoSyncParams {
 /**
  * Module-scoped singleton auto-sync runner.
  * Survives React StrictMode double-mounts and accountId-update effect cleanups.
- * Locks the 15-minute DE cooldown on successful sync; uses a 60-second backoff on transient errors.
+ * Reserves the shared 15-minute DE request cooldown in localStorage immediately before
+ * calling DE's API (preventing multi-tab races and 429 retry loops), while keeping
+ * wft_last_profile_import ("Last imported") strictly success-only.
  */
 export async function runExtensionAutoSync(params: ExtensionAutoSyncParams): Promise<ExtensionAutoSyncOutcome> {
     const nowMs = params.nowMs ?? Date.now();
@@ -247,17 +239,17 @@ export async function runExtensionAutoSync(params: ExtensionAutoSyncParams): Pro
             targetId = detectedId.playerId;
         }
 
+        // Reserve the shared 15-minute DE request window BEFORE calling DE's API so
+        // concurrent tabs cannot double-fetch and 429/failed imports never retry early.
+        recordExtensionAutoSyncAttempt(nowMs);
         const official = await params.fetchOfficialProfile(params.platform, targetId);
         const imported = await params.importProfile(official.raw);
         if (!imported.ok) {
-            lastAutoSyncFailureAt = nowMs;
             const errMsg = imported.error || "Profile import rejected the response.";
             params.onError?.(errMsg);
             return { status: "failed", error: errMsg };
         }
 
-        lastAutoSyncFailureAt = null;
-        recordExtensionAutoSyncAttempt(nowMs);
         const ts = new Date(nowMs).toLocaleString();
         if (typeof localStorage !== "undefined") {
             try {
@@ -269,7 +261,6 @@ export async function runExtensionAutoSync(params: ExtensionAutoSyncParams): Pro
         params.onSynced?.(ts);
         return { status: "synced", timestamp: ts, playerId: targetId };
     } catch (err: unknown) {
-        lastAutoSyncFailureAt = nowMs;
         const errMsg = err instanceof Error ? err.message : String(err);
         params.onError?.(errMsg);
         return { status: "failed", error: errMsg };
