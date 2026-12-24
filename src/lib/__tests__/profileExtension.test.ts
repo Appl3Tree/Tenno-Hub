@@ -7,9 +7,11 @@ import {
     getExtensionAutoSyncEnabled,
     isProfileExtensionInstalled,
     recordExtensionAutoSyncAttempt,
+    runExtensionAutoSync,
     setExtensionAutoSyncEnabled,
     shouldRunExtensionAutoSync,
     subscribeProfileExtensionInstalled,
+    type ExtensionAutoSyncOutcome,
 } from "../profileExtension";
 import {
     buildOfficialProfileEndpoint,
@@ -274,5 +276,66 @@ describe("profileExtension browser bridge", () => {
         setExtensionAutoSyncEnabled(false);
         expect(getExtensionAutoSyncEnabled()).toBe(false);
         expect(shouldRunExtensionAutoSync(t0 + EXT_AUTOSYNC_COOLDOWN_MS * 2)).toBe(false);
+    });
+
+    it("completes zero-Account-ID detect -> setAccountId -> import even when effect re-runs mid-flight, and only locks DE cooldown on DE fetch", async () => {
+        const storage = new MemoryStorage();
+        vi.stubGlobal("localStorage", storage);
+
+        const t0 = Date.parse("2026-12-24T20:00:00.000Z");
+
+        // 1. Failed Account ID detection must NOT lock the 15-minute DE cooldown
+        const fetchOnMiss = vi.fn();
+        const importOnMiss = vi.fn();
+        const miss = await runExtensionAutoSync({
+            accountId: "",
+            platform: "pc",
+            setAccountId: () => true,
+            detectAccountId: async () => ({ ok: false, error: "not signed in" }),
+            fetchOfficialProfile: fetchOnMiss,
+            importProfile: importOnMiss,
+            nowMs: t0,
+        });
+        expect(miss).toEqual({ status: "skipped" });
+        expect(fetchOnMiss).not.toHaveBeenCalled();
+        expect(shouldRunExtensionAutoSync(t0 + 1000)).toBe(true);
+
+        // 2. Successful detect -> setAccountId triggering an overlapping re-run still imports cleanly
+        _resetProfileExtensionDetectionForTests();
+        const importedPayloads: string[] = [];
+        const syncedTimestamps: string[] = [];
+        let overlappingOutcome: ExtensionAutoSyncOutcome | null = null;
+
+        const first = await runExtensionAutoSync({
+            accountId: "",
+            platform: "pc",
+            detectAccountId: async () => ({ ok: true, playerId: "51c925bd1a4d80502e000046", source: "warframe-gid-cookie" }),
+            setAccountId: (id) => {
+                // Simulate React re-running useEffect when accountId changes mid-flight
+                void runExtensionAutoSync({
+                    accountId: id,
+                    platform: "pc",
+                    setAccountId: () => true,
+                    fetchOfficialProfile: async () => ({ raw: "should-not-run" }),
+                    importProfile: async () => ({ ok: true }),
+                    nowMs: t0 + 100,
+                }).then((res) => { overlappingOutcome = res; });
+                return true;
+            },
+            fetchOfficialProfile: async (_platform, id) => ({ raw: `{"Results":[{"DisplayName":"${id}","PlayerLevel":25}]}` }),
+            importProfile: async (raw) => {
+                importedPayloads.push(raw);
+                return { ok: true };
+            },
+            nowMs: t0 + 1000,
+            onSynced: (ts) => syncedTimestamps.push(ts),
+        });
+
+        expect(first.status).toBe("synced");
+        expect(importedPayloads).toHaveLength(1);
+        expect(importedPayloads[0]).toContain("51c925bd1a4d80502e000046");
+        expect(syncedTimestamps).toHaveLength(1);
+        expect(overlappingOutcome).toEqual({ status: "skipped" });
+        expect(shouldRunExtensionAutoSync(t0 + 1000 + EXT_AUTOSYNC_COOLDOWN_MS - 1)).toBe(false);
     });
 });

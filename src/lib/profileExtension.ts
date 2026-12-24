@@ -27,6 +27,8 @@ let detected = false;
 let windowListenersAttached = false;
 let autoSyncStorageAttached = false;
 let cachedAutoSyncEnabled: boolean | undefined;
+let autoSyncInFlight = false;
+let autoDetectAttempted = false;
 
 export function isProfileExtensionInstalled(): boolean {
     if (detected) return true;
@@ -175,6 +177,78 @@ export function recordExtensionAutoSyncAttempt(nowMs = Date.now()): void {
 export function _resetProfileExtensionDetectionForTests(): void {
     detected = false;
     cachedAutoSyncEnabled = undefined;
+    autoSyncInFlight = false;
+    autoDetectAttempted = false;
+}
+
+export type ExtensionAutoSyncOutcome =
+    | { status: "synced"; timestamp: string; playerId: string }
+    | { status: "skipped" }
+    | { status: "failed" };
+
+/**
+ * Module-scoped singleton auto-sync runner.
+ * Survives React StrictMode double-mounts and accountId-update effect cleanups,
+ * and only locks the 15-minute DE cooldown immediately before calling DE's API.
+ */
+export async function runExtensionAutoSync(params: {
+    accountId: string;
+    platform: string;
+    setAccountId: (id: string) => boolean;
+    fetchOfficialProfile: (platform: string, accountId: string) => Promise<{ raw: string }>;
+    importProfile: (raw: string) => Promise<{ ok: boolean }>;
+    detectAccountId?: () => Promise<ExtensionAccountIdResult>;
+    nowMs?: number;
+    onSynced?: (timestamp: string) => void;
+}): Promise<ExtensionAutoSyncOutcome> {
+    const nowMs = params.nowMs ?? Date.now();
+    if (autoSyncInFlight || !shouldRunExtensionAutoSync(nowMs)) {
+        return { status: "skipped" };
+    }
+
+    let targetId = params.accountId.trim();
+    if (!targetId && autoDetectAttempted) {
+        return { status: "skipped" };
+    }
+
+    autoSyncInFlight = true;
+    try {
+        if (!targetId) {
+            autoDetectAttempted = true;
+            const detect = params.detectAccountId ?? (() => detectAccountIdViaExtension());
+            const detectedId = await detect();
+            if (!detectedId.ok) {
+                return { status: "skipped" };
+            }
+            if (!params.setAccountId(detectedId.playerId)) {
+                return { status: "skipped" };
+            }
+            targetId = detectedId.playerId;
+        }
+
+        // Lock the 15-minute DE rate-limit cooldown immediately before querying DE.
+        recordExtensionAutoSyncAttempt(nowMs);
+        const official = await params.fetchOfficialProfile(params.platform, targetId);
+        const imported = await params.importProfile(official.raw);
+        if (!imported.ok) {
+            return { status: "failed" };
+        }
+
+        const ts = new Date(nowMs).toLocaleString();
+        if (typeof localStorage !== "undefined") {
+            try {
+                localStorage.setItem("wft_last_profile_import", ts);
+            } catch {
+                // Ignore storage write failure.
+            }
+        }
+        params.onSynced?.(ts);
+        return { status: "synced", timestamp: ts, playerId: targetId };
+    } catch {
+        return { status: "failed" };
+    } finally {
+        autoSyncInFlight = false;
+    }
 }
 
 function makeRequestId(override?: string): string {

@@ -5,9 +5,8 @@ import { getWarframeStatProfileUrl } from "../../lib/warframeStatProfile";
 import {
     PROFILE_EXTENSION_DOCS_URL,
     detectAccountIdViaExtension,
-    recordExtensionAutoSyncAttempt,
+    runExtensionAutoSync,
     setExtensionAutoSyncEnabled,
-    shouldRunExtensionAutoSync,
     useExtensionAutoSyncEnabled,
     useProfileExtensionInstalled,
 } from "../../lib/profileExtension";
@@ -18,8 +17,6 @@ import { setAppTheme, useAppTheme } from "../../lib/settingsPreferences";
 import { hasOpenAccessibleDialogs } from "../../ui/hooks/useAccessibleDialog";
 import NotificationBell from "./NotificationBell";
 import TopNavMenus from "./TopNavMenus";
-
-let _extensionAutoSyncInFlight = false;
 
 type PlatformKey = "pc" | "ps" | "xb" | "swi" | "mob" | "and";
 
@@ -259,7 +256,15 @@ export default function Topbar() {
     const popoverCloseRef = useRef<HTMLButtonElement | null>(null);
     const profileToggleRef = useRef<HTMLButtonElement | null>(null);
     const previousFocusRef = useRef<HTMLElement | null>(null);
+    const mountedRef = useRef(true);
     const isHandbookActive = activePage === "handbook";
+
+    useEffect(() => {
+        mountedRef.current = true;
+        return () => {
+            mountedRef.current = false;
+        };
+    }, []);
 
     useEffect(() => {
         if (activePage !== "handbook") {
@@ -343,45 +348,22 @@ export default function Topbar() {
 
     useEffect(() => {
         if (!extensionInstalled || !extensionAutoSyncEnabled) return;
-        if (_extensionAutoSyncInFlight || !shouldRunExtensionAutoSync()) return;
-
-        let cancelled = false;
-        _extensionAutoSyncInFlight = true;
-        recordExtensionAutoSyncAttempt();
-
-        void (async () => {
-            try {
-                let targetId = String(accountId ?? "").trim();
-                if (!targetId) {
-                    const detectedId = await detectAccountIdViaExtension();
-                    if (cancelled || !detectedId.ok) return;
-                    if (!setAccountId(detectedId.playerId)) return;
-                    targetId = detectedId.playerId;
-                }
+        void runExtensionAutoSync({
+            accountId: String(accountId ?? ""),
+            platform,
+            setAccountId,
+            fetchOfficialProfile: async (targetPlatform, targetId) => {
                 // Lazy-loaded so profileImport and catalog data stay off the initial Topbar bundle.
                 const { fetchOfficialProfileViaExtension } = await import("../../lib/profileApi");
-                const official = await fetchOfficialProfileViaExtension(platform, targetId);
-                if (cancelled) return;
-                const res = await importProfileViewingDataJson(official.raw);
-                if (cancelled || !res.ok) return;
-                const ts = new Date().toLocaleString();
-                try {
-                    localStorage.setItem("wft_last_profile_import", ts);
-                } catch {
-                    // Ignore storage write failure.
-                }
+                return fetchOfficialProfileViaExtension(targetPlatform, targetId);
+            },
+            importProfile: importProfileViewingDataJson,
+            onSynced: (ts) => {
+                if (!mountedRef.current) return;
                 setLastImportedAt(ts);
                 setProfileStatus(`Auto-synced official profile via extension at ${ts}`);
-            } catch {
-                // Silent backoff: cooldown timestamp was recorded before calling DE.
-            } finally {
-                _extensionAutoSyncInFlight = false;
-            }
-        })();
-
-        return () => {
-            cancelled = true;
-        };
+            },
+        });
     }, [accountId, extensionAutoSyncEnabled, extensionInstalled, importProfileViewingDataJson, platform, setAccountId]);
 
     async function handleExtensionOfficialImport() {

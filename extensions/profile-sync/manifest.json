@@ -13,7 +13,8 @@
     "https://api-swi.warframe.com/cdn/getProfileViewingData.php*",
     "https://api-mob.warframe.com/cdn/getProfileViewingData.php*",
     "https://api-and.warframe.com/cdn/getProfileViewingData.php*",
-    "https://www.warframe.com/*"
+    "https://www.warframe.com/*",
+    "https://warframe.com/*"
   ],
   "background": {
     "service_worker": "background.js",
