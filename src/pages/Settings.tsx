@@ -15,6 +15,13 @@ import {
     setFarmingPlannerPreferences,
     useFarmingPlannerPreferences,
 } from "../lib/farmingPlannerPreferences";
+import {
+    checkWarframeProxyHealth,
+    getEnvWarframeProxyUrl,
+    getStoredWarframeProxyUrl,
+    setWarframeProxyUrl,
+    useWarframeProxyUrl,
+} from "../lib/warframeProxy";
 import { InfoHint } from "../ui/components/InfoHint";
 import { useAccessibleDialog } from "../ui/hooks/useAccessibleDialog";
 
@@ -340,6 +347,11 @@ export default function Settings(props: { initialTab?: "preferences" | "troubles
 
     const theme = useAppTheme();
     const farmingPreferences = useFarmingPlannerPreferences();
+    const activeProxyUrl = useWarframeProxyUrl();
+    const envProxyUrl = getEnvWarframeProxyUrl();
+    const [proxyDraft, setProxyDraft] = useState(getStoredWarframeProxyUrl);
+    const [proxyNotice, setProxyNotice] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
+    const [proxyTesting, setProxyTesting] = useState(false);
     const [compact, setCompact]     = useState(getCompactRows);
     const [timezone, setTimezone]   = useState(getStoredTimezone);
     const [tab, setTab] = useState<"preferences" | "troubleshooting">(props.initialTab ?? "preferences");
@@ -361,6 +373,53 @@ export default function Settings(props: { initialTab?: "preferences" | "troubles
     function handleTimezone(tz: string) {
         setTimezone(tz);
         setStoredTimezone(tz);
+    }
+
+    function handleSaveProxyUrl() {
+        const result = setWarframeProxyUrl(proxyDraft);
+        if (!result.ok) {
+            setProxyNotice({ kind: "error", text: result.error });
+            return;
+        }
+        setProxyDraft(getStoredWarframeProxyUrl());
+        setProxyNotice({
+            kind: "ok",
+            text: result.value
+                ? `Saved proxy URL: ${result.value}`
+                : "Cleared local proxy override. Direct API requests will be used.",
+        });
+    }
+
+    function handleClearProxyOverride() {
+        setWarframeProxyUrl("");
+        setProxyDraft("");
+        setProxyNotice({
+            kind: "ok",
+            text: envProxyUrl
+                ? `Local override cleared. Using build default (${envProxyUrl}).`
+                : "Proxy URL cleared. Direct API requests will be used.",
+        });
+    }
+
+    async function handleTestProxyUrl() {
+        const target = proxyDraft.trim() || activeProxyUrl;
+        if (!target) {
+            setProxyNotice({ kind: "error", text: "Enter or save a Worker URL before testing." });
+            return;
+        }
+        setProxyTesting(true);
+        setProxyNotice(null);
+        try {
+            const result = await checkWarframeProxyHealth(target);
+            if (!result.ok) {
+                setProxyNotice({ kind: "error", text: result.error });
+            } else {
+                const routeSummary = result.routes.length > 0 ? ` (${result.routes.join(", ")})` : "";
+                setProxyNotice({ kind: "ok", text: `Proxy connected${routeSummary}.` });
+            }
+        } finally {
+            setProxyTesting(false);
+        }
     }
 
     return (
@@ -548,6 +607,69 @@ export default function Settings(props: { initialTab?: "preferences" | "troubles
                                     </div>
                                 );
                             })}
+                        </div>
+                    </SettingsSection>
+
+                    {/* Warframe API Proxy */}
+                    <SettingsSection
+                        title="Warframe API Proxy (Cloudflare Worker)"
+                        description="Optional CORS proxy for official Digital Extremes World State alerts and one-click Official Profile sync from GitHub Pages."
+                    >
+                        <div className="space-y-3">
+                            <div>
+                                <label htmlFor="settings-warframe-proxy" className="text-xs text-[color:var(--wf-text-muted)] block mb-1.5">
+                                    Worker base URL {envProxyUrl ? "(overrides build default)" : "(optional)"}
+                                </label>
+                                <input
+                                    id="settings-warframe-proxy"
+                                    type="url"
+                                    value={proxyDraft}
+                                    onChange={(e) => setProxyDraft(e.target.value)}
+                                    placeholder={envProxyUrl || "https://tenno-hub-warframe-proxy.<subdomain>.workers.dev"}
+                                    className="min-h-11 w-full rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-input)] px-3 py-2 font-mono text-xs text-[color:var(--wf-text-strong)] placeholder:text-[color:var(--wf-text-dim)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                />
+                                <div className="mt-1.5 text-xs text-[color:var(--wf-text-muted)]">
+                                    {activeProxyUrl
+                                        ? <>Active: <span className="font-mono text-[color:var(--wf-text)]">{activeProxyUrl}</span></>
+                                        : "Not configured — using WarframeStatus directly and manual JSON paste for official profiles."}
+                                </div>
+                            </div>
+                            <div className="flex flex-wrap gap-2">
+                                <button
+                                    type="button"
+                                    onClick={handleSaveProxyUrl}
+                                    className="min-h-11 sm:min-h-9 rounded-lg border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3.5 py-2 text-xs font-semibold text-[color:var(--wf-accent-text)] hover:bg-[color:var(--wf-selection)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                >
+                                    Save URL
+                                </button>
+                                <button
+                                    type="button"
+                                    disabled={proxyTesting || (!proxyDraft.trim() && !activeProxyUrl)}
+                                    onClick={() => { void handleTestProxyUrl(); }}
+                                    className="min-h-11 sm:min-h-9 rounded-lg border border-[color:var(--wf-border-strong)] bg-[color:var(--wf-surface-2)] px-3.5 py-2 text-xs font-medium text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                >
+                                    {proxyTesting ? "Testing…" : "Test connection"}
+                                </button>
+                                {getStoredWarframeProxyUrl() ? (
+                                    <button
+                                        type="button"
+                                        onClick={handleClearProxyOverride}
+                                        className="min-h-11 sm:min-h-9 rounded-lg border border-[color:var(--wf-border-subtle)] px-3 py-2 text-xs font-medium text-[color:var(--wf-text-muted)] hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                    >
+                                        Clear override
+                                    </button>
+                                ) : null}
+                            </div>
+                            {proxyNotice ? (
+                                <div
+                                    role={proxyNotice.kind === "error" ? "alert" : "status"}
+                                    className={proxyNotice.kind === "error"
+                                        ? "rounded-lg border border-[color:var(--wf-danger)]/50 bg-[color:var(--wf-danger-soft)] px-3 py-2 text-xs text-[color:var(--wf-danger)]"
+                                        : "rounded-lg border border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] px-3 py-2 text-xs text-[color:var(--wf-success)]"}
+                                >
+                                    {proxyNotice.text}
+                                </div>
+                            ) : null}
                         </div>
                     </SettingsSection>
 

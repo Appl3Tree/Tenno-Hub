@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useTrackerStore } from "../../store/store";
 import { CloudAccountControl } from "../../cloud/CloudAccount";
 import { getWarframeStatProfileUrl } from "../../lib/warframeStatProfile";
+import { useWarframeProxyUrl } from "../../lib/warframeProxy";
 import CatalogSearchPalette from "../../components/search/CatalogSearchPalette";
 import { useBelowXlViewport } from "../../lib/useIsMobileViewport";
 import { getHandbookReturnPage, saveHandbookReturnPage } from "../../pages/handbook/handbookTypes";
@@ -225,6 +226,8 @@ export default function Topbar() {
     const [showPastePanel, setShowPastePanel] = useState(false);
     const [pasteText, setPasteText] = useState("");
     const [apiImporting, setApiImporting] = useState(false);
+    const [officialProxyImporting, setOfficialProxyImporting] = useState(false);
+    const proxyUrl = useWarframeProxyUrl();
     const [lastImportedAt, setLastImportedAt] = useState<string | null>(
         () => localStorage.getItem("wft_last_profile_import") ?? null
     );
@@ -326,6 +329,39 @@ export default function Topbar() {
     }
 
     function cancel() { setActiveField(null); }
+
+    async function handleOfficialProxyImport() {
+        const id = String(accountId ?? "").trim();
+        if (!id) { setProfileStatus("Set Account ID first."); return; }
+        if (!proxyUrl) { setProfileStatus("Configure a Warframe API Proxy URL in Settings first."); return; }
+        setOfficialProxyImporting(true);
+        setProfileStatus(`Fetching official ${selectedPlatformOption.label} profile via proxy...`);
+        try {
+            // Lazy-loaded so profileImport and catalog data stay off the initial Topbar bundle.
+            const { fetchProfileViaProxy } = await import("../../lib/profileApi");
+            const fetched = await fetchProfileViaProxy(platform, id, { proxyBaseUrl: proxyUrl });
+            setProfileStatus("");
+            if (fetched.kind === "official") {
+                const updatedLabel = fetched.snapshotUpdatedAt
+                    ? `, snapshot ${new Date(fetched.snapshotUpdatedAt).toLocaleString()}`
+                    : "";
+                setPendingImport({
+                    label: `Official Warframe profile (${selectedPlatformOption.label}${updatedLabel}) - ${fetched.displayName} (MR ${fetched.masteryRank})`,
+                    execute: () => handleImportResult(importProfileViewingDataJson(fetched.raw)),
+                });
+            } else {
+                setPendingImport({
+                    label: `WarframeStatus fallback (no PC snapshot yet) - ${fetched.displayName}`,
+                    execute: () => handleImportResult(importProfileFromWarframeStatApi(fetched.profile)),
+                });
+            }
+        } catch (e: unknown) {
+            const message = e instanceof Error ? e.message : String(e);
+            setProfileStatus(`Profile proxy fetch failed: ${message}. You can retry via WarframeStatus or paste JSON manually.`);
+        } finally {
+            setOfficialProxyImporting(false);
+        }
+    }
 
     async function handleApiImport() {
         const id = String(accountId ?? "").trim();
@@ -577,11 +613,24 @@ export default function Topbar() {
                                 <h2 className="text-base font-semibold text-[color:var(--wf-text-strong)]">Import profile</h2>
                                 <p className="mt-0.5 text-sm text-[color:var(--wf-text-muted)]">Update your progress from Warframe.</p>
                             </div>
+                            {proxyUrl && (
+                                <button
+                                    type="button"
+                                    onClick={handleOfficialProxyImport}
+                                    disabled={!String(accountId ?? "").trim() || officialProxyImporting || apiImporting}
+                                    className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[color:var(--wf-accent-primary)] px-4 py-2.5 text-sm font-semibold text-[#101326] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                >
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4" /></svg>
+                                    {officialProxyImporting ? "Syncing official profile…" : "Sync Official Profile (DE)"}
+                                </button>
+                            )}
                             <button
                                 type="button"
                                 onClick={handleApiImport}
-                                disabled={!String(accountId ?? "").trim() || apiImporting}
-                                className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[color:var(--wf-accent-primary)] px-4 py-2.5 text-sm font-semibold text-[#101326] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                disabled={!String(accountId ?? "").trim() || apiImporting || officialProxyImporting}
+                                className={proxyUrl
+                                    ? "flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[color:var(--wf-border-strong)] px-4 py-2.5 text-sm font-medium text-[color:var(--wf-text)] transition-colors hover:bg-[color:var(--wf-hover)] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                    : "flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[color:var(--wf-accent-primary)] px-4 py-2.5 text-sm font-semibold text-[#101326] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"}
                             >
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4" /></svg>
                                 {apiImporting ? "Syncing…" : "Sync via WarframeStatus"}
