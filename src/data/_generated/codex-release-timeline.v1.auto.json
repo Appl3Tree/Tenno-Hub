@@ -22,7 +22,7 @@
     "isMajorLaunch": true,
     "isNamedMidCycle": false,
     "isHotfix": false,
-    "additionCount": 173
+    "additionCount": 168
   },
   {
     "id": "u1.0",
@@ -601,7 +601,7 @@
     "isMajorLaunch": false,
     "isNamedMidCycle": false,
     "isHotfix": true,
-    "additionCount": 2
+    "additionCount": 1
   },
   {
     "id": "u8.3.2",
@@ -1070,7 +1070,7 @@
     "isMajorLaunch": false,
     "isNamedMidCycle": true,
     "isHotfix": false,
-    "additionCount": 14
+    "additionCount": 13
   },
   {
     "id": "u9.5.1",
@@ -1446,7 +1446,7 @@
     "isMajorLaunch": true,
     "isNamedMidCycle": false,
     "isHotfix": false,
-    "additionCount": 88
+    "additionCount": 87
   },
   {
     "id": "u10.0.1",
@@ -3727,7 +3727,7 @@
     "isMajorLaunch": true,
     "isNamedMidCycle": false,
     "isHotfix": false,
-    "additionCount": 185
+    "additionCount": 184
   },
   {
     "id": "u15.1",
@@ -4604,7 +4604,7 @@
     "isMajorLaunch": true,
     "isNamedMidCycle": false,
     "isHotfix": false,
-    "additionCount": 83
+    "additionCount": 76
   },
   {
     "id": "u16.0.1",
@@ -7698,7 +7698,7 @@
     "isMajorLaunch": false,
     "isNamedMidCycle": true,
     "isHotfix": false,
-    "additionCount": 2
+    "additionCount": 1
   },
   {
     "id": "u19.6.1",
@@ -12297,7 +12297,7 @@
     "isMajorLaunch": false,
     "isNamedMidCycle": true,
     "isHotfix": false,
-    "additionCount": 16
+    "additionCount": 15
   },
   {
     "id": "u24.0",
@@ -12324,7 +12324,7 @@
     "isMajorLaunch": true,
     "isNamedMidCycle": false,
     "isHotfix": false,
-    "additionCount": 389
+    "additionCount": 386
   },
   {
     "id": "u24.0.5",
@@ -12817,7 +12817,7 @@
     "isMajorLaunch": false,
     "isNamedMidCycle": false,
     "isHotfix": true,
-    "additionCount": 26
+    "additionCount": 4
   },
   {
     "id": "u24.2.8",
@@ -15101,7 +15101,7 @@
     "isMajorLaunch": true,
     "isNamedMidCycle": false,
     "isHotfix": false,
-    "additionCount": 185
+    "additionCount": 154
   },
   {
     "id": "u27.0.1",
@@ -17083,7 +17083,7 @@
     "isMajorLaunch": false,
     "isNamedMidCycle": true,
     "isHotfix": false,
-    "additionCount": 74
+    "additionCount": 73
   },
   {
     "id": "u29.5.6",
@@ -17275,7 +17275,7 @@
     "isMajorLaunch": false,
     "isNamedMidCycle": true,
     "isHotfix": false,
-    "additionCount": 111
+    "additionCount": 99
   },
   {
     "id": "u29.10.10",
@@ -18759,7 +18759,7 @@
     "isMajorLaunch": false,
     "isNamedMidCycle": true,
     "isHotfix": false,
-    "additionCount": 209
+    "additionCount": 208
   },
   {
     "id": "u31.5.1",
@@ -20983,7 +20983,7 @@
     "isMajorLaunch": true,
     "isNamedMidCycle": false,
     "isHotfix": false,
-    "additionCount": 124
+    "additionCount": 123
   },
   {
     "id": "u36.0.1",
@@ -21292,7 +21292,7 @@
     "isMajorLaunch": true,
     "isNamedMidCycle": false,
     "isHotfix": false,
-    "additionCount": 151
+    "additionCount": 154
   },
   {
     "id": "u37.0.6",
@@ -22567,7 +22567,7 @@
     "isMajorLaunch": true,
     "isNamedMidCycle": false,
     "isHotfix": false,
-    "additionCount": 523
+    "additionCount": 521
   },
   {
     "id": "u41.0.1",
@@ -22833,7 +22833,7 @@
     "isMajorLaunch": true,
     "isNamedMidCycle": false,
     "isHotfix": false,
-    "additionCount": 235
+    "additionCount": 234
   },
   {
     "id": "u42.0.1",
@@ -23227,7 +23227,7 @@
     "isMajorLaunch": true,
     "isNamedMidCycle": false,
     "isHotfix": false,
-    "additionCount": 237
+    "additionCount": 234
   },
   {
     "id": "u43.0.1",
@@ -23575,7 +23575,7 @@
     "isMajorLaunch": true,
     "isNamedMidCycle": false,
     "isHotfix": false,
-    "additionCount": 315
+    "additionCount": 311
   },
   {
     "id": "u44.0.1",

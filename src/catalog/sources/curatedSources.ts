@@ -280,6 +280,7 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:vendor/simaris", label: "Buy from Cephalon Simaris", type: "vendor", prereqIds: ["hub_relay"] },
     { id: "data:vendor/darvo", label: "Buy from Darvo", type: "vendor", prereqIds: ["hub_relay"] },
     { id: "data:vendor/iron-wake/palladino", label: "Buy from Palladino (Iron Wake)", type: "vendor", prereqIds: ["quest_chains_of_harrow"] },
+    { id: "data:vendor/iron-wake/steel-meridian-surplus", label: "Buy from Steel Meridian Surplus (Mod Storage Box beside Cressa Tal, Iron Wake, Earth)", type: "vendor", prereqIds: ["quest_chains_of_harrow"] },
     { id: "data:vendor/relay/aspirant-zorba", label: "Buy from Aspirant Zorba (Relay)", type: "vendor", prereqIds: ["quest_chains_of_harrow"] },
     { id: "data:vendor/relay/ergo-glast", label: "Buy Tenet melee and speargun weapons from Ergo Glast (Relay)", type: "vendor", prereqIds: ["activity_void_storms"] },
     { id: "data:vendor/relay/varzia", label: "Buy from Varzia (Prime Resurgence)", type: "vendor", prereqIds: ["hub_relay"] },
@@ -327,6 +328,8 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:activity/the-descendia/oblivion-on-infernium-21", label: "Oblivion on Infernium 21 (The Descendia)", type: "other", prereqIds: ["quest_the_old_peace"] },
     { id: "data:activity/the-descendia", label: "Run The Descendia", type: "drop", prereqIds: ["quest_the_old_peace"] },
     { id: "data:vendor/marie-leroux/la-cathedrale", label: "Buy from Marie Leroux (La Cathédrale)", type: "vendor", prereqIds: ["quest_the_old_peace"] },
+    { id: "data:vendor/lyon/la-cathedrale", label: "Buy from Father Lyon Allard (La Cathédrale)", type: "vendor", prereqIds: ["quest_the_old_peace"] },
+
 
     { id: "data:activity/cetus/conservation", label: "Earn from conservation in Plains of Eidolon", type: "drop", prereqIds: ["hub_cetus"] },
     { id: "data:activity/deimos/conservation", label: "Earn from conservation in Cambion Drift", type: "drop", prereqIds: ["hub_necralisk"] },
@@ -370,8 +373,10 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:dojo/orokin-lab", label: "Research in Dojo Orokin Lab", type: "vendor", prereqIds: ["system_clan_dojo_access"] },
     { id: "data:dojo/research", label: "Research in the Dojo", type: "vendor", prereqIds: ["system_clan_dojo_access"] },
     { id: "data:clan/tenno-lab", label: "Research in Dojo Tenno Lab", type: "vendor", prereqIds: ["system_clan_dojo_access"] },
+    { id: "data:dojo/bash-lab", label: "Research in Dojo Ventkids' Bash Lab", type: "vendor", prereqIds: ["system_clan_dojo_access"] },
     { id: "data:dojo/dagaths-hollow", label: "Replicate from Dagath’s Hollow (Dojo)", type: "vendor", prereqIds: [PR.CLAN_DAGATHS_HOLLOW] },
     { id: "data:clan/join", label: "Join or create a Clan", type: "other" },
+    { id: "data:quest/howl-of-the-kubrow", label: "Complete the Howl of the Kubrow quest", type: "other", prereqIds: ["quest_howl_of_the_kubrow"] },
 
     // Resource buckets
     { id: "data:resource/fieldron-sample", label: "Farm Fieldron Samples", type: "drop" },
@@ -388,6 +393,7 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:enemy/stalker", label: "Farm Stalker and Shadow Stalker for drops", type: "drop" },
     { id: "data:enemy/vem-tabook", label: "Farm Vem Tabook for drops", type: "drop" },
     { id: "data:enemy/domestik-drone", label: "Farm Domestik Drones for drops", type: "drop" },
+    { id: "data:enemy/archwing-eximus", label: "Defeat Eximus units in Archwing missions", type: "drop", prereqIds: ["quest_the_archwing"] },
     { id: "data:events/anniversary", label: "Play Anniversary event content", type: "drop" },
     { id: "data:events/scarlet-spear", label: "Buy during Operation: Scarlet Spear", type: "vendor" },
     { id: "data:events/fomorian-sabotage", label: "Respond to a Fomorian Sabotage event inbox", type: "other" },
@@ -413,6 +419,8 @@ export const CURATED_SOURCES: CuratedRawSource[] = [
     { id: "data:container/rare-grineer-storage", label: "Open rare Grineer storage containers", type: "drop" },
     { id: "data:container/forgotten-grineer-storage", label: "Open forgotten Grineer storage containers", type: "drop" },
     { id: "data:container/rare-corpus-storage", label: "Open rare Corpus storage containers", type: "drop" },
+    { id: "data:container/storage-containers", label: "Break Storage Containers and open resource lockers in missions", type: "drop" },
+
     { id: "data:container/reinforced-carrypod", label: "Open Zariman reinforced carrypods", type: "drop", prereqIds: ["hub_zariman"] },
 
     { id: "data:openworld/cetus/mining", label: "Mine in Plains of Eidolon", type: "drop", prereqIds: ["hub_cetus"] },

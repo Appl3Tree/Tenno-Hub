@@ -1,14 +1,26 @@
 import { createHash } from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { gunzipSync } from "node:zlib";
+import { getNonPlayableRecordInfo, isNonPlayableCatalogRecord } from "../../src/domain/catalog/unreleasedCatalogRecords";
 import { AcquisitionRouteSchema, type AcquisitionRoute, type SourceEvidence } from "../../src/domain/items/normalizedFarmingData";
 import type { ItemAcquisitionDisposition, ItemAcquisitionDispositionStatus } from "../../src/domain/items/itemAcquisitionDispositions";
 import { isRetiredTowerKey } from "../../src/domain/items/internalFarmingRecord";
 import {
     getCurated338DispositionOverride,
     isCleanEvidenceUrl,
-    loadVerificationLedgersCached,
+    loadPrimarySupplementDataCached,
+    pinWarframeWikiTitleUrl,
 } from "./verified338CatalogResolutions";
+import {
+    getVerifiedReauditDispositionOverride,
+    REAUDIT_EXTRA_DISPOSITION_IDS,
+} from "./verifiedReauditAcquisitionRoutes";
 
 const WIKI = "https://wiki.warframe.com/w/";
+const THIS_DIR = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(THIS_DIR, "../..");
 
 export type OfficialDropRowLite = {
     section: string;
@@ -120,6 +132,7 @@ export function reconcileCatalogAcquisitionCoverage(args: {
         details: Partial<AcquisitionRoute> = {},
         allowIfAlreadyRouted = false,
     ) => {
+        if (isNonPlayableCatalogRecord(rewardItemId)) return;
         if (args.certifiedItems.has(rewardItemId)) return;
         if (!allowIfAlreadyRouted && routedIds.has(rewardItemId)) return;
         const key = `${rewardItemId}|${sourceId}|${details.context?.rotation ?? ""}`;
@@ -131,8 +144,8 @@ export function reconcileCatalogAcquisitionCoverage(args: {
     };
 
     // 1. Exact official DE drop-table matches for high-value unrouted gameplay records.
+    // Note: /Lotus/Upgrades/Mods/Nemesis/AvatarSentientArmourMod is excluded as an internal duplicate of Adaptation.
     const officialExactTargets: Array<{ itemId: string; label: string; sourceKind: AcquisitionRoute["sourceKind"] }> = [
-        { itemId: "mods:/Lotus/Upgrades/Mods/Nemesis/AvatarSentientArmourMod", label: "Adaptation", sourceKind: "mission" },
         { itemId: "items:/Lotus/Types/Recipes/Weapons/CorpusHandcannonBlueprint", label: "Detron Blueprint", sourceKind: "enemy" },
         { itemId: "items:/Lotus/Types/Recipes/Weapons/GrineerHandcannonBlueprint", label: "Brakk Blueprint", sourceKind: "enemy" },
     ];
@@ -225,19 +238,24 @@ export function reconcileCatalogAcquisitionCoverage(args: {
         );
     }
 
-    // Amanata Pressure — Koumei Shrine Defense / Saya's Visions
+    // Amanata Pressure — Koumei's Shrine (Cetus, Steel Path) for 150 Fate Pearls
     add(
         "mods:/Lotus/Weapons/Tenno/Melee/Polearms/Naginata/ShrineMaidenNaginataAugment",
-        "data:activity/cetus/shrine-defense",
-        "mission",
+        "data:vendor/cetus/koumei-shrine",
+        "vendor",
         "Amanata Pressure",
         [
-            wikiEvidence("Amanata_Pressure", "Shrine Defense / Koumei Shrine offering"),
-            wikiEvidence("Shrine_Defense", "Saya's Visions reward pool and Fate Pearl exchange"),
+            wikiEvidence("Amanata_Pressure", "Sold at Koumei's Shrine on Cetus for 150 Fate Pearls (Steel Path required)"),
         ],
         {
+            context: { vendorId: "data:vendor/cetus/koumei-shrine", locationLabel: "Koumei's Shrine, Cetus" },
+            quantityMin: 1,
+            quantityMax: 1,
+            chance: { kind: "known", value: 1, semantics: "guaranteed" },
+            costsDisposition: "known",
+            costs: [{ currencyId: "items:/Lotus/Types/Items/MiscItems/ShrineFragment", amount: 150 }],
             prerequisitesDisposition: "known",
-            prerequisites: [{ kind: "other", id: "hub_cetus" }],
+            prerequisites: [{ kind: "other", id: "hub_cetus" }, { kind: "steel-path", id: "activity_steel_path" }],
         },
     );
 
@@ -417,7 +435,6 @@ const PINNED_FALLBACKS = {
     glyph: { url: "https://wiki.warframe.com/w/Glyph?oldid=2836708", rev: "revid:2836708", locator: "Glyph#Acquisition" },
     sigil: { url: "https://wiki.warframe.com/w/Sigils?oldid=2834015", rev: "revid:2834015", locator: "Sigils#Acquisition" },
     tennogen: { url: "https://wiki.warframe.com/w/TennoGen?oldid=2828210", rev: "revid:2828210", locator: "TennoGen#Purchasing" },
-    companion: { url: "https://wiki.warframe.com/w/Companion?oldid=2826089", rev: "revid:2826089", locator: "Companion#Precepts" },
     relic: { url: "https://wiki.warframe.com/w/Void_Relic?oldid=2834373", rev: "revid:2834373", locator: "Void Relic#Prime_Vault" },
     baro: { url: "https://wiki.warframe.com/w/Baro_Ki'Teer?oldid=2824148", rev: "revid:2824148", locator: "Baro Ki'Teer#Offerings" },
     helminth: { url: "https://wiki.warframe.com/w/Helminth?oldid=2836745", rev: "revid:2836745", locator: "Helminth#Subsuming" },
@@ -434,10 +451,233 @@ const PINNED_FALLBACKS = {
 
 type ConcreteStatus = Exclude<ItemAcquisitionDispositionStatus, "gameplay-unverified" | "recent-update">;
 
+type PrimaryCosmeticMeta = {
+    platinumCost?: number;
+    excludeFromMarket?: boolean;
+    alwaysAvailable?: boolean;
+};
+
+type PrimaryHonoriaEntry = {
+    name: string;
+    description: string;
+    priceText?: string;
+    tags: string[];
+    isCommentedOut: boolean;
+};
+
+type PrimarySyndicateOffering = {
+    syndicateLabel: string;
+    standingCost: number;
+    creditsCost: number;
+    requiredLevel: number;
+};
+
+type PrimaryDispositionEvidence = {
+    exportCustomsByPath: Map<string, PrimaryCosmeticMeta>;
+    exportFlavourByPath: Map<string, PrimaryCosmeticMeta>;
+    exportSyndicateOfferByPath: Map<string, PrimarySyndicateOffering>;
+    honoriasByPath: Map<string, PrimaryHonoriaEntry>;
+    baroItemNames: Set<string>;
+    activeDropTableRelicKeys: Set<string>;
+};
+
+const UNRELEASED_HONORIA_PATHS: Readonly<Record<string, string>> = {
+    "/Lotus/Types/Items/Titles/ConqueraTitle": "Commented-out hidden title in Warframe Wiki Module:Honorias/data with no verified public release.",
+    "/Lotus/Types/Items/Titles/MoonDevourerTitle": "Commented-out hidden title in Warframe Wiki Module:Honorias/data with no verified public release.",
+    "/Lotus/Types/Items/Titles/RailmakerTitle": "Commented-out hidden title in Warframe Wiki Module:Honorias/data with no verified public release.",
+    "/Lotus/Types/Items/Titles/RoadToTauTitle": "Commented-out hidden title in Warframe Wiki Module:Honorias/data with no verified public release.",
+    "/Lotus/Types/Items/Titles/IncarnonMasteryTitle": "Listed in Module:Honorias/data header as an unimplemented / undiscovered Public Export title.",
+    "/Lotus/Types/Items/Titles/RailjackAshTitle": "Listed in Module:Honorias/data header as an unimplemented / undiscovered Public Export title.",
+    "/Lotus/Types/Items/Titles/RailjackGarudaTitle": "Listed in Module:Honorias/data header as an unimplemented / undiscovered Public Export title.",
+    "/Lotus/Types/Items/Titles/RememberTogetherTitle": "Listed in Module:Honorias/data header as an unimplemented / undiscovered Public Export title.",
+};
+
+const INTERNAL_RELIC_TEMPLATE_PATHS: Readonly<Record<string, string>> = {
+    "/Lotus/Types/Game/Projections/T0VoidProjection": "Internal abstract Void Relic projection base template (T0VoidProjection), not an obtainable Relic.",
+    "/Lotus/Types/Game/Projections/T5VoidProjectionImmortalOmni": "Internal abstract Requiem Omni projection template (T5VoidProjectionImmortalOmni), not a collectible Relic.",
+};
+
+const SYNDICATE_TAG_LABELS: Readonly<Record<string, string>> = {
+    ArbitersSyndicate: "Arbiters of Hexis",
+    CephalonSudaSyndicate: "Cephalon Suda",
+    NewLokaSyndicate: "New Loka",
+    PerrinSyndicate: "The Perrin Sequence",
+    RedVeilSyndicate: "Red Veil",
+    SteelMeridianSyndicate: "Steel Meridian",
+    CetusSyndicate: "Ostron (Cetus)",
+    QuillsSyndicate: "The Quills (Cetus)",
+    SolarisSyndicate: "Solaris United (Fortuna)",
+    VentKidsSyndicate: "Ventkids (Fortuna)",
+    VoxSyndicate: "Vox Solaris (Fortuna)",
+    EntratiSyndicate: "Entrati (Necralisk)",
+    NecraloidSyndicate: "Necraloid (Necralisk)",
+    ZarimanSyndicate: "The Holdfasts (Zariman)",
+    EntratiLabSyndicate: "Cavia (Sanctum Anatomica)",
+    HexSyndicate: "The Hex (Höllvania)",
+    KahlSyndicate: "Kahl's Garrison",
+    ConclaveSyndicate: "Conclave (Teshin)",
+    LibrarySyndicate: "Cephalon Simaris",
+    EventSyndicate: "Operational Supply (Nakak)",
+};
+
+let cachedPrimaryDispositionEvidence: PrimaryDispositionEvidence | null = null;
+
+function readPrimaryJsonIfExists<T>(relPath: string): T | null {
+    const abs = path.join(REPO_ROOT, relPath);
+    if (!fs.existsSync(abs)) return null;
+    const raw = abs.endsWith(".gz") ? gunzipSync(fs.readFileSync(abs)).toString("utf8") : fs.readFileSync(abs, "utf8");
+    return JSON.parse(raw) as T;
+}
+
+function cleanWikiMarkup(raw: string): string {
+    return raw
+        .replace(/\[\[(?:[^|\]]+\|)?([^\]]+)\]\]/g, "$1")
+        .replace(/''+/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+function loadPrimaryDispositionEvidenceCached(): PrimaryDispositionEvidence {
+    if (cachedPrimaryDispositionEvidence) return cachedPrimaryDispositionEvidence;
+
+    const exportCustomsByPath = new Map<string, PrimaryCosmeticMeta>();
+    const rawCustoms = readPrimaryJsonIfExists<Record<string, PrimaryCosmeticMeta>>(
+        "external/warframe-public-export-plus/raw/ExportCustoms.json",
+    );
+    if (rawCustoms) {
+        for (const [p, rec] of Object.entries(rawCustoms)) {
+            if (rec && typeof rec === "object") exportCustomsByPath.set(p, rec);
+        }
+    }
+
+    const exportFlavourByPath = new Map<string, PrimaryCosmeticMeta>();
+    const rawFlavour = readPrimaryJsonIfExists<Record<string, PrimaryCosmeticMeta>>(
+        "external/warframe-public-export-plus/raw/ExportFlavour.json",
+    );
+    if (rawFlavour) {
+        for (const [p, rec] of Object.entries(rawFlavour)) {
+            if (rec && typeof rec === "object") exportFlavourByPath.set(p, rec);
+        }
+    }
+
+    const exportSyndicateOfferByPath = new Map<string, PrimarySyndicateOffering>();
+    const rawSyndicates = readPrimaryJsonIfExists<
+        Record<
+            string,
+            {
+                favours?: Array<{
+                    storeItem?: string;
+                    standingCost?: number;
+                    creditsCost?: number;
+                    requiredLevel?: number;
+                }>;
+            }
+        >
+    >("external/warframe-public-export-plus/raw/ExportSyndicates.json");
+    if (rawSyndicates) {
+        for (const [synTag, synRec] of Object.entries(rawSyndicates)) {
+            const syndicateLabel = SYNDICATE_TAG_LABELS[synTag] ?? synTag.replace(/Syndicate$/i, "");
+            for (const fav of synRec?.favours ?? []) {
+                if (!fav.storeItem) continue;
+                const cleanPath = fav.storeItem.replace(/^\/Lotus\/StoreItems/, "/Lotus");
+                if (!exportSyndicateOfferByPath.has(cleanPath)) {
+                    exportSyndicateOfferByPath.set(cleanPath, {
+                        syndicateLabel,
+                        standingCost: typeof fav.standingCost === "number" ? fav.standingCost : 0,
+                        creditsCost: typeof fav.creditsCost === "number" ? fav.creditsCost : 0,
+                        requiredLevel: typeof fav.requiredLevel === "number" ? fav.requiredLevel : 0,
+                    });
+                }
+            }
+        }
+    }
+
+    const honoriasByPath = new Map<string, PrimaryHonoriaEntry>();
+    const baroItemNames = new Set<string>();
+    const luaDoc = readPrimaryJsonIfExists<{ modules?: Array<{ title?: string; content?: string }> }>(
+        ".cache/online-acquisition-corpus/warframe_wiki/lua-modules.v1.json.gz",
+    );
+    const honoriaLua = luaDoc?.modules?.find((m) => m.title === "Module:Honorias/data")?.content ?? "";
+    if (honoriaLua) {
+        const blocks = honoriaLua.split(/\n(?=\s*(?:--)?\s*\[")/);
+        for (let i = 1; i < blocks.length; i++) {
+            const block = blocks[i]!;
+            const pathMatch = block.match(/InternalName\s*=\s*"([^"]+)"/);
+            if (!pathMatch) continue;
+            const internalPath = pathMatch[1]!;
+            const isCommentedOut = /^\s*--/.test(block);
+            const nameMatch = block.match(/Name\s*=\s*"([^"]+)"/);
+            const descMatch = block.match(/Description\s*=\s*"([^"]*)"/);
+            const tagsMatch = block.match(/Tags\s*=\s*\{([^}]*)\}/);
+            const tags = tagsMatch
+                ? [...tagsMatch[1]!.matchAll(/"([^"]+)"/g)].map((m) => m[1]!)
+                : [];
+            const priceMatch = block.match(/Price\s*=\s*\{([^}]*)\}/);
+            let priceText: string | undefined;
+            if (priceMatch) {
+                const pairs = [...priceMatch[1]!.matchAll(/\["([^"]+)"\]\s*=\s*(\d+)/g)].map(
+                    (m) => `${Number(m[2]!).toLocaleString()} ${m[1]!}`,
+                );
+                if (pairs.length > 0) priceText = pairs.join(" + ");
+            }
+            honoriasByPath.set(internalPath, {
+                name: nameMatch?.[1] ?? internalPath.split("/").pop() ?? internalPath,
+                description: descMatch?.[1] ? cleanWikiMarkup(descMatch[1]) : "",
+                ...(priceText ? { priceText } : {}),
+                tags,
+                isCommentedOut,
+            });
+        }
+    }
+
+    const baroLua = luaDoc?.modules?.find((m) => m.title === "Module:Baro/data")?.content ?? "";
+    if (baroLua) {
+        for (const m of baroLua.matchAll(/\n\t\t\["([^"]+)"\]\s*=\s*\{/g)) {
+            const itemName = m[1]?.trim().toLowerCase();
+            if (itemName) baroItemNames.add(itemName);
+        }
+    }
+
+    const activeDropTableRelicKeys = new Set<string>();
+    const parsedDrops = readPrimaryJsonIfExists<{
+        rows?: Array<{ section?: string; rawItemCell?: string; itemName?: string }>;
+    }>(".cache/online-acquisition-corpus/de_official/droptables.parsed.v1.json.gz");
+    if (parsedDrops?.rows) {
+        for (const row of parsedDrops.rows) {
+            if (!row.section || row.section === "Relics") continue;
+            const cell = row.rawItemCell ?? row.itemName ?? "";
+            if (!cell.includes("Relic")) continue;
+            const m = cell.match(RELIC_NAME_RE);
+            if (m) activeDropTableRelicKeys.add(`${m[1]!.toLowerCase()} ${m[2]!.toLowerCase()}`);
+        }
+    }
+
+    cachedPrimaryDispositionEvidence = {
+        exportCustomsByPath,
+        exportFlavourByPath,
+        exportSyndicateOfferByPath,
+        honoriasByPath,
+        baroItemNames,
+        activeDropTableRelicKeys,
+    };
+    return cachedPrimaryDispositionEvidence;
+}
+
+function pinWikiUrlIfNeeded(url: string): { url: string; revision?: string } {
+    if (!url.startsWith("https://wiki.warframe.com/w/") || url.includes("oldid=")) {
+        return { url };
+    }
+    const slug = url.slice("https://wiki.warframe.com/w/".length).split(/[?#]/)[0] ?? "";
+    if (!slug) return { url };
+    const pinned = pinWarframeWikiTitleUrl(slug);
+    return pinned ? { url: pinned.url, revision: pinned.revision } : { url };
+}
+
 /**
  * Build the compact runtime dispositions table (`public/data/acquisition-dispositions.v1.auto.json.gz`)
- * covering every searchable catalog item with 0 direct normalized routes and 0 crafting recipes so no
- * player-facing item ever renders an unexplained blank, placeholder label, or guessed wiki URL.
+ * covering every searchable catalog item with 0 direct normalized routes and 0 crafting recipes.
+ * Pure primary-source pipeline: ZERO circular reads of `scripts/data/acquisition-verification/*.json.gz`
+ * and ZERO speculative regex or trade-only/archived fallbacks.
  */
 export function buildRuntimeAcquisitionDispositions(args: {
     catalog: Readonly<Record<string, CatalogRecordLite>>;
@@ -451,62 +691,57 @@ export function buildRuntimeAcquisitionDispositions(args: {
     exportCustomsPaths: ReadonlySet<string>;
     exportFlavourPaths: ReadonlySet<string>;
 }): { schemaVersion: 1; byCatalogId: Record<string, ItemAcquisitionDisposition> } {
-    const ledgers = loadVerificationLedgersCached();
+    const primarySupplement = loadPrimarySupplementDataCached();
+    const primaryEvidence = loadPrimaryDispositionEvidenceCached();
     const remainingById = new Map<string, RemainingDispositionEntry>();
     for (const entry of args.remainingDispositions) {
         if (entry.itemId) remainingById.set(entry.itemId, entry);
     }
-    const vaultedSet = new Set(args.vaultedRelicKeys.map((key) => key.trim().toLowerCase()));
-    const baroSet = new Set(args.baroRelicKeys.map((key) => key.trim().toLowerCase()));
+    const vaultedSet = new Set<string>([
+        ...args.vaultedRelicKeys.map((key) => key.trim().toLowerCase()),
+        ...primarySupplement.vaultedRelics,
+    ]);
+    const baroSet = new Set<string>([
+        ...args.baroRelicKeys.map((key) => key.trim().toLowerCase()),
+        ...primarySupplement.baroRelics,
+    ]);
 
-    const finalize = (
-        catalogId: string,
-        altId: string | null,
-        spec: {
-            status: ConcreteStatus;
-            label: string;
-            reason: string;
-            fallback: { url: string; rev: string; locator: string };
-            originalRoute?: string;
-            changedIn?: string;
-            redirectTargetId?: string;
-            tradableNote?: string;
-        },
-    ): ItemAcquisitionDisposition => {
-        const checks = ledgers.checksByEntry.get(catalogId) ?? (altId ? ledgers.checksByEntry.get(altId) : undefined);
+    const finalize = (spec: {
+        status: ConcreteStatus;
+        label: string;
+        reason: string;
+        fallback: { url: string; rev?: string; locator: string };
+        explicitLinks?: Array<{ label: string; url: string; locator?: string; revision?: string }>;
+        originalRoute?: string;
+        changedIn?: string;
+        redirectTargetId?: string;
+        tradableNote?: string;
+    }): ItemAcquisitionDisposition => {
         const evidenceLinks: Array<{ label: string; url: string; locator?: string; revision?: string }> = [];
         const seenUrls = new Set<string>();
         const addLink = (label: string, url: string | null | undefined, locator?: string, revision?: string) => {
-            if (!isCleanEvidenceUrl(url) || seenUrls.has(url)) return;
-            seenUrls.add(url);
+            if (!isCleanEvidenceUrl(url)) return;
+            const pinned = pinWikiUrlIfNeeded(url);
+            if (seenUrls.has(pinned.url)) return;
+            seenUrls.add(pinned.url);
+            const rev = revision ?? pinned.revision;
             evidenceLinks.push({
                 label,
-                url,
+                url: pinned.url,
                 ...(locator ? { locator } : {}),
-                ...(revision ? { revision } : {}),
+                ...(rev ? { revision: rev } : {}),
             });
         };
 
-        const ww = checks?.warframe_wiki;
-        const wwPerm = ww?.permanentUrl && ww.permanentUrl.includes("oldid=") ? ww.permanentUrl : null;
-        if (wwPerm) {
-            addLink("Warframe Wiki", wwPerm, ww?.locator || spec.fallback.locator, ww?.sourceRevision);
+        if (spec.explicitLinks && spec.explicitLinks.length > 0) {
+            for (const link of spec.explicitLinks) {
+                addLink(link.label, link.url, link.locator, link.revision);
+            }
         } else {
             addLink("Warframe Wiki", spec.fallback.url, spec.fallback.locator, spec.fallback.rev);
         }
 
-        const fw = checks?.fandom_wiki;
-        const fwPerm = fw?.permanentUrl && fw.permanentUrl.includes("oldid=") ? fw.permanentUrl : null;
-        if (fwPerm) {
-            addLink("Fandom archive", fwPerm, fw?.locator, fw?.sourceRevision);
-        }
-
-        const de = checks?.de_official;
-        if (de?.url && isCleanEvidenceUrl(de.url)) {
-            addLink("DE drop table", de.url, de.locator, de.sourceRevision);
-        }
-
-        const primaryUrl = evidenceLinks[0]?.url ?? spec.fallback.url;
+        const primaryUrl = evidenceLinks[0]?.url ?? pinWikiUrlIfNeeded(spec.fallback.url).url;
         return {
             status: spec.status,
             label: spec.label,
@@ -517,15 +752,6 @@ export function buildRuntimeAcquisitionDispositions(args: {
             ...(spec.redirectTargetId ? { redirectTargetId: spec.redirectTargetId } : {}),
             ...(spec.tradableNote ? { tradableNote: spec.tradableNote } : {}),
             evidenceLinks,
-            ...(checks
-                ? {
-                      threeSourceStatus: {
-                          de: checks.de_official?.status ?? "outside_scope",
-                          wiki: checks.warframe_wiki?.status ?? "searched_no_match",
-                          fandom: checks.fandom_wiki?.status ?? "searched_no_match",
-                      },
-                  }
-                : {}),
         };
     };
 
@@ -533,7 +759,7 @@ export function buildRuntimeAcquisitionDispositions(args: {
     const targetIds = new Set<string>([
         ...args.searchableCatalogIds,
         ...remainingById.keys(),
-        ...ledgers.entriesById.keys(),
+        ...REAUDIT_EXTRA_DISPOSITION_IDS,
         ...Object.keys(args.catalog),
     ]);
 
@@ -545,11 +771,30 @@ export function buildRuntimeAcquisitionDispositions(args: {
                 : catalogId.startsWith("rivens:")
                     ? `mods:${catalogId.slice("rivens:".length)}`
                     : null;
+
+        const record = args.catalog[catalogId] ?? (altId ? args.catalog[altId] : undefined);
+        const rawPath = record?.path ?? catalogId.replace(/^[^:]+:/, "");
+
+        // 0. Confirmed non-playable / unreleased / retrieved / internal engine records ALWAYS win FIRST
+        const nonPlayable = getNonPlayableRecordInfo(rawPath);
+        if (nonPlayable) {
+            const distinctSuffix = nonPlayable.distinctFrom ? ` Distinct from ${nonPlayable.distinctFrom}.` : "";
+            byCatalogId[catalogId] = finalize({
+                status: "unreleased",
+                label: nonPlayable.label,
+                reason: `${nonPlayable.reason}${distinctSuffix}`,
+                fallback: { url: nonPlayable.evidenceUrl, locator: nonPlayable.evidenceLabel },
+                explicitLinks: [{ label: nonPlayable.evidenceLabel, url: nonPlayable.evidenceUrl, locator: nonPlayable.evidenceLabel }],
+                ...(nonPlayable.status !== "internal_engine_record" ? { tradableNote: "Untradeable (no verified public release)." } : {}),
+            });
+            continue;
+        }
+
         if (args.routedCatalogIds.has(catalogId) || args.recipeOutputIds.has(catalogId)) {
             continue;
         }
         if (altId && (args.routedCatalogIds.has(altId) || args.recipeOutputIds.has(altId))) {
-            byCatalogId[catalogId] = finalize(catalogId, null, {
+            byCatalogId[catalogId] = finalize({
                 status: "wrapper-redirect",
                 label: "Canonical Alias / Wrapper",
                 reason: `Shared catalog identity whose verified acquisition routes and crafting recipes are indexed under ${altId}.`,
@@ -559,10 +804,27 @@ export function buildRuntimeAcquisitionDispositions(args: {
             continue;
         }
 
-        // 1. Explicit curated 338 resolution takes top precedence
+        // 1. Pass A verified re-audit overrides take top precedence over structural rules
+        const reauditOverride = getVerifiedReauditDispositionOverride(catalogId, rawPath);
+        if (reauditOverride) {
+            byCatalogId[catalogId] = finalize({
+                status: reauditOverride.status,
+                label: reauditOverride.label,
+                reason: reauditOverride.reason,
+                fallback: { url: reauditOverride.wikiUrl, locator: reauditOverride.label },
+                explicitLinks: reauditOverride.evidenceLinks,
+                originalRoute: reauditOverride.originalRoute,
+                changedIn: reauditOverride.changedIn,
+                redirectTargetId: reauditOverride.redirectTargetId,
+                tradableNote: reauditOverride.tradableNote,
+            });
+            continue;
+        }
+
+        // 1b. Explicit curated 338 dispositions
         const curated338 = getCurated338DispositionOverride(catalogId) ?? (altId ? getCurated338DispositionOverride(altId) : null);
         if (curated338) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+            byCatalogId[catalogId] = finalize({
                 status: curated338.status,
                 label: curated338.label,
                 reason: curated338.reason,
@@ -575,30 +837,10 @@ export function buildRuntimeAcquisitionDispositions(args: {
             continue;
         }
 
-        // 2. Canonical ledger scope decisions (inherent_or_base / redirected_wrapper) and non-item entity families
-        const ledgerEntry = ledgers.entriesById.get(catalogId) ?? (altId ? ledgers.entriesById.get(altId) : undefined);
-        if (ledgerEntry?.scopeDecision === "redirected_wrapper" && ledgerEntry.redirectTargetId) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
-                status: "wrapper-redirect",
-                label: "Canonical Alias / Wrapper",
-                reason: ledgerEntry.redirectExplanation || "Internal delivery wrapper or store alias that credits its canonical catalog entry.",
-                fallback: PINNED_FALLBACKS.codex,
-                redirectTargetId: ledgerEntry.redirectTargetId,
-            });
-            continue;
-        }
-        if (ledgerEntry?.scopeDecision === "inherent_or_base") {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
-                status: "inherent",
-                label: "Inherent / Base Unlock",
-                reason: ledgerEntry.inherentRationale || "Inherent Warframe ability, Exalted weapon, or base account item unlocked automatically with its parent frame or progression milestone.",
-                fallback: /Powersuits/i.test(catalogId) ? PINNED_FALLBACKS.exalted : PINNED_FALLBACKS.codex,
-            });
-            continue;
-        }
+        // 2. Non-item entity families (with unified quest:/items: quest alias precedence!)
         if (catalogId.startsWith("ability:")) {
             const isHelminth = /Helminth/i.test(catalogId);
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+            byCatalogId[catalogId] = finalize({
                 status: isHelminth ? "auto-granted" : "inherent",
                 label: isHelminth ? "Helminth Metamorphosis Unlock" : "Inherent Warframe Ability",
                 reason: isHelminth
@@ -611,7 +853,7 @@ export function buildRuntimeAcquisitionDispositions(args: {
             continue;
         }
         if (catalogId.startsWith("challenge:")) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+            byCatalogId[catalogId] = finalize({
                 status: "achievement-title",
                 label: "Challenge / Achievement",
                 reason: "Account challenge or achievement unlocked by completing the in-game objective tracked on your Profile.",
@@ -619,37 +861,49 @@ export function buildRuntimeAcquisitionDispositions(args: {
             });
             continue;
         }
-        if (catalogId.startsWith("enemy:") || catalogId.startsWith("codex_scan:")) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+        if (catalogId.startsWith("enemy:") || catalogId.startsWith("codex_scan:") || catalogId.startsWith("scan:")) {
+            byCatalogId[catalogId] = finalize({
                 status: "auto-granted",
                 label: "Codex Enemy Scan",
-                reason: "Codex entry unlocked by scanning the enemy or object in missions using a Codex Scanner, Synthesis Scanner, or Helios.",
+                reason: "Codex entry unlocked by scanning the enemy, lore fragment, or object in missions using a Codex Scanner, Synthesis Scanner, or Helios Investigator precept.",
                 fallback: PINNED_FALLBACKS.codex,
             });
             continue;
         }
-        if (catalogId.startsWith("quest:") || catalogId.startsWith("prereq:") || catalogId.startsWith("starchart:") || catalogId.startsWith("syndicate:") || catalogId.startsWith("focus:")) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+        if (
+            catalogId.startsWith("quest:")
+            || (/\/Types\/Keys\/.*(?:QuestKeyChain|QuestBaseKey|QuestHubKey|KeyChain)$/i.test(rawPath) && !catalogId.startsWith("prereq:"))
+        ) {
+            byCatalogId[catalogId] = finalize({
+                status: "auto-granted",
+                label: "Progression / Quest Unlock",
+                reason: "Warframe story or side questline unlocked through Star Chart and story progression in your Orbiter Codex.",
+                fallback: PINNED_FALLBACKS.codex,
+            });
+            continue;
+        }
+        if (catalogId.startsWith("prereq:") || catalogId.startsWith("starchart:") || catalogId.startsWith("syndicate:") || catalogId.startsWith("focus:")) {
+            byCatalogId[catalogId] = finalize({
                 status: "auto-granted",
                 label: "Progression / System Unlock",
-                reason: "Core Warframe progression milestone, questline, Star Chart region, Focus School, or Syndicate unlocked through normal Star Chart and story progression.",
+                reason: "Core Warframe progression milestone, Star Chart region, Focus School, or Syndicate unlocked through normal Star Chart and story progression.",
                 fallback: PINNED_FALLBACKS.codex,
             });
             continue;
         }
         if (catalogId.startsWith("modset:") || catalogId.startsWith("riven:")) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+            byCatalogId[catalogId] = finalize({
                 status: "auto-granted",
                 label: catalogId.startsWith("modset:") ? "Mod Set Bonus" : "Veiled Riven Family",
                 reason: catalogId.startsWith("modset:")
                     ? "Set bonus activated automatically by equipping one or more mods belonging to this Mod Set."
                     : "Unveiled randomly from a Veiled Riven Mod earned via Sorties, Palladino's Riven Sliver exchange, or Teshin's Steel Path Honors.",
-                fallback: catalogId.startsWith("modset:") ? PINNED_FALLBACKS.codex : PINNED_FALLBACKS.riven,
+                fallback: catalogId.startsWith("modset:") ? PINNED_FALLBACKS.setMods : PINNED_FALLBACKS.riven,
             });
             continue;
         }
         if (catalogId.startsWith("currency:")) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+            byCatalogId[catalogId] = finalize({
                 status: "auto-granted",
                 label: "Game Currency / Standing",
                 reason: "Earned directly through missions, bounties, Syndicate pledges/medallions, Void Fissures, or vendor exchanges.",
@@ -659,68 +913,85 @@ export function buildRuntimeAcquisitionDispositions(args: {
         }
         if (catalogId.startsWith("relic:")) {
             const relicKey = catalogId.slice("relic:".length).replace(/\//g, " ").toLowerCase();
+            if (relicKey === "meso v20") {
+                byCatalogId[catalogId] = finalize({
+                    status: "retired",
+                    label: "Retired Relic",
+                    reason: "Retired from all mission drop tables in Hotfix 45.0.2; existing owned copies remain openable in Void Fissures.",
+                    fallback: PINNED_FALLBACKS.relic,
+                    changedIn: "Hotfix 45.0.2",
+                    tradableNote: "Existing owned copies remain tradable between players.",
+                });
+                continue;
+            }
             const isBaro = baroSet.has(relicKey);
-            const isVaulted = vaultedSet.has(relicKey);
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+            const isVaulted =
+                !isBaro && (
+                    vaultedSet.has(relicKey)
+                    || (primaryEvidence.activeDropTableRelicKeys.size > 0 && !primaryEvidence.activeDropTableRelicKeys.has(relicKey))
+                );
+            byCatalogId[catalogId] = finalize({
                 status: isBaro ? "event-or-promo" : isVaulted ? "vaulted" : "auto-granted",
                 label: isBaro ? "Baro Ki'Teer Relic" : isVaulted ? "Vaulted Void Relic" : "Active Void Relic",
                 reason: isBaro
                     ? "Void Relic sold exclusively by Baro Ki'Teer during biweekly Relay visits; owned copies remain openable in Void Fissures."
                     : isVaulted
-                        ? "Vaulted from active Star Chart mission drop tables; obtainable via Varzia's Prime Resurgence (1 Aya) when featured, and owned copies remain openable in Void Fissures."
+                        ? "Vaulted from active Star Chart mission drop tables (verified against Module:Void/data and official PC drop tables); obtainable via Varzia's Prime Resurgence (1 Aya) when featured, and owned copies remain openable in Void Fissures."
                         : "Active Void Relic family earned from Star Chart mission drop tables, Syndicate Relic Packs, and bounties, and refined via the Void Relic Segment.",
-                fallback: PINNED_FALLBACKS.relic,
+                fallback: isBaro ? PINNED_FALLBACKS.baro : PINNED_FALLBACKS.relic,
+                tradableNote: "Tradable between players.",
             });
             continue;
         }
 
-        const record = args.catalog[catalogId] ?? (altId ? args.catalog[altId] : undefined);
-        const rawPath = record?.path ?? catalogId.replace(/^[^:]+:/, "");
         const meta = args.marketMetaByPath.get(rawPath);
-        if (!record && !meta && !ledgerEntry) continue;
-        const name = record?.displayName || meta?.name || ledgerEntry?.displayName || catalogId.split("/").pop() || catalogId;
-        const categories = record?.categories ?? (meta?.category ? [meta.category] : ledgerEntry?.category ? [ledgerEntry.category] : []);
+        const isKnownExternalCanonicalContainer =
+            rawPath.includes("/Types/BoosterPacks/")
+            || /\/StoreItems\/Boosters\/[^/]*BlessingStoreItem$/i.test(rawPath)
+            || /\/StoreItems\/Packages\/(?:SyndicateArmorPack|SyndicateVosforPack|ColorPackB|NoraNightGlyphPack)/i.test(rawPath)
+            || rawPath === "/Lotus/StoreItems/Types/Items/ShipDecos/ZarimanApartment/ZARxMomPortrait"
+            || rawPath === "/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/OperatorTrainingAmpWeapon";
+        if (!record && !meta && !isKnownExternalCanonicalContainer) continue;
+        const name = record?.displayName || meta?.name || catalogId.split("/").pop() || catalogId;
+        const categories = record?.categories ?? (meta?.category ? [meta.category] : []);
 
-        // 2c. Codex Scan Objects, Veiled Riven Pools, and Booster/Arcane Pack Containers
-        if (catalogId.startsWith("scan:")) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
-                status: "auto-granted",
-                label: "Codex Scan Entry",
-                reason: "Unlocked in the Orbiter Codex by scanning this enemy, lore fragment, or environment object in missions using a Codex Scanner, Synthesis Scanner, or Helios Investigator precept.",
-                fallback: PINNED_FALLBACKS.codex,
-            });
-            continue;
-        }
+        // 2c. Veiled Riven Pools and active Reward / Dissolution Pack Containers
         if (catalogId.startsWith("rivens:")) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+            byCatalogId[catalogId] = finalize({
                 status: "event-or-promo",
                 label: "Veiled Riven Mod Pool",
                 reason: "Unveiled from matching Veiled Riven Mods earned via Sorties, Archon Hunts, Palladino's Iron Wake Riven Sliver exchange, Teshin's Steel Path Honors, or Acrithis.",
-                fallback: PINNED_FALLBACKS.codex,
+                fallback: PINNED_FALLBACKS.riven,
                 tradableNote: "Veiled and unveiled Riven Mods are tradable between players (Mastery Rank 8+).",
             });
             continue;
         }
         if (rawPath.includes("/Types/BoosterPacks/")) {
-            const isRetiredModOrKeyPack = /(?:ArtifactPack|Single(?:Common|Rare|SentinelRandom)Artifact|FusionPack|RandomKey|TransmutePack)$/i.test(rawPath) && !/Calendar/i.test(rawPath);
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
-                status: isRetiredModOrKeyPack ? "retired" : "auto-granted",
-                label: isRetiredModOrKeyPack ? "Retired Market Pack" : "Reward / Dissolution Pack",
-                reason: isRetiredModOrKeyPack
-                    ? "Legacy Market random Mod/Fusion/Void Key pack retired by Digital Extremes in Update 24.5 and replaced by direct Essential Mod Bundles."
-                    : "In-game reward or Arcane Dissolution / Relic / Peely Pix pack container opened immediately upon purchase or reward redemption.",
+            byCatalogId[catalogId] = finalize({
+                status: "auto-granted",
+                label: "Reward / Dissolution Pack",
+                reason: "In-game reward or Arcane Dissolution / Relic / Peely Pix pack container opened immediately upon purchase or reward redemption.",
                 fallback: PINNED_FALLBACKS.market,
-                ...(isRetiredModOrKeyPack ? { changedIn: "Update 24.5" } : {}),
             });
             continue;
         }
 
-        // 3. Relics (Retired / Baro / Vaulted)
+        // 3. Relics (Internal templates / Retired / Baro / Vaulted / Active)
         if (categories.includes("Relics") || rawPath.includes("/Types/Game/Projections/")) {
+            const internalTemplateReason = INTERNAL_RELIC_TEMPLATE_PATHS[rawPath];
+            if (internalTemplateReason) {
+                byCatalogId[catalogId] = finalize({
+                    status: "unreleased",
+                    label: "Internal Relic Template",
+                    reason: internalTemplateReason,
+                    fallback: PINNED_FALLBACKS.relic,
+                });
+                continue;
+            }
             const relicMatch = name.match(RELIC_NAME_RE);
             const relicKey = relicMatch ? `${relicMatch[1]!.toLowerCase()} ${relicMatch[2]!.toLowerCase()}` : null;
             if (relicKey === "meso v20") {
-                byCatalogId[catalogId] = finalize(catalogId, altId, {
+                byCatalogId[catalogId] = finalize({
                     status: "retired",
                     label: "Retired Relic",
                     reason: "Retired from all mission drop tables in Hotfix 45.0.2; existing owned copies remain openable in Void Fissures.",
@@ -729,18 +1000,30 @@ export function buildRuntimeAcquisitionDispositions(args: {
                     tradableNote: "Existing owned copies remain tradable between players.",
                 });
             } else if (relicKey && baroSet.has(relicKey)) {
-                byCatalogId[catalogId] = finalize(catalogId, altId, {
+                byCatalogId[catalogId] = finalize({
                     status: "event-or-promo",
                     label: "Baro Ki'Teer Relic",
                     reason: "Void Trader exclusive Void Relic sold by Baro Ki'Teer on rotating biweekly Tenno Relay visits.",
                     fallback: PINNED_FALLBACKS.baro,
                     tradableNote: "Tradable between players.",
                 });
+            } else if (
+                relicKey
+                && !vaultedSet.has(relicKey)
+                && primaryEvidence.activeDropTableRelicKeys.has(relicKey)
+            ) {
+                byCatalogId[catalogId] = finalize({
+                    status: "auto-granted",
+                    label: "Active Void Relic",
+                    reason: "Active Void Relic dropping in current PC mission/bounty tables and Syndicate Relic Packs; refine via the Void Relic Segment.",
+                    fallback: PINNED_FALLBACKS.relic,
+                    tradableNote: "Tradable between players.",
+                });
             } else {
-                byCatalogId[catalogId] = finalize(catalogId, altId, {
+                byCatalogId[catalogId] = finalize({
                     status: "vaulted",
                     label: relicKey && vaultedSet.has(relicKey) ? "Vaulted Relic" : "Prime Vault Relic",
-                    reason: "Vaulted Void Relic removed from active Star Chart drop tables. Owned copies remain openable in Void Fissures and return via Varzia's Prime Resurgence for 1 Aya.",
+                    reason: "Vaulted Void Relic removed from active Star Chart drop tables (verified against Module:Void/data and official PC drop tables). Owned copies remain openable in Void Fissures and return via Varzia's Prime Resurgence for 1 Aya.",
                     fallback: PINNED_FALLBACKS.relic,
                     tradableNote: "Tradable between players.",
                 });
@@ -751,7 +1034,7 @@ export function buildRuntimeAcquisitionDispositions(args: {
         // 4. Retired Tower Keys & legacy LevelKeys
         if (isRetiredTowerKey(catalogId, categories) || categories.includes("LevelKeys")) {
             const isMutalist = /Mutalist Alad V/i.test(name);
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+            byCatalogId[catalogId] = finalize({
                 status: isMutalist ? "quest-one-time" : "retired",
                 label: isMutalist ? "Quest-Unlocked Key" : "Retired Void Key",
                 reason: isMutalist
@@ -763,29 +1046,118 @@ export function buildRuntimeAcquisitionDispositions(args: {
             continue;
         }
 
-        // 5. Honoria / Achievement Titles
+        // 5. Honoria / Achievement Titles (driven by primary Module:Honorias/data)
         if (categories.includes("Honoria") || rawPath.includes("/Honoria/") || rawPath.includes("/Items/Titles/")) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
-                status: "achievement-title",
-                label: "Achievement / Honoria",
-                reason: "Profile Honoria title unlocked by completing its associated in-game challenge, mastery milestone, or vendor exchange.",
+            const unreleasedTitleReason = UNRELEASED_HONORIA_PATHS[rawPath];
+            const honEntry = primaryEvidence.honoriasByPath.get(rawPath);
+            if (unreleasedTitleReason || honEntry?.isCommentedOut) {
+                byCatalogId[catalogId] = finalize({
+                    status: "unreleased",
+                    label: "Unreleased Honoria Title",
+                    reason: unreleasedTitleReason ?? "Commented-out hidden Honoria title in Module:Honorias/data with no verified live player unlock.",
+                    fallback: PINNED_FALLBACKS.honoria,
+                });
+                continue;
+            }
+            const tagSet = new Set((honEntry?.tags ?? []).map((t) => t.toLowerCase()));
+            const isFounderTitle = tagSet.has("founder") || /FounderLvl\dTitle$/i.test(rawPath);
+            const isStaffTitle = tagSet.has("staff") || /StaffTitle$/i.test(rawPath);
+            const isRetiredTrialTitle = tagSet.has("trials") || /TrialsTitle$/i.test(rawPath);
+            const isTennoGenTitle = tagSet.has("tennogen") || /TennoGenTitle$/i.test(rawPath);
+            const syndicateTitleOffer = primaryEvidence.exportSyndicateOfferByPath.get(rawPath);
+
+            if (isFounderTitle) {
+                byCatalogId[catalogId] = finalize({
+                    status: "entitlement",
+                    label: "Founders Exclusive Honoria",
+                    reason: honEntry?.description || "Exclusive Honoria title awarded permanently to 2013 Warframe Founders Program backers.",
+                    fallback: PINNED_FALLBACKS.honoria,
+                });
+                continue;
+            }
+            if (isStaffTitle) {
+                byCatalogId[catalogId] = finalize({
+                    status: "entitlement",
+                    label: "Digital Extremes Staff Honoria",
+                    reason: honEntry?.description || "Exclusive Honoria title reserved for Digital Extremes staff accounts.",
+                    fallback: PINNED_FALLBACKS.honoria,
+                });
+                continue;
+            }
+            if (isRetiredTrialTitle) {
+                byCatalogId[catalogId] = finalize({
+                    status: "retired",
+                    label: "Retired Trial Honoria",
+                    reason: honEntry?.description || "Legacy Honoria title awarded retroactively to Tenno who completed retired Trials (The Law of Retribution / The Jordas Verdict).",
+                    fallback: PINNED_FALLBACKS.honoria,
+                    changedIn: "Update 22.14 (Trials Retired)",
+                });
+                continue;
+            }
+            if (isTennoGenTitle) {
+                byCatalogId[catalogId] = finalize({
+                    status: "entitlement",
+                    label: "TennoGen Creator Honoria",
+                    reason: honEntry?.description || "Exclusive Honoria title awarded to creators whose community design was accepted into the TennoGen Program.",
+                    fallback: PINNED_FALLBACKS.honoria,
+                });
+                continue;
+            }
+            if (honEntry?.priceText) {
+                const vendorName = tagSet.has("roathe") || rawPath.includes("/RoatheTitles/")
+                    ? "Roathe (La Cathédrale)"
+                    : tagSet.has("hunhow") || rawPath.includes("/HunhowHonoria/")
+                        ? "Hunhow Honoria vendor exchange"
+                        : tagSet.has("dog days") || rawPath.endsWith("/DogDaysTitle")
+                            ? "Nakak (Dog Days, Cetus)"
+                            : syndicateTitleOffer
+                                ? `${syndicateTitleOffer.syndicateLabel} Syndicate Offerings`
+                                : "in-game Honoria vendor exchange";
+                const isSeasonal = tagSet.has("event") || tagSet.has("dog days") || tagSet.has("nightwave");
+                byCatalogId[catalogId] = finalize({
+                    status: isSeasonal ? "event-or-promo" : "auto-granted",
+                    label: isSeasonal ? "Event Vendor Honoria" : "Vendor Honoria",
+                    reason: `Honoria title purchased from ${vendorName} for ${honEntry.priceText}.`,
+                    fallback: PINNED_FALLBACKS.honoria,
+                });
+                continue;
+            }
+            if (syndicateTitleOffer) {
+                const costParts: string[] = [];
+                if (syndicateTitleOffer.standingCost > 0) costParts.push(`${syndicateTitleOffer.standingCost.toLocaleString()} Standing`);
+                if (syndicateTitleOffer.creditsCost > 0) costParts.push(`${syndicateTitleOffer.creditsCost.toLocaleString()} Credits`);
+                const rankPart = syndicateTitleOffer.requiredLevel > 0 ? ` (Rank ${syndicateTitleOffer.requiredLevel})` : "";
+                byCatalogId[catalogId] = finalize({
+                    status: "auto-granted",
+                    label: "Syndicate Honoria",
+                    reason: `Honoria title purchased from ${syndicateTitleOffer.syndicateLabel}${rankPart}${costParts.length > 0 ? ` for ${costParts.join(" + ")}` : ""}.`,
+                    fallback: PINNED_FALLBACKS.honoria,
+                });
+                continue;
+            }
+            byCatalogId[catalogId] = finalize({
+                status: tagSet.has("nightwave") || tagSet.has("event") ? "event-or-promo" : "achievement-title",
+                label: tagSet.has("nightwave") ? "Nightwave Honoria" : "Achievement / Honoria",
+                reason: honEntry?.description
+                    ? honEntry.description
+                    : "Profile Honoria title unlocked by completing its associated in-game challenge, mastery milestone, or vendor exchange.",
                 fallback: PINNED_FALLBACKS.honoria,
             });
             continue;
         }
 
-        // 6. Codex Quests, Enemies, Nodes, Focus Schools, Helminth, Exalted Weapons
+        // 6. Codex Quests (unified with quest:*!), Enemies, Nodes, Focus Schools, Helminth, Exalted Weapons
         if (categories.includes("Quests")) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
-                status: "inherent",
-                label: "Codex Quest",
-                reason: "Story or Warframe Quest tracked in your Orbiter Codex and Prerequisites tab rather than a loot drop.",
+            byCatalogId[catalogId] = finalize({
+                status: "auto-granted",
+                label: "Progression / Quest Unlock",
+                reason: "Warframe story or side questline unlocked through Star Chart and story progression in your Orbiter Codex.",
                 fallback: PINNED_FALLBACKS.codex,
             });
             continue;
         }
         if (categories.includes("Enemy")) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+            byCatalogId[catalogId] = finalize({
                 status: "inherent",
                 label: "Codex Enemy",
                 reason: "Codex enemy entry completed by scanning with a Codex or Synthesis Scanner rather than looted into inventory.",
@@ -794,7 +1166,7 @@ export function buildRuntimeAcquisitionDispositions(args: {
             continue;
         }
         if (categories.includes("Node")) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+            byCatalogId[catalogId] = finalize({
                 status: "inherent",
                 label: "Star Chart Node",
                 reason: "Star Chart mission node tracked on the Star Chart page rather than a craftable inventory item.",
@@ -803,7 +1175,7 @@ export function buildRuntimeAcquisitionDispositions(args: {
             continue;
         }
         if (rawPath.startsWith("/Lotus/Upgrades/Focus/")) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+            byCatalogId[catalogId] = finalize({
                 status: "auto-granted",
                 label: "Focus School Upgrade",
                 reason: "Unlocked with Focus points inside your Operator Focus School tree after completing The Second Dream.",
@@ -812,7 +1184,7 @@ export function buildRuntimeAcquisitionDispositions(args: {
             continue;
         }
         if (rawPath.startsWith("/Lotus/Types/Recipes/AbilityOverrides/")) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+            byCatalogId[catalogId] = finalize({
                 status: "auto-granted",
                 label: "Helminth Subsumed Ability",
                 reason: "Unlocked inside your Orbiter Helminth chair by subsuming the parent Warframe or reaching the required Helminth Metamorphosis rank.",
@@ -821,7 +1193,7 @@ export function buildRuntimeAcquisitionDispositions(args: {
             continue;
         }
         if (rawPath === "/Lotus/Types/Items/Deimos/InfestedWyrmBlood") {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+            byCatalogId[catalogId] = finalize({
                 status: "wrapper-redirect",
                 label: "Duplicate Internal Resource Record",
                 reason: "Duplicate internal Deimos wyrm-residue record — canonical Fass Residue and its Cambion Drift bounty/scavenging routes are tracked under Cambion Drift Wyrm Residue (items:/Lotus/Types/Game/FishBait/Infested/InfestedFishBaitA).",
@@ -831,7 +1203,7 @@ export function buildRuntimeAcquisitionDispositions(args: {
             continue;
         }
         if (rawPath === "/Lotus/Types/Recipes/Weapons/BratonBlueprint") {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+            byCatalogId[catalogId] = finalize({
                 status: "wrapper-redirect",
                 label: "Unused Blueprint Wrapper",
                 reason: "Unused internal blueprint wrapper for Braton; Braton is purchased pre-built for 25,000 Credits in the Market.",
@@ -841,7 +1213,7 @@ export function buildRuntimeAcquisitionDispositions(args: {
             continue;
         }
         if (/(?:BaseSuit|BaseMechSuit|OperatorSuit|BaseHoverboardSuit|BaseVehiclePowerSuit|DarkExcalibur)$/i.test(rawPath) || rawPath === "/Lotus/Powersuits/PowersuitAbilities/Helminth") {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+            byCatalogId[catalogId] = finalize({
                 status: "inherent",
                 label: "Innate Base Appearance",
                 reason: "Default base Warframe/equipment appearance equipped innately when owning the parent Warframe or equipment.",
@@ -854,7 +1226,7 @@ export function buildRuntimeAcquisitionDispositions(args: {
             || /NechroTechSwordWeapon$/i.test(rawPath)
             || /\/MeleeTrees\/[^/]*MeleeTree$/i.test(rawPath)
         ) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+            byCatalogId[catalogId] = finalize({
                 status: "inherent",
                 label: "Inherent Exalted Weapon",
                 reason: "Exalted Warframe weapon, bound Warframe/Necramech form, or innate melee stance granted automatically with its parent equipment rather than crafted separately.",
@@ -863,7 +1235,7 @@ export function buildRuntimeAcquisitionDispositions(args: {
             continue;
         }
         if (/\/Types\/Challenges\//i.test(rawPath)) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+            byCatalogId[catalogId] = finalize({
                 status: "achievement-title",
                 label: "Nightwave Act Challenge",
                 reason: "Rotating Nightwave Daily or Weekly Act challenge completed during active Nightwave series to earn Nightwave Standing.",
@@ -872,7 +1244,7 @@ export function buildRuntimeAcquisitionDispositions(args: {
             continue;
         }
         if (/\/StoreItems\/Boosters\/[^/]*BlessingStoreItem$/i.test(rawPath)) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+            byCatalogId[catalogId] = finalize({
                 status: "auto-granted",
                 label: "True Master Relay Blessing",
                 reason: "Relay-wide 3-hour Blessing activated at a Tenno Relay Blessing Altar once per 23 hours upon reaching Mastery Rank 30 (True Master).",
@@ -881,7 +1253,7 @@ export function buildRuntimeAcquisitionDispositions(args: {
             continue;
         }
         if (/\/Upgrades\/Mods\/FusionBundles\//i.test(rawPath) || /\/StoreItems\/Packages\/SyndicateVosforPack$/i.test(rawPath)) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+            byCatalogId[catalogId] = finalize({
                 status: "auto-granted",
                 label: /Vosfor/i.test(rawPath) ? "Syndicate Vosfor Cache" : "Endo Reward Bundle",
                 reason: /Vosfor/i.test(rawPath)
@@ -891,8 +1263,35 @@ export function buildRuntimeAcquisitionDispositions(args: {
             });
             continue;
         }
+        if (/\/StoreItems\/Packages\/SyndicateArmorPack[A-Za-z0-9]+$/i.test(rawPath)) {
+            byCatalogId[catalogId] = finalize({
+                status: "auto-granted",
+                label: "Syndicate Armor Set",
+                reason: "Cosmetic armor set bundle purchased for 125,000 Standing at Rank 5 from its corresponding Syndicate (verified in Module:Vendors/data).",
+                fallback: PINNED_FALLBACKS.codex,
+            });
+            continue;
+        }
+        if (rawPath === "/Lotus/Types/StoreItems/Packages/ColorPackB") {
+            byCatalogId[catalogId] = finalize({
+                status: "market-cosmetic",
+                label: "Market Color Palette Bundle",
+                reason: "Color Pack: Beta cosmetic palette bundle sold in the in-game Market for Platinum.",
+                fallback: PINNED_FALLBACKS.market,
+            });
+            continue;
+        }
+        if (rawPath === "/Lotus/Types/StoreItems/Packages/NoraNightGlyphPack") {
+            byCatalogId[catalogId] = finalize({
+                status: "event-or-promo",
+                label: "Nightwave / Market Glyph Bundle",
+                reason: "Nora Night Glyph Pack Profile Glyph bundle offered through Nightwave and Market collections.",
+                fallback: PINNED_FALLBACKS.nightwave,
+            });
+            continue;
+        }
         if (/(?:LotusGild|OperatorGild)[^/]*Blueprint$/i.test(rawPath)) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+            byCatalogId[catalogId] = finalize({
                 status: "inherent",
                 label: "Vendor Modular Gilding",
                 reason: "Modular equipment gilding service performed at Rank 3 with an Open-World modular vendor rather than crafted in the Foundry.",
@@ -901,7 +1300,7 @@ export function buildRuntimeAcquisitionDispositions(args: {
             continue;
         }
         if (rawPath === "/Lotus/Weapons/Tenno/HackingDevices/TnHackingDevice/TnHackingDeviceWeapon") {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+            byCatalogId[catalogId] = finalize({
                 status: "inherent",
                 label: "Inherent Tenno Tool",
                 reason: "Universal Tenno Parazon hacking and Mercy finisher blade equipped innately on every account from Awakening.",
@@ -915,7 +1314,7 @@ export function buildRuntimeAcquisitionDispositions(args: {
             || rawPath === "/Lotus/StoreItems/Types/Items/ShipDecos/ZarimanApartment/ZARxMomPortrait"
             || rawPath === "/Lotus/Types/Keys/FairyQuestKeyBlueprint"
         ) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+            byCatalogId[catalogId] = finalize({
                 status: "quest-one-time",
                 label: "Quest Progression Unlock",
                 reason: "Starter equipment, Dormizone decoration, or quest blueprint unlocked through story quest progression (Saya's Vigil, Vox Solaris, Angels of the Zariman, or The Silver Grove).",
@@ -926,7 +1325,7 @@ export function buildRuntimeAcquisitionDispositions(args: {
         if (
             /\/(?:DaxDuviri[^/]*|DuviriDualSwords|DuviriDualSwordDefaultUpgrade|Archon[^/]*Wep|DrifterTazerWep|OmicrusWep|LoanerWeaponsItem)$/i.test(rawPath)
         ) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+            byCatalogId[catalogId] = finalize({
                 status: "inherent",
                 label: "Story / Mode Loadout Weapon",
                 reason: "Playable story-quest or Duviri Drifter weapon form equipped automatically during its gameplay sequence.",
@@ -935,21 +1334,12 @@ export function buildRuntimeAcquisitionDispositions(args: {
             continue;
         }
         if (/\/Mods\/Immortal\/ImmortalWildcardMod$/i.test(rawPath)) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+            byCatalogId[catalogId] = finalize({
                 status: "auto-granted",
                 label: "Adversary Showdown Requiem",
                 reason: "Oull wildcard Requiem Mod earned from Kuva Lich / Sister of Parvos showdowns (25% chance on flee/vanquish) or Transmutation of 4 defiled Requiem Mods.",
                 fallback: PINNED_FALLBACKS.codex,
                 tradableNote: "Tradable between players.",
-            });
-            continue;
-        }
-        if (/\/Mods\/Rifle\/DualStat\/PrimedShredMod$/i.test(rawPath)) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
-                status: "auto-granted",
-                label: "Daily Tribute Milestone Mod",
-                reason: "Untradable Primed Mod chosen at Daily Tribute login milestones (Days 200, 400, 600, and 900).",
-                fallback: PINNED_FALLBACKS.codex,
             });
             continue;
         }
@@ -968,7 +1358,7 @@ export function buildRuntimeAcquisitionDispositions(args: {
                 (cand) => args.routedCatalogIds.has(cand) || args.recipeOutputIds.has(cand),
             );
             if (routedSibling) {
-                byCatalogId[catalogId] = finalize(catalogId, altId, {
+                byCatalogId[catalogId] = finalize({
                     status: "wrapper-redirect",
                     label: "Crafted Component / Blueprint Pair",
                     reason: `Paired Foundry component/blueprint identity whose verified drop routes and crafting chain are indexed under ${routedSibling}.`,
@@ -979,18 +1369,9 @@ export function buildRuntimeAcquisitionDispositions(args: {
             }
         }
 
-        // 7. Flawed / Beginner / Intermediate / Expert mod variants & Mod Set descriptor stubs
-        if (/\/(Beginner|Intermediate|Expert)\//.test(rawPath) || /(Beginner|Intermediate|Expert)$/.test(rawPath)) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
-                status: "auto-granted",
-                label: "Flawed Mod Variant",
-                reason: "Sold for Credits at the Mod Storage Box beside Cressa Tal in Iron Wake (Earth); standard rank variants drop from normal mission and enemy tables.",
-                fallback: PINNED_FALLBACKS.flawed,
-            });
-            continue;
-        }
+        // 7. Mod Set descriptor stubs & ability listeners (speculative Beginner/Intermediate/Expert regex REMOVED!)
         if (/\/Upgrades\/Mods\/Sets\/.+SetMod$/i.test(rawPath) || /NoCostCastChanceAbility\dListener$/i.test(rawPath)) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+            byCatalogId[catalogId] = finalize({
                 status: "inherent",
                 label: "Set Bonus Definition",
                 reason: "Inherent set-bonus or passive listener activated automatically by equipping mods from its parent Mod or Arcane set.",
@@ -999,9 +1380,55 @@ export function buildRuntimeAcquisitionDispositions(args: {
             continue;
         }
 
-        // 8. Open-World Fish size variants
+        // 8. Fishing — split Duviri Golden Maw, Fish Trophy Blueprints, Fishing Boots, and generic FishPartItem template!
         if (categories.includes("Fish") || rawPath.includes("/Types/Items/Fish/")) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+            if (rawPath === "/Lotus/Types/Items/Fish/FishPartItem") {
+                byCatalogId[catalogId] = finalize({
+                    status: "inherent",
+                    label: "Engine Base Template",
+                    reason: "Generic FishPartItem parent engine template record inherited by concrete fish parts rather than caught standalone.",
+                    fallback: PINNED_FALLBACKS.fishing,
+                });
+                continue;
+            }
+            if (/\/Duviri\/DuviriFish[A-E]Item$/i.test(rawPath)) {
+                byCatalogId[catalogId] = finalize({
+                    status: "auto-granted",
+                    label: "Duviri Golden Maw Catch",
+                    reason: "Obtained by completing Golden Maw feeding sequences in Duviri ponds (does not use Plains of Eidolon, Orb Vallis, or Cambion Drift fishing spears or bait).",
+                    fallback: PINNED_FALLBACKS.fishing,
+                });
+                continue;
+            }
+            if (/LargeBlueprint$/i.test(rawPath)) {
+                const trophyVendor = rawPath.includes("/Eidolon/")
+                    ? "Fisher Hai-Luk (Cetus)"
+                    : rawPath.includes("/Solaris/")
+                        ? "The Business (Fortuna)"
+                        : rawPath.includes("/Deimos/")
+                            ? "Daughter (Necralisk)"
+                            : "Open-World Fishing Vendor";
+                byCatalogId[catalogId] = finalize({
+                    status: "auto-granted",
+                    label: "Fish Trophy Blueprint",
+                    reason: `Orbiter Fish Trophy decoration blueprint purchased from ${trophyVendor} and crafted in the Foundry using a Large specimen of this fish.`,
+                    fallback: PINNED_FALLBACKS.fishing,
+                });
+                continue;
+            }
+            if (/BootItem$/i.test(rawPath)) {
+                const isHoliday = /Holiday/i.test(rawPath);
+                byCatalogId[catalogId] = finalize({
+                    status: isHoliday ? "event-or-promo" : "auto-granted",
+                    label: isHoliday ? "Seasonal Fishing Catch" : "Fishing Junk Catch",
+                    reason: isHoliday
+                        ? "Seasonal winter Tennobaum variant of the Grineer Boot fished up in Plains of Eidolon waters during winter holidays."
+                        : "Junk boot item occasionally fished up while fishing in open-world waters (can be turned into a Mounted Boot Trophy or sold for Credits).",
+                    fallback: PINNED_FALLBACKS.fishing,
+                });
+                continue;
+            }
+            byCatalogId[catalogId] = finalize({
                 status: "auto-granted",
                 label: "Open-World Fishing Catch",
                 reason: "Caught by fishing in its open-world landscape (Plains of Eidolon, Orb Vallis, or Cambion Drift) with an appropriate fishing spear and bait.",
@@ -1011,11 +1438,29 @@ export function buildRuntimeAcquisitionDispositions(args: {
             continue;
         }
 
-        // 9. Glyphs, Sigils, TennoGen, KIM Captura, Cosmetics, Skins, Decorations
+        // 9. Cosmetics, Glyphs, Sigils, TennoGen, KIM Captura, Prime Accessories (primary ExportCustoms/Flavour + Baro + Syndicate driven)
+        const exportCosmetic = primaryEvidence.exportCustomsByPath.get(rawPath) ?? primaryEvidence.exportFlavourByPath.get(rawPath);
+        const isExcludeFromMarket = exportCosmetic?.excludeFromMarket === true;
+        const verifiedPlatCost = !isExcludeFromMarket
+            ? (typeof exportCosmetic?.platinumCost === "number" && exportCosmetic.platinumCost > 0
+                ? exportCosmetic.platinumCost
+                : typeof meta?.marketCost === "number" && meta.marketCost > 0
+                    ? meta.marketCost
+                    : undefined)
+            : undefined;
+        const syndicateCosmetic = primaryEvidence.exportSyndicateOfferByPath.get(rawPath);
+        const isBaroCosmetic = primaryEvidence.baroItemNames.has(name.trim().toLowerCase());
+
         const isGlyph = categories.includes("Glyphs") || rawPath.includes("/Glyphs/") || rawPath.includes("/AvatarImages/");
         const isSigil = categories.includes("Sigils") || rawPath.includes("/Sigils/");
+        const isBadge = /Badge/i.test(rawPath) || /\bEmblem\b/i.test(name);
         const isCaptura = /Scene$/i.test(rawPath) || /Captura|Scene/i.test(name);
-        const isTennoGen = /TennoGen|Steam/i.test(rawPath) || /TennoGen/i.test(meta?.description ?? "");
+        const isTennoGen =
+            (/SteamWorkshop|\/Tennogen\/|TennoGen/i.test(rawPath) || /TennoGen/i.test(meta?.description ?? ""))
+            && !/SteamEsteem/i.test(rawPath)
+            && !isGlyph
+            && !isSigil
+            && !isBadge;
         const isKimDate = (/1999|Hex|KIM|Date(?:Lyon|Marie|Roathe)/i.test(rawPath)) && isCaptura;
         const isCosmetic = isGlyph
             || isSigil
@@ -1023,12 +1468,13 @@ export function buildRuntimeAcquisitionDispositions(args: {
             || categories.includes("Skins")
             || categories.includes("WeaponSkins")
             || categories.includes("FlavourItems")
+            || Boolean(exportCosmetic)
             || args.exportCustomsPaths.has(rawPath)
             || args.exportFlavourPaths.has(rawPath)
             || /(?:Skin|Helmet|Syandana|Armor|Ephemera|Emblem|Poster|Display|Decoration|Noggle|Floof|Glyph|Sigil|Captura|Color|Palette|Shawzin|Sumdali|Sugatra)/i.test(name);
 
         if (isKimDate) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+            byCatalogId[catalogId] = finalize({
                 status: "auto-granted",
                 label: "KIM Relationship Scene",
                 reason: "Unlocked via Kinemantik Instant Messenger (KIM) relationship milestones with Protoframe partners in Höllvania or La Cathédrale.",
@@ -1037,7 +1483,7 @@ export function buildRuntimeAcquisitionDispositions(args: {
             continue;
         }
         if (isTennoGen) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+            byCatalogId[catalogId] = finalize({
                 status: "entitlement",
                 label: "TennoGen Cosmetic",
                 reason: "Community-created TennoGen cosmetic purchased via Steam Wallet on PC or Platinum on console in the in-game Market.",
@@ -1046,102 +1492,276 @@ export function buildRuntimeAcquisitionDispositions(args: {
             continue;
         }
         if (isGlyph) {
-            const isCreatorOrPromo = /Partner|Creator|Content|Promo|Community|Twitch|Anniversary|Pride|Tennocon|Prime\s*Gaming/i.test(`${name} ${rawPath}`);
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
-                status: isCreatorOrPromo ? "event-or-promo" : "market-cosmetic",
-                label: isCreatorOrPromo ? "Promotional / Creator Glyph" : "Market / Collection Glyph",
-                reason: isCreatorOrPromo
-                    ? "Promotional, Warframe Creator, or community event Glyph redeemed via promo code, Twitch Drop, or seasonal event."
-                    : meta?.marketCost
-                        ? `Profile Glyph sold in the in-game Market for ${meta.marketCost.toLocaleString()} Platinum.`
+            const isFanChannel = rawPath.includes("/FanChannel/");
+            const isAccolade = /Accolade/i.test(rawPath) || /Accolade/i.test(name);
+            const isPlatformGlyph = /SteamEsteem|PS4|XBone|Switch2|WeGame/i.test(rawPath);
+            const isTennoConGlyph = /TennoCon|TennoVIP/i.test(rawPath);
+            const isNightwaveGlyph = /Nightwave/i.test(rawPath);
+            const isCreatorOrPromo = isFanChannel || /Partner|Creator|Content|Promo|Community|Twitch|Anniversary|Pride|Prime\s*Gaming/i.test(`${name} ${rawPath}`);
+
+            if (isAccolade) {
+                byCatalogId[catalogId] = finalize({
+                    status: "achievement-title",
+                    label: "Steel Path Boss Accolade Glyph",
+                    reason: "Steel Path Accolade Glyph earned by solo-defeating the corresponding Steel Path superboss using the required Warframe.",
+                    fallback: PINNED_FALLBACKS.glyph,
+                });
+            } else if (isFanChannel) {
+                byCatalogId[catalogId] = finalize({
+                    status: "event-or-promo",
+                    label: "Creator / Partner Glyph",
+                    reason: "Warframe Creator Glyph redeemed via the creator's official promo code on warframe.com/promocode or in the in-game Market.",
+                    fallback: PINNED_FALLBACKS.glyph,
+                });
+            } else if (isPlatformGlyph || isTennoConGlyph) {
+                byCatalogId[catalogId] = finalize({
+                    status: "entitlement",
+                    label: isTennoConGlyph ? "TennoCon / TennoVIP Glyph" : "Platform Exclusive Glyph",
+                    reason: isTennoConGlyph
+                        ? "Exclusive Profile Glyph bundled with TennoCon / TennoVIP Digital Pack or attendance."
+                        : "Platform-exclusive Profile Glyph bundled with a platform starter/subscription pack (PlayStation, Xbox, Nintendo Switch, Steam Esteem, or WeGame).",
+                    fallback: PINNED_FALLBACKS.glyph,
+                });
+            } else if (isNightwaveGlyph || isCreatorOrPromo) {
+                byCatalogId[catalogId] = finalize({
+                    status: "event-or-promo",
+                    label: isNightwaveGlyph ? "Nightwave Glyph" : "Promotional / Creator Glyph",
+                    reason: isNightwaveGlyph
+                        ? "Profile Glyph earned as a Nightwave series rank reward or Nightwave Cred Offering."
+                        : "Promotional, Warframe Creator, or community event Glyph redeemed via promo code, Twitch Drop, or seasonal event.",
+                    fallback: PINNED_FALLBACKS.glyph,
+                });
+            } else if (isBaroCosmetic) {
+                byCatalogId[catalogId] = finalize({
+                    status: "event-or-promo",
+                    label: "Baro Ki'Teer Glyph",
+                    reason: "Profile Glyph sold by Baro Ki'Teer during rotating biweekly Tenno Relay visits.",
+                    fallback: PINNED_FALLBACKS.baro,
+                });
+            } else if (syndicateCosmetic) {
+                byCatalogId[catalogId] = finalize({
+                    status: "auto-granted",
+                    label: "Syndicate Glyph",
+                    reason: `Profile Glyph offered by ${syndicateCosmetic.syndicateLabel}${syndicateCosmetic.standingCost > 0 ? ` for ${syndicateCosmetic.standingCost.toLocaleString()} Standing` : ""}.`,
+                    fallback: PINNED_FALLBACKS.glyph,
+                });
+            } else if (verifiedPlatCost) {
+                byCatalogId[catalogId] = finalize({
+                    status: "market-cosmetic",
+                    label: "Market Glyph",
+                    reason: `Profile Glyph sold directly in the in-game Market for ${verifiedPlatCost.toLocaleString()} Platinum.`,
+                    fallback: PINNED_FALLBACKS.glyph,
+                });
+            } else {
+                byCatalogId[catalogId] = finalize({
+                    status: isExcludeFromMarket ? "event-or-promo" : "market-cosmetic",
+                    label: isExcludeFromMarket ? "Bundle / Promo Glyph" : "Market / Collection Glyph",
+                    reason: isExcludeFromMarket
+                        ? "Bundle, Prime Access, vendor, or promotional Profile Glyph (excludeFromMarket: true in Public Export)."
                         : "Profile Glyph sold in Market bundles, Prime Access packs, or promotional collections.",
-                fallback: PINNED_FALLBACKS.glyph,
-            });
+                    fallback: PINNED_FALLBACKS.glyph,
+                });
+            }
             continue;
         }
         if (isSigil) {
+            const isPlatformOrTennoCon = /SteamEsteem|PS4|XBone|Switch2|WeGame|TennoCon|TennoVIP/i.test(rawPath);
+            const isHardmodeSigil = /Hardmode/i.test(rawPath);
+            const isAdversarySigil = /Adversary|KuvaLich|Sister|Coda/i.test(rawPath);
             const isEventOrPromo = /Anniversary|Event|Twitch|Community|Prime|Boss|Acolyte|Founder|Login|Nightwave/i.test(`${name} ${rawPath}`);
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
-                status: isEventOrPromo ? "event-or-promo" : "market-cosmetic",
-                label: isEventOrPromo ? "Event / Milestone Sigil" : "Market / Syndicate Sigil",
-                reason: isEventOrPromo
-                    ? "Cosmetic Sigil awarded from a limited-time event, boss drop, login milestone, Nightwave rank, or Prime Accessories."
-                    : meta?.marketCost
-                        ? `Cosmetic Sigil sold in the in-game Market for ${meta.marketCost.toLocaleString()} Platinum.`
+
+            if (isPlatformOrTennoCon) {
+                byCatalogId[catalogId] = finalize({
+                    status: "entitlement",
+                    label: /TennoCon|TennoVIP/i.test(rawPath) ? "TennoCon / TennoVIP Sigil" : "Platform Exclusive Sigil",
+                    reason: "Exclusive cosmetic Sigil included with a TennoCon/TennoVIP pack or platform promotional bundle.",
+                    fallback: PINNED_FALLBACKS.sigil,
+                });
+            } else if (isHardmodeSigil) {
+                byCatalogId[catalogId] = finalize({
+                    status: "achievement-title",
+                    label: "Steel Path Sigil",
+                    reason: "Cosmetic Sigil awarded for completing Steel Path Star Chart or boss mastery milestones.",
+                    fallback: PINNED_FALLBACKS.sigil,
+                });
+            } else if (isAdversarySigil) {
+                byCatalogId[catalogId] = finalize({
+                    status: "auto-granted",
+                    label: "Adversary Sigil",
+                    reason: "Cosmetic Sigil earned by confronting Kuva Liches, Sisters of Parvos, or Technocyte Coda adversaries.",
+                    fallback: PINNED_FALLBACKS.sigil,
+                });
+            } else if (syndicateCosmetic) {
+                byCatalogId[catalogId] = finalize({
+                    status: "auto-granted",
+                    label: "Syndicate Sigil",
+                    reason: `Cosmetic Sigil purchased from ${syndicateCosmetic.syndicateLabel}${syndicateCosmetic.standingCost > 0 ? ` for ${syndicateCosmetic.standingCost.toLocaleString()} Standing` : ""}.`,
+                    fallback: PINNED_FALLBACKS.sigil,
+                });
+            } else if (isBaroCosmetic) {
+                byCatalogId[catalogId] = finalize({
+                    status: "event-or-promo",
+                    label: "Baro Ki'Teer Sigil",
+                    reason: "Cosmetic Sigil sold by Baro Ki'Teer during rotating biweekly Tenno Relay visits.",
+                    fallback: PINNED_FALLBACKS.baro,
+                });
+            } else if (isEventOrPromo) {
+                byCatalogId[catalogId] = finalize({
+                    status: "event-or-promo",
+                    label: "Event / Milestone Sigil",
+                    reason: "Cosmetic Sigil awarded from a limited-time event, boss drop, login milestone, Nightwave rank, or Prime Accessories.",
+                    fallback: PINNED_FALLBACKS.sigil,
+                });
+            } else if (verifiedPlatCost) {
+                byCatalogId[catalogId] = finalize({
+                    status: "market-cosmetic",
+                    label: "Market Sigil",
+                    reason: `Cosmetic Sigil sold in the in-game Market for ${verifiedPlatCost.toLocaleString()} Platinum.`,
+                    fallback: PINNED_FALLBACKS.sigil,
+                });
+            } else {
+                byCatalogId[catalogId] = finalize({
+                    status: isExcludeFromMarket ? "event-or-promo" : "market-cosmetic",
+                    label: isExcludeFromMarket ? "Bundle / Vendor Sigil" : "Market / Syndicate Sigil",
+                    reason: isExcludeFromMarket
+                        ? "Bundle, Syndicate, or promotional cosmetic Sigil (excludeFromMarket: true in Public Export)."
                         : "Cosmetic Sigil obtained from Syndicate offerings, Market collections, or seasonal vendor rotations.",
-                fallback: PINNED_FALLBACKS.sigil,
-            });
+                    fallback: PINNED_FALLBACKS.sigil,
+                });
+            }
             continue;
         }
         if (isCosmetic) {
-            const isPrimeAcc = /\bPrime\b/i.test(name) || /PrimeAccess|PrimeAccessories/i.test(rawPath);
-            const isEventPromo = /Anniversary|Event|Tennocon|Twitch|Pride|Solstice|Conquera|Naberus|Star\s*Days|Dog\s*Days|Baro/i.test(`${name} ${rawPath}`);
-            const platNote = meta?.marketCost ? ` (${meta.marketCost.toLocaleString()} Platinum)` : "";
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
-                status: isPrimeAcc ? "entitlement" : isEventPromo ? "event-or-promo" : "market-cosmetic",
-                label: isPrimeAcc ? "Prime Accessories" : isEventPromo ? "Seasonal / Promo Cosmetic" : "Market Cosmetic",
-                reason: isPrimeAcc
-                    ? "Prime Accessories cosmetic obtained via Prime Access or Varzia's Prime Resurgence for Regal Aya."
-                    : isEventPromo
-                        ? "Seasonal event, Baro Ki'Teer, TennoCon, or promotional cosmetic item."
-                        : `Cosmetic customization available in the in-game Market${platNote}, bundle collections, or vendor cosmetic menus.`,
-                fallback: isCaptura ? PINNED_FALLBACKS.captura : PINNED_FALLBACKS.market,
-            });
+            const isFalsePrimeMatch =
+                /Pride2026Poster|CommunityKullervoPrimeStyanaxPrimeDisplay|BobbleHead$/i.test(rawPath)
+                || /Community.*Display|Pride.*Poster|Noggle Statue/i.test(name);
+            const isPlatformCosmetic = /SteamEsteem|PS4|XBone|Switch2|WeGame/i.test(rawPath);
+            const isTennoConCosmetic = /TennoCon|TennoVIP/i.test(rawPath);
+            const isNightwaveCosmetic = /Nightwave/i.test(rawPath);
+            const isHardmodeCosmetic = /Hardmode/i.test(rawPath);
+            const isAdversaryCosmetic = /Adversary|KuvaLich|Sister|Coda/i.test(rawPath);
+            const isPrimeAcc =
+                !isFalsePrimeMatch
+                && (
+                    /PrimeAccess|PrimeAccessories/i.test(rawPath)
+                    || (/\bPrime\b/i.test(name) && !isBaroCosmetic && !syndicateCosmetic && !isNightwaveCosmetic && !isPlatformCosmetic && !isTennoConCosmetic)
+                );
+            const isEventPromo =
+                isNightwaveCosmetic
+                || /Anniversary|Event|Twitch|Pride|Community|Solstice|Conquera|Naberus|Star\s*Days|Dog\s*Days|Baro/i.test(`${name} ${rawPath}`);
+
+            if (isPlatformCosmetic) {
+                byCatalogId[catalogId] = finalize({
+                    status: "entitlement",
+                    label: "Platform Exclusive Cosmetic",
+                    reason: "Platform-exclusive cosmetic bundled with PlayStation, Xbox, Nintendo Switch, Steam Esteem, or WeGame store packs.",
+                    fallback: PINNED_FALLBACKS.market,
+                });
+            } else if (isTennoConCosmetic) {
+                byCatalogId[catalogId] = finalize({
+                    status: "entitlement",
+                    label: "TennoCon / TennoVIP Cosmetic",
+                    reason: "Exclusive cosmetic included with a TennoCon Digital Pack, TennoCon attendance, or TennoVIP event.",
+                    fallback: PINNED_FALLBACKS.market,
+                });
+            } else if (isHardmodeCosmetic) {
+                byCatalogId[catalogId] = finalize({
+                    status: "achievement-title",
+                    label: "Steel Path Mastery Cosmetic",
+                    reason: "Orbiter decoration or cosmetic awarded for completing Steel Path planetary or boss mastery milestones.",
+                    fallback: PINNED_FALLBACKS.mission,
+                });
+            } else if (isAdversaryCosmetic) {
+                byCatalogId[catalogId] = finalize({
+                    status: "auto-granted",
+                    label: "Adversary Cosmetic Reward",
+                    reason: "Cosmetic item (Ephemera, Armor, or Decoration) earned by vanquishing/converting Kuva Liches, Sisters of Parvos, or Technocyte Coda adversaries.",
+                    fallback: PINNED_FALLBACKS.codex,
+                });
+            } else if (isBaroCosmetic) {
+                byCatalogId[catalogId] = finalize({
+                    status: "event-or-promo",
+                    label: "Baro Ki'Teer Cosmetic",
+                    reason: "Cosmetic sold by Baro Ki'Teer for Ducats and Credits during rotating biweekly Tenno Relay visits (verified in Module:Baro/data).",
+                    fallback: PINNED_FALLBACKS.baro,
+                });
+            } else if (syndicateCosmetic) {
+                const costStr = syndicateCosmetic.standingCost > 0
+                    ? ` for ${syndicateCosmetic.standingCost.toLocaleString()} Standing`
+                    : syndicateCosmetic.creditsCost > 0
+                        ? ` for ${syndicateCosmetic.creditsCost.toLocaleString()} Credits`
+                        : "";
+                byCatalogId[catalogId] = finalize({
+                    status: "auto-granted",
+                    label: "Syndicate Cosmetic Offering",
+                    reason: `Cosmetic offered by ${syndicateCosmetic.syndicateLabel}${costStr} (verified in ExportSyndicates.json).`,
+                    fallback: isCaptura ? PINNED_FALLBACKS.captura : PINNED_FALLBACKS.market,
+                });
+            } else if (isPrimeAcc) {
+                byCatalogId[catalogId] = finalize({
+                    status: "entitlement",
+                    label: "Prime Accessories",
+                    reason: "Prime Accessories cosmetic obtained via Prime Access or Varzia's Prime Resurgence for Regal Aya.",
+                    fallback: PINNED_FALLBACKS.market,
+                });
+            } else if (isEventPromo) {
+                byCatalogId[catalogId] = finalize({
+                    status: "event-or-promo",
+                    label: isNightwaveCosmetic ? "Nightwave Cosmetic Reward" : "Seasonal / Promo Cosmetic",
+                    reason: isNightwaveCosmetic
+                        ? "Cosmetic item earned from Nightwave series rank tiers or Nightwave Cred Offerings."
+                        : "Seasonal event, community celebration, Pride, Twitch Drop, or promotional cosmetic item.",
+                    fallback: isNightwaveCosmetic ? PINNED_FALLBACKS.nightwave : isCaptura ? PINNED_FALLBACKS.captura : PINNED_FALLBACKS.market,
+                });
+            } else if (verifiedPlatCost) {
+                byCatalogId[catalogId] = finalize({
+                    status: "market-cosmetic",
+                    label: "Market Cosmetic",
+                    reason: `Cosmetic customization sold directly in the in-game Market for ${verifiedPlatCost.toLocaleString()} Platinum.`,
+                    fallback: isCaptura ? PINNED_FALLBACKS.captura : PINNED_FALLBACKS.market,
+                });
+            } else {
+                byCatalogId[catalogId] = finalize({
+                    status: isExcludeFromMarket ? "event-or-promo" : "market-cosmetic",
+                    label: isExcludeFromMarket ? "Bundle / Vendor Cosmetic" : "Market Cosmetic",
+                    reason: isExcludeFromMarket
+                        ? "Bundle, promotional, or vendor-exclusive cosmetic customization (excludeFromMarket: true in Public Export)."
+                        : "Cosmetic customization available in Market bundle collections or vendor cosmetic menus.",
+                    fallback: isCaptura ? PINNED_FALLBACKS.captura : PINNED_FALLBACKS.market,
+                });
+            }
             continue;
         }
 
-        // 10. Market utility / slot items
-        if (meta?.marketCost && meta.marketCost > 0) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+        // 10. Market utility / slot items (respecting excludeFromMarket)
+        if (verifiedPlatCost && verifiedPlatCost > 0) {
+            byCatalogId[catalogId] = finalize({
                 status: "market-cosmetic",
                 label: "Market Purchase",
-                reason: `Sold directly in the in-game Market for ${meta.marketCost.toLocaleString()} Platinum.`,
+                reason: `Sold directly in the in-game Market for ${verifiedPlatCost.toLocaleString()} Platinum.`,
                 fallback: PINNED_FALLBACKS.market,
             });
             continue;
         }
 
-        // 11. Remaining concrete gameplay/progression classifications (zero placeholders)
-        const isConclave = /PvP/i.test(rawPath) || /Conclave/i.test(meta?.type ?? "");
-        const isPrecept = /Precept|Pet|Sentinel|Moa|Hound|Kavat|Kubrow|Beast/i.test(rawPath);
-        const isNightwaveMod = /Nightwave/i.test(rawPath);
+        // 11. Concrete structural classifications only — speculative Precept, broad AugmentCard,
+        //     circular DE ledger, tradable->trade-only, and Archived Game Record fallbacks REMOVED!
+        const isConclaveMod =
+            (rawPath.includes("/Upgrades/Mods/PvPMods/") || /PvPAugmentCard$/i.test(rawPath))
+            && !rawPath.includes("/StoreItems/");
         const isRiven = /\/Upgrades\/Mods\/Randomized\//.test(rawPath);
         const isRailjackMod = /\/Upgrades\/Mods\/Railjack\//.test(rawPath);
-        const isRetiredArcane = categories.includes("Arcanes") && /Resist|BleedOut|Revive/i.test(rawPath);
 
-        if (isRetiredArcane) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
-                status: "retired",
-                label: "Retired / Unreleased Arcane",
-                reason: "Legacy or unreleased Arcane variant excluded from active drop tables.",
-                fallback: PINNED_FALLBACKS.arcane,
-            });
-        } else if (isConclave) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+        if (isConclaveMod) {
+            byCatalogId[catalogId] = finalize({
                 status: "auto-granted",
                 label: "Conclave Vendor / Match Mod",
                 reason: "Conclave PvP mod earned from Teshin's Conclave Syndicate offerings or Conclave match completion rewards.",
                 fallback: PINNED_FALLBACKS.conclave,
                 tradableNote: "Conclave mods are tradable between players.",
             });
-        } else if (isPrecept) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
-                status: "auto-granted",
-                label: "Companion Precept",
-                reason: "Companion precept mod automatically granted when claiming or incubating its associated Sentinel, Kubrow, Kavat, MOA, or Hound.",
-                fallback: PINNED_FALLBACKS.companion,
-                tradableNote: "Companion precept mods are tradable between players.",
-            });
-        } else if (isNightwaveMod) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
-                status: "event-or-promo",
-                label: "Nightwave Augment Rotation",
-                reason: "Weapon augment mod introduced as a Nightwave series rank reward and eligible to return in future Nightwave mixes or Cred Offerings.",
-                fallback: PINNED_FALLBACKS.nightwave,
-                tradableNote: "Tradable between players.",
-            });
         } else if (isRiven) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+            byCatalogId[catalogId] = finalize({
                 status: "auto-granted",
                 label: "Veiled Riven Family",
                 reason: "Unveiled randomly from a Veiled Riven Mod earned via Sorties, Palladino's Riven Sliver exchange, or Teshin's Steel Path Honors.",
@@ -1149,7 +1769,7 @@ export function buildRuntimeAcquisitionDispositions(args: {
                 tradableNote: "Riven Mods are tradable between players.",
             });
         } else if (isRailjackMod) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+            byCatalogId[catalogId] = finalize({
                 status: "retired",
                 label: "Legacy Railjack Avionic Variant",
                 reason: "Legacy house/base Railjack Avionic record superseded by the unified Empyrean Plexus Mod system in Update 29.10.",
@@ -1158,77 +1778,110 @@ export function buildRuntimeAcquisitionDispositions(args: {
             });
         } else if (
             /\/CosmeticEnhancers\/.+Base$/i.test(rawPath)
-            || /AugmentCard(?:Base)?$/i.test(rawPath)
+            || /(?:AugmentCardBase|BaseAugmentCard|NezhaSpearAugmentCard|CosmeticEnhancer)$/i.test(rawPath)
             || /(?:^|\/)(?:Base[A-Z]|Sample[A-Z]|Lotus[A-Z]|PlayerFlightJetPackItem|FlightJetPackItem|GemItem|MiscItemBase|ResourceItem|ShipComponentItem|DangerRoomTile$|EntratiFragmentBase|CrystalBase|InnateDamageRandomMod|BaseTransmuteCore|PeculiarBaseMod|UpgradedAnimalLureGearItem|LisetAmmoDrop|LisetBlackHole|LisetLaserTurret|LisetShield|BrandRemovalFakeItem|Captured(?:Corpus|Grineer)LichToken)/i.test(rawPath)
-            || /(?:DogTag|DogTagBase|MedallionBase|BaseResourceItem|LasGoo[^/]*Weapon|GrnScopedPistol|OperatorAmpWeapon|ArchMeleeWeapon|ArchHeavyAxe|ArchGun|PlayerMeleeWeapon|HeavyScytheWeapon|MausolonPassiveDescUpgrade|DarkDaggerBase|QuadShotgunBase)$/i.test(rawPath)
+            || /(?:DogTag|DogTagBase|MedallionBase|BaseResourceItem|LasGoo[^/]*Weapon|GrnScopedPistol|OperatorAmpWeapon|ArchMeleeWeapon|ArchHeavyAxe|ArchGun|PlayerMeleeWeapon|HeavyScytheWeapon|MausolonPassiveDescUpgrade|DarkDaggerBase|QuadShotgunBase|BeastPetMeleeWeaponBase|CatbrowPetMeleeWeapon|KubrowPetMeleeWeapon|ZanukaPetMeleeWeapon|BeastStanceUpgradeBase|InfestedCatbrowRespawn|ZanukaBase(?:Head|Legs|Tail)Precept|MoaPetPrecept|SentinelPrecept|BeastBaseConditioningMod|KubrowBaseConversionMod|KubrowPoisonMod|MoaPetHeadBase|ZanukaPetHeadBase|PowerSuit|RawRandomizedArtifactUpgrade|RecipeItem|SentientShardBaseItem|ArchwingComponentItem|PhotoboothTile|TNWArchonItemBase|WarframeComponentItem|PlantItem|ShipFeatureItem|FairyQuestBaseAuraMod|ImmortalBaseMod|Archon(?:Exilus|Melee|Warframe)Mod|MonkeyKingStaffMeleeTreeRework)$/i.test(rawPath)
+            || rawPath === "/Lotus/Powersuits/Yareli/BoardSuit"
             || rawPath === "/Lotus/StoreItems/Types/Items/MiscItems/Forma"
         ) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+            byCatalogId[catalogId] = finalize({
                 status: "inherent",
                 label: "Engine Base Template",
                 reason: "Internal Warframe engine base-class, store wrapper, or unranked template record inherited by concrete equippable items rather than dropped standalone.",
                 fallback: PINNED_FALLBACKS.codex,
             });
-        } else if (/ChromaBeacon[ABC](?:Blueprint|Component)$/i.test(rawPath)) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
-                status: "retired",
-                label: "Retired Quest Crafting Step",
-                reason: "Legacy Chroma Signal/Mark crafting record retired when Update 18.13 streamlined The New Strange quest.",
+        } else if (
+            (/\/Upgrades\/Mods\/.+\/Expert\//i.test(rawPath) && !/^Primed\s+/i.test(name))
+            || rawPath === "/Lotus/Upgrades/Mods/Melee/WeaponMeleeDamageOnHeavyKillMod"
+        ) {
+            byCatalogId[catalogId] = finalize({
+                status: "unreleased",
+                label: "Internal Duplicate Training Mod",
+                reason: `Internal frivolous training-tier duplicate mod record (${rawPath}) marked isFrivolous: true in ExportUpgrades.json; distinct from the playable standard ${name} mod.`,
                 fallback: PINNED_FALLBACKS.codex,
-                changedIn: "Update 18.13",
+                tradableNote: "Internal engine duplicate; not issued as a standalone collectible.",
             });
-        } else if (/(?:VayHekCoordinateFragment[A-D]|HekNavCode)$/i.test(rawPath)) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
-                status: "retired",
-                label: "Retired Prosecutor Beacon",
-                reason: "Legacy Ceres Prosecutor Beacon component retired in Update 16.0 when Councilor Vay Hek's assassination node on Earth opened without a key.",
-                fallback: PINNED_FALLBACKS.codex,
-                changedIn: "Update 16.0",
+        } else if (/\/Types\/Game\/Nemesis\/KuvaLich\/CapturedInfested[^/]*Token$/i.test(rawPath)) {
+            byCatalogId[catalogId] = finalize({
+                status: "auto-granted",
+                label: "Converted Adversary Token",
+                reason: "Internal Technocyte Coda conversion token representing a converted Technocyte Coda adversary that can be traded to another player in the Crimson Branch.",
+                fallback: { url: `${WIKI}Technocyte_Coda`, locator: "Technocyte Coda#Convert" },
+            });
+        } else if (/\/Types\/Items\/ShipFeatureItems\/[^/]+FeatureItem$/i.test(rawPath)) {
+            byCatalogId[catalogId] = finalize({
+                status: "auto-granted",
+                label: "Orbiter Segment Feature",
+                reason: "Internal Orbiter ship feature segment flag unlocked through story quests, progression, or Foundry upgrades (excludeFromCodex / showInInventory: false in ExportResources.json).",
+                fallback: { url: `${WIKI}Orbiter`, locator: "Orbiter#Segments" },
+            });
+        } else if (/\/ModularMelee01\/Tip\/PvPVariantTip/i.test(rawPath)) {
+            byCatalogId[catalogId] = finalize({
+                status: "inherent",
+                label: "Internal Conclave Zaw Variant",
+                reason: "Internal PvP Zaw Strike variant record mirroring Hok's playable Zaw Strike; not acquired separately.",
+                fallback: { url: `${WIKI}Zaw`, locator: "Zaw#Strikes" },
+            });
+        } else if (/\/Types\/StoreItems\/Packages\/MegaPrimeVault\/LastChanceItem[ABC]$/i.test(rawPath)) {
+            byCatalogId[catalogId] = finalize({
+                status: "inherent",
+                label: "Prime Resurgence Store Container",
+                reason: "Internal Varzia Prime Resurgence store rotation banner container record in ExportResources.json; not a standalone collectible item.",
+                fallback: { url: `${WIKI}Prime_Resurgence`, locator: "Prime Resurgence#Overview" },
+            });
+        } else if (rawPath === "/Lotus/Types/Game/KubrowPet/DistillPrintRecipe") {
+            byCatalogId[catalogId] = finalize({
+                status: "inherent",
+                label: "Internal Incubator Imprint Recipe",
+                reason: "Hidden internal Incubator recipe (hidden: true in ExportRecipes.json) invoked automatically when creating a Genetic Code Imprint from a Blank Genetic Code Template.",
+                fallback: { url: `${WIKI}Genetic_Code_Template`, locator: "Genetic Code Template#Overview" },
+            });
+        } else if (rawPath === "/Lotus/Types/Items/MushroomJournal/MushroomJournalItem") {
+            byCatalogId[catalogId] = finalize({
+                status: "inherent",
+                label: "Internal Deepmines Field Guide",
+                reason: "Internal ExportVirtuals.json journal record tracking Fortuna Deepmines mushroom research with Nightcap; not dropped as an inventory collectible.",
+                fallback: { url: `${WIKI}Nightcap`, locator: "Nightcap#Overview" },
+            });
+        } else if (rawPath === "/Lotus/Types/Items/UnlockArbitrationKeyItem") {
+            byCatalogId[catalogId] = finalize({
+                status: "auto-granted",
+                label: "Arbitrations Unlock Flag",
+                reason: "Internal Star Chart / Junction progression unlock item granting access to Arbitration Missions in Navigation.",
+                fallback: { url: `${WIKI}Arbitrations`, locator: "Arbitrations#Unlocking" },
             });
         } else if (/(?:MechSurvivalEventCreds|AntiSerumInjector)$/i.test(rawPath)) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+            byCatalogId[catalogId] = finalize({
                 status: "event-or-promo",
                 label: "Historical Event Currency / Key",
                 reason: "Historical event currency or mission key earned during a concluded Operation or Nightwave series (Operation: Orphix Venom or Nightwave: The Emissary).",
                 fallback: PINNED_FALLBACKS.nightwave,
             });
         } else if (/\/SolarisRecipes\/Arcanes\/[^/]+Blueprint$/i.test(rawPath)) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+            byCatalogId[catalogId] = finalize({
                 status: "retired",
                 label: "Retired Arcane Blueprint",
                 reason: "Legacy pre-Update 24.6 Arcane crafting blueprint retired when Open-World vendors switched to selling Rank 0 Arcanes directly.",
                 fallback: PINNED_FALLBACKS.arcane,
                 changedIn: "Update 24.6",
             });
-        } else if (/\/Recipes\/(?:ArmourAttachments|OperatorArmour|Components\/EliteAlertShipDeco)[^]*Blueprint$/i.test(rawPath)) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
-                status: "retired",
-                label: "Unused Cosmetic Blueprint",
-                reason: "Unused internal crafting blueprint record for a cosmetic sold pre-built in the Market, Baro Ki'Teer, or Arbitration Honors.",
-                fallback: PINNED_FALLBACKS.market,
-            });
-        } else if (
-            (ledgers.checksByEntry.get(catalogId) ?? (altId ? ledgers.checksByEntry.get(altId) : undefined))?.de_official?.status === "supports"
-        ) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
+        } else if (syndicateCosmetic) {
+            const costStr = syndicateCosmetic.standingCost > 0
+                ? ` for ${syndicateCosmetic.standingCost.toLocaleString()} Standing`
+                : syndicateCosmetic.creditsCost > 0
+                    ? ` for ${syndicateCosmetic.creditsCost.toLocaleString()} Credits`
+                    : "";
+            byCatalogId[catalogId] = finalize({
                 status: "auto-granted",
-                label: "Active Drop-Table Variant",
-                reason: "Game record corroborated by Digital Extremes published PC drop tables whose primary player-facing entry is tracked under its canonical counterpart.",
-                fallback: PINNED_FALLBACKS.mission,
-            });
-        } else if (meta?.tradable) {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
-                status: "trade-only",
-                label: "Retired / Trade-Only Item",
-                reason: "No longer drops from active mission tables or vendors; existing copies remain obtainable only via player-to-player trading.",
+                label: "Syndicate Offering",
+                reason: `Purchased from ${syndicateCosmetic.syndicateLabel}${costStr} (verified in ExportSyndicates.json).`,
                 fallback: PINNED_FALLBACKS.codex,
-                tradableNote: "Tradable between players in Dojo Trading Posts or Maroo's Bazaar.",
             });
         } else {
-            byCatalogId[catalogId] = finalize(catalogId, altId, {
-                status: "retired",
-                label: "Archived Game Record",
-                reason: "Archived historical event item or retired early-update record excluded from current PC mission and vendor rotations.",
+            byCatalogId[catalogId] = finalize({
+                status: "unresolved",
+                label: "Unresolved Acquisition",
+                reason: "No independently verified active acquisition route, crafting recipe, or documented retirement disposition is on record yet. Kept explicitly open pending Pass A/B verification.",
                 fallback: PINNED_FALLBACKS.codex,
             });
         }

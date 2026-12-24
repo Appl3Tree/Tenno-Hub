@@ -1,0 +1,1014 @@
+{
+  "schemaVersion": 1,
+  "capturedAtUtc": "2026-12-24T00:43:43.627Z",
+  "baselineCommitSha": "87132c255f4e281829244c729d9f3a34a1b51af2",
+  "priorAuditInvalidated": true,
+  "invalidationReason": "Previous ThreeSourceLedgerEngine/v1 self-certification failed acceptance due to fabricated Iron Wake Expert-mod rules, fallback trade-only/retired heuristics, broad Companion Precept regex (/Pet/i matching Beast Claws and Snipetron parts), weak wiki supports check accepting stats/generic Mod#Acquisition rows, ignored 11,238 extra production routes, manualReleaseDates /Expert/ leakage (2012-10-25 on Primed Blunderbuss), and formatEvidenceLinkLabel mislabeling wiki.warframe.com as Official Warframe News.",
+  "artifactHashes": {
+    "checkedInDispositionsGzSha256": "c4559bf0fe6793edce82c5aeb121d7b321269d89882029663c374b1e5f2c804f",
+    "checkedInDispositionsRawSha256": "cd2df9362b19da32e66962bf7d0545e8814996d871d3d8c7a582edd809195fb6",
+    "ledgerRecordedDispositionsGzSha256": "aedca4b6187f265c28dce8bcee1590217d7a91f27f439edbba0d21d9dfe24012",
+    "hashMismatchRootCause": "Commit ed42f54 regenerated public/data/acquisition-dispositions.v1.auto.json.gz (8 NoCostCastChanceAbility*Listener labels changed Inherent / Base Unlock -> Set Bonus Definition) without rebuilding verification-report.v1.json.",
+    "questStatusMismatchCount": 43,
+    "questStatusMismatchInQueueCount": 32,
+    "questStatusMismatchRootCause": "Alias precedence mismatch: items:/Lotus/Types/Keys/... resolved to rule 779 (Quests -> inherent) in ledger comparison while canonical quest:/Lotus/Types/Keys/... resolved to rule 631 (quest: prefix -> auto-granted) in runtime dispositions."
+  },
+  "baselineDenominators": {
+    "canonicalEntriesTotal": 25475,
+    "acquisitionBearingTotal": 24509,
+    "inherentOrBaseTotal": 903,
+    "redirectedWrapperTotal": 63,
+    "aliasesTotal": 4988,
+    "excludedInternalTotal": 2253,
+    "sourceChecksTotal": 76425,
+    "expectedSourceChecksTotal": 76425,
+    "missingProviderCheckPairsTotal": 0,
+    "independentOpportunitiesTotal": 54193,
+    "independentCurrentOpportunities": 52519,
+    "independentHistoricalOpportunities": 1674,
+    "entriesWithAtLeastOneIndependentOpportunity": 10030,
+    "entriesWithAllThreeProvidersChecked": 25475,
+    "entriesWithFullThreeSourceCorroboration": 6708,
+    "productionRoutesTotal": 59371,
+    "productionDispositionsTotal": 15937,
+    "quarantinedRoutesTotal": 541,
+    "legacyRemainingDispositionsTotal": 81,
+    "legacyCertificationsTotal": 2429,
+    "legacyCertificationsMissingFandom": 2429,
+    "researchReviewsTotal": 5864,
+    "decisionsTotal": 37775
+  },
+  "baselineThreeSourceTallies": {
+    "de_official": {
+      "supports": 6804,
+      "contradicts": 0,
+      "historical_only": 0,
+      "searched_no_match": 1152,
+      "outside_scope": 17519,
+      "missing_article": 0,
+      "access_failed": 0
+    },
+    "warframe_wiki": {
+      "supports": 21381,
+      "contradicts": 7,
+      "historical_only": 3889,
+      "searched_no_match": 1,
+      "outside_scope": 0,
+      "missing_article": 197,
+      "access_failed": 0
+    },
+    "fandom_wiki": {
+      "supports": 21276,
+      "contradicts": 155,
+      "historical_only": 3040,
+      "searched_no_match": 5,
+      "outside_scope": 1,
+      "missing_article": 998,
+      "access_failed": 0
+    }
+  },
+  "baselineComparisonCounts": {
+    "missingOpportunitiesCount": 0,
+    "extraProductionRoutesCount": 11238,
+    "duplicateSlotMismatchesCount": 0,
+    "fieldMismatchesCount": 0,
+    "sourceConflictsCount": 272,
+    "missingProviderChecksCount": 0,
+    "bannedProductionEvidenceUrlRoutesCount": 0
+  },
+  "excludedInternalByRule": {
+    "internal_ui_or_mesh_wrapper": 246,
+    "internal_engine_base_or_quest_wrapper": 187,
+    "non_displayable": 119,
+    "excluded_internal_feature": 9,
+    "internal_farming_record": 111,
+    "challenge_record": 226,
+    "internal_untranslated": 73,
+    "generic_relic_template": 6,
+    "internal_dev_resource": 9,
+    "level_key_wrapper": 436,
+    "quest_record": 8,
+    "mission_node": 312,
+    "helminth_ability_override_script": 13,
+    "internal_focus_or_set_header": 276,
+    "internal_training_mod_duplicate": 222
+  },
+  "quarantinedRoutesTotal": 5,
+  "sixteenLiveExamples": [
+    {
+      "canonicalId": "mods:/Lotus/Upgrades/Mods/Shotgun/Expert/WeaponCritChanceModExpert",
+      "displayName": "Primed Blunderbuss",
+      "entityKind": "mod",
+      "category": "mods",
+      "scopeDecision": "acquisition_bearing",
+      "queueState": "independently_reviewed",
+      "reviewer": "ThreeSourceLedgerEngine/v1",
+      "runtimeDisposition": {
+        "status": "auto-granted",
+        "label": "Flawed Mod Variant",
+        "reason": "Sold for Credits at the Mod Storage Box beside Cressa Tal in Iron Wake (Earth); standard rank variants drop from normal mission and enemy tables.",
+        "wikiUrl": "https://wiki.warframe.com/w/Mod?oldid=2832470",
+        "evidenceLinks": [
+          {
+            "label": "Warframe Wiki",
+            "url": "https://wiki.warframe.com/w/Mod?oldid=2832470",
+            "locator": "Mod#Acquisition:line[0]",
+            "revision": "revid:2832470"
+          },
+          {
+            "label": "Fandom archive",
+            "url": "https://warframe.fandom.com/wiki/Mod?oldid=2655276",
+            "locator": "Mod#Acquisition:line[0]",
+            "revision": "revid:2655276"
+          },
+          {
+            "label": "DE drop table",
+            "url": "https://www.warframe.com/droptables",
+            "locator": "DE Drop Tables (16 December, 2026) :: searched_all_21_sections :: 0_matches",
+            "revision": "16 December, 2026 (sha256:2573a0692ff6)"
+          }
+        ],
+        "threeSourceStatus": {
+          "de": "searched_no_match",
+          "wiki": "supports",
+          "fandom": "supports"
+        }
+      },
+      "productionComparison": {
+        "shippedRouteIds": [],
+        "hasShippedRecipe": false,
+        "shippedDispositionStatus": "auto-granted",
+        "legacyCertificationPresent": false,
+        "legacyCertificationHasFandom": false,
+        "legacyRemainingDisposition": null,
+        "quarantinedRouteIds": [],
+        "researchReviewCount": 0,
+        "missingOpportunityIds": [],
+        "extraProductionRouteIds": [],
+        "duplicateSlotMismatchKeys": [],
+        "fieldMismatchDescriptions": [],
+        "sourceConflictIds": [],
+        "missingProviderChecks": []
+      },
+      "sourceChecks": []
+    },
+    {
+      "canonicalId": "mods:/Lotus/Upgrades/Mods/Melee/Expert/WeaponFireRateModExpert",
+      "displayName": "Primed Fury",
+      "entityKind": "mod",
+      "category": "mods",
+      "scopeDecision": "acquisition_bearing",
+      "queueState": "independently_reviewed",
+      "reviewer": "ThreeSourceLedgerEngine/v1",
+      "runtimeDisposition": {
+        "status": "auto-granted",
+        "label": "Flawed Mod Variant",
+        "reason": "Sold for Credits at the Mod Storage Box beside Cressa Tal in Iron Wake (Earth); standard rank variants drop from normal mission and enemy tables.",
+        "wikiUrl": "https://wiki.warframe.com/w/Primed_Fury?oldid=2619449",
+        "evidenceLinks": [
+          {
+            "label": "Warframe Wiki",
+            "url": "https://wiki.warframe.com/w/Primed_Fury?oldid=2619449",
+            "locator": "Primed Fury#Stats:table[0].row[0](0)",
+            "revision": "revid:2619449"
+          },
+          {
+            "label": "Fandom archive",
+            "url": "https://warframe.fandom.com/wiki/Primed_Fury?oldid=2619449",
+            "locator": "Primed Fury#Stats:table[0].row[0](0)",
+            "revision": "revid:2619449"
+          },
+          {
+            "label": "DE drop table",
+            "url": "https://www.warframe.com/droptables",
+            "locator": "DE Drop Tables (16 December, 2026) :: searched_all_21_sections :: 0_matches",
+            "revision": "16 December, 2026 (sha256:2573a0692ff6)"
+          }
+        ],
+        "threeSourceStatus": {
+          "de": "searched_no_match",
+          "wiki": "supports",
+          "fandom": "supports"
+        }
+      },
+      "productionComparison": {
+        "shippedRouteIds": [],
+        "hasShippedRecipe": false,
+        "shippedDispositionStatus": "auto-granted",
+        "legacyCertificationPresent": false,
+        "legacyCertificationHasFandom": false,
+        "legacyRemainingDisposition": null,
+        "quarantinedRouteIds": [],
+        "researchReviewCount": 0,
+        "missingOpportunityIds": [],
+        "extraProductionRouteIds": [],
+        "duplicateSlotMismatchKeys": [],
+        "fieldMismatchDescriptions": [],
+        "sourceConflictIds": [],
+        "missingProviderChecks": []
+      },
+      "sourceChecks": []
+    },
+    {
+      "canonicalId": "mods:/Lotus/Upgrades/Mods/Warframe/Expert/VigorModExpert",
+      "displayName": "Primed Vigor",
+      "entityKind": "mod",
+      "category": "mods",
+      "scopeDecision": "acquisition_bearing",
+      "queueState": "independently_reviewed",
+      "reviewer": "ThreeSourceLedgerEngine/v1",
+      "runtimeDisposition": {
+        "status": "auto-granted",
+        "label": "Flawed Mod Variant",
+        "reason": "Sold for Credits at the Mod Storage Box beside Cressa Tal in Iron Wake (Earth); standard rank variants drop from normal mission and enemy tables.",
+        "wikiUrl": "https://wiki.warframe.com/w/Primed_Vigor?oldid=2801582",
+        "evidenceLinks": [
+          {
+            "label": "Warframe Wiki",
+            "url": "https://wiki.warframe.com/w/Primed_Vigor?oldid=2801582",
+            "locator": "Primed Vigor#Stats:table[0].row[0](0)",
+            "revision": "revid:2801582"
+          },
+          {
+            "label": "Fandom archive",
+            "url": "https://warframe.fandom.com/wiki/Primed_Vigor?oldid=2619446",
+            "locator": "Primed Vigor#Stats:table[0].row[0](0)",
+            "revision": "revid:2619446"
+          },
+          {
+            "label": "DE drop table",
+            "url": "https://www.warframe.com/droptables",
+            "locator": "DE Drop Tables (16 December, 2026) :: searched_all_21_sections :: 0_matches",
+            "revision": "16 December, 2026 (sha256:2573a0692ff6)"
+          }
+        ],
+        "threeSourceStatus": {
+          "de": "searched_no_match",
+          "wiki": "supports",
+          "fandom": "supports"
+        }
+      },
+      "productionComparison": {
+        "shippedRouteIds": [],
+        "hasShippedRecipe": false,
+        "shippedDispositionStatus": "auto-granted",
+        "legacyCertificationPresent": false,
+        "legacyCertificationHasFandom": false,
+        "legacyRemainingDisposition": null,
+        "quarantinedRouteIds": [],
+        "researchReviewCount": 0,
+        "missingOpportunityIds": [],
+        "extraProductionRouteIds": [],
+        "duplicateSlotMismatchKeys": [],
+        "fieldMismatchDescriptions": [],
+        "sourceConflictIds": [],
+        "missingProviderChecks": []
+      },
+      "sourceChecks": []
+    },
+    {
+      "canonicalId": "mods:/Lotus/Upgrades/Mods/Warframe/Expert/AvatarKnockdownResistanceModExpert",
+      "displayName": "Primed Sure Footed",
+      "entityKind": "mod",
+      "category": "mods",
+      "scopeDecision": "acquisition_bearing",
+      "queueState": "independently_reviewed",
+      "reviewer": "ThreeSourceLedgerEngine/v1",
+      "runtimeDisposition": {
+        "status": "auto-granted",
+        "label": "Flawed Mod Variant",
+        "reason": "Sold for Credits at the Mod Storage Box beside Cressa Tal in Iron Wake (Earth); standard rank variants drop from normal mission and enemy tables.",
+        "wikiUrl": "https://wiki.warframe.com/w/Primed_Sure_Footed?oldid=2813388",
+        "evidenceLinks": [
+          {
+            "label": "Warframe Wiki",
+            "url": "https://wiki.warframe.com/w/Primed_Sure_Footed?oldid=2813388",
+            "locator": "Primed Sure Footed#Stats:table[0].row[0](0)",
+            "revision": "revid:2813388"
+          },
+          {
+            "label": "Fandom archive",
+            "url": "https://warframe.fandom.com/wiki/Primed_Sure_Footed?oldid=2619448",
+            "locator": "Primed Sure Footed#Stats:table[0].row[0](0)",
+            "revision": "revid:2619448"
+          },
+          {
+            "label": "DE drop table",
+            "url": "https://www.warframe.com/droptables",
+            "locator": "DE Drop Tables (16 December, 2026) :: searched_all_21_sections :: 0_matches",
+            "revision": "16 December, 2026 (sha256:2573a0692ff6)"
+          }
+        ],
+        "threeSourceStatus": {
+          "de": "searched_no_match",
+          "wiki": "supports",
+          "fandom": "supports"
+        }
+      },
+      "productionComparison": {
+        "shippedRouteIds": [],
+        "hasShippedRecipe": false,
+        "shippedDispositionStatus": "auto-granted",
+        "legacyCertificationPresent": false,
+        "legacyCertificationHasFandom": false,
+        "legacyRemainingDisposition": null,
+        "quarantinedRouteIds": [],
+        "researchReviewCount": 0,
+        "missingOpportunityIds": [],
+        "extraProductionRouteIds": [],
+        "duplicateSlotMismatchKeys": [],
+        "fieldMismatchDescriptions": [],
+        "sourceConflictIds": [],
+        "missingProviderChecks": []
+      },
+      "sourceChecks": []
+    },
+    {
+      "canonicalId": "mods:/Lotus/Upgrades/Mods/Rifle/Expert/SniperReloadDamageModExpert",
+      "displayName": "Primed Charged Chamber",
+      "entityKind": "mod",
+      "category": "mods",
+      "scopeDecision": "acquisition_bearing",
+      "queueState": "independently_reviewed",
+      "reviewer": "ThreeSourceLedgerEngine/v1",
+      "runtimeDisposition": {
+        "status": "auto-granted",
+        "label": "Flawed Mod Variant",
+        "reason": "Sold for Credits at the Mod Storage Box beside Cressa Tal in Iron Wake (Earth); standard rank variants drop from normal mission and enemy tables.",
+        "wikiUrl": "https://wiki.warframe.com/w/Primed_Chamber?oldid=2823007",
+        "evidenceLinks": [
+          {
+            "label": "Warframe Wiki",
+            "url": "https://wiki.warframe.com/w/Primed_Chamber?oldid=2823007",
+            "locator": "Primed Chamber#Stats:table[0].row[0](0)",
+            "revision": "revid:2823007"
+          },
+          {
+            "label": "Fandom archive",
+            "url": "https://warframe.fandom.com/wiki/Mod?oldid=2655276",
+            "locator": "Mod#Acquisition:line[0]",
+            "revision": "revid:2655276"
+          },
+          {
+            "label": "DE drop table",
+            "url": "https://www.warframe.com/droptables",
+            "locator": "DE Drop Tables (16 December, 2026) :: searched_all_21_sections :: 0_matches",
+            "revision": "16 December, 2026 (sha256:2573a0692ff6)"
+          }
+        ],
+        "threeSourceStatus": {
+          "de": "searched_no_match",
+          "wiki": "supports",
+          "fandom": "supports"
+        }
+      },
+      "productionComparison": {
+        "shippedRouteIds": [],
+        "hasShippedRecipe": false,
+        "shippedDispositionStatus": "auto-granted",
+        "legacyCertificationPresent": false,
+        "legacyCertificationHasFandom": false,
+        "legacyRemainingDisposition": null,
+        "quarantinedRouteIds": [],
+        "researchReviewCount": 0,
+        "missingOpportunityIds": [],
+        "extraProductionRouteIds": [],
+        "duplicateSlotMismatchKeys": [],
+        "fieldMismatchDescriptions": [],
+        "sourceConflictIds": [],
+        "missingProviderChecks": []
+      },
+      "sourceChecks": []
+    },
+    {
+      "canonicalId": "mods:/Lotus/Upgrades/Mods/Warframe/Expert/AvatarShieldRechargeRateModExpert",
+      "displayName": "Primed Fast Deflection",
+      "entityKind": "mod",
+      "category": "mods",
+      "scopeDecision": "acquisition_bearing",
+      "queueState": "independently_reviewed",
+      "reviewer": "ThreeSourceLedgerEngine/v1",
+      "runtimeDisposition": {
+        "status": "auto-granted",
+        "label": "Flawed Mod Variant",
+        "reason": "Sold for Credits at the Mod Storage Box beside Cressa Tal in Iron Wake (Earth); standard rank variants drop from normal mission and enemy tables.",
+        "wikiUrl": "https://wiki.warframe.com/w/Mod?oldid=2832470",
+        "evidenceLinks": [
+          {
+            "label": "Warframe Wiki",
+            "url": "https://wiki.warframe.com/w/Mod?oldid=2832470",
+            "locator": "Mod#Acquisition:line[0]",
+            "revision": "revid:2832470"
+          },
+          {
+            "label": "Fandom archive",
+            "url": "https://warframe.fandom.com/wiki/Mod?oldid=2655276",
+            "locator": "Mod#Acquisition:line[0]",
+            "revision": "revid:2655276"
+          },
+          {
+            "label": "DE drop table",
+            "url": "https://www.warframe.com/droptables",
+            "locator": "DE Drop Tables (16 December, 2026) :: searched_all_21_sections :: 0_matches",
+            "revision": "16 December, 2026 (sha256:2573a0692ff6)"
+          }
+        ],
+        "threeSourceStatus": {
+          "de": "searched_no_match",
+          "wiki": "supports",
+          "fandom": "supports"
+        }
+      },
+      "productionComparison": {
+        "shippedRouteIds": [],
+        "hasShippedRecipe": false,
+        "shippedDispositionStatus": "auto-granted",
+        "legacyCertificationPresent": false,
+        "legacyCertificationHasFandom": false,
+        "legacyRemainingDisposition": null,
+        "quarantinedRouteIds": [],
+        "researchReviewCount": 0,
+        "missingOpportunityIds": [],
+        "extraProductionRouteIds": [],
+        "duplicateSlotMismatchKeys": [],
+        "fieldMismatchDescriptions": [],
+        "sourceConflictIds": [],
+        "missingProviderChecks": []
+      },
+      "sourceChecks": []
+    },
+    {
+      "canonicalId": "mods:/Lotus/Upgrades/Mods/Archwing/Rifle/Expert/ArchwingWeaponElectricityDamageModExpert",
+      "displayName": "Primed Electrified Barrel",
+      "entityKind": "mod",
+      "category": "mods",
+      "scopeDecision": "acquisition_bearing",
+      "queueState": "independently_reviewed",
+      "reviewer": "ThreeSourceLedgerEngine/v1",
+      "runtimeDisposition": {
+        "status": "auto-granted",
+        "label": "Flawed Mod Variant",
+        "reason": "Sold for Credits at the Mod Storage Box beside Cressa Tal in Iron Wake (Earth); standard rank variants drop from normal mission and enemy tables.",
+        "wikiUrl": "https://wiki.warframe.com/w/Mod?oldid=2832470",
+        "evidenceLinks": [
+          {
+            "label": "Warframe Wiki",
+            "url": "https://wiki.warframe.com/w/Mod?oldid=2832470",
+            "locator": "Mod#Acquisition:line[0]",
+            "revision": "revid:2832470"
+          },
+          {
+            "label": "Fandom archive",
+            "url": "https://warframe.fandom.com/wiki/Mod?oldid=2655276",
+            "locator": "Mod#Acquisition:line[0]",
+            "revision": "revid:2655276"
+          },
+          {
+            "label": "DE drop table",
+            "url": "https://www.warframe.com/droptables",
+            "locator": "DE Drop Tables (16 December, 2026) :: searched_all_21_sections :: 0_matches",
+            "revision": "16 December, 2026 (sha256:2573a0692ff6)"
+          }
+        ],
+        "threeSourceStatus": {
+          "de": "searched_no_match",
+          "wiki": "supports",
+          "fandom": "supports"
+        }
+      },
+      "productionComparison": {
+        "shippedRouteIds": [],
+        "hasShippedRecipe": false,
+        "shippedDispositionStatus": "auto-granted",
+        "legacyCertificationPresent": false,
+        "legacyCertificationHasFandom": false,
+        "legacyRemainingDisposition": null,
+        "quarantinedRouteIds": [],
+        "researchReviewCount": 0,
+        "missingOpportunityIds": [],
+        "extraProductionRouteIds": [],
+        "duplicateSlotMismatchKeys": [],
+        "fieldMismatchDescriptions": [],
+        "sourceConflictIds": [],
+        "missingProviderChecks": []
+      },
+      "sourceChecks": []
+    },
+    {
+      "canonicalId": "mods:/Lotus/Upgrades/Mods/Pistol/DualStat/MagneticCritDamagePistolMod",
+      "displayName": "Magnetic Might",
+      "entityKind": "mod",
+      "category": "mods",
+      "scopeDecision": "acquisition_bearing",
+      "queueState": "independently_reviewed",
+      "reviewer": "ThreeSourceLedgerEngine/v1",
+      "runtimeDisposition": {
+        "status": "trade-only",
+        "label": "Retired / Trade-Only Item",
+        "reason": "No longer drops from active mission tables or vendors; existing copies remain obtainable only via player-to-player trading.",
+        "wikiUrl": "https://wiki.warframe.com/w/Magnetic_Might?oldid=2795809",
+        "tradableNote": "Tradable between players in Dojo Trading Posts or Maroo's Bazaar.",
+        "evidenceLinks": [
+          {
+            "label": "Warframe Wiki",
+            "url": "https://wiki.warframe.com/w/Magnetic_Might?oldid=2795809",
+            "locator": "Magnetic Might#Stats:table[0].row[0](0)",
+            "revision": "revid:2795809"
+          },
+          {
+            "label": "Fandom archive",
+            "url": "https://warframe.fandom.com/wiki/Magnetic_Might?oldid=2657064",
+            "locator": "Magnetic Might#Stats:table[0].row[0](0)",
+            "revision": "revid:2657064"
+          },
+          {
+            "label": "DE drop table",
+            "url": "https://www.warframe.com/droptables",
+            "locator": "DE Drop Tables (16 December, 2026) :: searched_all_21_sections :: 0_matches",
+            "revision": "16 December, 2026 (sha256:2573a0692ff6)"
+          }
+        ],
+        "threeSourceStatus": {
+          "de": "searched_no_match",
+          "wiki": "supports",
+          "fandom": "supports"
+        }
+      },
+      "productionComparison": {
+        "shippedRouteIds": [],
+        "hasShippedRecipe": false,
+        "shippedDispositionStatus": "trade-only",
+        "legacyCertificationPresent": false,
+        "legacyCertificationHasFandom": false,
+        "legacyRemainingDisposition": null,
+        "quarantinedRouteIds": [],
+        "researchReviewCount": 0,
+        "missingOpportunityIds": [],
+        "extraProductionRouteIds": [],
+        "duplicateSlotMismatchKeys": [],
+        "fieldMismatchDescriptions": [],
+        "sourceConflictIds": [],
+        "missingProviderChecks": []
+      },
+      "sourceChecks": []
+    },
+    {
+      "canonicalId": "mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModAgility",
+      "displayName": "Agility Drift",
+      "entityKind": "mod",
+      "category": "mods",
+      "scopeDecision": "acquisition_bearing",
+      "queueState": "independently_reviewed",
+      "reviewer": "ThreeSourceLedgerEngine/v1",
+      "runtimeDisposition": {
+        "status": "trade-only",
+        "label": "Retired / Trade-Only Item",
+        "reason": "No longer drops from active mission tables or vendors; existing copies remain obtainable only via player-to-player trading.",
+        "wikiUrl": "https://wiki.warframe.com/w/Agility_Drift?oldid=2809908",
+        "tradableNote": "Tradable between players in Dojo Trading Posts or Maroo's Bazaar.",
+        "evidenceLinks": [
+          {
+            "label": "Warframe Wiki",
+            "url": "https://wiki.warframe.com/w/Agility_Drift?oldid=2809908",
+            "locator": "Agility Drift#Stats:table[0].row[0](0)",
+            "revision": "revid:2809908"
+          },
+          {
+            "label": "Fandom archive",
+            "url": "https://warframe.fandom.com/wiki/Agility_Drift?oldid=2632218",
+            "locator": "Agility Drift#Stats:table[0].row[0](0)",
+            "revision": "revid:2632218"
+          },
+          {
+            "label": "DE drop table",
+            "url": "https://www.warframe.com/droptables",
+            "locator": "DE Drop Tables (16 December, 2026) :: searched_all_21_sections :: 0_matches",
+            "revision": "16 December, 2026 (sha256:2573a0692ff6)"
+          }
+        ],
+        "threeSourceStatus": {
+          "de": "searched_no_match",
+          "wiki": "supports",
+          "fandom": "supports"
+        }
+      },
+      "productionComparison": {
+        "shippedRouteIds": [],
+        "hasShippedRecipe": false,
+        "shippedDispositionStatus": "trade-only",
+        "legacyCertificationPresent": false,
+        "legacyCertificationHasFandom": false,
+        "legacyRemainingDisposition": null,
+        "quarantinedRouteIds": [],
+        "researchReviewCount": 0,
+        "missingOpportunityIds": [],
+        "extraProductionRouteIds": [],
+        "duplicateSlotMismatchKeys": [],
+        "fieldMismatchDescriptions": [],
+        "sourceConflictIds": [],
+        "missingProviderChecks": []
+      },
+      "sourceChecks": []
+    },
+    {
+      "canonicalId": "mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModCollaboration",
+      "displayName": "Coaction Drift",
+      "entityKind": "mod",
+      "category": "mods",
+      "scopeDecision": "acquisition_bearing",
+      "queueState": "independently_reviewed",
+      "reviewer": "ThreeSourceLedgerEngine/v1",
+      "runtimeDisposition": {
+        "status": "trade-only",
+        "label": "Retired / Trade-Only Item",
+        "reason": "No longer drops from active mission tables or vendors; existing copies remain obtainable only via player-to-player trading.",
+        "wikiUrl": "https://wiki.warframe.com/w/Coaction_Drift?oldid=2820333",
+        "tradableNote": "Tradable between players in Dojo Trading Posts or Maroo's Bazaar.",
+        "evidenceLinks": [
+          {
+            "label": "Warframe Wiki",
+            "url": "https://wiki.warframe.com/w/Coaction_Drift?oldid=2820333",
+            "locator": "Coaction Drift#Stats:table[0].row[0](0)",
+            "revision": "revid:2820333"
+          },
+          {
+            "label": "Fandom archive",
+            "url": "https://warframe.fandom.com/wiki/Coaction_Drift?oldid=2587432",
+            "locator": "Coaction Drift#Stats:table[0].row[0](0)",
+            "revision": "revid:2587432"
+          },
+          {
+            "label": "DE drop table",
+            "url": "https://www.warframe.com/droptables",
+            "locator": "DE Drop Tables (16 December, 2026) :: searched_all_21_sections :: 0_matches",
+            "revision": "16 December, 2026 (sha256:2573a0692ff6)"
+          }
+        ],
+        "threeSourceStatus": {
+          "de": "searched_no_match",
+          "wiki": "supports",
+          "fandom": "supports"
+        }
+      },
+      "productionComparison": {
+        "shippedRouteIds": [],
+        "hasShippedRecipe": false,
+        "shippedDispositionStatus": "trade-only",
+        "legacyCertificationPresent": false,
+        "legacyCertificationHasFandom": false,
+        "legacyRemainingDisposition": null,
+        "quarantinedRouteIds": [],
+        "researchReviewCount": 0,
+        "missingOpportunityIds": [],
+        "extraProductionRouteIds": [],
+        "duplicateSlotMismatchKeys": [],
+        "fieldMismatchDescriptions": [],
+        "sourceConflictIds": [],
+        "missingProviderChecks": []
+      },
+      "sourceChecks": []
+    },
+    {
+      "canonicalId": "mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModCunning",
+      "displayName": "Cunning Drift",
+      "entityKind": "mod",
+      "category": "mods",
+      "scopeDecision": "acquisition_bearing",
+      "queueState": "independently_reviewed",
+      "reviewer": "ThreeSourceLedgerEngine/v1",
+      "runtimeDisposition": {
+        "status": "trade-only",
+        "label": "Retired / Trade-Only Item",
+        "reason": "No longer drops from active mission tables or vendors; existing copies remain obtainable only via player-to-player trading.",
+        "wikiUrl": "https://wiki.warframe.com/w/Cunning_Drift?oldid=2810175",
+        "tradableNote": "Tradable between players in Dojo Trading Posts or Maroo's Bazaar.",
+        "evidenceLinks": [
+          {
+            "label": "Warframe Wiki",
+            "url": "https://wiki.warframe.com/w/Cunning_Drift?oldid=2810175",
+            "locator": "Cunning Drift#Stats:table[0].row[0](0)",
+            "revision": "revid:2810175"
+          },
+          {
+            "label": "Fandom archive",
+            "url": "https://warframe.fandom.com/wiki/Cunning_Drift?oldid=2612881",
+            "locator": "Cunning Drift#Stats:table[0].row[0](0)",
+            "revision": "revid:2612881"
+          },
+          {
+            "label": "DE drop table",
+            "url": "https://www.warframe.com/droptables",
+            "locator": "DE Drop Tables (16 December, 2026) :: searched_all_21_sections :: 0_matches",
+            "revision": "16 December, 2026 (sha256:2573a0692ff6)"
+          }
+        ],
+        "threeSourceStatus": {
+          "de": "searched_no_match",
+          "wiki": "supports",
+          "fandom": "supports"
+        }
+      },
+      "productionComparison": {
+        "shippedRouteIds": [],
+        "hasShippedRecipe": false,
+        "shippedDispositionStatus": "trade-only",
+        "legacyCertificationPresent": false,
+        "legacyCertificationHasFandom": false,
+        "legacyRemainingDisposition": null,
+        "quarantinedRouteIds": [],
+        "researchReviewCount": 0,
+        "missingOpportunityIds": [],
+        "extraProductionRouteIds": [],
+        "duplicateSlotMismatchKeys": [],
+        "fieldMismatchDescriptions": [],
+        "sourceConflictIds": [],
+        "missingProviderChecks": []
+      },
+      "sourceChecks": []
+    },
+    {
+      "canonicalId": "mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModEndurance",
+      "displayName": "Endurance Drift",
+      "entityKind": "mod",
+      "category": "mods",
+      "scopeDecision": "acquisition_bearing",
+      "queueState": "independently_reviewed",
+      "reviewer": "ThreeSourceLedgerEngine/v1",
+      "runtimeDisposition": {
+        "status": "trade-only",
+        "label": "Retired / Trade-Only Item",
+        "reason": "No longer drops from active mission tables or vendors; existing copies remain obtainable only via player-to-player trading.",
+        "wikiUrl": "https://wiki.warframe.com/w/Endurance_Drift?oldid=2663317",
+        "tradableNote": "Tradable between players in Dojo Trading Posts or Maroo's Bazaar.",
+        "evidenceLinks": [
+          {
+            "label": "Warframe Wiki",
+            "url": "https://wiki.warframe.com/w/Endurance_Drift?oldid=2663317",
+            "locator": "Endurance Drift#Stats:table[0].row[0](0)",
+            "revision": "revid:2663317"
+          },
+          {
+            "label": "Fandom archive",
+            "url": "https://warframe.fandom.com/wiki/Endurance_Drift?oldid=2600025",
+            "locator": "Endurance Drift#Stats:table[0].row[0](0)",
+            "revision": "revid:2600025"
+          },
+          {
+            "label": "DE drop table",
+            "url": "https://www.warframe.com/droptables",
+            "locator": "DE Drop Tables (16 December, 2026) :: searched_all_21_sections :: 0_matches",
+            "revision": "16 December, 2026 (sha256:2573a0692ff6)"
+          }
+        ],
+        "threeSourceStatus": {
+          "de": "searched_no_match",
+          "wiki": "supports",
+          "fandom": "supports"
+        }
+      },
+      "productionComparison": {
+        "shippedRouteIds": [],
+        "hasShippedRecipe": false,
+        "shippedDispositionStatus": "trade-only",
+        "legacyCertificationPresent": false,
+        "legacyCertificationHasFandom": false,
+        "legacyRemainingDisposition": null,
+        "quarantinedRouteIds": [],
+        "researchReviewCount": 0,
+        "missingOpportunityIds": [],
+        "extraProductionRouteIds": [],
+        "duplicateSlotMismatchKeys": [],
+        "fieldMismatchDescriptions": [],
+        "sourceConflictIds": [],
+        "missingProviderChecks": []
+      },
+      "sourceChecks": []
+    },
+    {
+      "canonicalId": "mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModPower",
+      "displayName": "Power Drift",
+      "entityKind": "mod",
+      "category": "mods",
+      "scopeDecision": "acquisition_bearing",
+      "queueState": "independently_reviewed",
+      "reviewer": "ThreeSourceLedgerEngine/v1",
+      "runtimeDisposition": {
+        "status": "trade-only",
+        "label": "Retired / Trade-Only Item",
+        "reason": "No longer drops from active mission tables or vendors; existing copies remain obtainable only via player-to-player trading.",
+        "wikiUrl": "https://wiki.warframe.com/w/Power_Drift?oldid=2721490",
+        "tradableNote": "Tradable between players in Dojo Trading Posts or Maroo's Bazaar.",
+        "evidenceLinks": [
+          {
+            "label": "Warframe Wiki",
+            "url": "https://wiki.warframe.com/w/Power_Drift?oldid=2721490",
+            "locator": "Power Drift#Stats:table[0].row[0](0)",
+            "revision": "revid:2721490"
+          },
+          {
+            "label": "Fandom archive",
+            "url": "https://warframe.fandom.com/wiki/Power_Drift?oldid=2605598",
+            "locator": "Power Drift#Stats:table[0].row[0](0)",
+            "revision": "revid:2605598"
+          },
+          {
+            "label": "DE drop table",
+            "url": "https://www.warframe.com/droptables",
+            "locator": "DE Drop Tables (16 December, 2026) :: searched_all_21_sections :: 0_matches",
+            "revision": "16 December, 2026 (sha256:2573a0692ff6)"
+          }
+        ],
+        "threeSourceStatus": {
+          "de": "searched_no_match",
+          "wiki": "supports",
+          "fandom": "supports"
+        }
+      },
+      "productionComparison": {
+        "shippedRouteIds": [],
+        "hasShippedRecipe": false,
+        "shippedDispositionStatus": "trade-only",
+        "legacyCertificationPresent": false,
+        "legacyCertificationHasFandom": false,
+        "legacyRemainingDisposition": null,
+        "quarantinedRouteIds": [],
+        "researchReviewCount": 0,
+        "missingOpportunityIds": [],
+        "extraProductionRouteIds": [],
+        "duplicateSlotMismatchKeys": [],
+        "fieldMismatchDescriptions": [],
+        "sourceConflictIds": [],
+        "missingProviderChecks": []
+      },
+      "sourceChecks": []
+    },
+    {
+      "canonicalId": "mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModSpeed",
+      "displayName": "Speed Drift",
+      "entityKind": "mod",
+      "category": "mods",
+      "scopeDecision": "acquisition_bearing",
+      "queueState": "independently_reviewed",
+      "reviewer": "ThreeSourceLedgerEngine/v1",
+      "runtimeDisposition": {
+        "status": "trade-only",
+        "label": "Retired / Trade-Only Item",
+        "reason": "No longer drops from active mission tables or vendors; existing copies remain obtainable only via player-to-player trading.",
+        "wikiUrl": "https://wiki.warframe.com/w/Speed_Drift?oldid=2751081",
+        "tradableNote": "Tradable between players in Dojo Trading Posts or Maroo's Bazaar.",
+        "evidenceLinks": [
+          {
+            "label": "Warframe Wiki",
+            "url": "https://wiki.warframe.com/w/Speed_Drift?oldid=2751081",
+            "locator": "Speed Drift#Stats:table[0].row[0](0)",
+            "revision": "revid:2751081"
+          },
+          {
+            "label": "Fandom archive",
+            "url": "https://warframe.fandom.com/wiki/Speed_Drift?oldid=2620359",
+            "locator": "Speed Drift#Stats:table[0].row[0](0)",
+            "revision": "revid:2620359"
+          },
+          {
+            "label": "DE drop table",
+            "url": "https://www.warframe.com/droptables",
+            "locator": "DE Drop Tables (16 December, 2026) :: searched_all_21_sections :: 0_matches",
+            "revision": "16 December, 2026 (sha256:2573a0692ff6)"
+          }
+        ],
+        "threeSourceStatus": {
+          "de": "searched_no_match",
+          "wiki": "supports",
+          "fandom": "supports"
+        }
+      },
+      "productionComparison": {
+        "shippedRouteIds": [],
+        "hasShippedRecipe": false,
+        "shippedDispositionStatus": "trade-only",
+        "legacyCertificationPresent": false,
+        "legacyCertificationHasFandom": false,
+        "legacyRemainingDisposition": null,
+        "quarantinedRouteIds": [],
+        "researchReviewCount": 0,
+        "missingOpportunityIds": [],
+        "extraProductionRouteIds": [],
+        "duplicateSlotMismatchKeys": [],
+        "fieldMismatchDescriptions": [],
+        "sourceConflictIds": [],
+        "missingProviderChecks": []
+      },
+      "sourceChecks": []
+    },
+    {
+      "canonicalId": "mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModStealth",
+      "displayName": "Stealth Drift",
+      "entityKind": "mod",
+      "category": "mods",
+      "scopeDecision": "acquisition_bearing",
+      "queueState": "independently_reviewed",
+      "reviewer": "ThreeSourceLedgerEngine/v1",
+      "runtimeDisposition": {
+        "status": "trade-only",
+        "label": "Retired / Trade-Only Item",
+        "reason": "No longer drops from active mission tables or vendors; existing copies remain obtainable only via player-to-player trading.",
+        "wikiUrl": "https://wiki.warframe.com/w/Stealth_Drift?oldid=2632219",
+        "tradableNote": "Tradable between players in Dojo Trading Posts or Maroo's Bazaar.",
+        "evidenceLinks": [
+          {
+            "label": "Warframe Wiki",
+            "url": "https://wiki.warframe.com/w/Stealth_Drift?oldid=2632219",
+            "locator": "Stealth Drift#Stats:table[0].row[0](0)",
+            "revision": "revid:2632219"
+          },
+          {
+            "label": "Fandom archive",
+            "url": "https://warframe.fandom.com/wiki/Stealth_Drift?oldid=2632219",
+            "locator": "Stealth Drift#Stats:table[0].row[0](0)",
+            "revision": "revid:2632219"
+          },
+          {
+            "label": "DE drop table",
+            "url": "https://www.warframe.com/droptables",
+            "locator": "DE Drop Tables (16 December, 2026) :: searched_all_21_sections :: 0_matches",
+            "revision": "16 December, 2026 (sha256:2573a0692ff6)"
+          }
+        ],
+        "threeSourceStatus": {
+          "de": "searched_no_match",
+          "wiki": "supports",
+          "fandom": "supports"
+        }
+      },
+      "productionComparison": {
+        "shippedRouteIds": [],
+        "hasShippedRecipe": false,
+        "shippedDispositionStatus": "trade-only",
+        "legacyCertificationPresent": false,
+        "legacyCertificationHasFandom": false,
+        "legacyRemainingDisposition": null,
+        "quarantinedRouteIds": [],
+        "researchReviewCount": 0,
+        "missingOpportunityIds": [],
+        "extraProductionRouteIds": [],
+        "duplicateSlotMismatchKeys": [],
+        "fieldMismatchDescriptions": [],
+        "sourceConflictIds": [],
+        "missingProviderChecks": []
+      },
+      "sourceChecks": []
+    },
+    {
+      "canonicalId": "items:/Lotus/Types/Friendly/Pets/BeastWeapons/AdarzaPetWeapon",
+      "displayName": "Adarza Claws",
+      "entityKind": "item",
+      "category": "weapons",
+      "scopeDecision": "acquisition_bearing",
+      "queueState": "independently_reviewed",
+      "reviewer": "ThreeSourceLedgerEngine/v1",
+      "runtimeDisposition": {
+        "status": "auto-granted",
+        "label": "Companion Precept",
+        "reason": "Companion precept mod automatically granted when claiming or incubating its associated Sentinel, Kubrow, Kavat, MOA, or Hound.",
+        "wikiUrl": "https://wiki.warframe.com/w/Adarza_Kavat?oldid=2821015",
+        "tradableNote": "Companion precept mods are tradable between players.",
+        "evidenceLinks": [
+          {
+            "label": "Warframe Wiki",
+            "url": "https://wiki.warframe.com/w/Adarza_Kavat?oldid=2821015",
+            "locator": "Adarza Kavat#Acquisition:line[0]",
+            "revision": "revid:2821015"
+          },
+          {
+            "label": "DE drop table",
+            "url": "https://www.warframe.com/droptables",
+            "locator": "DE Drop Tables (16 December, 2026) :: searched_all_21_sections :: 0_matches",
+            "revision": "16 December, 2026 (sha256:2573a0692ff6)"
+          }
+        ],
+        "threeSourceStatus": {
+          "de": "searched_no_match",
+          "wiki": "supports",
+          "fandom": "missing_article"
+        }
+      },
+      "productionComparison": {
+        "shippedRouteIds": [],
+        "hasShippedRecipe": false,
+        "shippedDispositionStatus": "auto-granted",
+        "legacyCertificationPresent": false,
+        "legacyCertificationHasFandom": false,
+        "legacyRemainingDisposition": null,
+        "quarantinedRouteIds": [],
+        "researchReviewCount": 0,
+        "missingOpportunityIds": [],
+        "extraProductionRouteIds": [],
+        "duplicateSlotMismatchKeys": [],
+        "fieldMismatchDescriptions": [],
+        "sourceConflictIds": [],
+        "missingProviderChecks": []
+      },
+      "sourceChecks": []
+    }
+  ]
+}

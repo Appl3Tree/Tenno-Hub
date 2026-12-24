@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAtUtc": "2026-12-23T10:14:01.251Z",
+  "generatedAtUtc": "2026-12-24T07:37:08.004Z",
   "totalConfigurations": 10,
   "passedConfigurations": 10,
   "screenshotsDir": "/tmp/tenno-acq-e2e-shots",
@@ -44,6 +44,150 @@
         },
         {
           "id": "partial_failure_retry_recovery",
+          "ok": true
+        },
+        {
+          "id": "reaudit_primed_blunderbuss",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_fury",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_vigor",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_sure_footed",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_charged_chamber",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_fast_deflection",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_electrified_barrel",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_magnetic_might",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_agility_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_coaction_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_cunning_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_endurance_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_power_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_speed_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_stealth_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_adarza_claws",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_galvanized_steel",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "codex_excludes_primed_blunderbuss",
+          "ok": true
+        },
+        {
+          "id": "codex_includes_galvanized_steel",
           "ok": true
         },
         {
@@ -92,6 +236,150 @@
         },
         {
           "id": "partial_failure_retry_recovery",
+          "ok": true
+        },
+        {
+          "id": "reaudit_primed_blunderbuss",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_fury",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_vigor",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_sure_footed",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_charged_chamber",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_fast_deflection",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_electrified_barrel",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_magnetic_might",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_agility_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_coaction_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_cunning_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_endurance_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_power_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_speed_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_stealth_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_adarza_claws",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_galvanized_steel",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "codex_excludes_primed_blunderbuss",
+          "ok": true
+        },
+        {
+          "id": "codex_includes_galvanized_steel",
           "ok": true
         },
         {
@@ -151,6 +439,150 @@
           }
         },
         {
+          "id": "reaudit_primed_blunderbuss",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "reaudit_primed_fury",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "reaudit_primed_vigor",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "reaudit_primed_sure_footed",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "reaudit_primed_charged_chamber",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "reaudit_primed_fast_deflection",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "reaudit_primed_electrified_barrel",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "reaudit_magnetic_might",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "reaudit_agility_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "reaudit_coaction_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "reaudit_cunning_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "reaudit_endurance_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "reaudit_power_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "reaudit_speed_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "reaudit_stealth_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "reaudit_adarza_claws",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "reaudit_galvanized_steel",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "codex_excludes_primed_blunderbuss",
+          "ok": true
+        },
+        {
+          "id": "codex_includes_galvanized_steel",
+          "ok": true
+        },
+        {
           "id": "cross_page_surfaces",
           "ok": true
         }
@@ -207,6 +639,150 @@
           }
         },
         {
+          "id": "reaudit_primed_blunderbuss",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "reaudit_primed_fury",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "reaudit_primed_vigor",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "reaudit_primed_sure_footed",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "reaudit_primed_charged_chamber",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "reaudit_primed_fast_deflection",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "reaudit_primed_electrified_barrel",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "reaudit_magnetic_might",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "reaudit_agility_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "reaudit_coaction_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "reaudit_cunning_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "reaudit_endurance_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "reaudit_power_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "reaudit_speed_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "reaudit_stealth_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "reaudit_adarza_claws",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "reaudit_galvanized_steel",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        {
+          "id": "codex_excludes_primed_blunderbuss",
+          "ok": true
+        },
+        {
+          "id": "codex_includes_galvanized_steel",
+          "ok": true
+        },
+        {
           "id": "cross_page_surfaces",
           "ok": true
         }
@@ -248,6 +824,150 @@
         },
         {
           "id": "long_list_expansion",
+          "ok": true
+        },
+        {
+          "id": "reaudit_primed_blunderbuss",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_fury",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_vigor",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_sure_footed",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_charged_chamber",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_fast_deflection",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_electrified_barrel",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_magnetic_might",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_agility_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_coaction_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_cunning_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_endurance_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_power_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_speed_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_stealth_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_adarza_claws",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_galvanized_steel",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "codex_excludes_primed_blunderbuss",
+          "ok": true
+        },
+        {
+          "id": "codex_includes_galvanized_steel",
           "ok": true
         },
         {
@@ -295,6 +1015,150 @@
           "ok": true
         },
         {
+          "id": "reaudit_primed_blunderbuss",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_fury",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_vigor",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_sure_footed",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_charged_chamber",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_fast_deflection",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_electrified_barrel",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_magnetic_might",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_agility_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_coaction_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_cunning_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_endurance_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_power_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_speed_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_stealth_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_adarza_claws",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_galvanized_steel",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "codex_excludes_primed_blunderbuss",
+          "ok": true
+        },
+        {
+          "id": "codex_includes_galvanized_steel",
+          "ok": true
+        },
+        {
           "id": "cross_page_surfaces",
           "ok": true
         }
@@ -336,6 +1200,150 @@
         },
         {
           "id": "long_list_expansion",
+          "ok": true
+        },
+        {
+          "id": "reaudit_primed_blunderbuss",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "reaudit_primed_fury",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "reaudit_primed_vigor",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "reaudit_primed_sure_footed",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "reaudit_primed_charged_chamber",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "reaudit_primed_fast_deflection",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "reaudit_primed_electrified_barrel",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "reaudit_magnetic_might",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "reaudit_agility_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "reaudit_coaction_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "reaudit_cunning_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "reaudit_endurance_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "reaudit_power_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "reaudit_speed_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "reaudit_stealth_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "reaudit_adarza_claws",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "reaudit_galvanized_steel",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "codex_excludes_primed_blunderbuss",
+          "ok": true
+        },
+        {
+          "id": "codex_includes_galvanized_steel",
           "ok": true
         },
         {
@@ -383,6 +1391,150 @@
           "ok": true
         },
         {
+          "id": "reaudit_primed_blunderbuss",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "reaudit_primed_fury",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "reaudit_primed_vigor",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "reaudit_primed_sure_footed",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "reaudit_primed_charged_chamber",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "reaudit_primed_fast_deflection",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "reaudit_primed_electrified_barrel",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "reaudit_magnetic_might",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "reaudit_agility_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "reaudit_coaction_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "reaudit_cunning_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "reaudit_endurance_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "reaudit_power_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "reaudit_speed_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "reaudit_stealth_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "reaudit_adarza_claws",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "reaudit_galvanized_steel",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          }
+        },
+        {
+          "id": "codex_excludes_primed_blunderbuss",
+          "ok": true
+        },
+        {
+          "id": "codex_includes_galvanized_steel",
+          "ok": true
+        },
+        {
           "id": "cross_page_surfaces",
           "ok": true
         }
@@ -427,6 +1579,150 @@
           "ok": true
         },
         {
+          "id": "reaudit_primed_blunderbuss",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_fury",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_vigor",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_sure_footed",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_charged_chamber",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_fast_deflection",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_electrified_barrel",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_magnetic_might",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_agility_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_coaction_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_cunning_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_endurance_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_power_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_speed_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_stealth_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_adarza_claws",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_galvanized_steel",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "codex_excludes_primed_blunderbuss",
+          "ok": true
+        },
+        {
+          "id": "codex_includes_galvanized_steel",
+          "ok": true
+        },
+        {
           "id": "cross_page_surfaces",
           "ok": true
         }
@@ -468,6 +1764,150 @@
         },
         {
           "id": "long_list_expansion",
+          "ok": true
+        },
+        {
+          "id": "reaudit_primed_blunderbuss",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_fury",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_vigor",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_sure_footed",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_charged_chamber",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_fast_deflection",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_primed_electrified_barrel",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_magnetic_might",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_agility_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_coaction_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_cunning_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_endurance_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_power_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_speed_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_stealth_drift",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_adarza_claws",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "reaudit_galvanized_steel",
+          "ok": true,
+          "dims": {
+            "scrollWidth": 1440,
+            "clientWidth": 1440
+          }
+        },
+        {
+          "id": "codex_excludes_primed_blunderbuss",
+          "ok": true
+        },
+        {
+          "id": "codex_includes_galvanized_steel",
           "ok": true
         },
         {

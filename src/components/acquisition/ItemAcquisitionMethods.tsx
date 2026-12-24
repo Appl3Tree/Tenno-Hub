@@ -26,6 +26,8 @@ const DISPOSITION_BADGE_TONE: Record<ItemAcquisitionDispositionStatus, string> =
     "trade-only": "border-[color:var(--wf-warning)]/40 bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-warning)]",
     entitlement: "border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)] text-[color:var(--wf-info)]",
     "wrapper-redirect": "border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] text-[color:var(--wf-accent-text)]",
+    unreleased: "border-[color:var(--wf-danger)]/45 bg-[color:var(--wf-danger-soft)] text-[color:var(--wf-danger)]",
+    unresolved: "border-[color:var(--wf-warning)]/50 bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-warning)]",
 };
 
 function resolveCatalogDetailRef(id: string): { ref: SearchDetailRef; name: string } | null {

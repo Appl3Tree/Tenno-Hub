@@ -7,43 +7,54 @@
     "wikiCircuitRevision": 2832575,
     "wikiNormalCircuitRevision": 2832575
   },
-  "totalOccurrences": 80241,
-  "distinctResolvedExactItems": 9179,
+  "totalOccurrences": 81433,
+  "distinctResolvedExactItems": 12219,
   "countsByDataset": {
     "official_drop_tables": 44250,
     "public_export_regions": 123,
     "public_export_syndicates": 1933,
-    "public_export_recipes": 2185,
+    "public_export_recipes": 2183,
     "public_export_relics": 20168,
-    "public_export_market": 6577,
+    "public_export_market": 4057,
     "wiki_circuit_rewards": 255,
-    "syndicate_vendor_catalog": 4750
+    "syndicate_vendor_catalog": 5811,
+    "wiki_primary_mechanics": 2653
   },
   "countsBySection": {
     "AdditionalItemByAvatar": 76,
+    "ArbitrationHonors": 53,
+    "AspirantZorbaOfferings": 1,
+    "BaroVoidTrader": 481,
     "BlueprintByAvatar": 575,
-    "BoosterPacks": 2538,
+    "BoosterPacks": 18,
     "CetusBounties": 711,
     "CircuitIncarnonMarket": 45,
     "CircuitNormalWarframes": 165,
     "CircuitSteelPathIncarnons": 45,
-    "ClanDojoBlueprintReplication": 160,
-    "ClanResearchRecipes": 160,
+    "ClanDojoBlueprintReplication": 158,
+    "ClanResearchRecipes": 158,
+    "DailyTributeMilestones": 8,
     "DeimosBounties": 893,
+    "EnemySpecialDrops": 4,
     "EntratiLabBounties": 41,
-    "FoundryRecipes": 1865,
+    "FoundryRecipes": 1867,
     "HexBounties": 59,
+    "IronWakeFlawedMods": 103,
     "JunctionRewards": 42,
     "Keys": 668,
+    "LuaHallsOfAscension": 7,
     "MarketCredits": 214,
     "MarketPlatinum": 3064,
     "Missions": 10560,
     "ModByAvatar": 7512,
-    "OtakCitrineExchange": 4,
+    "OtakCitrineExchange": 19,
+    "PrimeResurgenceVarzia": 24,
     "PrimeSellingDucats": 761,
+    "QuestRewards": 10,
     "RegionMiscItemFees": 4,
     "RegionMissionRewards": 77,
     "RelicManifests": 20168,
+    "RelicRefinement": 2520,
     "Relics": 20048,
     "ResourceByAvatar": 1711,
     "SigilByAvatar": 81,
@@ -51,16 +62,16 @@
     "Sorties": 17,
     "SyndicateFavours": 1931,
     "SyndicateInitiationRewards": 2,
-    "SyndicateVendorOfferings": 2463,
+    "SyndicateVendorOfferings": 2951,
     "Transient": 781,
     "WfcdSyndicates": 2283,
     "ZarimanBounties": 43
   },
   "countsByResolutionStatus": {
-    "resolved_exact": 76177,
-    "resolved_multi_variant_explicit": 30,
-    "ambiguous_candidates": 35,
-    "unmatched_label": 3999
+    "resolved_exact": 77324,
+    "resolved_multi_variant_explicit": 41,
+    "ambiguous_candidates": 46,
+    "unmatched_label": 4022
   },
   "countsByDatasetAndResolutionStatus": {
     "official_drop_tables": {
@@ -82,7 +93,7 @@
       "unmatched_label": 36
     },
     "public_export_recipes": {
-      "resolved_exact": 2103,
+      "resolved_exact": 2101,
       "resolved_multi_variant_explicit": 0,
       "ambiguous_candidates": 0,
       "unmatched_label": 82
@@ -94,7 +105,7 @@
       "unmatched_label": 0
     },
     "public_export_market": {
-      "resolved_exact": 6577,
+      "resolved_exact": 4057,
       "resolved_multi_variant_explicit": 0,
       "ambiguous_candidates": 0,
       "unmatched_label": 0
@@ -106,32 +117,38 @@
       "unmatched_label": 0
     },
     "syndicate_vendor_catalog": {
-      "resolved_exact": 4591,
-      "resolved_multi_variant_explicit": 19,
-      "ambiguous_candidates": 22,
-      "unmatched_label": 118
+      "resolved_exact": 5617,
+      "resolved_multi_variant_explicit": 30,
+      "ambiguous_candidates": 33,
+      "unmatched_label": 131
+    },
+    "wiki_primary_mechanics": {
+      "resolved_exact": 2643,
+      "resolved_multi_variant_explicit": 0,
+      "ambiguous_candidates": 0,
+      "unmatched_label": 10
     }
   },
   "countsByUnmatchedReason": {
-    "currency_endo": 2236,
-    "currency_credits": 510,
+    "currency_endo": 2238,
+    "currency_credits": 513,
     "currency_standing_or_other": 1,
     "placeholder_regional_pool": 811,
     "mission_only_pickup_or_lore": 20,
     "internal_engine_or_delivery_item": 37,
     "retired_or_historical_entry": 0,
-    "missing_catalog_entry": 384
+    "missing_catalog_entry": 402
   },
   "slotMultiplicity": {
-    "totalPools": 12961,
-    "singleSlotOccurrences": 78185,
-    "multiSlotOccurrences": 2056,
-    "multiSlotGroups": 902,
+    "totalPools": 12952,
+    "singleSlotOccurrences": 79378,
+    "multiSlotOccurrences": 2055,
+    "multiSlotGroups": 903,
     "maxSlotCountInSinglePool": 7,
     "countsBySlotMultiplicity": {
-      "1": 78185,
-      "2": 1490,
-      "3": 330,
+      "1": 79378,
+      "2": 1498,
+      "3": 321,
       "4": 76,
       "5": 45,
       "6": 108,

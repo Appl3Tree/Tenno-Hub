@@ -25,7 +25,7 @@ export function buildSeasonalVendorCosmetics(existing: readonly AcquisitionRoute
             sourceDataset: evidence.dataset, rationale: "Exact cosmetic named in the pinned acquisition section.", evidence },
             quantityMin: 1, quantityMax: 1, chance: { kind: "known" as const, value: 1, semantics: "guaranteed" as const },
             inputDisposition: "none" as const, inputs: [], availability: "available" as const, evidence: [evidence] };
-        if (e.nightwaveRankRevision && e.nightwaveOfferRevision && e.nightwaveCred && e.naberusRevision && e.motherTokens) {
+        if (e.nightwaveRankRevision && e.nightwaveOfferRevision && e.naberusRevision && e.motherTokens) {
             const official: SourceEvidence = { source: "official", dataset: "Warframe Update 44: Iceblade of Narin",
                 sourceUrl: research.officialUpdate, field: "Nightwave Offerings and Naberus additions", confidence: "verified" };
             result.push(AcquisitionRouteSchema.parse({ ...base, id: id(e.itemId, "rank"), sourceId: "data:nightwave/rank-reward",
@@ -35,9 +35,10 @@ export function buildSeasonalVendorCosmetics(existing: readonly AcquisitionRoute
                 evidence: [evidence, wiki(e.nightwaveRankRevision, "Rank 30 historical reward")] }));
             result.push(AcquisitionRouteSchema.parse({ ...base, id: id(e.itemId, "cred"), sourceId: "data:nightwave/cred-offerings",
                 sourceKind: "nightwave", context: { rotation: "Nightwave Cred Offerings", availabilityWindow: "Weekly store rotation" },
-                costsDisposition: "known", costs: [{ currencyId: "currency:nightwave-cred", amount: e.nightwaveCred }],
+                costsDisposition: e.nightwaveCred ? "known" : "unknown",
+                costs: e.nightwaveCred ? [{ currencyId: "currency:nightwave-cred", amount: e.nightwaveCred }] : [],
                 prerequisitesDisposition: "known", prerequisites: [{ kind: "other", id: PR.ACTIVITY_NIGHTWAVE }],
-                evidence: [evidence, wiki(e.nightwaveOfferRevision, "Weekly Cred offering and price", "Warframe Wiki: Nightwave Offerings"), official] }));
+                evidence: [evidence, wiki(e.nightwaveOfferRevision, "Weekly Cred offering", "Warframe Wiki: Nightwave Offerings"), official] }));
             result.push(AcquisitionRouteSchema.parse({ ...base, id: id(e.itemId, "naberus"), sourceId: "data:vendor/deimos/daughter",
                 sourceKind: "vendor", context: { isEvent: true, availabilityWindow: "Nights of Naberus", locationLabel: "Daughter, Necralisk" },
                 costsDisposition: "known", costs: [{ currencyId: token, amount: e.motherTokens }],

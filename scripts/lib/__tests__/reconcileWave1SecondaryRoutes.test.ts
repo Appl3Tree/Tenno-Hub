@@ -81,13 +81,12 @@ describe("reconcileWave1SecondaryRoutes", () => {
         expect(result.routes.every((entry) => entry.evidence.some((proof) => proof.source === "public-export"))).toBe(true);
     });
 
-    it("quarantines flawed mods and creates the Iron Wake replacement", () => {
+    it("quarantines retired flawed mod drop rows without fabricating speculative Iron Wake replacements", () => {
         const flawedId = "mods:/Lotus/Upgrades/Mods/Warframe/Beginner/FixtureBeginner";
         const result = reconcile([route({ rewardItemId: flawedId, rewardAlias: { ...route().rewardAlias, value: "Fixture Flawed Mod" } })]);
         expect(result.quarantined[0]?.reason).toBe("retired-replaced");
-        expect(result.quarantined[0]?.replacementSourceId).toBe("data:vendor/iron-wake/dumpster");
-        expect(result.routes[0]?.sourceId).toBe("data:vendor/iron-wake/palladino");
-        expect(result.routes[0]?.evidence.some((entry) => entry.source === "warframe-wiki")).toBe(true);
+        expect(result.quarantined[0]?.replacementSourceId).toBe("data:vendor/iron-wake/steel-meridian-surplus");
+        expect(result.routes).toHaveLength(0);
     });
 
     it("quarantines Vesper Relay ghost medallions and obsolete Derelict routes", () => {
@@ -114,7 +113,7 @@ describe("reconcileWave1SecondaryRoutes", () => {
             protectedItems: new Set([protectedId]),
         });
         expect(result.quarantined).toHaveLength(3);
-        expect(result.routes.filter((entry) => entry.rewardItemId === flawedId)).toHaveLength(1);
+        expect(result.routes.filter((entry) => entry.rewardItemId === flawedId)).toHaveLength(0);
         expect(result.routes.find((entry) => entry.rewardItemId === protectedId)).toBeUndefined();
         expect(result.stats.certificationConflicts).toBe(1);
     });

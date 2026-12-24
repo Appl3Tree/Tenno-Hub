@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { gunzipSync } from "node:zlib";
 import type { NormalizedAcquisitionRouteDataset } from "../src/domain/items/normalizedFarmingData";
@@ -13,6 +14,11 @@ import { getAcquisitionByCatalogId } from "../src/catalog/items/itemAcquisition"
 import { createCatalogSourceAccessEvaluator } from "../src/domain/logic/sharedRequirementCatalog";
 import { isInternalFarmingRecord, isMissionLaunchDescriptor } from "../src/domain/items/internalFarmingRecord";
 import { seedLoadedItemAcquisitionDispositions, type ItemAcquisitionDisposition } from "../src/domain/items/itemAcquisitionDispositions";
+import {
+    isNonPlayableCatalogRecord,
+    resolveVerifiedTradability,
+} from "../src/domain/catalog/unreleasedCatalogRecords";
+import type { ReauditReportV2 } from "./runIndependentPassBReview";
 
 type CandidateSummary = {
     totalRoutes?: number;
@@ -78,7 +84,9 @@ const CANDIDATE_PATH = "scripts/data/acquisition-overhaul/candidate-summary.v1.j
 const OBTAINABILITY_AUDIT_PATH = "src/data/_generated/farming-obtainability-audit.v1.auto.json";
 const REMAINING_DISPOSITIONS_PATH = "scripts/data/acquisition-overhaul/remaining-item-dispositions.v1.json";
 
-const routesGunzipped = gunzipSync(await readFile(ROUTES_PATH));
+const routesGzippedBytes = await readFile(ROUTES_PATH);
+const actualRouteGzipSha256 = createHash("sha256").update(routesGzippedBytes).digest("hex");
+const routesGunzipped = gunzipSync(routesGzippedBytes);
 const actualRouteSnapshotSha256 = createHash("sha256").update(routesGunzipped).digest("hex");
 const routesData = JSON.parse(routesGunzipped.toString("utf8")) as NormalizedAcquisitionRouteDataset;
 const quarantine = parseAcquisitionQuarantineLedger(JSON.parse(await readFile(QUARANTINE_PATH, "utf8"))) as AcquisitionQuarantineLedger;
@@ -359,21 +367,34 @@ if (missingIngredientCount > 0 || missingBlueprintCount > 0) {
 
 // Hard gate: 0 searchable Codex items may lack all three of { normalizedRoute, craftingRecipe, runtimeDisposition }.
 const DISPOSITIONS_PATH = "public/data/acquisition-dispositions.v1.auto.json.gz";
-const dispositionsData = JSON.parse(gunzipSync(await readFile(DISPOSITIONS_PATH)).toString("utf8")) as {
+const dispGzippedBytes = await readFile(DISPOSITIONS_PATH);
+const actualDispositionsGzipSha256 = createHash("sha256").update(dispGzippedBytes).digest("hex");
+const dispUncompressedBytes = gunzipSync(dispGzippedBytes);
+const actualDispositionsUncompressedSha256 = createHash("sha256").update(dispUncompressedBytes).digest("hex");
+const dispositionsData = JSON.parse(dispUncompressedBytes.toString("utf8")) as {
     schemaVersion: number;
     byCatalogId: Record<string, ItemAcquisitionDisposition>;
 };
+const BANNED_STATS_OR_OVERVIEW_LOCATOR_RE =
+    /(?:#(?:stats|rank[_ -]?table|ranks|characteristics|max[_ -]?rank)\b|^(?:Mod#Acquisition|Mods#|Warframe#|Main_Page))/i;
 const invalidRuntimeDispositions: string[] = [];
 for (const [catalogId, disp] of Object.entries(dispositionsData.byCatalogId)) {
+    const statusStr = String(disp.status);
+    const hasBannedLocator = (disp.evidenceLinks ?? []).some((link) =>
+        BANNED_STATS_OR_OVERVIEW_LOCATOR_RE.test(link.locator ?? ""),
+    );
     if (
-        disp.status === "gameplay-unverified"
-        || /^verified-unproven/i.test(disp.status)
+        statusStr === "unresolved"
+        || statusStr === "gameplay-unverified"
+        || statusStr === "recent-update"
+        || /^verified-unproven/i.test(statusStr)
         || FORBIDDEN_PLACEHOLDER_TEXT_RE.test(disp.label)
         || FORBIDDEN_PLACEHOLDER_TEXT_RE.test(disp.reason)
         || /verified-unproven/i.test(disp.reason)
         || FORBIDDEN_EVIDENCE_URL_RE.test(disp.wikiUrl)
+        || hasBannedLocator
     ) {
-        invalidRuntimeDispositions.push(`${catalogId} (${disp.status}: ${disp.label})`);
+        invalidRuntimeDispositions.push(`${catalogId} (${statusStr}: ${disp.label})`);
     }
 }
 if (invalidRuntimeDispositions.length > 0) {
@@ -445,4 +466,203 @@ console.log(JSON.stringify({
 }, null, 2));
 if (coreGameplayUnknown !== 0) {
     throw new Error(`Core gameplay Inventory Access has ${coreGameplayUnknown}/${coreGameplayTotal} unresolved "unknown" items (expected exact 0): ${coreGameplayUnknownIds.slice(0, 15).join(", ")}`);
+}
+
+// ============================================================================
+// Hard Gate: Two-Pass Independent Reaudit v2 (No ThreeSourceLedgerEngine/v1!)
+// ============================================================================
+const ENTRIES_LEDGER_PATH = "scripts/data/acquisition-verification/entries.v1.json.gz";
+if (existsSync(ENTRIES_LEDGER_PATH)) {
+    const entriesDoc = JSON.parse(gunzipSync(await readFile(ENTRIES_LEDGER_PATH)).toString("utf8")) as {
+        entries: Array<{ canonicalId: string; reviewer?: string }>;
+    };
+    const selfCertified = entriesDoc.entries.filter((e) => e.reviewer === "ThreeSourceLedgerEngine/v1");
+    if (selfCertified.length > 0) {
+        throw new Error(
+            `Banned ThreeSourceLedgerEngine/v1 self-certified entries remain (${selfCertified.length}): ${selfCertified.slice(0, 10).map((e) => e.canonicalId).join(", ")}`,
+        );
+    }
+}
+
+const REAUDIT_REPORT_PATH = "scripts/data/acquisition-reaudit/reaudit-report.v2.json";
+if (!existsSync(REAUDIT_REPORT_PATH)) {
+    throw new Error(
+        `Required Pass B report ${REAUDIT_REPORT_PATH} is missing. Run 'npx tsx scripts/runIndependentPassBReview.ts'.`,
+    );
+}
+const reauditReport = JSON.parse(await readFile(REAUDIT_REPORT_PATH, "utf8")) as ReauditReportV2;
+if (reauditReport.fingerprints.productionRoutesSha256 !== actualRouteGzipSha256) {
+    throw new Error(
+        `Stale ${REAUDIT_REPORT_PATH}: productionRoutesSha256=${reauditReport.fingerprints.productionRoutesSha256}, shipped=${actualRouteGzipSha256}.`,
+    );
+}
+if (reauditReport.fingerprints.productionDispositionsSha256 !== actualDispositionsGzipSha256) {
+    throw new Error(
+        `Stale ${REAUDIT_REPORT_PATH}: productionDispositionsSha256=${reauditReport.fingerprints.productionDispositionsSha256}, shipped=${actualDispositionsGzipSha256}.`,
+    );
+}
+if (
+    reauditReport.fingerprints.productionDispositionsUncompressedSha256
+    && reauditReport.fingerprints.productionDispositionsUncompressedSha256 !== actualDispositionsUncompressedSha256
+) {
+    throw new Error(
+        `Stale ${REAUDIT_REPORT_PATH}: productionDispositionsUncompressedSha256=${reauditReport.fingerprints.productionDispositionsUncompressedSha256}, shipped=${actualDispositionsUncompressedSha256}.`,
+    );
+}
+if (
+    reauditReport.passAResearcherId === "ThreeSourceLedgerEngine/v1"
+    || reauditReport.passBReviewerId === "ThreeSourceLedgerEngine/v1"
+    || reauditReport.passAResearcherId === reauditReport.passBReviewerId
+    || reauditReport.invariantCounts.threeSourceSelfSignerCount > 0
+) {
+    throw new Error(
+        `Invalid Pass A / Pass B signer independence in ${REAUDIT_REPORT_PATH}: PassA=${reauditReport.passAResearcherId}, PassB=${reauditReport.passBReviewerId}.`,
+    );
+}
+if (reauditReport.invariantCounts.unresolvedDispositionsCount > 0) {
+    throw new Error(`Reaudit report has ${reauditReport.invariantCounts.unresolvedDispositionsCount} unresolved dispositions.`);
+}
+if (reauditReport.verdictCounts.disputed > 0 || reauditReport.verdictCounts.reopened > 0) {
+    throw new Error(
+        `Reaudit report has non-zero disputed (${reauditReport.verdictCounts.disputed}) or reopened (${reauditReport.verdictCounts.reopened}) Pass B receipts.`,
+    );
+}
+if (reauditReport.invariantCounts.bannedStatsOrOverviewSupportCitationsCount > 0) {
+    throw new Error(
+        `Reaudit report has ${reauditReport.invariantCounts.bannedStatsOrOverviewSupportCitationsCount} banned #Stats/Mod#Acquisition support citations.`,
+    );
+}
+if (
+    reauditReport.invariantCounts.unreleasedLeakedToPlayableCodexCount > 0
+    || reauditReport.invariantCounts.unreleasedLeakedToActiveRoutesCount > 0
+) {
+    throw new Error(
+        `Reaudit report detected unreleased record leakage (codex=${reauditReport.invariantCounts.unreleasedLeakedToPlayableCodexCount}, routes=${reauditReport.invariantCounts.unreleasedLeakedToActiveRoutesCount}).`,
+    );
+}
+if (!reauditReport.validatorSummary.passed || reauditReport.validatorSummary.failureCount > 0) {
+    throw new Error(
+        `validateReauditBundle failed in ${REAUDIT_REPORT_PATH} (${reauditReport.validatorSummary.failureCount} failures): ${JSON.stringify(reauditReport.validatorSummary.countsByCode)}.`,
+    );
+}
+
+// ============================================================================
+// Explicit Regression Assertions: 16 Live Examples + Galvanized Melee Mods
+// ============================================================================
+const searchableIdSet = new Set<string>();
+for (const entry of searchableEntries) {
+    searchableIdSet.add(entry.id);
+    searchableIdSet.add(`items:${entry.id}`);
+    searchableIdSet.add(`mods:${entry.id}`);
+}
+const getShippedRoutesFor = (id: string) =>
+    routesData.acquisitionRoutes.filter(
+        (r) => r.rewardItemId === id || (id.startsWith("mods:") && r.rewardItemId === `items:${id.slice(5)}`),
+    );
+const getShippedDispFor = (id: string) =>
+    dispositionsData.byCatalogId[id] ?? (id.startsWith("mods:") ? dispositionsData.byCatalogId[`items:${id.slice(5)}`] : undefined);
+
+// Unreleased records must NEVER appear in playable Codex or active routes
+const leakedNonPlayableRoutes = routesData.acquisitionRoutes.filter((r) => isNonPlayableCatalogRecord(r.rewardItemId));
+if (leakedNonPlayableRoutes.length > 0) {
+    throw new Error(
+        `Unreleased/non-playable records leaked into active shipped routes (${leakedNonPlayableRoutes.length}): ${leakedNonPlayableRoutes.slice(0, 10).map((r) => r.rewardItemId).join(", ")}`,
+    );
+}
+const leakedNonPlayableCodex = searchableEntries.filter((e) => isNonPlayableCatalogRecord(e.id));
+if (leakedNonPlayableCodex.length > 0) {
+    throw new Error(
+        `Unreleased/non-playable records leaked into playable Codex (${leakedNonPlayableCodex.length}): ${leakedNonPlayableCodex.slice(0, 10).map((e) => `${e.name} (${e.id})`).join(", ")}`,
+    );
+}
+
+// 1-4. Unreleased Primed Mods: Blunderbuss, Charged Chamber, Fast Deflection, Electrified Barrel
+for (const [id, name] of [
+    ["mods:/Lotus/Upgrades/Mods/Shotgun/Expert/WeaponCritChanceModExpert", "Primed Blunderbuss"],
+    ["mods:/Lotus/Upgrades/Mods/Rifle/Expert/SniperReloadDamageModExpert", "Primed Charged Chamber"],
+    ["mods:/Lotus/Upgrades/Mods/Warframe/Expert/AvatarShieldRechargeRateModExpert", "Primed Fast Deflection"],
+    ["mods:/Lotus/Upgrades/Mods/Archwing/Rifle/Expert/ArchwingWeaponElectricityDamageModExpert", "Primed Electrified Barrel"],
+] as const) {
+    if (!isNonPlayableCatalogRecord(id) || getShippedRoutesFor(id).length > 0 || searchableIdSet.has(id)) {
+        throw new Error(`Regression failure: ${name} (${id}) must be excluded/unreleased with 0 active routes and absent from playable Codex.`);
+    }
+}
+
+// 5-7. Daily Tribute Primed Mods: Primed Fury, Primed Vigor, Primed Sure Footed
+for (const [id, name] of [
+    ["mods:/Lotus/Upgrades/Mods/Melee/Expert/WeaponFireRateModExpert", "Primed Fury"],
+    ["mods:/Lotus/Upgrades/Mods/Warframe/Expert/VigorModExpert", "Primed Vigor"],
+    ["mods:/Lotus/Upgrades/Mods/Warframe/Expert/AvatarKnockdownResistanceModExpert", "Primed Sure Footed"],
+] as const) {
+    const routes = getShippedRoutesFor(id);
+    const disp = getShippedDispFor(id);
+    const hasDt =
+        routes.some((r) => /daily[-_ ]?tribute/i.test(`${r.sourceId} ${r.context.locationLabel ?? ""}`))
+        || Boolean(disp && /daily tribute/i.test(`${disp.label} ${disp.reason}`));
+    if (!hasDt || (disp && /flawed mod variant/i.test(disp.label)) || resolveVerifiedTradability(id, true) !== false) {
+        throw new Error(`Regression failure: ${name} (${id}) must be Daily Tribute (not Flawed Mod Variant) and untradeable.`);
+    }
+}
+
+// 8. Magnetic Might: The Hex quest inbox, untradeable, NOT trade-only
+{
+    const id = "mods:/Lotus/Upgrades/Mods/Pistol/DualStat/MagneticCritDamagePistolMod";
+    const routes = getShippedRoutesFor(id);
+    const disp = getShippedDispFor(id);
+    const hasHex =
+        routes.some((r) => /the[-_ ]?hex/i.test(`${r.sourceId} ${r.context.locationLabel ?? ""}`))
+        || Boolean(disp && /the hex/i.test(`${disp.label} ${disp.reason}`));
+    if (!hasHex || disp?.status === "trade-only" || resolveVerifiedTradability(id, true) !== false) {
+        throw new Error(`Regression failure: Magnetic Might (${id}) must be The Hex inbox reward, untradeable, and NOT trade-only.`);
+    }
+}
+
+// 9-15. All 7 Lua Drift Mods (including Collaboration Test for Coaction Drift)
+for (const [id, name, testRoom] of [
+    ["mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModAgility", "Agility Drift", "Agility Test"],
+    ["mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModCollaboration", "Coaction Drift", "Collaboration Test"],
+    ["mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModCunning", "Cunning Drift", "Cunning Test"],
+    ["mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModEndurance", "Endurance Drift", "Endurance Test"],
+    ["mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModPower", "Power Drift", "Power Test"],
+    ["mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModSpeed", "Speed Drift", "Speed Test"],
+    ["mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModStealth", "Stealth Drift", "Stealth Test"],
+] as const) {
+    const routes = getShippedRoutesFor(id);
+    const disp = getShippedDispFor(id);
+    const hasLuaHall = routes.some((r) =>
+        /lua|halls-of-ascension|orokin/i.test(`${r.sourceId} ${r.context.locationLabel ?? ""} ${r.context.stageLabel ?? ""}`),
+    );
+    const hasRoom =
+        name !== "Coaction Drift"
+        || routes.some((r) => /collaboration test/i.test(`${r.context.stageLabel ?? ""} ${r.context.locationLabel ?? ""} ${r.context.variant ?? ""}`));
+    if (!hasLuaHall || !hasRoom || disp?.status === "trade-only") {
+        throw new Error(`Regression failure: ${name} (${id}) must have active Lua Halls of Ascension route (${testRoom}) and NOT be trade-only.`);
+    }
+}
+
+// 16. Adarza Claws: Beast Companion Weapon, 0 MR XP, untradeable, NOT Companion Precept
+{
+    const id = "items:/Lotus/Types/Friendly/Pets/BeastWeapons/AdarzaPetWeapon";
+    const routes = getShippedRoutesFor(id);
+    const disp = getShippedDispFor(id);
+    const isBeastWeapon =
+        Boolean(disp && /beast|companion weapon|claws/i.test(`${disp.label} ${disp.reason}`))
+        || routes.some((r) => /adarza|incubator|companion/i.test(`${r.sourceId} ${r.context.locationLabel ?? ""}`));
+    if (!isBeastWeapon || (disp && /companion precept/i.test(disp.label)) || resolveVerifiedTradability(id, true) !== false) {
+        throw new Error(`Regression failure: Adarza Claws (${id}) must be Beast Companion Weapon (not Companion Precept), 0 MR XP, and untradeable.`);
+    }
+}
+
+// 17-19. Galvanized Steel / Reflex / Elementalist: Arbitration Honors (20 Vitus Essence)
+for (const [id, name] of [
+    ["mods:/Lotus/Upgrades/Mods/Melee/Expert/WeaponCritChanceSPMod", "Galvanized Steel"],
+    ["mods:/Lotus/Upgrades/Mods/Melee/Expert/WeaponHeavyAttackEfficiencySPMod", "Galvanized Reflex"],
+    ["mods:/Lotus/Upgrades/Mods/Melee/Expert/WeaponMeleeStatusChanceSPMod", "Galvanized Elementalist"],
+] as const) {
+    const routes = getShippedRoutesFor(id);
+    const disp = getShippedDispFor(id);
+    const hasArb = routes.some((r) => /arbitration/i.test(`${r.sourceId} ${r.context.locationLabel ?? ""}`));
+    if (!hasArb || (disp && /flawed mod variant/i.test(disp.label))) {
+        throw new Error(`Regression failure: ${name} (${id}) must have Arbitration Honors route and NOT be Flawed Mod Variant.`);
+    }
 }

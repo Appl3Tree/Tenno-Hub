@@ -2474,8 +2474,8 @@
     "status": "verified",
     "verification": "independently_verified",
     "playerTask": "Inspect every verified acquisition method, alternative, cost, probability, non-consumed threshold, conflict disclosure, and authoritative source link for any catalog entry without unknown mechanisms or silent omissions.",
-    "priorBehavior": "Judgement Points showed 'Special Gameplay' with no arena breakdown; Citrine Blueprint showed mislabeled 'Wiki' links to patch notes and Tenno-Hub GitHub root without its 8.62% vs 9.30% disagreement or Crystal Bastion Collection; 338 items carried verified-unproven-* placeholders and 2,430 certifications lacked Fandom checks.",
-    "currentEvidence": "Independent Canonical Entry Inventory (25,479 entries: 24,510 acquisition_bearing, 907 inherent_or_base, 62 redirected_wrapper), Sources-to-Items Inventory (80,241 occurrences across 9,179 distinct items), 76,437 live 3-source SourceCheck records (0 missing/failed pairs), 58,942 primary-verified production routes (100%, 0 forbidden URLs, 0 placeholders), 0 audit:acquisition-complete violations, 374/374 Vitest suites (2,522/2,522 tests + 8 fault-injection suites), 10/10 multi-browser E2E matrix (Chromium/WebKit/Firefox desktop & touch-mobile dark/light + 320px + 503 retry), 51/51 23-route smoke checks, and 30-run paired cold/warm benchmarks (desktop p95 94-193ms, 4x-CPU mobile p95 115-147ms, 0 startup ledger bytes).",
+    "priorBehavior": "Prior v1 audit failed acceptance with speculative Iron Wake /Expert/, Companion Precept /Pet|Sentinel|Beast/, and catch-all trade-only/Archived Game Record fallbacks (Primed Blunderbuss, Magnetic Might, 7 Lua Drift Mods, Adarza Claws), false exclusion of Update 37 Melee Galvanized mods, wiki-as-Official-Warframe-News mislabeling, self-signed receipts, and stale artifact hashes.",
+    "currentEvidence": "Full two-pass independent re-audit (Pass A AcquisitionBlindResearcher/PassA-v2 + distinct Pass B IndependentAcquisitionChallenger/PassB-v2): 25,352 canonical entries (24,386 acquisition_bearing, 903 inherent_or_base, 63 redirected_wrapper, 2,437 excluded non-playable/internal), 76,056 3-source provider checks (0 failed/missing), 25,352/25,352 confirmed (0 disputed, 69 released_retired validated with positive retirement evidence), 58,716 primary-verified routes (100%, 0 bare/forbidden URLs, 0 uncovered Codex, 0% core gameplay unknown), audit:acquisition-complete ok=true (0 violations), 10/10 fault-injection suites (45 tests), 19,601/19,601 real-browser rendered receipts (0 failed, exact routesSha256 508e56e9), 60 visually inspected dossiers across 9 contact sheets (Chromium & WebKit desktop dark + touch-mobile light), 10/10 multi-browser E2E matrix, 23-route smoke matrix (0 errors), 30-run paired benchmark passing all ceilings, and 0 dev leaks in dist/ (260.95 MiB).",
     "entryPaths": [
       "#search-detail",
       "#/codex",
@@ -2494,7 +2494,9 @@
       "Show All Acquisition Methods Toggle",
       "Source Disagreement Disclosure Details",
       "Partial Blueprint Load Retry Button",
-      "Acquisition Verification Dev Dashboard Search & Filters"
+      "Acquisition Verification Dev Dashboard Search & Filters",
+      "Strict v2 Receipt Validator & 10 Mandatory Fault-Injection Suites",
+      "All Applicable Dossier How-to-Get Panels, Evidence Links, Exclusions & 30-Run Performance Benchmark"
     ],
     "states": [
       "signed_out",
@@ -2521,22 +2523,31 @@
       "FEAT-FARMING",
       "FEAT-DEV-TRACKER"
     ],
-    "designDecision": "DEC-ACQUISITION-THREE-SOURCE-LEDGERS",
+    "designDecision": "DEC-ACQUISITION-REAUDIT-TWO-PASS-RECEIPTS",
     "acceptanceCriteria": [
-      "All 25,479 canonical entries complete online checks across DE Official, Warframe Wiki, and Fandom Wiki with zero missing or failed provider pairs",
-      "Judgement Points renders Nakki (0->10), Yam (10->15), and Vodyanoi (15->25) as separate non-consumed balance routes distinct from Merrow (25 held / 12 consumed)",
-      "Citrine Blueprint renders Tyana Pass (8.62% DE with 9.30% wiki conflict disclosure) and Otak (500/500) with accurate authority labels and zero Tenno-Hub repo links; finished Citrine includes 325p standalone and 740p Crystal Bastion Collection",
-      "All 8 mandatory fault-injection negative-control suites fail with exact entity/route diagnostics and pass cleanly when restored"
+      "Prior ThreeSourceLedgerEngine/v1 sign-off invalidated and baseline 87132c2 forensic snapshot preserved; every canonical record, exclusion, and alias earns fresh Pass A blind research + distinct Pass B independent review receipts",
+      "Zero speculative acquisition heuristics (no Iron Wake Expert regex, no /Pet|Sentinel|Beast/i precept regex, no fallback trade-only or Archived Game Record rules, no manualReleaseDates /Expert/ leakage, no wiki-as-Official-Warframe-News mislabeling)",
+      "All 16 live failure examples (Primed Blunderbuss, Primed Fury/Vigor/Sure Footed, Primed Charged Chamber/Fast Deflection/Electrified Barrel, Magnetic Might, all 7 Lua Drift Mods, Adarza Claws) plus Galvanized Steel/Reflex/Elementalist and all catalog records verified against actual authoritative online passages",
+      "All 10 mandatory fault-injection negative-control suites reject corrupted fixtures and pass restored valid fixtures; exhaustive multi-browser Chromium & WebKit desktop/touch-mobile verification + visual inspection pass on the final candidate"
     ],
     "testIds": [
       "QA-ACQ-WORKED-EXAMPLES-AND-UI",
-      "QA-ACQ-FAULT-INJECTION-AND-THREE-SOURCE"
+      "QA-ACQ-FAULT-INJECTION-AND-THREE-SOURCE",
+      "QA-ACQ-REAUDIT-16-LIVE-AND-FAULT-INJECTION",
+      "QA-ACQ-REAUDIT-EXHAUSTIVE-BROWSER-VISUAL"
     ],
     "defectIds": [
       "DEF-ACQ-JUDGEMENT-POINTS-ARENAS",
-      "DEF-ACQ-CITRINE-CONFLICT-AND-LINKS"
+      "DEF-ACQ-CITRINE-CONFLICT-AND-LINKS",
+      "DEF-ACQ-REAUDIT-PRIMED-BLUNDERBUSS-IRON-WAKE",
+      "DEF-ACQ-REAUDIT-TRADE-ONLY-AND-RETIRED-FALLBACKS",
+      "DEF-ACQ-REAUDIT-COMPANION-PRECEPT-REGEX",
+      "DEF-ACQ-REAUDIT-GALVANIZED-MELEE-FALSE-EXCLUSION",
+      "DEF-ACQ-REAUDIT-SELF-CERTIFICATION-AND-EVIDENCE"
     ],
     "evidenceRefs": [
+      "docs/product/ACQUISITION_REAUDIT_PROMPT.md",
+      "docs/product/evidence/baseline-87132c2-forensic-snapshot.json",
       "docs/product/ACQUISITION_VERIFICATION_MASTER_PROMPT.md",
       "docs/product/ACQUISITION_VERIFICATION_PLAN.md",
       "scripts/auditCompleteAcquisitionVerification.ts",
@@ -2544,8 +2555,8 @@
       "scripts/refreshAcquisitionVerificationIncremental.ts",
       "src/dev/AcquisitionVerificationPanel.tsx"
     ],
-    "commitSha": "2ff2982e838f62b503e1aaa6814fdb5188cca508",
-    "nextAction": "All pre-release verification gates passed; proceed to independent adversarial review, PR merge, and live GitHub Pages verification."
+    "commitSha": null,
+    "nextAction": "All two-pass independent re-audit gates passed (25,352/25,352 confirmed, 0 disputed, 10/10 fault-injection suites, 19,601/19,601 rendered browser receipts, 60 visually inspected dossiers across 9 contact sheets, 10/10 multi-browser E2E matrix, 30-run paired benchmark); ready for protected PR merge and live GitHub Pages verification."
   },
   {
     "id": "FEAT-CODEX-INCLUSION-EXCLUSION-FILTERS",

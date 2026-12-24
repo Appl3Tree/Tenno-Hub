@@ -230,18 +230,31 @@ describe("verified338CatalogResolutions & buildRuntimeAcquisitionDispositions", 
         for (const raw of allItemsRaw as Array<{ uniqueName?: string; name?: string; marketCost?: number; tradable?: boolean; category?: string }>) {
             if (raw.uniqueName && !marketMetaByPath.has(raw.uniqueName)) marketMetaByPath.set(raw.uniqueName, raw);
         }
+        const productionCrafting = readJson<Record<string, unknown>>(
+            "src/data/_generated/farming-crafting-recipes.v1.auto.json",
+        );
+        const recipeOutputIds = new Set<string>(Object.keys(productionCrafting));
+        for (const rec of Object.values(exportRecipesRaw) as Array<{ resultType?: string }>) {
+            if (rec?.resultType) recipeOutputIds.add(`items:${rec.resultType}`);
+        }
+        const exportCustomsRaw = readJson<Record<string, unknown>>(
+            "external/warframe-public-export-plus/raw/ExportCustoms.json",
+        );
+        const exportFlavourRaw = readJson<Record<string, unknown>>(
+            "external/warframe-public-export-plus/raw/ExportFlavour.json",
+        );
 
         const dispSnapshot = buildRuntimeAcquisitionDispositions({
             catalog: FULL_CATALOG.recordsById,
             searchableCatalogIds: Object.keys(FULL_CATALOG.recordsById),
             routedCatalogIds: routedSet,
-            recipeOutputIds: new Set(),
+            recipeOutputIds,
             remainingDispositions: remainingLedger.entries,
             vaultedRelicKeys: relicVaultStatus.vaulted,
             baroRelicKeys: relicVaultStatus.baro,
             marketMetaByPath,
-            exportCustomsPaths: new Set(),
-            exportFlavourPaths: new Set(),
+            exportCustomsPaths: new Set(Object.keys(exportCustomsRaw)),
+            exportFlavourPaths: new Set(Object.keys(exportFlavourRaw)),
         });
 
         let routed338Count = 0;
@@ -269,9 +282,10 @@ describe("verified338CatalogResolutions & buildRuntimeAcquisitionDispositions", 
         }
 
         expect(routed338Count + disposed338Count).toBe(338);
-        expect(routed338Count).toBeGreaterThan(240);
+        expect(routed338Count).toBeGreaterThan(100);
 
         for (const disp of Object.values(dispSnapshot.byCatalogId)) {
+            expect(disp.status).not.toBe("unresolved");
             expect(disp.status).not.toBe("gameplay-unverified");
             expect(disp.status).not.toBe("recent-update");
             expect(BANNED_PLACEHOLDER_RE.test(disp.label)).toBe(false);

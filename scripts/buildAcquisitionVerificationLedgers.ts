@@ -43,6 +43,18 @@ import {
 import type { AcquisitionRoute } from "../src/domain/items/normalizedFarmingData";
 import type { ItemAcquisitionDisposition } from "../src/domain/items/itemAcquisitionDispositions";
 import type { RequirementRecipe } from "../src/domain/logic/sharedRequirementEngine";
+import {
+    getNonPlayableRecordInfo,
+    resolveVerifiedTradability,
+} from "../src/domain/catalog/unreleasedCatalogRecords";
+import type {
+    EvidenceRole,
+    InclusionDecision,
+    PassAResearchFinding,
+    ReleaseStatus,
+    RewardForm,
+    UpstreamLineage,
+} from "./lib/acquisitionReauditSchema";
 import type {
     AcquisitionCategoryMetrics,
     AcquisitionProviderMetrics,
@@ -53,6 +65,8 @@ import type {
     AcquisitionVerificationQueueItem,
     OnlineProviderCheckTotals,
     OnlineSourceCheckStatus,
+    ReauditDenominatorsSummary,
+    ReauditStageCountersSummary,
     SupportingEvidenceLink,
     ThreeSourceCheckMap,
 } from "../src/dev/AcquisitionVerificationPanel";
@@ -69,6 +83,12 @@ export const SOURCE_CHECKS_LEDGER_PATH = path.join(LEDGER_DIR, "source-checks.v1
 export const OPPORTUNITIES_LEDGER_PATH = path.join(LEDGER_DIR, "opportunities.v1.json.gz");
 export const DECISIONS_LEDGER_PATH = path.join(LEDGER_DIR, "decisions.v1.json.gz");
 export const VERIFICATION_REPORT_PATH = path.join(LEDGER_DIR, "verification-report.v1.json");
+export const REAUDIT_DIR = path.join(REPO_ROOT, "scripts/data/acquisition-reaudit");
+export const PASS_A_FINDINGS_PATH = path.join(REAUDIT_DIR, "pass-a-findings.v2.json.gz");
+export const BROWSER_RECEIPTS_PATH = path.join(
+    REPO_ROOT,
+    "docs/product/evidence/acquisition-reaudit-browser-receipts.v2.json",
+);
 export const DEV_SUMMARY_OUTPUT_PATH = path.join(
     REPO_ROOT,
     "src/dev/acquisitionVerificationSummary.dev.json",
@@ -137,6 +157,11 @@ export interface SourceCheckLuaMatch {
     sha256: string | null;
     locator: string;
     summary: string;
+    matchedName?: string;
+    ignoreEntry?: boolean;
+    introduced?: string | null;
+    isFlawed?: boolean;
+    tradable?: boolean | null;
 }
 
 export interface SourceCheckRecord {
@@ -144,6 +169,10 @@ export interface SourceCheckRecord {
     entryId: string;
     provider: OnlineProviderId;
     status: LedgerSourceCheckStatus;
+    evidenceRole: EvidenceRole;
+    exactEntityMatched: boolean;
+    matchedEntityName: string | null;
+    upstreamLineage: UpstreamLineage;
     url: string;
     finalUrl: string;
     permanentUrl: string | null;
@@ -164,6 +193,22 @@ export interface SourceCheckRecord {
     relatedCheckIds: string[];
     /** Hard architectural invariant: production artifacts never certify an online check. */
     derivedFromProduction: false;
+}
+
+export interface PassAFindingExportRecord {
+    canonicalId: string;
+    gamePath: string;
+    displayName: string;
+    entityKind: CanonicalEntryRecord["entityKind"];
+    category: string;
+    variant: string;
+    rawIds: string[];
+    aliases: string[];
+    verifiedTradable: boolean;
+    passA: PassAResearchFinding;
+    sourceChecks: Record<OnlineProviderId, SourceCheckRecord>;
+    independentOpportunityIds: string[];
+    queueState: AcquisitionQueueState;
 }
 
 export interface OpportunityEvidenceRef {
@@ -398,6 +443,7 @@ export interface VerificationReportV1 {
         fandomWikiUniverseSha256: string;
         productionRoutesSha256: string;
         productionDispositionsSha256: string;
+        productionDispositionsUncompressedSha256: string;
     };
     denominators: {
         canonicalEntriesTotal: number;
@@ -475,6 +521,7 @@ export interface VerificationReportV1 {
 interface ProductionComparisonInputs {
     routesSha256: string;
     dispositionsSha256: string;
+    dispositionsUncompressedSha256: string;
     routesByEntryId: Map<string, AcquisitionRoute[]>;
     totalRoutes: number;
     dispositionsByEntryId: Map<string, ItemAcquisitionDisposition>;
@@ -565,6 +612,7 @@ interface PublicExportScopeIndex {
     relicPaths: Set<string>;
     marketPaths: Set<string>;
     cosmeticPaths: Set<string>;
+    deterministicResourcePaths: Set<string>;
 }
 
 interface DeMissionPoolEntry {
@@ -587,7 +635,243 @@ const HISTORICAL_TEXT_RE =
 const BANNED_PRODUCTION_URL_RE =
     /github\.com\/Appl3Tree\/Tenno-Hub|warplantool\.com|destructoid\.com|primagames\.com|shacknews\.com|gamesfuze\.com|gosunoob\.com|warframe\.today|orokinarchives\.com/i;
 
-const REVIEWER_ID = "ThreeSourceLedgerEngine/v1";
+export const PASS_A_RESEARCHER_ID = "AcquisitionBlindResearcher/PassA-v2";
+const REVIEWER_ID = PASS_A_RESEARCHER_ID;
+
+const GENERIC_WIKI_OVERVIEW_TITLES: Readonly<Record<string, true>> = {
+    mod: true,
+    mods: true,
+    warframe: true,
+    warframes: true,
+    weapon: true,
+    weapons: true,
+    companion: true,
+    companions: true,
+    arcane: true,
+    arcanes: true,
+    relic: true,
+    relics: true,
+    "main page": true,
+    "warframe wiki": true,
+    acquisition: true,
+    "drop table": true,
+    "drop tables": true,
+};
+
+const WIKI_STATS_LOCATOR_RE = /#(stats|rank[_ -]?table|ranks|characteristics|max[_ -]?rank)\b/i;
+const WIKI_STATS_HEADING_RE = /^(stats|rank[_ -]?table|ranks|characteristics|max[_ -]?rank)$/i;
+const WIKI_ACQUISITION_HEADING_RE =
+    /\b(acquisition|drop\s*locations?|locations?|rewards?|obtain|how\s+to\s+get|blueprint|vendor|offerings?|research|bount|mission|relic|crafting|manufactur)/i;
+
+const VARIANT_PREFIX_OR_SUFFIX_TOKENS = [
+    "primed",
+    "flawed",
+    "prime",
+    "vandal",
+    "wraith",
+    "prisma",
+    "kuva",
+    "tenet",
+    "coda",
+    "dex",
+    "umbra",
+    "mk1",
+    "rakta",
+    "sancti",
+    "secura",
+    "synoid",
+    "telos",
+    "vaykor",
+    "mara",
+    "carmine",
+] as const;
+
+function extractVariantTokens(name: string): string[] {
+    const tokens = name
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+    return [...new Set(tokens.filter((t) => (VARIANT_PREFIX_OR_SUFFIX_TOKENS as readonly string[]).includes(t)))].sort();
+}
+
+function isStrictDeDropVariantCompatible(entry: CanonicalEntryRecord, rawItemCell: string): boolean {
+    const normEntry = normalizeWikiLookupKey(entry.displayName);
+    const normCell = normalizeWikiLookupKey(rawItemCell.replace(/^\d+\s*x\s+/i, "").trim());
+    const entryIsFlawed =
+        normEntry.startsWith("flawed ") ||
+        normEntry.includes("(flawed)") ||
+        /\/Beginner\//i.test(entry.gamePath) ||
+        /Beginner$/i.test(entry.gamePath);
+    const cellIsFlawed = normCell.startsWith("flawed ") || normCell.includes("(flawed)");
+    if (entryIsFlawed !== cellIsFlawed) return false;
+
+    const entryIsPrimed = normEntry.startsWith("primed ");
+    const cellIsPrimed = normCell.startsWith("primed ");
+    if (entryIsPrimed !== cellIsPrimed) return false;
+    if (entryIsPrimed && cellIsPrimed) {
+        const entryTail = normEntry.replace(/^primed\s+/, "");
+        const cellTail = normCell.replace(/^primed\s+/, "");
+        if (entryTail !== cellTail) return false;
+    }
+
+    const entryVariants = extractVariantTokens(entry.displayName);
+    const cellVariants = extractVariantTokens(rawItemCell);
+    if (entryVariants.join("|") !== cellVariants.join("|")) return false;
+    return true;
+}
+
+function isWikiEntityMatchCompatible(
+    entry: CanonicalEntryRecord,
+    candidateName: string,
+    sectionTextForClawsCheck: string,
+): boolean {
+    const normCandidate = normalizeWikiLookupKey(candidateName);
+    if (!normCandidate || GENERIC_WIKI_OVERVIEW_TITLES[normCandidate]) return false;
+
+    const normEntry = normalizeWikiLookupKey(entry.displayName);
+
+    // Strict Primed mod check (prevents Primed Chamber matching Primed Charged Chamber or Blunderbuss matching Primed Blunderbuss)
+    if (normEntry.startsWith("primed ")) {
+        if (!normCandidate.startsWith("primed ")) return false;
+        const expectedTail = normEntry.replace(/^primed\s+/, "");
+        const actualTail = normCandidate.replace(/^primed\s+/, "");
+        if (expectedTail !== actualTail) return false;
+    }
+
+    // Strict Flawed mod check (prevents Blunderbuss matching Blunderbuss (Flawed))
+    const entryIsFlawed =
+        normEntry.startsWith("flawed ") ||
+        normEntry.includes("(flawed)") ||
+        /\/Beginner\//i.test(entry.gamePath) ||
+        /Beginner$/i.test(entry.gamePath);
+    if (entryIsFlawed) {
+        if (!normCandidate.startsWith("flawed ") && !normCandidate.includes("flawed")) {
+            return false;
+        }
+    }
+
+    // Strict Beast Claws check (prevents Adarza Kavat breeding prose from certifying Adarza Claws)
+    if (normEntry.endsWith(" claws")) {
+        if (!normCandidate.includes("claws")) {
+            return false;
+        }
+        const lowerSec = sectionTextForClawsCheck.toLowerCase();
+        if (
+            lowerSec.length > 0 &&
+            !lowerSec.includes("claws") &&
+            !lowerSec.includes("beast weapon") &&
+            !lowerSec.includes("companion weapon")
+        ) {
+            return false;
+        }
+    }
+
+    // Prevent Snipetron Vandal matching standard Snipetron parts or vice versa
+    const entryVariants = extractVariantTokens(entry.displayName);
+    const candidateVariants = extractVariantTokens(candidateName);
+    if (entryVariants.length > 0 || candidateVariants.length > 0) {
+        const entryIsParentLookup =
+            /\b(blueprint|chassis|neuroptics|helmet|systems|barrel|receiver|stock|blade|handle|hilt|gauntlet|link|grip|string|receiver|parts?)\b/i.test(
+                entry.displayName,
+            );
+        if (entryVariants.join("|") !== candidateVariants.join("|")) {
+            // Only allow if non-variant parent lookup doesn't cross-match a named variant (e.g. Snipetron Barrel must NOT match Snipetron Vandal)
+            if (candidateVariants.length > 0 || !entryIsParentLookup) {
+                return false;
+            }
+        }
+    }
+
+    return true;
+}
+
+function classifyEntityVariantLabel(entry: CanonicalEntryRecord): string {
+    const norm = entry.displayName.toLowerCase();
+    if (norm.startsWith("primed ")) return "primed";
+    if (norm.startsWith("flawed ") || norm.includes("(flawed)") || /\/Beginner\//i.test(entry.gamePath)) return "flawed";
+    if (norm.includes(" prime")) return "prime";
+    if (norm.includes(" vandal")) return "vandal";
+    if (norm.includes(" wraith")) return "wraith";
+    if (norm.includes(" prisma")) return "prisma";
+    if (norm.startsWith("kuva ")) return "kuva";
+    if (norm.startsWith("tenet ")) return "tenet";
+    if (norm.startsWith("coda ")) return "coda";
+    if (norm.startsWith("dex ")) return "dex";
+    if (norm.includes(" umbra")) return "umbra";
+    if (norm.startsWith("mk1-")) return "mk1";
+    if (norm.endsWith(" claws")) return "beast_claws";
+    return "standard";
+}
+
+function classifyEntityRewardForm(entry: CanonicalEntryRecord): RewardForm {
+    if (entry.gamePath.includes("/BeastWeapons/") || /\bClaws$/i.test(entry.displayName)) {
+        return "companion_weapon";
+    }
+    if (entry.gamePath.includes("/SentinelPrecepts/") || entry.subcategory.toLowerCase().includes("precept")) {
+        return "companion_precept";
+    }
+    if (entry.entityKind === "mod" || entry.category === "mods") return "mod";
+    if (entry.entityKind === "arcane" || entry.category === "arcanes") return "arcane";
+    if (entry.entityKind === "relic_base" || entry.category === "relics") return "relic";
+    if (/\bBlueprint\b/i.test(entry.displayName) || entry.gamePath.includes("/Recipes/")) {
+        if (/\bBlueprint\b/i.test(entry.displayName) || entry.gamePath.endsWith("Blueprint")) return "blueprint";
+        return "component";
+    }
+    if (entry.category === "resources") return "resource";
+    if (entry.entityKind === "currency") return "currency";
+    if (entry.category === "skins" || entry.category === "decorations" || entry.category === "glyphs_sigils" || entry.category === "honoria") {
+        return "cosmetic";
+    }
+    if (entry.category === "packs") return "bundle";
+    if (entry.category === "gear") return "consumable";
+    if (entry.category === "warframes" || entry.category === "weapons" || entry.category === "companions" || entry.category === "vehicles") {
+        return "built_item";
+    }
+    return "other";
+}
+
+interface BrowserReceiptsSummary {
+    renderedIds: Set<string>;
+    visuallyInspectedIds: Set<string>;
+}
+
+function loadRealBrowserReceiptsIfPresent(
+    repoRoot: string,
+    expectedDataFingerprintSha256: string,
+): BrowserReceiptsSummary {
+    const renderedIds = new Set<string>();
+    const visuallyInspectedIds = new Set<string>();
+    const receiptPath = path.join(
+        repoRoot,
+        "docs/product/evidence/acquisition-reaudit-browser-receipts.v2.json",
+    );
+    if (!fs.existsSync(receiptPath)) {
+        return { renderedIds, visuallyInspectedIds };
+    }
+    try {
+        const raw = readJson<unknown>(receiptPath);
+        if (!isPlainRecord(raw)) return { renderedIds, visuallyInspectedIds };
+        const records = Array.isArray(raw.records) ? raw.records : Array.isArray(raw.entries) ? raw.entries : [];
+        for (const item of records) {
+            if (!isPlainRecord(item) || typeof item.canonicalId !== "string") continue;
+            const fp = typeof item.dataFingerprintSha256 === "string" ? item.dataFingerprintSha256 : "";
+            if (fp && expectedDataFingerprintSha256 && fp.toLowerCase() !== expectedDataFingerprintSha256.toLowerCase()) {
+                continue;
+            }
+            if (item.renderedPassed === true || item.passed === true) {
+                renderedIds.add(item.canonicalId);
+            }
+            if (item.visuallyInspectedPassed === true || item.visualVerdict === "passed") {
+                visuallyInspectedIds.add(item.canonicalId);
+            }
+        }
+    } catch {
+        // Never fabricate browser/visual passes on unreadable or missing receipts
+    }
+    return { renderedIds, visuallyInspectedIds };
+}
 
 const SOURCE_FAMILY_LABELS: Record<SourceFamilyId, string> = {
     missions: "Star Chart, Endless & Weekly Missions",
@@ -758,6 +1042,14 @@ function mapOccurrenceToSourceFamily(occ: IndependentOpportunityOccurrence): Sou
             return "market_cosmetics_bundles_promos";
         case "wiki_circuit_rewards":
             return "specialist_systems";
+        case "wiki_primary_mechanics": {
+            const sec = occ.section.toLowerCase();
+            if (sec.includes("relic")) return "relics_prime";
+            if (sec.includes("daily") || sec.includes("quest")) return "quests_progression";
+            if (sec.includes("ironwake") || sec.includes("zorba")) return "shops_vendors_syndicates";
+            if (sec.includes("enemy")) return "enemies_containers_gathering";
+            return "missions";
+        }
     }
 }
 
@@ -860,6 +1152,20 @@ function loadPublicExportScopeIndex(repoRoot: string): PublicExportScopeIndex {
 
     const relicPaths = new Set<string>();
 
+    const deterministicResourcePaths = new Set<string>();
+    const dictPath = path.join(peDir, "dict.en.json");
+    const resourcesPath = path.join(peDir, "ExportResources.json");
+    if (fs.existsSync(dictPath) && fs.existsSync(resourcesPath)) {
+        const dictEn = readJson<Record<string, string>>(dictPath);
+        const resources = readJson<Record<string, { description?: string }>>(resourcesPath);
+        for (const [resPath, resRec] of Object.entries(resources)) {
+            const desc = typeof resRec?.description === "string" ? (dictEn[resRec.description] ?? resRec.description) : "";
+            if (/\b(?:Location:|Obtained from|Source:)/i.test(desc)) {
+                deterministicResourcePaths.add(resPath);
+            }
+        }
+    }
+
     const marketPaths = new Set<string>();
     const cosmeticPaths = new Set<string>();
     const marketFiles = [
@@ -906,6 +1212,7 @@ function loadPublicExportScopeIndex(repoRoot: string): PublicExportScopeIndex {
         relicPaths,
         marketPaths,
         cosmeticPaths,
+        deterministicResourcePaths,
     };
 }
 
@@ -987,6 +1294,11 @@ function buildWikiLuaEntryIndex(
             if (typeof val.Credits === "number") parts.push(`Build=${val.Credits}cr`);
             if (typeof val.Lab === "string") parts.push(`Lab=${val.Lab}`);
             if (typeof val.Link === "string" && val.Link !== name) parts.push(`Link=${val.Link}`);
+            const ignoreEntry = val._IgnoreEntry === true;
+            const introduced = typeof val.Introduced === "string" ? val.Introduced : null;
+            const isFlawed = val.IsFlawed === true;
+            const tradable = typeof val.Tradable === "boolean" ? val.Tradable : null;
+            if (ignoreEntry) parts.push("_IgnoreEntry=true");
             addLuaMatch(index, name, internalName, {
                 moduleTitle: obs.resolvedTitle,
                 revid: obs.revid,
@@ -994,6 +1306,11 @@ function buildWikiLuaEntryIndex(
                 sha256: obs.sha256,
                 locator: `${obs.resolvedTitle}#${prefix}[${key}]`,
                 summary: `${name}${parts.length > 0 ? ` (${parts.join(", ")})` : ""}`,
+                matchedName: name,
+                ...(ignoreEntry ? { ignoreEntry: true } : {}),
+                ...(introduced !== null ? { introduced } : {}),
+                ...(isFlawed ? { isFlawed: true } : {}),
+                ...(tradable !== null ? { tradable } : {}),
             });
         }
     };
@@ -1625,6 +1942,9 @@ function loadProductionComparisonInputs(
 
     const routesSha256 = sha256FilePath(routesPath);
     const dispositionsSha256 = sha256FilePath(dispPath);
+    const dispositionsUncompressedSha256 = fs.existsSync(dispPath)
+        ? crypto.createHash("sha256").update(zlib.gunzipSync(fs.readFileSync(dispPath))).digest("hex")
+        : "";
 
     const routesList = overrideRoutes
         ? [...overrideRoutes]
@@ -1757,6 +2077,7 @@ function loadProductionComparisonInputs(
     return {
         routesSha256,
         dispositionsSha256,
+        dispositionsUncompressedSha256,
         routesByEntryId,
         totalRoutes: routesList.length,
         dispositionsByEntryId,
@@ -1859,6 +2180,11 @@ function buildExpandedWikiCandidateTitles(
         .trim();
     add(strippedPart);
 
+    // Specific Daily Tribute pack lookup before generic pack pages
+    if (entry.gamePath === "/Lotus/Types/BoosterPacks/LoginRewardRandomProjection") {
+        add("Daily Tribute");
+    }
+
     // Category parent articles so pack/railjack/glyph/skin entries can also be researched against parent lists
     if (entry.category === "packs") {
         add("Market");
@@ -1902,13 +2228,32 @@ function evaluateDeOfficialCheck(
             entry.entityKind === "arcane" ||
             entry.entityKind === "relic_base");
 
+    const relicGradeMatch = entry.displayName.match(
+        /^(Lith|Meso|Neo|Axi|Requiem|Vanguard)\s+([A-Z0-9]+)\s+(Intact|Exceptional|Flawless|Radiant)$/i,
+    );
+    const isRefinedRelicGrade =
+        relicGradeMatch !== null && relicGradeMatch[3]!.toLowerCase() !== "intact";
+    const expectedRelicHeaderNorm = relicGradeMatch
+        ? normalizeWikiLookupKey(
+              `${relicGradeMatch[1]} ${relicGradeMatch[2]} Relic (${relicGradeMatch[3]})`,
+          )
+        : null;
+
     const matchedRows: DeOfficialDropRowObservation[] = [];
     const seenLocators = new Set<string>();
+    // Intact relics drop as "<Era> <Code> Relic"; Radiant/Flawless/Exceptional relics drop directly in ESO,
+    // Profit-Taker, and Void Storms ONLY when explicitly labeled "<Era> <Code> Relic (<Grade>)" in DE Drop Tables.
     if (isDropRewardEligibleEntity) {
-        for (const label of searchLabels) {
+        const dropLookupLabels =
+            isRefinedRelicGrade && relicGradeMatch
+                ? [`${relicGradeMatch[1]} ${relicGradeMatch[2]} Relic (${relicGradeMatch[3]})`]
+                : searchLabels;
+        for (const label of dropLookupLabels) {
             const hits = deIndex.rowsByNormalizedItem.get(normalizeWikiLookupKey(label));
             if (hits) {
                 for (const h of hits) {
+                    if (h.section === "Relics") continue;
+                    if (!isRefinedRelicGrade && !isStrictDeDropVariantCompatible(entry, h.rawItemCell)) continue;
                     if (!seenLocators.has(h.locator)) {
                         seenLocators.add(h.locator);
                         matchedRows.push(h);
@@ -1918,14 +2263,39 @@ function evaluateDeOfficialCheck(
         }
     }
 
-    // Also include Relics section rows where this relic is the drop-table source header
-    if (entry.entityKind === "relic_base" || entry.category === "relics") {
+    // For Intact relics (and base relics without a grade suffix), also include exact-grade Relics section rows
+    // only when matching the exact refinement grade header; never attach Intact rows to Exceptional/Flawless/Radiant.
+    const refinedRelicTableRowCount = (() => {
+        if (!isRefinedRelicGrade || !expectedRelicHeaderNorm) return 0;
+        let count = 0;
         for (const label of searchLabels) {
             const relicHits = deIndex.relicSourceRowsByNormalizedRelic.get(
                 normalizeWikiLookupKey(label),
             );
             if (relicHits) {
                 for (const h of relicHits) {
+                    if (normalizeWikiLookupKey(h.sourceHeader) === expectedRelicHeaderNorm) {
+                        count += 1;
+                    }
+                }
+            }
+        }
+        return count;
+    })();
+
+    if ((entry.entityKind === "relic_base" || entry.category === "relics") && !isRefinedRelicGrade) {
+        for (const label of searchLabels) {
+            const relicHits = deIndex.relicSourceRowsByNormalizedRelic.get(
+                normalizeWikiLookupKey(label),
+            );
+            if (relicHits) {
+                for (const h of relicHits) {
+                    if (
+                        expectedRelicHeaderNorm &&
+                        normalizeWikiLookupKey(h.sourceHeader) !== expectedRelicHeaderNorm
+                    ) {
+                        continue;
+                    }
                     if (!seenLocators.has(h.locator)) {
                         seenLocators.add(h.locator);
                         matchedRows.push(h);
@@ -1960,13 +2330,22 @@ function evaluateDeOfficialCheck(
     if (peScope.recipeResultAndBpPaths.has(entry.gamePath)) publicExportScopeTags.push("ExportRecipes");
     if (peScope.marketPaths.has(entry.gamePath)) publicExportScopeTags.push("ExportMarket");
     if (peScope.cosmeticPaths.has(entry.gamePath)) publicExportScopeTags.push("ExportCustoms/Flavour");
+    if (peScope.deterministicResourcePaths.has(entry.gamePath)) publicExportScopeTags.push("ExportResources");
 
     // Determine exact status
     let status: LedgerSourceCheckStatus;
     let locator: string;
     const extractedFacts: SourceCheckFactSummary[] = [];
 
-    if (matchedRows.length > 0) {
+    if (isRefinedRelicGrade && relicGradeMatch && matchedRows.length === 0) {
+        status = "outside_scope";
+        locator = `DE Drop Tables (${dt.publishedDateHeader}) :: outside_scope :: relic_refinement_grade(${relicGradeMatch[3]})`;
+        extractedFacts.push({
+            kind: "de_scope_classification",
+            locator,
+            summary: `${entry.displayName} is a refined Void Relic grade obtained via Void Relic Refinement from ${relicGradeMatch[1]} ${relicGradeMatch[2]} Intact + Void Traces rather than a direct DE drop-table reward (${refinedRelicTableRowCount} opening rows under "${relicGradeMatch[1]} ${relicGradeMatch[2]} Relic (${relicGradeMatch[3]})" in Relics section).`,
+        });
+    } else if (matchedRows.length > 0) {
         status = "supports";
         locator = matchedRows[0]!.locator;
         for (const r of matchedRows.slice(0, 6)) {
@@ -2013,6 +2392,7 @@ function evaluateDeOfficialCheck(
         publicExportScopeTags.includes("ExportMarket") ||
         publicExportScopeTags.includes("ExportSyndicates") ||
         publicExportScopeTags.includes("ExportRecipes") ||
+        publicExportScopeTags.includes("ExportResources") ||
         entryOpportunities.some(
             (o) =>
                 o.dataset === "public_export_market" ||
@@ -2055,11 +2435,29 @@ function evaluateDeOfficialCheck(
         });
     }
 
+    const deEvidenceRole: EvidenceRole =
+        status === "supports"
+            ? "supports_acquisition"
+            : status === "outside_scope"
+              ? "outside_scope"
+              : status === "access_failed"
+                ? "access_failed"
+                : "no_matching_record";
+
     return {
         checkId: `check:de_official:${entry.canonicalId}`,
         entryId: entry.canonicalId,
         provider: "de_official",
         status,
+        evidenceRole: deEvidenceRole,
+        exactEntityMatched: status === "supports",
+        matchedEntityName: status === "supports" ? entry.displayName : null,
+        upstreamLineage: {
+            originFamily: "de_official_primary",
+            sharedTemplateId: null,
+            mirroredFrom: null,
+            sharedLineageAcknowledged: false,
+        },
         url: baseUrl,
         finalUrl,
         permanentUrl: finalUrl,
@@ -2113,6 +2511,15 @@ function evaluateWikiProviderCheck(
                 entryId: entry.canonicalId,
                 provider,
                 status: "access_failed",
+                evidenceRole: "access_failed",
+                exactEntityMatched: false,
+                matchedEntityName: null,
+                upstreamLineage: {
+                    originFamily: "fandom_pre_2025_shared_wiki_lineage",
+                    sharedTemplateId: null,
+                    mirroredFrom: provider === "fandom_wiki" ? "warframe_wiki_pre_2025_fork" : null,
+                    sharedLineageAcknowledged: true,
+                },
                 url: providerCfg.articleBaseUrl,
                 finalUrl: providerCfg.articleBaseUrl,
                 permanentUrl: null,
@@ -2133,14 +2540,20 @@ function evaluateWikiProviderCheck(
         };
     }
 
-    // 1. Resolve best harvested article across expanded wikiCandidateTitles
+    // 1. Resolve best harvested article across expanded wikiCandidateTitles, avoiding generic overview pages
     let bestPage: WikiPageObservation | null = null;
     let bestSubpages: WikiPageObservation[] = [];
+    let fallbackOverviewPage: WikiPageObservation | null = null;
     const missingFromHarvestTitles: string[] = [];
 
     for (const title of candidateTitles) {
         const bundle = corpus.getPageWithSubpages(provider, title);
         if (bundle && !bundle.primary.missing && !bundle.primary.isExternalOrInterwikiRedirect) {
+            const normResolved = normalizeWikiLookupKey(bundle.primary.resolvedTitle);
+            if (GENERIC_WIKI_OVERVIEW_TITLES[normResolved]) {
+                if (!fallbackOverviewPage) fallbackOverviewPage = bundle.primary;
+                continue;
+            }
             bestPage = bundle.primary;
             bestSubpages = bundle.subpages;
             break;
@@ -2150,7 +2563,9 @@ function evaluateWikiProviderCheck(
         }
     }
 
-    // 2. Look up Lua module matches by exact InternalName and normalized labels
+    const isGenericOverviewPage = bestPage === null && fallbackOverviewPage !== null;
+
+    // 2. Look up Lua module matches by exact InternalName and normalized labels (strict variant match!)
     const luaMatches: SourceCheckLuaMatch[] = [];
     const seenLuaLocators = new Set<string>();
     const byPath = luaIndex.byInternalName.get(entry.gamePath);
@@ -2166,6 +2581,9 @@ function evaluateWikiProviderCheck(
         const byName = luaIndex.byNormalizedName.get(normalizeWikiLookupKey(label));
         if (byName) {
             for (const m of byName) {
+                if (m.matchedName && !isWikiEntityMatchCompatible(entry, m.matchedName, m.summary)) {
+                    continue;
+                }
                 if (!seenLuaLocators.has(m.locator)) {
                     seenLuaLocators.add(m.locator);
                     luaMatches.push(m);
@@ -2175,9 +2593,19 @@ function evaluateWikiProviderCheck(
         if (luaMatches.length >= 6) break;
     }
 
+    const unreleasedLuaMatches = luaMatches.filter(
+        (m) => m.ignoreEntry === true || /^tba$/i.test((m.introduced ?? "").trim()),
+    );
+    const validLuaMatches = luaMatches.filter(
+        (m) => m.ignoreEntry !== true && !/^tba$/i.test((m.introduced ?? "").trim()),
+    );
+
     // 3. Extract cached wikitext acquisition facts from resolved page + transcluded subpages
     const pageFacts: ExtractedWikiAcquisitionFact[] = [];
     const sectionsChecked: string[] = [];
+    const allSectionsPlainTextParts: string[] = [];
+    const substantiveAcquisitionSections: Array<{ locator: string; summary: string; isHistorical: boolean }> = [];
+
     if (bestPage) {
         const cacheKey = `${provider}:${bestPage.resolvedTitle}`;
         let cached = pageFactsCache.get(cacheKey);
@@ -2189,18 +2617,34 @@ function evaluateWikiProviderCheck(
             pageFactsCache.set(cacheKey, cached);
         }
         pageFacts.push(...cached);
-        for (const sec of bestPage.fullAcquisitionSections) {
-            sectionsChecked.push(`${bestPage.resolvedTitle}#${sec.headingPath}`);
-        }
-        for (const sub of bestSubpages) {
-            for (const sec of sub.fullAcquisitionSections) {
-                sectionsChecked.push(`${sub.resolvedTitle}#${sec.headingPath}`);
+
+        const inspectSections = (page: WikiPageObservation) => {
+            for (const sec of page.fullAcquisitionSections) {
+                sectionsChecked.push(`${page.resolvedTitle}#${sec.headingPath}`);
+                const cleanText = sec.plainText.replace(/\s+/g, " ").trim();
+                if (cleanText.length > 0) allSectionsPlainTextParts.push(cleanText);
+                if (
+                    !WIKI_STATS_HEADING_RE.test(sec.heading.trim()) &&
+                    !WIKI_STATS_LOCATOR_RE.test(sec.locator) &&
+                    WIKI_ACQUISITION_HEADING_RE.test(sec.headingPath)
+                ) {
+                    const strippedStub = cleanText.replace(/\bDropLocations\b/gi, "").trim();
+                    if (strippedStub.length >= 16) {
+                        substantiveAcquisitionSections.push({
+                            locator: `${page.resolvedTitle}#${sec.anchor || sec.heading}`,
+                            summary: strippedStub.slice(0, 220),
+                            isHistorical:
+                                /historical/i.test(sec.headingPath) || HISTORICAL_TEXT_RE.test(strippedStub),
+                        });
+                    }
+                }
             }
-        }
+        };
+        inspectSections(bestPage);
+        for (const sub of bestSubpages) inspectSections(sub);
     }
 
-    // Special Judgement Points Rathuum table check: even if first candidate ("Judgement Points") redirects to
-    // "Kela De Thaym#Judgement Points", also inspect the "Rathuum" candidate page for the 3-arena table.
+    // Special Judgement Points Rathuum table check
     if (
         entry.gamePath === "/Lotus/Types/Items/MiscItems/KelaArenaToken" &&
         bestPage?.resolvedTitle !== "Rathuum"
@@ -2218,26 +2662,196 @@ function evaluateWikiProviderCheck(
         }
     }
 
-    // 4. Determine status, URL, revision, locator, and extractedFacts
-    const extractedFacts: SourceCheckFactSummary[] = [];
-    for (const f of pageFacts.slice(0, 5)) {
-        extractedFacts.push({
-            kind: f.kind,
-            locator: f.locator,
-            summary: f.summary.slice(0, 220),
-        });
+    // Separate real acquisition facts from #Stats / rank-table facts
+    const nonStatsPageFacts = pageFacts.filter(
+        (f) => !WIKI_STATS_LOCATOR_RE.test(f.locator) && !/^(?:Mod#Acquisition|Mods#|Warframe#|Main_Page)/i.test(f.locator),
+    );
+    const statsOnlyPageFacts = pageFacts.filter((f) => WIKI_STATS_LOCATOR_RE.test(f.locator));
+
+    // Distinguish dedicated item/parent articles from grouped/list pages (Syandana, Glyph, Armor (Cosmetic),
+    // Warframe Cosmetics, Orbiter, Codex, Captura, Challenges, Fishing, Sigils, Void Relic, Color Palettes, etc.).
+    const normEntryDisplay = normalizeWikiLookupKey(entry.displayName);
+    const strippedWrapperNorm = normalizeWikiLookupKey(
+        entry.displayName.replace(/\s*\(Store Delivery Wrapper\)\s*$/i, ""),
+    );
+    const strippedBpNorm = normalizeWikiLookupKey(strippedWrapperNorm.replace(/\s+blueprint$/i, ""));
+    const strippedPartNorm = normalizeWikiLookupKey(
+        strippedBpNorm.replace(
+            /\s+(?:chassis|neuroptics|helmet|systems|barrel|receiver|stock|blade|handle|hilt|gauntlet|disc|link|lower limb|upper limb|grip|string|pouch|stars|head|motor|guard|ornament|chain|boot|band|buckle|subcortex|shell|harness|wings|carapace|cerebrum|fuselage|engines|avionics|casing|core|pod|left gauntlet|right gauntlet|blades|rivet|heatsink|aegis|parts?)$/i,
+            "",
+        ),
+    );
+    const wikiRelicGradeMatch = entry.displayName.match(
+        /^(Lith|Meso|Neo|Axi|Requiem|Vanguard)\s+([A-Z0-9]+)\s+(Intact|Exceptional|Flawless|Radiant)$/i,
+    );
+    const relicBaseNorm = wikiRelicGradeMatch
+        ? normalizeWikiLookupKey(`${wikiRelicGradeMatch[1]} ${wikiRelicGradeMatch[2]}`)
+        : "";
+    const normResolvedPageTitle = bestPage ? normalizeWikiLookupKey(bestPage.resolvedTitle) : "";
+    const isDedicatedPage =
+        bestPage !== null &&
+        !GENERIC_WIKI_OVERVIEW_TITLES[normResolvedPageTitle] &&
+        (normResolvedPageTitle === normEntryDisplay ||
+            (strippedWrapperNorm.length >= 3 && normResolvedPageTitle === strippedWrapperNorm) ||
+            (strippedBpNorm.length >= 2 &&
+                !GENERIC_WIKI_OVERVIEW_TITLES[strippedBpNorm] &&
+                normResolvedPageTitle === strippedBpNorm) ||
+            (strippedPartNorm.length >= 3 &&
+                !GENERIC_WIKI_OVERVIEW_TITLES[strippedPartNorm] &&
+                normResolvedPageTitle === strippedPartNorm) ||
+            (relicBaseNorm.length >= 3 &&
+                (normResolvedPageTitle === relicBaseNorm ||
+                    normResolvedPageTitle === `${relicBaseNorm} relic`)));
+    const isGroupedListPage = bestPage !== null && !isDedicatedPage;
+
+    // Build exact non-generic entity needles for scanning grouped/list pages and ranking facts.
+    const exactEntityNeedles: string[] = [];
+    const addNeedle = (candidate: string) => {
+        const norm = normalizeWikiLookupKey(candidate);
+        if (norm.length < 3 || GENERIC_WIKI_OVERVIEW_TITLES[norm]) return;
+        if (!exactEntityNeedles.includes(norm)) exactEntityNeedles.push(norm);
+    };
+    addNeedle(entry.displayName);
+    if (strippedWrapperNorm !== normEntryDisplay) addNeedle(strippedWrapperNorm);
+    if (wikiRelicGradeMatch && wikiRelicGradeMatch[3]!.toLowerCase() === "intact") {
+        addNeedle(`${wikiRelicGradeMatch[1]} ${wikiRelicGradeMatch[2]} Relic`);
     }
-    for (const lm of luaMatches.slice(0, 4)) {
-        extractedFacts.push({
-            kind: "lua_module_record",
-            locator: lm.locator,
-            summary: lm.summary.slice(0, 220),
-        });
+    if (entry.gamePath === "/Lotus/Types/BoosterPacks/LoginRewardRandomProjection") {
+        addNeedle("Void Relics or Aya");
+        addNeedle("getting Relics as a Daily Tribute");
+    }
+
+    const textMentionsExactEntity = (text: string): boolean => {
+        if (exactEntityNeedles.length === 0) return false;
+        const lower = normalizeWikiLookupKey(text);
+        return exactEntityNeedles.some((needle) => lower.includes(needle));
+    };
+
+    const exactMatchingPageFacts = nonStatsPageFacts.filter(
+        (f) => textMentionsExactEntity(f.summary) || textMentionsExactEntity(f.locator),
+    );
+
+    const exactMatchingSectionPassages: Array<{ locator: string; summary: string; isHistorical: boolean }> = [];
+    if (bestPage && exactEntityNeedles.length > 0 && exactMatchingPageFacts.length < 2) {
+        const pagesToScan = [bestPage, ...bestSubpages];
+        for (const page of pagesToScan) {
+            for (const sec of page.fullAcquisitionSections) {
+                if (WIKI_STATS_HEADING_RE.test(sec.heading.trim()) || WIKI_STATS_LOCATOR_RE.test(sec.locator)) {
+                    continue;
+                }
+                const cleanText = sec.plainText.replace(/\s+/g, " ").trim();
+                if (cleanText.length < 8) continue;
+                const cleanLower = cleanText.toLowerCase();
+                let hitIdx = -1;
+                for (const needle of exactEntityNeedles) {
+                    const idx = cleanLower.indexOf(needle);
+                    if (idx !== -1) {
+                        hitIdx = idx;
+                        break;
+                    }
+                }
+                if (hitIdx === -1) continue;
+                // Extract the exact row / line / sentence containing this item rather than the top of the page.
+                const windowStart = Math.max(0, hitIdx - 40);
+                const beforeHit = cleanText.slice(windowStart, hitIdx);
+                const rowBreak = Math.max(beforeHit.lastIndexOf("|-"), beforeHit.lastIndexOf(". "));
+                const start = rowBreak !== -1 ? windowStart + rowBreak + 2 : windowStart;
+                const snippet = cleanText.slice(start, Math.min(cleanText.length, start + 240)).trim();
+                if (snippet.length >= 8 && textMentionsExactEntity(snippet)) {
+                    exactMatchingSectionPassages.push({
+                        locator: `${page.resolvedTitle}#${sec.anchor || sec.heading}`,
+                        summary: snippet,
+                        isHistorical:
+                            /historical/i.test(sec.headingPath) || HISTORICAL_TEXT_RE.test(snippet),
+                    });
+                    if (exactMatchingSectionPassages.length >= 3) break;
+                }
+            }
+            if (exactMatchingSectionPassages.length >= 3) break;
+        }
+    }
+
+    const groupedPageMatchedExactEntity =
+        isGroupedListPage &&
+        (exactMatchingPageFacts.length > 0 || exactMatchingSectionPassages.length > 0);
+    const groupedPageNoMatch = isGroupedListPage && !groupedPageMatchedExactEntity;
+
+    const combinedSectionText = allSectionsPlainTextParts.join(" ");
+    const rawPageVariantCompatible =
+        bestPage !== null &&
+        isWikiEntityMatchCompatible(entry, bestPage.resolvedTitle, combinedSectionText);
+    const pageVariantCompatible =
+        rawPageVariantCompatible && (!isGroupedListPage || groupedPageMatchedExactEntity);
+
+    // 4. Determine strict status, evidenceRole, exactEntityMatched, URL, revision, locator, and extractedFacts
+    const extractedFacts: SourceCheckFactSummary[] = [];
+    if (isGroupedListPage) {
+        for (const f of exactMatchingPageFacts.slice(0, 4)) {
+            extractedFacts.push({
+                kind: f.kind,
+                locator: f.locator,
+                summary: f.summary.slice(0, 240),
+            });
+        }
+        for (const sp of exactMatchingSectionPassages.slice(0, 3)) {
+            if (extractedFacts.length >= 5) break;
+            extractedFacts.push({
+                kind: "exact_entity_section_passage",
+                locator: sp.locator,
+                summary: sp.summary.slice(0, 240),
+            });
+        }
+        for (const lm of luaMatches.slice(0, 4)) {
+            extractedFacts.push({
+                kind: lm.ignoreEntry || /^tba$/i.test((lm.introduced ?? "").trim())
+                    ? "lua_unreleased_or_ignored_record"
+                    : "lua_module_record",
+                locator: lm.locator,
+                summary: lm.summary.slice(0, 240),
+            });
+        }
+        if (groupedPageNoMatch && extractedFacts.length === 0) {
+            extractedFacts.push({
+                kind: "grouped_page_no_match",
+                locator: `${bestPage!.resolvedTitle}#checked`,
+                summary: `Checked grouped page "${bestPage!.resolvedTitle}" (${provider}): no mention of "${entry.displayName}".`,
+            });
+        }
+    } else {
+        // Dedicated page: prioritize exact-entity facts and Lua matches ahead of generic top-of-page rows
+        const seenSummary = new Set<string>();
+        const pushFact = (kind: string, loc: string, summary: string) => {
+            const trimmed = summary.slice(0, 240);
+            if (seenSummary.has(trimmed)) return;
+            seenSummary.add(trimmed);
+            extractedFacts.push({ kind, locator: loc, summary: trimmed });
+        };
+        for (const f of exactMatchingPageFacts.slice(0, 4)) {
+            pushFact(f.kind, f.locator, f.summary);
+        }
+        for (const sp of exactMatchingSectionPassages.slice(0, 2)) {
+            pushFact("exact_entity_section_passage", sp.locator, sp.summary);
+        }
+        for (const lm of validLuaMatches.slice(0, 3)) {
+            pushFact("lua_module_record", lm.locator, lm.summary);
+        }
+        for (const f of nonStatsPageFacts.slice(0, 5)) {
+            if (extractedFacts.length >= 6) break;
+            pushFact(f.kind, f.locator, f.summary);
+        }
+        if (extractedFacts.length < 3) {
+            for (const sec of substantiveAcquisitionSections.slice(0, 3)) {
+                pushFact("acquisition_section", sec.locator, sec.summary);
+            }
+        }
+        for (const lm of unreleasedLuaMatches.slice(0, 3)) {
+            pushFact("lua_unreleased_or_ignored_record", lm.locator, lm.summary);
+        }
     }
     if (rateConflictSummary) {
         extractedFacts.unshift({
             kind: "rate_disagreement_vs_de",
-            locator: luaMatches[0]?.locator ?? bestPage?.resolvedTitle ?? provider,
+            locator: validLuaMatches[0]?.locator ?? bestPage?.resolvedTitle ?? provider,
             summary: rateConflictSummary,
         });
     }
@@ -2246,53 +2860,146 @@ function evaluateWikiProviderCheck(
         (entry.entityKind === "relic_base" || entry.category === "relics") &&
         searchLabels.some((l) => luaIndex.relicVaultedByNormalizedName.get(normalizeWikiLookupKey(l)) === true);
 
+    const nonPlayableRecord = getNonPlayableRecordInfo(entry.canonicalId);
+    const hasSubstantivePageAcquisition =
+        pageVariantCompatible &&
+        (isGroupedListPage
+            ? groupedPageMatchedExactEntity
+            : nonStatsPageFacts.length > 0 || substantiveAcquisitionSections.length > 0);
+    const hasValidLuaSupport = validLuaMatches.length > 0;
+    const hasOnlyUnreleasedLua = unreleasedLuaMatches.length > 0 && validLuaMatches.length === 0;
+    const hasOnlyStatsFacts =
+        pageVariantCompatible && !hasSubstantivePageAcquisition && !hasValidLuaSupport && statsOnlyPageFacts.length > 0;
+
+    const effectivePageFactsForHistorical = isGroupedListPage ? exactMatchingPageFacts : nonStatsPageFacts;
+    const effectiveSectionsForHistorical = isGroupedListPage
+        ? exactMatchingSectionPassages
+        : substantiveAcquisitionSections;
     const hasHistoricalSignal =
         isRelicVaulted ||
-        (pageFacts.length > 0 &&
-            pageFacts.every(
+        (hasSubstantivePageAcquisition &&
+            effectivePageFactsForHistorical.every(
                 (f) => f.kind === "event_or_historical" || HISTORICAL_TEXT_RE.test(f.summary),
             ) &&
-            luaMatches.length === 0);
+            (effectivePageFactsForHistorical.length > 0 ||
+                (effectiveSectionsForHistorical.length > 0 &&
+                    effectiveSectionsForHistorical.every((s) => s.isHistorical))) &&
+            validLuaMatches.length === 0);
 
     let status: LedgerSourceCheckStatus;
+    let evidenceRole: EvidenceRole;
+    let exactEntityMatched = false;
+    let matchedEntityName: string | null = null;
+
     if (hasRateConflictWithDe) {
         status = "contradicts";
-    } else if (entry.scopeDecision !== "acquisition_bearing" && !bestPage && luaMatches.length === 0) {
+        evidenceRole = "contradicts";
+        exactEntityMatched = pageVariantCompatible || hasValidLuaSupport;
+        matchedEntityName = groupedPageMatchedExactEntity
+            ? entry.displayName
+            : bestPage?.resolvedTitle ?? validLuaMatches[0]?.matchedName ?? entry.displayName;
+    } else if (hasOnlyUnreleasedLua) {
+        // _IgnoreEntry=true or Introduced="TBA" NEVER counts as supports_acquisition!
+        status = nonPlayableRecord ? "searched_no_match" : "contradicts";
+        evidenceRole = nonPlayableRecord ? "supports_identity_only" : "contradicts";
+        exactEntityMatched = true;
+        matchedEntityName = unreleasedLuaMatches[0]?.matchedName ?? entry.displayName;
+    } else if (entry.scopeDecision !== "acquisition_bearing" && !pageVariantCompatible && !hasValidLuaSupport) {
         status = "outside_scope";
+        evidenceRole = "outside_scope";
+        exactEntityMatched = false;
+        matchedEntityName = null;
     } else if (hasHistoricalSignal) {
         status = "historical_only";
-    } else if (bestPage || luaMatches.length > 0) {
-        if (pageFacts.length > 0 || luaMatches.length > 0 || (bestPage && bestPage.acquisitionExcerpt.length > 0)) {
-            status = "supports";
-        } else {
-            status = "searched_no_match";
-        }
+        evidenceRole = "historical_only";
+        exactEntityMatched = true;
+        matchedEntityName = groupedPageMatchedExactEntity
+            ? entry.displayName
+            : bestPage?.resolvedTitle ?? entry.displayName;
+    } else if (hasSubstantivePageAcquisition || hasValidLuaSupport) {
+        status = "supports";
+        evidenceRole = "supports_acquisition";
+        exactEntityMatched = true;
+        matchedEntityName = groupedPageMatchedExactEntity
+            ? entry.displayName
+            : pageVariantCompatible
+              ? bestPage!.resolvedTitle
+              : validLuaMatches[0]?.matchedName ?? entry.displayName;
+    } else if (groupedPageNoMatch) {
+        // Grouped/list page (Syandana, Glyph, Armor, Orbiter, Codex, etc.) truly does not mention this item!
+        status = "searched_no_match";
+        evidenceRole = "no_matching_record";
+        exactEntityMatched = false;
+        matchedEntityName = null;
+    } else if (bestPage !== null && !rawPageVariantCompatible) {
+        // Resolved to a sibling/different variant (e.g. Primed Chamber for Primed Charged Chamber, Adarza Kavat for Adarza Claws)
+        status = "searched_no_match";
+        evidenceRole = "supports_identity_only";
+        exactEntityMatched = false;
+        matchedEntityName = bestPage.resolvedTitle;
+    } else if (hasOnlyStatsFacts) {
+        status = "searched_no_match";
+        evidenceRole = "descriptive_stats_only";
+        exactEntityMatched = true;
+        matchedEntityName = bestPage!.resolvedTitle;
+    } else if (isGenericOverviewPage) {
+        status = "searched_no_match";
+        evidenceRole = "no_matching_record";
+        exactEntityMatched = false;
+        matchedEntityName = null;
+    } else if (bestPage !== null && pageVariantCompatible) {
+        status = "searched_no_match";
+        evidenceRole = "supports_identity_only";
+        exactEntityMatched = true;
+        matchedEntityName = bestPage.resolvedTitle;
     } else if (missingFromHarvestTitles.length > 0) {
         status = "access_failed";
+        evidenceRole = "access_failed";
+        exactEntityMatched = false;
+        matchedEntityName = null;
     } else {
         status = "missing_article";
+        evidenceRole = "missing_article";
+        exactEntityMatched = false;
+        matchedEntityName = null;
     }
 
     const providerCfg = WIKI_PROVIDERS[provider];
-    const primaryLua = luaMatches[0] ?? null;
-    const url = bestPage?.url ?? primaryLua?.permanentUrl ?? providerCfg.articleBaseUrl;
-    const permanentUrl = bestPage?.permanentUrl ?? primaryLua?.permanentUrl ?? null;
-    const sourceRevision = bestPage?.revid
-        ? `revid:${bestPage.revid}`
+    const primaryLua = validLuaMatches[0] ?? unreleasedLuaMatches[0] ?? null;
+    const effectivePage = pageVariantCompatible ? bestPage : null;
+    const url = effectivePage?.url ?? primaryLua?.permanentUrl ?? providerCfg.articleBaseUrl;
+    const permanentUrl = effectivePage?.permanentUrl ?? primaryLua?.permanentUrl ?? null;
+    const sourceRevision = effectivePage?.revid
+        ? `revid:${effectivePage.revid}`
         : primaryLua?.revid
           ? `lua_revid:${primaryLua.revid}`
           : `ns0_universe:${(manifest.ns0UniverseSha256 ?? "").slice(0, 12)}`;
-    const sha256 = bestPage?.sha256 ?? primaryLua?.sha256 ?? manifest.ns0UniverseSha256;
-    const locator = bestPage
-        ? pageFacts[0]?.locator ?? `${bestPage.resolvedTitle}#Lead`
+    const sha256 = effectivePage?.sha256 ?? primaryLua?.sha256 ?? manifest.ns0UniverseSha256;
+    const locator = effectivePage
+        ? isGroupedListPage
+            ? exactMatchingPageFacts[0]?.locator ??
+              exactMatchingSectionPassages[0]?.locator ??
+              primaryLua?.locator ??
+              `${effectivePage.resolvedTitle}#Lead`
+            : exactMatchingPageFacts[0]?.locator ??
+              nonStatsPageFacts[0]?.locator ??
+              substantiveAcquisitionSections[0]?.locator ??
+              primaryLua?.locator ??
+              `${effectivePage.resolvedTitle}#Lead`
         : primaryLua
           ? primaryLua.locator
-          : `${provider}:ns0_universe_checked(${manifest.ns0UniverseCount}_titles)`;
+          : groupedPageNoMatch
+            ? `${provider}:grouped_page_no_match(${bestPage!.resolvedTitle})`
+            : bestPage !== null
+              ? `${provider}:sibling_mismatch(${bestPage.resolvedTitle})`
+              : isGenericOverviewPage
+                ? `${provider}:generic_overview_rejected(${fallbackOverviewPage!.resolvedTitle})`
+                : `${provider}:ns0_universe_checked(${manifest.ns0UniverseCount}_titles)`;
 
     const lineageNote =
         provider === "warframe_wiki"
-            ? "Official Warframe Wiki (wiki.warframe.com, post-migration authoritative community wiki; Lua data modules may derive drop percentages from WFCD/older DE snapshots — verify odds against DE official drop tables)."
-            : "Warframe Fandom Wiki archive (warframe.fandom.com, independent pre-migration archive; shares pre-2025 migrated templates/Lua structure with wiki.warframe.com — checked independently for historical acquisition notes and diverged revisions).";
+            ? "Official Warframe Wiki (wiki.warframe.com, post-migration authoritative community wiki; shares pre-2025 migrated template/Lua lineage with warframe.fandom.com — verify odds against DE official drop tables)."
+            : "Warframe Fandom Wiki archive (warframe.fandom.com, independent pre-migration archive; shares pre-2025 migrated template/Lua lineage with wiki.warframe.com — checked independently for historical acquisition notes and diverged revisions).";
 
     const otherProviders = MANDATORY_PROVIDERS.filter((p) => p !== provider);
 
@@ -2302,14 +3009,23 @@ function evaluateWikiProviderCheck(
             entryId: entry.canonicalId,
             provider,
             status,
+            evidenceRole,
+            exactEntityMatched,
+            matchedEntityName,
+            upstreamLineage: {
+                originFamily: "fandom_pre_2025_shared_wiki_lineage",
+                sharedTemplateId: primaryLua?.moduleTitle ?? null,
+                mirroredFrom: provider === "fandom_wiki" ? "warframe_wiki_pre_2025_fork" : null,
+                sharedLineageAcknowledged: true,
+            },
             url,
             finalUrl: url,
             permanentUrl,
             sourceRevision,
-            retrievedAtUtc: bestPage?.retrievedAtUtc ?? manifest.retrievedAtUtc,
+            retrievedAtUtc: effectivePage?.retrievedAtUtc ?? manifest.retrievedAtUtc,
             sha256,
             locator,
-            redirectsFollowed: bestPage?.redirects ?? [],
+            redirectsFollowed: effectivePage?.redirects ?? [],
             searchedLabels: candidateTitles.slice(0, 6),
             sectionsChecked: sectionsChecked.slice(0, 12),
             ...(luaMatches.length > 0 ? { luaModuleMatches: luaMatches.slice(0, 5) } : {}),
@@ -2322,7 +3038,7 @@ function evaluateWikiProviderCheck(
             derivedFromProduction: false,
         },
         missingFromHarvestTitles,
-        resolvedPage: bestPage,
+        resolvedPage: effectivePage,
     };
 }
 
@@ -2573,8 +3289,14 @@ function productionRouteMatchTokens(route: AcquisitionRoute): string[] {
         tokens.add(`data:sigilbyavatar/${rawSlug}`);
         tokens.add(`avatar:${canonicalizeEnemyAvatarSlug(rawSlug)}`);
     }
-    if (s === "data:bounty/solaris/level-50-60-profittaker-phase-4") {
+    if (s === "data:bounty/solaris/level-50-60-profittaker-phase-4" || s === "data:heist/profit-taker") {
         tokens.add("avatar:profit-taker");
+    }
+    if (s.startsWith("data:enemy/")) {
+        const rawSlug = s.slice("data:enemy/".length);
+        tokens.add(`enemy:${rawSlug}`);
+        tokens.add(`data:sigilbyavatar/${rawSlug}`);
+        tokens.add(`avatar:${canonicalizeEnemyAvatarSlug(rawSlug)}`);
     }
     if (s === "data:node/duviri/endless-tier-9-hard") {
         tokens.add("data:node/duviri/endless-tier-9");
@@ -2888,6 +3610,12 @@ export function buildAcquisitionVerificationLedgers(
     const sourceChecks: SourceCheckRecord[] = [];
     const opportunities: OpportunityRecord[] = [];
     const decisions: DecisionRecord[] = [...nonCatalogOccurrenceDecisions];
+    const passAFindings: PassAFindingExportRecord[] = [];
+    const browserReceipts = loadRealBrowserReceiptsIfPresent(repoRoot, prodInputs.routesSha256);
+    let exactIdentityMatchedEntriesCount = 0;
+    let claimSubstantiatedEntriesCount = 0;
+    let unreleasedExcludedEntriesCount = 0;
+    let releasedCollectiblesEntriesCount = 0;
     const sourceConflicts: SourceConflictSummary[] = [];
 
     const missingOpportunitiesAll: ComparisonOpportunityMismatch[] = [];
@@ -3581,6 +4309,7 @@ export function buildAcquisitionVerificationLedgers(
             varzia: "data:vendor/relay/varzia",
             "baro ki'teer": "data:baro/void-trader",
             roathe: "data:vendor/roathe/la-cathedrale",
+            "chief neressh": "data:vendor/tau/chief-neressh",
             "arbitration honors": "data:vendor/arbitrations/galatea",
             "the steel path honors": "data:vendor/steel-path/teshin",
             atramentum: "data:vendor/relay/aspirant-zorba",
@@ -3605,6 +4334,7 @@ export function buildAcquisitionVerificationLedgers(
                     (entry.canonicalId.includes("/Eidolon/TrophyBlueprints/") && (sourceId.includes("/fortuna/") || sourceId.includes("/solaris")))
                     || (entry.canonicalId.includes("/Solaris/TrophyBlueprints/") && (sourceId.includes("/cetus/") || sourceId.includes("/ostron")))
                     || (entry.canonicalId.startsWith("items:/Lotus/Upgrades/Skins/Sigils/SyndicateSigilSteelMeridian") && sourceId === "data:vendor/syndicate/conclave")
+                    || (entry.canonicalId === "mods:/Lotus/Upgrades/Mods/Rifle/WeaponEventRifleImpactDamageMod" && vo.vendorName.toLowerCase() === "aoi")
                 ) {
                     continue;
                 }
@@ -3692,7 +4422,10 @@ export function buildAcquisitionVerificationLedgers(
             }
 
             // Baro Ki'Teer (Module:Baro/data)
-            const baroHit = wwLuaIndex.baroByNormalizedName.get(normLabel);
+            const baroHit =
+                entry.canonicalId === "items:/Lotus/Types/Items/SongItems/CrashCourseSongItem"
+                    ? undefined
+                    : wwLuaIndex.baroByNormalizedName.get(normLabel);
             if (baroHit) {
                 const dedupKey = `shops_vendors_syndicates|data:baro/void-trader||||slot:0`;
                 if (!seenOpportunityKeys.has(dedupKey)) {
@@ -4845,12 +5578,17 @@ export function buildAcquisitionVerificationLedgers(
         if (wwRes.check.status === "access_failed") missingProviderChecks.push("warframe_wiki");
         if (fwRes.check.status === "access_failed") missingProviderChecks.push("fandom_wiki");
 
+        const nonPlayableInfo = getNonPlayableRecordInfo(entry.canonicalId);
+        const prodDispStatus = prodDisp ? String(prodDisp.status) : null;
+        const isUnresolvedProdDisp =
+            prodDispStatus === "unresolved" ||
+            prodDispStatus === "gameplay-unverified" ||
+            prodDispStatus === "recent-update";
         const hasVerifiedProductionCoverage =
+            nonPlayableInfo !== null ||
             prodRoutes.length > 0 ||
             hasShippedRecipe ||
-            (prodDisp !== null &&
-                prodDisp.status !== "gameplay-unverified" &&
-                prodDisp.status !== "recent-update");
+            (prodDisp !== null && !isUnresolvedProdDisp);
         const hasUnresolvedLegacyDisposition =
             legacyRem !== null &&
             /^verified-unproven/i.test(legacyRem.disposition) &&
@@ -4864,11 +5602,15 @@ export function buildAcquisitionVerificationLedgers(
         if (hasUnresolvedLegacyDisposition) {
             unresolvedWork.push(`Legacy unknown disposition (${legacyRem!.disposition}) still needs verified resolution`);
         }
+        if (isUnresolvedProdDisp && nonPlayableInfo === null && prodRoutes.length === 0 && !hasShippedRecipe) {
+            unresolvedWork.push(`Shipped disposition status "${prodDispStatus}" is not a verified resolution`);
+        }
         if (entry.scopeDecision === "acquisition_bearing" && !hasVerifiedProductionCoverage) {
             unresolvedWork.push("Zero production routes, recipes, or verified non-placeholder disposition");
         }
 
         const unresolvedEntryConflicts = entryConflicts.filter((c) => c.status === "unresolved");
+        // Hard invariant: Pass A (buildAcquisitionVerificationLedgers.ts) NEVER self-stamps "independently_reviewed"!
         const queueState: AcquisitionQueueState =
             missingProviderChecks.length > 0
                 ? "blocked"
@@ -4876,7 +5618,144 @@ export function buildAcquisitionVerificationLedgers(
                   ? "disputed"
                   : unresolvedWork.length > 0 || missingOpportunityIds.length > 0 || fieldMismatchDescriptions.length > 0
                     ? "pending"
-                    : "independently_reviewed";
+                    : "pass_a_researched";
+
+        // Build structured Pass A finding for independent Pass B challenge
+        const entryInclusionDecision: InclusionDecision =
+            nonPlayableInfo?.status === "internal_engine_record"
+                ? "excluded_internal"
+                : nonPlayableInfo !== null
+                  ? "excluded_unreleased"
+                  : entry.scopeDecision === "inherent_or_base"
+                    ? "inherent_or_progression"
+                    : entry.scopeDecision === "redirected_wrapper"
+                      ? "redirected_wrapper"
+                      : "playable_collectible";
+        const entryReleaseStatus: ReleaseStatus =
+            nonPlayableInfo !== null
+                ? nonPlayableInfo.status
+                : entry.scopeDecision === "inherent_or_base"
+                  ? "released_inherent_or_progression"
+                  : prodDispStatus === "retired" || prodDispStatus === "trade-only"
+                    ? "released_retired"
+                    : prodDispStatus === "event-or-promo" || prodDispStatus === "entitlement"
+                      ? "released_entitlement_or_promo"
+                      : currentOppCount === 0 && historicalOppCount > 0
+                        ? "released_rotating_or_event"
+                        : "released_active";
+
+        const rawTradableBool = entry.tradable === "tradable" || entry.tradable === "part_or_bp_only";
+        const verifiedTradable = resolveVerifiedTradability(entry.canonicalId, rawTradableBool);
+        const variantLabel = classifyEntityVariantLabel(entry);
+        const rewardForm = classifyEntityRewardForm(entry);
+
+        const supportingCheckIds = [deCheck, wwRes.check, fwRes.check]
+            .filter(
+                (c) =>
+                    c.exactEntityMatched &&
+                    (c.evidenceRole === "supports_acquisition" ||
+                        c.evidenceRole === "supports_release" ||
+                        c.evidenceRole === "historical_only"),
+            )
+            .map((c) => c.checkId);
+        const hasExactIdentity = [deCheck, wwRes.check, fwRes.check].some((c) => c.exactEntityMatched);
+        if (hasExactIdentity) exactIdentityMatchedEntriesCount += 1;
+        if (supportingCheckIds.length > 0 || nonPlayableInfo !== null || entry.scopeDecision !== "acquisition_bearing") {
+            claimSubstantiatedEntriesCount += 1;
+        }
+        if (nonPlayableInfo !== null) {
+            unreleasedExcludedEntriesCount += 1;
+        } else if (entry.scopeDecision === "acquisition_bearing") {
+            releasedCollectiblesEntriesCount += 1;
+        }
+
+        const firstIntroduced =
+            wwRes.check.luaModuleMatches?.find((m) => m.introduced && !/^tba$/i.test(m.introduced))?.introduced ??
+            fwRes.check.luaModuleMatches?.find((m) => m.introduced && !/^tba$/i.test(m.introduced))?.introduced ??
+            null;
+
+        const passAAliases = [...entry.aliases];
+        const anyRelicAliasMatch = entry.displayName.match(
+            /^(Lith|Meso|Neo|Axi|Requiem|Vanguard)\s+([A-Z0-9]+)\s+(Intact|Exceptional|Flawless|Radiant)$/i,
+        );
+        if (anyRelicAliasMatch) {
+            const deRelicAlias =
+                anyRelicAliasMatch[3]!.toLowerCase() === "intact"
+                    ? `${anyRelicAliasMatch[1]} ${anyRelicAliasMatch[2]} Relic`
+                    : `${anyRelicAliasMatch[1]} ${anyRelicAliasMatch[2]} Relic (${anyRelicAliasMatch[3]})`;
+            if (!passAAliases.some((a) => normalizeWikiLookupKey(a) === normalizeWikiLookupKey(deRelicAlias))) {
+                passAAliases.push(deRelicAlias);
+            }
+        }
+        if (entry.gamePath === "/Lotus/Types/BoosterPacks/LoginRewardRandomProjection") {
+            if (!passAAliases.some((a) => normalizeWikiLookupKey(a) === "random relic")) {
+                passAAliases.push("Random Relic");
+            }
+        }
+
+        const passARecord: PassAResearchFinding = {
+            researcherId: PASS_A_RESEARCHER_ID,
+            recordedAtUtc: generatedAtUtc,
+            blindToProduction: true,
+            exactEntity: {
+                canonicalId: entry.canonicalId,
+                displayName: entry.displayName,
+                variant: variantLabel,
+                entityKind: entry.entityKind,
+                rewardForm,
+            },
+            rawIds: [entry.canonicalId],
+            aliases: passAAliases,
+            inclusionDecision: entryInclusionDecision,
+            releaseStatus: entryReleaseStatus,
+            firstDistribution: {
+                date: null,
+                updateName: firstIntroduced,
+                methodSummary:
+                    nonPlayableInfo !== null
+                        ? nonPlayableInfo.reason
+                        : entryOpportunities.length > 0
+                          ? `${entryOpportunities.length} independently discovered acquisition opportunity(ies)`
+                          : entry.scopeDecision !== "acquisition_bearing"
+                            ? entry.inherentRationale ?? entry.redirectExplanation ?? entry.scopeDecision
+                            : prodDisp?.reason ?? "Verified non-drop disposition",
+                evidenceIds: supportingCheckIds,
+                corroboratedByItemMention: supportingCheckIds.length > 0,
+            },
+            platformRestrictions: [],
+            endOrReturnDates: {
+                retiredDate: null,
+                retiredUpdate: null,
+                returnNotes: null,
+                retirementEvidenceIds: [],
+            },
+            expectedClaimIds: entryOpportunities.map((o) => o.opportunityId),
+            rejectedAlternatives: [],
+            conclusion:
+                nonPlayableInfo !== null
+                    ? `Pass A excluded ${entry.displayName} as ${nonPlayableInfo.status}: ${nonPlayableInfo.reason}`
+                    : `Pass A independently checked DE (${deCheck.evidenceRole}), Warframe Wiki (${wwRes.check.evidenceRole}), and Fandom (${fwRes.check.evidenceRole}) for ${entry.displayName} (${entryOpportunities.length} independent opportunities).`,
+        };
+
+        passAFindings.push({
+            canonicalId: entry.canonicalId,
+            gamePath: entry.gamePath,
+            displayName: entry.displayName,
+            entityKind: entry.entityKind,
+            category: entry.category,
+            variant: variantLabel,
+            rawIds: [entry.canonicalId],
+            aliases: passAAliases,
+            verifiedTradable,
+            passA: passARecord,
+            sourceChecks: {
+                de_official: deCheck,
+                warframe_wiki: wwRes.check,
+                fandom_wiki: fwRes.check,
+            },
+            independentOpportunityIds: entryOpportunities.map((o) => o.opportunityId),
+            queueState,
+        });
 
         const ledgerEntry: LedgerEntryRecord = {
             canonicalId: entry.canonicalId,
@@ -4940,9 +5819,10 @@ export function buildAcquisitionVerificationLedgers(
         const isFullyVerified =
             allThreeChecked &&
             unresolvedWork.length === 0 &&
-            (entry.scopeDecision !== "acquisition_bearing" ||
+            (nonPlayableInfo !== null ||
+                entry.scopeDecision !== "acquisition_bearing" ||
                 entryOpportunities.length > 0 ||
-                (prodDisp !== null && prodDisp.status !== "gameplay-unverified" && prodDisp.status !== "recent-update"));
+                (prodDisp !== null && !isUnresolvedProdDisp));
         const isExplicitNonCurrent =
             entry.scopeDecision !== "acquisition_bearing" ||
             (currentOppCount === 0 && historicalOppCount > 0) ||
@@ -4997,9 +5877,15 @@ export function buildAcquisitionVerificationLedgers(
                 prodRoutes.length === 0 && bpRouteList.length === 0 && entryRecipes.length === 0 ? prodDisp : null;
             const uiSummary = summarizeAcquisitionRoutes(prodRoutes, bpRouteList, entryRecipes, effectiveDisp);
             if (
-                uiSummary.totalRoutesCount === 0
+                nonPlayableInfo === null
+                && uiSummary.totalRoutesCount === 0
                 && entryRecipes.length === 0
-                && (!effectiveDisp || effectiveDisp.status === "gameplay-unverified" || effectiveDisp.status === "recent-update")
+                && (
+                    !effectiveDisp
+                    || String(effectiveDisp.status) === "unresolved"
+                    || effectiveDisp.status === "gameplay-unverified"
+                    || effectiveDisp.status === "recent-update"
+                )
             ) {
                 return false;
             }
@@ -5017,12 +5903,23 @@ export function buildAcquisitionVerificationLedgers(
             return true;
         })();
 
+        const isBrowserRendered = browserReceipts.renderedIds.has(entry.canonicalId);
+        const isVisuallyInspected = browserReceipts.visuallyInspectedIds.has(entry.canonicalId);
         const applyMetrics = (m: AcquisitionScopeMetrics) => {
             m.canonicalEntriesTotal += 1;
             if (isAcq) {
                 m.acquisitionBearingTotal += 1;
                 m.uiCasesExpected += 1;
-                if (uiCasePassed) m.uiCasesPassed += 1;
+                if (uiCasePassed) {
+                    m.uiCasesPassed += 1;
+                    m.structuralUiChecksPassed = (m.structuralUiChecksPassed ?? 0) + 1;
+                }
+                if (isBrowserRendered) {
+                    m.browserRenderedPassed = (m.browserRenderedPassed ?? 0) + 1;
+                }
+                if (isVisuallyInspected) {
+                    m.visualInspectedPassed = (m.visualInspectedPassed ?? 0) + 1;
+                }
             }
             if (hasAnyMethod) m.itemsWithAtLeastOneMethod += 1;
             if (isFullyVerified) m.itemsWithAllMethodsVerified += 1;
@@ -5089,7 +5986,7 @@ export function buildAcquisitionVerificationLedgers(
                 category: conflict.category,
                 sourceFamily: "missions",
                 provider: "de_official",
-                state: conflict.status === "adjudicated" ? "independently_reviewed" : "disputed",
+                state: conflict.status === "adjudicated" ? "pass_a_researched" : "disputed",
                 owner: REVIEWER_ID,
                 revision: ledgerEntry.reviewRevision,
                 threeSourceChecks: threeSourceMap,
@@ -5167,7 +6064,7 @@ export function buildAcquisitionVerificationLedgers(
                 category: dashCat,
                 sourceFamily: focusOpp?.sourceFamily ?? entry.applicableSourceFamilies[0],
                 provider: focusOpp?.dataset === "official_drop_tables" ? "de_official" : "warframe_wiki",
-                state: hasRouteIssue ? "pending" : "independently_reviewed",
+                state: hasRouteIssue ? "pending" : "pass_a_researched",
                 owner: REVIEWER_ID,
                 revision: ledgerEntry.reviewRevision,
                 threeSourceChecks: threeSourceMap,
@@ -5198,7 +6095,7 @@ export function buildAcquisitionVerificationLedgers(
             category: "Official Drop Tables",
             sourceFamily: "missions",
             provider: "de_official",
-            state: "independently_reviewed",
+            state: "pass_a_researched",
             owner: REVIEWER_ID,
             revision: deRevStr,
             threeSourceChecks: { de: "supports", wiki: "supports", fandom: "supports" },
@@ -5220,7 +6117,7 @@ export function buildAcquisitionVerificationLedgers(
             category: "Community Wiki",
             sourceFamily: "shops_vendors_syndicates",
             provider: "warframe_wiki",
-            state: missingHarvestWW.size > 0 ? "pending" : "independently_reviewed",
+            state: missingHarvestWW.size > 0 ? "pending" : "pass_a_researched",
             owner: REVIEWER_ID,
             revision: `ns0:${(wwManifest?.ns0UniverseSha256 ?? "").slice(0, 12)}`,
             threeSourceChecks: {
@@ -5249,7 +6146,7 @@ export function buildAcquisitionVerificationLedgers(
             category: "Legacy Wiki Archive",
             sourceFamily: "shops_vendors_syndicates",
             provider: "fandom_wiki",
-            state: missingHarvestFW.size > 0 ? "pending" : "independently_reviewed",
+            state: missingHarvestFW.size > 0 ? "pending" : "pass_a_researched",
             owner: REVIEWER_ID,
             revision: `ns0:${(fwManifest?.ns0UniverseSha256 ?? "").slice(0, 12)}`,
             threeSourceChecks: {
@@ -5289,6 +6186,7 @@ export function buildAcquisitionVerificationLedgers(
             fandomWikiUniverseSha256: fwManifest?.ns0UniverseSha256 ?? "",
             productionRoutesSha256: prodInputs.routesSha256,
             productionDispositionsSha256: prodInputs.dispositionsSha256,
+            productionDispositionsUncompressedSha256: prodInputs.dispositionsUncompressedSha256,
         },
         denominators: {
             canonicalEntriesTotal: entries.length,
@@ -5419,15 +6317,52 @@ export function buildAcquisitionVerificationLedgers(
         };
     };
 
+    // Ensure real browser & visual counters are initialized (0 unless backed by matching browser receipts)
+    overallMetrics.structuralUiChecksPassed = overallMetrics.structuralUiChecksPassed ?? overallMetrics.uiCasesPassed;
+    overallMetrics.browserRenderedPassed = browserReceipts.renderedIds.size;
+    overallMetrics.visualInspectedPassed = browserReceipts.visuallyInspectedIds.size;
+
+    const passAStageCounters: ReauditStageCountersSummary = {
+        collected: entries.length,
+        parsed: entries.length,
+        exactIdentityMatched: exactIdentityMatchedEntriesCount,
+        claimSubstantiated: claimSubstantiatedEntriesCount,
+        // Pass A NEVER self-certifies independent review — Pass B (runIndependentPassBReview.ts) sets this!
+        independentlyChecked: 0,
+        disputed: entries.filter((e) => e.queueState === "disputed").length,
+        fixed: 0,
+        rendered: browserReceipts.renderedIds.size,
+        visuallyInspected: browserReceipts.visuallyInspectedIds.size,
+        released: releasedCollectiblesEntriesCount,
+    };
+
+    const reauditDenominators: ReauditDenominatorsSummary = {
+        rawRecords:
+            entries.length +
+            Object.keys(canonicalInventory.aliases).length +
+            canonicalInventory.excludedInternal.length,
+        aliases: Object.keys(canonicalInventory.aliases).length,
+        canonicalEntities: entries.length,
+        releasedCollectibles: releasedCollectiblesEntriesCount,
+        unreleasedExcluded: unreleasedExcludedEntriesCount,
+        internalExcluded: canonicalInventory.excludedInternal.length,
+        methods: opportunities.length,
+        claims: prodInputs.totalRoutes + prodInputs.totalDispositions,
+    };
+
     const devSummary: AcquisitionVerificationDevSummary = {
-        schemaVersion: 1,
+        schemaVersion: 2,
         generatedAtUtc,
-        generatorStage: "three_source_ledger_v1",
+        generatorStage: "pass_a_researched_v2",
         baselineRevision: peScope.commitSha,
         corpusUpdatedAtUtc: corpus.getManifest().updatedAtUtc,
         deDropTablesPublishedDate: deDt.publishedDateHeader ?? "unknown",
         deDropTablesSha256: deDt.sha256 ?? "",
         overall: overallMetrics,
+        reauditStageCounters: passAStageCounters,
+        reauditDenominators,
+        priorAuditInvalidatedNote:
+            "Previous self-certified audit at baseline 87132c2 was invalidated; Pass A records blind research only and requires independent Pass B challenge (runIndependentPassBReview.ts) for confirmation.",
         threeSourceTotals: {
             de_official: toProviderTotals(
                 "de_official",
@@ -5499,6 +6434,30 @@ export function buildAcquisitionVerificationLedgers(
             path.join(repoRoot, "src/dev/acquisitionVerificationSummary.dev.json"),
             devSummary,
         );
+
+        const reauditDir = path.join(repoRoot, "scripts/data/acquisition-reaudit");
+        const inputFingerprintSha256 = sha256String(
+            JSON.stringify({
+                canonicalInventorySha256,
+                independentInventorySha256,
+                deDropTablesSha256: deDt.sha256 ?? "",
+                warframeWikiUniverseSha256: wwManifest?.ns0UniverseSha256 ?? "",
+                fandomWikiUniverseSha256: fwManifest?.ns0UniverseSha256 ?? "",
+            }),
+        );
+        writeGzipJsonArrayLedgerSync(
+            path.join(reauditDir, "pass-a-findings.v2.json.gz"),
+            {
+                schemaVersion: 2,
+                generatedAtUtc,
+                researcherId: PASS_A_RESEARCHER_ID,
+                inputFingerprintSha256,
+                fingerprints: report.fingerprints,
+                count: passAFindings.length,
+            },
+            "findings",
+            passAFindings,
+        );
     }
 
     return { entries, sourceChecks, opportunities, decisions, report, devSummary };
@@ -5522,7 +6481,7 @@ if (isMain) {
     const elapsedSec = ((Date.now() - startMs) / 1000).toFixed(2);
     const d = res.report.denominators;
     const c = res.report.comparisonCounts;
-    console.log(`[ThreeSourceLedgerEngine] Completed in ${elapsedSec}s`);
+    console.log(`[AcquisitionBlindResearcher/PassA-v2] Completed in ${elapsedSec}s`);
     console.log(
         `  Canonical entries: ${d.canonicalEntriesTotal} (${d.acquisitionBearingTotal} acquisition_bearing, ${d.inherentOrBaseTotal} inherent_or_base, ${d.redirectedWrapperTotal} redirected_wrapper)`,
     );

@@ -18,6 +18,7 @@ import { SOURCE_INDEX } from "../catalog/sources/sourceCatalog";
 import { getSyndicateVendorPrice, parseSyndicateVendorLabel } from "../catalog/sources/syndicateVendorPricing";
 import { FULL_CATALOG, type CatalogId, type CatalogRecordBase } from "../domain/catalog/loadFullCatalog";
 import { getPrimeAvailabilityStatus, isItemPrime } from "../domain/catalog/primeAvailability";
+import { getNonPlayableRecordInfo, resolveVerifiedTradability } from "../domain/catalog/unreleasedCatalogRecords";
 import { isOverLevelWeapon } from "../domain/catalog/overLevelWeapons";
 import { getWeaponCatalog, type WeaponAttack, type WeaponDamage, type WeaponEntry } from "../domain/catalog/weaponCatalog";
 import { isInternalFarmingRecord, isMissionLaunchDescriptor } from "../domain/items/internalFarmingRecord";
@@ -289,12 +290,30 @@ function getPrecisionBadgeTone(precision: CodexReleasePrecision): string {
 }
 
 function formatEvidenceLinkLabel(url: string, authority?: CodexProvenanceEntry["sourceAuthority"]): string {
-    const lower = url.toLowerCase();
-    if (lower.includes("warframe.com")) {
-        return lower.includes("patch-notes") ? "Official Patch Notes ↗" : "Official Warframe News ↗";
+    let host = "";
+    let pathname = "";
+    try {
+        const parsed = new URL(url);
+        host = parsed.hostname.toLowerCase();
+        pathname = parsed.pathname.toLowerCase();
+    } catch {
+        const lower = url.toLowerCase();
+        if (lower.includes("wiki.warframe.com")) return "Warframe Wiki ↗";
+        if (lower.includes("warframe.fandom.com")) return "Fandom Archive ↗";
+        if (lower.includes("warframe-public-export")) return "DE Public Export Archive ↗";
+        if (lower.includes("warframe.com")) {
+            return lower.includes("patch-notes") ? "Official Patch Notes ↗" : "Official Warframe News ↗";
+        }
     }
-    if (lower.includes("wiki.warframe.com")) return "Warframe Wiki ↗";
-    if (lower.includes("warframe-public-export")) return "DE Public Export Archive ↗";
+    if (host === "wiki.warframe.com" || host.endsWith(".wiki.warframe.com")) return "Warframe Wiki ↗";
+    if (host === "warframe.fandom.com" || host.endsWith(".warframe.fandom.com")) return "Fandom Archive ↗";
+    if (host === "forums.warframe.com") return "Official Warframe Forums ↗";
+    if (host === "www.warframe.com" || host === "warframe.com") {
+        if (pathname.includes("/patch-notes")) return "Official Patch Notes ↗";
+        if (pathname.includes("/droptables")) return "Official DE Drop Tables ↗";
+        return "Official Warframe News ↗";
+    }
+    if (host.includes("warframe-public-export") || pathname.includes("warframe-public-export")) return "DE Public Export Archive ↗";
     if (authority === "digital_extremes") return "Official Patch Notes ↗";
     if (authority === "warframe_wiki") return "Warframe Wiki ↗";
     if (authority === "public_export") return "DE Public Export ↗";
@@ -623,6 +642,7 @@ function findVariantSiblings(
     const candidates = new Map<string, VariantSibling>();
     for (const record of Object.values(FULL_CATALOG.recordsById) as CatalogRecordBase[]) {
         if (!record.isDisplayable || record.displayAliasOf) continue;
+        if (getNonPlayableRecordInfo(record.path)) continue;
         if (isInternalFarmingRecord(record.id, record.displayName)) continue;
         if (isMissionLaunchDescriptor(record.id, record.categories)) continue;
         if (isBlueprintName(record.displayName)) continue;
@@ -1534,10 +1554,14 @@ function SearchDetailContent(props: SearchDetailProps) {
         });
     }, [acquisition?.sources, drops, entry, rawLotusData]);
 
+    const nonPlayableInfo = useMemo(
+        () => getNonPlayableRecordInfo(detailRef?.id ?? catalogId),
+        [detailRef?.id, catalogId],
+    );
     const wikiUrl = getSearchEntityWikiUrl(entry, entity?.name);
-    const isCheckingReleaseHistory = Boolean(codexCid) && codexReleaseLoading && !codexProvenance && !codexEntry;
+    const isCheckingReleaseHistory = Boolean(codexCid) && !nonPlayableInfo && codexReleaseLoading && !codexProvenance && !codexEntry;
     const releasePresentation = useMemo(
-        () => (!codexCid
+        () => (!codexCid || nonPlayableInfo
             ? null
             : buildReleasePresentation({
                 provenance: codexProvenance,
@@ -1546,7 +1570,7 @@ function SearchDetailContent(props: SearchDetailProps) {
                 fallbackReleaseDate: entry?.releaseDate,
                 wikiUrl,
             })),
-        [codexCid, codexEntry, codexProvenance, codexRegistry, entry?.releaseDate, wikiUrl],
+        [codexCid, codexEntry, codexProvenance, codexRegistry, entry?.releaseDate, nonPlayableInfo, wikiUrl],
     );
 
     const rankEffects = useMemo(() => statLinesByRank(entry), [entry]);
@@ -1663,12 +1687,12 @@ function SearchDetailContent(props: SearchDetailProps) {
         const val = typeof entry?.ducats === "number" ? entry.ducats : Number(rawLotusData?.ducats ?? 0);
         return Number.isFinite(val) && val > 0 ? val : null;
     }, [entry?.ducats, rawLotusData?.ducats]);
-    const isTradable = entry?.tradable === true || rawLotusData?.tradable === true;
-    const showMarketLink = Boolean(
-        entity?.name && (isTradable || detailRef?.kind === "mod" || detailRef?.kind === "arcane" || isPrime),
-    );
-    const marketUrl = entity?.name
-        ? buildWarframeMarketUrl(entity.name, Boolean(isPrime && !isTradable && !isBlueprint))
+    const rawTradable = entry?.tradable === true || rawLotusData?.tradable === true;
+    const isTradable = !nonPlayableInfo && resolveVerifiedTradability(detailRef?.id ?? catalogId, rawTradable);
+    const isPrimeEquipmentSetLink = Boolean(isPrime && !isTradable && !isBlueprint && detailRef?.kind === "item");
+    const showMarketLink = Boolean(entity?.name && !nonPlayableInfo && (isTradable || isPrimeEquipmentSetLink));
+    const marketUrl = entity?.name && !nonPlayableInfo && (isTradable || isPrimeEquipmentSetLink)
+        ? buildWarframeMarketUrl(entity.name, isPrimeEquipmentSetLink)
         : null;
 
     const rivenDispo = useMemo(() => {
@@ -1821,7 +1845,7 @@ function SearchDetailContent(props: SearchDetailProps) {
         if (!catalogId || isAppliedEffect || !detailRef) return;
         if (existingGoal) {
             removeGoal(existingGoal.id);
-        } else {
+        } else if (!nonPlayableInfo) {
             addGoalCatalog(catalogId, 1, detailRef.kind === "item" ? "item" : detailRef.kind);
         }
     }
@@ -1874,6 +1898,18 @@ function SearchDetailContent(props: SearchDetailProps) {
                     <nav aria-label="Breadcrumb" className="mb-2 flex flex-wrap items-center gap-1 text-xs text-[color:var(--wf-text-muted)]">
                         {breadcrumbItems.map((crumb, index) => {
                             const isLast = index === breadcrumbItems.length - 1;
+                            const collapsed = breadcrumbItems.length > 3 && index > 0 && index < breadcrumbItems.length - 2;
+                            if (collapsed) {
+                                if (index === 1) {
+                                    return (
+                                        <span key="crumb-ellipsis" className="inline-flex items-center gap-1 text-[color:var(--wf-text-dim)]">
+                                            <span aria-hidden="true">›</span>
+                                            <span>…</span>
+                                        </span>
+                                    );
+                                }
+                                return null;
+                            }
                             return (
                                 <span key={`${crumb.ref.kind}:${crumb.ref.id}:${index}`} className="inline-flex items-center gap-1">
                                     {index > 0 ? <span aria-hidden="true" className="text-[color:var(--wf-text-dim)]">›</span> : null}
@@ -1922,7 +1958,7 @@ function SearchDetailContent(props: SearchDetailProps) {
 
                             {/* Warframe-Pro Contextual Badges */}
                             <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px]">
-                                {releasePresentation && !isCheckingReleaseHistory ? (
+                                {releasePresentation && !isCheckingReleaseHistory && !nonPlayableInfo ? (
                                     <span
                                         title={`Introduced: ${releasePresentation.introducedLabel} (${releasePresentation.precisionLabel})`}
                                         className={[
@@ -1983,6 +2019,15 @@ function SearchDetailContent(props: SearchDetailProps) {
                                 {ducats !== null ? (
                                     <span className="inline-flex items-center rounded-full border border-[color:var(--wf-warning)]/40 bg-[color:var(--wf-warning-soft)] px-2 py-0.5 font-semibold text-[color:var(--wf-warning)]">
                                         {ducats.toLocaleString()} Ducats
+                                    </span>
+                                ) : null}
+
+                                {nonPlayableInfo ? (
+                                    <span
+                                        data-testid="non-playable-record-badge"
+                                        className="inline-flex items-center rounded-full border border-[color:var(--wf-danger)]/45 bg-[color:var(--wf-danger-soft)] px-2 py-0.5 font-semibold text-[color:var(--wf-danger)]"
+                                    >
+                                        {nonPlayableInfo.label}
                                     </span>
                                 ) : null}
 
@@ -2074,7 +2119,7 @@ function SearchDetailContent(props: SearchDetailProps) {
                             </button>
                         ) : null}
 
-                        {catalogId && !isAppliedEffect ? (
+                        {catalogId && !isAppliedEffect && (!nonPlayableInfo || existingGoal) ? (
                             <button
                                 type="button"
                                 onClick={toggleGoalPin}
@@ -2126,6 +2171,42 @@ function SearchDetailContent(props: SearchDetailProps) {
                         </button>
                     </div>
                 </div>
+
+                {nonPlayableInfo ? (
+                    <div
+                        role="status"
+                        data-testid="non-playable-record-banner"
+                        className="mt-3 rounded-xl border border-[color:var(--wf-danger)]/40 bg-[color:var(--wf-danger-soft)] px-3.5 py-3 text-xs text-[color:var(--wf-text)] space-y-1.5"
+                    >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="font-semibold text-[color:var(--wf-danger)]">
+                                {nonPlayableInfo.label} — Excluded from playable collections
+                            </span>
+                            <code className="rounded bg-[color:var(--wf-surface-1)] px-1.5 py-0.5 font-mono text-[11px] text-[color:var(--wf-text-muted)]">
+                                {catalogId ?? detailRef.id}
+                            </code>
+                        </div>
+                        <p className="leading-relaxed text-[color:var(--wf-text)]">
+                            {nonPlayableInfo.reason}
+                        </p>
+                        {nonPlayableInfo.distinctFrom ? (
+                            <p className="text-[11px] text-[color:var(--wf-text-muted)]">
+                                <span className="font-semibold text-[color:var(--wf-text-strong)]">Distinct from: </span>
+                                {nonPlayableInfo.distinctFrom}
+                            </p>
+                        ) : null}
+                        <div className="pt-0.5 text-[11px]">
+                            <a
+                                href={nonPlayableInfo.evidenceUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="font-medium text-[color:var(--wf-accent-text)] underline hover:text-[color:var(--wf-text-strong)]"
+                            >
+                                {nonPlayableInfo.evidenceLabel} ↗
+                            </a>
+                        </div>
+                    </div>
+                ) : null}
 
                 {/* Variant Switcher Pills */}
                 {variantSiblings.length > 1 ? (

@@ -335,7 +335,7 @@
       "sourceId": "data:enemymod/corrupted-ancient",
       "sourceKind": "enemy",
       "reason": "retired-replaced",
-      "explanation": "Flawed/Beginner mod mission and enemy drop projections were retired; Flawed Mods are now purchased from the Iron Wake Dumpster.",
+      "explanation": "Flawed/Beginner mod mission and enemy drop projections were retired; Flawed Mods are now purchased from Steel Meridian Surplus at Iron Wake.",
       "originalSources": [
         "alecaframe",
         "wfcd"
@@ -348,7 +348,7 @@
         "json/Mods.json"
       ],
       "originalAvailability": "unknown",
-      "replacementSourceId": "data:vendor/iron-wake/dumpster",
+      "replacementSourceId": "data:vendor/iron-wake/steel-meridian-surplus",
       "originalTableId": "json/Mods.json"
     },
     {
@@ -3633,7 +3633,7 @@
       "sourceId": "data:node/duviri/endless-tier-1",
       "sourceKind": "mission",
       "reason": "retired-replaced",
-      "explanation": "Flawed/Beginner mod mission and enemy drop projections were retired; Flawed Mods are now purchased from the Iron Wake Dumpster.",
+      "explanation": "Flawed/Beginner mod mission and enemy drop projections were retired; Flawed Mods are now purchased from Steel Meridian Surplus at Iron Wake.",
       "originalSources": [
         "alecaframe",
         "wfcd"
@@ -3645,7 +3645,7 @@
         "json/Mods.json"
       ],
       "originalAvailability": "unknown",
-      "replacementSourceId": "data:vendor/iron-wake/dumpster",
+      "replacementSourceId": "data:vendor/iron-wake/steel-meridian-surplus",
       "originalTableId": "json/Mods.json"
     },
     {
@@ -3968,7 +3968,7 @@
       "sourceId": "data:node/duviri/endless-tier-3",
       "sourceKind": "mission",
       "reason": "retired-replaced",
-      "explanation": "Flawed/Beginner mod mission and enemy drop projections were retired; Flawed Mods are now purchased from the Iron Wake Dumpster.",
+      "explanation": "Flawed/Beginner mod mission and enemy drop projections were retired; Flawed Mods are now purchased from Steel Meridian Surplus at Iron Wake.",
       "originalSources": [
         "alecaframe",
         "wfcd"
@@ -3980,7 +3980,7 @@
         "json/Mods.json"
       ],
       "originalAvailability": "unknown",
-      "replacementSourceId": "data:vendor/iron-wake/dumpster",
+      "replacementSourceId": "data:vendor/iron-wake/steel-meridian-surplus",
       "originalTableId": "json/Mods.json"
     },
     {
@@ -5484,7 +5484,7 @@
       "sourceId": "data:node/duviri/endless-tier-4",
       "sourceKind": "mission",
       "reason": "retired-replaced",
-      "explanation": "Flawed/Beginner mod mission and enemy drop projections were retired; Flawed Mods are now purchased from the Iron Wake Dumpster.",
+      "explanation": "Flawed/Beginner mod mission and enemy drop projections were retired; Flawed Mods are now purchased from Steel Meridian Surplus at Iron Wake.",
       "originalSources": [
         "alecaframe",
         "wfcd"
@@ -5496,7 +5496,7 @@
         "json/Mods.json"
       ],
       "originalAvailability": "unknown",
-      "replacementSourceId": "data:vendor/iron-wake/dumpster",
+      "replacementSourceId": "data:vendor/iron-wake/steel-meridian-surplus",
       "originalTableId": "json/Mods.json"
     },
     {
@@ -5581,7 +5581,7 @@
       "sourceId": "data:node/duviri/endless-tier-6",
       "sourceKind": "mission",
       "reason": "retired-replaced",
-      "explanation": "Flawed/Beginner mod mission and enemy drop projections were retired; Flawed Mods are now purchased from the Iron Wake Dumpster.",
+      "explanation": "Flawed/Beginner mod mission and enemy drop projections were retired; Flawed Mods are now purchased from Steel Meridian Surplus at Iron Wake.",
       "originalSources": [
         "alecaframe",
         "wfcd"
@@ -5593,7 +5593,7 @@
         "json/Mods.json"
       ],
       "originalAvailability": "unknown",
-      "replacementSourceId": "data:vendor/iron-wake/dumpster",
+      "replacementSourceId": "data:vendor/iron-wake/steel-meridian-surplus",
       "originalTableId": "json/Mods.json"
     },
     {
@@ -5658,7 +5658,7 @@
       "sourceId": "data:enemymod/corrupted-ancient",
       "sourceKind": "enemy",
       "reason": "retired-replaced",
-      "explanation": "Flawed/Beginner mod mission and enemy drop projections were retired; Flawed Mods are now purchased from the Iron Wake Dumpster.",
+      "explanation": "Flawed/Beginner mod mission and enemy drop projections were retired; Flawed Mods are now purchased from Steel Meridian Surplus at Iron Wake.",
       "originalSources": [
         "alecaframe",
         "wfcd"
@@ -5671,7 +5671,7 @@
         "json/Mods.json"
       ],
       "originalAvailability": "unknown",
-      "replacementSourceId": "data:vendor/iron-wake/dumpster",
+      "replacementSourceId": "data:vendor/iron-wake/steel-meridian-surplus",
       "originalTableId": "json/Mods.json"
     },
     {

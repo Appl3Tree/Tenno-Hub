@@ -5,6 +5,7 @@ import {
   FULL_CATALOG,
   type CatalogId,
 } from "../domain/catalog/loadFullCatalog";
+import { isNonPlayableCatalogRecord } from "../domain/catalog/unreleasedCatalogRecords";
 import { useTrackerStore } from "../store/store";
 import {
   safeInt,
@@ -223,6 +224,7 @@ function getBaseInventoryRows(hasMeta: boolean): Row[] {
 
     if (
       EXCLUDED_INVENTORY_PATHS.has(rawPath) ||
+      isNonPlayableCatalogRecord(rawPath) ||
       isInternalFarmingRecord(String(id), rec.displayName) ||
       isMissionLaunchDescriptor(String(id), categories)
     ) {

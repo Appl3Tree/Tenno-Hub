@@ -18,7 +18,7 @@ describe("Daily Tribute weapon blueprints", () => {
         for (const reward of rewards) {
             expect(reward.chance).toMatchObject({ kind: "unknown", reasonCode: "not-published" });
             expect(reward.context.variant).toContain("not fully mastered");
-            expect(classifyRouteAvailability(reward)).toBe("unknown");
+            expect(classifyRouteAvailability(reward)).toBe("permanent");
             expect(acquisitionRouteGroup(reward)).toBe("limited");
         }
     });

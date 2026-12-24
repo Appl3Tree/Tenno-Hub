@@ -122,7 +122,7 @@ export function buildJadeWeaponExchanges(catalog: Readonly<Record<string, unknow
                 rationale: "Ordis exchanges Vestigial Motes for the named weapon blueprint.", evidence: official },
             sourceId, sourceKind: "vendor", context: { vendorId: sourceId, locationLabel: "Ordis (Drifter's Camp)" },
             quantityMin: 1, quantityMax: 1, chance: { kind: "known", value: 1, semantics: "guaranteed" },
-            inputDisposition: "none", inputs: [], costsDisposition: "known", costs: [{ currencyId: motes, amount: 300 }],
+            inputDisposition: "none", inputs: [], costsDisposition: "known", costs: [{ currencyId: motes, amount: 150 }],
             prerequisitesDisposition: "known", prerequisites: [gate], availability: "available",
             evidence: [
                 official,
@@ -172,7 +172,7 @@ export function auditJadeWeapons(routes: readonly AcquisitionRoute[], rows: read
         const name = exchange.rewardAlias.value;
         const slots = rows.filter(row => row.section === "Missions" && row.sourceId === nodeId && row.label === name
             && row.gameMode === "Ascension" && row.isEvent === false && Math.abs(row.chance - .0463) < 1e-8);
-        if (matches.length !== 1 || matches[0]!.costs[0]?.amount !== 300 || matches[0]!.costs[0]?.currencyId !== motes
+        if (matches.length !== 1 || matches[0]!.costs[0]?.amount !== 150 || matches[0]!.costs[0]?.currencyId !== motes
             || !matches[0]!.prerequisites.some(p => p.id === gate.id) || mission.length !== 1 || slots.length !== 1
             || mission[0]!.chance.kind !== "known" || mission[0]!.chance.semantics !== "table-slot"
             || Math.abs(mission[0]!.chance.value - .0463) > 1e-8 || mission[0]!.availability !== "available"

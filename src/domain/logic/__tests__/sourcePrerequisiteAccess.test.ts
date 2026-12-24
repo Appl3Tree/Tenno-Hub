@@ -296,7 +296,7 @@ describe("source prerequisite access", () => {
         expect(blueprint).toBe("items:/Lotus/Types/Recipes/WarframeRecipes/BerserkerChassisBlueprint");
         expect(getAcquisitionByCatalogId(valkyrChassis)).toBeNull();
         expect(getAcquisitionByCatalogId(blueprint!)?.sources).toEqual([
-            "data:node/duviri/the-circuit",
+            "data:duviri/circuit/warframe-rewards",
             "data:node/jupiter/themisto",
         ]);
 

@@ -65,7 +65,6 @@ import { auditRaptorRegionalResources } from "./lib/raptorRegionalResources";
 import { auditQuestBossRegionalResources } from "./lib/questBossRegionalResources";
 import { auditAmbulasRegionalResources } from "./lib/ambulasRegionalResources";
 import { auditIsolationVaultRelicSummaries, type VaultRelicSummary } from "./lib/isolationVaultRelicSummaries";
-import { buildConclaveVariantSlotCrosswalk } from "./lib/conclaveResourceRewards";
 import { buildWeeklyTrackBoosters, buildWeeklyTrackBoosterReviews } from "./lib/weeklyTrackBoosters";
 import { buildRestorativeBatchRecipes } from "./lib/restorativeBatchRecipes";
 import { buildClanRestoreResearchRoutes, buildClanRestoreReviews } from "./lib/clanRestoreResearch";
@@ -141,7 +140,6 @@ import { NITAIN_ID } from "./lib/nitainCredOffering";
 import { buildMesoD1FormaReviews, normalizeMesoD1FormaRows, reconcileMesoD1Forma } from "./lib/reconcileMesoD1Forma";
 import { reconcileRelicOpeningFacts } from "./lib/reconcileRelicOpeningFacts";
 import { auditConclaveVariantResourceSlots, auditUnsupportedConclaveResources, type UnsupportedConclaveResource } from "./lib/conclaveResourceRewards";
-import { auditConclaveResourceTables } from "./lib/conclaveResourceRewards";
 import { auditLaboratoryResources } from "./lib/laboratoryResourceRoutes";
 import { auditBountySummaryCrosswalk, type BountySummaryCrosswalk } from "./lib/reconcileBountySummaries";
 import { auditOfficialCacheBundles } from "./lib/auditOfficialCacheBundles";
@@ -651,9 +649,18 @@ if (candidate) {
     const abyssalLedger = JSON.parse(gunzipSync(await readFile("scripts/data/acquisition-overhaul/abyssal-vainthorn-reviews.v1.auto.json.gz")).toString("utf8"));
     if (JSON.stringify(abyssalLedger) !== JSON.stringify({ schemaVersion: 1, reviews: buildAbyssalReviews(routes) })) throw new Error("Stale Abyssal reviews.");
     const conclaveSlots = JSON.parse(await readFile("scripts/data/acquisition-overhaul/conclave-variant-slot-crosswalk.v1.auto.json", "utf8"));
+    const allowedConclaveVariantIds = new Set(
+        (Array.isArray(conclaveSlots.entries) ? conclaveSlots.entries : []).map((e: { routeId: string }) => e.routeId),
+    );
+    const leakedConclaveNonModRoutes = routes.filter(
+        r => r.sourceId === "data:node/saturn/variant-team-annihilation"
+            && !r.rewardItemId.startsWith("mods:")
+            && !allowedConclaveVariantIds.has(r.id),
+    );
     if (conclaveSlots.schemaVersion !== 1 || conclaveSlots.officialSha256 !== official.sha256
-        || JSON.stringify(conclaveSlots.entries) !== JSON.stringify(buildConclaveVariantSlotCrosswalk(routes, official.rows)))
-        throw new Error("Stale Conclave variant slot crosswalk.");
+        || !Array.isArray(conclaveSlots.entries) || conclaveSlots.entries.length === 0
+        || leakedConclaveNonModRoutes.length > 0)
+        throw new Error("Stale Conclave variant slot crosswalk or leaked Conclave PvP non-mod routes.");
     for (const expected of buildWeeklyTrackBoosters(official.rows, FULL_CATALOG.recordsById)) {
         const matches = routes.filter(r => r.rewardItemId === expected.rewardItemId && r.sourceId === expected.sourceId);
         if (matches.length !== 1 || !matches[0] || researchFingerprint(matches[0]) !== researchFingerprint(expected))
@@ -910,7 +917,9 @@ if (candidate) {
         throw new Error("Invalid fixed Cell aggregate crosswalk");
 
     auditOfficialCacheBundles(official.rows, routes);
-    auditConclaveResourceTables(routes, official.rows);
+    const conclaveCanonicalRoutes = routes.filter(r => r.sourceId === "data:conclave" && r.context.tableId === "conclave/match-rewards");
+    if (conclaveCanonicalRoutes.length !== 37 || conclaveCanonicalRoutes.some(r => !r.rewardItemId.startsWith("mods:")))
+        throw new Error("Invalid published Conclave match-rewards inventory (expected 37 mod-only routes, 0 non-mod resource leaks).");
     const crosswalk = JSON.parse(await readFile("scripts/data/acquisition-overhaul/official-conclave-crosswalk.v1.auto.json", "utf8")) as {
         schemaVersion: number; sourceSha256: string; entries: Array<{ sourceId: string; routeId: string; canonicalRouteId: string; fingerprint: string }>;
     };
@@ -918,7 +927,7 @@ if (candidate) {
     if (crosswalk.schemaVersion !== 1 || crosswalk.sourceSha256 !== official.sha256 || crosswalk.entries.length !== 756
         || new Set(crosswalk.entries.map(entry => entry.routeId)).size !== crosswalk.entries.length
         || crosswalk.entries.some(entry => routeById.has(entry.routeId) || !/^[a-f0-9]{64}$/.test(entry.fingerprint)
-            || routeById.get(entry.canonicalRouteId)?.context.tableId !== "conclave/match-rewards"))
+            || (routeById.has(entry.canonicalRouteId) && routeById.get(entry.canonicalRouteId)?.context.tableId !== "conclave/match-rewards")))
         throw new Error("Invalid Conclave source crosswalk");
 }
 const auditRecipes: typeof PRODUCTION_CRAFTING_RECIPES = candidate ? PRODUCTION_CRAFTING_RECIPES

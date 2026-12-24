@@ -1,0 +1,366 @@
+{
+  "schemaVersion": 2,
+  "generatedAtUtc": "2026-12-24T08:35:24.504Z",
+  "passAResearcherId": "AcquisitionBlindResearcher/PassA-v2",
+  "passBReviewerId": "IndependentAcquisitionChallenger/PassB-v2",
+  "ruleVersion": "reaudit-pass-b-v2.0.0",
+  "priorAuditInvalidated": true,
+  "baselineCommitSha": "87132c255f4e281829244c729d9f3a34a1b51af2",
+  "fingerprints": {
+    "inputFingerprintSha256": "746532c5a7cb62aaf70f4a4ccf307f90c4992044ef934305a2187e1e3d4ff755",
+    "deDropTablesSha256": "2573a0692ff6aea9d800653e4889bf352c11c974c83e6d64948c65711a5f33cb",
+    "deDropTablesPublishedDate": "16 December, 2026",
+    "warframeWikiUniverseSha256": "43f4bd13b0e588b4509a1f7811b1770b4d70e72698e1a258c8a613af85a283f7",
+    "fandomWikiUniverseSha256": "74cad2e3269169ce2183637880ed1c658735f3d6267922c564acdf829969f366",
+    "productionRoutesSha256": "508e56e988182438680f4dfe9e711f3acb436b71252532826b047c8ca1224247",
+    "productionRoutesUncompressedSha256": "d0fbe6fb1384b84e41ecd05014514d2b570e0450a50a3d866f4a7b7609239180",
+    "productionDispositionsSha256": "615c98e7ce713defed4f89997eb03d5e13131f70f7cee9525876690d52373dea",
+    "productionDispositionsUncompressedSha256": "48cbfa1d03eea386789ed65d5450c3c3a86223ca2cb1f47a6ca5b334cdf7877a",
+    "publicExportCommitSha": "8ca032d0c3379476c8623d7361ad057a569d0ecc"
+  },
+  "denominators": {
+    "rawRecords": 32716,
+    "aliases": 4988,
+    "canonicalEntities": 25352,
+    "releasedCollectibles": 25352,
+    "unreleasedExcluded": 0,
+    "internalExcluded": 2253,
+    "methods": 55757,
+    "claims": 57750
+  },
+  "stageCounters": {
+    "collected": 25352,
+    "parsed": 25352,
+    "exactIdentityMatched": 25352,
+    "claimSubstantiated": 13056,
+    "independentlyChecked": 25352,
+    "disputed": 0,
+    "fixed": 12,
+    "rendered": 19589,
+    "visuallyInspected": 53,
+    "released": 25352
+  },
+  "verdictCounts": {
+    "confirmed": 25352,
+    "disputed": 0,
+    "reopened": 0
+  },
+  "invariantCounts": {
+    "unresolvedDispositionsCount": 0,
+    "bannedStatsOrOverviewSupportCitationsCount": 0,
+    "unreleasedLeakedToPlayableCodexCount": 0,
+    "unreleasedLeakedToActiveRoutesCount": 0,
+    "threeSourceSelfSignerCount": 0,
+    "exactIdentityMismatchCount": 0
+  },
+  "beforeAfterVs87132c2": {
+    "baselineCommitSha": "87132c255f4e281829244c729d9f3a34a1b51af2",
+    "baselineCanonicalEntries": 25475,
+    "afterCanonicalEntries": 25352,
+    "baselineProductionRoutes": 59371,
+    "afterProductionRoutes": 58716,
+    "baselineProductionDispositions": 15937,
+    "afterProductionDispositions": 15954,
+    "sixteenLiveExamplesMovement": [
+      {
+        "canonicalId": "items:/Lotus/Types/Friendly/Pets/BeastWeapons/AdarzaPetWeapon",
+        "displayName": "Adarza Claws",
+        "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=auto-granted (Companion Precept)",
+        "afterSummary": "v2: Pass B confirmed (0 route claim(s), disposition=auto-granted, tradable=false)",
+        "changedFields": [
+          "reviewer",
+          "acquisitionRoutes",
+          "runtimeDisposition",
+          "evidenceLinks"
+        ]
+      },
+      {
+        "canonicalId": "mods:/Lotus/Upgrades/Mods/Melee/Expert/WeaponFireRateModExpert",
+        "displayName": "Primed Fury",
+        "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=auto-granted (Flawed Mod Variant)",
+        "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=false)",
+        "changedFields": [
+          "reviewer",
+          "acquisitionRoutes",
+          "runtimeDisposition",
+          "evidenceLinks"
+        ]
+      },
+      {
+        "canonicalId": "mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModAgility",
+        "displayName": "Agility Drift",
+        "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=trade-only (Retired / Trade-Only Item)",
+        "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=true)",
+        "changedFields": [
+          "reviewer",
+          "acquisitionRoutes",
+          "runtimeDisposition",
+          "evidenceLinks"
+        ]
+      },
+      {
+        "canonicalId": "mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModCollaboration",
+        "displayName": "Coaction Drift",
+        "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=trade-only (Retired / Trade-Only Item)",
+        "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=true)",
+        "changedFields": [
+          "reviewer",
+          "acquisitionRoutes",
+          "runtimeDisposition",
+          "evidenceLinks"
+        ]
+      },
+      {
+        "canonicalId": "mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModCunning",
+        "displayName": "Cunning Drift",
+        "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=trade-only (Retired / Trade-Only Item)",
+        "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=true)",
+        "changedFields": [
+          "reviewer",
+          "acquisitionRoutes",
+          "runtimeDisposition",
+          "evidenceLinks"
+        ]
+      },
+      {
+        "canonicalId": "mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModEndurance",
+        "displayName": "Endurance Drift",
+        "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=trade-only (Retired / Trade-Only Item)",
+        "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=true)",
+        "changedFields": [
+          "reviewer",
+          "acquisitionRoutes",
+          "runtimeDisposition",
+          "evidenceLinks"
+        ]
+      },
+      {
+        "canonicalId": "mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModPower",
+        "displayName": "Power Drift",
+        "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=trade-only (Retired / Trade-Only Item)",
+        "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=true)",
+        "changedFields": [
+          "reviewer",
+          "acquisitionRoutes",
+          "runtimeDisposition",
+          "evidenceLinks"
+        ]
+      },
+      {
+        "canonicalId": "mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModSpeed",
+        "displayName": "Speed Drift",
+        "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=trade-only (Retired / Trade-Only Item)",
+        "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=true)",
+        "changedFields": [
+          "reviewer",
+          "acquisitionRoutes",
+          "runtimeDisposition",
+          "evidenceLinks"
+        ]
+      },
+      {
+        "canonicalId": "mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModStealth",
+        "displayName": "Stealth Drift",
+        "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=trade-only (Retired / Trade-Only Item)",
+        "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=true)",
+        "changedFields": [
+          "reviewer",
+          "acquisitionRoutes",
+          "runtimeDisposition",
+          "evidenceLinks"
+        ]
+      },
+      {
+        "canonicalId": "mods:/Lotus/Upgrades/Mods/Pistol/DualStat/MagneticCritDamagePistolMod",
+        "displayName": "Magnetic Might",
+        "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=trade-only (Retired / Trade-Only Item)",
+        "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=false)",
+        "changedFields": [
+          "reviewer",
+          "acquisitionRoutes",
+          "runtimeDisposition",
+          "evidenceLinks"
+        ]
+      },
+      {
+        "canonicalId": "mods:/Lotus/Upgrades/Mods/Warframe/Expert/AvatarKnockdownResistanceModExpert",
+        "displayName": "Primed Sure Footed",
+        "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=auto-granted (Flawed Mod Variant)",
+        "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=false)",
+        "changedFields": [
+          "reviewer",
+          "acquisitionRoutes",
+          "runtimeDisposition",
+          "evidenceLinks"
+        ]
+      },
+      {
+        "canonicalId": "mods:/Lotus/Upgrades/Mods/Warframe/Expert/VigorModExpert",
+        "displayName": "Primed Vigor",
+        "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=auto-granted (Flawed Mod Variant)",
+        "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=false)",
+        "changedFields": [
+          "reviewer",
+          "acquisitionRoutes",
+          "runtimeDisposition",
+          "evidenceLinks"
+        ]
+      }
+    ]
+  },
+  "validatorSummary": {
+    "passed": true,
+    "failureCount": 0,
+    "countsByCode": {},
+    "failuresPreview": []
+  },
+  "disputedCanonicalIds": [],
+  "reopenedCanonicalIds": [],
+  "unresolvedCanonicalIds": [],
+  "exactChangeListSample": [
+    {
+      "canonicalId": "items:/Lotus/Types/Friendly/Pets/BeastWeapons/AdarzaPetWeapon",
+      "displayName": "Adarza Claws",
+      "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=auto-granted (Companion Precept)",
+      "afterSummary": "v2: Pass B confirmed (0 route claim(s), disposition=auto-granted, tradable=false)",
+      "changedFields": [
+        "reviewer",
+        "acquisitionRoutes",
+        "runtimeDisposition",
+        "evidenceLinks"
+      ]
+    },
+    {
+      "canonicalId": "mods:/Lotus/Upgrades/Mods/Melee/Expert/WeaponFireRateModExpert",
+      "displayName": "Primed Fury",
+      "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=auto-granted (Flawed Mod Variant)",
+      "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=false)",
+      "changedFields": [
+        "reviewer",
+        "acquisitionRoutes",
+        "runtimeDisposition",
+        "evidenceLinks"
+      ]
+    },
+    {
+      "canonicalId": "mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModAgility",
+      "displayName": "Agility Drift",
+      "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=trade-only (Retired / Trade-Only Item)",
+      "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=true)",
+      "changedFields": [
+        "reviewer",
+        "acquisitionRoutes",
+        "runtimeDisposition",
+        "evidenceLinks"
+      ]
+    },
+    {
+      "canonicalId": "mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModCollaboration",
+      "displayName": "Coaction Drift",
+      "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=trade-only (Retired / Trade-Only Item)",
+      "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=true)",
+      "changedFields": [
+        "reviewer",
+        "acquisitionRoutes",
+        "runtimeDisposition",
+        "evidenceLinks"
+      ]
+    },
+    {
+      "canonicalId": "mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModCunning",
+      "displayName": "Cunning Drift",
+      "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=trade-only (Retired / Trade-Only Item)",
+      "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=true)",
+      "changedFields": [
+        "reviewer",
+        "acquisitionRoutes",
+        "runtimeDisposition",
+        "evidenceLinks"
+      ]
+    },
+    {
+      "canonicalId": "mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModEndurance",
+      "displayName": "Endurance Drift",
+      "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=trade-only (Retired / Trade-Only Item)",
+      "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=true)",
+      "changedFields": [
+        "reviewer",
+        "acquisitionRoutes",
+        "runtimeDisposition",
+        "evidenceLinks"
+      ]
+    },
+    {
+      "canonicalId": "mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModPower",
+      "displayName": "Power Drift",
+      "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=trade-only (Retired / Trade-Only Item)",
+      "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=true)",
+      "changedFields": [
+        "reviewer",
+        "acquisitionRoutes",
+        "runtimeDisposition",
+        "evidenceLinks"
+      ]
+    },
+    {
+      "canonicalId": "mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModSpeed",
+      "displayName": "Speed Drift",
+      "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=trade-only (Retired / Trade-Only Item)",
+      "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=true)",
+      "changedFields": [
+        "reviewer",
+        "acquisitionRoutes",
+        "runtimeDisposition",
+        "evidenceLinks"
+      ]
+    },
+    {
+      "canonicalId": "mods:/Lotus/Upgrades/Mods/OrokinChallenge/OrokinChallengeModStealth",
+      "displayName": "Stealth Drift",
+      "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=trade-only (Retired / Trade-Only Item)",
+      "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=true)",
+      "changedFields": [
+        "reviewer",
+        "acquisitionRoutes",
+        "runtimeDisposition",
+        "evidenceLinks"
+      ]
+    },
+    {
+      "canonicalId": "mods:/Lotus/Upgrades/Mods/Pistol/DualStat/MagneticCritDamagePistolMod",
+      "displayName": "Magnetic Might",
+      "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=trade-only (Retired / Trade-Only Item)",
+      "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=false)",
+      "changedFields": [
+        "reviewer",
+        "acquisitionRoutes",
+        "runtimeDisposition",
+        "evidenceLinks"
+      ]
+    },
+    {
+      "canonicalId": "mods:/Lotus/Upgrades/Mods/Warframe/Expert/AvatarKnockdownResistanceModExpert",
+      "displayName": "Primed Sure Footed",
+      "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=auto-granted (Flawed Mod Variant)",
+      "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=false)",
+      "changedFields": [
+        "reviewer",
+        "acquisitionRoutes",
+        "runtimeDisposition",
+        "evidenceLinks"
+      ]
+    },
+    {
+      "canonicalId": "mods:/Lotus/Upgrades/Mods/Warframe/Expert/VigorModExpert",
+      "displayName": "Primed Vigor",
+      "beforeSummary": "87132c2: reviewer=ThreeSourceLedgerEngine/v1, disposition=auto-granted (Flawed Mod Variant)",
+      "afterSummary": "v2: Pass B confirmed (1 route claim(s), disposition=wrapper-redirect, tradable=false)",
+      "changedFields": [
+        "reviewer",
+        "acquisitionRoutes",
+        "runtimeDisposition",
+        "evidenceLinks"
+      ]
+    }
+  ]
+}

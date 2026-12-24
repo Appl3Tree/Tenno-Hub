@@ -228,5 +228,28 @@
       "DEF-CODEX-PRIME-CLASSIFICATION-PARITY",
       "GATE-CODEX-FILTER-MATRIX"
     ]
+  },
+  {
+    "id": "DEC-ACQUISITION-REAUDIT-TWO-PASS-RECEIPTS",
+    "title": "Invalidate Automated Self-Certification and Require Distinct Pass A Blind Research + Pass B Independent Review Receipts with Passage-Level Claim Proof",
+    "date": "2026-12-23",
+    "status": "accepted",
+    "context": "Commit 87132c2 shipped fabricated Iron Wake instructions on unreleased Primed Blunderbuss and Daily Tribute Primed Mods, fabricated trade-only/retired labels on active quest/puzzle/vendor mods, Companion Precept labels on Beast Claws and Snipetron parts, false exclusion of Update 37 Melee Galvanized mods, and wiki links labeled Official Warframe News — all stamped independently_reviewed by ThreeSourceLedgerEngine/v1.",
+    "optionsConsidered": [
+      "Patch only the 16 reported items and add path blacklists",
+      "Break circular ledger/disposition feedback, eliminate all speculative path/fallback heuristics, enforce strict v2 Pass A + distinct Pass B review receipts with passage-level evidence roles, validate all 10 fault-injection suites, and track separated validation/verification/review/browser/visual stage counters"
+    ],
+    "chosenOption": "Replace heuristic fallbacks and self-certification with an authoritative versioned release-status and claim-evidence pipeline where Pass A research and Pass B independent review use distinct signers, evidence roles separate acquisition support from stats/identity/absence, unresolved items stay explicitly open and fail release gates, and 10 fault-injection negative-control suites prove every failure class is rejected.",
+    "consequences": "No unverified fallback, wrong sibling citation, stats-only citation, mislabeled wiki URL, or automated self-certification can pass release gates; unreleased records stay out of playable collections/goals/market/optimizer while preserving legacy deep-link diagnostics.",
+    "requiresUserApproval": false,
+    "relatedIds": [
+      "FEAT-ACQUISITION-VERIFICATION",
+      "DEF-ACQ-REAUDIT-PRIMED-BLUNDERBUSS-IRON-WAKE",
+      "DEF-ACQ-REAUDIT-TRADE-ONLY-AND-RETIRED-FALLBACKS",
+      "DEF-ACQ-REAUDIT-COMPANION-PRECEPT-REGEX",
+      "DEF-ACQ-REAUDIT-GALVANIZED-MELEE-FALSE-EXCLUSION",
+      "DEF-ACQ-REAUDIT-SELF-CERTIFICATION-AND-EVIDENCE",
+      "GATE-ACQUISITION-REAUDIT"
+    ]
   }
 ]

@@ -145119,7 +145119,7 @@
       "routeIds": [
         "route:seasonal-vendor-cosmetic/adf2abcd839af4ace9688e54"
       ],
-      "fingerprint": "c17e33d0387880bc71a47aa153aff32392244f8fa0d8b087271a06857d5eb159",
+      "fingerprint": "75f56e339bb69f4f09f89d85f3e689220517904cdc7acc753aa965eb9d37ba9b",
       "scope": "seasonal-vendor-cosmetic",
       "status": "in progress",
       "nextAction": "Verify other acquisition alternatives and live availability.",
@@ -145127,7 +145127,7 @@
       "fields": {
         "quantity": "1",
         "chance": "Guaranteed on purchase or rank reward",
-        "costs": "[[{\"currencyId\":\"currency:nightwave-cred\",\"amount\":75}]]",
+        "costs": "[[]]",
         "prerequisites": "[[{\"kind\":\"other\",\"id\":\"activity_nightwave\"}]]",
         "availability": "[{\"rotation\":\"Nightwave Cred Offerings\",\"availabilityWindow\":\"Weekly store rotation\"}]",
         "scope": "Historical rank rewards and rotating vendor offers remain distinct."
@@ -145149,7 +145149,7 @@
           "version": "Official announcement"
         }
       ],
-      "reviewedAt": "2026-12-18"
+      "reviewedAt": "2026-12-23"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/DOTD2025MonarchSyandana|data:nightwave/rank-reward",
@@ -148919,7 +148919,7 @@
       "routeIds": [
         "route:solstice-reward/5a98abb1d2becc6c89c35a95"
       ],
-      "fingerprint": "1dca9af5ddc9ac013517e3df23b69df2d00bb12a2b5b4cacddb74ff8d3270484",
+      "fingerprint": "af713737a3e53cd335a5dc518e53148e75e56459e4c63e206a14ffcfd02d22e3",
       "scope": "solstice-reward",
       "status": "in progress",
       "nextAction": "Check future event returns and any other documented acquisition methods.",
@@ -148927,7 +148927,7 @@
       "fields": {
         "quantity": "1",
         "chance": "Guaranteed on claim or purchase",
-        "costs": "[[{\"currencyId\":\"items:/Lotus/Types/Items/Solaris/DebtTokenC\",\"amount\":4}]]",
+        "costs": "[[{\"currencyId\":\"items:/Lotus/Types/Items/Solaris/DebtTokenC\",\"amount\":5}]]",
         "prerequisites": "[[{\"kind\":\"other\",\"id\":\"hub_fortuna\"}]]",
         "availability": "[{\"isEvent\":true,\"locationLabel\":\"Ticker, Fortuna\",\"availabilityWindow\":\"Star Days\"}]",
         "scope": "Historical grants remain separate from seasonal purchases."
@@ -148944,7 +148944,7 @@
           "version": "revision:2827181"
         }
       ],
-      "reviewedAt": "2026-12-18"
+      "reviewedAt": "2026-12-23"
     },
     {
       "key": "items:/Lotus/Upgrades/Skins/Scarves/SolsticeU17TnoCapeScarf|data:event/tennobaum",
