@@ -1,0 +1,8 @@
+name = "tenno-hub-warframe-proxy"
+main = "src/worker.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Comma-separated list of allowed browser origins.
+# Loopback entries without a port (http://localhost, http://127.0.0.1) allow any dev port.
+ALLOWED_ORIGINS = "https://appl3tree.github.io,http://localhost,http://127.0.0.1"

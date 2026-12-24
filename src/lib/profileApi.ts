@@ -1,4 +1,5 @@
 import { parseProfileViewingData } from "../utils/profileImport";
+import { getOfficialProfileProxyUrl } from "./warframeProxy";
 
 export type OfficialProfileViewingData = {
     raw: string;
@@ -36,4 +37,24 @@ export async function fetchOfficialProfileViewingData(
         displayName: profile.displayName,
         masteryRank: profile.masteryRank,
     };
+}
+
+/** Fetch official DE getProfileViewingData.php through the configured Cloudflare Worker proxy. */
+export async function fetchOfficialProfileViaProxy(
+    platform: unknown,
+    accountId: string,
+    options?: {
+        proxyBaseUrl?: string;
+        fetchFn?: typeof fetch;
+    },
+): Promise<OfficialProfileViewingData> {
+    const id = accountId.trim();
+    if (!id) {
+        throw new Error("Account ID is required.");
+    }
+    const endpoint = getOfficialProfileProxyUrl(platform, id, options?.proxyBaseUrl);
+    if (!endpoint) {
+        throw new Error("Warframe API proxy URL is not configured.");
+    }
+    return fetchOfficialProfileViewingData(endpoint, options?.fetchFn ?? fetch);
 }

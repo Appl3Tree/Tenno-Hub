@@ -15,6 +15,8 @@ import {
     WorkspaceStat,
 } from "../components/workspace/WorkspaceChrome";
 import { fetchWarframeStatProfile, getWarframeStatProfileUrl, type WarframeStatProfile } from "../lib/warframeStatProfile";
+import { fetchOfficialProfileViaProxy } from "../lib/profileApi";
+import { useWarframeProxyUrl } from "../lib/warframeProxy";
 import type { UserStateV2 } from "../domain/models/userState";
 import { parseProfileImportText, parseWarframeStatApiProfile, type ProfileImportResult } from "../utils/profileImport";
 
@@ -146,6 +148,7 @@ export default function Imports() {
     const [apiBackupBeforeImport, setApiBackupBeforeImport] = useState(false);
 
     // Profile JSON state
+    const proxyUrl = useWarframeProxyUrl();
     const jsonFileRef = useRef<HTMLInputElement | null>(null);
     const [jsonText, setJsonText] = useState("");
     const [jsonBusy, setJsonBusy] = useState(false);
@@ -234,6 +237,40 @@ export default function Imports() {
             }
         } finally {
             setApiBusy(false);
+        }
+    }
+
+    async function handleFetchOfficialProfileViaProxy() {
+        const id = accountIdDraft.trim();
+        if (!id) {
+            setJsonError("Enter your Warframe Account ID first.");
+            return;
+        }
+        if (!commitAccountIdIfChanged()) {
+            setJsonError("Account ID mismatch: use a separate profile or replace your full backup to switch accounts.");
+            return;
+        }
+        if (!proxyUrl) {
+            setJsonError("Configure a Warframe API Proxy URL in Settings to fetch official profile data directly.");
+            return;
+        }
+        setJsonBusy(true);
+        setJsonError(null);
+        setJsonStatus(null);
+        try {
+            const official = await fetchOfficialProfileViaProxy(storedPlatform, id, { proxyBaseUrl: proxyUrl });
+            setJsonText(official.raw);
+            const parsed = parseProfileImportText(official.raw);
+            setPendingJsonPreview({
+                raw: official.raw,
+                sourceLabel: `Official Warframe API (${selectedEndpoint.label}, via proxy)`,
+                summary: summarizeParsedPreview(parsed, accountState),
+            });
+        } catch (err: unknown) {
+            setPendingJsonPreview(null);
+            setJsonError(err instanceof Error ? err.message : "Could not fetch official profile via proxy.");
+        } finally {
+            setJsonBusy(false);
         }
     }
 
@@ -535,6 +572,15 @@ export default function Imports() {
                             </div>
 
                             <div className="flex flex-wrap items-center gap-2">
+                                {proxyUrl ? (
+                                    <WorkspaceAction
+                                        variant="primary"
+                                        disabled={!accountIdDraft.trim() || jsonBusy}
+                                        onClick={() => { void handleFetchOfficialProfileViaProxy(); }}
+                                    >
+                                        {jsonBusy ? "Fetching official profile…" : `Fetch Official Profile (${selectedEndpoint.label})`}
+                                    </WorkspaceAction>
+                                ) : null}
                                 {officialProfileUrl ? (
                                     <a
                                         href={officialProfileUrl}

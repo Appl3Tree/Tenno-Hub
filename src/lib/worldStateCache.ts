@@ -13,6 +13,7 @@ import {
     type WorldStateNodeRegion,
 } from "./worldStateNodeNames";
 import { WORLD_STATE_MAX_AGE_MS } from "./worldStateFreshness";
+import { getOfficialWorldStateUrl, getProxyWorldStateUrl } from "./warframeProxy";
 import { normalizeDescendia, type NormalizedDescendiaRotation } from "../domain/worldState/descendiaData";
 
 export type { NormalizedDescendiaRotation };
@@ -822,7 +823,9 @@ async function fetchFreshOfficialAlerts(
     now: number,
 ): Promise<{ timestamp: string; alerts: WorldStateAlert[] } | null> {
     try {
-        const res = await fetch(`${OFFICIAL_WORLD_STATE_API}?_=${Date.now()}`, { cache: "no-store", signal });
+        const officialEndpoint = getOfficialWorldStateUrl() || OFFICIAL_WORLD_STATE_API;
+        const separator = officialEndpoint.includes("?") ? "&" : "?";
+        const res = await fetch(`${officialEndpoint}${separator}_=${Date.now()}`, { cache: "no-store", signal });
         if (!res.ok) return null;
         const rawJson: unknown = await res.json();
         const raw = rawJson && typeof rawJson === "object" ? rawJson as { Time?: unknown; Alerts?: unknown } : null;
@@ -1467,10 +1470,27 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
         try {
             // World State changes frequently. Always bypass browser HTTP caches;
             // the module cache above still coalesces readers and enforces its TTL.
-            const res = await fetch(`${API}?language=en&_=${now}`, {
-                cache: "no-store",
-                signal: controller.signal,
-            });
+            const proxyWorldStateEndpoint = getProxyWorldStateUrl();
+            let res: Response | null = null;
+            if (proxyWorldStateEndpoint) {
+                try {
+                    const proxyRes = await fetch(`${proxyWorldStateEndpoint}&_=${now}`, {
+                        cache: "no-store",
+                        signal: controller.signal,
+                    });
+                    if (proxyRes.ok) {
+                        res = proxyRes;
+                    }
+                } catch (proxyError) {
+                    if (controller.signal.aborted) throw proxyError;
+                }
+            }
+            if (!res) {
+                res = await fetch(`${API}?language=en&_=${now}`, {
+                    cache: "no-store",
+                    signal: controller.signal,
+                });
+            }
             if (!res.ok) throw new Error(`World state API returned ${res.status}`);
             const rawResponse: unknown = await res.json();
             // An aborted request can still resolve in some fetch implementations.
