@@ -885,6 +885,7 @@ function buildOverviewStats(args: {
     entitySubtitle: string;
     entry: SearchEntityRecord;
     releaseDisplayValue?: string | null;
+    verifiedTradable?: boolean | null;
 }): DetailMetaStat[] {
     const subtitleParts = splitCatalogSubtitle(args.entitySubtitle);
     const category = subtitleParts[0] ?? "Item";
@@ -901,7 +902,7 @@ function buildOverviewStats(args: {
         ...(args.kind !== "item" && compatibility !== "—" ? [{ label: "Compatibility", value: compatibility }] : []),
         ...(rarity !== "—" ? [{ label: "Rarity", value: rarity }] : []),
         { label: "Release", value: releaseValue },
-        { label: "Tradable", value: formatBool(typeof args.entry.tradable === "boolean" ? args.entry.tradable : null) },
+        { label: "Tradable", value: formatBool(typeof args.verifiedTradable === "boolean" ? args.verifiedTradable : (typeof args.entry.tradable === "boolean" ? args.entry.tradable : null)) },
         { label: "Mastery Req", value: formatNumber(typeof args.entry.masteryReq === "number" ? args.entry.masteryReq : null) },
         { label: "Polarity", value: formatPolarity(args.entry.polarity) },
         { label: "Market Cost", value: formatNumber(typeof args.entry.marketCost === "number" ? args.entry.marketCost : null) },
@@ -1576,14 +1577,19 @@ function SearchDetailContent(props: SearchDetailProps) {
     const rankEffects = useMemo(() => statLinesByRank(entry), [entry]);
     const weaponStats = useMemo(() => (weapon ? getWeaponStatRows(weapon) : []), [weapon]);
     const weaponDamageRows = useMemo(() => (weapon ? getWeaponDamageRows(weapon.damage) : []), [weapon]);
+    const rawTradable = entry?.tradable === true || rawLotusData?.tradable === true;
+    const isTradable = !nonPlayableInfo && resolveVerifiedTradability(detailRef?.id ?? catalogId, rawTradable);
     const overviewStats = useMemo(
         () => buildOverviewStats({
             kind: detailRef?.kind ?? "item",
             entitySubtitle: entity?.subtitle ?? "",
             entry: entry ?? {},
             releaseDisplayValue: isCheckingReleaseHistory ? null : (releasePresentation?.metadataReleaseValue ?? null),
+            verifiedTradable: nonPlayableInfo
+                ? false
+                : (typeof entry?.tradable === "boolean" || typeof rawLotusData?.tradable === "boolean" ? isTradable : null),
         }),
-        [detailRef?.kind, entity?.subtitle, entry, isCheckingReleaseHistory, releasePresentation?.metadataReleaseValue],
+        [detailRef?.kind, entity?.subtitle, entry, isCheckingReleaseHistory, isTradable, nonPlayableInfo, rawLotusData?.tradable, releasePresentation?.metadataReleaseValue],
     );
     const realCodexDescription = useMemo(() => getRealCodexDescription(entry?.description), [entry?.description]);
     const descriptionNode = useMemo(
@@ -1687,8 +1693,6 @@ function SearchDetailContent(props: SearchDetailProps) {
         const val = typeof entry?.ducats === "number" ? entry.ducats : Number(rawLotusData?.ducats ?? 0);
         return Number.isFinite(val) && val > 0 ? val : null;
     }, [entry?.ducats, rawLotusData?.ducats]);
-    const rawTradable = entry?.tradable === true || rawLotusData?.tradable === true;
-    const isTradable = !nonPlayableInfo && resolveVerifiedTradability(detailRef?.id ?? catalogId, rawTradable);
     const isBuiltPrimeEquipmentPath = Boolean(
         detailRef?.id
         && !/\/BeastWeapons\//i.test(detailRef.id)
@@ -2068,7 +2072,7 @@ function SearchDetailContent(props: SearchDetailProps) {
 
                     {/* Right: Inline Action Controls */}
                     <div className="flex flex-wrap items-center gap-2 lg:shrink-0 lg:justify-end">
-                        {!isAppliedEffect ? (
+                        {!isAppliedEffect && (!nonPlayableInfo || isOwned) ? (
                             detailRef.kind === "arcane" ? (
                                 <button
                                     type="button"

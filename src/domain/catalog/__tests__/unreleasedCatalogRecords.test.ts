@@ -7,7 +7,7 @@ import {
     isNonPlayableCatalogRecord,
     resolveVerifiedTradability,
 } from "../unreleasedCatalogRecords";
-import { getSearchEntity, searchCatalogEntities } from "../../search/globalSearch";
+import { getSearchEntity, getSearchEntityData, searchCatalogEntities } from "../../search/globalSearch";
 import { useTrackerStore } from "../../../store/store";
 
 describe("unreleasedCatalogRecords & consumer surface guards", () => {
@@ -143,6 +143,23 @@ describe("unreleasedCatalogRecords & consumer surface guards", () => {
             id: "/Lotus/Upgrades/Mods/Shotgun/Expert/WeaponCritChanceModExpert",
         });
         expect(deepLinkEntity?.name).toBe("Primed Blunderbuss");
+        expect(getSearchEntityData({
+            kind: "mod",
+            id: "/Lotus/Upgrades/Mods/Shotgun/Expert/WeaponCritChanceModExpert",
+        })?.tradable).not.toBe(true);
+
+        const amalgamData = getSearchEntityData({
+            kind: "mod",
+            id: "/Lotus/Upgrades/Mods/DualSource/Rifle/SerratedRushMod",
+        });
+        expect(amalgamData?.name).toBe("Amalgam Serration");
+        expect(amalgamData?.tradable).toBe(false);
+
+        const tradablePrimeBpData = getSearchEntityData({
+            kind: "item",
+            id: "/Lotus/Types/Recipes/Weapons/BratonPrimeBlueprint",
+        });
+        expect(tradablePrimeBpData?.tradable).toBe(true);
 
         // Store addGoalCatalog blocks non-playable records
         const beforeGoals = useTrackerStore.getState().state.goals.length;

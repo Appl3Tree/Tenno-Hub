@@ -15,6 +15,7 @@ import {
 import { ItemAcquisitionMethods } from "../../components/acquisition/ItemAcquisitionMethods";
 import { describeAcquisitionPrerequisite } from "../../components/acquisition/acquisitionPresentation";
 import { getPrimeAvailabilityStatus } from "../../domain/catalog/vaultedItems";
+import { resolveVerifiedTradability } from "../../domain/catalog/unreleasedCatalogRecords";
 import { WorkspaceAction, WorkspaceHero, WorkspaceSection, WorkspaceStat } from "../../components/workspace/WorkspaceChrome";
 import { SAFE_TO_SELL_PROTECTION_META } from "../../domain/logic/safeToSell";
 import { CatalogHeroArt, CatalogThumb } from "../../components/media/CatalogThumb";
@@ -294,7 +295,7 @@ export function InventoryDetailPanel({
               VAULTED
             </span>
           )}
-          {allE?.tradable && (
+          {allE && resolveVerifiedTradability(allE.uniqueName, allE.tradable === true) && (
             <span className="text-[10px] px-1.5 py-0.5 rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)]">
               Tradable
             </span>
