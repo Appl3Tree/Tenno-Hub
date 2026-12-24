@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useTrackerStore } from "../../store/store";
 import { CloudAccountControl } from "../../cloud/CloudAccount";
 import { getWarframeStatProfileUrl } from "../../lib/warframeStatProfile";
+import { PROFILE_EXTENSION_DOCS_URL, useProfileExtensionInstalled } from "../../lib/profileExtension";
 import CatalogSearchPalette from "../../components/search/CatalogSearchPalette";
 import { useBelowXlViewport } from "../../lib/useIsMobileViewport";
 import { getHandbookReturnPage, saveHandbookReturnPage } from "../../pages/handbook/handbookTypes";
@@ -225,6 +226,8 @@ export default function Topbar() {
     const [showPastePanel, setShowPastePanel] = useState(false);
     const [pasteText, setPasteText] = useState("");
     const [apiImporting, setApiImporting] = useState(false);
+    const [extensionImporting, setExtensionImporting] = useState(false);
+    const extensionInstalled = useProfileExtensionInstalled();
     const [lastImportedAt, setLastImportedAt] = useState<string | null>(
         () => localStorage.getItem("wft_last_profile_import") ?? null
     );
@@ -326,6 +329,28 @@ export default function Topbar() {
     }
 
     function cancel() { setActiveField(null); }
+
+    async function handleExtensionOfficialImport() {
+        const id = String(accountId ?? "").trim();
+        if (!id) { setProfileStatus("Set Account ID first."); return; }
+        setExtensionImporting(true);
+        setProfileStatus(`Fetching official ${selectedPlatformOption.label} profile via extension...`);
+        try {
+            // Lazy-loaded so profileImport and catalog data stay off the initial Topbar bundle.
+            const { fetchOfficialProfileViaExtension } = await import("../../lib/profileApi");
+            const official = await fetchOfficialProfileViaExtension(platform, id);
+            setProfileStatus("");
+            setPendingImport({
+                label: `Official Warframe profile (${selectedPlatformOption.label}) - ${official.displayName} (MR ${official.masteryRank})`,
+                execute: () => handleImportResult(importProfileViewingDataJson(official.raw)),
+            });
+        } catch (e: unknown) {
+            const message = e instanceof Error ? e.message : String(e);
+            setProfileStatus(`Extension fetch failed: ${message}. You can paste the official JSON manually.`);
+        } finally {
+            setExtensionImporting(false);
+        }
+    }
 
     async function handleApiImport() {
         const id = String(accountId ?? "").trim();
@@ -577,11 +602,24 @@ export default function Topbar() {
                                 <h2 className="text-base font-semibold text-[color:var(--wf-text-strong)]">Import profile</h2>
                                 <p className="mt-0.5 text-sm text-[color:var(--wf-text-muted)]">Update your progress from Warframe.</p>
                             </div>
+                            {extensionInstalled && (
+                                <button
+                                    type="button"
+                                    onClick={handleExtensionOfficialImport}
+                                    disabled={!String(accountId ?? "").trim() || extensionImporting || apiImporting}
+                                    className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[color:var(--wf-accent-primary)] px-4 py-2.5 text-sm font-semibold text-[#101326] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                >
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4" /></svg>
+                                    {extensionImporting ? "Syncing official profile…" : "Sync Official Profile (Extension)"}
+                                </button>
+                            )}
                             <button
                                 type="button"
                                 onClick={handleApiImport}
-                                disabled={!String(accountId ?? "").trim() || apiImporting}
-                                className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[color:var(--wf-accent-primary)] px-4 py-2.5 text-sm font-semibold text-[#101326] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                disabled={!String(accountId ?? "").trim() || apiImporting || extensionImporting}
+                                className={extensionInstalled
+                                    ? "flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-[color:var(--wf-border-strong)] px-4 py-2.5 text-sm font-medium text-[color:var(--wf-text)] transition-colors hover:bg-[color:var(--wf-hover)] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                    : "flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[color:var(--wf-accent-primary)] px-4 py-2.5 text-sm font-semibold text-[#101326] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"}
                             >
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4" /></svg>
                                 {apiImporting ? "Syncing…" : "Sync via WarframeStatus"}
@@ -664,6 +702,10 @@ export default function Topbar() {
                                         className="min-h-11 sm:min-h-9 rounded-lg border border-[color:var(--wf-border-strong)] px-3 py-2 text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">WarframeStatus data ↗</button>
                                     <button type="button" onClick={() => profileViewingDataUrl && window.open(profileViewingDataUrl, "_blank", "noopener,noreferrer")} disabled={!profileViewingDataUrl}
                                         className="min-h-11 sm:min-h-9 rounded-lg border border-[color:var(--wf-border-strong)] px-3 py-2 text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">Official profile JSON ↗</button>
+                                    {!extensionInstalled && (
+                                        <a href={PROFILE_EXTENSION_DOCS_URL} target="_blank" rel="noopener noreferrer"
+                                            className="inline-flex min-h-11 sm:min-h-9 items-center rounded-lg border border-[color:var(--wf-border-strong)] px-3 py-2 text-xs text-[color:var(--wf-text)] hover:bg-[color:var(--wf-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]">Optional 1-click extension ↗</a>
+                                    )}
                                 </div>
                             </div>
                         </details>

@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Tenno Hub Official Profile Sync",
+  "version": "1.0.0",
+  "description": "Optional bare-minimum helper that lets Tenno Hub fetch your official Warframe profile JSON when you click Sync.",
+  "permissions": [],
+  "host_permissions": [
+    "https://api.warframe.com/cdn/getProfileViewingData.php*",
+    "https://api-ps4.warframe.com/cdn/getProfileViewingData.php*",
+    "https://api-xb1.warframe.com/cdn/getProfileViewingData.php*",
+    "https://api-swi.warframe.com/cdn/getProfileViewingData.php*",
+    "https://api-mob.warframe.com/cdn/getProfileViewingData.php*",
+    "https://api-and.warframe.com/cdn/getProfileViewingData.php*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://appl3tree.github.io/Tenno-Hub/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "tenno-hub-profile-sync@appl3tree.github.io",
+      "strict_min_version": "121.0"
+    }
+  }
+}

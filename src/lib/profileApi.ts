@@ -1,4 +1,5 @@
 import { parseProfileViewingData } from "../utils/profileImport";
+import { requestOfficialProfileRawViaExtension } from "./profileExtension";
 
 export type OfficialProfileViewingData = {
     raw: string;
@@ -31,6 +32,30 @@ export async function fetchOfficialProfileViewingData(
         throw new Error("The official profile response did not include a valid Mastery Rank.");
     }
 
+    return {
+        raw,
+        displayName: profile.displayName,
+        masteryRank: profile.masteryRank,
+    };
+}
+
+/** Fetch and validate official DE profile JSON through the optional browser extension. */
+export async function fetchOfficialProfileViaExtension(
+    platform: string,
+    accountId: string,
+    options?: {
+        timeoutMs?: number;
+        requestId?: string;
+    },
+): Promise<OfficialProfileViewingData> {
+    const raw = await requestOfficialProfileRawViaExtension(platform, accountId, options);
+    const profile = parseProfileViewingData(raw);
+    if (!profile.displayName) {
+        throw new Error("The official profile response did not identify a player.");
+    }
+    if (profile.masteryRank === null) {
+        throw new Error("The official profile response did not include a valid Mastery Rank.");
+    }
     return {
         raw,
         displayName: profile.displayName,

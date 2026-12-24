@@ -15,6 +15,11 @@ import {
     WorkspaceStat,
 } from "../components/workspace/WorkspaceChrome";
 import { fetchWarframeStatProfile, getWarframeStatProfileUrl, type WarframeStatProfile } from "../lib/warframeStatProfile";
+import { fetchOfficialProfileViaExtension } from "../lib/profileApi";
+import {
+    PROFILE_EXTENSION_DOCS_URL,
+    useProfileExtensionInstalled,
+} from "../lib/profileExtension";
 import type { UserStateV2 } from "../domain/models/userState";
 import { parseProfileImportText, parseWarframeStatApiProfile, type ProfileImportResult } from "../utils/profileImport";
 
@@ -146,6 +151,7 @@ export default function Imports() {
     const [apiBackupBeforeImport, setApiBackupBeforeImport] = useState(false);
 
     // Profile JSON state
+    const extensionInstalled = useProfileExtensionInstalled();
     const jsonFileRef = useRef<HTMLInputElement | null>(null);
     const [jsonText, setJsonText] = useState("");
     const [jsonBusy, setJsonBusy] = useState(false);
@@ -234,6 +240,36 @@ export default function Imports() {
             }
         } finally {
             setApiBusy(false);
+        }
+    }
+
+    async function handleFetchOfficialProfileViaExtension() {
+        const id = accountIdDraft.trim();
+        if (!id) {
+            setJsonError("Enter your Warframe Account ID first.");
+            return;
+        }
+        if (!commitAccountIdIfChanged()) {
+            setJsonError("Account ID mismatch: use a separate profile or replace your full backup to switch accounts.");
+            return;
+        }
+        setJsonBusy(true);
+        setJsonError(null);
+        setJsonStatus(null);
+        try {
+            const official = await fetchOfficialProfileViaExtension(storedPlatform, id);
+            setJsonText(official.raw);
+            const parsed = parseProfileImportText(official.raw);
+            setPendingJsonPreview({
+                raw: official.raw,
+                sourceLabel: `Official Warframe API (${selectedEndpoint.label}, via extension)`,
+                summary: summarizeParsedPreview(parsed, accountState),
+            });
+        } catch (err: unknown) {
+            setPendingJsonPreview(null);
+            setJsonError(err instanceof Error ? err.message : "Could not fetch official profile via extension.");
+        } finally {
+            setJsonBusy(false);
         }
     }
 
@@ -535,6 +571,15 @@ export default function Imports() {
                             </div>
 
                             <div className="flex flex-wrap items-center gap-2">
+                                {extensionInstalled ? (
+                                    <WorkspaceAction
+                                        variant="primary"
+                                        disabled={!accountIdDraft.trim() || jsonBusy}
+                                        onClick={() => { void handleFetchOfficialProfileViaExtension(); }}
+                                    >
+                                        {jsonBusy ? "Fetching official profile…" : `Fetch Official Profile (${selectedEndpoint.label})`}
+                                    </WorkspaceAction>
+                                ) : null}
                                 <a
                                     href="https://www.warframe.com/api/user-data"
                                     target="_blank"
@@ -560,6 +605,16 @@ export default function Imports() {
                                 <WorkspaceAction onClick={() => jsonFileRef.current?.click()} disabled={jsonBusy}>
                                     Upload Profile File (.json / .html)
                                 </WorkspaceAction>
+                                {!extensionInstalled ? (
+                                    <a
+                                        href={PROFILE_EXTENSION_DOCS_URL}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="rounded-xl border border-[color:var(--wf-border-subtle)] px-3 py-2 text-xs font-medium text-[color:var(--wf-text-muted)] transition-colors hover:bg-[color:var(--wf-hover)] hover:text-[color:var(--wf-text-strong)]"
+                                    >
+                                        Optional 1-click browser extension ↗
+                                    </a>
+                                ) : null}
                                 <input
                                     ref={jsonFileRef}
                                     type="file"
