@@ -1,6 +1,7 @@
 (() => {
-    const extensionApi = globalThis.browser ?? globalThis.chrome;
-    if (!extensionApi?.runtime?.sendMessage) return;
+    const firefoxApi = globalThis.browser?.runtime?.sendMessage ? globalThis.browser : null;
+    const chromeApi = !firefoxApi && globalThis.chrome?.runtime?.sendMessage ? globalThis.chrome : null;
+    if (!firefoxApi && !chromeApi) return;
 
     document.documentElement.dataset.tennoHubProfileExtension = "1";
     window.dispatchEvent(new CustomEvent("tenno-hub:profile-extension-ready"));
@@ -40,25 +41,25 @@
             );
         };
 
+        const payload = {
+            type: "tenno-hub:fetch-official-profile",
+            platform: data.platform,
+            playerId: data.playerId,
+        };
+
         try {
-            const maybePromise = extensionApi.runtime.sendMessage(
-                {
-                    type: "tenno-hub:fetch-official-profile",
-                    platform: data.platform,
-                    playerId: data.playerId,
-                },
-                (response) => {
-                    const lastErr = extensionApi.runtime.lastError;
+            if (firefoxApi) {
+                firefoxApi.runtime.sendMessage(payload).then(postResult, (err) => {
+                    postResult({ ok: false, error: err instanceof Error ? err.message : String(err) });
+                });
+            } else if (chromeApi) {
+                chromeApi.runtime.sendMessage(payload, (response) => {
+                    const lastErr = chromeApi.runtime.lastError;
                     if (lastErr) {
                         postResult({ ok: false, error: lastErr.message || "Extension request failed." });
-                    } else if (response !== undefined) {
+                    } else {
                         postResult(response);
                     }
-                },
-            );
-            if (maybePromise && typeof maybePromise.then === "function") {
-                maybePromise.then(postResult, (err) => {
-                    postResult({ ok: false, error: err instanceof Error ? err.message : String(err) });
                 });
             }
         } catch (err) {

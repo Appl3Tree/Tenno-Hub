@@ -85,9 +85,16 @@ export async function fetchOfficialProfileForMessage(message, senderUrl, fetchFn
     }
 }
 
-const extensionApi = globalThis.browser ?? globalThis.chrome;
-if (extensionApi?.runtime?.onMessage) {
-    extensionApi.runtime.onMessage.addListener((message, sender, sendResponse) => {
+if (globalThis.browser?.runtime?.onMessage) {
+    globalThis.browser.runtime.onMessage.addListener((message, sender) => {
+        if (!message || message.type !== "tenno-hub:fetch-official-profile") {
+            return undefined;
+        }
+        const senderUrl = sender?.url ?? sender?.tab?.url ?? "";
+        return fetchOfficialProfileForMessage(message, senderUrl);
+    });
+} else if (globalThis.chrome?.runtime?.onMessage) {
+    globalThis.chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         if (!message || message.type !== "tenno-hub:fetch-official-profile") {
             return false;
         }

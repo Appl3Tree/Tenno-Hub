@@ -14,6 +14,16 @@ import {
 } from "./worldStateNodeNames";
 import { WORLD_STATE_MAX_AGE_MS } from "./worldStateFreshness";
 import { getOfficialWorldStateUrl, getProxyWorldStateUrl } from "./warframeProxy";
+import {
+    CAMBION_CYCLE_PHASES,
+    CETUS_CYCLE_PHASES,
+    DUVIRI_CYCLE_PHASES,
+    EARTH_CYCLE_PHASES,
+    VALLIS_CYCLE_PHASES,
+    ZARIMAN_CYCLE_PHASES,
+    normalizeOfficialFissuresAndStorms,
+    rollForwardCycle,
+} from "./worldStateOfficialOverlay";
 import { normalizeDescendia, type NormalizedDescendiaRotation } from "../domain/worldState/descendiaData";
 
 export type { NormalizedDescendiaRotation };
@@ -817,30 +827,94 @@ function normalizeOfficialAlert(raw: RawOfficialAlert, knownAlerts: Map<string, 
     };
 }
 
-async function fetchFreshOfficialAlerts(
+interface OfficialWorldStateOverlay {
+    timestamp: string;
+    timestampMs: number;
+    alerts: WorldStateAlert[] | null;
+    fissures: Fissure[] | null;
+}
+
+function rollForwardAllCycles(data: Pick<
+    WorldStateData,
+    "cetusCycle" | "vallisCycle" | "cambionCycle" | "zarimanCycle" | "earthCycle" | "duviriCycle"
+>, nowMs: number) {
+    return {
+        cetusCycle: rollForwardCycle(data.cetusCycle, CETUS_CYCLE_PHASES, nowMs),
+        vallisCycle: rollForwardCycle(data.vallisCycle, VALLIS_CYCLE_PHASES, nowMs),
+        cambionCycle: rollForwardCycle(data.cambionCycle, CAMBION_CYCLE_PHASES, nowMs),
+        zarimanCycle: rollForwardCycle(data.zarimanCycle, ZARIMAN_CYCLE_PHASES, nowMs),
+        earthCycle: rollForwardCycle(data.earthCycle, EARTH_CYCLE_PHASES, nowMs),
+        duviriCycle: rollForwardCycle(data.duviriCycle, DUVIRI_CYCLE_PHASES, nowMs),
+    };
+}
+
+async function fetchFreshOfficialWorldState(
     knownAlerts: WorldStateAlert[],
+    existingFissures: Fissure[],
     signal: AbortSignal,
     now: number,
-): Promise<{ timestamp: string; alerts: WorldStateAlert[] } | null> {
+): Promise<OfficialWorldStateOverlay | null> {
     try {
         const officialEndpoint = getOfficialWorldStateUrl() || OFFICIAL_WORLD_STATE_API;
         const separator = officialEndpoint.includes("?") ? "&" : "?";
         const res = await fetch(`${officialEndpoint}${separator}_=${Date.now()}`, { cache: "no-store", signal });
         if (!res.ok) return null;
         const rawJson: unknown = await res.json();
-        const raw = rawJson && typeof rawJson === "object" ? rawJson as { Time?: unknown; Alerts?: unknown } : null;
+        const raw = rawJson && typeof rawJson === "object"
+            ? rawJson as { Time?: unknown; Alerts?: unknown; ActiveMissions?: unknown; VoidStorms?: unknown }
+            : null;
         const time = Number(raw?.Time) * 1000;
         const age = now - time;
-        if (!Array.isArray(raw?.Alerts) || !Number.isFinite(time) || age > OFFICIAL_ALERT_MAX_AGE_MS || age < -OFFICIAL_ALERT_CLOCK_SKEW_MS) {
+        if (!Number.isFinite(time) || age > OFFICIAL_ALERT_MAX_AGE_MS || age < -OFFICIAL_ALERT_CLOCK_SKEW_MS) {
             return null;
         }
-        await prepareWorldStateNodeNames(raw.Alerts);
+        const hasAlerts = Array.isArray(raw?.Alerts);
+        const hasFissures = Array.isArray(raw?.ActiveMissions) || Array.isArray(raw?.VoidStorms);
+        if (!hasAlerts && !hasFissures) {
+            return null;
+        }
+
+        const nodeSeed: Array<{ node?: unknown; location?: unknown }> = [];
+        if (Array.isArray(raw?.Alerts)) {
+            for (const a of raw.Alerts) {
+                if (a && typeof a === "object" && "MissionInfo" in a && a.MissionInfo && typeof a.MissionInfo === "object" && "location" in a.MissionInfo && a.MissionInfo.location) {
+                    nodeSeed.push({ location: a.MissionInfo.location });
+                }
+            }
+        }
+        if (Array.isArray(raw?.ActiveMissions)) {
+            for (const m of raw.ActiveMissions) {
+                if (m && typeof m === "object" && "Node" in m && m.Node) {
+                    nodeSeed.push({ node: m.Node });
+                }
+            }
+        }
+        if (Array.isArray(raw?.VoidStorms)) {
+            for (const s of raw.VoidStorms) {
+                if (s && typeof s === "object" && "Node" in s && s.Node) {
+                    nodeSeed.push({ node: s.Node });
+                }
+            }
+        }
+        if (nodeSeed.length > 0) {
+            await prepareWorldStateNodeNames(nodeSeed);
+        }
+
         const knownById = new Map(knownAlerts.map((alert) => [alert.id, alert]));
+        const alerts = hasAlerts && Array.isArray(raw?.Alerts)
+            ? raw.Alerts
+                .filter((alert: unknown): alert is RawOfficialAlert => !!alert && typeof alert === "object")
+                .map((alert) => normalizeOfficialAlert(alert, knownById))
+            : null;
+        const fissures = hasFissures
+            ? normalizeOfficialFissuresAndStorms(raw?.ActiveMissions, raw?.VoidStorms, existingFissures, now)
+            : null;
+
         return {
             timestamp: new Date(time).toISOString(),
-            alerts: raw.Alerts
-                .filter((alert: unknown): alert is RawOfficialAlert => !!alert && typeof alert === "object")
-                .map((alert) => normalizeOfficialAlert(alert, knownById)),
+            timestampMs: time,
+            alerts,
+            fissures,
         };
     } catch (error) {
         if (signal.aborted) throw error;
@@ -1519,10 +1593,23 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
             }
             const cachedTimestampMs = Date.parse(_cache?.data.apiTimestamp ?? "");
             if (Number.isFinite(cachedTimestampMs) && apiTimestampMs < cachedTimestampMs && _cache) {
-                const officialAlerts = await fetchFreshOfficialAlerts(_cache.data.alerts, controller.signal, fetchedAt);
-                const merged: WorldStateData = officialAlerts
-                    ? { ..._cache.data, alerts: officialAlerts.alerts, alertsApiTimestamp: officialAlerts.timestamp }
-                    : _cache.data;
+                const official = await fetchFreshOfficialWorldState(
+                    _cache.data.alerts,
+                    _cache.data.fissures,
+                    controller.signal,
+                    fetchedAt,
+                );
+                const nextCycles = rollForwardAllCycles(_cache.data, fetchedAt);
+                const merged: WorldStateData = official
+                    ? {
+                        ..._cache.data,
+                        ...nextCycles,
+                        apiTimestamp: official.timestampMs > cachedTimestampMs ? official.timestamp : _cache.data.apiTimestamp,
+                        alerts: official.alerts ?? _cache.data.alerts,
+                        alertsApiTimestamp: official.alerts ? official.timestamp : _cache.data.alertsApiTimestamp,
+                        fissures: official.fissures && official.fissures.length > 0 ? official.fissures : _cache.data.fissures,
+                    }
+                    : { ..._cache.data, ...nextCycles };
                 _cache = { data: merged, fetchedAt };
                 persistWorldStateCache(_cache);
                 publishSnapshot({
@@ -1539,17 +1626,57 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
             const defaultAlerts: WorldStateAlert[] = Array.isArray(j.alerts)
                 ? j.alerts.filter((alert): alert is RawAlert => !!alert && typeof alert === "object").map(normalizeWarframestatAlert)
                 : [];
+            const defaultFissures: Fissure[] = Array.isArray(j.fissures)
+                ? j.fissures.filter((f): f is Partial<Fissure> => !!f && typeof f === "object").map((f): Fissure => ({
+                    id:             f.id             ?? "",
+                    node:           f.node           ?? "",
+                    nodeKey:        f.nodeKey        ?? "",
+                    missionType:    f.missionType    ?? "",
+                    missionTypeKey: f.missionTypeKey ?? "",
+                    enemy:          f.enemy          ?? "",
+                    enemyKey:       f.enemyKey       ?? "",
+                    tier:           f.tier           ?? "",
+                    tierNum:        f.tierNum        ?? 0,
+                    activation:     f.activation     ?? "",
+                    expiry:         f.expiry         ?? "",
+                    eta:            f.eta            ?? "",
+                    isStorm:        !!f.isStorm,
+                    isHard:         !!f.isHard,
+                    expired:        !!f.expired,
+                }))
+                : [];
+            let effectiveApiTimestamp = apiTimestamp;
             let alerts = defaultAlerts;
             let alertsApiTimestamp = apiTimestamp;
+            let fissures = defaultFissures;
             const hasMoonfleshEvent = Array.isArray(j.events) && j.events.some((event) =>
                 event?.tag === "RoadToTauEvent" || event?.regionDrops?.includes?.("Moonflesh"));
             const hasActiveMoonfleshAlert = defaultAlerts.some((alert) =>
                 alert.items.some((item) => item.includes("Moonflesh")) && activeInWindow(alert, fetchedAt));
-            if (hasMoonfleshEvent && !hasActiveMoonfleshAlert) {
-                const officialAlerts = await fetchFreshOfficialAlerts(defaultAlerts, controller.signal, fetchedAt);
-                if (officialAlerts) {
-                    alerts = officialAlerts.alerts;
-                    alertsApiTimestamp = officialAlerts.timestamp;
+            const shouldOverlayOfficial = Boolean(proxyWorldStateEndpoint)
+                || (Number.isFinite(apiTimestampMs) && sourceAgeMs > WORLD_STATE_MAX_AGE_MS)
+                || (hasMoonfleshEvent && !hasActiveMoonfleshAlert);
+            if (shouldOverlayOfficial) {
+                const official = await fetchFreshOfficialWorldState(
+                    defaultAlerts,
+                    defaultFissures,
+                    controller.signal,
+                    fetchedAt,
+                );
+                if (official) {
+                    if (official.alerts !== null) {
+                        alerts = official.alerts;
+                        alertsApiTimestamp = official.timestamp;
+                    }
+                    const officialIsFresher = !Number.isFinite(apiTimestampMs) || official.timestampMs > apiTimestampMs;
+                    if (officialIsFresher) {
+                        if (official.fissures !== null && official.fissures.length > 0) {
+                            fissures = official.fissures;
+                        }
+                        if (official.fissures !== null || official.alerts !== null) {
+                            effectiveApiTimestamp = official.timestamp;
+                        }
+                    }
                 }
             }
             const rawVoidTraders = Array.isArray(j.voidTraders)
@@ -1561,32 +1688,36 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                     ? (await import("../domain/catalog/primeResurgence")).resolvePrimeResurgenceRelicDisplay
                     : null;
 
-            const data: WorldStateData = {
-                apiTimestamp,
-                alertsApiTimestamp,
-                buildLabel: typeof j.buildLabel === "string" ? j.buildLabel : "",
-                alerts,
+            const rawDuviriCycle: DuviriCycle | null = j.duviriCycle
+                ? {
+                    state:  j.duviriCycle.state  ?? "",
+                    expiry: j.duviriCycle.expiry ?? "",
+                    choices: Array.isArray(j.duviriCycle.choices)
+                        ? j.duviriCycle.choices.map((g) => ({
+                            category:    g.category    ?? "",
+                            categoryKey: g.categoryKey ?? "",
+                            choices:     Array.isArray(g.choices)
+                                ? g.choices.map((choice) => normalizeWorldStateLabel(String(choice ?? "")))
+                                : [],
+                        }))
+                        : [],
+                }
+                : null;
+            const rolledCycles = rollForwardAllCycles({
                 cetusCycle:   j.cetusCycle   ?? null,
                 vallisCycle:  j.vallisCycle  ?? j.valesCycle ?? null,
                 cambionCycle: j.cambionCycle ?? null,
                 zarimanCycle: j.zarimanCycle ?? null,
                 earthCycle:   j.earthCycle   ?? null,
+                duviriCycle:  rawDuviriCycle,
+            }, fetchedAt);
 
-                duviriCycle: j.duviriCycle
-                    ? {
-                        state:  j.duviriCycle.state  ?? "",
-                        expiry: j.duviriCycle.expiry ?? "",
-                        choices: Array.isArray(j.duviriCycle.choices)
-                            ? j.duviriCycle.choices.map((g) => ({
-                                category:    g.category    ?? "",
-                                categoryKey: g.categoryKey ?? "",
-                                choices:     Array.isArray(g.choices)
-                                    ? g.choices.map((choice) => normalizeWorldStateLabel(String(choice ?? "")))
-                                    : [],
-                            }))
-                            : [],
-                    }
-                    : null,
+            const data: WorldStateData = {
+                apiTimestamp: effectiveApiTimestamp,
+                alertsApiTimestamp,
+                buildLabel: typeof j.buildLabel === "string" ? j.buildLabel : "",
+                alerts,
+                ...rolledCycles,
 
                 sortie: j.sortie
                     ? {
@@ -1626,25 +1757,7 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                     }
                     : null,
 
-                fissures: Array.isArray(j.fissures)
-                    ? j.fissures.filter((f): f is Partial<Fissure> => !!f && typeof f === "object").map((f): Fissure => ({
-                        id:             f.id             ?? "",
-                        node:           f.node           ?? "",
-                        nodeKey:        f.nodeKey        ?? "",
-                        missionType:    f.missionType    ?? "",
-                        missionTypeKey: f.missionTypeKey ?? "",
-                        enemy:          f.enemy          ?? "",
-                        enemyKey:       f.enemyKey       ?? "",
-                        tier:           f.tier           ?? "",
-                        tierNum:        f.tierNum        ?? 0,
-                        activation:     f.activation     ?? "",
-                        expiry:         f.expiry         ?? "",
-                        eta:            f.eta            ?? "",
-                        isStorm:        !!f.isStorm,
-                        isHard:         !!f.isHard,
-                        expired:        !!f.expired,
-                    }))
-                    : [],
+                fissures,
 
                 nightwave: j.nightwave
                     ? (() => {
