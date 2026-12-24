@@ -8,6 +8,8 @@ const OFFICIAL_HOSTS = Object.freeze({
 });
 
 const PLAYER_ID_PATTERN = /^[a-zA-Z0-9_-]{4,64}$/;
+const WARFRAME_USER_DATA_URL = "https://www.warframe.com/api/user-data";
+const WARFRAME_COOKIE_URLS = ["https://www.warframe.com/", "https://warframe.com/"];
 
 export function normalizePlatform(raw) {
     const value = String(raw ?? "pc").trim().toLowerCase();
@@ -85,21 +87,112 @@ export async function fetchOfficialProfileForMessage(message, senderUrl, fetchFn
     }
 }
 
+function getExtensionRuntimeApi() {
+    if (globalThis.browser?.runtime) return { api: globalThis.browser, isPromiseApi: true };
+    if (globalThis.chrome?.runtime) return { api: globalThis.chrome, isPromiseApi: false };
+    return null;
+}
+
+async function readWarframeGidCookie(runtime) {
+    if (!runtime?.api?.cookies?.get) return null;
+    for (const url of WARFRAME_COOKIE_URLS) {
+        try {
+            const cookie = runtime.isPromiseApi
+                ? await runtime.api.cookies.get({ url, name: "gid" })
+                : await new Promise((resolve) => {
+                    runtime.api.cookies.get({ url, name: "gid" }, (c) => resolve(c ?? null));
+                });
+            const candidate = typeof cookie?.value === "string" ? cookie.value.trim() : "";
+            if (PLAYER_ID_PATTERN.test(candidate)) {
+                return candidate;
+            }
+        } catch {
+            // Try next URL candidate.
+        }
+    }
+    return null;
+}
+
+/**
+ * Detect the signed-in player's Warframe Account ID without extra user clicks:
+ *   1. Try GET https://www.warframe.com/api/user-data (with session cookies).
+ *   2. Fall back to reading ONLY the `gid` cookie from https://www.warframe.com/.
+ */
+export async function detectAccountIdForMessage(message, senderUrl, deps = {}) {
+    if (!message || message.type !== "tenno-hub:detect-account-id") {
+        return { ok: false, error: "Unsupported message type." };
+    }
+    if (!isAllowedSenderUrl(senderUrl)) {
+        return { ok: false, error: "Unauthorized sender origin." };
+    }
+
+    const fetchFn = deps.fetchFn ?? fetch;
+    const readGidFn = deps.readGidFn;
+
+    try {
+        const res = await fetchFn(WARFRAME_USER_DATA_URL, {
+            method: "GET",
+            cache: "no-store",
+            credentials: "include",
+            headers: { Accept: "application/json" },
+        });
+        if (res.ok) {
+            const payload = await res.json();
+            const rawId = typeof payload?.user_id === "string"
+                ? payload.user_id.trim()
+                : typeof payload?.gid === "string"
+                    ? payload.gid.trim()
+                    : "";
+            if (PLAYER_ID_PATTERN.test(rawId)) {
+                return { ok: true, playerId: rawId, source: "warframe-user-data" };
+            }
+        }
+    } catch {
+        // Fall through to gid cookie lookup.
+    }
+
+    const runtime = getExtensionRuntimeApi();
+    const gid = readGidFn ? await readGidFn() : await readWarframeGidCookie(runtime);
+    if (!gid) {
+        return {
+            ok: false,
+            error: "Could not find your Warframe Account ID. Sign in to https://www.warframe.com in this browser or enter your Account ID manually.",
+        };
+    }
+
+    return { ok: true, playerId: gid, source: "warframe-gid-cookie" };
+}
+
+function dispatchBackgroundMessage(message, sender) {
+    const senderUrl = sender?.url ?? sender?.tab?.url ?? "";
+    if (message.type === "tenno-hub:fetch-official-profile") {
+        return fetchOfficialProfileForMessage(message, senderUrl);
+    }
+    if (message.type === "tenno-hub:detect-account-id") {
+        return detectAccountIdForMessage(message, senderUrl);
+    }
+    return Promise.resolve({ ok: false, error: "Unsupported message type." });
+}
+
 if (globalThis.browser?.runtime?.onMessage) {
     globalThis.browser.runtime.onMessage.addListener((message, sender) => {
-        if (!message || message.type !== "tenno-hub:fetch-official-profile") {
+        if (
+            !message
+            || (message.type !== "tenno-hub:fetch-official-profile" && message.type !== "tenno-hub:detect-account-id")
+        ) {
             return undefined;
         }
-        const senderUrl = sender?.url ?? sender?.tab?.url ?? "";
-        return fetchOfficialProfileForMessage(message, senderUrl);
+        return dispatchBackgroundMessage(message, sender);
     });
 } else if (globalThis.chrome?.runtime?.onMessage) {
     globalThis.chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-        if (!message || message.type !== "tenno-hub:fetch-official-profile") {
+        if (
+            !message
+            || (message.type !== "tenno-hub:fetch-official-profile" && message.type !== "tenno-hub:detect-account-id")
+        ) {
             return false;
         }
-        const senderUrl = sender?.url ?? sender?.tab?.url ?? "";
-        void fetchOfficialProfileForMessage(message, senderUrl).then(sendResponse);
+        void dispatchBackgroundMessage(message, sender).then(sendResponse);
         return true;
     });
 }

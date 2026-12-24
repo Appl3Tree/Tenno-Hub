@@ -1,16 +1,19 @@
 {
   "manifest_version": 3,
   "name": "Tenno Hub Official Profile Sync",
-  "version": "1.0.0",
-  "description": "Optional bare-minimum helper that lets Tenno Hub fetch your official Warframe profile JSON when you click Sync.",
-  "permissions": [],
+  "version": "1.1.0",
+  "description": "Optional minimal helper that lets Tenno Hub automatically read your warframe.com gid Account ID and sync your official Warframe profile JSON.",
+  "permissions": [
+    "cookies"
+  ],
   "host_permissions": [
     "https://api.warframe.com/cdn/getProfileViewingData.php*",
     "https://api-ps4.warframe.com/cdn/getProfileViewingData.php*",
     "https://api-xb1.warframe.com/cdn/getProfileViewingData.php*",
     "https://api-swi.warframe.com/cdn/getProfileViewingData.php*",
     "https://api-mob.warframe.com/cdn/getProfileViewingData.php*",
-    "https://api-and.warframe.com/cdn/getProfileViewingData.php*"
+    "https://api-and.warframe.com/cdn/getProfileViewingData.php*",
+    "https://www.warframe.com/*"
   ],
   "background": {
     "service_worker": "background.js",

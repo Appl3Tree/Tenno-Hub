@@ -2,7 +2,15 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useTrackerStore } from "../../store/store";
 import { CloudAccountControl } from "../../cloud/CloudAccount";
 import { getWarframeStatProfileUrl } from "../../lib/warframeStatProfile";
-import { PROFILE_EXTENSION_DOCS_URL, useProfileExtensionInstalled } from "../../lib/profileExtension";
+import {
+    PROFILE_EXTENSION_DOCS_URL,
+    detectAccountIdViaExtension,
+    recordExtensionAutoSyncAttempt,
+    setExtensionAutoSyncEnabled,
+    shouldRunExtensionAutoSync,
+    useExtensionAutoSyncEnabled,
+    useProfileExtensionInstalled,
+} from "../../lib/profileExtension";
 import CatalogSearchPalette from "../../components/search/CatalogSearchPalette";
 import { useBelowXlViewport } from "../../lib/useIsMobileViewport";
 import { getHandbookReturnPage, saveHandbookReturnPage } from "../../pages/handbook/handbookTypes";
@@ -10,6 +18,8 @@ import { setAppTheme, useAppTheme } from "../../lib/settingsPreferences";
 import { hasOpenAccessibleDialogs } from "../../ui/hooks/useAccessibleDialog";
 import NotificationBell from "./NotificationBell";
 import TopNavMenus from "./TopNavMenus";
+
+let _extensionAutoSyncInFlight = false;
 
 type PlatformKey = "pc" | "ps" | "xb" | "swi" | "mob" | "and";
 
@@ -228,6 +238,7 @@ export default function Topbar() {
     const [apiImporting, setApiImporting] = useState(false);
     const [extensionImporting, setExtensionImporting] = useState(false);
     const extensionInstalled = useProfileExtensionInstalled();
+    const extensionAutoSyncEnabled = useExtensionAutoSyncEnabled();
     const [lastImportedAt, setLastImportedAt] = useState<string | null>(
         () => localStorage.getItem("wft_last_profile_import") ?? null
     );
@@ -330,12 +341,67 @@ export default function Topbar() {
 
     function cancel() { setActiveField(null); }
 
+    useEffect(() => {
+        if (!extensionInstalled || !extensionAutoSyncEnabled) return;
+        if (_extensionAutoSyncInFlight || !shouldRunExtensionAutoSync()) return;
+
+        let cancelled = false;
+        _extensionAutoSyncInFlight = true;
+        recordExtensionAutoSyncAttempt();
+
+        void (async () => {
+            try {
+                let targetId = String(accountId ?? "").trim();
+                if (!targetId) {
+                    const detectedId = await detectAccountIdViaExtension();
+                    if (cancelled || !detectedId.ok) return;
+                    if (!setAccountId(detectedId.playerId)) return;
+                    targetId = detectedId.playerId;
+                }
+                // Lazy-loaded so profileImport and catalog data stay off the initial Topbar bundle.
+                const { fetchOfficialProfileViaExtension } = await import("../../lib/profileApi");
+                const official = await fetchOfficialProfileViaExtension(platform, targetId);
+                if (cancelled) return;
+                const res = await importProfileViewingDataJson(official.raw);
+                if (cancelled || !res.ok) return;
+                const ts = new Date().toLocaleString();
+                try {
+                    localStorage.setItem("wft_last_profile_import", ts);
+                } catch {
+                    // Ignore storage write failure.
+                }
+                setLastImportedAt(ts);
+                setProfileStatus(`Auto-synced official profile via extension at ${ts}`);
+            } catch {
+                // Silent backoff: cooldown timestamp was recorded before calling DE.
+            } finally {
+                _extensionAutoSyncInFlight = false;
+            }
+        })();
+
+        return () => {
+            cancelled = true;
+        };
+    }, [accountId, extensionAutoSyncEnabled, extensionInstalled, importProfileViewingDataJson, platform, setAccountId]);
+
     async function handleExtensionOfficialImport() {
-        const id = String(accountId ?? "").trim();
-        if (!id) { setProfileStatus("Set Account ID first."); return; }
         setExtensionImporting(true);
-        setProfileStatus(`Fetching official ${selectedPlatformOption.label} profile via extension...`);
         try {
+            let id = String(accountId ?? "").trim();
+            if (!id) {
+                setProfileStatus("Detecting Warframe Account ID via extension...");
+                const detectedId = await detectAccountIdViaExtension();
+                if (!detectedId.ok) {
+                    setProfileStatus(detectedId.error);
+                    return;
+                }
+                if (!setAccountId(detectedId.playerId)) {
+                    setProfileStatus("Use a separate profile or replace the full backup to change accounts.");
+                    return;
+                }
+                id = detectedId.playerId;
+            }
+            setProfileStatus(`Fetching official ${selectedPlatformOption.label} profile via extension...`);
             // Lazy-loaded so profileImport and catalog data stay off the initial Topbar bundle.
             const { fetchOfficialProfileViaExtension } = await import("../../lib/profileApi");
             const official = await fetchOfficialProfileViaExtension(platform, id);
@@ -603,15 +669,26 @@ export default function Topbar() {
                                 <p className="mt-0.5 text-sm text-[color:var(--wf-text-muted)]">Update your progress from Warframe.</p>
                             </div>
                             {extensionInstalled && (
-                                <button
-                                    type="button"
-                                    onClick={handleExtensionOfficialImport}
-                                    disabled={!String(accountId ?? "").trim() || extensionImporting || apiImporting}
-                                    className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[color:var(--wf-accent-primary)] px-4 py-2.5 text-sm font-semibold text-[#101326] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
-                                >
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4" /></svg>
-                                    {extensionImporting ? "Syncing official profile…" : "Sync Official Profile (Extension)"}
-                                </button>
+                                <div className="space-y-2">
+                                    <button
+                                        type="button"
+                                        onClick={handleExtensionOfficialImport}
+                                        disabled={extensionImporting || apiImporting}
+                                        className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[color:var(--wf-accent-primary)] px-4 py-2.5 text-sm font-semibold text-[#101326] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--wf-focus-ring)]"
+                                    >
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4" /></svg>
+                                        {extensionImporting ? "Syncing official profile…" : "Sync Official Profile (Extension)"}
+                                    </button>
+                                    <label className="flex cursor-pointer items-center justify-between gap-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-xs text-[color:var(--wf-text-muted)]">
+                                        <span>Auto-sync via extension (every 15 min)</span>
+                                        <input
+                                            type="checkbox"
+                                            checked={extensionAutoSyncEnabled}
+                                            onChange={(e) => setExtensionAutoSyncEnabled(e.target.checked)}
+                                            className="h-4 w-4 accent-[color:var(--wf-accent-primary)]"
+                                        />
+                                    </label>
+                                </div>
                             )}
                             <button
                                 type="button"

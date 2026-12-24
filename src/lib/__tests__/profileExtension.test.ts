@@ -1,15 +1,32 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { fetchOfficialProfileViaExtension } from "../profileApi";
 import {
+    EXT_AUTOSYNC_COOLDOWN_MS,
     _resetProfileExtensionDetectionForTests,
+    detectAccountIdViaExtension,
+    getExtensionAutoSyncEnabled,
     isProfileExtensionInstalled,
+    recordExtensionAutoSyncAttempt,
+    setExtensionAutoSyncEnabled,
+    shouldRunExtensionAutoSync,
     subscribeProfileExtensionInstalled,
 } from "../profileExtension";
 import {
     buildOfficialProfileEndpoint,
+    detectAccountIdForMessage,
     fetchOfficialProfileForMessage,
     isAllowedSenderUrl,
 } from "../../../extensions/profile-sync/background.js";
+
+class MemoryStorage implements Storage {
+    private map = new Map<string, string>();
+    get length(): number { return this.map.size; }
+    clear(): void { this.map.clear(); }
+    getItem(key: string): string | null { return this.map.get(key) ?? null; }
+    key(index: number): string | null { return Array.from(this.map.keys())[index] ?? null; }
+    removeItem(key: string): void { this.map.delete(key); }
+    setItem(key: string, value: string): void { this.map.set(key, value); }
+}
 
 function createFakeWindow(origin = "https://appl3tree.github.io") {
     const messageListeners = new Set<(event: MessageEvent) => void>();
@@ -111,6 +128,42 @@ describe("Tenno Hub Official Profile Sync extension background handler", () => {
             expect.objectContaining({ method: "GET", cache: "no-store", credentials: "omit" }),
         );
     });
+
+    it("detects Account ID via warframe.com/api/user-data first, then falls back to gid cookie", async () => {
+        const userDataFetch = vi.fn(async () => new Response(JSON.stringify({ user_id: "51c925bd1a4d80502e000046" }), { status: 200 }));
+        const readGid = vi.fn(async () => "should-not-be-called");
+        const fromUserData = await detectAccountIdForMessage(
+            { type: "tenno-hub:detect-account-id" },
+            "https://appl3tree.github.io/Tenno-Hub/",
+            { fetchFn: userDataFetch as typeof fetch, readGidFn: readGid },
+        );
+        expect(fromUserData).toEqual({
+            ok: true,
+            playerId: "51c925bd1a4d80502e000046",
+            source: "warframe-user-data",
+        });
+        expect(readGid).not.toHaveBeenCalled();
+
+        const notFoundFetch = vi.fn(async () => new Response("", { status: 404 }));
+        const cookieGid = vi.fn(async () => "51c925bd1a4d80502e000046");
+        const fromCookie = await detectAccountIdForMessage(
+            { type: "tenno-hub:detect-account-id" },
+            "https://appl3tree.github.io/Tenno-Hub/",
+            { fetchFn: notFoundFetch as typeof fetch, readGidFn: cookieGid },
+        );
+        expect(fromCookie).toEqual({
+            ok: true,
+            playerId: "51c925bd1a4d80502e000046",
+            source: "warframe-gid-cookie",
+        });
+
+        const denied = await detectAccountIdForMessage(
+            { type: "tenno-hub:detect-account-id" },
+            "https://evil.example.com/",
+            { fetchFn: notFoundFetch as typeof fetch, readGidFn: cookieGid },
+        );
+        expect(denied).toMatchObject({ ok: false });
+    });
 });
 
 describe("profileExtension browser bridge", () => {
@@ -185,5 +238,41 @@ describe("profileExtension browser bridge", () => {
             displayName: "ExtensionTenno",
             masteryRank: 28,
         });
+    });
+
+    it("detects Account ID over postMessage and enforces 15-minute auto-sync cooldown and toggle", async () => {
+        const { fakeWindow, posted } = createFakeWindow();
+        const storage = new MemoryStorage();
+        vi.stubGlobal("window", fakeWindow);
+        vi.stubGlobal("localStorage", storage);
+
+        const detectPromise = detectAccountIdViaExtension({ requestId: "det-1", timeoutMs: 1000 });
+        expect(posted).toEqual([
+            { data: { type: "tenno-hub:profile-extension-detect-id", requestId: "det-1" }, targetOrigin: "https://appl3tree.github.io" },
+        ]);
+        fakeWindow.dispatchMessage({
+            type: "tenno-hub:profile-extension-detect-id-result",
+            requestId: "det-1",
+            ok: true,
+            playerId: "51c925bd1a4d80502e000046",
+            source: "warframe-gid-cookie",
+        });
+        await expect(detectPromise).resolves.toEqual({
+            ok: true,
+            playerId: "51c925bd1a4d80502e000046",
+            source: "warframe-gid-cookie",
+        });
+
+        const t0 = Date.parse("2026-12-24T20:00:00.000Z");
+        expect(getExtensionAutoSyncEnabled()).toBe(true);
+        expect(shouldRunExtensionAutoSync(t0)).toBe(true);
+
+        recordExtensionAutoSyncAttempt(t0);
+        expect(shouldRunExtensionAutoSync(t0 + EXT_AUTOSYNC_COOLDOWN_MS - 1)).toBe(false);
+        expect(shouldRunExtensionAutoSync(t0 + EXT_AUTOSYNC_COOLDOWN_MS)).toBe(true);
+
+        setExtensionAutoSyncEnabled(false);
+        expect(getExtensionAutoSyncEnabled()).toBe(false);
+        expect(shouldRunExtensionAutoSync(t0 + EXT_AUTOSYNC_COOLDOWN_MS * 2)).toBe(false);
     });
 });

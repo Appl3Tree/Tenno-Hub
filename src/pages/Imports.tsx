@@ -18,6 +18,7 @@ import { fetchWarframeStatProfile, getWarframeStatProfileUrl, type WarframeStatP
 import { fetchOfficialProfileViaExtension } from "../lib/profileApi";
 import {
     PROFILE_EXTENSION_DOCS_URL,
+    detectAccountIdViaExtension,
     useProfileExtensionInstalled,
 } from "../lib/profileExtension";
 import type { UserStateV2 } from "../domain/models/userState";
@@ -244,19 +245,27 @@ export default function Imports() {
     }
 
     async function handleFetchOfficialProfileViaExtension() {
-        const id = accountIdDraft.trim();
-        if (!id) {
-            setJsonError("Enter your Warframe Account ID first.");
-            return;
-        }
-        if (!commitAccountIdIfChanged()) {
-            setJsonError("Account ID mismatch: use a separate profile or replace your full backup to switch accounts.");
-            return;
-        }
         setJsonBusy(true);
         setJsonError(null);
         setJsonStatus(null);
         try {
+            let id = accountIdDraft.trim();
+            if (!id) {
+                const detectedId = await detectAccountIdViaExtension();
+                if (!detectedId.ok) {
+                    setJsonError(detectedId.error);
+                    return;
+                }
+                if (!setAccountId(detectedId.playerId)) {
+                    setJsonError("Account ID mismatch: use a separate profile or replace your full backup to switch accounts.");
+                    return;
+                }
+                setAccountIdOverride(null);
+                id = detectedId.playerId;
+            } else if (!commitAccountIdIfChanged()) {
+                setJsonError("Account ID mismatch: use a separate profile or replace your full backup to switch accounts.");
+                return;
+            }
             const official = await fetchOfficialProfileViaExtension(storedPlatform, id);
             setJsonText(official.raw);
             const parsed = parseProfileImportText(official.raw);
@@ -574,7 +583,7 @@ export default function Imports() {
                                 {extensionInstalled ? (
                                     <WorkspaceAction
                                         variant="primary"
-                                        disabled={!accountIdDraft.trim() || jsonBusy}
+                                        disabled={jsonBusy}
                                         onClick={() => { void handleFetchOfficialProfileViaExtension(); }}
                                     >
                                         {jsonBusy ? "Fetching official profile…" : `Fetch Official Profile (${selectedEndpoint.label})`}

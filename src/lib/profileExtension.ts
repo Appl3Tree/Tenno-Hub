@@ -3,17 +3,30 @@ import { useSyncExternalStore } from "react";
 export const PROFILE_EXTENSION_DOCS_URL =
     "https://github.com/Appl3Tree/Tenno-Hub/tree/main/extensions/profile-sync";
 
+export const EXT_AUTOSYNC_ENABLED_KEY = "wft_ext_autosync_enabled_v1";
+export const EXT_AUTOSYNC_LAST_AT_KEY = "wft_ext_autosync_last_at_v1";
+export const EXT_AUTOSYNC_COOLDOWN_MS = 15 * 60 * 1000; // 15 minutes
+
 const EXTENSION_READY_EVENT = "tenno-hub:profile-extension-ready";
 const EXTENSION_PING_TYPE = "tenno-hub:profile-extension-ping";
 const EXTENSION_PONG_TYPE = "tenno-hub:profile-extension-pong";
 const EXTENSION_FETCH_TYPE = "tenno-hub:profile-extension-fetch";
 const EXTENSION_RESULT_TYPE = "tenno-hub:profile-extension-result";
+const EXTENSION_DETECT_ID_TYPE = "tenno-hub:profile-extension-detect-id";
+const EXTENSION_DETECT_ID_RESULT_TYPE = "tenno-hub:profile-extension-detect-id-result";
 const DEFAULT_FETCH_TIMEOUT_MS = 20_000;
+
+export type ExtensionAccountIdResult =
+    | { ok: true; playerId: string; source: string }
+    | { ok: false; error: string };
 
 type ExtensionListener = () => void;
 const listeners = new Set<ExtensionListener>();
+const autoSyncListeners = new Set<ExtensionListener>();
 let detected = false;
 let windowListenersAttached = false;
+let autoSyncStorageAttached = false;
+let cachedAutoSyncEnabled: boolean | undefined;
 
 export function isProfileExtensionInstalled(): boolean {
     if (detected) return true;
@@ -72,9 +85,157 @@ export function useProfileExtensionInstalled(): boolean {
     );
 }
 
+export function getExtensionAutoSyncEnabled(): boolean {
+    if (typeof localStorage === "undefined") return true;
+    try {
+        return localStorage.getItem(EXT_AUTOSYNC_ENABLED_KEY) !== "0";
+    } catch {
+        return true;
+    }
+}
+
+function getAutoSyncSnapshot(): boolean {
+    cachedAutoSyncEnabled ??= getExtensionAutoSyncEnabled();
+    return cachedAutoSyncEnabled;
+}
+
+function notifyAutoSyncListeners(): void {
+    cachedAutoSyncEnabled = getExtensionAutoSyncEnabled();
+    for (const listener of autoSyncListeners) listener();
+}
+
+function onAutoSyncStorage(event: StorageEvent): void {
+    if (event.key !== EXT_AUTOSYNC_ENABLED_KEY && event.key !== null) return;
+    notifyAutoSyncListeners();
+}
+
+export function setExtensionAutoSyncEnabled(enabled: boolean): void {
+    if (typeof localStorage !== "undefined") {
+        try {
+            localStorage.setItem(EXT_AUTOSYNC_ENABLED_KEY, enabled ? "1" : "0");
+        } catch {
+            // Ignore storage errors.
+        }
+    }
+    notifyAutoSyncListeners();
+}
+
+export function subscribeExtensionAutoSyncEnabled(listener: ExtensionListener): () => void {
+    autoSyncListeners.add(listener);
+    if (!autoSyncStorageAttached && typeof window !== "undefined") {
+        window.addEventListener("storage", onAutoSyncStorage);
+        autoSyncStorageAttached = true;
+    }
+    return () => {
+        autoSyncListeners.delete(listener);
+        if (autoSyncListeners.size === 0 && autoSyncStorageAttached && typeof window !== "undefined") {
+            window.removeEventListener("storage", onAutoSyncStorage);
+            autoSyncStorageAttached = false;
+        }
+    };
+}
+
+export function useExtensionAutoSyncEnabled(): boolean {
+    return useSyncExternalStore(
+        subscribeExtensionAutoSyncEnabled,
+        getAutoSyncSnapshot,
+        () => true,
+    );
+}
+
+export function getLastExtensionAutoSyncAt(): number | null {
+    if (typeof localStorage === "undefined") return null;
+    try {
+        const raw = localStorage.getItem(EXT_AUTOSYNC_LAST_AT_KEY);
+        if (!raw) return null;
+        const parsed = Number(raw);
+        return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
+    } catch {
+        return null;
+    }
+}
+
+export function shouldRunExtensionAutoSync(nowMs = Date.now()): boolean {
+    if (!getExtensionAutoSyncEnabled()) return false;
+    const last = getLastExtensionAutoSyncAt();
+    if (last === null) return true;
+    return nowMs - last >= EXT_AUTOSYNC_COOLDOWN_MS;
+}
+
+export function recordExtensionAutoSyncAttempt(nowMs = Date.now()): void {
+    if (typeof localStorage === "undefined") return;
+    try {
+        localStorage.setItem(EXT_AUTOSYNC_LAST_AT_KEY, String(Math.floor(nowMs)));
+    } catch {
+        // Ignore storage errors.
+    }
+}
+
 /** Test-only reset helper for deterministic unit tests. */
 export function _resetProfileExtensionDetectionForTests(): void {
     detected = false;
+    cachedAutoSyncEnabled = undefined;
+}
+
+function makeRequestId(override?: string): string {
+    if (override) return override;
+    if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+        return crypto.randomUUID();
+    }
+    return `req-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
+/** Ask the installed extension to detect the user's Warframe Account ID (user-data / gid cookie). */
+export function detectAccountIdViaExtension(options?: {
+    timeoutMs?: number;
+    requestId?: string;
+}): Promise<ExtensionAccountIdResult> {
+    if (typeof window === "undefined") {
+        return Promise.resolve({ ok: false, error: "Browser environment required." });
+    }
+
+    const requestId = makeRequestId(options?.requestId);
+    const timeoutMs = options?.timeoutMs ?? 8_000;
+
+    return new Promise<ExtensionAccountIdResult>((resolve) => {
+        const timer = setTimeout(() => {
+            cleanup();
+            resolve({ ok: false, error: "Timed out waiting for Account ID detection from extension." });
+        }, timeoutMs);
+
+        function cleanup(): void {
+            clearTimeout(timer);
+            window.removeEventListener("message", handleResult);
+        }
+
+        function handleResult(event: MessageEvent): void {
+            if (event.source !== window || event.origin !== window.location.origin) return;
+            const data: unknown = event.data;
+            if (!data || typeof data !== "object") return;
+            if (!("type" in data) || data.type !== EXTENSION_DETECT_ID_RESULT_TYPE) return;
+            if (!("requestId" in data) || data.requestId !== requestId) return;
+
+            cleanup();
+
+            const ok = "ok" in data && data.ok === true;
+            const playerId = "playerId" in data && typeof data.playerId === "string" ? data.playerId.trim() : "";
+            const source = "source" in data && typeof data.source === "string" ? data.source : "extension";
+            if (ok && playerId) {
+                resolve({ ok: true, playerId, source });
+                return;
+            }
+            const errMsg = "error" in data && typeof data.error === "string" && data.error.trim()
+                ? data.error
+                : "Could not detect Warframe Account ID.";
+            resolve({ ok: false, error: errMsg });
+        }
+
+        window.addEventListener("message", handleResult);
+        window.postMessage(
+            { type: EXTENSION_DETECT_ID_TYPE, requestId },
+            window.location.origin,
+        );
+    });
 }
 
 /** Request raw official DE profile JSON from the optional companion browser extension. */
@@ -94,10 +255,7 @@ export function requestOfficialProfileRawViaExtension(
         return Promise.reject(new Error("The optional profile sync extension is only available in a browser."));
     }
 
-    const requestId = options?.requestId
-        ?? (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
-            ? crypto.randomUUID()
-            : `req-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`);
+    const requestId = makeRequestId(options?.requestId);
     const timeoutMs = options?.timeoutMs ?? DEFAULT_FETCH_TIMEOUT_MS;
 
     return new Promise<string>((resolve, reject) => {
