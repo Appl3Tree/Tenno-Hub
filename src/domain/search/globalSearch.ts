@@ -1,7 +1,7 @@
 import { prepareCatalogSearchIndex, searchPreparedCatalogIndex } from "./catalogSearchIndex";
 import { isAdversaryBlueprintWrapperId } from "../catalog/adversaryBlueprintWrappers";
 import { getResourceRewardInventoryId } from "../catalog/resourceRewardRecords";
-import { isNonPlayableCatalogRecord } from "../catalog/unreleasedCatalogRecords";
+import { isNonPlayableCatalogRecord, resolveVerifiedTradability } from "../catalog/unreleasedCatalogRecords";
 import { isInternalFarmingRecord, isMissionLaunchDescriptor } from "../items/internalFarmingRecord";
 import { TIMED_BOOSTER_EFFECT_IDS } from "../items/timedBoosterEffects";
 import { getInventoryMetaGeneration, getLoadedInventoryMeta, loadInventoryMeta } from "../catalog/inventoryMetaLoader";
@@ -372,12 +372,15 @@ function getFallbackSearchEntityData(ref: SearchDetailRef): SearchEntityRecord |
                     type,
                     releaseDate: undefined,
                 });
-    const tradable =
+    const rawTradable =
         typeof wfcd.tradable === "boolean"
             ? wfcd.tradable
             : typeof lotus.tradable === "boolean"
                 ? lotus.tradable
                 : undefined;
+    const tradable = typeof rawTradable === "boolean"
+        ? (!isNonPlayableCatalogRecord(ref.id) && resolveVerifiedTradability(ref.id, rawTradable))
+        : undefined;
     const masteryReq =
         typeof wfcd.masteryReq === "number"
             ? wfcd.masteryReq
@@ -429,8 +432,15 @@ export function getSearchEntityData(ref: SearchDetailRef, _loadedMeta?: readonly
     void _loadedMeta;
     ensureHydratedMeta();
     const entry = entityDataById.get(ref.id) ?? null;
-    if (!entry) return getFallbackSearchEntityData(ref);
-    return getEntityKind(entry) === ref.kind ? entry : getFallbackSearchEntityData(ref);
+    const resolved = !entry
+        ? getFallbackSearchEntityData(ref)
+        : (getEntityKind(entry) === ref.kind ? entry : getFallbackSearchEntityData(ref));
+    if (!resolved) return null;
+    if (typeof resolved.tradable === "boolean") {
+        const verified = !isNonPlayableCatalogRecord(ref.id) && resolveVerifiedTradability(ref.id, resolved.tradable);
+        if (verified !== resolved.tradable) return { ...resolved, tradable: verified };
+    }
+    return resolved;
 }
 
 
