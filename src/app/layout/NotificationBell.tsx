@@ -16,7 +16,9 @@ import {
     formatMarketPriceTooltip,
     formatPlatPrice,
     useInvasionMarketPrices,
+    type InvasionMarketPriceSnapshot,
 } from "../../lib/warframeMarket";
+
 import { setPendingWorldStateTarget, type WorldStateTabId } from "../../lib/worldStateNavigation";
 import { useTrackerStore } from "../../store/store";
 import {
@@ -26,6 +28,99 @@ import {
     type BellFactionTone,
     type BellGoalSignal,
 } from "./liveBellSummary";
+
+function renderInvasionSideRewards(args: {
+    attacker: string;
+    defender: string;
+    attackerReward: string;
+    defenderReward: string;
+    vsInfestation: boolean;
+    marketPrices: InvasionMarketPriceSnapshot | null;
+}) {
+    if (args.vsInfestation) {
+        const defThumb = args.defenderReward ? resolveBellRewardThumb(args.defenderReward) : null;
+        return (
+            <span className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-1 text-[color:var(--wf-text)]">
+                <span>Run 3 missions against Infested →</span>
+                {defThumb ? (
+                    <CatalogThumb catalogId={defThumb.catalogId} name={defThumb.name} size="xs" />
+                ) : null}
+                <strong className="text-[color:var(--wf-text-strong)]">
+                    {args.defenderReward || "Battle Pay"}
+                </strong>
+            </span>
+        );
+    }
+
+    const atkThumb = args.attackerReward ? resolveBellRewardThumb(args.attackerReward) : null;
+    const defThumb = args.defenderReward ? resolveBellRewardThumb(args.defenderReward) : null;
+    const priceCmp = compareInvasionRewardPrices(
+        args.attackerReward,
+        args.defenderReward,
+        args.marketPrices,
+    );
+    const atkBetter = priceCmp.betterSide === "attacker";
+    const defBetter = priceCmp.betterSide === "defender";
+
+    return (
+        <>
+            <span
+                className={`inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border px-2 py-1 text-[color:var(--wf-text)] ${
+                    atkBetter
+                        ? "border-emerald-500/50 bg-emerald-500/10"
+                        : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]"
+                }`}
+            >
+                <span>Support {args.attacker} (3 runs) →</span>
+                {atkThumb ? (
+                    <CatalogThumb catalogId={atkThumb.catalogId} name={atkThumb.name} size="xs" />
+                ) : null}
+                <strong className="text-[color:var(--wf-text-strong)]">
+                    {args.attackerReward || "No item reward"}
+                </strong>
+                {priceCmp.attackerPrice?.avgPrice != null ? (
+                    <a
+                        href={priceCmp.attackerPrice.marketUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={formatMarketPriceTooltip(priceCmp.attackerPrice, args.marketPrices?.generatedAtIso)}
+                        className={`font-mono text-[10px] hover:underline ${atkBetter ? "font-semibold text-emerald-400" : "text-cyan-400"}`}
+                    >
+                        ~{formatPlatPrice(priceCmp.attackerPrice.avgPrice)}
+                        {atkBetter ? ` (+${formatPlatPrice(priceCmp.deltaPlat)})` : ""}
+                    </a>
+                ) : null}
+            </span>
+            <span
+                className={`inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border px-2 py-1 text-[color:var(--wf-text)] ${
+                    defBetter
+                        ? "border-emerald-500/50 bg-emerald-500/10"
+                        : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]"
+                }`}
+            >
+                <span>Support {args.defender} (3 runs) →</span>
+                {defThumb ? (
+                    <CatalogThumb catalogId={defThumb.catalogId} name={defThumb.name} size="xs" />
+                ) : null}
+                <strong className="text-[color:var(--wf-text-strong)]">
+                    {args.defenderReward || "No item reward"}
+                </strong>
+                {priceCmp.defenderPrice?.avgPrice != null ? (
+                    <a
+                        href={priceCmp.defenderPrice.marketUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={formatMarketPriceTooltip(priceCmp.defenderPrice, args.marketPrices?.generatedAtIso)}
+                        className={`font-mono text-[10px] hover:underline ${defBetter ? "font-semibold text-emerald-400" : "text-cyan-400"}`}
+                    >
+                        ~{formatPlatPrice(priceCmp.defenderPrice.avgPrice)}
+                        {defBetter ? ` (+${formatPlatPrice(priceCmp.deltaPlat)})` : ""}
+                    </a>
+                ) : null}
+            </span>
+        </>
+    );
+}
 
 type BellTabId = "urgent" | "alerts" | "invasions" | "nightwave";
 
@@ -511,88 +606,14 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                                             </div>
                                                             {item.kind === "invasion" && (
                                                                 <div className="flex flex-wrap gap-1.5 pt-0.5 text-[11px]">
-                                                                    {item.vsInfestation ? (() => {
-                                                                        const defThumb = item.defenderReward ? resolveBellRewardThumb(item.defenderReward) : null;
-                                                                        return (
-                                                                            <span className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[color:var(--wf-text)]">
-                                                                                <span>Run 3 missions against Infested →</span>
-                                                                                {defThumb ? (
-                                                                                    <CatalogThumb catalogId={defThumb.catalogId} name={defThumb.name} size="xs" />
-                                                                                ) : null}
-                                                                                <strong className="text-[color:var(--wf-text-strong)]">
-                                                                                    {item.defenderReward || "Battle Pay"}
-                                                                                </strong>
-                                                                            </span>
-                                                                        );
-                                                                    })() : (() => {
-                                                                        const atkThumb = item.attackerReward ? resolveBellRewardThumb(item.attackerReward) : null;
-                                                                        const defThumb = item.defenderReward ? resolveBellRewardThumb(item.defenderReward) : null;
-                                                                        const priceCmp = compareInvasionRewardPrices(
-                                                                            item.attackerReward,
-                                                                            item.defenderReward,
-                                                                            invasionMarketPrices,
-                                                                        );
-                                                                        const atkBetter = priceCmp.betterSide === "attacker";
-                                                                        const defBetter = priceCmp.betterSide === "defender";
-                                                                        return (
-                                                                            <>
-                                                                                <span
-                                                                                    className={`inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border px-2 py-0.5 text-[color:var(--wf-text)] ${
-                                                                                        atkBetter
-                                                                                            ? "border-emerald-500/50 bg-emerald-500/10"
-                                                                                            : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]"
-                                                                                    }`}
-                                                                                >
-                                                                                    <span>Support {item.attacker} (3 runs) →</span>
-                                                                                    {atkThumb ? (
-                                                                                        <CatalogThumb catalogId={atkThumb.catalogId} name={atkThumb.name} size="xs" />
-                                                                                    ) : null}
-                                                                                    <strong className="text-[color:var(--wf-text-strong)]">
-                                                                                        {item.attackerReward || "No item"}
-                                                                                    </strong>
-                                                                                    {priceCmp.attackerPrice?.avgPrice != null ? (
-                                                                                        <a
-                                                                                            href={priceCmp.attackerPrice.marketUrl}
-                                                                                            target="_blank"
-                                                                                            rel="noopener noreferrer"
-                                                                                            title={formatMarketPriceTooltip(priceCmp.attackerPrice, invasionMarketPrices?.generatedAtIso)}
-                                                                                            className={`font-mono text-[10px] hover:underline ${atkBetter ? "font-semibold text-emerald-400" : "text-cyan-400"}`}
-                                                                                        >
-                                                                                            ~{formatPlatPrice(priceCmp.attackerPrice.avgPrice)}
-                                                                                            {atkBetter ? ` (+${formatPlatPrice(priceCmp.deltaPlat)})` : ""}
-                                                                                        </a>
-                                                                                    ) : null}
-                                                                                </span>
-                                                                                <span
-                                                                                    className={`inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border px-2 py-0.5 text-[color:var(--wf-text)] ${
-                                                                                        defBetter
-                                                                                            ? "border-emerald-500/50 bg-emerald-500/10"
-                                                                                            : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]"
-                                                                                    }`}
-                                                                                >
-                                                                                    <span>Support {item.defender} (3 runs) →</span>
-                                                                                    {defThumb ? (
-                                                                                        <CatalogThumb catalogId={defThumb.catalogId} name={defThumb.name} size="xs" />
-                                                                                    ) : null}
-                                                                                    <strong className="text-[color:var(--wf-text-strong)]">
-                                                                                        {item.defenderReward || "No item"}
-                                                                                    </strong>
-                                                                                    {priceCmp.defenderPrice?.avgPrice != null ? (
-                                                                                        <a
-                                                                                            href={priceCmp.defenderPrice.marketUrl}
-                                                                                            target="_blank"
-                                                                                            rel="noopener noreferrer"
-                                                                                            title={formatMarketPriceTooltip(priceCmp.defenderPrice, invasionMarketPrices?.generatedAtIso)}
-                                                                                            className={`font-mono text-[10px] hover:underline ${defBetter ? "font-semibold text-emerald-400" : "text-cyan-400"}`}
-                                                                                        >
-                                                                                            ~{formatPlatPrice(priceCmp.defenderPrice.avgPrice)}
-                                                                                            {defBetter ? ` (+${formatPlatPrice(priceCmp.deltaPlat)})` : ""}
-                                                                                        </a>
-                                                                                    ) : null}
-                                                                                </span>
-                                                                            </>
-                                                                        );
-                                                                    })()}
+                                                                    {renderInvasionSideRewards({
+                                                                        attacker: item.attacker,
+                                                                        defender: item.defender,
+                                                                        attackerReward: item.attackerReward,
+                                                                        defenderReward: item.defenderReward,
+                                                                        vsInfestation: item.vsInfestation,
+                                                                        marketPrices: invasionMarketPrices,
+                                                                    })}
                                                                 </div>
                                                             )}
                                                         </div>
@@ -913,45 +934,14 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                             </div>
 
                                             <div className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
-                                                {inv.vsInfestation ? (() => {
-                                                    const defThumb = inv.defenderReward ? resolveBellRewardThumb(inv.defenderReward) : null;
-                                                    return (
-                                                        <span className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-1 text-[color:var(--wf-text)]">
-                                                            <span>Run 3 missions against Infested →</span>
-                                                            {defThumb ? (
-                                                                <CatalogThumb catalogId={defThumb.catalogId} name={defThumb.name} size="xs" />
-                                                            ) : null}
-                                                            <strong className="text-[color:var(--wf-text-strong)]">
-                                                                {inv.defenderReward || "Battle Pay"}
-                                                            </strong>
-                                                        </span>
-                                                    );
-                                                })() : (() => {
-                                                    const atkThumb = inv.attackerReward ? resolveBellRewardThumb(inv.attackerReward) : null;
-                                                    const defThumb = inv.defenderReward ? resolveBellRewardThumb(inv.defenderReward) : null;
-                                                    return (
-                                                        <>
-                                                            <span className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-1 text-[color:var(--wf-text)]">
-                                                                <span>Support {inv.attacker} (3 runs) →</span>
-                                                                {atkThumb ? (
-                                                                    <CatalogThumb catalogId={atkThumb.catalogId} name={atkThumb.name} size="xs" />
-                                                                ) : null}
-                                                                <strong className="text-[color:var(--wf-text-strong)]">
-                                                                    {inv.attackerReward || "No item reward"}
-                                                                </strong>
-                                                            </span>
-                                                            <span className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-1 text-[color:var(--wf-text)]">
-                                                                <span>Support {inv.defender} (3 runs) →</span>
-                                                                {defThumb ? (
-                                                                    <CatalogThumb catalogId={defThumb.catalogId} name={defThumb.name} size="xs" />
-                                                                ) : null}
-                                                                <strong className="text-[color:var(--wf-text-strong)]">
-                                                                    {inv.defenderReward || "No item reward"}
-                                                                </strong>
-                                                            </span>
-                                                        </>
-                                                    );
-                                                })()}
+                                                {renderInvasionSideRewards({
+                                                    attacker: inv.attacker,
+                                                    defender: inv.defender,
+                                                    attackerReward: inv.attackerReward,
+                                                    defenderReward: inv.defenderReward,
+                                                    vsInfestation: inv.vsInfestation,
+                                                    marketPrices: invasionMarketPrices,
+                                                })}
                                             </div>
 
                                         </article>

@@ -216,7 +216,8 @@ export function compareInvasionRewardPrices(
 }
 
 export function formatPlatPrice(avgPrice: number): string {
-    return `${Math.round(avgPrice)}p`;
+    const rounded = Math.round(avgPrice * 10) / 10;
+    return Number.isInteger(rounded) ? `${rounded}p` : `${rounded.toFixed(1)}p`;
 }
 
 export function formatMarketPriceTooltip(

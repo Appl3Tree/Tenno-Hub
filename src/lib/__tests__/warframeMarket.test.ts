@@ -4,6 +4,7 @@ import {
     _resetInvasionMarketPricesCacheForTests,
     compareInvasionRewardPrices,
     formatMarketPriceTooltip,
+    formatPlatPrice,
     loadInvasionMarketPrices,
     resolveInvasionWeaponMarketSlug,
     summarizeWarframeMarketCandles,
@@ -108,6 +109,8 @@ describe("warframeMarket invasion weapon part pricing", () => {
 
         expect(formatMarketPriceTooltip(snapshot.items.dera_vandal_barrel, snapshot.generatedAtIso))
             .toContain("48h avg: 18.2p (12 sold)");
+        expect(formatPlatPrice(10.3)).toBe("10.3p");
+        expect(formatPlatPrice(12)).toBe("12p");
     });
 
     it("loads and caches the same-origin snapshot JSON once", async () => {
