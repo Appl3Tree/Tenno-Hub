@@ -1,26 +1,5 @@
-export interface KvProfileMetadata {
-    readonly updatedAt?: string;
-    readonly platform?: string;
-    readonly playerId?: string;
-}
-
-export interface KvNamespaceLike {
-    getWithMetadata<M = unknown>(
-        key: string,
-        type: "text",
-    ): Promise<{ value: string | null; metadata: M | null }>;
-    put(
-        key: string,
-        value: string,
-        options?: { expirationTtl?: number; metadata?: Record<string, string> },
-    ): Promise<void>;
-    delete(key: string): Promise<void>;
-}
-
 export interface ProxyEnv {
     readonly ALLOWED_ORIGINS?: string;
-    readonly PROFILE_SNAPSHOTS?: KvNamespaceLike;
-    readonly PROFILE_INGEST_TOKEN?: string;
 }
 
 type OfficialPlatformKey = "pc" | "ps" | "xb" | "swi" | "mob" | "and";
@@ -35,9 +14,7 @@ interface CloudflareRequestInit extends RequestInit {
 
 const DEFAULT_ALLOWED_ORIGINS = "https://appl3tree.github.io,http://localhost,http://127.0.0.1";
 
-// DE's api*.warframe.com hosts sit behind Akamai WAF and return 403 to non-browser /
-// Cloudflare egress IPs. The official mobile*.warframe.com CDN mirrors serve the exact
-// same /cdn/worldState.php and /cdn/getProfileViewingData.php JSON without the WAF block.
+// Primary official worldState hosts (PC falls back to oracle.browse.wf when DE WAF blocks Cloudflare egress IPs).
 const OFFICIAL_HOSTS: Record<OfficialPlatformKey, string> = {
     pc: "mobile.warframe.com",
     ps: "mobile-ps4.warframe.com",
@@ -49,10 +26,7 @@ const OFFICIAL_HOSTS: Record<OfficialPlatformKey, string> = {
 
 const WORLD_STATE_CACHE_SECONDS = 60;
 const WORLD_STATE_CLIENT_MAX_AGE_SECONDS = 30;
-const PROFILE_SNAPSHOT_TTL_SECONDS = 30 * 24 * 60 * 60; // 30 days
-const MAX_PROFILE_UPLOAD_BYTES = 5 * 1024 * 1024; // 5 MiB
 const ORACLE_OFFICIAL_WORLD_STATE_URL = "https://oracle.browse.wf/worldState.min.json";
-const PLAYER_ID_PATTERN = /^[a-zA-Z0-9_-]{4,64}$/;
 const LANGUAGE_PATTERN = /^[a-z]{2}(?:-[a-z]{2})?$/i;
 
 function parseAllowedOrigins(raw: string | undefined): string[] {
@@ -92,34 +66,11 @@ function buildCorsHeaders(origin: string | null): Headers {
         headers.set("Access-Control-Allow-Origin", origin);
         headers.set("Access-Control-Allow-Methods", "GET, OPTIONS");
         headers.set("Access-Control-Allow-Headers", "Accept");
-        headers.set("Access-Control-Expose-Headers", "X-Upstream-Source, X-Snapshot-Updated-At");
+        headers.set("Access-Control-Expose-Headers", "X-Upstream-Source");
         headers.set("Access-Control-Max-Age", "86400");
         headers.set("Vary", "Origin");
     }
     return headers;
-}
-
-function timingSafeEqual(a: string, b: string): boolean {
-    if (a.length !== b.length) return false;
-    let diff = 0;
-    for (let i = 0; i < a.length; i += 1) {
-        diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-    }
-    return diff === 0;
-}
-
-function profileSnapshotKey(platform: OfficialPlatformKey, playerId: string): string {
-    return `profile:${platform}:${playerId.toLowerCase()}`;
-}
-
-function isAuthorizedIngestRequest(request: Request, expectedToken: string | undefined): boolean {
-    const expected = expectedToken?.trim() ?? "";
-    if (!expected) return false;
-    const authHeader = request.headers.get("Authorization") ?? "";
-    if (!authHeader.startsWith("Bearer ")) return false;
-    const provided = authHeader.slice("Bearer ".length).trim();
-    if (!provided) return false;
-    return timingSafeEqual(provided, expected);
 }
 
 function jsonResponse(
@@ -340,66 +291,6 @@ export async function handleProxyRequest(
         return new Response(null, { status: 204, headers: buildCorsHeaders(origin) });
     }
 
-    const url = new URL(request.url);
-    const pathname = url.pathname.replace(/\/+$/, "") || "/";
-
-    if (pathname === "/profile" && (request.method === "PUT" || request.method === "DELETE")) {
-        if (!env.PROFILE_SNAPSHOTS || !env.PROFILE_INGEST_TOKEN?.trim()) {
-            return jsonResponse({ error: "Profile snapshot storage is not configured." }, 503, origin);
-        }
-        if (!isAuthorizedIngestRequest(request, env.PROFILE_INGEST_TOKEN)) {
-            return jsonResponse({ error: "Unauthorized." }, 401, origin);
-        }
-        const platform = normalizeOfficialPlatform(url.searchParams.get("platform"));
-        if (!platform) {
-            return jsonResponse({ error: "Unsupported platform. Use pc, ps, xb, swi, mob, or and." }, 400, origin);
-        }
-        const playerId = (url.searchParams.get("playerId") ?? "").trim();
-        if (!PLAYER_ID_PATTERN.test(playerId)) {
-            return jsonResponse({ error: "Valid playerId query parameter is required." }, 400, origin);
-        }
-        const key = profileSnapshotKey(platform, playerId);
-
-        if (request.method === "DELETE") {
-            await env.PROFILE_SNAPSHOTS.delete(key);
-            return jsonResponse({ ok: true, deleted: key }, 200, origin);
-        }
-
-        const body = await request.text();
-        const bytes = new TextEncoder().encode(body).byteLength;
-        if (bytes === 0) {
-            return jsonResponse({ error: "Request body is empty." }, 400, origin);
-        }
-        if (bytes > MAX_PROFILE_UPLOAD_BYTES) {
-            return jsonResponse({ error: "Profile payload exceeds 5 MiB limit." }, 413, origin);
-        }
-
-        let parsed: unknown;
-        try {
-            parsed = JSON.parse(body);
-        } catch {
-            return jsonResponse({ error: "Body must be valid JSON." }, 400, origin);
-        }
-        if (
-            !parsed || typeof parsed !== "object" || !("Results" in parsed)
-            || !Array.isArray(parsed.Results) || parsed.Results.length === 0
-            || !parsed.Results[0] || typeof parsed.Results[0] !== "object"
-        ) {
-            return jsonResponse(
-                { error: "Body must be an official Warframe getProfileViewingData.php JSON payload with a non-empty Results array." },
-                400,
-                origin,
-            );
-        }
-
-        const updatedAt = new Date().toISOString();
-        await env.PROFILE_SNAPSHOTS.put(key, body, {
-            expirationTtl: PROFILE_SNAPSHOT_TTL_SECONDS,
-            metadata: { updatedAt, platform, playerId },
-        });
-        return jsonResponse({ ok: true, key, updatedAt, bytes }, 200, origin);
-    }
-
     if (request.method !== "GET") {
         return jsonResponse(
             { error: "Method not allowed. Use GET." },
@@ -409,13 +300,15 @@ export async function handleProxyRequest(
         );
     }
 
+    const url = new URL(request.url);
+    const pathname = url.pathname.replace(/\/+$/, "") || "/";
+
     if (pathname === "/health" || pathname === "/") {
         return jsonResponse(
             {
                 ok: true,
                 service: "tenno-hub-warframe-proxy",
-                routes: ["/worldstate", "/worldstate/official", "/profile"],
-                kvConfigured: Boolean(env.PROFILE_SNAPSHOTS),
+                routes: ["/worldstate", "/worldstate/official"],
             },
             200,
             origin,
@@ -464,63 +357,6 @@ export async function handleProxyRequest(
             return primary;
         }
         return proxyOracleWorldStateFallback(origin, fetchFn);
-    }
-
-    if (pathname === "/profile") {
-        const platform = normalizeOfficialPlatform(url.searchParams.get("platform"));
-        if (!platform) {
-            return jsonResponse({ error: "Unsupported platform. Use pc, ps, xb, swi, mob, or and." }, 400, origin);
-        }
-        const playerId = (url.searchParams.get("playerId") ?? "").trim();
-        if (!PLAYER_ID_PATTERN.test(playerId)) {
-            return jsonResponse({ error: "Valid playerId query parameter is required." }, 400, origin);
-        }
-
-        // 1. Primary (Option B): serve official DE snapshot uploaded from the user's PC to Workers KV.
-        if (env.PROFILE_SNAPSHOTS) {
-            const key = profileSnapshotKey(platform, playerId);
-            const stored = await env.PROFILE_SNAPSHOTS.getWithMetadata<KvProfileMetadata>(key, "text");
-            if (stored.value) {
-                const headers = buildCorsHeaders(origin);
-                headers.set("Content-Type", "application/json; charset=utf-8");
-                headers.set("Cache-Control", "private, no-store");
-                headers.set("X-Upstream-Source", "kv-snapshot");
-                if (stored.metadata?.updatedAt) {
-                    headers.set("X-Snapshot-Updated-At", stored.metadata.updatedAt);
-                }
-                return new Response(stored.value, { status: 200, headers });
-            }
-        }
-
-        // 2. Try official DE endpoint directly (succeeds if WAF allows this egress IP).
-        const officialUrl = `https://${OFFICIAL_HOSTS[platform]}/cdn/getProfileViewingData.php?playerId=${encodeURIComponent(playerId)}`;
-        const officialResponse = await proxyJsonUpstream(
-            officialUrl,
-            origin,
-            {
-                sourceLabel: "warframe-official",
-                cacheControl: "private, no-store",
-                edgeCacheTtlSeconds: 0,
-            },
-            fetchFn,
-        );
-        if (officialResponse.ok) {
-            return officialResponse;
-        }
-
-        // 3. Fallback (Option A): WarframeStatus public profile API (works 24/7 even with PC off).
-        const warframeStatUrl = `https://api.warframestat.us/profile/${encodeURIComponent(playerId)}`;
-        const fallbackResponse = await proxyJsonUpstream(
-            warframeStatUrl,
-            origin,
-            {
-                sourceLabel: "warframestat-fallback",
-                cacheControl: "private, no-store",
-                edgeCacheTtlSeconds: 0,
-            },
-            fetchFn,
-        );
-        return fallbackResponse.ok ? fallbackResponse : officialResponse;
     }
 
     return jsonResponse({ error: "Not found." }, 404, origin);

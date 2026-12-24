@@ -6,7 +6,3 @@ compatibility_date = "2026-12-01"
 # Comma-separated list of allowed browser origins.
 # Loopback entries without a port (http://localhost, http://127.0.0.1) allow any dev port.
 ALLOWED_ORIGINS = "https://appl3tree.github.io,http://localhost,http://127.0.0.1"
-
-[[kv_namespaces]]
-binding = "PROFILE_SNAPSHOTS"
-id = "42d9be3ac40346419976c58ac645c034"

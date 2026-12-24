@@ -3,22 +3,10 @@ import { useSyncExternalStore } from "react";
 export const WARFRAME_PROXY_STORAGE_KEY = "wft_warframe_proxy_url_v1";
 export const OFFICIAL_WORLD_STATE_DIRECT_URL = "https://api.warframe.com/cdn/worldState.php";
 
-export type WarframePlatformKey = "pc" | "ps" | "xb" | "swi" | "mob" | "and";
-
 type ProxyListener = () => void;
 const proxyListeners = new Set<ProxyListener>();
 let storageListenerAttached = false;
 let cachedProxyUrl: string | undefined;
-
-export function normalizeWarframePlatformKey(raw: unknown): WarframePlatformKey {
-    const value = String(raw ?? "").trim().toLowerCase();
-    if (value === "ps" || value === "playstation" || value === "ps4" || value === "ps5") return "ps";
-    if (value === "xb" || value === "xbox" || value === "xb1" || value === "xbsx") return "xb";
-    if (value === "swi" || value === "switch") return "swi";
-    if (value === "mob" || value === "mobile") return "mob";
-    if (value === "and" || value === "android") return "and";
-    return "pc";
-}
 
 /**
  * Validate and normalize a Cloudflare Worker proxy base URL.
@@ -144,18 +132,6 @@ export function getProxyWorldStateUrl(proxyBaseUrl = getWarframeProxyUrl()): str
 export function getOfficialWorldStateUrl(proxyBaseUrl = getWarframeProxyUrl()): string {
     const normalized = normalizeWarframeProxyBaseUrl(proxyBaseUrl);
     return normalized ? `${normalized}/worldstate/official?platform=pc` : OFFICIAL_WORLD_STATE_DIRECT_URL;
-}
-
-export function getOfficialProfileProxyUrl(
-    platform: unknown,
-    accountId: string,
-    proxyBaseUrl = getWarframeProxyUrl(),
-): string {
-    const normalized = normalizeWarframeProxyBaseUrl(proxyBaseUrl);
-    const id = accountId.trim();
-    if (!normalized || !id) return "";
-    const platformKey = normalizeWarframePlatformKey(platform);
-    return `${normalized}/profile?platform=${platformKey}&playerId=${encodeURIComponent(id)}`;
 }
 
 export async function checkWarframeProxyHealth(
