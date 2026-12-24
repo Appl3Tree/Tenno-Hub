@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "methodology": "Counts each production route. Uses explicit route availability before unanimous source or relic availability. Prerequisite counts include tracked route and inherited source gates; inherited gates do not establish completeness. Live World State is excluded.",
-  "routesWithInheritedGates": 10051,
+  "routesWithInheritedGates": 10046,
   "routeCount": 58716,
   "byAvailability": {
     "currently-inaccessible": 58,
     "event-limited": 1824,
-    "permanent": 51865,
+    "permanent": 51882,
     "retired": 939,
     "rotational": 2978,
-    "unknown": 1052
+    "unknown": 1035
   },
   "byPrerequisites": {
     "known": 22249,
@@ -82,9 +82,9 @@
     },
     "vendor": {
       "event-limited": 76,
-      "permanent": 3405,
+      "permanent": 3422,
       "rotational": 1400,
-      "unknown": 59
+      "unknown": 42
     }
   },
   "unknownSources": [
@@ -137,10 +137,6 @@
       "routes": 11
     },
     {
-      "sourceId": "data:vendor/fortuna/smokefinger",
-      "routes": 11
-    },
-    {
       "sourceId": "data:enemymod/coolant-raknoid",
       "routes": 9
     },
@@ -182,10 +178,6 @@
     },
     {
       "sourceId": "data:resourcebyavatar/raptor-rv",
-      "routes": 6
-    },
-    {
-      "sourceId": "data:vendor/sanctum/cavia",
       "routes": 6
     },
     {
@@ -286,6 +278,14 @@
     },
     {
       "sourceId": "data:enemymod/bloodfrenzy-harpi",
+      "routes": 2
+    },
+    {
+      "sourceId": "data:enemymod/bloodfrenzy-orm-gox",
+      "routes": 2
+    },
+    {
+      "sourceId": "data:enemymod/bloodfrenzy-ramsled",
       "routes": 2
     }
   ]

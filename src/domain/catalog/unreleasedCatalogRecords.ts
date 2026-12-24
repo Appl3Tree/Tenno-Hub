@@ -352,8 +352,23 @@ const VERIFIED_UNTRADABLE_PATHS: ReadonlySet<string> = new Set([
     "/Lotus/Upgrades/EmpoweredHeavyMelee/TennokaiBaseMod",
     "/Lotus/Upgrades/Mods/Sets/Alliance/PistolAllianceModA",
     "/Lotus/Upgrades/Mods/Sets/Alliance/PistolAllianceModB",
-    // Update 36.0.1 untradeable Captura scene
+    // Untradeable one-time Quest, KIM Relationship Date, and Prime Access Captura scenes
     "/Lotus/Types/Items/PhotoBooth/JadeShadows/PhotoboothTileStalkerCave",
+    "/Lotus/Types/Items/MiscItems/PhotoboothTileDrifterCamp",
+    "/Lotus/Types/Items/MiscItems/PhotoboothTileQuestTauNarmerThroneRoom",
+    "/Lotus/Types/Items/MiscItems/PhotoboothTileTWWTeshinEnding",
+    "/Lotus/Types/Items/MiscItems/PhotoboothTileSacrificeCourtyard",
+    "/Lotus/Types/Items/MiscItems/PhotoboothTileWraithQuestArena",
+    "/Lotus/Types/Items/PhotoBooth/TauFornax/PhotoboothTileQuestAlbrechtsHideaway",
+    "/Lotus/Types/Items/MiscItems/PhotoboothTileTWWMountainPeakHub",
+    "/Lotus/Types/Items/PhotoBooth/CinematicTiles/YareliPrimeEndPose",
+    // Untradeable Update 32.0.3 Clan Research blueprint (Ignis Wraith Blueprint) and standard non-Prime Sevagoth blueprint
+    "/Lotus/Weapons/ClanTech/Chemical/FlamethrowerWraithBlueprint",
+    "/Lotus/Types/Recipes/WarframeRecipes/WraithBlueprint",
+    // Founders-exclusive Prime items (permanently untradeable)
+    "/Lotus/Powersuits/Excalibur/ExcaliburPrime",
+    "/Lotus/Weapons/Tenno/Melee/LongSword/SkanaPrime",
+    "/Lotus/Weapons/Tenno/Pistol/LatoPrime",
     // Retrieved / unobtainable leaked mods
     "/Lotus/Upgrades/Mods/Pistol/ProjectileExplosionChanceMod",
     "/Lotus/Upgrades/Mods/Warframe/AvatarDamageResistanceStun",
@@ -419,6 +434,14 @@ export function resolveVerifiedTradability(
     if (isNonPlayableCatalogRecord(rawPath)) return false;
     // Flawed / Beginner mods have been untradeable since Hotfix 18.6.2
     if (/\/Beginner\//i.test(rawPath) || /Beginner$/i.test(rawPath)) return false;
+    // KIM Relationship Date milestone Captura scenes (personal milestone unlocks, untradeable)
+    if (/^\/Lotus\/Types\/Items\/MiscItems\/PhotoboothTileDate/i.test(rawPath)) return false;
+    // Amalgam mods (Thermia Fractures & Ropalolyst) are untradeable
+    if (/^\/Lotus\/Upgrades\/Mods\/DualSource\//i.test(rawPath)) return false;
+    // Crafted Warframe components (Chassis/Neuroptics/Systems) are never tradable — only Prime Blueprints trade
+    if (/^\/Lotus\/Types\/Recipes\/WarframeRecipes\/.*(?:Chassis|Helmet|Systems)Component$/i.test(rawPath)) return false;
+    // Auto-granted Sentinel weapons (including Prime Sentinel weapons) are untradeable
+    if (/^\/Lotus\/Types\/Sentinels\/SentinelWeapons\//i.test(rawPath)) return false;
     if (VERIFIED_UNTRADABLE_PATHS.has(rawPath)) return false;
     if (VERIFIED_TRADABLE_PATHS.has(rawPath)) return true;
     return rawTradable;

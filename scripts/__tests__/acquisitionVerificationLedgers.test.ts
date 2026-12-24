@@ -359,7 +359,7 @@ describe("Three-Source Auditable Verification Ledgers (Sections 5, 6, 10, 11)", 
         const expectedCanonical = report.denominators.canonicalEntriesTotal;
         const expectedAcqBearing = report.denominators.acquisitionBearingTotal;
         expect(devSummary.schemaVersion).toBe(2);
-        expect(["pass_a_researched_v2", "two_pass_independent_reaudit_v2"]).toContain(devSummary.generatorStage);
+        expect(["pass_a_researched_v2", "two_pass_independent_reaudit_v2", "two_pass_verified_v2"]).toContain(devSummary.generatorStage);
         expect(devSummary.overall.canonicalEntriesTotal).toBe(expectedCanonical);
         expect(devSummary.overall.acquisitionBearingTotal).toBe(expectedAcqBearing);
         expect(devSummary.overall.uiCasesPassed).toBe(expectedAcqBearing);

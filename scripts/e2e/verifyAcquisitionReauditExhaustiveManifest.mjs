@@ -111,7 +111,23 @@ function buildManifestEntries(mode) {
     const codexIndex = readJsonGz(path.join(ROOT, "public/data/codex-index.v1.auto.json.gz"));
     const dispData = readJsonGz(path.join(ROOT, "public/data/acquisition-dispositions.v1.auto.json.gz")).byCatalogId;
     const routesDoc = readJsonGz(path.join(ROOT, "public/data/acquisition-routes.v2.auto.json.gz"));
-    const routedIds = new Set(routesDoc.acquisitionRoutes.map((r) => r.rewardItemId));
+    const routesByItem = new Map();
+    for (const r of routesDoc.acquisitionRoutes) {
+        const list = routesByItem.get(r.rewardItemId) || [];
+        list.push(r);
+        routesByItem.set(r.rewardItemId, list);
+    }
+    const routedIds = new Set(routesByItem.keys());
+    const verifiedTradableById = new Map();
+    const passBPath = path.join(ROOT, "scripts/data/acquisition-reaudit/receipts.v2.json.gz");
+    if (fs.existsSync(passBPath)) {
+        const passBDoc = readJsonGz(passBPath);
+        for (const rec of passBDoc.receipts || []) {
+            if (typeof rec?.canonicalId === "string" && typeof rec?.verifiedTradable === "boolean") {
+                verifiedTradableById.set(rec.canonicalId, rec.verifiedTradable);
+            }
+        }
+    }
 
     const manifest = [];
     const seen = new Set();
@@ -164,16 +180,38 @@ function buildManifestEntries(mode) {
             const rawPath = e.path || cid.replace(/^(?:items|mods|arcanes|rivens):/, "");
             if (!rawPath.startsWith("/Lotus/")) continue;
             const d = dispData[cid];
+            const itemRoutes = routesByItem.get(cid) || [];
+            const passBTradable = verifiedTradableById.get(cid);
+            const allRoutesUntradable = itemRoutes.length > 0 && itemRoutes.every((r) => r.tradeEligibility === "untradable");
+            const dispUntradable = Boolean(d?.tradableNote && /untrad|not trad/i.test(d.tradableNote));
+            // Built tradable Prime equipment (Warframes, weapons, Archwings, Sentinels — excluding Founders, Exalted, Sentinel weapons, BeastWeapons, and cosmetics)
+            // intentionally displays a warframe.market "_set" link because its Blueprints/Parts trade as a set even though the built equipment itself is verifiedTradable=false.
+            const isTradablePrimeEquipmentSet = Boolean(
+                kind === "item"
+                && /\bPrime\b/i.test(e.name || "")
+                && !/\bBlueprint\b/i.test(e.name || "")
+                && !/(?:Chassis|Helmet|Systems)Component$/i.test(rawPath)
+                && !/\/(?:BeastWeapons|SentinelWeapons|PhotoBooth|Skins|Glyphs|AvatarImages|Titles|ShipDecos|Sigils)\//i.test(rawPath)
+                && !/PhotoboothTile/i.test(rawPath)
+                && !/(?:ExcaliburPrime|SkanaPrime|LatoPrime)$/i.test(rawPath)
+                && d?.status !== "inherent"
+                && ["warframes", "weapons", "vehicles", "companions"].includes(String(cat).toLowerCase()),
+            );
+            const expectNotTradable = !isTradablePrimeEquipmentSet && (
+                passBTradable === false
+                || (passBTradable === undefined && (allRoutesUntradable || dispUntradable))
+            );
             pushRow({
                 canonicalId: cid,
                 kind,
                 path: rawPath,
                 name: e.name,
                 hasRoutes: routedIds.has(cid),
+                expectedRouteCount: itemRoutes.length,
                 expectedDispositionStatus: d?.status ?? null,
                 expectedDispositionLabel: d?.label ?? null,
                 negativeNonPlayable: d?.status === "unreleased",
-                expectNotTradable: false,
+                expectNotTradable,
                 priority: false,
             });
         }
@@ -261,6 +299,10 @@ async function verifyRowOnPage(page, base, row, vp, theme, captureShot, shotOutP
 
     const domCheck = await page.evaluate(() => {
         const root = document.querySelector('[role="dialog"]') || document.body;
+        // Exercise collapsed <details> / expandable route accordions so hidden route content is verified too
+        for (const det of root.querySelectorAll("details:not([open])")) {
+            det.setAttribute("open", "");
+        }
         const title = (document.querySelector("#search-detail-title")?.textContent || "").trim();
         const bodyText = root.innerText || "";
         const links = [...root.querySelectorAll("a[href]")].map((a) => ({
@@ -268,8 +310,20 @@ async function verifyRowOnPage(page, base, row, vp, theme, captureShot, shotOutP
             href: a.getAttribute("href") || "",
         }));
         const hasNonPlayableBanner = Boolean(root.querySelector('[data-testid="non-playable-record-banner"]'));
+        const hasAcquisitionSummary = Boolean(root.querySelector('section[aria-label="Acquisition summary"]'));
+        const routeArticleCount = root.querySelectorAll("article").length;
+        const hasEmptyDropFallback = /No direct drop table route verified/i.test(bodyText);
         const overflow = document.documentElement.scrollWidth > document.documentElement.clientWidth + 4;
-        return { title, bodyText, links, hasNonPlayableBanner, overflow };
+        return {
+            title,
+            bodyText,
+            links,
+            hasNonPlayableBanner,
+            hasAcquisitionSummary,
+            routeArticleCount,
+            hasEmptyDropFallback,
+            overflow,
+        };
     });
 
     const errors = [];
@@ -287,11 +341,33 @@ async function verifyRowOnPage(page, base, row, vp, theme, captureShot, shotOutP
     const repoLinks = domCheck.links.filter((l) => /github\.com\/Appl3Tree\/Tenno-Hub/i.test(l.href));
     if (repoLinks.length) errors.push("repo_url_leak");
 
+    const hasRenderedRoutesOrCrafting =
+        domCheck.hasAcquisitionSummary
+        || domCheck.routeArticleCount > 0
+        || /Crafted in Foundry/i.test(domCheck.bodyText);
+
     if (row.negativeNonPlayable) {
         if (!domCheck.hasNonPlayableBanner) errors.push("missing_non_playable_banner");
         if (domCheck.links.some((l) => /warframe\.market/i.test(l.href))) errors.push("unreleased_market_link_leak");
         if (/\+ Pin Goal/i.test(domCheck.bodyText)) errors.push("unreleased_pin_goal_leak");
         if (/Iron Wake/i.test(domCheck.bodyText)) errors.push("stale_iron_wake_leak");
+    } else {
+        // Real claim/route/disposition assertions for every playable record
+        if (row.hasRoutes) {
+            if (domCheck.hasEmptyDropFallback) {
+                errors.push("routed_item_rendered_empty_fallback");
+            }
+            if (!hasRenderedRoutesOrCrafting) {
+                errors.push("routed_item_missing_rendered_routes");
+            }
+        } else if (row.expectedDispositionLabel) {
+            if (domCheck.hasEmptyDropFallback) {
+                errors.push(`disposition_item_rendered_empty_fallback:${row.expectedDispositionLabel}`);
+            }
+            if (!hasRenderedRoutesOrCrafting && !domCheck.bodyText.toLowerCase().includes(row.expectedDispositionLabel.toLowerCase())) {
+                errors.push(`missing_disposition_label:${row.expectedDispositionLabel}`);
+            }
+        }
     }
     if (row.expectNotTradable && domCheck.links.some((l) => /warframe\.market/i.test(l.href))) {
         errors.push("untradeable_market_link_leak");
@@ -409,14 +485,14 @@ async function main() {
                             }
                             return route.abort();
                         });
-                        for (let attempt = 1; attempt <= 2; attempt += 1) {
+                        for (let attempt = 1; attempt <= 3; attempt += 1) {
                             try {
                                 await page.goto(`${base}#search-detail?kind=item&id=%2FLotus%2FTypes%2FRecipes%2FWarframeRecipes%2FGeodeBlueprint`, { waitUntil: "domcontentloaded", timeout: 90000 });
                                 await page.waitForSelector("#search-detail-title", { timeout: 90000 });
                                 break;
                             } catch (err) {
-                                if (attempt === 2) throw err;
-                                await page.waitForTimeout(500);
+                                if (attempt === 3) throw err;
+                                await page.waitForTimeout(1500 * attempt);
                             }
                         }
                         itemsOnPage = 0;
@@ -513,7 +589,8 @@ async function main() {
                 }
                 const runKey = `${rec.engine}|${rec.viewport}|${rec.theme}|${rec.canonicalId}`;
                 const prev = latestByRunKey.get(runKey);
-                if (!prev || (!prev.passed && rec.passed) || (prev.passed === rec.passed && (rec.verifiedAtUtc || "") >= (prev.verifiedAtUtc || ""))) {
+                // Always select the strictly latest receipt by verifiedAtUtc so a newer failure can never be masked by an older pass
+                if (!prev || (rec.verifiedAtUtc || "") >= (prev.verifiedAtUtc || "")) {
                     latestByRunKey.set(runKey, rec);
                 }
             } catch {
@@ -532,6 +609,7 @@ async function main() {
             engines: new Set(),
             viewports: new Set(),
             themes: new Set(),
+            matrixTuples: new Set(),
             capturePath: null,
             renderedPassed: true,
             visuallyInspectedPassed: false,
@@ -540,6 +618,7 @@ async function main() {
         cur.engines.add(rec.engine);
         cur.viewports.add(rec.viewport);
         cur.themes.add(rec.theme);
+        cur.matrixTuples.add(`${rec.engine}|${rec.viewport}|${rec.theme}`);
         if (rec.screenshotPath && fs.existsSync(rec.screenshotPath)) {
             if (!cur.capturePath) cur.capturePath = rec.screenshotPath;
             if (!collectedShots.includes(rec.screenshotPath)) collectedShots.push(rec.screenshotPath);
@@ -567,11 +646,32 @@ async function main() {
         engines: [...r.engines].sort(),
         viewports: [...r.viewports].sort(),
         themes: [...r.themes].sort(),
+        matrixTuples: [...r.matrixTuples].sort(),
         capturePath: r.capturePath,
         renderedPassed: r.renderedPassed,
         visuallyInspectedPassed: r.visuallyInspectedPassed,
         ...(r.errors.length ? { errors: r.errors } : {}),
     }));
+
+    const expectedEngineNames = [...new Set(args.engines)].sort();
+    const expectedViewportSpecs = [...new Set(args.viewports)].map((v) =>
+        v === "desktop" ? { vp: "1440x900", theme: "dark" } : v === "mobile" ? { vp: "390x844", theme: "light" } : { vp: v, theme: "dark" },
+    );
+    const expectedViewportNames = expectedViewportSpecs.map((s) => s.vp).sort();
+    const expectedMatrixTuples = [];
+    for (const eng of expectedEngineNames) {
+        for (const spec of expectedViewportSpecs) {
+            expectedMatrixTuples.push(`${eng}|${spec.vp}|${spec.theme}`);
+        }
+    }
+    expectedMatrixTuples.sort();
+
+    const manifestIdSet = new Set(fullManifest.map((r) => r.canonicalId));
+    const verifiedIdSet = new Set(records.map((r) => r.canonicalId));
+    const missingCanonicalIds = [...manifestIdSet].filter((id) => !verifiedIdSet.has(id));
+    const incompleteMatrixRecords = records.filter((r) =>
+        expectedMatrixTuples.some((tuple) => !r.matrixTuples.includes(tuple)),
+    );
 
     const failedRecords = records.filter((r) => !r.renderedPassed);
     const summary = {
@@ -581,8 +681,13 @@ async function main() {
         dataFingerprintSha256,
         dispositionsSha256: dispSha,
         mode: args.mode,
+        expectedEngines: expectedEngineNames,
+        expectedViewports: expectedViewportNames,
+        expectedMatrixTuples,
         manifestExpectedTotal: fullManifest.length,
         uniqueCanonicalIdsVerified: records.length,
+        missingCanonicalIdsCount: missingCanonicalIds.length,
+        incompleteMatrixCount: incompleteMatrixRecords.length,
         renderedPassedCount: records.length - failedRecords.length,
         renderedFailedCount: failedRecords.length,
         visuallyInspectedCount: records.filter((r) => r.visuallyInspectedPassed).length,
@@ -592,7 +697,7 @@ async function main() {
     };
     fs.writeFileSync(SUMMARY_OUT, JSON.stringify(summary, null, 2) + "\n", "utf8");
     console.log(JSON.stringify({ ...summary, records: `[${records.length} records]` }, null, 2));
-    if (failedRecords.length > 0) {
+    if (failedRecords.length > 0 || missingCanonicalIds.length > 0 || incompleteMatrixRecords.length > 0) {
         process.exit(1);
     }
 }

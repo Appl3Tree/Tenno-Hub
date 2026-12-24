@@ -1230,8 +1230,6 @@ const RETIRED_RANDOM_MOD_PACK_PATHS: Readonly<Record<string, true>> = {
     "/Lotus/Types/BoosterPacks/PremiumRareArtifactPack": true,
     "/Lotus/Types/BoosterPacks/SingleCommonArtifact": true,
     "/Lotus/Types/BoosterPacks/SingleRareArtifact": true,
-    "/Lotus/Types/BoosterPacks/SingleSentinelRandomArtifact": true,
-    "/Lotus/Types/BoosterPacks/TransmutePack": true,
 };
 
 const RETIRED_FUSION_PACK_PATHS: Readonly<Record<string, true>> = {
@@ -1247,6 +1245,7 @@ const RETIRED_VOID_KEY_PACK_PATH = "/Lotus/Types/BoosterPacks/RandomKey";
 
 export const REAUDIT_EXTRA_DISPOSITION_IDS: readonly string[] = [
     "items:/Lotus/Types/StoreItems/SlotItems/PvPLoadoutSlotItem",
+    "items:/Lotus/Types/BoosterPacks/TransmutePack",
     ...Object.keys(RETIRED_RANDOM_MOD_PACK_PATHS).map((p) => `items:${p}`),
     ...Object.keys(RETIRED_FUSION_PACK_PATHS).map((p) => `items:${p}`),
     `items:${RETIRED_VOID_KEY_PACK_PATH}`,
@@ -2261,8 +2260,8 @@ export function buildVerifiedReauditAcquisitionRoutes(args: {
                 }),
             );
         }
-    }
 
+    }
     return emitted;
 }
 
@@ -2438,6 +2437,20 @@ export function getVerifiedReauditDispositionOverride(
             evidenceLinks: [
                 { label: "Warframe Wiki (Loadout)", url: `${WIKI}Loadout`, locator: "Loadout#Loadout_Slots" },
                 { label: "Warframe Wiki (Conclave)", url: `${WIKI}Conclave`, locator: "Conclave#Loadouts" },
+            ],
+        };
+    }
+
+    // Active In-Game Market bundle: Transmute Core Pack (75 Platinum in ExportBoosterPacks.json; not retired)
+    if (rawPath === "/Lotus/Types/BoosterPacks/TransmutePack") {
+        return {
+            status: "market-cosmetic",
+            label: "In-Game Market Bundle (75 Platinum)",
+            reason: "Active In-Game Market bundle sold for 75 Platinum (ExportBoosterPacks.json, not excluded from Market) granting four random Transmute Cores (Madurai, Vazarin, or Naramon). Individual Transmute Cores can also be purchased from Cephalon Simaris for 5,000 Standing each.",
+            wikiUrl: `${WIKI}Transmutation`,
+            tradableNote: "Untradeable Market bundle.",
+            evidenceLinks: [
+                { label: "Warframe Wiki (Transmutation)", url: `${WIKI}Transmutation`, locator: "Transmutation#Use" },
             ],
         };
     }

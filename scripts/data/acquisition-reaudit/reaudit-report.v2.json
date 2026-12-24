@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAtUtc": "2026-12-24T08:35:24.504Z",
+  "generatedAtUtc": "2026-12-24T14:51:14.510Z",
   "passAResearcherId": "AcquisitionBlindResearcher/PassA-v2",
   "passBReviewerId": "IndependentAcquisitionChallenger/PassB-v2",
   "ruleVersion": "reaudit-pass-b-v2.0.0",
@@ -12,10 +12,10 @@
     "deDropTablesPublishedDate": "16 December, 2026",
     "warframeWikiUniverseSha256": "43f4bd13b0e588b4509a1f7811b1770b4d70e72698e1a258c8a613af85a283f7",
     "fandomWikiUniverseSha256": "74cad2e3269169ce2183637880ed1c658735f3d6267922c564acdf829969f366",
-    "productionRoutesSha256": "508e56e988182438680f4dfe9e711f3acb436b71252532826b047c8ca1224247",
-    "productionRoutesUncompressedSha256": "d0fbe6fb1384b84e41ecd05014514d2b570e0450a50a3d866f4a7b7609239180",
-    "productionDispositionsSha256": "615c98e7ce713defed4f89997eb03d5e13131f70f7cee9525876690d52373dea",
-    "productionDispositionsUncompressedSha256": "48cbfa1d03eea386789ed65d5450c3c3a86223ca2cb1f47a6ca5b334cdf7877a",
+    "productionRoutesSha256": "438cdb2b4beaa55bffdb1e5bec414eff94783d06d63596f8ba9da4c628c8dfe2",
+    "productionRoutesUncompressedSha256": "bf1031b153232565d5ed634767a68e23560996325ac7c1e180d9baa6c15f7729",
+    "productionDispositionsSha256": "200a747d455136df92cc5d7d240b818bbd441fc1fd5f40d99f342d35cfc4c5b6",
+    "productionDispositionsUncompressedSha256": "644b73f752fbdbeb1fad41cec028609bbe50699489306c2b5ab2c26b70afccbc",
     "publicExportCommitSha": "8ca032d0c3379476c8623d7361ad057a569d0ecc"
   },
   "denominators": {
@@ -37,7 +37,7 @@
     "disputed": 0,
     "fixed": 12,
     "rendered": 19589,
-    "visuallyInspected": 53,
+    "visuallyInspected": 56,
     "released": 25352
   },
   "verdictCounts": {
