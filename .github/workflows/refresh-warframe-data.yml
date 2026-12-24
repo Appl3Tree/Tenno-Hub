@@ -75,6 +75,7 @@ jobs:
           npm run generate:codex-releases
           npm run audit:codex-releases
           node scripts/refreshCatalogMediaIncremental.mjs
+          npm run refresh:invasion-prices || echo "Keeping previous invasion market price snapshot."
 
       - name: Verify approved AlecaFrame input was preserved
         run: |

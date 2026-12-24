@@ -11,6 +11,12 @@ import { useFarmingPlannerPreferences } from "../../lib/farmingPlannerPreference
 import { useVisibleWorldActivitySummary } from "../../lib/useVisibleWorldActivitySummary";
 import { useWorldStateNow, useWorldStateSnapshot } from "../../lib/useWorldStateData";
 import { getCurrentOrNextVoidTrader, isWorldStateEntryActive } from "../../lib/worldStateCache";
+import {
+    compareInvasionRewardPrices,
+    formatMarketPriceTooltip,
+    formatPlatPrice,
+    useInvasionMarketPrices,
+} from "../../lib/warframeMarket";
 import { setPendingWorldStateTarget, type WorldStateTabId } from "../../lib/worldStateNavigation";
 import { useTrackerStore } from "../../store/store";
 import {
@@ -163,6 +169,7 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
     const toggleEventInstanceDone = useTrackerStore((s) => s.toggleEventInstanceDone);
 
     const activitySummary = useVisibleWorldActivitySummary(data, now);
+    const invasionMarketPrices = useInvasionMarketPrices();
     const isHidden = (category: string) =>
         hiddenWorldStateCategories.includes(category as WorldStateCategoryKey);
     const baroWindow = data ? getCurrentOrNextVoidTrader(data.voidTraders, now) : null;
@@ -520,9 +527,22 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                                                     })() : (() => {
                                                                         const atkThumb = item.attackerReward ? resolveBellRewardThumb(item.attackerReward) : null;
                                                                         const defThumb = item.defenderReward ? resolveBellRewardThumb(item.defenderReward) : null;
+                                                                        const priceCmp = compareInvasionRewardPrices(
+                                                                            item.attackerReward,
+                                                                            item.defenderReward,
+                                                                            invasionMarketPrices,
+                                                                        );
+                                                                        const atkBetter = priceCmp.betterSide === "attacker";
+                                                                        const defBetter = priceCmp.betterSide === "defender";
                                                                         return (
                                                                             <>
-                                                                                <span className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[color:var(--wf-text)]">
+                                                                                <span
+                                                                                    className={`inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border px-2 py-0.5 text-[color:var(--wf-text)] ${
+                                                                                        atkBetter
+                                                                                            ? "border-emerald-500/50 bg-emerald-500/10"
+                                                                                            : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]"
+                                                                                    }`}
+                                                                                >
                                                                                     <span>Support {item.attacker} (3 runs) →</span>
                                                                                     {atkThumb ? (
                                                                                         <CatalogThumb catalogId={atkThumb.catalogId} name={atkThumb.name} size="xs" />
@@ -530,8 +550,26 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                                                                     <strong className="text-[color:var(--wf-text-strong)]">
                                                                                         {item.attackerReward || "No item"}
                                                                                     </strong>
+                                                                                    {priceCmp.attackerPrice?.avgPrice != null ? (
+                                                                                        <a
+                                                                                            href={priceCmp.attackerPrice.marketUrl}
+                                                                                            target="_blank"
+                                                                                            rel="noopener noreferrer"
+                                                                                            title={formatMarketPriceTooltip(priceCmp.attackerPrice, invasionMarketPrices?.generatedAtIso)}
+                                                                                            className={`font-mono text-[10px] hover:underline ${atkBetter ? "font-semibold text-emerald-400" : "text-cyan-400"}`}
+                                                                                        >
+                                                                                            ~{formatPlatPrice(priceCmp.attackerPrice.avgPrice)}
+                                                                                            {atkBetter ? ` (+${formatPlatPrice(priceCmp.deltaPlat)})` : ""}
+                                                                                        </a>
+                                                                                    ) : null}
                                                                                 </span>
-                                                                                <span className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-0.5 text-[color:var(--wf-text)]">
+                                                                                <span
+                                                                                    className={`inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border px-2 py-0.5 text-[color:var(--wf-text)] ${
+                                                                                        defBetter
+                                                                                            ? "border-emerald-500/50 bg-emerald-500/10"
+                                                                                            : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]"
+                                                                                    }`}
+                                                                                >
                                                                                     <span>Support {item.defender} (3 runs) →</span>
                                                                                     {defThumb ? (
                                                                                         <CatalogThumb catalogId={defThumb.catalogId} name={defThumb.name} size="xs" />
@@ -539,6 +577,18 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                                                                     <strong className="text-[color:var(--wf-text-strong)]">
                                                                                         {item.defenderReward || "No item"}
                                                                                     </strong>
+                                                                                    {priceCmp.defenderPrice?.avgPrice != null ? (
+                                                                                        <a
+                                                                                            href={priceCmp.defenderPrice.marketUrl}
+                                                                                            target="_blank"
+                                                                                            rel="noopener noreferrer"
+                                                                                            title={formatMarketPriceTooltip(priceCmp.defenderPrice, invasionMarketPrices?.generatedAtIso)}
+                                                                                            className={`font-mono text-[10px] hover:underline ${defBetter ? "font-semibold text-emerald-400" : "text-cyan-400"}`}
+                                                                                        >
+                                                                                            ~{formatPlatPrice(priceCmp.defenderPrice.avgPrice)}
+                                                                                            {defBetter ? ` (+${formatPlatPrice(priceCmp.deltaPlat)})` : ""}
+                                                                                        </a>
+                                                                                    ) : null}
                                                                                 </span>
                                                                             </>
                                                                         );

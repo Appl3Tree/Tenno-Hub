@@ -32,6 +32,12 @@ import { useBelowLgViewport } from "../lib/useIsMobileViewport";
 import { useWorldStateNow, useWorldStateSnapshot } from "../lib/useWorldStateData";
 import type { UserGoalV1, WorldStateCategoryKey } from "../domain/models/userState";
 import { useVisibleWorldActivitySummary } from "../lib/useVisibleWorldActivitySummary";
+import {
+    compareInvasionRewardPrices,
+    formatMarketPriceTooltip,
+    formatPlatPrice,
+    useInvasionMarketPrices,
+} from "../lib/warframeMarket";
 import { useFarmingPlannerPreferences } from "../lib/farmingPlannerPreferences";
 import { consumePendingWorldStateTarget } from "../lib/worldStateNavigation";
 import { buildLiveOpportunities, buildWorldStateOpportunityIndex, isItemOwned, type LiveOpportunityInventory, type WorldStateOpportunityIndex } from "../domain/logic/liveOpportunities";
@@ -2501,6 +2507,7 @@ function NightwaveSection({ nightwave }: { nightwave: Nightwave }) {
 function ActivitiesTab({ data, opportunityIndex, matchesOnly }: { data: WorldStateData; opportunityIndex: WorldStateOpportunityIndex; matchesOnly: boolean }) {
     const now = useWorldStateNow();
     const activitySummary = useVisibleWorldActivitySummary(data, now);
+    const invasionMarketPrices = useInvasionMarketPrices();
     const currentAlerts = matchesOnly ? activitySummary.alerts.filter((alert) => opportunityIndex.byActivityId[alert.id]) : activitySummary.alerts;
     const currentEvents = matchesOnly ? activitySummary.events.filter((event) => opportunityIndex.byActivityId[event.id]) : activitySummary.events;
     const currentNightwaveChallenges = activitySummary.nightwave;
@@ -2768,6 +2775,11 @@ function ActivitiesTab({ data, opportunityIndex, matchesOnly }: { data: WorldSta
                                         </div>
                                     );
                                 }
+                                const atkText = inv.attackerReward?.items?.[0] || inv.attackerReward?.countedItems?.[0]?.type || inv.attackerReward?.asString;
+                                const defText = inv.defenderReward?.items?.[0] || inv.defenderReward?.countedItems?.[0]?.type || inv.defenderReward?.asString;
+                                const priceCmp = compareInvasionRewardPrices(atkText, defText, invasionMarketPrices);
+                                const atkBetter = priceCmp.betterSide === "attacker";
+                                const defBetter = priceCmp.betterSide === "defender";
                                 return (
                                     <div key={inv.id} className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/40 px-3 py-2.5">
                                         <div className="flex items-center justify-between gap-2 mb-1.5">
@@ -2795,7 +2807,14 @@ function ActivitiesTab({ data, opportunityIndex, matchesOnly }: { data: WorldSta
                                             />
                                         </div>
                                         {/* Attacker vs Defender with rewards */}
-                                        <div className="mb-1 flex justify-end"><OpportunityBadges badge={opportunityIndex.byInvasionId[inv.id]} /></div>
+                                        <div className="mb-1 flex flex-wrap items-center justify-between gap-1.5">
+                                            {priceCmp.betterSide === "attacker" || priceCmp.betterSide === "defender" ? (
+                                                <span className="rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-400">
+                                                    Best Plat: {priceCmp.betterSide === "attacker" ? inv.attackingFaction : inv.defendingFaction} (+{formatPlatPrice(priceCmp.deltaPlat)})
+                                                </span>
+                                            ) : <span />}
+                                            <OpportunityBadges badge={opportunityIndex.byInvasionId[inv.id]} />
+                                        </div>
                                         <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-1.5 text-[10px]">
                                             <div className="min-w-0">
                                                 <div className={["font-semibold flex items-center gap-1", FACTION_COLORS[inv.attackingFaction] ?? "text-[color:var(--wf-text-muted)]"].join(" ")}>
@@ -2803,13 +2822,31 @@ function ActivitiesTab({ data, opportunityIndex, matchesOnly }: { data: WorldSta
                                                     <span className="truncate">{inv.attackingFaction}</span>
                                                 </div>
                                                 {inv.attackerReward?.asString ? (() => {
-                                                    const atkThumb = resolveWorldStateRewardThumb(inv.attackerReward.items?.[0] || inv.attackerReward.countedItems?.[0]?.type || inv.attackerReward.asString);
+                                                    const atkThumb = resolveWorldStateRewardThumb(atkText || inv.attackerReward.asString);
                                                     return (
-                                                        <div className="mt-1 flex items-center gap-1.5 leading-tight text-amber-300/80">
-                                                            {atkThumb ? (
-                                                                <CatalogThumb catalogId={atkThumb.catalogId} name={atkThumb.name} size="xs" />
+                                                        <div className="mt-1 space-y-1">
+                                                            <div className="flex items-center gap-1.5 leading-tight text-amber-300/80">
+                                                                {atkThumb ? (
+                                                                    <CatalogThumb catalogId={atkThumb.catalogId} name={atkThumb.name} size="xs" />
+                                                                ) : null}
+                                                                <span className="min-w-0 break-words">{inv.attackerReward.asString}</span>
+                                                            </div>
+                                                            {priceCmp.attackerPrice?.avgPrice != null ? (
+                                                                <a
+                                                                    href={priceCmp.attackerPrice.marketUrl}
+                                                                    target="_blank"
+                                                                    rel="noopener noreferrer"
+                                                                    title={formatMarketPriceTooltip(priceCmp.attackerPrice, invasionMarketPrices?.generatedAtIso)}
+                                                                    className={[
+                                                                        "inline-flex items-center gap-1 rounded-full border px-1.5 py-px font-mono text-[10px] hover:underline",
+                                                                        atkBetter
+                                                                            ? "border-emerald-500/50 bg-emerald-500/15 font-semibold text-emerald-400"
+                                                                            : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-cyan-400",
+                                                                    ].join(" ")}
+                                                                >
+                                                                    WFM ~{formatPlatPrice(priceCmp.attackerPrice.avgPrice)} avg
+                                                                </a>
                                                             ) : null}
-                                                            <span className="min-w-0 break-words">{inv.attackerReward.asString}</span>
                                                         </div>
                                                     );
                                                 })() : inv.rewardTypes.length > 0 && (
@@ -2823,12 +2860,32 @@ function ActivitiesTab({ data, opportunityIndex, matchesOnly }: { data: WorldSta
                                                     {!inv.isAttackerWinning && <span title="Winning">▲</span>}
                                                 </div>
                                                 {inv.defenderReward?.asString && (() => {
-                                                    const defThumb = resolveWorldStateRewardThumb(inv.defenderReward.items?.[0] || inv.defenderReward.countedItems?.[0]?.type || inv.defenderReward.asString);
+                                                    const defThumb = resolveWorldStateRewardThumb(defText || inv.defenderReward.asString);
                                                     return (
-                                                        <div className="mt-1 flex items-center justify-end gap-1.5 leading-tight text-amber-300/80">
-                                                            <span className="min-w-0 break-words">{inv.defenderReward.asString}</span>
-                                                            {defThumb ? (
-                                                                <CatalogThumb catalogId={defThumb.catalogId} name={defThumb.name} size="xs" />
+                                                        <div className="mt-1 space-y-1">
+                                                            <div className="flex items-center justify-end gap-1.5 leading-tight text-amber-300/80">
+                                                                <span className="min-w-0 break-words">{inv.defenderReward.asString}</span>
+                                                                {defThumb ? (
+                                                                    <CatalogThumb catalogId={defThumb.catalogId} name={defThumb.name} size="xs" />
+                                                                ) : null}
+                                                            </div>
+                                                            {priceCmp.defenderPrice?.avgPrice != null ? (
+                                                                <div className="flex justify-end">
+                                                                    <a
+                                                                        href={priceCmp.defenderPrice.marketUrl}
+                                                                        target="_blank"
+                                                                        rel="noopener noreferrer"
+                                                                        title={formatMarketPriceTooltip(priceCmp.defenderPrice, invasionMarketPrices?.generatedAtIso)}
+                                                                        className={[
+                                                                            "inline-flex items-center gap-1 rounded-full border px-1.5 py-px font-mono text-[10px] hover:underline",
+                                                                            defBetter
+                                                                                ? "border-emerald-500/50 bg-emerald-500/15 font-semibold text-emerald-400"
+                                                                                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-cyan-400",
+                                                                        ].join(" ")}
+                                                                    >
+                                                                        WFM ~{formatPlatPrice(priceCmp.defenderPrice.avgPrice)} avg
+                                                                    </a>
+                                                                </div>
                                                             ) : null}
                                                         </div>
                                                     );
