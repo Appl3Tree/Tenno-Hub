@@ -267,6 +267,62 @@ describe("foundryCraftingSummary", () => {
         expect(allReady.readiness).toEqual({ state: "ready" });
     });
 
+    it("pins the matched recipe on multi-recipe outputs so 100x Cipher Blueprint cannot satisfy Ready via the 1x Cipher recipe", () => {
+        const prereqs = { [PR.JUNCTION_EARTH_MARS]: true };
+        const cipher1xBpId = findCatalogIdByName("Cipher Blueprint");
+        const cipher100xBpId = findCatalogIdByName("100x Cipher Blueprint");
+        const cipherItemId = findCatalogIdByName("Cipher");
+        const ferriteId = findCatalogIdByName("Ferrite");
+        const salvageId = findCatalogIdByName("Salvage");
+        const nanoSporesId = findCatalogIdByName("Nano Spores");
+
+        // Inventory sufficient ONLY for 1x Cipher Blueprint (400 Ferrite, 400 Salvage, 100 Credits, 1x Cipher BP)
+        const only1xInputs: Record<string, number> = {
+            [cipher1xBpId]: 1,
+            [ferriteId]: 400,
+            [salvageId]: 400,
+        };
+
+        // Warm cache with 1x Cipher Blueprint first (which IS ready with 100 Credits)
+        const singleCipherBp = buildDossierSummary("Cipher Blueprint", only1xInputs, prereqs, 100);
+        expect(singleCipherBp.recipe?.buildCredits).toBe(100);
+        expect(singleCipherBp.readiness).toEqual({ state: "ready" });
+
+        // Inspecting 100x Cipher Blueprint with the exact same inventory & 100 Credits MUST pin the 100x recipe:
+        // requires 100x Cipher Blueprint, 36,000 Ferrite, 36,000 Nano Spores, and 90,000 Credits!
+        const hundredWith1xInputs = buildDossierSummary("100x Cipher Blueprint", only1xInputs, prereqs, 100);
+        expect(hundredWith1xInputs.recipe?.id).toBe("public-export:/Lotus/Types/StoreItems/Consumables/HundredCipherBlueprint");
+        expect(hundredWith1xInputs.recipe?.buildCredits).toBe(90_000);
+        expect(hundredWith1xInputs.missingCredits).toBe(89_900);
+        expect(hundredWith1xInputs.stillNeeded.map((e) => ({ name: e.name, owned: e.owned, required: e.required, missing: e.missing }))).toEqual([
+            { name: "Nano Spores", owned: 0, required: 36_000, missing: 36_000 },
+            { name: "Ferrite", owned: 400, required: 36_000, missing: 35_600 },
+            { name: "100x Cipher Blueprint", owned: 0, required: 1, missing: 1 },
+        ]);
+        expect(hundredWith1xInputs.readiness).toEqual({ state: "missing-materials", missingCount: 3 });
+
+        // With 100x Cipher Blueprint + 36,000 Ferrite + 36,000 Nano Spores, but only 100 Credits -> missing 89,900 Credits
+        const hundredInputsOnly: Record<string, number> = {
+            [cipherItemId]: 50,
+            [cipher100xBpId]: 1,
+            [ferriteId]: 36_000,
+            [nanoSporesId]: 36_000,
+        };
+        const hundredLowCredits = buildDossierSummary("100x Cipher Blueprint", hundredInputsOnly, prereqs, 100);
+        expect(hundredLowCredits.stillNeeded).toEqual([]);
+        expect(hundredLowCredits.readiness).toEqual({
+            state: "missing-credits",
+            missingCredits: 89_900,
+            componentsToCraft: [],
+        });
+
+        // With 90,000 Credits as well -> Ready!
+        const hundredReady = buildDossierSummary("100x Cipher Blueprint", hundredInputsOnly, prereqs, 90_000);
+        expect(hundredReady.stillNeeded).toEqual([]);
+        expect(hundredReady.rootStatus).toBe("craftable-now");
+        expect(hundredReady.readiness).toEqual({ state: "ready" });
+    });
+
     it("aggregates shared leaf resources across sibling crafted sub-components before subtracting owned inventory", () => {
         const makeLeaf = (
             catalogId: string,

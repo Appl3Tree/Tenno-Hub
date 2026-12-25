@@ -65,6 +65,7 @@ export type SharedCatalogPlanArgs = {
     completedPrereqs: Record<string, boolean>;
     pendingCrafts?: PendingCraft[];
     planPreferenceByItem?: Record<string, "acquire" | "craft">;
+    preferredRecipeIdByItem?: Record<string, string>;
     accessibilityMode?: FarmingAccessibilityMode;
     spoilerProtection?: boolean;
     explicitCompletedPrereqs?: Record<string, boolean>;
@@ -801,6 +802,9 @@ function buildSharedRequirementInput(args: SharedCatalogPlanArgs): SharedRequire
         planPreferenceByItem: args.planPreferenceByItem && Object.fromEntries(Object.entries(args.planPreferenceByItem)
             .sort(([a], [b]) => Number(a === getCanonicalCatalogId(a)) - Number(b === getCanonicalCatalogId(b)))
             .map(([id, preference]) => [getCanonicalCatalogId(id), preference])),
+        preferredRecipeIdByItem: args.preferredRecipeIdByItem && Object.fromEntries(Object.entries(args.preferredRecipeIdByItem)
+            .sort(([a], [b]) => Number(a === getCanonicalCatalogId(a)) - Number(b === getCanonicalCatalogId(b)))
+            .map(([id, recipeId]) => [getCanonicalCatalogId(id), recipeId])),
         accessibilityMode: args.accessibilityMode,
         maxDepth: args.maxDepth,
         maxWork: args.maxWork,
@@ -842,6 +846,7 @@ function computeSharedPlanCacheKey(args: SharedCatalogPlanArgs): string {
             : "=";
     const craftsKey = args.pendingCrafts?.length ? JSON.stringify(args.pendingCrafts) : "";
     const prefsKey = stableRecordSignature(args.planPreferenceByItem);
+    const pinnedRecipesKey = stableRecordSignature(args.preferredRecipeIdByItem);
     const vaultKey = args.vaultTrader
         ? `${args.vaultTrader.activation ?? ""}|${args.vaultTrader.expiry ?? ""}|${args.vaultTrader.inventory?.length ?? 0}`
         : "";
@@ -855,6 +860,7 @@ function computeSharedPlanCacheKey(args: SharedCatalogPlanArgs): string {
         explicitPrereqKey,
         craftsKey,
         prefsKey,
+        pinnedRecipesKey,
         args.accessibilityMode ?? "",
         args.spoilerProtection !== false ? "1" : "0",
         String(args.maxDepth ?? ""),

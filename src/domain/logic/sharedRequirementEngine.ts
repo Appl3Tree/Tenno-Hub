@@ -80,6 +80,7 @@ export type SharedRequirementInput = {
     };
     pendingCrafts?: PendingCraft[];
     planPreferenceByItem?: Record<string, "acquire" | "craft">;
+    preferredRecipeIdByItem?: Record<string, string>;
     accessibilityMode?: FarmingAccessibilityMode;
     maxDepth?: number;
     maxWork?: number;
@@ -1187,8 +1188,13 @@ function planItem(args: {
     const priorUnknownBlueprintCrafts = item?.isBlueprint ? state.unknownBlueprintCraftRuns.get(itemId) ?? 0 : 0;
     const blueprintGoalHasConsumptionUncertainty = usage === "goal" && priorUnknownBlueprintCrafts > 0;
     const preference = input.planPreferenceByItem?.[itemId] ?? "acquire";
-    const recipes = (input.recipesByOutput[itemId] ?? [])
-        .filter((recipe) => recipe.outputItemId === itemId)
+    const pinnedRecipeId = input.preferredRecipeIdByItem?.[itemId];
+    const matchingOutputRecipes = (input.recipesByOutput[itemId] ?? [])
+        .filter((recipe) => recipe.outputItemId === itemId);
+    const pinnedMatches = pinnedRecipeId
+        ? matchingOutputRecipes.filter((recipe) => recipe.id === pinnedRecipeId)
+        : [];
+    const recipes = (pinnedMatches.length > 0 ? pinnedMatches : matchingOutputRecipes)
         .slice()
         .sort((a, b) => a.id.localeCompare(b.id));
 

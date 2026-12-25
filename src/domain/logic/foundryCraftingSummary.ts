@@ -200,18 +200,29 @@ export function buildFoundryCraftingPlan(args: {
 
     if (isBlueprint && blueprintRecipe) {
         const targetId = blueprintRecipe.outputItemId;
+        const batchQty = typeof blueprintRecipe.outputQuantity === "number" && blueprintRecipe.outputQuantity > 0
+            ? blueprintRecipe.outputQuantity
+            : 1;
         recipePreferences[targetId] = "craft";
-        // Inspecting a blueprint asks "can I craft 1 copy using this blueprint?",
-        // so already owning the finished output must not short-circuit the recipe check.
+        // Inspecting a blueprint asks "can I craft 1 Foundry batch using THIS specific blueprint?",
+        // so already owning the finished output must not short-circuit the recipe check, and
+        // multi-recipe outputs (e.g. 100x Cipher vs 1x Cipher) must pin the exact blueprint recipe.
         const countsForBlueprintCraft: Record<string, number> = Object.prototype.hasOwnProperty.call(counts, targetId)
             ? { ...counts, [targetId]: 0 }
             : counts;
         const plan = buildPlan({
-            goals: [{ id: "detail-blueprint-output-recipe", type: "item", catalogId: targetId, qty: 1, isActive: true }],
+            goals: [{
+                id: `detail-blueprint-output-recipe:${blueprintRecipe.id}`,
+                type: "item",
+                catalogId: targetId,
+                qty: batchQty,
+                isActive: true,
+            }],
             inventory: { counts: countsForBlueprintCraft, credits },
             completedPrereqs,
             vaultTrader,
             planPreferenceByItem: recipePreferences,
+            preferredRecipeIdByItem: { [targetId]: blueprintRecipe.id },
         });
         const missingCredits = plan.currencyNeeds.find((entry) => entry.currencyId === "currency:credits")?.remaining ?? 0;
         const root = plan.goals[0]?.root;
@@ -256,11 +267,14 @@ export function buildFoundryCraftingPlan(args: {
     });
     const missingCredits = plan.currencyNeeds.find((entry) => entry.currencyId === "currency:credits")?.remaining ?? 0;
     const root = plan.goals[0]?.root;
+    const selectedOutputRecipe = (root?.recipeId
+        ? recipesByOutput[catalogId]?.find((r) => r.id === root.recipeId)
+        : undefined) ?? outputRecipe;
     return {
         nodes: root?.children.map((child) => toFoundryCraftingNode(child, counts, getSourceGroup)) ?? [],
         rootStatus: root?.status,
         missingCredits,
-        recipe: outputRecipe,
+        recipe: selectedOutputRecipe,
     };
 }
 
