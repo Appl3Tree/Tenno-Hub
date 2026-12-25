@@ -1,0 +1,205 @@
+import { describe, expect, it } from "vitest";
+import { FULL_CATALOG } from "../../catalog/loadFullCatalog";
+import { PR } from "../../ids/prereqIds";
+import {
+    buildCatalogSharedRequirementPlan,
+    getWfcdRequirementRecipes,
+} from "../sharedRequirementCatalog";
+import {
+    collectFoundryStillNeeded,
+    collectReusableBlueprintIds,
+    toFoundryCraftingNode,
+    type FoundryCraftingNode,
+} from "../foundryCraftingSummary";
+
+function findCatalogIdByName(displayName: string): string {
+    const id = Object.keys(FULL_CATALOG.recordsById).find(
+        (key) => FULL_CATALOG.recordsById[key as keyof typeof FULL_CATALOG.recordsById]?.displayName === displayName,
+    );
+    if (!id) throw new Error(`Catalog entry not found: ${displayName}`);
+    return id;
+}
+
+function buildAkbroncoSummary(counts: Record<string, number>, completedPrereqs: Record<string, boolean>) {
+    const recipes = getWfcdRequirementRecipes();
+    const akId = findCatalogIdByName("Akbronco Prime");
+    const recipePreferences = Object.fromEntries(
+        Object.keys(recipes).map((itemId) => [itemId, "craft" as const]),
+    );
+    const plan = buildCatalogSharedRequirementPlan({
+        goals: [{ id: "detail-crafting-tree", type: "item", catalogId: akId, qty: 1, isActive: true }],
+        inventory: { counts, credits: 1_000_000 },
+        completedPrereqs,
+        planPreferenceByItem: recipePreferences,
+    });
+    const tree = (plan.goals[0]?.root.children ?? []).map((child) => toFoundryCraftingNode(child, counts));
+    const stillNeeded = collectFoundryStillNeeded(tree, {
+        reusableBlueprintIds: collectReusableBlueprintIds(recipes),
+    });
+    return { plan, tree, stillNeeded };
+}
+
+describe("foundryCraftingSummary", () => {
+    it("reports missing Bronco Prime Barrel, Receiver, and Orokin Cells for Akbronco Prime even when the player owns their Void Relics", () => {
+        const baseCounts: Record<string, number> = {
+            [findCatalogIdByName("Akbronco Prime Blueprint")]: 1,
+            [findCatalogIdByName("Akbronco Prime Link")]: 1,
+            [findCatalogIdByName("Bronco Prime Blueprint")]: 2,
+            [findCatalogIdByName("Orokin Cell")]: 13,
+            [findCatalogIdByName("Bronco Prime Barrel")]: 1,
+            [findCatalogIdByName("Bronco Prime Receiver")]: 1,
+        };
+        const prereqs = { [PR.JUNCTION_EARTH_MARS]: true };
+
+        // 1. Zero relics owned: must list the actual missing Prime parts, never a Relic or "Spoiler-protected item"
+        const withoutRelics = buildAkbroncoSummary(baseCounts, prereqs);
+        expect(withoutRelics.stillNeeded.map((e) => ({ name: e.name, owned: e.owned, required: e.required, missing: e.missing }))).toEqual([
+            { name: "Orokin Cell", owned: 13, required: 20, missing: 7 },
+            { name: "Bronco Prime Barrel", owned: 1, required: 2, missing: 1 },
+            { name: "Bronco Prime Receiver", owned: 1, required: 2, missing: 1 },
+        ]);
+
+        // Discover the exact Void Relic input nodes attached by sharedRequirementEngine to Barrel & Receiver
+        const rawBronco = withoutRelics.plan.goals[0]!.root.children.find((c) => c.name === "Bronco Prime")!;
+        const barrelRelicId = rawBronco.children.find((c) => c.name === "Bronco Prime Barrel")?.children[0]?.itemId;
+        const receiverRelicId = rawBronco.children.find((c) => c.name === "Bronco Prime Receiver")?.children[0]?.itemId;
+        expect(barrelRelicId).toBeTruthy();
+        expect(receiverRelicId).toBeTruthy();
+
+        // 2. Player owns 3 of each Void Relic: owning a Relic must NOT hide missing Prime parts!
+        const countsWithOwnedRelics: Record<string, number> = {
+            ...baseCounts,
+            [barrelRelicId!]: 3,
+            [receiverRelicId!]: 3,
+        };
+        const withRelics = buildAkbroncoSummary(countsWithOwnedRelics, prereqs);
+        expect(withRelics.stillNeeded.map((e) => ({ name: e.name, owned: e.owned, required: e.required, missing: e.missing }))).toEqual([
+            { name: "Orokin Cell", owned: 13, required: 20, missing: 7 },
+            { name: "Bronco Prime Barrel", owned: 1, required: 2, missing: 1 },
+            { name: "Bronco Prime Receiver", owned: 1, required: 2, missing: 1 },
+        ]);
+
+        // Component Tree nodes for Barrel, Receiver, and Orokin Cell should be clean Foundry leaves (no Relic or Market BP children)
+        const broncoNode = withRelics.tree.find((n) => n.name === "Bronco Prime")!;
+        expect(broncoNode.children).toHaveLength(4);
+        for (const child of broncoNode.children) {
+            expect(child.children).toEqual([]);
+        }
+    });
+
+    it("scales Bronco Prime requirements down to 1 set when 1 built Bronco Prime is already owned", () => {
+        const counts: Record<string, number> = {
+            [findCatalogIdByName("Akbronco Prime Blueprint")]: 1,
+            [findCatalogIdByName("Akbronco Prime Link")]: 1,
+            [findCatalogIdByName("Bronco Prime")]: 1,
+            [findCatalogIdByName("Bronco Prime Blueprint")]: 1,
+            [findCatalogIdByName("Orokin Cell")]: 10,
+            [findCatalogIdByName("Bronco Prime Barrel")]: 1,
+            [findCatalogIdByName("Bronco Prime Receiver")]: 1,
+        };
+        const { stillNeeded } = buildAkbroncoSummary(counts, { [PR.JUNCTION_EARTH_MARS]: true });
+        expect(stillNeeded).toEqual([]);
+    });
+
+    it("aggregates shared leaf resources across sibling crafted sub-components before subtracting owned inventory", () => {
+        const makeLeaf = (
+            catalogId: string,
+            name: string,
+            count: number,
+            ownedAllocated: number,
+            inventoryQuantity: number,
+            pending = 0,
+        ): FoundryCraftingNode => ({
+            catalogId,
+            name,
+            action: ownedAllocated + pending >= count ? "none" : "acquire",
+            count,
+            owned: ownedAllocated,
+            inventoryQuantity,
+            pending,
+            planned: 0,
+            remaining: Math.max(0, count - ownedAllocated - pending),
+            inventoryRecorded: true,
+            status: ownedAllocated >= count ? "complete" : "missing-inputs",
+            acquisitionSources: [],
+            children: [],
+        });
+
+        const tree: FoundryCraftingNode[] = [
+            {
+                catalogId: "items:/SubA",
+                name: "Sub A",
+                action: "craft",
+                count: 1,
+                owned: 0,
+                inventoryQuantity: 0,
+                pending: 0,
+                planned: 1,
+                remaining: 0,
+                inventoryRecorded: true,
+                status: "missing-inputs",
+                acquisitionSources: [],
+                children: [
+                    // 5 <= 7 owned, so early pruning would have dropped this branch!
+                    makeLeaf("items:/OrokinCell", "Orokin Cell", 5, 5, 7),
+                    makeLeaf("items:/ReusableBp", "Reusable Alloy Blueprint", 1, 0, 0),
+                ],
+            },
+            {
+                catalogId: "items:/SubB",
+                name: "Sub B",
+                action: "craft",
+                count: 1,
+                owned: 0,
+                inventoryQuantity: 0,
+                pending: 0,
+                planned: 1,
+                remaining: 0,
+                inventoryRecorded: true,
+                status: "missing-inputs",
+                acquisitionSources: [],
+                children: [
+                    // 5 <= 7 owned too, yet total demand is 10 vs 7 owned => Need 3!
+                    makeLeaf("items:/OrokinCell", "Orokin Cell", 5, 2, 7),
+                    makeLeaf("items:/ReusableBp", "Reusable Alloy Blueprint", 1, 0, 0),
+                    // Pending craft covers 1 of 2 needed
+                    makeLeaf("items:/Forma", "Forma", 2, 0, 0, 1),
+                ],
+            },
+        ];
+
+        const stillNeeded = collectFoundryStillNeeded(tree, {
+            reusableBlueprintIds: new Set(["items:/ReusableBp"]),
+        });
+
+        expect(stillNeeded).toEqual([
+            {
+                catalogId: "items:/OrokinCell",
+                name: "Orokin Cell",
+                required: 10,
+                owned: 7,
+                pending: 0,
+                missing: 3,
+                sourceHint: undefined,
+            },
+            {
+                catalogId: "items:/Forma",
+                name: "Forma",
+                required: 2,
+                owned: 0,
+                pending: 1,
+                missing: 1,
+                sourceHint: undefined,
+            },
+            {
+                catalogId: "items:/ReusableBp",
+                name: "Reusable Alloy Blueprint",
+                required: 1,
+                owned: 0,
+                pending: 0,
+                missing: 1,
+                sourceHint: undefined,
+            },
+        ]);
+    });
+});

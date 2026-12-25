@@ -39,8 +39,14 @@ import {
 import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
 import type {
     RequirementItemNeed,
-    RequirementPlanNode,
 } from "../domain/logic/sharedRequirementEngine";
+import {
+    collectFoundryStillNeeded,
+    collectReusableBlueprintIds,
+    toFoundryCraftingNode,
+    type FoundryCraftingNode,
+    type FoundryStillNeededEntry,
+} from "../domain/logic/foundryCraftingSummary";
 import ModRankInventoryEditor from "../components/ModRankInventoryEditor";
 import { CURRENT_RIVEN_STAT_MULTIPLIER } from "../domain/rivens";
 import {
@@ -93,29 +99,8 @@ type WeaponStatRow = {
     hint?: string;
 };
 
-type CraftingNode = {
-    catalogId: string;
-    name: string;
-    count: number;
-    owned: number;
-    inventoryQuantity: number;
-    pending: number;
-    planned: number;
-    remaining: number;
-    inventoryRecorded: boolean;
-    status: string;
-    acquisitionSources: Array<{ label: string; group: string; state: string; availability?: string; missingPrereqs?: string[] }>;
-    children: CraftingNode[];
-};
-
-type StillNeededEntry = {
-    catalogId: string;
-    name: string;
-    required: number;
-    owned: number;
-    missing: number;
-    sourceHint?: string;
-};
+type CraftingNode = FoundryCraftingNode;
+type StillNeededEntry = FoundryStillNeededEntry;
 
 type CraftedWithEntry = {
     catalogId: string;
@@ -922,65 +907,16 @@ function getDisplayName(catalogId: string): string {
     return FULL_CATALOG.recordsById[catalogId as keyof typeof FULL_CATALOG.recordsById]?.displayName ?? catalogId;
 }
 
-function toCraftingNode(node: RequirementPlanNode, counts: Record<string, number>): CraftingNode {
-    return {
-        catalogId: node.itemId,
-        name: node.name,
-        count: node.requested,
-        owned: node.owned,
-        inventoryQuantity: Number(counts[node.itemId] ?? 0),
-        pending: node.pending,
-        planned: node.planned,
-        remaining: node.remainingToPlan,
-        inventoryRecorded: node.inventoryRecorded,
-        status: node.status,
-        acquisitionSources: node.sources.map((source) => ({
-            label: source.label,
-            group: getSourceGroup(source.label),
-            state: source.state,
-            availability: source.availability,
-            ...(source.missingPrereqs ? { missingPrereqs: source.missingPrereqs } : {}),
-        })),
-        children: node.children.map((child) => toCraftingNode(child, counts)),
-    };
-}
-
-function isMarketOnlyBlueprintChild(node: CraftingNode): boolean {
-    if (node.children.length === 0) return false;
-    return node.children.some((child) =>
-        isBlueprintName(child.name)
-        && child.acquisitionSources.length > 0
-        && child.acquisitionSources.every((s) => /market|platinum/i.test(s.label)),
-    );
+let cachedReusableBlueprintIds: ReadonlySet<string> | null = null;
+function getReusableBlueprintIds(): ReadonlySet<string> {
+    if (!cachedReusableBlueprintIds) {
+        cachedReusableBlueprintIds = collectReusableBlueprintIds(getWfcdRequirementRecipes());
+    }
+    return cachedReusableBlueprintIds;
 }
 
 function collectStillNeededLeaves(nodes: CraftingNode[]): StillNeededEntry[] {
-    const map = new Map<string, StillNeededEntry>();
-    function walk(node: CraftingNode) {
-        const needed = Math.max(0, node.count - node.inventoryQuantity - node.pending);
-        if (needed <= 0) return;
-        if (node.children.length > 0 && !isMarketOnlyBlueprintChild(node)) {
-            for (const child of node.children) walk(child);
-            return;
-        }
-        const existing = map.get(node.catalogId);
-        if (existing) {
-            existing.required += node.count;
-            existing.missing = Math.max(0, existing.required - existing.owned);
-            return;
-        }
-        const firstAvailable = node.acquisitionSources.find((s) => s.state === "available") ?? node.acquisitionSources[0];
-        map.set(node.catalogId, {
-            catalogId: node.catalogId,
-            name: node.name,
-            required: node.count,
-            owned: node.inventoryQuantity,
-            missing: needed,
-            sourceHint: firstAvailable?.label,
-        });
-    }
-    for (const node of nodes) walk(node);
-    return [...map.values()].filter((e) => e.missing > 0).sort((a, b) => b.missing - a.missing || a.name.localeCompare(b.name));
+    return collectFoundryStillNeeded(nodes, { reusableBlueprintIds: getReusableBlueprintIds() });
 }
 
 function buildCraftingTree(
@@ -1014,8 +950,8 @@ function buildCraftingTree(
     });
 
     return isBlueprint
-        ? plan.goals.map((goal) => toCraftingNode(goal.root, counts))
-        : plan.goals[0]?.root.children.map((child) => toCraftingNode(child, counts)) ?? [];
+        ? plan.goals.map((goal) => toFoundryCraftingNode(goal.root, counts, getSourceGroup))
+        : plan.goals[0]?.root.children.map((child) => toFoundryCraftingNode(child, counts, getSourceGroup)) ?? [];
 }
 
 const CRAFTED_WITH_CACHE = new Map<string, CraftedWithEntry[]>();
@@ -1721,13 +1657,13 @@ function SearchDetailContent(props: SearchDetailProps) {
             name: entity.name,
             allowPrimeSetFallback: isPrimeEquipmentSetLink || (isPrime && !isBlueprint),
         });
-    }, [catalogId, detailRef?.id, entity?.name, isBlueprint, isPrime, isPrimeEquipmentSetLink, marketIndex, nonPlayableInfo]);
+    }, [catalogId, detailRef, entity, isBlueprint, isPrime, isPrimeEquipmentSetLink, marketIndex, nonPlayableInfo]);
     const ducats = useMemo(() => {
         const val = typeof entry?.ducats === "number" ? entry.ducats : Number(rawLotusData?.ducats ?? 0);
         if (Number.isFinite(val) && val > 0) return val;
         if (marketPrice?.ducats && marketPrice.ducats > 0) return marketPrice.ducats;
         return null;
-    }, [entry?.ducats, marketPrice?.ducats, rawLotusData?.ducats]);
+    }, [entry, marketPrice, rawLotusData]);
     const platPer100Ducats = useMemo(
         () => computePlatPer100Ducats(marketPrice?.avgPrice, ducats),
         [ducats, marketPrice?.avgPrice],

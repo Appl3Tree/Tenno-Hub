@@ -1,0 +1,168 @@
+import type { RequirementPlanNode, RequirementRecipe } from "./sharedRequirementEngine";
+
+export type FoundryCraftingSource = {
+    label: string;
+    group: string;
+    state: string;
+    availability?: string;
+    missingPrereqs?: string[];
+};
+
+export type FoundryCraftingNode = {
+    catalogId: string;
+    name: string;
+    action: RequirementPlanNode["action"];
+    count: number;
+    owned: number;
+    inventoryQuantity: number;
+    pending: number;
+    planned: number;
+    remaining: number;
+    inventoryRecorded: boolean;
+    status: string;
+    acquisitionSources: FoundryCraftingSource[];
+    children: FoundryCraftingNode[];
+};
+
+export type FoundryStillNeededEntry = {
+    catalogId: string;
+    name: string;
+    required: number;
+    owned: number;
+    pending: number;
+    missing: number;
+    sourceHint?: string;
+};
+
+function isBlueprintDisplayName(name: string | null | undefined): boolean {
+    if (!name) return false;
+    return /\bblueprint\b/i.test(name.trim());
+}
+
+/**
+ * Detect Market-only Platinum resource-conversion recipes (e.g. Orokin Cell Blueprint)
+ * that should be treated as farmable resource leaves rather than expanded into
+ * hundreds of thousands of Alloy Plate / Nano Spores.
+ */
+export function isMarketOnlyBlueprintChild(node: Pick<FoundryCraftingNode, "children">): boolean {
+    if (node.children.length === 0) return false;
+    return node.children.some((child) =>
+        isBlueprintDisplayName(child.name)
+        && child.acquisitionSources.length > 0
+        && child.acquisitionSources.every((s) => /market|platinum/i.test(s.label)),
+    );
+}
+
+/**
+ * Convert a sharedRequirementEngine plan node into a Foundry Crafting Tree node.
+ *
+ * Only nodes with `action === "craft"` carry Foundry ingredient children (excluding
+ * Market-only Platinum resource-blueprint recipes). Acquired items (`action === "acquire"`,
+ * e.g. Prime parts whose engine children are Void Relics or vendor tokens) are kept as
+ * Foundry leaves so owning a Void Relic never hides a missing Prime part.
+ */
+export function toFoundryCraftingNode(
+    node: RequirementPlanNode,
+    counts: Record<string, number>,
+    getSourceGroup: (label: string) => string = () => "Other",
+): FoundryCraftingNode {
+    const mappedChildren = node.action === "craft"
+        ? node.children.map((child) => toFoundryCraftingNode(child, counts, getSourceGroup))
+        : [];
+    const craftChildren = isMarketOnlyBlueprintChild({ children: mappedChildren }) ? [] : mappedChildren;
+
+    return {
+        catalogId: node.itemId,
+        name: node.name,
+        action: node.action,
+        count: node.requested,
+        owned: node.owned,
+        inventoryQuantity: Math.max(0, Math.floor(Number(counts[node.itemId] ?? 0) || 0)),
+        pending: node.pending,
+        planned: node.planned,
+        remaining: node.remainingToPlan,
+        inventoryRecorded: node.inventoryRecorded,
+        status: node.status,
+        acquisitionSources: node.sources.map((source) => ({
+            label: source.label,
+            group: getSourceGroup(source.label),
+            state: source.state,
+            availability: source.availability,
+            ...(source.missingPrereqs ? { missingPrereqs: source.missingPrereqs } : {}),
+        })),
+        children: craftChildren,
+    };
+}
+
+/** Collect all catalog IDs that appear as reusable blueprints in the crafting catalog. */
+export function collectReusableBlueprintIds(
+    recipesByOutput: Readonly<Record<string, readonly RequirementRecipe[]>>,
+): Set<string> {
+    const reusable = new Set<string>();
+    for (const recipes of Object.values(recipesByOutput)) {
+        for (const recipe of recipes) {
+            for (const bp of recipe.blueprints) {
+                if (bp.consumption === "reusable") reusable.add(bp.itemId);
+            }
+        }
+    }
+    return reusable;
+}
+
+/**
+ * Roll up every missing leaf part/resource/blueprint across a Foundry crafting tree.
+ *
+ * Key invariants:
+ * - Only recurses into crafted sub-components (`action === "craft"` with non-market-only
+ *   children), never into acquisition inputs like Void Relics.
+ * - Accumulates leaf demand across ALL branches before comparing against total inventory
+ *   so a shared resource/part split across multiple sub-components is never dropped early.
+ * - Deduplicates reusable blueprints via max demand rather than summing across uses.
+ */
+export function collectFoundryStillNeeded(
+    nodes: readonly FoundryCraftingNode[],
+    options?: { reusableBlueprintIds?: ReadonlySet<string> },
+): FoundryStillNeededEntry[] {
+    const reusableBlueprintIds = options?.reusableBlueprintIds;
+    const map = new Map<string, FoundryStillNeededEntry>();
+
+    function walk(node: FoundryCraftingNode) {
+        if (node.action === "craft" && node.children.length > 0 && !isMarketOnlyBlueprintChild(node)) {
+            for (const child of node.children) walk(child);
+            return;
+        }
+
+        const isReusable = Boolean(reusableBlueprintIds?.has(node.catalogId));
+        const existing = map.get(node.catalogId);
+        if (existing) {
+            existing.required = isReusable
+                ? Math.max(existing.required, node.count)
+                : existing.required + node.count;
+            existing.pending = isReusable
+                ? Math.max(existing.pending, node.pending)
+                : existing.pending + node.pending;
+            existing.missing = Math.max(0, existing.required - existing.owned - existing.pending);
+            if (!existing.sourceHint) {
+                const hint = node.acquisitionSources.find((s) => s.state === "available") ?? node.acquisitionSources[0];
+                if (hint?.label) existing.sourceHint = hint.label;
+            }
+            return;
+        }
+
+        const firstAvailable = node.acquisitionSources.find((s) => s.state === "available") ?? node.acquisitionSources[0];
+        map.set(node.catalogId, {
+            catalogId: node.catalogId,
+            name: node.name,
+            required: node.count,
+            owned: node.inventoryQuantity,
+            pending: node.pending,
+            missing: Math.max(0, node.count - node.inventoryQuantity - node.pending),
+            sourceHint: firstAvailable?.label,
+        });
+    }
+
+    for (const node of nodes) walk(node);
+    return [...map.values()]
+        .filter((entry) => entry.missing > 0)
+        .sort((a, b) => b.missing - a.missing || a.name.localeCompare(b.name));
+}
