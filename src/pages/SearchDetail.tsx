@@ -39,10 +39,12 @@ import {
 import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
 import type {
     RequirementItemNeed,
+    RequirementStatus,
 } from "../domain/logic/sharedRequirementEngine";
 import {
     collectFoundryStillNeeded,
     collectReusableBlueprintIds,
+    summarizeFoundryReadiness,
     toFoundryCraftingNode,
     type FoundryCraftingNode,
     type FoundryStillNeededEntry,
@@ -919,13 +921,24 @@ function collectStillNeededLeaves(nodes: CraftingNode[]): StillNeededEntry[] {
     return collectFoundryStillNeeded(nodes, { reusableBlueprintIds: getReusableBlueprintIds() });
 }
 
+type BuiltCraftingPlan = {
+    nodes: CraftingNode[];
+    rootStatus?: RequirementStatus;
+    missingCredits: number;
+};
+
+const EMPTY_CRAFTING_PLAN: BuiltCraftingPlan = {
+    nodes: [],
+    missingCredits: 0,
+};
+
 function buildCraftingTree(
     catalogId: string,
     counts: Record<string, number>,
     credits: number,
     completedPrereqs: Record<string, boolean>,
     vaultTrader?: VaultTrader | null,
-): CraftingNode[] {
+): BuiltCraftingPlan {
     const recipePreferences = Object.fromEntries(Object.keys(getWfcdRequirementRecipes()).map((itemId) => [itemId, "craft" as const]));
     const record = FULL_CATALOG.recordsById[catalogId as keyof typeof FULL_CATALOG.recordsById];
     const isBlueprint = catalogId.toLowerCase().endsWith("blueprint") || (record?.displayName ?? "").toLowerCase().endsWith(" blueprint");
@@ -949,9 +962,21 @@ function buildCraftingTree(
         planPreferenceByItem: recipePreferences,
     });
 
-    return isBlueprint
-        ? plan.goals.map((goal) => toFoundryCraftingNode(goal.root, counts, getSourceGroup))
-        : plan.goals[0]?.root.children.map((child) => toFoundryCraftingNode(child, counts, getSourceGroup)) ?? [];
+    const missingCredits = plan.currencyNeeds.find((entry) => entry.currencyId === "currency:credits")?.remaining ?? 0;
+
+    if (isBlueprint) {
+        return {
+            nodes: plan.goals.map((goal) => toFoundryCraftingNode(goal.root, counts, getSourceGroup)),
+            missingCredits,
+        };
+    }
+
+    const root = plan.goals[0]?.root;
+    return {
+        nodes: root?.children.map((child) => toFoundryCraftingNode(child, counts, getSourceGroup)) ?? [],
+        rootStatus: root?.status,
+        missingCredits,
+    };
 }
 
 const CRAFTED_WITH_CACHE = new Map<string, CraftedWithEntry[]>();
@@ -1541,11 +1566,23 @@ function SearchDetailContent(props: SearchDetailProps) {
         [realCodexDescription],
     );
 
-    const craftingTree = useMemo(
-        () => (detailRef?.kind === "item" && catalogId ? buildCraftingTree(catalogId, counts, inventoryCredits, completedPrereqs, worldState?.vaultTrader) : []),
-        [catalogId, counts, inventoryCredits, completedPrereqs, detailRef?.kind, worldState?.vaultTrader],
+    const craftingPlan = useMemo(
+        () => (detailRef?.kind === "item" && catalogId
+            ? buildCraftingTree(catalogId, counts, inventoryCredits, completedPrereqs, worldState?.vaultTrader)
+            : EMPTY_CRAFTING_PLAN),
+        [catalogId, counts, inventoryCredits, completedPrereqs, detailRef, worldState],
     );
+    const craftingTree = craftingPlan.nodes;
     const stillNeededList = useMemo(() => collectStillNeededLeaves(craftingTree), [craftingTree]);
+    const foundryReadiness = useMemo(
+        () => summarizeFoundryReadiness({
+            nodes: craftingTree,
+            stillNeeded: stillNeededList,
+            rootStatus: craftingPlan.rootStatus,
+            missingCredits: craftingPlan.missingCredits,
+        }),
+        [craftingPlan, craftingTree, stillNeededList],
+    );
     const primaryRecipe = useMemo(() => {
         if (!catalogId) return null;
         const recipes = getWfcdRequirementRecipes()[catalogId];
@@ -2359,15 +2396,25 @@ function SearchDetailContent(props: SearchDetailProps) {
                                             className={[
                                                 "inline-flex min-h-11 items-center gap-2 rounded-xl border px-3 text-xs font-semibold transition sm:min-h-[38px]",
                                                 FOCUS_RING,
-                                                stillNeededList.length === 0
+                                                foundryReadiness.state === "ready"
                                                     ? "border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
-                                                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text-strong)] hover:border-[color:var(--wf-border-strong)]",
+                                                    : foundryReadiness.state === "craft-components-first"
+                                                        ? "border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)] text-[color:var(--wf-info)]"
+                                                        : foundryReadiness.state === "missing-credits"
+                                                            ? "border-[color:var(--wf-warning)]/40 bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-warning)]"
+                                                            : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] text-[color:var(--wf-text-strong)] hover:border-[color:var(--wf-border-strong)]",
                                             ].join(" ")}
                                         >
                                             <span>
-                                                {stillNeededList.length === 0
+                                                {foundryReadiness.state === "ready"
                                                     ? "Crafting Tree · Ready in Foundry →"
-                                                    : `Crafting Tree · ${stillNeededList.length} item${stillNeededList.length === 1 ? "" : "s"} needed →`}
+                                                    : foundryReadiness.state === "craft-components-first"
+                                                        ? "Crafting Tree · Craft components first →"
+                                                        : foundryReadiness.state === "missing-credits"
+                                                            ? `Crafting Tree · Need ${foundryReadiness.missingCredits.toLocaleString()} Credits →`
+                                                            : foundryReadiness.state === "not-ready"
+                                                                ? "Crafting Tree · Check Foundry requirements →"
+                                                                : `Crafting Tree · ${stillNeededList.length} item${stillNeededList.length === 1 ? "" : "s"} needed →`}
                                             </span>
                                         </button>
                                     ) : null}
@@ -2831,7 +2878,15 @@ function SearchDetailContent(props: SearchDetailProps) {
                                         Foundry Summary
                                     </div>
                                     <h2 className="mt-0.5 text-base font-semibold text-[color:var(--wf-text-strong)]">
-                                        {stillNeededList.length === 0 ? "Ready to Craft in Foundry" : `Still Needed (${stillNeededList.length} item${stillNeededList.length === 1 ? "" : "s"})`}
+                                        {foundryReadiness.state === "ready"
+                                            ? "Ready to Craft in Foundry"
+                                            : foundryReadiness.state === "craft-components-first"
+                                                ? "Materials Accounted For — Craft Remaining Components First"
+                                                : foundryReadiness.state === "missing-credits"
+                                                    ? "Not Enough Credits"
+                                                    : foundryReadiness.state === "not-ready"
+                                                        ? "Not Ready in Foundry"
+                                                        : `Still Needed (${stillNeededList.length} item${stillNeededList.length === 1 ? "" : "s"})`}
                                     </h2>
                                 </div>
                                 <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -2848,9 +2903,28 @@ function SearchDetailContent(props: SearchDetailProps) {
                                 </div>
                             </div>
 
-                            {stillNeededList.length === 0 ? (
+                            {foundryReadiness.state === "ready" ? (
                                 <div className="mt-3 rounded-xl border border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] px-4 py-3 text-sm font-medium text-[color:var(--wf-success)]">
                                     Ready to Craft in Foundry — all required components and resources are accounted for.
+                                </div>
+                            ) : foundryReadiness.state === "craft-components-first" ? (
+                                <div className="mt-3 rounded-xl border border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)] px-4 py-3 text-sm font-medium text-[color:var(--wf-info)]">
+                                    Materials accounted for — craft remaining components first:{" "}
+                                    {foundryReadiness.componentsToCraft
+                                        .map((c) => `${c.name}${c.missingCount > 1 ? ` ×${c.missingCount}` : ""}`)
+                                        .join(", ")}.
+                                </div>
+                            ) : foundryReadiness.state === "missing-credits" ? (
+                                <div className="mt-3 rounded-xl border border-[color:var(--wf-warning)]/40 bg-[color:var(--wf-warning-soft)] px-4 py-3 text-sm font-medium text-[color:var(--wf-warning)]">
+                                    Materials accounted for, but you still need {foundryReadiness.missingCredits.toLocaleString()} more Credits to build
+                                    {foundryReadiness.componentsToCraft.length > 0
+                                        ? ` (craft ${foundryReadiness.componentsToCraft.map((c) => `${c.name}${c.missingCount > 1 ? ` ×${c.missingCount}` : ""}`).join(", ")} first)`
+                                        : ""}
+                                    .
+                                </div>
+                            ) : foundryReadiness.state === "not-ready" ? (
+                                <div className="mt-3 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3 text-sm font-medium text-[color:var(--wf-text-muted)]">
+                                    Materials accounted for — check the Component Tree below for remaining Foundry requirements.
                                 </div>
                             ) : (
                                 <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">

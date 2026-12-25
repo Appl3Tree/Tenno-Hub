@@ -1,4 +1,4 @@
-import type { RequirementPlanNode, RequirementRecipe } from "./sharedRequirementEngine";
+import type { RequirementPlanNode, RequirementRecipe, RequirementStatus } from "./sharedRequirementEngine";
 
 export type FoundryCraftingSource = {
     label: string;
@@ -33,6 +33,19 @@ export type FoundryStillNeededEntry = {
     missing: number;
     sourceHint?: string;
 };
+
+export type FoundryComponentToCraft = {
+    catalogId: string;
+    name: string;
+    missingCount: number;
+};
+
+export type FoundryReadiness =
+    | { state: "missing-materials"; missingCount: number }
+    | { state: "missing-credits"; missingCredits: number; componentsToCraft: FoundryComponentToCraft[] }
+    | { state: "craft-components-first"; componentsToCraft: FoundryComponentToCraft[] }
+    | { state: "not-ready" }
+    | { state: "ready" };
 
 function isBlueprintDisplayName(name: string | null | undefined): boolean {
     if (!name) return false;
@@ -165,4 +178,53 @@ export function collectFoundryStillNeeded(
     return [...map.values()]
         .filter((entry) => entry.missing > 0)
         .sort((a, b) => b.missing - a.missing || a.name.localeCompare(b.name));
+}
+
+/**
+ * Determine whether the root item is immediately craftable in Foundry, still missing
+ * leaf materials/parts, short on Credits, or has all leaf materials accounted for
+ * while intermediate sub-components must be crafted first.
+ *
+ * Reserves `"ready"` strictly for a root whose plan status is `"craftable-now"`
+ * (or, for blueprint-only plans without a single root node, when every direct
+ * requirement is already owned and no credits are missing).
+ */
+export function summarizeFoundryReadiness(args: {
+    nodes: readonly FoundryCraftingNode[];
+    stillNeeded: readonly FoundryStillNeededEntry[];
+    rootStatus?: RequirementStatus;
+    missingCredits?: number;
+}): FoundryReadiness {
+    const { nodes, stillNeeded, rootStatus } = args;
+    const missingCredits = Math.max(0, Math.floor(Number(args.missingCredits ?? 0) || 0));
+
+    if (stillNeeded.length > 0) {
+        return { state: "missing-materials", missingCount: stillNeeded.length };
+    }
+
+    const componentsToCraft: FoundryComponentToCraft[] = [];
+    for (const node of nodes) {
+        const missingCount = Math.max(0, node.count - node.owned);
+        if (missingCount > 0) {
+            componentsToCraft.push({
+                catalogId: node.catalogId,
+                name: node.name,
+                missingCount,
+            });
+        }
+    }
+
+    if (missingCredits > 0) {
+        return { state: "missing-credits", missingCredits, componentsToCraft };
+    }
+
+    if (componentsToCraft.length > 0) {
+        return { state: "craft-components-first", componentsToCraft };
+    }
+
+    if (rootStatus === undefined || rootStatus === "craftable-now") {
+        return { state: "ready" };
+    }
+
+    return { state: "not-ready" };
 }

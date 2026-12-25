@@ -8,6 +8,7 @@ import {
 import {
     collectFoundryStillNeeded,
     collectReusableBlueprintIds,
+    summarizeFoundryReadiness,
     toFoundryCraftingNode,
     type FoundryCraftingNode,
 } from "../foundryCraftingSummary";
@@ -20,7 +21,11 @@ function findCatalogIdByName(displayName: string): string {
     return id;
 }
 
-function buildAkbroncoSummary(counts: Record<string, number>, completedPrereqs: Record<string, boolean>) {
+function buildAkbroncoSummary(
+    counts: Record<string, number>,
+    completedPrereqs: Record<string, boolean>,
+    credits = 1_000_000,
+) {
     const recipes = getWfcdRequirementRecipes();
     const akId = findCatalogIdByName("Akbronco Prime");
     const recipePreferences = Object.fromEntries(
@@ -28,15 +33,23 @@ function buildAkbroncoSummary(counts: Record<string, number>, completedPrereqs: 
     );
     const plan = buildCatalogSharedRequirementPlan({
         goals: [{ id: "detail-crafting-tree", type: "item", catalogId: akId, qty: 1, isActive: true }],
-        inventory: { counts, credits: 1_000_000 },
+        inventory: { counts, credits },
         completedPrereqs,
         planPreferenceByItem: recipePreferences,
     });
-    const tree = (plan.goals[0]?.root.children ?? []).map((child) => toFoundryCraftingNode(child, counts));
+    const root = plan.goals[0]?.root;
+    const tree = (root?.children ?? []).map((child) => toFoundryCraftingNode(child, counts));
     const stillNeeded = collectFoundryStillNeeded(tree, {
         reusableBlueprintIds: collectReusableBlueprintIds(recipes),
     });
-    return { plan, tree, stillNeeded };
+    const missingCredits = plan.currencyNeeds.find((entry) => entry.currencyId === "currency:credits")?.remaining ?? 0;
+    const readiness = summarizeFoundryReadiness({
+        nodes: tree,
+        stillNeeded,
+        rootStatus: root?.status,
+        missingCredits,
+    });
+    return { plan, tree, stillNeeded, readiness, rootStatus: root?.status, missingCredits };
 }
 
 describe("foundryCraftingSummary", () => {
@@ -87,8 +100,8 @@ describe("foundryCraftingSummary", () => {
         }
     });
 
-    it("scales Bronco Prime requirements down to 1 set when 1 built Bronco Prime is already owned", () => {
-        const counts: Record<string, number> = {
+    it("distinguishes 'craft-components-first' (1 built Bronco + parts for 2nd) from immediately 'ready' (2 built Broncos)", () => {
+        const oneBuiltBroncoCounts: Record<string, number> = {
             [findCatalogIdByName("Akbronco Prime Blueprint")]: 1,
             [findCatalogIdByName("Akbronco Prime Link")]: 1,
             [findCatalogIdByName("Bronco Prime")]: 1,
@@ -97,8 +110,65 @@ describe("foundryCraftingSummary", () => {
             [findCatalogIdByName("Bronco Prime Barrel")]: 1,
             [findCatalogIdByName("Bronco Prime Receiver")]: 1,
         };
-        const { stillNeeded } = buildAkbroncoSummary(counts, { [PR.JUNCTION_EARTH_MARS]: true });
-        expect(stillNeeded).toEqual([]);
+        const partial = buildAkbroncoSummary(oneBuiltBroncoCounts, { [PR.JUNCTION_EARTH_MARS]: true });
+        expect(partial.stillNeeded).toEqual([]);
+        expect(partial.readiness).toEqual({
+            state: "craft-components-first",
+            componentsToCraft: [
+                {
+                    catalogId: findCatalogIdByName("Bronco Prime"),
+                    name: "Bronco Prime",
+                    missingCount: 1,
+                },
+            ],
+        });
+
+        const twoBuiltBroncosCounts: Record<string, number> = {
+            [findCatalogIdByName("Akbronco Prime Blueprint")]: 1,
+            [findCatalogIdByName("Akbronco Prime Link")]: 1,
+            [findCatalogIdByName("Bronco Prime")]: 2,
+        };
+        expect(partial.rootStatus).toBe("missing-inputs");
+
+        const ready = buildAkbroncoSummary(twoBuiltBroncosCounts, { [PR.JUNCTION_EARTH_MARS]: true });
+        expect(ready.stillNeeded).toEqual([]);
+        expect(ready.rootStatus).toBe("craftable-now");
+        expect(ready.readiness).toEqual({ state: "ready" });
+
+        // Low credits with 2 built Broncos: materials are accounted for, but Foundry cannot start without 15,000 Credits
+        const lowCreditsReady = buildAkbroncoSummary(twoBuiltBroncosCounts, { [PR.JUNCTION_EARTH_MARS]: true }, 5_000);
+        expect(lowCreditsReady.stillNeeded).toEqual([]);
+        expect(lowCreditsReady.rootStatus).toBe("missing-inputs");
+        expect(lowCreditsReady.readiness).toEqual({
+            state: "missing-credits",
+            missingCredits: 10_000,
+            componentsToCraft: [],
+        });
+
+        // Low credits with 1 built Bronco + parts for 2nd: needs 30,000 total Credits (15k Bronco + 15k Akbronco)
+        const lowCreditsPartial = buildAkbroncoSummary(oneBuiltBroncoCounts, { [PR.JUNCTION_EARTH_MARS]: true }, 5_000);
+        expect(lowCreditsPartial.stillNeeded).toEqual([]);
+        expect(lowCreditsPartial.readiness).toEqual({
+            state: "missing-credits",
+            missingCredits: 25_000,
+            componentsToCraft: [
+                {
+                    catalogId: findCatalogIdByName("Bronco Prime"),
+                    name: "Bronco Prime",
+                    missingCount: 1,
+                },
+            ],
+        });
+
+        // Non-craftable root status with empty shopping list & 0 missing credits never falsely reports "ready"
+        expect(
+            summarizeFoundryReadiness({
+                nodes: [],
+                stillNeeded: [],
+                rootStatus: "acquisition-unknown",
+                missingCredits: 0,
+            }),
+        ).toEqual({ state: "not-ready" });
     });
 
     it("aggregates shared leaf resources across sibling crafted sub-components before subtracting owned inventory", () => {
