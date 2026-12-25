@@ -226,7 +226,7 @@
     {
       "source": "maintainer",
       "dataset": "scripts/data/farmingPlannerOverrides.v1.json",
-      "sha256": "7eef878b9614c0efe66c40eb967c24868d78981b82991a499bb8d71c078af147",
+      "sha256": "a4499b9231bc5d02ff7d7c5c9d6b8ca5f026e5f6f2fbc1706ed9304163870af3",
       "observedDate": "2026-12-14",
       "licenseDisposition": "permitted"
     },
@@ -405,9 +405,9 @@
     "resolvedSourceRows": 16446,
     "unmatchedLabels": -8047,
     "ambiguousLabels": -8393,
-    "rawDropRouteCount": 23333,
-    "allRouteCount": 24332,
-    "routeRewardCatalogIds": 12274,
+    "rawDropRouteCount": 23328,
+    "allRouteCount": 24327,
+    "routeRewardCatalogIds": 12269,
     "displayableCoverage": null
   },
   "current": {
@@ -418,19 +418,19 @@
     "addedMarketRoutes": 581,
     "addedMaintainerRoutes": 418,
     "duplicateRowsRemoved": 559,
-    "routeCount": 58716,
-    "routeRewardCatalogIds": 14866,
-    "routeRewardCatalogIdsOutsideDisplayable": 10127,
+    "routeCount": 58711,
+    "routeRewardCatalogIds": 14861,
+    "routeRewardCatalogIdsOutsideDisplayable": 10128,
     "displayableCatalogItems": 6866,
-    "catalogItemsWithRoutes": 4739,
-    "catalogItemsWithoutRoutes": 2127,
+    "catalogItemsWithRoutes": 4733,
+    "catalogItemsWithoutRoutes": 2133,
     "explicitlyUnavailableCatalogItems": 99,
     "catalogItemsWithRetiredRoutes": 922,
     "internalCatalogItems": 4,
     "noRouteItemsByStatus": {
       "internal": 0,
       "explicitlyUnavailable": 7,
-      "unclassifiedGap": 2120
+      "unclassifiedGap": 2126
     },
     "byCatalogCategory": {
       "Arch-Gun": {
@@ -460,8 +460,8 @@
       },
       "blueprint": {
         "total": 749,
-        "withRoutes": 611,
-        "withoutRoutes": 138
+        "withRoutes": 606,
+        "withoutRoutes": 143
       },
       "component": {
         "total": 1376,
@@ -470,8 +470,8 @@
       },
       "Components": {
         "total": 2120,
-        "withRoutes": 1644,
-        "withoutRoutes": 476
+        "withRoutes": 1640,
+        "withoutRoutes": 480
       },
       "CrewShipWeapons": {
         "total": 12,
@@ -740,8 +740,8 @@
       },
       "Recipes": {
         "total": 213,
-        "withRoutes": 118,
-        "withoutRoutes": 95
+        "withRoutes": 117,
+        "withoutRoutes": 96
       },
       "Relics": {
         "total": 22,
@@ -805,8 +805,8 @@
       },
       "unclassified": {
         "total": 444,
-        "withRoutes": 444,
-        "withoutRoutes": 0
+        "withRoutes": 443,
+        "withoutRoutes": 1
       },
       "unique": {
         "total": 22,
@@ -842,38 +842,38 @@
     "bySourceKind": {
       "alert": 2,
       "circuit": 266,
-      "clan": 226,
+      "clan": 223,
       "crafting": 5034,
-      "enemy": 9010,
+      "enemy": 9008,
       "event": 210,
       "invasion": 49,
       "market": 3613,
       "mission": 12880,
       "nightwave": 297,
-      "other": 1942,
+      "other": 1941,
       "quest": 103,
       "relic": 20144,
-      "vendor": 4940
+      "vendor": 4941
     },
     "byChanceKnowledge": {
       "conditional": 9563,
-      "known": 46464,
-      "unknown": 2689
+      "known": 46463,
+      "unknown": 2685
     },
     "byCostKnowledge": {
       "known": 13073,
-      "none": 44626,
+      "none": 44621,
       "partially-known": 178,
       "unknown": 839
     },
     "byPrerequisiteKnowledge": {
-      "known": 17237,
-      "none": 5593,
+      "known": 17235,
+      "none": 5590,
       "partially-known": 23919,
       "unknown": 11967
     },
     "byAvailability": {
-      "available": 39431,
+      "available": 39426,
       "retired": 933,
       "temporarily-unavailable": 58,
       "unknown": 18294
@@ -881,14 +881,14 @@
     "maintainerOverrides": {
       "schemaVersion": 1,
       "revision": "2026-12-18",
-      "configuredCount": 64,
+      "configuredCount": 63,
       "appliedInAcquisitionGenerator": 49,
       "staleCount": 0,
       "staleIds": [],
       "byEntity": {
         "item": 28,
         "alias": 0,
-        "recipe": 2,
+        "recipe": 1,
         "source": 21,
         "prerequisite": 0,
         "route": 13

@@ -1,4 +1,6 @@
 import { FULL_CATALOG, type CatalogId } from "../../domain/catalog/loadFullCatalog";
+import { PRODUCTION_CRAFTING_RECIPES } from "../../domain/items/productionFarmingRecipes";
+import { formatFoundryDuration } from "../../domain/items/foundryRecipePolicy";
 import {
   fmtBuildTime,
   fmtPct,
@@ -155,20 +157,35 @@ export function InventoryDetailPanel({
   const allE: AllItemEntry | null = baseAllE
     ? (lazyDetail && lazyDetail.uniqueName === uniqueName ? { ...baseAllE, ...(lazyDetail as Partial<AllItemEntry>) } : baseAllE)
     : ((lazyDetail && lazyDetail.uniqueName === uniqueName ? lazyDetail : null) as AllItemEntry | null);
+  const canonicalRecipes = PRODUCTION_CRAFTING_RECIPES[String(selectedDetailId)] ?? [];
+  const primaryCanonicalRecipe = canonicalRecipes.length > 0
+    ? [...canonicalRecipes].sort((a, b) => (a.outputQuantity ?? Number.MAX_SAFE_INTEGER) - (b.outputQuantity ?? Number.MAX_SAFE_INTEGER) || a.id.localeCompare(b.id))[0]!
+    : null;
   const sellSafety = sellSafetyById.get(String(selectedDetailId));
   const weaponRecipeUses = sellSafety?.weaponRecipeUses ?? [];
   const matchedSellProtections = sellSafety?.protectionKeys ?? [];
   const activeGoalNeeds = sellSafety?.activeGoalNeeds ?? [];
 
-  const componentModels = (allE?.components ?? []).map((comp, i) => {
-    const catalogId = comp.uniqueName ? `items:${comp.uniqueName}` as CatalogId : null;
-    return {
-      key: `${comp.uniqueName ?? comp.name}:${i}`,
-      catalogId: catalogId && FULL_CATALOG.recordsById[catalogId] ? catalogId : null,
-      component: comp,
-      ownedCount: catalogId ? safeInt(counts[String(catalogId)] ?? 0, 0) : 0,
-    };
-  });
+  const componentModels = primaryCanonicalRecipe
+    ? [
+        ...primaryCanonicalRecipe.blueprints.map((bp) => ({ itemId: bp.itemId, count: bp.count })),
+        ...primaryCanonicalRecipe.ingredients.map((ing) => ({ itemId: ing.itemId, count: ing.count })),
+      ].map((part, i) => {
+        const catalogId = part.itemId as CatalogId;
+        const partRec = FULL_CATALOG.recordsById[catalogId] ?? null;
+        const uniquePath = part.itemId.replace(/^items:/, "");
+        return {
+          key: `${part.itemId}:${i}`,
+          catalogId: partRec ? catalogId : null,
+          component: {
+            uniqueName: uniquePath,
+            name: partRec?.displayName ?? uniquePath.split("/").pop() ?? part.itemId,
+            itemCount: part.count,
+          },
+          ownedCount: safeInt(counts[part.itemId] ?? 0, 0),
+        };
+      })
+    : [];
   const activeComponent = componentModels.find((component) => component.key === selectedComponentKey) ?? componentModels[0] ?? null;
   const sourceAccess = evaluateSourceAccess(selectedDetailId);
   const avail = sourceAccess.state;
@@ -704,39 +721,39 @@ export function InventoryDetailPanel({
                     <ItemAcquisitionMethods catalogId={selectedDetailId} defaultExpanded />
                   </div>
 
-                  {/* Build info */}
-                  {(allE?.buildPrice || allE?.buildTime || allE?.bpCost) && (
+                  {/* Build info (canonical Foundry recipe source of truth) */}
+                  {primaryCanonicalRecipe && (
                     <div className="rounded-[30px] border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-5 py-5">
                       <Label>Build Requirements</Label>
-                      <div className="grid grid-cols-2 gap-2">
-                        {allE.buildPrice && (
+                      <div className="grid grid-cols-2 gap-2 tabular-nums">
+                        {primaryCanonicalRecipe.buildCredits !== null && (
                           <StatBox
                             label="Credits"
-                            value={allE.buildPrice.toLocaleString()}
+                            value={primaryCanonicalRecipe.buildCredits.toLocaleString()}
                           />
                         )}
-                        {allE.bpCost && allE.bpCost !== allE.buildPrice && (
-                          <StatBox
-                            label="Blueprint"
-                            value={`${allE.bpCost.toLocaleString()} cr`}
-                          />
-                        )}
-                        {allE.buildTime && (
+                        {primaryCanonicalRecipe.buildTimeSeconds !== null && (
                           <StatBox
                             label="Build Time"
-                            value={fmtBuildTime(allE.buildTime)}
+                            value={formatFoundryDuration(primaryCanonicalRecipe.buildTimeSeconds) ?? fmtBuildTime(primaryCanonicalRecipe.buildTimeSeconds)}
                           />
                         )}
-                        {allE.buildQuantity && allE.buildQuantity > 1 && (
+                        {primaryCanonicalRecipe.outputQuantity !== null && primaryCanonicalRecipe.outputQuantity > 1 && (
                           <StatBox
-                            label="Quantity"
-                            value={`×${allE.buildQuantity}`}
+                            label="Batch Yield"
+                            value={`${primaryCanonicalRecipe.outputQuantity.toLocaleString()}×`}
                           />
                         )}
-                        {allE.consumeOnBuild !== undefined && (
+                        {primaryCanonicalRecipe.blueprints[0] && (
                           <StatBox
-                            label="Consumes BP"
-                            value={allE.consumeOnBuild ? "Yes" : "No"}
+                            label="Blueprint"
+                            value={
+                              primaryCanonicalRecipe.blueprints[0].consumption === "consumed"
+                                ? "Consumed"
+                                : primaryCanonicalRecipe.blueprints[0].consumption === "reusable"
+                                  ? "Reusable"
+                                  : "Check recipe"
+                            }
                           />
                         )}
                       </div>

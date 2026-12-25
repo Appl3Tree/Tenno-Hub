@@ -183,7 +183,6 @@ import publicExportItems from "../../src/data/_generated/public-export-items.aut
 import publicExportMods from "../../src/data/_generated/public-export-mods.auto.json";
 import overframeItems from "../../src/data/_generated/items-lean.auto.json";
 import legacyAcquisitionIndex from "../../src/data/_generated/item-acquisition.byCatalogId.auto.json";
-import craftingProducts from "../../src/data/_generated/wfcd-crafting-products.v1.auto.json";
 import { buildFarmingCoverageReport } from "../lib/farmingCoverageReport";
 import { readApprovedAlecaFrame } from "../lib/alecaFrameApproved";
 import { prepareAlecaFrameRoutes, reconcileProductionAcquisition } from "../lib/reconcileProductionAcquisition";
@@ -228,7 +227,8 @@ import relicVaultStatus from "../../src/data/_generated/relic-vault-status.v1.au
 import { buildFarmingRouteAccess } from "../lib/buildFarmingRouteAccess";
 import { packFarmingRouteAccess } from "../../src/domain/items/compactFarmingRouteAccess";
 import { applyOfficialDropPatches, buildOfficialRouteAdditionReport, combineHallowedFlameItemSlots, combineVerifiedMissionSlots, normalizeOfficialMissionRows, reconcileOfficialDropTables, type OfficialRow } from "../lib/officialDropTables";
-import { ACQUISITION_BUCKET_COUNT, acquisitionBucketForId, acquisitionBucketPath } from "../../src/domain/items/acquisitionRouteBuckets";
+import { ACQUISITION_BUCKET_COUNT, acquisitionBucketForId, legacyAcquisitionBucketPath } from "../../src/domain/items/acquisitionRouteBuckets";
+import { emitAcquisitionAssetManifest } from "./generateAcquisitionAssetManifest";
 import { classifyRouteAvailability, type AcquisitionAvailability } from "../../src/domain/items/routeAvailabilityClassification";
 import { writeFileAtomically } from "../lib/warframeItemsData";
 import {
@@ -1872,13 +1872,16 @@ async function main(): Promise<void> {
         }
     }
     const noRouteIds = displayableCatalogIds.filter((catalogId) => !routedCatalogIds.has(catalogId));
+    const canonicalRecipes = Object.values(PRODUCTION_CRAFTING_RECIPES).flat();
     const coverageReport = buildFarmingCoverageReport({
         ids: displayableCatalogIds,
         items: effectiveCatalog.recordsById,
         routes: publishableRoutes,
-        recipeOutputs: new Set([...craftingProducts.recipes.map((recipe) => recipe.outputItemId), ...approvedAlecaFrame.recipes.map((recipe) => recipe.outputItemId)]),
-        recipeInputs: new Set([...craftingProducts.recipes.flatMap((recipe) => recipe.components.map((component) => component.itemId)),
-            ...approvedAlecaFrame.recipes.flatMap((recipe) => recipe.ingredients.map((component) => component.itemId))]),
+        recipeOutputs: new Set(canonicalRecipes.map((recipe) => recipe.outputItemId)),
+        recipeInputs: new Set(canonicalRecipes.flatMap((recipe) => [
+            ...recipe.ingredients.map((component) => component.itemId),
+            ...recipe.blueprints.map((bp) => bp.itemId),
+        ])),
         legacySources: legacySourcesById,
     });
     const noRouteClassifications = {
@@ -2000,7 +2003,7 @@ async function main(): Promise<void> {
     for (const route of normalized.acquisitionRoutes) buckets[acquisitionBucketForId(route.rewardItemId)]!.push(route);
     for (let bucket = 0; bucket < buckets.length; bucket++) {
         const payload = JSON.stringify({ schemaVersion: 1, bucket, routes: buckets[bucket] });
-        await writeGzipIfChanged(path.join(ROOT, "public", acquisitionBucketPath(bucket)), payload);
+        await writeGzipIfChanged(path.join(ROOT, "public", legacyAcquisitionBucketPath(bucket)), payload);
     }
     const relicRewardIdentities = new Map<string, [string, string, string]>();
     for (const route of publishableRoutes) {
@@ -2092,6 +2095,8 @@ async function main(): Promise<void> {
         9,
     );
     console.log(`Runtime acquisition dispositions: ${Object.keys(dispositionsSnapshot.byCatalogId).length} entries written.`);
+    const assetManifest = await emitAcquisitionAssetManifest(ROOT);
+    console.log(`Build-bound acquisition asset manifest: ${assetManifest.manifestVersion} (${assetManifest.buckets.length} fingerprinted buckets + dispositions).`);
     await writeFileAtomically(ROUTE_AUDIT_OUTPUT, JSON.stringify(routeAudit, null, 2));
     await writeFileAtomically(path.join(ROOT, "src/data/_generated/farming-acquisition-gaps.v1.auto.json"), JSON.stringify(coverageReport, null, 2));
     const unclassifiedByLabel = new Map<string, { count: number; examples: string[] }>();

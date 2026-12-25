@@ -1,6 +1,6 @@
 {
   "dataset": "warframe-items",
-  "syncedAt": "2026-12-22T15:56:31.525Z",
+  "syncedAt": "2026-12-25T03:45:53.058Z",
   "sourceCommitSha": "a4ee6215fd471469ecf33df14d62a720bea37d61",
   "sourceTreeUrl": "https://api.github.com/repos/WFCD/warframe-items/git/trees/a4ee6215fd471469ecf33df14d62a720bea37d61?recursive=1",
   "sourceBaseUrl": "https://raw.githubusercontent.com/WFCD/warframe-items/<commit-sha>/data/json",
@@ -33,10 +33,6 @@
     "Warframes.json"
   ],
   "changedFiles": [
-    "All.json",
-    "Melee.json",
-    "Misc.json",
-    "Pets.json",
-    "Resources.json"
+    "Enemy.json"
   ]
 }

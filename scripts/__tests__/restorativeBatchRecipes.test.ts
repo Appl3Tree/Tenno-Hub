@@ -6,9 +6,9 @@ import { buildRestorativeBatchRecipes } from "../lib/restorativeBatchRecipes";
 
 const bytes = readFileSync("external/warframe-public-export-plus/raw/ExportRecipes.json");
 describe("restorative batch recipes", () => {
-    it("projects every reusable Clan batch and 100x Cipher into the shared planner", () => {
+    it("projects every reusable Clan/Market batch, 100x Cipher, and 100x Air Support into the shared planner", () => {
         const recipes = buildRestorativeBatchRecipes(bytes, FULL_CATALOG.recordsById);
-        expect(recipes).toHaveLength(18);
+        expect(recipes).toHaveLength(23);
         for (const recipe of recipes) {
             const matches = (PRODUCTION_CRAFTING_RECIPES[recipe.outputItemId] ?? [])
                 .filter(r => r.blueprints.some(b => b.itemId === recipe.blueprints[0]!.itemId));

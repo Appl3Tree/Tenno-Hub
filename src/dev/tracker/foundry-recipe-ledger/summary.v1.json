@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 4,
+  "baseline": {
+    "commit": "0f69ac0d405a25f905c0da81c19a963501abd180",
+    "deployedBuildId": "0f69ac0",
+    "sha256": "bf1762d008b72b47cf5773dbfb7ea5ff280b52e69059b769478669b6b572459e"
+  },
+  "sources": {
+    "official": {
+      "schemaVersion": 1,
+      "sourceIndexUrl": "https://content.warframe.com/PublicExport/index_en.txt.lzma",
+      "sourceIndexSha256": "d39001bf3b35482407939be1545c752da742176705dfa928d446f0bf5803f6a7",
+      "manifestAsset": "ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw",
+      "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw",
+      "retrievedAtUtc": "2026-12-25T04:54:45.901Z",
+      "sha256": "998e6cb0bd1cf5f8e9c1ff9f85292f33483523432b679fc60daee6a97f0b0eff",
+      "recipeCount": 1913
+    },
+    "plus": {
+      "dataset": "warframe-public-export-plus",
+      "syncedAt": "2026-12-25T03:45:48.621Z",
+      "sourceCommitSha": "040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924",
+      "sourceTreeUrl": "https://api.github.com/repos/calamity-inc/warframe-public-export-plus/git/trees/040fcc3e5ceb7ed5b59cd9b1d2207b5451c2b924?recursive=1",
+      "sourceBaseUrl": "https://raw.githubusercontent.com/calamity-inc/warframe-public-export-plus/<commit-sha>",
+      "upstreamFiles": [
+        "dict.en.json",
+        "ExportAbilities.json",
+        "ExportAnimals.json",
+        "ExportArcanes.json",
+        "ExportAvionics.json",
+        "ExportBoosterPacks.json",
+        "ExportBoosters.json",
+        "ExportCodex.json",
+        "ExportCustoms.json",
+        "ExportDrones.json",
+        "ExportEnemies.json",
+        "ExportFlavour.json",
+        "ExportGear.json",
+        "ExportImages.json",
+        "ExportKeys.json",
+        "ExportRailjackWeapons.json",
+        "ExportRecipes.json",
+        "ExportRegions.json",
+        "ExportResources.json",
+        "ExportSentinels.json",
+        "ExportSyndicates.json",
+        "ExportTextIcons.json",
+        "ExportUpgrades.json",
+        "ExportVirtuals.json",
+        "ExportWarframes.json",
+        "ExportWeapons.json"
+      ],
+      "changedFiles": [
+        "dict.en.json",
+        "ExportAbilities.json",
+        "ExportAnimals.json",
+        "ExportArcanes.json",
+        "ExportAvionics.json",
+        "ExportBoosterPacks.json",
+        "ExportBoosters.json",
+        "ExportCodex.json",
+        "ExportCustoms.json",
+        "ExportDrones.json",
+        "ExportEnemies.json",
+        "ExportFlavour.json",
+        "ExportGear.json",
+        "ExportImages.json",
+        "ExportKeys.json",
+        "ExportRailjackWeapons.json",
+        "ExportRecipes.json",
+        "ExportRegions.json",
+        "ExportResources.json",
+        "ExportSentinels.json",
+        "ExportSyndicates.json",
+        "ExportTextIcons.json",
+        "ExportUpgrades.json",
+        "ExportVirtuals.json",
+        "ExportWarframes.json",
+        "ExportWeapons.json"
+      ],
+      "sha256": "133fd4b890cd11ffc22a674ce309adbe139207720c4d2343ab7a252aa9e9c781"
+    },
+    "wfcd": {
+      "dataset": "warframe-items",
+      "syncedAt": "2026-12-25T03:45:53.058Z",
+      "sourceCommitSha": "a4ee6215fd471469ecf33df14d62a720bea37d61",
+      "sourceTreeUrl": "https://api.github.com/repos/WFCD/warframe-items/git/trees/a4ee6215fd471469ecf33df14d62a720bea37d61?recursive=1",
+      "sourceBaseUrl": "https://raw.githubusercontent.com/WFCD/warframe-items/<commit-sha>/data/json",
+      "upstreamFiles": [
+        "Arcanes.json",
+        "Arch-Gun.json",
+        "Arch-Melee.json",
+        "Archwing.json",
+        "Components.json",
+        "Enemy.json",
+        "Fish.json",
+        "Gear.json",
+        "Glyphs.json",
+        "Honoria.json",
+        "Melee.json",
+        "Misc.json",
+        "Mods.json",
+        "Node.json",
+        "Pets.json",
+        "Primary.json",
+        "Quests.json",
+        "Railjack.json",
+        "Relics.json",
+        "Resources.json",
+        "Secondary.json",
+        "Sentinels.json",
+        "SentinelWeapons.json",
+        "Sigils.json",
+        "Skins.json",
+        "Warframes.json"
+      ],
+      "changedFiles": [
+        "Enemy.json"
+      ],
+      "sha256": "afabf8200cb77ddb8d356cbe61bf84401f3230d1cf8a26dd35d74e0bef63d855"
+    },
+    "legacyWiki": {
+      "dataset": "wiki-blueprints.auto.json",
+      "sha256": "977cc8b3b12b61f2aa4d9d7e28283b1dc6552f40f9fd18f57cda1a8792f0ce36",
+      "interpretation": "Raw leads only: label equality is not an exact identity."
+    },
+    "receipts": {
+      "path": "scripts/data/foundry-independent-receipts.v1.json",
+      "sha256": "909916c708546ef0b450eea0d4e4ce202b0c936e42b96ae9f400ca0026ed7cb7",
+      "count": 2053
+    }
+  },
+  "candidateGraph": {
+    "outputs": 1765,
+    "recipes": 1812,
+    "reverseIdentities": 3150,
+    "recipeSha256": "cfc07d62a2cd8ac62ca917efcf27da194fbf11de1180c010629b9d549a5f1893",
+    "reverseSha256": "f935076f3d0c2904638289a30d53c7ffaa79159b7bafd6a993e5ac6b176846ef"
+  },
+  "exactTuples": 2053,
+  "unresolvedRecipeLeads": 0,
+  "informationalSourceObservations": 10633,
+  "proposedClassifications": {
+    "modular_vendor_assembly": 7,
+    "unreleased_or_internal": 184,
+    "verified_foundry_recipe": 1812,
+    "verified_retired_historical_recipe": 4,
+    "dry_dock_quest_repair": 6,
+    "unresolved": 1,
+    "direct_purchase_or_grant_no_recipe": 7,
+    "non_foundry_delivery_wrapper": 32
+  },
+  "independentClassifications": {
+    "modular_vendor_assembly": 7,
+    "unreleased_or_internal": 184,
+    "verified_foundry_recipe": 1812,
+    "verified_retired_historical_recipe": 4,
+    "dry_dock_quest_repair": 6,
+    "unresolved": 1,
+    "direct_purchase_or_grant_no_recipe": 7,
+    "non_foundry_delivery_wrapper": 32
+  },
+  "passB": {
+    "reviewed": 2052,
+    "unresolved": 1
+  },
+  "provenanceTiers": {
+    "independent-corroborated": 1205,
+    "de-official-manifest-verified": 847,
+    "bounded-quest-conflict": 1
+  },
+  "prerequisites": "Independent source claims recorded where present; this material audit does not assert runtime prerequisite parity.",
+  "graphIssues": 0,
+  "storeIssues": 0,
+  "materialMismatches": 0,
+  "sourceDisagreements": {},
+  "baselineDiff": {
+    "added": 5,
+    "removed": 74,
+    "changed": 0
+  },
+  "blockingUnresolved": 0,
+  "boundedExceptions": [
+    {
+      "key": "[\"items:/Lotus/Types/Recipes/Railjack/RailjackCephalonBlueprint\",\"items:/Lotus/Types/Items/ShipFeatureItems/RailjackCephalonShipFeatureItem\",\"orbiter-foundry\"]",
+      "note": "Bounded quest-only exception excluded from active Orbiter Foundry catalog: omitted from DE official ExportRecipes_en.json; buildTime=10s and 3x15 clantech ingredients agree, while buildCredits is bounded to {0, 5000} pending a native >=720p first-playthrough Foundry screenshot."
+    }
+  ],
+  "unresolvedReceipts": []
+}

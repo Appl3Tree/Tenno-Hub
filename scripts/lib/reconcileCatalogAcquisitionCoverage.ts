@@ -146,8 +146,8 @@ export function reconcileCatalogAcquisitionCoverage(args: {
     // 1. Exact official DE drop-table matches for high-value unrouted gameplay records.
     // Note: /Lotus/Upgrades/Mods/Nemesis/AvatarSentientArmourMod is excluded as an internal duplicate of Adaptation.
     const officialExactTargets: Array<{ itemId: string; label: string; sourceKind: AcquisitionRoute["sourceKind"] }> = [
-        { itemId: "items:/Lotus/Types/Recipes/Weapons/CorpusHandcannonBlueprint", label: "Detron Blueprint", sourceKind: "enemy" },
-        { itemId: "items:/Lotus/Types/Recipes/Weapons/GrineerHandcannonBlueprint", label: "Brakk Blueprint", sourceKind: "enemy" },
+        { itemId: "items:/Lotus/Types/Recipes/Weapons/DetronBlueprint", label: "Detron Blueprint", sourceKind: "enemy" },
+        { itemId: "items:/Lotus/Types/Recipes/Weapons/BrakkBlueprint", label: "Brakk Blueprint", sourceKind: "enemy" },
     ];
     for (const target of officialExactTargets) {
         if (args.certifiedItems.has(target.itemId) || routedIds.has(target.itemId)) continue;
@@ -1304,6 +1304,38 @@ export function buildRuntimeAcquisitionDispositions(args: {
                 status: "inherent",
                 label: "Inherent Tenno Tool",
                 reason: "Universal Tenno Parazon hacking and Mercy finisher blade equipped innately on every account from Awakening.",
+                fallback: PINNED_FALLBACKS.codex,
+            });
+            continue;
+        }
+        if (rawPath === "/Lotus/Types/Recipes/Weapons/GrineerHandcannonBlueprint") {
+            byCatalogId[catalogId] = finalize({
+                status: "retired",
+                label: "Retired Event Blueprint",
+                reason: "Historical Gradivus Dilemma event Brakk blueprint (25,000 Credits / 24h); excluded from active Orbiter crafting in favor of the separate active BrakkBlueprint.",
+                fallback: PINNED_FALLBACKS.codex,
+            });
+            continue;
+        }
+        if (rawPath === "/Lotus/Types/Recipes/Weapons/CorpusHandcannonBlueprint") {
+            byCatalogId[catalogId] = finalize({
+                status: "unreleased",
+                label: "Legacy Internal Blueprint",
+                reason: "Legacy internal Detron blueprint record excluded from active Orbiter crafting in favor of the separate active DetronBlueprint.",
+                fallback: PINNED_FALLBACKS.codex,
+            });
+            continue;
+        }
+        if (
+            rawPath === "/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamAmmoTotemBlueprint"
+            || rawPath === "/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamEnergyTotemBlueprint"
+            || rawPath === "/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamHealTotemBlueprint"
+            || rawPath === "/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamShieldTotemBlueprint"
+        ) {
+            byCatalogId[catalogId] = finalize({
+                status: "unreleased",
+                label: "Internal Restorative Blueprint",
+                reason: "Unobtainable internal 100× Small Squad Restore blueprint record; active Small Restores use the 1× and 10× Market blueprints, while 100× blueprints exist only for Large Restores via Clan Dojo research.",
                 fallback: PINNED_FALLBACKS.codex,
             });
             continue;

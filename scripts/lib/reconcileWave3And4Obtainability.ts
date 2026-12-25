@@ -435,14 +435,10 @@ export function reconcileWave3And4Obtainability(
     addWikiActivity("items:/Lotus/Types/Keys/Nightwave/GlassmakerBossFightKey", "data:key/enter-nihils-oubliette", "mission", "Enter Nihil's Oubliette", ["Nihil", "Nightwave"], [{ kind: "other", id: "activity_nightwave" }]);
     addWikiActivity("items:/Lotus/Types/Restoratives/Consumable/Synthetics/FlareDemo", "data:vendor/cetus/nakak/synthicator-blueprints", "vendor", "Fosfor Rahd", ["Fosfor", "Fosfor_Rahd"], [{ kind: "other", id: "hub_cetus" }]);
     addWikiActivity("items:/Lotus/Types/Restoratives/Consumable/CameraConsumable", "data:market/credits", "market", "Remote Observer", ["Remote_Observer"]);
-    addWikiActivity("items:/Lotus/Types/StoreItems/Consumables/LisetAirSupportHundredBlueprint", "data:foundry/air-support-blueprint", "other", "Air Support Charges Blueprint", ["Air_Support_Charges"]);
+    addWikiActivity("items:/Lotus/Types/StoreItems/Consumables/LisetAirSupportHundredBlueprint", "data:clan/tenno-lab", "clan", "Air Support Charges x100 Blueprint", ["Air_Support_Charges"], [{ kind: "clan-research", id: "clan_room_tenno_lab" }]);
     const dojoBlueprints: Array<[string, string]> = [
         ["items:/Lotus/Types/StoreItems/Consumables/Restoratives/DamageDebuffKeyBlueprint", "Extinguished Dragon Key Blueprint"],
         ["items:/Lotus/Types/StoreItems/Consumables/Restoratives/HealthDebuffKeyBlueprint", "Bleeding Dragon Key Blueprint"],
-        ["items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamAmmoTotemBlueprint", "Squad Ammo Restore (Small) Blueprint"],
-        ["items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamEnergyTotemBlueprint", "Squad Energy Restore (Small) Blueprint"],
-        ["items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamHealTotemBlueprint", "Squad Health Restore (Small) Blueprint"],
-        ["items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamShieldTotemBlueprint", "Squad Shield Restore (Small) Blueprint"],
         ["items:/Lotus/Types/StoreItems/Consumables/Restoratives/ShieldDebuffKeyBlueprint", "Decaying Dragon Key Blueprint"],
         ["items:/Lotus/Types/StoreItems/Consumables/Restoratives/SpeedDebuffKeyBlueprint", "Hobbled Dragon Key Blueprint"],
     ];

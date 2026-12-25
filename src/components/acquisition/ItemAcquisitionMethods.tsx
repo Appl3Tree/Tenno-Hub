@@ -10,7 +10,7 @@ import { buildSearchDetailHash, type SearchDetailRef } from "../../domain/search
 import { AcquisitionCraftingMethods } from "./AcquisitionCraftingMethods";
 import { AcquisitionRouteList } from "./AcquisitionRouteList";
 import { formatEvidenceAuthorityLabel, isPlayerFacingMirrorOrRepoUrl, summarizeAcquisitionRoutes } from "./acquisitionPresentation";
-import { loadItemAcquisitionMethodsData } from "./itemAcquisitionMethodsLoader";
+import { loadItemAcquisitionMethodsData, type ItemAcquisitionMethodsData } from "./itemAcquisitionMethodsLoader";
 
 const DISPOSITION_BADGE_TONE: Record<ItemAcquisitionDispositionStatus, string> = {
     vaulted: "border-[color:var(--wf-warning)]/40 bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-warning)]",
@@ -400,69 +400,46 @@ type Props = {
     onLoadedSummary?: (summary: { routeCount: number; blueprintRouteCount: number; recipeCount: number }) => void;
 };
 export function ItemAcquisitionMethods(props: Props) {
-    return <ItemAcquisitionMethodsContent key={JSON.stringify([props.catalogId, props.sourceIds ?? [], props.defaultExpanded ?? true])} {...props} />;
+    return <ItemAcquisitionMethodsContent key={JSON.stringify([props.catalogId, props.sourceIds ?? null, props.defaultExpanded ?? true])} {...props} />;
 }
+
+type AcquisitionAttempt = { nonce: number } & (
+    { data: ItemAcquisitionMethodsData; failure?: never } | { data?: never; failure: string }
+);
+const EMPTY_METHOD_LIST: readonly never[] = [];
 
 function ItemAcquisitionMethodsContent({ catalogId, sourceIds, defaultExpanded = true, showFilters = false, onLoadedSummary }: Props) {
     const inventoryId = getResourceRewardInventoryId(catalogId);
     const adversaryWrapper = getAdversaryBlueprintWrapperInfo(catalogId);
     const [expanded, setExpanded] = useState(defaultExpanded);
     const [retryNonce, setRetryNonce] = useState(0);
-    const [routes, setRoutes] = useState<readonly AcquisitionRoute[] | null>(null);
-    const [blueprintRoutes, setBlueprintRoutes] = useState<readonly AcquisitionRoute[]>([]);
-    const [recipes, setRecipes] = useState<readonly RequirementRecipe[]>([]);
-    const [disposition, setDisposition] = useState<ItemAcquisitionDisposition | null>(null);
-    const [loading, setLoading] = useState(defaultExpanded);
-    const [error, setError] = useState(false);
-    const [partialError, setPartialError] = useState(false);
-    const [failedBlueprintIds, setFailedBlueprintIds] = useState<string[]>([]);
-    const [errorMessage, setErrorMessage] = useState<string | undefined>(undefined);
-    const attemptedNonceRef = useRef<number | null>(null);
+    const [result, setResult] = useState<AcquisitionAttempt>();
+    const loading = result?.nonce !== retryNonce;
+    const data = result?.data;
     const onLoadedSummaryRef = useRef(onLoadedSummary);
     useEffect(() => {
         onLoadedSummaryRef.current = onLoadedSummary;
     }, [onLoadedSummary]);
 
     useEffect(() => {
-        if (!expanded || attemptedNonceRef.current === retryNonce) return;
-        attemptedNonceRef.current = retryNonce;
+        if (!expanded || !loading) return;
         let cancelled = false;
-        setLoading(true);
-        setError(false);
-        setPartialError(false);
-        setFailedBlueprintIds([]);
-        setErrorMessage(undefined);
-        void loadItemAcquisitionMethodsData(catalogId, sourceIds)
-            .then((loaded) => {
-                if (cancelled) return;
-                setRecipes(loaded.recipes);
-                setRoutes(loaded.routes);
-                setBlueprintRoutes(loaded.blueprintRoutes);
-                setDisposition(loaded.disposition ?? null);
-                setError(loaded.error);
-                setPartialError(loaded.partialError);
-                setFailedBlueprintIds(loaded.failedBlueprintIds);
-                setErrorMessage(loaded.errorMessage);
-                onLoadedSummaryRef.current?.({
-                    routeCount: loaded.routes.length,
-                    blueprintRouteCount: loaded.blueprintRoutes.length,
-                    recipeCount: loaded.recipes.length,
-                });
-            })
-            .catch((reason: unknown) => {
-                if (cancelled) return;
-                setError(true);
-                setPartialError(false);
-                setFailedBlueprintIds([]);
-                setErrorMessage(reason instanceof Error ? reason.message : "Failed to load acquisition methods.");
-            })
-            .finally(() => {
-                if (!cancelled) setLoading(false);
+        void loadItemAcquisitionMethodsData(catalogId, sourceIds).then((loaded) => {
+            if (cancelled) return;
+            setResult({ nonce: retryNonce, data: loaded });
+            onLoadedSummaryRef.current?.({
+                routeCount: loaded.routes.length,
+                blueprintRouteCount: loaded.blueprintRoutes.length,
+                recipeCount: loaded.recipes.length,
             });
+        }, (reason: unknown) => {
+            if (cancelled) return;
+            setResult({ nonce: retryNonce, failure: reason instanceof Error ? reason.message : "Failed to load acquisition methods." });
+        });
         return () => {
             cancelled = true;
         };
-    }, [expanded, catalogId, sourceIds, retryNonce]);
+    }, [expanded, loading, catalogId, sourceIds, retryNonce]);
 
     return <div className="min-w-0 space-y-2">
         {inventoryId && <p className="text-xs text-[color:var(--wf-text-muted)]">This reward record grants the shared inventory resource. Methods below are for that resource.</p>}
@@ -475,16 +452,16 @@ function ItemAcquisitionMethodsContent({ catalogId, sourceIds, defaultExpanded =
         {expanded && (
             <ItemAcquisitionMethodsBody
                 loading={loading}
-                error={error}
-                partialError={partialError}
-                failedBlueprintIds={failedBlueprintIds}
-                errorMessage={errorMessage}
+                error={!loading && (result?.failure !== undefined || data?.error === true)}
+                partialError={!loading && data?.partialError}
+                failedBlueprintIds={loading ? EMPTY_METHOD_LIST : data?.failedBlueprintIds}
+                errorMessage={result?.failure ?? data?.errorMessage}
                 onRetry={() => setRetryNonce((nonce) => nonce + 1)}
-                routes={routes}
-                blueprintRoutes={blueprintRoutes}
-                recipes={recipes}
+                routes={data?.routes ?? null}
+                blueprintRoutes={data?.blueprintRoutes ?? EMPTY_METHOD_LIST}
+                recipes={data?.recipes ?? EMPTY_METHOD_LIST}
                 adversaryWrapper={adversaryWrapper}
-                disposition={disposition}
+                disposition={data?.disposition}
                 catalogId={catalogId}
                 showFilters={showFilters}
             />

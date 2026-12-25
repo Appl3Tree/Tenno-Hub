@@ -15,11 +15,14 @@ const RESTORATIVE_BLUEPRINT_SOURCES_BY_CATALOG_ID: Record<string, string[]> = {
     "items:/Lotus/Types/StoreItems/Consumables/Restoratives/NpcBuffs/ReviveBuffBlueprint": ["data:clan/tenno-lab"],
     "items:/Lotus/Types/StoreItems/Consumables/Restoratives/NpcBuffs/SpeedBuffArmorDebuffBlueprint": ["data:clan/tenno-lab"],
 
-    // Small Squad Restores: reusable blueprints sold for credits in the Market.
-    "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamAmmoTotemBlueprint": ["data:market/credits"],
-    "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamEnergyTotemBlueprint": ["data:market/credits"],
-    "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamHealTotemBlueprint": ["data:market/credits"],
-    "items:/Lotus/Types/StoreItems/Consumables/Restoratives/HundredTeamShieldTotemBlueprint": ["data:market/credits"],
+    // Small Squad Restores (1x): active reusable blueprints sold for 500 Credits in the Market.
+    "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamAmmoTotemBlueprint": ["data:market/credits"],
+    "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamEnergyTotemBlueprint": ["data:market/credits"],
+    "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamHealTotemBlueprint": ["data:market/credits"],
+    "items:/Lotus/Types/StoreItems/Consumables/Restoratives/TeamShieldTotemBlueprint": ["data:market/credits"],
+
+    // Air Support Charges (100x): reusable blueprint researched in the Tenno Lab (Update 36.1.0).
+    "items:/Lotus/Types/StoreItems/Consumables/LisetAirSupportHundredBlueprint": ["data:clan/tenno-lab"],
 
     // Large Squad Restores: Rank 3 syndicate reusable 10-pack blueprints.
     "items:/Lotus/Types/StoreItems/Consumables/Restoratives/SyndicateTeamAmmoTenPackBlueprint": [

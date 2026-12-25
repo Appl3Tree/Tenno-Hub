@@ -22,10 +22,7 @@ import {
     type SafeToSellProtectionKey,
     type WeaponIngredientUse,
 } from "../../src/domain/logic/safeToSell";
-import {
-    getAllWikiBlueprintReferencedCatalogIds,
-    getWikiBlueprintRequirements,
-} from "../../src/catalog/items/wikiBlueprintRequirements";
+import { getProductionRecipesForBlueprint, getProductionRecipesForOutput } from "../../src/domain/items/productionFarmingRecipes";
 import {
     EXCLUDED_INVENTORY_PATHS,
     classifyFromRecord,
@@ -281,14 +278,7 @@ async function main(): Promise<void> {
         supplementalCatalogIds.push(String(id));
     }
 
-    const wikiSupplemental: string[] = [];
-    for (const id of getAllWikiBlueprintReferencedCatalogIds()) {
-        if (seen.has(id) || !FULL_CATALOG.recordsById[id]?.displayName) continue;
-        seen.add(id);
-        wikiSupplemental.push(String(id));
-    }
-
-    const mergedSupplementalCatalogIds = [...supplementalCatalogIds, ...wikiSupplemental];
+    const mergedSupplementalCatalogIds = [...supplementalCatalogIds];
     const allInventoryCatalogIds = [
         ...(FULL_CATALOG.displayableInventoryItemIds as string[]),
         ...mergedSupplementalCatalogIds,
@@ -423,7 +413,7 @@ async function main(): Promise<void> {
     const dedupedRows = [...dedupedByLabel.values()];
 
     const protectionMemo = new Map<string, SafeToSellProtectionKey[]>();
-    const nonInheritable = new Set<SafeToSellProtectionKey>(["weaponIngredients"]);
+    const nonInheritable = new Set<SafeToSellProtectionKey>(["weaponIngredients", "incarnonItems", "progenitorWeapons"]);
     const collectProtectionKeys = (
         catalogId: CatalogId,
         seenSet = new Set<string>(),
@@ -450,13 +440,26 @@ async function main(): Promise<void> {
                 ? collectProtectionKeys(siblingBp, nextSeen).filter((k) => !nonInheritable.has(k))
                 : [];
         const requirementCatalogId = siblingBp ?? catalogId;
-        const inheritedProtections = getWikiBlueprintRequirements(requirementCatalogId).flatMap(
-            (req) => {
-                const reqRec = FULL_CATALOG.recordsById[req.catalogId];
+        const canonicalRecipes = [
+            ...getProductionRecipesForOutput(String(catalogId)),
+            ...getProductionRecipesForBlueprint(String(requirementCatalogId)),
+        ];
+        const canonicalPartIds = [
+            ...new Set(
+                canonicalRecipes.flatMap((recipe) => [
+                    ...recipe.ingredients.map((part) => part.itemId),
+                    ...recipe.blueprintRequirements.map((bp) => bp.itemId),
+                ]),
+            ),
+        ].filter((partId) => partId !== key);
+        const inheritedProtections = canonicalPartIds.flatMap(
+            (partId) => {
+                const reqCatalogId = partId as CatalogId;
+                const reqRec = FULL_CATALOG.recordsById[reqCatalogId];
                 if (!reqRec) return [];
-                const reqCls = classifyFromRecord(String(req.catalogId), reqRec);
+                const reqCls = classifyFromRecord(partId, reqRec);
                 if (reqCls.groups.has("resources")) return [];
-                return collectProtectionKeys(req.catalogId, nextSeen).filter(
+                return collectProtectionKeys(reqCatalogId, nextSeen).filter(
                     (k) => !nonInheritable.has(k),
                 );
             },

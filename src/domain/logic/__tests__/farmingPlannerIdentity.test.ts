@@ -32,7 +32,7 @@ const PRIME_PARTS = [
 describe("Rhino Prime exact component blueprint identities", () => {
     it("loads the compressed public route snapshot only when exact routes are requested", async () => {
         const fetchMock = vi.fn(async (url: string) => {
-            const asset = url.match(/data\/acquisition-buckets\/v1\/\d{3}\.json\.gz$/)?.[0];
+            const asset = url.match(/data\/(?:acquisition-fp\/buckets\/\d{3}\.[0-9a-f]{12}|acquisition-buckets\/v1\/\d{3})\.json\.gz$/)?.[0];
             if (!asset) throw new Error(`Unexpected acquisition asset: ${url}`);
             return new Response(await readFile(new URL(`../../../../public/${asset}`, import.meta.url)));
         });
@@ -79,7 +79,7 @@ describe("Rhino Prime exact component blueprint identities", () => {
             ]));
             const expectedIds = [...PRIME_PARTS.map((part) => part.blueprintId), ticorPlateId, amberStarId, lavosId];
             const expectedPaths = new Set(expectedIds.map((id) => acquisitionBucketPath(acquisitionBucketForId(id))));
-            expect(new Set(fetchMock.mock.calls.map(([url]) => url.replace(/^.*?(?=data\/acquisition-buckets)/, "")))).toEqual(expectedPaths);
+            expect(new Set(fetchMock.mock.calls.map(([url]) => url.replace(/^.*?(?=data\/(?:acquisition-fp|acquisition-buckets))/, "")))).toEqual(expectedPaths);
             expect(fetchMock).toHaveBeenCalledTimes(expectedPaths.size);
         } finally {
             vi.unstubAllGlobals();

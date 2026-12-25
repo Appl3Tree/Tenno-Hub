@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "sourceIndexUrl": "https://content.warframe.com/PublicExport/index_en.txt.lzma",
+  "sourceIndexSha256": "d39001bf3b35482407939be1545c752da742176705dfa928d446f0bf5803f6a7",
+  "manifestAsset": "ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw",
+  "sourceUrl": "https://content.warframe.com/PublicExport/Manifest/ExportRecipes_en.json!00_pMwi+8-0wKYeOrAXqp72qw",
+  "retrievedAtUtc": "2026-12-25T04:54:45.901Z",
+  "sha256": "998e6cb0bd1cf5f8e9c1ff9f85292f33483523432b679fc60daee6a97f0b0eff",
+  "recipeCount": 1913
+}

@@ -3385,36 +3385,6 @@
       }
     },
     {
-      "id": "recipe.silver-grove-legacy-quest-key",
-      "entity": "recipe",
-      "operation": "remove",
-      "targetKey": "wfcd:/Lotus/Types/Keys/FairyQuest/FairyQuestKeyChain",
-      "scope": {
-        "id": "wfcd:/Lotus/Types/Keys/FairyQuest/FairyQuestKeyChain",
-        "outputItemId": "items:/Lotus/Types/Keys/FairyQuest/FairyQuestKeyChain"
-      },
-      "rationale": "The Silver Grove is started as a quest and uses three Apothic blueprints. The legacy WFCD quest key is not a current Foundry recipe.",
-      "evidence": [
-        {
-          "source": "wiki",
-          "dataset": "Warframe Wiki: The Silver Grove",
-          "recordKey": "The Silver Grove",
-          "field": "Quest start and Apothic recipes",
-          "sourceUrl": "https://wiki.warframe.com/w/The_Silver_Grove?oldid=2827553",
-          "confidence": "verified"
-        },
-        {
-          "source": "official",
-          "dataset": "Warframe Update 39: Isleweaver",
-          "recordKey": "Plant Resource Acquisition Changes",
-          "field": "Silver Grove gathering objectives",
-          "sourceUrl": "https://www.warframe.com/en/patch-notes/pc/39-0-0",
-          "confidence": "verified"
-        }
-      ],
-      "expectedBeforeSha256": "e1ae9df3d1d7b62b088ed0b133cdb801920708e2cb2509db649e9262684b4007"
-    },
-    {
       "id": "source.railjack.proxima",
       "entity": "source",
       "operation": "add",
