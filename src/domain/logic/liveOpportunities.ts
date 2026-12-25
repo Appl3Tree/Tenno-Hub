@@ -13,6 +13,7 @@ import { getRelicsContainingItem, scoreRelicsForItems } from "../catalog/relicCa
 import { PR } from "../ids/prereqIds";
 import { getOwnedRelicCount } from "../items/relicInventory";
 import { canShowFarmingCatalogItem } from "./farmingPlannerAccess";
+import { extractInvasionRewardEntries, resolveInvasionRewardInventory } from "./invasionRewards";
 import { buildCatalogSharedRequirementPlan } from "./sharedRequirementCatalog";
 import { canRevealSpoilerRegion, type SpoilerRegion } from "./spoilerRegionAccess";
 import { isSteelPathUnlockedFromNodeCompletion } from "./starChartProgression";
@@ -488,24 +489,33 @@ function buildInvasionOpportunities(
 ): LiveOpportunity[] {
     const allGoalTargets = [...new Set([...resolution.goalNames, ...resolution.ingredientNames])];
     return data.invasions.flatMap((invasion: Invasion) => {
-        const rewardNames = [
-            ...extractRewardTexts(invasion.attackerReward),
-            ...extractRewardTexts(invasion.defenderReward),
+        const rewardEntries = [
+            ...extractInvasionRewardEntries(invasion.attackerReward),
+            ...extractInvasionRewardEntries(invasion.defenderReward),
         ];
         const reasons: string[] = [];
         let hasGoalMatch = false;
 
-        for (const reward of rewardNames) {
+        for (const entry of rewardEntries) {
+            const reward = entry.itemName;
             const exact = normalizeExact(reward);
             const loose = normalizeLabel(reward);
-            if (!exact || CURRENCY_LABELS[exact] || CURRENCY_LABELS[loose]) continue;
+            if (entry.isCurrency || !exact || CURRENCY_LABELS[exact] || CURRENCY_LABELS[loose]) continue;
+
+            // Use exact catalog-ID ownership when resolved so built Forma does not falsely hide Forma Blueprint.
+            const exactStatus = entry.catalogId
+                ? resolveInvasionRewardInventory(entry, input.inventory)
+                : null;
+            const rewardOwned = exactStatus
+                ? (exactStatus.ownedCount ?? 0) > 0
+                : isItemOwned(reward, input.inventory);
 
             if (matchesAnyTarget(reward, allGoalTargets)) {
                 reasons.push(`Goal match · ${reward}`);
                 hasGoalMatch = true;
-            } else if (!GOAL_ONLY_INVASION_RESOURCES[loose] && EVERGREEN_INVASION_REWARDS.test(reward) && !isItemOwned(reward, input.inventory)) {
+            } else if (!GOAL_ONLY_INVASION_RESOURCES[loose] && EVERGREEN_INVASION_REWARDS.test(reward) && !rewardOwned) {
                 reasons.push(`Unowned · ${reward}`);
-            } else if (!GOAL_ONLY_INVASION_RESOURCES[loose] && !isItemOwned(reward, input.inventory) && /blueprint|barrel|receiver|stock|blade|hilt|gauntlet|link|parts?/i.test(reward)) {
+            } else if (!GOAL_ONLY_INVASION_RESOURCES[loose] && !rewardOwned && /blueprint|barrel|receiver|stock|blade|hilt|gauntlet|link|parts?/i.test(reward)) {
                 reasons.push(`Unowned · ${reward}`);
             }
         }

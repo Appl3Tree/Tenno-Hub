@@ -184,28 +184,27 @@ describe("liveBellSummary", () => {
         expect(summary.goalSignals).toHaveLength(1);
         expect(summary.goalSignals[0].id).toBe("fissure:f1");
 
-        // 1 pending invasion + 1 pending alert + 1 ready goal signal + 1 Baro active;
-        // Nightwave challenge is intentionally excluded so weekly challenges do not create badge noise.
+        // 1 pending Forma invasion + 1 pending Forma alert + 1 ready goal signal + 1 Baro active = 4;
+        // Nightwave challenge is excluded so weekly challenges do not create badge noise.
         expect(
             getBellBadgeCount(summary, {
                 baroActive: true,
-                sentientActive: false,
             }),
         ).toBe(4);
 
-        // Zero urgent/active items produces zero badge count.
-        const emptySummary = buildLiveBellSummary({
-            invasions: [],
-            alerts: [],
+        // Non-rare alert + Lab Resource invasion do not inflate the Urgent bell badge.
+        const calmSummary = buildLiveBellSummary({
+            invasions: [makeInvasion({ id: "inv-fieldron", attackerReward: { asString: "3x Fieldron" }, defenderReward: { asString: "3x Detonite Injector" } })],
+            alerts: [makeAlert({ id: "alert-credits", reward: "15,000 Credits", items: [] })],
             events: [],
             nightwave: [makeNightwave()],
             opportunities: [genericFissure],
             now,
         });
+        expect(calmSummary.urgentRewards).toHaveLength(0);
         expect(
-            getBellBadgeCount(emptySummary, {
+            getBellBadgeCount(calmSummary, {
                 baroActive: false,
-                sentientActive: false,
             }),
         ).toBe(0);
     });
@@ -233,17 +232,76 @@ describe("liveBellSummary", () => {
             highlightTag: "Catalyst",
             rewardSummary: "Orokin Catalyst Blueprint",
         });
-        expect(getBellBadgeCount(summary, { baroActive: false, sentientActive: false })).toBe(1);
+        expect(getBellBadgeCount(summary, { baroActive: false })).toBe(1);
     });
 
-    it("includes Unowned equipment opportunities in goalSignals", () => {
-        const unownedBaro = makeOpportunity({
-            id: "baro:prisma gorgon",
-            category: "baro",
-            title: "Baro Ki'Teer · Prisma Gorgon",
-            subtitle: "600 Ducats · 50,000 Credits",
-            accessState: "ready",
-            matchReasons: ["Unowned · Prisma Gorgon"],
+    it("surfaces unowned/unmastered invasion weapon parts and limited events in Urgent and drops completed items from badge count", () => {
+        const weaponPartInvasion = makeInvasion({
+            id: "inv-snipetron",
+            node: "Pallas (Ceres)",
+            attackerReward: {
+                asString: "Snipetron Vandal Receiver",
+                countedItems: [
+                    {
+                        type: "Snipetron Vandal Receiver",
+                        count: 1,
+                        uniqueName: "/Lotus/Types/Recipes/Weapons/WeaponParts/SnipetronVandalReceiver",
+                    },
+                ],
+            },
+            defenderReward: { asString: "3x Fieldron" },
+        });
+        const limitedEvent = makeEvent({ id: "ev-therm" });
+        const eventKey = eventCompletionKey(limitedEvent)!;
+
+        // Unowned and unmastered -> Urgent ("Weapon Part") + 1 Limited Event = 2
+        const pendingSummary = buildLiveBellSummary({
+            invasions: [weaponPartInvasion],
+            alerts: [],
+            events: [limitedEvent],
+            nightwave: [],
+            inventory: { counts: {}, quantitySources: { x: "alecaframe" } },
+            mastery: { mastered: {} },
+            now,
+        });
+        expect(pendingSummary.urgentRewards).toHaveLength(1);
+        expect(pendingSummary.urgentRewards[0]?.highlightTag).toBe("Weapon Part");
+        expect(pendingSummary.urgentEvents).toHaveLength(1);
+        expect(getBellBadgeCount(pendingSummary, { baroActive: false })).toBe(2);
+
+        // Marking both done drops badge to 0
+        const doneSummary = buildLiveBellSummary({
+            invasions: [weaponPartInvasion],
+            alerts: [],
+            events: [limitedEvent],
+            nightwave: [],
+            inventory: { counts: {}, quantitySources: { x: "alecaframe" } },
+            mastery: { mastered: {} },
+            now,
+            doneInvasions: new Set(["inv-snipetron"]),
+            doneEvents: new Set([eventKey]),
+        });
+        expect(getBellBadgeCount(doneSummary, { baroActive: false })).toBe(0);
+
+        // Already mastered weapon -> not flagged as Urgent weapon part
+        const masteredSummary = buildLiveBellSummary({
+            invasions: [weaponPartInvasion],
+            alerts: [],
+            events: [],
+            nightwave: [],
+            inventory: { counts: {}, quantitySources: { x: "alecaframe" } },
+            mastery: { mastered: { "/Lotus/Weapons/Tenno/Rifle/VandalSniperRifle": true } },
+            now,
+        });
+        expect(masteredSummary.urgentRewards).toHaveLength(0);
+    });
+
+    it("excludes completed invasions from goalSignals", () => {
+        const doneInvasionGoal = makeOpportunity({
+            id: "invasion:inv-1",
+            category: "invasion",
+            title: "Invasion · Cypress (Pluto)",
+            matchReasons: ["Goal match · Fieldron"],
         });
 
         const summary = buildLiveBellSummary({
@@ -251,12 +309,54 @@ describe("liveBellSummary", () => {
             alerts: [],
             events: [],
             nightwave: [],
-            opportunities: [unownedBaro],
+            opportunities: [doneInvasionGoal],
+            doneInvasions: new Set(["inv-1"]),
+            now,
+        });
+        expect(summary.goalSignals).toHaveLength(0);
+    });
+
+    it("keeps goalSignals focused on pinned-goal matches and excludes unpinned vendor Unowned offers and duplicate urgent events", () => {
+        const unownedVarzia = makeOpportunity({
+            id: "varzia:/Lotus/Weapons/Tenno/Melee/GlaivePrime",
+            category: "baro",
+            title: "Varzia · Glaive Prime",
+            subtitle: "2 Regal Aya · Maroo's Bazaar",
+            accessState: "ready",
+            matchReasons: ["Unowned · Glaive Prime"],
+        });
+        const pinnedGoalBaro = makeOpportunity({
+            id: "baro:primed flow",
+            category: "baro",
+            title: "Baro Ki'Teer · Primed Flow",
+            subtitle: "350 Ducats · 110,000 Credits",
+            accessState: "ready",
+            matchReasons: ["Goal match · Primed Flow"],
+        });
+        const activeEvent = makeEvent({ id: "ev-1" });
+        const duplicateEventGoal = makeOpportunity({
+            id: "event:ev-1",
+            category: "event",
+            title: "Thermia Fractures",
+            subtitle: "Orb Vallis",
+            accessState: "ready",
+            matchReasons: ["Goal match · Opticor Vandal"],
+        });
+
+        const summary = buildLiveBellSummary({
+            invasions: [],
+            alerts: [],
+            events: [activeEvent],
+            nightwave: [],
+            opportunities: [unownedVarzia, pinnedGoalBaro, duplicateEventGoal],
             now,
         });
 
         expect(summary.goalSignals).toHaveLength(1);
-        expect(summary.goalSignals[0].reason).toContain("Unowned ·");
+        expect(summary.goalSignals[0]?.id).toBe("baro:primed flow");
+        expect(summary.urgentEvents).toHaveLength(1);
+        // 1 pending event + 1 pinned goal signal = 2 (no Varzia leak, no event double-count)
+        expect(getBellBadgeCount(summary, { baroActive: false })).toBe(2);
     });
 
     it("exposes structured Alert, Event, Nightwave, and allInvasions details", () => {

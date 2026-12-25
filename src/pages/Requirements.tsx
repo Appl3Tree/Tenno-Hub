@@ -1,6 +1,7 @@
 // ===== FILE: src/pages/Requirements.tsx =====
 import { useEffect, useMemo, useState } from "react";
 import { CatalogThumb } from "../components/media/CatalogThumb";
+import { InvasionRewardStatusPills } from "../components/worldState/InvasionRewardDisplay";
 import { ItemAcquisitionMethods } from "../components/acquisition/ItemAcquisitionMethods";
 import type { ReactNode } from "react";
 import { useTrackerStore } from "../store/store";
@@ -694,7 +695,7 @@ function getFarmRightNowMediaProps(match: FarmRightNowMatch): { catalogId?: stri
     }
     if (match.kind === "invasion" || match.kind === "alert") {
         const reward = match.why.replace(/^Drops\s+/i, "").trim();
-        return { name: reward || match.title };
+        return { catalogId: match.rewardCatalogId, name: reward || match.title };
     }
     if (match.kind === "bounty") {
         const reward = match.why.replace(/^Matches\s+/i, "").trim();
@@ -793,6 +794,11 @@ function FarmRightNowPanel(props: {
                         </span>
                         <span className="min-w-0 flex-1 truncate text-xs font-semibold text-[color:var(--wf-text-strong)]">{match.title}</span>
                         <span className="text-[11px] text-[color:var(--wf-text-muted)]">{match.why}</span>
+                        <InvasionRewardStatusPills
+                            ownedCount={match.inventoryCount}
+                            parentWeaponStatus={match.parentWeaponStatus}
+                            tooltip={match.inventoryTooltip}
+                        />
                         <span className="font-mono text-[11px] tabular-nums text-[color:var(--wf-text-dim)]">{formatFarmMatchTime(match.timeRemainingMs)}</span>
                         {match.starChartNodeId ? (
                             <button
@@ -976,12 +982,13 @@ export default function Requirements() {
     const setActivePage = useTrackerStore((s) => s.setActivePage);
     const { accessibilityMode, spoilerProtection } = useFarmingPlannerPreferences();
 
-    const { syndicates, goals, completedPrereqs, inventory, masteryRank, nodeCompletedMap, railjackIntrinsics } = useTrackerStore(
+    const { syndicates, goals, completedPrereqs, inventory, mastery, masteryRank, nodeCompletedMap, railjackIntrinsics } = useTrackerStore(
         useShallow((s) => ({
             syndicates: s.state.syndicates ?? EMPTY_LIST,
             goals: s.state.goals ?? EMPTY_LIST,
             completedPrereqs: s.state.prereqs?.completed ?? EMPTY_BOOLEAN_MAP,
             inventory: s.state.inventory,
+            mastery: s.state.mastery,
             masteryRank: s.state.player?.masteryRank ?? null,
             nodeCompletedMap: s.state.missions?.nodeCompleted ?? EMPTY_BOOLEAN_MAP,
             railjackIntrinsics: s.state.intrinsics?.railjack ?? EMPTY_NUMBER_MAP,
@@ -1078,6 +1085,8 @@ export default function Requirements() {
                             snapshot: worldState,
                             goalItems,
                             requiredSources,
+                            inventory,
+                            mastery,
                             maxResults: 8,
                         }),
                     );
@@ -1090,7 +1099,7 @@ export default function Requirements() {
             cancelled = true;
             window.clearTimeout(timerId);
         };
-    }, [worldState, requirements.itemLines, farming.targeted]);
+    }, [worldState, requirements.itemLines, farming.targeted, inventory, mastery]);
     const farmRightNowMatches = worldState ? hydratedFarmRightNowMatches : [];
 
     const sourceOptions = useMemo(() => {

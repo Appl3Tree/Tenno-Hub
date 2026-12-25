@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CatalogThumb } from "../components/media/CatalogThumb";
+import { InvasionRewardList } from "../components/worldState/InvasionRewardDisplay";
 import { resolveCatalogMediaEntry, useCatalogMediaManifestReady } from "../domain/catalog/catalogMedia";
 import { InfoHint } from "../ui/components/InfoHint";
 import { useAccessibleDialog } from "../ui/hooks/useAccessibleDialog";
@@ -2526,6 +2527,8 @@ function ActivitiesTab({ data, opportunityIndex, matchesOnly }: { data: WorldSta
     const doneActivityInstances = useTrackerStore((s) => s.state.worldState?.doneWorldStateActivityInstances ?? EMPTY_COMPLETION_IDS);
     const setWorldStateActivityInstanceDone = useTrackerStore((s) => s.setWorldStateActivityInstanceDone);
     const hiddenWorldStateCategories = useTrackerStore((s) => s.state.ui.hiddenWorldStateCategories ?? EMPTY_COMPLETION_IDS);
+    const inventory = useTrackerStore((s) => s.state.inventory);
+    const mastery = useTrackerStore((s) => s.state.mastery);
     const isInvasionDone = (id: string) => doneInvasions.includes(id);
 
     return (
@@ -2824,35 +2827,34 @@ function ActivitiesTab({ data, opportunityIndex, matchesOnly }: { data: WorldSta
                                                     {inv.isAttackerWinning && <span title="Winning">▲</span>}
                                                     <span className="truncate">{inv.attackingFaction}</span>
                                                 </div>
-                                                {inv.attackerReward?.asString ? (() => {
-                                                    const atkThumb = resolveWorldStateRewardThumb(atkText || inv.attackerReward.asString);
-                                                    return (
-                                                        <div className="mt-1 space-y-1">
-                                                            <div className="flex items-center gap-1.5 leading-tight text-amber-300/80">
-                                                                {atkThumb ? (
-                                                                    <CatalogThumb catalogId={atkThumb.catalogId} name={atkThumb.name} size="xs" />
-                                                                ) : null}
-                                                                <span className="min-w-0 break-words">{inv.attackerReward.asString}</span>
-                                                            </div>
-                                                            {priceCmp.attackerPrice?.avgPrice != null ? (
-                                                                <a
-                                                                    href={priceCmp.attackerPrice.marketUrl}
-                                                                    target="_blank"
-                                                                    rel="noopener noreferrer"
-                                                                    title={formatMarketPriceTooltip(priceCmp.attackerPrice, invasionMarketPrices?.generatedAtIso)}
-                                                                    className={[
-                                                                        "inline-flex items-center gap-1 rounded-full border px-1.5 py-px font-mono text-[10px] hover:underline",
-                                                                        atkBetter
-                                                                            ? "border-emerald-500/50 bg-emerald-500/15 font-semibold text-emerald-400"
-                                                                            : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-cyan-400",
-                                                                    ].join(" ")}
-                                                                >
-                                                                    WFM ~{formatPlatPrice(priceCmp.attackerPrice.avgPrice)} avg
-                                                                </a>
-                                                            ) : null}
-                                                        </div>
-                                                    );
-                                                })() : inv.rewardTypes.length > 0 && (
+                                                {inv.attackerReward?.asString ? (
+                                                    <div className="space-y-1">
+                                                        <InvasionRewardList
+                                                            reward={inv.attackerReward}
+                                                            inventory={inventory}
+                                                            mastery={mastery}
+                                                            align="left"
+                                                            variant="card"
+                                                            resolveFallbackThumb={resolveWorldStateRewardThumb}
+                                                        />
+                                                        {priceCmp.attackerPrice?.avgPrice != null ? (
+                                                            <a
+                                                                href={priceCmp.attackerPrice.marketUrl}
+                                                                target="_blank"
+                                                                rel="noopener noreferrer"
+                                                                title={formatMarketPriceTooltip(priceCmp.attackerPrice, invasionMarketPrices?.generatedAtIso)}
+                                                                className={[
+                                                                    "inline-flex items-center gap-1 rounded-full border px-1.5 py-px font-mono text-[10px] hover:underline",
+                                                                    atkBetter
+                                                                        ? "border-emerald-500/50 bg-emerald-500/15 font-semibold text-emerald-400"
+                                                                        : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-cyan-400",
+                                                                ].join(" ")}
+                                                            >
+                                                                WFM ~{formatPlatPrice(priceCmp.attackerPrice.avgPrice)} avg
+                                                            </a>
+                                                        ) : null}
+                                                    </div>
+                                                ) : inv.rewardTypes.length > 0 && (
                                                     <div className="mt-0.5 text-[color:var(--wf-text-dim)]">{inv.rewardTypes.join(", ")}</div>
                                                 )}
                                             </div>
@@ -2862,37 +2864,36 @@ function ActivitiesTab({ data, opportunityIndex, matchesOnly }: { data: WorldSta
                                                     <span className="truncate">{inv.defendingFaction}</span>
                                                     {!inv.isAttackerWinning && <span title="Winning">▲</span>}
                                                 </div>
-                                                {inv.defenderReward?.asString && (() => {
-                                                    const defThumb = resolveWorldStateRewardThumb(defText || inv.defenderReward.asString);
-                                                    return (
-                                                        <div className="mt-1 space-y-1">
-                                                            <div className="flex items-center justify-end gap-1.5 leading-tight text-amber-300/80">
-                                                                <span className="min-w-0 break-words">{inv.defenderReward.asString}</span>
-                                                                {defThumb ? (
-                                                                    <CatalogThumb catalogId={defThumb.catalogId} name={defThumb.name} size="xs" />
-                                                                ) : null}
+                                                {inv.defenderReward?.asString && (
+                                                    <div className="space-y-1">
+                                                        <InvasionRewardList
+                                                            reward={inv.defenderReward}
+                                                            inventory={inventory}
+                                                            mastery={mastery}
+                                                            align="right"
+                                                            variant="card"
+                                                            resolveFallbackThumb={resolveWorldStateRewardThumb}
+                                                        />
+                                                        {priceCmp.defenderPrice?.avgPrice != null ? (
+                                                            <div className="flex justify-end">
+                                                                <a
+                                                                    href={priceCmp.defenderPrice.marketUrl}
+                                                                    target="_blank"
+                                                                    rel="noopener noreferrer"
+                                                                    title={formatMarketPriceTooltip(priceCmp.defenderPrice, invasionMarketPrices?.generatedAtIso)}
+                                                                    className={[
+                                                                        "inline-flex items-center gap-1 rounded-full border px-1.5 py-px font-mono text-[10px] hover:underline",
+                                                                        defBetter
+                                                                            ? "border-emerald-500/50 bg-emerald-500/15 font-semibold text-emerald-400"
+                                                                            : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-cyan-400",
+                                                                    ].join(" ")}
+                                                                >
+                                                                    WFM ~{formatPlatPrice(priceCmp.defenderPrice.avgPrice)} avg
+                                                                </a>
                                                             </div>
-                                                            {priceCmp.defenderPrice?.avgPrice != null ? (
-                                                                <div className="flex justify-end">
-                                                                    <a
-                                                                        href={priceCmp.defenderPrice.marketUrl}
-                                                                        target="_blank"
-                                                                        rel="noopener noreferrer"
-                                                                        title={formatMarketPriceTooltip(priceCmp.defenderPrice, invasionMarketPrices?.generatedAtIso)}
-                                                                        className={[
-                                                                            "inline-flex items-center gap-1 rounded-full border px-1.5 py-px font-mono text-[10px] hover:underline",
-                                                                            defBetter
-                                                                                ? "border-emerald-500/50 bg-emerald-500/15 font-semibold text-emerald-400"
-                                                                                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-cyan-400",
-                                                                        ].join(" ")}
-                                                                    >
-                                                                        WFM ~{formatPlatPrice(priceCmp.defenderPrice.avgPrice)} avg
-                                                                    </a>
-                                                                </div>
-                                                            ) : null}
-                                                        </div>
-                                                    );
-                                                })()}
+                                                        ) : null}
+                                                    </div>
+                                                )}
                                             </div>
                                         </div>
                                         {inv.desc && (
