@@ -79,14 +79,84 @@ describe("Farm Right Now matching", () => {
                 fissures: [],
                 syndicateMissions: [],
                 invasions: [
-                    { id: "i1", node: "Coba (Earth)", completed: false, attackerReward: { asString: "Fieldron Blueprint" }, defenderReward: null },
-                    { id: "i2", node: "Ara (Mars)", completed: false, attackerReward: { asString: "Orokin Catalyst Blueprint" }, defenderReward: null },
-                    { id: "i3", node: "War (Mars)", completed: false, attackerReward: { asString: "Detonite Injector" }, defenderReward: null },
+                    { id: "i1", node: "Coba (Earth)", attackerReward: { asString: "Fieldron x3" } },
+                    { id: "i2", node: "Ara (Mars)", attackerReward: { asString: "Orokin Catalyst Blueprint" } },
+                    { id: "i3", node: "War (Mars)", attackerReward: { asString: "Fieldron Blueprint" } },
                 ],
             },
         });
-        expect(matches).toHaveLength(2);
-        expect(matches.map((match) => match.why)).toEqual(["Drops Fieldron Blueprint", "Drops Orokin Catalyst Blueprint"]);
+        expect(matches.map((match) => match.why)).toEqual(["Drops Fieldron x3", "Drops Orokin Catalyst Blueprint"]);
+    });
+
+    it("uses the same reward entry for the label and inventory count when an invasion offers built Forma and its blueprint", () => {
+        const builtId = "items:/Lotus/Types/Items/MiscItems/Forma";
+        const blueprintId = "items:/Lotus/Types/Recipes/Components/FormaBlueprint";
+        const worldState = {
+            invasions: [{
+                id: "mixed-forma",
+                node: "Seimeni (Ceres)",
+                attackerReward: {
+                    asString: "2x Forma, Forma Blueprint",
+                    items: ["Forma Blueprint"],
+                    countedItems: [{ type: "Forma", count: 2, uniqueName: "/Lotus/Types/Items/MiscItems/Forma" }],
+                },
+            }],
+        };
+        const inventory = { counts: { [builtId]: 7, [blueprintId]: 3 } };
+
+        const [blueprint] = buildFarmRightNowMatches({ worldState, inventory, goalItems: ["Forma Blueprint"] });
+        expect(blueprint).toMatchObject({ why: "Drops Forma Blueprint", rewardCatalogId: blueprintId, inventoryCount: 3 });
+
+        const [built] = buildFarmRightNowMatches({
+            worldState,
+            inventory,
+            goalItems: [{ catalogId: "items:/Lotus/StoreItems/Types/Items/MiscItems/Forma" }],
+        });
+        expect(built).toMatchObject({ why: "Drops 2x Forma", rewardCatalogId: builtId, inventoryCount: 7 });
+    });
+
+    it("attaches exact invasion reward inventory count and parent weapon status when inventory/mastery are supplied", () => {
+        const matches = buildFarmRightNowMatches({
+            goalItems: [{ name: "Snipetron Vandal Receiver", remaining: 1 }],
+            inventory: {
+                counts: {
+                    "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SnipetronVandalReceiver": 1,
+                    "items:/Lotus/Types/Recipes/Components/FormaBlueprint": 2,
+                    "items:/Lotus/Types/Items/MiscItems/Forma": 4,
+                },
+            },
+            mastery: {
+                mastered: { "/Lotus/Weapons/Tenno/Rifle/VandalSniperRifle": true },
+            },
+            worldState: {
+                invasions: [
+                    {
+                        id: "inv-part",
+                        node: "Pallas (Ceres)",
+                        completed: false,
+                        attackerReward: {
+                            asString: "Snipetron Vandal Receiver",
+                            countedItems: [
+                                {
+                                    type: "Snipetron Vandal Receiver",
+                                    count: 1,
+                                    uniqueName: "/Lotus/Types/Recipes/Weapons/WeaponParts/SnipetronVandalReceiver",
+                                },
+                            ],
+                        },
+                        defenderReward: { asString: "Forma Blueprint" },
+                    },
+                ],
+            },
+        });
+
+        expect(matches).toHaveLength(1);
+        expect(matches[0]).toMatchObject({
+            kind: "invasion",
+            rewardCatalogId: "items:/Lotus/Types/Recipes/Weapons/WeaponParts/SnipetronVandalReceiver",
+            inventoryCount: 1,
+            parentWeaponStatus: "mastered",
+        });
     });
 
     it("caps the default result list and ignores expired entries", () => {

@@ -1194,14 +1194,35 @@ async function run() {
         await popover.getByRole("tab", { name: /Nightwave/i }).click();
         await assertSingleWorldStateLink("Nightwave");
 
-        await popover.getByRole("tab", { name: /Urgent/i }).click();
-        const doneBtn = popover.getByRole("button", { name: /^Mark (?:invasion|alert) done:/i }).first();
+        await popover.getByRole("tab", { name: /^Urgent\b/i }).click();
+        const doneBtn = popover.getByRole("button", { name: "Mark invasion done: Seimeni (Ceres)", exact: true });
+        const undoBtn = popover.getByRole("button", { name: "Mark invasion not done: Seimeni (Ceres)", exact: true });
+        const completedDrawer = { name: "Completed (1)", exact: true };
+        const visible = { state: "visible", timeout: 3_000 };
+        const hidden = { state: "hidden", timeout: 3_000 };
+        const assertPendingCounts = async (urgent, invasions) => {
+          await Promise.all([
+            bellBtn.getByText(String(urgent), { exact: true }).waitFor(visible),
+            popover.getByRole("tab", { name: `Urgent ${urgent}`, exact: true }).waitFor(visible),
+            popover.getByRole("tab", { name: `Invasions ${invasions}`, exact: true }).waitFor(visible),
+          ]);
+        };
+
+        // The fixture has one rare invasion, one rare alert, one event, and an active Baro visit.
+        await assertPendingCounts(4, 1);
         await doneBtn.click();
-        await bellPage.waitForFunction(
-          () => document.querySelector('#world-events-popover button[aria-pressed="true"]') !== null,
-          undefined,
-          { timeout: 3_000 },
-        );
+        const collapsedDrawer = popover.getByRole("button", { ...completedDrawer, expanded: false });
+        await collapsedDrawer.waitFor(visible);
+        await Promise.all([assertPendingCounts(3, 0), doneBtn.waitFor(hidden), undoBtn.waitFor(hidden)]);
+
+        await collapsedDrawer.click();
+        await popover.getByRole("button", { ...completedDrawer, expanded: true }).waitFor(visible);
+        await undoBtn.click();
+        await Promise.all([
+          assertPendingCounts(4, 1),
+          doneBtn.waitFor(visible),
+          popover.getByRole("button", completedDrawer).waitFor(hidden),
+        ]);
 
         await bellPage.keyboard.press("Escape");
         await popover.waitFor({ state: "detached", timeout: 5_000 });

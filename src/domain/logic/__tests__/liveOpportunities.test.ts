@@ -171,6 +171,22 @@ describe("live opportunities", () => {
         // while Dera Vandal Barrel triggers as an unowned invasion weapon part.
         expect(index.byInvasionId["invasion-weapon"]?.labels).toEqual(["Unowned"]);
         expect(index.byInvasionId["invasion-weapon"]?.matchReasons).toEqual(["Unowned · Dera Vandal Barrel"]);
+
+        // Owning built Forma must not falsely treat Forma Blueprint as owned.
+        const builtFormaOnly = buildLiveOpportunities(input(data({
+            invasions: [
+                {
+                    id: "invasion-forma-bp", node: "Hydron (Sedna)", nodeKey: "", desc: "Conflict",
+                    attackingFaction: "Grineer", defendingFaction: "Corpus", completion: 10, count: 10, requiredRuns: 100,
+                    completed: false, eta: "", vsInfestation: false, isAttackerWinning: true, rewardTypes: [],
+                    attackerReward: { asString: "Forma Blueprint", items: ["Forma Blueprint"], countedItems: [] },
+                    defenderReward: null,
+                },
+            ],
+        }), {
+            inventory: { counts: { "items:/Lotus/Types/Items/MiscItems/Forma": 5 } },
+        }));
+        expect(builtFormaOnly.find((opp) => opp.id === "invasion:invasion-forma-bp")?.matchReasons).toContain("Unowned · Forma Blueprint");
     });
 
     it("marks active Baro goal and unowned offers, but skips owned and cosmetic items", () => {

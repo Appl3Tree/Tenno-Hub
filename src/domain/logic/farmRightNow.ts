@@ -1,5 +1,13 @@
 import type { Fissure, Invasion, SyndicateMissionBoard, WorldStateData } from "../../lib/worldStateCache";
 import { STAR_CHART_NODES } from "../catalog/starChart/nodes";
+import { getCanonicalCatalogId } from "../catalog/catalogIdentity";
+import {
+    extractInvasionRewardEntries,
+    resolveInvasionRewardInventory,
+    type InvasionParentWeaponStatus,
+    type InvasionRewardInventoryLike,
+    type InvasionRewardMasteryLike,
+} from "./invasionRewards";
 import { scoreRelicsForItems } from "../catalog/relicCatalog";
 import { sourceIdToStarChartNodeId } from "../../store/starChartNav";
 
@@ -20,6 +28,9 @@ export type FarmRightNowInput = {
     requiredRelicTiers?: ReadonlyArray<string>;
     /** Optional source labels from the farming planner. */
     requiredSources?: ReadonlyArray<{ sourceId?: string; sourceLabel?: string }>;
+    /** Optional inventory & mastery slices used to annotate invasion reward counts. */
+    inventory?: InvasionRewardInventoryLike | null;
+    mastery?: InvasionRewardMasteryLike | null;
     now?: number;
     maxResults?: number;
 };
@@ -65,6 +76,14 @@ export type FarmRightNowMatch = {
     worldStateAnchor: string;
     starChartNodeId?: string;
     score: number;
+    /** Exact catalog ID of the matched invasion reward when resolved. */
+    rewardCatalogId?: string;
+    /** Player's current inventory count for the matched invasion reward (null/undefined when untracked). */
+    inventoryCount?: number | null;
+    /** Hover tooltip describing inventory count, built count, and finished weapon status. */
+    inventoryTooltip?: string;
+    /** For invasion weapon parts/BPs, whether the finished weapon is mastered or owned. */
+    parentWeaponStatus?: InvasionParentWeaponStatus;
 };
 
 const RELIC_TIERS = new Set(["lith", "meso", "neo", "axi", "requiem", "omnia"]);
@@ -177,23 +196,42 @@ function fissureMatches(
     };
 }
 
-function invasionMatches(invasion: Partial<Invasion>, names: readonly string[]): FarmRightNowMatch | null {
-    const rewards = [...rewardStrings(invasion.attackerReward), ...rewardStrings(invasion.defenderReward)];
-    const goalReward = rewards.find((reward) => matchesGoal(reward, names));
-    const universal = rewards.find((reward) => UNIVERSAL_REWARD.test(reward));
-    const reward = goalReward ?? universal;
+function invasionMatches(
+    invasion: Partial<Invasion>,
+    goalCatalogIds: ReadonlySet<string>,
+    input: FarmRightNowInput,
+): FarmRightNowMatch | null {
+    const entries = [
+        ...extractInvasionRewardEntries(invasion.attackerReward),
+        ...extractInvasionRewardEntries(invasion.defenderReward),
+    ];
+    const goalReward = entries.find((entry) => entry.catalogId && goalCatalogIds.has(entry.catalogId))
+        ?? entries.find((entry) => {
+            if (entry.isCurrency) return false;
+            const name = normalized(entry.itemName);
+            return input.goalItems?.some((goal) => typeof goal === "string"
+                ? normalized(goal) === name
+                : !(goal.catalogId && entry.catalogId) && normalized(goal.name ?? goal.itemName) === name);
+        });
+    const reward = goalReward ?? entries.find((entry) => !entry.isCurrency && UNIVERSAL_REWARD.test(entry.itemName));
     if (!reward) return null;
+
+    const status = resolveInvasionRewardInventory(reward, input.inventory, input.mastery);
     return {
         id: `invasion:${invasion.id ?? invasion.node ?? "active"}`,
         kind: "invasion",
         title: invasion.node || "Active Invasion",
         badge: "Invasion",
-        why: `Drops ${reward}`,
+        why: `Drops ${reward.label}`,
         timeRemainingMs: null,
         node: invasion.node,
         worldStateAnchor: invasion.id ?? invasion.node ?? "active",
         starChartNodeId: invasion.node ? starChartId(invasion.node) : undefined,
         score: goalReward ? 72 : 58,
+        rewardCatalogId: reward.catalogId,
+        inventoryCount: status.ownedCount ?? undefined,
+        inventoryTooltip: status.tooltip,
+        parentWeaponStatus: status.parentWeaponStatus ?? undefined,
     };
 }
 
@@ -239,7 +277,7 @@ export function buildFarmRightNowMatches(input: FarmRightNowInput): FarmRightNow
     }
     const goalCatalogIds = new Set(
         (input.goalItems ?? [])
-            .map((goal) => (typeof goal === "string" ? "" : goal.catalogId ?? ""))
+            .map((goal) => typeof goal === "string" || !goal.catalogId ? "" : getCanonicalCatalogId(goal.catalogId))
             .filter(Boolean),
     );
     if (goalCatalogIds.size > 0) {
@@ -267,7 +305,7 @@ export function buildFarmRightNowMatches(input: FarmRightNowInput): FarmRightNow
     }
     for (const invasion of data.invasions ?? []) {
         if (!invasion.completed) {
-            const match = invasionMatches(invasion, names);
+            const match = invasionMatches(invasion, goalCatalogIds, input);
             if (match) matches.push(match);
         }
     }

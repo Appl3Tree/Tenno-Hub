@@ -1,9 +1,16 @@
+import {
+    hasUnownedInvasionWeaponPart,
+    type InvasionRewardInventoryLike,
+    type InvasionRewardMasteryLike,
+} from "../../domain/logic/invasionRewards";
 import type { LiveOpportunity } from "../../domain/logic/liveOpportunities";
 import {
     alertCompletionKey,
     eventCompletionKey,
     getInvasionCompletionPercent,
+    isWorldStateEntryActive,
     type Invasion,
+    type InvasionReward,
     type NightwaveAct,
     type WorldStateAlert,
     type WsEvent,
@@ -24,6 +31,8 @@ export type BellUrgentReward = {
     defender: string;
     attackerReward: string;
     defenderReward: string;
+    attackerRewardData: InvasionReward | null;
+    defenderRewardData: InvasionReward | null;
     attackerTone: BellFactionTone;
     defenderTone: BellFactionTone;
     vsInfestation: boolean;
@@ -38,6 +47,8 @@ export type BellInvasionItem = {
     defender: string;
     attackerReward: string;
     defenderReward: string;
+    attackerRewardData: InvasionReward | null;
+    defenderRewardData: InvasionReward | null;
     attackerTone: BellFactionTone;
     defenderTone: BellFactionTone;
     vsInfestation: boolean;
@@ -77,18 +88,22 @@ export type BellGoalSignal = {
 
 export type LiveBellSummary = {
     urgentRewards: BellUrgentReward[];
+    urgentEvents: BellActiveItem[];
     allInvasions: BellInvasionItem[];
     activeItems: BellActiveItem[];
     goalSignals: BellGoalSignal[];
 };
 
+/**
+ * Only genuinely rare rewards qualify as Urgent. Routine Lab Resources
+ * (Fieldron, Detonite Injector, Mutagen Mass) and Mutalist Alad V Nav
+ * stay in the Invasions tab unless matched by an active pinned goal.
+ */
 const URGENT_REWARD_PATTERNS: ReadonlyArray<{ pattern: RegExp; tag: string }> = [
     { pattern: /orokin catalyst/i, tag: "Catalyst" },
     { pattern: /orokin reactor/i, tag: "Reactor" },
     { pattern: /\bforma\b/i, tag: "Forma" },
     { pattern: /exilus/i, tag: "Exilus" },
-    { pattern: /mutalist alad v/i, tag: "Alad V Nav" },
-    { pattern: /\b(fieldron|detonite|mutagen)\b/i, tag: "Lab Resource" },
 ];
 
 function collectInvasionRewards(invasion: Invasion): string {
@@ -101,7 +116,7 @@ function collectInvasionRewards(invasion: Invasion): string {
         .join(" · ");
 }
 
-function resolveHighlightTag(rewardText: string): string | null {
+function resolveRareHighlightTag(rewardText: string): string | null {
     for (const entry of URGENT_REWARD_PATTERNS) {
         if (entry.pattern.test(rewardText)) return entry.tag;
     }
@@ -150,6 +165,8 @@ export function buildLiveBellSummary(input: {
     events: readonly WsEvent[];
     nightwave: readonly NightwaveAct[];
     opportunities?: readonly LiveOpportunity[];
+    inventory?: InvasionRewardInventoryLike | null;
+    mastery?: InvasionRewardMasteryLike | null;
     now: number;
     doneInvasions?: ReadonlySet<string>;
     doneAlerts?: ReadonlySet<string>;
@@ -158,10 +175,20 @@ export function buildLiveBellSummary(input: {
 }): LiveBellSummary {
     const urgentRewards: BellUrgentReward[] = [];
     const allInvasions: BellInvasionItem[] = [];
+    const urgentInvasionIds = new Set<string>();
+
     for (const invasion of input.invasions) {
         if (invasion.completed) continue;
         const rewardSummary = collectInvasionRewards(invasion);
-        const highlightTag = resolveHighlightTag(rewardSummary);
+        const rareTag = resolveRareHighlightTag(rewardSummary);
+        const weaponPartTag = !rareTag && hasUnownedInvasionWeaponPart(
+            [invasion.attackerReward, invasion.defenderReward],
+            input.inventory,
+            input.mastery,
+        )
+            ? "Weapon Part"
+            : null;
+        const highlightTag = rareTag ?? weaponPartTag;
         const completion = Math.max(0, Math.min(100, getInvasionCompletionPercent(invasion)));
         const attackerReward = invasion.attackerReward?.asString ?? "";
         const defenderReward = invasion.defenderReward?.asString ?? "";
@@ -177,6 +204,8 @@ export function buildLiveBellSummary(input: {
             defender: invasion.defendingFaction,
             attackerReward,
             defenderReward,
+            attackerRewardData: invasion.attackerReward,
+            defenderRewardData: invasion.defenderReward,
             attackerTone,
             defenderTone,
             vsInfestation: invasion.vsInfestation,
@@ -187,6 +216,7 @@ export function buildLiveBellSummary(input: {
         });
 
         if (!highlightTag) continue;
+        urgentInvasionIds.add(invasion.id);
         urgentRewards.push({
             kind: "invasion",
             invasionId: invasion.id,
@@ -199,6 +229,8 @@ export function buildLiveBellSummary(input: {
             defender: invasion.defendingFaction,
             attackerReward,
             defenderReward,
+            attackerRewardData: invasion.attackerReward,
+            defenderRewardData: invasion.defenderReward,
             attackerTone,
             defenderTone,
             vsInfestation: invasion.vsInfestation,
@@ -214,12 +246,14 @@ export function buildLiveBellSummary(input: {
         return right.completion - left.completion;
     });
 
+    const urgentAlertIds = new Set<string>();
     for (const alert of input.alerts) {
-        if (alert.expiry && new Date(alert.expiry).getTime() <= input.now) continue;
+        if (!isWorldStateEntryActive(alert, input.now)) continue;
         const rewardText = [alert.reward, ...alert.items].filter(Boolean).join(" · ");
-        const highlightTag = resolveHighlightTag(rewardText);
-        if (!highlightTag || !["Catalyst", "Reactor", "Forma", "Exilus"].includes(highlightTag)) continue;
+        const highlightTag = resolveRareHighlightTag(rewardText);
+        if (!highlightTag) continue;
         const completionKey = alertCompletionKey(alert);
+        urgentAlertIds.add(alert.id);
         urgentRewards.push({
             kind: "alert",
             invasionId: `alert:${alert.id}`,
@@ -233,6 +267,8 @@ export function buildLiveBellSummary(input: {
             defender: "",
             attackerReward: alert.reward || alert.items.join(" · "),
             defenderReward: "",
+            attackerRewardData: null,
+            defenderRewardData: null,
             attackerTone: resolveFactionTone(alert.faction),
             defenderTone: "neutral",
             vsInfestation: false,
@@ -245,8 +281,12 @@ export function buildLiveBellSummary(input: {
         return right.completion - left.completion;
     });
 
+    const activeAlerts = input.alerts.filter((alert) => isWorldStateEntryActive(alert, input.now));
+    const activeEvents = input.events.filter((event) => isWorldStateEntryActive(event, input.now));
+    const activeNightwave = input.nightwave.filter((act) => isWorldStateEntryActive(act, input.now));
+
     const activeItems: BellActiveItem[] = [
-        ...input.alerts.map((alert) => {
+        ...activeAlerts.map((alert) => {
             const completionKey = alertCompletionKey(alert);
             const rewardText =
                 alert.reward ||
@@ -273,7 +313,7 @@ export function buildLiveBellSummary(input: {
                 categoryLabel: "Alert",
             };
         }),
-        ...input.events.map((event) => {
+        ...activeEvents.map((event) => {
             const completionKey = eventCompletionKey(event);
             const rewardText = event.rewards
                 .map((r) => r.asString || r.items.join(", "))
@@ -299,7 +339,7 @@ export function buildLiveBellSummary(input: {
                 categoryLabel: "Event",
             };
         }),
-        ...input.nightwave.map((act) => ({
+        ...activeNightwave.map((act) => ({
             id: act.id,
             kind: "nightwave" as const,
             label: act.title,
@@ -313,61 +353,71 @@ export function buildLiveBellSummary(input: {
             categoryLabel: act.isElite ? "Elite Weekly" : act.isDaily ? "Daily" : "Weekly",
         })),
     ]
-        .filter((item) => !item.expiry || new Date(item.expiry).getTime() > input.now)
         .sort((left, right) => {
             if (left.isDone !== right.isDone) return left.isDone ? 1 : -1;
             const order = { alert: 0, event: 1, nightwave: 2 };
             return order[left.kind] - order[right.kind];
         });
 
-    const goalSignals: BellGoalSignal[] = (input.opportunities ?? [])
-        .filter(
-            (opp) =>
-                opp.accessState === "ready" &&
-                opp.matchReasons.some((reason) => /goal|relic match|unowned/i.test(reason)),
-        )
-        .slice(0, 3)
-        .map((opp) => {
-            const hasGoal = opp.matchReasons.some((reason) => /goal|relic match/i.test(reason));
-            const reason = hasGoal
-                ? (opp.matchReasons[0] ?? "Matches pinned goal")
-                : `Unowned · ${opp.matchReasons[0] ?? "Equipment"}`;
-            return {
-                id: opp.id,
-                title: opp.title,
-                subtitle: opp.subtitle,
-                reason,
-                category: opp.category,
-                targetPage: opp.targetPage,
-            };
-        });
+    const urgentEvents = activeItems.filter((item) => item.kind === "event");
+    const activeEventIds = new Set(urgentEvents.map((item) => item.id));
+    const doneAlertIds = new Set(
+        activeItems.filter((item) => item.kind === "alert" && item.isDone).map((item) => item.id),
+    );
 
-    return { urgentRewards, allInvasions, activeItems, goalSignals };
+    const goalSignals: BellGoalSignal[] = (input.opportunities ?? [])
+        .filter((opp) => {
+            if (opp.accessState !== "ready") return false;
+            // Urgent goal signals are strictly pinned-goal matches; unpinned "Unowned"
+            // vendor/catalogue offers (e.g. Varzia Prime Resurgence) must not pollute Urgent.
+            const hasPinnedGoalMatch = opp.matchReasons.some((reason) =>
+                /^goal match\b|\bgoal relics?\b|\brelic match\b/i.test(reason),
+            );
+            if (!hasPinnedGoalMatch) return false;
+
+            // Exclude activities already completed or already shown in Urgent sections.
+            if (opp.id.startsWith("invasion:")) {
+                const invId = opp.id.slice("invasion:".length);
+                if (input.doneInvasions?.has(invId) || urgentInvasionIds.has(invId)) return false;
+            }
+            if (opp.id.startsWith("alert:")) {
+                const alertId = opp.id.slice("alert:".length);
+                if (doneAlertIds.has(alertId) || urgentAlertIds.has(alertId)) return false;
+            }
+            if (opp.id.startsWith("event:")) {
+                const eventId = opp.id.slice("event:".length);
+                if (activeEventIds.has(eventId)) return false;
+            }
+            return true;
+        })
+        .slice(0, 3)
+        .map((opp) => ({
+            id: opp.id,
+            title: opp.title,
+            subtitle: opp.subtitle,
+            reason: opp.matchReasons[0] ?? "Matches pinned goal",
+            category: opp.category,
+            targetPage: opp.targetPage,
+        }));
+
+    return { urgentRewards, urgentEvents, allInvasions, activeItems, goalSignals };
 }
 
 /**
- * Counts only high-signal pending items so the bell badge stays calm and informative
- * instead of showing noisy weekly-challenge totals.
+ * Counts only pending Urgent items so the topbar bell badge matches the Urgent tab
+ * and clears cleanly once urgent rewards, limited events, goal matches, and active Baro are handled.
  */
 export function getBellBadgeCount(
     summary: LiveBellSummary,
-    flags: { baroActive: boolean; sentientActive: boolean; varziaActive?: boolean },
+    flags: { baroActive: boolean },
 ): number {
-    const pendingUrgent = summary.urgentRewards.filter((item) => !item.isDone).length;
-    const urgentAlertIds = new Set(summary.urgentRewards
-        .filter((item) => item.invasionId.startsWith("alert:"))
-        .map((item) => item.invasionId.slice("alert:".length)));
-    const pendingAlertsAndEvents = summary.activeItems.filter(
-        (item) => !item.isDone
-            && (item.kind === "event" || (item.kind === "alert" && !urgentAlertIds.has(item.id))),
-    ).length;
+    const pendingUrgentRewards = summary.urgentRewards.filter((item) => !item.isDone).length;
+    const pendingUrgentEvents = summary.urgentEvents.filter((item) => !item.isDone).length;
     const readyGoalSignals = summary.goalSignals.length;
     return (
-        pendingUrgent +
-        pendingAlertsAndEvents +
+        pendingUrgentRewards +
+        pendingUrgentEvents +
         readyGoalSignals +
-        Number(flags.baroActive) +
-        Number(flags.sentientActive) +
-        Number(Boolean(flags.varziaActive))
+        Number(flags.baroActive)
     );
 }

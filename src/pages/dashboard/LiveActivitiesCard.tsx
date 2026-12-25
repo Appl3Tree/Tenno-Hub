@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { CatalogThumb } from "../../components/media/CatalogThumb";
+import { InvasionRewardList } from "../../components/worldState/InvasionRewardDisplay";
 import { WorkspaceAction, WorkspacePanel } from "../../components/workspace/WorkspaceChrome";
 import { PR } from "../../domain/ids/prereqIds";
 import { deriveCompletedMap } from "../../domain/logic/syndicatePrereqs";
@@ -140,9 +141,11 @@ export default function LiveActivitiesCard({ data }: { data: DashboardData }) {
     const nodeCompleted = useTrackerStore((s) => s.state.missions?.nodeCompleted ?? EMPTY_BOOL_RECORD);
     const steelPathNodeCompleted = useTrackerStore((s) => s.state.missions?.steelPathNodeCompleted ?? EMPTY_BOOL_RECORD);
     const railjackIntrinsics = useTrackerStore((s) => s.state.intrinsics?.railjack ?? EMPTY_NUM_RECORD);
-    const inventoryCounts = useTrackerStore((s) => s.state.inventory?.counts ?? EMPTY_NUM_RECORD);
+    const inventory = useTrackerStore((s) => s.state.inventory);
+    const inventoryCounts = inventory?.counts ?? EMPTY_NUM_RECORD;
     const accountObservations = useTrackerStore((s) => s.state.accountObservations);
-    const masteredItems = useTrackerStore((s) => s.state.mastery?.mastered ?? EMPTY_BOOL_RECORD);
+    const mastery = useTrackerStore((s) => s.state.mastery);
+    const masteredItems = mastery?.mastered ?? EMPTY_BOOL_RECORD;
 
     const hasOldPeaceAccess = useMemo(() => {
         const merged = deriveCompletedMap(
@@ -1146,45 +1149,44 @@ export default function LiveActivitiesCard({ data }: { data: DashboardData }) {
                                         </div>
 
                                         <div className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
-                                            {inv.vsInfestation ? (() => {
-                                                const defThumb = defenderReward ? resolveLiveRewardThumb(defenderReward) : null;
-                                                return (
+                                            {inv.vsInfestation ? (
+                                                <span className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1 text-[color:var(--wf-text)]">
+                                                    <span>Infested Outbreak · Run 3 missions →</span>
+                                                    <InvasionRewardList
+                                                        reward={inv.defenderReward}
+                                                        fallbackLabel={defenderReward || "Battle Pay"}
+                                                        inventory={inventory}
+                                                        mastery={mastery}
+                                                        variant="pill"
+                                                        resolveFallbackThumb={resolveLiveRewardThumb}
+                                                    />
+                                                </span>
+                                            ) : (
+                                                <>
                                                     <span className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1 text-[color:var(--wf-text)]">
-                                                        <span>Infested Outbreak · Run 3 missions →</span>
-                                                        {defThumb ? (
-                                                            <CatalogThumb catalogId={defThumb.catalogId} name={defThumb.name} size="xs" />
-                                                        ) : null}
-                                                        <strong className="text-[color:var(--wf-text-strong)]">
-                                                            {defenderReward || "Battle Pay"}
-                                                        </strong>
+                                                        <span>Support {inv.attackingFaction} (3 runs) →</span>
+                                                        <InvasionRewardList
+                                                            reward={inv.attackerReward}
+                                                            fallbackLabel={attackerReward || "No item reward"}
+                                                            inventory={inventory}
+                                                            mastery={mastery}
+                                                            variant="pill"
+                                                            resolveFallbackThumb={resolveLiveRewardThumb}
+                                                        />
                                                     </span>
-                                                );
-                                            })() : (() => {
-                                                const atkThumb = attackerReward ? resolveLiveRewardThumb(attackerReward) : null;
-                                                const defThumb = defenderReward ? resolveLiveRewardThumb(defenderReward) : null;
-                                                return (
-                                                    <>
-                                                        <span className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1 text-[color:var(--wf-text)]">
-                                                            <span>Support {inv.attackingFaction} (3 runs) →</span>
-                                                            {atkThumb ? (
-                                                                <CatalogThumb catalogId={atkThumb.catalogId} name={atkThumb.name} size="xs" />
-                                                            ) : null}
-                                                            <strong className="text-[color:var(--wf-text-strong)]">
-                                                                {attackerReward || "No item reward"}
-                                                            </strong>
-                                                        </span>
-                                                        <span className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1 text-[color:var(--wf-text)]">
-                                                            <span>Support {inv.defendingFaction} (3 runs) →</span>
-                                                            {defThumb ? (
-                                                                <CatalogThumb catalogId={defThumb.catalogId} name={defThumb.name} size="xs" />
-                                                            ) : null}
-                                                            <strong className="text-[color:var(--wf-text-strong)]">
-                                                                {defenderReward || "No item reward"}
-                                                            </strong>
-                                                        </span>
-                                                    </>
-                                                );
-                                            })()}
+                                                    <span className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2 py-1 text-[color:var(--wf-text)]">
+                                                        <span>Support {inv.defendingFaction} (3 runs) →</span>
+                                                        <InvasionRewardList
+                                                            reward={inv.defenderReward}
+                                                            fallbackLabel={defenderReward || "No item reward"}
+                                                            inventory={inventory}
+                                                            mastery={mastery}
+                                                            variant="pill"
+                                                            resolveFallbackThumb={resolveLiveRewardThumb}
+                                                        />
+                                                    </span>
+                                                </>
+                                            )}
                                         </div>
                                     </div>
                                 );

@@ -32,6 +32,7 @@ interface RawCountedItem {
     count?: number;
     type?: string;
     key?: string;
+    uniqueName?: string;
 }
 
 interface RawReward {
@@ -522,11 +523,17 @@ export type WsEvent = {
     interimSteps: WsEventInterimStep[];
 };
 
+export type InvasionRewardCountedItem = {
+    type: string;
+    count: number;
+    uniqueName?: string;
+};
+
 export type InvasionReward = {
     asString: string;
     items?: string[];
     credits?: number;
-    countedItems?: Array<{ type: string; count: number }>;
+    countedItems?: InvasionRewardCountedItem[];
 };
 
 export type Invasion = {
@@ -1871,8 +1878,17 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
 
                         function buildReward(r: RawReward | undefined): InvasionReward | null {
                             if (!r) return null;
-                            const countedItems: Array<{ type: string; count: number }> = Array.isArray(r.countedItems)
-                                ? r.countedItems.map((ci) => ({ type: ci.type ?? ci.key ?? "", count: ci.count ?? 1 }))
+                            const countedItems: InvasionRewardCountedItem[] = Array.isArray(r.countedItems)
+                                ? r.countedItems.map((ci) => {
+                                    const uniqueName = typeof ci.uniqueName === "string" && ci.uniqueName.trim().length > 0
+                                        ? ci.uniqueName.trim()
+                                        : undefined;
+                                    return {
+                                        type: ci.type ?? ci.key ?? "",
+                                        count: ci.count ?? 1,
+                                        ...(uniqueName ? { uniqueName } : {}),
+                                    };
+                                })
                                 : [];
                             const items: string[] = Array.isArray(r.items) ? r.items.filter((x): x is string => Boolean(x)) : [];
                             const parts: string[] = [

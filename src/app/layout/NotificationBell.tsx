@@ -1,7 +1,12 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { CatalogThumb } from "../../components/media/CatalogThumb";
+import { InvasionRewardList } from "../../components/worldState/InvasionRewardDisplay";
 import { fmtMs, getNextResets } from "../../components/resetTracker/resetTrackerTime";
+import type {
+    InvasionRewardInventoryLike,
+    InvasionRewardMasteryLike,
+} from "../../domain/logic/invasionRewards";
 import type {
     buildLiveOpportunities as BuildLiveOpportunitiesFn,
     LiveOpportunity,
@@ -10,7 +15,11 @@ import type { PageKey, UserGoalV1, WorldStateCategoryKey } from "../../domain/mo
 import { useFarmingPlannerPreferences } from "../../lib/farmingPlannerPreferences";
 import { useVisibleWorldActivitySummary } from "../../lib/useVisibleWorldActivitySummary";
 import { useWorldStateNow, useWorldStateSnapshot } from "../../lib/useWorldStateData";
-import { getCurrentOrNextVoidTrader, isWorldStateEntryActive } from "../../lib/worldStateCache";
+import {
+    getCurrentOrNextVoidTrader,
+    isWorldStateEntryActive,
+    type InvasionReward,
+} from "../../lib/worldStateCache";
 import {
     compareInvasionRewardPrices,
     formatMarketPriceTooltip,
@@ -18,7 +27,6 @@ import {
     useInvasionMarketPrices,
     type InvasionMarketPriceSnapshot,
 } from "../../lib/warframeMarket";
-
 import { setPendingWorldStateTarget, type WorldStateTabId } from "../../lib/worldStateNavigation";
 import { useTrackerStore } from "../../store/store";
 import {
@@ -29,100 +37,15 @@ import {
     type BellGoalSignal,
 } from "./liveBellSummary";
 
-function renderInvasionSideRewards(args: {
-    attacker: string;
-    defender: string;
-    attackerReward: string;
-    defenderReward: string;
-    vsInfestation: boolean;
-    marketPrices: InvasionMarketPriceSnapshot | null;
-}) {
-    if (args.vsInfestation) {
-        const defThumb = args.defenderReward ? resolveBellRewardThumb(args.defenderReward) : null;
-        return (
-            <span className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-1 text-[color:var(--wf-text)]">
-                <span>Run 3 missions against Infested →</span>
-                {defThumb ? (
-                    <CatalogThumb catalogId={defThumb.catalogId} name={defThumb.name} size="xs" />
-                ) : null}
-                <strong className="text-[color:var(--wf-text-strong)]">
-                    {args.defenderReward || "Battle Pay"}
-                </strong>
-            </span>
-        );
-    }
-
-    const atkThumb = args.attackerReward ? resolveBellRewardThumb(args.attackerReward) : null;
-    const defThumb = args.defenderReward ? resolveBellRewardThumb(args.defenderReward) : null;
-    const priceCmp = compareInvasionRewardPrices(
-        args.attackerReward,
-        args.defenderReward,
-        args.marketPrices,
-    );
-    const atkBetter = priceCmp.betterSide === "attacker";
-    const defBetter = priceCmp.betterSide === "defender";
-
-    return (
-        <>
-            <span
-                className={`inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border px-2 py-1 text-[color:var(--wf-text)] ${
-                    atkBetter
-                        ? "border-emerald-500/50 bg-emerald-500/10"
-                        : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]"
-                }`}
-            >
-                <span>Support {args.attacker} (3 runs) →</span>
-                {atkThumb ? (
-                    <CatalogThumb catalogId={atkThumb.catalogId} name={atkThumb.name} size="xs" />
-                ) : null}
-                <strong className="text-[color:var(--wf-text-strong)]">
-                    {args.attackerReward || "No item reward"}
-                </strong>
-                {priceCmp.attackerPrice?.avgPrice != null ? (
-                    <a
-                        href={priceCmp.attackerPrice.marketUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        title={formatMarketPriceTooltip(priceCmp.attackerPrice, args.marketPrices?.generatedAtIso)}
-                        className={`font-mono text-[10px] hover:underline ${atkBetter ? "font-semibold text-emerald-400" : "text-cyan-400"}`}
-                    >
-                        ~{formatPlatPrice(priceCmp.attackerPrice.avgPrice)}
-                        {atkBetter ? ` (+${formatPlatPrice(priceCmp.deltaPlat)})` : ""}
-                    </a>
-                ) : null}
-            </span>
-            <span
-                className={`inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border px-2 py-1 text-[color:var(--wf-text)] ${
-                    defBetter
-                        ? "border-emerald-500/50 bg-emerald-500/10"
-                        : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]"
-                }`}
-            >
-                <span>Support {args.defender} (3 runs) →</span>
-                {defThumb ? (
-                    <CatalogThumb catalogId={defThumb.catalogId} name={defThumb.name} size="xs" />
-                ) : null}
-                <strong className="text-[color:var(--wf-text-strong)]">
-                    {args.defenderReward || "No item reward"}
-                </strong>
-                {priceCmp.defenderPrice?.avgPrice != null ? (
-                    <a
-                        href={priceCmp.defenderPrice.marketUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        title={formatMarketPriceTooltip(priceCmp.defenderPrice, args.marketPrices?.generatedAtIso)}
-                        className={`font-mono text-[10px] hover:underline ${defBetter ? "font-semibold text-emerald-400" : "text-cyan-400"}`}
-                    >
-                        ~{formatPlatPrice(priceCmp.defenderPrice.avgPrice)}
-                        {defBetter ? ` (+${formatPlatPrice(priceCmp.deltaPlat)})` : ""}
-                    </a>
-                ) : null}
-            </span>
-        </>
-    );
-}
-
 type BellTabId = "urgent" | "alerts" | "invasions" | "nightwave";
+
+interface CompletedDrawerRow {
+    key: string;
+    label: string;
+    meta?: string;
+    undoAriaLabel: string;
+    onUndo: () => void;
+}
 
 const EMPTY_WORLD_STATE_IDS: string[] = [];
 const EMPTY_GOALS: never[] = [];
@@ -175,6 +98,106 @@ function resolveBellRewardThumb(rawLabel: string): { name: string; catalogId?: s
     return { name: primary };
 }
 
+function renderInvasionSideRewards(args: {
+    attacker: string;
+    defender: string;
+    attackerReward: string;
+    defenderReward: string;
+    attackerRewardData: InvasionReward | null;
+    defenderRewardData: InvasionReward | null;
+    vsInfestation: boolean;
+    marketPrices: InvasionMarketPriceSnapshot | null;
+    inventory?: InvasionRewardInventoryLike | null;
+    mastery?: InvasionRewardMasteryLike | null;
+}) {
+    if (args.vsInfestation) {
+        return (
+            <span className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-1 text-[color:var(--wf-text)]">
+                <span>Run 3 missions against Infested →</span>
+                <InvasionRewardList
+                    reward={args.defenderRewardData}
+                    fallbackLabel={args.defenderReward || "Battle Pay"}
+                    inventory={args.inventory}
+                    mastery={args.mastery}
+                    variant="pill"
+                    resolveFallbackThumb={resolveBellRewardThumb}
+                />
+            </span>
+        );
+    }
+
+    const priceCmp = compareInvasionRewardPrices(
+        args.attackerReward,
+        args.defenderReward,
+        args.marketPrices,
+    );
+    const atkBetter = priceCmp.betterSide === "attacker";
+    const defBetter = priceCmp.betterSide === "defender";
+
+    return (
+        <>
+            <span
+                className={`inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border px-2 py-1 text-[color:var(--wf-text)] ${
+                    atkBetter
+                        ? "border-emerald-500/50 bg-emerald-500/10"
+                        : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]"
+                }`}
+            >
+                <span>Support {args.attacker} (3 runs) →</span>
+                <InvasionRewardList
+                    reward={args.attackerRewardData}
+                    fallbackLabel={args.attackerReward || "No item reward"}
+                    inventory={args.inventory}
+                    mastery={args.mastery}
+                    variant="pill"
+                    resolveFallbackThumb={resolveBellRewardThumb}
+                />
+                {priceCmp.attackerPrice?.avgPrice != null ? (
+                    <a
+                        href={priceCmp.attackerPrice.marketUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={formatMarketPriceTooltip(priceCmp.attackerPrice, args.marketPrices?.generatedAtIso)}
+                        className={`font-mono text-[10px] hover:underline ${atkBetter ? "font-semibold text-emerald-400" : "text-cyan-400"}`}
+                    >
+                        ~{formatPlatPrice(priceCmp.attackerPrice.avgPrice)}
+                        {atkBetter ? ` (+${formatPlatPrice(priceCmp.deltaPlat)})` : ""}
+                    </a>
+                ) : null}
+            </span>
+            <span
+                className={`inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border px-2 py-1 text-[color:var(--wf-text)] ${
+                    defBetter
+                        ? "border-emerald-500/50 bg-emerald-500/10"
+                        : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]"
+                }`}
+            >
+                <span>Support {args.defender} (3 runs) →</span>
+                <InvasionRewardList
+                    reward={args.defenderRewardData}
+                    fallbackLabel={args.defenderReward || "No item reward"}
+                    inventory={args.inventory}
+                    mastery={args.mastery}
+                    variant="pill"
+                    resolveFallbackThumb={resolveBellRewardThumb}
+                />
+                {priceCmp.defenderPrice?.avgPrice != null ? (
+                    <a
+                        href={priceCmp.defenderPrice.marketUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={formatMarketPriceTooltip(priceCmp.defenderPrice, args.marketPrices?.generatedAtIso)}
+                        className={`font-mono text-[10px] hover:underline ${defBetter ? "font-semibold text-emerald-400" : "text-cyan-400"}`}
+                    >
+                        ~{formatPlatPrice(priceCmp.defenderPrice.avgPrice)}
+                        {defBetter ? ` (+${formatPlatPrice(priceCmp.deltaPlat)})` : ""}
+                    </a>
+                ) : null}
+            </span>
+        </>
+    );
+}
+
 function resolveGoalSignalThumb(
     signal: BellGoalSignal,
     goals: ReadonlyArray<UserGoalV1>,
@@ -219,9 +242,76 @@ function resolveGoalSignalThumb(
     return { name: signal.title };
 }
 
+function BellCompletedDrawer({
+    rows,
+    expanded,
+    onToggle,
+}: {
+    rows: readonly CompletedDrawerRow[];
+    expanded: boolean;
+    onToggle: () => void;
+}) {
+    if (rows.length === 0) return null;
+
+    return (
+        <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/70">
+            <button
+                type="button"
+                aria-expanded={expanded}
+                onClick={onToggle}
+                className="flex min-h-[34px] w-full items-center justify-between gap-2 px-3 py-1.5 text-left text-[11px] font-medium text-[color:var(--wf-text-muted)] transition-colors hover:text-[color:var(--wf-text-strong)]"
+            >
+                <span className="inline-flex items-center gap-1.5">
+                    <span className="text-[10px] text-[color:var(--wf-success)]" aria-hidden="true">✓</span>
+                    <span>Completed ({rows.length})</span>
+                </span>
+                <span className="text-[10px] text-[color:var(--wf-text-dim)]" aria-hidden="true">
+                    {expanded ? "▾" : "▸"}
+                </span>
+            </button>
+            {expanded && (
+                <div className="divide-y divide-[color:var(--wf-border-subtle)]/60 border-t border-[color:var(--wf-border-subtle)]/70 px-2.5 py-1">
+                    {rows.map((row) => (
+                        <div
+                            key={row.key}
+                            className="flex items-center justify-between gap-2 py-1.5 text-[11px]"
+                        >
+                            <div className="flex min-w-0 flex-1 items-center gap-1.5">
+                                <span className="shrink-0 text-[color:var(--wf-success)]" aria-hidden="true">✓</span>
+                                <span className="truncate text-[color:var(--wf-text-dim)] line-through">
+                                    {row.label}
+                                </span>
+                                {row.meta && (
+                                    <span className="shrink-0 font-mono text-[10px] tabular-nums text-[color:var(--wf-text-disabled)]">
+                                        {row.meta}
+                                    </span>
+                                )}
+                            </div>
+                            <button
+                                type="button"
+                                onClick={row.onUndo}
+                                aria-label={row.undoAriaLabel}
+                                className="shrink-0 rounded border border-transparent px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--wf-text-dim)] transition-colors hover:border-[color:var(--wf-border-subtle)] hover:bg-[color:var(--wf-surface-1)] hover:text-[color:var(--wf-text-strong)]"
+                            >
+                                Undo
+                            </button>
+                        </div>
+                    ))}
+                </div>
+            )}
+        </div>
+    );
+}
+
 export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (page: PageKey) => void }) {
     const [open, setOpen] = useState(false);
     const [activeTab, setActiveTab] = useState<BellTabId>("urgent");
+    const [completedOpenByTab, setCompletedOpenByTab] = useState<Record<BellTabId, boolean>>({
+        urgent: false,
+        alerts: false,
+        invasions: false,
+        nightwave: false,
+    });
     const [rightOffsetPx, setRightOffsetPx] = useState(0);
 
     const snapshot = useWorldStateSnapshot();
@@ -240,6 +330,7 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
         hiddenWorldStateCategories,
         goals,
         inventory,
+        mastery,
         completedPrereqs,
         nodeCompleted,
         masteryRank,
@@ -252,6 +343,7 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
             hiddenWorldStateCategories: s.state.ui.hiddenWorldStateCategories ?? EMPTY_WORLD_STATE_IDS,
             goals: s.state.goals ?? EMPTY_GOALS,
             inventory: s.state.inventory,
+            mastery: s.state.mastery,
             completedPrereqs: s.state.prereqs?.completed ?? EMPTY_COMPLETED_MAP,
             nodeCompleted: s.state.missions?.nodeCompleted ?? EMPTY_COMPLETED_MAP,
             masteryRank: s.state.player?.masteryRank ?? null,
@@ -270,8 +362,7 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
     const baroWindow = data ? getCurrentOrNextVoidTrader(data.voidTraders, now) : null;
     const baro = baroWindow?.trader ?? data?.voidTrader ?? null;
     const baroActive = baroWindow ? baroWindow.active : Boolean(baro && isWorldStateEntryActive(baro, now));
-    const varziaActive = Boolean(data?.vaultTrader && isWorldStateEntryActive(data.vaultTrader, now));
-    const sentientActive = Boolean(data?.sentientOutposts && isWorldStateEntryActive(data.sentientOutposts, now));
+    const showBaroInUrgent = Boolean(baro && !isHidden("baro") && baroActive);
     const baroMs = baro ? new Date(baro.activation).getTime() - now : 0;
 
     const [liveOppModule, setLiveOppModule] = useState<{ buildLiveOpportunities: typeof BuildLiveOpportunitiesFn } | null>(null);
@@ -313,6 +404,8 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                 events: isHidden("events") ? [] : activitySummary.events,
                 nightwave: isHidden("nightwave") ? [] : activitySummary.nightwave,
                 opportunities,
+                inventory,
+                mastery,
                 now,
                 doneInvasions: new Set(doneInvasions),
                 doneAlerts: new Set(doneActivityInstances),
@@ -330,36 +423,145 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
             doneInvasions,
             doneNightwaveChallenges,
             hiddenWorldStateCategories,
+            inventory,
+            mastery,
             now,
             opportunities,
         ],
     );
 
-    const badgeCount = getBellBadgeCount(summary, {
-        baroActive: !isHidden("baro") && baroActive,
-        sentientActive: !isHidden("sentient") && sentientActive,
-        varziaActive: !isHidden("varzia") && varziaActive,
-    });
-
-    const dailyResetCountdown = useMemo(
-        () => fmtMs(getNextResets(new Date(now)).primary_daily.getTime() - now),
-        [now],
+    const pendingUrgentRewards = useMemo(
+        () => summary.urgentRewards.filter((item) => !item.isDone),
+        [summary.urgentRewards],
+    );
+    const doneUrgentRewards = useMemo(
+        () => summary.urgentRewards.filter((item) => item.isDone),
+        [summary.urgentRewards],
+    );
+    const pendingUrgentEvents = useMemo(
+        () => summary.urgentEvents.filter((item) => !item.isDone),
+        [summary.urgentEvents],
+    );
+    const doneUrgentEvents = useMemo(
+        () => summary.urgentEvents.filter((item) => item.isDone),
+        [summary.urgentEvents],
     );
 
     const alertsAndEvents = useMemo(
         () => summary.activeItems.filter((item) => item.kind === "alert" || item.kind === "event"),
         [summary.activeItems],
     );
+    const pendingAlertsAndEvents = useMemo(
+        () => alertsAndEvents.filter((item) => !item.isDone),
+        [alertsAndEvents],
+    );
+    const doneAlertsAndEvents = useMemo(
+        () => alertsAndEvents.filter((item) => item.isDone),
+        [alertsAndEvents],
+    );
+
+    const pendingInvasions = useMemo(
+        () => summary.allInvasions.filter((inv) => !inv.isDone),
+        [summary.allInvasions],
+    );
+    const doneInvasionsList = useMemo(
+        () => summary.allInvasions.filter((inv) => inv.isDone),
+        [summary.allInvasions],
+    );
+
     const nightwaveItems = useMemo(
         () => summary.activeItems.filter((item) => item.kind === "nightwave"),
         [summary.activeItems],
     );
+    const pendingNightwave = useMemo(
+        () => nightwaveItems.filter((item) => !item.isDone),
+        [nightwaveItems],
+    );
+    const doneNightwaveList = useMemo(
+        () => nightwaveItems.filter((item) => item.isDone),
+        [nightwaveItems],
+    );
 
-    const urgentTabCount =
-        summary.urgentRewards.length +
-        summary.goalSignals.length +
-        Number(!isHidden("varzia") && varziaActive) +
-        Number(!isHidden("sentient") && sentientActive);
+    const urgentPendingCount = getBellBadgeCount(summary, {
+        baroActive: showBaroInUrgent,
+    });
+    const badgeCount = urgentPendingCount;
+
+    const dailyResetCountdown = useMemo(
+        () => fmtMs(getNextResets(new Date(now)).primary_daily.getTime() - now),
+        [now],
+    );
+
+    const doneUrgentRows = useMemo<CompletedDrawerRow[]>(
+        () => [
+            ...doneUrgentRewards.map((item) => ({
+                key: item.invasionId,
+                label: `${item.highlightTag} · ${item.rewardSummary}`,
+                meta: item.node,
+                undoAriaLabel: `Mark ${item.kind} not done: ${item.node}`,
+                onUndo: () => {
+                    if (item.kind === "alert" && item.completionKey) {
+                        setWorldStateActivityInstanceDone(item.completionKey, false);
+                    } else {
+                        toggleInvasionDone(item.invasionId);
+                    }
+                },
+            })),
+            ...doneUrgentEvents.map((ev) => ({
+                key: `event:${ev.id}`,
+                label: ev.label,
+                meta: formatBellExpiry(ev.expiry, now),
+                undoAriaLabel: `Mark event not done: ${ev.label}`,
+                onUndo: () => {
+                    if (ev.completionKey) toggleEventInstanceDone(ev.completionKey);
+                },
+            })),
+        ],
+        [doneUrgentEvents, doneUrgentRewards, now, setWorldStateActivityInstanceDone, toggleEventInstanceDone, toggleInvasionDone],
+    );
+
+    const doneAlertRows = useMemo<CompletedDrawerRow[]>(
+        () =>
+            doneAlertsAndEvents.map((item) => ({
+                key: `${item.kind}:${item.id}`,
+                label: item.kind === "alert" ? (item.reward || item.missionType || item.label) : item.label,
+                meta: item.node || formatBellExpiry(item.expiry, now),
+                undoAriaLabel: `Mark as not done: ${item.label}`,
+                onUndo: () => {
+                    if (!item.completionKey) return;
+                    if (item.kind === "event") {
+                        toggleEventInstanceDone(item.completionKey);
+                    } else {
+                        setWorldStateActivityInstanceDone(item.completionKey, false);
+                    }
+                },
+            })),
+        [doneAlertsAndEvents, now, setWorldStateActivityInstanceDone, toggleEventInstanceDone],
+    );
+
+    const doneInvasionRows = useMemo<CompletedDrawerRow[]>(
+        () =>
+            doneInvasionsList.map((inv) => ({
+                key: inv.invasionId,
+                label: inv.node,
+                meta: `${inv.completion.toFixed(0)}%`,
+                undoAriaLabel: `Mark invasion not done: ${inv.node}`,
+                onUndo: () => toggleInvasionDone(inv.invasionId),
+            })),
+        [doneInvasionsList, toggleInvasionDone],
+    );
+
+    const doneNightwaveRows = useMemo<CompletedDrawerRow[]>(
+        () =>
+            doneNightwaveList.map((act) => ({
+                key: act.id,
+                label: act.label,
+                meta: typeof act.reputation === "number" ? `+${act.reputation.toLocaleString()}` : undefined,
+                undoAriaLabel: `Mark as not done: ${act.label}`,
+                onUndo: () => toggleNightwaveChallengeDone(act.id),
+            })),
+        [doneNightwaveList, toggleNightwaveChallengeDone],
+    );
 
     useEffect(() => {
         if (!open) return;
@@ -407,11 +609,15 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
         onNavigatePage("world_state");
     }
 
+    function toggleCompletedDrawer(tabId: BellTabId) {
+        setCompletedOpenByTab((prev) => ({ ...prev, [tabId]: !prev[tabId] }));
+    }
+
     const tabs: Array<{ id: BellTabId; label: string; count: number }> = [
-        { id: "urgent", label: "Urgent", count: urgentTabCount },
-        { id: "alerts", label: "Alerts", count: alertsAndEvents.length },
-        { id: "invasions", label: "Invasions", count: summary.allInvasions.length },
-        { id: "nightwave", label: "Nightwave", count: nightwaveItems.length },
+        { id: "urgent", label: "Urgent", count: urgentPendingCount },
+        { id: "alerts", label: "Alerts", count: pendingAlertsAndEvents.length },
+        { id: "invasions", label: "Invasions", count: pendingInvasions.length },
+        { id: "nightwave", label: "Nightwave", count: pendingNightwave.length },
     ];
 
     return (
@@ -544,7 +750,7 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
 
                         {activeTab === "urgent" && (
                             <div className="space-y-2.5">
-                                {summary.urgentRewards.length > 0 && (
+                                {pendingUrgentRewards.length > 0 && (
                                     <section
                                         className="space-y-2 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] p-3"
                                         aria-labelledby="bell-urgent-title"
@@ -553,10 +759,10 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                             id="bell-urgent-title"
                                             className="text-[10px] font-bold uppercase tracking-[0.14em] text-[color:var(--wf-accent-text)]"
                                         >
-                                            Urgent rewards &amp; invasions
+                                            Rare rewards &amp; unowned weapon parts
                                         </div>
                                         <div className="space-y-2">
-                                            {summary.urgentRewards.map((item) => (
+                                            {pendingUrgentRewards.map((item) => (
                                                 <div
                                                     key={item.invasionId}
                                                     className="rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-2.5"
@@ -567,22 +773,13 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                                                 <span className="rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-0.5 text-[10px] font-bold text-[color:var(--wf-accent-gold)]">
                                                                     {item.highlightTag}
                                                                 </span>
-                                                                {(() => {
-                                                                    const leadSource = item.vsInfestation
-                                                                        ? (item.defenderReward || item.rewardSummary)
-                                                                        : (item.attackerReward || item.defenderReward || item.rewardSummary);
-                                                                    const thumb = resolveBellRewardThumb(leadSource);
+                                                                {item.kind === "alert" && (() => {
+                                                                    const thumb = resolveBellRewardThumb(item.rewardSummary);
                                                                     return thumb ? (
                                                                         <CatalogThumb catalogId={thumb.catalogId} name={thumb.name} size="xs" />
                                                                     ) : null;
                                                                 })()}
-                                                                <span
-                                                                    className={`min-w-0 text-xs font-semibold ${
-                                                                        item.isDone
-                                                                            ? "text-[color:var(--wf-text-disabled)] line-through"
-                                                                            : "text-[color:var(--wf-text-strong)]"
-                                                                    }`}
-                                                                >
+                                                                <span className="min-w-0 text-xs font-semibold text-[color:var(--wf-text-strong)]">
                                                                     {item.rewardSummary}
                                                                 </span>
                                                             </div>
@@ -599,10 +796,14 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                                                         </span>
                                                                     </>
                                                                 ) : null}
-                                                                {" · "}
-                                                                <span className="font-mono tabular-nums text-[color:var(--wf-text-dim)]">
-                                                                    {item.completion.toFixed(0)}%
-                                                                </span>
+                                                                {item.kind === "invasion" && (
+                                                                    <>
+                                                                        {" · "}
+                                                                        <span className="font-mono tabular-nums text-[color:var(--wf-text-dim)]">
+                                                                            {item.completion.toFixed(0)}%
+                                                                        </span>
+                                                                    </>
+                                                                )}
                                                             </div>
                                                             {item.kind === "invasion" && (
                                                                 <div className="flex flex-wrap gap-1.5 pt-0.5 text-[11px]">
@@ -611,8 +812,12 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                                                         defender: item.defender,
                                                                         attackerReward: item.attackerReward,
                                                                         defenderReward: item.defenderReward,
+                                                                        attackerRewardData: item.attackerRewardData,
+                                                                        defenderRewardData: item.defenderRewardData,
                                                                         vsInfestation: item.vsInfestation,
                                                                         marketPrices: invasionMarketPrices,
+                                                                        inventory,
+                                                                        mastery,
                                                                     })}
                                                                 </div>
                                                             )}
@@ -621,32 +826,91 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                                             type="button"
                                                             onClick={() =>
                                                                 item.kind === "alert" && item.completionKey
-                                                                    ? setWorldStateActivityInstanceDone(item.completionKey, !item.isDone)
+                                                                    ? setWorldStateActivityInstanceDone(item.completionKey, true)
                                                                     : toggleInvasionDone(item.invasionId)
                                                             }
-                                                            aria-pressed={item.isDone}
-                                                            aria-label={`${
-                                                                item.isDone
-                                                                    ? `Mark ${item.kind} not done`
-                                                                    : `Mark ${item.kind} done`
-                                                            }: ${item.node}`}
-                                                            className={`min-h-[40px] shrink-0 rounded-lg border px-2.5 text-xs font-medium transition-colors ${
-                                                                item.isDone
-                                                                    ? "border-[color:var(--wf-success)] bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
-                                                                    : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]"
-                                                            }`}
+                                                            aria-pressed={false}
+                                                            aria-label={`Mark ${item.kind} done: ${item.node}`}
+                                                            className="min-h-[36px] shrink-0 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 text-xs font-medium text-[color:var(--wf-text-muted)] transition-colors hover:text-[color:var(--wf-text-strong)]"
                                                         >
-                                                            {item.isDone ? "Done ✓" : "Done"}
+                                                            Done
                                                         </button>
                                                     </div>
-                                                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[color:var(--wf-progress-track)]">
-                                                        <div
-                                                            className="h-full rounded-full bg-[color:var(--wf-accent-gold)]"
-                                                            style={{ width: `${item.completion}%` }}
-                                                        />
-                                                    </div>
+                                                    {item.kind === "invasion" && (
+                                                        <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[color:var(--wf-progress-track)]">
+                                                            <div
+                                                                className="h-full rounded-full bg-[color:var(--wf-accent-gold)]"
+                                                                style={{ width: `${item.completion}%` }}
+                                                            />
+                                                        </div>
+                                                    )}
                                                 </div>
                                             ))}
+                                        </div>
+                                    </section>
+                                )}
+
+                                {pendingUrgentEvents.length > 0 && (
+                                    <section
+                                        className="space-y-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] p-3"
+                                        aria-labelledby="bell-urgent-events-title"
+                                    >
+                                        <div
+                                            id="bell-urgent-events-title"
+                                            className="text-[10px] font-bold uppercase tracking-[0.14em] text-[color:var(--wf-accent-gold)]"
+                                        >
+                                            Limited-time events
+                                        </div>
+                                        <div className="space-y-2">
+                                            {pendingUrgentEvents.map((ev) => {
+                                                const metaLine = [ev.node, ev.faction].filter(Boolean).join(" · ");
+                                                return (
+                                                    <div
+                                                        key={ev.id}
+                                                        className="flex items-start justify-between gap-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] p-2.5 text-xs"
+                                                    >
+                                                        <div className="min-w-0 flex-1 space-y-1">
+                                                            <div className="flex flex-wrap items-center gap-1.5">
+                                                                <span className="rounded border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[color:var(--wf-accent-gold)]">
+                                                                    EVENT
+                                                                </span>
+                                                                <span className="font-semibold text-[color:var(--wf-text-strong)]">
+                                                                    {ev.label}
+                                                                </span>
+                                                                {ev.reward && (() => {
+                                                                    const thumb = resolveBellRewardThumb(ev.reward);
+                                                                    return (
+                                                                        <span className="inline-flex max-w-full items-center gap-1 rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] py-0.5 pl-0.5 pr-2 text-[10px] font-semibold text-[color:var(--wf-accent-gold)]">
+                                                                            {thumb ? (
+                                                                                <CatalogThumb catalogId={thumb.catalogId} name={thumb.name} size="xs" />
+                                                                            ) : null}
+                                                                            <span className="truncate">{ev.reward}</span>
+                                                                        </span>
+                                                                    );
+                                                                })()}
+                                                            </div>
+                                                            <div className="text-[11px] text-[color:var(--wf-text-muted)]">
+                                                                {metaLine ? `${metaLine} · ` : ""}
+                                                                <span className="font-mono tabular-nums text-[color:var(--wf-text-dim)]">
+                                                                    Ends in {formatBellExpiry(ev.expiry, now)}
+                                                                </span>
+                                                            </div>
+                                                        </div>
+                                                        <button
+                                                            type="button"
+                                                            disabled={!ev.completionKey}
+                                                            onClick={() => {
+                                                                if (ev.completionKey) toggleEventInstanceDone(ev.completionKey);
+                                                            }}
+                                                            aria-pressed={false}
+                                                            aria-label={`Mark event done: ${ev.label}`}
+                                                            className="min-h-[36px] shrink-0 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 text-xs font-medium text-[color:var(--wf-text-muted)] transition-colors hover:text-[color:var(--wf-text-strong)] disabled:opacity-40"
+                                                        >
+                                                            Done
+                                                        </button>
+                                                    </div>
+                                                );
+                                            })}
                                         </div>
                                     </section>
                                 )}
@@ -666,61 +930,57 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                             {summary.goalSignals.map((signal) => {
                                                 const signalThumb = resolveGoalSignalThumb(signal, goals);
                                                 return (
-                                                <button
-                                                    key={signal.id}
-                                                    type="button"
-                                                    onClick={() => {
-                                                        setOpen(false);
-                                                        onNavigatePage(signal.targetPage);
-                                                    }}
-                                                    className="flex min-h-[44px] w-full items-center justify-between gap-2.5 py-2 text-left text-xs transition-colors hover:text-[color:var(--wf-text-strong)]"
-                                                >
-                                                    <CatalogThumb
-                                                        catalogId={signalThumb.catalogId}
-                                                        name={signalThumb.name}
-                                                        size="xs"
-                                                    />
-                                                    <span className="min-w-0 flex-1">
-                                                        <span className="block truncate font-semibold text-[color:var(--wf-text-strong)]">
-                                                            {signal.title}
-                                                        </span>
-                                                        <span className="block truncate text-[11px] text-[color:var(--wf-text-muted)]">
-                                                            {signal.reason} · {signal.subtitle}
-                                                        </span>
-                                                    </span>
-                                                    <svg
-                                                        className="h-4 w-4 shrink-0 text-[color:var(--wf-accent-text)]"
-                                                        viewBox="0 0 24 24"
-                                                        fill="none"
-                                                        stroke="currentColor"
-                                                        strokeWidth="2"
-                                                        aria-hidden="true"
+                                                    <button
+                                                        key={signal.id}
+                                                        type="button"
+                                                        onClick={() => {
+                                                            setOpen(false);
+                                                            onNavigatePage(signal.targetPage);
+                                                        }}
+                                                        className="flex min-h-[44px] w-full items-center justify-between gap-2.5 py-2 text-left text-xs transition-colors hover:text-[color:var(--wf-text-strong)]"
                                                     >
-                                                        <path d="M7 17 17 7M8 7h9v9" />
-                                                    </svg>
-                                                </button>
+                                                        <CatalogThumb
+                                                            catalogId={signalThumb.catalogId}
+                                                            name={signalThumb.name}
+                                                            size="xs"
+                                                        />
+                                                        <span className="min-w-0 flex-1">
+                                                            <span className="block truncate font-semibold text-[color:var(--wf-text-strong)]">
+                                                                {signal.title}
+                                                            </span>
+                                                            <span className="block truncate text-[11px] text-[color:var(--wf-text-muted)]">
+                                                                {signal.reason} · {signal.subtitle}
+                                                            </span>
+                                                        </span>
+                                                        <svg
+                                                            className="h-4 w-4 shrink-0 text-[color:var(--wf-accent-text)]"
+                                                            viewBox="0 0 24 24"
+                                                            fill="none"
+                                                            stroke="currentColor"
+                                                            strokeWidth="2"
+                                                            aria-hidden="true"
+                                                        >
+                                                            <path d="M7 17 17 7M8 7h9v9" />
+                                                        </svg>
+                                                    </button>
                                                 );
                                             })}
                                         </div>
                                     </section>
                                 )}
 
-                                {baro && !isHidden("baro") && (
+                                {showBaroInUrgent && baro && (
                                     <button
                                         type="button"
                                         onClick={() => openWorldState("traders", "baro")}
-                                        className="flex min-h-[44px] w-full items-center justify-between gap-2 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] px-3 py-2.5 text-left text-xs transition-colors hover:border-[color:var(--wf-border-strong)] hover:bg-[color:var(--wf-hover)]"
+                                        className="flex min-h-[44px] w-full items-center justify-between gap-2 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 py-2.5 text-left text-xs transition-all hover:brightness-110"
                                     >
                                         <div className="min-w-0">
                                             <div className="font-semibold text-[color:var(--wf-accent-gold)]">
                                                 Baro Ki&apos;Teer · {baro.location || "Relay"}
                                             </div>
                                             <div className="mt-0.5 text-[11px] text-[color:var(--wf-text-muted)]">
-                                                {baroActive
-                                                    ? `Here now · ${baro.inventory.length} items · Leaves in ${formatBellExpiry(baro.expiry, now)}`
-                                                    : baroMs > 0
-                                                      ? `Arrives in ${formatBellExpiry(baro.activation, now)}`
-                                                      : "Scheduled"}
+                                                Here now · {baro.inventory.length} items · Leaves in {formatBellExpiry(baro.expiry, now)}
                                             </div>
                                         </div>
                                         <span className="shrink-0 text-[11px] font-semibold text-[color:var(--wf-accent-text)]">
@@ -729,56 +989,33 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                     </button>
                                 )}
 
-                                {varziaActive && !isHidden("varzia") && (
-                                    <button
-                                        type="button"
-                                        onClick={() => openWorldState("traders", "varzia")}
-                                        className="flex min-h-[44px] w-full items-center justify-between gap-2 rounded-xl border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-3 py-2.5 text-left text-xs font-semibold text-[color:var(--wf-accent-text)] transition-all hover:brightness-110"
-                                    >
-                                        <span>
-                                            Varzia · Prime Resurgence active
-                                            {data?.vaultTrader?.expiry
-                                                ? ` · ${formatBellExpiry(data.vaultTrader.expiry, now)}`
-                                                : ""}
-                                        </span>
-                                        <span className="shrink-0 text-[11px]">Open →</span>
-                                    </button>
-                                )}
-
-                                {sentientActive && !isHidden("sentient") && (
-                                    <button
-                                        type="button"
-                                        onClick={() => openWorldState("overview", "sentient-outpost")}
-                                        className="flex min-h-[44px] w-full items-center justify-between gap-2 rounded-xl border border-[color:var(--wf-danger)] bg-[color:var(--wf-danger-soft)] px-3 py-2.5 text-left text-xs font-semibold text-[color:var(--wf-danger)] transition-all hover:brightness-110"
-                                    >
-                                        <span>
-                                            Sentient Outpost active
-                                            {data?.sentientOutposts?.expiry
-                                                ? ` · ${formatBellExpiry(data.sentientOutposts.expiry, now)}`
-                                                : ""}
-                                        </span>
-                                        <span className="shrink-0 text-[11px]">Open →</span>
-                                    </button>
-                                )}
-
-                                {urgentTabCount === 0 && !(baro && !isHidden("baro")) && (
-                                    <div className="rounded-xl border border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-6 text-center text-xs text-[color:var(--wf-text-muted)]">
-                                        No urgent Catalyst, Reactor, Forma, or Goal signals active right now. Check the Alerts &amp; Events, Invasions, or Nightwave tabs.
+                                {urgentPendingCount === 0 && (
+                                    <div className="rounded-xl border border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-5 text-center text-xs text-[color:var(--wf-text-muted)]">
+                                        {doneUrgentRows.length > 0
+                                            ? "All urgent items completed."
+                                            : "No urgent rare rewards, unowned weapon parts, limited events, or goal matches right now."}
                                     </div>
                                 )}
+
+                                <BellCompletedDrawer
+                                    rows={doneUrgentRows}
+                                    expanded={completedOpenByTab.urgent}
+                                    onToggle={() => toggleCompletedDrawer("urgent")}
+                                />
                             </div>
                         )}
 
                         {activeTab === "alerts" && (
                             <div className="space-y-2">
-                                {alertsAndEvents.length === 0 ? (
-                                    <div className="rounded-xl border border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-6 text-center text-xs text-[color:var(--wf-text-muted)]">
-                                        No active Alerts or World Events right now.
+                                {pendingAlertsAndEvents.length === 0 ? (
+                                    <div className="rounded-xl border border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-5 text-center text-xs text-[color:var(--wf-text-muted)]">
+                                        {doneAlertRows.length > 0
+                                            ? "All active Alerts and Events completed."
+                                            : "No active Alerts or World Events right now."}
                                     </div>
                                 ) : (
-                                    alertsAndEvents.map((item) => {
+                                    pendingAlertsAndEvents.map((item) => {
                                         const completionKey = item.completionKey;
-                                        const done = item.isDone;
                                         const metaLine = [item.node, item.faction, item.levelRange]
                                             .filter(Boolean)
                                             .join(" · ");
@@ -793,13 +1030,7 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                                             <span className="rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[color:var(--wf-text-dim)]">
                                                                 {item.badge}
                                                             </span>
-                                                            <span
-                                                                className={`font-semibold ${
-                                                                    done
-                                                                        ? "text-[color:var(--wf-text-disabled)] line-through"
-                                                                        : "text-[color:var(--wf-text-strong)]"
-                                                                }`}
-                                                            >
+                                                            <span className="font-semibold text-[color:var(--wf-text-strong)]">
                                                                 {item.kind === "alert"
                                                                     ? item.missionType || item.label
                                                                     : item.label}
@@ -840,35 +1071,39 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                                             if (item.kind === "event") {
                                                                 toggleEventInstanceDone(completionKey);
                                                             } else {
-                                                                setWorldStateActivityInstanceDone(completionKey, !done);
+                                                                setWorldStateActivityInstanceDone(completionKey, true);
                                                             }
                                                         }}
-                                                        aria-pressed={done}
-                                                        aria-label={`${done ? "Mark as not done" : "Mark as done"}: ${item.label}`}
-                                                        className={`min-h-[40px] shrink-0 rounded-lg border px-2.5 text-xs font-medium transition-colors disabled:opacity-40 ${
-                                                            done
-                                                                ? "border-[color:var(--wf-success)] bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
-                                                                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]"
-                                                        }`}
+                                                        aria-pressed={false}
+                                                        aria-label={`Mark as done: ${item.label}`}
+                                                        className="min-h-[36px] shrink-0 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 text-xs font-medium text-[color:var(--wf-text-muted)] transition-colors hover:text-[color:var(--wf-text-strong)] disabled:opacity-40"
                                                     >
-                                                        {done ? "Done ✓" : "Done"}
+                                                        Done
                                                     </button>
                                                 </div>
                                             </article>
                                         );
                                     })
                                 )}
+
+                                <BellCompletedDrawer
+                                    rows={doneAlertRows}
+                                    expanded={completedOpenByTab.alerts}
+                                    onToggle={() => toggleCompletedDrawer("alerts")}
+                                />
                             </div>
                         )}
 
                         {activeTab === "invasions" && (
                             <div className="space-y-2">
-                                {summary.allInvasions.length === 0 ? (
-                                    <div className="rounded-xl border border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-6 text-center text-xs text-[color:var(--wf-text-muted)]">
-                                        No active Invasions right now.
+                                {pendingInvasions.length === 0 ? (
+                                    <div className="rounded-xl border border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-5 text-center text-xs text-[color:var(--wf-text-muted)]">
+                                        {doneInvasionRows.length > 0
+                                            ? "All active Invasions completed."
+                                            : "No active Invasions right now."}
                                     </div>
                                 ) : (
-                                    summary.allInvasions.map((inv) => (
+                                    pendingInvasions.map((inv) => (
                                         <article
                                             key={inv.invasionId}
                                             className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] p-3 text-xs"
@@ -881,13 +1116,7 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                                                 {inv.highlightTag}
                                                             </span>
                                                         )}
-                                                        <span
-                                                            className={`font-semibold ${
-                                                                inv.isDone
-                                                                    ? "text-[color:var(--wf-text-disabled)] line-through"
-                                                                    : "text-[color:var(--wf-text-strong)]"
-                                                            }`}
-                                                        >
+                                                        <span className="font-semibold text-[color:var(--wf-text-strong)]">
                                                             {inv.node}
                                                         </span>
                                                         {inv.desc && (
@@ -914,15 +1143,11 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                                 <button
                                                     type="button"
                                                     onClick={() => toggleInvasionDone(inv.invasionId)}
-                                                    aria-pressed={inv.isDone}
-                                                    aria-label={`${inv.isDone ? "Mark invasion not done" : "Mark invasion done"}: ${inv.node}`}
-                                                    className={`min-h-[40px] shrink-0 rounded-lg border px-2.5 text-xs font-medium transition-colors ${
-                                                        inv.isDone
-                                                            ? "border-[color:var(--wf-success)] bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
-                                                            : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]"
-                                                    }`}
+                                                    aria-pressed={false}
+                                                    aria-label={`Mark invasion done: ${inv.node}`}
+                                                    className="min-h-[36px] shrink-0 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 text-xs font-medium text-[color:var(--wf-text-muted)] transition-colors hover:text-[color:var(--wf-text-strong)]"
                                                 >
-                                                    {inv.isDone ? "Done ✓" : "Done"}
+                                                    Done
                                                 </button>
                                             </div>
 
@@ -939,81 +1164,84 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                                     defender: inv.defender,
                                                     attackerReward: inv.attackerReward,
                                                     defenderReward: inv.defenderReward,
+                                                    attackerRewardData: inv.attackerRewardData,
+                                                    defenderRewardData: inv.defenderRewardData,
                                                     vsInfestation: inv.vsInfestation,
                                                     marketPrices: invasionMarketPrices,
+                                                    inventory,
+                                                    mastery,
                                                 })}
                                             </div>
-
                                         </article>
                                     ))
                                 )}
+
+                                <BellCompletedDrawer
+                                    rows={doneInvasionRows}
+                                    expanded={completedOpenByTab.invasions}
+                                    onToggle={() => toggleCompletedDrawer("invasions")}
+                                />
                             </div>
                         )}
 
                         {activeTab === "nightwave" && (
                             <div className="space-y-2">
-                                {nightwaveItems.length === 0 ? (
-                                    <div className="rounded-xl border border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-6 text-center text-xs text-[color:var(--wf-text-muted)]">
-                                        No active Nightwave acts right now.
+                                {pendingNightwave.length === 0 ? (
+                                    <div className="rounded-xl border border-dashed border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-5 text-center text-xs text-[color:var(--wf-text-muted)]">
+                                        {doneNightwaveRows.length > 0
+                                            ? "All active Nightwave acts completed."
+                                            : "No active Nightwave acts right now."}
                                     </div>
                                 ) : (
-                                    nightwaveItems.map((act) => {
-                                        const done = act.isDone;
-                                        return (
-                                            <article
-                                                key={act.id}
-                                                className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] p-3 text-xs"
-                                            >
-                                                <div className="flex items-start justify-between gap-2">
-                                                    <div className="min-w-0 flex-1 space-y-1">
-                                                        <div className="flex flex-wrap items-center gap-1.5">
-                                                            <span className="rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[color:var(--wf-accent-teal)]">
-                                                                {act.badge === "WK" ? "WEEKLY" : act.badge}
+                                    pendingNightwave.map((act) => (
+                                        <article
+                                            key={act.id}
+                                            className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-2)] p-3 text-xs"
+                                        >
+                                            <div className="flex items-start justify-between gap-2">
+                                                <div className="min-w-0 flex-1 space-y-1">
+                                                    <div className="flex flex-wrap items-center gap-1.5">
+                                                        <span className="rounded border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[color:var(--wf-accent-teal)]">
+                                                            {act.badge === "WK" ? "WEEKLY" : act.badge}
+                                                        </span>
+                                                        {typeof act.reputation === "number" && (
+                                                            <span className="rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[color:var(--wf-accent-gold)]">
+                                                                +{act.reputation.toLocaleString()} Standing
                                                             </span>
-                                                            {typeof act.reputation === "number" && (
-                                                                <span className="rounded-full border border-[color:var(--wf-accent-border)] bg-[color:var(--wf-accent-soft)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[color:var(--wf-accent-gold)]">
-                                                                    +{act.reputation.toLocaleString()} Standing
-                                                                </span>
-                                                            )}
-                                                            <span className="font-mono text-[10px] tabular-nums text-[color:var(--wf-text-dim)]">
-                                                                {formatBellExpiry(act.expiry, now)}
-                                                            </span>
-                                                        </div>
-                                                        <div
-                                                            className={`font-semibold ${
-                                                                done
-                                                                    ? "text-[color:var(--wf-text-disabled)] line-through"
-                                                                    : "text-[color:var(--wf-text-strong)]"
-                                                            }`}
-                                                        >
-                                                            {act.label}
-                                                        </div>
-                                                        {act.description && (
-                                                            <p className="text-[11px] leading-relaxed text-[color:var(--wf-text)]">
-                                                                {act.description}
-                                                            </p>
                                                         )}
+                                                        <span className="font-mono text-[10px] tabular-nums text-[color:var(--wf-text-dim)]">
+                                                            {formatBellExpiry(act.expiry, now)}
+                                                        </span>
                                                     </div>
-
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => toggleNightwaveChallengeDone(act.id)}
-                                                        aria-pressed={done}
-                                                        aria-label={`${done ? "Mark as not done" : "Mark as done"}: ${act.label}`}
-                                                        className={`min-h-[40px] shrink-0 rounded-lg border px-2.5 text-xs font-medium transition-colors ${
-                                                            done
-                                                                ? "border-[color:var(--wf-success)] bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
-                                                                : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] text-[color:var(--wf-text-muted)] hover:text-[color:var(--wf-text-strong)]"
-                                                        }`}
-                                                    >
-                                                        {done ? "Done ✓" : "Done"}
-                                                    </button>
+                                                    <div className="font-semibold text-[color:var(--wf-text-strong)]">
+                                                        {act.label}
+                                                    </div>
+                                                    {act.description && (
+                                                        <p className="text-[11px] leading-relaxed text-[color:var(--wf-text)]">
+                                                            {act.description}
+                                                        </p>
+                                                    )}
                                                 </div>
 
-                                            </article>
-                                        );
-                                    })
+                                                <button
+                                                    type="button"
+                                                    onClick={() => toggleNightwaveChallengeDone(act.id)}
+                                                    aria-pressed={false}
+                                                    aria-label={`Mark as done: ${act.label}`}
+                                                    className="min-h-[36px] shrink-0 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2.5 text-xs font-medium text-[color:var(--wf-text-muted)] transition-colors hover:text-[color:var(--wf-text-strong)]"
+                                                >
+                                                    Done
+                                                </button>
+                                            </div>
+                                        </article>
+                                    ))
                                 )}
+
+                                <BellCompletedDrawer
+                                    rows={doneNightwaveRows}
+                                    expanded={completedOpenByTab.nightwave}
+                                    onToggle={() => toggleCompletedDrawer("nightwave")}
+                                />
                             </div>
                         )}
                     </div>
