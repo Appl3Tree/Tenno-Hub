@@ -6,10 +6,10 @@ import {
     getWfcdRequirementRecipes,
 } from "../sharedRequirementCatalog";
 import {
+    buildFoundryCraftingPlan,
     collectFoundryStillNeeded,
     collectReusableBlueprintIds,
     summarizeFoundryReadiness,
-    toFoundryCraftingNode,
     type FoundryCraftingNode,
 } from "../foundryCraftingSummary";
 
@@ -21,35 +21,54 @@ function findCatalogIdByName(displayName: string): string {
     return id;
 }
 
-function buildAkbroncoSummary(
+function buildDossierSummary(
+    displayName: string,
     counts: Record<string, number>,
     completedPrereqs: Record<string, boolean>,
     credits = 1_000_000,
 ) {
     const recipes = getWfcdRequirementRecipes();
-    const akId = findCatalogIdByName("Akbronco Prime");
-    const recipePreferences = Object.fromEntries(
-        Object.keys(recipes).map((itemId) => [itemId, "craft" as const]),
-    );
-    const plan = buildCatalogSharedRequirementPlan({
-        goals: [{ id: "detail-crafting-tree", type: "item", catalogId: akId, qty: 1, isActive: true }],
-        inventory: { counts, credits },
+    const catalogId = findCatalogIdByName(displayName);
+    const isBlueprint = catalogId.toLowerCase().endsWith("blueprint") || displayName.toLowerCase().endsWith(" blueprint");
+    let rawPlan: ReturnType<typeof buildCatalogSharedRequirementPlan> | null = null;
+    const built = buildFoundryCraftingPlan({
+        catalogId,
+        isBlueprint,
+        counts,
+        credits,
         completedPrereqs,
-        planPreferenceByItem: recipePreferences,
+        recipesByOutput: recipes,
+        buildPlan: (args) => {
+            rawPlan = buildCatalogSharedRequirementPlan(args);
+            return rawPlan;
+        },
     });
-    const root = plan.goals[0]?.root;
-    const tree = (root?.children ?? []).map((child) => toFoundryCraftingNode(child, counts));
-    const stillNeeded = collectFoundryStillNeeded(tree, {
+    const stillNeeded = collectFoundryStillNeeded(built.nodes, {
         reusableBlueprintIds: collectReusableBlueprintIds(recipes),
     });
-    const missingCredits = plan.currencyNeeds.find((entry) => entry.currencyId === "currency:credits")?.remaining ?? 0;
     const readiness = summarizeFoundryReadiness({
-        nodes: tree,
+        nodes: built.nodes,
         stillNeeded,
-        rootStatus: root?.status,
-        missingCredits,
+        rootStatus: built.rootStatus,
+        missingCredits: built.missingCredits,
     });
-    return { plan, tree, stillNeeded, readiness, rootStatus: root?.status, missingCredits };
+    return {
+        plan: rawPlan!,
+        tree: built.nodes,
+        stillNeeded,
+        readiness,
+        rootStatus: built.rootStatus,
+        missingCredits: built.missingCredits,
+        recipe: built.recipe,
+    };
+}
+
+function buildAkbroncoSummary(
+    counts: Record<string, number>,
+    completedPrereqs: Record<string, boolean>,
+    credits = 1_000_000,
+) {
+    return buildDossierSummary("Akbronco Prime", counts, completedPrereqs, credits);
 }
 
 describe("foundryCraftingSummary", () => {
@@ -169,6 +188,83 @@ describe("foundryCraftingSummary", () => {
                 missingCredits: 0,
             }),
         ).toEqual({ state: "not-ready" });
+
+        // Ingredient-only view without a verified output recipe root reports "materials-accounted-for", never "ready"
+        expect(
+            summarizeFoundryReadiness({
+                nodes: [],
+                stillNeeded: [],
+                rootStatus: undefined,
+                missingCredits: 0,
+            }),
+        ).toEqual({ state: "materials-accounted-for" });
+    });
+
+    it("enforces blueprint ownership and recipe Credits on the Akbronco Prime Blueprint dossier", () => {
+        const prereqs = { [PR.JUNCTION_EARTH_MARS]: true };
+        const bpId = findCatalogIdByName("Akbronco Prime Blueprint");
+        const linkId = findCatalogIdByName("Akbronco Prime Link");
+        const broncoId = findCatalogIdByName("Bronco Prime");
+        const akId = findCatalogIdByName("Akbronco Prime");
+
+        // 1. Two built Broncos + Link, but NO Akbronco Prime Blueprint: must NOT show Ready
+        const missingBp = buildDossierSummary(
+            "Akbronco Prime Blueprint",
+            { [broncoId]: 2, [linkId]: 1 },
+            prereqs,
+            1_000_000,
+        );
+        expect(missingBp.stillNeeded.map((e) => ({ name: e.name, owned: e.owned, required: e.required, missing: e.missing }))).toEqual([
+            { name: "Akbronco Prime Blueprint", owned: 0, required: 1, missing: 1 },
+        ]);
+        expect(missingBp.readiness).toEqual({ state: "missing-materials", missingCount: 1 });
+        expect(missingBp.recipe?.buildCredits).toBe(15_000);
+
+        // 2. Two built Broncos + Link + Blueprint, but 0 Credits: must show missing-credits (15,000), NOT Ready
+        const noCredits = buildDossierSummary(
+            "Akbronco Prime Blueprint",
+            { [bpId]: 1, [broncoId]: 2, [linkId]: 1 },
+            prereqs,
+            0,
+        );
+        expect(noCredits.stillNeeded).toEqual([]);
+        expect(noCredits.readiness).toEqual({
+            state: "missing-credits",
+            missingCredits: 15_000,
+            componentsToCraft: [],
+        });
+
+        // 3. One built Bronco + parts for 2nd + Link + Blueprint + sufficient Credits: craft-components-first
+        const oneBronco = buildDossierSummary(
+            "Akbronco Prime Blueprint",
+            {
+                [bpId]: 1,
+                [linkId]: 1,
+                [broncoId]: 1,
+                [findCatalogIdByName("Bronco Prime Blueprint")]: 1,
+                [findCatalogIdByName("Orokin Cell")]: 10,
+                [findCatalogIdByName("Bronco Prime Barrel")]: 1,
+                [findCatalogIdByName("Bronco Prime Receiver")]: 1,
+            },
+            prereqs,
+            1_000_000,
+        );
+        expect(oneBronco.stillNeeded).toEqual([]);
+        expect(oneBronco.readiness).toEqual({
+            state: "craft-components-first",
+            componentsToCraft: [{ catalogId: broncoId, name: "Bronco Prime", missingCount: 1 }],
+        });
+
+        // 4. Two built Broncos + Link + Blueprint + sufficient Credits (even if 1 Akbronco Prime is already owned): Ready!
+        const allReady = buildDossierSummary(
+            "Akbronco Prime Blueprint",
+            { [akId]: 1, [bpId]: 1, [broncoId]: 2, [linkId]: 1 },
+            prereqs,
+            1_000_000,
+        );
+        expect(allReady.stillNeeded).toEqual([]);
+        expect(allReady.rootStatus).toBe("craftable-now");
+        expect(allReady.readiness).toEqual({ state: "ready" });
     });
 
     it("aggregates shared leaf resources across sibling crafted sub-components before subtracting owned inventory", () => {

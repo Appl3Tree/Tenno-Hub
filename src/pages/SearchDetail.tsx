@@ -39,14 +39,14 @@ import {
 import { deriveCompletedMap } from "../domain/logic/syndicatePrereqs";
 import type {
     RequirementItemNeed,
-    RequirementStatus,
 } from "../domain/logic/sharedRequirementEngine";
 import {
+    buildFoundryCraftingPlan,
     collectFoundryStillNeeded,
     collectReusableBlueprintIds,
     summarizeFoundryReadiness,
-    toFoundryCraftingNode,
     type FoundryCraftingNode,
+    type FoundryCraftingPlanSummary,
     type FoundryStillNeededEntry,
 } from "../domain/logic/foundryCraftingSummary";
 import ModRankInventoryEditor from "../components/ModRankInventoryEditor";
@@ -921,15 +921,10 @@ function collectStillNeededLeaves(nodes: CraftingNode[]): StillNeededEntry[] {
     return collectFoundryStillNeeded(nodes, { reusableBlueprintIds: getReusableBlueprintIds() });
 }
 
-type BuiltCraftingPlan = {
-    nodes: CraftingNode[];
-    rootStatus?: RequirementStatus;
-    missingCredits: number;
-};
-
-const EMPTY_CRAFTING_PLAN: BuiltCraftingPlan = {
+const EMPTY_CRAFTING_PLAN: FoundryCraftingPlanSummary = {
     nodes: [],
     missingCredits: 0,
+    recipe: null,
 };
 
 function buildCraftingTree(
@@ -938,45 +933,25 @@ function buildCraftingTree(
     credits: number,
     completedPrereqs: Record<string, boolean>,
     vaultTrader?: VaultTrader | null,
-): BuiltCraftingPlan {
-    const recipePreferences = Object.fromEntries(Object.keys(getWfcdRequirementRecipes()).map((itemId) => [itemId, "craft" as const]));
+): FoundryCraftingPlanSummary {
     const record = FULL_CATALOG.recordsById[catalogId as keyof typeof FULL_CATALOG.recordsById];
     const isBlueprint = catalogId.toLowerCase().endsWith("blueprint") || (record?.displayName ?? "").toLowerCase().endsWith(" blueprint");
-    const blueprintRequirements = isBlueprint ? getItemRequirements(catalogId as never) : [];
-    const goals = isBlueprint
-        ? blueprintRequirements.map((requirement, index) => ({
-            id: `detail-blueprint-requirement-${index}`,
-            type: "item",
-            catalogId: String(requirement.catalogId),
-            qty: requirement.count,
-            isActive: true,
-        }))
-        : [{ id: "detail-crafting-tree", type: "item", catalogId, qty: 1, isActive: true }];
-    if (!isBlueprint) recipePreferences[catalogId] = "craft";
+    const fallbackBlueprintRequirements = isBlueprint
+        ? getItemRequirements(catalogId as never).map((req) => ({ catalogId: String(req.catalogId), count: req.count }))
+        : [];
 
-    const plan = buildCatalogSharedRequirementPlan({
-        goals,
-        inventory: { counts, credits },
+    return buildFoundryCraftingPlan({
+        catalogId,
+        isBlueprint,
+        counts,
+        credits,
         completedPrereqs,
         vaultTrader,
-        planPreferenceByItem: recipePreferences,
+        recipesByOutput: getWfcdRequirementRecipes(),
+        buildPlan: buildCatalogSharedRequirementPlan,
+        fallbackBlueprintRequirements,
+        getSourceGroup,
     });
-
-    const missingCredits = plan.currencyNeeds.find((entry) => entry.currencyId === "currency:credits")?.remaining ?? 0;
-
-    if (isBlueprint) {
-        return {
-            nodes: plan.goals.map((goal) => toFoundryCraftingNode(goal.root, counts, getSourceGroup)),
-            missingCredits,
-        };
-    }
-
-    const root = plan.goals[0]?.root;
-    return {
-        nodes: root?.children.map((child) => toFoundryCraftingNode(child, counts, getSourceGroup)) ?? [],
-        rootStatus: root?.status,
-        missingCredits,
-    };
 }
 
 const CRAFTED_WITH_CACHE = new Map<string, CraftedWithEntry[]>();
@@ -1584,10 +1559,11 @@ function SearchDetailContent(props: SearchDetailProps) {
         [craftingPlan, craftingTree, stillNeededList],
     );
     const primaryRecipe = useMemo(() => {
+        if (craftingPlan.recipe) return craftingPlan.recipe;
         if (!catalogId) return null;
         const recipes = getWfcdRequirementRecipes()[catalogId];
         return recipes?.find((r) => r.outputItemId === catalogId) ?? recipes?.[0] ?? null;
-    }, [catalogId]);
+    }, [catalogId, craftingPlan]);
 
     const activeRequirement = catalogId ? activeRequirementById.get(String(catalogId)) : undefined;
     const [asyncCraftedWith, setAsyncCraftedWith] = useState<{ catalogId: CatalogId; entries: CraftedWithEntry[] } | null>(null);
@@ -2398,7 +2374,7 @@ function SearchDetailContent(props: SearchDetailProps) {
                                                 FOCUS_RING,
                                                 foundryReadiness.state === "ready"
                                                     ? "border-[color:var(--wf-success)]/40 bg-[color:var(--wf-success-soft)] text-[color:var(--wf-success)]"
-                                                    : foundryReadiness.state === "craft-components-first"
+                                                    : foundryReadiness.state === "craft-components-first" || foundryReadiness.state === "materials-accounted-for"
                                                         ? "border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)] text-[color:var(--wf-info)]"
                                                         : foundryReadiness.state === "missing-credits"
                                                             ? "border-[color:var(--wf-warning)]/40 bg-[color:var(--wf-warning-soft)] text-[color:var(--wf-warning)]"
@@ -2410,11 +2386,13 @@ function SearchDetailContent(props: SearchDetailProps) {
                                                     ? "Crafting Tree · Ready in Foundry →"
                                                     : foundryReadiness.state === "craft-components-first"
                                                         ? "Crafting Tree · Craft components first →"
-                                                        : foundryReadiness.state === "missing-credits"
-                                                            ? `Crafting Tree · Need ${foundryReadiness.missingCredits.toLocaleString()} Credits →`
-                                                            : foundryReadiness.state === "not-ready"
-                                                                ? "Crafting Tree · Check Foundry requirements →"
-                                                                : `Crafting Tree · ${stillNeededList.length} item${stillNeededList.length === 1 ? "" : "s"} needed →`}
+                                                        : foundryReadiness.state === "materials-accounted-for"
+                                                            ? "Crafting Tree · Materials accounted for →"
+                                                            : foundryReadiness.state === "missing-credits"
+                                                                ? `Crafting Tree · Need ${foundryReadiness.missingCredits.toLocaleString()} Credits →`
+                                                                : foundryReadiness.state === "not-ready"
+                                                                    ? "Crafting Tree · Check Foundry requirements →"
+                                                                    : `Crafting Tree · ${stillNeededList.length} item${stillNeededList.length === 1 ? "" : "s"} needed →`}
                                             </span>
                                         </button>
                                     ) : null}
@@ -2882,11 +2860,13 @@ function SearchDetailContent(props: SearchDetailProps) {
                                             ? "Ready to Craft in Foundry"
                                             : foundryReadiness.state === "craft-components-first"
                                                 ? "Materials Accounted For — Craft Remaining Components First"
-                                                : foundryReadiness.state === "missing-credits"
-                                                    ? "Not Enough Credits"
-                                                    : foundryReadiness.state === "not-ready"
-                                                        ? "Not Ready in Foundry"
-                                                        : `Still Needed (${stillNeededList.length} item${stillNeededList.length === 1 ? "" : "s"})`}
+                                                : foundryReadiness.state === "materials-accounted-for"
+                                                    ? "Materials Accounted For"
+                                                    : foundryReadiness.state === "missing-credits"
+                                                        ? "Not Enough Credits"
+                                                        : foundryReadiness.state === "not-ready"
+                                                            ? "Not Ready in Foundry"
+                                                            : `Still Needed (${stillNeededList.length} item${stillNeededList.length === 1 ? "" : "s"})`}
                                     </h2>
                                 </div>
                                 <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -2921,6 +2901,10 @@ function SearchDetailContent(props: SearchDetailProps) {
                                         ? ` (craft ${foundryReadiness.componentsToCraft.map((c) => `${c.name}${c.missingCount > 1 ? ` ×${c.missingCount}` : ""}`).join(", ")} first)`
                                         : ""}
                                     .
+                                </div>
+                            ) : foundryReadiness.state === "materials-accounted-for" ? (
+                                <div className="mt-3 rounded-xl border border-[color:var(--wf-info)]/40 bg-[color:var(--wf-info-soft)] px-4 py-3 text-sm font-medium text-[color:var(--wf-info)]">
+                                    Materials accounted for — check blueprint ownership and Foundry Credits before crafting.
                                 </div>
                             ) : foundryReadiness.state === "not-ready" ? (
                                 <div className="mt-3 rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-4 py-3 text-sm font-medium text-[color:var(--wf-text-muted)]">

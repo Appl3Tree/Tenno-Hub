@@ -1,4 +1,10 @@
-import type { RequirementPlanNode, RequirementRecipe, RequirementStatus } from "./sharedRequirementEngine";
+import type {
+    RequirementPlanNode,
+    RequirementRecipe,
+    RequirementStatus,
+    SharedRequirementPlan,
+} from "./sharedRequirementEngine";
+import type { SharedCatalogGoal, SharedCatalogPlanArgs } from "./sharedRequirementCatalog";
 
 export type FoundryCraftingSource = {
     label: string;
@@ -44,8 +50,16 @@ export type FoundryReadiness =
     | { state: "missing-materials"; missingCount: number }
     | { state: "missing-credits"; missingCredits: number; componentsToCraft: FoundryComponentToCraft[] }
     | { state: "craft-components-first"; componentsToCraft: FoundryComponentToCraft[] }
+    | { state: "materials-accounted-for" }
     | { state: "not-ready" }
     | { state: "ready" };
+
+export type FoundryCraftingPlanSummary = {
+    nodes: FoundryCraftingNode[];
+    rootStatus?: RequirementStatus;
+    missingCredits: number;
+    recipe: RequirementRecipe | null;
+};
 
 function isBlueprintDisplayName(name: string | null | undefined): boolean {
     if (!name) return false;
@@ -123,6 +137,134 @@ export function collectReusableBlueprintIds(
 }
 
 /**
+ * Find the unique verified Foundry output recipe that consumes or uses `blueprintId`.
+ * Returns null if no recipe matches or if a blueprint is referenced by multiple outputs.
+ */
+export function findRecipeForBlueprint(
+    recipesByOutput: Readonly<Record<string, readonly RequirementRecipe[]>>,
+    blueprintId: string,
+): RequirementRecipe | null {
+    let match: RequirementRecipe | null = null;
+    for (const recipes of Object.values(recipesByOutput)) {
+        for (const recipe of recipes) {
+            if (!recipe.blueprints.some((bp) => bp.itemId === blueprintId)) continue;
+            if (match && match.outputItemId !== recipe.outputItemId) return null;
+            match = recipe;
+        }
+    }
+    return match;
+}
+
+/**
+ * Build the Foundry Crafting Tree plan for either a crafted item dossier or a blueprint dossier.
+ *
+ * When inspecting a blueprint that maps to a verified output recipe (e.g. Akbronco Prime Blueprint ->
+ * Akbronco Prime), plans the output recipe directly (ignoring already-owned copies of the finished
+ * output so crafting another copy from the blueprint checks blueprint ownership, sub-components,
+ * and build Credits). Falls back to ingredient-only goals (with `rootStatus: undefined`) only when
+ * no verified output recipe exists.
+ */
+export function buildFoundryCraftingPlan(args: {
+    catalogId: string;
+    isBlueprint: boolean;
+    counts: Record<string, number>;
+    credits: number;
+    completedPrereqs: Record<string, boolean>;
+    vaultTrader?: SharedCatalogPlanArgs["vaultTrader"];
+    recipesByOutput: Readonly<Record<string, readonly RequirementRecipe[]>>;
+    buildPlan: (planArgs: SharedCatalogPlanArgs) => SharedRequirementPlan;
+    fallbackBlueprintRequirements?: ReadonlyArray<{ catalogId: string; count: number }>;
+    getSourceGroup?: (label: string) => string;
+}): FoundryCraftingPlanSummary {
+    const {
+        catalogId,
+        isBlueprint,
+        counts,
+        credits,
+        completedPrereqs,
+        vaultTrader,
+        recipesByOutput,
+        buildPlan,
+        fallbackBlueprintRequirements = [],
+        getSourceGroup,
+    } = args;
+
+    const recipePreferences: Record<string, "acquire" | "craft"> = Object.fromEntries(
+        Object.keys(recipesByOutput).map((itemId) => [itemId, "craft" as const]),
+    );
+
+    const blueprintRecipe = isBlueprint ? findRecipeForBlueprint(recipesByOutput, catalogId) : null;
+    const outputRecipe = !isBlueprint
+        ? (recipesByOutput[catalogId]?.find((r) => r.outputItemId === catalogId) ?? recipesByOutput[catalogId]?.[0] ?? null)
+        : blueprintRecipe;
+
+    if (isBlueprint && blueprintRecipe) {
+        const targetId = blueprintRecipe.outputItemId;
+        recipePreferences[targetId] = "craft";
+        // Inspecting a blueprint asks "can I craft 1 copy using this blueprint?",
+        // so already owning the finished output must not short-circuit the recipe check.
+        const countsForBlueprintCraft: Record<string, number> = Object.prototype.hasOwnProperty.call(counts, targetId)
+            ? { ...counts, [targetId]: 0 }
+            : counts;
+        const plan = buildPlan({
+            goals: [{ id: "detail-blueprint-output-recipe", type: "item", catalogId: targetId, qty: 1, isActive: true }],
+            inventory: { counts: countsForBlueprintCraft, credits },
+            completedPrereqs,
+            vaultTrader,
+            planPreferenceByItem: recipePreferences,
+        });
+        const missingCredits = plan.currencyNeeds.find((entry) => entry.currencyId === "currency:credits")?.remaining ?? 0;
+        const root = plan.goals[0]?.root;
+        return {
+            nodes: root?.children.map((child) => toFoundryCraftingNode(child, countsForBlueprintCraft, getSourceGroup)) ?? [],
+            rootStatus: root?.status,
+            missingCredits,
+            recipe: blueprintRecipe,
+        };
+    }
+
+    if (isBlueprint) {
+        const goals: SharedCatalogGoal[] = fallbackBlueprintRequirements.map((requirement, index) => ({
+            id: `detail-blueprint-requirement-${index}`,
+            type: "item",
+            catalogId: String(requirement.catalogId),
+            qty: requirement.count,
+            isActive: true,
+        }));
+        const plan = buildPlan({
+            goals,
+            inventory: { counts, credits },
+            completedPrereqs,
+            vaultTrader,
+            planPreferenceByItem: recipePreferences,
+        });
+        const missingCredits = plan.currencyNeeds.find((entry) => entry.currencyId === "currency:credits")?.remaining ?? 0;
+        return {
+            nodes: plan.goals.map((goal) => toFoundryCraftingNode(goal.root, counts, getSourceGroup)),
+            missingCredits,
+            recipe: null,
+        };
+    }
+
+    recipePreferences[catalogId] = "craft";
+    const plan = buildPlan({
+        goals: [{ id: "detail-crafting-tree", type: "item", catalogId, qty: 1, isActive: true }],
+        inventory: { counts, credits },
+        completedPrereqs,
+        vaultTrader,
+        planPreferenceByItem: recipePreferences,
+    });
+    const missingCredits = plan.currencyNeeds.find((entry) => entry.currencyId === "currency:credits")?.remaining ?? 0;
+    const root = plan.goals[0]?.root;
+    return {
+        nodes: root?.children.map((child) => toFoundryCraftingNode(child, counts, getSourceGroup)) ?? [],
+        rootStatus: root?.status,
+        missingCredits,
+        recipe: outputRecipe,
+    };
+}
+
+/**
  * Roll up every missing leaf part/resource/blueprint across a Foundry crafting tree.
  *
  * Key invariants:
@@ -185,9 +327,9 @@ export function collectFoundryStillNeeded(
  * leaf materials/parts, short on Credits, or has all leaf materials accounted for
  * while intermediate sub-components must be crafted first.
  *
- * Reserves `"ready"` strictly for a root whose plan status is `"craftable-now"`
- * (or, for blueprint-only plans without a single root node, when every direct
- * requirement is already owned and no credits are missing).
+ * Reserves `"ready"` strictly for a verified output recipe root whose plan status
+ * is `"craftable-now"`. Ingredient-only views without a verified root (`rootStatus === undefined`)
+ * report `"materials-accounted-for"` instead of `"ready"`.
  */
 export function summarizeFoundryReadiness(args: {
     nodes: readonly FoundryCraftingNode[];
@@ -222,8 +364,12 @@ export function summarizeFoundryReadiness(args: {
         return { state: "craft-components-first", componentsToCraft };
     }
 
-    if (rootStatus === undefined || rootStatus === "craftable-now") {
+    if (rootStatus === "craftable-now") {
         return { state: "ready" };
+    }
+
+    if (rootStatus === undefined) {
+        return { state: "materials-accounted-for" };
     }
 
     return { state: "not-ready" };
