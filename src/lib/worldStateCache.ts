@@ -839,6 +839,8 @@ interface OfficialWorldStateOverlay {
     timestampMs: number;
     alerts: WorldStateAlert[] | null;
     fissures: Fissure[] | null;
+    hasNormalFissures: boolean;
+    hasVoidStorms: boolean;
 }
 
 function rollForwardAllCycles(data: Pick<
@@ -864,7 +866,11 @@ async function fetchFreshOfficialWorldState(
     try {
         const officialEndpoint = getOfficialWorldStateUrl() || OFFICIAL_WORLD_STATE_API;
         const separator = officialEndpoint.includes("?") ? "&" : "?";
-        const res = await fetch(`${officialEndpoint}${separator}_=${Date.now()}`, { cache: "no-store", signal });
+        const res = await fetch(`${officialEndpoint}${separator}_=${Date.now()}`, {
+            cache: "no-store",
+            credentials: "omit",
+            signal,
+        });
         if (!res.ok) return null;
         const rawJson: unknown = await res.json();
         const raw = rawJson && typeof rawJson === "object"
@@ -876,7 +882,9 @@ async function fetchFreshOfficialWorldState(
             return null;
         }
         const hasAlerts = Array.isArray(raw?.Alerts);
-        const hasFissures = Array.isArray(raw?.ActiveMissions) || Array.isArray(raw?.VoidStorms);
+        const hasNormalFissures = Array.isArray(raw?.ActiveMissions);
+        const hasVoidStorms = Array.isArray(raw?.VoidStorms);
+        const hasFissures = hasNormalFissures || hasVoidStorms;
         if (!hasAlerts && !hasFissures) {
             return null;
         }
@@ -922,6 +930,8 @@ async function fetchFreshOfficialWorldState(
             timestampMs: time,
             alerts,
             fissures,
+            hasNormalFissures,
+            hasVoidStorms,
         };
     } catch (error) {
         if (signal.aborted) throw error;
@@ -1198,9 +1208,18 @@ export type Simaris = {
 
 // ── Combined WorldState ───────────────────────────────────────────────────────
 
+export type WorldStateOfficialFallbackInfo = {
+    timestamp: string;
+    hasAlerts: boolean;
+    hasFissures: boolean;
+    hasVoidStorms: boolean;
+    primaryError: string;
+};
+
 export type WorldStateData = {
     apiTimestamp: string;
     alertsApiTimestamp: string;
+    officialFallback?: WorldStateOfficialFallbackInfo;
     buildLabel: string;
     alerts: WorldStateAlert[];
     cetusCycle:           WsCycle | null;
@@ -1398,8 +1417,87 @@ function persistWorldStateCache(cache: { data: WorldStateData; fetchedAt: number
     }
 }
 
+function createEmptyWorldStateData(): WorldStateData {
+    return {
+        apiTimestamp: "",
+        alertsApiTimestamp: "",
+        buildLabel: "",
+        alerts: [],
+        cetusCycle: null,
+        vallisCycle: null,
+        cambionCycle: null,
+        zarimanCycle: null,
+        earthCycle: null,
+        duviriCycle: null,
+        sortie: null,
+        archonHunt: null,
+        fissures: [],
+        nightwave: null,
+        voidTrader: null,
+        vaultTrader: null,
+        events: [],
+        invasions: [],
+        steelPath: null,
+        constructionProgress: null,
+        dailyDeals: [],
+        syndicateMissions: [],
+        sentientOutposts: null,
+        archimedeas: [],
+        calendar: null,
+        simaris: null,
+        globalUpgrades: [],
+        news: [],
+        arbitration: null,
+        kuva: [],
+        persistentEnemies: [],
+        darkSectors: [],
+        flashSales: [],
+        conclaveChallenges: [],
+        descendia: null,
+        descendiaRotation: null,
+        clanWeeklyInitiative: null,
+        faceoffBonus: null,
+        kinepage: null,
+        voidTraders: [],
+    };
+}
+
+function mergeOfficialFissures(
+    existing: Fissure[],
+    official: OfficialWorldStateOverlay,
+): Fissure[] {
+    if (official.fissures === null) return existing;
+    if (official.hasNormalFissures && official.hasVoidStorms) return official.fissures;
+    const retained = existing.filter((entry) =>
+        (entry.isStorm && !official.hasVoidStorms) || (!entry.isStorm && !official.hasNormalFissures),
+    );
+    return [...official.fissures, ...retained];
+}
+
+function formatOfficialFallbackSections(info: WorldStateOfficialFallbackInfo): string {
+    const sections: string[] = [];
+    if (info.hasAlerts) sections.push("alerts");
+    if (info.hasFissures && info.hasVoidStorms) sections.push("fissures & Void Storms");
+    else if (info.hasFissures) sections.push("fissures");
+    else if (info.hasVoidStorms) sections.push("Void Storms");
+    return sections.length > 0 ? sections.join(" and ") : "official data";
+}
+
 function getWorldStateStaleWarning(data: WorldStateData | null, now = Date.now()): string | null {
     if (!data) return null;
+    if (data.officialFallback) {
+        const fb = data.officialFallback;
+        const sections = formatOfficialFallbackSections(fb);
+        const fbMs = Date.parse(fb.timestamp);
+        const fbAgeMin = Number.isFinite(fbMs) ? Math.floor((now - fbMs) / 60_000) : null;
+        const ageNote = fbAgeMin !== null && now - fbMs > WORLD_STATE_MAX_AGE_MS
+            ? ` (official snapshot is ${fbAgeMin}m old)`
+            : "";
+        const restNote = data.apiTimestamp
+            ? "other sections are from the last saved community snapshot while retrying."
+            : "invasions, cycles, traders, and Nightwave are unavailable until the community feed recovers.";
+        return `Community feed unavailable (${fb.primaryError}). Showing live official ${sections}${ageNote}; ${restNote}`;
+    }
     const timestamp = Date.parse(data.apiTimestamp);
     if (!Number.isFinite(timestamp)) return "The World State snapshot has no valid source timestamp; showing the saved data while retrying.";
     const age = now - timestamp;
@@ -1407,6 +1505,14 @@ function getWorldStateStaleWarning(data: WorldStateData | null, now = Date.now()
         return `The World State feed is ${Math.floor(age / 60_000)} minutes old; showing the latest saved data while retrying.`;
     }
     return null;
+}
+
+function getCacheTtl(data: WorldStateData | null, now = Date.now()): number {
+    if (!data) return CACHE_TTL;
+    if (data.officialFallback || getWorldStateStaleWarning(data, now) !== null) {
+        return STALE_SOURCE_RETRY_MS;
+    }
+    return CACHE_TTL;
 }
 
 function hasWorldStateContent(data: WorldStateData): boolean {
@@ -1464,7 +1570,9 @@ function scheduleRefresh(delayOverride?: number): void {
     if (_refreshTimer) clearTimeout(_refreshTimer);
     _refreshTimer = null;
     if (_listeners.size === 0) return;
-    const due = delayOverride ?? (_cache ? Math.max(1000, _cache.fetchedAt + CACHE_TTL - Date.now()) : CACHE_TTL);
+    const now = Date.now();
+    const ttl = getCacheTtl(_cache?.data ?? null, now);
+    const due = delayOverride ?? (_cache ? Math.max(1000, _cache.fetchedAt + ttl - now) : CACHE_TTL);
     _refreshTimer = setTimeout(() => {
         _refreshTimer = null;
         void fetchWorldState().catch(() => {});
@@ -1476,7 +1584,8 @@ export function subscribeWorldState(listener: () => void): () => void {
     if (_listeners.size === 1) {
         if (typeof document !== "undefined") {
             _visibilityHandler = () => {
-                if (document.visibilityState === "visible" && _cache && Date.now() - _cache.fetchedAt >= CACHE_TTL) {
+                const now = Date.now();
+                if (document.visibilityState === "visible" && _cache && now - _cache.fetchedAt >= getCacheTtl(_cache.data, now)) {
                     void fetchWorldState().catch(() => {});
                 }
             };
@@ -1484,7 +1593,8 @@ export function subscribeWorldState(listener: () => void): () => void {
         }
         if (typeof window !== "undefined") {
             _onlineHandler = () => {
-                if (!_cache || Date.now() - _cache.fetchedAt >= CACHE_TTL) void fetchWorldState().catch(() => {});
+                const now = Date.now();
+                if (!_cache || now - _cache.fetchedAt >= getCacheTtl(_cache.data, now)) void fetchWorldState().catch(() => {});
             };
             window.addEventListener("online", _onlineHandler);
         }
@@ -1529,7 +1639,7 @@ function normalizeVaultTraderItem(
 
 export async function fetchWorldState(force = false): Promise<WorldStateData> {
     const now = Date.now();
-    if (!force && _cache && now - _cache.fetchedAt < CACHE_TTL) {
+    if (!force && _cache && now - _cache.fetchedAt < getCacheTtl(_cache.data, now)) {
         return Promise.resolve(_cache.data);
     }
     if (_inflight && !force) return _inflight.promise;
@@ -1552,37 +1662,93 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
             // World State changes frequently. Always bypass browser HTTP caches;
             // the module cache above still coalesces readers and enforces its TTL.
             const proxyWorldStateEndpoint = getProxyWorldStateUrl();
-            let res: Response | null = null;
-            if (proxyWorldStateEndpoint) {
-                try {
-                    const proxyRes = await fetch(`${proxyWorldStateEndpoint}&_=${now}`, {
+            let rawResponse: unknown;
+            let primaryError: Error | null = null;
+            try {
+                let res: Response | null = null;
+                if (proxyWorldStateEndpoint) {
+                    try {
+                        const proxyRes = await fetch(`${proxyWorldStateEndpoint}&_=${now}`, {
+                            cache: "no-store",
+                            credentials: "omit",
+                            signal: controller.signal,
+                        });
+                        if (proxyRes.ok) {
+                            res = proxyRes;
+                        }
+                    } catch (proxyError) {
+                        if (controller.signal.aborted) throw proxyError;
+                    }
+                }
+                if (!res) {
+                    res = await fetch(`${API}?language=en&_=${now}`, {
                         cache: "no-store",
+                        credentials: "omit",
                         signal: controller.signal,
                     });
-                    if (proxyRes.ok) {
-                        res = proxyRes;
-                    }
-                } catch (proxyError) {
-                    if (controller.signal.aborted) throw proxyError;
                 }
+                if (!res.ok) throw new Error(`World state API returned ${res.status}`);
+                rawResponse = await res.json();
+                // An aborted request can still resolve in some fetch implementations.
+                // Its caller should receive the current refresh without changing the cache.
+                if (requestId !== _requestId || controller.signal.aborted) {
+                    if (_inflight && _inflight.id !== requestId) return _inflight.promise;
+                    if (_cache) return _cache.data;
+                    throw new DOMException("World state refresh was superseded.", "AbortError");
+                }
+                if (!rawResponse || typeof rawResponse !== "object" || Array.isArray(rawResponse)) {
+                    throw new Error("World state API returned an invalid response");
+                }
+            } catch (err) {
+                if (controller.signal.aborted || requestId !== _requestId) throw err;
+                primaryError = err instanceof Error ? err : new Error("Failed to load World State.");
             }
-            if (!res) {
-                res = await fetch(`${API}?language=en&_=${now}`, {
-                    cache: "no-store",
-                    signal: controller.signal,
+
+            if (primaryError) {
+                const fetchedAt = Date.now();
+                const official = await fetchFreshOfficialWorldState(
+                    _cache?.data.alerts ?? [],
+                    _cache?.data.fissures ?? [],
+                    controller.signal,
+                    fetchedAt,
+                );
+                if (requestId !== _requestId || controller.signal.aborted) {
+                    if (_inflight && _inflight.id !== requestId) return _inflight.promise;
+                    if (_cache) return _cache.data;
+                    throw new DOMException("World state refresh was superseded.", "AbortError");
+                }
+                if (!official) {
+                    throw primaryError;
+                }
+                const base = _cache?.data ?? createEmptyWorldStateData();
+                const nextCycles = _cache ? rollForwardAllCycles(base, fetchedAt) : {};
+                const merged: WorldStateData = {
+                    ...base,
+                    ...nextCycles,
+                    alerts: official.alerts ?? base.alerts,
+                    alertsApiTimestamp: official.alerts !== null ? official.timestamp : base.alertsApiTimestamp,
+                    fissures: mergeOfficialFissures(base.fissures, official),
+                    officialFallback: {
+                        timestamp: official.timestamp,
+                        hasAlerts: official.alerts !== null,
+                        hasFissures: official.hasNormalFissures,
+                        hasVoidStorms: official.hasVoidStorms,
+                        primaryError: primaryError.message,
+                    },
+                };
+                const warning = getWorldStateStaleWarning(merged, fetchedAt);
+                _cache = { data: merged, fetchedAt };
+                persistWorldStateCache(_cache);
+                publishSnapshot({
+                    data: merged,
+                    fetchedAt,
+                    isLoading: false,
+                    isRefreshing: false,
+                    error: warning,
                 });
-            }
-            if (!res.ok) throw new Error(`World state API returned ${res.status}`);
-            const rawResponse: unknown = await res.json();
-            // An aborted request can still resolve in some fetch implementations.
-            // Its caller should receive the current refresh without changing the cache.
-            if (requestId !== _requestId || controller.signal.aborted) {
-                if (_inflight && _inflight.id !== requestId) return _inflight.promise;
-                if (_cache) return _cache.data;
-                throw new DOMException("World state refresh was superseded.", "AbortError");
-            }
-            if (!rawResponse || typeof rawResponse !== "object" || Array.isArray(rawResponse)) {
-                throw new Error("World state API returned an invalid response");
+                succeeded = true;
+                nextRefreshDelay = STALE_SOURCE_RETRY_MS;
+                return merged;
             }
             await prepareWorldStateNodeNames(rawResponse);
             if (controller.signal.aborted || requestId !== _requestId) throw new DOMException("World state refresh was superseded.", "AbortError");
@@ -1614,9 +1780,10 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                         apiTimestamp: official.timestampMs > cachedTimestampMs ? official.timestamp : _cache.data.apiTimestamp,
                         alerts: official.alerts ?? _cache.data.alerts,
                         alertsApiTimestamp: official.alerts ? official.timestamp : _cache.data.alertsApiTimestamp,
-                        fissures: official.fissures && official.fissures.length > 0 ? official.fissures : _cache.data.fissures,
+                        fissures: official.fissures && official.fissures.length > 0 ? mergeOfficialFissures(_cache.data.fissures, official) : _cache.data.fissures,
+                        officialFallback: undefined,
                     }
-                    : { ..._cache.data, ...nextCycles };
+                    : { ..._cache.data, ...nextCycles, officialFallback: undefined };
                 _cache = { data: merged, fetchedAt };
                 persistWorldStateCache(_cache);
                 publishSnapshot({
@@ -1627,7 +1794,7 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                     error: getWorldStateStaleWarning(merged, fetchedAt),
                 });
                 succeeded = true;
-                nextRefreshDelay = CACHE_TTL;
+                nextRefreshDelay = getCacheTtl(merged, fetchedAt);
                 return merged;
             }
             const defaultAlerts: WorldStateAlert[] = Array.isArray(j.alerts)
@@ -1678,7 +1845,7 @@ export async function fetchWorldState(force = false): Promise<WorldStateData> {
                     const officialIsFresher = !Number.isFinite(apiTimestampMs) || official.timestampMs > apiTimestampMs;
                     if (officialIsFresher) {
                         if (official.fissures !== null && official.fissures.length > 0) {
-                            fissures = official.fissures;
+                            fissures = mergeOfficialFissures(defaultFissures, official);
                         }
                         if (official.fissures !== null || official.alerts !== null) {
                             effectiveApiTimestamp = official.timestamp;
