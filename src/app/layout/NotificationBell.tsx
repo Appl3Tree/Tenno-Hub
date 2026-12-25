@@ -739,7 +739,7 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                     <div className="min-h-0 flex-1 space-y-2.5 overflow-y-auto p-3">
                         {error && (
                             <div className="rounded-lg border border-[color:var(--wf-warning)] bg-[color:var(--wf-warning-soft)] px-3 py-2 text-xs text-[color:var(--wf-warning)]">
-                                Using last saved World State — refresh failed.
+                                {data?.officialFallback ? error : "Using last saved World State — refresh failed."}
                             </div>
                         )}
                         {!data && !loading && (

@@ -3543,8 +3543,28 @@ export default function WorldState() {
                     <>
                         <WorkspaceStat
                             label="Intel status"
-                            value={error ? "Live data temporarily unavailable" : loadState === "ok" ? "Live" : loadState === "loading" ? "Syncing" : "Live data temporarily unavailable"}
-                            hint={error ? "Showing last saved update." : data?.buildLabel ? `Warframe ${data.buildLabel}; shared five-minute refresh.` : "Shared five-minute refresh cadence."}
+                            value={
+                                data?.officialFallback
+                                    ? "Partial live data"
+                                    : error
+                                        ? "Live data temporarily unavailable"
+                                        : loadState === "ok"
+                                            ? "Live"
+                                            : loadState === "loading"
+                                                ? "Syncing"
+                                                : "Live data temporarily unavailable"
+                            }
+                            hint={
+                                data?.officialFallback
+                                    ? (data.apiTimestamp
+                                        ? "Live official alerts & fissures; other sections from last saved update."
+                                        : "Live official alerts & fissures while community feed is down.")
+                                    : error
+                                        ? "Showing last saved update."
+                                        : data?.buildLabel
+                                            ? `Warframe ${data.buildLabel}; shared five-minute refresh.`
+                                            : "Shared five-minute refresh cadence."
+                            }
                         />
                         <WorkspaceStat
                             label="Active fissures"
@@ -3592,7 +3612,9 @@ export default function WorldState() {
 
             {error && data && (
                 <div className="rounded-lg border border-amber-800/40 bg-amber-950/15 px-3 py-2 text-xs text-amber-200">
-                    Showing last saved update · {fetchedAt ? formatAge(fetchedAt, now) : "time unavailable"}. {error}
+                    {data.officialFallback
+                        ? error
+                        : `Showing last saved update · ${fetchedAt ? formatAge(fetchedAt, now) : "time unavailable"}. ${error}`}
                 </div>
             )}
 
