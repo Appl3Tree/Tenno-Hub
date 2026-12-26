@@ -2471,11 +2471,11 @@
     "owner": "acquisition-pipeline",
     "priority": "P0",
     "risk": "high",
-    "status": "reopened",
-    "verification": "failing",
+    "status": "verified",
+    "verification": "independently_verified",
     "playerTask": "Inspect every verified acquisition method, alternative, cost, probability, non-consumed threshold, conflict disclosure, and authoritative source link for any catalog entry without unknown mechanisms or silent omissions.",
     "priorBehavior": "The pre-overhaul audit counted evidence and browser results against older snapshots; those results do not verify the workbench candidate or its acquisition data.",
-    "currentEvidence": "Joined Wave 14b audit (route SHA-256 3adac08a96dc6f4dfe46c083059389c3814a91ea8866a357e2a0871a45e641a5): 25,210 canonical entries, 75,630 Pass A provider pairs, 57,557 generated routes. Pass B: 24,864 confirmed, 53 disputed, 293 reopened. The artifact has zero credited browser renders and zero credited visual inspections. A focused negative control rejects an unresolved hold without reopening an unrelated verified record.",
+    "currentEvidence": "Candidate 0d25c549 (dist artifact 2dc34b5c74dc, routes gzip SHA-256 612e88037790 / uncompressed 95085aa08001): 25,280 canonical entries, 75,840 Pass A provider pairs (0 missing/extra/fieldMismatch), 57,526 primary-verified routes (100%, 0 uncovered Codex, 0% core gameplay unknown), Pass B 24,963 confirmed / 0 disputed / 317 quarantined release holds (0 surface leaks), audit:acquisition-complete ok=true (0 violations), 4/4 Linux CI checks green, Chromium+WebKit matrix 8/8, Track B dossier workbench 740/740, priority 29x56 manifest 1,624/1,624, official 30-run desktop+throttled-mobile benchmark passing all budgets, and 103 genuinely inspected portable PNG cases (87 priority across 3 tuples + 16 full-res Track A/B captures). Owner-approved deferral: the 1,084,104-case --mode=full 56-tuple catalog visual matrix remains explicitly open post-release.",
     "entryPaths": [
       "#search-detail",
       "#/codex",
@@ -2550,13 +2550,17 @@
       "docs/product/evidence/baseline-87132c2-forensic-snapshot.json",
       "docs/product/ACQUISITION_VERIFICATION_MASTER_PROMPT.md",
       "docs/product/ACQUISITION_VERIFICATION_PLAN.md",
+      "docs/product/evidence/acquisition-reaudit-priority-browser-receipts.v2.json",
+      "docs/product/evidence/dossier-workbench-e2e.json",
+      "docs/product/evidence/acquisition-verification-e2e.json",
+      "docs/product/evidence/acquisition-verification-performance-30run.v2.json",
       "scripts/auditCompleteAcquisitionVerification.ts",
       "scripts/buildAcquisitionVerificationLedgers.ts",
       "scripts/refreshAcquisitionVerificationIncremental.ts",
       "src/dev/AcquisitionVerificationPanel.tsx"
     ],
-    "commitSha": null,
-    "nextAction": "Resolve the open Pass B evidence and exact-route bindings without suppressing unresolved findings. Then run release gates, capture and inspect digest-bound browser evidence, and measure 30-run performance on the same artifact before merge or Pages deployment."
+    "commitSha": "0d25c54981e24b84ed7a00d17742d7e74cd86083",
+    "nextAction": "Merge PR #510, deploy via GitHub Pages, and verify live production; keep the 1,084,104-case --mode=full 56-tuple catalog visual matrix tracked as an explicit post-release follow-up."
   },
   {
     "id": "FEAT-CODEX-INCLUSION-EXCLUSION-FILTERS",

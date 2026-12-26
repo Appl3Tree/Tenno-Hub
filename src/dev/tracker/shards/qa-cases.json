@@ -1453,11 +1453,13 @@
       "dark",
       "light"
     ],
-    "status": "stale",
+    "status": "passed",
     "artifactRefs": [
       "docs/product/evidence/acquisition-reaudit-browser-receipts.v2.json",
+      "docs/product/evidence/acquisition-reaudit-priority-browser-receipts.v2.json",
+      "docs/product/evidence/dossier-workbench-e2e.json",
       "docs/product/evidence/acquisition-verification-e2e.json",
-      "docs/product/evidence/acquisition-verification-performance-30run.json",
+      "docs/product/evidence/acquisition-verification-performance-30run.v2.json",
       "scripts/e2e/verifyAcquisitionReauditExhaustiveManifest.mjs"
     ]
   }
