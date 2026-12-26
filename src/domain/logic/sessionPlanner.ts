@@ -1,4 +1,5 @@
 import type { DailyAllowanceProgress } from "../account/dailyAllowances";
+import { isAdversaryWeaponCatalogId } from "../catalog/adversaryBlueprintWrappers";
 import type { PageKey } from "../models/userState";
 import type { LiveOpportunity } from "./liveOpportunities";
 import type { ProgressionStep } from "./plannerEngine";
@@ -162,7 +163,9 @@ export function buildExplainableSessionPlan(input: SessionPlannerInput): Session
         });
     }
 
-    const incompleteGoals = input.activeGoals.filter((g) => g.remainingQty > 0);
+    const incompleteGoals = input.activeGoals.filter(
+        (g) => g.remainingQty > 0 && !isAdversaryWeaponCatalogId(g.catalogId),
+    );
     if (incompleteGoals.length > 0) {
         const primaryGoal = incompleteGoals[0]!;
         candidates.push({

@@ -1,4 +1,7 @@
-import { isAdversaryBlueprintWrapperId, ADVERSARY_WEAPON_BLUEPRINT_WRAPPERS } from "../catalog/adversaryBlueprintWrappers";
+import {
+    ADVERSARY_PARENT_WEAPON_IDS,
+    isAdversaryBlueprintWrapperId,
+} from "../catalog/adversaryBlueprintWrappers";
 import type { RequirementRecipe } from "../logic/sharedRequirementEngine";
 
 export type FoundryCandidateClassification =
@@ -247,10 +250,6 @@ export const ALL_EXCLUDED_BLUEPRINT_RECORDS: readonly ExcludedBlueprintRecord[] 
 
 const EXCLUDED_BLUEPRINT_MAP = new Map<string, ExcludedBlueprintRecord>(
     ALL_EXCLUDED_BLUEPRINT_RECORDS.map((entry) => [entry.blueprintId, entry]),
-);
-
-const ADVERSARY_PARENT_WEAPON_IDS = new Set<string>(
-    [...ADVERSARY_WEAPON_BLUEPRINT_WRAPPERS.values()].map((info) => info.parentWeaponId),
 );
 
 /**

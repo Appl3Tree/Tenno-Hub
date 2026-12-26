@@ -12,9 +12,78 @@ describe("farming access evidence", () => {
         expect(isFarmableOverlapSource("data:market/resources", "Buy from the Market (Platinum)")).toBe(false);
         expect(isFarmableOverlapSource("data:tokens/deimos/grandmother")).toBe(false);
         expect(isFarmableOverlapSource("data:node/saturn/helene", "Saturn - Helene")).toBe(true);
+        expect(isFarmableOverlapSource("data:lich/kuva", "Earn from Kuva Liches")).toBe(false);
+        expect(isFarmableOverlapSource("data:lich/tenet", "Earn from Sisters of Parvos")).toBe(false);
+        expect(isFarmableOverlapSource("data:lich/infested-coda", "Earn from Technocyte Coda")).toBe(false);
         expect(isUsefulUnverifiedFarmingSource("data:relic/meso/a1", "Meso A1")).toBe(true);
+        expect(isUsefulUnverifiedFarmingSource("data:lich/kuva", "Earn from Kuva Liches")).toBe(false);
+        expect(isUsefulUnverifiedFarmingSource("data:lich/tenet", "Earn from Sisters of Parvos")).toBe(false);
+        expect(isUsefulUnverifiedFarmingSource("data:lich/infested-coda", "Earn from Technocyte Coda")).toBe(false);
         expect(isUsefulUnverifiedFarmingSource("data:market/resources", "Buy from the Market (Platinum)")).toBe(false);
         expect(isUsefulUnverifiedFarmingSource("data:node/saturn/annihilation", "Saturn - Annihilation (Conclave)")).toBe(false);
+    });
+
+    it("keeps Kuva, Tenet, and Coda Adversary weapons out of immediate overlap and targeted farming while preserving ordinary items and acquisition routes", () => {
+        const kuvaHekId = "items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Hek/KuvaHekWeapon";
+        const tenetArcaPlasmorId = "items:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEArcaPlasmor/CrpBEArcaPlasmor";
+        const codaSporothrixId = "items:/Lotus/Weapons/Infested/InfestedLich/LongGuns/CodaSporothrix";
+        const tenetFerroxId = "items:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEFerrox/CrpBEFerrox";
+        const rhinoNeuropticsBpId = "items:/Lotus/Types/Recipes/WarframeRecipes/RhinoHelmetBlueprint";
+
+        const liveHeartcellId = "items:/Lotus/Types/Items/MiscItems/CodaWeaponBucks";
+        const allUnlocked = Object.fromEntries(Object.values(PR).map((id) => [id, true]));
+        const sharedPlan = buildCatalogSharedRequirementPlan({
+            goals: [
+                { id: "g-kuva", type: "item", catalogId: kuvaHekId, qty: 1, isActive: true },
+                { id: "g-tenet", type: "item", catalogId: tenetArcaPlasmorId, qty: 1, isActive: true },
+                { id: "g-coda", type: "item", catalogId: codaSporothrixId, qty: 1, isActive: true },
+                { id: "g-glast", type: "item", catalogId: tenetFerroxId, qty: 1, isActive: true },
+                { id: "g-rhino", type: "item", catalogId: rhinoNeuropticsBpId, qty: 1, isActive: true },
+            ],
+            inventory: {},
+            completedPrereqs: allUnlocked,
+            accessibilityMode: "accessible-only",
+            spoilerProtection: false,
+        });
+
+        // Underlying acquisition routes remain intact on the goal tree (for Goals & Dossier -> How to Get)
+        expect(sharedPlan.goals.find((g) => g.goalId === "g-kuva")?.root.sources.some((s) => s.sourceId === "data:lich/kuva")).toBe(true);
+        expect(sharedPlan.goals.find((g) => g.goalId === "g-tenet")?.root.sources.some((s) => s.sourceId === "data:lich/tenet")).toBe(true);
+        expect(sharedPlan.goals.find((g) => g.goalId === "g-coda")?.root.sources.some((s) => s.sourceId === "data:vendor/syndicate/the-hex")).toBe(true);
+        expect(sharedPlan.goals.find((g) => g.goalId === "g-glast")?.root.sources.some((s) => s.sourceId === "data:vendor/relay/ergo-glast")).toBe(true);
+
+        const requirements: RequirementsResult = {
+            itemLines: [],
+            currencyLines: [],
+            sharedPlan,
+            stats: {
+                actionableItemCount: 0,
+                overlapItemCount: 0,
+                totalRemainingItems: 0,
+                totalRemainingCredits: 0,
+                totalRemainingPlatinum: 0,
+            },
+        };
+        const snapshot = buildFarmingSnapshot({
+            requirements,
+            completedPrereqs: allUnlocked,
+            accessibilityMode: "accessible-only",
+            spoilerProtection: false,
+        });
+
+        const adversaryIds = new Set([kuvaHekId, tenetArcaPlasmorId, codaSporothrixId, tenetFerroxId, liveHeartcellId]);
+        expect(snapshot.targeted.some((line) => adversaryIds.has(String(line.key)))).toBe(false);
+        expect(snapshot.overlap.some((group) => String(group.sourceId).startsWith("data:lich/"))).toBe(false);
+        expect(snapshot.overlap.some((group) => group.items.some((item) => adversaryIds.has(String(item.key))))).toBe(false);
+        expect(snapshot.adversaryHunts.map((line) => String(line.key)).sort()).toEqual([
+            tenetArcaPlasmorId,
+            liveHeartcellId,
+            kuvaHekId,
+            codaSporothrixId,
+        ].sort());
+        // Ordinary farmable mission item (Rhino Neuroptics Blueprint) remains in targeted and overlap farming
+        expect(snapshot.targeted.some((line) => String(line.key) === rhinoNeuropticsBpId)).toBe(true);
+        expect(snapshot.overlap.some((group) => group.items.some((item) => String(item.key) === rhinoNeuropticsBpId))).toBe(true);
     });
     const tracked = new Set(["quest_a", "quest_b"]);
     const row = (id: string, disposition: FarmingRouteAccess["prerequisitesDisposition"] = "known"): FarmingRouteAccess => ({

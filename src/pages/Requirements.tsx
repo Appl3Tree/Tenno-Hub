@@ -42,6 +42,7 @@ import { PREREQ_REGISTRY } from "../catalog/prereqs/prereqRegistry";
 import { SOURCE_INDEX } from "../catalog/sources/sourceCatalog";
 import { canShowFarmingCatalogItem, canShowFarmingSource } from "../domain/logic/farmingPlannerAccess";
 import { getVisibleFarmingGoalLabelsById } from "../domain/logic/farmingGoalLabels";
+import { isAdversaryWeaponCatalogId } from "../domain/catalog/adversaryBlueprintWrappers";
 import type { AcquisitionRoute } from "../domain/items/normalizedFarmingData";
 import { expectedEligibleRolls } from "../domain/items/expectedAcquisitionRolls";
 import type { CatalogId } from "../domain/catalog/loadFullCatalog";
@@ -1067,11 +1068,14 @@ export default function Requirements() {
             void import("../domain/logic/farmRightNow")
                 .then((mod) => {
                     if (cancelled) return;
-                    const goalItems = requirements.itemLines
+                    const farmableItemLines = requirements.itemLines.filter(
+                        (line) => !isAdversaryWeaponCatalogId(String(line.key)),
+                    );
+                    const goalItems = farmableItemLines
                         .filter((line) => line.remaining > 0)
                         .map((line) => ({ name: line.name, catalogId: String(line.key), remaining: line.remaining }));
                     const requiredSources = [
-                        ...requirements.itemLines.flatMap((line) => line.sources.map((source) => ({
+                        ...farmableItemLines.flatMap((line) => line.sources.map((source) => ({
                             sourceId: source.id,
                             sourceLabel: source.label,
                         }))),
@@ -2007,6 +2011,53 @@ export default function Requirements() {
                         </div>
                     )}
                 </Section>
+            )}
+            {platView === "farming" && farming.adversaryHunts.length > 0 && (
+                <details
+                    className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3.5 py-2.5"
+                    data-testid="adversary-weapons-excluded-note"
+                >
+                    <summary className="cursor-pointer list-none flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span className="font-semibold text-[color:var(--wf-text-strong)]">
+                            Adversary hunts excluded from immediate farming ({farming.adversaryHunts.length})
+                        </span>
+                        <span className="text-[11px] text-[color:var(--wf-text-muted)]">
+                            Opportunistic hunts · acquisition still shown in Goals &amp; Dossier
+                        </span>
+                    </summary>
+                    <div className="mt-2.5 space-y-2 border-t border-[color:var(--wf-border-subtle)] pt-2.5">
+                        <p className="text-xs text-[color:var(--wf-text-muted)]">
+                            Kuva, Tenet, and Coda weapons and hunt currencies depend on spawned Adversaries or rotating vendor stock rather than repeatable mission drops, so they are omitted from immediate farming and overlap routes.
+                        </p>
+                        <div className="space-y-1.5">
+                            {farming.adversaryHunts.map((item) => {
+                                const catalogId = String(item.key);
+                                const detail = reqLineByKey.get(catalogId);
+                                const have = detail?.have ?? 0;
+                                const totalNeed = detail?.totalNeed ?? item.remaining;
+                                return (
+                                    <div
+                                        key={catalogId}
+                                        className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-1)] px-2.5 py-2"
+                                    >
+                                        <div className="flex min-w-0 items-center gap-2">
+                                            <CatalogThumb catalogId={catalogId} name={item.name} size="sm" className="shrink-0" />
+                                            <div className="min-w-0">
+                                                <div className="text-xs font-semibold text-[color:var(--wf-text-strong)] break-words">
+                                                    {item.name}
+                                                </div>
+                                                <div className="text-[11px] text-[color:var(--wf-text-muted)] break-words">
+                                                    {item.sources.map((s) => formatSourceDisplayLabel(s.sourceLabel)).join(" · ")}
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <InlineCountEditor catalogId={catalogId} have={have} totalNeed={totalNeed} />
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    </div>
+                </details>
             )}
             {platView === "farming" && mode === "overlap" && accessibilityMode !== "accessible-only" && unverifiedGroups.length > 0 && (
                 <Section title="Sources to verify" subtitle="Alternatives to check before farming.">

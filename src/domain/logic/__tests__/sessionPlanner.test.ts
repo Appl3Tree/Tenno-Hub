@@ -132,4 +132,77 @@ describe("buildExplainableSessionPlan", () => {
         expect(offline.selectedSteps.every((s) => s.category !== "expiring_live")).toBe(true);
         expect(offline.selectedSteps.length).toBeGreaterThan(0);
     });
+
+    it("excludes Kuva, Tenet, and Coda Adversary weapons from immediate goal-farming recommendations", () => {
+        const adversaryOnly = buildExplainableSessionPlan(
+            makeBaseInput({
+                budgetMinutes: 60,
+                activeGoals: [
+                    {
+                        id: "goal-kuva-hek",
+                        catalogId: "items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Hek/KuvaHekWeapon",
+                        name: "Kuva Hek",
+                        targetQty: 1,
+                        ownedQty: 0,
+                        remainingQty: 1,
+                    },
+                    {
+                        id: "goal-tenet-arca-plasmor",
+                        catalogId: "items:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEArcaPlasmor/CrpBEArcaPlasmor",
+                        name: "Tenet Arca Plasmor",
+                        targetQty: 1,
+                        ownedQty: 0,
+                        remainingQty: 1,
+                    },
+                    {
+                        id: "goal-coda-sporothrix",
+                        catalogId: "items:/Lotus/Weapons/Infested/InfestedLich/LongGuns/CodaSporothrix",
+                        name: "Coda Sporothrix",
+                        targetQty: 1,
+                        ownedQty: 0,
+                        remainingQty: 1,
+                    },
+                    {
+                        id: "goal-tenet-ferrox",
+                        catalogId: "items:/Lotus/Weapons/Corpus/BoardExec/Primary/CrpBEFerrox/CrpBEFerrox",
+                        name: "Tenet Ferrox",
+                        targetQty: 1,
+                        ownedQty: 0,
+                        remainingQty: 1,
+                    },
+                ],
+            }),
+        );
+        const adversaryAllSteps = [...adversaryOnly.selectedSteps, ...adversaryOnly.overflowSteps];
+        expect(adversaryAllSteps.some((s) => s.category === "goal_farm")).toBe(false);
+
+        const mixed = buildExplainableSessionPlan(
+            makeBaseInput({
+                budgetMinutes: 60,
+                activeGoals: [
+                    {
+                        id: "goal-kuva-hek",
+                        catalogId: "items:/Lotus/Weapons/Grineer/KuvaLich/LongGuns/Hek/KuvaHekWeapon",
+                        name: "Kuva Hek",
+                        targetQty: 1,
+                        ownedQty: 0,
+                        remainingQty: 1,
+                    },
+                    {
+                        id: "goal-wisp-prime",
+                        catalogId: "items:/Lotus/Powersuits/Wisp/WispPrime",
+                        name: "Wisp Prime",
+                        targetQty: 1,
+                        ownedQty: 0,
+                        remainingQty: 1,
+                    },
+                ],
+            }),
+        );
+        const mixedFarmStep = [...mixed.selectedSteps, ...mixed.overflowSteps].find((s) => s.category === "goal_farm");
+        expect(mixedFarmStep).toBeDefined();
+        expect(mixedFarmStep?.id).toBe("goal:goal-wisp-prime");
+        expect(mixedFarmStep?.title).toBe("Farm goal materials: Wisp Prime");
+        expect(mixedFarmStep?.subtitle).toBe("1 remaining");
+    });
 });

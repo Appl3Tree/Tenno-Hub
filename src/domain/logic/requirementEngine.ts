@@ -24,6 +24,7 @@ import { getOwnedCountForCatalogId } from "../goals/catalogGoals";
 import { buildCatalogSharedRequirementPlan } from "./sharedRequirementCatalog";
 import { isActionableAcquisitionSource, type RequirementAcquisitionOption, type RequirementStatus, type SharedRequirementPlan } from "./sharedRequirementEngine";
 import { canShowFarmingCatalogItem, canShowFarmingSource } from "./farmingPlannerAccess";
+import { isAdversaryHuntSourceId, isAdversaryWeaponCatalogId } from "../catalog/adversaryBlueprintWrappers";
 import type { VaultTrader } from "../../lib/worldStateCache";
 import type { AcquisitionAvailability } from "../items/routeAvailabilityClassification";
 import type { FarmingAccessibilityMode } from "../../lib/farmingPlannerPreferences";
@@ -553,6 +554,7 @@ export type HiddenFarmingItem = {
 export type FarmingSnapshot = {
     targeted: FarmingItemLine[];
     overlap: FarmingSourceGroup[];
+    adversaryHunts: FarmingItemLine[];
     hidden: HiddenFarmingItem[];
     craftableNow: Array<{ key: CatalogId; name: string; quantity: number; goalId: string }>;
     pending: Array<{ key: CatalogId; name: string; quantity: number; goalId: string }>;
@@ -1008,6 +1010,7 @@ export function isFarmableOverlapSource(sourceId: string, sourceLabel = ""): boo
     const sid = String(sourceId).toLowerCase();
     if (/\bconclave\b/i.test(sourceLabel)) return false;
     if (sid === "data:crafting") return false;
+    if (isAdversaryHuntSourceId(sid)) return false;
     if (sid.startsWith("src:market") || sid.startsWith("data:market")) return false;
     if (sid.startsWith("src:store") || sid.startsWith("data:store")) return false;
     if (sid.startsWith("src:vendor") || sid.startsWith("data:vendor")) return false;
@@ -1021,6 +1024,7 @@ export function isFarmableOverlapSource(sourceId: string, sourceLabel = ""): boo
 export function isUsefulUnverifiedFarmingSource(sourceId: string, sourceLabel = ""): boolean {
     const sid = sourceId.toLowerCase();
     return !/\bconclave\b/i.test(sourceLabel)
+        && !isAdversaryHuntSourceId(sid)
         && !/^(?:data|src):(?:market|store)(?:\/|$)/.test(sid)
         && sid !== "data:blueprint/unclassified" && sid !== "data:crafting";
 }
@@ -1063,6 +1067,7 @@ export function buildFarmingSnapshot(args: {
     }
 
     const targeted: FarmingItemLine[] = [];
+    const adversaryHunts: FarmingItemLine[] = [];
     const hidden: HiddenFarmingItem[] = [];
     const craftableNow: FarmingSnapshot["craftableNow"] = [];
     const pending: FarmingSnapshot["pending"] = [];
@@ -1070,10 +1075,11 @@ export function buildFarmingSnapshot(args: {
     if (requirements.sharedPlan) {
         const sharedNeedById = new Map(requirements.sharedPlan.itemNeeds.map((need) => [need.itemId, need]));
         const targetedById = new Map<string, FarmingItemLine>();
-        const addTargeted = (line: FarmingItemLine) => {
-            const existing = targetedById.get(String(line.key));
+        const adversaryHuntsById = new Map<string, FarmingItemLine>();
+        const mergeFarmingLine = (map: Map<string, FarmingItemLine>, line: FarmingItemLine) => {
+            const existing = map.get(String(line.key));
             if (!existing) {
-                targetedById.set(String(line.key), { ...line, sources: line.sources.slice(), goalIds: line.goalIds?.slice() });
+                map.set(String(line.key), { ...line, sources: line.sources.slice(), goalIds: line.goalIds?.slice() });
                 return;
             }
             existing.remaining += line.remaining;
@@ -1082,6 +1088,16 @@ export function buildFarmingSnapshot(args: {
                 if (!sourceIds.has(source.sourceId)) existing.sources.push(source);
             }
             if (line.goalIds?.length) existing.goalIds = [...new Set([...(existing.goalIds ?? []), ...line.goalIds])].sort();
+        };
+        const isAdversaryExcludedLine = (line: FarmingItemLine): boolean =>
+            isAdversaryWeaponCatalogId(String(line.key))
+            || (line.sources.length > 0 && line.sources.every((source) => isAdversaryHuntSourceId(String(source.sourceId))));
+        const addTargeted = (line: FarmingItemLine) => {
+            if (isAdversaryExcludedLine(line)) {
+                mergeFarmingLine(adversaryHuntsById, line);
+                return;
+            }
+            mergeFarmingLine(targetedById, line);
         };
 
         for (const need of requirements.sharedPlan.acquisitionNeeds) {
@@ -1216,6 +1232,7 @@ export function buildFarmingSnapshot(args: {
         }
 
         targeted.push(...targetedById.values());
+        adversaryHunts.push(...adversaryHuntsById.values());
         hidden.push(...hiddenByItemId.values());
     } else {
         for (const line of requirements.itemLines) {
@@ -1232,7 +1249,10 @@ export function buildFarmingSnapshot(args: {
             });
 
             if (analysis.kind === "ok") {
-                targeted.push({
+                const isExcluded = isAdversaryWeaponCatalogId(String(line.key))
+                    || (analysis.sources.length > 0 && analysis.sources.every((source) => isAdversaryHuntSourceId(String(source.sourceId))));
+                const targetList = isExcluded ? adversaryHunts : targeted;
+                targetList.push({
                     key: line.key,
                     name: line.name,
                     remaining: line.remaining,
@@ -1245,6 +1265,11 @@ export function buildFarmingSnapshot(args: {
     }
 
     targeted.sort((a, b) => {
+        if (a.remaining !== b.remaining) return b.remaining - a.remaining;
+        return a.name.localeCompare(b.name);
+    });
+
+    adversaryHunts.sort((a, b) => {
         if (a.remaining !== b.remaining) return b.remaining - a.remaining;
         return a.name.localeCompare(b.name);
     });
@@ -1318,6 +1343,7 @@ export function buildFarmingSnapshot(args: {
     const farmingResult: FarmingSnapshot = {
         targeted,
         overlap,
+        adversaryHunts,
         hidden,
         craftableNow,
         pending,

@@ -93,6 +93,12 @@ export const ADVERSARY_WEAPON_BLUEPRINT_WRAPPERS: ReadonlyMap<string, AdversaryB
     ]),
 );
 
+export const ADVERSARY_PARENT_WEAPON_IDS: ReadonlySet<string> = new Set<string>(
+    [...ADVERSARY_WEAPON_BLUEPRINT_WRAPPERS.values()].map((info) => info.parentWeaponId),
+);
+
+const TECHNOCYTE_CODA_WEAPON_PREFIX = "items:/Lotus/Weapons/Infested/InfestedLich/";
+
 function normalizeWrapperLookupId(id: string): string {
     return id.startsWith("items:") ? id : `items:${id}`;
 }
@@ -107,4 +113,24 @@ export function getAdversaryWeaponIdForBlueprintWrapper(id: string): string | nu
 
 export function isAdversaryBlueprintWrapperId(id: string): boolean {
     return ADVERSARY_WEAPON_BLUEPRINT_WRAPPERS.has(normalizeWrapperLookupId(id));
+}
+
+/**
+ * Returns true for any Kuva Lich, Sister of Parvos (including Ergo Glast Tenet),
+ * or Technocyte Coda weapon (or its internal delivery wrapper blueprint).
+ */
+export function isAdversaryWeaponCatalogId(id: string): boolean {
+    if (!id) return false;
+    const normalized = normalizeWrapperLookupId(id);
+    return ADVERSARY_PARENT_WEAPON_IDS.has(normalized)
+        || normalized.startsWith(TECHNOCYTE_CODA_WEAPON_PREFIX)
+        || ADVERSARY_WEAPON_BLUEPRINT_WRAPPERS.has(normalized);
+}
+
+/**
+ * Returns true for opportunistic Adversary hunt sources (`data:lich/*`) that depend
+ * on the spawned Nemesis rather than an immediately farmable mission node.
+ */
+export function isAdversaryHuntSourceId(sourceId: string): boolean {
+    return String(sourceId).trim().toLowerCase().startsWith("data:lich/");
 }
