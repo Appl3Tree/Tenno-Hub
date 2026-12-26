@@ -18,6 +18,8 @@ import { useFarmingPlannerPreferences } from "../../lib/farmingPlannerPreference
 import { useVisibleWorldActivitySummary } from "../../lib/useVisibleWorldActivitySummary";
 import { useWorldStateNow, useWorldStateSnapshot } from "../../lib/useWorldStateData";
 import {
+    alertCompletionKey,
+    eventCompletionKey,
     fetchWorldState,
     type NightwaveAct,
     type ProcessedInvasion,
@@ -391,7 +393,7 @@ export function useDashboardData(): DashboardData {
 
     const opportunities = useMemo(() => {
         if (!worldData) return [];
-        return buildLiveOpportunities({
+        const raw = buildLiveOpportunities({
             snapshot: { data: worldData, fetchedAt, isLoading, isRefreshing, error },
             now,
             goals: storeSlice.goals,
@@ -401,7 +403,40 @@ export function useDashboardData(): DashboardData {
             spoilerProtectionEnabled: spoilerProtection,
             masteryRank: storeSlice.masteryRank,
         });
+        const doneInvasions = new Set(storeSlice.doneInvasions);
+        const doneActivities = new Set(storeSlice.doneWorldStateActivityInstances);
+        const doneEvents = new Set(storeSlice.doneEventInstances);
+        const doneAlertIds = new Set(
+            activitySummary.alerts
+                .filter((alert) => {
+                    const key = alertCompletionKey(alert);
+                    return Boolean(key && doneActivities.has(key));
+                })
+                .map((alert) => alert.id),
+        );
+        const doneEventIds = new Set(
+            activitySummary.events
+                .filter((event) => {
+                    const key = eventCompletionKey(event);
+                    return Boolean(key && doneEvents.has(key));
+                })
+                .map((event) => event.id),
+        );
+        return raw.filter((opp) => {
+            if (opp.id.startsWith("invasion:")) {
+                return !doneInvasions.has(opp.id.slice("invasion:".length));
+            }
+            if (opp.id.startsWith("alert:")) {
+                return !doneAlertIds.has(opp.id.slice("alert:".length));
+            }
+            if (opp.id.startsWith("event:")) {
+                return !doneEventIds.has(opp.id.slice("event:".length));
+            }
+            return true;
+        });
     }, [
+        activitySummary.alerts,
+        activitySummary.events,
         error,
         fetchedAt,
         isLoading,
@@ -409,6 +444,9 @@ export function useDashboardData(): DashboardData {
         now,
         spoilerProtection,
         storeSlice.completedPrereqs,
+        storeSlice.doneEventInstances,
+        storeSlice.doneInvasions,
+        storeSlice.doneWorldStateActivityInstances,
         storeSlice.goals,
         storeSlice.inventory,
         storeSlice.masteryRank,
@@ -562,7 +600,7 @@ export function useDashboardData(): DashboardData {
             activeGoals,
             goalIds,
             opportunities,
-            worldActivityCount: activitySummary.total,
+            worldActivityCount: activitySummary.remainingTotal,
             worldData,
             worldFetchedAt: fetchedAt,
             worldLoading: isLoading,
@@ -614,7 +652,7 @@ export function useDashboardData(): DashboardData {
             activeGoals,
             goalIds,
             opportunities,
-            activitySummary.total,
+            activitySummary.remainingTotal,
             activitySummary.alerts,
             activitySummary.events,
             activitySummary.invasions,

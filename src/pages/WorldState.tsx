@@ -2536,11 +2536,27 @@ function ActivitiesTab({ data, opportunityIndex, matchesOnly }: { data: WorldSta
             {/* Nightwave challenges */}
             {hasNightwave && data.nightwave && <NightwaveSection nightwave={{ ...data.nightwave, activeChallenges: currentNightwaveChallenges }} />}
 
-            {currentAlerts.length > 0 && !hiddenWorldStateCategories.includes("alerts" as WorldStateCategoryKey) && (
+            {currentAlerts.length > 0 && !hiddenWorldStateCategories.includes("alerts" as WorldStateCategoryKey) && (() => {
+                const sortedAlerts = currentAlerts.slice().sort((a, b) => {
+                    const aKey = alertCompletionKey(a);
+                    const bKey = alertCompletionKey(b);
+                    const aDone = aKey && doneActivityInstances.includes(aKey) ? 1 : 0;
+                    const bDone = bKey && doneActivityInstances.includes(bKey) ? 1 : 0;
+                    return aDone - bDone;
+                });
+                const doneAlertCount = sortedAlerts.filter((a) => {
+                    const key = alertCompletionKey(a);
+                    return key != null && doneActivityInstances.includes(key);
+                }).length;
+                const remainingAlertCount = sortedAlerts.length - doneAlertCount;
+                return (
                 <section>
-                    <div className="text-xs font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wider mb-2">Alerts ({currentAlerts.length})</div>
+                    <div className="text-xs font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wider mb-2">
+                        Alerts ({remainingAlertCount}
+                        {doneAlertCount > 0 && <span className="text-green-500/80"> · {doneAlertCount} done</span>})
+                    </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        {currentAlerts.map((alert) => {
+                        {sortedAlerts.map((alert) => {
                             const completionKey = alertCompletionKey(alert);
                             const done = completionKey != null && doneActivityInstances.includes(completionKey);
                             const label = alert.description || alert.missionType || "Alert mission";
@@ -2586,7 +2602,8 @@ function ActivitiesTab({ data, opportunityIndex, matchesOnly }: { data: WorldSta
                         })}
                     </div>
                 </section>
-            )}
+                );
+            })()}
 
             {/* Active Events */}
             {hasEvents && (() => {
@@ -2597,10 +2614,16 @@ function ActivitiesTab({ data, opportunityIndex, matchesOnly }: { data: WorldSta
                     const bDone = bKey && doneEventInstances.includes(bKey) ? 1 : 0;
                     return aDone - bDone;
                 });
+                const doneEventCount = sortedEvs.filter((ev) => {
+                    const key = eventCompletionKey(ev);
+                    return key != null && doneEventInstances.includes(key);
+                }).length;
+                const remainingEventCount = sortedEvs.length - doneEventCount;
                 return (
                 <section>
                     <div className="text-xs font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wider mb-2">
-                        Active Events ({currentEvents.length})
+                        Active Events ({remainingEventCount}
+                        {doneEventCount > 0 && <span className="text-green-500/80"> · {doneEventCount} done</span>})
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         {sortedEvs.map((ev) => {
@@ -2739,10 +2762,11 @@ function ActivitiesTab({ data, opportunityIndex, matchesOnly }: { data: WorldSta
                     return completion || aDone - bDone;
                 });
                 const doneCount = sorted.filter((inv) => isInvasionDone(inv.id)).length;
+                const remainingCount = sorted.length - doneCount;
                 return (
                     <section>
                         <div className="text-xs font-semibold text-[color:var(--wf-text-muted)] uppercase tracking-wider mb-2">
-                            Invasions ({sorted.length}
+                            Invasions ({remainingCount}
                             {doneCount > 0 && <span className="text-green-500/80"> · {doneCount} done</span>})
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -3498,7 +3522,8 @@ export default function WorldState() {
     const isBelowLg = useBelowLgViewport();
     const activeFissures = data?.fissures.filter((f) => isWorldStateEntryActive(f, now) && !f.isHard).length ?? 0;
     const activeSteelFissures = data?.fissures.filter((f) => isWorldStateEntryActive(f, now) && f.isHard).length ?? 0;
-    const activeActivities = useVisibleWorldActivitySummary(data, now).total;
+    const visibleActivitySummary = useVisibleWorldActivitySummary(data, now);
+    const activeActivities = visibleActivitySummary.remainingTotal;
     const activeTraders = data
         ? (data.voidTraders.length > 0 ? data.voidTraders : (data.voidTrader ? [data.voidTrader] : [])).filter((trader) => isWorldStateEntryActive(trader, now))
         : [];
@@ -3574,7 +3599,11 @@ export default function WorldState() {
                         <WorkspaceStat
                             label="Activities"
                             value={activeActivities}
-                            hint="Current alerts, events, Nightwave acts, and open invasions."
+                            hint={
+                                visibleActivitySummary.doneTotal > 0
+                                    ? `${visibleActivitySummary.doneTotal} completed · Remaining alerts, events, Nightwave acts, and invasions.`
+                                    : "Current alerts, events, Nightwave acts, and open invasions."
+                            }
                         />
                         <WorkspaceStat
                             label="Trader stock"

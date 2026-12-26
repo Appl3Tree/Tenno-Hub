@@ -107,6 +107,17 @@ export default function LiveOriginStrip({ data }: { data: DashboardData }) {
             className="flex flex-col gap-2 px-3 py-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-2.5 sm:px-4"
         >
             <div className="flex min-w-0 flex-1 flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0 [&>*]:shrink-0">
+                {worldData?.officialFallback ? (
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[color:var(--wf-warning)]/55 bg-[color:var(--wf-warning-soft)] px-2.5 py-1 text-[11px] font-semibold text-[color:var(--wf-warning)]">
+                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[color:var(--wf-warning)]" aria-hidden="true" />
+                        <span>Partial live</span>
+                        {data.worldError ? (
+                            <InfoHint label="About partial live World State">
+                                {data.worldError}
+                            </InfoHint>
+                        ) : null}
+                    </span>
+                ) : null}
                 {worldData ? (
                     <>
                         {worldData.cetusCycle && (

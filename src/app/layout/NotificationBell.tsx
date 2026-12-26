@@ -1,12 +1,12 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { CatalogThumb } from "../../components/media/CatalogThumb";
-import { InvasionRewardList } from "../../components/worldState/InvasionRewardDisplay";
+import {
+    CompletedActivityDrawer,
+    type CompletedDrawerRow,
+} from "../../components/worldState/CompletedActivityDrawer";
+import { InvasionSideRewards } from "../../components/worldState/InvasionRewardDisplay";
 import { fmtMs, getNextResets } from "../../components/resetTracker/resetTrackerTime";
-import type {
-    InvasionRewardInventoryLike,
-    InvasionRewardMasteryLike,
-} from "../../domain/logic/invasionRewards";
 import type {
     buildLiveOpportunities as BuildLiveOpportunitiesFn,
     LiveOpportunity,
@@ -18,15 +18,8 @@ import { useWorldStateNow, useWorldStateSnapshot } from "../../lib/useWorldState
 import {
     getCurrentOrNextVoidTrader,
     isWorldStateEntryActive,
-    type InvasionReward,
 } from "../../lib/worldStateCache";
-import {
-    compareInvasionRewardPrices,
-    formatMarketPriceTooltip,
-    formatPlatPrice,
-    useInvasionMarketPrices,
-    type InvasionMarketPriceSnapshot,
-} from "../../lib/warframeMarket";
+import { useInvasionMarketPrices } from "../../lib/warframeMarket";
 import { setPendingWorldStateTarget, type WorldStateTabId } from "../../lib/worldStateNavigation";
 import { useTrackerStore } from "../../store/store";
 import {
@@ -38,14 +31,6 @@ import {
 } from "./liveBellSummary";
 
 type BellTabId = "urgent" | "alerts" | "invasions" | "nightwave";
-
-interface CompletedDrawerRow {
-    key: string;
-    label: string;
-    meta?: string;
-    undoAriaLabel: string;
-    onUndo: () => void;
-}
 
 const EMPTY_WORLD_STATE_IDS: string[] = [];
 const EMPTY_GOALS: never[] = [];
@@ -98,105 +83,6 @@ function resolveBellRewardThumb(rawLabel: string): { name: string; catalogId?: s
     return { name: primary };
 }
 
-function renderInvasionSideRewards(args: {
-    attacker: string;
-    defender: string;
-    attackerReward: string;
-    defenderReward: string;
-    attackerRewardData: InvasionReward | null;
-    defenderRewardData: InvasionReward | null;
-    vsInfestation: boolean;
-    marketPrices: InvasionMarketPriceSnapshot | null;
-    inventory?: InvasionRewardInventoryLike | null;
-    mastery?: InvasionRewardMasteryLike | null;
-}) {
-    if (args.vsInfestation) {
-        return (
-            <span className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-2 py-1 text-[color:var(--wf-text)]">
-                <span>Run 3 missions against Infested →</span>
-                <InvasionRewardList
-                    reward={args.defenderRewardData}
-                    fallbackLabel={args.defenderReward || "Battle Pay"}
-                    inventory={args.inventory}
-                    mastery={args.mastery}
-                    variant="pill"
-                    resolveFallbackThumb={resolveBellRewardThumb}
-                />
-            </span>
-        );
-    }
-
-    const priceCmp = compareInvasionRewardPrices(
-        args.attackerReward,
-        args.defenderReward,
-        args.marketPrices,
-    );
-    const atkBetter = priceCmp.betterSide === "attacker";
-    const defBetter = priceCmp.betterSide === "defender";
-
-    return (
-        <>
-            <span
-                className={`inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border px-2 py-1 text-[color:var(--wf-text)] ${
-                    atkBetter
-                        ? "border-emerald-500/50 bg-emerald-500/10"
-                        : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]"
-                }`}
-            >
-                <span>Support {args.attacker} (3 runs) →</span>
-                <InvasionRewardList
-                    reward={args.attackerRewardData}
-                    fallbackLabel={args.attackerReward || "No item reward"}
-                    inventory={args.inventory}
-                    mastery={args.mastery}
-                    variant="pill"
-                    resolveFallbackThumb={resolveBellRewardThumb}
-                />
-                {priceCmp.attackerPrice?.avgPrice != null ? (
-                    <a
-                        href={priceCmp.attackerPrice.marketUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        title={formatMarketPriceTooltip(priceCmp.attackerPrice, args.marketPrices?.generatedAtIso)}
-                        className={`font-mono text-[10px] hover:underline ${atkBetter ? "font-semibold text-emerald-400" : "text-cyan-400"}`}
-                    >
-                        ~{formatPlatPrice(priceCmp.attackerPrice.avgPrice)}
-                        {atkBetter ? ` (+${formatPlatPrice(priceCmp.deltaPlat)})` : ""}
-                    </a>
-                ) : null}
-            </span>
-            <span
-                className={`inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border px-2 py-1 text-[color:var(--wf-text)] ${
-                    defBetter
-                        ? "border-emerald-500/50 bg-emerald-500/10"
-                        : "border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]"
-                }`}
-            >
-                <span>Support {args.defender} (3 runs) →</span>
-                <InvasionRewardList
-                    reward={args.defenderRewardData}
-                    fallbackLabel={args.defenderReward || "No item reward"}
-                    inventory={args.inventory}
-                    mastery={args.mastery}
-                    variant="pill"
-                    resolveFallbackThumb={resolveBellRewardThumb}
-                />
-                {priceCmp.defenderPrice?.avgPrice != null ? (
-                    <a
-                        href={priceCmp.defenderPrice.marketUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        title={formatMarketPriceTooltip(priceCmp.defenderPrice, args.marketPrices?.generatedAtIso)}
-                        className={`font-mono text-[10px] hover:underline ${defBetter ? "font-semibold text-emerald-400" : "text-cyan-400"}`}
-                    >
-                        ~{formatPlatPrice(priceCmp.defenderPrice.avgPrice)}
-                        {defBetter ? ` (+${formatPlatPrice(priceCmp.deltaPlat)})` : ""}
-                    </a>
-                ) : null}
-            </span>
-        </>
-    );
-}
 
 function resolveGoalSignalThumb(
     signal: BellGoalSignal,
@@ -242,66 +128,6 @@ function resolveGoalSignalThumb(
     return { name: signal.title };
 }
 
-function BellCompletedDrawer({
-    rows,
-    expanded,
-    onToggle,
-}: {
-    rows: readonly CompletedDrawerRow[];
-    expanded: boolean;
-    onToggle: () => void;
-}) {
-    if (rows.length === 0) return null;
-
-    return (
-        <div className="rounded-xl border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)]/70">
-            <button
-                type="button"
-                aria-expanded={expanded}
-                onClick={onToggle}
-                className="flex min-h-[34px] w-full items-center justify-between gap-2 px-3 py-1.5 text-left text-[11px] font-medium text-[color:var(--wf-text-muted)] transition-colors hover:text-[color:var(--wf-text-strong)]"
-            >
-                <span className="inline-flex items-center gap-1.5">
-                    <span className="text-[10px] text-[color:var(--wf-success)]" aria-hidden="true">✓</span>
-                    <span>Completed ({rows.length})</span>
-                </span>
-                <span className="text-[10px] text-[color:var(--wf-text-dim)]" aria-hidden="true">
-                    {expanded ? "▾" : "▸"}
-                </span>
-            </button>
-            {expanded && (
-                <div className="divide-y divide-[color:var(--wf-border-subtle)]/60 border-t border-[color:var(--wf-border-subtle)]/70 px-2.5 py-1">
-                    {rows.map((row) => (
-                        <div
-                            key={row.key}
-                            className="flex items-center justify-between gap-2 py-1.5 text-[11px]"
-                        >
-                            <div className="flex min-w-0 flex-1 items-center gap-1.5">
-                                <span className="shrink-0 text-[color:var(--wf-success)]" aria-hidden="true">✓</span>
-                                <span className="truncate text-[color:var(--wf-text-dim)] line-through">
-                                    {row.label}
-                                </span>
-                                {row.meta && (
-                                    <span className="shrink-0 font-mono text-[10px] tabular-nums text-[color:var(--wf-text-disabled)]">
-                                        {row.meta}
-                                    </span>
-                                )}
-                            </div>
-                            <button
-                                type="button"
-                                onClick={row.onUndo}
-                                aria-label={row.undoAriaLabel}
-                                className="shrink-0 rounded border border-transparent px-1.5 py-0.5 text-[10px] font-medium text-[color:var(--wf-text-dim)] transition-colors hover:border-[color:var(--wf-border-subtle)] hover:bg-[color:var(--wf-surface-1)] hover:text-[color:var(--wf-text-strong)]"
-                            >
-                                Undo
-                            </button>
-                        </div>
-                    ))}
-                </div>
-            )}
-        </div>
-    );
-}
 
 export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (page: PageKey) => void }) {
     const [open, setOpen] = useState(false);
@@ -807,18 +633,19 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                                             </div>
                                                             {item.kind === "invasion" && (
                                                                 <div className="flex flex-wrap gap-1.5 pt-0.5 text-[11px]">
-                                                                    {renderInvasionSideRewards({
-                                                                        attacker: item.attacker,
-                                                                        defender: item.defender,
-                                                                        attackerReward: item.attackerReward,
-                                                                        defenderReward: item.defenderReward,
-                                                                        attackerRewardData: item.attackerRewardData,
-                                                                        defenderRewardData: item.defenderRewardData,
-                                                                        vsInfestation: item.vsInfestation,
-                                                                        marketPrices: invasionMarketPrices,
-                                                                        inventory,
-                                                                        mastery,
-                                                                    })}
+                                                                    <InvasionSideRewards
+                                                                        attacker={item.attacker}
+                                                                        defender={item.defender}
+                                                                        attackerReward={item.attackerReward}
+                                                                        defenderReward={item.defenderReward}
+                                                                        attackerRewardData={item.attackerRewardData}
+                                                                        defenderRewardData={item.defenderRewardData}
+                                                                        vsInfestation={item.vsInfestation}
+                                                                        marketPrices={invasionMarketPrices}
+                                                                        inventory={inventory}
+                                                                        mastery={mastery}
+                                                                        resolveFallbackThumb={resolveBellRewardThumb}
+                                                                    />
                                                                 </div>
                                                             )}
                                                         </div>
@@ -997,7 +824,7 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                     </div>
                                 )}
 
-                                <BellCompletedDrawer
+                                <CompletedActivityDrawer
                                     rows={doneUrgentRows}
                                     expanded={completedOpenByTab.urgent}
                                     onToggle={() => toggleCompletedDrawer("urgent")}
@@ -1086,7 +913,7 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                     })
                                 )}
 
-                                <BellCompletedDrawer
+                                <CompletedActivityDrawer
                                     rows={doneAlertRows}
                                     expanded={completedOpenByTab.alerts}
                                     onToggle={() => toggleCompletedDrawer("alerts")}
@@ -1159,24 +986,25 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                             </div>
 
                                             <div className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
-                                                {renderInvasionSideRewards({
-                                                    attacker: inv.attacker,
-                                                    defender: inv.defender,
-                                                    attackerReward: inv.attackerReward,
-                                                    defenderReward: inv.defenderReward,
-                                                    attackerRewardData: inv.attackerRewardData,
-                                                    defenderRewardData: inv.defenderRewardData,
-                                                    vsInfestation: inv.vsInfestation,
-                                                    marketPrices: invasionMarketPrices,
-                                                    inventory,
-                                                    mastery,
-                                                })}
+                                                <InvasionSideRewards
+                                                    attacker={inv.attacker}
+                                                    defender={inv.defender}
+                                                    attackerReward={inv.attackerReward}
+                                                    defenderReward={inv.defenderReward}
+                                                    attackerRewardData={inv.attackerRewardData}
+                                                    defenderRewardData={inv.defenderRewardData}
+                                                    vsInfestation={inv.vsInfestation}
+                                                    marketPrices={invasionMarketPrices}
+                                                    inventory={inventory}
+                                                    mastery={mastery}
+                                                    resolveFallbackThumb={resolveBellRewardThumb}
+                                                />
                                             </div>
                                         </article>
                                     ))
                                 )}
 
-                                <BellCompletedDrawer
+                                <CompletedActivityDrawer
                                     rows={doneInvasionRows}
                                     expanded={completedOpenByTab.invasions}
                                     onToggle={() => toggleCompletedDrawer("invasions")}
@@ -1237,7 +1065,7 @@ export default function NotificationBell({ onNavigatePage }: { onNavigatePage: (
                                     ))
                                 )}
 
-                                <BellCompletedDrawer
+                                <CompletedActivityDrawer
                                     rows={doneNightwaveRows}
                                     expanded={completedOpenByTab.nightwave}
                                     onToggle={() => toggleCompletedDrawer("nightwave")}

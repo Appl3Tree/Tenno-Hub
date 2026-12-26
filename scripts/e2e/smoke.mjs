@@ -1230,6 +1230,29 @@ async function run() {
           throw new Error("Expected bell button aria-expanded=false after Escape");
         }
 
+        // Verify Dashboard LiveActivitiesCard stays in parity with Bell: remaining-only tab badges + collapsed Completed drawer
+        const liveCard = bellPage.locator('[aria-labelledby="live-activities-title"]');
+        await liveCard.waitFor({ state: "visible", timeout: 5_000 });
+        const dashInvasionsTab = liveCard.getByRole("tab", { name: /^Invasions\b/i });
+        await liveCard.getByRole("tab", { name: "Invasions 1", exact: true }).waitFor(visible);
+        await dashInvasionsTab.click();
+        const dashDoneBtn = liveCard.getByRole("button", { name: "Mark invasion done: Seimeni (Ceres)", exact: true });
+        const dashUndoBtn = liveCard.getByRole("button", { name: "Mark invasion not done: Seimeni (Ceres)", exact: true });
+        await dashDoneBtn.click();
+        await Promise.all([
+          liveCard.getByRole("tab", { name: "Invasions 0", exact: true }).waitFor(visible),
+          bellBtn.getByText("3", { exact: true }).waitFor(visible),
+          dashDoneBtn.waitFor(hidden),
+          liveCard.getByRole("button", { ...completedDrawer, expanded: false }).waitFor(visible),
+        ]);
+        await liveCard.getByRole("button", { ...completedDrawer, expanded: false }).click();
+        await dashUndoBtn.click();
+        await Promise.all([
+          liveCard.getByRole("tab", { name: "Invasions 1", exact: true }).waitFor(visible),
+          bellBtn.getByText("4", { exact: true }).waitFor(visible),
+          dashDoneBtn.waitFor(visible),
+        ]);
+
         await bellBtn.click();
         await popover.waitFor({ state: "visible", timeout: 5_000 });
         await popover.getByRole("button", { name: /Open World State/i }).click();

@@ -25,7 +25,7 @@ export default function DashboardWorldState({ onOpen }: { onOpen: () => void }) 
     const { data, fetchedAt, isLoading, isRefreshing, error } = useWorldStateSnapshot();
     const now = useWorldStateNow();
     const activities = useVisibleWorldActivitySummary(data, now);
-    const activityCount = activities.total;
+    const activityCount = activities.remainingTotal;
     const setActivePage = useTrackerStore((state) => state.setActivePage);
     const goals = useTrackerStore((state) => state.state.goals ?? EMPTY_GOALS);
     const inventory = useTrackerStore((state) => state.state.inventory);
@@ -90,7 +90,11 @@ export default function DashboardWorldState({ onOpen }: { onOpen: () => void }) 
                 </div>
             </div>
 
-            {error && <div className="mt-3 rounded-lg border border-[color:var(--wf-border-subtle)] bg-[color:var(--wf-surface-soft)] px-3 py-2 text-xs text-[color:var(--wf-text-muted)]">Showing the last successful snapshot; refresh failed.</div>}
+            {error && (
+                <div className="mt-3 rounded-lg border border-[color:var(--wf-warning)] bg-[color:var(--wf-warning-soft)] px-3 py-2 text-xs text-[color:var(--wf-warning)]">
+                    {data?.officialFallback ? error : "Showing the last successful snapshot; refresh failed."}
+                </div>
+            )}
 
             {preview.length > 0 ? (
                 <>
