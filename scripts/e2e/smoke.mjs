@@ -763,6 +763,15 @@ async function exerciseStarChart(browser, baseUrl, setupContext, attachListeners
           await inspector.getByRole("button", { name: /^Unmark mastered: Braton Vandal$/i }).first().click();
           await inspector.getByRole("button", { name: /^Decrease owned count: Braton Vandal Receiver$/i }).first().click();
           await inspector.getByRole("button", { name: /^Decrease owned count: Braton Vandal Receiver$/i }).first().click();
+          // Verify refined Radiant relic row mutates Platinum (Radiant) stock and directory badge matches inspector header.
+          await rewardSearch.fill("Lith P10 Relic (Radiant)");
+          await inspector.getByRole("button", { name: /^Mark owned: Lith P10 Relic \(Radiant\)$/i }).first().click();
+          await inspector.getByText("Have 1", { exact: true }).first().waitFor({ state: "visible" });
+          const headerOwnedText = await inspector.getByText(/^Owned 1\/\d+$/).first().textContent();
+          const expectedTotal = headerOwnedText?.match(/^Owned 1\/(\d+)$/)?.[1];
+          if (!expectedTotal) throw new Error(`Expected Owned 1/<N> header, got: ${headerOwnedText}`);
+          await modesRoot.getByText(`1/${expectedTotal} owned`, { exact: true }).first().waitFor({ state: "visible" });
+          await inspector.getByRole("button", { name: /^Decrease owned count: Lith P10 Relic \(Radiant\)$/i }).first().click();
           await rewardSearch.clear();
         }
         await capture("activities", button("Close Star Chart inspector"));

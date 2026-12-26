@@ -22,7 +22,11 @@ import {
     canInlineStepRewardCount,
     getRewardItemStatus,
     hasRecordedArcaneRankData,
+    isGenericRelicTierPlaceholder,
+    isOwnableRewardId,
     matchesRewardStatusFilter,
+    relicRefinementSuffixFromName,
+    resolveRelicCatalogIdForDropName,
     resolveRewardMasteryTarget,
     summarizeActivityDropProgress,
 } from "../starChartRewardStatus";
@@ -198,5 +202,39 @@ describe("Star Chart display helpers", () => {
         expect(itemArcaneStatus.kind).toBe("arcane");
         expect(itemArcaneStatus.ownedCount).toBe(2);
         expect(canInlineStepRewardCount(itemArcaneStatus)).toBe(false);
+    });
+
+    it("resolves refined relic drop rows to their matching Bronze/Silver/Gold/Platinum CatalogId and excludes generic tier placeholders from activity progress", () => {
+        expect(relicRefinementSuffixFromName("Lith P10 Relic")).toBe("Bronze");
+        expect(relicRefinementSuffixFromName("Lith P10 Relic (Intact)")).toBe("Bronze");
+        expect(relicRefinementSuffixFromName("Lith P10 Relic (Exceptional)")).toBe("Silver");
+        expect(relicRefinementSuffixFromName("Lith P10 Relic (Flawless)")).toBe("Gold");
+        expect(relicRefinementSuffixFromName("Lith P10 Relic (Radiant)")).toBe("Platinum");
+
+        const intactId = resolveRelicCatalogIdForDropName("lith p10", "Lith P10 Relic");
+        const exceptionalId = resolveRelicCatalogIdForDropName("lith p10", "Lith P10 Relic (Exceptional)");
+        const flawlessId = resolveRelicCatalogIdForDropName("lith p10", "Lith P10 Relic (Flawless)");
+        const radiantId = resolveRelicCatalogIdForDropName("lith p10", "Lith P10 Relic (Radiant)");
+        expect(intactId?.endsWith("Bronze")).toBe(true);
+        expect(exceptionalId?.endsWith("Silver")).toBe(true);
+        expect(flawlessId?.endsWith("Gold")).toBe(true);
+        expect(radiantId?.endsWith("Platinum")).toBe(true);
+
+        const inv = { counts: { [radiantId!]: 3 } } as Parameters<typeof getRewardItemStatus>[1];
+        expect(getRewardItemStatus(radiantId!, inv, { mastered: {}, overLevelMastered: {} }, []).ownedCount).toBe(3);
+        expect(getRewardItemStatus(intactId!, inv, { mastered: {}, overLevelMastered: {} }, []).ownedCount).toBeNull();
+
+        // Generic tier placeholders (e.g. Lith Relic) and non-ownable IDs must not inflate activity drop progress totals.
+        const timedBoosterId = "items:/Lotus/Types/Boosters/AffinityBooster" as CatalogId;
+        expect(isOwnableRewardId(radiantId!)).toBe(true);
+        expect(isGenericRelicTierPlaceholder(radiantId!)).toBe(false);
+        const placeholderCandidates = [timedBoosterId];
+        const progress = summarizeActivityDropProgress(
+            [radiantId!, ...placeholderCandidates],
+            inv,
+            { mastered: {}, overLevelMastered: {} },
+        );
+        expect(progress.total).toBe(1);
+        expect(progress.owned).toBe(1);
     });
 });
